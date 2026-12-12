@@ -381,6 +381,8 @@ These limits are intentional for A08a:
 
 ## Capture guard startup recovery
 
+For the December discovery guard, use the [scoped activation and restore procedure](../../Changes/Research/Operations/KnownRecoveryDefault.md).
+
 The operational host ladder can classify an exact WER-bound startup retry without lowering its ceiling.
 Historical reclassification preserves original bytes and recomputes the highest memory-admitted effective rung.
 Every rung can recover through twelve clean batches and measured memory admission up to seven.

@@ -965,7 +965,9 @@ The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueint
 The implementation worker owns the separate startup-recovery PR and local combined candidate.
 Project 1 items `PVTI_lADOFJcHKs4BtfoKzhQZjP8` and `PVTI_lADOFJcHKs4BtfoKzhQZjRo` are verified In Progress.
 See the [owning register](../Reference/Research/AutomationSteps.md#a08-knownsignaturerecovery) for dependencies and exit conditions.
-The copied live fallback reclassification yields the highest memory-admitted rung while preserving original history.
+The copied fallback reclassification preserves the original Run13 and Run11 history.
+The [scoped installer follow-up](../Reference/Research/AutomationSteps.md#a08-knownrecoverydefault) composes recovery with the installed discovery default.
+Its process replay records the highest memory-admitted fresh rung.
 No deployment, native repair acceptance or production support change is claimed.
 
 Mixed-cohort follow-up: [B13-MixedVariantAdmission](../Reference/Research/AutomationSteps.md#b13-mixedvariantadmission) keeps queued failing variants held while passing work continues. The core bundle is preserved; native deployment remains separate.

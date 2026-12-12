@@ -2023,6 +2023,15 @@ Delivery: separate main-target PR on `codex/known-signature-recovery-20261210`; 
 Exit: process and copied-state evidence, current-head configured review, then separate deployment and native acceptance.
 See [the change record](../../Changes/Research/Supervisor/Runtime/KnownStartupRecovery.md).
 
+### A08-KnownRecoveryDefault
+
+The capture operator owns the live boundary. The implementation worker owns the scoped installer on branch codex/known-recovery-default.
+The startup recovery and combined candidate project items remain In Progress.
+The installer depends on PR #582's recovery policy, PR #586's discovery default, and the reviewed December stage.
+The disposable process replay verifies the composition and exact restoration under measured admission.
+Independent review and operator activation at the settled boundary remain separate exit conditions.
+See the [activation and restore procedure](../../Changes/Research/Operations/KnownRecoveryDefault.md).
+
 ### A08-CombinedCandidate
 
 Owner: implementation worker with programme coordination. Project 1 item `PVTI_lADOFJcHKs4BtfoKzhQZjRo` is verified In Progress.

@@ -25,6 +25,12 @@ At guard startup the settled status supplies the complete sealed cohort set and 
 
 Restore checks the original backup against its reviewed SHA-256, reconstructs the exact installed guard in memory, and accepts only that guard or the original. It reads no routine host. The owner drain and both custody mutexes apply to restore. The verify-restored operation checks the original guard digest directly, including when a retired routine host is missing or damaged.
 
+## Compose with startup recovery
+
+Use the [startup recovery procedure](KnownRecoveryDefault.md) for the combined deployment.
+The verification command in that checkout accepts the reviewed recovery guard and checks its payload.
+Restore startup recovery first if you need to restore the earlier combined guard.
+
 ## Reproduce the offline receipt
 
 Run in PowerShell as the Windows owner of both research source checkouts. The catalogue isolates its nested Git commands. The installer uses a command-scoped safe.directory for its own source check. This invocation bounds the disposable process test to 240 seconds. It only uses prepare-only catalogue commands.

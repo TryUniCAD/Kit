@@ -13,6 +13,7 @@ STAGE = LIVE / "CeilingRecoveryStage/CombinedPin-c545150cf"
 SOURCE = STAGE / "Source"
 PIN = "c545150cf6c8a7cf98080f2e6f8b39481c708893"
 ORIGINAL = "f86b76044eace02da72f0ab2f968d264c07d6e19a22b311ae15edcc9e21fc78c"
+RECOVERY_GUARD = '55688ee4b50cc688e601e855ffe3fd64c1cc4de05bf1c26137d58c065fef6117'
 CONFIG = "524cf5d19887b0a952446246e148b4d8939963a96ffa6352c758393c8eb11d46"
 POLICY = "d97f9de4c650c1c67003c751a2451852647d2b436127aeddff4a61a033d32671"
 ROUTINE_HOST = "43a317b4a8396d9ac7b432d25a20066d2e20d9992e8b769c5913549bd6dd8b91"
@@ -38,7 +39,7 @@ def checked(path, expected):
 
 def source_check():
     root = SOURCE.as_posix()
-    git = ["git", "-c", f"safe.directory={root}", "-C", root]
+    git = ["git", "--no-optional-locks", "-c", f"safe.directory={root}", "-C", root]
     require(subprocess.check_output([*git, "rev-parse", "HEAD"]).decode().strip() == PIN, "source pin changed")
     require(not subprocess.check_output([*git, "status", "--porcelain", "--untracked-files=normal"]), "source changed")
 
@@ -117,9 +118,13 @@ def inspect(runtime):
     guard = runtime / "GuardCombined.py"
     require(guard.resolve(strict=True) == guard.absolute(), "guard path changed")
     current = digest(guard.read_bytes())
-    require(current in (ORIGINAL, digest(patched)), "guard drift")
+    require(current in (ORIGINAL, digest(patched), RECOVERY_GUARD), "guard drift")
     if host.exists() or current != ORIGINAL:
         checked(host, digest(raw))
+    if current == RECOVERY_GUARD:
+        from KnownRecoveryDefault import BUNDLE, inspect_payload
+
+        inspect_payload(runtime / BUNDLE)
     return host, raw, patched, current
 
 
@@ -170,7 +175,8 @@ def restore(runtime, backup):
 
 def report(runtime):
     host, raw, patched, current = inspect(runtime)
-    return dict(installed=current == digest(patched), guard_sha256=current, expected_sha256=digest(patched),
+    expected = RECOVERY_GUARD if current == RECOVERY_GUARD else digest(patched)
+    return dict(installed=current == expected, guard_sha256=current, expected_sha256=expected,
                 routine_host_sha256=digest(raw), source_pin=PIN, mode="discovery", host=str(host))
 
 

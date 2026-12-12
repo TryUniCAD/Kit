@@ -1,0 +1,110 @@
+{
+  "observed_utc": "2026-12-12T00:16:12.042010+00:00",
+  "candidate_guard_sha256": "55688ee4b50cc688e601e855ffe3fd64c1cc4de05bf1c26137d58c065fef6117",
+  "restored_guard_sha256": "f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985",
+  "predecessor_fallback_sha256": "e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af",
+  "stage_evidence_files": 53,
+  "activation": "verified twice",
+  "interrupted_activation": "resumed from published payload",
+  "research_default_verify": "installed on the reviewed composed guard",
+  "zero_memory_activation": "refused without publication",
+  "restore": "verified twice with byte-identical predecessors",
+  "restore_refusals": {
+    "GuardCombined.py": "refused before replacement",
+    "ParallelHostFallback.json": "refused before replacement",
+    "KnownStartupRecovery/Modules/KnownWer.py": "refused before replacement",
+    "KnownStartupRecovery/State/ParallelHostFallback.json": "refused before replacement",
+    "KnownStartupRecovery/State/ParallelHostFallbackJournal/e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af.json": "refused before replacement"
+  },
+  "historical_classifications": {
+    "Run13": "known_signature_retry",
+    "Run11": "non_exit_startup_observation"
+  },
+  "history": "exact Run13 fallback archive with unchanged Run11 history",
+  "selected_ceiling": "HostParallel7.json",
+  "measured_memory": {
+    "free_bytes": 9820200960,
+    "workers": 3,
+    "per_worker_bytes": 1096264704,
+    "reserve_bytes": 6442450944,
+    "required_bytes": 9731245056,
+    "projected_free_bytes": 6531406848,
+    "admitted": true,
+    "selected": {
+      "path": "D:\\Cg27A\\HostParallel3.json",
+      "sha256": "468ce3cf6df5bd67f51cf74cd84bfba41c87b747adae67e154dc100f52cbba50"
+    },
+    "candidates": [
+      {
+        "free_bytes": 9820200960,
+        "workers": 7,
+        "per_worker_bytes": 1096264704,
+        "reserve_bytes": 6442450944,
+        "required_bytes": 14116303872,
+        "projected_free_bytes": 2146348032,
+        "admitted": false,
+        "host": {
+          "path": "D:/Cg27A/HostParallel7.json",
+          "sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1"
+        }
+      },
+      {
+        "free_bytes": 9820200960,
+        "workers": 5,
+        "per_worker_bytes": 1096264704,
+        "reserve_bytes": 6442450944,
+        "required_bytes": 11923774464,
+        "projected_free_bytes": 4338877440,
+        "admitted": false,
+        "host": {
+          "sha256": "a133b6df9e61d63f2334f7be089ba00b30fed24ee9d35f2fbb3dcb0ac0bd7405",
+          "path": "D:\\Cg27A\\HostParallel5.json"
+        }
+      },
+      {
+        "free_bytes": 9820200960,
+        "workers": 3,
+        "per_worker_bytes": 1096264704,
+        "reserve_bytes": 6442450944,
+        "required_bytes": 9731245056,
+        "projected_free_bytes": 6531406848,
+        "admitted": true,
+        "host": {
+          "path": "D:\\Cg27A\\HostParallel3.json",
+          "sha256": "468ce3cf6df5bd67f51cf74cd84bfba41c87b747adae67e154dc100f52cbba50"
+        }
+      }
+    ],
+    "failure_ceiling": {
+      "path": "D:/Cg27A/HostParallel7.json",
+      "sha256": "a8122c76cbbf60f6825c3163edc0f4e1d2210f5fa253c53ff87e1608f013e6d1"
+    },
+    "reason": "highest affordable rung within recorded startup failure ceiling"
+  },
+  "plans": {
+    "discovery": {
+      "mode": "document_reopen",
+      "owner": "batch",
+      "workers": null,
+      "host_sha256": "43a317b4a8396d9ac7b432d25a20066d2e20d9992e8b769c5913549bd6dd8b91",
+      "plan_sha256": "20fb97890af22806a2e9c240eaaeca854aa460eb62a5e12514a7d084a1b9201d"
+    },
+    "qualification": {
+      "mode": "fresh_process",
+      "owner": null,
+      "workers": 3,
+      "host_sha256": "468ce3cf6df5bd67f51cf74cd84bfba41c87b747adae67e154dc100f52cbba50",
+      "plan_sha256": "34f218ac686ee60d9645864ab0e666ca3f2b50ae7949b0e818ac7c4391802bb7"
+    },
+    "holdout": {
+      "mode": "fresh_process",
+      "owner": null,
+      "workers": 3,
+      "host_sha256": "468ce3cf6df5bd67f51cf74cd84bfba41c87b747adae67e154dc100f52cbba50",
+      "plan_sha256": "9866c9ddb44db9ff908a17e0dfddc6dc556442f2e66935ae1ac23e4ba67e45e1"
+    }
+  },
+  "routine_excluded_from_fresh_probation": true,
+  "live_activation": false,
+  "native_dispatch": false
+}
