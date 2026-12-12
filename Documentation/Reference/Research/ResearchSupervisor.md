@@ -12,6 +12,8 @@ The supervisor does not decode CAD files, launch CAD applications or call models
 Registered runner programs do that work.
 Production conversion must not import this research code.
 
+Lease renewal timing appears in the supervisor event output. Retain `STATE/lease-watch.jsonl` for passive samples of delayed passes. See [passive lease timing](../../Changes/Research/Supervisor/Runtime/PassiveLeaseTiming.md) for record fields, retention and diagnostic limits.
+
 ## Before you start
 
 You need Python 3.11 or later on Linux or macOS.
@@ -226,6 +228,33 @@ This sampled threshold is not an operating-system allocation limit.
 A missing required measurement stops active sessions and exits after cleanup.
 See [resource headroom](../../Changes/Research/Supervisor/ResearchResourceHeadroom.md) for bounds and remaining limits.
 
+## Capture guard host admission
+
+The optional capture guard host policy selects seven, five, or three workers from measured native group memory.
+Seven workers require an `expanded` host record and a verified memory budget.
+Startup failures follow the recorded 7-to-5-to-3-to-incident-one ladder.
+Memory selection cannot promote a recorded failure ceiling.
+
+The budget uses the largest measured concurrent group peak per instance with a 25 percent margin.
+Admission requires the projected free memory to remain at least 6 GiB.
+The guard selects a host before sealing a new cohort and checks live memory again before launch.
+Sealed cohorts retain their host bytes.
+A memory wait exceeding ten minutes becomes a recorded repair incident.
+Operator capture pauses prevent successor preparation and launch.
+
+The existing desktop scheduler retains its own physical-memory, commit, CPU, and startup checks.
+Its 2 GiB reserve does not establish the guard's 6 GiB target.
+Native commit settings and existing hard-stop controls remain unchanged.
+See [seven-worker admission](../../Changes/Research/Operations/SevenWorkerAdmission.md) for configuration, verification, and limits.
+
+New successor cohorts can use the separate
+[passing-selection patch](../../../re/automation/Operations/CaptureGuard/SuccessorSelection.md).
+It requires three distinct accepted cases and zero rejections on the generation source pin.
+Thin and cut revolve remain held for separate fix-canary promotion.
+The patch preserves sealed cohorts and the global startup-failure ceiling.
+It does not provide active-cohort supersession or an automatic deployment service.
+See the [change entry](../../Changes/Research/Operations/PassingSuccessorSelection.md) for measured limits.
+
 ## Versioned memory learning
 
 Accepted completions with a positive sampled process-group peak enter private `state/memory-history.json`.
@@ -349,3 +378,11 @@ These limits are intentional for A08a:
 - [Parallel research sessions](ParallelSessions.md)
 - [Durable research controller](ResearchController.md)
 - [Step register](AutomationSteps.md)
+
+## Capture guard startup recovery
+
+The operational host ladder can classify an exact WER-bound startup retry without lowering its ceiling.
+Historical reclassification preserves original bytes and recomputes the highest memory-admitted effective rung.
+Every rung can recover through twelve clean batches and measured memory admission up to seven.
+Serial probation records an incident-clearance receipt before a rise. Memory refusals are re-evaluated at each boundary.
+See [the operator procedure](../../../re/automation/Operations/CaptureGuard/KnownStartupRecovery.md) and [the change record](../../Changes/Research/Supervisor/Runtime/KnownStartupRecovery.md).
