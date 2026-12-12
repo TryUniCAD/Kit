@@ -135,7 +135,12 @@ host_policy=ParallelHost(deployment['generated_host_policy'],recovery_state)
 def observe_recovery(free_bytes):
     fresh_entries=[entry for entry in entries
                    if entry.get('capture_host',entry.get('generated_host'))==entry.get('generated_host')]
-    host_policy.observe(fresh_entries,free_memory_bytes=free_bytes,budget=deployment['memory_admission'])
+    try:
+        host_policy.observe(fresh_entries,free_memory_bytes=free_bytes,budget=deployment['memory_admission'])
+    except Exception as error:
+        state['host_observe_error']={'at':now(),'error':repr(error)}
+        return
+    state.pop('host_observe_error',None)
 
 """
     text = research.replace_once(text, "def prepare_next(", observer + "def prepare_next(")
@@ -292,7 +297,28 @@ def inspect(runtime):
     return pin, original, patched, state, stage_raws
 
 
+# restore must not depend on the recovery payload or stage evidence it may be recovering from
+def restore_baseline(runtime):
+    original = research.render(runtime, research.LIVE / (research.ROUTINE_HOST + ".json"),
+                               research.checked(research.BACKUP, research.ORIGINAL))
+    research.require(research.digest(original) == BASE_GUARD, "rebuilt research-default guard differs")
+    research.require(research.digest(render(original)) == research.RECOVERY_GUARD, "recovery guard pin changed")
+    for name, pin in (("CombinedDeployment.json", research.CONFIG), ("ParallelHost.py", research.POLICY),
+                      (FALLBACK, FALLBACK_PIN)):
+        checked(runtime / name, pin)
+    pin = research.digest(share_read(runtime / "GuardCombined.py"))
+    research.require(pin in (BASE_GUARD, research.RECOVERY_GUARD), "unexpected guard bytes")
+    return pin, original
+
+
 def operate(runtime, action, free_bytes=None):
+    if action in ("restore", "verify-restored"):
+        pin, original = restore_baseline(runtime)
+        if action == "restore" and pin == research.RECOVERY_GUARD:
+            research.publish(runtime / "GuardCombined.py", original, research.RECOVERY_GUARD)
+        pin, _ = restore_baseline(runtime)
+        research.require(pin == BASE_GUARD, "recovery is still active")
+        return dict(installed=False, guard_sha256=pin, legacy_fallback_sha256=FALLBACK_PIN)
     pin, original, patched, state, stage_raws = inspect(runtime)
     guard = runtime / "GuardCombined.py"
     if action == "activate" and pin == BASE_GUARD:

@@ -68,9 +68,6 @@ def restore_refusals(runtime, free_bytes):
     checked_files = {
         runtime / "GuardCombined.py": "unexpected guard bytes",
         runtime / installer.FALLBACK: "bytes changed:",
-        runtime / installer.BUNDLE / "Modules/KnownWer.py": "bytes changed:",
-        active: "FileNotFoundError",
-        history: "bytes changed:",
     }
     refusals = {}
     guard = runtime / "GuardCombined.py"
@@ -83,6 +80,16 @@ def restore_refusals(runtime, free_bytes):
         assert guard.read_bytes() == before and path.read_bytes() == b"unexpected bytes"
         path.write_bytes(original)
         refusals[path.relative_to(runtime).as_posix()] = "refused before replacement"
+    active_guard = guard.read_bytes()
+    for path in (runtime / installer.BUNDLE / "Modules/KnownWer.py", active, history):
+        original = path.read_bytes()
+        path.write_bytes(b"unexpected bytes")
+        restored = success(runtime, "restore", free_bytes)
+        assert restored["guard_sha256"] == installer.BASE_GUARD and path.read_bytes() == b"unexpected bytes"
+        path.write_bytes(original)
+        guard.write_bytes(active_guard)
+        assert success(runtime, "verify", free_bytes)["installed"]
+        refusals[path.relative_to(runtime).as_posix()] = "restored despite damaged recovery payload"
     return refusals
 
 

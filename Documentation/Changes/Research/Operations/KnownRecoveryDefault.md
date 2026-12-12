@@ -50,7 +50,10 @@ A repeated activation reports the same installed guard.
 The installer does not remove the sentinel or launch capture.
 
 Both verifiers must report installed true and the recovery guard digest in the table below.
+Then restart capture. Rename Stop.json to an archived name; do not delete it. Start `RunGuardRestored.py` detached through `Win32_Process.Create`, as in README.Combined.txt step 6. Confirm that Status.json reports running with a live guard pid, that `KnownStartupRecovery/State/ParallelHostProgress.json` appears, and that `GuardCombined.stderr.log` gains no traceback. A drain without this refill step leaves capture idle.
+Read Status.json and the State pointer files only through a share-safe open that allows read, write and delete sharing. A plain read can block the guard's atomic replacement.
 Inspect the active pointer at D:/Cg27A/RuntimeGuard/KnownStartupRecovery/State/ParallelHostFallback.json.
+The guard records host observation errors in Status.json as `host_observe_error` and keeps its last committed host pointer instead of stopping.
 The recovery journal contains a byte-exact archive of the Run13 predecessor, including the Run11 history.
 Run13 has an exact WER-bound single successful retry. Run11 has evidence of planned cleanup.
 The recovered ceiling removes both historical drops. Each fresh cohort selection still applies the current measured memory limit.
@@ -59,8 +62,8 @@ See the [startup recovery policy](../../../Reference/Research/ResearchSupervisor
 
 ## Restore
 
-Use the same owner drain and both boundary mutexes.
-Restore replaces the guard with the exact discovery-default predecessor.
+Use the same owner drain and both boundary mutexes. The checkpoint must be settled. After a crash or reboot, reseal it first, with an archived copy and a receipt.
+Restore replaces the guard with the exact discovery-default predecessor. It rebuilds that predecessor from the reviewed backup and does not read the recovery payload or stage evidence, so it still works when those are missing or damaged.
 The old policy, fallback pointer and routine host already have their original bytes.
 The new directory stays on disk as recovery evidence. The restored guard reads the original fallback pointer.
 A repeated restore verifies the same predecessor.
@@ -93,7 +96,7 @@ All file digests are SHA-256. The stage directory is D:/Cg27A/RuntimeGuard/Ceili
 | ------------------------------------------------------------ | ---------------------------------------------------------------- |
 | Stage Source git HEAD                                        | c545150cf6c8a7cf98080f2e6f8b39481c708893                         |
 | Runtime GuardCombined.py before activation and after restore | f4931d6c75dfeb55fb070f04d8413102e3ddfa124caafa01886875097efde985 |
-| Runtime GuardCombined.py after activation                    | 55688ee4b50cc688e601e855ffe3fd64c1cc4de05bf1c26137d58c065fef6117 |
+| Runtime GuardCombined.py after activation                    | 6190fe6804d252f1796cd73017b4227fd06b20d353822d4fda311f019957c45d |
 | Runtime CombinedDeployment.json                              | 524cf5d19887b0a952446246e148b4d8939963a96ffa6352c758393c8eb11d46 |
 | Runtime ParallelHost.py                                      | d97f9de4c650c1c67003c751a2451852647d2b436127aeddff4a61a033d32671 |
 | Runtime ParallelHostFallback.json                            | e2350bb63a9840c6f9b8e35476e64ef446be28f83af9a2ef9e5f3a9e9a04f7af |
