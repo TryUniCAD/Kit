@@ -33,6 +33,7 @@ Its process scenario uses the installed command with no worker override and the 
 It requires distinct SDK process identifiers, overlapping decode intervals, serial-equivalent neutral hashes and clean current-claim exit receipts.
 The scenario also checks the default ceiling, parallel member reservations and absence of a shared reader.
 Grouped and independent rescans validate their own execution measurements before comparing decoded records, because [process identifiers and intervals differ across runs](../../../../Gotchas/Research/Supervisor/DecoderOperations/DecoderExecutionMetadata.md).
+The blocked-progress scenario explicitly selects one worker to retain its resident-reader reservation and queued-attempt checks under the parallel default. Its real catalogue process passed locally on Windows with those checks unchanged.
 The grouped rescan process scenario passed locally on Windows with a 30-second fixture lease. Its first run with the unchanged three-second lease retried healthy jobs before reaching this comparison; the committed fixture retains its original lease and assertions.
 
 The installed workload ran on `c39635e378e1032fdfaabdfc050915355a8b9fc5`, with Python 3.14.6 and locked NumPy 2.4.6.
