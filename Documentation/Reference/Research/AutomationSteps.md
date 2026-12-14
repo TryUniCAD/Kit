@@ -1912,3 +1912,21 @@ is In Progress; delivery is [PR #552](https://github.com/TryUniCAD/Kit/pull/552)
 Exit requires installed-command compatibility evidence, current-head CI and configured approval.
 Merge-group acceptance remains separate; no native oracle is used by this task.
 See [maximum worker defaults](../../Changes/Research/Supervisor/MaximumWorkerDefaults.md).
+
+## A08b-ParallelDecoder
+
+Status: checking. Owner: Stephen316; Codex `/root` session `1a1d1bf4-e568-4f30-a138-b8a105e3833e`.
+Scope: default independent SDK decoder processes for concurrent catalogue jobs, with concurrent rescan group members and measured process execution intervals.
+Dependencies: the existing supervisor, controller and worker SDK entry points on main.
+Branch: `feat/parallel-default-decoder`; delivery [PR #553](https://github.com/TryUniCAD/Kit/pull/553), separate from PR #552.
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhP0RVE) is In Progress.
+Exit requires overlapping SDK intervals in distinct processes, serial-equivalent neutral output, clean claim exits and current-head CI and configured approval.
+No vendor application is needed for the offline workload; native queue acceptance and production qualification remain separate.
+See [parallel decoding by default](../../Changes/Research/Supervisor/ParallelDecoderDefault.md).
+
+The [workload receipt](../../../re/automation/Acceptance/ParallelDecoderDefault/Workload.json) verifies eight simultaneous SDK decodes on `c39635e378e1032fdfaabdfc050915355a8b9fc5`.
+All eight neutral hashes matched independent serial reads, with clean exits and no stale or orphaned workers.
+Shared-suite execution, current-head CI and configured approval remain pending; external review service credits are exhausted.
+
+The decode scope completed, but automatic native verification refused a fresh control while another SOLIDWORKS session was open.
+The existing session was preserved; native acceptance remains unestablished.

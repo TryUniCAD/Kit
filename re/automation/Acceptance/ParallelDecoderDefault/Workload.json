@@ -1,0 +1,105 @@
+{
+  "source_revision": "c39635e378e1032fdfaabdfc050915355a8b9fc5",
+  "workflow": "installed kit run with default workers and the registered P03 SOLIDWORKS scope",
+  "python": "3.14.6",
+  "numpy": "2.4.6",
+  "completed_decodes": 8,
+  "distinct_sdk_processes": 8,
+  "peak_simultaneous_sdk_decodes": 8,
+  "maximum_pair_overlap_ns": 304789100,
+  "serial_neutral_hashes_equal": true,
+  "clean_exit_receipts": 8,
+  "orphaned_workers": 0,
+  "stale_receipts": 0,
+  "native_runtime_used": false,
+  "native_acceptance": "not_established",
+  "portable_semantics": "unqualified",
+  "decodes": [
+    {
+      "job": "rescan:f1392b1edaabf8466ab0ea5ef0954e565bab02f397f7205654d29d3b5cc7f6ba",
+      "source_sha256": "188872f26f80a71cf784db2622255c57540f02c7db60f85c3e08d6e005491112",
+      "neutral_sha256": "a42e1b9f85c968008607f63e33554742c8a0f30820d954834135383151555f02",
+      "finished_monotonic_ns": 303683600,
+      "pid": 28052,
+      "started_monotonic_ns": 0
+    },
+    {
+      "job": "rescan:9d0932a74058fc3dc3ab3e55d0cd66d43776759e80fe8d6d914010b0c7d9ac3c",
+      "source_sha256": "21624e4c194c8c7efd93df680fde35819e605fd9d26a710384accea24b62f5a5",
+      "neutral_sha256": "02cc5e34cb52e1ccdf28e18f9a1d7e141c3e34d17489e13fef31418e35b5377b",
+      "finished_monotonic_ns": 309814800,
+      "pid": 30900,
+      "started_monotonic_ns": 6852700
+    },
+    {
+      "job": "rescan:12489f2ffe0144a4a74d9b9f8c09eaf5c116ad1cfa08f3fd3ab03375d8dc0840",
+      "source_sha256": "282cb1feca699fc8d51a638b474624ed9ef935ddbb56f257f33a1069fc492abd",
+      "neutral_sha256": "50f1e9eb871bf4449b5bbef01f217ab5a5159dd9dc6854045c6b3ae910e23786",
+      "finished_monotonic_ns": 361183100,
+      "pid": 37656,
+      "started_monotonic_ns": 37345500
+    },
+    {
+      "job": "rescan:25d5b39dfd1776884189a3da44d20f7a919c813539ad44983428a32795ac83ce",
+      "source_sha256": "91c38fef2d7140a42604d5800c04279c59eed18fb0e5f113a5a0832f21088c84",
+      "neutral_sha256": "822a4b5ef81bb2c56a0d293e8414db5e9d435543ab7299eff62446c6579afaa7",
+      "finished_monotonic_ns": 306256100,
+      "pid": 17516,
+      "started_monotonic_ns": 4793600
+    },
+    {
+      "job": "rescan:075f69a2135c5067d27719ae01e395fd729b6fb4d0024f5434e703f307553190",
+      "source_sha256": "b2b06e6d22b4cd1da5f354a63306b5990c4ffd97dc59353696d90e48ec9a6c3e",
+      "neutral_sha256": "0daa52dd9db60a669f57dcefcbad2d61a5c40213f3702468b0f20f07fdc4b320",
+      "finished_monotonic_ns": 354285800,
+      "pid": 20276,
+      "started_monotonic_ns": 49496700
+    },
+    {
+      "job": "rescan:cbd318921509885bc55f1de403fcf7be7a37126cfe3dbf7d982f0b9fd153af58",
+      "source_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+      "neutral_sha256": "62e02e32f38d98477228468618bf7e966f15fe796bef2cd5e4105b68b2874084",
+      "finished_monotonic_ns": 358184800,
+      "pid": 27600,
+      "started_monotonic_ns": 61464000
+    },
+    {
+      "job": "rescan:90905cbdafb3059724839d0aaffce785fb4f740cb27905658f43fb097cfdf348",
+      "source_sha256": "ef0140048ad24a48cb35749083548625513064840a9b38829a3f94f1415af4c5",
+      "neutral_sha256": "43f784a3c406b08b712cd9e8ee78550413ff9f1067bf3a85b280f49ad524ce01",
+      "finished_monotonic_ns": 346136900,
+      "pid": 30140,
+      "started_monotonic_ns": 69970400
+    },
+    {
+      "job": "rescan:5a0a767a217b2bb4d9185ff65001853d3198b9335e118da9a049598497362e2c",
+      "source_sha256": "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43",
+      "neutral_sha256": "0588c11e49b3cce71fe1e2d1be2e42a5bc4f5e38e01820f854693348f5dd0c6d",
+      "finished_monotonic_ns": 377495400,
+      "pid": 29368,
+      "started_monotonic_ns": 68924500
+    }
+  ],
+  "source_files_sha256": {
+    "re/automation/CatalogueReader/Config.py": "579a1a18c9d3524077db78832a1b63a2a0af92f2b319093005d2670d1150550d",
+    "re/automation/CatalogueReader/Service.py": "5a19075a2dd75939313f2b04c1e13947daf91bec409eb7e1202bcbcb404d955c",
+    "re/automation/CatalogueReader/ParallelGroups.py": "4b14b6a4635718352ee4bb2dc595360a58c170818b4c17ba75bb3df2be74f057",
+    "re/automation/InferenceRunner.py": "ab9cf0fed0f40be3d7a383eaed4223bf039d7731054bad58e4da3154cec6906a",
+    "re/automation/InferenceGroup.py": "d2348f9ec40ce739ba1289265f302d8de3cbcfb6074175363353feeac092d005",
+    "re/automation/InferenceGrid/CatalogueBatch.py": "c3eae9103750189d08fdc8afc96580c2ac387b79f8fe7b41a43ff3431c078812",
+    "re/automation/InferenceGrid/Authoring/DecodeWorker.py": "6228cc05dd3dca726b846ec48dd303e94c8d4d9ee7ae307a9308c70c4f1c9660"
+  },
+  "explicit_runtime_options": {
+    "reserved_memory_mib": 0,
+    "workers": "omitted"
+  },
+  "programme_status": "blocked",
+  "decode_scope_status": "completed",
+  "native_verification": {
+    "status": "invalid_batch",
+    "controls_healthy": false,
+    "starting_control_status": "unavailable",
+    "reason": "existing solidworks session prevented a fresh owned control session",
+    "native_acceptance": "not_established"
+  }
+}
