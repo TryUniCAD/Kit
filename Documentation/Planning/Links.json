@@ -1059,6 +1059,7 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md#a08b-maxworkerdefaults",
       "Branch": "fix/max-default-workers",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/552",
+      "ConsolidationPR": "https://github.com/TryUniCAD/Kit/pull/602",
       "Exit": "Installed command worker forwarding compatibility and current head CI and configured approval; native queue acceptance remains separate",
       "Blocker": "Current head CI, installed command compatibility execution and configured approval pending"
     },
@@ -1071,9 +1072,10 @@
       "Runner": "OpenAI",
       "Parent": "A08",
       "Dependencies": ["A08"],
-      "Source": "Documentation/Changes/Research/Supervisor/ParallelDecoderDefault.md",
+      "Source": "Documentation/Changes/Research/Supervisor/DecoderOperations/ParallelDecoderDefault.md",
       "Branch": "feat/parallel-default-decoder",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/553",
+      "ConsolidationPR": "https://github.com/TryUniCAD/Kit/pull/602",
       "Evidence": "re/automation/Acceptance/ParallelDecoderDefault/Workload.json",
       "Exit": "Distinct SDK process identifiers and overlapping actual decode intervals with unchanged neutral hashes and clean claim exit receipts; current head CI and configured approval; queue acceptance remains separate",
       "Blocker": "Eight simultaneous SDK decodes verified on c39635e378e1032fdfaabdfc050915355a8b9fc5 with serial equivalent hashes and clean exits; remote suite execution, CI and configured approval pending; external code owner service has exhausted credits"

@@ -20,4 +20,4 @@ Remove an unwanted worker cap from the caller or saved preset.
 Preserve an active run's revision and receipts; changing source defaults does not reconfigure its processes.
 Inspect `limiting_factors` and `upward_blocked_reason` before attributing spare resources to a memory cap.
 
-See [maximum worker defaults](../../../Changes/Research/Supervisor/MaximumWorkerDefaults.md).
+See [maximum worker defaults](../../../../Changes/Research/Supervisor/DecoderOperations/MaximumWorkerDefaults.md).

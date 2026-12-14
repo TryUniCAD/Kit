@@ -3,8 +3,9 @@
 ## Status and ownership
 
 Task `A08-ReaderClaimRecovery` is active, owned by the Codex implementation worker on `t3/reader-claim-recovery`.
-Consolidation is in progress on `t3/decoder-operations-consolidation`, retaining PR #575's history and evidence.
-GitHub API rate limiting prevented replacement PR creation and project readback; no project update succeeded in this consolidation session.
+Consolidation is in progress in [PR #602](https://github.com/TryUniCAD/Kit/pull/602), retaining PR #575's history and evidence.
+[PR #603](https://github.com/TryUniCAD/Kit/pull/603) also includes the exact source tip for its separate capture recovery scope.
+The canonical project card links both deliveries and reads back In Progress with Stephen316 assigned; current-head CI and review remain pending.
 The source PR remains open until its replacement and task links are verified.
 Scope: prevent one cancelled resident-reader claim from failing healthy queued decodes. Dependencies: the existing resident catalogue reader and supervisor claim gates. No native resource is claimed.
 Delivery is [PR #575](https://github.com/TryUniCAD/Kit/pull/575). Implementation `d402efa03d24f8f2fb7fa426dbdb6fff30febfb7` passed the failing-before process reproduction and native Windows claim/client/budget gates recorded below. Current-head configured review remains required; lease-expiry diagnosis and CAD semantic qualification remain separate.
@@ -1911,8 +1912,8 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 
 ### A08b-MaxWorkerDefaults
 
-Consolidation is in progress on `t3/decoder-operations-consolidation` with PR #552's history retained.
-GitHub API rate limiting blocked replacement publication and project readback; no project update succeeded in this consolidation session.
+Consolidation is in progress in [PR #602](https://github.com/TryUniCAD/Kit/pull/602) with PR #552's history retained.
+The project card links the consolidation and reads back In Progress with Stephen316 assigned; current-head CI and review remain pending.
 PR #552 remains open until the replacement and task links are verified.
 
 Status: active.
@@ -1924,12 +1925,12 @@ The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemI
 is In Progress; delivery is [PR #552](https://github.com/TryUniCAD/Kit/pull/552).
 Exit requires installed-command compatibility evidence, current-head CI and configured approval.
 Merge-group acceptance remains separate; no native oracle is used by this task.
-See [maximum worker defaults](../../Changes/Research/Supervisor/MaximumWorkerDefaults.md).
+See [maximum worker defaults](../../Changes/Research/Supervisor/DecoderOperations/MaximumWorkerDefaults.md).
 
 ## A08b-ParallelDecoder
 
-Consolidation is in progress on `t3/decoder-operations-consolidation` with PR #553's history retained.
-GitHub API rate limiting blocked replacement publication and project readback; no project update succeeded in this consolidation session.
+Consolidation is in progress in [PR #602](https://github.com/TryUniCAD/Kit/pull/602) with PR #553's history retained.
+The project card links the consolidation and reads back In Progress with Stephen316 assigned; current-head CI and review remain pending.
 PR #553 remains open until the replacement and task links are verified.
 
 Status: checking. Owner: Stephen316; Codex `/root` session `1a1d1bf4-e568-4f30-a138-b8a105e3833e`.
@@ -1939,7 +1940,7 @@ Branch: `feat/parallel-default-decoder`; delivery [PR #553](https://github.com/T
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhP0RVE) is In Progress.
 Exit requires overlapping SDK intervals in distinct processes, serial-equivalent neutral output, clean claim exits and current-head CI and configured approval.
 No vendor application is needed for the offline workload; native queue acceptance and production qualification remain separate.
-See [parallel decoding by default](../../Changes/Research/Supervisor/ParallelDecoderDefault.md).
+See [parallel decoding by default](../../Changes/Research/Supervisor/DecoderOperations/ParallelDecoderDefault.md).
 
 The [workload receipt](../../../re/automation/Acceptance/ParallelDecoderDefault/Workload.json) verifies eight simultaneous SDK decodes on `c39635e378e1032fdfaabdfc050915355a8b9fc5`.
 All eight neutral hashes matched independent serial reads, with clean exits and no stale or orphaned workers.

@@ -20,7 +20,7 @@ Spare memory at that point did not indicate a worker ceiling failure.
 Worker ceilings do not establish decoder parallelism or guarantee full CPU and memory utilization.
 Multi-worker runs now use independent supervised decoder processes by default.
 Explicit single-worker runs retain the serialized resident reader.
-See [parallel decoding](../../../Changes/Research/Supervisor/ParallelDecoderDefault.md) for measured process evidence.
+See [parallel decoding](../../../../Changes/Research/Supervisor/DecoderOperations/ParallelDecoderDefault.md) for measured process evidence.
 The supervisor admits work from CPU and memory observations; GPU utilization is not an admission signal.
 
-See [maximum worker defaults](../../../Changes/Research/Supervisor/MaximumWorkerDefaults.md).
+See [maximum worker defaults](../../../../Changes/Research/Supervisor/DecoderOperations/MaximumWorkerDefaults.md).

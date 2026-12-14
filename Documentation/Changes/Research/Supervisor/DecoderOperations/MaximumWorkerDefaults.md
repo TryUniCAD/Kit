@@ -15,9 +15,9 @@ Maximum worker ceilings do not make resident decoding parallel or guarantee full
 Existing plans retain their saved settings when resumed.
 The change does not restart an active run or change its pinned revision.
 
-See the [command guide](../../../Tasks/ResearchCommandLine.md) and
-[explicit launcher limits](../../../Gotchas/Research/Supervisor/ExplicitWorkerOverrides.md).
-See also [resident decoder serialization](../../../Gotchas/Research/Supervisor/ResidentReaderSerializesDecodes.md).
+See the [command guide](../../../../Tasks/ResearchCommandLine.md) and
+[explicit launcher limits](../../../../Gotchas/Research/Supervisor/DecoderOperations/ExplicitWorkerOverrides.md).
+See also [resident decoder serialization](../../../../Gotchas/Research/Supervisor/DecoderOperations/ResidentReaderSerializesDecodes.md).
 
 ## Verification
 

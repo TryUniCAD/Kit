@@ -22,8 +22,8 @@ Paused runs retain their saved worker ceilings and grouping settings.
 `decoder_execution` records the process identifier and monotonic interval around actual SDK work.
 These intervals establish execution overlap; they do not establish native or semantic qualification.
 
-See the [command guide](../../../Tasks/ResearchCommandLine.md) and
-[parallel worker grouping gotcha](../../../Gotchas/Research/Supervisor/ParallelWorkersAndGroups.md).
+See the [command guide](../../../../Tasks/ResearchCommandLine.md) and
+[parallel worker grouping gotcha](../../../../Gotchas/Research/Supervisor/DecoderOperations/ParallelWorkersAndGroups.md).
 
 ## Verification
 
@@ -38,13 +38,13 @@ All eight registered P03 rescans completed in eight distinct SDK processes.
 Actual SDK intervals reached eight simultaneous decodes, with a maximum pair overlap of 304,789,100 nanoseconds.
 All eight neutral hashes matched independent serial SDK reads.
 All eight controller exits were clean, without stale receipts or orphaned workers.
-The [sanitized workload receipt](../../../../re/automation/Acceptance/ParallelDecoderDefault/Workload.json) retains intervals, source hashes and implementation hashes.
+The [sanitized workload receipt](../../../../../re/automation/Acceptance/ParallelDecoderDefault/Workload.json) retains intervals, source hashes and implementation hashes.
 The command omitted `--workers` and explicitly used `--reserved-memory-mib 0`.
 The registered decode scope completed.
 Automatic native verification refused to start a fresh control because another SOLIDWORKS session was open.
 That invalid native batch kept the programme incomplete; the existing application session was preserved.
 
-An earlier capture-only interpreter lacked NumPy; [the runtime gotcha](../../../Gotchas/Research/Supervisor/Runtime/InferenceWorkerNeedsNumpy.md) records the correction.
+An earlier capture-only interpreter lacked NumPy; [the runtime gotcha](../../../../Gotchas/Research/Supervisor/Runtime/InferenceWorkerNeedsNumpy.md) records the correction.
 Formatting, syntax and planning checks passed.
 The shared complete-suite execution, current-head CI and actual configured approval remain pending.
 This process evidence does not establish vendor acceptance, portable semantics or broad throughput improvement.

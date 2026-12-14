@@ -24,4 +24,4 @@ An initial independent-worker workload produced eight distinct SDK processes but
 Parallel member dispatch addresses that measured gap without counting startup time as decoding.
 Available work, resource admission and dependencies still bound actual concurrency.
 
-See [parallel decoding by default](../../../Changes/Research/Supervisor/ParallelDecoderDefault.md).
+See [parallel decoding by default](../../../../Changes/Research/Supervisor/DecoderOperations/ParallelDecoderDefault.md).
