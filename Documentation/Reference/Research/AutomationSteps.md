@@ -3,6 +3,9 @@
 ## Status and ownership
 
 Task `A08-ReaderClaimRecovery` is active, owned by the Codex implementation worker on `t3/reader-claim-recovery`.
+Consolidation is in progress on `t3/decoder-operations-consolidation`, retaining PR #575's history and evidence.
+GitHub API rate limiting prevented replacement PR creation and project readback; no project update succeeded in this consolidation session.
+The source PR remains open until its replacement and task links are verified.
 Scope: prevent one cancelled resident-reader claim from failing healthy queued decodes. Dependencies: the existing resident catalogue reader and supervisor claim gates. No native resource is claimed.
 Delivery is [PR #575](https://github.com/TryUniCAD/Kit/pull/575). Implementation `d402efa03d24f8f2fb7fa426dbdb6fff30febfb7` passed the failing-before process reproduction and native Windows claim/client/budget gates recorded below. Current-head configured review remains required; lease-expiry diagnosis and CAD semantic qualification remain separate.
 The project owner set canonical card `PVTI_lADOFJcHKs4BtfoKzhQPjzk` to In Progress; live readback hit the GraphQL rate limit and remains pending. Duplicate draft `PVTI_lADOFJcHKs4BtfoKzhQPhz8` was created concurrently; no deletion or ownership override was performed.
@@ -1908,6 +1911,10 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 
 ### A08b-MaxWorkerDefaults
 
+Consolidation is in progress on `t3/decoder-operations-consolidation` with PR #552's history retained.
+GitHub API rate limiting blocked replacement publication and project readback; no project update succeeded in this consolidation session.
+PR #552 remains open until the replacement and task links are verified.
+
 Status: active.
 Codex `/root` owns maximum automatic worker defaults on `fix/max-default-workers`.
 The dependency is the existing catalogue supervisor and desktop resource scheduler on main.
@@ -1920,6 +1927,10 @@ Merge-group acceptance remains separate; no native oracle is used by this task.
 See [maximum worker defaults](../../Changes/Research/Supervisor/MaximumWorkerDefaults.md).
 
 ## A08b-ParallelDecoder
+
+Consolidation is in progress on `t3/decoder-operations-consolidation` with PR #553's history retained.
+GitHub API rate limiting blocked replacement publication and project readback; no project update succeeded in this consolidation session.
+PR #553 remains open until the replacement and task links are verified.
 
 Status: checking. Owner: Stephen316; Codex `/root` session `1a1d1bf4-e568-4f30-a138-b8a105e3833e`.
 Scope: default independent SDK decoder processes for concurrent catalogue jobs, with concurrent rescan group members and measured process execution intervals.
