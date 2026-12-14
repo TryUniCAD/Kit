@@ -1048,6 +1048,21 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "A08b-MaxWorkerDefaults",
+      "Name": "Maximum automatic worker ceilings",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root 1a1d1bf4-e568-4f30-a138-b8a105e3833e",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": ["A08"],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a08b-maxworkerdefaults",
+      "Branch": "fix/max-default-workers",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/552",
+      "Exit": "Installed command worker forwarding compatibility and current head CI and configured approval; native queue acceptance remains separate",
+      "Blocker": "Current head CI, installed command compatibility execution and configured approval pending"
+    },
+    {
       "Id": "CliAutomaticWorkflow",
       "Name": "Automatic catalogue workflow and cross platform native verification hosts",
       "Status": "checking",
