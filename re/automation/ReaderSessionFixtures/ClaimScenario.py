@@ -197,7 +197,7 @@ def scenario(directory):
     if resumed["requests"] != 2 or list((Path(resumed["directory"]) / "Requests").iterdir()):
         raise ValueError("mailbox retained settled requests")
     try:
-        with CatalogueReader(directory, root, config, 0) as reader:
+        with CatalogueReader(directory, root, config, 0, parallel=False) as reader:
             drift, active = launch_worker(state, reader, "slow-drift", "decode")
             wait_path(drift / "Started")
             (root / "SourceIdentity").write_text("changed-source")

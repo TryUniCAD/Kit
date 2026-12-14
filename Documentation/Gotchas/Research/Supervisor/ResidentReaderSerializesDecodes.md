@@ -18,8 +18,9 @@ Spare memory at that point did not indicate a worker ceiling failure.
 ## Implication
 
 Worker ceilings do not establish decoder parallelism or guarantee full CPU and memory utilization.
-Parallel resident decoding requires separate owned reader processes and request routing, with process-boundary acceptance evidence.
-The maximum-worker-defaults change does not implement that architecture.
+Multi-worker runs now use independent supervised decoder processes by default.
+Explicit single-worker runs retain the serialized resident reader.
+See [parallel decoding](../../../Changes/Research/Supervisor/ParallelDecoderDefault.md) for measured process evidence.
 The supervisor admits work from CPU and memory observations; GPU utilization is not an admission signal.
 
 See [maximum worker defaults](../../../Changes/Research/Supervisor/MaximumWorkerDefaults.md).
