@@ -9,6 +9,8 @@ When a resident claim is cancelled, the reader is replaced before the next live 
 Saved configurations retain their recorded settings.
 
 The combined claim process probe passed on Windows with Python 3.14.6 after the fixture was explicitly kept in resident mode.
+On combined revision `8d016f2e0a7422bec02f9f1f21271c49bbb00b22`, the installed parallel process scenario completed eight rescans in eight SDK processes with a maximum measured overlap of 520,462,100 ns, serial-equivalent neutral hashes and clean current-claim receipts. The [result](../../../../../re/automation/Acceptance/DecoderOperationsConsolidation/Result.json) records the observed process output.
+Three installed-launcher cases also passed for omitted and explicit worker options.
 The original [parallel workload receipt](../../../../../re/automation/Acceptance/ParallelDecoderDefault/Workload.json) and [claim recovery evidence](../../../../../re/automation/Acceptance/ReaderClaimRecovery/ProcessEvidence.json) apply to their recorded source revisions, not automatically to this combined revision.
 Current-head CI, configured review and merge-group acceptance remain required.
 The missed heartbeat, broader semantic qualification and native CAD acceptance remain open.

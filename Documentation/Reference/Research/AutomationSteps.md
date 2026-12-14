@@ -6,7 +6,7 @@ Task `A08-ReaderClaimRecovery` is active, owned by the Codex implementation work
 Consolidation is in progress in [PR #602](https://github.com/TryUniCAD/Kit/pull/602), retaining PR #575's history and evidence.
 [PR #603](https://github.com/TryUniCAD/Kit/pull/603) also includes the exact source tip for its separate capture recovery scope.
 The canonical project card links both deliveries and reads back In Progress with Stephen316 assigned; current-head CI and review remain pending.
-The source PR remains open until its replacement and task links are verified.
+PR #575 closed as superseded after its exact tip and project links were verified; its source branch remains available.
 Scope: prevent one cancelled resident-reader claim from failing healthy queued decodes. Dependencies: the existing resident catalogue reader and supervisor claim gates. No native resource is claimed.
 Delivery is [PR #575](https://github.com/TryUniCAD/Kit/pull/575). Implementation `d402efa03d24f8f2fb7fa426dbdb6fff30febfb7` passed the failing-before process reproduction and native Windows claim/client/budget gates recorded below. Current-head configured review remains required; lease-expiry diagnosis and CAD semantic qualification remain separate.
 The project owner set canonical card `PVTI_lADOFJcHKs4BtfoKzhQPjzk` to In Progress; live readback hit the GraphQL rate limit and remains pending. Duplicate draft `PVTI_lADOFJcHKs4BtfoKzhQPhz8` was created concurrently; no deletion or ownership override was performed.
@@ -1914,7 +1914,7 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 
 Consolidation is in progress in [PR #602](https://github.com/TryUniCAD/Kit/pull/602) with PR #552's history retained.
 The project card links the consolidation and reads back In Progress with Stephen316 assigned; current-head CI and review remain pending.
-PR #552 remains open until the replacement and task links are verified.
+PR #552 closed as superseded after its exact tip and project links were verified; its source branch remains available.
 
 Status: active.
 Codex `/root` owns maximum automatic worker defaults on `fix/max-default-workers`.
@@ -1931,7 +1931,7 @@ See [maximum worker defaults](../../Changes/Research/Supervisor/DecoderOperation
 
 Consolidation is in progress in [PR #602](https://github.com/TryUniCAD/Kit/pull/602) with PR #553's history retained.
 The project card links the consolidation and reads back In Progress with Stephen316 assigned; current-head CI and review remain pending.
-PR #553 remains open until the replacement and task links are verified.
+PR #553 closed as superseded after its exact tip and project links were verified; its source branch remains available.
 
 Status: checking. Owner: Stephen316; Codex `/root` session `1a1d1bf4-e568-4f30-a138-b8a105e3833e`.
 Scope: default independent SDK decoder processes for concurrent catalogue jobs, with concurrent rescan group members and measured process execution intervals.
