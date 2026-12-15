@@ -1,12 +1,12 @@
 {
-  "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
-  "ObservedOn": "2026-12-04",
+  "MainRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+  "ObservedOn": "2026-12-09",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "4e399f3c92a01643e3b8b32e2fa595a7a2d2f3d06577bd2b8f6455b4650ae2b6",
-    "Documentation/Planning/PullRequests.json": "ebefb35be44436c94d9815356c56bec3a582c48d01e420efc4665ceeae6d9aa6",
+    "Documentation/Planning/Links.json": "8f5c5f0ca2a7636406c53a4230af11bcd24c3e9a617767e923277ac625fcab1e",
+    "Documentation/Planning/PullRequests.json": "59f792c680704c5505234f3094f2c18e1f9afc96ff343999d2708a9f070330f1",
     "Documentation/Planning/SdkScopes.json": "7f15f5b54276724d664c5f61d353b7208641417290d9a98dc1a020a3373c3a7f",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
-    "Documentation/Maintenance/ConversionBacklog.md": "df5613df6115b6cf26ddf8cb556611fd641051f9700a00c3aeb24161c3168a4a",
+    "Documentation/Maintenance/ConversionBacklog.md": "ae4493e5ed24648f36495e6a394a6efa2feb6146f02c780086afae632cb2d38d",
     "Documentation/Reference/Research/AutomationSteps.md": "3e488b24779b191adda74540908616c0d749ef3a216b0053023235ebca503f94",
     "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
     "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718",
@@ -20,10 +20,10 @@
     "Documentation/Planning/Generated/BoardSourceMap.json": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
     "Documentation/Planning/Generated/Board.css": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
   },
-  "ParentTasks": 119,
+  "ParentTasks": 120,
   "RegisterRows": 90,
   "Scopes": 4580,
-  "OpenPullRequests": 42,
-  "DeliveryRecords": 146,
-  "ProseClaims": 110
+  "OpenPullRequests": 59,
+  "DeliveryRecords": 178,
+  "ProseClaims": 111
 }
