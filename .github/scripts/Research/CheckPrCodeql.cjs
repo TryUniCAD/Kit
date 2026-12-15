@@ -72,7 +72,8 @@ async function ObjectAt(Github, Repo, CommitSha, Path, Cache) {
   for (let Index = 0; Index < Parts.length; Index++) {
     if (!Snapshot.trees.has(Sha)) {
       const Tree = await Github.rest.git.getTree({ ...Repo, tree_sha: Sha });
-      if (Tree.data.truncated) throw new Error("Truncated trusted policy tree");
+      if (Tree.data.sha !== Sha || Tree.data.truncated)
+        throw new Error("Mismatched or truncated trusted policy tree");
       Snapshot.trees.set(Sha, Tree.data.tree);
     }
     const Entry = Snapshot.trees

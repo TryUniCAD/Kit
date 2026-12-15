@@ -28,6 +28,7 @@ const cases = [
   ["protected candidate object", { badCandidate: true }],
   ["changed queue candidate", { badQueue: true }],
   ["changed reader candidate", { badReader: true }],
+  ["mismatched tree object", { badTreeSha: true }],
   ["truncated tree", { truncated: true }],
   ["missing tree", { missing: true }],
   ["api commit", { apiError: "commit" }],

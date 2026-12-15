@@ -107,6 +107,7 @@ const github = {
           rows[0].sha = "e".repeat(40);
         return {
           data: {
+            sha: f.badTreeSha && treeReads === 1 ? "f".repeat(40) : tree_sha,
             tree: rows,
             truncated: Boolean(f.truncated && treeReads === 1),
           },
