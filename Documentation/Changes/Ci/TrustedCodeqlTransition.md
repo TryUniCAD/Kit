@@ -1,0 +1,17 @@
+﻿# Bounded trusted CodeQL transition
+
+The trusted PR CI verifier can admit one exact CodeQL workflow transition for
+PR #601 after checking repository, branch, head, live default branch, merge
+parents, workflow blobs and protected policy objects. That transition selects
+full analysis. Every other changed workflow still fails closed, and all existing
+analysis, findings, publication, review and queue gates remain in force.
+
+[The operator record](../../../Reference/Operations/TrustedCodeqlTransition.md)
+identifies the temporary pins, ownership and removal condition. The accepted
+workflow file itself is unchanged in this PR. If the target head or any pinned
+policy object changes, the transition refuses until a separately reviewed update.
+
+Verification used an actual GitHub synthetic merge ref and live PR readback, plus
+child-process compatibility scenarios for accepted, changed, missing, truncated,
+failed and racing provenance. Hosted checks, approval and merge-group acceptance
+remain required; this change does not establish a passing target scan.
