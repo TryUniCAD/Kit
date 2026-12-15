@@ -6,35 +6,43 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from typing import TypedDict
+
 from tools.Decoding.Structure.ValidateGraph import ValidateGraph
 from tools.Decoding.Structure.GraphColors import GraphColors
 from tools.Decoding.Structure.ScoreMapping import ScoreMapping
 from tools.Decoding.Structure.MapSearch import MapSearch
-from tools.Decoding.Structure.MatchChoices import MatchChoices
+from tools.Decoding.Structure.MatchChoices import MatchChoices, ReadShape
+
+
+# the result records whether the bounded graph search completed
+class AlignResult(TypedDict):
+    matches: dict[str, str]
+    ambiguous: dict[str, list[str]]
+    unmatched_left: list[str]
+    unmatched_right: list[str]
+    complete: bool
+    states: int
+    score: list[int] | None
 
 
 # exhaustive bounded search exposes ambiguity instead of choosing arbitrary object identities
-def AlignGraphs(LeftRecords, RightRecords, MaxStates=100000):
+def AlignGraphs(
+    LeftRecords: object, RightRecords: object, MaxStates: int = 100000
+) -> AlignResult:
     if type(MaxStates) is not int or MaxStates < 1:
         raise ValueError("max states must be positive")
     LeftGraph = ValidateGraph(LeftRecords)
     RightGraph = ValidateGraph(RightRecords)
-    for Record in [*LeftRecords, *RightRecords]:
-        if (
-            not isinstance(Record.get("class"), str)
-            or type(Record.get("size")) is not int
-            or Record["size"] < 0
-        ):
-            raise ValueError(
-                "alignment requires class strings and nonnegative integer sizes"
-            )
+    for Record in [*LeftGraph.values(), *RightGraph.values()]:
+        _ = ReadShape(Record)
     LeftColors = GraphColors(LeftGraph)
     RightColors = GraphColors(RightGraph)
     Choices = MatchChoices(LeftGraph, RightGraph)
     Order = sorted(LeftGraph)
     Search = MapSearch(Order, Choices, MaxStates)
     BestScore = (-1, -1)
-    Possible = {Ident: set() for Ident in Order}
+    Possible: dict[str, set[str | None]] = {Ident: set() for Ident in Order}
     for Mapping in Search:
         Score = ScoreMapping(LeftGraph, RightGraph, Mapping, LeftColors, RightColors)
         if Score > BestScore:
@@ -47,11 +55,7 @@ def AlignGraphs(LeftRecords, RightRecords, MaxStates=100000):
         Value for Values in Possible.values() for Value in Values if Value is not None
     }
     Complete = Search.Complete
-    Matches = {
-        Ident: next(iter(Values))
-        for Ident, Values in Possible.items()
-        if Complete and len(Values) == 1 and None not in Values
-    }
+    Matches = BuildMatches(Possible, Complete)
     return {
         "matches": Matches,
         "ambiguous": {
@@ -67,3 +71,16 @@ def AlignGraphs(LeftRecords, RightRecords, MaxStates=100000):
         "states": Search.States,
         "score": list(BestScore) if BestScore[0] >= 0 else None,
     }
+
+
+# only unambiguous complete mappings can become asserted matches
+def BuildMatches(
+    Possible: dict[str, set[str | None]], Complete: bool
+) -> dict[str, str]:
+    Matches: dict[str, str] = {}
+    for Ident, Values in Possible.items():
+        if Complete and len(Values) == 1:
+            Target = next(iter(Values))
+            if Target is not None:
+                Matches[Ident] = Target
+    return Matches

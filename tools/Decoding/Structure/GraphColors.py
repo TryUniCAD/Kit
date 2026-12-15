@@ -10,25 +10,26 @@ from hashlib import sha256
 from json import dumps
 
 
+from tools.Decoding.Structure.MatchChoices import ReadShape
+from tools.Decoding.Structure.ValidateGraph import ReadOwner, ReadRefs
+
+
 # cyclic neighborhoods need bounded identity independent structural fingerprints
-def GraphColors(Lookup):
-    Colors = {
-        Ident: dumps([Record["class"], Record["size"]])
-        for Ident, Record in Lookup.items()
-    }
-    IncomingRefs = {Ident: [] for Ident in Lookup}
+def GraphColors(Lookup: dict[str, dict[str, object]]) -> dict[str, str]:
+    Colors = {Ident: dumps(ReadShape(Record)) for Ident, Record in Lookup.items()}
+    IncomingRefs: dict[str, list[str]] = {Ident: [] for Ident in Lookup}
     for Ident, Record in Lookup.items():
-        for Target in Record.get("refs", []):
+        for Target in ReadRefs(Record):
             IncomingRefs[Target].append(Ident)
-    for Round in range(4):
-        NextColors = {}
+    for _ in range(4):
+        NextColors: dict[str, str] = {}
         for Ident, Record in Lookup.items():
-            Owner = Record.get("owner")
+            Owner = ReadOwner(Record)
             Incoming = sorted(Colors[Other] for Other in IncomingRefs[Ident])
             Payload = [
                 Colors[Ident],
-                Colors.get(Owner),
-                sorted(Colors[Target] for Target in Record.get("refs", [])),
+                Colors.get(Owner) if Owner is not None else None,
+                sorted(Colors[Target] for Target in ReadRefs(Record)),
                 Incoming,
             ]
             NextColors[Ident] = sha256(dumps(Payload).encode()).hexdigest()

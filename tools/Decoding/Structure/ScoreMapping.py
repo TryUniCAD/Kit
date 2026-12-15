@@ -9,20 +9,30 @@
 from collections import Counter
 
 
+from tools.Decoding.Structure.ValidateGraph import ReadOwner, ReadRefs
+
+
 # structural evidence must distinguish objects sharing the same storage shape
-def ScoreMapping(LeftGraph, RightGraph, Mapping, LeftColors, RightColors):
+def ScoreMapping(
+    LeftGraph: dict[str, dict[str, object]],
+    RightGraph: dict[str, dict[str, object]],
+    Mapping: dict[str, str],
+    LeftColors: dict[str, str],
+    RightColors: dict[str, str],
+) -> tuple[int, int]:
     Score = 0
     for Ident, Target in Mapping.items():
         First = LeftGraph[Ident]
         Second = RightGraph[Target]
-        Owner = First.get("owner")
-        if Owner in Mapping and Mapping[Owner] == Second.get("owner"):
+        Owner = ReadOwner(First)
+        OtherOwner = ReadOwner(Second)
+        if Owner is not None and Owner in Mapping and Mapping[Owner] == OtherOwner:
             Score += 1
-        elif Owner is None and Second.get("owner") is None:
+        elif Owner is None and OtherOwner is None:
             Score += 1
         Refers = Counter(
-            Mapping[Value] for Value in First.get("refs", []) if Value in Mapping
+            Mapping[Value] for Value in ReadRefs(First) if Value in Mapping
         )
-        Score += sum((Refers & Counter(Second.get("refs", []))).values())
+        Score += sum((Refers & Counter(ReadRefs(Second))).values())
         Score += int(LeftColors[Ident] == RightColors[Target])
     return len(Mapping), Score
