@@ -263,11 +263,3 @@ module.exports = async function ScopedHttp(binary, catalog, schema) {
     fs.rmSync(root, { recursive: true, force: true });
   }
 };
-if (require.main === module)
-  module
-    .exports(process.argv[2], process.argv[3], process.argv[4])
-    .then(() => console.log("scoped HTTP process compatibility passed"))
-    .catch(() => {
-      console.error("scoped HTTP process compatibility failed");
-      process.exitCode = 1;
-    });
