@@ -30,4 +30,6 @@ The initial Windows decoder status process timed out while reading captured outp
 A later run unexpectedly entered native measurement; its owned launcher tree was
 stopped. [The gotcha](../../Gotchas/Planning/DecoderStatusProcessPipeTimeout.md)
 records the incident and the test fixture's unavailable-provider and fail-closed
-case boundaries. No native acceptance is claimed.
+case boundaries. At `356d6a90666d7b8bb53e6ef7b941d269bb5ef288`, the guarded
+process passed in 67.93 seconds with the original 150 second deadline and recorded
+an unavailable, unqualified native report. No native acceptance is claimed.

@@ -24,3 +24,8 @@ and blocks application setup and native cases before importing the runner. Its
 guard probe verifies these bindings in a separate process. The verifier retains an `api_unavailable` report and
 false qualification flags. Keep the 150 second deadline and status assertions;
 this fixture does not establish native verification or conversion acceptance.
+
+At revision `356d6a90666d7b8bb53e6ef7b941d269bb5ef288`, the separate guard
+probe produced an unavailable report and the guarded Windows status process passed
+in 67.93 seconds. Its pending observation recorded the same revision and decode
+stage. No native case or remote provider was dispatched in that guarded run.
