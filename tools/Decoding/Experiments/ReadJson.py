@@ -25,3 +25,10 @@ def ReadArray(Value: object) -> list[object]:
     if not isinstance(Value, list):
         raise ValueError("expected a JSON array")
     return CastValue(list[object], Value)
+
+
+# prediction tables may use any hashable keys in the direct python interface
+def ReadMapping(Value: object) -> dict[object, object]:
+    if not isinstance(Value, dict):
+        raise ValueError("expected a mapping")
+    return CastValue(dict[object, object], Value)

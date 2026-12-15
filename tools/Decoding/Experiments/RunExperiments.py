@@ -12,26 +12,31 @@ from pathlib import Path
 from tools.Decoding.Experiments.SelectSamples import SelectSamples
 from tools.Decoding.Experiments.SearchFormulas import SearchFormulas
 from tools.Decoding.Experiments.RankFeatures import RankFeatures
+from tools.Decoding.Experiments.ReadJson import ReadObject
 
 
 # one offline entry point makes all research algorithms usable from evidence files
-def RunExperiments():
+def RunExperiments() -> None:
     Parser = ArgumentParser(description="Offline research evidence algorithms")
-    Parser.add_argument("--input", type=Path, required=True)
-    Parser.add_argument("--output", type=Path, required=True)
+    _ = Parser.add_argument("--input", type=Path, required=True)
+    _ = Parser.add_argument("--output", type=Path, required=True)
     Options = Parser.parse_args()
     try:
         with Options.input.open(encoding="utf-8") as Stream:
-            Request = load(Stream)
-        Methods = {
-            "select": SelectSamples,
-            "formulas": SearchFormulas,
-            "prioritize": RankFeatures,
-        }
-        Result = Methods[Request["operation"]](Request)
+            Request = ReadObject(load(Stream))
+        Operation = Request["operation"]
+        Result: object
+        if Operation == "select":
+            Result = SelectSamples(Request)
+        elif Operation == "formulas":
+            Result = SearchFormulas(Request)
+        elif Operation == "prioritize":
+            Result = RankFeatures(Request)
+        else:
+            raise KeyError(Operation)
         with Options.output.open("w", encoding="utf-8") as Stream:
             dump(Result, Stream, indent=2, sort_keys=True)
-            Stream.write("\n")
+            _ = Stream.write("\n")
     except (ValueError, KeyError, TypeError, ZeroDivisionError, OSError) as Error:
         Parser.error(str(Error))
 

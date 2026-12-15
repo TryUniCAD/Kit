@@ -3100,7 +3100,7 @@
       "title": "feat: optimise decoding research and reuse Fusion indexes",
       "updatedAt": "2026-12-08T14:17:25Z",
       "url": "https://github.com/TryUniCAD/Kit/pull/537",
-      "observedOn": "2026-12-09"
+      "observedOn": "2026-12-15"
     },
     {
       "author": "Stephen316",
@@ -3415,14 +3415,42 @@
       "baseBranch": "main",
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "headBranch": "codex/solidworks-empty-property-owner",
-      "headSha": "a1ae7d408802ad489126581c37453209d33cdebe",
+      "headSha": "63ec843c2bf21863d2111d6f783c6582a18e51de",
       "isDraft": false,
       "number": 560,
       "state": "open",
       "title": "fix(solidworks): admit structurally empty property owners",
-      "updatedAt": "2026-12-09T21:37:24Z",
+      "updatedAt": "2026-12-09T21:41:46Z",
       "url": "https://github.com/TryUniCAD/Kit/pull/560",
-      "observedOn": "2026-12-09"
+      "observedOn": "2026-12-15"
+    },
+    {
+      "author": "Stephen316",
+      "baseBranch": "main",
+      "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+      "headBranch": "codex/default-timeline-records",
+      "headSha": "026f0e857292e905e21b19ca8abce02a4ad04d65",
+      "isDraft": true,
+      "number": 605,
+      "state": "open",
+      "title": "docs(re): map the default timeline records behind the unresolved decode gap",
+      "updatedAt": "2026-12-14T20:18:43Z",
+      "url": "https://github.com/TryUniCAD/Kit/pull/605",
+      "observedOn": "2026-12-15"
+    },
+    {
+      "author": "Stephen316",
+      "baseBranch": "main",
+      "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+      "headBranch": "codex/consolidate-reader-research",
+      "headSha": "b8fbf69a4d67f457320998038f7ffee95d9f1c9f",
+      "isDraft": false,
+      "number": 612,
+      "state": "open",
+      "title": "feat: consolidate reader and decoding research",
+      "updatedAt": "2026-12-15T12:41:43Z",
+      "url": "https://github.com/TryUniCAD/Kit/pull/612",
+      "observedOn": "2026-12-15"
     }
   ],
   "ObservedAt": "2026-12-09T21:38:09.937545+00:00",

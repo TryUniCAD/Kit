@@ -14,6 +14,12 @@ def CheckPlanBudget(TmpPath: Path) -> None:
     Baseline = RunPlanContext(TmpPath, Request, EnvState)
     Initial = JsonTools.loads(Baseline)
     assert Initial["input_complete"] is True
+    LinkSource = next(
+        Source
+        for Source in Initial["files"]
+        if Source["path"] == "Documentation/Planning/Links.json"
+    )
+    assert 160000 < len(LinkSource["after"].encode()) <= 200000
     Initial["related_context"]["sources"] = []
     for Source in Initial["files"]:
         if isinstance(Source.get("before"), str) and isinstance(
@@ -26,14 +32,23 @@ def CheckPlanBudget(TmpPath: Path) -> None:
             Source["target"] = None
             Source["target_matches_before"] = True
     PullData = CastValue(dict[str, object], Request["PullData"])
-    Padding = 870000 - len(JsonTools.dumps(Initial).encode())
+    Padding = 899000 - len(JsonTools.dumps(Initial).encode())
     assert Padding > 0
+    assert len(Baseline.encode()) + Padding > 900000
     PullData["body"] = "b" * Padding
     Content = RunPlanContext(TmpPath, Request, EnvState)
     Context = JsonTools.loads(Content)
     assert len(Content.encode()) <= 900000
     assert Context["input_complete"] is True
     assert Context["body"] == PullData["body"]
+    assert (
+        next(
+            Source
+            for Source in Context["files"]
+            if Source["path"] == "Documentation/Planning/Links.json"
+        )["patch"]
+        is None
+    )
     assert any(
         Source.get("target_matches_before") is True for Source in Context["files"]
     )
@@ -42,3 +57,18 @@ def CheckPlanBudget(TmpPath: Path) -> None:
         len([Source for Source in Context["files"] if "verified_generated" in Source])
         == 2
     )
+
+
+# oversized planning sources must fail closed even when generated outputs can otherwise be rebuilt
+def CheckOversized(TmpPath: Path) -> None:
+    BeforeSha, HeadValue, EnvState = CreatePlan(TmpPath, "oversized")
+    Request = MakePlanRequest(TmpPath, BeforeSha, HeadValue, EnvState)
+    Context = JsonTools.loads(RunPlanContext(TmpPath, Request, EnvState))
+    LinkSource = next(
+        Source
+        for Source in Context["files"]
+        if Source["path"] == "Documentation/Planning/Links.json"
+    )
+    assert Context["input_complete"] is False
+    assert "omitted" in LinkSource
+    assert not any("verified_generated" in Source for Source in Context["files"])

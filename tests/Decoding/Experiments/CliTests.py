@@ -99,3 +99,70 @@ def TestFormulaCli() -> None:
         _ = Source.write_text(dumps(BadRequest), encoding="utf-8")
         Invalid = run(Command, capture_output=True, text=True)
         assert Invalid.returncode == 2 and "byte width mismatch" in Invalid.stderr
+
+
+# selection keeps held samples out and retains numeric hypothesis identities
+def TestSelectCli() -> None:
+    with TemporaryDirectory() as Folder:
+        Source = Path(Folder) / "Input.json"
+        Target = Path(Folder) / "Output.json"
+        Request = {
+            "operation": "select",
+            "hypotheses": [
+                {"id": 2, "predictions": {"a": 1, "b": 1}},
+                {"id": 1, "predictions": {"a": 2, "b": 2}},
+            ],
+            "candidates": [{"id": "a"}, {"id": "b"}],
+            "holdout_ids": ["b"],
+        }
+        _ = Source.write_text(dumps(Request), encoding="utf-8")
+        Result = run(
+            [
+                executable,
+                "-m",
+                "tools.Decoding.Experiments.RunExperiments",
+                "--input",
+                str(Source),
+                "--output",
+                str(Target),
+            ],
+            capture_output=True,
+            text=True,
+        )
+        assert Result.returncode == 0, Result.stderr
+        Output = loads(Target.read_text(encoding="utf-8"))
+        assert Output["survivors"] == [1, 2]
+        assert Output["selected"] == [{"id": "a", "disagreement_pairs": 1, "cost": "1"}]
+
+
+# numeric feature identifiers retain dependency ordering through the public process
+def TestRankCli() -> None:
+    with TemporaryDirectory() as Folder:
+        Source = Path(Folder) / "Input.json"
+        Target = Path(Folder) / "Output.json"
+        Request: dict[str, object] = {
+            "operation": "prioritize",
+            "features": [
+                {"id": 1, "dependencies": [], "cost": 2},
+                {"id": 2, "dependencies": [1], "cost": 1},
+            ],
+            "documents": [{"id": 4, "requires": [2], "weight": 6}],
+        }
+        _ = Source.write_text(dumps(Request), encoding="utf-8")
+        Result = run(
+            [
+                executable,
+                "-m",
+                "tools.Decoding.Experiments.RunExperiments",
+                "--input",
+                str(Source),
+                "--output",
+                str(Target),
+            ],
+            capture_output=True,
+            text=True,
+        )
+        assert Result.returncode == 0, Result.stderr
+        assert loads(Target.read_text(encoding="utf-8"))["ranked"] == [
+            {"id": 1, "score": "3", "weighted_documents": "6", "documents": [4]}
+        ]

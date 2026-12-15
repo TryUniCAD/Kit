@@ -2695,8 +2695,9 @@
       "Source": "Documentation/Changes/Research/Readers/Decoding/DecodingOptimisations.md",
       "Branch": "codex/decoding-optimisations",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/537",
+      "ReplacementCandidatePR": "https://github.com/TryUniCAD/Kit/pull/612",
       "Exit": "Process CLI and public SDK equality evidence on the upstream port plus current-head CI and configured review; native acceptance remains unclaimed",
-      "Blocker": "Native project synchronization lacks read:project; automatic approval review rejected requesting expanded credentials"
+      "Blocker": "No matching native project item identified by bounded searches; the original read:project request was rejected"
     },
     {
       "Id": "B04-SW2026-PARTPROPS-EMPTY",
@@ -2716,6 +2717,7 @@
       "Evidence": "re/solidworks/PropertyResearch/EmptyManagerReplay.json",
       "Verification": "65 affected public cases pass; 23 isolated archives resolve the guard and preserve 649 native matches; two of eight reserved cases have qualified captures",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/560",
+      "ReplacementCandidatePR": "https://github.com/TryUniCAD/Kit/pull/612",
       "ImplementationRevision": "a1ae7d408802ad489126581c37453209d33cdebe"
     }
   ],

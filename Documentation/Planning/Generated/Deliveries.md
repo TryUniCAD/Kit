@@ -182,3 +182,5 @@ Observed 2026-12-09; contacts are PR authors, not inferred owners. Refresh live 
 | [#558](https://github.com/TryUniCAD/Kit/pull/558) | Docs - Add UniCAD repository banner | Stephen316 | docs/unicad-repository-banner → main |
 | [#559](https://github.com/TryUniCAD/Kit/pull/559) | feat(research): retain solidworks startup diagnostics | Stephen316 | codex/solidworks-startup-observability → main |
 | [#560](https://github.com/TryUniCAD/Kit/pull/560) | fix(solidworks): admit structurally empty property owners | Stephen316 | codex/solidworks-empty-property-owner → main |
+| [#605](https://github.com/TryUniCAD/Kit/pull/605) | docs(re): map the default timeline records behind the unresolved decode gap | Stephen316 | codex/default-timeline-records → main |
+| [#612](https://github.com/TryUniCAD/Kit/pull/612) | feat: consolidate reader and decoding research | Stephen316 | codex/consolidate-reader-research → main |

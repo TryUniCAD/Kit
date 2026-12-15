@@ -7,7 +7,6 @@
 # to you under it immediately and permanently.
 
 
-from collections.abc import Hashable
 from typing import cast as CastValue
 
 from tools.Decoding.Experiments.FieldTypes import FieldType
@@ -22,8 +21,9 @@ def ReadSamples(
     for Record in Records:
         Ident = Record["id"]
         RawInputs = Record["inputs"]
-        if not isinstance(Ident, Hashable) or not isinstance(RawInputs, dict):
-            raise ValueError("sample identity and inputs must be valid")
+        if not isinstance(RawInputs, dict):
+            raise ValueError("sample inputs must be an object")
+        _ = hash(Ident)
         InputMap = CastValue(dict[str, object], RawInputs)
         Values = {
             FieldName: Field.DecodeValue(InputMap[FieldName])

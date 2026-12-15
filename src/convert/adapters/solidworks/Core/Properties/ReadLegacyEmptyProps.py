@@ -14,7 +14,7 @@ def ReadLegacyProps(Archive: SldprtArchive) -> None:
     for RecordValue in Archive.records:
         NameValue, DataValue = RecordValue.name, RecordValue.data
         if NameValue == "Contents/CusProps":
-            ReadPropManager(DataValue, 18000)
+            _ = ReadPropManager(DataValue, 18000)
         elif NameValue == "docProps/core.xml":
             if ReadCoreProps(DataValue):
                 raise ValueError(

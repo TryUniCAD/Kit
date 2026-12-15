@@ -25,7 +25,7 @@ def ReadPartText(Document: CadDocument, Archive: SldprtArchive) -> PartTextData 
         raise ValueError("part text properties require ordinary archive version 19000")
     ManagerValue = Archive.get("Contents/CusProps")
     if ManagerValue is not None:
-        ReadPropManager(ManagerValue, VersionValue)
+        _ = ReadPropManager(ManagerValue, VersionValue)
     SummaryValue = Archive.get("docProps/core.xml")
     DocumentValue = Archive.get("docProps/custom.xml")
     SummaryFields = None if SummaryValue is None else ReadCoreProps(SummaryValue)

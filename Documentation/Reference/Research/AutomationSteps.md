@@ -1900,7 +1900,7 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 
 ## DecoderOptimisations bounded upstream port
 
-Delivery: [PR #537](https://github.com/TryUniCAD/Kit/pull/537), implementation `72b1ec4` based on upstream `218701b09`.
+Delivery: [PR #537](https://github.com/TryUniCAD/Kit/pull/537), implementation `72b1ec4` based on upstream `218701b09`. The open [consolidation candidate #612](https://github.com/TryUniCAD/Kit/pull/612) retains this source; delivery has not transferred.
 
 Task `DecoderOptimisations` is checking, owned by Stephen316 through T3 Code Codex `/root` on `codex/decoding-optimisations`.
 Scope: offline experiment selection, exact formula search, dependency priorities, graph alignment, dependency-preserving reduction, stage caching and shared Fusion ownership indexes.
@@ -1909,5 +1909,4 @@ Dependencies are the current upstream reader and the standard-library research c
 Exit requires public process and SDK equality evidence, current-head CI and configured review.
 See the [change entry](../../Changes/Research/Readers/Decoding/DecodingOptimisations.md).
 The broader automation and native qualification parents remain unfinished.
-Project synchronization is blocked: the credential lacks `read:project`, and automatic approval review rejected requesting expanded credentials.
-No native project field was updated.
+The original synchronization attempt lacked `read:project`, and automatic approval review rejected requesting expanded credentials. A later bounded search could not identify a matching native project item, so no task mapping is inferred.

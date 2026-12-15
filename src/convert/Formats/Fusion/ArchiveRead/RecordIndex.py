@@ -14,7 +14,7 @@ class RecordIndex(tuple[RecordSpan, ...]):
     Primary: dict[int, RecordSpan]
 
     # each document owns its index so independent reads cannot reuse stale records
-    def __new__(ClassType, Spans: tuple[RecordSpan, ...]) -> "RecordIndex":
-        Result = super().__new__(ClassType, Spans)
+    def __new__(cls, Spans: tuple[RecordSpan, ...]) -> "RecordIndex":
+        Result = super().__new__(cls, Spans)
         Result.Primary = {Entry.ObjectId: Entry for Entry in Result if Entry.IsPrimary}
         return Result
