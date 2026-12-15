@@ -22,3 +22,7 @@ The combined delivery also repairs the source fixtures' naming and typing and
 documents the workflow's existing contents permission. Six process scenarios,
 focused Mypy, Pyright, steering, and the offline workflow security audit passed
 after those repairs. See the [permission comment gotcha](../../Gotchas/Ci/Audits/WorkflowPermissionComments.md).
+
+## Delivery supersession
+
+On 2026-12-15, source PRs 555 and 558 were closed unmerged as superseded by [PR #607](https://github.com/TryUniCAD/Kit/pull/607). Their exact tips were verified as ancestors of `2920574f00c699766bed463627e3c0bfb3451719`, which passed all 86 PR checks. Each source retains its branch and an explicit replacement link. Existing task statuses, owners, historical evidence and unfinished exits are retained; closure does not complete their scope. The configured current-head review returned no reliable verdict or approval, and native merge-group acceptance remains outstanding. The replacement and its prerequisites are now covered by the user's explicit merge request, subject to all existing gates.
