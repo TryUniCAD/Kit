@@ -1048,6 +1048,20 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "AccountReviewerFailureCategories",
+      "Name": "Safe review runtime failure categories",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "T3 Code Codex reviewer diagnostics session t3-c95ab5bd",
+      "Runner": "OpenAI",
+      "Parent": "AccountReviewer",
+      "Dependencies": ["ReviewerCoverage"],
+      "Source": "Documentation/Changes/Review/Runtime/ScopedFailureCategories.md",
+      "Branch": "codex/reviewer-failure-categories",
+      "Exit": "Real subprocess category and secret refusal coverage; current head CI and configured approval",
+      "Blocker": "Previously discarded errors cannot be recovered; trusted deployment remains separate"
+    },
+    {
       "Id": "CliAutomaticWorkflow",
       "Name": "Automatic catalogue workflow and cross platform native verification hosts",
       "Status": "checking",

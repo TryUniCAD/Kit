@@ -25,6 +25,24 @@ def CountEventMut(Payload: bytes, Counts: dict[str, int]) -> None:
         Counts["unknown_events"] += 1
         return
     Counts[EventType] += 1
+    if EventType in ("error", "turn.failed"):
+        ErrorData = Event.get("error")
+        Turn = Event.get("turn")
+        if not isinstance(ErrorData, dict) and isinstance(Turn, dict):
+            ErrorData = Turn.get("error")
+        Code = ErrorData.get("code") if isinstance(ErrorData, dict) else None
+        Category = (
+            {
+                "model_not_found": "model_unavailable",
+                "rate_limit_exceeded": "rate_limited",
+                "invalid_api_key": "authentication",
+                "invalid_request_error": "invalid_request",
+                "server_error": "server",
+            }.get(Code, "unknown")
+            if type(Code) is str
+            else "unknown"
+        )
+        Counts["failure_event_" + Category] += 1
     if EventType == "turn.completed" and isinstance(Event.get("usage"), dict):
         for Field in (
             "input_tokens",

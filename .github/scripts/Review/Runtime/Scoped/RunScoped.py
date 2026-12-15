@@ -5,6 +5,7 @@ from ObjectMap import ObjectMap
 from Runtime.ModelArguments import ModelArguments
 from Runtime.RunAttempt import RunAttempt
 from Runtime.Scoped.FinishScoped import FinishScoped
+from Runtime.Scoped.SafeCategory import SafeCategory
 
 
 # preflight fits one cheap assessment before execution and always finalizes its declared outcome
@@ -50,6 +51,11 @@ def RunScoped(
         ]
         _ = RunAttempt(Current, Prompt, Timeout, None, Counts)
     except Exception as ErrorInfo:
-        FinishScoped(Context, type(ErrorInfo).__name__)
+        Reason = (
+            "TimeoutError"
+            if isinstance(ErrorInfo, TimeoutError)
+            else "RuntimeError" if isinstance(ErrorInfo, RuntimeError) else "Exception"
+        )
+        FinishScoped(Context, Reason, SafeCategory(ErrorInfo, Counts))
         return
     FinishScoped(Context, "model_returned")

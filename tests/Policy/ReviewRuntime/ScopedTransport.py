@@ -58,6 +58,31 @@ def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
         ]
     if CaseName == "timeout":
         TimeTools.sleep(2)
+    if CaseName in ("category", "event_category", "malicious_category"):
+        Code = (
+            "model_not_found"
+            if CaseName != "malicious_category"
+            else "model_not_found fixture credential"
+        )
+        print(
+            JsonTools.dumps(
+                {
+                    "type": "error",
+                    "error": {"code": Code, "message": "fixture credential"},
+                }
+            ),
+            flush=True,
+        )
+        print(
+            (
+                "model_not_found fixture credential"
+                if CaseName == "category"
+                else "fixture credential"
+            ),
+            file=SysTools.stderr,
+            flush=True,
+        )
+        raise SystemExit(1)
     if CaseName == "provider":
         print("fixture provider unavailable", file=SysTools.stderr, flush=True)
         raise SystemExit(1)
