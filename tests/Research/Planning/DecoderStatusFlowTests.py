@@ -47,8 +47,10 @@ def CheckStatusFlow(TmpPath: FilePath) -> None:
     assert Pending["Revision"] == PlanValue["source_revision"]
     assert Pending["Stage"] == "decode"
     assert len(Pending["PlanSha256"]) == 64
-    assert "Verification" in {Row["Status"] for Row in Pending["Scopes"].values()}
-    assert "Done" not in {Row["Status"] for Row in Pending["Scopes"].values()}
+    assert "Verification" in {
+        ScopeRow["Status"] for ScopeRow in Pending["Scopes"].values()
+    }
+    assert "Done" not in {ScopeRow["Status"] for ScopeRow in Pending["Scopes"].values()}
     AuditPath = TmpPath / "Observation.json"
     Retry = RunProcess(
         [
