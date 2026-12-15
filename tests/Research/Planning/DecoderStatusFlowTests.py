@@ -16,7 +16,7 @@ def CheckStatusFlow(TmpPath: FilePath) -> None:
         **ProcessEnv,
         "KIT_PROJECT_SYNC": "1",
         "KIT_PROJECT_TOKEN_FILE": str(MissingToken),
-        "KIT_TEST_NATIVE_GUARD": str(TmpPath / "NativeGuard.txt"),
+        "KIT_TEST_NATIVE_GUARD": str(TmpPath / "UntrustedMarker.txt"),
     }
     Process = RunProcess(
         [
@@ -42,9 +42,8 @@ def CheckStatusFlow(TmpPath: FilePath) -> None:
         timeout=150,
     )
     assert Process.returncode == 2, Process.stderr
-    assert (TmpPath / "NativeGuard.txt").read_text(encoding="utf-8") == (
-        "native verification refused"
-    )
+    assert "native verification refused" in Process.stdout
+    assert not (TmpPath / "UntrustedMarker.txt").exists()
     NativeReport = DecodeJson(
         (RunPath / "NativeVerification-solidworks.json").read_bytes()
     )

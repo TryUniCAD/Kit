@@ -1,10 +1,10 @@
 from collections.abc import Callable
 from importlib import import_module as ImportModule
-from os import environ as ProcessEnv
 from pathlib import Path as FilePath
 from runpy import run_path as RunPath
 from sys import argv as Arguments
 from sys import path as SearchPath
+from tempfile import TemporaryDirectory as TempDirectory
 from typing import Protocol
 from typing import cast as CastValue
 
@@ -42,9 +42,7 @@ def BlockSetup(RootPath: FilePath) -> None:
 # this fixture reports the native provider unavailable while preserving the verifier report path
 def RefuseNative(Application: str) -> dict[str, str]:
     _ = Application
-    _ = FilePath(ProcessEnv["KIT_TEST_NATIVE_GUARD"]).write_text(
-        "native verification refused", encoding="utf-8"
-    )
+    print("native verification refused", flush=True)
     return {"status": "unavailable", "action": "fixture forbids native verification"}
 
 
@@ -73,10 +71,11 @@ def CheckGuard(
     assert RemoteBatch.RemoteBatch is RefuseRemote
     assert SetupFusion.SetupFusion is BlockSetup
     RefuseRemote(RootPath, "solidworks", [], RootPath)
-    ReportPath = FilePath(ProcessEnv["KIT_TEST_NATIVE_GUARD"]).with_suffix(".json")
-    Report = VerifyBatch.VerifyBatch(RootPath, "solidworks", [], ReportPath)
-    assert Report["status"] == "api_unavailable"
-    assert Report["live_batch_verified"] is False
+    with TempDirectory(prefix="KitOfflineGuard") as TmpName:
+        ReportPath = FilePath(TmpName) / "NativeGuard.json"
+        Report = VerifyBatch.VerifyBatch(RootPath, "solidworks", [], ReportPath)
+        assert Report["status"] == "api_unavailable"
+        assert Report["live_batch_verified"] is False
     try:
         BlockSetup(RootPath)
     except RuntimeError as Error:

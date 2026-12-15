@@ -33,3 +33,5 @@ records the incident and the test fixture's unavailable-provider and fail-closed
 case boundaries. At `356d6a90666d7b8bb53e6ef7b941d269bb5ef288`, the guarded
 process passed in 67.93 seconds with the original 150 second deadline and recorded
 an unavailable, unqualified native report. No native acceptance is claimed.
+
+The security follow-up removes the fixture marker's environment-selected file write. Refusal is observed through captured stdout, and the isolated guard probe uses a process-owned temporary report. The registered status process also checks that a supplied marker destination remains absent. See the [marker path gotcha](../../Gotchas/Ci/Testing/Fixtures/EnvironmentMarkerPaths.md). Production runner behavior and all native-call guards remain unchanged; fresh hosted security verification is required.
