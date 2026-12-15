@@ -31,9 +31,8 @@ def check(conf_schema: Schema, conf: dict[str, Any]) -> bool:
             print(schema_error.autos[0])
             detailed_error_message = schema_error.autos[2]
             print(detailed_error_message.split(" in {'")[0])
-            # for error in schema_error.autos:
-        except:  # noqa: E722
-            logger.critical(schema_error)
+        except (IndexError, AttributeError, TypeError):
+            logger.critical(str(schema_error).encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
         return False
 
 

@@ -48,7 +48,7 @@ def get_version() -> str:
 
 
 def get_description() -> str:
-    (HERE / "README.md").read_text()
+    return (HERE / "README.md").read_text(encoding="utf-8")
 
 
 setuptools.setup(

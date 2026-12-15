@@ -279,14 +279,10 @@ def create_database(destination_directory: str | Path, access_level_overrides_fi
                         access_level = override_result
                         logger.debug(
                             "Override: Setting access level for %s:%s to %s",
-                            service_prefix,
-                            action_name,
-                            access_level,
+                            str(service_prefix).encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"),
+                            str(action_name).encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"),
+                            str(access_level).encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"),
                         )
-                #     else:
-                #         access_level = access_level
-                # else:
-                #     access_level = access_level
                 resource_types = {}
                 resource_types_lower_name = {}
                 resource_cell = 3

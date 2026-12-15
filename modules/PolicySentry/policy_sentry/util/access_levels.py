@@ -33,7 +33,7 @@ def override_access_level(
                 real_access_level = access_level
                 break
     except AttributeError as a_e:
-        logger.debug(f"AttributeError: {a_e}\nService overrides config is {service_override_config}")
+        logger.debug(str(f"AttributeError: {a_e}\nService overrides config is {service_override_config}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
     # first index will contain the access level given in the override config for that action.
     # since we break the loop, we know it only contains one value.
     if real_access_level and real_access_level != provided_access_level:

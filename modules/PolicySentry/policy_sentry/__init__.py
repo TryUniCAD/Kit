@@ -2,10 +2,9 @@
 from __future__ import annotations
 
 import logging
-from logging import NullHandler
 
 # Set default handler when policy_sentry is used as library to avoid "No handler found" warnings.
-logging.getLogger(__name__).addHandler(NullHandler())
+logging.getLogger(__name__).addHandler(logging.NullHandler())
 
 
 def set_stream_logger(

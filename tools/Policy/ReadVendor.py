@@ -11,11 +11,19 @@ from tools.Policy.RunGitCommand import RunGitCommand
 KVendorPrefix = "modules/PolicySentry/"
 
 # the pinned manifest requires reviewed policy changes for every source inventory update
-KManifestHash = "74d2400987f6c7bd0c5de64cc13e434beb44e7fe636879be3ee7769c98a26460"
+KManifestHash = "ccfb7ab1a3dba728b0a62c1627aa48dabd32b880505ef81b448d8af2020deff0"
 
 
 # immutable git objects keep path exemptions bound to the exact reviewed source inventory
 def ReadVendor(RootPath: FilePath, HeadRef: str | None) -> frozenset[str]:
+    Entries = ListVendor(RootPath, HeadRef)
+    if not Entries:
+        return frozenset()
+    return VerifyVendor(RootPath, Entries)
+
+
+# regular indexed blobs prevent symlinks and unmerged entries from receiving vendor treatment
+def ListVendor(RootPath: FilePath, HeadRef: str | None) -> dict[str, str]:
     Command = (
         ["ls-tree", "-r", "-z", "--end-of-options", HeadRef, "--", KVendorPrefix]
         if HeadRef is not None
@@ -37,28 +45,30 @@ def ReadVendor(RootPath: FilePath, HeadRef: str | None) -> frozenset[str]:
         ):
             raise ValueError("invalid vendored source git entry")
         Entries[NameText] = ObjectId
-    if not Entries:
-        return frozenset()
+    return Entries
+
+
+# manifest and content hashes keep the exception limited to the reviewed inventory
+def VerifyVendor(RootPath: FilePath, Entries: dict[str, str]) -> frozenset[str]:
     ManifestName = KVendorPrefix + "Manifest.json"
     if ManifestName not in Entries:
         raise ValueError("vendored source manifest missing")
-
-    # git blob reads ensure unstaged filesystem content cannot authorize an exemption
-    def ReadBlob(ObjectId: str) -> bytes:
-        return RunGitCommand(RootPath, ["cat-file", "blob", ObjectId])
-
-    RawManifest = ReadBlob(Entries.pop(ManifestName))
+    RawManifest = RunGitCommand(RootPath, ["cat-file", "blob", Entries[ManifestName]])
     if HashTools.sha256(RawManifest).hexdigest() != KManifestHash:
         raise ValueError("vendored source manifest digest mismatch")
     Manifest = JsonTools.loads(RawManifest)
     Files = Manifest["files"]
-    Expected = {KVendorPrefix + Name for Name in Files}
-    if set(Entries) != Expected or any(
-        PosixPath(Name).is_absolute() or ".." in PosixPath(Name).parts for Name in Files
+    Expected = {KVendorPrefix + NameText for NameText in Files}
+    if set(Entries) - {ManifestName} != Expected or any(
+        PosixPath(NameText).is_absolute() or ".." in PosixPath(NameText).parts
+        for NameText in Files
     ):
         raise ValueError("vendored source inventory mismatch")
     for NameText, ObjectId in Entries.items():
+        if NameText == ManifestName:
+            continue
         Digest = Files[NameText[len(KVendorPrefix) :]]
-        if HashTools.sha256(ReadBlob(ObjectId)).hexdigest() != Digest:
+        BlobData = RunGitCommand(RootPath, ["cat-file", "blob", ObjectId])
+        if HashTools.sha256(BlobData).hexdigest() != Digest:
             raise ValueError("vendored source content mismatch: " + NameText)
-    return frozenset(Entries)
+    return frozenset(Entries) - {ManifestName}

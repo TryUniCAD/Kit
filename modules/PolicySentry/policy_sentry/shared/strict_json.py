@@ -1,39 +1,47 @@
-import json
-import math
+import json as JsonTools
+import math as MathTools
 
 
-def _constant(value):
+# nonfinite constants are not accepted by the upstream decoder
+def ParseConst(ValueText):
     raise ValueError("non-finite JSON number")
 
 
-def _float(value):
-    number = float(value)
-    if not math.isfinite(number):
+# finite floats preserve the upstream treatment of overflow
+def ParseFloat(ValueText):
+    Number = float(ValueText)
+    if not MathTools.isfinite(Number):
         raise ValueError("non-finite JSON number")
-    return number
+    return Number
 
 
-def _integer(value):
-    number = int(value)
-    if -(1 << 63) <= number <= (1 << 64) - 1:
-        return number
-    return _float(value)
+# integer bounds preserve upstream integer and floating point representation
+def ParseInt(ValueText):
+    Number = int(ValueText)
+    if -(1 << 63) <= Number <= (1 << 64) - 1:
+        return Number
+    return ParseFloat(ValueText)
 
 
-def _validate(value):
-    pending = [value]
-    while pending:
-        item = pending.pop()
-        if isinstance(item, str):
-            item.encode("utf-8", "strict")
-        elif isinstance(item, list):
-            pending.extend(item)
-        elif isinstance(item, dict):
-            pending.extend(item.keys())
-            pending.extend(item.values())
+# valid unicode strings must not contain unpaired surrogate code points
+def CheckStrings(ValueInfo):
+    Pending = [ValueInfo]
+    while Pending:
+        ItemInfo = Pending.pop()
+        if isinstance(ItemInfo, str):
+            ItemInfo.encode("utf-8", "strict")
+        elif isinstance(ItemInfo, list):
+            Pending.extend(ItemInfo)
+        elif isinstance(ItemInfo, dict):
+            Pending.extend(ItemInfo.keys())
+            Pending.extend(ItemInfo.values())
 
-def loads(data):
-    text = data.decode("utf-8", "strict")
-    value = json.loads(text, parse_constant=_constant, parse_float=_float, parse_int=_integer)
-    _validate(value)
-    return value
+
+# strict decoding prevents malformed policies from being silently accepted
+def Loads(DataBytes):
+    TextValue = DataBytes.decode("utf-8", "strict")
+    ValueInfo = JsonTools.loads(
+        TextValue, parse_constant=ParseConst, parse_float=ParseFloat, parse_int=ParseInt
+    )
+    CheckStrings(ValueInfo)
+    return ValueInfo

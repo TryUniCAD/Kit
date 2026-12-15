@@ -224,7 +224,7 @@ class SidGroup:
             if self.exclude_actions:
                 for temp_action in temp_actions:
                     if temp_action.lower() in self.exclude_actions:
-                        logger.debug(f"\tExcluded action: {temp_action}")
+                        logger.debug(str(f"\tExcluded action: {temp_action}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                     else:
                         if temp_action not in actions:
                             actions.append(temp_action)
@@ -248,8 +248,8 @@ class SidGroup:
                 actions = list(set(actions))  # remove duplicates
             actions.sort()
             logger.debug(f"Adding statement with SID {sid}")
-            logger.debug(f"{sid} SID has the actions: {actions}")
-            logger.debug(f"{sid} SID has the resources: {group['arn']}")
+            logger.debug(str(f"{sid} SID has the actions: {actions}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+            logger.debug(str(f"{sid} SID has the resources: {group['arn']}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
             if not match_found:
                 statements.append(
                     {
@@ -294,7 +294,7 @@ class SidGroup:
         for arn in arn_list:
             service_prefix = get_service_from_arn(arn)
             if "$" in service_prefix:
-                logger.debug(f"Not supported service {service_prefix} found in ARN {arn}")
+                logger.debug(str(f"Not supported service {service_prefix} found in ARN {arn}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                 continue
 
             service_action_data = get_action_data(service_prefix, "*")
@@ -383,7 +383,7 @@ class SidGroup:
             action for action in get_dependent_actions(supplied_actions) if action not in supplied_actions
         ]
         logger.debug("Adding by list of actions")
-        logger.debug(f"Supplied actions: {supplied_actions}")
+        logger.debug(str(f"Supplied actions: {supplied_actions}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
         logger.debug(f"Dependent actions: {dependent_actions}")
         arns_matching_supplied_actions = []
 
@@ -424,7 +424,7 @@ class SidGroup:
         # Now, because add_by_arn_and_access_level() adds all actions under an access level, we have to
         # remove all actions that do not match the supplied_actions. This is done in-place.
         logger.debug("Purging actions that do not match the requested actions and dependent actions")
-        logger.debug(f"Supplied actions: {supplied_actions}")
+        logger.debug(str(f"Supplied actions: {supplied_actions}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
         logger.debug(f"Dependent actions: {dependent_actions}")
         self.remove_actions_not_matching_these(supplied_actions + dependent_actions)
         for action in actions_without_resource_constraints:
@@ -463,32 +463,32 @@ class SidGroup:
             if cfg_wildcard:
                 provided_wildcard_actions = cfg_wildcard.get("single-actions")
                 if provided_wildcard_actions and provided_wildcard_actions[0] != "":
-                    logger.debug(f"Requested wildcard-only actions: {provided_wildcard_actions}")
+                    logger.debug(str(f"Requested wildcard-only actions: {provided_wildcard_actions}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                     self.wildcard_only_single_actions = provided_wildcard_actions
 
                 service_read = cfg_wildcard.get("service-read")
                 if service_read and service_read[0]:
-                    logger.debug(f"Requested wildcard-only actions: {service_read}")
+                    logger.debug(str(f"Requested wildcard-only actions: {service_read}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                     self.wildcard_only_service_read = service_read
 
                 service_write = cfg_wildcard.get("service-write")
                 if service_write and service_write[0]:
-                    logger.debug(f"Requested wildcard-only actions: {service_write}")
+                    logger.debug(str(f"Requested wildcard-only actions: {service_write}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                     self.wildcard_only_service_write = service_write
 
                 service_list = cfg_wildcard.get("service-list")
                 if service_list and service_list[0]:
-                    logger.debug(f"Requested wildcard-only actions: {service_list}")
+                    logger.debug(str(f"Requested wildcard-only actions: {service_list}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                     self.wildcard_only_service_list = service_list
 
                 service_tagging = cfg_wildcard.get("service-tagging")
                 if service_tagging and service_tagging[0]:
-                    logger.debug(f"Requested wildcard-only actions: {service_tagging}")
+                    logger.debug(str(f"Requested wildcard-only actions: {service_tagging}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                     self.wildcard_only_service_tagging = service_tagging
 
                 service_permissions_management = cfg_wildcard.get("service-permissions-management")
                 if service_permissions_management and service_permissions_management[0]:
-                    logger.debug(f"Requested wildcard-only actions: {service_permissions_management}")
+                    logger.debug(str(f"Requested wildcard-only actions: {service_permissions_management}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                     self.wildcard_only_service_permissions_management = service_permissions_management
 
             # Process the wildcard-only section
@@ -497,29 +497,29 @@ class SidGroup:
             # Standard access levels
             cfg_read = cfg.get("read")
             if cfg_read and cfg_read[0]:
-                logger.debug(f"Requested access to arns: {cfg_read}")
+                logger.debug(str(f"Requested access to arns: {cfg_read}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                 self.add_by_arn_and_access_level(cfg_read, "Read")
             cfg_write = cfg.get("write")
             if cfg_write and cfg_write[0]:
-                logger.debug(f"Requested access to arns: {cfg_write}")
+                logger.debug(str(f"Requested access to arns: {cfg_write}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                 self.add_by_arn_and_access_level(cfg_write, "Write")
             cfg_list = cfg.get("list")
             if cfg_list and cfg_list[0]:
-                logger.debug(f"Requested access to arns: {cfg_list}")
+                logger.debug(str(f"Requested access to arns: {cfg_list}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                 self.add_by_arn_and_access_level(cfg_list, "List")
             tagging = cfg.get("tagging")
             if tagging and tagging[0]:
-                logger.debug(f"Requested access to arns: {tagging}")
+                logger.debug(str(f"Requested access to arns: {tagging}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                 self.add_by_arn_and_access_level(tagging, "Tagging")
             cfg_mgmt = cfg.get("permissions-management")
             if cfg_mgmt and cfg_mgmt[0]:
-                logger.debug(f"Requested access to arns: {cfg_mgmt}")
+                logger.debug(str(f"Requested access to arns: {cfg_mgmt}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                 self.add_by_arn_and_access_level(cfg_mgmt, "Permissions management")
 
             # SKIP RESOURCE CONSTRAINTS
             cfg_skip = cfg.get("skip-resource-constraints")
             if cfg_skip and cfg_skip[0]:
-                logger.debug(f"Requested override: the actions {cfg_skip} will skip resource constraints.")
+                logger.debug(str(f"Requested override: the actions {cfg_skip} will skip resource constraints.").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                 self.add_skip_resource_constraints(cfg_skip)
                 for skip_resource_constraints_action in self.skip_resource_constraints:
                     self.add_action_without_resource_constraint(
@@ -552,9 +552,9 @@ class SidGroup:
         if isinstance(provided_wildcard_actions, list):
             verified_wildcard_actions = remove_actions_that_are_not_wildcard_arn_only(provided_wildcard_actions)
             if verified_wildcard_actions:
-                logger.debug(f"Attempting to add the following actions to the policy: {verified_wildcard_actions}")
+                logger.debug(str(f"Attempting to add the following actions to the policy: {verified_wildcard_actions}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
                 self.add_by_list_of_actions(verified_wildcard_actions)
-                logger.debug(f"Added the following wildcard-only actions to the policy: {verified_wildcard_actions}")
+                logger.debug(str(f"Added the following wildcard-only actions to the policy: {verified_wildcard_actions}").encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
 
     def add_wildcard_only_actions_matching_services_and_access_level(
         self, services: list[str], access_level: str

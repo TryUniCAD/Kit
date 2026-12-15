@@ -41,7 +41,11 @@ else:
 # Overrides
 if "CUSTOM_ACCESS_OVERRIDES_FILE" in os.environ:
     CUSTOM_ACCESS_OVERRIDES_FILE = os.environ["CUSTOM_ACCESS_OVERRIDES_FILE"]
-    BUNDLED_ACCESS_OVERRIDES_FILE = Path(__file__).parent / CUSTOM_ACCESS_OVERRIDES_FILE
+    _override_base = os.path.realpath(Path(__file__).parent)
+    _override_path = os.path.realpath(os.path.join(_override_base, CUSTOM_ACCESS_OVERRIDES_FILE))
+    if not _override_path.startswith(_override_base + os.sep):
+        raise ValueError("custom access override must remain inside the policy-sentry shared directory")
+    BUNDLED_ACCESS_OVERRIDES_FILE = Path(_override_path)
 
 else:
     BUNDLED_ACCESS_OVERRIDES_FILE = Path(__file__).parent / "data/access-level-overrides.yml"

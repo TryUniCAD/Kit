@@ -24,5 +24,6 @@ def read_yaml_file(filename: str | Path) -> dict[str, Any]:
         try:
             cfg = cast("dict[str, Any]", yaml.safe_load(yaml_file))
         except yaml.YAMLError as exc:
-            logger.critical(exc)
+            logger.critical(str(exc).encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+            raise
     return cfg

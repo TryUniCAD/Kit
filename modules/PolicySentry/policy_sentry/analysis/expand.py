@@ -46,7 +46,7 @@ def expand(action: str | list[str]) -> list[str]:
         if not expanded:
             logger.debug(
                 "ERROR: The action %s references a wildcard for an unknown resource.",
-                action,
+                str(action).encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"),
             )
             return [action]
 
