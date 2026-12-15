@@ -11,6 +11,10 @@ It does not permit an administrative override. Project decoder observations
 remain retryable when GitHub is unavailable; decoding does not qualify a feature.
 The deleted vendor listing remains in historical Git objects and is not restored.
 
+An independently reviewed subset of historical research records from #120 is
+also imported with [source hashes and limitations](../../../re/solidworks/measurements/VerifiedDecodeEvidence/ImportProvenance.md).
+The source PR's licensing and branding changes remain separate and unverified.
+
 The separate README progress consumer must be reconciled with the new project
 categories before claiming consistent progress counts. Current-head CI, configured
 review, project delivery-link transfer and merge-group acceptance remain open.
