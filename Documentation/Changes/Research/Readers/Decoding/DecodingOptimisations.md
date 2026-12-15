@@ -14,7 +14,7 @@ The research commands now select experiments, search exact formulas, rank depend
 A transactional cache records artifacts, failures, hits and elapsed time.
 The Fusion SDK reuses a document ownership index across fifteen existing consumers.
 
-Use the [maintained plan](../../Reference/Research/AutomationPlan.md#offline-decoding-optimisations) for commands, evidence schemas and boundaries.
+Use the [maintained plan](../../../../Reference/Research/AutomationPlan.md#offline-decoding-optimisations) for commands, evidence schemas and boundaries.
 The original branch used lowercase package paths.
 This port uses upstream `convert.Formats.Fusion` and retains current reader behavior and maintained documentation.
 It excludes the 948 unrelated historical commits and the previous branch's unrelated documentation and skill changes.

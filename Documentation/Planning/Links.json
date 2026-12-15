@@ -2692,7 +2692,7 @@
       "Runner": "OpenAI",
       "Area": "SDK",
       "Dependencies": [],
-      "Source": "Documentation/Changes/Research/DecodingOptimisations.md",
+      "Source": "Documentation/Changes/Research/Readers/Decoding/DecodingOptimisations.md",
       "Branch": "codex/decoding-optimisations",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/537",
       "Exit": "Process CLI and public SDK equality evidence on the upstream port plus current-head CI and configured review; native acceptance remains unclaimed",

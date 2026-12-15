@@ -1907,7 +1907,7 @@ Scope: offline experiment selection, exact formula search, dependency priorities
 The user requested one scoped PR against main, overriding the inherited programme PR placement for this delivery only.
 Dependencies are the current upstream reader and the standard-library research commands; no native host is claimed.
 Exit requires public process and SDK equality evidence, current-head CI and configured review.
-See the [change entry](../../Changes/Research/DecodingOptimisations.md).
+See the [change entry](../../Changes/Research/Readers/Decoding/DecodingOptimisations.md).
 The broader automation and native qualification parents remain unfinished.
 Project synchronization is blocked: the credential lacks `read:project`, and automatic approval review rejected requesting expanded credentials.
 No native project field was updated.
