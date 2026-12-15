@@ -1,0 +1,22 @@
+# Repository operations consolidation
+
+This delivery combines merge authorization, normal pull request handoffs,
+project decoder status synchronization, calibration refusal diagnostics and
+the removal of a vendor decompilation listing. Source pull requests #525,
+#531, #556 and #563 retain their individual histories and outstanding evidence.
+
+An explicit merge request from a user with verified repository merge permission
+permits the requested queue operation under the existing checks and protections.
+It does not permit an administrative override. Project decoder observations
+remain retryable when GitHub is unavailable; decoding does not qualify a feature.
+The deleted vendor listing remains in historical Git objects and is not restored.
+
+The separate README progress consumer must be reconciled with the new project
+categories before claiming consistent progress counts. Current-head CI, configured
+review, project delivery-link transfer and merge-group acceptance remain open.
+
+## Verification
+
+The four pinned source heads are retained as ancestors. Planning sources were
+reconciled and generated views rebuilt; further process and remote checks are
+recorded in the delivery PR.

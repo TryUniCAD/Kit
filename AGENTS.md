@@ -267,11 +267,9 @@ instead. The no donor blocks standard states the current SOLIDWORKS state and th
 required direction, and this paragraph takes precedence over its preserved state
 section.
 
-An administrator's explicit merge request remains valid through repairs and
-authorizes a supported admin override when independently enforced protections
-otherwise block a fully green, conflict-free PR. It never authorizes bypassing
-pending or failed queue acceptance, changing protection settings, or bypassing
-enforced tool approvals. Follow the skill's administrator-requested merge rules.
+An explicit user merge request remains valid through repairs. It does not grant
+administrator permission or authorize an admin override. Preserve queue acceptance,
+branch protections and enforced tool approvals.
 
 The owner authorized budget-sized, diff-focused automated reviews on 2026-11-30.
 When trusted `ReviewBot.json` selects `ReviewMode: adaptive-diff`, a completed
