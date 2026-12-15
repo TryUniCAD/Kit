@@ -8,11 +8,25 @@
 
 
 # storage shapes constrain the search without overriding richer relational evidence
-def MatchChoices(LeftGraph, RightGraph):
-    ByShape = {}
+def MatchChoices(
+    LeftGraph: dict[str, dict[str, object]], RightGraph: dict[str, dict[str, object]]
+) -> dict[str, list[str]]:
+    ByShape: dict[tuple[str, int], list[str]] = {}
     for Target, Entry in RightGraph.items():
-        ByShape.setdefault((Entry["class"], Entry["size"]), []).append(Target)
+        Shape = ReadShape(Entry)
+        ByShape.setdefault(Shape, []).append(Target)
     return {
-        Ident: sorted(ByShape.get((Record["class"], Record["size"]), []))
+        Ident: sorted(ByShape.get(ReadShape(Record), []))
         for Ident, Record in LeftGraph.items()
     }
+
+
+# validated shapes ensure untrusted records cannot supply unhashable lookup keys
+def ReadShape(Record: dict[str, object]) -> tuple[str, int]:
+    ClassName = Record.get("class")
+    SizeValue = Record.get("size")
+    if not isinstance(ClassName, str) or type(SizeValue) is not int or SizeValue < 0:
+        raise ValueError(
+            "alignment requires class strings and nonnegative integer sizes"
+        )
+    return ClassName, SizeValue

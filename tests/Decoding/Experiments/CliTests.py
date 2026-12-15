@@ -51,3 +51,5 @@ def TestFileCli():
             text=True,
         )
         assert Result.returncode == 2
+        assert loads(Target.read_text()) == {"ranked": []}
+        assert "UnboundLocalError" not in Result.stderr
