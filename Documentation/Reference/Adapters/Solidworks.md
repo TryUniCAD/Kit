@@ -373,6 +373,9 @@ The resolved-feature grammar includes class definitions and object references.
 The archive map changes as records are read.
 Structural edits require consistent identifiers and map indices.
 See [feature resolution](SolidworksFeatures.md) for the observed grammar.
+See the [historical decode evidence](../../../re/solidworks/measurements/VerifiedDecodeEvidence/README.md)
+for neutral models recorded in a prior research build.
+Those observations do not extend the current adapter's supported scope.
 
 The `moCompFeature_c` record supplies feature-tree ordering information in the documented research families.
 Do not infer rebuild order from physical stream order alone.

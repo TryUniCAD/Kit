@@ -14,8 +14,14 @@ The deleted vendor listing remains in historical Git objects and is not restored
 An independently reviewed subset of historical research records from #120 is
 also imported with [source hashes and limitations](../../../re/solidworks/measurements/VerifiedDecodeEvidence/ImportProvenance.md).
 The repository and contribution guidance now require license verification and
-preservation of third-party attribution. The source PR's proposed removal of
-historical Fusion notices and remaining branding changes remain unverified.
+preservation of third-party attribution. The original source's naming cleanup
+describes values already adopted by main; the maintained
+[attribution change](../Policy/ProjectAttribution.md) records them.
+Its proposed historical Fusion notice removals are deliberately not imported:
+current contribution guidance requires resolving conflicting notices before
+changing them. Existing notice bytes and copyright attribution remain intact.
+This is an explicit retained-policy disposition, not a claim that those notices
+were relicensed or their removal was verified.
 
 The separate README progress consumer must be reconciled with the new project
 categories before claiming consistent progress counts. Current-head CI, configured
