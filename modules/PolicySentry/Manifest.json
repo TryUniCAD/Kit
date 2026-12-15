@@ -1,7 +1,7 @@
 {
   "upstream": "policy-sentry 0.13.2",
   "upstream_sdist_sha256": "db2b39f92989077f83fc4dd1d064e3ff20b69cfed82168ebdc060e7dce292e77",
-  "patch_sha256": "fc17d13567ac2e099de78903ba64f3a586f215e9773de6d15812324d41155894",
+  "patch_sha256": "8ae79f9149f147f4139e445ed3fed7d53407e9cfffaf0b4cd3993d44ed1c08bc",
   "files": {
     "LICENSE": "8f58ee5cf1f49256f795c596934baf3e7baa20c91d51cd77dbc6a8151a60384d",
     "README.md": "7044fcb07f25a312703f8afe456a35dd15cff969407b4da662380e06dcd84dec",
@@ -49,7 +49,7 @@
     "policy_sentry/writing/sid_group.py": "c7e096274ebdd6ea8f5d2d221f693cfbbb895a31d809ae67f0f56c0cfdf2b335",
     "policy_sentry/writing/template.py": "569ebf2c5ef89e965f5a92b1dd0d97db6500f2eb71f7f66d5d4cd2b1a919f643",
     "policy_sentry/writing/validate.py": "bb1ececab86615a04c892caeb057ac03832a9e7d8d525365e22b1cd125c97921",
-    "pyproject.toml": "ef9258f795d07784a07ffb7e59faa1e4388dc390fb32550f5aec1b497c5d5b79",
+    "pyproject.toml": "42bfc5acb75604177fd05c3712039b630ffe22d1f48d547613eede6366826c4f",
     "setup.py": "745af2dbfcb58603e9ce34d85ae8153c3eb09011506fa6742fe4019917e6822f"
   }
 }

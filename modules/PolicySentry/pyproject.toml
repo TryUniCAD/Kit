@@ -69,3 +69,13 @@ omit = [
     "*/examples/*",
     "utils/*",
 ]
+
+[tool.uv]
+exclude-newer = "7 days"
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "setup.py" },
+    { file = "setup.cfg" },
+    { dir = "src" },
+    { file = "Manifest.json" },
+]

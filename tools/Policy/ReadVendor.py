@@ -11,7 +11,7 @@ from tools.Policy.RunGitCommand import RunGitCommand
 KVendorPrefix = "modules/PolicySentry/"
 
 # the pinned manifest requires reviewed policy changes for every source inventory update
-KManifestHash = "ccfb7ab1a3dba728b0a62c1627aa48dabd32b880505ef81b448d8af2020deff0"
+KManifestHash = "518f1a71169fef1d9755f859b784748047ae66a1915a292e757d28aba6d8f5e7"
 
 
 # immutable git objects keep path exemptions bound to the exact reviewed source inventory

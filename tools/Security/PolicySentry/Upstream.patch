@@ -198,6 +198,19 @@
 -            logger.critical(schema_error)
 +        except (IndexError, AttributeError, TypeError):
 +            logger.critical(str(schema_error).encode("unicode_escape").decode("ascii").replace("\r", "\\r").replace("\n", "\\n"))
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -71,0 +72,10 @@
++
++[tool.uv]
++exclude-newer = "7 days"
++cache-keys = [
++    { file = "pyproject.toml" },
++    { file = "setup.py" },
++    { file = "setup.cfg" },
++    { dir = "src" },
++    { file = "Manifest.json" },
++]
 --- a/setup.py
 +++ b/setup.py
 @@ -11 +11 @@
