@@ -225,6 +225,7 @@ flowchart LR
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   A08c-MoveBody["A08c-MoveBody: Move"]
+  NormalPrHandoffs["NormalPrHandoffs: Normal PR handoffs"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
