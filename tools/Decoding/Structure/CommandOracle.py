@@ -7,41 +7,29 @@
 # to you under it immediately and permanently.
 
 from json import dumps, loads
-from math import isfinite as IsFinite
 from subprocess import run, TimeoutExpired
+from typing import cast as CastValue
 
-from tools.Decoding.Structure.CheckCommand import CheckCommand
+from tools.Decoding.Structure.ReadCommand import ReadCommand
 
 
 # explicit exit semantics prevent infrastructure failures from becoming reproduction evidence
 class CommandOracle:
 
     # command arguments are passed directly so research executables need no shell interpolation
-    def __init__(Instance, Command, Timeout=30):
-        if (
-            not isinstance(Command, (list, tuple))
-            or not Command
-            or any(
-                not isinstance(Argument, str) or not Argument for Argument in Command
-            )
-            or not isinstance(Timeout, (int, float))
-            or not IsFinite(Timeout)
-            or Timeout <= 0
-        ):
-            raise ValueError("predicate command and positive timeout required")
-        CheckCommand(list(Command))
-        Instance.Command = list(Command)
-        Instance.Timeout = Timeout
+    def __init__(self, Command: object, Timeout: object = 30) -> None:
+        super().__init__()
+        self.Command, self.Timeout = ReadCommand(Command, Timeout)
 
     # failing executions must identify the exact failure being preserved
-    def __call__(Instance, History):
+    def __call__(self, History: object) -> dict[str, object]:
         try:
             Result = run(
-                Instance.Command,
+                self.Command,
                 input=dumps({"history": History}),
                 capture_output=True,
                 text=True,
-                timeout=Instance.Timeout,
+                timeout=self.Timeout,
                 check=False,
             )
         except (OSError, TimeoutExpired) as Error:
@@ -51,15 +39,15 @@ class CommandOracle:
         if Result.returncode != 1:
             raise ValueError(f"predicate infrastructure exit {Result.returncode}")
         try:
-            Payload = loads(Result.stdout)
+            RawPayload: object = loads(Result.stdout)
         except ValueError as Error:
             raise ValueError(
                 "failing predicate stdout must be signature JSON"
             ) from Error
-        if (
-            not isinstance(Payload, dict)
-            or not isinstance(Payload.get("signature"), str)
-            or not Payload["signature"]
-        ):
+        if not isinstance(RawPayload, dict):
             raise ValueError("failing predicate requires a nonempty signature")
-        return {"failed": True, "signature": Payload["signature"]}
+        Payload = CastValue(dict[str, object], RawPayload)
+        Signature = Payload.get("signature")
+        if not isinstance(Signature, str) or not Signature:
+            raise ValueError("failing predicate requires a nonempty signature")
+        return {"failed": True, "signature": Signature}
