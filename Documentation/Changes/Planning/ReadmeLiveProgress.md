@@ -39,6 +39,6 @@ Its relative links and retained README contract strings were checked without exe
 Process tests have not run locally, under the repository execution policy.
 Current-head CI and configured review remain pending on [PR #555](https://github.com/TryUniCAD/Kit/pull/555).
 The scheduled workflow requires the repository project-read secret before unattended refresh can succeed.
-The review dispatch returned HTTP 422 because Actions is disabled for the repository.
-This external restriction blocks remote CI, configured review and scheduled refresh until an administrator restores availability.
+The initial review dispatch returned HTTP 422 because Actions was disabled for the repository.
+Later pull request checks ran, but the progress workflow and credential still require verification.
 See the [disabled Actions finding](../../Gotchas/Planning/DisabledProgressActions.md).

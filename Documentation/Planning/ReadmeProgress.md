@@ -50,7 +50,8 @@ Each scope has equal weight. Percentages do not measure implementation effort or
 
 GitHub Actions must be enabled for the repository.
 The initial delivery found Actions disabled; workflow dispatch returned HTTP 422.
-A repository administrator must restore availability before the schedule, CI or configured review can execute.
+Later pull request checks have run, but this does not establish that the progress
+workflow or its project credential is configured. Verify a refresh after merge.
 
 Add the repository Actions secret `PROGRESS_PROJECT_TOKEN` with read access to the organization project.
 A classic token needs `read:project`; grant only additional permissions needed for the project's visibility.
