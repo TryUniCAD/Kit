@@ -445,7 +445,11 @@ validated DAG, so changed upstream artifact hashes invalidate downstream entries
 See the [experiment input schemas](../../../tools/Decoding/Experiments/Readme.md).
 An `align` request adds `operation: "align"`, `left` and `right` arrays of
 `{id, class, size, owner?, refs?}` records, and optional `max_states`.
-The standalone alignment command accepts two JSON files:
+The standalone structure command confines input and output paths to its workspace.
+The workspace defaults to the current directory; pass `--workspace PATH` before
+the route to select another directory. Traversal and symlinks resolving outside
+that workspace are refused. Output must be a new file, so an input or prior result
+cannot be overwritten. The standalone alignment command accepts two JSON files:
 
 ```sh
 uv run --locked python -m tools.Decoding.Structure.RunStructure align \

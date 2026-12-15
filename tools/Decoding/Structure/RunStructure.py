@@ -14,11 +14,29 @@ from tools.Decoding.Structure.ReduceHistory import ReduceHistory
 from tools.Decoding.Structure.CommandOracle import CommandOracle
 
 
+# resolved paths cannot leave the declared workspace through traversal or symlinks
+def WorkspacePath(Workspace: Path, NameText: str) -> Path:
+    Candidate = Path(NameText)
+    Resolved = (Workspace / Candidate).resolve()
+    if not Resolved.is_relative_to(Workspace) or Resolved == Workspace:
+        raise ValueError("path must stay inside workspace")
+    return Resolved
+
+
+# an existing directory defines the permitted file boundary for this invocation
+def OpenWork(WorkPath: Path) -> Path:
+    Workspace = WorkPath.resolve(strict=True)
+    if not Workspace.is_dir():
+        raise ValueError("workspace must be a directory")
+    return Workspace
+
+
 # one offline entry point makes graph analysis reproducible from archived json files
-def MainEntry():
+def MainEntry() -> None:
     Parser = ArgumentParser(
         description="Offline structure alignment and failure reduction"
     )
+    Parser.add_argument("--workspace", type=Path, default=Path.cwd())
     Commands = Parser.add_subparsers(dest="action", required=True)
     Aligner = Commands.add_parser("align")
     Aligner.add_argument("--left", required=True)
@@ -34,14 +52,22 @@ def MainEntry():
         Command.add_argument("--output", required=True)
     Options = Parser.parse_args()
     try:
+        Workspace = OpenWork(Options.workspace)
+        OutputPath = WorkspacePath(Workspace, Options.output)
         if Options.action == "align":
             Result = AlignGraphs(
-                loads(Path(Options.left).read_text()),
-                loads(Path(Options.right).read_text()),
+                loads(
+                    WorkspacePath(Workspace, Options.left).read_text(encoding="utf-8")
+                ),
+                loads(
+                    WorkspacePath(Workspace, Options.right).read_text(encoding="utf-8")
+                ),
                 Options.MaxStates,
             )
         else:
-            Payload = loads(Path(Options.input).read_text())
+            Payload = loads(
+                WorkspacePath(Workspace, Options.input).read_text(encoding="utf-8")
+            )
             Result = ReduceHistory(
                 Payload["history"],
                 CommandOracle(Options.predicate, Options.timeout),
@@ -49,7 +75,8 @@ def MainEntry():
                 Payload.get("simplifications", []),
                 Options.MaxEvals,
             )
-        Path(Options.output).write_text(dumps(Result, indent=2, allow_nan=False) + "\n")
+        with OutputPath.open("x", encoding="utf-8") as OutputFile:
+            OutputFile.write(dumps(Result, indent=2, allow_nan=False) + "\n")
     except (ValueError, KeyError, TypeError, OSError) as Error:
         Parser.error(str(Error))
 

@@ -29,11 +29,11 @@ def RunExperiments():
             "prioritize": RankFeatures,
         }
         Result = Methods[Request["operation"]](Request)
+        with Options.output.open("w", encoding="utf-8") as Stream:
+            dump(Result, Stream, indent=2, sort_keys=True)
+            Stream.write("\n")
     except (ValueError, KeyError, TypeError, ZeroDivisionError, OSError) as Error:
         Parser.error(str(Error))
-    with Options.output.open("w", encoding="utf-8") as Stream:
-        dump(Result, Stream, indent=2, sort_keys=True)
-        Stream.write("\n")
 
 
 if __name__ == "__main__":

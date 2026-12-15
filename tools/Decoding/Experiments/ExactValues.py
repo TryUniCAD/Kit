@@ -10,7 +10,7 @@ from fractions import Fraction
 
 
 # exact arithmetic prevents rounding from rescuing an incorrect hypothesis
-def ExactValue(Value):
+def ExactValue(Value: object) -> Fraction:
     if isinstance(Value, bool) or not isinstance(Value, (int, str)):
         raise ValueError("numbers must be integers or rational strings")
     return Fraction(Value)

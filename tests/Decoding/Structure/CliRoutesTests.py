@@ -8,7 +8,7 @@
 
 from json import dumps, loads
 from pathlib import Path
-from subprocess import run
+from subprocess import CompletedProcess, run
 from sys import executable
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -26,7 +26,13 @@ class CliRoutesTests(TestCase):
             InputPath = Path(Folder) / "input.json"
             OutputPath = Path(Folder) / "output.json"
             InputPath.write_text(dumps([MakeRecord("entry")]))
-            BaseArgs = [executable, "-m", "tools.Decoding.Structure.RunStructure"]
+            BaseArgs = [
+                executable,
+                "-m",
+                "tools.Decoding.Structure.RunStructure",
+                "--workspace",
+                Folder,
+            ]
             Result = run(
                 BaseArgs
                 + [
@@ -45,8 +51,13 @@ class CliRoutesTests(TestCase):
             Self.assertEqual(
                 loads(OutputPath.read_text())["matches"], {"entry": "entry"}
             )
+            OutputPath.unlink()
             InputPath.write_text(dumps({"history": [{"id": "failure"}]}))
-            Script = 'import sys,json; value=json.load(sys.stdin); print(json.dumps({"signature":"nonempty"})); sys.exit(1 if value["history"] else 0)'
+            ScriptPath = Path(Folder) / "predicate.py"
+            ScriptPath.write_text(
+                'import sys,json; value=json.load(sys.stdin); print(json.dumps({"signature":"nonempty"})); sys.exit(1 if value["history"] else 0)',
+                encoding="utf-8",
+            )
             Result = run(
                 BaseArgs
                 + [
@@ -59,8 +70,7 @@ class CliRoutesTests(TestCase):
                     "nonempty",
                     "--predicate",
                     executable,
-                    "-c",
-                    Script,
+                    str(ScriptPath),
                 ],
                 capture_output=True,
                 text=True,
@@ -69,3 +79,54 @@ class CliRoutesTests(TestCase):
             Self.assertEqual(
                 loads(OutputPath.read_text())["history"], [{"id": "failure"}]
             )
+
+
+# the public process rejects escapes and preserves existing output files
+def TestWorkPaths() -> None:
+    with TemporaryDirectory() as Folder:
+        RootPath = Path(Folder)
+        WorkPath = RootPath / "workspace"
+        WorkPath.mkdir()
+        SourcePath = WorkPath / "input.json"
+        SourcePath.write_text(dumps([MakeRecord("entry")]), encoding="utf-8")
+        OutsidePath = RootPath / "outside.json"
+        OutsidePath.write_text(SourcePath.read_text(encoding="utf-8"), encoding="utf-8")
+        OutputPath = WorkPath / "output.json"
+        BaseArgs = [
+            executable,
+            "-m",
+            "tools.Decoding.Structure.RunStructure",
+            "--workspace",
+            str(WorkPath),
+            "align",
+        ]
+
+        # each probe invokes the public cli with a separate input and output
+        def Invoke(LeftPath: str, OutputPath: str) -> CompletedProcess[str]:
+            return run(
+                BaseArgs
+                + [
+                    "--left",
+                    LeftPath,
+                    "--right",
+                    str(SourcePath),
+                    "--output",
+                    OutputPath,
+                ],
+                capture_output=True,
+                text=True,
+            )
+
+        assert Invoke(str(SourcePath), str(OutputPath)).returncode == 0
+        Previous = OutputPath.read_bytes()
+        assert Invoke(str(SourcePath), str(OutputPath)).returncode != 0
+        assert OutputPath.read_bytes() == Previous
+        assert Invoke(str(OutsidePath), str(WorkPath / "other.json")).returncode != 0
+        assert Invoke("../outside.json", str(WorkPath / "other.json")).returncode != 0
+        assert Invoke(str(SourcePath), str(RootPath / "escape.json")).returncode != 0
+        LinkPath = WorkPath / "link.json"
+        try:
+            LinkPath.symlink_to(OutsidePath)
+        except OSError:
+            return
+        assert Invoke(str(LinkPath), str(WorkPath / "other.json")).returncode != 0

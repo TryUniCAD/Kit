@@ -51,19 +51,26 @@ def TestCacheCli():
         Report = JsonDecode(ReportPath.read_text())[0]
         assert Report["calls"] == 1
         assert Report["cache_hits"] == 1
-        Command[Command.index("test")] = "changed"
-        Result = RunProcess(Command, capture_output=True, text=True, timeout=30)
-        assert Result.returncode == 0, Result.stderr
-        Report = JsonDecode(ReportPath.read_text())[0]
-        assert Report["calls"] == 1
-        assert Report["cache_hits"] == 0
-        Request = JsonDecode(InputPath.read_text())
-        Request["max_states"] = 2
-        InputPath.write_text(JsonEncode(Request))
-        Process = RunProcess(Command, capture_output=True, text=True, timeout=30)
-        assert Process.returncode == 0, Process.stderr
-        Result = JsonDecode(OutputPath.read_text())
-        assert Result["states"] == 2
-        assert Result["complete"] is False
-        for FieldName in ("matches", "ambiguous", "unmatched_left", "unmatched_right"):
-            assert not Result[FieldName]
+        AssertCacheMut(Command, InputPath, OutputPath, ReportPath)
+
+
+# version and input changes invalidate cached evidence at the public process boundary
+def AssertCacheMut(
+    Command: list[str], InputPath: FilePath, OutputPath: FilePath, ReportPath: FilePath
+) -> None:
+    Command[Command.index("test")] = "changed"
+    Result = RunProcess(Command, capture_output=True, text=True, timeout=30)
+    assert Result.returncode == 0, Result.stderr
+    Report = JsonDecode(ReportPath.read_text())[0]
+    assert Report["calls"] == 1
+    assert Report["cache_hits"] == 0
+    Request = JsonDecode(InputPath.read_text())
+    Request["max_states"] = 2
+    InputPath.write_text(JsonEncode(Request))
+    Process = RunProcess(Command, capture_output=True, text=True, timeout=30)
+    assert Process.returncode == 0, Process.stderr
+    Result = JsonDecode(OutputPath.read_text())
+    assert Result["states"] == 2
+    assert Result["complete"] is False
+    for FieldName in ("matches", "ambiguous", "unmatched_left", "unmatched_right"):
+        assert not Result[FieldName]

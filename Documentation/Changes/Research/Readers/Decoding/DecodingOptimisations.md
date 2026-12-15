@@ -35,3 +35,5 @@ Preserved source notices follow the user's explicit instruction; existing upstre
 
 Delivery: [PR #537](https://github.com/TryUniCAD/Kit/pull/537).
 The 58 distinct integration checks passed on implementation `72b1ec4` against upstream base `218701b09`.
+
+The standalone structure CLI confines input and new output files to the current directory or its explicit `--workspace` directory. Existing outputs and paths resolving outside that boundary are refused. Public process checks exercise the two routes, traversal, outside paths and existing outputs; symlink escape is checked when the host permits creating a symlink. This boundary does not sandbox the explicitly trusted predicate executable.
