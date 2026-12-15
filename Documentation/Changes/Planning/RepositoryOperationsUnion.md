@@ -26,3 +26,6 @@ review, project delivery-link transfer and merge-group acceptance remain open.
 The four pinned source heads are retained as ancestors. Planning sources were
 reconciled and generated views rebuilt; further process and remote checks are
 recorded in the delivery PR.
+The initial Windows decoder status process timed out while reading captured output;
+[the gotcha](../../Gotchas/Planning/DecoderStatusProcessPipeTimeout.md) records the
+observed boundary and the missing current revision evidence.
