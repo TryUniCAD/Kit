@@ -6,17 +6,22 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from fractions import Fraction
+
 from tools.Decoding.Experiments.ExactValues import ExactValue
+from tools.Decoding.Experiments.FormulaTypes import KFormula
 
 
 # one evaluator keeps search and independent confirmation semantically identical
-def EvalFormula(Formula, Values):
-    First = Values[Formula["inputs"][0]]
-    if Formula["kind"] in ("identity", "affine"):
-        return First * ExactValue(Formula["scale"]) + ExactValue(Formula["offset"])
-    Second = Values[Formula["inputs"][1]]
-    if Formula["kind"] == "sum":
+def EvalFormula(FormData: KFormula, Values: dict[str, Fraction]) -> Fraction:
+    First = Values[FormData["inputs"][0]]
+    if FormData["kind"] in ("identity", "affine"):
+        if "scale" not in FormData or "offset" not in FormData:
+            raise KeyError("formula requires scale and offset")
+        return First * ExactValue(FormData["scale"]) + ExactValue(FormData["offset"])
+    Second = Values[FormData["inputs"][1]]
+    if FormData["kind"] == "sum":
         return First + Second
-    if Formula["kind"] == "product":
+    if FormData["kind"] == "product":
         return First * Second
     raise ValueError("unknown formula kind")

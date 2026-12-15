@@ -12,24 +12,35 @@ from tools.Decoding.Experiments.HasVariation import HasVariation
 from tools.Decoding.Experiments.FieldTypes import FieldType
 from tools.Decoding.Experiments.FormulaLibrary import GenerateForms
 from tools.Decoding.Experiments.IsFormulaMatch import IsFormulaMatch
+from tools.Decoding.Experiments.FormulaTypes import KFormula, SearchResult
+from tools.Decoding.Experiments.ReadJson import ReadArray, ReadObject
 
 
 # finite exact search reports research candidates without claiming vendor proof
-def SearchFormulas(Request):
+def SearchFormulas(Request: dict[str, object]) -> SearchResult:
     Inputs = {
-        FieldName: FieldType(Value) for FieldName, Value in Request["inputs"].items()
+        FieldName: FieldType(ReadObject(Value))
+        for FieldName, Value in ReadObject(Request["inputs"]).items()
     }
-    Target = FieldType(Request["target"])
-    Training = ReadSamples(Request["training"], Inputs, Target)
-    Holdout = ReadSamples(Request["holdout"], Inputs, Target)
+    Target = FieldType(ReadObject(Request["target"]))
+    Training = ReadSamples(
+        [ReadObject(Value) for Value in ReadArray(Request["training"])], Inputs, Target
+    )
+    Holdout = ReadSamples(
+        [ReadObject(Value) for Value in ReadArray(Request["holdout"])], Inputs, Target
+    )
     CheckSamples(Training, Holdout)
     Budget = Request.get("budget", 1000)
     if type(Budget) is not int or Budget < 1:
         raise ValueError("budget must be positive integer")
-    Accepted, Rejected, Tested = [], 0, 0
+    Accepted: list[KFormula] = []
+    Rejected, Tested = 0, 0
     Truncated = False
     for Formula in GenerateForms(
-        Inputs, Target, Request.get("scales", []), Request.get("offsets", ["0"])
+        Inputs,
+        Target,
+        [ReadObject(Value) for Value in ReadArray(Request.get("scales", []))],
+        ReadArray(Request.get("offsets", ["0"])),
     ):
         if Tested == Budget:
             Truncated = True

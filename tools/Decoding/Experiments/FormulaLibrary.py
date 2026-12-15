@@ -6,12 +6,20 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from collections.abc import Iterator
 from itertools import combinations
 from tools.Decoding.Experiments.ExactValues import ExactValue
+from tools.Decoding.Experiments.FieldTypes import FieldType
+from tools.Decoding.Experiments.FormulaTypes import KFormula
 
 
 # a fixed bounded grammar prevents sample specific expressions from overfitting
-def GenerateForms(Inputs, Target, Scales, Offsets):
+def GenerateForms(
+    Inputs: dict[str, FieldType],
+    Target: FieldType,
+    Scales: list[dict[str, object]],
+    Offsets: list[object],
+) -> Iterator[KFormula]:
     for First in sorted(Inputs):
         if Inputs[First].Units == Target.Units:
             yield {"kind": "identity", "inputs": [First], "scale": "1", "offset": "0"}

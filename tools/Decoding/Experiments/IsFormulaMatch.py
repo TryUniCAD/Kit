@@ -7,12 +7,16 @@
 # to you under it immediately and permanently.
 
 from tools.Decoding.Experiments.EvalFormula import EvalFormula
+from tools.Decoding.Experiments.FieldTypes import FieldType
+from tools.Decoding.Experiments.FormulaTypes import KFormula, KSample
 
 
 # each formula evaluation should occur only once before rejecting its first counterexample
-def IsFormulaMatch(Formula, Samples, Target):
-    for Ident, Values, Output in Samples:
-        Predicted = EvalFormula(Formula, Values)
+def IsFormulaMatch(
+    FormData: KFormula, Samples: list[KSample], Target: FieldType
+) -> bool:
+    for _, Values, Output in Samples:
+        Predicted = EvalFormula(FormData, Values)
         if not Target.IsValid(Predicted) or Predicted != Output:
             return False
     return True
