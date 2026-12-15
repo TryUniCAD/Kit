@@ -377,8 +377,8 @@
 <rect x="610.0" y="4301" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: See source</title></rect>
 <text x="16" y="4348">ProjectDecoderStatuses · Separate project categories and automatic decoder …</text>
 <text x="16" y="4362" fill="#66615b" font-size="10">blocked · Stephen316</text>
-<rect x="610.0" y="4337" width="62.0" height="22" rx="2" fill="#8b554e"><title>ProjectDecoderStatuses: Live category migration preserves Done and ownership; actual decoder lifecycle publishes workflow states with retry receipts; process-boundary CI and configured current-head review</title></rect>
+<rect x="610.0" y="4337" width="62.0" height="22" rx="2" fill="#8b554e"><title>ProjectDecoderStatuses: See source for migration, publication and acceptance</title></rect>
 <text x="16" y="4384">NormalPrHandoffs · Normal PR handoffs</text>
 <text x="16" y="4398" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="610.0" y="4373" width="62.0" height="22" rx="2" fill="#9b773f"><title>NormalPrHandoffs: See source; CI and approval pending</title></rect>
+<rect x="610.0" y="4373" width="62.0" height="22" rx="2" fill="#9b773f"><title>NormalPrHandoffs: See source; CI and configured approval pending</title></rect>
 </g></svg>

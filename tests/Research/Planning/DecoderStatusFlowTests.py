@@ -7,7 +7,7 @@ from sys import executable as PythonExec
 from tests.Research.Inference.Scope.FeatureCatalogueTests import KCatalogue
 
 
-# the public decoder and saved-run command must retain retryable progress when project credentials are unavailable
+# the public decoder and saved run command must retain retryable progress when project credentials are unavailable
 def CheckStatusFlow(TmpPath: FilePath) -> None:
     RootPath = FilePath(__file__).resolve().parents[3]
     RunPath = TmpPath / "DecoderRun"
