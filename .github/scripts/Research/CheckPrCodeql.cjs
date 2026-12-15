@@ -3,7 +3,7 @@ const { IsResearchPr } = require("./SelectPrResearch.cjs");
 // Limit this temporary transition to its reviewed pull request revision.
 const Transition = Object.freeze({
   pull: 601,
-  head: "6131c21f57335cac1c7cbde061d085ebce312182",
+  head: "5472526141539535a26fd1fa86499efd92f70c1d",
   headRef: "codex/consolidate-capture-operations",
   acceptedWorkflow: "b93a1bb8f213cb967b52ce32153b53d3971c82e5",
   candidateWorkflow: "d036869ab47cb45a81580d535614e9e4a387bb45",

@@ -12,6 +12,22 @@ const cases = [
   ["wrong head repo", { headRepo: "Other/Kit" }],
   ["wrong head ref", { liveRef: "other" }],
   ["wrong base ref", { baseRef: "other" }],
+  [
+    "stale target 6131",
+    {
+      eventHead: "6131c21f57335cac1c7cbde061d085ebce312182",
+      liveHead: "6131c21f57335cac1c7cbde061d085ebce312182",
+      parents: [base.base, "6131c21f57335cac1c7cbde061d085ebce312182"],
+    },
+  ],
+  [
+    "tampered target 547",
+    {
+      eventHead: "5472526141539535a26fd1fa86499efd92f70c1e",
+      liveHead: "5472526141539535a26fd1fa86499efd92f70c1e",
+      parents: [base.base, "5472526141539535a26fd1fa86499efd92f70c1e"],
+    },
+  ],
   ["wrong pr", { number: 602 }],
   ["event head", { eventHead: "f".repeat(40) }],
   ["event base", { eventBase: "f".repeat(40) }],

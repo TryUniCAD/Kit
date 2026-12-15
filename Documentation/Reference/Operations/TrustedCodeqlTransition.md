@@ -9,7 +9,7 @@ Exit requires process-boundary refusal checks, actual current-head CI and
 configured approval. Candidate queue acceptance remains separate.
 
 The verifier permits the changed workflow only for PR #601 head
-`6131c21f57335cac1c7cbde061d085ebce312182`, with accepted workflow blob
+`5472526141539535a26fd1fa86499efd92f70c1d`, with accepted workflow blob
 `b93a1bb8f213cb967b52ce32153b53d3971c82e5` and proposed blob
 `d036869ab47cb45a81580d535614e9e4a387bb45`. It checks the current default
 branch, both merge parents, live PR identity, and pinned policy objects at the
