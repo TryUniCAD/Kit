@@ -6,6 +6,11 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from fractions import Fraction
+from typing import Literal, cast as CastValue
+
+from tools.Decoding.Experiments.DecodeField import DecodeField
+
 from tools.Decoding.Experiments.ExactValues import ExactValue
 
 
@@ -13,38 +18,40 @@ from tools.Decoding.Experiments.ExactValues import ExactValue
 class FieldType:
 
     # invalid representations must fail before hypotheses can be tested
-    def __init__(Instance, Record):
-        Instance.Width = Record["width"]
-        Instance.Signed = Record["signed"]
-        Instance.Endian = Record["endian"]
-        Instance.Units = Record["unit"]
-        if type(Instance.Width) is not int or Instance.Width not in (8, 16, 32, 64):
+    def __init__(self, Record: dict[str, object]) -> None:
+        super().__init__()
+        Width = Record["width"]
+        Signed = Record["signed"]
+        Endian = Record["endian"]
+        Units = Record["unit"]
+        if type(Width) is not int or Width not in (8, 16, 32, 64):
             raise ValueError("width must be 8 16 32 or 64")
-        if type(Instance.Signed) is not bool or Instance.Endian not in (
-            "little",
-            "big",
-        ):
+        if type(Signed) is not bool or Endian not in ("little", "big"):
             raise ValueError("invalid signedness or endian")
-        if not isinstance(Instance.Units, str) or not Instance.Units:
+        if not isinstance(Units, str) or not Units:
             raise ValueError("unit must be nonempty")
+        self.Width: int = Width
+        self.Signed: bool = Signed
+        self.Endian: Literal["little", "big"] = Endian
+        self.Units = Units
 
     # overflow and fractional integers cannot explain a typed integer field
-    def IsValid(Instance, Value):
-        Lower = -(2 ** (Instance.Width - 1)) if Instance.Signed else 0
-        Upper = 2 ** (Instance.Width - int(Instance.Signed))
+    def IsValid(self, Value: Fraction) -> bool:
+        Lower = -(2 ** (self.Width - 1)) if self.Signed else 0
+        Upper = 2 ** (self.Width - int(self.Signed))
         return Value.denominator == 1 and Lower <= Value < Upper
 
     # byte evidence must use the declared representation rather than host defaults
-    def DecodeValue(Instance, Value):
+    def DecodeValue(self, Value: object) -> Fraction:
         if isinstance(Value, dict):
-            Payload = bytes.fromhex(Value["hex"])
-            if len(Payload) * 8 != Instance.Width:
-                raise ValueError("byte width mismatch")
-            Result = ExactValue(
-                int.from_bytes(Payload, Instance.Endian, signed=Instance.Signed)
+            Result = DecodeField(
+                CastValue(dict[str, object], Value),
+                self.Width,
+                self.Endian,
+                self.Signed,
             )
         else:
             Result = ExactValue(Value)
-        if not Instance.IsValid(Result):
+        if not self.IsValid(Result):
             raise ValueError("value outside field type")
         return Result
