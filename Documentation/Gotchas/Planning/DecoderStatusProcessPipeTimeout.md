@@ -19,8 +19,8 @@ not current-head acceptance evidence.
 
 ## Workaround
 
-The process fixture supplies an unavailable verifier and a fail-closed native
-case boundary before importing the runner. Its guard probe verifies both bindings
-in a separate process. The real verifier retains an `api_unavailable` report and
+The process fixture supplies an unavailable verifier, refuses remote dispatch,
+and blocks application setup and native cases before importing the runner. Its
+guard probe verifies these bindings in a separate process. The verifier retains an `api_unavailable` report and
 false qualification flags. Keep the 150 second deadline and status assertions;
 this fixture does not establish native verification or conversion acceptance.
