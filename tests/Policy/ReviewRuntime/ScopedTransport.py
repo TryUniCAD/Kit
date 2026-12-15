@@ -39,6 +39,7 @@ def CheckTransport() -> None:
     assert "requires_openai_auth=true" in Provider
     assert "request_max_retries=0" in Provider
     assert "stream_max_retries=0" in Provider
+    assert "supports_websockets=false" in Provider
     assert "model_context_window=872000" in SysTools.argv
     assert "context_management" in SysTools.argv
     assert "token_budget" in SysTools.argv
@@ -46,6 +47,18 @@ def CheckTransport() -> None:
 
 # fixture report files and process exits exercise finalization without exposing a live account
 def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
+    if CaseName == "http_failure":
+        print(
+            JsonTools.dumps({"type": "error", "message": "fixture credential"}),
+            flush=True,
+        )
+        print(
+            JsonTools.dumps(
+                {"type": "turn.failed", "error": {"message": "fixture credential"}}
+            ),
+            flush=True,
+        )
+        raise SystemExit(1)
     if CaseName == "blocking":
         Report["findings"] = [
             {

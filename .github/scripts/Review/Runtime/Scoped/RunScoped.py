@@ -40,7 +40,7 @@ def RunScoped(
             (
                 'model_providers.scoped={name="OpenAI",requires_openai_auth=true,'
                 + 'wire_api="responses",request_max_retries=0,stream_max_retries=0,'
-                + "supports_websockets=true}"
+                + "supports_websockets=false}"
             ),
             "-c",
             "model_context_window=872000",

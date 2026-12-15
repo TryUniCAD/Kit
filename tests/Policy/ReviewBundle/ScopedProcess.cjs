@@ -213,6 +213,7 @@ try {
       "category",
       "event_category",
       "malicious_category",
+      "http_failure",
       "timeout",
     ]) {
       fs.rmSync(path.join(root, "ReviewOutput/Report.json"), { force: true });
@@ -290,6 +291,23 @@ try {
         );
       }
 
+      if (scenario === "http_failure") {
+        const diagnostics = fs.readFileSync(
+          path.join(root, "ReviewOutput/Diagnostics.json"),
+          "utf8",
+        );
+        assert.equal(
+          (
+            JSON.stringify(report) +
+            JSON.stringify(usage) +
+            diagnostics
+          ).includes("fixture credential"),
+          false,
+        );
+        assert.equal(usage.execution_status, "failed");
+        assert.equal(usage.failure_category, "unknown");
+        assert.equal(report.scope_matches, false);
+      }
       if (scenario === "success" || scenario === "approved") {
         assert.equal(report.score, 5);
         assert.equal(report.scope_matches, true);

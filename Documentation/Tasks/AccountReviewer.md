@@ -280,3 +280,5 @@ Scope selection reduces avoidable budget consumption but cannot guarantee provid
 ## Runtime failure categories
 
 Adaptive review records a fixed failure category and guarded event counters when available. Unknown values remain unknown; freeform provider errors and stderr are not retained. The receipt cannot recover earlier discarded details or establish approval. See [scoped failure categories](../Changes/Review/Runtime/ScopedFailureCategories.md).
+
+Adaptive scoped assessments use streaming HTTP for the configured Responses provider with zero transport retries. See [scoped HTTP transport](../Changes/Review/Runtime/ScopedHttpTransport.md).
