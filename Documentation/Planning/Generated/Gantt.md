@@ -225,6 +225,7 @@ flowchart LR
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   A08c-MoveBody["A08c-MoveBody: Move"]
+  PolicySentryStdlibBackport["PolicySentryStdlibBackport: Strict JSON backport for policy-sentry scanner dependency"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

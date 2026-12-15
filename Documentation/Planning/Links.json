@@ -2665,6 +2665,20 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/509",
       "Exit": "See source"
+    },
+    {
+      "Id": "PolicySentryStdlibBackport",
+      "Name": "Strict JSON backport for policy-sentry scanner dependency",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex T3 t3-0b200c2b-a55596f5c07209c7",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Dependencies/PolicySentryBackport.md",
+      "Branch": "t3/policy-sentry-stdlib-backport",
+      "Exit": "Verify source provenance and policy enforcement, scanner behavior and security coverage; pass current-head review and CI and full native candidate acceptance",
+      "Blocker": "Current-head remote review and CI, candidate OSV and cross-platform acceptance pending; source PRs remain independent"
     }
   ],
   "Dependencies": {

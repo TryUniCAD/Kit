@@ -1,0 +1,72 @@
+--- a/README.md
++++ b/README.md
+@@ -479 +478,0 @@
+-
+--- a/policy_sentry/bin/version.py
++++ b/policy_sentry/bin/version.py
+@@ -2 +2 @@
+-__version__ = "0.13.2"
++__version__ = "0.13.2+kit.1"
+--- a/policy_sentry/shared/iam_data.py
++++ b/policy_sentry/shared/iam_data.py
+@@ -10 +10 @@
+-import orjson
++from policy_sentry.shared import strict_json as orjson
+--- /dev/null
++++ b/policy_sentry/shared/strict_json.py
+@@ -0,0 +1,39 @@
++import json
++import math
++
++
++def _constant(value):
++    raise ValueError("non-finite JSON number")
++
++
++def _float(value):
++    number = float(value)
++    if not math.isfinite(number):
++        raise ValueError("non-finite JSON number")
++    return number
++
++
++def _integer(value):
++    number = int(value)
++    if -(1 << 63) <= number <= (1 << 64) - 1:
++        return number
++    return _float(value)
++
++
++def _validate(value):
++    pending = [value]
++    while pending:
++        item = pending.pop()
++        if isinstance(item, str):
++            item.encode("utf-8", "strict")
++        elif isinstance(item, list):
++            pending.extend(item)
++        elif isinstance(item, dict):
++            pending.extend(item.keys())
++            pending.extend(item.values())
++
++def loads(data):
++    text = data.decode("utf-8", "strict")
++    value = json.loads(text, parse_constant=_constant, parse_float=_float, parse_int=_integer)
++    _validate(value)
++    return value
+--- a/policy_sentry/util/policy_files.py
++++ b/policy_sentry/util/policy_files.py
+@@ -9 +9 @@
+-import orjson
++from policy_sentry.shared import strict_json as orjson
+@@ -71,0 +72 @@
++    data = orjson.loads(Path(file).read_bytes())
+@@ -75 +75,0 @@
+-        data = orjson.loads(Path(file).read_bytes())
+--- a/setup.py
++++ b/setup.py
+@@ -11 +11 @@
+-VERSION_RE = re.compile(r"""__version__ = ['"]([0-9.]+)['"]""")
++VERSION_RE = re.compile(r"""__version__ = ['"]([0-9.+a-z]+)['"]""")
+@@ -19 +18,0 @@
+-    "orjson",
