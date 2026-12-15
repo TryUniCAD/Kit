@@ -21,6 +21,8 @@ See [format selection](../../Tasks/SelectFormat.md) for a discovery example.
 Registration is not evidence of complete feature-family support.
 Inspect the exact source, target, and capability results for each conversion.
 
+Historical [controlled decode records](../../../re/solidworks/measurements/VerifiedDecodeEvidence/README.md) describe a separate research build and do not qualify current adapter behavior. Their [provenance](../../../re/solidworks/measurements/VerifiedDecodeEvidence/ImportProvenance.md) records the source revision and import checks.
+
 ## Try the measured part writer
 
 Use `kit decode Part.SLDPRT -o Part.json` to inspect the neutral design.
