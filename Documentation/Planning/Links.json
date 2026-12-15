@@ -1058,6 +1058,7 @@
       "Dependencies": ["ReviewerCoverage"],
       "Source": "Documentation/Changes/Review/Runtime/ScopedFailureCategories.md",
       "Branch": "codex/reviewer-failure-categories",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/609",
       "Exit": "Real subprocess category and secret refusal coverage; current head CI and configured approval",
       "Blocker": "Previously discarded errors cannot be recovered; trusted deployment remains separate"
     },
