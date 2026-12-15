@@ -1,5 +1,4 @@
 const fs = require("node:fs");
-const os = require("node:os");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const dir = __dirname,
@@ -38,26 +37,37 @@ const cases = [
   ["final head mutation", { mutateHead: true }],
   ["final default mutation", { mutateDefault: true }],
 ];
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), "KitRolloutFixture-"));
-try {
-  for (const [name, mutate, accept = false] of cases) {
-    const file = path.join(temp, "fixture.json");
-    fs.writeFileSync(file, JSON.stringify({ ...base, ...mutate }));
-    const result = spawnSync(
-      process.execPath,
-      [path.join(dir, "RunTransition.cjs"), file],
-      { encoding: "utf8", timeout: 30000 },
-    );
-    const ok = accept
-      ? result.status === 0 && result.stdout === "accepted\n"
-      : result.status === 2 && result.stderr === "rejected\n";
-    if (!ok) {
-      console.error(name, result.status, result.stdout, result.stderr);
-      process.exitCode = 1;
-      break;
-    }
-    console.log(name + ": " + (accept ? "accepted" : "rejected"));
+for (const [name, mutate, accept = false] of cases) {
+  const result = spawnSync(
+    process.execPath,
+    [path.join(dir, "RunTransition.cjs")],
+    {
+      encoding: "utf8",
+      timeout: 30000,
+      input: JSON.stringify({ ...base, ...mutate }),
+    },
+  );
+  const ok = accept
+    ? result.status === 0 && result.stdout === "accepted\n"
+    : result.status === 2 && result.stderr === "rejected\n";
+  if (!ok) {
+    console.error(name, result.status, result.stdout, result.stderr);
+    process.exitCode = 1;
+    break;
   }
-} finally {
-  fs.rmSync(temp, { recursive: true, force: true });
+  console.log(name + ": " + (accept ? "accepted" : "rejected"));
 }
+const refusedPath = spawnSync(
+  process.execPath,
+  [
+    path.join(dir, "RunTransition.cjs"),
+    path.join(dir, "TransitionFixture.json"),
+  ],
+  { encoding: "utf8", timeout: 30000, input: JSON.stringify(base) },
+);
+if (
+  refusedPath.status === 0 ||
+  !refusedPath.stderr.includes("fixture JSON must arrive on stdin")
+)
+  throw Error("filesystem fixture argument was not refused");
+console.log("filesystem fixture argument: rejected");

@@ -2,7 +2,8 @@ const fs = require("node:fs");
 const {
   CheckPrCodeql,
 } = require("../../../.github/scripts/Research/CheckPrCodeql.cjs");
-const f = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+if (process.argv.length !== 2) throw Error("fixture JSON must arrive on stdin");
+const f = JSON.parse(fs.readFileSync(0, "utf8"));
 let defaultReads = 0,
   pullReads = 0,
   treeReads = 0,

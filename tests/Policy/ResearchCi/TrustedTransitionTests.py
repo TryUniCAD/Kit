@@ -15,3 +15,4 @@ def CheckTransition() -> None:
     assert Result.returncode == 0, (Result.stdout, Result.stderr)
     assert "exact: accepted" in Result.stdout
     assert "final default mutation: rejected" in Result.stdout
+    assert "filesystem fixture argument: rejected" in Result.stdout

@@ -16,3 +16,5 @@ Verification used an actual GitHub synthetic merge ref and live PR readback, plu
 child-process compatibility scenarios for accepted, changed, missing, truncated,
 failed and racing provenance. Hosted checks, approval and merge-group acceptance
 remain required; this change does not establish a passing target scan.
+
+The process fixture now receives JSON exclusively through stdin and refuses file-path arguments. Its driver passes both acceptance cases, 28 provenance/API/race refusals, and the extra-argument refusal. See the [fixture boundary gotcha](../../Gotchas/Ci/Analysis/StdinFixtureBoundary.md). This repairs the reported JavaScript path injection without changing the verifier, scan coverage or trust conditions; fresh hosted analysis remains required.
