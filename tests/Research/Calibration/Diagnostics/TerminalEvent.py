@@ -9,6 +9,7 @@ def TerminalEvent(Event: object) -> dict[str, object] | None:
         "finished",
         "setup_failed",
         "renew_error",
+        "lease_renewal_refused",
         "resource_measurement_error",
         "orphan",
     ):
@@ -22,6 +23,20 @@ def TerminalEvent(Event: object) -> dict[str, object] | None:
     Detail: dict[str, object] = {
         Field: Event[Field] for Field in ("event", "outcome", "stale") if Field in Event
     }
+    Detail.update(
+        {
+            Field: Event[Field]
+            for Field in (
+                "renew_started_at",
+                "renew_finished_at",
+                "renew_seconds",
+                "previous_lease_until",
+                "execution_deadline",
+                "controller_refusal",
+            )
+            if isinstance(Event.get(Field), (str, int, float))
+        }
+    )
     Receipt = Event.get("receipt")
     if IsJsonRecord(Receipt):
         Detail.update(
