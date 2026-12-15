@@ -27,7 +27,7 @@ const github = {
           return {
             data: {
               sha: f.badMergeSha ? "f".repeat(40) : ref,
-              commit: { tree: { sha: f.root } },
+              commit: { tree: { sha: f.mergeRoot } },
               parents: (f.parents || [f.base, f.head]).map((sha) => ({ sha })),
             },
           };
@@ -88,13 +88,20 @@ const github = {
     git: {
       getTree: async ({ tree_sha }) => {
         treeReads++;
-        if (tree_sha === f.root) rootReads++;
+        if (tree_sha === f.root || tree_sha === f.mergeRoot) rootReads++;
         if (f.apiError === "tree") throw Error("fixture API failure");
         const rows = JSON.parse(JSON.stringify(f.trees[tree_sha] || []));
         if (f.missing && treeReads === 1) rows.length = 0;
+        if (f.badQueue && tree_sha === "3".repeat(40))
+          rows.find((entry) => entry.path === "MergeQueue.yml").sha =
+            "e".repeat(40);
+        if (f.badReader && tree_sha === "8".repeat(40))
+          rows.find((entry) => entry.path === "ReadSource.py").sha = "e".repeat(
+            40,
+          );
         if (
           ((f.badObject && treeReads === 1) ||
-            (f.badCandidate && tree_sha === f.root && rootReads === 2)) &&
+            (f.badCandidate && tree_sha === f.mergeRoot && rootReads === 2)) &&
           rows.length
         )
           rows[0].sha = "e".repeat(40);

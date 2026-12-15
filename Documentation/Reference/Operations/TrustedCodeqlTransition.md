@@ -13,7 +13,9 @@ The verifier permits the changed workflow only for PR #601 head
 `b93a1bb8f213cb967b52ce32153b53d3971c82e5` and proposed blob
 `d036869ab47cb45a81580d535614e9e4a387bb45`. It checks the current default
 branch, both merge parents, live PR identity, and pinned policy objects at the
-accepted and synthetic merge revisions. The transition always requires full PR
+accepted and synthetic merge revisions. The target also changes the merge-queue
+selection workflow and review input reader: their exact accepted and candidate
+blob IDs are independently pinned. The transition always requires full PR
 CodeQL analysis. A changed head or pinned policy refuses the transition; update
 the trusted policy through a separately reviewed change. Remove this temporary
 exception after the new workflow becomes the accepted default.

@@ -7,6 +7,16 @@ const Transition = Object.freeze({
   headRef: "codex/consolidate-capture-operations",
   acceptedWorkflow: "b93a1bb8f213cb967b52ce32153b53d3971c82e5",
   candidateWorkflow: "d036869ab47cb45a81580d535614e9e4a387bb45",
+  transitionObjects: {
+    ".github/workflows/MergeQueue.yml": {
+      accepted: "8d1e118a34d997b0e73c8f7f60b6fb809442cfc7",
+      candidate: "7718cbdca9387c8497fe431e9080fd2bc620dac4",
+    },
+    ".github/scripts/Review/Input/ReadSource.py": {
+      accepted: "6269a8e3cda0da7ea1f92c1a7a1382edce062447",
+      candidate: "a20f3d0168c810312edfdeb3948657129685cc64",
+    },
+  },
   protectedObjects: {
     ".github/CodeQL": "ec710fd8e0a1a2a9418337acd7f296a3ce70969c",
     "tools/Security": "598b769487204d4a02e87dc274e0206ec8a73ad7",
@@ -131,6 +141,15 @@ async function CheckTransition(
       )
         return false;
     }
+  }
+  for (const [Path, Expected] of Object.entries(Transition.transitionObjects)) {
+    if (
+      (await ObjectAt(Github, Context.repo, TrustedSha, Path, Cache)) !==
+        Expected.accepted ||
+      (await ObjectAt(Github, Context.repo, MergeSha, Path, Cache)) !==
+        Expected.candidate
+    )
+      return false;
   }
   const Latest = await Github.rest.pulls.get({
     ...Context.repo,

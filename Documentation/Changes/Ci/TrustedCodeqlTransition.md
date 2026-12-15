@@ -2,7 +2,8 @@
 
 The trusted PR CI verifier can admit one exact CodeQL workflow transition for
 PR #601 after checking repository, branch, head, live default branch, merge
-parents, workflow blobs and protected policy objects. That transition selects
+parents, workflow blobs and protected policy objects, including both sides of the target?s merge-queue selection and
+review input reader changes. That transition selects
 full analysis. Every other changed workflow still fails closed, and all existing
 analysis, findings, publication, review and queue gates remain in force.
 
