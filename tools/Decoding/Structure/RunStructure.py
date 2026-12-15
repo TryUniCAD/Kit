@@ -8,6 +8,7 @@
 
 from argparse import ArgumentParser, REMAINDER
 from json import loads, dumps
+from os.path import join as JoinPath, realpath as RealPath
 from pathlib import Path
 from tools.Decoding.Structure.AlignGraphs import AlignGraphs
 from tools.Decoding.Structure.ReduceHistory import ReduceHistory
@@ -16,11 +17,11 @@ from tools.Decoding.Structure.CommandOracle import CommandOracle
 
 # resolved paths cannot leave the declared workspace through traversal or symlinks
 def WorkspacePath(Workspace: Path, NameText: str) -> Path:
-    Candidate = Path(NameText)
-    Resolved = (Workspace / Candidate).resolve()
-    if not Resolved.is_relative_to(Workspace) or Resolved == Workspace:
+    RootPath = str(Workspace)
+    Candidate = RealPath(JoinPath(RootPath, NameText))
+    if Candidate == RootPath or not Candidate.startswith(JoinPath(RootPath, "")):
         raise ValueError("path must stay inside workspace")
-    return Resolved
+    return Path(Candidate)
 
 
 # an existing directory defines the permitted file boundary for this invocation

@@ -449,7 +449,8 @@ The standalone structure command confines input and output paths to its workspac
 The workspace defaults to the current directory; pass `--workspace PATH` before
 the route to select another directory. Traversal and symlinks resolving outside
 that workspace are refused. Output must be a new file, so an input or prior result
-cannot be overwritten. The standalone alignment command accepts two JSON files:
+cannot be overwritten. The caller must protect the workspace from concurrent
+untrusted path or symlink changes during an invocation. The standalone alignment command accepts two JSON files:
 
 ```sh
 uv run --locked python -m tools.Decoding.Structure.RunStructure align \
@@ -468,7 +469,7 @@ uv run --locked python -m tools.Decoding.Structure.RunStructure reduce \
   --max-evals 1000 --timeout 30 --predicate /absolute/path/to/research-predicate
 ```
 
-Before running reduction, set `KIT_RESEARCH_PREDICATE_ALLOWLIST` to an absolute path to an operator-controlled UTF-8 JSON file containing an array of permitted command arrays, for example `[["/absolute/path/to/research-predicate"]]`. The complete predicate argument vector must match an entry exactly. The operator must protect both the policy and the approved executable and its arguments from untrusted changes. Shell executables are refused.
+Before running reduction, set `KIT_RESEARCH_POLICY_ROOT` to an absolute operator-controlled directory and `KIT_RESEARCH_PREDICATE_ALLOWLIST` to an absolute path within it. The UTF-8 JSON policy contains an array of permitted command arrays, for example `[["/absolute/path/to/research-predicate"]]`. The complete predicate argument vector must match an entry exactly. Existing configurations must set the new root to a protected parent of their policy file. The operator must protect the root, policy, approved executable and its arguments from untrusted or concurrent changes. Shell executables are refused.
 
 The executable receives `{"history": [...]}` on stdin. Exit zero means pass;
 exit one requires stdout `{"signature": "FAILURE"}`. Other exits, malformed

@@ -8,19 +8,28 @@
 
 from json import loads as JsonDecode
 from os import environ as Environment
+from os.path import (
+    isabs as IsAbsolute,
+    join as JoinPath,
+    realpath as RealPath,
+)
 from pathlib import Path as FilePath
 from typing import cast as CastValue
 
 
 # a separate operator controlled allowlist authorizes exact predicate commands
 def CheckCommand(Command: list[str]) -> None:
+    PolicyRoot = Environment.get("KIT_RESEARCH_POLICY_ROOT")
     PolicyName = Environment.get("KIT_RESEARCH_PREDICATE_ALLOWLIST")
-    if not PolicyName:
-        raise ValueError("predicate allowlist is not configured")
-    PolicyPath = FilePath(PolicyName)
-    if not PolicyPath.is_absolute():
-        raise ValueError("predicate allowlist path must be absolute")
-    Policy: object = JsonDecode(PolicyPath.read_text(encoding="utf-8"))
+    if not PolicyName or not PolicyRoot:
+        raise ValueError("predicate allowlist or trusted policy root is not configured")
+    if not IsAbsolute(PolicyRoot) or not IsAbsolute(PolicyName):
+        raise ValueError("predicate policy paths must be absolute")
+    RootPath = RealPath(PolicyRoot)
+    PolicyPath = RealPath(PolicyName)
+    if PolicyPath == RootPath or not PolicyPath.startswith(JoinPath(RootPath, "")):
+        raise ValueError("predicate allowlist must stay inside trusted policy root")
+    Policy: object = JsonDecode(FilePath(PolicyPath).read_text(encoding="utf-8"))
     if not isinstance(Policy, list):
         raise ValueError("predicate allowlist must be an array of command arrays")
     Approved = False
