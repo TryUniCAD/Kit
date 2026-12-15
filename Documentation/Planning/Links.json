@@ -2677,6 +2677,7 @@
       "Dependencies": [],
       "Source": "Documentation/Changes/Dependencies/PolicySentryBackport.md",
       "Branch": "t3/policy-sentry-stdlib-backport",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/613",
       "Exit": "Verify source provenance and policy enforcement, scanner behavior and security coverage; pass current-head review and CI and full native candidate acceptance",
       "Blocker": "Current-head remote review and CI, candidate OSV and cross-platform acceptance pending; source PRs remain independent"
     }
