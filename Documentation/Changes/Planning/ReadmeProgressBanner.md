@@ -13,5 +13,7 @@ or manual workflow run. The displayed counts do not establish CAD acceptance.
 
 The combined delivery retains the source banner and progress implementation
 from PRs [#558](https://github.com/TryUniCAD/Kit/pull/558) and
-[#555](https://github.com/TryUniCAD/Kit/pull/555). Current revision CI and
+[#555](https://github.com/TryUniCAD/Kit/pull/555). Six existing progress
+process scenarios passed on Windows, including publication to a local Git remote.
+The planning generator and freshness check passed. Current revision CI and
 configured review remain required.
