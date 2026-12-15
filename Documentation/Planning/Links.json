@@ -1058,6 +1058,7 @@
       "Dependencies": [],
       "Source": "Documentation/Reference/Operations/TrustedCodeqlTransition.md",
       "Branch": "codex/trusted-codeql-stage-one",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/610",
       "Exit": "Process-boundary provenance checks and current-head CI and configured approval; queue acceptance remains separate",
       "Blocker": "Live rollout and target PR acceptance remain unverified"
     },
