@@ -17,3 +17,8 @@ from PRs [#558](https://github.com/TryUniCAD/Kit/pull/558) and
 process scenarios passed on Windows, including publication to a local Git remote.
 The planning generator and freshness check passed. Current revision CI and
 configured review remain required.
+
+The combined delivery also repairs the source fixtures' naming and typing and
+documents the workflow's existing contents permission. Six process scenarios,
+focused Mypy, Pyright, steering, and the offline workflow security audit passed
+after those repairs. See the [permission comment gotcha](../../Gotchas/Ci/WorkflowPermissionComments.md).

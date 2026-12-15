@@ -1,9 +1,37 @@
-from typing import Any
+from typing import TypedDict
+
+
+# the fixture exposes project field names in the same shape as the api
+class FieldName(TypedDict):
+    name: str
+
+
+# individual field values retain their text and field identity
+class FieldValue(TypedDict):
+    field: FieldName
+    text: str
+
+
+# field values are nested under the project item transport envelope
+class FieldValues(TypedDict):
+    nodes: list[FieldValue]
+
+
+# project items carry an identity and their field values
+class ProjectItem(TypedDict):
+    id: str
+    fieldValues: FieldValues
+
+
+# the process accepts a project url and its complete item inventory
+class SnapshotData(TypedDict):
+    Project: str
+    Items: list[ProjectItem]
 
 
 # transport shaped fixtures exercise the command boundary without requiring organization credentials
-def MakeSnapshot() -> dict[str, Any]:
-    ItemRows = []
+def MakeSnapshot() -> SnapshotData:
+    ItemRows: list[ProjectItem] = []
     for AreaName, PrefixName in (("SOLIDWORKS", "sw:"), ("Fusion", "fusion:")):
         for Index, StatusName in enumerate(("Todo", "In Progress", "Done", "Done")):
             FieldData = {

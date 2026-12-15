@@ -3,14 +3,14 @@ from pathlib import Path as FilePath
 from subprocess import CompletedProcess as ProcessResult
 from subprocess import run as RunProcess
 from sys import executable as PythonExec
-from typing import Any
+from tests.Research.Planning.Progress.MakeSnapshot import SnapshotData
 
 
 # process execution covers serialization imports and output publication as one observable operation
-def RunProgress(TmpPath: FilePath, Snapshot: dict[str, Any]) -> ProcessResult[str]:
+def RunProgress(TmpPath: FilePath, Snapshot: SnapshotData) -> ProcessResult[str]:
     RootPath = FilePath(__file__).resolve().parents[4]
     InputPath = TmpPath / "Snapshot.json"
-    InputPath.write_text(EncodeJson(Snapshot), encoding="utf-8")
+    _ = InputPath.write_text(EncodeJson(Snapshot), encoding="utf-8")
     return RunProcess(
         [
             PythonExec,

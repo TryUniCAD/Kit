@@ -9,13 +9,16 @@ from tests.Research.Planning.Progress.RunProgress import RunProgress
 
 
 # real git publication must isolate generated assets and refuse preview snapshots
-def CheckPublication(TmpPath: FilePath) -> None:
+def CheckPublish(TmpPath: FilePath) -> None:
     RootPath = FilePath(__file__).resolve().parents[4]
     Process = RunProgress(TmpPath, MakeSnapshot())
     assert Process.returncode == 0, Process.stderr
     RemotePath = TmpPath / "Remote.git"
     Process = RunProcess(
-        ["git", "init", "--bare", str(RemotePath)], capture_output=True, check=False
+        ["git", "init", "--bare", str(RemotePath)],
+        capture_output=True,
+        text=True,
+        check=False,
     )
     assert Process.returncode == 0
     Command = [
@@ -31,7 +34,7 @@ def CheckPublication(TmpPath: FilePath) -> None:
     ReportPath = TmpPath / "Output/Progress.json"
     ReportData = DecodeJson(ReportPath.read_text(encoding="utf-8"))
     ReportData["Preview"] = False
-    ReportPath.write_text(EncodeJson(ReportData), encoding="utf-8")
+    _ = ReportPath.write_text(EncodeJson(ReportData), encoding="utf-8")
     Process = RunProcess(Command, capture_output=True, text=True, check=False)
     assert Process.returncode == 0, Process.stderr
     Process = RunProcess(
