@@ -35,3 +35,7 @@ process passed in 67.93 seconds with the original 150 second deadline and record
 an unavailable, unqualified native report. No native acceptance is claimed.
 
 The security follow-up removes the fixture marker's environment-selected file write. Refusal is observed through captured stdout, and the isolated guard probe uses a process-owned temporary report. The registered status process also checks that a supplied marker destination remains absent. See the [marker path gotcha](../../Gotchas/Ci/Testing/Fixtures/EnvironmentMarkerPaths.md). Production runner behavior and all native-call guards remain unchanged; fresh hosted security verification is required.
+
+## Delivery supersession
+
+On 2026-12-15, source PRs 525, 531, 556 and 563 were closed unmerged as superseded by [PR #611](https://github.com/TryUniCAD/Kit/pull/611). Their exact tips were verified as ancestors of `f6f99c66bc8291de48357a80d6d3f77aaa79522f`, which passed all 86 PR checks. Each source retains its branch and an explicit replacement link. Existing task statuses, owners, historical evidence and unfinished exits are retained; closure does not complete their scope. The configured current-head review returned no reliable verdict or approval, and native merge-group acceptance remains outstanding. The replacement and its prerequisites are now covered by the user's explicit merge request, subject to all existing gates.
