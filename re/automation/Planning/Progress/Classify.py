@@ -24,9 +24,7 @@ def classify_items(snapshot):
             if not re.fullmatch(r"https://github\.com/TryUniCAD/Kit/blob/[0-9a-f]{40}/[A-Za-z0-9_./-]+(?:#L[0-9]+)?", evidence):
                 raise ValueError("Verified features require a revision pinned repository evidence link: " + scope)
             state = "Verified"
-        elif progress == "complete" or (not progress and (
-            fields.get("Status") in {"In Progress", "Done"} or recorded in {"complete", "implemented"}
-        )):
+        elif progress == "complete":
             state = "Complete"
         elif progress not in {"", "not completed"}:
             raise ValueError("Unknown Feature progress value: " + scope)

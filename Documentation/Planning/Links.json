@@ -2681,7 +2681,8 @@
       "Exit": "Project backed cyan progress images and concise accurate README with valid guide links; refresh independently of README commits; process checks and current revision review",
       "Blocker": "Initial review dispatch returned HTTP 422 while Actions was disabled; current-head review and PROGRESS_PROJECT_TOKEN configuration remain unverified; initial live images published and hash verified",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/607",
-      "Evidence": "Documentation/Changes/Planning/ReadmeLiveProgress.md"
+      "Evidence": "Documentation/Changes/Planning/ReadmeLiveProgress.md",
+      "Details": "PR #607 classification repair requires explicit feature progress; six generator and publisher process scenarios passed locally. Current-head CI and review, the project credential, and a live refresh remain outstanding."
     }
   ],
   "Dependencies": {

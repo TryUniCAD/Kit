@@ -26,11 +26,11 @@ The report must cover the entire claimed feature and all applicable [CAD success
 The generator validates the link's shape. The responsible verifier must review the report's substance.
 It does not run CAD acceptance or establish acceptance from a project label.
 
-When `Feature progress` is blank, native In Progress or Done counts as Complete, as requested for this progress view.
-An exact recorded status of `complete` or `implemented` also counts as Complete.
-Other items remain Not completed. This display mapping does not change the project's native workflow or acceptance requirements.
-Done alone never establishes full verification. Bounded completed children do not complete their parent feature.
+When `Feature progress` is blank, the feature remains Not completed regardless of native workflow status or legacy recorded status.
+Only an explicit Complete value counts implementation as complete; Verified additionally requires revision-pinned evidence.
 An explicit Not completed value takes precedence over historical completion metadata.
+Done records a bounded workflow exit and does not by itself complete or verify a feature.
+Bounded completed children do not complete their parent feature.
 
 ## Refresh and hosting
 

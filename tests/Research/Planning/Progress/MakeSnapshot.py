@@ -41,6 +41,8 @@ def MakeSnapshot() -> SnapshotData:
                 "Scope type": "Decoding scope",
                 "Status": StatusName,
             }
+            if Index == 1:
+                FieldData["Feature progress"] = "Complete"
             if Index == 3:
                 FieldData["Feature progress"] = "Verified"
                 FieldData["Verification evidence"] = (
