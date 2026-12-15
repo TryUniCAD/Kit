@@ -9,13 +9,18 @@ and verifies the pending observation after a missing project credential.
 
 On Windows, the check timed out in `subprocess.communicate` while waiting for
 the captured stdout reader, even though the launched process had a return code.
-The run had written a pending project status observation and a native verification
-receipt marked unverified. The retained evidence does not establish which process
-held the output handle or whether the expected final status would have passed.
-The checkout revision also changed during the run, so this is not current-head
-acceptance evidence.
+The first run had written a pending project status observation and an unverified
+receipt. A later stable run reached the catalogue's automatic native verification
+stage and started a SOLIDWORKS measurement despite the intended offline fixture.
+The owned launcher tree was stopped. A remaining SOLIDWORKS process had no
+established ownership and was left untouched. No native acceptance is claimed.
+The earlier run's checkout revision changed during execution, so its result is
+not current-head acceptance evidence.
 
 ## Workaround
 
-Keep the process check and its timeout intact. Investigate output handle ownership
-and repeat against a stable revision before claiming decoder status acceptance.
+The process fixture supplies an unavailable verifier and a fail-closed native
+case boundary before importing the runner. Its guard probe verifies both bindings
+in a separate process. The real verifier retains an `api_unavailable` report and
+false qualification flags. Keep the 150 second deadline and status assertions;
+this fixture does not establish native verification or conversion acceptance.

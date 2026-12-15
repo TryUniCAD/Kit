@@ -26,6 +26,8 @@ review, project delivery-link transfer and merge-group acceptance remain open.
 The four pinned source heads are retained as ancestors. Planning sources were
 reconciled and generated views rebuilt; further process and remote checks are
 recorded in the delivery PR.
-The initial Windows decoder status process timed out while reading captured output;
-[the gotcha](../../Gotchas/Planning/DecoderStatusProcessPipeTimeout.md) records the
-observed boundary and the missing current revision evidence.
+The initial Windows decoder status process timed out while reading captured output.
+A later run unexpectedly entered native measurement; its owned launcher tree was
+stopped. [The gotcha](../../Gotchas/Planning/DecoderStatusProcessPipeTimeout.md)
+records the incident and the test fixture's unavailable-provider and fail-closed
+case boundaries. No native acceptance is claimed.

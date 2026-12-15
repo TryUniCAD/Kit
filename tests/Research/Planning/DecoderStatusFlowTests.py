@@ -16,12 +16,13 @@ def CheckStatusFlow(TmpPath: FilePath) -> None:
         **ProcessEnv,
         "KIT_PROJECT_SYNC": "1",
         "KIT_PROJECT_TOKEN_FILE": str(MissingToken),
+        "KIT_TEST_NATIVE_GUARD": str(TmpPath / "NativeGuard.txt"),
     }
     Process = RunProcess(
         [
             PythonExec,
             "-B",
-            str(RootPath / "re/automation/InferenceGrid/RunFeatureCatalogue.py"),
+            str(RootPath / "tests/Research/Planning/OfflineCatalogue.py"),
             "--directory",
             str(RunPath),
             "--solidworks-catalogue",
@@ -41,6 +42,15 @@ def CheckStatusFlow(TmpPath: FilePath) -> None:
         timeout=150,
     )
     assert Process.returncode == 2, Process.stderr
+    assert (TmpPath / "NativeGuard.txt").read_text(encoding="utf-8") == (
+        "native verification refused"
+    )
+    NativeReport = DecodeJson(
+        (RunPath / "NativeVerification-solidworks.json").read_bytes()
+    )
+    assert NativeReport["status"] == "api_unavailable"
+    assert NativeReport["live_batch_verified"] is False
+    assert NativeReport["conversion_qualified"] is False
     assert "project sync pending" in Process.stderr
     Pending = DecodeJson((RunPath / "ProjectStatusPending.json").read_bytes())
     PlanValue = DecodeJson((RunPath / "CataloguePlan.json").read_bytes())
