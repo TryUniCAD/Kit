@@ -2694,7 +2694,8 @@
       "Dependencies": [],
       "Source": "Documentation/Changes/Research/Readers/Decoding/DecodingOptimisations.md",
       "Branch": "codex/decoding-optimisations",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/537",
+      "OriginalDeliveryPR": "https://github.com/TryUniCAD/Kit/pull/537",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/612",
       "ReplacementCandidatePR": "https://github.com/TryUniCAD/Kit/pull/612",
       "Exit": "Process CLI and public SDK equality evidence on the upstream port plus current-head CI and configured review; native acceptance remains unclaimed",
       "Blocker": "No matching native project item identified by bounded searches; the original read:project request was rejected"
@@ -2716,7 +2717,8 @@
       "Blocker": "Six reserved controls lack independently qualified captures; current-head CI and configured approval remain required",
       "Evidence": "re/solidworks/PropertyResearch/EmptyManagerReplay.json",
       "Verification": "65 affected public cases pass; 23 isolated archives resolve the guard and preserve 649 native matches; two of eight reserved cases have qualified captures",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/560",
+      "OriginalDeliveryPR": "https://github.com/TryUniCAD/Kit/pull/560",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/612",
       "ReplacementCandidatePR": "https://github.com/TryUniCAD/Kit/pull/612",
       "ImplementationRevision": "a1ae7d408802ad489126581c37453209d33cdebe"
     }

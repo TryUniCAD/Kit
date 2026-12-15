@@ -1900,7 +1900,7 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 
 ## DecoderOptimisations bounded upstream port
 
-Delivery: [PR #537](https://github.com/TryUniCAD/Kit/pull/537), implementation `72b1ec4` based on upstream `218701b09`. The open [consolidation candidate #612](https://github.com/TryUniCAD/Kit/pull/612) retains this source; delivery has not transferred.
+Delivery: [PR #612](https://github.com/TryUniCAD/Kit/pull/612). Original [PR #537](https://github.com/TryUniCAD/Kit/pull/537), implementation `72b1ec4` based on upstream `218701b09`, is closed unmerged as superseded; its exact tip and historical evidence are retained. The source branch remains intact. Configured approval and native merge-group acceptance remain required.
 
 Task `DecoderOptimisations` is checking, owned by Stephen316 through T3 Code Codex `/root` on `codex/decoding-optimisations`.
 Scope: offline experiment selection, exact formula search, dependency priorities, graph alignment, dependency-preserving reduction, stage caching and shared Fusion ownership indexes.
