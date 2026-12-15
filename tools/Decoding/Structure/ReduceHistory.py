@@ -6,21 +6,33 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from collections.abc import Callable
+from typing import cast as CastValue
+
 from tools.Decoding.Structure.PruneHistory import PruneHistory
 from tools.Decoding.Structure.MinimizeRun import MinimizeRun
 from tools.Decoding.Structure.ValidateChanges import ValidateChanges
 from tools.Decoding.Structure.ReduceSession import ReduceSession
+from tools.Decoding.Structure.ValidateGraph import ValidateGraph
 
 
 # chunk removal accelerates reduction while final singleton checks certify local minimality
-def ReduceHistory(History, Predicate, Signature, Simplifications=None, MaxEvals=1000):
-    Changes = ValidateChanges(History, Simplifications)
+def ReduceHistory(
+    History: object,
+    Predicate: Callable[[list[dict[str, object]]], object],
+    Signature: object,
+    Simplifications: object = None,
+    MaxEvals: object = 1000,
+) -> dict[str, object]:
+    _ = ValidateGraph(History)
+    Records = CastValue(list[dict[str, object]], History)
+    Changes = ValidateChanges(Records, Simplifications)
     Session = ReduceSession(Predicate, Signature, MaxEvals)
-    if not Session.IsFailure(History):
+    if not Session.IsFailure(Records):
         raise ValueError(
             "initial history does not reproduce the requested failure signature"
         )
-    Current = PruneHistory(History, [])
+    Current = PruneHistory(Records, [])
     Current = MinimizeRun(Current, Changes, Session)
     return {
         "history": Current,

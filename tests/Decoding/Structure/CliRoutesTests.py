@@ -53,7 +53,20 @@ class CliRoutesTests(TestCase):
                 loads(OutputPath.read_text())["matches"], {"entry": "entry"}
             )
             OutputPath.unlink()
-            InputPath.write_text(dumps({"history": [{"id": "failure"}]}))
+            InputPath.write_text(
+                dumps(
+                    {
+                        "history": [{"id": "failure", "params": {"depth": 2}}],
+                        "simplifications": [
+                            {
+                                "feature": "failure",
+                                "parameter": "depth",
+                                "values": [1, 2],
+                            }
+                        ],
+                    }
+                )
+            )
             ScriptPath = Path(Folder) / "predicate.py"
             ScriptPath.write_text(
                 'import sys,json; value=json.load(sys.stdin); print(json.dumps({"signature":"nonempty"})); sys.exit(1 if value["history"] else 0)',
@@ -85,7 +98,8 @@ class CliRoutesTests(TestCase):
             )
             Self.assertEqual(Result.returncode, 0, Result.stderr)
             Self.assertEqual(
-                loads(OutputPath.read_text())["history"], [{"id": "failure"}]
+                loads(OutputPath.read_text())["history"],
+                [{"id": "failure", "params": {"depth": 1}}],
             )
 
 

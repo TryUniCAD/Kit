@@ -49,3 +49,11 @@ def ReadOwner(Record: dict[str, object]) -> str | None:
     if Owner is not None and not isinstance(Owner, str):
         raise ValueError("owner must be an id or null")
     return Owner
+
+
+# graph identities remain stable string keys throughout reduction
+def ReadIdent(Record: dict[str, object]) -> str:
+    Ident = Record.get("id")
+    if not isinstance(Ident, str) or not Ident:
+        raise ValueError("record ids must be unique nonempty strings")
+    return Ident

@@ -6,21 +6,26 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from collections.abc import Iterable
 from copy import deepcopy
+
+from tools.Decoding.Structure.ValidateGraph import ReadIdent, ReadOwner, ReadRefs
 
 
 # removing a feature must also remove every dependent to preserve graph validity
-def PruneHistory(History, Removed):
+def PruneHistory(
+    History: list[dict[str, object]], Removed: Iterable[str]
+) -> list[dict[str, object]]:
     Excluded = set(Removed)
     while True:
         Expanded = Excluded | {
-            Record["id"]
+            ReadIdent(Record)
             for Record in History
-            if Record.get("owner") in Excluded
-            or any(Target in Excluded for Target in Record.get("refs", []))
+            if ReadOwner(Record) in Excluded
+            or any(Target in Excluded for Target in ReadRefs(Record))
         }
         if Expanded == Excluded:
             return deepcopy(
-                [Record for Record in History if Record["id"] not in Excluded]
+                [Record for Record in History if ReadIdent(Record) not in Excluded]
             )
         Excluded = Expanded

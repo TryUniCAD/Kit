@@ -6,16 +6,25 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from collections.abc import Iterator
 from copy import deepcopy
+from typing import cast as CastValue
+
+from tools.Decoding.Structure.ValidateChanges import ChangeSpec
 
 
 # user supplied value ordering defines simplification without inventing parameter semantics
-def ParamCandidates(History, Simplifications):
+def ParamCandidates(
+    History: list[dict[str, object]], Simplifications: list[ChangeSpec]
+) -> Iterator[list[dict[str, object]]]:
     for Change in Simplifications:
         for Index, Record in enumerate(History):
             if Record["id"] != Change["feature"]:
                 continue
-            Params = Record.get("params", {})
+            RawParams = Record.get("params", {})
+            if not isinstance(RawParams, dict):
+                raise ValueError("params must be an object")
+            Params = CastValue(dict[str, object], RawParams)
             Param = Change["parameter"]
             if Param not in Params:
                 continue
@@ -25,5 +34,6 @@ def ParamCandidates(History, Simplifications):
             )
             for Value in Values[:Limit]:
                 Candidate = deepcopy(History)
-                Candidate[Index]["params"][Param] = deepcopy(Value)
+                ChangedParams = CastValue(dict[str, object], Candidate[Index]["params"])
+                ChangedParams[Param] = deepcopy(Value)
                 yield Candidate

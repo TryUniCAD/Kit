@@ -36,24 +36,25 @@ def MainEntry() -> None:
     Parser = ArgumentParser(
         description="Offline structure alignment and failure reduction"
     )
-    Parser.add_argument("--workspace", type=Path, default=Path.cwd())
+    _ = Parser.add_argument("--workspace", type=Path, default=Path.cwd())
     Commands = Parser.add_subparsers(dest="action", required=True)
     Aligner = Commands.add_parser("align")
-    Aligner.add_argument("--left", required=True)
-    Aligner.add_argument("--right", required=True)
-    Aligner.add_argument("--max-states", dest="MaxStates", type=int, default=100000)
+    _ = Aligner.add_argument("--left", required=True)
+    _ = Aligner.add_argument("--right", required=True)
+    _ = Aligner.add_argument("--max-states", dest="MaxStates", type=int, default=100000)
     Reduce = Commands.add_parser("reduce")
-    Reduce.add_argument("--input", required=True)
-    Reduce.add_argument("--signature", required=True)
-    Reduce.add_argument("--max-evals", dest="MaxEvals", type=int, default=1000)
-    Reduce.add_argument("--timeout", type=float, default=30)
-    Reduce.add_argument("--predicate", nargs=REMAINDER, required=True)
+    _ = Reduce.add_argument("--input", required=True)
+    _ = Reduce.add_argument("--signature", required=True)
+    _ = Reduce.add_argument("--max-evals", dest="MaxEvals", type=int, default=1000)
+    _ = Reduce.add_argument("--timeout", type=float, default=30)
+    _ = Reduce.add_argument("--predicate", nargs=REMAINDER, required=True)
     for Command in (Aligner, Reduce):
-        Command.add_argument("--output", required=True)
+        _ = Command.add_argument("--output", required=True)
     Options = Parser.parse_args()
     try:
         Workspace = OpenWork(Options.workspace)
         OutputPath = WorkspacePath(Workspace, Options.output)
+        Result: object
         if Options.action == "align":
             Result = AlignGraphs(
                 loads(
@@ -76,7 +77,7 @@ def MainEntry() -> None:
                 Options.MaxEvals,
             )
         with OutputPath.open("x", encoding="utf-8") as OutputFile:
-            OutputFile.write(dumps(Result, indent=2, allow_nan=False) + "\n")
+            _ = OutputFile.write(dumps(Result, indent=2, allow_nan=False) + "\n")
     except (ValueError, KeyError, TypeError, OSError) as Error:
         Parser.error(str(Error))
 

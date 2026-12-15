@@ -8,15 +8,20 @@
 
 from tools.Decoding.Structure.PruneHistory import PruneHistory
 from tools.Decoding.Structure.ParamCandidates import ParamCandidates
+from tools.Decoding.Structure.ReduceSession import ReduceSession
+from tools.Decoding.Structure.ValidateChanges import ChangeSpec
+from tools.Decoding.Structure.ValidateGraph import ReadIdent
 
 
 # repeated deletion and parameter passes establish minimality under the declared operations
-def MinimizeRun(Current, Changes, Session):
+def MinimizeRun(
+    Current: list[dict[str, object]], Changes: list[ChangeSpec], Session: ReduceSession
+) -> list[dict[str, object]]:
     Width = max(1, len(Current) // 2)
-    while not Session.Exhausted:
+    while not Session.IsExhausted():
         Reduced = False
         for Start in range(0, len(Current), Width):
-            Removed = {Record["id"] for Record in Current[Start : Start + Width]}
+            Removed = {ReadIdent(Record) for Record in Current[Start : Start + Width]}
             Candidate = PruneHistory(Current, Removed)
             if Session.IsFailure(Candidate):
                 Current = Candidate
@@ -25,7 +30,7 @@ def MinimizeRun(Current, Changes, Session):
         if Reduced:
             Width = max(1, len(Current) // 2)
             continue
-        if Session.Exhausted:
+        if Session.IsExhausted():
             break
         if Width > 1:
             Width = max(1, Width // 2)

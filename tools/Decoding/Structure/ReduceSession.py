@@ -35,6 +35,10 @@ class ReduceSession:
         self.Evaluations = 0
         self.Exhausted = False
 
+    # callers must observe exhaustion after each predicate invocation
+    def IsExhausted(self) -> bool:
+        return self.Exhausted
+
     # budget exhaustion must never masquerade as evidence that failure disappeared
     def IsFailure(self, History: list[dict[str, object]]) -> bool:
         KeyText = dumps(History, sort_keys=True, allow_nan=False)
