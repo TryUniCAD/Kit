@@ -10,6 +10,8 @@ from json import dumps, loads
 from math import isfinite as IsFinite
 from subprocess import run, TimeoutExpired
 
+from tools.Decoding.Structure.CheckCommand import CheckCommand
+
 
 # explicit exit semantics prevent infrastructure failures from becoming reproduction evidence
 class CommandOracle:
@@ -27,6 +29,7 @@ class CommandOracle:
             or Timeout <= 0
         ):
             raise ValueError("predicate command and positive timeout required")
+        CheckCommand(list(Command))
         Instance.Command = list(Command)
         Instance.Timeout = Timeout
 

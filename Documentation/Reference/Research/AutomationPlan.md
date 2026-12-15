@@ -468,6 +468,8 @@ uv run --locked python -m tools.Decoding.Structure.RunStructure reduce \
   --max-evals 1000 --timeout 30 --predicate /absolute/path/to/research-predicate
 ```
 
+Before running reduction, set `KIT_RESEARCH_PREDICATE_ALLOWLIST` to an absolute path to an operator-controlled UTF-8 JSON file containing an array of permitted command arrays, for example `[["/absolute/path/to/research-predicate"]]`. The complete predicate argument vector must match an entry exactly. The operator must protect both the policy and the approved executable and its arguments from untrusted changes. Shell executables are refused.
+
 The executable receives `{"history": [...]}` on stdin. Exit zero means pass;
 exit one requires stdout `{"signature": "FAILURE"}`. Other exits, malformed
 failure output and timeouts are infrastructure errors. The command uses an

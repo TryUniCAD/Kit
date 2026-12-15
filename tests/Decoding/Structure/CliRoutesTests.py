@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 from json import dumps, loads
+from os import environ
 from pathlib import Path
 from subprocess import CompletedProcess, run
 from sys import executable
@@ -58,6 +59,12 @@ class CliRoutesTests(TestCase):
                 'import sys,json; value=json.load(sys.stdin); print(json.dumps({"signature":"nonempty"})); sys.exit(1 if value["history"] else 0)',
                 encoding="utf-8",
             )
+            PolicyPath = Path(Folder) / "policy.json"
+            PolicyPath.write_text(
+                dumps([[executable, str(ScriptPath)]]), encoding="utf-8"
+            )
+            ProcessEnv = dict(environ)
+            ProcessEnv["KIT_RESEARCH_PREDICATE_ALLOWLIST"] = str(PolicyPath)
             Result = run(
                 BaseArgs
                 + [
@@ -72,6 +79,7 @@ class CliRoutesTests(TestCase):
                     executable,
                     str(ScriptPath),
                 ],
+                env=ProcessEnv,
                 capture_output=True,
                 text=True,
             )
@@ -130,3 +138,40 @@ def TestWorkPaths() -> None:
         except OSError:
             return
         assert Invoke(str(LinkPath), str(WorkPath / "other.json")).returncode != 0
+
+
+# rejected commands do not execute or publish an output
+def TestPolicyGate() -> None:
+    with TemporaryDirectory() as Folder:
+        WorkPath = Path(Folder)
+        InputPath = WorkPath / "input.json"
+        InputPath.write_text(dumps({"history": [{"id": "failure"}]}), encoding="utf-8")
+        PolicyPath = WorkPath / "policy.json"
+        PolicyPath.write_text(dumps([[executable, "approved"]]), encoding="utf-8")
+        OutputPath = WorkPath / "output.json"
+        Command = [
+            executable,
+            "-m",
+            "tools.Decoding.Structure.RunStructure",
+            "--workspace",
+            Folder,
+            "reduce",
+            "--input",
+            str(InputPath),
+            "--output",
+            str(OutputPath),
+            "--signature",
+            "failure",
+            "--predicate",
+            executable,
+            "-c",
+            "raise RuntimeError('executed')",
+        ]
+        ProcessEnv = dict(environ)
+        ProcessEnv.pop("KIT_RESEARCH_PREDICATE_ALLOWLIST", None)
+        Missing = run(Command, env=ProcessEnv, capture_output=True, text=True)
+        assert Missing.returncode != 0 and "not configured" in Missing.stderr
+        ProcessEnv["KIT_RESEARCH_PREDICATE_ALLOWLIST"] = str(PolicyPath)
+        Refused = run(Command, env=ProcessEnv, capture_output=True, text=True)
+        assert Refused.returncode != 0 and "not authorized" in Refused.stderr
+        assert not OutputPath.exists()

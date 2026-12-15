@@ -37,3 +37,5 @@ Delivery: [PR #537](https://github.com/TryUniCAD/Kit/pull/537).
 The 58 distinct integration checks passed on implementation `72b1ec4` against upstream base `218701b09`.
 
 The standalone structure CLI confines input and new output files to the current directory or its explicit `--workspace` directory. Existing outputs and paths resolving outside that boundary are refused. Public process checks exercise the two routes, traversal, outside paths and existing outputs; symlink escape is checked when the host permits creating a symlink. This boundary does not sandbox the explicitly trusted predicate executable.
+
+The reduction CLI now requires `KIT_RESEARCH_PREDICATE_ALLOWLIST` to name an operator-controlled JSON file with exact approved command arrays. Shell executables are refused. This protects the command selection boundary only when the policy and approved programs are protected from untrusted modification; it does not sandbox a trusted program. Process checks exercised an approved command and refused absent or nonmatching policy. Current-head CodeQL verification remains pending.
