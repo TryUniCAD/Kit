@@ -23,6 +23,7 @@ from Pilot.PilotFiles import WriteRecord
 from Records import digest, label, read_record
 from Sessions import write_private
 from SolidworksCatalogueChunk import prepare_gate, read_gate
+from Planning.Status.Observe import observed_run
 
 
 # prepared authoring jobs survive pauses without changing their native sample identities
@@ -158,6 +159,7 @@ def ResumeAuthor(Directory, SourceRoot, FormatValue, MaxSeconds, NativeReady):
 
 
 # authoring preparation never replaces a queued native phase or an accepted decoder receipt
+@observed_run
 def FinishAuthor(
     Directory, SourceRoot, PlanValue, RunValue, MaxSeconds, NativeReady, *, Resume
 ):

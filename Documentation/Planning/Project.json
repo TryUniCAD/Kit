@@ -16,7 +16,9 @@
     "Schedule basis": "PVTF_lADOFJcHKs4BtfoKzhro3DY",
     "Source": "PVTF_lADOFJcHKs4BtfoKzhro3Dc",
     "Dispatch": "PVTF_lADOFJcHKs4BtfoKzhro3Dk",
-    "Runner": "PVTSSF_lADOFJcHKs4BtfoKzhrpAp0"
+    "Runner": "PVTSSF_lADOFJcHKs4BtfoKzhrpAp0",
+    "Decoder state": "PVTF_lADOFJcHKs4BtfoKzhtQeJs",
+    "Decoder evidence": "PVTF_lADOFJcHKs4BtfoKzhtQeJw"
   },
   "Views": {
     "Scheduled roadmap": "PVTV_lADOFJcHKs4BtfoKzgMwf_k",
