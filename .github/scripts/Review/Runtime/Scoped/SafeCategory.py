@@ -27,14 +27,14 @@ def SafeCategory(ErrorInfo: Exception, Counts: dict[str, int]) -> str:
     if Counts.get("failure_event_unknown", 0):
         return "unknown"
     Found = [
-        Name
-        for Name in (
+        CategoryName
+        for CategoryName in (
             "model_unavailable",
             "rate_limited",
             "authentication",
             "invalid_request",
             "server",
         )
-        if Counts.get("failure_event_" + Name, 0)
+        if Counts.get("failure_event_" + CategoryName, 0)
     ]
     return Found[0] if len(Found) == 1 else "unknown"

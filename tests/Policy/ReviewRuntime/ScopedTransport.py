@@ -59,7 +59,7 @@ def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
     if CaseName == "timeout":
         TimeTools.sleep(2)
     if CaseName in ("category", "event_category", "malicious_category"):
-        Code = (
+        ErrorCode = (
             "model_not_found"
             if CaseName != "malicious_category"
             else "model_not_found fixture credential"
@@ -68,7 +68,7 @@ def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
             JsonTools.dumps(
                 {
                     "type": "error",
-                    "error": {"code": Code, "message": "fixture credential"},
+                    "error": {"code": ErrorCode, "message": "fixture credential"},
                 }
             ),
             flush=True,
