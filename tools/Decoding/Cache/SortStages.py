@@ -16,7 +16,7 @@ def SortStages(StageJobs: tuple[StageJob, ...]) -> tuple[StageJob, ...]:
     if len(StageMap) != len(StageJobs):
         raise ValueError("duplicate stage names")
     for Stage in StageJobs:
-        StageKey(Stage.SpecValue)
+        _ = StageKey(Stage.SpecValue)
         if len(set(Stage.ParentNames)) != len(Stage.ParentNames):
             raise ValueError("duplicate stage dependencies")
         if set(Stage.ParentNames) - StageMap.keys():

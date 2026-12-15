@@ -16,17 +16,18 @@ from tools.Decoding.Cache.StageSpec import StageSpec
 from tools.Decoding.Cache.StageStore import StageStore
 from tools.Decoding.CheckPaths import CheckPaths
 from tools.Decoding.RunEvidence import RunEvidence
+from tools.Decoding.Experiments.ReadJson import ReadObject
 from tools.Decoding.ToolDigest import ToolDigest
 
 
 # a public cached entry point makes repeated offline investigations measurable and reproducible
 def RunDecoding() -> None:
     Parser = ArgumentParser(description="Cached offline decoding evidence analysis")
-    Parser.add_argument("--input", type=FilePath, required=True)
-    Parser.add_argument("--output", type=FilePath, required=True)
-    Parser.add_argument("--cache", type=FilePath, required=True)
-    Parser.add_argument("--decoder-version", required=True)
-    Parser.add_argument("--report", type=FilePath)
+    _ = Parser.add_argument("--input", type=FilePath, required=True)
+    _ = Parser.add_argument("--output", type=FilePath, required=True)
+    _ = Parser.add_argument("--cache", type=FilePath, required=True)
+    _ = Parser.add_argument("--decoder-version", required=True)
+    _ = Parser.add_argument("--report", type=FilePath)
     Options = Parser.parse_args()
     Store = None
     try:
@@ -35,21 +36,24 @@ def RunDecoding() -> None:
             + ((Options.report,) if Options.report else ())
         )
         SourceBytes = Options.input.read_bytes()
-        Request = JsonDecode(SourceBytes)
-        if not isinstance(Request, dict):
-            raise ValueError("input must be a JSON object")
+        Request = ReadObject(JsonDecode(SourceBytes))
+        Operation = Request["operation"]
+        if not isinstance(Operation, str):
+            raise ValueError("operation must be text")
         Store = StageStore(Options.cache)
         SpecValue = StageSpec(
-            Request["operation"],
+            Operation,
             ToolDigest(),
             Options.decoder_version,
             {},
             (SourceBytes,),
         )
         Result = Store.RunStage(SpecValue, Partial(RunEvidence, Request))
-        Options.output.write_bytes(Result)
+        _ = Options.output.write_bytes(Result)
         if Options.report:
-            Options.report.write_text(JsonEncode(Store.ReadReport(), indent=2) + "\n")
+            _ = Options.report.write_text(
+                JsonEncode(Store.ReadReport(), indent=2) + "\n"
+            )
     except (
         ValueError,
         KeyError,

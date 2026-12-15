@@ -22,11 +22,11 @@ from tests.Decoding.Structure.StructureCases import MakeRecord
 class CliRoutesTests(TestCase):
 
     # both cli routes must consume archived json and emit machine readable results
-    def TestCliRoutes(Self):
+    def TestCliRoutes(self) -> None:
         with TemporaryDirectory() as Folder:
             InputPath = Path(Folder) / "input.json"
             OutputPath = Path(Folder) / "output.json"
-            InputPath.write_text(dumps([MakeRecord("entry")]))
+            _ = InputPath.write_text(dumps([MakeRecord("entry")]))
             BaseArgs = [
                 executable,
                 "-m",
@@ -48,12 +48,12 @@ class CliRoutesTests(TestCase):
                 capture_output=True,
                 text=True,
             )
-            Self.assertEqual(Result.returncode, 0, Result.stderr)
-            Self.assertEqual(
+            self.assertEqual(Result.returncode, 0, Result.stderr)
+            self.assertEqual(
                 loads(OutputPath.read_text())["matches"], {"entry": "entry"}
             )
             OutputPath.unlink()
-            InputPath.write_text(
+            _ = InputPath.write_text(
                 dumps(
                     {
                         "history": [{"id": "failure", "params": {"depth": 2}}],
@@ -68,12 +68,12 @@ class CliRoutesTests(TestCase):
                 )
             )
             ScriptPath = Path(Folder) / "predicate.py"
-            ScriptPath.write_text(
+            _ = ScriptPath.write_text(
                 'import sys,json; value=json.load(sys.stdin); print(json.dumps({"signature":"nonempty"})); sys.exit(1 if value["history"] else 0)',
                 encoding="utf-8",
             )
             PolicyPath = Path(Folder) / "policy.json"
-            PolicyPath.write_text(
+            _ = PolicyPath.write_text(
                 dumps([[executable, str(ScriptPath)]]), encoding="utf-8"
             )
             ProcessEnv = dict(environ)
@@ -96,8 +96,8 @@ class CliRoutesTests(TestCase):
                 capture_output=True,
                 text=True,
             )
-            Self.assertEqual(Result.returncode, 0, Result.stderr)
-            Self.assertEqual(
+            self.assertEqual(Result.returncode, 0, Result.stderr)
+            self.assertEqual(
                 loads(OutputPath.read_text())["history"],
                 [{"id": "failure", "params": {"depth": 1}}],
             )
@@ -110,9 +110,11 @@ def TestWorkPaths() -> None:
         WorkPath = RootPath / "workspace"
         WorkPath.mkdir()
         SourcePath = WorkPath / "input.json"
-        SourcePath.write_text(dumps([MakeRecord("entry")]), encoding="utf-8")
+        _ = SourcePath.write_text(dumps([MakeRecord("entry")]), encoding="utf-8")
         OutsidePath = RootPath / "outside.json"
-        OutsidePath.write_text(SourcePath.read_text(encoding="utf-8"), encoding="utf-8")
+        _ = OutsidePath.write_text(
+            SourcePath.read_text(encoding="utf-8"), encoding="utf-8"
+        )
         OutputPath = WorkPath / "output.json"
         BaseArgs = [
             executable,
@@ -159,9 +161,11 @@ def TestPolicyGate() -> None:
     with TemporaryDirectory() as Folder:
         WorkPath = Path(Folder)
         InputPath = WorkPath / "input.json"
-        InputPath.write_text(dumps({"history": [{"id": "failure"}]}), encoding="utf-8")
+        _ = InputPath.write_text(
+            dumps({"history": [{"id": "failure"}]}), encoding="utf-8"
+        )
         PolicyPath = WorkPath / "policy.json"
-        PolicyPath.write_text(dumps([[executable, "approved"]]), encoding="utf-8")
+        _ = PolicyPath.write_text(dumps([[executable, "approved"]]), encoding="utf-8")
         OutputPath = WorkPath / "output.json"
         Command = [
             executable,
@@ -182,7 +186,7 @@ def TestPolicyGate() -> None:
             "raise RuntimeError('executed')",
         ]
         ProcessEnv = dict(environ)
-        ProcessEnv.pop("KIT_RESEARCH_PREDICATE_ALLOWLIST", None)
+        _ = ProcessEnv.pop("KIT_RESEARCH_PREDICATE_ALLOWLIST", None)
         Missing = run(Command, env=ProcessEnv, capture_output=True, text=True)
         assert Missing.returncode != 0 and "not configured" in Missing.stderr
         ProcessEnv["KIT_RESEARCH_PREDICATE_ALLOWLIST"] = str(PolicyPath)

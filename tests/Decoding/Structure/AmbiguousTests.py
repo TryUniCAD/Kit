@@ -10,26 +10,26 @@ from unittest import TestCase
 from tools.Decoding.Structure.AlignGraphs import AlignGraphs
 
 
-from StructureCases import MakeRecord
+from tests.Decoding.Structure.StructureCases import MakeRecord
 
 
 # focused cases isolate one research contract for independent verification
 class AmbiguousTests(TestCase):
 
     # equivalent objects must stay ambiguous regardless of input ordering
-    def TestAmbiguous(Self):
+    def TestAmbiguous(self) -> None:
         First = [MakeRecord("a"), MakeRecord("b")]
         Second = [MakeRecord("x"), MakeRecord("y")]
         Result = AlignGraphs(First, Second)
-        Self.assertEqual(Result["matches"], {})
-        Self.assertEqual(Result["ambiguous"], {"a": ["x", "y"], "b": ["x", "y"]})
-        Self.assertEqual(Result, AlignGraphs(First[::-1], Second[::-1]))
+        self.assertEqual(Result["matches"], {})
+        self.assertEqual(Result["ambiguous"], {"a": ["x", "y"], "b": ["x", "y"]})
+        self.assertEqual(Result, AlignGraphs(First[::-1], Second[::-1]))
 
     # targets in any best tie remain possible regardless of traversal order
-    def TestUnusedTies(Self):
+    def TestUnusedTies(self) -> None:
         First = [MakeRecord("a")]
         Second = [MakeRecord("x"), MakeRecord("y"), MakeRecord("z", "Other")]
         Result = AlignGraphs(First, Second)
-        Self.assertEqual(Result["ambiguous"], {"a": ["x", "y"]})
-        Self.assertEqual(Result["unmatched_right"], ["z"])
-        Self.assertEqual(Result, AlignGraphs(First, Second[::-1]))
+        self.assertEqual(Result["ambiguous"], {"a": ["x", "y"]})
+        self.assertEqual(Result["unmatched_right"], ["z"])
+        self.assertEqual(Result, AlignGraphs(First, Second[::-1]))

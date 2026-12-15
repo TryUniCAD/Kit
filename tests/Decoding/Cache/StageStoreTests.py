@@ -6,6 +6,7 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from collections.abc import Iterator
 from dataclasses import replace as Replace
 from pathlib import Path as FilePath
 
@@ -20,18 +21,18 @@ from tools.Decoding.Cache.StageStore import StageStore
 
 # isolated storage keeps cache tests independent from user evidence
 @Fixture
-def TempPath():
+def TempPath() -> Iterator[FilePath]:
     with TempDirectory() as FolderName:
         yield FilePath(FolderName)
 
 
 # real callbacks ensure repeated runs reuse evidence and all dependencies invalidate correctly
-def TestCacheReuse(TempPath: FilePath):
+def TestCacheReuse(TempPath: FilePath) -> None:
     Store = StageStore(TempPath / "ledger.sqlite")
     SpecValue = StageSpec(
         "align", "tool", "decoder", {"option": 1}, (b"source",), (b"dep",)
     )
-    Calls = []
+    Calls: list[bool] = []
 
     # callback counts expose unnecessary execution without relying on machine speed
     def Compute() -> bytes:
@@ -49,7 +50,7 @@ def TestCacheReuse(TempPath: FilePath):
             Replace(SpecValue, Dependencies=(b"changed",)),
             Replace(SpecValue, StageName="other"),
         ):
-            Store.RunStage(Changed, Compute)
+            _ = Store.RunStage(Changed, Compute)
         assert len(Calls) == 7
         assert sum(ReportRow["cache_hits"] for ReportRow in Store.ReadReport()) == 1
     finally:
@@ -57,7 +58,7 @@ def TestCacheReuse(TempPath: FilePath):
 
 
 # failed and corrupt artifacts must never become reusable evidence
-def TestFailures(TempPath: FilePath):
+def TestFailures(TempPath: FilePath) -> None:
     Store = StageStore(TempPath / "ledger.sqlite")
     SpecValue = StageSpec("decode", "tool", "decoder", {})
 
@@ -71,12 +72,12 @@ def TestFailures(TempPath: FilePath):
 
     try:
         with Raises(ValueError, match="decode failed"):
-            Store.RunStage(SpecValue, Compute)
-        Store.RunStage(SpecValue, Recover)
-        Store.Ledger.execute("UPDATE artifacts SET payload = ?", (b"corrupt",))
+            _ = Store.RunStage(SpecValue, Compute)
+        _ = Store.RunStage(SpecValue, Recover)
+        _ = Store.Ledger.execute("UPDATE artifacts SET payload = ?", (b"corrupt",))
         Store.Ledger.commit()
         with Raises(ValueError, match="decode failed"):
-            Store.RunStage(SpecValue, Compute)
+            _ = Store.RunStage(SpecValue, Compute)
         assert Store.Ledger.execute("SELECT COUNT(*) FROM artifacts").fetchone()[0] == 0
         assert Store.RunStage(SpecValue, Recover) == b"recovered"
         assert Store.ReadReport()[0]["failures"] == 2
@@ -86,10 +87,10 @@ def TestFailures(TempPath: FilePath):
 
 
 # volatile oracle gates need fresh evaluation even when the evidence is unchanged
-def TestFreshStages(TempPath: FilePath):
+def TestFreshStages(TempPath: FilePath) -> None:
     StorePath = TempPath / "ledger.sqlite"
     SpecValue = StageSpec("oracle", "tool", "decoder", {})
-    Calls = []
+    Calls: list[bool] = []
 
     # repeated controls must execute on every request to detect changed oracle health
     def Compute() -> bytes:
@@ -97,13 +98,13 @@ def TestFreshStages(TempPath: FilePath):
         return b"healthy"
 
     Store = StageStore(StorePath)
-    Store.RunStage(SpecValue, Compute)
+    _ = Store.RunStage(SpecValue, Compute)
     Store.CloseStore()
     Store = StageStore(StorePath)
     try:
-        Store.RunStage(SpecValue, Compute)
-        Store.RunStage(SpecValue, Compute, IsCacheable=False)
-        Store.RunStage(SpecValue, Compute, IsCacheable=False)
+        _ = Store.RunStage(SpecValue, Compute)
+        _ = Store.RunStage(SpecValue, Compute, IsCacheable=False)
+        _ = Store.RunStage(SpecValue, Compute, IsCacheable=False)
         assert len(Calls) == 3
         assert Store.ReadReport()[0]["calls"] == 3
         assert Store.ReadReport()[0]["cache_hits"] == 1
@@ -112,12 +113,12 @@ def TestFreshStages(TempPath: FilePath):
 
 
 # canonical settings permit ordering differences but reject ambiguous numeric identities
-def TestStageKeys():
+def TestStageKeys() -> None:
     SpecValue = StageSpec("decode", "tool", "decoder", {"first": 1, "second": 2})
     assert StageKey(SpecValue) == StageKey(
         Replace(SpecValue, Settings={"second": 2, "first": 1})
     )
     with Raises(ValueError):
-        StageKey(Replace(SpecValue, ToolVersion=""))
+        _ = StageKey(Replace(SpecValue, ToolVersion=""))
     with Raises(ValueError):
-        StageKey(Replace(SpecValue, Settings={"invalid": float("nan")}))
+        _ = StageKey(Replace(SpecValue, Settings={"invalid": float("nan")}))

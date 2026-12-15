@@ -14,13 +14,13 @@ from tempfile import TemporaryDirectory as TempDirectory
 
 
 # independent processes verify durable reuse and decoder version invalidation at the public command boundary
-def TestCacheCli():
+def TestCacheCli() -> None:
     with TempDirectory() as FolderName:
         RootPath = FilePath(FolderName)
         InputPath = RootPath / "Input.json"
         OutputPath = RootPath / "Output.json"
         ReportPath = RootPath / "Report.json"
-        InputPath.write_text(
+        _ = InputPath.write_text(
             JsonEncode(
                 {
                     "operation": "align",
@@ -44,7 +44,7 @@ def TestCacheCli():
             "--report",
             str(ReportPath),
         ]
-        for Attempt in range(2):
+        for _ in range(2):
             Result = RunProcess(Command, capture_output=True, text=True, timeout=30)
             assert Result.returncode == 0, Result.stderr
         assert JsonDecode(OutputPath.read_text())["matches"] == {"first": "other"}
@@ -66,7 +66,7 @@ def AssertCacheMut(
     assert Report["cache_hits"] == 0
     Request = JsonDecode(InputPath.read_text())
     Request["max_states"] = 2
-    InputPath.write_text(JsonEncode(Request))
+    _ = InputPath.write_text(JsonEncode(Request))
     Process = RunProcess(Command, capture_output=True, text=True, timeout=30)
     assert Process.returncode == 0, Process.stderr
     Result = JsonDecode(OutputPath.read_text())

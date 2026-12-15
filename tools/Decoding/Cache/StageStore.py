@@ -12,7 +12,7 @@ from uuid import uuid4 as NewIdentity
 
 from tools.Decoding.Cache.OpenLedger import OpenLedger
 from tools.Decoding.Cache.RunStored import RunStored
-from tools.Decoding.Cache.StageReport import StageReport
+from tools.Decoding.Cache.StageReport import ReportRow, StageReport
 from tools.Decoding.Cache.StageSpec import StageSpec
 
 
@@ -30,7 +30,7 @@ class StageStore:
         self.Ledger.close()
 
     # public measurements make cache effectiveness inspectable by the scheduler
-    def ReadReport(self) -> tuple[dict[str, object], ...]:
+    def ReadReport(self) -> tuple[ReportRow, ...]:
         return StageReport(self.Ledger, self.Invocation)
 
     # verified bytes alone may bypass an expensive deterministic stage

@@ -10,27 +10,29 @@ from unittest import TestCase
 from tools.Decoding.Structure.AlignGraphs import AlignGraphs
 
 
-from StructureCases import MakeRecord
+from tests.Decoding.Structure.StructureCases import MakeRecord
 
 
 # focused cases isolate one research contract for independent verification
 class AlignLimits(TestCase):
 
     # partial exploration must not publish unproven correspondences
-    def TestAlignBudget(Self):
+    def TestAlignBudget(self) -> None:
         Result = AlignGraphs([MakeRecord("a")], [MakeRecord("b")], 1)
-        Self.assertFalse(Result["complete"])
-        Self.assertEqual(Result["matches"], {})
+        self.assertFalse(Result["complete"])
+        self.assertEqual(Result["matches"], {})
 
     # budget exhaustion must never publish provisional correspondences
-    def TestExactBudget(Self):
+    def TestExactBudget(self) -> None:
         First = [MakeRecord("a"), MakeRecord("b")]
         Second = [MakeRecord("x"), MakeRecord("y"), MakeRecord("z")]
         Result = AlignGraphs(First, Second)
         StateCount = Result["states"]
-        Self.assertTrue(Result["complete"])
-        Self.assertEqual(AlignGraphs(First, Second, StateCount), Result)
+        self.assertTrue(Result["complete"])
+        self.assertEqual(AlignGraphs(First, Second, StateCount), Result)
         Result = AlignGraphs(First, Second, StateCount - 1)
-        Self.assertFalse(Result["complete"])
-        for FieldName in ("matches", "ambiguous", "unmatched_left", "unmatched_right"):
-            Self.assertFalse(Result[FieldName])
+        self.assertFalse(Result["complete"])
+        self.assertFalse(Result["matches"])
+        self.assertFalse(Result["ambiguous"])
+        self.assertFalse(Result["unmatched_left"])
+        self.assertFalse(Result["unmatched_right"])
