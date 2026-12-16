@@ -6,6 +6,8 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from functools import partial as PartialValue
+
 from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
 from convert.adapters.solidworks.Archive.Maps.MapSnapshot import MapSnapshot
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
@@ -26,21 +28,24 @@ class HoleSeen(BodyUnsupported):
         self.Snapshot = Snapshot
 
 
+# archive offsets distinguish the selected feature from other hole objects
+def SelectHole(OwnerAt: int, ReaderValue: GraphReader, NodeValue: ArchiveNode) -> None:
+    ClassValue = NodeValue.ClassValue
+    if (
+        isinstance(ClassValue, RuntimeClass)
+        and ClassValue.NameValue == "moSketchHole"
+        and ClassValue.SchemaValue == 1
+        and ReaderValue.Cursor.GetOffset() == OwnerAt
+    ):
+        raise HoleSeen(ReaderValue.MapValue.Snapshot())
+
+
 # local hole parameters refer to classes allocated by the inherited archive prefix
 def HoleMap(Archive: SldprtArchive, OwnerAt: int) -> MapSnapshot:
-    # archive offsets distinguish the selected feature from other hole objects
-    def BeforeHole(ReaderValue: GraphReader, NodeValue: ArchiveNode) -> None:
-        ClassValue = NodeValue.ClassValue
-        if (
-            isinstance(ClassValue, RuntimeClass)
-            and ClassValue.NameValue == "moSketchHole"
-            and ClassValue.SchemaValue == 1
-            and ReaderValue.Cursor.GetOffset() == OwnerAt
-        ):
-            raise HoleSeen(ReaderValue.MapValue.Snapshot())
-
     try:
-        ReadNativeLink(Archive, 0, ReadSource=True, ObserveBody=BeforeHole)
+        ReadNativeLink(
+            Archive, 0, ReadSource=True, ObserveBody=PartialValue(SelectHole, OwnerAt)
+        )
     except HoleSeen as Match:
         return Match.Snapshot
     raise ValueError("the typed archive did not reach the selected hole")

@@ -2361,8 +2361,7 @@ def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeMode
     if SelectedStream == KitResolvedStream:
         return Model
 
-    Model = WithTypedNative(Model, Archive)
-    Model = BindHole(Model, Archive, Resolved, SelectedStream)
+    Model = BindHole(WithTypedNative(Model, Archive), Archive, Resolved, SelectedStream)
     Generation = ContainerMo(Archive.streams)
     Ordinary = ReadRectSupport(
         Model,

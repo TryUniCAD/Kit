@@ -30,12 +30,18 @@ from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
 def HoleOwners(
     Model: NativeModel,
 ) -> tuple[NativeOperation, NativeFeature, NativeFeature]:
-    (Operation,) = (Item for Item in Model.operations if Item.kind == "hole")
+    (Operation,) = (
+        ItemValue for ItemValue in Model.operations if ItemValue.kind == "hole"
+    )
     (Parent,) = (
-        Item for Item in Model.features if Item.object_id == Operation.object_id
+        ItemValue
+        for ItemValue in Model.features
+        if ItemValue.object_id == Operation.object_id
     )
     (Child,) = (
-        Item for Item in Model.features if Item.object_id == Operation.profile_id
+        ItemValue
+        for ItemValue in Model.features
+        if ItemValue.object_id == Operation.profile_id
     )
     if (
         Parent.class_name != "moSketchHole"
@@ -84,8 +90,15 @@ def SealLength(
 def BindProfile(
     Model: NativeModel, Resolved: bytes, Child: NativeFeature, MapValue: MapSnapshot
 ) -> NativeDimension:
-    (Target,) = (Dim for Dim in Child.dimensions if Dim.kind == "diameter")
-    if sum(Dim.name == Target.name for Dim in Child.dimensions) != 1:
+    (Target,) = (
+        DimensionValue
+        for DimensionValue in Child.dimensions
+        if DimensionValue.kind == "diameter"
+    )
+    if (
+        sum(DimensionValue.name == Target.name for DimensionValue in Child.dimensions)
+        != 1
+    ):
         raise ValueError("ambiguous profile dimension declaration")
     (Start,) = (
         ClassValue.offset
@@ -94,11 +107,11 @@ def BindProfile(
         and (Child.native_offset or 0) < ClassValue.offset < (Child.native_end or 0)
     )
     (Scalar,) = (
-        Item
-        for Item in Model.scalars
-        if Item.name_offset == Start + 6 + len("sgCircleDim") + 6
-        and Item.name == Target.name
-        and Item.value_offset < (Child.native_end or 0)
+        ItemValue
+        for ItemValue in Model.scalars
+        if ItemValue.name_offset == Start + 6 + len("sgCircleDim") + 6
+        and ItemValue.name == Target.name
+        and ItemValue.value_offset < (Child.native_end or 0)
     )
     CircleScalar(Resolved, Start, MapValue, Scalar)
     assert Model.linear_display is not None
@@ -120,11 +133,11 @@ def BindDepth(
     if Target.kind != "depth" or Profile.native_offset is None:
         raise ValueError("unsupported simple hole depth declaration")
     (Scalar,) = (
-        Item
-        for Item in Model.scalars
-        if Item.name == Target.name
-        and Profile.native_offset < Item.name_offset
-        and Item.value_offset < (Child.native_end or 0)
+        ItemValue
+        for ItemValue in Model.scalars
+        if ItemValue.name == Target.name
+        and Profile.native_offset < ItemValue.name_offset
+        and ItemValue.value_offset < (Child.native_end or 0)
     )
     DepthScalar(Resolved, Child.native_end or 0, MapValue, Scalar)
     assert Model.linear_display is not None
@@ -141,7 +154,8 @@ def ApplyDims(
     Depth: NativeDimension | None,
 ) -> NativeModel:
     ProfileDims = tuple(
-        Profile if Dim.name == Profile.name else Dim for Dim in Child.dimensions
+        Profile if DimensionValue.name == Profile.name else DimensionValue
+        for DimensionValue in Child.dimensions
     )
     Features = tuple(
         (
@@ -165,11 +179,11 @@ def ApplyDims(
     )
     Operations = tuple(
         (
-            Replace(Item, length_mm=Depth.value_mm)
-            if Item is Operation and Depth is not None
-            else Item
+            Replace(ItemValue, length_mm=Depth.value_mm)
+            if ItemValue is Operation and Depth is not None
+            else ItemValue
         )
-        for Item in Model.operations
+        for ItemValue in Model.operations
     )
     return Replace(Model, features=Features, sketches=Sketches, operations=Operations)
 
@@ -182,7 +196,7 @@ def BindHole(
         StreamName != "Contents/Config-0-ResolvedFeatures"
         or Model.linear_display is None
         or Model.linear_display.UnitName not in {"mm", "in"}
-        or not any(Item.kind == "hole" for Item in Model.operations)
+        or not any(ItemValue.kind == "hole" for ItemValue in Model.operations)
     ):
         return Model
     try:

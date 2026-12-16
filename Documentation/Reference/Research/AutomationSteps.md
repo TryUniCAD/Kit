@@ -1900,3 +1900,12 @@ Written-campaign repair: `A08c-CatalogueIntegration` remains checking in [PR #53
 
 
 Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `d34e07793437c1545c5095890722eb6611b8f38c` encountered an accepted-base admission fixture teardown race. Clone-local automatic maintenance controls preserve all refusal and cleanup checks; [process evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) records seven passing cases and a forced-host Git control. Owner, selected builder scope, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
+
+## A08c-HoleInchOwnership
+
+Status is active. Stephen316 / Codex owns `codex/hole-inch-owner`.
+Project item `PVTI_lADOFJcHKs4BtfoKzhSDrCY` was verified In Progress. Delivery PR pending.
+The task depends on sealed Run07 simple-hole checkpoints and saved geometry
+dimension records. Exit requires exact typed native depth and diameter with
+independent reopens, edits, inch display variants and corrupted controls.
+Whole-feature and portable qualification remain open.
