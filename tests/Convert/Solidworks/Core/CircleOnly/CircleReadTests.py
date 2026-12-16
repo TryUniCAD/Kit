@@ -42,10 +42,10 @@ def CheckCircleOnly(
     assert ReadCircleInput(CaseName) == SourceBytes
 
 
-# the retained native feature roster places the environment children before the Markups folder
+# the retained native feature roster fixes where the environment children appear
 def AssertTimeline(Document: CadDocument) -> None:
-    Rows = Document.feature_timeline
-    Names = [Step.name for Step in Rows]
+    RowValues = Document.feature_timeline
+    Names = [StepValue.name for StepValue in RowValues]
     Anchor = Names.index("Markups")
     assert Names[Anchor - 5 : Anchor] == [
         "Lights and Cameras",
@@ -54,14 +54,16 @@ def AssertTimeline(Document: CadDocument) -> None:
         "Directional2",
         "Directional3",
     ]
-    assert all(Step.order == Order for Order, Step in enumerate(Rows))
-    Source = Rows[Anchor - 5].provenance
+    assert all(StepValue.order == Order for Order, StepValue in enumerate(RowValues))
+    Source = RowValues[Anchor - 5].provenance
     assert Source is not None
-    assert [Span.record_kind for Span in Source.spans] == [
+    assert [SpanValue.record_kind for SpanValue in Source.spans] == [
         "scene-node-name",
         "scene-folder-alias",
     ]
-    assert all(Step.attributes.get("native_object_id") != 19 for Step in Rows)
+    assert all(
+        StepValue.attributes.get("native_object_id") != 19 for StepValue in RowValues
+    )
     assert Document.metadata["solidworks.keyword_only_exploded_views"] == {
         "id": "19",
         "Name": "",

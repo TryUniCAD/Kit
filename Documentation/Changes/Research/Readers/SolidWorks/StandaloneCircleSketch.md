@@ -67,4 +67,4 @@ The integration edit adds only one import and one composition call in Adapter.
 
 [Reading rounded diameter keywords](Sketch/CircleDiameterPrecision.md) extends the same checked standalone layout.
 
-The [standalone scene timeline](CircleSceneTimeline.md) binds the saved environment alias and child ordering.
+The [standalone scene timeline](Circle/CircleSceneTimeline.md) binds the saved environment alias and child ordering.

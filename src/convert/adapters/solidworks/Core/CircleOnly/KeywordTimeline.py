@@ -15,23 +15,23 @@ from interchange.Features.FeatureKinds import NativeFeature
 
 
 # the unnamed keyword has archive metadata but no native feature or dependency
-def EmptyExplode(Step: FeatureStep) -> bool:
-    Definition = Step.definition
+def EmptyExplode(StepValue: FeatureStep) -> bool:
+    Definition = StepValue.definition
     return (
         isinstance(Definition, NativeFeature)
-        and Step.provenance is not None
-        and Step.provenance.native_id == "19"
-        and not Step.provenance.spans
-        and not Step.suppressed
-        and Step.operation is None
-        and Step.sketch_id is None
-        and not Step.input_feature_ids
-        and not Step.parameter_ids
-        and not Step.selection_ids
-        and not Step.configuration_states
-        and not Step.OutputBodyIds
-        and Step.attributes.get("native_object_id") == 19
-        and Step.attributes.get("native_properties")
+        and StepValue.provenance is not None
+        and StepValue.provenance.native_id == "19"
+        and not StepValue.provenance.spans
+        and not StepValue.suppressed
+        and StepValue.operation is None
+        and StepValue.sketch_id is None
+        and not StepValue.input_feature_ids
+        and not StepValue.parameter_ids
+        and not StepValue.selection_ids
+        and not StepValue.configuration_states
+        and not StepValue.OutputBodyIds
+        and StepValue.attributes.get("native_object_id") == 19
+        and StepValue.attributes.get("native_properties")
         == {"id": "19", "Name": "", "Type": "Exploded Views"}
         and not Definition.object_data.get("native_class")
         and not Definition.object_data.get("record_data")
@@ -40,20 +40,27 @@ def EmptyExplode(Step: FeatureStep) -> bool:
     )
 
 
-# a keyword-only entry stays available as source metadata after the timeline is projected
+# a keyword entry stays available as source metadata after the timeline is projected
 def ProjectKeywords(Document: CadDocument) -> CadDocument:
-    Candidates = tuple(Step for Step in Document.feature_timeline if EmptyExplode(Step))
+    Candidates = tuple(
+        StepValue for StepValue in Document.feature_timeline if EmptyExplode(StepValue)
+    )
     if len(Candidates) != 1:
         return Document
     (Entry,) = Candidates
-    if any(Entry.id in Step.input_feature_ids for Step in Document.feature_timeline):
+    if any(
+        Entry.id in StepValue.input_feature_ids
+        for StepValue in Document.feature_timeline
+    ):
         return Document
-    if any(Body.final_feature_id == Entry.id for Body in Document.bodies):
+    if any(BodyValue.final_feature_id == Entry.id for BodyValue in Document.bodies):
         return Document
     return Replace(
         Document,
         feature_timeline=tuple(
-            Step for Step in Document.feature_timeline if Step is not Entry
+            StepValue
+            for StepValue in Document.feature_timeline
+            if StepValue is not Entry
         ),
         metadata=FreezeMapping(
             {

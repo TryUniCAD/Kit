@@ -10,4 +10,4 @@ Read the configuration scene, check the resolved alias owner and insert those
 rows before the next resolved folder. The unnamed Exploded Views keyword is
 an index entry for an empty manager on this path. Preserve the keyword as
 source metadata when no feature payload or feature references exist. See
-[Standalone circle scene timeline](../../../Changes/Research/Readers/SolidWorks/CircleSceneTimeline.md).
+[Standalone circle scene timeline](../../../../Changes/Research/Readers/SolidWorks/Circle/CircleSceneTimeline.md).

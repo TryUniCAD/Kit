@@ -23,56 +23,63 @@ def SceneRows(
 ) -> tuple[FeatureStep, ...]:
     Matches = tuple(
         tuple(
-            Step
-            for Step in Timeline
-            if Step.name == Name.NameValue
-            and Step.attributes.get("native_type") == Name.TypeValue
-            and not Step.suppressed
+            StepValue
+            for StepValue in Timeline
+            if StepValue.name == SceneLabel.NameValue
+            and StepValue.attributes.get("native_type") == SceneLabel.TypeValue
+            and not StepValue.suppressed
         )
-        for Name in Scene.Names
+        for SceneLabel in Scene.Names
     )
-    if any(len(Rows) != 1 for Rows in Matches):
+    if any(len(RowValues) != 1 for RowValues in Matches):
         return ()
-    return tuple(Rows[0] for Rows in Matches)
+    Steps = tuple(RowValues[0] for RowValues in Matches)
+    if len({StepValue.id for StepValue in Steps}) != len(Steps):
+        return ()
+    return Steps
 
 
 # the source spans prove the identity and location of each scene row without qualifying its payload
 def BindSceneSpan(
-    Step: FeatureStep, Name: SceneName, Scene: CircleScene, Stream: str
+    StepValue: FeatureStep, SceneLabel: SceneName, Scene: CircleScene, Stream: str
 ) -> FeatureStep:
     Config = Stream.removesuffix("-ResolvedFeatures")
-    Spans = (ProvenanceSpan(Config, Name.Offset, Name.Length, "scene-node-name"),)
-    if Name.TypeValue == "Lights and Cameras":
+    Spans: tuple[ProvenanceSpan, ...] = (
+        ProvenanceSpan(Config, SceneLabel.Offset, SceneLabel.Length, "scene-node-name"),
+    )
+    if SceneLabel.TypeValue == "Lights and Cameras":
         Spans += (
             ProvenanceSpan(
                 Stream, Scene.AliasOffset, Scene.AliasLength, "scene-folder-alias"
             ),
         )
-    Source = Step.provenance or Provenance("solidworks.sldprt")
-    return Replace(Step, provenance=Replace(Source, spans=Spans))
+    Source = StepValue.provenance or Provenance("solidworks.sldprt")
+    return Replace(StepValue, provenance=Replace(Source, spans=Spans))
 
 
 # insert scene children at their verified resolved alias before the following folder owner
 def ProjectScene(Document: CadDocument, Scene: CircleScene, Stream: str) -> CadDocument:
     Timeline = Document.feature_timeline
-    Rows = SceneRows(Timeline, Scene)
+    RowValues = SceneRows(Timeline, Scene)
     Anchors = tuple(
-        Step
-        for Step in Timeline
-        if Step.attributes.get("native_object_id") == Scene.NextFolderId
+        StepValue
+        for StepValue in Timeline
+        if StepValue.attributes.get("native_object_id") == Scene.NextFolderId
     )
-    if not Rows or len(Anchors) != 1:
+    if not RowValues or len(Anchors) != 1:
         return Document
-    WithoutScene = tuple(Step for Step in Timeline if Step not in Rows)
+    WithoutScene = tuple(
+        StepValue for StepValue in Timeline if StepValue not in RowValues
+    )
     AnchorIndex = WithoutScene.index(Anchors[0])
     SceneSteps = tuple(
-        BindSceneSpan(Step, Name, Scene, Stream)
-        for Step, Name in zip(Rows, Scene.Names, strict=True)
+        BindSceneSpan(StepValue, SceneLabel, Scene, Stream)
+        for StepValue, SceneLabel in zip(RowValues, Scene.Names, strict=True)
     )
     Ordered = WithoutScene[:AnchorIndex] + SceneSteps + WithoutScene[AnchorIndex:]
     return Replace(
         Document,
         feature_timeline=tuple(
-            Replace(Step, order=Order) for Order, Step in enumerate(Ordered)
+            Replace(StepValue, order=Order) for Order, StepValue in enumerate(Ordered)
         ),
     )

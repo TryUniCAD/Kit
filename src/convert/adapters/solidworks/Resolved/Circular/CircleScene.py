@@ -40,7 +40,7 @@ KSceneTypes = {
 }
 
 
-# a scene name starts after its checked class and node-name tokens
+# a scene name starts after its checked class and node name tokens
 def DecodeSceneName(
     Config: bytes, EventValue: KArchiveEvent, NameEvent: KArchiveEvent
 ) -> SceneName:
@@ -60,8 +60,8 @@ def ReadCircleScene(
     Config: bytes, Events: list[KArchiveEvent], System: SystemPrefix
 ) -> CircleScene:
     Records = tuple(
-        (Entry, Next)
-        for Entry, Next in zip(Events, Events[1:])
+        (Entry, NextEvent)
+        for Entry, NextEvent in zip(Events, Events[1:])
         if Entry[3] in KSceneTypes
     )
     RequireArch(
@@ -74,7 +74,9 @@ def ReadCircleScene(
         Folder for Folder in System.LaterFolders if Folder.Offset > System.EnvOffset
     )
     return CircleScene(
-        tuple(DecodeSceneName(Config, Entry, Name) for Entry, Name in Records),
+        tuple(
+            DecodeSceneName(Config, Entry, SceneLabel) for Entry, SceneLabel in Records
+        ),
         Anchor.FeatureId,
         System.EnvOffset,
         Anchor.Offset - System.EnvOffset,
