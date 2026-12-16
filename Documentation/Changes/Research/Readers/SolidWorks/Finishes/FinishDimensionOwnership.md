@@ -31,6 +31,11 @@ change prevents the affected typed projection. A measured match does
 not establish full native acceptance, a portable writer or complete
 feature history.
 
+The retained chamfer also checks the saved keyword stream before binary
+dimension binding. The degree sign must classify the D2 text as an angle.
+This check detected the encoding regression in `24e5fa5c5`. After restoring
+the degree sign, all eight finish checks and both import orders passed.
+
 ## Bounded task register
 
 A08c-FinishExtentOwnership is In Progress on project item

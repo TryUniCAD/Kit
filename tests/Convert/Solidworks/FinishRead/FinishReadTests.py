@@ -7,7 +7,9 @@ import pytest as Pytest
 
 from convert import open_document as OpenDocument
 from convert.adapters.solidworks import SldprtArchive, build_sldprt as BuildSldprt
+from convert.adapters.solidworks.Core.Adapter import KEYWORDS_STREAM as KeywordStream
 from convert.adapters.solidworks.Core.Adapter import NativePartModel
+from convert.adapters.solidworks.Core.Native import ParseKeywords
 from interchange import FeatureStep, NativeFeatureDefinition
 from interchange.Features.FeatureKinds import ChamferFeature, ShellFeature
 
@@ -103,3 +105,15 @@ def TestFinishGuard(FileName: str, FieldName: str, Delta: int) -> None:
     StepValue = ReadFinish(CorruptFinish(Source, FieldName, Delta))
     assert isinstance(StepValue.definition, NativeFeatureDefinition)
     assert StepValue.definition.object_data["record_data"]
+
+
+# retain angular intent even when the binary scalar path cannot corroborate the keyword dimension
+def TestDegreeText() -> None:
+    Source, _, Angle = ReadAsset("ChamferMetric.SLDPRT")
+    Archive = SldprtArchive.from_bytes(Source)
+    _, Features = ParseKeywords(Archive.require(KeywordStream))
+    (Keyword,) = tuple(Entry for Entry in Features if Entry.name == "RecipeFeature")
+    (Dimension,) = tuple(Entry for Entry in Keyword.dimensions if Entry.name == "D2")
+    assert Dimension.source_text.endswith("\u00b0")
+    assert Dimension.kind == "angle"
+    assert Dimension.value_mm == Angle

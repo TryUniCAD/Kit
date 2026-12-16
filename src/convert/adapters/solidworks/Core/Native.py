@@ -1992,7 +1992,7 @@ def ParseDimension(NameValue: str, TextValue: str) -> NativeDimension:
             if TextValue.lstrip().startswith("R")
             else (
                 "angle"
-                if "Â°" in TextValue or "deg" in TextValue.casefold()
+                if "\u00b0" in TextValue or "deg" in TextValue.casefold()
                 else "length"
             )
         )
