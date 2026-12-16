@@ -12,6 +12,10 @@ keyword labels were 38.09 and 124.4 at a precision of two decimal places.
 The public integration regression checks both the rounded-up label and a
 conflicting rounded-down label on an edited P02 archive.
 
+All 2,040 independent checks across the two 60-archive batches passed.
+All 59 public circle integration cases passed.
+[Source and readback pins](../../../../../../re/solidworks/records/CircleDisplayTies.json)
+
 The evidence covers reader fields on a bounded standalone profile. Full
 native conversion qualification remains open.
 
