@@ -155,6 +155,7 @@ from convert.adapters.solidworks.Core.AnnularProjection import ProjectAnnular
 from convert.adapters.solidworks.Core.BossProjection import BindBossAxis
 from convert.adapters.solidworks.Core.CircularProjection import ProjectRoundDoc
 from convert.adapters.solidworks.Core.CircleOnly.Projection import ProjectSoloDoc
+from convert.adapters.solidworks.Core.Dimensions.FaceRim import IsActiveRim
 from convert.adapters.solidworks.Core.Thin.ProjectThinDoc import ProjectThinDoc
 from convert.adapters.solidworks.Core.Planes.ProjectOffsetPlane import ProjectOffset
 from convert.adapters.solidworks.Core.ParseDisplay import (
@@ -3023,37 +3024,6 @@ def MarkerGeometry(
     return MarkerCurved(Marker, CoordinatesByIndex, ResolvedSemantic)
 
 
-# a face sketch can store its closed rim after two support proxies outside the profile list
-def IsActiveRim(
-    Sketch: NativeSketch, Marker: NativeMarker, KindValue: GeomKind
-) -> bool:
-    if (
-        KindValue != GeomKind.CIRCLE
-        or Sketch.profiles
-        or len(Sketch.markers) != 5
-        or Sketch.markers[-1] is not Marker
-        or Marker.profile_role != 1
-        or Marker.native_kind != 1
-        or Marker.locus != "04000200"
-        or Marker.object_index != 1
-        or Marker.endpoint_indices != (1, 1)
-        or Marker.data[84:86] != bytes(2)
-    ):
-        return False
-    Center, Perimeter, Proxy, Support, _ = Sketch.markers
-    return (
-        Center.semantic == "point"
-        and Center.profile_role == Perimeter.profile_role == 1
-        and Center.coordinates_mm is not None
-        and Perimeter.coordinates_mm is not None
-        and Perimeter.locus == Proxy.locus == "05000100"
-        and Perimeter.object_index == 1
-        and Proxy.object_index is None
-        and Support.semantic == "reference"
-        and Support.endpoint_indices is None
-    )
-
-
 # this definition exists because focused behavior needs one stable owner
 def MarkerEntity(
     Sketch: NativeSketch,
@@ -3071,7 +3041,12 @@ def MarkerEntity(
         id=EntityId,
         kind=KindValue,
         geometry=GeomValue,
-        construction=Marker.construction and not IsActiveRim(Sketch, Marker, KindValue),
+        construction=Marker.construction
+        and not (
+            KindValue == GeomKind.CIRCLE
+            and not Sketch.profiles
+            and IsActiveRim(Sketch.markers, Marker)
+        ),
         provenance=ProvenanceA(
             f"{Sketch.object_id}:{Marker.offset}",
             Marker.offset,

@@ -11,7 +11,7 @@ It does not establish complete portable semantics, fix mappings or qualify a nat
 It never launches CAD applications or models.
 
 For face sketches, inspect [the saved circle role](../../Changes/Research/Readers/SolidWorks/FeatureOwnership/FaceCircleRole.md)
-separately from closed profile and support resolution.
+and the driving diameter constraint separately from closed profile and support resolution.
 
 ## Before you start
 

@@ -6,6 +6,7 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from struct import pack as PackValue
 from hashlib import sha256 as ShaDigest
 from pathlib import Path as FilePath
 
@@ -50,3 +51,52 @@ def TestCircleRole() -> None:
     Streams[Marker.stream] = bytes(Payload)
     Changed = BuildSldprt(Streams, Template=Source)
     assert ReadRim(Changed).construction
+
+
+# the displayed hundredths cannot establish an exact driving value without matching geometry
+def TestRoundedRim() -> None:
+    Source = (
+        FilePath(__file__).resolve().parents[4]
+        / "re/solidworks/CatalogueEvidence/FaceProfile/RoundedRim.SLDPRT"
+    ).read_bytes()
+    assert (
+        ShaDigest(Source).hexdigest()
+        == "a9c1b29d7a84a097895a5d8e4b5dc17e2a81efc4bb379baf229edada763308e2"
+    )
+    Circle = ReadRim(Source)
+    Document = OpenDocument(
+        Source, source_format="solidworks.sldprt", strict=True, include_brep=False
+    )
+    (Parameter,) = tuple(
+        Entry for Entry in Document.parameters if Entry.name == "diameter_mm"
+    )
+    assert Parameter.value.value == 17.891
+    assert Parameter.provenance is not None
+    (Record,) = tuple(
+        Entry for Entry in Parameter.provenance.spans if Entry.length == 8
+    )
+    assert Record.offset == 16289
+    (Binding,) = tuple(
+        Entry
+        for Profile in Document.sketches
+        for Entry in Profile.constraints
+        if Entry.kind == "diameter" and Entry.parameter_id == Parameter.id
+    )
+    assert Binding.references[0].entity_id == Circle.id
+    Streams = SldprtArchive.from_bytes(Source).streams
+    Payload = bytearray(Streams[Record.stream])
+    Payload[Record.offset : Record.offset + 8] = PackValue("<d", 0.017892)
+    Streams[Record.stream] = bytes(Payload)
+    Changed = BuildSldprt(Streams, Template=Source)
+    Invalid = OpenDocument(
+        Changed, source_format="solidworks.sldprt", strict=True, include_brep=False
+    )
+    (Fallback,) = tuple(
+        Entry for Entry in Invalid.parameters if Entry.name == "diameter_mm"
+    )
+    assert Fallback.value.value == 17.89
+    assert not any(
+        Entry.kind == "diameter" and Entry.parameter_id == Fallback.id
+        for Profile in Invalid.sketches
+        for Entry in Profile.constraints
+    )

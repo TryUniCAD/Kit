@@ -16,10 +16,21 @@ The previous reader marked all 364 circles as construction geometry.
 The corrected reader matched the independent native role and radius across
 364 distinct Run04 archives from 52 checkpoints. A public SDK control
 changed the closure role to construction and confirmed it stayed construction.
-Only 83 archives had a bound diameter constraint on the measured circle.
-Missing bindings, support identity and native acceptance remain open.
+The reader initially bound 83 diameters. It now matches all 364 reopened
+values with a single constraint on each measured circle. The unique driving
+scalar must agree with the local circle operand, measured center to rim
+distance and rounded label. At a rounding midpoint the display check permits
+up to four binary steps of error below the tie, bounded by display precision.
+The saved scalar remains unchanged.
+
+[The rounded control](../../../../../../re/solidworks/CatalogueEvidence/FaceProfile/RoundedRim.SLDPRT)
+comes from checkpoint
+`1c4f9156fd757316ee72b251b3c195d1dddee6b08209be36b3f6d2b4a393b4dc`.
+The SDK recovered 17.891 mm from a part labeled 17.89 mm. Changing the scalar
+to 17.892 mm without moving the rim left the label unbound. Closed profile
+membership, support identity and full native acceptance remain open.
 
 Stephen316 / Codex owns A08c-FaceCircleRole on `codex/bound-circle-role`.
 Item `PVTI_lADOFJcHKs4BtfoKzhMcXwE` remains In Progress. This work depends on
 the retained native sketch observations. Its bounded exit requires agreement
-on the saved role without changing the original radius or reference binding.
+on the saved role and driving diameter without changing the original radius.
