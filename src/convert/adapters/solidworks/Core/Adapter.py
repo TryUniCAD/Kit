@@ -155,6 +155,7 @@ from convert.adapters.solidworks.Core.AnnularProjection import ProjectAnnular
 from convert.adapters.solidworks.Core.BossProjection import BindBossAxis
 from convert.adapters.solidworks.Core.CircularProjection import ProjectRoundDoc
 from convert.adapters.solidworks.Core.CircleOnly.Projection import ProjectSoloDoc
+from convert.adapters.solidworks.Core.CircleOnly.BossScene import ProjectBossScene
 from convert.adapters.solidworks.Core.Thin.ProjectThinDoc import ProjectThinDoc
 from convert.adapters.solidworks.Core.Planes.ProjectOffsetPlane import ProjectOffset
 from convert.adapters.solidworks.Core.ParseDisplay import (
@@ -654,6 +655,7 @@ def ProjectPartDoc(
     DocValue = ProjectCutDoc(DocValue, Model.cut_source)
     DocValue = ProjectScopeDoc(DocValue, Model, Archive, Payloads, Settings)
     DocValue = ProjectPadDoc(DocValue, Archive, Model.active_configuration_id)
+    DocValue = ProjectBossScene(DocValue, Model, Archive)
     DocValue = ProjectSoloDoc(DocValue, Model, Archive)
     DocValue = ProjectRectBody(DocValue, Model, Archive)
     DocValue = ProjectAnnular(DocValue, Model, Archive)
