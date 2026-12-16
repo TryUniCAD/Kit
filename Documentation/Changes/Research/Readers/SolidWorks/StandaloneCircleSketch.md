@@ -64,3 +64,5 @@ Black, Ruff and focused steering verification cover the new parser, projection
 and public/process tests. Black stdin uses the repository configuration for Core
 paths because the existing `re/` exclusion also matches the suffix of `Core/`.
 The integration edit adds only one import and one composition call in Adapter.
+
+[Reading rounded diameter keywords](CircleDiameterPrecision.md) extends the same checked standalone layout.

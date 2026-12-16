@@ -13,6 +13,7 @@ from convert.adapters.solidworks.Core.CircularSketch import (
     BindRoundParam,
     BindRoundPlane,
     BindRoundSketch,
+    MatchesDiameterText,
 )
 from convert.adapters.solidworks.Resolved.Circular.CircleOnly import CircleOnly
 from interchange.Core.Common import FreezeMapping
@@ -67,14 +68,28 @@ def BuildSoloDoc(Document: CadDocument, Saved: CircleOnly, Stream: str) -> CadDo
         Radial["parameter_offset"],
         Radial["native_id"],
         "sketch-diameter-scalar",
+        AllowDiameterText=True,
     )
     RequireArch(
         SketchFeature.parameter_ids,
         (Diameter.id,),
         "standalone diameter parameter roster",
     )
+    (PublicDiameter,) = tuple(
+        Value for Value in Document.parameters if Value.id == Diameter.id
+    )
+    DisplayDiameter = (
+        float(PublicDiameter.value.value)
+        if isinstance(PublicDiameter.value.value, (int, float))
+        and MatchesDiameterText(PublicDiameter, Radial["diameter_m"])
+        else None
+    )
     Sketch = BindRoundSketch(
-        Replace(SketchValue, support_plane_id=Support.id), Saved, Diameter.id, Stream
+        Replace(SketchValue, support_plane_id=Support.id),
+        Saved,
+        Diameter.id,
+        Stream,
+        DisplayDiameter,
     )
     Sketch = Replace(
         Sketch,
