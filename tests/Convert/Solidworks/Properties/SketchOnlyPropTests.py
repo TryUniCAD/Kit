@@ -6,7 +6,7 @@ from tests.Convert.Solidworks.Properties.RunPartText import (
 
 
 # measured sketch only reopens must expose empty properties and keep malformed managers unsupported
-def TestSketchOnlyProps() -> None:
+def TestSketchProps() -> None:
     Source = KProjectPath / "re/automation/PairedCaptures/P02/solidworks-4a9e35f34a39"
     Report = RunPartText(KPartProbe / "CheckSketchOnlyProps.py", Source)
     assert Report["read"] == [
