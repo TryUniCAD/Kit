@@ -128,6 +128,18 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "A08c-CutEmptyProps",
+      "Boundary": "Empty owners on typed P04 cuts",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
       "TaskId": "B04-SW2026-SKETCH-PROPS",
       "Boundary": "Explicit null cut list owner in version 19000 empty sketch property managers",
       "Stages": {
