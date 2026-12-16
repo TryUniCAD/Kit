@@ -1917,7 +1917,7 @@ decoder and native qualification remain open beyond this scoped rule.
 
 Status is active. Stephen316 / Codex owns the P02 timeline projection in
 `codex/circle-keyword-timeline`. Project item `PVTI_lADOFJcHKs4BtfoKzhSDkMA`
-was verified In Progress. Delivery PR pending. The child depends on
+was verified In Progress. Delivery [PR #623](https://github.com/TryUniCAD/Kit/pull/623). The child depends on
 [PR #617](https://github.com/TryUniCAD/Kit/pull/617) and the typed configuration
 and resolved-history readers. Exit requires matching the roster and order
 of retained native P02 reopens while preserving the original keyword entry.
