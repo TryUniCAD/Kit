@@ -18,7 +18,8 @@ def KeepEmptyProps(Document: CadDocument, Archive: SldprtArchive) -> CadDocument
         if (
             Manager is None
             or ContainerMo(Archive.streams) != 19000
-            or ReadPropManager(Manager, 19000) != "empty_key_zero_file_and_cut_list"
+            or ReadPropManager(Manager, 19000)
+            not in ("empty_key_zero_file", "empty_key_zero_file_and_cut_list")
         ):
             return Document
     except (TypeError, ValueError, KeyError, SyntaxError):
