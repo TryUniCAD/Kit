@@ -43,7 +43,9 @@ def IsEmptyExplode(StepValue: FeatureStep) -> bool:
 # a keyword entry stays available as source metadata after the timeline is projected
 def ProjectKeywords(Document: CadDocument) -> CadDocument:
     Candidates = tuple(
-        StepValue for StepValue in Document.feature_timeline if IsEmptyExplode(StepValue)
+        StepValue
+        for StepValue in Document.feature_timeline
+        if IsEmptyExplode(StepValue)
     )
     if len(Candidates) != 1:
         return Document
