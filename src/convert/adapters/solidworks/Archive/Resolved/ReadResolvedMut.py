@@ -1,6 +1,7 @@
 from collections.abc import Callable, Mapping
 from functools import partial as PartialValue
 
+from convert.adapters.solidworks.Archive.Bodies.BodyContext import BodyContext
 from convert.adapters.solidworks.Archive.Bodies.BodyReport import GetBodyReport
 from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
 from convert.adapters.solidworks.Archive.Bodies.BodyUsage import BodyUsage
@@ -21,6 +22,17 @@ from convert.adapters.solidworks.Archive.Resolved.ReadMbsMut import ReadMbsMut
 from convert.adapters.solidworks.Archive.Resolved.ResolvedGraph import ResolvedGraph
 
 
+# a bounded source reader may inspect the existing map before an unsupported body
+def ReadObserved(
+    ContextValue: BodyContext,
+    Observer: Callable[[GraphReader, ArchiveNode], None],
+    ReaderValue: GraphReader,
+    NodeValue: ArchiveNode,
+) -> None:
+    Observer(ReaderValue, NodeValue)
+    ReadBodyMut(ContextValue, ReaderValue, NodeValue)
+
+
 # resolved features extend the exact configuration snapshot after verifying the stored inherited base
 def ReadResolvedMut(
     BufferValue: bytes,
@@ -31,6 +43,7 @@ def ReadResolvedMut(
     UsageValue: BodyUsage | None = None,
     ReadSource: bool = False,
     NodeMaker: Callable[[RuntimeClass | ExternalClass], ArchiveNode] | None = None,
+    ObserveBody: Callable[[GraphReader, ArchiveNode], None] | None = None,
 ) -> ResolvedGraph:
     ContextValue = MakeResolvedCtx(
         VersionValue, SeedValue, LinkContext, UsageValue, ReadSource=ReadSource
@@ -46,7 +59,11 @@ def ReadResolvedMut(
     ReaderValue = GraphReader(
         Cursor,
         ArchiveMaps(BaseValue, SeedValue),
-        PartialValue(ReadBodyMut, ContextValue),
+        (
+            PartialValue(ReadBodyMut, ContextValue)
+            if ObserveBody is None
+            else PartialValue(ReadObserved, ContextValue, ObserveBody)
+        ),
         NodeFactory=NodeMaker,
     )
     RootsValue = tuple(ReadNodeMut(ReaderValue) for _ in range(CountValue))

@@ -151,6 +151,7 @@ from convert.adapters.solidworks.Core.EquationTarget import (
     ResolveTarget,
 )
 from convert.adapters.solidworks.Core.Inch.BindInch import KUnresolvedInchDimension
+from convert.adapters.solidworks.Core.Hole.BindHole import BindHole
 from convert.adapters.solidworks.Core.AnnularProjection import ProjectAnnular
 from convert.adapters.solidworks.Core.BossProjection import BindBossAxis
 from convert.adapters.solidworks.Core.CircularProjection import ProjectRoundDoc
@@ -2361,6 +2362,7 @@ def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeMode
         return Model
 
     Model = WithTypedNative(Model, Archive)
+    Model = BindHole(Model, Archive, Resolved, SelectedStream)
     Generation = ContainerMo(Archive.streams)
     Ordinary = ReadRectSupport(
         Model,
