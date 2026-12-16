@@ -1900,3 +1900,15 @@ Written-campaign repair: `A08c-CatalogueIntegration` remains checking in [PR #53
 
 
 Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `d34e07793437c1545c5095890722eb6611b8f38c` encountered an accepted-base admission fixture teardown race. Clone-local automatic maintenance controls preserve all refusal and cleanup checks; [process evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) records seven passing cases and a forced-host Git control. Owner, selected builder scope, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
+
+## A08c-RectangleDistance
+
+Status is checking. Stephen316 / Codex owns the exact SOLIDWORKS rectangle
+scalar projection on `codex/solidworks-rectangle-distance`. The project
+update received a GraphQL rate limit and will be retried. Scope is
+retained width and height in ordinary version-19000 parts. Dependency is
+the existing typed rectangle sketch reader and retained native measurements.
+Delivery PR pending. Exit requires exact public values and owned provenance
+on independently reopened archives, with contradictory scalar refusal.
+The [bounded SDK result](../../Changes/Solidworks/Inspection/Model/SolidworksRectangleScalarPrecision.md)
+records the measurement and integration evidence. Full feature acceptance remains open.
