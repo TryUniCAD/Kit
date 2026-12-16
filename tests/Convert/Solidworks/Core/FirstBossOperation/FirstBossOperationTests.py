@@ -54,6 +54,9 @@ def AssertBaseBoss(Document: CadDocument) -> None:
         == "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43"
     )
     Names = tuple(StepValue.name for StepValue in Document.feature_timeline)
+    assert tuple(StepValue.order for StepValue in Document.feature_timeline) == tuple(
+        range(len(Names))
+    )
     Start = Names.index("Lights and Cameras")
     assert Names[Start : Start + 6] == (
         "Lights and Cameras",

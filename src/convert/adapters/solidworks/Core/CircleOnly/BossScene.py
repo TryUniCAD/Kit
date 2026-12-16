@@ -50,10 +50,10 @@ def BindBossScene(
             return Document
         Prefix = ReadSysPrefix(OpenResolved(Archive.require(Stream), Mapping, 19))
         Scene = ReadCircleScene(ConfigData, MapWalk["pointers"], Prefix)
-        Projected = ProjectScene(Document, Scene, Stream)
-        if Projected is Document:
+        Filtered = ProjectKeywords(Document)
+        Result = ProjectScene(Filtered, Scene, Stream)
+        if Result is Filtered:
             return Document
-        Result = ProjectKeywords(Projected)
         Result.assert_valid()
         return Result
     except (KeyError, IndexError, ValueError, StructError, StopIteration):
