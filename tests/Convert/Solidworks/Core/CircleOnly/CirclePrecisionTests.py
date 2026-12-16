@@ -23,6 +23,21 @@ from tests.Convert.Solidworks.Core.CircleOnly.Samples import KRepoRoot
 KPrecisionCohort = KRepoRoot / "re/automation/Acceptance/CircleDiameterPrecision"
 
 
+# adversarial saves must isolate changes to the keyword or its declared display precision
+def AlterCircleText(Source: bytes, ConflictMode: str) -> bytes:
+    Streams = SldprtArchive.from_bytes(Source).streams
+    if ConflictMode == "text":
+        KeyValue = "swXmlContents/KeyWords"
+        BeforeValue, AfterValue = b"167.08", b"167.09"
+    else:
+        KeyValue = "docProps/ISolidWorksInformation.xml"
+        BeforeValue = b'SW_UnitsLinearDecimalPlaces" pid="24"><vt:i4>2'
+        AfterValue = b'SW_UnitsLinearDecimalPlaces" pid="24"><vt:i4>3'
+    assert Streams[KeyValue].count(BeforeValue) == 1
+    Streams[KeyValue] = Streams[KeyValue].replace(BeforeValue, AfterValue)
+    return BuildSldprt(Streams, Template=Source)
+
+
 # public projection requires corroboration from the rounded display before binding the owned geometry
 @TestMark.parametrize(
     ("FixtureName", "ReceiptName", "DisplayText", "ConflictMode"),
@@ -41,17 +56,7 @@ def CheckCircleSize(
     Source = (KPrecisionCohort / f"{FixtureName}.SLDPRT").read_bytes()
     assert HashBytes(Source).hexdigest() == Evidence["sha256"]
     if ConflictMode:
-        Streams = SldprtArchive.from_bytes(Source).streams
-        if ConflictMode == "text":
-            KeyValue = "swXmlContents/KeyWords"
-            BeforeValue, AfterValue = b"167.08", b"167.09"
-        else:
-            KeyValue = "docProps/ISolidWorksInformation.xml"
-            BeforeValue = b'SW_UnitsLinearDecimalPlaces" pid="24"><vt:i4>2'
-            AfterValue = b'SW_UnitsLinearDecimalPlaces" pid="24"><vt:i4>3'
-        assert Streams[KeyValue].count(BeforeValue) == 1
-        Streams[KeyValue] = Streams[KeyValue].replace(BeforeValue, AfterValue)
-        Source = BuildSldprt(Streams, Template=Source)
+        Source = AlterCircleText(Source, ConflictMode)
     Document = OpenDocument(
         Source,
         SourceFormat=KPartFormatId,
