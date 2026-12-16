@@ -1912,3 +1912,13 @@ independent measurement receipts. Exit requires deterministic public reader
 replay matching the original edited and held-out diameter and radius, with a
 conflicting presentation value refusing that projection. The production
 decoder and native qualification remain open beyond this scoped rule.
+
+## A08c-CircleKeywordTimeline
+
+Status is active. Stephen316 / Codex owns the P02 timeline projection in
+`codex/circle-keyword-timeline`. Project item `PVTI_lADOFJcHKs4BtfoKzhSDkMA`
+was verified In Progress. Delivery PR pending. The child depends on
+[PR #617](https://github.com/TryUniCAD/Kit/pull/617) and the typed configuration
+and resolved-history readers. Exit requires matching the roster and order
+of retained native P02 reopens while preserving the original keyword entry.
+Opaque payloads and native translation qualification remain open.
