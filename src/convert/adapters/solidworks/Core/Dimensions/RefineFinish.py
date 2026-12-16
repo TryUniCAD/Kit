@@ -29,8 +29,8 @@ def RefineFinish(
     if Layout is None or Feature.native_offset is None or Display is None:
         return Feature
     KindValue, MirrorDelta = Layout
-    Dimensions = [Item for Item in Feature.dimensions if Item.name == "D1"]
-    Scalars = [Item for Item in Owned if Item.name == "D1"]
+    Dimensions = [Entry for Entry in Feature.dimensions if Entry.name == "D1"]
+    Scalars = [Entry for Entry in Owned if Entry.name == "D1"]
     if len(Dimensions) != 1 or len(Scalars) != 1 or Dimensions[0].kind != KindValue:
         return Feature
     Refined = ReadFinishDim(
@@ -47,10 +47,10 @@ def RefineFinish(
         dimensions=tuple(
             (
                 Refined
-                if Item is Dimensions[0]
-                else BindFinishAngle(Item, Owned, Feature.native_stream)
+                if Entry is Dimensions[0]
+                else BindFinishAngle(Entry, Owned, Feature.native_stream)
             )
-            for Item in Feature.dimensions
+            for Entry in Feature.dimensions
         ),
     )
 
@@ -61,7 +61,7 @@ def FinishLength(Feature: NativeFeature) -> float | None:
     if FeatureKind not in {"chamfer", "shell"}:
         return None
     KindValue = "distance" if FeatureKind == "chamfer" else "thickness"
-    Dimensions = [Item for Item in Feature.dimensions if Item.kind == KindValue]
+    Dimensions = [Entry for Entry in Feature.dimensions if Entry.kind == KindValue]
     if len(Dimensions) != 1:
         return None
     Dimension = Dimensions[0]

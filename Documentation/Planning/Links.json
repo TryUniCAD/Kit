@@ -2687,6 +2687,7 @@
       "Dependencies": ["A08"],
       "Source": "Documentation/Changes/Research/Readers/SolidWorks/Finishes/FinishDimensionOwnership.md",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSDqwI",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/627",
       "Exit": "Readback and refusal controls, CI and configured approval"
     }
   ],

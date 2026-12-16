@@ -35,7 +35,7 @@ feature history.
 
 A08c-FinishExtentOwnership is In Progress on project item
 `PVTI_lADOFJcHKs4BtfoKzhSDqwI`. Stephen316 / Codex owns the decoder
-repair on `codex/solidworks-end-condition-ownership`. The two source
+repair on `codex/solidworks-end-condition-ownership` in [PR #627](https://github.com/TryUniCAD/Kit/pull/627). The two source
 dependencies are the completed Run07 and Run11 controller captures.
 Exit requires revision-bound length and mode comparisons, refusal
 controls, current CI and configured approval. Native qualification

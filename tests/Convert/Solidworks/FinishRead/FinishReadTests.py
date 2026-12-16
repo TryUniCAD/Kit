@@ -1,4 +1,4 @@
-from hashlib import sha256 as Sha256
+from hashlib import sha256 as HashBytes
 from json import loads as LoadJson
 from pathlib import Path
 from struct import pack_into as PackInto
@@ -27,7 +27,7 @@ def ReadFinish(Content: bytes) -> FeatureStep:
         include_tessellation=False,
     )
     (StepValue,) = tuple(
-        Step for Step in Result.feature_timeline if Step.name == "RecipeFeature"
+        Entry for Entry in Result.feature_timeline if Entry.name == "RecipeFeature"
     )
     assert "end_condition" not in StepValue.attributes
     assert "direction_multiplier" not in StepValue.attributes
@@ -38,9 +38,9 @@ def ReadFinish(Content: bytes) -> FeatureStep:
 # retained vendor archives prevent synthetic dimension records from validating themselves
 def ReadAsset(FileName: str) -> tuple[bytes, float, float | None]:
     Receipts = LoadJson((KAssets / "Evidence.json").read_bytes())
-    (Receipt,) = tuple(Item for Item in Receipts if Item["file"] == FileName)
+    (Receipt,) = tuple(Entry for Entry in Receipts if Entry["file"] == FileName)
     Content = (KAssets / FileName).read_bytes()
-    assert Sha256(Content).hexdigest() == Receipt["sha256"]
+    assert HashBytes(Content).hexdigest() == Receipt["sha256"]
     return Content, float(Receipt["value_mm"]), Receipt["angle_degrees"]
 
 
@@ -75,10 +75,14 @@ def TestFinishRead(FileName: str) -> None:
 def CorruptFinish(Content: bytes, FieldName: str, Delta: int) -> bytes:
     Archive = SldprtArchive.from_bytes(Content)
     Model = NativePartModel(Archive, None)
-    (Feature,) = tuple(Item for Item in Model.features if Item.name == "RecipeFeature")
+    (Feature,) = tuple(
+        Entry for Entry in Model.features if Entry.name == "RecipeFeature"
+    )
     StreamName = Feature.native_stream
     Resolved = bytearray(Archive.require(StreamName))
-    (Dimension,) = tuple(Item for Item in Feature.dimensions if Item.name == FieldName)
+    (Dimension,) = tuple(
+        Entry for Entry in Feature.dimensions if Entry.name == FieldName
+    )
     assert Dimension.native_offset is not None
     PackInto("<d", Resolved, Dimension.native_offset + Delta, 0.125)
     Streams = {**Archive.streams, StreamName: bytes(Resolved)}

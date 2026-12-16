@@ -3,6 +3,7 @@ from decimal import Context, Decimal, ROUND_HALF_UP, localcontext
 from re import fullmatch as FullMatch
 from struct import unpack_from as UnpackFrom
 
+from convert.adapters.solidworks.Core.Inch.InchDecimal import InchDecimal
 from convert.adapters.solidworks.Core.Inch.InchScalar import IsRoundedInch
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
 from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
@@ -10,7 +11,7 @@ from convert.adapters.solidworks.Core.NativeScalar import NativeScalar
 
 
 # native finish measurements must agree with the displayed precision before replacing rounded text
-def FinishDisplay(
+def IsFinishDisplay(
     Dimension: NativeDimension, Scalar: NativeScalar, Display: LinearDisplay
 ) -> bool:
     TextValue = Dimension.source_text.strip()
@@ -22,7 +23,12 @@ def FinishDisplay(
     ):
         return False
     if Display.UnitName == "in":
-        return IsRoundedInch(float(TextValue), Scalar.value, Precision)
+        InDisplay = InchDecimal(TextValue)
+        return (
+            InDisplay is not None
+            and InDisplay[1] <= Precision
+            and IsRoundedInch(InDisplay[0], Scalar.value, Precision)
+        )
     if Display.UnitName != "mm":
         return False
     with localcontext(Context(prec=34, rounding=ROUND_HALF_UP)):
@@ -47,7 +53,7 @@ def ReadFinishDim(
         or not 0 < Scalar.value < 1e9
         or not 0 <= MirrorOffset <= len(DataValue) - 8
         or UnpackFrom("<d", DataValue, MirrorOffset)[0] != Scalar.value
-        or not FinishDisplay(Dimension, Scalar, Display)
+        or not IsFinishDisplay(Dimension, Scalar, Display)
     ):
         return Dimension
     return Replace(

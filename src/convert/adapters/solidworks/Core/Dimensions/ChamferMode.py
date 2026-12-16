@@ -1,5 +1,5 @@
 from dataclasses import replace as Replace
-from math import degrees as Degrees, pi as Pi
+from math import degrees as Degrees, pi as PiValue
 
 from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
 from convert.adapters.solidworks.Core.NativeScalar import NativeScalar
@@ -11,19 +11,19 @@ def ChamferMode(
 ) -> tuple[str | None, float | None]:
     if FamilyCode != 1:
         return None, None
-    Seconds = [Item for Item in Dimensions if Item.name == "D2"]
+    Seconds = [Entry for Entry in Dimensions if Entry.name == "D2"]
     if not Seconds:
         return "equal_distance", None
     if len(Seconds) != 1:
         return None, None
     Angle = Seconds[0]
-    Distance = [Item for Item in Dimensions if Item.name == "D1"]
+    Distance = [Entry for Entry in Dimensions if Entry.name == "D1"]
     if (
         Angle.kind != "angle"
         or not Angle.source_text.strip().endswith(("\u00b0", "deg"))
         or Angle.native_offset is None
         or Angle.native_value is None
-        or not 0 < Angle.native_value < Pi
+        or not 0 < Angle.native_value < PiValue
         or len(Distance) != 1
         or Distance[0].kind != "distance"
         or Distance[0].native_stream is None
@@ -39,7 +39,7 @@ def BindFinishAngle(
 ) -> NativeDimension:
     if Dimension.name != "D2" or Dimension.kind != "angle":
         return Dimension
-    Scalars = [Item for Item in Owned if Item.name == Dimension.name]
+    Scalars = [Entry for Entry in Owned if Entry.name == Dimension.name]
     if len(Scalars) != 1 or Scalars[0].object_id is None:
         return Dimension
     if (Scalars[0].value_offset, Scalars[0].value) != (
