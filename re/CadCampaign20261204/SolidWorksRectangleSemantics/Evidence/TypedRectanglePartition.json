@@ -4,8 +4,8 @@
   "automation": "9796019f7dddef0bda4adc9b88f21813c5762118",
   "comparison_reader": "d58f4b5e9d827b35ce3d7efa615a78d64e1f2915",
   "implementation_sha256": {
-    "BodyRoster.py": "8cf7e3b380092db69e2544ee3c6b71e67b2093caefd97ddba3722c66c93d07ae",
-    "EmptyPartition.py": "235ac7f724b847c2a8f006869a3275232aa42c9aa9ab2b775f7b661a4066368f"
+    "BodyRoster.py": "979ee8295411f95ec239acdcc85525ec87b5253b0dffbe7a579d8f84cd41f41c",
+    "EmptyPartition.py": "934f1f732539873d51fae7cfddfa1787fc3e32c4fcc7d7176bf133b5ae09560d"
   },
   "scope": "fresh-process Run34 capture receipts; saved empty active world and matching history only",
   "native_acceptance": "not_established",

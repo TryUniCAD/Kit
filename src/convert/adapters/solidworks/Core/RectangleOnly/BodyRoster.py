@@ -11,7 +11,7 @@ from convert.adapters.solidworks.Core.Partition.Current.ReadActiveModel import (
     ReadActiveModel,
 )
 from convert.adapters.solidworks.Core.RectangleOnly.EmptyPartition import (
-    HasEmptyRectPart,
+    IsRectPartEmpty,
 )
 from convert.adapters.solidworks.Core.Scope.ScopeDocument import KScopeUnresolved
 from convert.adapters.solidworks.Resolved.Configuration.ReadRectMap import ReadRectMap
@@ -142,7 +142,7 @@ def ProjectRectBody(
             )
     except (KeyError, IndexError, ValueError, StructError):
         return Document
-    if Partition is not None and HasEmptyRectPart(Partition, Payloads):
+    if Partition is not None and IsRectPartEmpty(Partition, Payloads):
         return Replace(Document, bodies=())
     return Replace(
         Document,
