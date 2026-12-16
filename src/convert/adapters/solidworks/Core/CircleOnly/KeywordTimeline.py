@@ -15,7 +15,7 @@ from interchange.Features.FeatureKinds import NativeFeature
 
 
 # the unnamed keyword has archive metadata but no native feature or dependency
-def EmptyExplode(StepValue: FeatureStep) -> bool:
+def IsEmptyExplode(StepValue: FeatureStep) -> bool:
     Definition = StepValue.definition
     return (
         isinstance(Definition, NativeFeature)
@@ -43,7 +43,7 @@ def EmptyExplode(StepValue: FeatureStep) -> bool:
 # a keyword entry stays available as source metadata after the timeline is projected
 def ProjectKeywords(Document: CadDocument) -> CadDocument:
     Candidates = tuple(
-        StepValue for StepValue in Document.feature_timeline if EmptyExplode(StepValue)
+        StepValue for StepValue in Document.feature_timeline if IsEmptyExplode(StepValue)
     )
     if len(Candidates) != 1:
         return Document
