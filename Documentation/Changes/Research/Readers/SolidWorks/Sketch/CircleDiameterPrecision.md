@@ -4,7 +4,7 @@ The strict and default readers now recover the full saved diameter when the
 compatibility projection is based on a rounded keyword annotation. The
 standalone history parser must first establish the unique circular member and
 its driving dimension. The keyword number must match the fallback parameter
-and corroborate the typed scalar to its printed decimal precision.
+and corroborate the typed scalar to the physical unit and decimal precision in the saved document settings.
 
 If the rounded annotation prevented the compatibility reader from assembling
 the profile, the typed reader can recover the same circle from the unique
@@ -18,6 +18,12 @@ text. A separate Run32 baseline reads 138.57450000000003 mm in place of 138.57
 mm. Both agree with independently retained licensed application reopen
 observations for the driving diameter and circle radius. The Run35 regression
 also tests an altered keyword value that contradicts rounding.
+
+Two further Run32 captures display 135 and 144 mm with trailing zeros
+omitted from two-decimal document settings. Their exact driving values
+are 134.9988 and 143.9997 mm. All ten retained variants now reach the typed
+profile. A regression changes the saved precision to three decimal places
+and checks that the integer label cannot corroborate the original value.
 
 A deterministic Run35 catalogue decode replay reduced unresolved findings from
 56 to 53 and retained the property diagnostic. The retained capture controls

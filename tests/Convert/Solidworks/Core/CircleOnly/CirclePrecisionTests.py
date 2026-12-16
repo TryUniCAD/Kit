@@ -25,24 +25,32 @@ KPrecisionCohort = KRepoRoot / "re/automation/Acceptance/CircleDiameterPrecision
 
 # public projection requires corroboration from the rounded display before binding the owned geometry
 @TestMark.parametrize(
-    ("FixtureName", "ReceiptName", "DisplayText", "ConflictingText"),
+    ("FixtureName", "ReceiptName", "DisplayText", "ConflictMode"),
     (
-        ("EditedCircle", "Observation", "167.08", False),
-        ("EditedCircle", "Observation", "167.08", True),
-        ("HeldoutCircle", "HeldoutObservation", "138.57", False),
+        ("EditedCircle", "Observation", "167.08", ""),
+        ("EditedCircle", "Observation", "167.08", "text"),
+        ("HeldoutCircle", "HeldoutObservation", "138.57", ""),
+        ("TrimmedCircle", "TrimmedObservation", "135", ""),
+        ("TrimmedCircle", "TrimmedObservation", "135", "precision"),
     ),
 )
 def CheckCircleSize(
-    FixtureName: str, ReceiptName: str, DisplayText: str, ConflictingText: bool
+    FixtureName: str, ReceiptName: str, DisplayText: str, ConflictMode: str
 ) -> None:
     Evidence = ReadJson((KPrecisionCohort / f"{ReceiptName}.json").read_bytes())
     Source = (KPrecisionCohort / f"{FixtureName}.SLDPRT").read_bytes()
     assert HashBytes(Source).hexdigest() == Evidence["sha256"]
-    if ConflictingText:
+    if ConflictMode:
         Streams = SldprtArchive.from_bytes(Source).streams
-        KeyValue = "swXmlContents/KeyWords"
-        assert Streams[KeyValue].count(b"167.08") == 1
-        Streams[KeyValue] = Streams[KeyValue].replace(b"167.08", b"167.09")
+        if ConflictMode == "text":
+            KeyValue = "swXmlContents/KeyWords"
+            BeforeValue, AfterValue = b"167.08", b"167.09"
+        else:
+            KeyValue = "docProps/ISolidWorksInformation.xml"
+            BeforeValue = b'SW_UnitsLinearDecimalPlaces" pid="24"><vt:i4>2'
+            AfterValue = b'SW_UnitsLinearDecimalPlaces" pid="24"><vt:i4>3'
+        assert Streams[KeyValue].count(BeforeValue) == 1
+        Streams[KeyValue] = Streams[KeyValue].replace(BeforeValue, AfterValue)
         Source = BuildSldprt(Streams, Template=Source)
     Document = OpenDocument(
         Source,
@@ -51,7 +59,7 @@ def CheckCircleSize(
         IncludeTess=False,
         StrictMode=True,
     )
-    if ConflictingText:
+    if ConflictMode:
         (SketchValue,) = Document.sketches
         (Diameter,) = Document.parameters
         assert "native_profile_state" not in SketchValue.attributes

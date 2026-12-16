@@ -59,13 +59,18 @@ radius on SOLIDWORKS 34.4.1. The source display keyword in
 with diameter 138.5745 mm and displayed 138.57 mm.
 
 The records refute equivalence between the displayed value and the driving
-scalar. The keyword check permits decimals within half the last printed unit
+scalar. The keyword check permits decimals within half the last unit in the saved document precision
 for the independently owned dimension and leaves a tie ambiguous. The physical
 circle still requires matching centre and radius. A uniquely identified
 compatibility marker can be used when its producer begins within the typed
 circle span and the complete resolved grammar proves the sketch owns the
 profile. The marker may carry a compatibility construction flag because the
 rounded keyword prevented the fallback from closing the profile.
+
+A further Run32 held-out pair displayed 135 and 144 mm for native reopen
+values of 134.9988 and 143.9997 mm. Both saved documents specify millimetres
+and two decimal places. The omitted zeros in the text do not widen the
+allowed rounding range.
 
 The [native observations](../../automation/Acceptance/CircleDiameterPrecision)
 bind both original files and the measurements by SHA-256. Their controls were

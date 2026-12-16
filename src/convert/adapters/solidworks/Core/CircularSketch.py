@@ -13,6 +13,7 @@ from re import fullmatch as FullMatch
 
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 from convert.adapters.solidworks.Container.Format import PART_FORMAT_ID as KPartFormatId
+from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
 from convert.adapters.solidworks.Core.OrdinaryRead import KArchiveSupport
 from convert.adapters.solidworks.Resolved.Circular.Part import CircularPart
 from convert.adapters.solidworks.Resolved.Circular.CircleOnly import CircleOnly
@@ -47,18 +48,28 @@ def CircularSource(
 
 
 # rounded keyword text can corroborate an independently owned diameter without replacing it
-def IsDiameterText(Value: Parameter, Metres: float) -> bool:
+def IsDiameterText(
+    Value: Parameter, Metres: float, Display: LinearDisplay | None
+) -> bool:
     TextValue = Value.attributes.get("source_text")
     if (
-        Value.attributes.get("dimension_kind") != "diameter"
+        Display is None
+        or Display.UnitName != "mm"
+        or Display.Decimals is None
+        or not 0 <= Display.Decimals <= 12
+        or Value.attributes.get("dimension_kind") != "diameter"
         or Value.attributes.get("native_role") != "unresolved"
         or not isinstance(TextValue, str)
     ):
         return False
-    Match = FullMatch(r"<MOD-DIAM>([0-9]{1,12}\.([0-9]{1,12}))", TextValue)
-    if Match is None or Value.value.value != float(Match[1]):
+    Match = FullMatch(r"<MOD-DIAM>([0-9]{1,12}(?:\.([0-9]{1,12}))?)", TextValue)
+    if (
+        Match is None
+        or len(Match[2] or "") > Display.Decimals
+        or Value.value.value != float(Match[1])
+    ):
         return False
-    StepValue: float = 10.0 ** -len(Match[2])
+    StepValue: float = 10.0**-Display.Decimals
     return abs(float(Match[1]) - Metres * 1000) < 0.5 * StepValue
 
 
@@ -73,7 +84,7 @@ def BindRoundParam(
     Identity: int,
     Record: str,
     *,
-    AllowDiameterText: bool = False,
+    Display: LinearDisplay | None = None,
 ) -> Parameter:
     (ParameterValueData,) = tuple(
         Value
@@ -89,7 +100,7 @@ def BindRoundParam(
         and type(Existing.value) in (int, float)
         and (
             IsClose(float(Existing.value), Metres * 1000, rel_tol=0, abs_tol=1e-6)
-            or (AllowDiameterText and IsDiameterText(ParameterValueData, Metres))
+            or IsDiameterText(ParameterValueData, Metres, Display)
         ),
         True,
         "public circular driving parameter agrees with the owned archive scalar",
@@ -107,7 +118,7 @@ def BindRoundParam(
                     "native_role": "driving",
                 }
             )
-            if AllowDiameterText
+            if Display is not None
             else ParameterValueData.attributes
         ),
         provenance=CircularSource(Stream, str(Identity), (Offset, Offset + 8), Record),
