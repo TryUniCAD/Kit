@@ -1904,7 +1904,7 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 ## A08c-HoleInchOwnership
 
 Status is active. Stephen316 / Codex owns `codex/hole-inch-owner`.
-Project item `PVTI_lADOFJcHKs4BtfoKzhSDrCY` was verified In Progress. Delivery PR pending.
+Project item `PVTI_lADOFJcHKs4BtfoKzhSDrCY` was verified In Progress. Delivery [PR #625](https://github.com/TryUniCAD/Kit/pull/625).
 The task depends on sealed Run07 simple-hole checkpoints and saved geometry
 dimension records. Exit requires exact typed native depth and diameter with
 independent reopens, edits, inch display variants and corrupted controls.
