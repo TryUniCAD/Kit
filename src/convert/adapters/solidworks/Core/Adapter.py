@@ -3972,10 +3972,18 @@ def BuildDetail(
     if (
         Operation.kind == "chamfer"
         and Operation.length_mm is not None
-        and Operation.mode == "equal_distance"
+        and Operation.mode is not None
+        and Operation.mode in {"equal_distance", "distance_angle"}
     ):
+        AngleValue = Operation.angle_degrees
         return ChamferFeature(
-            distance=ParamValue(Operation.length_mm, ValueKind.LENGTH, "mm")
+            distance=ParamValue(Operation.length_mm, ValueKind.LENGTH, "mm"),
+            mode=Operation.mode,
+            angle=(
+                ParamValue(AngleValue, ValueKind.ANGLE, "deg")
+                if AngleValue is not None
+                else None
+            ),
         )
     if Operation.kind == "shell" and Operation.length_mm is not None:
         return ShellFeature(

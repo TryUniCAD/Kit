@@ -108,6 +108,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned thickness",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:chamfer:angle-distance-chamfer",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned distance and angle",
+      "Stages": {}
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",

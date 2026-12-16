@@ -4,6 +4,18 @@
   "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
   "ScopeLinks": [
     {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned thickness",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:chamfer:angle-distance-chamfer",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned distance and angle",
+      "Stages": {}
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
@@ -2665,6 +2677,17 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/509",
       "Exit": "See source"
+    },
+    {
+      "Id": "A08c-FinishExtentOwnership",
+      "Name": "Decode owned SOLIDWORKS finish dimensions",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Branch": "codex/solidworks-end-condition-ownership",
+      "Dependencies": ["A08"],
+      "Source": "Documentation/Changes/Research/Readers/SolidWorks/Finishes/FinishDimensionOwnership.md",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSDqwI",
+      "Exit": "Readback and refusal controls, CI and configured approval"
     }
   ],
   "Dependencies": {
