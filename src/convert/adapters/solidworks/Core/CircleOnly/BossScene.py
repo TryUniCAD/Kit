@@ -22,7 +22,7 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 
 # a single resolved boss owns the body atom that shifts the scene prefix past the sketch layout
-def ProjectBossScene(
+def BindBossScene(
     Document: CadDocument, Model: NativeModel, Archive: SldprtArchive
 ) -> CadDocument:
     ConfigId = Model.active_configuration_id
@@ -44,12 +44,12 @@ def ProjectBossScene(
     if Owner.native_stream != Stream:
         return Document
     try:
-        Data = Archive.require(Config)
-        Mapping, Walk = ReadOrdinaryMap(Data, KConfigGen)
-        if Walk["atom_count"] != 1:
+        ConfigData = Archive.require(Config)
+        Mapping, MapWalk = ReadOrdinaryMap(ConfigData, KConfigGen)
+        if MapWalk["atom_count"] != 1:
             return Document
         Prefix = ReadSysPrefix(OpenResolved(Archive.require(Stream), Mapping, 19))
-        Scene = ReadCircleScene(Data, Walk["pointers"], Prefix)
+        Scene = ReadCircleScene(ConfigData, MapWalk["pointers"], Prefix)
         Projected = ProjectScene(Document, Scene, Stream)
         if Projected is Document:
             return Document
