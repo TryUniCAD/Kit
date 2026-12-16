@@ -1904,8 +1904,8 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 ## A08c-RectangleDistance
 
 Status is checking. Stephen316 / Codex owns the exact SOLIDWORKS rectangle
-scalar projection on `codex/solidworks-rectangle-distance`. The project
-update received a GraphQL rate limit and will be retried. Scope is
+scalar projection on `codex/solidworks-rectangle-distance`, project item
+`PVTI_lADOFJcHKs4BtfoKzhSCpvQ` (In Progress). Scope is
 retained width and height in ordinary version-19000 parts. Dependency is
 the existing typed rectangle sketch reader and retained native measurements.
 Delivery [PR #618](https://github.com/TryUniCAD/Kit/pull/618). Exit requires exact public values and owned provenance
