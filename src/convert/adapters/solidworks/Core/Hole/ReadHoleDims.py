@@ -25,7 +25,7 @@ def CircleScalar(
     Resolved: bytes, Start: int, MapValue: MapSnapshot, Scalar: NativeScalar
 ) -> None:
     Cursor = SketchArchive(HoleCursor(Resolved, Start, MapValue))
-    Cursor.TakePointer(("sgCircleDim",), KDefinitionKind, CompactOnly=True)
+    _ = Cursor.TakePointer(("sgCircleDim",), KDefinitionKind, CompactOnly=True)
     DimId, Parameter, State = ReadDimFields(Cursor, "moLengthParameter_c")
     TypeValue = Cursor.ReadInts("<i4H")
     if (

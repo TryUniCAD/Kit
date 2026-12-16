@@ -43,7 +43,7 @@ def SelectHole(OwnerAt: int, ReaderValue: GraphReader, NodeValue: ArchiveNode) -
 # local hole parameters refer to classes allocated by the inherited archive prefix
 def HoleMap(Archive: SldprtArchive, OwnerAt: int) -> MapSnapshot:
     try:
-        ReadNativeLink(
+        _ = ReadNativeLink(
             Archive, 0, ReadSource=True, ObserveBody=PartialValue(SelectHole, OwnerAt)
         )
     except HoleSeen as Match:
