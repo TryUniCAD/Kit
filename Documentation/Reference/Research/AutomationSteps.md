@@ -1922,3 +1922,12 @@ was verified In Progress. Delivery [PR #623](https://github.com/TryUniCAD/Kit/pu
 and resolved-history readers. Exit requires matching the roster and order
 of retained native P02 reopens while preserving the original keyword entry.
 Opaque payloads and native translation qualification remain open.
+
+## A08c-BossNativeScene
+
+Stephen316 / Codex owns `codex/boss-native-scene` for the
+[single rectangle boss scene](../../Changes/Research/Readers/SolidWorks/Circle/RectangleBossScene.md).
+Project item `PVTI_lADOFJcHKs4BtfoKzhMcXjw` remains In Progress.
+Delivery depends on [#623](https://github.com/TryUniCAD/Kit/pull/623).
+Exit requires the complete native P03 roster and order on retained reopens.
+Dimension precision depends separately on [#618](https://github.com/TryUniCAD/Kit/pull/618).
