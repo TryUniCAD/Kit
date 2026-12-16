@@ -5,8 +5,8 @@ from convert.adapters.solidworks.Config.RootLayout import KConfigGen
 from convert.adapters.solidworks.Container.Archive import ArchiveError
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.BossProjection import AttachRectBoss
-from convert.adapters.solidworks.Core.Dimensions.BindRectDimensions import (
-    BindRectDimensions,
+from convert.adapters.solidworks.Core.Dimensions.BindRectDims import (
+    BindRectDims,
 )
 from convert.adapters.solidworks.Core.Native import (
     KPlaneSupportKind,
@@ -77,7 +77,7 @@ def AttachRectPlane(
     )
     Dimensions = Owner.dimensions
     if len(Features) == 1 and Features[0].dimensions == Dimensions:
-        Dimensions = BindRectDimensions(
+        Dimensions = BindRectDims(
             Dimensions, Profile, GeometryStream or Owner.native_stream
         )
     Update = Replace(

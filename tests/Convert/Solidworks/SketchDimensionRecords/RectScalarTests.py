@@ -33,20 +33,22 @@ KKeywordStream = "swXmlContents/KeyWords"
 
 # the replay changes display text and optionally the typed scalar while keeping vendor points intact
 def ReadContrast(CorruptScalar: bool) -> bytes:
-    Raw = KArchivePath.read_bytes()
-    Streams = SldprtArchive.from_bytes(Raw).streams
+    SourceBytes = KArchivePath.read_bytes()
+    Streams = SldprtArchive.from_bytes(SourceBytes).streams
     Original = b'Name="width_mm">40<'
     assert Streams[KKeywordStream].count(Original) == 1
     Streams[KKeywordStream] = Streams[KKeywordStream].replace(
         Original, b'Name="width_mm">39.99<'
     )
     if CorruptScalar:
-        Blob = Streams[KSourceStream]
-        assert ReadValue("<d", Blob, KSourceOffset) == (0.04,)
+        ResolvedBytes = Streams[KSourceStream]
+        assert ReadValue("<d", ResolvedBytes, KSourceOffset) == (0.04,)
         Streams[KSourceStream] = (
-            Blob[:KSourceOffset] + PackValue("<d", 0.041) + Blob[KSourceOffset + 8 :]
+            ResolvedBytes[:KSourceOffset]
+            + PackValue("<d", 0.041)
+            + ResolvedBytes[KSourceOffset + 8 :]
         )
-    return BuildSldprt(Streams, Template=Raw)
+    return BuildSldprt(Streams, Template=SourceBytes)
 
 
 # conflicting display text needs a corroborated scalar from the same sketch
@@ -61,17 +63,30 @@ def CheckRectScalar(CorruptScalar: bool) -> None:
     assert Width.attributes["source_text"] == "39.99"
     assert Width.value.value == (39.99 if CorruptScalar else 40.0)
     assert Width.provenance is not None
-    (Span,) = Width.provenance.spans
+    (ScalarSpan,) = Width.provenance.spans
     if CorruptScalar:
-        assert Span.record_kind == "feature-record"
+        assert ScalarSpan.record_kind == "feature-record"
     else:
-        assert (Span.stream, Span.offset, Span.length, Span.record_kind) == (
+        assert (
+            ScalarSpan.stream,
+            ScalarSpan.offset,
+            ScalarSpan.length,
+            ScalarSpan.record_kind,
+        ) == (
             KSourceStream,
             KSourceOffset,
             8,
             "dimension-scalar",
         )
-        (Sketch,) = (Item for Item in Model.sketches if Width.id in Item.parameter_ids)
-        (Rule,) = (Item for Item in Sketch.constraints if Item.parameter_id == Width.id)
-        assert Rule.provenance is not None
-        assert Rule.provenance.spans[-1] == Span
+        (Sketch,) = (
+            EntryValue
+            for EntryValue in Model.sketches
+            if Width.id in EntryValue.parameter_ids
+        )
+        (RuleValue,) = (
+            EntryValue
+            for EntryValue in Sketch.constraints
+            if EntryValue.parameter_id == Width.id
+        )
+        assert RuleValue.provenance is not None
+        assert RuleValue.provenance.spans[-1] == ScalarSpan
