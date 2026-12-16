@@ -17,7 +17,7 @@ trailing bytes, conflicting geometry and additional modeling owners. A
 separate offline run verified the same empty state on 18 distinct Run34
 archives, after checking each input digest against its capture receipt.
 All 36 strict SDK reads cleared the diagnostic.
-[Source and result pins](../../../../../re/CadCampaign20261204/SolidWorksRectangleSemantics/Evidence/TypedRectanglePartition.json)
+[Source and result pins](../../../../../../re/CadCampaign20261204/SolidWorksRectangleSemantics/Evidence/TypedRectanglePartition.json)
 
 The `A04c` follow-up covers the typed partition check. Stephen316 / Codex owns
 the change on `codex/rectangle-partition-proof`. The driving dimension project

@@ -8,4 +8,4 @@ Use the selected configuration's complete partition and delta frames.
 Validate the only active world node and confirm that it has no body
 reference. Validate the matching history before dropping the unqualified
 partition diagnostic. Keep the diagnostic when a frame is missing or has
-unowned trailing bytes. [Rectangle partition proof](../../../../../Changes/Research/Readers/SolidWorks/RectanglePartitionProof.md)
+unowned trailing bytes. [Rectangle partition proof](../../../../../Changes/Research/Readers/SolidWorks/FeatureOwnership/RectanglePartitionProof.md)
