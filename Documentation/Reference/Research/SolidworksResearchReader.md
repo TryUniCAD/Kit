@@ -170,3 +170,9 @@ Rendered usability and full language conformance remain unverified.
 Unresolved equation and inch-dimension markers block public and direct interchange writes even after the source format is relabeled. See [retained semantic markers](../../Changes/Research/Qualification/ReidentifiedWriteMarkers.md).
 
 The bounded positive offset-plane refinement uses a dedicated live definition and the actual source-owned distance rather than a parameter-name heuristic. It reconciles the complete inverse transform in source metres before converting the world frame to millimetres. See [live offset-plane source intent](../../Changes/Solidworks/Inspection/Parts/SolidworksBoundOffsetPlane.md) for the measured domain, native-principal producer limitation and pending qualification. Unsupported source branches retain native custody; writers refuse the dedicated definition.
+
+## Thin revolve identity
+
+The [thin revolve reader](../../Changes/Research/Readers/SolidWorks/FeatureOwnership/ThinRevolveKeyword.md)
+recognizes the saved family. Inspect the native definition for the retained
+wall data. A revolution label alone does not qualify the wall geometry.
