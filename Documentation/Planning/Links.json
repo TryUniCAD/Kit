@@ -1082,6 +1082,7 @@
       "Source": "Documentation/Maintenance/ConversionBacklog.md",
       "Branch": "codex/solidworks-empty-sketch-properties",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSCobs",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/619",
       "Exit": "Strict reader admits the measured empty manager and refuses altered owners",
       "Blocker": "Depends on PR #612 and passing current head checks and review",
       "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md"

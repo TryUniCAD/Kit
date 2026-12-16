@@ -963,7 +963,7 @@ The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueint
 
 Status is checking. Stephen316 / Codex owns this property reader child on
 `codex/solidworks-empty-sketch-properties`, project item
-`PVTI_lADOFJcHKs4BtfoKzhSCobs` (In Progress), delivery PR pending.
+`PVTI_lADOFJcHKs4BtfoKzhSCobs` (In Progress), delivery [PR #619](https://github.com/TryUniCAD/Kit/pull/619).
 Depends on [PR #612](https://github.com/TryUniCAD/Kit/pull/612) and the
 sealed native P02 and P03 cases. Exit requires proven owner admission and
 refusal controls, preserved model evidence, CI and configured review.
