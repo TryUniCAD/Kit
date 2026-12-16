@@ -1928,6 +1928,6 @@ Opaque payloads and native translation qualification remain open.
 Stephen316 / Codex owns `codex/boss-native-scene` for the
 [single rectangle boss scene](../../Changes/Research/Readers/SolidWorks/Circle/RectangleBossScene.md).
 Project item `PVTI_lADOFJcHKs4BtfoKzhMcXjw` remains In Progress.
-Delivery depends on [#623](https://github.com/TryUniCAD/Kit/pull/623).
+Delivery [#633](https://github.com/TryUniCAD/Kit/pull/633) depends on [#623](https://github.com/TryUniCAD/Kit/pull/623).
 Exit requires the complete native P03 roster and order on retained reopens.
 Dimension precision depends separately on [#618](https://github.com/TryUniCAD/Kit/pull/618).
