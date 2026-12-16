@@ -24,6 +24,6 @@ A deterministic Run35 catalogue decode replay reduced unresolved findings from
 used read-only control evidence. Full native qualification still requires fresh
 controls and the remaining semantic evidence.
 
-- [Record layout and source evidence](../../../../../re/solidworks/records/CircularSketchOnly.md)
-- [Standalone circle reader](StandaloneCircleSketch.md)
-- [Rounded keyword gotcha](../../../../Gotchas/Research/Readers/RoundedCircleKeyword.md)
+- [Record layout and source evidence](../../../../../../re/solidworks/records/CircularSketchOnly.md)
+- [Standalone circle reader](../StandaloneCircleSketch.md)
+- [Rounded keyword gotcha](../../../../../Gotchas/Research/Readers/SolidWorks/RoundedCircleKeyword.md)

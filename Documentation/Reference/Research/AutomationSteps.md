@@ -1905,7 +1905,8 @@ Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #
 
 Status is checking. Stephen316 / Codex owns the checked standalone circle
 diameter reconciliation on `codex/circle-diameter-native-scale`. Project item
-`PVTI_lADOFJcHKs4BtfoKzhSCYrI` is In Progress. Delivery PR pending.
+`PVTI_lADOFJcHKs4BtfoKzhSCYrI`. GitHub accepted the In Progress field update.
+Delivery [PR #617](https://github.com/TryUniCAD/Kit/pull/617).
 The task depends on the existing typed standalone circle layout and retained
 independent measurement receipts. Exit requires deterministic public reader
 replay matching the original edited and held-out diameter and radius, with a

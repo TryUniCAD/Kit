@@ -47,7 +47,7 @@ def CircularSource(
 
 
 # rounded keyword text can corroborate an independently owned diameter without replacing it
-def MatchesDiameterText(Value: Parameter, Metres: float) -> bool:
+def IsDiameterText(Value: Parameter, Metres: float) -> bool:
     TextValue = Value.attributes.get("source_text")
     if (
         Value.attributes.get("dimension_kind") != "diameter"
@@ -58,7 +58,8 @@ def MatchesDiameterText(Value: Parameter, Metres: float) -> bool:
     Match = FullMatch(r"<MOD-DIAM>([0-9]{1,12}\.([0-9]{1,12}))", TextValue)
     if Match is None or Value.value.value != float(Match[1]):
         return False
-    return abs(float(Match[1]) - Metres * 1000) < 0.5 * 10 ** -len(Match[2])
+    StepValue: float = 10.0 ** -len(Match[2])
+    return abs(float(Match[1]) - Metres * 1000) < 0.5 * StepValue
 
 
 # retain stable public parameter ids once their saved owner name and scalar agree
@@ -88,7 +89,7 @@ def BindRoundParam(
         and type(Existing.value) in (int, float)
         and (
             IsClose(float(Existing.value), Metres * 1000, rel_tol=0, abs_tol=1e-6)
-            or (AllowDiameterText and MatchesDiameterText(ParameterValueData, Metres))
+            or (AllowDiameterText and IsDiameterText(ParameterValueData, Metres))
         ),
         True,
         "public circular driving parameter agrees with the owned archive scalar",
@@ -97,16 +98,18 @@ def BindRoundParam(
     return Replace(
         ParameterValueData,
         value=NewValue,
-        attributes=FreezeMapping(
-            {
-                **ParameterValueData.attributes,
-                "native_value": Metres,
-                "native_unit": "m",
-                "native_role": "driving",
-            }
-        )
-        if AllowDiameterText
-        else ParameterValueData.attributes,
+        attributes=(
+            FreezeMapping(
+                {
+                    **ParameterValueData.attributes,
+                    "native_value": Metres,
+                    "native_unit": "m",
+                    "native_role": "driving",
+                }
+            )
+            if AllowDiameterText
+            else ParameterValueData.attributes
+        ),
         provenance=CircularSource(Stream, str(Identity), (Offset, Offset + 8), Record),
     )
 
@@ -136,7 +139,7 @@ def BindRoundPlane(
 
 
 # a missed compatibility profile can only use the marker inside the exact typed circle span
-def BindProfileMarker(Neutral: Sketch, Saved: CircleOnly, Stream: str) -> SketchEntity:
+def BindArcMarker(Neutral: Sketch, Saved: CircleOnly, Stream: str) -> SketchEntity:
     ArcValue = Saved.Circle
     StartOffset, EndOffset = ArcValue["span"]
     (Marker,) = tuple(
@@ -147,8 +150,8 @@ def BindProfileMarker(Neutral: Sketch, Saved: CircleOnly, Stream: str) -> Sketch
         and Value.attributes.get("object_index") == ArcValue["native_id"]
         and Value.provenance is not None
         and any(
-            Span.stream == Stream and StartOffset <= Span.offset < EndOffset
-            for Span in Value.provenance.spans
+            SourceSpan.stream == Stream and StartOffset <= SourceSpan.offset < EndOffset
+            for SourceSpan in Value.provenance.spans
         )
     )
     return Replace(Marker, construction=False)
@@ -163,7 +166,7 @@ def BindCircleEdge(
 ) -> SketchEntity:
     if not Neutral.closed_profile_entity_ids and isinstance(Saved, CircleOnly):
         RequireArch(DisplayDiameter is not None, True, "missing circular display owner")
-        Entity = BindProfileMarker(Neutral, Saved, Stream)
+        Entity = BindArcMarker(Neutral, Saved, Stream)
     else:
         ((EntityId,),) = Neutral.closed_profile_entity_ids
         (Entity,) = tuple(Value for Value in Neutral.entities if Value.id == EntityId)
@@ -275,9 +278,11 @@ def BindRoundSketch(
     ClosedProfile = Neutral.closed_profile_entity_ids
     RequireArch(
         (Diameter.kind, Diameter.parameter_id, Diameter.references),
-        ("diameter", ParameterId, ReferencesValue)
-        if ClosedProfile
-        else ("distance", ParameterId, ()),
+        (
+            ("diameter", ParameterId, ReferencesValue)
+            if ClosedProfile
+            else ("distance", ParameterId, ())
+        ),
         "public diameter relation uses the reached circle and owned parameter",
     )
     DimValue = Saved.Diameter

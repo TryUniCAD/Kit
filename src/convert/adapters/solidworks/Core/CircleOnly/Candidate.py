@@ -38,7 +38,8 @@ def IsCircleOnly(Document: CadDocument, Model: NativeModel, Stream: str) -> bool
                     for Value in Document.parameters
                 )
                 and any(
-                    isinstance(Value.geometry, CircleGeometry) for Value in Neutral.entities
+                    isinstance(Value.geometry, CircleGeometry)
+                    for Value in Neutral.entities
                 )
             )
         )

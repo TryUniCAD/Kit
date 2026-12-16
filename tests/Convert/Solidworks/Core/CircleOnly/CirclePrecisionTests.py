@@ -32,7 +32,7 @@ KPrecisionCohort = KRepoRoot / "re/automation/Acceptance/CircleDiameterPrecision
         ("HeldoutCircle", "HeldoutObservation", "138.57", False),
     ),
 )
-def CheckCirclePrecision(
+def CheckCircleSize(
     FixtureName: str, ReceiptName: str, DisplayText: str, ConflictingText: bool
 ) -> None:
     Evidence = ReadJson((KPrecisionCohort / f"{ReceiptName}.json").read_bytes())

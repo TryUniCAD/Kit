@@ -13,7 +13,7 @@ from convert.adapters.solidworks.Core.CircularSketch import (
     BindRoundParam,
     BindRoundPlane,
     BindRoundSketch,
-    MatchesDiameterText,
+    IsDiameterText,
 )
 from convert.adapters.solidworks.Resolved.Circular.CircleOnly import CircleOnly
 from interchange.Core.Common import FreezeMapping
@@ -81,7 +81,7 @@ def BuildSoloDoc(Document: CadDocument, Saved: CircleOnly, Stream: str) -> CadDo
     DisplayDiameter = (
         float(PublicDiameter.value.value)
         if isinstance(PublicDiameter.value.value, (int, float))
-        and MatchesDiameterText(PublicDiameter, Radial["diameter_m"])
+        and IsDiameterText(PublicDiameter, Radial["diameter_m"])
         else None
     )
     Sketch = BindRoundSketch(

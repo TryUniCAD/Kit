@@ -11,4 +11,4 @@ only to corroborate the physical diameter at the displayed precision. Require
 whole-profile framing, provenance and owner checks before replacing the
 compatibility representation.
 
-[Reader behavior and evidence](../../../Changes/Research/Readers/SolidWorks/CircleDiameterPrecision.md)
+[Reader behavior and evidence](../../../../Changes/Research/Readers/SolidWorks/Sketch/CircleDiameterPrecision.md)
