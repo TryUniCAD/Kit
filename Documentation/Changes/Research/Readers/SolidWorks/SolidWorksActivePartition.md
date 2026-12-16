@@ -18,6 +18,11 @@ The active configuration's partition must also contain the exact empty part and 
 
 A missing, unsupported or altered partition leaves the existing body fallback in place. A blank partition can also accompany a real feature history, as the [measured pin envelope](../../../../../re/solidworks/records/PinRevolutionEnvelope.md) illustrates. Both proofs are necessary. The body decision applies when B-rep output is disabled. With B-rep output enabled, the reader retains the native partition and delta payloads and keeps returning any typed B-rep as before.
 
+The [standalone rectangle partition check](RectanglePartitionProof.md)
+also verifies the typed empty world and matching rollback history after the
+reader establishes the closed sketch roster. This check accepts witnessed
+save variants that differ in their rollback bookkeeping.
+
 ## Verification
 
 The offline public reader returned zero bodies for all six independently measured P01 archives and one body for all eight P03 archives with and without B-rep output. P01 kept one closed four-edge sketch. Its active partition and delta payloads remained available with B-rep enabled. The [licensed readback](../../Workers/SolidWorksQueuedReadback.md) is the source application evidence for both cohorts.
