@@ -38,6 +38,7 @@ from convert.adapters.solidworks.Core.Inch.IndexInch import IndexInch
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
 from convert.adapters.solidworks.Core.Dimensions.RefineFinish import (
     FinishLength,
+    KFinishLayouts,
     RefineFinish,
 )
 from convert.adapters.solidworks.Core.Dimensions.ChamferMode import ChamferMode
@@ -892,7 +893,9 @@ def DecodeFinish(
         dependencies=Dependencies,
         native_offset=Feature.native_offset or 0,
         native_end=Feature.native_end or len(StateData.Resolved),
-        length_mm=FinishLength(Feature),
+        length_mm=FinishLength(
+            Feature.kind, Feature.class_name, Feature.dimensions, Feature.native_stream
+        ),
         radius_mm=(
             DimensionValue(Feature.dimensions, "radius")
             if FeatureType == "fillet"
@@ -1584,8 +1587,31 @@ def BuildNativeList(
                 native_stream=ResolvedStream,
             )
         )
-        NativeFeatures[-1] = RefineFinish(NativeFeatures[-1], Owned, Display)
+        NativeFeatures[-1] = BindFinish(NativeFeatures[-1], Owned, Display)
     return (RecordById, ScalarOwner, NativeFeatures, InchByOwner)
+
+
+# native feature construction needs a separate owner for applying the finish dimension result
+def BindFinish(
+    Feature: NativeFeature,
+    Owned: tuple[NativeScalar, ...],
+    Display: LinearDisplay | None,
+) -> NativeFeature:
+    Layout = KFinishLayouts.get((Feature.kind.casefold(), Feature.class_name))
+    if Layout is None or Feature.native_offset is None or Display is None:
+        return Feature
+    return Replace(
+        Feature,
+        dimensions=RefineFinish(
+            Feature.dimensions,
+            Owned,
+            Display,
+            Feature.data,
+            Feature.native_offset,
+            Feature.native_stream,
+            Layout,
+        ),
+    )
 
 
 # dimension rebinding owns child scalar recovery for native features
@@ -1966,7 +1992,7 @@ def ParseDimension(NameValue: str, TextValue: str) -> NativeDimension:
             if TextValue.lstrip().startswith("R")
             else (
                 "angle"
-                if "°" in TextValue or "deg" in TextValue.casefold()
+                if "Â°" in TextValue or "deg" in TextValue.casefold()
                 else "length"
             )
         )
