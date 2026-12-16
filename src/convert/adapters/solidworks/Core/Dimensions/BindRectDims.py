@@ -28,7 +28,7 @@ def BindRectDims(
         SavedRow["name"]: (SavedRow, Source)
         for SavedRow, Source in zip(SavedRows, Sources, strict=True)
     }
-    Replacements = []
+    Replacements: list[NativeDimension] = []
     for Dimension in Dimensions:
         SavedRow, Source = Owners[Dimension.name]
         if (
