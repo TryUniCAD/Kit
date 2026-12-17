@@ -1,0 +1,436 @@
+{
+  "baseline": "45bb1e41f156d262972dc761d37b8bd7bea0671f01c5b7372670aadec123fc93",
+  "changed": {
+    "re/solidworks/examples/.SLDPRT/example.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 2,
+        "PointGeometry": 23
+      },
+      "digest": "5c6c40ee016e32be22054be9895361518e67fc9583abaa296e4342527f18dc4d"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/10MM x 20MM x 13MM head 316 Stainless Steel Socket Head Screw.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 4,
+        "PointGeometry": 4
+      },
+      "digest": "2efdca5fb45f5729b06d31e3ab7a9d2e299db666996ada8c43f3ac72204960a5"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/6MM x 12MM -  Steel 12-Point Screw.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 1,
+        "PointGeometry": 5
+      },
+      "digest": "0146a7b093d3710af6f1900d8cd9cf3b021ab0f8898585e6cee2359014f63485"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/8MM x 15mm - 12 point screw.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 1,
+        "PointGeometry": 5
+      },
+      "digest": "d9eab1823cc76645d86a6af8d2754a213d321f5b9250073575c5a07dfce18b10"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ABRAZADERA DE CUBIERTA DE TURBINA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 4,
+        "PointGeometry": 5
+      },
+      "digest": "6ca57d89ac23d9406cf4378a78ddf72071b94793f09c04115e955adccfbc93dd"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ADMISIO\u0301N_DERECHO.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 8,
+        "PointGeometry": 16
+      },
+      "digest": "b0f1df68522893c3c168c63bbe7615e6c72ae81c0536f9ca7027557a977efd12"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ADMISIO\u0301N_IZQUIERDO.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 9,
+        "PointGeometry": 17
+      },
+      "digest": "b25419a31e985c95bd0dfe141951dd7562123e1cbc9ae2dae783ef6aaad57852"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ESCAPE_DERECHO.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 8,
+        "PointGeometry": 16
+      },
+      "digest": "f641d7e67a08b97d2e2e7b5f7aea9deb24700dd9fc9c2adff99e77db7997885d"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ESCAPE_IZQUIERDO.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 10,
+        "PointGeometry": 17
+      },
+      "digest": "616bbe41a48d504a8ab3f80a4720c35b372ab16c30c31590718458d93ef679b2"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BANDA DE DISTRIBUCIO\u0301N.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 5,
+        "PointGeometry": 6
+      },
+      "digest": "b9957dd319140321c7f6a66e5f4582e63bb919c2a423e9b57a31d29a75ad4a95"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BIELA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 6,
+        "PointGeometry": 23
+      },
+      "digest": "57f2f182cf3eca70736184bc1e945a4c5f2ba22a7508724c52500ab6e2ba40f8"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 83,
+        "PointGeometry": 146,
+        "new": 1
+      },
+      "digest": "0d3ab40493271f08c5094328e764b8024b7d3a3c7c27b9bedba02d72d07f495c"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BULO\u0301N.SLDPRT": {
+      "counts": {
+        "PointGeometry": 1
+      },
+      "digest": "f75a2aab01df6ad0c8edd3b9c354b6f19eaa2388caf84e024a42192d6ee3865c"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CARRERA DE EMPUJE.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 6,
+        "PointGeometry": 7
+      },
+      "digest": "b115acbedd50c87027639a30d6ec0213fd3f0dd91fc14056c2b96e5acbecfbb6"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CARTER.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 5,
+        "PointGeometry": 35,
+        "new": 1
+      },
+      "digest": "22b80ce76bfeb27281e0017912191b0450e50e6d1c4ac1306c22a991e7aff213"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CIGUEN\u0303AL.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 13,
+        "PointGeometry": 26
+      },
+      "digest": "f8873bb7c6f1bfb3148273b24df0dc290d02730dc1cc5675a930ada4adeaa6fe"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE INFERIOR.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 1
+      },
+      "digest": "3163c4ce6329acdd202f5a8459907688c7ae427496b748d48bfa24682e6d38df"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE SUPERIOR.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 2
+      },
+      "digest": "c7f762a2c31370ba356d40fe0cba5e83d32415d42ba327896c14dfdec495ca3a"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE.SLDPRT": {
+      "counts": {
+        "PointGeometry": 1
+      },
+      "digest": "a23292d0bc438de668075d428133df6b996f447d4271899fc5b9361e4ec887be"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE SOPORTE DE ARBOL DE LEVAS.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 4,
+        "PointGeometry": 5
+      },
+      "digest": "8d1eeb4a07e71bb8731182533eaf330a65adbf92befe4a20adcc6b1c2495b9c8"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE TURBINA 1.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 18,
+        "PointGeometry": 72,
+        "new": 1
+      },
+      "digest": "325b40a8a2ba82de9ea5c65202fb197b62246838432ceffe6c006936ac0f3a85"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 55,
+        "PointGeometry": 49
+      },
+      "digest": "c1e3bcec365a950804e33c074b60e1bc4fd294d7836e0ef5b3a16a8007368211"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 25,
+        "PointGeometry": 78,
+        "new": 1
+      },
+      "digest": "835e65d66373a907f5f83b7ab3706ad099f3bafecb912d85c7522987c276a327"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 112,
+        "PointGeometry": 340,
+        "new": 2
+      },
+      "digest": "668bef8f674441fbaa70f154050789eca25a9c5d7a6d52ae9f3326597a2e14d8"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 58,
+        "PointGeometry": 284,
+        "new": 3
+      },
+      "digest": "217966eb6b0198c89b69429736ac9f082cca809eeb93d11b526c9ceb0aa79582"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/EJE DE CONTROL DE VA\u0301LVULAS.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 1,
+        "PointGeometry": 1
+      },
+      "digest": "ddd799442e0ba522023976aedeab42a44ecfb36ddea67728cc209d45c52e3fb9"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENGRANE ARBOL DE LEVAS.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 11,
+        "PointGeometry": 20
+      },
+      "digest": "37f374a68fc41552b2127fb85b765e415eaed7173363cb019ab092405cc2d90b"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENGRANE CIGUEN\u0303AL.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 18,
+        "PointGeometry": 14
+      },
+      "digest": "2e1d582565f919e26a585fbbef8bcaf31d3431fcb6d4e19b1b1e7843570a83aa"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Left Side Exhaust Tube.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 6,
+        "PointGeometry": 16
+      },
+      "digest": "555bc2c76f439eb029766703013910192936f6b2637b147870e93d6fc66364e3"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 19,
+        "PointGeometry": 248,
+        "new": 1
+      },
+      "digest": "cdad84dfd8e04775343e73ff85461bf0eeaac9597362059a22628728e4d33071"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ESCAPE.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 4,
+        "PointGeometry": 132
+      },
+      "digest": "76d16e4af583e9ab393bd99f952a85847d4f7ef6f0d90ac1a0ca7aabd6d9ef77"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PERNO HEXAGONAL HUECO_PARA SOPORTE DE RODAMIENTO DE BANDA.SLDPRT": {
+      "counts": {
+        "PointGeometry": 1
+      },
+      "digest": "6d7a21e1773dbb6b6f7530beaa6217fcbe6d39dbf6d80d6442ee67942285ab34"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PISTO\u0301N.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 7,
+        "PointGeometry": 10
+      },
+      "digest": "1d2e0c0d0b6beefd6cecb85ac4bfd82f44006c36eb9234e0db433aa8b7abefd6"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PLATO DEL COMPRESOR.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 2,
+        "PointGeometry": 10
+      },
+      "digest": "3ae834320cdeec45be2876c09d0c957d43915be9574098b35030509912643072"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Piston Ring KF.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 2,
+        "PointGeometry": 3
+      },
+      "digest": "94e8be566d07595ad3bd1e59f724bc513b7e43364784119d71cdb72318a73604"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RESORTE DE VA\u0301LVULA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 7,
+        "PointGeometry": 10
+      },
+      "digest": "9be2cbef6fddc05e882b62bb79138e36436287a7903437b1061df172fb24d35d"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RODAMIENTO DE BANDA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 7,
+        "PointGeometry": 12
+      },
+      "digest": "d15400968155572af3f9acc40fa532b9fea13632ad1e282abc46305e95ee078d"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RUEDA DE TURBINA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 18,
+        "PointGeometry": 15
+      },
+      "digest": "54da24b10103a74ea492c9c34d05d4b8086b6f7fd69abf3cc6baab48e8008af8"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Right Side Exhaust Tube.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 6,
+        "PointGeometry": 16
+      },
+      "digest": "4a964c15b133085fcf169777890c72ec1ae5717afb314db3e37d6442f120d694"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGUIDOR DE LEVA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 1,
+        "PointGeometry": 2
+      },
+      "digest": "619a31a527f317b38c83573ba906fa460a15feb5ec31496b526769ec3c4094a7"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGUIDOR DE VA\u0301VULA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 1,
+        "PointGeometry": 10
+      },
+      "digest": "ba94d213030b0a80b7130daa08a8223e2ed428cdeabde472d4a730ccf789a419"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 18mm.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 4,
+        "PointGeometry": 8
+      },
+      "digest": "53a9b458dedd151203edbdb0a648110fc2e9bab471ec096ead6f5c90f18d89ec"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 36mm.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 4,
+        "PointGeometry": 8
+      },
+      "digest": "3bde861466a8933ce832dcf4c7da25b7b9dd218edcc955c9e45f7a65961cae7c"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 38mm.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 4,
+        "PointGeometry": 8
+      },
+      "digest": "0c2d8015fd8e7bf626aacd4f9010f693563c3fb58a99417011f960b52698bcdb"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SELLO DEL COMPRESOR.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 4,
+        "PointGeometry": 28,
+        "new": 1
+      },
+      "digest": "3c26d72a24706b8532fbeba91b9bae5149ac1c2a502b82088f68eb12a32076ac"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOMBRERETE DE BIELA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 5,
+        "PointGeometry": 3,
+        "new": 1
+      },
+      "digest": "d32408606e5bf660673be7652a4f04b7977a9341f7d84c3e423bbcc92c71e22f"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE ARBOL DE LEVAS.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 7,
+        "PointGeometry": 41
+      },
+      "digest": "7c33e59c7c9acf46c866b3bfed4c955fb38734fb7cc53ef96b07fac320d74d31"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE RODAMIENTO PARA LA BANDA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 2,
+        "PointGeometry": 1
+      },
+      "digest": "864318d2ce7fd923c003d930f35436ad165ca8d9db091d3475a38684d4799002"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE SEGUIDOR DE VA\u0301LVULA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 1,
+        "PointGeometry": 15
+      },
+      "digest": "e4b5d44c0a77f7447c5264fce2620b54a1dc3e44517934249f0cb35fbfa3ecbb"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE EXTERNO DE ARBOL DE LEVAS.SLDPRT": {
+      "counts": {
+        "PointGeometry": 7
+      },
+      "digest": "8d952cd661e47ac2416d1a4be629cf53aaa204504b8f8955c21e9b5c81344953"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 58,
+        "PointGeometry": 45,
+        "new": 1
+      },
+      "digest": "e1c20207029a03b8fbfcab037003437e7913ec22e404e537a9408030726cf1d0"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 58,
+        "PointGeometry": 43,
+        "new": 1
+      },
+      "digest": "63278069a537bf2c78f06f073365534457f9afcb6f936043da1de13180c3ff11"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA RECTANGULAR DE LA CUBIERTA DE LA TURBINA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 21,
+        "PointGeometry": 87,
+        "new": 1
+      },
+      "digest": "2da45037b3792ea5573783c7d0cc95405961d78cd653e8c29537aaa5b5469c71"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TORNILLO CABEZA HEXAGONAL_RODAMIENTO.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 2
+      },
+      "digest": "a4717987aaeac1fcfbc92900365ea706c670a7b33ca4a87395d1b99d9270d4b1"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TURBINA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 20,
+        "PointGeometry": 17
+      },
+      "digest": "7b53608adda0f7b55eea0561e33b630044bfaa627749df47b73d667b86c82496"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Turbo Tube.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 6,
+        "PointGeometry": 18
+      },
+      "digest": "76002b66c644d44b33335425300de36f75f9a521541a8bf7e3c9466afdf48fc3"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/VA\u0301LVULA.SLDPRT": {
+      "counts": {
+        "NativeGeometry": 3,
+        "PointGeometry": 9
+      },
+      "digest": "164267e81719b1cd3b8e63a2c005a0d0f3d3fb5f47e8c9f624c6ca000569fbfc"
+    }
+  },
+  "checks": {
+    "extrude-up-to": {
+      "cases": 49,
+      "saves": 343,
+      "sha256": "2a5a5f9cd60831587fe2114cd2b5f75bf94ecce9aac3c04d2251506540452027"
+    },
+    "hole-simple": {
+      "cases": 17,
+      "saves": 85,
+      "sha256": "79c8afe07bd91abf3614a365bf721375d99f0f77e77580f00588a45c07f13ab9"
+    }
+  },
+  "matched_links": 65,
+  "native_acceptance": "not_established",
+  "paired_parts": 58,
+  "portable_complete": false,
+  "prior": "309b07f724439148246e9450d3d810dd6fdc878e",
+  "prior_geometry": {
+    "NativeGeometry": 749,
+    "PointGeometry": 2039,
+    "new": 15
+  },
+  "remaining": 18988,
+  "report_sha256": "125a5e9c546edb5277c124efa76b2b5f82bac51477546b463f7b795c19d0fbb0",
+  "revision": "cb2af8c5f5528d10a4315a274faf3cd2a7b641d9",
+  "supervisor": "4007f6049c6f78b0c94000450620e2c01c232c40",
+  "verifier": "967d2ba37d3dfdb5f68f321d54fe45f5525ca926"
+}

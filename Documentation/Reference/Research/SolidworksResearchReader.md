@@ -204,3 +204,9 @@ unqualified even when the planar line has been recovered.
 The [counted line reader](../../Changes/Solidworks/Inspection/Presentation/CountedConstructionLines.md)
 checks mode, flags and both ordered point owners. A construction line
 does not by itself identify an operation's selected axis.
+
+## Counted planar points
+
+The [point reader](../../Changes/Solidworks/Inspection/Presentation/CountedSketchPoints.md)
+reports a table slot separately from the native member identity.
+Inspect the source span for the complete typed record.
