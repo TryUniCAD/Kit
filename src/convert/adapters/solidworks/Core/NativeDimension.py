@@ -23,4 +23,4 @@ class NativeDimension:
     CircleOffset: int | None = None
     LineOffset: int | None = None
     DriverSize: float | None = None
-    ParallelOffsets: tuple[int, ...] | None = None
+    LinePairOffsets: tuple[int, ...] | None = None

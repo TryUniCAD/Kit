@@ -3,6 +3,10 @@ from dataclasses import replace as Replace
 from math import hypot as Hypot, isclose as IsClose, isfinite as IsFinite
 from struct import unpack_from as Read
 
+from convert.adapters.solidworks.Core.Dimensions.AngleOperands import (
+    AngleCode,
+    MatchesTurn,
+)
 from convert.adapters.solidworks.Core.Dimensions.CenterDistances import LineCode
 from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker
@@ -12,7 +16,7 @@ from interchange.geometry.Models.Sketch import ConstraintRef, SketchEntity
 
 
 # line slots start after the entire native point table including unpublished helper points
-def ParallelDrivers(
+def LinePairDrivers(
     Data: bytes,
     Start: int,
     End: int,
@@ -21,12 +25,16 @@ def ParallelDrivers(
 ) -> tuple[NativeDimension, ...]:
     if not Markers or Markers[0].offset < Start + 14:
         return Dimensions
-    Code = LineCode(Data, End, Parallel=True)
-    if Code is None:
-        return Dimensions
+    Parallel = LineCode(Data, End, Parallel=True)
     Other = LineCode(Data, End)
-    if Other is not None and Other != Code:
+    Code = Parallel if Parallel is not None else Other
+    if Code is None or (Other is not None and Other != Code):
         return Dimensions
+    Angular = (
+        AngleCode(Data, End)
+        if any(Item.kind == "angle" for Item in Dimensions)
+        else None
+    )
     Base = int(Read("<i", Data, Markers[0].offset - 14)[0])
     if not 2 <= Base < len(Markers):
         return Dimensions
@@ -38,7 +46,10 @@ def ParallelDrivers(
     for Item in Dimensions:
         Offset = Item.native_offset
         if (
-            Item.kind == "length"
+            (
+                (Item.kind == "length" and Parallel is not None)
+                or (Item.kind == "angle" and Angular == Code)
+            )
             and Item.native_role == "driving"
             and Item.SegmentIndices is None
             and Item.AxisClass is None
@@ -47,7 +58,11 @@ def ParallelDrivers(
             and Lines[-1].offset + 82 <= Offset <= End - 77
             and Item.native_value == Read("<d", Data, Offset)[0]
             and Data[Offset + 31 : Offset + 43]
-            == bytes.fromhex("010000000200000000000000")
+            == (
+                bytes.fromhex("020000000200000000000000")
+                if Item.kind == "angle"
+                else bytes.fromhex("010000000200000000000000")
+            )
             and Data[Offset + 67 : Offset + 77] == bytes.fromhex("01000100010000000000")
             and all(
                 Op.kind_code == Code
@@ -58,7 +73,7 @@ def ParallelDrivers(
         ):
             Slots = tuple(Op.entity_index for Op in Item.operands)
             Offsets = tuple(Lines[Slot].offset for Slot in Slots if 0 <= Slot < Count)
-            Item = Replace(Item, ParallelOffsets=Offsets)
+            Item = Replace(Item, LinePairOffsets=Offsets)
         Result.append(Item)
     return tuple(Result)
 
@@ -85,20 +100,20 @@ def MatchesGap(First: LineGeometry, Second: LineGeometry, Distance: float) -> bo
 
 
 # native operand order is significant even if another pair has the same measured spacing
-def ParallelRefs(
+def LinePairRefs(
     Item: NativeDimension, Rule: NativeRule, Entities: Sequence[SketchEntity]
 ) -> list[ConstraintRef]:
     if (
         Rule.kind != "distance"
         or Item.value_mm is None
-        or Item.ParallelOffsets is None
-        or len(set(Item.ParallelOffsets)) != 2
+        or Item.LinePairOffsets is None
+        or len(set(Item.LinePairOffsets)) != 2
         or Rule.references
         != tuple(f"native:{Op.kind_code:04x}:{Op.entity_index}" for Op in Item.operands)
     ):
         return []
     Pair: list[SketchEntity] = []
-    for Offset in Item.ParallelOffsets:
+    for Offset in Item.LinePairOffsets:
         Matches = [
             Entity
             for Entity in Entities
@@ -113,7 +128,11 @@ def ParallelRefs(
     if (
         not isinstance(First, LineGeometry)
         or not isinstance(Second, LineGeometry)
-        or not MatchesGap(First, Second, Item.value_mm)
+        or not (
+            MatchesTurn(First, Second, Item.native_value, Item.value_mm)
+            if Item.kind == "angle"
+            else MatchesGap(First, Second, Item.value_mm)
+        )
     ):
         return []
     return [ConstraintRef(Entity.id) for Entity in Pair]

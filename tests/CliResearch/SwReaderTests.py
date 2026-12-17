@@ -306,3 +306,47 @@ def CheckDiameterSlots(TmpPath: FilePath) -> None:
     assert (
         DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
     )
+
+
+# directed sketch rays must preserve operand order and angular parameter units
+def CheckLineAngle(TmpPath: FilePath) -> None:
+    Asset = (
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+        "SOMBRERETE DE BIELA.SLDPRT"
+    )
+    Target = TmpPath / "LineAngle"
+    Result = DirectReader(
+        TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
+    )
+    assert Result.returncode == 0, Result.stderr
+    Document = DecodeJson((Target / "document.json").read_bytes())
+    Sketch = next(
+        Item
+        for Item in Document["sketches"]["$tuple"]
+        if Item["attributes"]["native_object_id"] == 38
+    )
+    Rule = next(
+        Item
+        for Item in Sketch["constraints"]["$tuple"]
+        if Item["id"] == "sldprt:constraint:38:dimension:D3"
+    )
+    assert Rule["kind"] == "angle" and Rule["driving"]
+    Lines = {
+        Item["id"]: Item
+        for Item in Sketch["entities"]["$tuple"]
+        if Item["geometry"]["$type"] == "LineGeometry"
+    }
+    assert [
+        Lines[Ref["entity_id"]]["attributes"]["object_index"]
+        for Ref in Rule["references"]["$tuple"]
+    ] == [9, 10]
+    Parameter = next(
+        Item
+        for Item in Document["parameters"]["$tuple"]
+        if Item["id"] == Rule["parameter_id"]
+    )
+    assert Parameter["value"]["unit"] == "deg" and Parameter["value"]["value"] == 45.0
+    assert Parameter["attributes"]["native_unit"] == "rad"
+    assert (
+        DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
+    )

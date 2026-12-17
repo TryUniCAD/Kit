@@ -8,7 +8,7 @@ from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
 
 from interchange.geometry.Models.Sketch import ConstraintRef as RuleRef
 from convert.adapters.solidworks.Core.Dimensions.RadialTarget import RadialTarget
-from convert.adapters.solidworks.Core.Dimensions.ParallelDrivers import ParallelRefs
+from convert.adapters.solidworks.Core.Dimensions.LinePairDrivers import LinePairRefs
 from convert.adapters.solidworks.Core.Dimensions.CenterDistances import CenterRefs
 
 if TYPE_CHECKING:
@@ -107,10 +107,12 @@ def BindRuleRefsMut(
         )
     if (
         Dimension is not None
-        and Dimension.ParallelOffsets is not None
+        and Dimension.LinePairOffsets is not None
         and len(Dimensions) == 1
     ):
-        Pair = ParallelRefs(Dimension, RuleValue, ContextMut.MarkerGeometry)
+        Pair = LinePairRefs(Dimension, RuleValue, ContextMut.MarkerGeometry)
+        if Dimension.kind == "angle":
+            return Pair, "angle" if Pair else RuleValue.kind
         if (
             Pair
             or Dimension.value_mm is None

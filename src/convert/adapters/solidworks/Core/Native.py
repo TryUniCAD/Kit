@@ -33,7 +33,7 @@ from convert.adapters.solidworks.Core.ConstructionLines import ConstructionLines
 from convert.adapters.solidworks.Core.CountedPoints import CountedPoints
 from convert.adapters.solidworks.Core.Dimensions.CountedArc import CountedArc
 from convert.adapters.solidworks.Core.Dimensions.CenterDistances import CenterDistances
-from convert.adapters.solidworks.Core.Dimensions.ParallelDrivers import ParallelDrivers
+from convert.adapters.solidworks.Core.Dimensions.LinePairDrivers import LinePairDrivers
 from convert.adapters.solidworks.Core.Dimensions.CircleDriver import (
     CircleDriver,
     CircleTable,
@@ -3112,7 +3112,7 @@ def DecodeSketch(
     Dimensions = CenterDistances(
         DataValue, EndValue, NormalizedMarkers, Circles, Dimensions
     )
-    Dimensions = ParallelDrivers(
+    Dimensions = LinePairDrivers(
         DataValue, Start, EndValue, NormalizedMarkers, Dimensions
     )
     ConstraintValues = Constraints(Feature, NormalizedMarkers, ProfileValues)
