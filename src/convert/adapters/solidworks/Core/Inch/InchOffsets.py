@@ -39,8 +39,9 @@ def OffsetDriver(
         ):
             return None
     if Driver.name != Dimension.name or any(
-        Left.kind_code != Right.kind_code or Left.entity_index != Right.entity_index
-        for Left, Right in zip(Group[-2].operands, Driver.operands, strict=True)
+        LeftOperand.kind_code != Right.kind_code
+        or LeftOperand.entity_index != Right.entity_index
+        for LeftOperand, Right in zip(Group[-2].operands, Driver.operands, strict=True)
     ):
         return None
     First, Second = Driver.operands
@@ -51,29 +52,97 @@ def OffsetDriver(
 
 
 # a contour edge or construction line must have two distinct coordinate owners before the segment array
-def ParallelPosition(
-    Markers: tuple[NativeMarker, ...], Start: int, Index: int, Axis: int
+def ParallelCoord(
+    Markers: tuple[NativeMarker, ...], Start: int, Index: int, AxisIndex: int
 ) -> float | None:
     Segment = Markers[Start + Index]
-    Ends = Segment.endpoint_indices
+    Endpoints = Segment.endpoint_indices
     if (
-        Ends is None
-        or min(Ends) < 0
-        or max(Ends) >= Start
+        Endpoints is None
+        or min(Endpoints) < 0
+        or max(Endpoints) >= Start
         or Segment.locus != "04000200"
         or Segment.length not in (92, 104)
     ):
         return None
-    Point = Markers[Ends[0]].coordinates_mm
-    Other = Markers[Ends[1]].coordinates_mm
-    if Point is None or Other is None or Point == Other or Point[Axis] != Other[Axis]:
+    Point = Markers[Endpoints[0]].coordinates_mm
+    Other = Markers[Endpoints[1]].coordinates_mm
+    if (
+        Point is None
+        or Other is None
+        or Point == Other
+        or Point[AxisIndex] != Other[AxisIndex]
+    ):
         return None
-    return Point[Axis]
+    return Point[AxisIndex]
+
+
+# counted segment tables must place both opposing edges around the same datum
+def OffsetTables(
+    DataValue: bytes,
+    Markers: tuple[NativeMarker, ...],
+    Edges: tuple[int, ...],
+    Slots: tuple[int, int, int],
+    Distances: tuple[float, float],
+) -> list[int]:
+    LeftIndex, RightIndex, DatumIndex = Slots
+    FirstDistance, SecondDistance = Distances
+    Matches: list[int] = []
+    for Start, Marker in enumerate(Markers):
+        if Marker.offset < 14 or Marker.endpoint_indices is None:
+            continue
+        Count = int(UnpackFrom("<I", DataValue, Marker.offset - 14)[0])
+        if Count <= max(LeftIndex, RightIndex, DatumIndex) or Start + Count > len(
+            Markers
+        ):
+            continue
+        Table = Markers[Start : Start + Count]
+        if not all(
+            TableMarker.endpoint_indices and max(TableMarker.endpoint_indices) < Start
+            for TableMarker in Table
+        ):
+            continue
+        if (
+            not set(Edges).issubset({TableMarker.offset for TableMarker in Table})
+            or Table[LeftIndex].offset not in Edges
+            or Table[RightIndex].offset not in Edges
+            or Table[DatumIndex].offset in Edges
+            or Table[DatumIndex].profile_role != 2
+            or Table[DatumIndex].native_kind != 4
+            or Table[LeftIndex].profile_role != 1
+            or Table[RightIndex].profile_role != 1
+            or (
+                Edges.index(Table[LeftIndex].offset)
+                - Edges.index(Table[RightIndex].offset)
+            )
+            % 4
+            != 2
+        ):
+            continue
+        for AxisIndex in (0, 1):
+            LeftCoord, RightCoord, Origin = (
+                ParallelCoord(Markers, Start, SegmentIndex, AxisIndex)
+                for SegmentIndex in (LeftIndex, RightIndex, DatumIndex)
+            )
+            if (
+                LeftCoord is None
+                or RightCoord is None
+                or Origin is None
+                or not min(LeftCoord, RightCoord) < Origin < max(LeftCoord, RightCoord)
+            ):
+                continue
+            if IsClose(
+                abs(LeftCoord - Origin), FirstDistance, rel_tol=1e-9, abs_tol=1e-9
+            ) and IsClose(
+                abs(RightCoord - Origin), SecondDistance, rel_tol=1e-9, abs_tol=1e-9
+            ):
+                Matches.append(Start)
+    return Matches
 
 
 # two opposite edges and one common datum distinguish equal offset values without assigning by order
 def InchOffsets(
-    Data: bytes,
+    DataValue: bytes,
     Markers: tuple[NativeMarker, ...],
     Edges: tuple[int, ...],
     Dimensions: tuple[NativeDimension, ...],
@@ -86,61 +155,47 @@ def InchOffsets(
         or Dimensions[0].name == Dimensions[1].name
     ):
         return Dimensions
-    One, Two = (
-        OffsetDriver(Item, Groups.get(Item.name, ()), Decimals) for Item in Dimensions
+    FirstDriver, SecondDriver = (
+        OffsetDriver(DimensionValue, Groups.get(DimensionValue.name, ()), Decimals)
+        for DimensionValue in Dimensions
     )
-    if One is None or Two is None or One.value_mm is None or Two.value_mm is None:
+    if (
+        FirstDriver is None
+        or SecondDriver is None
+        or FirstDriver.value_mm is None
+        or SecondDriver.value_mm is None
+    ):
         return Dimensions
-    Left, Datum = One.operands
-    Right, Other = Two.operands
+    LeftOperand, Datum = FirstDriver.operands
+    Right, Other = SecondDriver.operands
     if Datum.kind_code != Other.kind_code or Datum.entity_index != Other.entity_index:
         return Dimensions
-    A, B, C = Left.entity_index, Right.entity_index, Datum.entity_index
-    if min(A, B, C) < 0 or len({A, B, C}) != 3:
+    LeftIndex, RightIndex, DatumIndex = (
+        LeftOperand.entity_index,
+        Right.entity_index,
+        Datum.entity_index,
+    )
+    if (
+        min(LeftIndex, RightIndex, DatumIndex) < 0
+        or len({LeftIndex, RightIndex, DatumIndex}) != 3
+    ):
         return Dimensions
-    Matches: list[int] = []
-    for Start, Marker in enumerate(Markers):
-        if Marker.offset < 14 or Marker.endpoint_indices is None:
-            continue
-        Count = int(UnpackFrom("<I", Data, Marker.offset - 14)[0])
-        if Count <= max(A, B, C) or Start + Count > len(Markers):
-            continue
-        Table = Markers[Start : Start + Count]
-        if not all(
-            Row.endpoint_indices and max(Row.endpoint_indices) < Start for Row in Table
-        ):
-            continue
-        if (
-            not set(Edges).issubset({Row.offset for Row in Table})
-            or Table[A].offset not in Edges
-            or Table[B].offset not in Edges
-            or Table[C].offset in Edges
-            or Table[C].profile_role != 2
-            or Table[C].native_kind != 4
-            or Table[A].profile_role != 1
-            or Table[B].profile_role != 1
-            or (Edges.index(Table[A].offset) - Edges.index(Table[B].offset)) % 4 != 2
-        ):
-            continue
-        for Axis in (0, 1):
-            X, Y, Origin = (
-                ParallelPosition(Markers, Start, I, Axis) for I in (A, B, C)
-            )
-            if (
-                X is None
-                or Y is None
-                or Origin is None
-                or not min(X, Y) < Origin < max(X, Y)
-            ):
-                continue
-            if IsClose(
-                abs(X - Origin), One.value_mm, rel_tol=1e-9, abs_tol=1e-9
-            ) and IsClose(abs(Y - Origin), Two.value_mm, rel_tol=1e-9, abs_tol=1e-9):
-                Matches.append(Start)
+    Matches = OffsetTables(
+        DataValue,
+        Markers,
+        Edges,
+        (LeftIndex, RightIndex, DatumIndex),
+        (FirstDriver.value_mm, SecondDriver.value_mm),
+    )
     if len(Matches) != 1:
         return Dimensions
-    Base = Matches[0]
+    BaseIndex = Matches[0]
     return (
-        Replace(One, SegmentIndices=(Base + A, Base + C)),
-        Replace(Two, SegmentIndices=(Base + B, Base + C)),
+        Replace(
+            FirstDriver, SegmentIndices=(BaseIndex + LeftIndex, BaseIndex + DatumIndex)
+        ),
+        Replace(
+            SecondDriver,
+            SegmentIndices=(BaseIndex + RightIndex, BaseIndex + DatumIndex),
+        ),
     )

@@ -31,7 +31,9 @@ def RoundedDiameter(
     Label = InchDecimal(Dimension.source_text)
     if Label is None or Label[1] > Display.Decimals or Label[0] != Dimension.value_mm:
         return None
-    Named = [Item for Item in Scalars if Item.name == Dimension.name]
+    Named = [
+        ScalarValue for ScalarValue in Scalars if ScalarValue.name == Dimension.name
+    ]
     if len(Named) != 1:
         return None
     Scalar = Named[0]
