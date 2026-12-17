@@ -1,4 +1,4 @@
-﻿# Point-line mode word survey
+# Point-line mode word survey
 
 Status: partial; the meaning and ownership of the word are not established. Do not use this survey as a diameter decoding rule.
 
@@ -8,4 +8,4 @@ For index SHA-256 `9040d38e610a0cddb7c89704f264bd05ce0cc50c8380823d70f2176a024a1
 
 The target ARBOL sample has source SHA-256 `1dc481eb72f38b81ce497a7e79561c796780bf638c8b19682224a27b26c830f4`, stream SHA-256 `a61b2ec99d1a0a94abe565c405ed6a1b6e609cf63da4bf86e012d5f512218d98`, scalar offset 212778, word 41 and value 0.0076 m. The target SOPORTE sample has source SHA-256 `242acd15b5cd9b311b6884839e1a0d8b573ba09f8ef1c9d3abbe2694979f7aa3`, stream SHA-256 `d41e3cf79779079be409dee9c6d8ffd617855f3a8c3cb3ec321f08752d46baf0`, scalar offset 46090, word 41 and value 0.018 m. Both carry two typed operands. The working hypothesis is that word 41 may encode a diametric mode, but these observations do not prove that association. A measured one-factor control and loader trace must establish the owner, legal values and meaning before decoder promotion.
 
-The REA CLI search against the installed loader returned `provider_unavailable`: this host has no configured Ghidra/JDK or IDA provider and Hopper is unavailable on Windows. No vendor application was launched. Existing offline geometry is not proof of mode ownership.
+REA inspected the installed `sldmodu.dll` with SHA-256 `6f26b03cdb38a84eaa467c96610f155f03bbb389f947ecc2427da3b28b641a94`. Ghidra 12.2 was refused as unsupported; Ghidra 12.1.4 accepted the loader but the initial full-analysis search exceeded the default 330-second startup limit. A longer bounded analysis is in progress. No vendor application was launched. Existing offline geometry is not proof of mode ownership.
