@@ -12,4 +12,4 @@ mutations withheld the affected links while preserving their local coordinates.
 The pinned read still reports 118 unresolved fields and incomplete portable
 semantics. The reader withholds the link for other archive layouts.
 
-[Field and verification evidence](../../../../../re/solidworks/records/LegacyConfigurationPointOwners.md)
+[Field and verification evidence](../../../../../../re/solidworks/records/LegacyConfigurationPointOwners.md)

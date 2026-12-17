@@ -15,4 +15,4 @@ missing or ambiguous.
 The pinned offline replay covered 58 sketch sets with 118 temporary axes.
 The header corroborated the 12 previously held links, and the other 106
 kept their direct producer witnesses. Exact face occurrence, edit behavior,
-and native acceptance remain unverified. See the [record evidence](../../../../../re/solidworks/records/AxisHeaderCreations.md).
+and native acceptance remain unverified. See the [record evidence](../../../../../../re/solidworks/records/AxisHeaderCreations.md).
