@@ -64,3 +64,5 @@ Source ancestry and conflict markers were checked locally; tests and CAD accepta
 - #735: `9fd609fd3e8b95c433f3b16507449fb143310ad3`
 - #737: `9a121a1de1666bae6c952fb61acfecc11a803079`
 - #738: `dc0757c717e907ecc42933d1078d1032508e37a5`
+
+GitHub Projects synchronization could not be verified because the project query hit an API rate limit. Existing task statuses and ownership remain authoritative until the mapping and delivery links are refreshed.
