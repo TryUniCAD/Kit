@@ -1,7 +1,7 @@
 from math import dist as Distance
 from math import isfinite as IsFinite
 
-from convert.adapters.solidworks.Core.RectBindings import KPointToleranceMm
+from convert.adapters.solidworks.Core.Rectangle.RectBindings import KPointToleranceMm
 from convert.adapters.solidworks.Resolved.ProfileSketch import ProfileSketch
 from convert.adapters.solidworks.Sketch.GeometryTypes import KSketchDistance
 
