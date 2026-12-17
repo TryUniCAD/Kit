@@ -183,3 +183,10 @@ The [paired diameter check](../../Changes/Solidworks/Inspection/Presentation/Pai
 uses independently measured circle geometry to distinguish the driving
 record from a same-name display record. Check the original native
 reference and parameter provenance before interpreting the result.
+
+## Opposite inch lengths
+
+Inspect the two distance constraints together. The
+[segment check](../../Changes/Solidworks/Inspection/Presentation/InchSegmentOwners.md)
+binds each to its measured rectangle edge and the shared construction
+line. A conflicting count, display or measurement leaves the pair open.

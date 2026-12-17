@@ -1,0 +1,60 @@
+{
+  "assembly_references": [
+    {
+      "assembly": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Engine Assy KF EDIT 2.SLDASM",
+      "component": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Piston Ring KF.SLDPRT",
+      "digest": "66eb176c54464399a4227a3b4d067896c3409ff7cfb530b6375e2e64e64fb570",
+      "matched": true,
+      "path": "/assembly/documents/$tuple/27/document"
+    }
+  ],
+  "linked_parts": 65,
+  "native_acceptance": "not_established",
+  "paired_parts": 58,
+  "portable_complete": false,
+  "proof": {
+    "counts": {
+      "fields": 2708,
+      "records": 333,
+      "unresolved": 91
+    },
+    "document": "ce1b8a04f6ddff8a697825e5c3346c17c1a67030708822e6ddae4413a5da3d13",
+    "fingerprint": "2409e39d2c2948a543f9a817952d93aadb3400418e4873828136bbd10cb49ffa",
+    "linked_sha256": "66eb176c54464399a4227a3b4d067896c3409ff7cfb530b6375e2e64e64fb570",
+    "receipt": "d469b19b5940d1870c5e68bbc402dabfb55e054c4a5017ee66a052f66726a83f",
+    "source_sha256": "9a8cf4bc4d41512785c2aa3f18eafcd8a51296683eaff75a6bd9f3c8dfe23128"
+  },
+  "refs": {
+    "sldprt:constraint:37:dimension:D1": [
+      "sldprt:sketch:37:profile:0:edge:3",
+      "sldprt:sketch:37:native:17505"
+    ],
+    "sldprt:constraint:37:dimension:D2": [
+      "sldprt:sketch:37:profile:0:edge:1",
+      "sldprt:sketch:37:native:17505"
+    ]
+  },
+  "removed": [
+    {
+      "display": "0.05",
+      "path": "/parameters/$tuple/3/value",
+      "reason": "unresolved_inch_dimension"
+    },
+    {
+      "display": "0.05",
+      "path": "/parameters/$tuple/4/value",
+      "reason": "unresolved_inch_dimension"
+    },
+    {
+      "path": "/sketches/$tuple/1/entities/$tuple/13/geometry",
+      "reason": "native_only_record"
+    },
+    {
+      "path": "/sketches/$tuple/1/entities/$tuple/13/geometry/data/record_data",
+      "reason": "retained_bytes_are_not_portable_semantics"
+    }
+  ],
+  "revision": "406df1492730c189c640f026e587ef190cd02785",
+  "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Piston Ring KF.SLDPRT",
+  "unresolved": 21344
+}
