@@ -124,6 +124,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | A08c-MoveBody | Move | checking | Stephen316 | ; See source | See source ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 | ProjectDecoderStatuses | Separate project categories and automatic decoder status synchronization | blocked | Stephen316 | ; See source | See source for migration, publication and acceptance ([source](../../../Documentation/Planning/DecoderStatuses.md)) |
 | NormalPrHandoffs | Normal PR handoffs | checking | Stephen316 | ; See source | See source; CI and configured approval pending ([source](../../../Documentation/Changes/Policy/NormalPullRequestHandoffs.md)) |
+| ReadmeLiveProgress | Live README feature progress and streamlined onboarding | blocked | Stephen316 | ; See source | Project backed cyan progress images and concise accurate README with valid guide links; refresh independently of README commits; process checks and current revision review ([source](../../../Documentation/Changes/Planning/ReadmeLiveProgress.md)) |
 
 ## Detailed research rows
 

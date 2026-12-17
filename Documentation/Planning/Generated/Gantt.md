@@ -227,6 +227,7 @@ flowchart LR
   A08c-MoveBody["A08c-MoveBody: Move"]
   ProjectDecoderStatuses["ProjectDecoderStatuses: Separate project categories and automatic decoder status synchronization"]
   NormalPrHandoffs["NormalPrHandoffs: Normal PR handoffs"]
+  ReadmeLiveProgress["ReadmeLiveProgress: Live README feature progress and streamlined onboarding"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
