@@ -24,6 +24,7 @@ from convert.adapters.solidworks.Core.NativeOperand import (
 from convert.adapters.solidworks.Core.Dimensions.BindCounts import BindCounts
 from convert.adapters.solidworks.Core.Dimensions.PatternPairs import PatternPairs
 from convert.adapters.solidworks.Core.Dimensions.ReadPairLength import ReadPairLength
+from convert.adapters.solidworks.Core.Dimensions.ReadSketchLen import ReadSketchLen
 from convert.adapters.solidworks.Core.NativeScalar import NativeScalar as NativeScalar
 from convert.adapters.solidworks.Core.NativeDimension import (
     NativeDimension as NativeDimension,
@@ -1566,6 +1567,7 @@ def BuildNativeList(
             ResolvedStream,
             EndsValue,
         )
+
         Dimensions = ProjectCounts(
             Dimensions, Counts, SketchCounts, Feature.object_id, ResolvedStream
         )
@@ -1665,6 +1667,10 @@ def BindSketchDims(
             )
             for Dimension in Dimensions
         )
+        Dimensions = RefineSketchLen(
+            Dimensions, ScalarsByName, Resolved,
+            (Record.offset, EndsValue[Record.offset]), Display, ResolvedStream,
+        )
     if (
         Feature.kind == "Sketch"
         and Record
@@ -1740,6 +1746,7 @@ def BindFinish(
             Layout,
         ),
     )
+
 
 
 # dimension rebinding owns child scalar recovery for native features
