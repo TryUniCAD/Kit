@@ -1,0 +1,42 @@
+{
+  "changed": {
+    "re/solidworks/examples/.SLDPRT/example.SLDPRT": {
+      "blob": "6a4ccc45fd4675fdcfa7a5400eaa770e5384cf8e",
+      "digest": "a13dac76959f9521cd67c95f3cc813c32e673f84f3c8189c5ddc3c3b6f5c9129",
+      "lines": 8,
+      "points": 8
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT": {
+      "blob": "e8bf64d79e5a750a232996fb1b2959ecb181c6d7",
+      "digest": "a8bde904f790c5fcb09a64e0431c6bb8a7e14fa84ee090a610706f96a661f0c7",
+      "lines": 22,
+      "points": 23
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT": {
+      "blob": "58658305c13b2b61e62f692690f2f6a6e4114078",
+      "digest": "b8b3fa720f58ac3ae11518220775efab3cdb33f7cd0dedb2a786f7708b7ee51e",
+      "lines": 17,
+      "points": 33
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT": {
+      "blob": "a801abe7fc51cbbf76e23695801c94c519423a87",
+      "digest": "ef7b10003b5f1e08ce12f9fa3306c8e427fe5ccb0972e520a187e6bb4cec349a",
+      "lines": 18,
+      "points": 10
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ESCAPE.SLDPRT": {
+      "blob": "1a30c11d4dde23902ae105bad5fa08244e44667c",
+      "digest": "689bf9a2a65c05f7c29c90321bd73b9026c8cc612ef30ecd7e60547f8750336d",
+      "lines": 9,
+      "points": 17
+    }
+  },
+  "matched_links": 65,
+  "native_acceptance": "not_established",
+  "paired_parts": 58,
+  "portable_complete": false,
+  "prior": "406df1492730c189c640f026e587ef190cd02785",
+  "remaining": 21088,
+  "revision": "232c1c795259bb2bdbf91c90dbbdbe47bdba22e8",
+  "unique_linked_parts": 41
+}

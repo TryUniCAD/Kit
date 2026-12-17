@@ -190,3 +190,11 @@ Inspect the two distance constraints together. The
 [segment check](../../Changes/Solidworks/Inspection/Presentation/InchSegmentOwners.md)
 binds each to its measured rectangle edge and the shared construction
 line. A conflicting count, display or measurement leaves the pair open.
+
+## Projected sketch lines
+
+The [edge backup check](../../Changes/Solidworks/Inspection/Presentation/ProjectedSketchLines.md)
+compares both ordered endpoints with the sketch point table. Use
+`projected_handles` for the geometry. The original segment slots
+remain available in `endpoint_indices`. The external association is
+unqualified even when the planar line has been recovered.
