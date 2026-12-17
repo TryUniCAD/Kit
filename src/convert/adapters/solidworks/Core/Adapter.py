@@ -3595,6 +3595,11 @@ def BuildSketchRule(
             {
                 "native_code": RuleValue.native_code,
                 "native_references": RuleValue.references,
+                **(
+                    {"native_angle_mode": 3}
+                    if Dimension and Dimension.Supplementary and KindValue == "angle"
+                    else {}
+                ),
                 "native_value": RuleValue.value,
                 "parameter_occurrence": ItemValue + 1 if NativeName else None,
                 **(

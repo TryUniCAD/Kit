@@ -45,7 +45,11 @@ def AngleCode(Data: bytes, End: int) -> int | None:
 
 # the signed turn from the first directed edge must match both radians and the displayed degree value
 def MatchesTurn(
-    First: LineGeometry, Second: LineGeometry, Radians: float | None, Display: float
+    First: LineGeometry,
+    Second: LineGeometry,
+    Radians: float | None,
+    Display: float,
+    Supplementary: bool = False,
 ) -> bool:
     if Radians is None or not 0 < Radians < KPi:
         return False
@@ -59,6 +63,30 @@ def MatchesTurn(
         IsFinite(Cross)
         and IsFinite(Dot)
         and Cross > 0
-        and IsClose(AtanTwo(Cross, Dot), Radians, rel_tol=0.0, abs_tol=1e-10)
+        and IsClose(
+            AtanTwo(Cross, -Dot if Supplementary else Dot),
+            Radians,
+            rel_tol=0.0,
+            abs_tol=1e-10,
+        )
         and IsClose(Degrees(Radians), Display, rel_tol=0.0, abs_tol=1e-8)
     )
+
+
+# an inline handle definition followed by a local reference declares the stream line class
+def InlineLineCode(Data: bytes, End: int) -> int | None:
+    Header = bytes.fromhex("ffff01000c00") + b"sgLineHandle"
+    Index = Data.find(Header, 0, End)
+    if Index < 0 or Data.find(Header, Index + 1, End) >= 0:
+        return None
+    Body = Index + len(Header)
+    if Body + 22 > End:
+        return None
+    First, Owner, Flags, Code, Second, Other, Extra = Read("<HiiHHii", Data, Body)
+    if (
+        (Owner, Flags, Other, Extra) != (-1, 0, -1, 0)
+        or First == Second
+        or not 0x8000 < Code < 0xFFFF
+    ):
+        return None
+    return int(Code)

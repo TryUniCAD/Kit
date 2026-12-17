@@ -5,6 +5,7 @@ from struct import unpack_from as Read
 
 from convert.adapters.solidworks.Core.Dimensions.AngleOperands import (
     AngleCode,
+    InlineLineCode,
     MatchesTurn,
 )
 from convert.adapters.solidworks.Core.Dimensions.CenterDistances import LineCode
@@ -29,13 +30,25 @@ def LinePairDrivers(
     Parallel = LineCode(Data, End, Parallel=True)
     Other = LineCode(Data, End)
     Code = Parallel if Parallel is not None else Other
-    if Code is None or (Other is not None and Other != Code):
-        return Dimensions
     Angular = (
         AngleCode(Data, End)
         if any(Item.kind == "angle" for Item in Dimensions)
         else None
     )
+    if Code is None and Angular is not None:
+        Codes = {
+            Value
+            for Value in (
+                InlineLineCode(Data, End),
+                LineCode(Data, len(Data)),
+                LineCode(Data, len(Data), Parallel=True),
+            )
+            if Value is not None
+        }
+        if Codes == {Angular}:
+            Code = Angular
+    if Code is None or (Other is not None and Other != Code):
+        return Dimensions
     Base = int(Read("<i", Data, Markers[0].offset - 14)[0])
     if not 2 <= Base < len(Markers):
         return Dimensions
@@ -46,6 +59,11 @@ def LinePairDrivers(
     Result: list[NativeDimension] = []
     for Item in Dimensions:
         Offset = Item.native_offset
+        Supplementary = (
+            Item.kind == "angle"
+            and Offset is not None
+            and Data[Offset + 67 : Offset + 77] == bytes.fromhex("01000100030000000000")
+        )
         if (
             (
                 (Item.kind == "length" and Parallel is not None)
@@ -64,7 +82,11 @@ def LinePairDrivers(
                 if Item.kind == "angle"
                 else bytes.fromhex("010000000200000000000000")
             )
-            and Data[Offset + 67 : Offset + 77] == bytes.fromhex("01000100010000000000")
+            and (
+                Supplementary
+                or Data[Offset + 67 : Offset + 77]
+                == bytes.fromhex("01000100010000000000")
+            )
             and all(
                 Op.kind_code == Code
                 and Op.offset == Offset + 43 + 12 * Index
@@ -74,13 +96,14 @@ def LinePairDrivers(
         ):
             Slots = tuple(Op.entity_index for Op in Item.operands)
             Offsets = tuple(Lines[Slot].offset for Slot in Slots if 0 <= Slot < Count)
+            Candidate = Replace(Item, Supplementary=Supplementary)
             if Item.kind != "angle" or (
                 len(Offsets) == 2
                 and CountedTurn(
-                    tuple(Lines[Slot] for Slot in Slots), Markers[:Base], Item
+                    tuple(Lines[Slot] for Slot in Slots), Markers[:Base], Candidate
                 )
             ):
-                Item = Replace(Item, LinePairOffsets=Offsets)
+                Item = Replace(Candidate, LinePairOffsets=Offsets)
         Result.append(Item)
     return tuple(Result)
 
@@ -105,7 +128,17 @@ def CountedTurn(
         if Start is None or End is None or Start == End:
             return False
         Pair.append(LineGeometry(VectorTwo(*Start), VectorTwo(*End)))
-    return MatchesTurn(Pair[0], Pair[1], Item.native_value, Item.value_mm)
+    if Item.Supplementary:
+        First, Second = Lines[0].endpoint_indices, Lines[1].endpoint_indices
+        if (
+            First is None
+            or Second is None
+            or (First[0] == Second[1]) == (First[1] == Second[0])
+        ):
+            return False
+    return MatchesTurn(
+        Pair[0], Pair[1], Item.native_value, Item.value_mm, Item.Supplementary
+    )
 
 
 # both endpoints must lie at the same signed distance from a nondegenerate parallel line
@@ -159,7 +192,9 @@ def LinePairRefs(
         not isinstance(First, LineGeometry)
         or not isinstance(Second, LineGeometry)
         or not (
-            MatchesTurn(First, Second, Item.native_value, Item.value_mm)
+            MatchesTurn(
+                First, Second, Item.native_value, Item.value_mm, Item.Supplementary
+            )
             if Item.kind == "angle"
             else MatchesGap(First, Second, Item.value_mm)
         )

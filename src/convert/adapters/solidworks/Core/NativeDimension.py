@@ -24,3 +24,4 @@ class NativeDimension:
     LineOffset: int | None = None
     DriverSize: float | None = None
     LinePairOffsets: tuple[int, ...] | None = None
+    Supplementary: bool = False

@@ -363,3 +363,33 @@ def CheckLineAngle(TmpPath: FilePath) -> None:
     assert (
         DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
     )
+
+
+# the native supplementary mode distinguishes a sixty degree corner from a 120 degree turn
+def CheckSupplementary(TmpPath: FilePath) -> None:
+    Asset = (
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+        "TORNILLO CABEZA HEXAGONAL_RODAMIENTO.SLDPRT"
+    )
+    Target = TmpPath / "Corner"
+    Result = DirectReader(
+        TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
+    )
+    assert Result.returncode == 0, Result.stderr
+    Document = DecodeJson((Target / "document.json").read_bytes())
+    Rule = next(
+        Item
+        for Sketch in Document["sketches"]["$tuple"]
+        for Item in Sketch["constraints"]["$tuple"]
+        if Item["id"] == "sldprt:constraint:83:dimension:D1"
+    )
+    assert Rule["kind"] == "angle" and Rule["driving"]
+    assert Rule["attributes"]["native_angle_mode"] == 3
+    assert round(Rule["attributes"]["native_value"], 8) == 60
+    assert [Ref["entity_id"] for Ref in Rule["references"]["$tuple"]] == [
+        "sldprt:sketch:83:native:46744",
+        "sldprt:sketch:83:native:46652",
+    ]
+    assert (
+        DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
+    )
