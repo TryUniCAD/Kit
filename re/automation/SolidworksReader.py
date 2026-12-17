@@ -164,13 +164,18 @@ def load_reader(root):
             metadata=FreezeMapping({**document.metadata, "kit.research_read_status": "unqualified"}),
         )
         document.assert_valid()
-        encoded = document.to_json(indent=None).encode("utf-8")
+        def serialize(value):
+            if siblings is None:
+                return value.to_json(indent=None).encode("utf-8")
+            return json.dumps(value.to_dict(), sort_keys=True, ensure_ascii=False,
+                              allow_nan=False, separators=(",", ":")).encode("utf-8")
+        encoded = serialize(document)
         limit = 256 if siblings is not None else 64
         if len(encoded) > limit * 1024 * 1024:
             raise ValueError(f"neutral artifact exceeds {limit} MiB")
         rebuilt = CadDocument.from_json(encoded.decode("utf-8"))
         rebuilt.assert_valid()
-        if rebuilt.to_json(indent=None).encode("utf-8") != encoded:
+        if serialize(rebuilt) != encoded:
             raise ValueError("neutral serialization changed after typed reconstruction")
         return archive, encoded
 
