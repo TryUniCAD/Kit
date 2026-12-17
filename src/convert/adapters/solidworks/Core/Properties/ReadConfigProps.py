@@ -1,12 +1,11 @@
 from re import fullmatch as MatchName
 
-from convert.adapters.solidworks.Archive.Config.ReadPartConfig import ReadPartConfig
+from convert.adapters.solidworks.Core.Properties.CheckTextOwner import CheckTextOwner
 from convert.adapters.solidworks.Archive.Header.HeaderFields import KHeaderVersion
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Properties.ReadCustomProps import ReadCustomProps
 from convert.adapters.solidworks.Core.Properties.ReadPropId import ReadPropId
 from convert.adapters.solidworks.Core.Properties.ReadPropOwners import (
-    CheckPropConfig,
     ReadPropOwners,
 )
 from interchange.document.Models.DocumentModel import CadDocument
@@ -53,7 +52,7 @@ def ReadConfigEmpty(
         OwnerId, Values = next(iter(FieldsValue.items()))
         if Values:
             return None
-        CheckPropConfig(Document, ReadPartConfig(Archive))
+        CheckTextOwner(Document, Archive, FieldsValue)
     except (TypeError, ValueError, KeyError, SyntaxError):
         return None
     ConfigValue = Document.configurations[0]

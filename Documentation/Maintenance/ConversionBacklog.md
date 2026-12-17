@@ -968,3 +968,13 @@ Depends on [PR #612](https://github.com/TryUniCAD/Kit/pull/612) and the
 sealed native P02 and P03 cases. Exit requires proven owner admission and
 refusal controls, preserved model evidence, CI and configured review.
 [Change and evidence](../Changes/Solidworks/Inspection/Properties/SolidworksSketchOnlyPropertyOwners.md).
+
+### A08c-CutEmptyProps
+
+Status is checking. Stephen316 / Codex owns the empty property scope for
+centered cuts on `codex/cut-equation-empty-props`, project item
+`PVTI_lADOFJcHKs4BtfoKzhSDs-o` verified In Progress. Delivery [PR #626](https://github.com/TryUniCAD/Kit/pull/626).
+Depends on [PR #619](https://github.com/TryUniCAD/Kit/pull/619) and the typed
+P04 reader. No live CAD host is claimed. Exit requires verified empty owners,
+refusal of changed streams, preserved geometry, CI and configured approval.
+[Evidence](../Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md).

@@ -1,4 +1,4 @@
-from convert.adapters.solidworks.Archive.Config.ReadPartConfig import ReadPartConfig
+from convert.adapters.solidworks.Core.Properties.CheckTextOwner import CheckTextOwner
 from convert.adapters.solidworks.Archive.Properties.ReadPropManager import (
     ReadPropManager,
 )
@@ -6,7 +6,6 @@ from convert.adapters.solidworks.Container.Archive import ContainerMo
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Properties.PartTextData import PartTextData
 from convert.adapters.solidworks.Core.Properties.ReadConfigProps import ReadConfigProps
-from convert.adapters.solidworks.Core.Properties.ReadPropOwners import CheckPropConfig
 from convert.adapters.solidworks.Core.Properties.ReadCoreProps import ReadCoreProps
 from convert.adapters.solidworks.Core.Properties.ReadCustomProps import ReadCustomProps
 from convert.adapters.solidworks.Core.Properties.ReadLegacyEmptyProps import (
@@ -35,7 +34,5 @@ def ReadPartText(Document: CadDocument, Archive: SldprtArchive) -> PartTextData 
     ConfigFields = ReadConfigProps(Document, Archive, VersionValue)
     if SummaryFields is None and DocumentFields is None and not ConfigFields:
         return None
-    GraphValue = ReadPartConfig(Archive)
-    if ConfigFields:
-        CheckPropConfig(Document, GraphValue)
+    CheckTextOwner(Document, Archive, ConfigFields)
     return PartTextData(SummaryFields, DocumentFields, ConfigFields)

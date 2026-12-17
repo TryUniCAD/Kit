@@ -340,6 +340,7 @@ JSON and the document meets the other portable-data requirements.
 A verified empty legacy scope adds no property-specific restriction.
 [Literal part properties](../../Changes/Solidworks/Inspection/Properties/SolidworksLiteralPartTextReader.md)
 [Sketch-only property owners](../../Changes/Solidworks/Inspection/Properties/SolidworksSketchOnlyPropertyOwners.md)
+[Empty property owners on centered cuts](../../Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md)
 
 For current partitions with schema `SCH_3701250_37102_13006`, the Parasolid
 reader uses forward fin links and terminal vertices. This preserves outward

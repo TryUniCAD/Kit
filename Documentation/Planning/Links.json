@@ -3,6 +3,7 @@
   "ObservedOn": "2026-12-09",
   "MainRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
   "ScopeLinks": [
+    {"ScopeId": "sw:family:document:document-properties", "TaskId": "A08c-CutEmptyProps", "Boundary": "Empty owners on typed P04 cuts", "Stages": {"decode": {"Status": "checking", "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md", "Revision": ""}}},
     {
       "ScopeId": "sw:family:document:document-properties",
       "TaskId": "B04-SW2026-SKETCH-PROPS",
@@ -1070,6 +1071,7 @@
   ],
   "Schedules": [],
   "ExtraTasks": [
+    {"DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/626", "Id": "A08c-CutEmptyProps", "Name": "Check empty property owners on centered cuts", "Status": "checking", "Owner": "Stephen316", "Agent": "Codex cut properties", "Runner": "Local Codex", "Area": "SOLIDWORKS", "Dependencies": ["B04-SW2026-SKETCH-PROPS"], "Source": "Documentation/Maintenance/ConversionBacklog.md", "Branch": "codex/cut-equation-empty-props", "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSDs-o", "Exit": "Prove P04 empty owners and refuse malformed streams", "Blocker": "Requires PR #619 and review", "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md"},
     {
       "Id": "B04-SW2026-SKETCH-PROPS",
       "Name": "Qualify absent cut list property ownership",
