@@ -2723,7 +2723,69 @@ def Sketches(Model: NativeModel, ParamIds: set[str]) -> tuple[SketchData, ...]:
     )
 
 
-# this definition exists because profile primitives share one entity mapping pass
+# loop order drives edge orientation while saved slots preserve the original direction
+def PolylineEntities(Sketch: NativeSketch, ProfileIndex: int) -> list[SketchEntity]:
+    Profile = Sketch.profiles[ProfileIndex]
+    Members = {Item.offset: (Slot, Item) for Slot, Item in enumerate(Sketch.markers)}
+    Points = [
+        VectorTwo(Profile.coordinates[2 * Index], Profile.coordinates[2 * Index + 1])
+        for Index in range(6)
+    ]
+    Result: list[SketchEntity] = []
+    for Index in range(6):
+        EdgeOffset = Profile.marker_offsets[Index]
+        PointOffset = Profile.marker_offsets[6 + Index]
+        Slot, Point = Members[PointOffset]
+        Edge = Members[EdgeOffset][1]
+        Result.append(
+            SketchEntity(
+                id=MarkerId(Sketch.object_id, PointOffset),
+                kind=GeomKind.POINT,
+                geometry=PointGeom(Points[Index]),
+                provenance=ProvenanceA(
+                    f"{Sketch.object_id}:{PointOffset}",
+                    PointOffset - 10,
+                    Point.length - (4 if Point.length in (166, 182) else 0),
+                    "sketch-profile-point",
+                    Stream=Sketch.native_stream,
+                ),
+                attributes=FrozenMapping(
+                    {
+                        "profile_index": ProfileIndex,
+                        "point_slot": Slot,
+                        "local_id": Point.object_index,
+                        "relation_count": Point.native_kind,
+                    }
+                ),
+            )
+        )
+        Result.append(
+            SketchEntity(
+                id=ProfileEdgeId(Sketch.object_id, ProfileIndex, Index),
+                kind=GeomKind.LINE,
+                geometry=LineGeom(Points[Index], Points[(Index + 1) % 6]),
+                provenance=ProvenanceA(
+                    f"{Sketch.object_id}:{EdgeOffset}",
+                    EdgeOffset - 10,
+                    92,
+                    "sketch-profile-line",
+                    Stream=Sketch.native_stream,
+                ),
+                attributes=FrozenMapping(
+                    {
+                        "profile_index": ProfileIndex,
+                        "local_id": Edge.object_index,
+                        "endpoint_indices": Edge.endpoint_indices,
+                        "native_reversed": Edge.endpoint_indices is not None
+                        and Edge.endpoint_indices[0] != Slot,
+                    }
+                ),
+            )
+        )
+    return Result
+
+
+# primitive and checked loop points share the marker map used by dimension binding
 def ProfileSketch(
     Sketch: NativeSketch,
 ) -> tuple[list[SketchEntity], dict[str, str], dict[int, str], set[int]]:
@@ -2809,6 +2871,13 @@ def ProfileSketch(
             ProfileEntities.update(
                 {Offset: EntityId for Offset in Profile.marker_offsets}
             )
+        elif Profile.kind == "polyline" and Profile.CheckedLoop:
+            Loop = PolylineEntities(Sketch, ProfileIndex)
+            Entities.extend(Loop)
+            for Offset, Vertex in zip(
+                Profile.marker_offsets[6:], Loop[::2], strict=True
+            ):
+                ProfileEntities[Offset] = Vertex.id
     return (Entities, RefMap, ProfileEntities, ProfileOffsets)
 
 
@@ -2927,6 +2996,13 @@ def ClosedSketch(Sketch: NativeSketch) -> tuple[tuple[str, ...], ...]:
             )
         elif Profile.kind == "circle":
             ClosedProfiles.append((ProfileId(Sketch.object_id, ProfileIndex),))
+        elif Profile.kind == "polyline" and Profile.CheckedLoop:
+            ClosedProfiles.append(
+                tuple(
+                    ProfileEdgeId(Sketch.object_id, ProfileIndex, Index)
+                    for Index in range(6)
+                )
+            )
     return tuple(ClosedProfiles)
 
 
@@ -2946,7 +3022,20 @@ def SketchA(Sketch: NativeSketch, ParamIds: set[str]) -> SketchData:
         }
     )
     MarkerRefsMut(Sketch, MarkerEntities, RefMap)
-    Constraints = SketchB(Sketch, RefMap, ParamIds, MarkerValues)
+    Constraints = SketchB(
+        Sketch,
+        RefMap,
+        ParamIds,
+        [
+            *MarkerValues,
+            *(
+                Entity
+                for Entity in Entities
+                if isinstance(Entity.geometry, PointGeom)
+                and "profile_index" in Entity.attributes
+            ),
+        ],
+    )
     ClosedProfiles = ClosedSketch(Sketch)
     Entries = ParamEntries(Sketch.object_id, Sketch.dimensions)
     SketchParamIds = tuple((ParamId for _, ParamId in Entries if ParamId in ParamIds))

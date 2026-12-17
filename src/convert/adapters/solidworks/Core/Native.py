@@ -32,6 +32,7 @@ from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
 from convert.adapters.solidworks.Core.ConstructionLines import ConstructionLines
 from convert.adapters.solidworks.Core.CountedPoints import CountedPoints
 from convert.adapters.solidworks.Core.OriginPoints import OriginPoints
+from convert.adapters.solidworks.Core.PolylineTable import PolylineTable
 from convert.adapters.solidworks.Core.Dimensions.InlineAxis import InlineAxis
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
 from convert.adapters.solidworks.Core.BindMirrorField import (
@@ -1028,6 +1029,7 @@ class NativeProfile:
     dimension_kind: str | None = None
     start_angle_degrees: float | None = None
     HeaderOffset: int | None = None
+    CheckedLoop: bool = False
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -3069,7 +3071,19 @@ def DecodeSketch(
         native_offset=Start,
         native_end=EndValue,
         markers=NormalizedMarkers,
-        profiles=ProfileValues,
+        profiles=tuple(
+            (
+                Replace(
+                    Profile,
+                    CheckedLoop=PolylineTable(
+                        DataValue, Markers, Start, Profile.marker_offsets
+                    ),
+                )
+                if Profile.kind == "polyline"
+                else Profile
+            )
+            for Profile in ProfileValues
+        ),
         dimensions=Dimensions,
         constraints=ConstraintValues,
         native_stream=NativeStream,
