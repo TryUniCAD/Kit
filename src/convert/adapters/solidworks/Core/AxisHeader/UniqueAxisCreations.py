@@ -1,3 +1,5 @@
+from typing import cast as CastValue
+
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
 from convert.adapters.solidworks.Core.AxisHeader.AxisLogStamps import AxisLogStamps
@@ -12,7 +14,7 @@ def AxisCreations(LogList: ArchiveNode) -> dict[int, tuple[int, str, int]]:
     Ambiguous: set[int] = set()
     Owners: set[int] = set()
     Historical: set[int] = set()
-    for Entry in Entries:
+    for Entry in CastValue(tuple[object, ...], Entries):
         LogNode = ArchiveNode.RequireNode(Entry)
         if LogNode.ClassValue != RuntimeClass("moLogs_c", 1):
             return {}
