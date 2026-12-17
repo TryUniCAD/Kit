@@ -20,6 +20,7 @@ with open_blob_batch(r) as b:
    if not sk:continue
    d=next((v for v in sk.dimensions if v.native_offset==x['at']),None)
    if not d:continue
+   assert d.kind in ('radius','diameter')
    data=ar.require(sk.native_stream); at=x['at']; header=b'\xff\xff\x01\x00\x0b\x00sgCircleDim'; j=data.rfind(header,max(sk.native_offset,at-300),at)
    m=sk.markers; n=struct.unpack_from('<i',data,m[0].offset-14)[0]
    if not (0<n<len(m)):counts['points fail']+=1;continue
@@ -37,4 +38,6 @@ with open_blob_batch(r) as b:
    if d.value_mm is None or not math.isclose(radius*ratio,d.value_mm,rel_tol=1e-9,abs_tol=1e-8): counts['value mismatch']+=1;continue
    if len(a.data)<102 or a.data[86:102]!=bytes.fromhex('feffffff'*4): counts['arc framing mismatch']+=1; continue
    counts['candidate']+=1; examples.append((path.split('/')[-1],sk.object_id,d.name,d.kind,d.value_mm,slot,round(radius,6),at,a.offset))
+assert sum(counts.values())==sum(len(v) for v in groups.values())==214
+assert sum(versions.values())==214
 print(counts);print('versions',versions);print('\n'.join(map(str,examples)))
