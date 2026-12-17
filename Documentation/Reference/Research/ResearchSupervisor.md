@@ -367,3 +367,5 @@ These limits are intentional for A08a:
 - [Parallel research sessions](ParallelSessions.md)
 - [Durable research controller](ResearchController.md)
 - [Step register](AutomationSteps.md)
+
+See the [combined sketch and plane replay](../../Changes/Solidworks/Inspection/Parts/References/CombinedRead.md) for the pinned part comparison and remaining limits.
