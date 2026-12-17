@@ -178,6 +178,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.LocalBody.ReadLocal
 )
 from convert.adapters.solidworks.Core.Records.XmlFeature import XmlFeature
 from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
+from convert.adapters.solidworks.Core.AxisHeader.HeaderAxisSources import (
+    BindAxisSources,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle import (
     ColdRectangle,
@@ -2368,7 +2371,9 @@ def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeMode
     if SelectedStream == KitResolvedStream:
         return Model
 
-    Model = WithTypedNative(Model, Archive)
+    Model = WithTypedNative(
+        BindAxisSources(Model, Archive, Resolved, SelectedStream), Archive
+    )
     Generation = ContainerMo(Archive.streams)
     Ordinary = ReadRectSupport(
         Model,
@@ -3262,6 +3267,11 @@ def MarkerEntity(
                                 "axis_source_offset": Marker.AxisSource[4],
                             }
                             if Marker.AxisSource is not None
+                            else {}
+                        ),
+                        **(
+                            {"axis_source_stream": Marker.AxisSourceStream}
+                            if Marker.AxisSourceStream is not None
                             else {}
                         ),
                         "external_point_metres": Marker.ProxyMetres,

@@ -308,6 +308,36 @@ def CheckDiameterSlots(TmpPath: FilePath) -> None:
     )
 
 
+# creation records must identify the same producer through the pinned reader process
+def CheckAxisHeader(TmpPath: FilePath) -> None:
+    Folder = "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+    Target = TmpPath / "AxisHeader"
+    Result = DirectReader(
+        TmpPath,
+        "SolidworksReader.py",
+        "--asset",
+        Folder + "CUIETA DE ENTRADA DE GASES.SLDPRT",
+        "--output",
+        str(Target),
+    )
+    assert Result.returncode == 0, Result.stderr
+    Document = DecodeJson((Target / "document.json").read_bytes())
+    AxisAttrs = {
+        Entity["attributes"]["axis_reference_offset"]: Entity["attributes"]
+        for Sketch in Document["sketches"]["$tuple"]
+        for Entity in Sketch["entities"]["$tuple"]
+        if "axis_reference_offset" in Entity["attributes"]
+    }
+    assert set(AxisAttrs) == {385467, 599515}
+    assert AxisAttrs[385467]["axis_source_offset"] == 244419
+    Creation = AxisAttrs[599515]
+    assert Creation["axis_source_feature_id"] == 875
+    assert Creation["axis_file_reference"] == 69
+    assert Creation["axis_time_word"] == 1547307194
+    assert Creation["axis_source_stream"] == "Contents/Config-0-ModelHeader"
+    assert Creation["axis_source_offset"] == 6442
+
+
 # directed sketch rays must preserve operand order and angular parameter units
 def CheckLineAngle(TmpPath: FilePath) -> None:
     Asset = (
@@ -395,7 +425,7 @@ def CheckSupplementary(TmpPath: FilePath) -> None:
     )
 
 
-# external point coordinates can be measured locally while the source dependency remains unresolved
+# saved proxies keep their local coordinates and independently resolved configuration points
 def CheckProxyPoint(TmpPath: FilePath) -> None:
     Asset = (
         "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
@@ -419,12 +449,24 @@ def CheckProxyPoint(TmpPath: FilePath) -> None:
         for Item in Sketch["entities"]["$tuple"]
         if Item["id"] == "sldprt:sketch:152:native:20820"
     )
+    SecondPoint = next(
+        Item["attributes"]
+        for Sketch in Document["sketches"]["$tuple"]
+        for Item in Sketch["entities"]["$tuple"]
+        if Item["id"] == "sldprt:sketch:225:native:30392"
+    )
     assert (
         Origin["external_feature_id"] == 5
         and Origin["external_point_slot"] == 0
         and Origin["external_point_id"] == 1
     )
-    assert "external_feature_id" not in Point["attributes"]
+    for Attributes, Slot, Identity in (
+        (Point["attributes"], 24, 25),
+        (SecondPoint, 28, 32),
+    ):
+        assert Attributes["external_feature_id"] == 63
+        assert Attributes["external_point_slot"] == Slot
+        assert Attributes["external_point_id"] == Identity
     assert Point["geometry"]["$type"] == "PointGeometry"
     assert Point["geometry"]["point"]["y"] == 4.0
     assert Point["attributes"]["external_point_metres"]["$tuple"] == [0.0, 0.004]
