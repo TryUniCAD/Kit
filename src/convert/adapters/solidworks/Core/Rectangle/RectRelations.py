@@ -1,12 +1,12 @@
 from dataclasses import replace as Replace
 
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
-from convert.adapters.solidworks.Core.RectBindings import (
+from convert.adapters.solidworks.Core.Rectangle.RectBindings import (
     KPointToleranceMm,
     RectBindings,
 )
-from convert.adapters.solidworks.Core.RectOrigin import RectOrigin
-from convert.adapters.solidworks.Core.RectSource import RectSource
+from convert.adapters.solidworks.Core.Rectangle.RectOrigin import RectOrigin
+from convert.adapters.solidworks.Core.Rectangle.RectSource import RectSource
 from convert.adapters.solidworks.Sketch.GeometryTypes import SketchGeometry
 from convert.adapters.solidworks.Sketch.MemberSpans import MemberSpan
 from interchange.Core.Common import FreezeMapping

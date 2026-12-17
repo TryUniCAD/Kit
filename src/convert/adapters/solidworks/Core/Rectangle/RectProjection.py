@@ -3,11 +3,11 @@ from dataclasses import replace as Replace
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 from convert.adapters.solidworks.Core.Cut.LinkedRectangle import SeedLinkedRect
 from convert.adapters.solidworks.Core.Native import NativeDimension
-from convert.adapters.solidworks.Core.RectBindings import BindRectangle
-from convert.adapters.solidworks.Core.RectDistances import ProjectDists
-from convert.adapters.solidworks.Core.RectEntities import ProjectRectEdge, ProjectRectPt
-from convert.adapters.solidworks.Core.RectOrigin import BindRectOrigin
-from convert.adapters.solidworks.Core.RectRelations import ProjectAxes, ProjectOrigin
+from convert.adapters.solidworks.Core.Rectangle.RectBindings import BindRectangle
+from convert.adapters.solidworks.Core.Rectangle.RectDistances import ProjectDists
+from convert.adapters.solidworks.Core.Rectangle.RectEntities import ProjectRectEdge, ProjectRectPt
+from convert.adapters.solidworks.Core.Rectangle.RectOrigin import BindRectOrigin
+from convert.adapters.solidworks.Core.Rectangle.RectRelations import ProjectAxes, ProjectOrigin
 from convert.adapters.solidworks.Resolved.RectanglePart import RectanglePart
 from interchange.geometry.Models.Sketch import Sketch, SketchEntity
 

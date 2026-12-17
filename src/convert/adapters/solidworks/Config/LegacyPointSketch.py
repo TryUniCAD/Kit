@@ -1,6 +1,6 @@
 from convert.adapters.solidworks.Config.LegacyPointLayouts import (
+    FindDeclaration,
     LegacyUnitEntry,
-    UniqueDeclaration,
 )
 from convert.adapters.solidworks.Container.Archive import (
     KClassRefKind,
@@ -18,16 +18,20 @@ from convert.adapters.solidworks.Sketch.DimHandle import ReadDimRoute
 from convert.adapters.solidworks.Sketch.Members import ReadLineItem, ReadPointMut
 
 
-# the earlier resolved profile binds its sketch child by the loader's ordered feature fields
-def LegacyProfileSlot(
-    Resolved: bytes, Begin: int, End: int, Owner: int, Name: str
+# the earlier resolved profile binds its sketch child through ordered feature fields
+def ReadProfileSlot(
+    Resolved: bytes, Begin: int, EndOffset: int, Owner: int, ProfileName: str
 ) -> int:
-    Isolated = Resolved[Begin:End]
-    Tag = ReadTag(Isolated, 0)
-    RequireArch((Tag.kind, Tag.wide), (KClassRefKind, False), "compact profile name")
-    Cursor = ArchiveCursor(Isolated, Tag.size, 1, {}, {})
+    Isolated = Resolved[Begin:EndOffset]
+    NameTag = ReadTag(Isolated, 0)
+    RequireArch(
+        (NameTag.kind, NameTag.wide), (KClassRefKind, False), "compact profile name"
+    )
+    Cursor = ArchiveCursor(Isolated, NameTag.size, 1, {}, {})
     ActualName, FeatureId, _ = ReadProfileHead(Cursor, (0x40000000, 0xC0000000))
-    RequireArch((ActualName, FeatureId), (Name, Owner), "resolved profile identity")
+    RequireArch(
+        (ActualName, FeatureId), (ProfileName, Owner), "resolved profile identity"
+    )
     SketchTag = ReadTag(Isolated, Cursor.Offset)
     RequireArch(
         (SketchTag.kind, SketchTag.wide),
@@ -43,12 +47,10 @@ def TakeDefinition(Cursor: ArchiveCursor, ClassName: str) -> int:
     return Index
 
 
-# the equation path's declared classes and component allocate the slots before the shared sketch
-def LegacyEquationTarget(
-    DataValue: bytes, SketchIndex: int, Name: str
-) -> ArchiveCursor:
+# the equation path allocates the declared classes and component before the shared sketch
+def ReadEqTarget(DataValue: bytes, SketchIndex: int, ProfileName: str) -> ArchiveCursor:
     UnitEntry = LegacyUnitEntry(DataValue)
-    Manager, _ = UniqueDeclaration(DataValue, "moRelMgr_c")
+    Manager, _ = FindDeclaration(DataValue, "moRelMgr_c")
     RequireArch(Manager > UnitEntry.offset, True, "relations follow the units")
     Definitions = (
         "moRelMgr_c",
@@ -73,7 +75,7 @@ def LegacyEquationTarget(
         bool(Delimiter and Dimension and Separator)
         and Target.startswith('"')
         and Target.endswith('"')
-        and SketchName == Name,
+        and SketchName == ProfileName,
         True,
         "equation target names the linked sketch",
     )
@@ -94,12 +96,11 @@ def LegacyEquationTarget(
 
 
 # the point table must finish on a typed line boundary and validate its inferred archive counter
-def ReadLegacyPointTable(Parent: ArchiveCursor) -> tuple[int, ...]:
-    Cursor = SketchArchive(Parent)
-    Cursor.LegacyReferences = True
+def ReadPointTable(Parent: ArchiveCursor) -> tuple[int, ...]:
+    Cursor = SketchArchive(Parent, LegacyReferences=True)
     Cursor.PointerEvents = []
     Count = Cursor.ReadCount()
-    Ids = tuple(ReadPointMut(Cursor)[0] for _ in range(Count))
+    PointIds = tuple(ReadPointMut(Cursor)[0] for _ in range(Count))
     Handles = [Event for Event in Cursor.PointerEvents if Event[3] == "sgLineHandle"]
     RequireArch(
         len(Handles) >= 2
@@ -109,20 +110,27 @@ def ReadLegacyPointTable(Parent: ArchiveCursor) -> tuple[int, ...]:
         True,
         "point handles corroborate the sketch archive index",
     )
-    RequireArch(len(Ids) == len(set(Ids)), True, "unique saved sketch point identities")
+    RequireArch(
+        len(PointIds) == len(set(PointIds)),
+        True,
+        "unique saved sketch point identities",
+    )
     RequireArch(Cursor.ReadCount() > 0, True, "following sketch line table")
     _ = ReadLineItem(Cursor, Count, Modes=(0, 2))
-    return Ids
+    return PointIds
 
 
 # an unresolved or mismatched legacy archive must leave the external target unpublished
-def LegacyProxyPoints(
-    Configuration: bytes, Resolved: bytes, Begin: int, End: int, Owner: int, Name: str
+def LegacyPoints(
+    Configuration: bytes,
+    Resolved: bytes,
+    Begin: int,
+    EndOffset: int,
+    Owner: int,
+    ProfileName: str,
 ) -> tuple[int, ...]:
     try:
-        SketchIndex = LegacyProfileSlot(Resolved, Begin, End, Owner, Name)
-        return ReadLegacyPointTable(
-            LegacyEquationTarget(Configuration, SketchIndex, Name)
-        )
+        SketchIndex = ReadProfileSlot(Resolved, Begin, EndOffset, Owner, ProfileName)
+        return ReadPointTable(ReadEqTarget(Configuration, SketchIndex, ProfileName))
     except ArchiveError:
         return ()

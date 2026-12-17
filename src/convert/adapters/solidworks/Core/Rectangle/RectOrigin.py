@@ -2,7 +2,7 @@ from dataclasses import dataclass as Dataclass
 from math import dist as Distance
 
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
-from convert.adapters.solidworks.Core.RectBindings import (
+from convert.adapters.solidworks.Core.Rectangle.RectBindings import (
     KPointToleranceMm,
     RectBindings,
 )

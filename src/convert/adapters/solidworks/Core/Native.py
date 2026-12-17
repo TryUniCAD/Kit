@@ -1,5 +1,5 @@
 from __future__ import annotations as Annotations
-from convert.adapters.solidworks.Config.LegacyPointSketch import LegacyProxyPoints
+from convert.adapters.solidworks.Config.LegacyPointSketch import LegacyPoints
 from convert.adapters.solidworks.Archive.Construction.System.PrincipalFrame import (
     PrincipalFrame,
 )
@@ -5245,6 +5245,32 @@ RepairPlaneIds = RepairPlaneIMut
 SamePoint = IsSamePoint
 
 
+# a markerless profile can own the point array in its matching configuration lane
+def ConfigPointsMut(
+    State: DecodeState, Feature: NativeFeature
+) -> tuple[int, ...]:
+    Begin, EndOffset = Feature.native_offset, Feature.native_end
+    if (
+        not State.RelatedConfiguration
+        or Feature.class_name != "moProfileFeature_c"
+        or Begin is None
+        or EndOffset is None
+        or not 0 <= Begin < EndOffset
+    ):
+        return ()
+    Owner = Feature.object_id
+    if Owner not in State.RelatedPointTables:
+        State.RelatedPointTables[Owner] = LegacyPoints(
+            State.RelatedConfiguration,
+            State.Resolved,
+            Begin,
+            EndOffset,
+            Owner,
+            Feature.name,
+        )
+    return State.RelatedPointTables[Owner]
+
+
 # only local wrappers with a matching earlier feature and independent named point can own a proxy
 def ProxyTarget(
     State: DecodeState, Item: NativeMarker, Start: int
@@ -5331,25 +5357,9 @@ def ProxyTarget(
         return None
     Markers = Sketches[0].markers
     if not Markers:
-        Begin = Feature.native_offset
-        if (
-            State.RelatedConfiguration
-            and Feature.class_name == "moProfileFeature_c"
-            and Begin is not None
-            and 0 <= Begin < Feature.native_end
-        ):
-            if Owner not in State.RelatedPointTables:
-                State.RelatedPointTables[Owner] = LegacyProxyPoints(
-                    State.RelatedConfiguration,
-                    State.Resolved,
-                    Begin,
-                    Feature.native_end,
-                    Owner,
-                    Name,
-                )
-            Points = State.RelatedPointTables[Owner]
-            if 0 <= Slot < len(Points) and str(Points[Slot]) == Number:
-                return Owner, Slot, Points[Slot]
+        Points = ConfigPointsMut(State, Feature)
+        if 0 <= Slot < len(Points) and str(Points[Slot]) == Number:
+            return Owner, Slot, Points[Slot]
         return None
     if Markers[0].offset < Sketches[0].native_offset + 14:
         return None
@@ -5370,7 +5380,7 @@ def ProxyTarget(
     return Owner, int(Slot), Target
 
 
-# require a second copy of the filed reference within the named producer's own earlier stream span
+# require a second copy of the filed reference within the earlier stream span of the named producer
 def AxisProducer(
     State: DecodeState, Item: NativeMarker, Start: int
 ) -> tuple[int, int, int, int, int] | None:

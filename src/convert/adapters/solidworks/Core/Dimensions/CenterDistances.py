@@ -10,7 +10,7 @@ from interchange.geometry.Models.GeometryCurves import CircleGeometry, LineGeome
 from interchange.geometry.Models.Sketch import ConstraintRef, SketchEntity
 
 
-# the declared distance class establishes the stream-local line handle for the second operand
+# the declared distance class establishes the stream local line handle for the second operand
 def LineCode(Data: bytes, End: int, *, Parallel: bool = False) -> int | None:
     Header = (
         bytes.fromhex("ffff01000800") + b"sgLLDist"

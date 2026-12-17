@@ -226,7 +226,7 @@ from convert.adapters.solidworks.Core.OrdinaryRead import (
     KArchiveSupport,
     ReadRectSupport,
 )
-from convert.adapters.solidworks.Core.RectProjection import ProjectRect
+from convert.adapters.solidworks.Core.Rectangle.RectProjection import ProjectRect
 from convert.adapters.solidworks.Core.RectangleOnly.BodyRoster import ProjectRectBody
 from convert.adapters.solidworks.Core.Scope.ScopeDocument import (
     KScopeUnresolved,

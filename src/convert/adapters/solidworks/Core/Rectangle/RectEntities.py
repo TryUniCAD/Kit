@@ -3,13 +3,13 @@ from math import dist as Distance
 
 from convert.adapters.solidworks.Container.Archive import ArchiveError
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
-from convert.adapters.solidworks.Core.RectBindings import (
+from convert.adapters.solidworks.Core.Rectangle.RectBindings import (
     KPointToleranceMm,
     BoundRectEdge,
     RectBindings,
 )
-from convert.adapters.solidworks.Core.RectOrigin import RectOrigin
-from convert.adapters.solidworks.Core.RectSource import RectSource
+from convert.adapters.solidworks.Core.Rectangle.RectOrigin import RectOrigin
+from convert.adapters.solidworks.Core.Rectangle.RectSource import RectSource
 from convert.adapters.solidworks.Resolved.ProfileSketch import ProfileSketch
 from interchange.Core.Common import FreezeMapping
 from interchange.Enums.EnumGeometry import GeometryKind

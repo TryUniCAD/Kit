@@ -19,7 +19,7 @@ def DiameterCell(Value: float, Identity: int, Role: int, Index: int) -> bytes:
     return bytes(Cell)
 
 
-# complete native sketch records exercise the owner, radius and paired operand checks together
+# complete native sketch records exercise the owner and radius and paired operand checks together
 @TestMark.parametrize(
     "Scenario",
     ("Valid", "Radius", "Index", "Role", "Gap", "Duplicate", "Label", "Center"),

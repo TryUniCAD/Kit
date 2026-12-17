@@ -23,10 +23,11 @@ KCircleHandle = "sgArcHandle"
 # sketch local operand data shares its ownership map with the enclosing feature
 class SketchArchive(ArchiveCursor):
     KCircularHandles: bool = False
-    LegacyReferences: bool = False
 
     # local handles need an independent state while their allocations stay with the owner
-    def __init__(self, Parent: ArchiveCursor) -> None:
+    def __init__(
+        self, Parent: ArchiveCursor, *, LegacyReferences: bool = False
+    ) -> None:
         super().__init__(
             Parent.BlobValue,
             Parent.Offset,
@@ -35,6 +36,7 @@ class SketchArchive(ArchiveCursor):
             Parent.Objects,
         )
         self.PointerEvents = Parent.PointerEvents
+        self.LegacyReferences = LegacyReferences
         self.NodeNames: dict[int, str] = {}
         self.Scalars: dict[int, tuple[str, float]] = {}
         self.ScalarOffsets: dict[int, int] = {}
