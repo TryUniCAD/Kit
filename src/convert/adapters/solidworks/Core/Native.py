@@ -35,6 +35,7 @@ from convert.adapters.solidworks.Core.BindMirrorField import (
 )
 from convert.adapters.solidworks.Core.Inch.BindInch import BindInch
 from convert.adapters.solidworks.Core.Inch.IndexInch import IndexInch
+from convert.adapters.solidworks.Core.Dimensions.RoundedDiameter import RoundedDiameter
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineLoop import LineLoop
 from interchange.geometry.Models.Transform import Transform
@@ -2208,6 +2209,9 @@ def BindDimension(
             NamedScalars if NamedScalars is not None else IndexInch(Scalars),
             Display.Decimals,
         )
+    Rounded = RoundedDiameter(Dimension, Scalars, Display)
+    if Rounded is not None:
+        return Rounded
     Value = Dimension.value_mm
     if Value is None:
         return Dimension
