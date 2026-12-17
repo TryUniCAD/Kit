@@ -35,40 +35,43 @@ from convert.adapters.solidworks.Core.Native import DecodeNative
         (333, "H", 1, False),
     ),
 )
-def TestResolvedOrigin(
-    Offset: int, Format: str, Value: int | float, Accepted: bool
-) -> None:
+def TestOrigin(Offset: int, Format: str, Value: int | float, Accepted: bool) -> None:
     Source = (
         Path(__file__).resolve().parents[5]
         / "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT"
     )
     Archive = SldprtArchive.from_bytes(Source.read_bytes())
-    Data = bytearray(Archive.streams["Contents/Config-0-ResolvedFeatures"])
-    PackInto("<" + Format, Data, 24057 + Offset, Value)
+    Payload = bytearray(Archive.streams["Contents/Config-0-ResolvedFeatures"])
+    PackInto("<" + Format, Payload, 24057 + Offset, Value)
     Information = Archive.get(KInformationStream)
     assert Information is not None
     Model = DecodeNative(
         Archive.streams["swXmlContents/KeyWords"],
-        bytes(Data),
+        bytes(Payload),
         Display=ParseDisplay(Information),
     )
-    Native = next(Item for Item in Model.sketches if Item.object_id == 53)
+    Native = next(Entry for Entry in Model.sketches if Entry.object_id == 53)
     Parameter = "sldprt:parameter:53:D4"
     Sketch = SketchA(Native, {Parameter})
-    Rule = next(
-        Item
-        for Item in Sketch.constraints
-        if Item.id == "sldprt:constraint:53:dimension:D4"
+    Relation = next(
+        Entry
+        for Entry in Sketch.constraints
+        if Entry.id == "sldprt:constraint:53:dimension:D4"
     )
-    assert Rule.parameter_id == Parameter
-    assert Rule.attributes["native_references"] == ("native:813d:4", "native:813d:9")
-    assert Rule.attributes["native_value"] == 25.4
+    assert Relation.parameter_id == Parameter
+    assert Relation.attributes["native_references"] == (
+        "native:813d:4",
+        "native:813d:9",
+    )
+    assert Relation.attributes["native_value"] == 25.4
     Point = next(
-        Item for Item in Sketch.entities if Item.id == "sldprt:sketch:53:native:24057"
+        Entry
+        for Entry in Sketch.entities
+        if Entry.id == "sldprt:sketch:53:native:24057"
     )
     if not Accepted:
         assert "origin_feature_id" not in Point.attributes
-        assert not Rule.references
+        assert not Relation.references
         return
     assert Point.attributes["origin_feature_id"] == 5
     assert Point.attributes["origin_point_slot"] == 0
@@ -77,8 +80,8 @@ def TestResolvedOrigin(
     assert Point.provenance is not None
     assert Point.provenance.spans[0].offset == 24047
     assert Point.provenance.spans[0].length == 347
-    assert Rule.kind == "distance_x"
-    assert tuple(Item.entity_id for Item in Rule.references) == (
+    assert Relation.kind == "distance_x"
+    assert tuple(Entry.entity_id for Entry in Relation.references) == (
         "sldprt:sketch:53:native:23327",
         Point.id,
     )

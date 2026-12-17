@@ -20,22 +20,24 @@ def PointStream(Scenario: str) -> bytes:
         Stream.extend(
             PackBytes("<Hii", 2 if Scenario == "Mode" and not Index else 0, 0, Identity)
         )
-        Row = bytearray(MarkerFrame(Index) + bytes(40))
-        Row[23:27] = KCircleLocus
-        Row[88:92] = bytes(4)
-        PackInto("<H", Row, 37, 4)
-        PackInto("<d", Row, 48, 1.0)
-        PackInto("<Hdd", Row, 64, 0 if Scenario == "Tag" and not Index else 30, *Point)
-        PackInto("<i", Row, 92, -2)
+        Record = bytearray(MarkerFrame(Index) + bytes(40))
+        Record[23:27] = KCircleLocus
+        Record[88:92] = bytes(4)
+        PackInto("<H", Record, 37, 4)
+        PackInto("<d", Record, 48, 1.0)
+        PackInto(
+            "<Hdd", Record, 64, 0 if Scenario == "Tag" and not Index else 30, *Point
+        )
+        PackInto("<i", Record, 92, -2)
         if Index == 0 and Scenario == "Proxy":
-            PackInto("<H", Row, 35, 3)
+            PackInto("<H", Record, 35, 3)
         if Index == 0 and Scenario == "Jet":
-            PackInto("<H", Row, 128, 1)
+            PackInto("<H", Record, 128, 1)
         if Index == 0 and Scenario == "Handle":
-            PackInto("<H", Row, 86, 3)
+            PackInto("<H", Record, 86, 3)
         if Index == 0 and Scenario == "Extra":
-            Row.extend(bytes(2))
-        Stream.extend(Row)
+            Record.extend(bytes(2))
+        Stream.extend(Record)
     Stream.extend(PackBytes("<iHii", 2 if Scenario == "Lines" else 1, 0, 0, 88))
     Stream.extend(MarkerFrame(1))
     return bytes(Stream)
@@ -57,16 +59,16 @@ def PointStream(Scenario: str) -> bytes:
         "Lines",
     ),
 )
-def TestCountedPoints(Scenario: str) -> None:
+def TestPointTable(Scenario: str) -> None:
     Model = DecodeNative(
         b'<Root><Sketch id="20" Name="Planar"/></Root>', PointStream(Scenario)
     )
     (Sketch,) = Model.sketches
     Entities, _ = SketchMarkers(Sketch, set(), {})
     Points = {
-        Item.attributes["point_slot"]: Item
-        for Item in Entities
-        if "point_slot" in Item.attributes
+        Entry.attributes["point_slot"]: Entry
+        for Entry in Entities
+        if "point_slot" in Entry.attributes
     }
     if Scenario in ("Count", "Lines", "Duplicate"):
         assert not Points
@@ -76,10 +78,10 @@ def TestCountedPoints(Scenario: str) -> None:
         assert 0 not in Points
         return
     assert Points[0].attributes["local_id"] == 17
-    for Index, Item in enumerate((Points[0], Points[1])):
-        assert isinstance(Item.kind, GeometryKind)
-        assert Item.kind == "point"
-        assert Item.attributes["relation_count"] == Index
-        assert Item.provenance is not None
-        assert Item.provenance.spans[0].offset == Sketch.markers[Index].offset - 10
-        assert Item.provenance.spans[0].length == 142
+    for Index, Entry in enumerate((Points[0], Points[1])):
+        assert isinstance(Entry.kind, GeometryKind)
+        assert Entry.kind == "point"
+        assert Entry.attributes["relation_count"] == Index
+        assert Entry.provenance is not None
+        assert Entry.provenance.spans[0].offset == Sketch.markers[Index].offset - 10
+        assert Entry.provenance.spans[0].length == 142

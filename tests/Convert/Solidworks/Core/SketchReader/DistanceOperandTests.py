@@ -33,7 +33,7 @@ from convert.adapters.solidworks.Core.Native import DecodeNative
         (7457, "d", 0.111, "native:80bc:4", True, "distance_y"),
     ),
 )
-def TestDistanceOperands(
+def TestOperands(
     Offset: int,
     Format: str,
     Value: int | float | bytes,
@@ -46,34 +46,34 @@ def TestDistanceOperands(
         / "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE SEGUIDOR DE VA\u0301LVULA.SLDPRT"
     )
     Archive = SldprtArchive.from_bytes(Source.read_bytes())
-    Data = bytearray(Archive.streams["Contents/Config-0-ResolvedFeatures"])
-    PackInto("<" + Format, Data, Offset, Value)
+    Payload = bytearray(Archive.streams["Contents/Config-0-ResolvedFeatures"])
+    PackInto("<" + Format, Payload, Offset, Value)
     Information = Archive.get(KInformationStream)
     assert Information is not None
     Model = DecodeNative(
         Archive.streams["swXmlContents/KeyWords"],
-        bytes(Data),
+        bytes(Payload),
         Display=ParseDisplay(Information),
     )
-    Native = next(Item for Item in Model.sketches if Item.object_id == 23)
+    Native = next(Entry for Entry in Model.sketches if Entry.object_id == 23)
     Parameter = "sldprt:parameter:23:D4"
     Sketch = SketchA(Native, {Parameter})
-    Rule = next(
-        Item
-        for Item in Sketch.constraints
-        if Item.id == "sldprt:constraint:23:dimension:D4"
+    Relation = next(
+        Entry
+        for Entry in Sketch.constraints
+        if Entry.id == "sldprt:constraint:23:dimension:D4"
     )
-    assert Rule.kind == ExpectedKind
+    assert Relation.kind == ExpectedKind
     if Offset in (16214, 16218):
-        assert "native_distance_class" not in Rule.attributes
+        assert "native_distance_class" not in Relation.attributes
     else:
-        assert Rule.attributes["native_distance_class"] == (
+        assert Relation.attributes["native_distance_class"] == (
             "sgPntPntHorDist" if Offset == 16213 else "sgPntPntVertDist"
         )
-    assert Rule.parameter_id == Parameter
-    assert Rule.attributes["native_references"] == ("native:80bc:0", Token)
-    assert Rule.attributes["native_value"] == 3.0
-    assert tuple(Item.entity_id for Item in Rule.references) == (
+    assert Relation.parameter_id == Parameter
+    assert Relation.attributes["native_references"] == ("native:80bc:0", Token)
+    assert Relation.attributes["native_value"] == 3.0
+    assert tuple(Entry.entity_id for Entry in Relation.references) == (
         ("sldprt:sketch:23:native:6532", "sldprt:sketch:23:native:7391")
         if Accepted
         else ()

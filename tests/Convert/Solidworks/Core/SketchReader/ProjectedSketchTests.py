@@ -19,22 +19,22 @@ def ProjectedStream(Scenario: str) -> bytes:
     Stream = bytearray(OwnerFrame("View", 20) + bytes(14))
     PackInto("<I", Stream, len(Stream) - 14, 1 if Scenario == "Count" else 2)
     for Index, Point in enumerate(((7.0, -4.0), (12.0, 9.0))):
-        Row = bytearray(MarkerFrame(0, Point) + bytes(50))
-        Row[23:27] = KCircleLocus
-        PackInto("<I", Row, len(Row) - 4, Index + 2)
-        Stream.extend(Row)
+        Record = bytearray(MarkerFrame(0, Point) + bytes(50))
+        Record[23:27] = KCircleLocus
+        PackInto("<I", Record, len(Record) - 4, Index + 2)
+        Stream.extend(Record)
     PackInto("<I", Stream, len(Stream) - 14, 0 if Scenario == "Segments" else 1)
-    Edge = bytearray(MarkerFrame(1))
-    Edge[23:27] = KPointLocus
-    Edge.extend(
+    EdgeValue = bytearray(MarkerFrame(1))
+    EdgeValue[23:27] = KPointLocus
+    EdgeValue.extend(
         b"\xff\xff\x01\x00\x14\x00moLineBackedUpData_c"
         if Scenario != "Class"
         else bytes(26)
     )
-    Edge.extend(
+    EdgeValue.extend(
         PackBytes("<Hddd", 0x8311, 0.007, -0.004, 0.001 if Scenario == "Plane" else 0.0)
     )
-    Edge.extend(
+    EdgeValue.extend(
         PackBytes(
             "<Hddd",
             0x8312 if Scenario == "PointClass" else 0x8311,
@@ -43,9 +43,9 @@ def ProjectedStream(Scenario: str) -> bytes:
             0.0,
         )
     )
-    Edge.extend(bytes(14) + b"\xff\xfe\xff\x04" + "Edge".encode("utf-16le"))
-    Edge.extend(PackBytes("<B2xdd8x", 4, 0.0, 1.0))
-    Edge.extend(
+    EdgeValue.extend(bytes(14) + b"\xff\xfe\xff\x04" + "Edge".encode("utf-16le"))
+    EdgeValue.extend(PackBytes("<B2xdd8x", 4, 0.0, 1.0))
+    EdgeValue.extend(
         PackBytes(
             "<HH4xd2x",
             1 if Scenario == "Swap" else 0,
@@ -54,8 +54,8 @@ def ProjectedStream(Scenario: str) -> bytes:
         )
     )
     if Scenario == "Duplicate":
-        Edge.extend(b"\xff\xfe\xff\x04" + "Edge".encode("utf-16le"))
-    return bytes(Stream + Edge)
+        EdgeValue.extend(b"\xff\xfe\xff\x04" + "Edge".encode("utf-16le"))
+    return bytes(Stream + EdgeValue)
 
 
 # native decoding and sketch projection must agree on geometry while retaining the external reference
@@ -73,19 +73,19 @@ def ProjectedStream(Scenario: str) -> bytes:
         "PointClass",
     ),
 )
-def TestProjectedSketch(Scenario: str) -> None:
+def TestProjection(Scenario: str) -> None:
     Model = DecodeNative(
         b'<Root><Sketch id="20" Name="View"/></Root>', ProjectedStream(Scenario)
     )
     (Sketch,) = Model.sketches
     Entities, _ = SketchMarkers(Sketch, set(), {})
-    assert all(isinstance(Item.kind, GeometryKind) for Item in Entities)
-    Last = Entities[-1]
+    assert all(isinstance(Entry.kind, GeometryKind) for Entry in Entities)
+    LastEntity = Entities[-1]
     if Scenario == "Valid":
-        assert [Item.kind for Item in Entities] == ["point", "point", "line"]
-        assert Last.attributes["projected_handles"] == (0, 1)
-        assert Last.attributes["record_data"] == Sketch.markers[-1].data
-        assert Last.attributes["external_edge"] == "unqualified"
+        assert [Entry.kind for Entry in Entities] == ["point", "point", "line"]
+        assert LastEntity.attributes["projected_handles"] == (0, 1)
+        assert LastEntity.attributes["record_data"] == Sketch.markers[-1].data
+        assert LastEntity.attributes["external_edge"] == "unqualified"
     else:
-        assert "projected_handles" not in Last.attributes
-        assert Last.kind == "native"
+        assert "projected_handles" not in LastEntity.attributes
+        assert LastEntity.kind == "native"
