@@ -43,9 +43,9 @@ flowchart LR
   A01 --> A02
   A03["A03: Durable evidence store and job controller"]
   A01 --> A03
-  A04["A04: SOLIDWORKS → neutral reader integration"]
+  A04["A04: SOLIDWORKS â†’ neutral reader integration"]
   A01 --> A04
-  A05["A05: Fusion → neutral reader integration"]
+  A05["A05: Fusion â†’ neutral reader integration"]
   A01 --> A05
   A06["A06: Semantic graph comparison"]
   A04 --> A06
@@ -60,11 +60,11 @@ flowchart LR
   A07 --> A10
   A08 --> A10
   A09 --> A10
-  A11["A11: Portable neutral → Fusion writer"]
+  A11["A11: Portable neutral â†’ Fusion writer"]
   A01 --> A11
   A06 --> A11
   A09 --> A11
-  A12["A12: Portable neutral → SOLIDWORKS writer"]
+  A12["A12: Portable neutral â†’ SOLIDWORKS writer"]
   A01 --> A12
   A06 --> A12
   A09 --> A12
@@ -89,6 +89,7 @@ flowchart LR
   B04-SW2026-SKETCH-PROPS --> A08c-CutEmptyProps
   B04-SW2026-SKETCH-PROPS["B04-SW2026-SKETCH-PROPS: Qualify absent cut list property ownership"]
   B04 --> B04-SW2026-SKETCH-PROPS
+  A08c-CircleDiameterPrecision["A08c-CircleDiameterPrecision: Restore standalone circle diameter precision"]
   CliAutomaticWorkflow["CliAutomaticWorkflow: Automatic catalogue workflow and cross platform native verification hosts"]
   B10 --> CliAutomaticWorkflow
   ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]

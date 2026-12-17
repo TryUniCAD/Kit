@@ -13,14 +13,18 @@ from convert.adapters.solidworks.Core.CircularSketch import (
     BindRoundParam,
     BindRoundPlane,
     BindRoundSketch,
+    IsDiameterText,
 )
+from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
 from convert.adapters.solidworks.Resolved.Circular.CircleOnly import CircleOnly
 from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
 
 
 # source ownership must agree before replacing the fallback with complete standalone sketch semantics
-def BuildSoloDoc(Document: CadDocument, Saved: CircleOnly, Stream: str) -> CadDocument:
+def BuildSoloDoc(
+    Document: CadDocument, Saved: CircleOnly, Stream: str, Display: LinearDisplay | None
+) -> CadDocument:
     (SketchValue,) = Document.sketches
     Reached = {
         Saved.Profile["feature_id"],
@@ -67,14 +71,28 @@ def BuildSoloDoc(Document: CadDocument, Saved: CircleOnly, Stream: str) -> CadDo
         Radial["parameter_offset"],
         Radial["native_id"],
         "sketch-diameter-scalar",
+        Display=Display,
     )
     RequireArch(
         SketchFeature.parameter_ids,
         (Diameter.id,),
         "standalone diameter parameter roster",
     )
+    (PublicDiameter,) = tuple(
+        Value for Value in Document.parameters if Value.id == Diameter.id
+    )
+    DisplayDiameter = (
+        float(PublicDiameter.value.value)
+        if isinstance(PublicDiameter.value.value, (int, float))
+        and IsDiameterText(PublicDiameter, Radial["diameter_m"], Display)
+        else None
+    )
     Sketch = BindRoundSketch(
-        Replace(SketchValue, support_plane_id=Support.id), Saved, Diameter.id, Stream
+        Replace(SketchValue, support_plane_id=Support.id),
+        Saved,
+        Diameter.id,
+        Stream,
+        DisplayDiameter,
     )
     Sketch = Replace(
         Sketch,

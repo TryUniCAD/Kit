@@ -12,6 +12,14 @@
     },
     {
       "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "A08c-CircleDiameterPrecision",
+      "Boundary": "Standalone saved diameter and circular profile",
+      "Stages": {
+        "decode": {"Status": "checking", "Evidence": "https://github.com/TryUniCAD/Kit/pull/617", "Revision": "6e6de85af6f0dac842b4b5fcda8f15d63df6dd0e"}
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
       "Stages": {
@@ -1088,6 +1096,21 @@
       "Exit": "Strict reader admits the measured empty manager and refuses altered owners",
       "Blocker": "Depends on PR #612 and passing current head checks and review",
       "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md"
+    },
+    {
+      "Id": "A08c-CircleDiameterPrecision",
+      "Name": "Restore standalone circle diameter precision",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex",
+      "Runner": "Local Codex",
+      "Parent": "A08",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Research/Readers/SolidWorks/Sketch/CircleDiameterPrecision.md",
+      "Branch": "codex/circle-diameter-native-scale",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/617",
+      "Exit": "Independent retained geometry comparison and refusal regression",
+      "Blocker": "Current revision CI and configured review pending"
     },
     {
       "Id": "CliAutomaticWorkflow",
