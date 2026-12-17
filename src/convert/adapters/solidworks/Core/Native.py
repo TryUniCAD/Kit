@@ -5246,21 +5246,34 @@ def ProxyTarget(
 ) -> tuple[int, int, int] | None:
     Data = Item.data
     Label = Data.find(bytes.fromhex("fffeff"), 37)
-    if Label not in (212, 236) or Data[Label - 10 : Label] != bytes(10):
+    if Label not in (212, 236, 244) or Data[Label - 10 : Label] != bytes(10):
         return None
     Tags = Struct.unpack_from("<4H", Data, 35)
-    Handle, Slot, Parent, Flags = Struct.unpack_from("<HHii", Data, 130)
+    Shift = 4 if Label == 244 else 0
+    Handle, Slot, Parent, Flags = Struct.unpack_from("<HHii", Data, 130 + Shift)
+    Reused = Tags[2] != Tags[0] + 4
+    if Reused:
+        Declaration = bytes.fromhex("ffff01000b00") + b"moLineRef_w"
+        Index = State.Resolved.find(Declaration, 0, Item.offset)
+        if (
+            Label != 212
+            or Index < 0
+            or State.Resolved.count(Declaration, 0, Item.offset) != 1
+            or not State.Resolved.startswith(
+                Declaration + Data[39:46], Index, Item.offset
+            )
+        ):
+            return None
     if (
         not all(0x8000 < Tag < 0xFFFF for Tag in (*Tags, Handle))
         or len(set((*Tags, Handle))) != 5
         or Tags[1] != Tags[0] + 2
-        or Tags[2] != Tags[0] + 4
         or Data[43:46] != bytes.fromhex("020000")
         or Parent != -1
         or Flags != 0
     ):
         return None
-    Owner = int(Struct.unpack_from("<I", Data, 122)[0])
+    Owner = int(Struct.unpack_from("<I", Data, 122 + Shift)[0])
     Text = Data[Label + 4 : Label + 4 + 2 * Data[Label + 3]].decode("utf-16le")
     Point, _, Name = Text.partition("@")
     Prefix = Point.rstrip("0123456789")
@@ -5278,16 +5291,31 @@ def ProxyTarget(
     if Feature.name != Name or Feature.native_end is None or Feature.native_end > Start:
         return None
     if IsOriginFeature(Feature):
+        Begin = Feature.native_offset
         if (
-            Slot == 0
-            and Number == "1"
-            and Feature.native_offset is not None
-            and State.Resolved.count(
-                KOriginHandle, Feature.native_offset, Feature.native_end
-            )
-            == 1
+            Reused
+            or Slot != 0
+            or Number != "1"
+            or Begin is None
+            or not 0 <= Begin < Feature.native_end
+        ):
+            return None
+        if Shift and (
+            Data[122:126] != Struct.pack("<I", 18000)
+            or State.Resolved[Begin + 75 : Begin + 79] != Data[122:126]
+        ):
+            return None
+        Defined = State.Resolved.count(KOriginHandle, Begin, Feature.native_end)
+        Compact = bytes.fromhex("feff0000") + Data[130 + Shift : 142 + Shift]
+        if Defined == 1 or (
+            not Shift
+            and Defined == 0
+            and Item.ProxyMetres == (0.0, 0.0)
+            and State.Resolved.count(Compact, Begin, Feature.native_end) == 1
         ):
             return Owner, 0, 1
+        return None
+    if Shift:
         return None
     Sketches = [
         Sketch
@@ -5301,6 +5329,10 @@ def ProxyTarget(
         return None
     Count = Struct.unpack_from("<i", State.Resolved, Markers[0].offset - 14)[0]
     if not 0 <= Slot < Count <= len(Markers):
+        return None
+    if Reused and (
+        Markers[Slot].PointSlot != Slot or Markers[Slot].semantic != "point"
+    ):
         return None
     Target = Markers[Slot].object_index
     if (
