@@ -340,6 +340,19 @@ def CheckLineAngle(TmpPath: FilePath) -> None:
         Lines[Ref["entity_id"]]["attributes"]["object_index"]
         for Ref in Rule["references"]["$tuple"]
     ] == [9, 10]
+    Second = next(
+        Item
+        for Item in Sketch["constraints"]["$tuple"]
+        if Item["id"] == "sldprt:constraint:38:dimension:D4"
+    )
+    assert Second["kind"] == "angle" and Second["driving"]
+    FirstRay, SecondRay = (
+        Lines[Ref["entity_id"]]["geometry"] for Ref in Second["references"]["$tuple"]
+    )
+    assert FirstRay["start"] == SecondRay["end"]
+    assert round(FirstRay["end"]["y"], 6) == -61.9
+    assert round(SecondRay["start"]["x"], 6) == -36
+    assert all("profile_index" not in Line["attributes"] for Line in Lines.values())
     Parameter = next(
         Item
         for Item in Document["parameters"]["$tuple"]

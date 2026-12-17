@@ -3115,6 +3115,19 @@ def DecodeSketch(
     Dimensions = LinePairDrivers(
         DataValue, Start, EndValue, NormalizedMarkers, Dimensions
     )
+    AngleOffsets = {
+        Offset
+        for Item in Dimensions
+        if Item.kind == "angle"
+        for Offset in (Item.LinePairOffsets or ())
+    }
+    if AngleOffsets:
+        ProfileValues = tuple(
+            Profile
+            for Profile in ProfileValues
+            if Profile.kind != "rectangle"
+            or not ContradictsEdge(Profile, NormalizedMarkers, AngleOffsets)
+        )
     ConstraintValues = Constraints(Feature, NormalizedMarkers, ProfileValues)
     return NativeSketch(
         object_id=Feature.object_id,
@@ -3666,6 +3679,27 @@ def AppendRectsMut(
             )
         )
         Profiles.append(NativeProfile("rectangle", Rectangle, SpanValue))
+
+
+# corner combinations cannot claim an ordered edge whose counted angle proves different endpoints
+def ContradictsEdge(
+    Profile: NativeProfile, Markers: Sequence[NativeMarker], Offsets: set[int]
+) -> bool:
+    X, Y, U, V = Profile.coordinates
+    Corners = ((X, Y), (U, Y), (U, V), (X, V))
+    for Index, Offset in enumerate(Profile.marker_offsets):
+        if Offset not in Offsets:
+            continue
+        Handles = next(
+            Marker.endpoint_indices for Marker in Markers if Marker.offset == Offset
+        )
+        if Handles is not None and (
+            Index >= 4
+            or tuple(Markers[Slot].coordinates_mm for Slot in Handles)
+            != (Corners[Index], Corners[(Index + 1) % 4])
+        ):
+            return True
+    return False
 
 
 # this definition exists because focused behavior needs one stable owner

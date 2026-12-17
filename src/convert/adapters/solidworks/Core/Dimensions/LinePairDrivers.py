@@ -11,6 +11,7 @@ from convert.adapters.solidworks.Core.Dimensions.CenterDistances import LineCode
 from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker
 from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
+from interchange import Vector2 as VectorTwo
 from interchange.geometry.Models.GeometryCurves import LineGeometry
 from interchange.geometry.Models.Sketch import ConstraintRef, SketchEntity
 
@@ -73,9 +74,38 @@ def LinePairDrivers(
         ):
             Slots = tuple(Op.entity_index for Op in Item.operands)
             Offsets = tuple(Lines[Slot].offset for Slot in Slots if 0 <= Slot < Count)
-            Item = Replace(Item, LinePairOffsets=Offsets)
+            if Item.kind != "angle" or (
+                len(Offsets) == 2
+                and CountedTurn(
+                    tuple(Lines[Slot] for Slot in Slots), Markers[:Base], Item
+                )
+            ):
+                Item = Replace(Item, LinePairOffsets=Offsets)
         Result.append(Item)
     return tuple(Result)
+
+
+# a counted angle can disambiguate point slots when helper points have different prefixes
+def CountedTurn(
+    Lines: Sequence[NativeMarker], Points: Sequence[NativeMarker], Item: NativeDimension
+) -> bool:
+    if len(Lines) != 2 or Item.value_mm is None:
+        return False
+    Pair: list[LineGeometry] = []
+    for Line in Lines:
+        Handles = Line.endpoint_indices
+        if (
+            Handles is None
+            or Line.ProjectedHandles is not None
+            or any(Index < 0 or Index >= len(Points) for Index in Handles)
+        ):
+            return False
+        Start = Points[Handles[0]].coordinates_mm
+        End = Points[Handles[1]].coordinates_mm
+        if Start is None or End is None or Start == End:
+            return False
+        Pair.append(LineGeometry(VectorTwo(*Start), VectorTwo(*End)))
+    return MatchesTurn(Pair[0], Pair[1], Item.native_value, Item.value_mm)
 
 
 # both endpoints must lie at the same signed distance from a nondegenerate parallel line

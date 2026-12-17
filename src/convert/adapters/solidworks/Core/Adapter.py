@@ -2915,6 +2915,12 @@ def SketchMarkers(
         for Dimension in Sketch.dimensions
         if Dimension.SegmentIndices is not None
     }
+    AngleLines = {
+        Offset
+        for Dimension in Sketch.dimensions
+        if Dimension.kind == "angle"
+        for Offset in (Dimension.LinePairOffsets or ())
+    }
     ProjectedPoints = {
         Handle for Item in Sketch.markers for Handle in (Item.ProjectedHandles or ())
     }
@@ -2968,7 +2974,15 @@ def SketchMarkers(
         if Marker.endpoint_indices is None and b"sgSlot_c" in Marker.data:
             continue
         Entity = MarkerEntity(
-            Sketch, Marker, CoordinatesByPrefix, CoordinatesByIndex, Semantic
+            Sketch,
+            Marker,
+            (
+                {Marker.prefix: CoordinatesByIndex}
+                if Marker.offset in AngleLines
+                else CoordinatesByPrefix
+            ),
+            CoordinatesByIndex,
+            Semantic,
         )
         Entities.append(Entity)
         MarkerEntities[MarkerIndex] = Entity.id
