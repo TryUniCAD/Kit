@@ -244,7 +244,7 @@ def CheckNestedLink(TmpPath: FilePath) -> None:
 
 
 # equal radii and overlapping point handles require slot specific diameter references
-def CheckDiameterSlots(TmpPath: FilePath) -> None:
+def ReadDiameters(TmpPath: FilePath) -> FilePath:
     Asset = (
         "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
         "MULTIPLE DE ESCAPE.SLDPRT"
@@ -254,11 +254,17 @@ def CheckDiameterSlots(TmpPath: FilePath) -> None:
         TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
     )
     assert Result.returncode == 0, Result.stderr
+    return Target
+
+
+# duplicate dimensions must stay attached to their own circle and centerline
+def CheckDiameters(TmpPath: FilePath) -> None:
+    Target = ReadDiameters(TmpPath)
     Document = DecodeJson((Target / "document.json").read_bytes())
     Sketch = next(
-        Item
-        for Item in Document["sketches"]["$tuple"]
-        if Item["attributes"]["native_object_id"] == 133
+        EntryValue
+        for EntryValue in Document["sketches"]["$tuple"]
+        if EntryValue["attributes"]["native_object_id"] == 133
     )
     Circles = [
         Entity
@@ -266,43 +272,49 @@ def CheckDiameterSlots(TmpPath: FilePath) -> None:
         if Entity["geometry"]["$type"] == "CircleGeometry"
     ]
     assert len(Circles) == 8
-    Rules = {Item["id"]: Item for Item in Sketch["constraints"]["$tuple"]}
-    for Slot, Circle in enumerate(Circles):
-        Rule = Rules[f"sldprt:constraint:133:dimension:D{2 * (Slot + 1)}"]
-        assert Rule["kind"] == "diameter"
-        assert Rule["attributes"]["native_references"]["$tuple"] == [
-            f"native:8102:{Slot}"
+    Rules = {
+        EntryValue["id"]: EntryValue for EntryValue in Sketch["constraints"]["$tuple"]
+    }
+    for SlotIndex, Circle in enumerate(Circles):
+        RuleItem = Rules[f"sldprt:constraint:133:dimension:D{2 * (SlotIndex + 1)}"]
+        assert RuleItem["kind"] == "diameter"
+        assert RuleItem["attributes"]["native_references"]["$tuple"] == [
+            f"native:8102:{SlotIndex}"
         ]
-        assert Circle["attributes"]["object_index"] == Slot + 1
+        assert Circle["attributes"]["object_index"] == SlotIndex + 1
         assert abs(Circle["geometry"]["radius"] * 2 - 6) < 1e-9
-        assert [Ref["entity_id"] for Ref in Rule["references"]["$tuple"]] == [
-            Circle["id"]
-        ]
-        Distance = Rules[f"sldprt:constraint:133:dimension:D{2 * Slot + 3}"]
+        assert [
+            ReferenceItem["entity_id"]
+            for ReferenceItem in RuleItem["references"]["$tuple"]
+        ] == [Circle["id"]]
+        Distance = Rules[f"sldprt:constraint:133:dimension:D{2 * SlotIndex + 3}"]
         assert Distance["kind"] == "distance"
         First, Second = Distance["references"]["$tuple"]
         assert First["entity_id"] == Circle["id"] and First["point"] == "center"
-        Line = next(
+        LineItem = next(
             Entity
             for Entity in Sketch["entities"]["$tuple"]
             if Entity["id"] == Second["entity_id"]
         )
-        assert Second["point"] == "" and Line["geometry"]["$type"] == "LineGeometry"
-        assert Line["attributes"]["object_index"] == Slot + 3
+        assert Second["point"] == "" and LineItem["geometry"]["$type"] == "LineGeometry"
+        assert LineItem["attributes"]["object_index"] == SlotIndex + 3
         assert Distance["attributes"]["native_value"] == 10.0
-    Gap = Rules["sldprt:constraint:133:dimension:D1"]
-    assert Gap["kind"] == "distance"
-    assert Gap["attributes"]["native_value"] == 15.0
+    GapRule = Rules["sldprt:constraint:133:dimension:D1"]
+    assert GapRule["kind"] == "distance"
+    assert GapRule["attributes"]["native_value"] == 15.0
     Lines = [
         Entity
         for Entity in Sketch["entities"]["$tuple"]
         if Entity["geometry"]["$type"] == "LineGeometry"
     ]
-    assert [Ref["entity_id"] for Ref in Gap["references"]["$tuple"]] == [
-        LineValue["id"] for LineValue in Lines[:2]
-    ]
-    for End in ("start", "end"):
-        assert Lines[1]["geometry"][End]["y"] - Lines[0]["geometry"][End]["y"] == 15.0
+    assert [
+        ReferenceItem["entity_id"] for ReferenceItem in GapRule["references"]["$tuple"]
+    ] == [LineValue["id"] for LineValue in Lines[:2]]
+    for EndIndex in ("start", "end"):
+        assert (
+            Lines[1]["geometry"][EndIndex]["y"] - Lines[0]["geometry"][EndIndex]["y"]
+            == 15.0
+        )
     assert (
         DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
     )
@@ -351,42 +363,45 @@ def CheckLineAngle(TmpPath: FilePath) -> None:
     assert Result.returncode == 0, Result.stderr
     Document = DecodeJson((Target / "document.json").read_bytes())
     Sketch = next(
-        Item
-        for Item in Document["sketches"]["$tuple"]
-        if Item["attributes"]["native_object_id"] == 38
+        EntryValue
+        for EntryValue in Document["sketches"]["$tuple"]
+        if EntryValue["attributes"]["native_object_id"] == 38
     )
-    Rule = next(
-        Item
-        for Item in Sketch["constraints"]["$tuple"]
-        if Item["id"] == "sldprt:constraint:38:dimension:D3"
+    RuleItem = next(
+        EntryValue
+        for EntryValue in Sketch["constraints"]["$tuple"]
+        if EntryValue["id"] == "sldprt:constraint:38:dimension:D3"
     )
-    assert Rule["kind"] == "angle" and Rule["driving"]
+    assert RuleItem["kind"] == "angle" and RuleItem["driving"]
     Lines = {
-        Item["id"]: Item
-        for Item in Sketch["entities"]["$tuple"]
-        if Item["geometry"]["$type"] == "LineGeometry"
+        EntryValue["id"]: EntryValue
+        for EntryValue in Sketch["entities"]["$tuple"]
+        if EntryValue["geometry"]["$type"] == "LineGeometry"
     }
     assert [
-        Lines[Ref["entity_id"]]["attributes"]["object_index"]
-        for Ref in Rule["references"]["$tuple"]
+        Lines[ReferenceItem["entity_id"]]["attributes"]["object_index"]
+        for ReferenceItem in RuleItem["references"]["$tuple"]
     ] == [9, 10]
     Second = next(
-        Item
-        for Item in Sketch["constraints"]["$tuple"]
-        if Item["id"] == "sldprt:constraint:38:dimension:D4"
+        EntryValue
+        for EntryValue in Sketch["constraints"]["$tuple"]
+        if EntryValue["id"] == "sldprt:constraint:38:dimension:D4"
     )
     assert Second["kind"] == "angle" and Second["driving"]
     FirstRay, SecondRay = (
-        Lines[Ref["entity_id"]]["geometry"] for Ref in Second["references"]["$tuple"]
+        Lines[ReferenceItem["entity_id"]]["geometry"]
+        for ReferenceItem in Second["references"]["$tuple"]
     )
     assert FirstRay["start"] == SecondRay["end"]
     assert round(FirstRay["end"]["y"], 6) == -61.9
     assert round(SecondRay["start"]["x"], 6) == -36
-    assert all("profile_index" not in Line["attributes"] for Line in Lines.values())
+    assert all(
+        "profile_index" not in LineItem["attributes"] for LineItem in Lines.values()
+    )
     Parameter = next(
-        Item
-        for Item in Document["parameters"]["$tuple"]
-        if Item["id"] == Rule["parameter_id"]
+        EntryValue
+        for EntryValue in Document["parameters"]["$tuple"]
+        if EntryValue["id"] == RuleItem["parameter_id"]
     )
     assert Parameter["value"]["unit"] == "deg" and Parameter["value"]["value"] == 45.0
     assert Parameter["attributes"]["native_unit"] == "rad"
@@ -396,7 +411,7 @@ def CheckLineAngle(TmpPath: FilePath) -> None:
 
 
 # the native supplementary mode distinguishes a sixty degree corner from a 120 degree turn
-def CheckSupplementary(TmpPath: FilePath) -> None:
+def CheckSupplement(TmpPath: FilePath) -> None:
     Asset = (
         "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
         "TORNILLO CABEZA HEXAGONAL_RODAMIENTO.SLDPRT"
@@ -407,16 +422,18 @@ def CheckSupplementary(TmpPath: FilePath) -> None:
     )
     assert Result.returncode == 0, Result.stderr
     Document = DecodeJson((Target / "document.json").read_bytes())
-    Rule = next(
-        Item
+    RuleItem = next(
+        EntryValue
         for Sketch in Document["sketches"]["$tuple"]
-        for Item in Sketch["constraints"]["$tuple"]
-        if Item["id"] == "sldprt:constraint:83:dimension:D1"
+        for EntryValue in Sketch["constraints"]["$tuple"]
+        if EntryValue["id"] == "sldprt:constraint:83:dimension:D1"
     )
-    assert Rule["kind"] == "angle" and Rule["driving"]
-    assert Rule["attributes"]["native_angle_mode"] == 3
-    assert round(Rule["attributes"]["native_value"], 8) == 60
-    assert [Ref["entity_id"] for Ref in Rule["references"]["$tuple"]] == [
+    assert RuleItem["kind"] == "angle" and RuleItem["driving"]
+    assert RuleItem["attributes"]["native_angle_mode"] == 3
+    assert round(RuleItem["attributes"]["native_value"], 8) == 60
+    assert [
+        ReferenceItem["entity_id"] for ReferenceItem in RuleItem["references"]["$tuple"]
+    ] == [
         "sldprt:sketch:83:native:46744",
         "sldprt:sketch:83:native:46652",
     ]
@@ -438,16 +455,16 @@ def CheckProxyPoint(TmpPath: FilePath) -> None:
     assert Result.returncode == 0, Result.stderr
     Document = DecodeJson((Target / "document.json").read_bytes())
     Point = next(
-        Item
+        EntryValue
         for Sketch in Document["sketches"]["$tuple"]
-        for Item in Sketch["entities"]["$tuple"]
-        if Item["id"] == "sldprt:sketch:145:native:12992"
+        for EntryValue in Sketch["entities"]["$tuple"]
+        if EntryValue["id"] == "sldprt:sketch:145:native:12992"
     )
     Origin = next(
-        Item["attributes"]
+        EntryValue["attributes"]
         for Sketch in Document["sketches"]["$tuple"]
-        for Item in Sketch["entities"]["$tuple"]
-        if Item["id"] == "sldprt:sketch:152:native:20820"
+        for EntryValue in Sketch["entities"]["$tuple"]
+        if EntryValue["id"] == "sldprt:sketch:152:native:20820"
     )
     SecondPoint = next(
         Entity["attributes"]
@@ -477,7 +494,7 @@ def CheckProxyPoint(TmpPath: FilePath) -> None:
 
 
 # external handles use counted point slots even when the target object numbers differ
-def CheckPointOwners(TmpPath: FilePath) -> None:
+def CheckOwners(TmpPath: FilePath) -> None:
     Asset = (
         "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
         "CUIETA DE ENTRADA DE GASES.SLDPRT"
@@ -489,33 +506,33 @@ def CheckPointOwners(TmpPath: FilePath) -> None:
     assert Result.returncode == 0, Result.stderr
     Document = DecodeJson((Target / "document.json").read_bytes())
     Links = {
-        Item["id"]: (
-            Item["attributes"]["external_feature_id"],
-            Item["attributes"]["external_point_slot"],
-            Item["attributes"]["external_point_id"],
+        EntryValue["id"]: (
+            EntryValue["attributes"]["external_feature_id"],
+            EntryValue["attributes"]["external_point_slot"],
+            EntryValue["attributes"]["external_point_id"],
         )
         for Sketch in Document["sketches"]["$tuple"]
-        for Item in Sketch["entities"]["$tuple"]
-        if "external_feature_id" in Item["attributes"]
+        for EntryValue in Sketch["entities"]["$tuple"]
+        if "external_feature_id" in EntryValue["attributes"]
     }
-    Axis = next(
-        Item["attributes"]
+    AxisData = next(
+        EntryValue["attributes"]
         for Sketch in Document["sketches"]["$tuple"]
-        for Item in Sketch["entities"]["$tuple"]
-        if Item["id"] == "sldprt:sketch:666:native:385300"
+        for EntryValue in Sketch["entities"]["$tuple"]
+        if EntryValue["id"] == "sldprt:sketch:666:native:385300"
     )
-    assert Axis["temporary_axis_direction"]["$tuple"] == [0.0, 0.0, 1.0]
-    assert Axis["temporary_axis_point_metres"]["$tuple"] == [
+    assert AxisData["temporary_axis_direction"]["$tuple"] == [0.0, 0.0, 1.0]
+    assert AxisData["temporary_axis_point_metres"]["$tuple"] == [
         0.004173916201017416,
         -0.05335,
         -0.03,
     ]
-    assert Axis["axis_source_feature_id"] == 367
-    assert Axis["axis_file_reference"] == 69
-    assert Axis["axis_time_word"] == 1547271054
-    assert Axis["axis_source_offset"] == 244419
-    assert Axis["axis_reference_offset"] == 385467
-    assert "external_feature_id" not in Axis
+    assert AxisData["axis_source_feature_id"] == 367
+    assert AxisData["axis_file_reference"] == 69
+    assert AxisData["axis_time_word"] == 1547271054
+    assert AxisData["axis_source_offset"] == 244419
+    assert AxisData["axis_reference_offset"] == 385467
+    assert "external_feature_id" not in AxisData
     assert Links["sldprt:sketch:1021:native:617466"] == (250, 4, 7)
     assert Links["sldprt:sketch:250:native:168994"] == (5, 0, 1)
     assert (
@@ -535,17 +552,17 @@ def CheckAxisLayout(TmpPath: FilePath) -> None:
     )
     assert Result.returncode == 0, Result.stderr
     Document = DecodeJson((Target / "document.json").read_bytes())
-    Axis = next(
-        Item["attributes"]
+    AxisData = next(
+        EntryValue["attributes"]
         for Sketch in Document["sketches"]["$tuple"]
-        for Item in Sketch["entities"]["$tuple"]
-        if Item["id"] == "sldprt:sketch:250:native:290561"
+        for EntryValue in Sketch["entities"]["$tuple"]
+        if EntryValue["id"] == "sldprt:sketch:250:native:290561"
     )
-    assert Axis["axis_source_feature_id"] == 246
-    assert Axis["temporary_axis_direction"]["$tuple"] == [0.0, 0.0, 1.0]
+    assert AxisData["axis_source_feature_id"] == 246
+    assert AxisData["temporary_axis_direction"]["$tuple"] == [0.0, 0.0, 1.0]
     assert (
-        Axis["temporary_axis_point_metres"]["$tuple"][:2]
-        == Axis["external_point_metres"]["$tuple"]
+        AxisData["temporary_axis_point_metres"]["$tuple"][:2]
+        == AxisData["external_point_metres"]["$tuple"]
     )
     assert (
         DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False

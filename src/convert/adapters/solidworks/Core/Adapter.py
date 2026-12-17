@@ -1245,8 +1245,8 @@ def ResolvedPath(
             Matches += 1
         return Matches
 
-    Best = max(map(Score, Candidates))
-    Winners = [Choice for Choice in Candidates if Score(Choice) == Best]
+    BestMatch = max(map(Score, Candidates))
+    Winners = [Choice for Choice in Candidates if Score(Choice) == BestMatch]
     return Winners[0] if len(Winners) == 1 else None
 
 
@@ -2737,9 +2737,12 @@ def Sketches(Model: NativeModel, ParamIds: set[str]) -> tuple[SketchData, ...]:
 
 
 # loop order drives edge orientation while saved slots preserve the original direction
-def PolylineEntities(Sketch: NativeSketch, ProfileIndex: int) -> list[SketchEntity]:
+def PolylineEdges(Sketch: NativeSketch, ProfileIndex: int) -> list[SketchEntity]:
     Profile = Sketch.profiles[ProfileIndex]
-    Members = {Item.offset: (Slot, Item) for Slot, Item in enumerate(Sketch.markers)}
+    Members = {
+        EntryValue.offset: (SlotIndex, EntryValue)
+        for SlotIndex, EntryValue in enumerate(Sketch.markers)
+    }
     Points = [
         VectorTwo(Profile.coordinates[2 * Index], Profile.coordinates[2 * Index + 1])
         for Index in range(6)
@@ -2748,8 +2751,8 @@ def PolylineEntities(Sketch: NativeSketch, ProfileIndex: int) -> list[SketchEnti
     for Index in range(6):
         EdgeOffset = Profile.marker_offsets[Index]
         PointOffset = Profile.marker_offsets[6 + Index]
-        Slot, Point = Members[PointOffset]
-        Edge = Members[EdgeOffset][1]
+        SlotIndex, Point = Members[PointOffset]
+        EdgeItem = Members[EdgeOffset][1]
         Result.append(
             SketchEntity(
                 id=MarkerId(Sketch.object_id, PointOffset),
@@ -2765,7 +2768,7 @@ def PolylineEntities(Sketch: NativeSketch, ProfileIndex: int) -> list[SketchEnti
                 attributes=FrozenMapping(
                     {
                         "profile_index": ProfileIndex,
-                        "point_slot": Slot,
+                        "point_slot": SlotIndex,
                         "line_handle_code": Struct.unpack_from(
                             "<H", Point.data, 114 if Point.length in (178, 182) else 98
                         )[0],
@@ -2790,10 +2793,10 @@ def PolylineEntities(Sketch: NativeSketch, ProfileIndex: int) -> list[SketchEnti
                 attributes=FrozenMapping(
                     {
                         "profile_index": ProfileIndex,
-                        "local_id": Edge.object_index,
-                        "endpoint_indices": Edge.endpoint_indices,
-                        "native_reversed": Edge.endpoint_indices is not None
-                        and Edge.endpoint_indices[0] != Slot,
+                        "local_id": EdgeItem.object_index,
+                        "endpoint_indices": EdgeItem.endpoint_indices,
+                        "native_reversed": EdgeItem.endpoint_indices is not None
+                        and EdgeItem.endpoint_indices[0] != SlotIndex,
                     }
                 ),
             )
@@ -2892,8 +2895,8 @@ def ProfileSketch(
                 {Offset: EntityId for Offset in Profile.marker_offsets}
             )
         elif Profile.kind == "polyline" and Profile.CheckedLoop:
-            Loop = PolylineEntities(Sketch, ProfileIndex)
-            Entities.extend(Loop)
+            LoopItems = PolylineEdges(Sketch, ProfileIndex)
+            Entities.extend(LoopItems)
     return (Entities, RefMap, ProfileEntities, ProfileOffsets)
 
 
@@ -2927,7 +2930,9 @@ def SketchMarkers(
         for Offset in (Dimension.LinePairOffsets or ())
     }
     ProjectedPoints = {
-        Handle for Item in Sketch.markers for Handle in (Item.ProjectedHandles or ())
+        Handle
+        for EntryValue in Sketch.markers
+        for Handle in (EntryValue.ProjectedHandles or ())
     }
     MarkerSemantics = tuple(
         (

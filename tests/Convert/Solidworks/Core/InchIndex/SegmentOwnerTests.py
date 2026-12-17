@@ -15,7 +15,7 @@ from tests.Convert.Solidworks.Core.MarkerFrame import MarkerFrame
 @TestMark.parametrize(
     "Scenario", ("Measured", "Count", "Duplicate", "Reversed", "Datum")
 )
-def TestSegmentOwners(TmpPath: FilePath, Scenario: str) -> None:
+def TestSegments(TmpPath: FilePath, Scenario: str) -> None:
     Keywords = b'<Root><Sketch id="20" Name="Owned"><Dimension Name="A">0.05</Dimension><Dimension Name="B">0.05</Dimension></Sketch></Root>'
     Stream = bytearray(OwnerFrame("Owned", 20))
     for Point in (
@@ -28,25 +28,30 @@ def TestSegmentOwners(TmpPath: FilePath, Scenario: str) -> None:
     ):
         Stream.extend(MarkerFrame(4, Point))
     PackInto("<I", Stream, len(Stream) - 14, 4 if Scenario == "Count" else 5)
-    for Index, Ends in enumerate(((0, 1), (2, 5), (2, 4), (4, 3), (5, 3))):
-        Row = bytearray(MarkerFrame((4, 1, 2, 1, 2)[Index], Endpoints=Ends))
-        Row[23:27] = KPointLocus
+    for Index, SegmentEnds in enumerate(((0, 1), (2, 5), (2, 4), (4, 3), (5, 3))):
+        RowItem = bytearray(MarkerFrame((4, 1, 2, 1, 2)[Index], Endpoints=SegmentEnds))
+        RowItem[23:27] = KPointLocus
         if Index == 0 and Scenario != "Datum":
-            PackInto("<H", Row, 27, 2)
-        Stream.extend(Row)
+            PackInto("<H", RowItem, 27, 2)
+        Stream.extend(RowItem)
     Stream.extend(MarkerFrame(1))
-    for Name, Identity, Value, Edge in (("A", 21, 0.00125, 2), ("B", 23, 0.00130, 4)):
-        for Step in (0, 1):
-            Cell = bytearray(ScalarFrame(Name, Value, Identity + Step, 1 - Step))
+    for NameValue, Identity, Value, EdgeItem in (
+        ("A", 21, 0.00125, 2),
+        ("B", 23, 0.00130, 4),
+    ):
+        for StepItem in (0, 1):
+            CellData = bytearray(
+                ScalarFrame(NameValue, Value, Identity + StepItem, 1 - StepItem)
+            )
             Target = (
                 2
                 if Scenario == "Duplicate"
-                else 6 - Edge if Scenario == "Reversed" else Edge
+                else 6 - EdgeItem if Scenario == "Reversed" else EdgeItem
             )
             PackInto(
                 "<HHIHHI",
-                Cell,
-                len(Cell) - 16,
+                CellData,
+                len(CellData) - 16,
                 0x8102,
                 Target,
                 4294967295,
@@ -54,14 +59,17 @@ def TestSegmentOwners(TmpPath: FilePath, Scenario: str) -> None:
                 0,
                 4294967295,
             )
-            Stream.extend(Cell)
+            Stream.extend(CellData)
     Report = JsonCodec.loads(DecodeInchCase(TmpPath, Keywords, bytes(Stream)))
     Dimensions = Report["features"][0]["dimensions"]
     assert len(Dimensions) == 2
     if Scenario == "Measured":
-        assert {Item["name"]: Item["SegmentIndices"] for Item in Dimensions} == {
+        assert {
+            EntryValue["name"]: EntryValue["SegmentIndices"]
+            for EntryValue in Dimensions
+        } == {
             "A": [8, 6],
             "B": [10, 6],
         }
     else:
-        assert all(Item["native_offset"] is None for Item in Dimensions)
+        assert all(EntryValue["native_offset"] is None for EntryValue in Dimensions)

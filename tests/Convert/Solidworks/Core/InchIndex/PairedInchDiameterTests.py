@@ -12,11 +12,11 @@ from tests.Convert.Solidworks.Core.MarkerFrame import MarkerFrame
 
 
 # the display and driving cells need independently mutable identities and operands
-def DiameterCell(Value: float, Identity: int, Role: int, Index: int) -> bytes:
-    Cell = bytearray(ScalarFrame("Width", Value, Identity, Role))
-    PackInto("<HHI", Cell, len(Cell) - 16, 0x8102, Index, 4294967295)
-    Cell[-8:] = bytes(8)
-    return bytes(Cell)
+def DiameterCell(Value: float, Identity: int, RoleCode: int, Index: int) -> bytes:
+    CellData = bytearray(ScalarFrame("Width", Value, Identity, RoleCode))
+    PackInto("<HHI", CellData, len(CellData) - 16, 0x8102, Index, 4294967295)
+    CellData[-8:] = bytes(8)
+    return bytes(CellData)
 
 
 # complete native sketch records exercise the owner and radius and paired operand checks together
@@ -24,7 +24,7 @@ def DiameterCell(Value: float, Identity: int, Role: int, Index: int) -> bytes:
     "Scenario",
     ("Valid", "Radius", "Index", "Role", "Gap", "Duplicate", "Label", "Center"),
 )
-def TestPairedInchDiameter(TmpPath: FilePath, Scenario: str) -> None:
+def TestPairedInch(TmpPath: FilePath, Scenario: str) -> None:
     Label = "1.25" if Scenario == "Label" else "1.00"
     Keywords = (
         '<Root><Sketch id="20" Name="Owned">'
@@ -33,8 +33,8 @@ def TestPairedInchDiameter(TmpPath: FilePath, Scenario: str) -> None:
     )
     Radius = 10.0 if Scenario == "Radius" else 12.7
     Center = MarkerFrame(4, (0.0, 0.0))
-    Edge = bytearray(MarkerFrame(4, (Radius, 0.0)))
-    PackInto("<I", Edge, len(Edge) - 4, 1)
+    EdgeItem = bytearray(MarkerFrame(4, (Radius, 0.0)))
+    PackInto("<I", EdgeItem, len(EdgeItem) - 4, 1)
     Circle = bytearray(MarkerFrame(1, Endpoints=(1, 1)) + bytes(20))
     Circle[23:27] = KPointLocus
     PackInto("<H", Circle, 84, 99 if Scenario == "Center" else 0)
@@ -43,7 +43,7 @@ def TestPairedInchDiameter(TmpPath: FilePath, Scenario: str) -> None:
     Second = DiameterCell(
         0.0254, 24 if Scenario == "Gap" else 22, 0, 1 if Scenario == "Index" else 0
     )
-    Resolved = OwnerFrame("Owned", 20) + Center + Edge + Circle + First + Second
+    Resolved = OwnerFrame("Owned", 20) + Center + EdgeItem + Circle + First + Second
     if Scenario == "Duplicate":
         Resolved += DiameterCell(0.0254, 23, 0, 0)
     Report = JsonCodec.loads(DecodeInchCase(TmpPath, Keywords.encode(), Resolved))

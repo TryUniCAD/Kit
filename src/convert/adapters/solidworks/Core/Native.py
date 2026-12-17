@@ -30,7 +30,7 @@ from convert.adapters.solidworks.Core.NativeDimension import (
 )
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker as NativeMarker
 from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
-from convert.adapters.solidworks.Core.ConstructionLines import ConstructionLines
+from convert.adapters.solidworks.Core.ConstructionLines import ReadGuideLines
 from convert.adapters.solidworks.Core.CountedPoints import CountedPoints, ProxyPoints
 from convert.adapters.solidworks.Core.ProxyAxes import AxisReference, ProxyAxes
 from convert.adapters.solidworks.Core.Dimensions.CountedArc import CountedArc
@@ -41,7 +41,7 @@ from convert.adapters.solidworks.Core.Dimensions.CircleDriver import (
     CircleTable,
 )
 from convert.adapters.solidworks.Core.OriginPoints import KOriginHandle, OriginPoints
-from convert.adapters.solidworks.Core.PolylineTable import PolylineTable
+from convert.adapters.solidworks.Core.PolylineTable import IsPolyline
 from convert.adapters.solidworks.Core.Dimensions.InlineAxis import InlineAxis
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
 from convert.adapters.solidworks.Core.BindMirrorField import (
@@ -3091,7 +3091,7 @@ def DecodeSketch(
                 Diameter if D.name == Diameter.name else D for D in Dimensions
             )
     Projected = ProjectedEdges(DataValue, Markers, Start)
-    Construction = ConstructionLines(DataValue, Markers, Start)
+    Construction = ReadGuideLines(DataValue, Markers, Start)
     PointSlots = CountedPoints(DataValue, Markers, Start)
     Proxies = ProxyPoints(DataValue, Markers, Start)
     Axes = ProxyAxes(DataValue, Markers, Proxies)
@@ -3168,7 +3168,7 @@ def DecodeSketch(
             (
                 Replace(
                     Profile,
-                    CheckedLoop=PolylineTable(
+                    CheckedLoop=IsPolyline(
                         DataValue, Markers, Start, Profile.marker_offsets
                     ),
                 )
