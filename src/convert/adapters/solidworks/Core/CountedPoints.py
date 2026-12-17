@@ -130,6 +130,8 @@ def HasProxyLabel(RawData: bytes, BodyStart: int) -> bool:
         LabelText = RawData[Label + 4 : BodyStart].decode("utf-16le")
     except UnicodeError:
         return False
+    if LabelText in ("Vertex", "V\u00e9rtice"):
+        return VertexFrame(RawData, Label)
     if LabelText and (
         not LabelText.isprintable()
         or LabelText.count("@") != 1
@@ -137,3 +139,31 @@ def HasProxyLabel(RawData: bytes, BodyStart: int) -> bool:
     ):
         return False
     return True
+
+
+# the external vertex member can introduce its component class or reuse an earlier tag
+def VertexFrame(RawData: bytes, Label: int) -> bool:
+    if (
+        Label < 64
+        or RawData[17:21] != bytes.fromhex("01000000")
+        or RawData[23:27] != bytes.fromhex("04000200")
+        or RawData[Label - 10 : Label] != bytes(10)
+    ):
+        return False
+    Wrapper, Reference, Component = UnpackFrom("<3H", RawData, 35)
+    if Reference != Wrapper + 2 or Reference >= 0xFFFF:
+        return False
+    if Component == 0xFFFF:
+        if RawData[41:59] != bytes.fromhex("01000e00") + b"moCompVertex_c":
+            return False
+        Index = 59
+    elif 0x8000 < Component < 0xFFFF and Component not in (Wrapper, Reference):
+        Index = 41
+    else:
+        return False
+    Handle = UnpackFrom("<H", RawData, Index)[0]
+    return (
+        0x8000 < Handle < 0xFFFF
+        and Handle not in (Wrapper, Reference, Component)
+        and RawData[Index + 2 : Index + 5] == bytes.fromhex("020000")
+    )
