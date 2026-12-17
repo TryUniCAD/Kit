@@ -3134,7 +3134,7 @@ def DecodeSketch(
     PointSlots = CountedPoints(DataValue, Markers, Start)
     Proxies = ProxyPoints(DataValue, Markers, Start)
     AxisOwners = ProxyAxes(DataValue, Markers, Proxies)
-    Owners = OriginPoints(DataValue, Markers, Start, Dimensions, Origins)
+    Owners = OriginPoints(DataValue, Markers, Start, Dimensions, Origins, Proxies)
     NormalizedMarkers = tuple(
         (
             NativeMarker(

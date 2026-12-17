@@ -106,6 +106,7 @@ def OriginPoints(
     Start: int,
     Dimensions: Sequence[NativeDimension],
     Origins: tuple[tuple[int, int | None, int | None], ...],
+    Proxies: dict[int, tuple[float, float]],
 ) -> dict[int, int]:
     if not any(Dimension.AxisClass is not None for Dimension in Dimensions):
         return {}
@@ -133,7 +134,7 @@ def OriginPoints(
     ):
         return {}
     Anchor = StreamData[Index + len(KWrapper) : Index + len(KWrapper) + 171]
-    return MatchOrigins(StreamData, Markers, Dimensions, Count, Anchor, Owner)
+    return MatchOrigins(StreamData, Markers, Dimensions, Count, Anchor, Owner, Proxies)
 
 
 # two dimension operands can prove only a single local origin identity
@@ -144,6 +145,7 @@ def MatchOrigins(
     Count: int,
     Anchor: bytes,
     Owner: int,
+    Proxies: dict[int, tuple[float, float]],
 ) -> dict[int, int]:
     Result: dict[int, int] = {}
     for Dimension in Dimensions:
@@ -167,6 +169,12 @@ def MatchOrigins(
                 != 1
             ):
                 continue
+            if (
+                EntryValue.data[62:122] == Anchor[21:81]
+                and EntryValue.data[142:154] == Anchor[101:113]
+                and EntryValue.data[158:212] == Anchor[117:171]
+            ):
+                Proxies.pop(EntryValue.offset, None)
             if StreamData[
                 EntryValue.offset - 10 : EntryValue.offset - 4
             ] == b"\x01" + bytes(5) and IsOriginMember(
