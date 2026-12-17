@@ -567,3 +567,37 @@ def CheckAxisLayout(TmpPath: FilePath) -> None:
     assert (
         DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
     )
+
+
+# the declared component and three reused vertex tags must agree with the saved profile corners
+def CheckVertices(TmpPath: FilePath) -> None:
+    Asset = (
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+        "BIELA.SLDPRT"
+    )
+    Target = TmpPath / "Vertices"
+    Result = DirectReader(
+        TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
+    )
+    assert Result.returncode == 0, Result.stderr
+    Document = DecodeJson((Target / "document.json").read_bytes())
+    Entities = {
+        Entity["id"]: Entity
+        for Sketch in Document["sketches"]["$tuple"]
+        for Entity in Sketch["entities"]["$tuple"]
+    }
+    for Offset, XValue, YValue in (
+        (81210, 36, 9),
+        (82007, 36, -9),
+        (82749, -36, -9),
+        (83369, -36, 9),
+    ):
+        Entity = Entities[f"sldprt:sketch:196:native:{Offset}"]
+        assert Entity["geometry"]["$type"] == "PointGeometry"
+        Point = Entity["geometry"]["point"]
+        assert abs(Point["x"] - XValue) < 1e-10
+        assert abs(Point["y"] - YValue) < 1e-10
+        assert Entity["attributes"]["record_data"]["$bytes"]
+        assert "external_feature_id" not in Entity["attributes"]
+    Receipt = DecodeJson((Target / "receipt.json").read_bytes())
+    assert Receipt["portable_complete"] is False
