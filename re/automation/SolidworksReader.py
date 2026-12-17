@@ -204,10 +204,40 @@ def assembly_sources(manifest, entries, process, asset, folder):
     return (folder, labels, {source["path"]: source for source in sources}), sources
 
 
-def native_evidence(encoded, assembly):
+def radial_source(archive):
+    from convert.adapters.solidworks.Core.Native import ParseNames, ParseScalars
+    from struct import unpack_from
+    parsed = {}
+
+    def verify(span, parameter, operand):
+        stream = span["stream"]
+        if stream not in archive.streams:
+            return False
+        data = archive.streams[stream]
+        if stream not in parsed:
+            table = {}
+            for scalar in ParseScalars(data, ParseNames(data)):
+                table.setdefault(scalar.value_offset, []).append(scalar)
+            parsed[stream] = table
+        rows = parsed[stream].get(span["offset"], ())
+        if len(rows) != 1:
+            return False
+        scalar = rows[0]
+        if (scalar.name != parameter["name"] or scalar.role != "driving" or len(scalar.operands) != 1
+                or scalar.value != parameter["attributes"]["native_value"]):
+            return False
+        cell = scalar.operands[0]
+        return (cell.offset == operand["offset"] and cell.kind_code == operand["kind_code"]
+                and cell.entity_index == operand["entity_index"] and cell.offset + 8 <= len(data)
+                and unpack_from("<HHI", data, cell.offset) == (cell.kind_code, cell.entity_index, 0xffffffff))
+
+    return verify
+
+
+def native_evidence(encoded, assembly, archive):
     document = json.loads(encoded)
     if not assembly:
-        return reader_evidence(document)
+        return reader_evidence(document, radial_source=radial_source(archive))
     mesh_arrays = []
     linked_sources = []
     pending = [(document, "", None)]
@@ -257,7 +287,7 @@ def write_asset(asset, content, identity, directory, read):
         **identity, "fingerprint": fingerprint,
         "neutral_sha256": hashlib.sha256(encoded).hexdigest(),
         "serialization": "CadDocument JSON", "validation": "model_and_reconstruction_passed",
-        "streams": sorted(archive.streams), **native_evidence(encoded, asset["format"] == "sldasm"),
+        "streams": sorted(archive.streams), **native_evidence(encoded, asset["format"] == "sldasm", archive),
     }
     receipt_bytes = (json.dumps(receipt, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
     receipt_limit = 192 if asset["format"] == "sldasm" else 32
