@@ -17,7 +17,10 @@ tables, or design tables. The [table presentation gotcha](../../../../Gotchas/Co
 explains why consuming formatting defaults does not establish table row or
 configuration association support. Drawing content is still rejected.
 
-Verification is limited to static source review, Ruff, Black and Pyright on the
-changed Python files. Pyright reported no errors or warnings and noted three
-unrecognized repository settings. No tests or CAD application validation were
-run.
+## Verification
+
+At 02de747587c137b985151060fa9416523d2031f9, all five offline process
+checks passed in LiteralTextTests, LegacyTextTests, OwnerTextTests and
+LinkedTextTests. Black, steering, Pyright and Mypy passed on the ten
+changed Python files. These checks cover property reading. They do
+not establish native application acceptance.
