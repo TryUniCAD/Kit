@@ -8,6 +8,7 @@
 
 from collections.abc import Sequence
 from dataclasses import replace as Replace
+from decimal import Context, Decimal, ROUND_HALF_UP, localcontext
 from math import isclose as IsClose
 from re import fullmatch as FullMatch
 
@@ -52,11 +53,13 @@ def IsDiameterText(
     Value: Parameter, Metres: float, Display: LinearDisplay | None
 ) -> bool:
     TextValue = Value.attributes.get("source_text")
+    ExactMm = Metres * 1000
     if (
         Display is None
         or Display.UnitName != "mm"
         or Display.Decimals is None
         or not 0 <= Display.Decimals <= 12
+        or not 0 < ExactMm < 1e12
         or Value.attributes.get("dimension_kind") != "diameter"
         or Value.attributes.get("native_role") != "unresolved"
         or not isinstance(TextValue, str)
@@ -69,8 +72,11 @@ def IsDiameterText(
         or Value.value.value != float(Match[1])
     ):
         return False
-    StepValue: float = 10.0**-Display.Decimals
-    return abs(float(Match[1]) - Metres * 1000) < 0.5 * StepValue
+    with localcontext(Context(prec=34, rounding=ROUND_HALF_UP)):
+        Millimetres = Decimal(str(ExactMm))
+        return Millimetres.quantize(Decimal(1).scaleb(-Display.Decimals)) == Decimal(
+            Match[1]
+        )
 
 
 # retain stable public parameter ids once their saved owner name and scalar agree
