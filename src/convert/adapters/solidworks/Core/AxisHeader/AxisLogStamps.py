@@ -1,3 +1,5 @@
+from typing import cast as CastValue
+
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
 
@@ -8,8 +10,8 @@ def AxisLogStamps(LogNode: ArchiveNode) -> tuple[tuple[int, int, int], ...]:
     Begin, Boundary = LogNode.StartOffset, LogNode.EndOffset
     if Begin is None or Boundary is None or not isinstance(Stamps, tuple):
         raise ValueError("axis feature log has no bounded stamp list")
-    Values = []
-    for ItemStamp in Stamps:
+    Values: list[tuple[int, int, int]] = []
+    for ItemStamp in CastValue(tuple[object, ...], Stamps):
         Stamp = ArchiveNode.RequireNode(ItemStamp)
         if Stamp.ClassValue != RuntimeClass("moStamp_c", 1):
             raise ValueError("axis feature log contains an unsupported stamp")
