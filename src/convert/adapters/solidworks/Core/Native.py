@@ -3637,7 +3637,20 @@ def DecodeProfiles(
     RemainingMarkers = [
         Marker for Marker in Markers if Marker.offset not in ExcludedMarkers
     ]
-    CircleProfileValues, CircleDimensions = CircleSet(RemainingMarkers, Dimensions)
+    Candidates, CandidateKinds = CircleSet(RemainingMarkers, Dimensions)
+    LinearNames = {
+        Dimension.name
+        for Dimension in Dimensions
+        if Dimension.kind == "length" and len(Dimension.operands) == 2
+    }
+    CircleProfileValues = tuple(
+        Profile for Profile in Candidates if Profile.parameter_name not in LinearNames
+    )
+    CircleDimensions = {
+        Index: Kind
+        for Index, Kind in CandidateKinds.items()
+        if Dimensions[Index].name not in LinearNames
+    }
     CircleDimensions.update(StructuralDimensions)
     Normalized = tuple(
         (
@@ -3669,7 +3682,7 @@ def DecodeProfiles(
         UsedValue,
         Selected,
         ProfileLines,
-        CircleProfileValues,
+        Candidates,
         Markers,
     )
 
@@ -4166,8 +4179,6 @@ def CircleSet(
                 continue
             StartAngle = MarkerStart(CenterMarker, RimMarker)
             for Index, Dimension in enumerate(Dimensions):
-                if len(Dimension.operands) == 2 and Dimension.kind == "length":
-                    continue
                 Match = CircleDimension(Dimension.value_mm, RadiusValue)
                 if Match is None:
                     continue
