@@ -3,18 +3,18 @@ sys.stdout.reconfigure(encoding='utf-8'); r=pathlib.Path(__file__).resolve().par
 from Corpus import open_blob_batch,read_pinned_blob
 from convert.adapters.solidworks.Core.Adapter import NativePartModel,MarkerCircular
 from convert.adapters.solidworks.Container.Container import SldprtArchive
-from convert.adapters.solidworks.Container.Archive import ReadTag,ArchiveError
+from convert.adapters.solidworks.Container.Archive import ContainerMo
 p=pathlib.Path(sys.argv[1]); scan=pathlib.Path(sys.argv[2]); assert hashlib.sha256((p/'Documents.json').read_bytes()).hexdigest()=='9040d38e610a0cddb7c89704f264bd05ce0cc50c8380823d70f2176a024a1e53'; assert hashlib.sha256(scan.read_bytes()).hexdigest()=='f8b189d6339cb136156e001d41855fb0a502e144403f0c0d8600f56abec4dec0'; docs=json.loads((p/'Documents.json').read_text(encoding='utf-8'))['documents']; assets={a['path']:a for a in json.loads((r/'re/automation/Corpus.json').read_text(encoding='utf-8'))['assets']}; rows=json.loads(scan.read_text(encoding='utf-8')); groups=collections.defaultdict(list)
 for x in rows:
  if len(x['ops'])==1 and x['raw']:groups[x['name']].append(x)
-counts=collections.Counter(); examples=[]
+counts=collections.Counter(); versions=collections.Counter(); examples=[]
 with open_blob_batch(r) as b:
  for path in docs:
   raw=(p/docs[path]["directory"]/"document.json").read_bytes()
   assert hashlib.sha256(raw).hexdigest()==docs[path]["sha256"]["document.json"]
   items=groups.get(path.split('/')[-1]);
   if not items or path not in assets:continue
-  ar=SldprtArchive.FromBytes(read_pinned_blob(b,assets[path])); model=NativePartModel(ar,None)
+  ar=SldprtArchive.FromBytes(read_pinned_blob(b,assets[path])); versions[ContainerMo(ar.streams)]+=len(items); model=NativePartModel(ar,None)
   for x in items:
    sk=next((v for v in model.sketches if v.object_id==x['sk']),None)
    if not sk:continue
@@ -37,4 +37,4 @@ with open_blob_batch(r) as b:
    if d.value_mm is None or not math.isclose(radius*ratio,d.value_mm,rel_tol=1e-9,abs_tol=1e-8): counts['value mismatch']+=1;continue
    if len(a.data)<102 or a.data[86:102]!=bytes.fromhex('feffffff'*4): counts['arc framing mismatch']+=1; continue
    counts['candidate']+=1; examples.append((path.split('/')[-1],sk.object_id,d.name,d.kind,d.value_mm,slot,round(radius,6),at,a.offset))
-print(counts);print('\n'.join(map(str,examples)))
+print(counts);print('versions',versions);print('\n'.join(map(str,examples)))

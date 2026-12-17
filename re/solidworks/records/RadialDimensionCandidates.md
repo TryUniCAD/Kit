@@ -49,15 +49,44 @@ tags. Fourteen streams refused the trial. The seeds are not obtained from a
 verified enclosing archive cursor, so these 128 are not independently typed
 and this result must not drive production binding.
 
+Every retained row belongs to an archive version 14000 part. The linked typed
+reader `ReadNativeLink` accepts version 19000 only and refuses the ABRAZADERA
+sample before traversal. A diagnostic attempt to apply its 19000 header grammar
+to that older sample stopped on unresolved object reference 15, so it did not
+supply a valid parent map. That version substitution is not a supported read.
+
 In the ABRAZADERA sample, the two same-name records have the same local arc
 handle but different stored scalars: 0.18482742898595117 m in the first
 state and 0.09144 m in the second. Treating equal values as a prerequisite
 would reject this example. The exact interpretation of the first scalar and
 the missing byte relative to `ReadDimFields` remain unproved.
 
+## Independent 14000 trace control
+
+The retained `SegmentsVendorCojinete.json` trace independently records the
+class allocations for the pinned COJINETE INFERIOR source. `RadialTraceCheck.py`
+checks all 573 trace tags against its decompressed resolved-feature stream,
+reconstructs the classes declared within the trace, and checks their 94
+subsequent class references. The source blob SHA-256 is
+`c9834f264bec844a19b605246f907f44104c5b97773938b124a93cef6c65fb90`; the
+resolved stream SHA-256 is
+`4772e6efceed53404c3db8bdbb79b1e78419fcd92d38c07f1baf6a83192e3ae7`.
+The trace SHA-256 is
+`762f746d61456152294b1a324166ba3967bfdc12ef1e27c5ce5db63f23829c4b`.
+
+The traced definitions bind `sgArcHandle` to class index 199, `sgCircleDim`
+to 207, and `sgEntHandle` to 213. The two retained sketch 25 driving rows
+select slots 1 and 0: D1 is 66 mm with candidate radius 33 mm, and D2 is
+64 mm with candidate radius 32 mm. Their handle tags at 8660 and 8946 are
+traced as `sgArcHandle`; their second handles at 8672 and 8958 are traced as
+`sgEntHandle`. The conditional replay independently infers the same two class
+indices on this control. This corroborates the local hypothesis for that
+source only; the trace is not a production class map or a general decoder.
+
 Run with the source-pinned checkout and its Python environment:
 
 ```text
 python -B re/solidworks/RadialCandidateSurvey.py D:/Cg27A/UnifiedProxies01 D:/Cg27A/TypedDistanceScan01.json
 python -B re/solidworks/RadialAllocationHypothesis.py D:/Cg27A/UnifiedProxies01 D:/Cg27A/TypedDistanceScan01.json
+python -B re/solidworks/RadialTraceCheck.py
 ```
