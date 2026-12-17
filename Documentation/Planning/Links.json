@@ -1063,6 +1063,21 @@
       "Blocker": "Previously discarded errors cannot be recovered; trusted deployment remains separate"
     },
     {
+      "Id": "TrustedCodeqlTransition",
+      "Name": "Bounded trusted CodeQL workflow transition",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex T3 trusted-codeql-stage-one",
+      "Runner": "OpenAI",
+      "Area": "CI",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Operations/TrustedCodeqlTransition.md",
+      "Branch": "codex/trusted-codeql-stage-one",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/610",
+      "Exit": "Process-boundary provenance checks and current-head CI and configured approval; queue acceptance remains separate",
+      "Blocker": "Live rollout and target PR acceptance remain unverified"
+    },
+    {
       "Id": "CliAutomaticWorkflow",
       "Name": "Automatic catalogue workflow and cross platform native verification hosts",
       "Status": "checking",
