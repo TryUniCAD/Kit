@@ -129,6 +129,12 @@ def BindRuleRefsMut(
             "distance_x" if Dimension.AxisClass == "sgPntPntHorDist" else "distance_y"
         )
     Radial = Dimension is not None and Dimension.kind in {"diameter", "radius"}
+    if (
+        Radial
+        and len(RuleValue.references) == 1
+        and RuleValue.references[0].startswith("native:")
+    ):
+        References = []
     if not References and Radial and Dimension is not None and len(Dimensions) == 1:
         CircleId = RadialTarget(Dimension, RuleValue, ContextMut.MarkerCircles)
         if CircleId is not None:

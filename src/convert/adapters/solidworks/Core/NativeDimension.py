@@ -20,3 +20,4 @@ class NativeDimension:
     TypedOwner: Mapping[str, object] | None = None
     SegmentIndices: tuple[int, int] | None = None
     AxisClass: str | None = None
+    CircleOffset: int | None = None

@@ -241,3 +241,43 @@ def CheckNestedLink(TmpPath: FilePath) -> None:
         == 41
     )
     assert Receipt["portable_complete"] is False
+
+
+# equal radii and overlapping point handles require slot-specific diameter references
+def CheckDiameterSlots(TmpPath: FilePath) -> None:
+    Asset = (
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+        "MULTIPLE DE ESCAPE.SLDPRT"
+    )
+    Target = TmpPath / "DiameterSlots"
+    Result = DirectReader(
+        TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
+    )
+    assert Result.returncode == 0, Result.stderr
+    Document = DecodeJson((Target / "document.json").read_bytes())
+    Sketch = next(
+        Item
+        for Item in Document["sketches"]["$tuple"]
+        if Item["attributes"]["native_object_id"] == 133
+    )
+    Circles = [
+        Entity
+        for Entity in Sketch["entities"]["$tuple"]
+        if Entity["geometry"]["$type"] == "CircleGeometry"
+    ]
+    assert len(Circles) == 8
+    Rules = {Item["id"]: Item for Item in Sketch["constraints"]["$tuple"]}
+    for Slot, Circle in enumerate(Circles):
+        Rule = Rules[f"sldprt:constraint:133:dimension:D{2 * (Slot + 1)}"]
+        assert Rule["kind"] == "diameter"
+        assert Rule["attributes"]["native_references"]["$tuple"] == [
+            f"native:8102:{Slot}"
+        ]
+        assert Circle["attributes"]["object_index"] == Slot + 1
+        assert abs(Circle["geometry"]["radius"] * 2 - 6) < 1e-9
+        assert [Ref["entity_id"] for Ref in Rule["references"]["$tuple"]] == [
+            Circle["id"]
+        ]
+    assert (
+        DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
+    )
