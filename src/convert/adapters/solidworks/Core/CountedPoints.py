@@ -175,3 +175,45 @@ def HasVertexFrame(StreamData: bytes, EntryValue: NativeMarker, Label: int) -> b
         and Handle not in (Wrapper, Reference, Component)
         and RawData[Index + 2 : Index + 5] == bytes.fromhex("020000")
     )
+
+
+# spatial points must consume a complete member inside a counted point table
+def SpatialPoints(
+    StreamData: bytes, Markers: Sequence[NativeMarker], Start: int
+) -> dict[int, tuple[int, tuple[float, ...]]]:
+    if not Markers or Markers[0].offset < Start + 14:
+        return {}
+    Count = int(UnpackFrom("<i", StreamData, Markers[0].offset - 14)[0])
+    if not 0 < Count < len(Markers):
+        return {}
+    Lines = int(UnpackFrom("<i", StreamData, Markers[Count].offset - 14)[0])
+    if not 0 <= Lines <= len(Markers) - Count:
+        return {}
+    Points = Markers[:Count]
+    Multiplicity = Counter(Point.object_index for Point in Points)
+    Result: dict[int, tuple[int, tuple[float, ...]]] = {}
+    for SlotIndex, Point in enumerate(Points):
+        if (
+            Point.length != 166
+            or Point.object_index is None
+            or Point.object_index <= 0
+            or Multiplicity[Point.object_index] != 1
+            or Point.data[21:23] != bytes(2)
+            or Point.data[35:37] != bytes(2)
+            or Point.data[64:66] != b"\x0e\x00"
+        ):
+            continue
+        Cursor = SketchArchive(ArchiveCursor(StreamData, Point.offset - 10, 1, {}, {}))
+        try:
+            Identity, Tally, Coordinates = ReadPointMut(Cursor, Dimension=3)
+        except ArchiveError:
+            continue
+        if (
+            Cursor.Offset == Point.offset + 156
+            and not Cursor.PointReferences
+            and Identity == Point.object_index
+            and Tally == Point.native_kind
+            and Tally >= 0
+        ):
+            Result[Point.offset] = (SlotIndex, Coordinates)
+    return Result
