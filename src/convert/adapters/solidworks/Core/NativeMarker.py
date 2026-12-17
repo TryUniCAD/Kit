@@ -23,3 +23,4 @@ class NativeMarker:
     CountedConstruction: bool = False
     PointSlot: int | None = None
     OriginOwner: int | None = None
+    ProxyMetres: tuple[float, float] | None = None

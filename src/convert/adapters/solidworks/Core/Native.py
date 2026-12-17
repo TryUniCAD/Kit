@@ -30,7 +30,7 @@ from convert.adapters.solidworks.Core.NativeDimension import (
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker as NativeMarker
 from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
 from convert.adapters.solidworks.Core.ConstructionLines import ConstructionLines
-from convert.adapters.solidworks.Core.CountedPoints import CountedPoints
+from convert.adapters.solidworks.Core.CountedPoints import CountedPoints, ProxyPoints
 from convert.adapters.solidworks.Core.Dimensions.CountedArc import CountedArc
 from convert.adapters.solidworks.Core.Dimensions.CenterDistances import CenterDistances
 from convert.adapters.solidworks.Core.Dimensions.LinePairDrivers import LinePairDrivers
@@ -3071,6 +3071,7 @@ def DecodeSketch(
     Projected = ProjectedEdges(DataValue, Markers, Start)
     Construction = ConstructionLines(DataValue, Markers, Start)
     PointSlots = CountedPoints(DataValue, Markers, Start)
+    Proxies = ProxyPoints(DataValue, Markers, Start)
     Owners = OriginPoints(DataValue, Markers, Start, Dimensions, Origins)
     NormalizedMarkers = tuple(
         (
@@ -3101,6 +3102,9 @@ def DecodeSketch(
                 CountedConstruction=Marker.offset in Construction,
                 PointSlot=PointSlots.get(Marker.offset),
                 OriginOwner=Owners.get(Marker.offset),
+                ProxyMetres=(
+                    Proxies.get(Marker.offset) if Marker.offset not in Owners else None
+                ),
             )
             for Marker in Markers
         )

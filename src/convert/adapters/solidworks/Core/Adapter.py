@@ -2930,6 +2930,7 @@ def SketchMarkers(
             if Index in ProjectedPoints
             or Marker.PointSlot is not None
             or Marker.OriginOwner is not None
+            or Marker.ProxyMetres is not None
             else (
                 "line"
                 if Index in DatumIndices
@@ -3100,6 +3101,9 @@ def MarkerLinear(
     CoordinatesByIndex: tuple[tuple[float, float] | None, ...],
     ResolvedSemantic: str,
 ) -> tuple[GeomKind, KGeometryTypes] | None:
+    if Marker.ProxyMetres is not None:
+        XProxy, YProxy = Marker.ProxyMetres
+        return (GeomKind.POINT, PointGeom(VectorTwo(XProxy * 1000, YProxy * 1000)))
     if Marker.OriginOwner is not None:
         XValue, YValue = Struct.unpack_from("<dd", Marker.data, len(Marker.data) - 76)
         return (GeomKind.POINT, PointGeom(VectorTwo(XValue * 1000, YValue * 1000)))
@@ -3228,6 +3232,14 @@ def MarkerEntity(
                         "record_data": Marker.data[:-10],
                     }
                     if Marker.OriginOwner is not None
+                    else {}
+                ),
+                **(
+                    {
+                        "external_point_metres": Marker.ProxyMetres,
+                        "record_data": Marker.data,
+                    }
+                    if Marker.ProxyMetres is not None
                     else {}
                 ),
                 "marker_prefix": Marker.prefix,

@@ -393,3 +393,30 @@ def CheckSupplementary(TmpPath: FilePath) -> None:
     assert (
         DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
     )
+
+
+# external point coordinates can be measured locally while the source dependency remains unresolved
+def CheckProxyPoint(TmpPath: FilePath) -> None:
+    Asset = (
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+        "10MM x 20MM x 13MM head 316 Stainless Steel Socket Head Screw.SLDPRT"
+    )
+    Target = TmpPath / "Proxy"
+    Result = DirectReader(
+        TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
+    )
+    assert Result.returncode == 0, Result.stderr
+    Document = DecodeJson((Target / "document.json").read_bytes())
+    Point = next(
+        Item
+        for Sketch in Document["sketches"]["$tuple"]
+        for Item in Sketch["entities"]["$tuple"]
+        if Item["id"] == "sldprt:sketch:145:native:12992"
+    )
+    assert Point["geometry"]["$type"] == "PointGeometry"
+    assert Point["geometry"]["point"]["y"] == 4.0
+    assert Point["attributes"]["external_point_metres"]["$tuple"] == [0.0, 0.004]
+    assert Point["attributes"]["record_data"]["$bytes"]
+    assert (
+        DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
+    )
