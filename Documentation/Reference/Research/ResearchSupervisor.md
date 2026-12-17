@@ -495,3 +495,5 @@ See [working fillet radius learning](../../Changes/Research/Workers/SolidWorks/D
 [Structural fillet replay](../../Changes/Research/Workers/SolidWorks/Documents/StructuralFilletReplay.md) records unverified readings for additional owners.
 
 [Native fillet comparisons](../../Changes/Research/Workers/SolidWorks/Documents/NativeFilletComparison.md) bind working predictions to a separate pinned capture.
+
+Omit the comparison report to enable [automatic radius evidence selection](../../Changes/Research/Workers/SolidWorks/Documents/AutomaticRadiusEvidence.md).
