@@ -5,7 +5,7 @@ distance survey retained 214 unbound one-handle records. Its local inventory
 `D:/Cg27A/TypedDistanceScan01.json` has SHA-256
 `f8b189d6339cb136156e001d41855fb0a502e144403f0c0d8600f56abec4dec0`.
 The associated `UnifiedProxies01/Documents.json` has SHA-256
-`9040d38e610a0cdddb7c89704f264bd05ce0cc50c8380823d70f2176a024a1e53`.
+`9040d38e610a0cddb7c89704f264bd05ce0cc50c8380823d70f2176a024a1e53`.
 The survey reads the original corpus blobs and verifies each retained document
 hash before using its snapshot. It uses no native CAD runtime.
 
