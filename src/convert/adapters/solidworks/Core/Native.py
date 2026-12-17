@@ -54,6 +54,12 @@ from convert.adapters.solidworks.Core.Inch.InchOffsets import InchOffsets
 from convert.adapters.solidworks.Core.Inch.PairedInchDiameter import PairedInchDiameter
 from convert.adapters.solidworks.Core.Dimensions.RoundedDiameter import RoundedDiameter
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
+from convert.adapters.solidworks.Core.Dimensions.RefineFinish import (
+    FinishLength,
+    KFinishLayouts,
+    RefineFinish,
+)
+from convert.adapters.solidworks.Core.Dimensions.ChamferMode import ChamferMode
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineLoop import LineLoop
 from interchange.geometry.Models.Transform import Transform
 from convert.adapters.solidworks.Core.Dimensions.CountValue import CountValue
@@ -923,9 +929,11 @@ def DecodeFinish(
         if Record is not None
         else (None, None, None)
     )
-    DimensionKind = {"fillet": "radius", "chamfer": "distance", "shell": "thickness"}[
-        FeatureType
-    ]
+    ModeValue, AngleValue = (
+        ChamferMode(Feature.dimensions, Fields[0])
+        if FeatureType == "chamfer"
+        else (None, None)
+    )
     Operation = NativeOperation(
         object_id=Feature.object_id,
         name=Feature.name,
@@ -934,13 +942,11 @@ def DecodeFinish(
         dependencies=Dependencies,
         native_offset=Feature.native_offset or 0,
         native_end=Feature.native_end or len(StateData.Resolved),
-        length_mm=(
-            DimensionValue(Feature.dimensions, DimensionKind)
-            if FeatureType != "fillet"
-            else None
+        length_mm=FinishLength(
+            Feature.kind, Feature.class_name, Feature.dimensions, Feature.native_stream
         ),
         radius_mm=(
-            DimensionValue(Feature.dimensions, DimensionKind)
+            DimensionValue(Feature.dimensions, "radius")
             if FeatureType == "fillet"
             else None
         ),
@@ -952,7 +958,8 @@ def DecodeFinish(
         selection_offsets=tuple((Selection[0] for Selection in Selections)),
         selected_local_ids=tuple((Selection[2] for Selection in Selections)),
         selection_kind="face" if FeatureType == "shell" else "edge",
-        mode="equal_distance" if FeatureType == "chamfer" and Fields[0] == 1 else None,
+        mode=ModeValue,
+        angle_degrees=AngleValue,
         native_stream=StateData.StreamName,
         selection_references=tuple(
             ((Selection[1], Selection[2]) for Selection in Selections)
@@ -1620,6 +1627,7 @@ def BuildNativeList(
                 native_stream=ResolvedStream,
             )
         )
+        NativeFeatures[-1] = BindFinish(NativeFeatures[-1], Owned, Display)
     return (RecordById, ScalarOwner, NativeFeatures, InchByOwner)
 
 
@@ -1709,6 +1717,29 @@ def BindSketchDims(
                 Display.Decimals,
             )
     return Dimensions
+
+
+# native feature construction needs a separate owner for applying the finish dimension result
+def BindFinish(
+    Feature: NativeFeature,
+    Owned: tuple[NativeScalar, ...],
+    Display: LinearDisplay | None,
+) -> NativeFeature:
+    Layout = KFinishLayouts.get((Feature.kind.casefold(), Feature.class_name))
+    if Layout is None or Feature.native_offset is None or Display is None:
+        return Feature
+    return Replace(
+        Feature,
+        dimensions=RefineFinish(
+            Feature.dimensions,
+            Owned,
+            Display,
+            Feature.data,
+            Feature.native_offset,
+            Feature.native_stream,
+            Layout,
+        ),
+    )
 
 
 # dimension rebinding owns child scalar recovery for native features
@@ -2103,7 +2134,7 @@ def ParseDimension(NameValue: str, TextValue: str) -> NativeDimension:
             if TextValue.lstrip().startswith("R")
             else (
                 "angle"
-                if "°" in TextValue or "deg" in TextValue.casefold()
+                if "\u00b0" in TextValue or "deg" in TextValue.casefold()
                 else "length"
             )
         )

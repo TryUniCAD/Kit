@@ -233,6 +233,8 @@ flowchart LR
   DecoderOptimisations["DecoderOptimisations: Offline decoding optimisations and shared Fusion indexes"]
   B04-SW2026-PARTPROPS-EMPTY["B04-SW2026-PARTPROPS-EMPTY: Qualify empty advanced part property owners"]
   B04 --> B04-SW2026-PARTPROPS-EMPTY
+  A08c-FinishExtentOwnership["A08c-FinishExtentOwnership: Decode owned SOLIDWORKS finish dimensions"]
+  A08 --> A08c-FinishExtentOwnership
 ```
 
 Source gates and detailed child prerequisites remain binding.
