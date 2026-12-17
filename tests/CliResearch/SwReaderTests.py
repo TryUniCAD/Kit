@@ -308,6 +308,36 @@ def CheckDiameterSlots(TmpPath: FilePath) -> None:
     )
 
 
+# creation records must identify the same producer through the pinned reader process
+def CheckAxisHeader(TmpPath: FilePath) -> None:
+    Folder = "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+    Target = TmpPath / "AxisHeader"
+    Result = DirectReader(
+        TmpPath,
+        "SolidworksReader.py",
+        "--asset",
+        Folder + "CUIETA DE ENTRADA DE GASES.SLDPRT",
+        "--output",
+        str(Target),
+    )
+    assert Result.returncode == 0, Result.stderr
+    Document = DecodeJson((Target / "document.json").read_bytes())
+    AxisAttrs = {
+        Entity["attributes"]["axis_reference_offset"]: Entity["attributes"]
+        for Sketch in Document["sketches"]["$tuple"]
+        for Entity in Sketch["entities"]["$tuple"]
+        if "axis_reference_offset" in Entity["attributes"]
+    }
+    assert set(AxisAttrs) == {385467, 599515}
+    assert AxisAttrs[385467]["axis_source_offset"] == 244419
+    Creation = AxisAttrs[599515]
+    assert Creation["axis_source_feature_id"] == 875
+    assert Creation["axis_file_reference"] == 69
+    assert Creation["axis_time_word"] == 1547307194
+    assert Creation["axis_source_stream"] == "Contents/Config-0-ModelHeader"
+    assert Creation["axis_source_offset"] == 6442
+
+
 # directed sketch rays must preserve operand order and angular parameter units
 def CheckLineAngle(TmpPath: FilePath) -> None:
     Asset = (
