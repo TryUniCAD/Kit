@@ -31,7 +31,11 @@ from convert.adapters.solidworks.Core.NativeDimension import (
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker as NativeMarker
 from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
 from convert.adapters.solidworks.Core.ConstructionLines import ReadGuideLines
-from convert.adapters.solidworks.Core.CountedPoints import CountedPoints, ProxyPoints
+from convert.adapters.solidworks.Core.CountedPoints import (
+    CountedPoints,
+    CountedPoints3d,
+    ProxyPoints,
+)
 from convert.adapters.solidworks.Core.ProxyAxes import AxisReference, ProxyAxes
 from convert.adapters.solidworks.Core.Dimensions.CountedArc import CountedArc
 from convert.adapters.solidworks.Core.Dimensions.CenterDistances import CenterDistances
@@ -3132,6 +3136,7 @@ def DecodeSketch(
     Projected = ProjectedEdges(DataValue, Markers, Start)
     Construction = ReadGuideLines(DataValue, Markers, Start)
     PointSlots = CountedPoints(DataValue, Markers, Start)
+    Point3Slots = CountedPoints3d(DataValue, Markers, Start)
     Proxies = ProxyPoints(DataValue, Markers, Start)
     AxisOwners = ProxyAxes(DataValue, Markers, Proxies)
     Owners = OriginPoints(DataValue, Markers, Start, Dimensions, Origins, Proxies)
@@ -3148,21 +3153,31 @@ def DecodeSketch(
                 object_index=Marker.object_index,
                 local_id=(
                     Marker.object_index
-                    if Marker.offset in PointSlots or Marker.offset in Owners
+                    if Marker.offset in PointSlots
+                    or Marker.offset in Point3Slots
+                    or Marker.offset in Owners
                     else Marker.local_id
                 ),
                 coordinates_mm=Marker.coordinates_mm,
-                endpoint_indices=Marker.endpoint_indices,
+                endpoint_indices=(
+                    None if Marker.offset in Point3Slots else Marker.endpoint_indices
+                ),
                 construction=Marker.construction
                 or (
                     Marker.offset not in ProfileMarkers and Marker.semantic != "native"
                 ),
-                semantic=Marker.semantic,
+                semantic=("point" if Marker.offset in Point3Slots else Marker.semantic),
                 data=Marker.data,
                 coordinates_metres=Marker.coordinates_metres,
                 ProjectedHandles=Projected.get(Marker.offset),
                 CountedConstruction=Marker.offset in Construction,
                 PointSlot=PointSlots.get(Marker.offset),
+                Point3Slot=(
+                    Point3Slots[Marker.offset][0] if Marker.offset in Point3Slots else None
+                ),
+                Point3Metres=(
+                    Point3Slots[Marker.offset][1] if Marker.offset in Point3Slots else None
+                ),
                 OriginOwner=Owners.get(Marker.offset),
                 ProxyAxis=AxisOwners.get(Marker.offset),
                 ProxyMetres=(

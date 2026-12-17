@@ -22,6 +22,8 @@ class NativeMarker:
     ProjectedHandles: tuple[int, int] | None = None
     CountedConstruction: bool = False
     PointSlot: int | None = None
+    Point3Slot: int | None = None
+    Point3Metres: tuple[float, ...] | None = None
     OriginOwner: int | None = None
     ProxyMetres: tuple[float, float] | None = None
     ProxyOwner: tuple[int, int, int] | None = None
