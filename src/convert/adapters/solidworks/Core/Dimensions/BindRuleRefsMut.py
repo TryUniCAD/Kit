@@ -110,10 +110,13 @@ def BindRuleRefsMut(
         and Dimension.ParallelOffsets is not None
         and len(Dimensions) == 1
     ):
-        return (
-            ParallelRefs(Dimension, RuleValue, ContextMut.MarkerGeometry),
-            RuleValue.kind,
-        )
+        Pair = ParallelRefs(Dimension, RuleValue, ContextMut.MarkerGeometry)
+        if (
+            Pair
+            or Dimension.value_mm is None
+            or not ContextMut.Candidates.get(round(Dimension.value_mm, 9))
+        ):
+            return Pair, RuleValue.kind
     ResolvedRefs = [RefMap.get(RefValue) for RefValue in RuleValue.references]
     if (
         Dimension is not None

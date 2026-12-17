@@ -2043,7 +2043,7 @@ def ParseDimension(NameValue: str, TextValue: str) -> NativeDimension:
             if TextValue.lstrip().startswith("R")
             else (
                 "angle"
-                if "Â°" in TextValue or "deg" in TextValue.casefold()
+                if "°" in TextValue or "deg" in TextValue.casefold()
                 else "length"
             )
         )
@@ -3112,10 +3112,9 @@ def DecodeSketch(
     Dimensions = CenterDistances(
         DataValue, EndValue, NormalizedMarkers, Circles, Dimensions
     )
-    if not any(Profile.kind == "rectangle" for Profile in ProfileValues):
-        Dimensions = ParallelDrivers(
-            DataValue, Start, EndValue, NormalizedMarkers, Dimensions
-        )
+    Dimensions = ParallelDrivers(
+        DataValue, Start, EndValue, NormalizedMarkers, Dimensions
+    )
     ConstraintValues = Constraints(Feature, NormalizedMarkers, ProfileValues)
     return NativeSketch(
         object_id=Feature.object_id,
