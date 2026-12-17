@@ -134,7 +134,9 @@ def OriginPoints(
     ):
         return {}
     Anchor = StreamData[Index + len(KWrapper) : Index + len(KWrapper) + 171]
-    return MatchOriginsMut(StreamData, Markers, Dimensions, Count, Anchor, Owner, Proxies)
+    return MatchOriginsMut(
+        StreamData, Markers, Dimensions, Count, Anchor, Owner, Proxies
+    )
 
 
 # two dimension operands can prove only a single local origin identity
