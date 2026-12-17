@@ -83,6 +83,17 @@ traced as `sgArcHandle`; their second handles at 8672 and 8958 are traced as
 indices on this control. This corroborates the local hypothesis for that
 source only; the trace is not a production class map or a general decoder.
 
+A second retained 14000 trace covers Piston Ring KF. Its pinned source hash
+is `9a8cf4bc4d41512785c2aa3f18eafcd8a51296683eaff75a6bd9f3c8dfe23128`,
+its resolved stream hash is
+`273723a6e24c78bc4c52473adb5af800f4a2984930a1183ffca063b30469d1fd`,
+and the trace hash is
+`1fba317f904c439fea274f5352fea33a985d4ce37d6ecfdf7e33d3fbe9b82aff`.
+All 916 tags match the source, including 204 class references to definitions
+within the trace. Its type-15 D1 and D2 rows independently identify their
+`sgCircleDim`, `sgArcHandle`, and `sgEntHandle` classes. This second control
+does not establish the type-3 layout or recover a general parent map.
+
 Run with the source-pinned checkout and its Python environment:
 
 ```text

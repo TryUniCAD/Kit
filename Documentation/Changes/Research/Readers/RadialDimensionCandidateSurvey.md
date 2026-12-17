@@ -10,6 +10,6 @@ hashes. They do not execute a CAD application.
 At revision `750c714b32e5476aa2367f84e2f77034e17664e3`, the surveys reported
 198 geometric candidates, 16 unavailable group boundaries, and a conditional
 class-tag match for 128 rows in 23 streams. Both processes exited successfully.
-The independent version-14000 trace confirms class identities for two rows in
-one source, but the general class seeds and abbreviated header remain
+Independent version-14000 traces confirm class identities for four type-15 rows
+in two sources, but the general class seeds and abbreviated header remain
 hypotheses, not a basis for a production decoder rule or native acceptance.
