@@ -1,0 +1,850 @@
+{
+  "counts": {
+    "parts": 58,
+    "retained": 295,
+    "geometry": 45,
+    "conflicting_class": 123
+  },
+  "changes": [
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ESCAPE_DERECHO.SLDPRT",
+      "sldprt:constraint:182:dimension:D2",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BIELA.SLDPRT",
+      "sldprt:constraint:39:dimension:D13",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BIELA.SLDPRT",
+      "sldprt:constraint:39:dimension:D3",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BIELA.SLDPRT",
+      "sldprt:constraint:39:dimension:D10",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BIELA.SLDPRT",
+      "sldprt:constraint:215:dimension:D2",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "sldprt:constraint:61:dimension:D5",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "sldprt:constraint:61:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "sldprt:constraint:98:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "sldprt:constraint:98:dimension:D3",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "sldprt:constraint:332:dimension:D7",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "sldprt:constraint:332:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "sldprt:constraint:332:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "sldprt:constraint:378:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "sldprt:constraint:378:dimension:D1",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "sldprt:constraint:547:dimension:D1",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "sldprt:constraint:572:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "sldprt:constraint:605:dimension:D1",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CARTER.SLDPRT",
+      "sldprt:constraint:53:dimension:D2",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CARTER.SLDPRT",
+      "sldprt:constraint:141:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CARTER.SLDPRT",
+      "sldprt:constraint:141:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE TURBINA 1.SLDPRT",
+      "sldprt:constraint:57:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE TURBINA 1.SLDPRT",
+      "sldprt:constraint:57:dimension:D5",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE TURBINA 1.SLDPRT",
+      "sldprt:constraint:406:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE TURBINA 1.SLDPRT",
+      "sldprt:constraint:569:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE TURBINA 1.SLDPRT",
+      "sldprt:constraint:645:dimension:D3",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE TURBINA 1.SLDPRT",
+      "sldprt:constraint:734:dimension:Profundidad de perforador para roscar",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE TURBINA 1.SLDPRT",
+      "sldprt:constraint:734:dimension:Profundidad de rosca",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE TURBINA 1.SLDPRT",
+      "sldprt:constraint:735:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE TURBINA 1.SLDPRT",
+      "sldprt:constraint:735:dimension:D1",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE TURBINA 1.SLDPRT",
+      "sldprt:constraint:794:dimension:D9",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:138:dimension:D4",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:138:dimension:D3",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:167:dimension:D3",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:268:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:330:dimension:D9",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:330:dimension:D5",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:330:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:525:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:525:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:540:dimension:D3",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:540:dimension:D5",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:540:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:643:dimension:D2",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "sldprt:constraint:643:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT",
+      "sldprt:constraint:57:dimension:D5",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT",
+      "sldprt:constraint:57:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT",
+      "sldprt:constraint:406:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT",
+      "sldprt:constraint:569:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT",
+      "sldprt:constraint:645:dimension:D3",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT",
+      "sldprt:constraint:734:dimension:Profundidad de rosca",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT",
+      "sldprt:constraint:734:dimension:Profundidad de perforador para roscar",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT",
+      "sldprt:constraint:735:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT",
+      "sldprt:constraint:735:dimension:D1",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT",
+      "sldprt:constraint:794:dimension:D9",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:24:dimension:D2",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:48:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:73:dimension:D9",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:73:dimension:D10",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:165:dimension:D3",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:228:dimension:D7",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:228:dimension:D3",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:228:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:317:dimension:D3",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:317:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:345:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:407:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:483:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:699:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:810:dimension:D3",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:810:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:810:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:810:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:859:dimension:Profundidad de refrentado",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:859:dimension:Profundidad de taladro",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:877:dimension:D5",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:877:dimension:D15",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:877:dimension:D13",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:877:dimension:D7",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:877:dimension:D17",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:919:dimension:D11",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:919:dimension:D15",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "sldprt:constraint:919:dimension:D17",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:50:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:50:dimension:D6",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:77:dimension:D15",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:77:dimension:D16",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:181:dimension:D3",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:181:dimension:D5",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:181:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:181:dimension:D9",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:211:dimension:Profundidad de refrentado",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:211:dimension:Profundidad de taladro",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:216:dimension:D3",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:216:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:216:dimension:D5",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:216:dimension:D6",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:444:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:511:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:532:dimension:D15",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:532:dimension:D11",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:582:dimension:D11",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "sldprt:constraint:582:dimension:D15",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT",
+      "sldprt:constraint:79:dimension:D3",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT",
+      "sldprt:constraint:347:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT",
+      "sldprt:constraint:347:dimension:D5",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT",
+      "sldprt:constraint:387:dimension:D10",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT",
+      "sldprt:constraint:387:dimension:D8",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT",
+      "sldprt:constraint:387:dimension:D3",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT",
+      "sldprt:constraint:387:dimension:D7",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT",
+      "sldprt:constraint:387:dimension:D5",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT",
+      "sldprt:constraint:387:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT",
+      "sldprt:constraint:317:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ESCAPE.SLDPRT",
+      "sldprt:constraint:133:dimension:D15",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ESCAPE.SLDPRT",
+      "sldprt:constraint:133:dimension:D11",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PISTO\u0301N.SLDPRT",
+      "sldprt:constraint:35:dimension:D9",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PISTO\u0301N.SLDPRT",
+      "sldprt:constraint:35:dimension:D3",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PISTO\u0301N.SLDPRT",
+      "sldprt:constraint:35:dimension:D7",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RESORTE DE VA\u0301LVULA.SLDPRT",
+      "sldprt:constraint:103:dimension:D1",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RUEDA DE TURBINA.SLDPRT",
+      "sldprt:constraint:66:dimension:D9",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RUEDA DE TURBINA.SLDPRT",
+      "sldprt:constraint:66:dimension:D5",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RUEDA DE TURBINA.SLDPRT",
+      "sldprt:constraint:66:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 18mm.SLDPRT",
+      "sldprt:constraint:94:dimension:Profundidad de refrentado",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 18mm.SLDPRT",
+      "sldprt:constraint:94:dimension:Profundidad de taladro",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 36mm.SLDPRT",
+      "sldprt:constraint:63:dimension:Profundidad de refrentado",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 36mm.SLDPRT",
+      "sldprt:constraint:63:dimension:Profundidad de taladro",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 38mm.SLDPRT",
+      "sldprt:constraint:66:dimension:Profundidad de refrentado",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 38mm.SLDPRT",
+      "sldprt:constraint:66:dimension:Profundidad de taladro",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOMBRERETE DE BIELA.SLDPRT",
+      "sldprt:constraint:25:dimension:D1",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE ARBOL DE LEVAS.SLDPRT",
+      "sldprt:constraint:137:dimension:Profundidad de refrentado",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE ARBOL DE LEVAS.SLDPRT",
+      "sldprt:constraint:137:dimension:Profundidad de taladro",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:26:dimension:D4",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:26:dimension:D1",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:51:dimension:D2",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:79:dimension:D1",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:112:dimension:D7",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:112:dimension:D5",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:112:dimension:D6",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:112:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:112:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:145:dimension:Profundidad de taladro",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:145:dimension:Profundidad de refrentado",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:167:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:167:dimension:D3",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA DERECHO.SLDPRT",
+      "sldprt:constraint:244:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:47:dimension:D4",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:47:dimension:D1",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:75:dimension:D2",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:97:dimension:D7",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:97:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:97:dimension:D8",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:97:dimension:D9",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:97:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:130:dimension:Profundidad de refrentado",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:130:dimension:Profundidad de taladro",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:132:dimension:D3",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:132:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:155:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:155:dimension:D3",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "sldprt:constraint:215:dimension:D1",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA RECTANGULAR DE LA CUBIERTA DE LA TURBINA.SLDPRT",
+      "sldprt:constraint:57:dimension:D5",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA RECTANGULAR DE LA CUBIERTA DE LA TURBINA.SLDPRT",
+      "sldprt:constraint:57:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA RECTANGULAR DE LA CUBIERTA DE LA TURBINA.SLDPRT",
+      "sldprt:constraint:406:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA RECTANGULAR DE LA CUBIERTA DE LA TURBINA.SLDPRT",
+      "sldprt:constraint:569:dimension:D2",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA RECTANGULAR DE LA CUBIERTA DE LA TURBINA.SLDPRT",
+      "sldprt:constraint:734:dimension:Profundidad de rosca",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA RECTANGULAR DE LA CUBIERTA DE LA TURBINA.SLDPRT",
+      "sldprt:constraint:734:dimension:Profundidad de perforador para roscar",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA RECTANGULAR DE LA CUBIERTA DE LA TURBINA.SLDPRT",
+      "sldprt:constraint:735:dimension:D1",
+      "geometry"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA RECTANGULAR DE LA CUBIERTA DE LA TURBINA.SLDPRT",
+      "sldprt:constraint:735:dimension:D4",
+      "conflicting_class"
+    ],
+    [
+      "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TURBINA.SLDPRT",
+      "sldprt:constraint:91:dimension:D12",
+      "conflicting_class"
+    ]
+  ]
+}

@@ -210,3 +210,9 @@ does not by itself identify an operation's selected axis.
 The [point reader](../../Changes/Solidworks/Inspection/Presentation/CountedSketchPoints.md)
 reports a table slot separately from the native member identity.
 Inspect the source span for the complete typed record.
+
+## Point distance checks
+
+Inspect native references on an empty distance binding. The
+[operand checks](../../Changes/Solidworks/Inspection/Presentation/DistanceOperands.md)
+preserve conflicting classes and inconsistent measurements for research.
