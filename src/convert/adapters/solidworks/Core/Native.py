@@ -283,10 +283,14 @@ class DecodeState:
     LatestPlaneId: int
     LatestUnframed: int | None
     PlaneOwners: dict[int, tuple[int, int, int] | None]
-    ScalarGroups: dict[int, tuple[NativeScalar, ...]] = Field(default_factory=dict)
+    ScalarGroups: dict[int, tuple[NativeScalar, ...]] = Field(
+        default_factory=dict[int, tuple[NativeScalar, ...]]
+    )
     DisplayUnits: LinearDisplay | None = None
     RelatedConfiguration: bytes = b""
-    RelatedPointTables: dict[int, tuple[int, ...]] = Field(default_factory=dict)
+    RelatedPointTables: dict[int, tuple[int, ...]] = Field(
+        default_factory=dict[int, tuple[int, ...]]
+    )
 
 
 # plane state handling preserves the latest framed support context

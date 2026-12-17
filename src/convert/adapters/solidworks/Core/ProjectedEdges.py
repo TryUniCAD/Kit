@@ -23,7 +23,8 @@ def LineLayout(Stream: bytes, End: int) -> bool:
     After = Owner + len(KLineClass)
     if After == End:
         return True
-    LineId, PointId = UnpackFrom("<HH", Stream, End - 2)
+    ClassIds: tuple[int, int] = UnpackFrom("<HH", Stream, End - 2)
+    LineId, PointId = ClassIds
     if not 0x8000 <= LineId < 0xFFFF:
         return False
     if Stream.startswith(KPointClass, After):
