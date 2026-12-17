@@ -3173,7 +3173,7 @@ def MarkerGeometry(
     CoordinatesByIndex: tuple[tuple[float, float] | None, ...],
     ResolvedSemantic: str,
 ) -> tuple[GeomKind, KGeometryTypes]:
-    if Marker.Point3Metres is not None:
+    if Marker.SpatialMetres is not None:
         return (GeomKind.NATIVE, NativeMarkerA(Marker, "point"))
     Linear = MarkerLinear(
         Marker, CoordinatesByPrefix, CoordinatesByIndex, ResolvedSemantic
@@ -3289,11 +3289,11 @@ def MarkerEntity(
                 ),
                 **(
                     {
-                        "point_slot": Marker.Point3Slot,
-                        "point_metres_3d": Marker.Point3Metres,
+                        "point_slot": Marker.SpatialSlot,
+                        "point_metres_3d": Marker.SpatialMetres,
                         "point_3d_status": "partial",
                     }
-                    if Marker.Point3Metres is not None
+                    if Marker.SpatialMetres is not None
                     else {}
                 ),
                 "marker_prefix": Marker.prefix,
@@ -3553,8 +3553,8 @@ def NativeMarkerA(Marker: NativeMarker, EntityType: str | None = None) -> Native
                 "endpoint_indices": Marker.endpoint_indices,
                 "record_data": Marker.data,
                 **(
-                    {"point_metres_3d": Marker.Point3Metres}
-                    if Marker.Point3Metres is not None
+                    {"point_metres_3d": Marker.SpatialMetres}
+                    if Marker.SpatialMetres is not None
                     else {}
                 ),
             }

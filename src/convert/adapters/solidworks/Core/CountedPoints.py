@@ -178,7 +178,7 @@ def HasVertexFrame(StreamData: bytes, EntryValue: NativeMarker, Label: int) -> b
 
 
 # spatial points must consume a complete member inside a counted point table
-def CountedPoints3d(
+def SpatialPoints(
     StreamData: bytes, Markers: Sequence[NativeMarker], Start: int
 ) -> dict[int, tuple[int, tuple[float, ...]]]:
     if not Markers or Markers[0].offset < Start + 14:
@@ -192,7 +192,7 @@ def CountedPoints3d(
     Points = Markers[:Count]
     Multiplicity = Counter(Point.object_index for Point in Points)
     Result: dict[int, tuple[int, tuple[float, ...]]] = {}
-    for Slot, Point in enumerate(Points):
+    for SlotIndex, Point in enumerate(Points):
         if (
             Point.length != 166
             or Point.object_index is None
@@ -215,5 +215,5 @@ def CountedPoints3d(
             and Tally == Point.native_kind
             and Tally >= 0
         ):
-            Result[Point.offset] = (Slot, Coordinates)
+            Result[Point.offset] = (SlotIndex, Coordinates)
     return Result
