@@ -346,6 +346,7 @@ These limits are intentional for A08a:
 
 ## Related information
 
+- [Circle center to line distances](../../Changes/Solidworks/Inspection/Parts/CenterDistances.md)
 - [Counted sketch diameter ownership](../../Changes/Solidworks/Inspection/Parts/DiameterSlots.md)
 - [Parallel research sessions](ParallelSessions.md)
 - [Durable research controller](ResearchController.md)
