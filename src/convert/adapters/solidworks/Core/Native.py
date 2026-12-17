@@ -38,7 +38,7 @@ from convert.adapters.solidworks.Core.Dimensions.CircleDriver import (
     CircleDriver,
     CircleTable,
 )
-from convert.adapters.solidworks.Core.OriginPoints import OriginPoints
+from convert.adapters.solidworks.Core.OriginPoints import KOriginHandle, OriginPoints
 from convert.adapters.solidworks.Core.PolylineTable import PolylineTable
 from convert.adapters.solidworks.Core.Dimensions.InlineAxis import InlineAxis
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
@@ -344,6 +344,18 @@ def ApplySketchMut(StateData: DecodeState, Feature: NativeFeature) -> None:
         SupportSource=SupportSource,
         UnframedSupportPlaneId=UnframedSupport,
     )
+    if any(Item.ProxyMetres is not None for Item in StateData.LatestSketch.markers):
+        StateData.LatestSketch = Replace(
+            StateData.LatestSketch,
+            markers=tuple(
+                (
+                    Replace(Item, ProxyOwner=ProxyTarget(StateData, Item, SketchStart))
+                    if Item.ProxyMetres is not None
+                    else Item
+                )
+                for Item in StateData.LatestSketch.markers
+            ),
+        )
     NativeIndex = StateData.NativeIndexById[Feature.object_id]
     StateData.NativeFeatures[NativeIndex] = Replace(
         StateData.NativeFeatures[NativeIndex],
@@ -5219,3 +5231,75 @@ RepairPlaneIds = RepairPlaneIMut
 
 # this binding exists because shared behavior needs one stable value
 SamePoint = IsSamePoint
+
+
+# only local wrappers with a matching earlier feature and independent named point can own a proxy
+def ProxyTarget(
+    State: DecodeState, Item: NativeMarker, Start: int
+) -> tuple[int, int, int] | None:
+    Data = Item.data
+    Label = Data.find(bytes.fromhex("fffeff"), 37)
+    if Label not in (212, 236) or Data[Label - 10 : Label] != bytes(10):
+        return None
+    Tags = Struct.unpack_from("<4H", Data, 35)
+    Handle, Slot, Parent, Flags = Struct.unpack_from("<HHii", Data, 130)
+    if (
+        not all(0x8000 < Tag < 0xFFFF for Tag in (*Tags, Handle))
+        or len(set((*Tags, Handle))) != 5
+        or Tags[1] != Tags[0] + 2
+        or Tags[2] != Tags[0] + 4
+        or Data[43:46] != bytes.fromhex("020000")
+        or Parent != -1
+        or Flags != 0
+    ):
+        return None
+    Owner = int(Struct.unpack_from("<I", Data, 122)[0])
+    Text = Data[Label + 4 : Label + 4 + 2 * Data[Label + 3]].decode("utf-16le")
+    Point, _, Name = Text.partition("@")
+    Prefix = Point.rstrip("0123456789")
+    Number = Point[len(Prefix) :]
+    if not Prefix or not Number or not Name:
+        return None
+    Candidates = [
+        Feature
+        for Feature in State.NativeFeatures
+        if Feature.object_id == Owner and Feature.native_stream == State.StreamName
+    ]
+    if len(Candidates) != 1:
+        return None
+    Feature = Candidates[0]
+    if Feature.name != Name or Feature.native_end is None or Feature.native_end > Start:
+        return None
+    if IsOriginFeature(Feature):
+        if (
+            Slot == 0
+            and Number == "1"
+            and Feature.native_offset is not None
+            and State.Resolved.count(
+                KOriginHandle, Feature.native_offset, Feature.native_end
+            )
+            == 1
+        ):
+            return Owner, 0, 1
+        return None
+    Sketches = [
+        Sketch
+        for Sketch in State.Sketches
+        if Sketch.object_id == Owner and Sketch.native_stream == State.StreamName
+    ]
+    if len(Sketches) != 1 or Sketches[0].name != Name:
+        return None
+    Markers = Sketches[0].markers
+    if not Markers or Markers[0].offset < Sketches[0].native_offset + 14:
+        return None
+    Count = Struct.unpack_from("<i", State.Resolved, Markers[0].offset - 14)[0]
+    if not 0 <= Slot < Count <= len(Markers):
+        return None
+    Target = Markers[Slot].object_index
+    if (
+        Target is None
+        or str(Target) != Number
+        or sum(M.object_index == Target for M in Markers[:Count]) != 1
+    ):
+        return None
+    return Owner, int(Slot), Target

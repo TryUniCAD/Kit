@@ -24,3 +24,4 @@ class NativeMarker:
     PointSlot: int | None = None
     OriginOwner: int | None = None
     ProxyMetres: tuple[float, float] | None = None
+    ProxyOwner: tuple[int, int, int] | None = None

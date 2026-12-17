@@ -420,3 +420,32 @@ def CheckProxyPoint(TmpPath: FilePath) -> None:
     assert (
         DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
     )
+
+
+# external handles use counted point slots even when the target object numbers differ
+def CheckPointOwners(TmpPath: FilePath) -> None:
+    Asset = (
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+        "CUIETA DE ENTRADA DE GASES.SLDPRT"
+    )
+    Target = TmpPath / "PointOwners"
+    Result = DirectReader(
+        TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
+    )
+    assert Result.returncode == 0, Result.stderr
+    Document = DecodeJson((Target / "document.json").read_bytes())
+    Links = {
+        Item["id"]: (
+            Item["attributes"]["external_feature_id"],
+            Item["attributes"]["external_point_slot"],
+            Item["attributes"]["external_point_id"],
+        )
+        for Sketch in Document["sketches"]["$tuple"]
+        for Item in Sketch["entities"]["$tuple"]
+        if "external_feature_id" in Item["attributes"]
+    }
+    assert Links["sldprt:sketch:1021:native:617466"] == (250, 4, 7)
+    assert Links["sldprt:sketch:250:native:168994"] == (5, 0, 1)
+    assert (
+        DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
+    )

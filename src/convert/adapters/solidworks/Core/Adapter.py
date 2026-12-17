@@ -3236,6 +3236,15 @@ def MarkerEntity(
                 ),
                 **(
                     {
+                        **(
+                            {
+                                "external_feature_id": Marker.ProxyOwner[0],
+                                "external_point_slot": Marker.ProxyOwner[1],
+                                "external_point_id": Marker.ProxyOwner[2],
+                            }
+                            if Marker.ProxyOwner is not None
+                            else {}
+                        ),
                         "external_point_metres": Marker.ProxyMetres,
                         "record_data": Marker.data,
                     }
