@@ -15,6 +15,7 @@ from pathlib import Path as FilePath, PureWindowsPath
 import re as RegexLib
 import struct as Struct
 import tempfile as Tempfile
+from unicodedata import normalize as NormalizeUnicode
 from typing import Mapping, Sequence
 
 from convert.adapters.base import (
@@ -1190,6 +1191,11 @@ def AsmDoc(
     return DocValue
 
 
+# native references and checked out files can encode the same accent differently
+def ComponentKey(Value: str) -> str:
+    return NormalizeUnicode("NFC", Value.casefold())
+
+
 # this definition exists because focused behavior needs one stable owner
 def ComponentFile(
     Label: str, Settings: ReadOptions
@@ -1207,7 +1213,7 @@ def ComponentFile(
     Result: Defaultdict[str, list[PathValue]] = Defaultdict(list)
     for FilePath in RootValue.rglob("*"):
         if FilePath.is_file() and FilePath.suffix.casefold() in FormatIdBySuffix:
-            Result[FilePath.name.casefold()].append(FilePath.resolve())
+            Result[ComponentKey(FilePath.name)].append(FilePath.resolve())
 
     # this callback exists because local behavior needs one focused transformation
     return {
@@ -1221,22 +1227,24 @@ def ResolvedPath(
     SourcePath: str, Index: dict[str, tuple[Path, ...]]
 ) -> PathValue | None:
     Native = PureWindowsPath(SourcePath)
-    Candidates = Index.get(Native.name.casefold(), ())
+    Candidates = Index.get(ComponentKey(Native.name), ())
     if not Candidates:
         return None
-    NativeParts = tuple((PartValue.casefold() for PartValue in Native.parts))
+    NativeParts = tuple((ComponentKey(PartValue) for PartValue in Native.parts))
 
     # this definition exists because focused behavior needs one stable owner
-    def Score(Choice: Path) -> tuple[int, str]:
-        ChoiceParts = tuple((PartValue.casefold() for PartValue in Choice.parts))
+    def Score(Choice: Path) -> int:
+        ChoiceParts = tuple((ComponentKey(PartValue) for PartValue in Choice.parts))
         Matches = 0
         for LeftValue, Right in zip(reversed(NativeParts), reversed(ChoiceParts)):
             if LeftValue != Right:
                 break
             Matches += 1
-        return (Matches, str(Choice).casefold())
+        return Matches
 
-    return max(Candidates, key=Score)
+    Best = max(map(Score, Candidates))
+    Winners = [Choice for Choice in Candidates if Score(Choice) == Best]
+    return Winners[0] if len(Winners) == 1 else None
 
 
 # this definition exists because assembly source discovery must retain diagnostics
@@ -1653,7 +1661,7 @@ def MateSources(
 # this definition exists because focused behavior needs one stable owner
 def NativeKey(Definition: NativeAssemblyDefinition) -> tuple[str, str, str]:
     return (
-        PureWindowsPath(Definition.source_path).name.casefold(),
+        ComponentKey(PureWindowsPath(Definition.source_path).name),
         Definition.configuration_name.casefold(),
         Definition.document_type.casefold(),
     )

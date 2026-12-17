@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from dataclasses import replace
 from functools import partial
 from pathlib import Path, PurePosixPath
@@ -190,10 +191,11 @@ def assembly_sources(manifest, entries, process, asset, folder):
             continue
         sibling = pinned_asset(manifest, entries, item["path"])
         name = path.name
-        if (not name or name.casefold() in names or any(c in name for c in r":\/")
+        key = unicodedata.normalize("NFC", name.casefold())
+        if (not name or key in names or any(c in name for c in r":\/")
                 or name.endswith((" ", ".")) or ntpath.isreserved(name)):
             raise ValueError("unsafe or ambiguous assembly sibling")
-        names.add(name.casefold())
+        names.add(key)
         total += sibling["size_bytes"]
         if total > 1024**3 or len(names) > 256:
             raise ValueError("assembly sibling set exceeds its limit")
