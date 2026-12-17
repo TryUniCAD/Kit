@@ -52,8 +52,11 @@ def ReadPointSlot(Cursor: SketchArchive) -> int:
 
 
 # connectivity must follow saved point slots independently of serialized line order
-def ReadLineItem(Cursor: SketchArchive, PointCount: int) -> KLineRow:
-    RequireArch(Cursor.ReadInts("<H"), (0,), "supported inline line mode")
+def ReadLineItem(
+    Cursor: SketchArchive, PointCount: int, *, Modes: tuple[int, ...] = (0,)
+) -> KLineRow:
+    (ModeValue,) = Cursor.ReadInts("<H")
+    RequireArch(ModeValue in Modes, True, "supported inline line mode")
     Index, Identity, Flags, FlagsTwo, _, External = ReadMember(Cursor)
     RequireArch(External, 0, "absent inline line proxy")
     FirstPoint = ReadPointSlot(Cursor)

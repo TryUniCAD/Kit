@@ -1,0 +1,14 @@
+{
+  "supervised_reader": "9146caad23592e4cf178a883da6351b9d54a1f37",
+  "integrated_reader": "df81cea37643dc743786f754e4ca89f1293348d5",
+  "config": "f4f84a2d3be8cd1702063a9a31f6f9e114e8f2fbe0922092c3da20d5d506e756",
+  "parts_sha256": "55652403fcf5a97313546c188774a144e03c7ae8e8d78dcaf84862e45e69f962",
+  "paired_parts": 58,
+  "identical_sketch_sets": 58,
+  "named_links": 140,
+  "axis_links": 123,
+  "new_named_links": 2,
+  "new_axis_links": 12,
+  "cli_checks": 7,
+  "native_acceptance": "not_established"
+}

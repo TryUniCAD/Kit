@@ -346,6 +346,28 @@ These limits are intentional for A08a:
 
 ## Related information
 
+- [Alternate axis layouts](../../Changes/Solidworks/Inspection/Parts/AxisLayouts.md)
+- [Axis source features](../../Changes/Solidworks/Inspection/Parts/AxisSources.md)
+- [Temporary axis geometry](../../Changes/Solidworks/Inspection/Parts/ProxyAxes.md)
+- [Alternate point references](../../Changes/Solidworks/Inspection/Parts/ProxyClasses.md)
+- [Temporary axis source logs](../../Changes/Solidworks/Inspection/Parts/References/AxisHeaderSources.md)
+- [External point owners](../../Changes/Solidworks/Inspection/Parts/PointOwners.md)
+- [Legacy configuration point owners](../../Changes/Solidworks/Inspection/Parts/References/LegacyConfigurationPointOwners.md)
+- [External point coordinates](../../Changes/Solidworks/Inspection/Parts/ProxyPoints.md)
+- [Supplementary angles and line declarations](../../Changes/Solidworks/Inspection/Parts/AngleModes.md)
+- [Counted angular endpoints](../../Changes/Solidworks/Inspection/Parts/CountedEnds.md)
+- [Directed line angles](../../Changes/Solidworks/Inspection/Parts/LineAngles.md)
+- [Parallel line distances](../../Changes/Solidworks/Inspection/Parts/ParallelDistances.md)
+- [Closed profile distance references](../../Changes/Solidworks/Inspection/Parts/References/ClosedProfileDistances.md)
+- [Circle center to line distances](../../Changes/Solidworks/Inspection/Parts/CenterDistances.md)
+- [Resolve planar sketch references across legacy and axis records](../../Changes/Solidworks/Inspection/Parts/References/UnifiedPoints.md)
+- [Keep rejected sketch origins out of generic dimension references](../../Changes/Solidworks/Inspection/Parts/References/ReaderSteering.md)
+- [Decode planar external vertex points from counted sketch members](../../Changes/Solidworks/Inspection/Parts/References/VertexPoints.md)
+- [Counted sketch diameter ownership](../../Changes/Solidworks/Inspection/Parts/DiameterSlots.md)
 - [Parallel research sessions](ParallelSessions.md)
 - [Durable research controller](ResearchController.md)
 - [Step register](AutomationSteps.md)
+
+See the [combined sketch and plane replay](../../Changes/Solidworks/Inspection/Parts/References/CombinedRead.md) for the pinned part comparison and remaining limits.
+
+Use the [legacy part prefix probe](../../Changes/Research/Readers/SolidWorks/FeatureOwnership/LegacyPartPrefix.md) to check generation-14000 configuration names separately from the supervised document output.

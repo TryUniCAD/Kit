@@ -1,0 +1,18 @@
+{
+  "implementation": "1619657f95ee5b257c80d52d777d73be91d8d12d",
+  "supervisor": "00975af0503833d031d0c862b0c08e8961f0d222",
+  "baseline": "1f163747bf0c36a03cd30c83db319fee0e6c3367",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/10MM x 20MM x 13MM head 316 Stainless Steel Socket Head Screw.SLDPRT",
+  "paired_hashes": {
+    "document.json": "ffaf8778558e2e5fdcead0f926bba4fbbdcff2630b53d8682909c0850145c07b",
+    "receipt.json": "c8c90eda26efda1bcccca119c637400e97f06155892923bf9e9a1d576d7c812d"
+  },
+  "unresolved": 118,
+  "exit": 3,
+  "parts_compared": 58,
+  "points_recovered": 263,
+  "mixed_class_pairs_held": 11,
+  "mutation_refusals": 7,
+  "native_acceptance": "not_established"
+}
