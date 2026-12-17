@@ -28,9 +28,7 @@ def TestRoundedDiameter(TmpPath: FilePath) -> None:
         ScalarFrame(Case[0], Case[2], Case[3], Case[4])[:-8] + bytes(8)
         for Case in Cases
     )
-    Report = JsonCodec.loads(
-        DecodeInchCase(TmpPath, Keywords.encode(), Resolved, "mm")
-    )
+    Report = JsonCodec.loads(DecodeInchCase(TmpPath, Keywords.encode(), Resolved, "mm"))
     Rows = {Row["name"]: Row for Row in Report["features"][0]["dimensions"]}
     assert set(Rows) == set(Labels)
     for Name in ("Rounded", "Boundary"):

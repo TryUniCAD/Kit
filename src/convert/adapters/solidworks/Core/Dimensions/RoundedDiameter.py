@@ -1,5 +1,10 @@
 from dataclasses import replace as Replace
-from math import inf as Infinity, isclose as IsClose, isfinite as IsFinite, nextafter as NextAfter
+from math import (
+    inf as Infinity,
+    isclose as IsClose,
+    isfinite as IsFinite,
+    nextafter as NextAfter,
+)
 
 from convert.adapters.solidworks.Core.Inch.InchDecimal import InchDecimal
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
