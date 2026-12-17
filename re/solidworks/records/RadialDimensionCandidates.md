@@ -58,8 +58,11 @@ supply a valid parent map. That version substitution is not a supported read.
 In the ABRAZADERA sample, the two same-name records have the same local arc
 handle but different stored scalars: 0.18482742898595117 m in the first
 state and 0.09144 m in the second. Treating equal values as a prerequisite
-would reject this example. The exact interpretation of the first scalar and
-the missing byte relative to `ReadDimFields` remain unproved.
+would reject this example. The exact interpretation of the first scalar
+remains unproved. Existing [versioned serializer evidence](../../data/Layouts/ClassLayoutsVersioned.json)
+for `Dimension_c::Serialize` records that version 14000 omits the empty-name
+byte that version 18000 writes. This supports the shorter base header in the
+experiment, but does not supply the missing parent allocation map.
 
 ## Independent 14000 trace control
 
