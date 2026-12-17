@@ -31,6 +31,7 @@ from convert.adapters.solidworks.Core.NativeMarker import NativeMarker as Native
 from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
 from convert.adapters.solidworks.Core.ConstructionLines import ConstructionLines
 from convert.adapters.solidworks.Core.CountedPoints import CountedPoints
+from convert.adapters.solidworks.Core.Dimensions.CountedArc import CountedArc
 from convert.adapters.solidworks.Core.OriginPoints import OriginPoints
 from convert.adapters.solidworks.Core.PolylineTable import PolylineTable
 from convert.adapters.solidworks.Core.Dimensions.InlineAxis import InlineAxis
@@ -274,6 +275,8 @@ class DecodeState:
     LatestPlaneId: int
     LatestUnframed: int | None
     PlaneOwners: dict[int, tuple[int, int, int] | None]
+    ScalarGroups: dict[int, tuple[NativeScalar, ...]] = Field(default_factory=dict)
+    DisplayUnits: LinearDisplay | None = None
 
 
 # plane state handling preserves the latest framed support context
@@ -323,6 +326,8 @@ def ApplySketchMut(StateData: DecodeState, Feature: NativeFeature) -> None:
         Feature,
         Support,
         NativeStream=StateData.StreamName,
+        OwnedScalars=StateData.ScalarGroups.get(Feature.object_id, ()),
+        Units=StateData.DisplayUnits,
         SupportKind=SketchSupport(StateData.Classes, RefValue, SketchStart, SketchEnd),
         Origins=tuple(
             (Item.object_id, Item.native_offset, Item.native_end)
@@ -1030,6 +1035,7 @@ class NativeProfile:
     start_angle_degrees: float | None = None
     HeaderOffset: int | None = None
     CheckedLoop: bool = False
+    CheckedArc: bool = False
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -1848,6 +1854,8 @@ def DecodeNative(
         NativeFeatures,
         FeatureIndexes,
     )
+    StateData.ScalarGroups = ScalarOwner
+    StateData.DisplayUnits = Display
     DecodeTreeMut(StateData, Author)
     SketchesById = {Sketch.object_id: Sketch for Sketch in StateData.Sketches}
     StateData.Operations = [
@@ -3019,6 +3027,8 @@ def DecodeSketch(
     SupportSource: str = KRefSupportSource,
     UnframedSupportPlaneId: int | None = None,
     Origins: tuple[tuple[int, int | None, int | None], ...] = (),
+    OwnedScalars: tuple[NativeScalar, ...] = (),
+    Units: LinearDisplay | None = None,
 ) -> NativeSketch:
     Start = Feature.native_offset or 0
     EndValue = Feature.native_end or len(DataValue)
@@ -3026,6 +3036,32 @@ def DecodeSketch(
     ProfileValues, ProfileMarkers, Dimensions = DecodeProfiles(
         Markers, Feature.dimensions
     )
+    if not ProfileValues:
+        Diameter = CountedArc(
+            DataValue, Start, EndValue, Markers, Dimensions, OwnedScalars, Units
+        )
+        if (
+            Diameter is not None
+            and Diameter.value_mm is not None
+            and Markers[0].coordinates_mm is not None
+        ):
+            Center, Seam = Markers[:2]
+            Offsets = (Center.offset, Seam.offset, Markers[-1].offset)
+            ProfileValues = (
+                NativeProfile(
+                    "circle",
+                    (*Markers[0].coordinates_mm, Diameter.value_mm / 2),
+                    Offsets,
+                    Diameter.name,
+                    "diameter",
+                    MarkerStart(Center, Seam),
+                    CheckedArc=True,
+                ),
+            )
+            ProfileMarkers.update(Offsets)
+            Dimensions = tuple(
+                Diameter if D.name == Diameter.name else D for D in Dimensions
+            )
     Projected = ProjectedEdges(DataValue, Markers, Start)
     Construction = ConstructionLines(DataValue, Markers, Start)
     PointSlots = CountedPoints(DataValue, Markers, Start)

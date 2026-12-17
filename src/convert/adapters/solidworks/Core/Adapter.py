@@ -2859,11 +2859,15 @@ def ProfileSketch(
                             (
                                 ProvenanceSpan(
                                     Sketch.native_stream,
-                                    Offset,
-                                    142,
+                                    Offset - 10 if Profile.CheckedArc else Offset,
+                                    (
+                                        (142, 167, 112)[Index]
+                                        if Profile.CheckedArc
+                                        else 142
+                                    ),
                                     "sketch-circle-marker",
                                 )
-                                for Offset in Profile.marker_offsets
+                                for Index, Offset in enumerate(Profile.marker_offsets)
                             )
                         ),
                     ),
