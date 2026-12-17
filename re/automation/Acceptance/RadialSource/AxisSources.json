@@ -1,0 +1,18 @@
+{
+  "implementation": "a0a3410270c7f32a929db7f2c1bf560b48e607df",
+  "supervisor": "00975af0503833d031d0c862b0c08e8961f0d222",
+  "baseline": "60ea069c4b396257990f4c501353946750929cbd",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUIETA DE ENTRADA DE GASES.SLDPRT",
+  "paired_hashes": {
+    "document.json": "3585df207376e54d6ea74369eaac1485674d378c3ed37ff1be53e988a3ee129a",
+    "receipt.json": "16188fad9beb2163982eb5dc9beb2533e4518457992d4b200d4c04ac52f74f7a"
+  },
+  "unresolved": 593,
+  "exit": 3,
+  "parts_compared": 58,
+  "axis_feature_links": 106,
+  "axis_features_held": 12,
+  "mutation_refusals": 13,
+  "native_acceptance": "not_established"
+}
