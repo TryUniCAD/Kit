@@ -95,6 +95,23 @@ def BindRuleRefsMut(
     Dimensions: Sequence[NativeDimension],
 ) -> tuple[list[RuleRef], str]:
     ResolvedRefs = [RefMap.get(RefValue) for RefValue in RuleValue.references]
+    if (
+        Dimension is not None
+        and Dimension.AxisClass is not None
+        and len(ResolvedRefs) == len(Dimension.operands)
+    ):
+        for Index, Operand in enumerate(Dimension.operands):
+            Matches = [
+                Entity.id
+                for Entity in ContextMut.MarkerGeometry
+                if "line_handle_code" in Entity.attributes
+                and Entity.attributes.get("point_slot") == Operand.entity_index
+                and Entity.attributes["line_handle_code"] != Operand.kind_code
+            ]
+            if Matches:
+                if len(Matches) != 1 or ResolvedRefs[Index] is not None:
+                    return [], RuleValue.kind
+                ResolvedRefs[Index] = Matches[0]
     if Dimension is not None and ConflictingPair(
         Dimension, RuleValue, ContextMut, ResolvedRefs
     ):

@@ -2753,6 +2753,9 @@ def PolylineEntities(Sketch: NativeSketch, ProfileIndex: int) -> list[SketchEnti
                     {
                         "profile_index": ProfileIndex,
                         "point_slot": Slot,
+                        "line_handle_code": Struct.unpack_from(
+                            "<H", Point.data, 114 if Point.length in (178, 182) else 98
+                        )[0],
                         "local_id": Point.object_index,
                         "relation_count": Point.native_kind,
                     }
@@ -2874,10 +2877,6 @@ def ProfileSketch(
         elif Profile.kind == "polyline" and Profile.CheckedLoop:
             Loop = PolylineEntities(Sketch, ProfileIndex)
             Entities.extend(Loop)
-            for Offset, Vertex in zip(
-                Profile.marker_offsets[6:], Loop[::2], strict=True
-            ):
-                ProfileEntities[Offset] = Vertex.id
     return (Entities, RefMap, ProfileEntities, ProfileOffsets)
 
 
