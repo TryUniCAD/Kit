@@ -32,6 +32,7 @@ from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
 from convert.adapters.solidworks.Core.ConstructionLines import ConstructionLines
 from convert.adapters.solidworks.Core.CountedPoints import CountedPoints
 from convert.adapters.solidworks.Core.Dimensions.CountedArc import CountedArc
+from convert.adapters.solidworks.Core.Dimensions.CenterDistances import CenterDistances
 from convert.adapters.solidworks.Core.Dimensions.CircleDriver import (
     CircleDriver,
     CircleTable,
@@ -3106,6 +3107,9 @@ def DecodeSketch(
     Circles = CircleTable(DataValue, NormalizedMarkers, Start)
     Dimensions = tuple(
         CircleDriver(DataValue, EndValue, Circles, Item) for Item in Dimensions
+    )
+    Dimensions = CenterDistances(
+        DataValue, EndValue, NormalizedMarkers, Circles, Dimensions
     )
     ConstraintValues = Constraints(Feature, NormalizedMarkers, ProfileValues)
     return NativeSketch(

@@ -278,6 +278,18 @@ def CheckDiameterSlots(TmpPath: FilePath) -> None:
         assert [Ref["entity_id"] for Ref in Rule["references"]["$tuple"]] == [
             Circle["id"]
         ]
+        Distance = Rules[f"sldprt:constraint:133:dimension:D{2 * Slot + 3}"]
+        assert Distance["kind"] == "distance"
+        First, Second = Distance["references"]["$tuple"]
+        assert First["entity_id"] == Circle["id"] and First["point"] == "center"
+        Line = next(
+            Entity
+            for Entity in Sketch["entities"]["$tuple"]
+            if Entity["id"] == Second["entity_id"]
+        )
+        assert Second["point"] == "" and Line["geometry"]["$type"] == "LineGeometry"
+        assert Line["attributes"]["object_index"] == Slot + 3
+        assert Distance["attributes"]["native_value"] == 10.0
     assert (
         DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
     )

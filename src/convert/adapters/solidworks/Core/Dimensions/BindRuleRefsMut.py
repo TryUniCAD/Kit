@@ -8,6 +8,7 @@ from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
 
 from interchange.geometry.Models.Sketch import ConstraintRef as RuleRef
 from convert.adapters.solidworks.Core.Dimensions.RadialTarget import RadialTarget
+from convert.adapters.solidworks.Core.Dimensions.CenterDistances import CenterRefs
 
 if TYPE_CHECKING:
     from convert.adapters.solidworks.Core.Dimensions.RuleContext import RuleContext
@@ -94,6 +95,15 @@ def BindRuleRefsMut(
     Dimension: NativeDimension | None,
     Dimensions: Sequence[NativeDimension],
 ) -> tuple[list[RuleRef], str]:
+    if (
+        Dimension is not None
+        and Dimension.LineOffset is not None
+        and len(Dimensions) == 1
+    ):
+        return (
+            CenterRefs(Dimension, RuleValue, ContextMut.MarkerGeometry),
+            RuleValue.kind,
+        )
     ResolvedRefs = [RefMap.get(RefValue) for RefValue in RuleValue.references]
     if (
         Dimension is not None

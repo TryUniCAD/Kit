@@ -21,3 +21,5 @@ class NativeDimension:
     SegmentIndices: tuple[int, int] | None = None
     AxisClass: str | None = None
     CircleOffset: int | None = None
+    LineOffset: int | None = None
+    DriverSize: float | None = None
