@@ -2,12 +2,11 @@ from collections.abc import Sequence
 from struct import unpack_from as UnpackFrom
 from math import isclose as IsClose
 
-from convert.adapters.solidworks.Container.Archive import (
-    ArchiveError,
-    KClassRefKind,
-    ReadTag,
+from convert.adapters.solidworks.Container.Archive import ArchiveError
+from convert.adapters.solidworks.Core.Dimensions.CountedArcPoints import (
+    ArcCursor,
+    ReadArcPairMut,
 )
-from convert.adapters.solidworks.Container.ArchiveCursor import ArchiveCursor
 from convert.adapters.solidworks.Core.Dimensions.RoundedDiameter import RoundedDiameter
 from convert.adapters.solidworks.Core.Inch.BindInch import BindInch
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
@@ -15,40 +14,127 @@ from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker
 from convert.adapters.solidworks.Core.NativeScalar import NativeScalar
 from convert.adapters.solidworks.Sketch.CircularMembers import (
-    CircularCursor,
     ReadCircle,
     ReadDiameter,
 )
-from convert.adapters.solidworks.Sketch.CircularRecords import CircularPoint
-from convert.adapters.solidworks.Sketch.Members import ReadPointMut
 
 
 # the later compact record repeats the arc reference between a paired group and an empty tail
-def RepeatedArc(Data: bytes, Start: int, End: int, Token: int) -> bool:
-    Tail = b"\xff" * 4 + bytes(34) + b"\x01\x00\x00\x00\x01\x00\x00\x00"
+def HasRepeatedArc(DataValue: bytes, Start: int, EndOffset: int, Token: int) -> bool:
+    TailMarker = b"\xff" * 4 + bytes(34) + b"\x01\x00\x00\x00\x01\x00\x00\x00"
     Cursor = Start + 14
     Found: list[int] = []
-    while (Pos := Data.find(Tail, Cursor, End)) >= 0:
-        First, Count, Group, Second, Size, Code, Slot = UnpackFrom(
-            "<7H", Data, Pos - 14
+    while (Position := DataValue.find(TailMarker, Cursor, EndOffset)) >= 0:
+        First, Count, Group, Second, GroupSize, ClassCode, SlotIndex = UnpackFrom(
+            "<7H", DataValue, Position - 14
         )
         if (
             First == Second
-            and Count == Size == 1
-            and Slot == 0
-            and len({First, Group, Code}) == 3
-            and all(0x8000 < Tag < 0xFFFF for Tag in (First, Group, Code))
+            and Count == GroupSize == 1
+            and SlotIndex == 0
+            and len({First, Group, ClassCode}) == 3
+            and all(
+                0x8000 < TagValue < 0xFFFF for TagValue in (First, Group, ClassCode)
+            )
         ):
-            Found.append(Code)
-        Cursor = Pos + 1
+            Found.append(ClassCode)
+        Cursor = Position + 1
     return Found == [Token]
+
+
+# the named diameter needs one independent driving scalar
+def ArcDriver(
+    Dimensions: tuple[NativeDimension, ...], Scalars: tuple[NativeScalar, ...]
+) -> tuple[NativeDimension, NativeScalar] | None:
+    Choices = [
+        DimensionValue
+        for DimensionValue in Dimensions
+        if DimensionValue.kind == "diameter"
+        and DimensionValue.source_text.startswith("<MOD-DIAM>")
+    ]
+    if len(Choices) != 1:
+        return None
+    Target = Choices[0]
+    Named = [ScalarValue for ScalarValue in Scalars if ScalarValue.name == Target.name]
+    Drivers = [
+        ScalarValue
+        for ScalarValue in Named
+        if ScalarValue.role == "driving" and len(ScalarValue.operands) == 1
+    ]
+    if (
+        len(Drivers) != 1
+        or sum(DimensionValue.name == Target.name for DimensionValue in Dimensions) != 1
+    ):
+        return None
+    Driver = Drivers[0]
+    if Driver.object_id is None or any(
+        ScalarValue is not Driver
+        and (
+            ScalarValue.role != "native"
+            or ScalarValue.operands
+            or ScalarValue.object_id == Driver.object_id
+        )
+        for ScalarValue in Named
+    ):
+        return None
+    return Target, Driver
+
+
+# the typed circle and diameter records must corroborate the selected driver
+def IsArcProven(
+    DataValue: bytes,
+    EndOffset: int,
+    Markers: Sequence[NativeMarker],
+    Target: NativeDimension,
+    Driver: NativeScalar,
+) -> bool:
+    ArcValue = Markers[-1]
+    Operand = Driver.operands[0]
+    if (
+        Operand.entity_index != 0
+        or Operand.offset != Driver.value_offset + 44
+        or not ArcValue.offset < Operand.offset < EndOffset
+    ):
+        return False
+    try:
+        Cursor = ArcCursor(DataValue, Markers, Operand)
+        if Cursor is None:
+            return False
+        Points = ReadArcPairMut(Cursor, Markers)
+        if Points is None:
+            return False
+        Cursor.Offset = ArcValue.offset - 26
+        Circle = ReadCircle(Cursor, Points)
+        if (
+            Circle["center_slot"] != 0
+            or Circle["seam_slot"] != 1
+            or Circle["native_id"] != ArcValue.object_index
+            or Cursor.Offset != ArcValue.offset + 102
+        ):
+            return False
+        Record = ReadDiameter(Cursor, Circle)
+        if (
+            Cursor.Offset > EndOffset
+            or not HasRepeatedArc(
+                DataValue, Cursor.Offset, EndOffset, Operand.kind_code
+            )
+            or Record["parameter_name"] != Target.name
+            or Record["native_id"] != Driver.object_id
+            or Record["parameter_offset"] != Driver.value_offset
+            or Record["diameter_m"] != Driver.value
+            or not IsClose(Driver.value, 2 * Circle["radial_metres"], rel_tol=1e-12)
+        ):
+            return False
+    except ArchiveError:
+        return False
+    return True
 
 
 # the optional point and external proxy separate the seam from its counted arc
 def CountedArc(
-    Data: bytes,
+    DataValue: bytes,
     Start: int,
-    End: int,
+    EndOffset: int,
     Markers: Sequence[NativeMarker],
     Dimensions: tuple[NativeDimension, ...],
     Scalars: tuple[NativeScalar, ...],
@@ -60,118 +146,21 @@ def CountedArc(
         or Display.UnitName not in ("mm", "in")
     ):
         return None
-    Center, Seam = Markers[:2]
-    Arc = Markers[-1]
+    Center, SeamMarker = Markers[:2]
+    ArcValue = Markers[-1]
     if (
-        (Center.length, Seam.length) != (142, 167)
+        (Center.length, SeamMarker.length) != (142, 167)
         or Center.offset < Start + 14
-        or Arc.offset + 170 > End
+        or ArcValue.offset + 170 > EndOffset
         or Markers[-2].length != 395
         or (len(Markers) == 5 and Markers[2].length != 142)
     ):
         return None
-    Choices = [
-        D
-        for D in Dimensions
-        if D.kind == "diameter" and D.source_text.startswith("<MOD-DIAM>")
-    ]
-    if len(Choices) != 1:
+    Selection = ArcDriver(Dimensions, Scalars)
+    if Selection is None:
         return None
-    Target = Choices[0]
-    Named = [S for S in Scalars if S.name == Target.name]
-    Drivers = [S for S in Named if S.role == "driving" and len(S.operands) == 1]
-    if len(Drivers) != 1 or sum(D.name == Target.name for D in Dimensions) != 1:
-        return None
-    Driver = Drivers[0]
-    if Driver.object_id is None or any(
-        S is not Driver
-        and (S.role != "native" or S.operands or S.object_id == Driver.object_id)
-        for S in Named
-    ):
-        return None
-    Operand = Driver.operands[0]
-    if (
-        Operand.entity_index != 0
-        or Operand.offset != Driver.value_offset + 44
-        or not Arc.offset < Operand.offset < End
-    ):
-        return None
-    try:
-        Length, Node, Handle = (
-            ReadTag(Data, Pos)
-            for Pos in (Arc.offset + 157, Arc.offset + 159, Operand.offset)
-        )
-        if (
-            any(
-                T.kind != KClassRefKind or T.size != 2 or T.index == 0
-                for T in (Length, Node, Handle)
-            )
-            or len({Length.index, Node.index, Handle.index}) != 3
-        ):
-            return None
-        if not Data.startswith(
-            b"\xff\xff\x01\x00\x0b\x00sgArcHandle", Seam.offset + 86
-        ) or not Data.startswith(
-            b"\xff\xff\x01\x00\x0b\x00sgCircleDim", Arc.offset + 136
-        ):
-            return None
-        Cursor = CircularCursor(
-            ArchiveCursor(
-                Data,
-                Center.offset - 14,
-                Handle.index,
-                {Length.index: "moLengthParameter_c", Node.index: "moNodeName_c"},
-                {},
-            )
-        )
-        if Cursor.ReadCount() != len(Markers) - 1:
-            return None
-        Points: list[CircularPoint] = []
-        for Slot, Item in enumerate((Center, Seam)):
-            Begin = Cursor.Offset
-            Earlier = set(Cursor.Handles)
-            Identity, Tally, XY = ReadPointMut(Cursor)
-            if (
-                XY != Item.coordinates_metres
-                or Identity != Item.object_index
-                or Identity <= 0
-                or Tally != Item.native_kind
-                or Cursor.Offset != Markers[Slot + 1].offset - 10
-            ):
-                return None
-            Points.append(
-                {
-                    "slot": Slot,
-                    "id": Identity,
-                    "references": Tally,
-                    "xy_m": XY,
-                    "span": [Begin, Cursor.Offset],
-                    "arc_adjacency": sorted(Cursor.Handles.keys() - Earlier),
-                }
-            )
-        if Center.object_index == Seam.object_index or Cursor.PointReferences:
-            return None
-        Cursor.Offset = Arc.offset - 26
-        Circle = ReadCircle(Cursor, Points)
-        if (
-            Circle["center_slot"] != 0
-            or Circle["seam_slot"] != 1
-            or Circle["native_id"] != Arc.object_index
-            or Cursor.Offset != Arc.offset + 102
-        ):
-            return None
-        Record = ReadDiameter(Cursor, Circle)
-        if (
-            Cursor.Offset > End
-            or not RepeatedArc(Data, Cursor.Offset, End, Operand.kind_code)
-            or Record["parameter_name"] != Target.name
-            or Record["native_id"] != Driver.object_id
-            or Record["parameter_offset"] != Driver.value_offset
-            or Record["diameter_m"] != Driver.value
-            or not IsClose(Driver.value, 2 * Circle["radial_metres"], rel_tol=1e-12)
-        ):
-            return None
-    except ArchiveError:
+    Target, Driver = Selection
+    if not IsArcProven(DataValue, EndOffset, Markers, Target, Driver):
         return None
     if Display.UnitName == "in":
         Bound = BindInch(Target, {Target.name: (Driver,)}, Display.Decimals)

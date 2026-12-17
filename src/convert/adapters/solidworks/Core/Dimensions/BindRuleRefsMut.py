@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 # local indices repeat across handle classes so a point pair needs independent geometric checks
-def ConflictingPair(
+def HasPairConflict(
     Dimension: NativeDimension,
     RuleValue: NativeRule,
     Context: RuleContext,
@@ -53,8 +53,8 @@ def ConflictingPair(
         or not MathValue.isfinite(Dimension.value_mm)
         or RuleValue.references
         != tuple(
-            f"native:{Item.kind_code:04x}:{Item.entity_index}"
-            for Item in Dimension.operands
+            f"native:{DimensionValue.kind_code:04x}:{DimensionValue.entity_index}"
+            for DimensionValue in Dimension.operands
         )
     ):
         return True
@@ -88,64 +88,14 @@ def ConflictingPair(
     )
 
 
-# native circle operands and rectangle measurements need distinct reference binding rules
-def BindRuleRefsMut(
+# the resolved point refs still need an axis kind or a witnessed fallback
+def BindRuleKindMut(
     RuleValue: NativeRule,
-    RefMap: Mapping[str, str],
+    References: list[RuleRef],
     ContextMut: RuleContext,
     Dimension: NativeDimension | None,
     Dimensions: Sequence[NativeDimension],
 ) -> tuple[list[RuleRef], str]:
-    if (
-        Dimension is not None
-        and Dimension.LineOffset is not None
-        and len(Dimensions) == 1
-    ):
-        return (
-            CenterRefs(Dimension, RuleValue, ContextMut.MarkerGeometry),
-            RuleValue.kind,
-        )
-    if (
-        Dimension is not None
-        and Dimension.LinePairOffsets is not None
-        and len(Dimensions) == 1
-    ):
-        Pair = LinePairRefs(Dimension, RuleValue, ContextMut.MarkerGeometry)
-        if Dimension.kind == "angle":
-            return Pair, "angle" if Pair else RuleValue.kind
-        if (
-            Pair
-            or Dimension.value_mm is None
-            or not ContextMut.Candidates.get(round(Dimension.value_mm, 9))
-        ):
-            return Pair, RuleValue.kind
-    ResolvedRefs = [RefMap.get(RefValue) for RefValue in RuleValue.references]
-    if (
-        Dimension is not None
-        and Dimension.AxisClass is not None
-        and len(ResolvedRefs) == len(Dimension.operands)
-    ):
-        for Index, Operand in enumerate(Dimension.operands):
-            Matches = [
-                Entity.id
-                for Entity in ContextMut.MarkerGeometry
-                if "line_handle_code" in Entity.attributes
-                and Entity.attributes.get("point_slot") == Operand.entity_index
-                and Entity.attributes["line_handle_code"] != Operand.kind_code
-            ]
-            if Matches:
-                if len(Matches) != 1 or ResolvedRefs[Index] is not None:
-                    return [], RuleValue.kind
-                ResolvedRefs[Index] = Matches[0]
-    if Dimension is not None and ConflictingPair(
-        Dimension, RuleValue, ContextMut, ResolvedRefs
-    ):
-        return [], RuleValue.kind
-    References = (
-        [RuleRef(Resolved) for Resolved in ResolvedRefs if Resolved is not None]
-        if ResolvedRefs and all(ResolvedRefs)
-        else []
-    )
     KindValue = RuleValue.kind
     if Dimension is not None and Dimension.AxisClass is not None:
         if len(Dimensions) != 1 or len(References) != 2 or RuleValue.kind != "distance":
@@ -180,3 +130,64 @@ def BindRuleRefsMut(
             ContextMut.DimensionUsage[KeyValue] += 1
             References = [RuleRef(EntityId)]
     return References, KindValue
+
+
+# native circle operands and rectangle measurements need distinct reference binding rules
+def BindRuleRefsMut(
+    RuleValue: NativeRule,
+    RefMap: Mapping[str, str],
+    ContextMut: RuleContext,
+    Dimension: NativeDimension | None,
+    Dimensions: Sequence[NativeDimension],
+) -> tuple[list[RuleRef], str]:
+    if (
+        Dimension is not None
+        and Dimension.LineOffset is not None
+        and len(Dimensions) == 1
+    ):
+        return (
+            CenterRefs(Dimension, RuleValue, ContextMut.MarkerGeometry),
+            RuleValue.kind,
+        )
+    if (
+        Dimension is not None
+        and Dimension.LinePairOffsets is not None
+        and len(Dimensions) == 1
+    ):
+        PairValue = LinePairRefs(Dimension, RuleValue, ContextMut.MarkerGeometry)
+        if Dimension.kind == "angle":
+            return PairValue, "angle" if PairValue else RuleValue.kind
+        if (
+            PairValue
+            or Dimension.value_mm is None
+            or not ContextMut.Candidates.get(round(Dimension.value_mm, 9))
+        ):
+            return PairValue, RuleValue.kind
+    ResolvedRefs = [RefMap.get(RefValue) for RefValue in RuleValue.references]
+    if (
+        Dimension is not None
+        and Dimension.AxisClass is not None
+        and len(ResolvedRefs) == len(Dimension.operands)
+    ):
+        for Index, Operand in enumerate(Dimension.operands):
+            Matches = [
+                Entity.id
+                for Entity in ContextMut.MarkerGeometry
+                if "line_handle_code" in Entity.attributes
+                and Entity.attributes.get("point_slot") == Operand.entity_index
+                and Entity.attributes["line_handle_code"] != Operand.kind_code
+            ]
+            if Matches:
+                if len(Matches) != 1 or ResolvedRefs[Index] is not None:
+                    return [], RuleValue.kind
+                ResolvedRefs[Index] = Matches[0]
+    if Dimension is not None and HasPairConflict(
+        Dimension, RuleValue, ContextMut, ResolvedRefs
+    ):
+        return [], RuleValue.kind
+    References = (
+        [RuleRef(Resolved) for Resolved in ResolvedRefs if Resolved is not None]
+        if ResolvedRefs and all(ResolvedRefs)
+        else []
+    )
+    return BindRuleKindMut(RuleValue, References, ContextMut, Dimension, Dimensions)

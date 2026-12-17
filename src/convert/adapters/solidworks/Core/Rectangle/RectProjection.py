@@ -5,9 +5,15 @@ from convert.adapters.solidworks.Core.Cut.LinkedRectangle import SeedLinkedRect
 from convert.adapters.solidworks.Core.Native import NativeDimension
 from convert.adapters.solidworks.Core.Rectangle.RectBindings import BindRectangle
 from convert.adapters.solidworks.Core.Rectangle.RectDistances import ProjectDists
-from convert.adapters.solidworks.Core.Rectangle.RectEntities import ProjectRectEdge, ProjectRectPt
+from convert.adapters.solidworks.Core.Rectangle.RectEntities import (
+    ProjectRectEdge,
+    ProjectRectPt,
+)
 from convert.adapters.solidworks.Core.Rectangle.RectOrigin import BindRectOrigin
-from convert.adapters.solidworks.Core.Rectangle.RectRelations import ProjectAxes, ProjectOrigin
+from convert.adapters.solidworks.Core.Rectangle.RectRelations import (
+    ProjectAxes,
+    ProjectOrigin,
+)
 from convert.adapters.solidworks.Resolved.RectanglePart import RectanglePart
 from interchange.geometry.Models.Sketch import Sketch, SketchEntity
 

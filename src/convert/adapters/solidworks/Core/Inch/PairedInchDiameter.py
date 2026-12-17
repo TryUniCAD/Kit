@@ -9,27 +9,27 @@ from convert.adapters.solidworks.Core.NativeScalar import NativeScalar
 
 # a closed marker with a center and circumference point independently measures the circle
 def CircleSize(Marker: NativeMarker, Markers: tuple[NativeMarker, ...]) -> float | None:
-    Ends = Marker.endpoint_indices
+    Endpoints = Marker.endpoint_indices
     if (
-        Ends is None
-        or Ends[0] != Ends[1]
+        Endpoints is None
+        or Endpoints[0] != Endpoints[1]
         or Marker.semantic != "reference"
         or Marker.data[86:102] != b"\xfe\xff\xff\xff" * 4
     ):
         return None
     CenterIndex = int(UnpackFrom("<H", Marker.data, 84)[0])
-    if not 0 <= Ends[0] < len(Markers) or CenterIndex >= len(Markers):
+    if not 0 <= Endpoints[0] < len(Markers) or CenterIndex >= len(Markers):
         return None
     Center = Markers[CenterIndex].coordinates_mm
-    Edge = Markers[Ends[0]].coordinates_mm
-    if Center is None or Edge is None:
+    EdgePoint = Markers[Endpoints[0]].coordinates_mm
+    if Center is None or EdgePoint is None:
         return None
-    Diameter = 2 * Distance(Center, Edge)
+    Diameter = 2 * Distance(Center, EdgePoint)
     return Diameter if IsFinite(Diameter) and Diameter > 0 else None
 
 
 # a stale display record can share a driving name only when both operands prove the same circle
-def PairedInchDiameter(
+def BindInchCircle(
     Dimension: NativeDimension,
     Named: tuple[NativeScalar, ...],
     Markers: tuple[NativeMarker, ...],
@@ -67,17 +67,21 @@ def PairedInchDiameter(
     if Bound.value_mm is None or Bound.value_mm <= 0:
         return Dimension
     Circles = [
-        (Marker.object_index, Size)
+        (Marker.object_index, Diameter)
         for Marker in Markers
-        if (Size := CircleSize(Marker, Markers)) is not None
+        if (Diameter := CircleSize(Marker, Markers)) is not None
     ]
     Index = Second.entity_index + 1
-    Indexed = [Value for Key, Value in Circles if Key == Index]
+    Indexed = [Value for CircleIndex, Value in Circles if CircleIndex == Index]
     Matching = [
-        Key
-        for Key, Value in Circles
+        CircleIndex
+        for CircleIndex, Value in Circles
         if IsClose(Value, Bound.value_mm, rel_tol=1e-9, abs_tol=1e-9)
     ]
     if len(Indexed) != 1 or Matching != [Index]:
         return Dimension
     return Bound
+
+
+# existing diameter callers retain the same binding during reader integration
+PairedInchDiameter = BindInchCircle

@@ -16,23 +16,27 @@ KPointClass = b"\xff\xff\x01\x00\x15\x00moPointBackedUpData_c"
 
 
 # serialized class numbers vary between files and must be corroborated in this stream
-def LineLayout(Stream: bytes, End: int) -> bool:
-    Owner = Stream.rfind(KLineClass, 0, End)
+def HasLineLayout(Stream: bytes, Boundary: int) -> bool:
+    Owner = Stream.rfind(KLineClass, 0, Boundary)
     if Owner < 0:
         return False
     After = Owner + len(KLineClass)
-    if After == End:
+    if After == Boundary:
         return True
-    LineId, PointId = UnpackFrom("<HH", Stream, End - 2)
+    ClassIds: tuple[int, int] = UnpackFrom("<HH", Stream, Boundary - 2)
+    LineId, PointId = ClassIds
     if not 0x8000 <= LineId < 0xFFFF:
         return False
     if Stream.startswith(KPointClass, After):
         return PointId == LineId + 2
-    return Stream[After : After + 2] == Stream[End : End + 2] and LineId != PointId
+    return (
+        Stream[After : After + 2] == Stream[Boundary : Boundary + 2]
+        and LineId != PointId
+    )
 
 
 # a cached edge endpoint must agree with the addressed sketch point in the same planar frame
-def MatchesPoint(Point: NativeMarker, Data: bytes, Offset: int) -> bool:
+def IsPointMatch(Point: NativeMarker, MarkerData: bytes, Offset: int) -> bool:
     Coordinates = Point.coordinates_metres
     if (
         Coordinates is None
@@ -43,11 +47,11 @@ def MatchesPoint(Point: NativeMarker, Data: bytes, Offset: int) -> bool:
         or Point.endpoint_indices is not None
     ):
         return False
-    X, Y, Z = UnpackFrom("<ddd", Data, Offset)
+    XValue, YValue, ZValue = UnpackFrom("<ddd", MarkerData, Offset)
     return (
-        Z == 0.0
-        and IsClose(X, Coordinates[0], rel_tol=0.0, abs_tol=1e-13)
-        and IsClose(Y, Coordinates[1], rel_tol=0.0, abs_tol=1e-13)
+        ZValue == 0.0
+        and IsClose(XValue, Coordinates[0], rel_tol=0.0, abs_tol=1e-13)
+        and IsClose(YValue, Coordinates[1], rel_tol=0.0, abs_tol=1e-13)
     )
 
 
@@ -55,32 +59,32 @@ def MatchesPoint(Point: NativeMarker, Data: bytes, Offset: int) -> bool:
 def ProjectedEnds(
     Marker: NativeMarker, Points: Sequence[NativeMarker], Stream: bytes
 ) -> tuple[int, int] | None:
-    Data = Marker.data
-    Label = Data.find(KEdgeLabel)
+    MarkerData = Marker.data
+    Label = MarkerData.find(KEdgeLabel)
     if (
         Marker.native_kind != 1
         or Marker.profile_role != 1
         or Marker.locus != "04000200"
         or Marker.coordinates_mm is not None
         or Label < 68
-        or Label + 57 > len(Data)
-        or Data.find(KEdgeLabel, Label + 1) != -1
-        or Data[Label - 66 : Label - 64] != Data[Label - 40 : Label - 38]
-        or not 0x8000 <= UnpackFrom("<H", Data, Label - 66)[0] < 0xFFFF
-        or not LineLayout(Stream, Marker.offset + Label - 66)
-        or Data[Label - 14 : Label] != bytes(14)
-        or Data[Label + 12 : Label + 39]
+        or Label + 57 > len(MarkerData)
+        or MarkerData.find(KEdgeLabel, Label + 1) != -1
+        or MarkerData[Label - 66 : Label - 64] != MarkerData[Label - 40 : Label - 38]
+        or not 0x8000 <= UnpackFrom("<H", MarkerData, Label - 66)[0] < 0xFFFF
+        or not HasLineLayout(Stream, Marker.offset + Label - 66)
+        or MarkerData[Label - 14 : Label] != bytes(14)
+        or MarkerData[Label + 12 : Label + 39]
         != bytes.fromhex("0400000000000000000000000000000000f03f0000000000000000")
-        or Data[Label + 43 : Label + 57]
+        or MarkerData[Label + 43 : Label + 57]
         != bytes.fromhex("00000000000000000000f0bf0000")
     ):
         return None
-    First, Second = UnpackFrom("<HH", Data, Label + 39)
+    First, Second = UnpackFrom("<HH", MarkerData, Label + 39)
     if First == Second or max(First, Second) >= len(Points):
         return None
     if (
-        not MatchesPoint(Points[First], Data, Label - 64)
-        or not MatchesPoint(Points[Second], Data, Label - 38)
+        not IsPointMatch(Points[First], MarkerData, Label - 64)
+        or not IsPointMatch(Points[Second], MarkerData, Label - 38)
         or Points[First].coordinates_mm == Points[Second].coordinates_mm
     ):
         return None
@@ -89,19 +93,19 @@ def ProjectedEnds(
 
 # counts separate point handles from segment identities even when object numbers repeat
 def ProjectedEdges(
-    Data: bytes, Markers: Sequence[NativeMarker], Start: int
+    MarkerData: bytes, Markers: Sequence[NativeMarker], Start: int
 ) -> dict[int, tuple[int, int]]:
     if not Markers or Markers[0].offset < Start + 14:
         return {}
-    Count = int(UnpackFrom("<I", Data, Markers[0].offset - 14)[0])
+    Count = int(UnpackFrom("<I", MarkerData, Markers[0].offset - 14)[0])
     if not 2 <= Count < len(Markers):
         return {}
-    Size = int(UnpackFrom("<I", Data, Markers[Count].offset - 14)[0])
-    if Size < 1 or Count + Size > len(Markers):
+    SegmentCount = int(UnpackFrom("<I", MarkerData, Markers[Count].offset - 14)[0])
+    if SegmentCount < 1 or Count + SegmentCount > len(Markers):
         return {}
     Points = Markers[:Count]
     return {
-        Item.offset: Ends
-        for Item in Markers[Count : Count + Size]
-        if (Ends := ProjectedEnds(Item, Points, Data)) is not None
+        Marker.offset: Endpoints
+        for Marker in Markers[Count : Count + SegmentCount]
+        if (Endpoints := ProjectedEnds(Marker, Points, MarkerData)) is not None
     }
