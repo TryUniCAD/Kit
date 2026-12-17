@@ -2835,13 +2835,25 @@ def SketchMarkers(
         for Dimension in Sketch.dimensions
         if Dimension.SegmentIndices is not None
     }
+    ProjectedPoints = {
+        Handle for Item in Sketch.markers for Handle in (Item.ProjectedHandles or ())
+    }
     MarkerSemantics = tuple(
-        "line" if Index in DatumIndices else MarkerCurve(Marker)
+        (
+            "point"
+            if Index in ProjectedPoints
+            else (
+                "line"
+                if Index in DatumIndices or Marker.ProjectedHandles is not None
+                else MarkerCurve(Marker)
+            )
+        )
         for Index, Marker in enumerate(Sketch.markers)
     )
     CurveRefIndices = {
         RefValue
         for Marker, Semantic in zip(Sketch.markers, MarkerSemantics, strict=True)
+        if Marker.ProjectedHandles is None
         for RefValue in MarkerCurveRef(Marker, Semantic)
     } | {
         RefValue
@@ -2972,16 +2984,18 @@ def MarkerLinear(
 ) -> tuple[GeomKind, KGeometryTypes] | None:
     if ResolvedSemantic == "point" and Marker.coordinates_mm is not None:
         return (GeomKind.POINT, PointGeom(VectorTwo(*Marker.coordinates_mm)))
-    if ResolvedSemantic != "line" or Marker.endpoint_indices is None:
+    Handles = Marker.ProjectedHandles or Marker.endpoint_indices
+    if ResolvedSemantic != "line" or Handles is None:
         return None
     Coordinates = (
         CoordinatesByIndex
-        if ResolvedSemantic != Marker.semantic
+        if Marker.ProjectedHandles is not None
+        or ResolvedSemantic != Marker.semantic
         or (Marker.profile_role == 2 and Marker.native_kind == 2)
         else CoordinatesByPrefix[Marker.prefix]
     )
-    Start = CoordinateRef(Coordinates, Marker.endpoint_indices[0])
-    EndValue = CoordinateRef(Coordinates, Marker.endpoint_indices[1])
+    Start = CoordinateRef(Coordinates, Handles[0])
+    EndValue = CoordinateRef(Coordinates, Handles[1])
     if Start is not None and EndValue is not None and (Start != EndValue):
         return (GeomKind.LINE, LineGeom(VectorTwo(*Start), VectorTwo(*EndValue)))
     return (GeomKind.NATIVE, NativeMarkerA(Marker))
@@ -3042,7 +3056,10 @@ def MarkerEntity(
     EntityId = MarkerId(Sketch.object_id, Marker.offset)
     ResolvedSemantic = Semantic or Marker.semantic
     KindValue, GeomValue = MarkerGeometry(
-        Marker, CoordinatesByPrefix, CoordinatesByIndex, ResolvedSemantic
+        Marker,
+        CoordinatesByPrefix,
+        CoordinatesByIndex,
+        ResolvedSemantic,
     )
     return SketchEntity(
         id=EntityId,
@@ -3067,6 +3084,15 @@ def MarkerEntity(
                 "endpoint_indices": Marker.endpoint_indices,
                 "semantic": ResolvedSemantic,
                 "marker_prefix": Marker.prefix,
+                **(
+                    {
+                        "projected_handles": Marker.ProjectedHandles,
+                        "external_edge": "unqualified",
+                        "record_data": Marker.data,
+                    }
+                    if Marker.ProjectedHandles is not None
+                    else {}
+                ),
             }
         ),
     )

@@ -28,6 +28,7 @@ from convert.adapters.solidworks.Core.NativeDimension import (
     NativeDimension as NativeDimension,
 )
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker as NativeMarker
+from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
 from convert.adapters.solidworks.Core.BindMirrorField import (
     BindMirrorField,
@@ -3011,6 +3012,7 @@ def DecodeSketch(
     ProfileValues, ProfileMarkers, Dimensions = DecodeProfiles(
         Markers, Feature.dimensions
     )
+    Projected = ProjectedEdges(DataValue, Markers, Start)
     NormalizedMarkers = tuple(
         (
             NativeMarker(
@@ -3032,6 +3034,7 @@ def DecodeSketch(
                 semantic=Marker.semantic,
                 data=Marker.data,
                 coordinates_metres=Marker.coordinates_metres,
+                ProjectedHandles=Projected.get(Marker.offset),
             )
             for Marker in Markers
         )
