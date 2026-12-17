@@ -346,6 +346,7 @@ These limits are intentional for A08a:
 
 ## Related information
 
+- [Counted sketch diameter ownership](../../Changes/Solidworks/Inspection/Parts/DiameterSlots.md)
 - [Parallel research sessions](ParallelSessions.md)
 - [Durable research controller](ResearchController.md)
 - [Step register](AutomationSteps.md)
