@@ -197,6 +197,7 @@ from convert.adapters.solidworks.Core.TypedResolved.TypedProvenance import (
 from convert.adapters.solidworks.Core.TypedResolved.WithTypedNative import (
     WithTypedNative,
 )
+from convert.adapters.solidworks.Core.Planes.PlaneObservation import PlanePartial
 from convert.adapters.solidworks.Core.Native import (
     NativeDimension,
     NativeFeature,
@@ -4108,8 +4109,9 @@ def OperationAttrs(Operation: NativeOperation) -> dict[str, object]:
 
 # this definition exists because unknown features need lossless native metadata
 def NativeFallback(
-    Feature: NativeFeature, Operation: NativeOperation | None
+    Feature: NativeFeature, Operation: NativeOperation | None, Plane: NativePlane | None
 ) -> NativeFeatureDefinition:
+    Observation = PlanePartial(Feature, Plane)
     return NativeFeatureDefinition(
         format_id=KFormatId,
         type_id=Feature.kind or Feature.xml_tag,
@@ -4150,6 +4152,7 @@ def NativeFallback(
                     )
                 ),
                 "record_data": Feature.data,
+                **({"plane_observation": Observation} if Observation else {}),
                 "operation": (
                     OperationAttrs(Operation) if Operation is not None else None
                 ),
@@ -4301,7 +4304,7 @@ def BuildFeature(
             reference_plane_id=PlaneId(RefIds[0]),
             offset=ParamValue(Offset, ValueKind.LENGTH, "mm"),
         )
-    return NativeFallback(Feature, Operation)
+    return NativeFallback(Feature, Operation, Planes.get(Feature.object_id))
 
 
 # this definition exists because focused behavior needs one stable owner

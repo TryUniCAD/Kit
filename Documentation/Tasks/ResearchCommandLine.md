@@ -680,3 +680,5 @@ Keep failed logs and their checkpoint receipts. Never edit a log to qualify a ca
 
 For part receipts inspect [source-bound radial operands](../Changes/Research/Readers/SolidWorks/Readback/RadialSource.md)
 in the field entries. A typed reference remains unqualified for conversion.
+
+For native-only SOLIDWORKS plane definitions, `python -B re/automation/VerifyPlaneObservations.py OUTPUT` checks each partial frame observation against its published support plane, retained source span and unresolved receipt. A zero count establishes no coverage. See [partial plane observations](../Changes/Research/Readers/SolidWorks/FeatureOwnership/PlaneFrameObservations.md).
