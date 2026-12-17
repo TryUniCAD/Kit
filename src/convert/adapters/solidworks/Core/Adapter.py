@@ -3253,6 +3253,17 @@ def MarkerEntity(
                             if Marker.ProxyAxis is not None
                             else {}
                         ),
+                        **(
+                            {
+                                "axis_source_feature_id": Marker.AxisSource[0],
+                                "axis_file_reference": Marker.AxisSource[1],
+                                "axis_time_word": Marker.AxisSource[2],
+                                "axis_reference_offset": Marker.AxisSource[3],
+                                "axis_source_offset": Marker.AxisSource[4],
+                            }
+                            if Marker.AxisSource is not None
+                            else {}
+                        ),
                         "external_point_metres": Marker.ProxyMetres,
                         "record_data": Marker.data,
                     }

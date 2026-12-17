@@ -456,6 +456,11 @@ def CheckPointOwners(TmpPath: FilePath) -> None:
         -0.05335,
         -0.03,
     ]
+    assert Axis["axis_source_feature_id"] == 367
+    assert Axis["axis_file_reference"] == 69
+    assert Axis["axis_time_word"] == 1547271054
+    assert Axis["axis_source_offset"] == 244419
+    assert Axis["axis_reference_offset"] == 385467
     assert "external_feature_id" not in Axis
     assert Links["sldprt:sketch:1021:native:617466"] == (250, 4, 7)
     assert Links["sldprt:sketch:250:native:168994"] == (5, 0, 1)

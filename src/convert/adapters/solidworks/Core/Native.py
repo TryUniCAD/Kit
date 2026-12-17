@@ -31,7 +31,7 @@ from convert.adapters.solidworks.Core.NativeMarker import NativeMarker as Native
 from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
 from convert.adapters.solidworks.Core.ConstructionLines import ConstructionLines
 from convert.adapters.solidworks.Core.CountedPoints import CountedPoints, ProxyPoints
-from convert.adapters.solidworks.Core.ProxyAxes import ProxyAxes
+from convert.adapters.solidworks.Core.ProxyAxes import AxisReference, ProxyAxes
 from convert.adapters.solidworks.Core.Dimensions.CountedArc import CountedArc
 from convert.adapters.solidworks.Core.Dimensions.CenterDistances import CenterDistances
 from convert.adapters.solidworks.Core.Dimensions.LinePairDrivers import LinePairDrivers
@@ -350,7 +350,11 @@ def ApplySketchMut(StateData: DecodeState, Feature: NativeFeature) -> None:
             StateData.LatestSketch,
             markers=tuple(
                 (
-                    Replace(Item, ProxyOwner=ProxyTarget(StateData, Item, SketchStart))
+                    Replace(
+                        Item,
+                        ProxyOwner=ProxyTarget(StateData, Item, SketchStart),
+                        AxisSource=AxisProducer(StateData, Item, SketchStart),
+                    )
                     if Item.ProxyMetres is not None
                     else Item
                 )
@@ -5306,3 +5310,28 @@ def ProxyTarget(
     ):
         return None
     return Owner, int(Slot), Target
+
+
+# require a second copy of the filed reference within the named producer's own earlier stream span
+def AxisProducer(
+    State: DecodeState, Item: NativeMarker, Start: int
+) -> tuple[int, int, int, int, int] | None:
+    Ref = AxisReference(Item)
+    if Ref is None:
+        return None
+    Index, FileId, Producer, TimeWord = Ref
+    Sources = [
+        Step
+        for Step in State.NativeFeatures
+        if Step.object_id == Producer and Step.native_stream == State.StreamName
+    ]
+    if len(Sources) != 1:
+        return None
+    Begin, End = Sources[0].native_offset, Sources[0].native_end
+    if Begin is None or End is None or not 0 <= Begin < End <= Start:
+        return None
+    Key = Item.data[Index : Index + 12]
+    Match = State.Resolved.find(Key, Begin, End)
+    if Match < 0:
+        return None
+    return Producer, FileId, TimeWord, Item.offset + Index, Match

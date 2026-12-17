@@ -78,3 +78,35 @@ def ProxyAxes(
         if Projection == sorted((abs(Local[0]), abs(Local[1]))):
             Result[Marker.offset] = (X, Y, Z, U, V, W)
     return Result
+
+
+# the primary surface precedes boundary references with potentially different producer features
+def AxisReference(Item: NativeMarker) -> tuple[int, int, int, int] | None:
+    if Item.ProxyAxis is None:
+        return None
+    Raw = Item.data
+    Face = 123 + (len(KDeclaration) - 2 if Raw.startswith(KDeclaration, 37) else 0)
+    Tag, Kind, Reserved, Count, Flags = Read("<H4I", Raw, Face)
+    if (
+        not 0x8000 < Tag < 0xFFFF
+        or (Kind, Reserved, Flags) != (1, 0, 512)
+        or not 3 <= Count <= 64
+    ):
+        return None
+    if Raw[Face + 22 : Face + 30] != Raw[Face + 30 : Face + 38] or Raw[
+        Face + 38 : Face + 40
+    ] != bytes(2):
+        return None
+    Index = Face + 40
+    Surface, Null, Reference, FileId, Producer, TimeWord = Read("<4HiI", Raw, Index)
+    if (
+        Null != 0
+        or not 0x8000 < Surface < 0xFFFF
+        or not 0x8000 < Reference < 0xFFFF
+        or len({Tag, Surface, Reference}) != 3
+        or not 0 < FileId < 0x7FFF
+        or Producer <= 0
+        or TimeWord == 0
+    ):
+        return None
+    return Index + 4, int(FileId), int(Producer), int(TimeWord)
