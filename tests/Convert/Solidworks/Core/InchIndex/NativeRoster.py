@@ -12,7 +12,7 @@ def ParseRoster() -> None:
     Model = DecodeNative(
         FilePath("Keywords.xml").read_bytes(),
         FilePath("Resolved.bin").read_bytes(),
-        Display=LinearDisplay("in", 2),
+        Display=LinearDisplay(System.argv[1] if len(System.argv) > 1 else "in", 2),
     )
     Report: dict[str, object] = {
         "features": [
