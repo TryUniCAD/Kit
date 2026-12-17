@@ -105,7 +105,7 @@ def ProxyPoints(
             continue
         TailSize = 109 if SlotIndex + 1 == Count else 105
         BodyStart = len(RawData) - TailSize
-        if not HasProxyLabel(RawData, BodyStart):
+        if not HasProxyLabel(StreamData, EntryValue, BodyStart):
             continue
         if RawData[BodyStart : BodyStart + 29] != bytes.fromhex(
             "0400000000000000000000000000000000f03f00000000000000001e00"
@@ -122,7 +122,8 @@ def ProxyPoints(
 
 
 # variable length proxy labels must terminate at the measured planar member boundary
-def HasProxyLabel(RawData: bytes, BodyStart: int) -> bool:
+def HasProxyLabel(StreamData: bytes, EntryValue: NativeMarker, BodyStart: int) -> bool:
+    RawData = EntryValue.data
     Label = RawData.find(bytes.fromhex("fffeff"), 37, BodyStart)
     if Label < 0 or Label + 4 + 2 * RawData[Label + 3] != BodyStart:
         return False
@@ -131,7 +132,7 @@ def HasProxyLabel(RawData: bytes, BodyStart: int) -> bool:
     except UnicodeError:
         return False
     if LabelText in ("Vertex", "V\u00e9rtice"):
-        return VertexFrame(RawData, Label)
+        return HasVertexFrame(StreamData, EntryValue, Label)
     if LabelText and (
         not LabelText.isprintable()
         or LabelText.count("@") != 1
@@ -142,9 +143,12 @@ def HasProxyLabel(RawData: bytes, BodyStart: int) -> bool:
 
 
 # the external vertex member can introduce its component class or reuse an earlier tag
-def VertexFrame(RawData: bytes, Label: int) -> bool:
+def HasVertexFrame(StreamData: bytes, EntryValue: NativeMarker, Label: int) -> bool:
+    RawData = EntryValue.data
+    Declaration = bytes.fromhex("ffff01000e00") + b"moCompVertex_c"
     if (
         Label < 64
+        or StreamData.count(Declaration, 0, EntryValue.offset + 59) != 1
         or RawData[17:21] != bytes.fromhex("01000000")
         or RawData[23:27] != bytes.fromhex("04000200")
         or RawData[Label - 10 : Label] != bytes(10)
@@ -154,10 +158,14 @@ def VertexFrame(RawData: bytes, Label: int) -> bool:
     if Reference != Wrapper + 2 or Reference >= 0xFFFF:
         return False
     if Component == 0xFFFF:
-        if RawData[41:59] != bytes.fromhex("01000e00") + b"moCompVertex_c":
+        if RawData[39:59] != Declaration:
             return False
         Index = 59
-    elif 0x8000 < Component < 0xFFFF and Component not in (Wrapper, Reference):
+    elif (
+        0x8000 < Component < 0xFFFF
+        and Component not in (Wrapper, Reference)
+        and StreamData.find(Declaration, 0, EntryValue.offset) >= 0
+    ):
         Index = 41
     else:
         return False
