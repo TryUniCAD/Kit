@@ -33,6 +33,7 @@ from convert.adapters.solidworks.Core.ConstructionLines import ConstructionLines
 from convert.adapters.solidworks.Core.CountedPoints import CountedPoints
 from convert.adapters.solidworks.Core.Dimensions.CountedArc import CountedArc
 from convert.adapters.solidworks.Core.Dimensions.CenterDistances import CenterDistances
+from convert.adapters.solidworks.Core.Dimensions.ParallelDrivers import ParallelDrivers
 from convert.adapters.solidworks.Core.Dimensions.CircleDriver import (
     CircleDriver,
     CircleTable,
@@ -2042,7 +2043,7 @@ def ParseDimension(NameValue: str, TextValue: str) -> NativeDimension:
             if TextValue.lstrip().startswith("R")
             else (
                 "angle"
-                if "°" in TextValue or "deg" in TextValue.casefold()
+                if "Â°" in TextValue or "deg" in TextValue.casefold()
                 else "length"
             )
         )
@@ -3111,6 +3112,10 @@ def DecodeSketch(
     Dimensions = CenterDistances(
         DataValue, EndValue, NormalizedMarkers, Circles, Dimensions
     )
+    if not any(Profile.kind == "rectangle" for Profile in ProfileValues):
+        Dimensions = ParallelDrivers(
+            DataValue, Start, EndValue, NormalizedMarkers, Dimensions
+        )
     ConstraintValues = Constraints(Feature, NormalizedMarkers, ProfileValues)
     return NativeSketch(
         object_id=Feature.object_id,

@@ -290,6 +290,19 @@ def CheckDiameterSlots(TmpPath: FilePath) -> None:
         assert Second["point"] == "" and Line["geometry"]["$type"] == "LineGeometry"
         assert Line["attributes"]["object_index"] == Slot + 3
         assert Distance["attributes"]["native_value"] == 10.0
+    Gap = Rules["sldprt:constraint:133:dimension:D1"]
+    assert Gap["kind"] == "distance"
+    assert Gap["attributes"]["native_value"] == 15.0
+    Lines = [
+        Entity
+        for Entity in Sketch["entities"]["$tuple"]
+        if Entity["geometry"]["$type"] == "LineGeometry"
+    ]
+    assert [Ref["entity_id"] for Ref in Gap["references"]["$tuple"]] == [
+        LineValue["id"] for LineValue in Lines[:2]
+    ]
+    for End in ("start", "end"):
+        assert Lines[1]["geometry"][End]["y"] - Lines[0]["geometry"][End]["y"] == 15.0
     assert (
         DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
     )

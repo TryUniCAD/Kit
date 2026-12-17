@@ -1,0 +1,119 @@
+from collections.abc import Sequence
+from dataclasses import replace as Replace
+from math import hypot as Hypot, isclose as IsClose, isfinite as IsFinite
+from struct import unpack_from as Read
+
+from convert.adapters.solidworks.Core.Dimensions.CenterDistances import LineCode
+from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
+from convert.adapters.solidworks.Core.NativeMarker import NativeMarker
+from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
+from interchange.geometry.Models.GeometryCurves import LineGeometry
+from interchange.geometry.Models.Sketch import ConstraintRef, SketchEntity
+
+
+# line slots start after the entire native point table including unpublished helper points
+def ParallelDrivers(
+    Data: bytes,
+    Start: int,
+    End: int,
+    Markers: Sequence[NativeMarker],
+    Dimensions: tuple[NativeDimension, ...],
+) -> tuple[NativeDimension, ...]:
+    if not Markers or Markers[0].offset < Start + 14:
+        return Dimensions
+    Code = LineCode(Data, End, Parallel=True)
+    if Code is None:
+        return Dimensions
+    Other = LineCode(Data, End)
+    if Other is not None and Other != Code:
+        return Dimensions
+    Base = int(Read("<i", Data, Markers[0].offset - 14)[0])
+    if not 2 <= Base < len(Markers):
+        return Dimensions
+    Count = int(Read("<i", Data, Markers[Base].offset - 14)[0])
+    if not 2 <= Count <= len(Markers) - Base:
+        return Dimensions
+    Lines = Markers[Base : Base + Count]
+    Result: list[NativeDimension] = []
+    for Item in Dimensions:
+        Offset = Item.native_offset
+        if (
+            Item.kind == "length"
+            and Item.native_role == "driving"
+            and Item.SegmentIndices is None
+            and Item.AxisClass is None
+            and len(Item.operands) == 2
+            and Offset is not None
+            and Lines[-1].offset + 82 <= Offset <= End - 77
+            and Item.native_value == Read("<d", Data, Offset)[0]
+            and Data[Offset + 31 : Offset + 43]
+            == bytes.fromhex("010000000200000000000000")
+            and Data[Offset + 67 : Offset + 77] == bytes.fromhex("01000100010000000000")
+            and all(
+                Op.kind_code == Code
+                and Op.offset == Offset + 43 + 12 * Index
+                and Read("<HHii", Data, Op.offset) == (Code, Op.entity_index, -1, 0)
+                for Index, Op in enumerate(Item.operands)
+            )
+        ):
+            Slots = tuple(Op.entity_index for Op in Item.operands)
+            Offsets = tuple(Lines[Slot].offset for Slot in Slots if 0 <= Slot < Count)
+            Item = Replace(Item, ParallelOffsets=Offsets)
+        Result.append(Item)
+    return tuple(Result)
+
+
+# both endpoints must lie at the same signed distance from a nondegenerate parallel line
+def MatchesGap(First: LineGeometry, Second: LineGeometry, Distance: float) -> bool:
+    X = First.end.x - First.start.x
+    Y = First.end.y - First.start.y
+    U = Second.end.x - Second.start.x
+    V = Second.end.y - Second.start.y
+    Length = Hypot(X, Y)
+    Width = Hypot(U, V)
+    if not all(IsFinite(Value) and Value > 0 for Value in (Length, Width, Distance)):
+        return False
+    if not abs((X / Length) * (V / Width) - (Y / Length) * (U / Width)) <= 1e-10:
+        return False
+    Gaps = tuple(
+        (X * (Point.y - First.start.y) - Y * (Point.x - First.start.x)) / Length
+        for Point in (Second.start, Second.end)
+    )
+    return Gaps[0] * Gaps[1] > 0 and all(
+        IsClose(abs(Gap), Distance, rel_tol=1e-10, abs_tol=1e-8) for Gap in Gaps
+    )
+
+
+# native operand order is significant even if another pair has the same measured spacing
+def ParallelRefs(
+    Item: NativeDimension, Rule: NativeRule, Entities: Sequence[SketchEntity]
+) -> list[ConstraintRef]:
+    if (
+        Rule.kind != "distance"
+        or Item.value_mm is None
+        or Item.ParallelOffsets is None
+        or len(set(Item.ParallelOffsets)) != 2
+        or Rule.references
+        != tuple(f"native:{Op.kind_code:04x}:{Op.entity_index}" for Op in Item.operands)
+    ):
+        return []
+    Pair: list[SketchEntity] = []
+    for Offset in Item.ParallelOffsets:
+        Matches = [
+            Entity
+            for Entity in Entities
+            if Entity.provenance is not None
+            and len(Entity.provenance.spans) == 1
+            and Entity.provenance.spans[0].offset == Offset
+        ]
+        if len(Matches) != 1:
+            return []
+        Pair.append(Matches[0])
+    First, Second = Pair[0].geometry, Pair[1].geometry
+    if (
+        not isinstance(First, LineGeometry)
+        or not isinstance(Second, LineGeometry)
+        or not MatchesGap(First, Second, Item.value_mm)
+    ):
+        return []
+    return [ConstraintRef(Entity.id) for Entity in Pair]

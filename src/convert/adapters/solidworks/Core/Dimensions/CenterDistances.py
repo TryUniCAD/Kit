@@ -10,9 +10,13 @@ from interchange.geometry.Models.GeometryCurves import CircleGeometry, LineGeome
 from interchange.geometry.Models.Sketch import ConstraintRef, SketchEntity
 
 
-# the declared point to line class establishes the stream-local handle for the second operand
-def LineCode(Data: bytes, End: int) -> int | None:
-    Header = bytes.fromhex("ffff01000d00") + b"sgPntLineDist"
+# the declared distance class establishes the stream-local line handle for the second operand
+def LineCode(Data: bytes, End: int, *, Parallel: bool = False) -> int | None:
+    Header = (
+        bytes.fromhex("ffff01000800") + b"sgLLDist"
+        if Parallel
+        else bytes.fromhex("ffff01000d00") + b"sgPntLineDist"
+    )
     Start = Data.find(Header, 0, End)
     if Start < 0 or Data.find(Header, Start + 1, End) >= 0:
         return None
@@ -27,7 +31,11 @@ def LineCode(Data: bytes, End: int) -> int | None:
     if Scalar + 77 > End or Data[Scalar - 6 : Scalar] != bytes.fromhex("fffeff000000"):
         return None
     First, Second = Read("<H10xH", Data, Scalar + 43)
-    if not 0x8000 < First < 0xFFFF or not 0x8000 < Second < 0xFFFF or First == Second:
+    if (
+        not 0x8000 < First < 0xFFFF
+        or not 0x8000 < Second < 0xFFFF
+        or (First == Second) != Parallel
+    ):
         return None
     if (
         Data[Scalar + 47 : Scalar + 55] != bytes.fromhex("ffffffff00000000")
