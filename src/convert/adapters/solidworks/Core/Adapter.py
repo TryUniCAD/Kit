@@ -2844,7 +2844,9 @@ def SketchMarkers(
             if Index in ProjectedPoints
             else (
                 "line"
-                if Index in DatumIndices or Marker.ProjectedHandles is not None
+                if Index in DatumIndices
+                or Marker.ProjectedHandles is not None
+                or Marker.CountedConstruction
                 else MarkerCurve(Marker)
             )
         )
@@ -2990,6 +2992,7 @@ def MarkerLinear(
     Coordinates = (
         CoordinatesByIndex
         if Marker.ProjectedHandles is not None
+        or Marker.CountedConstruction
         or ResolvedSemantic != Marker.semantic
         or (Marker.profile_role == 2 and Marker.native_kind == 2)
         else CoordinatesByPrefix[Marker.prefix]
@@ -3084,6 +3087,20 @@ def MarkerEntity(
                 "endpoint_indices": Marker.endpoint_indices,
                 "semantic": ResolvedSemantic,
                 "marker_prefix": Marker.prefix,
+                **(
+                    {
+                        "line_mode": 2,
+                        "member_flags": 12,
+                        "relation_count": Marker.native_kind,
+                        **(
+                            {"record_data": Marker.data[82:]}
+                            if Marker.length > 92
+                            else {}
+                        ),
+                    }
+                    if Marker.CountedConstruction
+                    else {}
+                ),
                 **(
                     {
                         "projected_handles": Marker.ProjectedHandles,

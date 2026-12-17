@@ -20,3 +20,4 @@ class NativeMarker:
     data: bytes = b""
     coordinates_metres: tuple[float, float] | None = None
     ProjectedHandles: tuple[int, int] | None = None
+    CountedConstruction: bool = False
