@@ -19,3 +19,4 @@ class NativeDimension:
     native_stream: str | None = None
     TypedOwner: Mapping[str, object] | None = None
     SegmentIndices: tuple[int, int] | None = None
+    AxisClass: str | None = None

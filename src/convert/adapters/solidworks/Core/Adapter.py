@@ -3465,6 +3465,11 @@ def BuildSketchRule(
                 "native_references": RuleValue.references,
                 "native_value": RuleValue.value,
                 "parameter_occurrence": ItemValue + 1 if NativeName else None,
+                **(
+                    {"native_distance_class": Dimension.AxisClass}
+                    if Dimension is not None and Dimension.AxisClass is not None
+                    else {}
+                ),
             }
         ),
     )

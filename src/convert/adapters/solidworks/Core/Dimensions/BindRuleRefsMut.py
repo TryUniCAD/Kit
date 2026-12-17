@@ -28,7 +28,7 @@ def ConflictingPair(
         or len(Resolved) != 2
         or not all(Resolved)
     ):
-        return False
+        return Dimension.AxisClass is not None
     Points = {
         Entity.id: Entity.geometry.point
         for Entity in Context.MarkerGeometry
@@ -41,7 +41,7 @@ def ConflictingPair(
         or FirstId not in Points
         or SecondId not in Points
     ):
-        return False
+        return Dimension.AxisClass is not None
     First, Second = Dimension.operands
     if (
         First.kind_code != Second.kind_code
@@ -58,6 +58,28 @@ def ConflictingPair(
         return True
     DeltaX = abs(Points[FirstId].x - Points[SecondId].x)
     DeltaY = abs(Points[FirstId].y - Points[SecondId].y)
+    if Dimension.AxisClass is not None:
+        if (
+            Dimension.native_value is None
+            or not MathValue.isclose(
+                Dimension.native_value * 1000,
+                Dimension.value_mm,
+                rel_tol=1e-10,
+                abs_tol=1e-8,
+            )
+            or not MathValue.isfinite(DeltaX)
+            or not MathValue.isfinite(DeltaY)
+            or not 0 <= First.entity_index < 0x777F
+            or not 0 <= Second.entity_index < 0x777F
+        ):
+            return True
+        Projection = DeltaX if Dimension.AxisClass == "sgPntPntHorDist" else DeltaY
+        return Dimension.AxisClass not in {
+            "sgPntPntHorDist",
+            "sgPntPntVertDist",
+        } or not MathValue.isclose(
+            Projection, Dimension.value_mm, rel_tol=1e-10, abs_tol=1e-8
+        )
     return not any(
         MathValue.isclose(Length, Dimension.value_mm, rel_tol=1e-10, abs_tol=1e-8)
         for Length in (DeltaX, DeltaY, MathValue.hypot(DeltaX, DeltaY))
@@ -83,6 +105,12 @@ def BindRuleRefsMut(
         else []
     )
     KindValue = RuleValue.kind
+    if Dimension is not None and Dimension.AxisClass is not None:
+        if len(Dimensions) != 1 or len(References) != 2 or RuleValue.kind != "distance":
+            return [], KindValue
+        return References, (
+            "distance_x" if Dimension.AxisClass == "sgPntPntHorDist" else "distance_y"
+        )
     Radial = Dimension is not None and Dimension.kind in {"diameter", "radius"}
     if not References and Radial and Dimension is not None and len(Dimensions) == 1:
         CircleId = RadialTarget(Dimension, RuleValue, ContextMut.MarkerCircles)

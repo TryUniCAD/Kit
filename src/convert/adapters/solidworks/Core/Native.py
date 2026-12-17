@@ -31,6 +31,7 @@ from convert.adapters.solidworks.Core.NativeMarker import NativeMarker as Native
 from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
 from convert.adapters.solidworks.Core.ConstructionLines import ConstructionLines
 from convert.adapters.solidworks.Core.CountedPoints import CountedPoints
+from convert.adapters.solidworks.Core.Dimensions.InlineAxis import InlineAxis
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
 from convert.adapters.solidworks.Core.BindMirrorField import (
     BindMirrorField,
@@ -2180,6 +2181,7 @@ def ParseScalars(
                 object_id=None if RawId == 4294967295 else RawId,
                 role=RoleValue,
                 operands=Operands,
+                AxisClass=InlineAxis(DataValue, NameValue, ValueOffset, Operands),
             )
         )
     return tuple(Scalars)
@@ -2301,6 +2303,7 @@ def BindDimension(
         native_offset=Scalar.value_offset,
         native_role=Scalar.role,
         operands=Scalar.operands,
+        AxisClass=Scalar.AxisClass if Dimension.kind == "length" else None,
     )
 
 
