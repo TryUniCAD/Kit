@@ -3,11 +3,13 @@ from struct import pack_into as PackInto
 
 from pytest import mark as TestMark
 
+from interchange.Enums.EnumGeometry import GeometryKind
+
 from convert.adapters.solidworks import SldprtArchive
-from convert.adapters.solidworks.Core.Adapter import (
+from convert.adapters.solidworks.Core.Adapter import SketchA
+from convert.adapters.solidworks.Core.ParseDisplay import (
     KInformationStream,
     ParseDisplay,
-    SketchA,
 )
 from convert.adapters.solidworks.Core.Native import DecodeNative
 
@@ -37,16 +39,18 @@ def TestResolvedOrigin(
     Offset: int, Format: str, Value: int | float, Accepted: bool
 ) -> None:
     Source = (
-        Path(__file__).resolve().parents[4]
+        Path(__file__).resolve().parents[5]
         / "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT"
     )
     Archive = SldprtArchive.from_bytes(Source.read_bytes())
     Data = bytearray(Archive.streams["Contents/Config-0-ResolvedFeatures"])
     PackInto("<" + Format, Data, 24057 + Offset, Value)
+    Information = Archive.get(KInformationStream)
+    assert Information is not None
     Model = DecodeNative(
         Archive.streams["swXmlContents/KeyWords"],
         bytes(Data),
-        Display=ParseDisplay(Archive.get(KInformationStream)),
+        Display=ParseDisplay(Information),
     )
     Native = next(Item for Item in Model.sketches if Item.object_id == 53)
     Parameter = "sldprt:parameter:53:D4"
@@ -68,7 +72,9 @@ def TestResolvedOrigin(
         return
     assert Point.attributes["origin_feature_id"] == 5
     assert Point.attributes["origin_point_slot"] == 0
-    assert Point.kind.value == "point"
+    assert isinstance(Point.kind, GeometryKind)
+    assert Point.kind == "point"
+    assert Point.provenance is not None
     assert Point.provenance.spans[0].offset == 24047
     assert Point.provenance.spans[0].length == 347
     assert Rule.kind == "distance_x"

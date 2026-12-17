@@ -4,10 +4,10 @@ from struct import pack as PackBytes, pack_into as PackInto
 from pytest import mark as TestMark
 
 from convert.adapters.solidworks import SldprtArchive
-from convert.adapters.solidworks.Core.Adapter import (
+from convert.adapters.solidworks.Core.Adapter import SketchA
+from convert.adapters.solidworks.Core.ParseDisplay import (
     KInformationStream,
     ParseDisplay,
-    SketchA,
 )
 from convert.adapters.solidworks.Core.Native import DecodeNative
 
@@ -42,16 +42,18 @@ def TestDistanceOperands(
     ExpectedKind: str,
 ) -> None:
     Source = (
-        Path(__file__).resolve().parents[4]
+        Path(__file__).resolve().parents[5]
         / "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE SEGUIDOR DE VA\u0301LVULA.SLDPRT"
     )
     Archive = SldprtArchive.from_bytes(Source.read_bytes())
     Data = bytearray(Archive.streams["Contents/Config-0-ResolvedFeatures"])
     PackInto("<" + Format, Data, Offset, Value)
+    Information = Archive.get(KInformationStream)
+    assert Information is not None
     Model = DecodeNative(
         Archive.streams["swXmlContents/KeyWords"],
         bytes(Data),
-        Display=ParseDisplay(Archive.get(KInformationStream)),
+        Display=ParseDisplay(Information),
     )
     Native = next(Item for Item in Model.sketches if Item.object_id == 23)
     Parameter = "sldprt:parameter:23:D4"

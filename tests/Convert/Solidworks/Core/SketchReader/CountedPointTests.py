@@ -2,6 +2,8 @@ from struct import pack as PackBytes, pack_into as PackInto
 
 from pytest import mark as TestMark
 
+from interchange.Enums.EnumGeometry import GeometryKind
+
 from convert.adapters.solidworks.Core.Adapter import SketchMarkers
 from convert.adapters.solidworks.Core.Native import DecodeNative, KCircleLocus
 from tests.Convert.Solidworks.Core.InchIndex.OwnerFrame import OwnerFrame
@@ -75,7 +77,9 @@ def TestCountedPoints(Scenario: str) -> None:
         return
     assert Points[0].attributes["local_id"] == 17
     for Index, Item in enumerate((Points[0], Points[1])):
-        assert Item.kind.value == "point"
+        assert isinstance(Item.kind, GeometryKind)
+        assert Item.kind == "point"
         assert Item.attributes["relation_count"] == Index
+        assert Item.provenance is not None
         assert Item.provenance.spans[0].offset == Sketch.markers[Index].offset - 10
         assert Item.provenance.spans[0].length == 142

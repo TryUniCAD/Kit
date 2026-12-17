@@ -3,11 +3,13 @@ from struct import pack_into as PackInto
 
 from pytest import mark as TestMark
 
+from interchange.Enums.EnumGeometry import GeometryKind
+
 from convert.adapters.solidworks import SldprtArchive
-from convert.adapters.solidworks.Core.Adapter import (
+from convert.adapters.solidworks.Core.Adapter import SketchA
+from convert.adapters.solidworks.Core.ParseDisplay import (
     KInformationStream,
     ParseDisplay,
-    SketchA,
 )
 from convert.adapters.solidworks.Core.Native import DecodeNative
 
@@ -34,7 +36,7 @@ def TestPolylineLoop(
     Offset: int, Format: str, Value: int | float, Accepted: bool, Bound: bool
 ) -> None:
     Source = (
-        Path(__file__).resolve().parents[4]
+        Path(__file__).resolve().parents[5]
         / "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/VA\u0301LVULA.SLDPRT"
     )
     Archive = SldprtArchive.from_bytes(Source.read_bytes())
@@ -42,10 +44,12 @@ def TestPolylineLoop(
     PackInto("<" + Format, Data, Offset, Value)
     if Offset == 11436:
         PackInto("<H", Data, 11448, Value)
+    Information = Archive.get(KInformationStream)
+    assert Information is not None
     Model = DecodeNative(
         Archive.streams["swXmlContents/KeyWords"],
         bytes(Data),
-        Display=ParseDisplay(Archive.get(KInformationStream)),
+        Display=ParseDisplay(Information),
     )
     Native = next(Item for Item in Model.sketches if Item.object_id == 23)
     Sketch = SketchA(Native, {"sldprt:parameter:23:D3"})
@@ -68,8 +72,14 @@ def TestPolylineLoop(
     (Loop,) = Sketch.closed_profile_entity_ids
     assert len(set(Loop)) == 6
     Entities = {Item.id: Item for Item in Sketch.entities}
-    assert all(Entities[Key].kind.value == "line" for Key in Loop)
-    assert tuple(Entities[Key].provenance.spans[0].offset for Key in Loop) == (
+    assert all(isinstance(Item.kind, GeometryKind) for Item in Sketch.entities)
+    assert all(Entities[Key].kind == "line" for Key in Loop)
+    Offsets = []
+    for Key in Loop:
+        Provenance = Entities[Key].provenance
+        assert Provenance is not None
+        Offsets.append(Provenance.spans[0].offset)
+    assert tuple(Offsets) == (
         8758,
         8850,
         8942,
@@ -77,7 +87,7 @@ def TestPolylineLoop(
         9126,
         9218,
     )
-    assert sum(Item.kind.value == "point" for Item in Sketch.entities) == 6
+    assert sum(Item.kind == "point" for Item in Sketch.entities) == 6
 
 
 # two local handles cannot establish a radial driver or justify extra fallback rectangles
@@ -87,16 +97,18 @@ def TestPolylineLoop(
 )
 def TestLinearOwnership(Asset: str, Owner: int, Groups: int) -> None:
     Source = (
-        Path(__file__).resolve().parents[4]
+        Path(__file__).resolve().parents[5]
         / "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024"
         / Asset
     )
     Archive = SldprtArchive.from_bytes(Source.read_bytes())
     Data = Archive.streams["Contents/Config-0-ResolvedFeatures"]
+    Information = Archive.get(KInformationStream)
+    assert Information is not None
     Model = DecodeNative(
         Archive.streams["swXmlContents/KeyWords"],
         Data,
-        Display=ParseDisplay(Archive.get(KInformationStream)),
+        Display=ParseDisplay(Information),
     )
     Native = next(Item for Item in Model.sketches if Item.object_id == Owner)
     Dimension = next(Item for Item in Native.dimensions if Item.name == "D3")

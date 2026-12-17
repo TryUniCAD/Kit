@@ -2,6 +2,8 @@ from struct import pack as PackBytes, pack_into as PackInto
 
 from pytest import mark as TestMark
 
+from interchange.Enums.EnumGeometry import GeometryKind
+
 from convert.adapters.solidworks.Core.Adapter import SketchMarkers
 from convert.adapters.solidworks.Core.Native import DecodeNative, KPointLocus
 from tests.Convert.Solidworks.Core.InchIndex.OwnerFrame import OwnerFrame
@@ -83,7 +85,8 @@ def TestCountedLine(Scenario: str) -> None:
         assert not Lines
         return
     (Line,) = Lines
-    assert Line.kind.value == "line" and Line.construction
+    assert isinstance(Line.kind, GeometryKind)
+    assert Line.kind == "line" and Line.construction
     assert Line.attributes["relation_count"] == (3 if Scenario == "Tally" else 1)
     assert Line.attributes["endpoint_indices"] == (
         (1, 0) if Scenario == "Swap" else (0, 1)

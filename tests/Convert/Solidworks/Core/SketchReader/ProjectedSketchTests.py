@@ -2,6 +2,8 @@ from struct import pack as PackBytes, pack_into as PackInto
 
 from pytest import mark as TestMark
 
+from interchange.Enums.EnumGeometry import GeometryKind
+
 from convert.adapters.solidworks.Core.Adapter import SketchMarkers
 from convert.adapters.solidworks.Core.Native import (
     DecodeNative,
@@ -77,12 +79,13 @@ def TestProjectedSketch(Scenario: str) -> None:
     )
     (Sketch,) = Model.sketches
     Entities, _ = SketchMarkers(Sketch, set(), {})
+    assert all(isinstance(Item.kind, GeometryKind) for Item in Entities)
     Last = Entities[-1]
     if Scenario == "Valid":
-        assert [Item.kind.value for Item in Entities] == ["point", "point", "line"]
+        assert [Item.kind for Item in Entities] == ["point", "point", "line"]
         assert Last.attributes["projected_handles"] == (0, 1)
         assert Last.attributes["record_data"] == Sketch.markers[-1].data
         assert Last.attributes["external_edge"] == "unqualified"
     else:
         assert "projected_handles" not in Last.attributes
-        assert Last.kind.value == "native"
+        assert Last.kind == "native"
