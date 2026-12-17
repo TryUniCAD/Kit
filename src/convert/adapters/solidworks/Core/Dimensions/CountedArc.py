@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from struct import unpack_from as UnpackFrom
 from math import isclose as IsClose
 
 from convert.adapters.solidworks.Container.Archive import (
@@ -20,6 +21,27 @@ from convert.adapters.solidworks.Sketch.CircularMembers import (
 )
 from convert.adapters.solidworks.Sketch.CircularRecords import CircularPoint
 from convert.adapters.solidworks.Sketch.Members import ReadPointMut
+
+
+# the later compact record repeats the arc reference between a paired group and an empty tail
+def RepeatedArc(Data: bytes, Start: int, End: int, Token: int) -> bool:
+    Tail = b"\xff" * 4 + bytes(34) + b"\x01\x00\x00\x00\x01\x00\x00\x00"
+    Cursor = Start + 14
+    Found: list[int] = []
+    while (Pos := Data.find(Tail, Cursor, End)) >= 0:
+        First, Count, Group, Second, Size, Code, Slot = UnpackFrom(
+            "<7H", Data, Pos - 14
+        )
+        if (
+            First == Second
+            and Count == Size == 1
+            and Slot == 0
+            and len({First, Group, Code}) == 3
+            and all(0x8000 < Tag < 0xFFFF for Tag in (First, Group, Code))
+        ):
+            Found.append(Code)
+        Cursor = Pos + 1
+    return Found == [Token]
 
 
 # the optional point and external proxy separate the seam from its counted arc
@@ -141,6 +163,7 @@ def CountedArc(
         Record = ReadDiameter(Cursor, Circle)
         if (
             Cursor.Offset > End
+            or not RepeatedArc(Data, Cursor.Offset, End, Operand.kind_code)
             or Record["parameter_name"] != Target.name
             or Record["native_id"] != Driver.object_id
             or Record["parameter_offset"] != Driver.value_offset
