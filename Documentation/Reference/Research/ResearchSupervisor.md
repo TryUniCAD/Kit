@@ -369,3 +369,5 @@ These limits are intentional for A08a:
 - [Step register](AutomationSteps.md)
 
 See the [combined sketch and plane replay](../../Changes/Solidworks/Inspection/Parts/References/CombinedRead.md) for the pinned part comparison and remaining limits.
+
+Use the [legacy part prefix probe](../../Changes/Research/Readers/SolidWorks/FeatureOwnership/LegacyPartPrefix.md) to check generation-14000 configuration names separately from the supervised document output.
