@@ -228,3 +228,8 @@ checks inline point distance declarations. Inspect the constraint's
 Inspect `origin_feature_id` and `origin_point_slot` on
 [resolved origin points](../../Changes/Solidworks/Inspection/Presentation/ResolvedOriginPoints.md).
 The feature id identifies the target independently of the display label.
+
+## Checked polyline loops
+
+Inspect [six-edge loops](../../Changes/Solidworks/Inspection/Presentation/CheckedPolylineLoops.md)
+in traversal order. The saved edge direction is recorded separately.
