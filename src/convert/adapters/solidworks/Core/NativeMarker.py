@@ -25,3 +25,4 @@ class NativeMarker:
     OriginOwner: int | None = None
     ProxyMetres: tuple[float, float] | None = None
     ProxyOwner: tuple[int, int, int] | None = None
+    ProxyAxis: tuple[float, float, float, float, float, float] | None = None

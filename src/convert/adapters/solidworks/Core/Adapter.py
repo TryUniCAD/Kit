@@ -3245,6 +3245,14 @@ def MarkerEntity(
                             if Marker.ProxyOwner is not None
                             else {}
                         ),
+                        **(
+                            {
+                                "temporary_axis_point_metres": Marker.ProxyAxis[:3],
+                                "temporary_axis_direction": Marker.ProxyAxis[3:],
+                            }
+                            if Marker.ProxyAxis is not None
+                            else {}
+                        ),
                         "external_point_metres": Marker.ProxyMetres,
                         "record_data": Marker.data,
                     }

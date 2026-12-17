@@ -444,6 +444,19 @@ def CheckPointOwners(TmpPath: FilePath) -> None:
         for Item in Sketch["entities"]["$tuple"]
         if "external_feature_id" in Item["attributes"]
     }
+    Axis = next(
+        Item["attributes"]
+        for Sketch in Document["sketches"]["$tuple"]
+        for Item in Sketch["entities"]["$tuple"]
+        if Item["id"] == "sldprt:sketch:666:native:385300"
+    )
+    assert Axis["temporary_axis_direction"]["$tuple"] == [0.0, 0.0, 1.0]
+    assert Axis["temporary_axis_point_metres"]["$tuple"] == [
+        0.004173916201017416,
+        -0.05335,
+        -0.03,
+    ]
+    assert "external_feature_id" not in Axis
     assert Links["sldprt:sketch:1021:native:617466"] == (250, 4, 7)
     assert Links["sldprt:sketch:250:native:168994"] == (5, 0, 1)
     assert (
