@@ -1,4 +1,4 @@
-﻿# Three-dimensional point flags can resemble line endpoints
+# Three-dimensional point flags can resemble line endpoints
 
 ## Expectation
 
@@ -10,4 +10,4 @@ A counted three-dimensional point member can place the point flag `0x000e` at th
 
 ## Workaround
 
-Require the enclosing counted point table and a complete point-member walk before exposing the coordinate observation. Keep its original bytes and native status. Leave unresolved references opaque until their class ownership is established. See [the bounded observations](../../../Changes/Research/Readers/SolidWorks/CountedThreeDimensionalPointObservations.md).
+Require the enclosing counted point table and a complete point-member walk before exposing the coordinate observation. Keep its original bytes and native status. Leave unresolved references opaque until their class ownership is established. See [the bounded observations](../../../../Changes/Research/Readers/SolidWorks/Layout/CountedThreeDimensionalPointObservations.md).

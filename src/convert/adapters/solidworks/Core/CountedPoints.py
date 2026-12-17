@@ -177,7 +177,7 @@ def HasVertexFrame(StreamData: bytes, EntryValue: NativeMarker, Label: int) -> b
     )
 
 
-# three-dimensional points must consume a complete member inside a counted point table
+# spatial points must consume a complete member inside a counted point table
 def CountedPoints3d(
     StreamData: bytes, Markers: Sequence[NativeMarker], Start: int
 ) -> dict[int, tuple[int, tuple[float, ...]]]:

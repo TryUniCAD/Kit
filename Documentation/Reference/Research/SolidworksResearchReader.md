@@ -233,7 +233,7 @@ The feature id identifies the target independently of the display label.
 
 Counted 3D point candidates retain native geometry and the source bytes. Inspect
 `point_metres_3d` and `point_3d_status` for the bounded observation. The
-[change record](../../Changes/Research/Readers/SolidWorks/CountedThreeDimensionalPointObservations.md)
+[change record](../../Changes/Research/Readers/SolidWorks/Layout/CountedThreeDimensionalPointObservations.md)
 describes the cursor checks and unresolved reference forms.
 
 ## Checked polyline loops
