@@ -10,6 +10,9 @@ The command preserves what the reader returns.
 It does not establish complete portable semantics, fix mappings or qualify a native conversion.
 It never launches CAD applications or models.
 
+For face sketches, inspect [the saved circle role](../../Changes/Research/Readers/SolidWorks/FeatureOwnership/FaceCircleRole.md)
+and the driving diameter constraint separately from closed profile and support resolution.
+
 ## Before you start
 
 Use Python 3.11 or later, Git and a complete repository checkout containing the pinned corpus commit.

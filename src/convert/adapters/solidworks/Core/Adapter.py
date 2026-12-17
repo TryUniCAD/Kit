@@ -159,6 +159,7 @@ from convert.adapters.solidworks.Core.BossProjection import BindBossAxis
 from convert.adapters.solidworks.Core.CircularProjection import ProjectRoundDoc
 from convert.adapters.solidworks.Core.CircleOnly.Projection import ProjectSoloDoc
 from convert.adapters.solidworks.Core.CircleOnly.BossScene import BindBossScene
+from convert.adapters.solidworks.Core.Dimensions.FaceRim import IsActiveRim
 from convert.adapters.solidworks.Core.Thin.ProjectThinDoc import ProjectThinDoc
 from convert.adapters.solidworks.Core.Planes.ProjectOffsetPlane import ProjectOffset
 from convert.adapters.solidworks.Core.ParseDisplay import (
@@ -3213,7 +3214,12 @@ def MarkerEntity(
         id=EntityId,
         kind=KindValue,
         geometry=GeomValue,
-        construction=Marker.construction,
+        construction=Marker.construction
+        and not (
+            KindValue == GeomKind.CIRCLE
+            and not Sketch.profiles
+            and IsActiveRim(Sketch.markers, Marker)
+        ),
         provenance=ProvenanceA(
             f"{Sketch.object_id}:{Marker.offset}",
             (

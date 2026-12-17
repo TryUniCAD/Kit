@@ -25,6 +25,7 @@ from convert.adapters.solidworks.Core.Dimensions.BindCounts import BindCounts
 from convert.adapters.solidworks.Core.Dimensions.PatternPairs import PatternPairs
 from convert.adapters.solidworks.Core.Dimensions.ReadPairLength import ReadPairLength
 from convert.adapters.solidworks.Core.Dimensions.ReadSketchLen import ReadSketchLen
+from convert.adapters.solidworks.Core.Dimensions.FaceRim import BindRim
 from convert.adapters.solidworks.Core.NativeScalar import NativeScalar as NativeScalar
 from convert.adapters.solidworks.Core.NativeDimension import (
     NativeDimension as NativeDimension,
@@ -1502,6 +1503,33 @@ KFeatureCountCopies: tuple[int, ...] = ()
 KSketchCountOffsets: dict[str, int] = {}
 
 
+# the face layout requires an independent point and rim measurement before restoring rounded diameters
+def BindFaceDims(
+    Dimensions: tuple[NativeDimension, ...],
+    Scalars: Mapping[str, tuple[NativeScalar, ...]],
+    Resolved: bytes,
+    Bounds: tuple[int, int],
+    Display: LinearDisplay,
+    Stream: str,
+) -> tuple[NativeDimension, ...]:
+    if not any(
+        Entry.kind == "diameter" and Entry.native_offset is None for Entry in Dimensions
+    ):
+        return Dimensions
+    Markers = ParseMarkers(Resolved, *Bounds)
+    Names = Counter(Entry.name for Entry in Dimensions)
+    return tuple(
+        (
+            BindRim(
+                Entry, Scalars.get(Entry.name, ()), Markers, Display.Decimals, Stream
+            )
+            if Names[Entry.name] == 1
+            else Entry
+        )
+        for Entry in Dimensions
+    )
+
+
 # native feature construction owns scalar binding and stream span recovery
 def BuildNativeList(
     XmlFeatures: list[XmlFeature],
@@ -1567,6 +1595,7 @@ def BuildNativeList(
             ResolvedStream,
             EndsValue,
         )
+
 
         Dimensions = ProjectCounts(
             Dimensions, Counts, SketchCounts, Feature.object_id, ResolvedStream
@@ -1654,6 +1683,10 @@ def BindSketchDims(
     ):
         Occurrences = Counter(Entry.name for Entry in Dimensions)
         ScalarsByName = IndexInch(Owned)
+        Dimensions = BindFaceDims(
+            Dimensions, ScalarsByName, Resolved,
+            (Record.offset, EndsValue[Record.offset]), Display, ResolvedStream,
+        )
         Dimensions = tuple(
             (
                 ReadPairLength(
