@@ -243,3 +243,10 @@ for replay commands, retained measurements and limits.
 For a combined replay supply the cohort owner's validation report and pinned
 hash as described in [independent circle replay](../../Changes/Solidworks/Inspection/Presentation/IndependentCircleProof.md).
 The report includes the disjoint hole cases only after the ownership checks pass.
+
+## Assembly component names
+
+[Canonical component resolution](../../Changes/Solidworks/Inspection/Assemblies/CanonicalComponents.md)
+matches equivalent Unicode spellings and retains exact manifest paths.
+Use the inventory command to distinguish ambiguous or absent dependencies
+from references confirmed by the paired supervisor.
