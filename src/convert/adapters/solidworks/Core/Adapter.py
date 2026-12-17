@@ -178,7 +178,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.LocalBody.ReadLocal
 )
 from convert.adapters.solidworks.Core.Records.XmlFeature import XmlFeature
 from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
-from convert.adapters.solidworks.Core.AxisHeader.HeaderAxisSources import BindAxisSources
+from convert.adapters.solidworks.Core.AxisHeader.HeaderAxisSources import (
+    BindAxisSources,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle import (
     ColdRectangle,
