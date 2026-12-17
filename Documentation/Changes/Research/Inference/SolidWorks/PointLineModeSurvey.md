@@ -4,4 +4,4 @@
 
 This is a partial survey of class declarations, not a decoder rule or native verification. See the [finding](../../../../../re/solidworks/records/PointLineModeSurvey.md).
 
-Two runs against the pinned `UnifiedProxies01` reader output each reported 33 declarations and three skipped streams and produced identical SHA-256 output `a2fad5c09ee4cb673a7e5a2b20346981efc0b76564521c3d35d95c5adab1edf9`. REA loader analysis exceeded its initial 330-second startup limit; a longer bounded attempt is in progress.
+Two runs against the pinned `UnifiedProxies01` reader output each reported 33 declarations and three skipped streams and produced identical SHA-256 output `a2fad5c09ee4cb673a7e5a2b20346981efc0b76564521c3d35d95c5adab1edf9`. REA full-loader searches exceeded 330- and 900-second startup bounds. A targeted attempt with two analyzers disabled produced no snapshot or trace within its 480-second bound.
