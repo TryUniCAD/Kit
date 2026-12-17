@@ -32,9 +32,39 @@ def ProxyAxes(
         Raw = Marker.data
         Inline = Marker.offset + 37 == Index
         After = 37 + len(KDeclaration) if Inline else 39
+        Label = Raw.find(bytes.fromhex("fffeff"), 37)
+        if Label < After + 187:
+            continue
+        Layout = Read("<I", Raw, Label - 87)[0]
+        if Layout not in (9000, 11000, 13000):
+            continue
+        if Layout == 11000:
+            Prefix = Raw[Label - 103 : Label - 63]
+            Alternate = (
+                Prefix[:16]
+                + bytes.fromhex("28230000")
+                + Prefix[20:]
+                + Raw[Label - 63 : Label - 7]
+            )
+            if (
+                Data.find(Prefix, 0, Marker.offset) < 0
+                and Data.find(Alternate, 0, Marker.offset) < 0
+            ):
+                continue
+        if Layout == 13000:
+            FeatureTag = bytes.fromhex("ffff01000f00") + b"moCompFeature_c"
+            if (
+                Inline
+                or Raw[After : After + 2] != Data[End : End + 2]
+                or Data.count(FeatureTag + Raw[After + 2 : After + 6], 0, Marker.offset)
+                != 1
+                or Data.find(Raw[35:46], End, Marker.offset) < 0
+            ):
+                continue
+        elif Raw[After : After + 4] != Data[End : End + 4]:
+            continue
         if (
             Raw[35:37] != Data[Index - 2 : Index]
-            or Raw[After : After + 4] != Data[End : End + 4]
             or not Inline
             and not 0x8000 < Read("<H", Raw, 37)[0] < 0xFFFF
         ):
@@ -49,15 +79,10 @@ def ProxyAxes(
             21
         ):
             continue
-        Label = Raw.find(bytes.fromhex("fffeff"), 37)
         if (
-            Label < After + 187
-            or Raw[Label : Label + 4] != bytes.fromhex("fffeff00")
-            or Raw[Label - 103 : Label - 63]
-            != bytes.fromhex("c7cfffff") * 3
-            + bytes(4)
-            + bytes.fromhex("28230000")
-            + bytes(20)
+            Raw[Label : Label + 4] != bytes.fromhex("fffeff00")
+            or Raw[Label - 103 : Label - 87] != bytes.fromhex("c7cfffff") * 3 + bytes(4)
+            or Raw[Label - 83 : Label - 63] != bytes(20)
             or Raw[Label - 7 : Label] != bytes(7)
         ):
             continue

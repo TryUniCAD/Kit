@@ -479,3 +479,32 @@ def CheckPointOwners(TmpPath: FilePath) -> None:
     assert (
         DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
     )
+
+
+# the component class in a later temporary axis can differ from the inline declaration
+def CheckAxisLayout(TmpPath: FilePath) -> None:
+    Asset = (
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+        "Turbo Tube.SLDPRT"
+    )
+    Target = TmpPath / "AxisLayout"
+    Result = DirectReader(
+        TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
+    )
+    assert Result.returncode == 0, Result.stderr
+    Document = DecodeJson((Target / "document.json").read_bytes())
+    Axis = next(
+        Item["attributes"]
+        for Sketch in Document["sketches"]["$tuple"]
+        for Item in Sketch["entities"]["$tuple"]
+        if Item["id"] == "sldprt:sketch:250:native:290561"
+    )
+    assert Axis["axis_source_feature_id"] == 246
+    assert Axis["temporary_axis_direction"]["$tuple"] == [0.0, 0.0, 1.0]
+    assert (
+        Axis["temporary_axis_point_metres"]["$tuple"][:2]
+        == Axis["external_point_metres"]["$tuple"]
+    )
+    assert (
+        DecodeJson((Target / "receipt.json").read_bytes())["portable_complete"] is False
+    )
