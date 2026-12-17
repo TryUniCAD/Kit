@@ -134,11 +134,11 @@ def OriginPoints(
     ):
         return {}
     Anchor = StreamData[Index + len(KWrapper) : Index + len(KWrapper) + 171]
-    return MatchOrigins(StreamData, Markers, Dimensions, Count, Anchor, Owner, Proxies)
+    return MatchOriginsMut(StreamData, Markers, Dimensions, Count, Anchor, Owner, Proxies)
 
 
 # two dimension operands can prove only a single local origin identity
-def MatchOrigins(
+def MatchOriginsMut(
     StreamData: bytes,
     Markers: Sequence[NativeMarker],
     Dimensions: Sequence[NativeDimension],
@@ -174,7 +174,7 @@ def MatchOrigins(
                 and EntryValue.data[142:154] == Anchor[101:113]
                 and EntryValue.data[158:212] == Anchor[117:171]
             ):
-                Proxies.pop(EntryValue.offset, None)
+                _ = Proxies.pop(EntryValue.offset, None)
             if StreamData[
                 EntryValue.offset - 10 : EntryValue.offset - 4
             ] == b"\x01" + bytes(5) and IsOriginMember(
