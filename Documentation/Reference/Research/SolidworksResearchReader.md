@@ -239,3 +239,7 @@ in traversal order. The saved edge direction is recorded separately.
 The reader checks center and seam adjacency against the native diameter record
 before exporting an isolated circle. See [counted circle profiles](../../Changes/Solidworks/Inspection/Presentation/CountedArcProfiles.md)
 for replay commands, retained measurements and limits.
+
+For a combined replay supply the cohort owner's validation report and pinned
+hash as described in [independent circle replay](../../Changes/Solidworks/Inspection/Presentation/IndependentCircleProof.md).
+The report includes the disjoint hole cases only after the ownership checks pass.
