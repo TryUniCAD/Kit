@@ -361,6 +361,7 @@ These limits are intentional for A08a:
 - [Circle center to line distances](../../Changes/Solidworks/Inspection/Parts/CenterDistances.md)
 - [Resolve planar sketch references across legacy and axis records](../../Changes/Solidworks/Inspection/Parts/References/UnifiedPoints.md)
 - [Keep rejected sketch origins out of generic dimension references](../../Changes/Solidworks/Inspection/Parts/References/ReaderSteering.md)
+- [Decode planar external vertex points from counted sketch members](../../Changes/Solidworks/Inspection/Parts/References/VertexPoints.md)
 - [Counted sketch diameter ownership](../../Changes/Solidworks/Inspection/Parts/DiameterSlots.md)
 - [Parallel research sessions](ParallelSessions.md)
 - [Durable research controller](ResearchController.md)
