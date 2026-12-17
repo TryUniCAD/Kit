@@ -1,5 +1,11 @@
 # Research session supervisor
 
+## Qualified field publication
+
+Configure [field reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/QualifiedFieldPublication.md)
+to project registered fields from a pinned part after independent verification.
+Check each worker separately for held evidence.
+
 ## Purpose
 
 A08a adds a local supervisor under `re/automation/`.
@@ -11,6 +17,8 @@ The [step register](AutomationSteps.md) records the status of A08a and the later
 The supervisor does not decode CAD files, launch CAD applications or call models.
 Registered runner programs do that work.
 Production conversion must not import this research code.
+
+Lease renewal timing appears in the supervisor event output. Retain `STATE/lease-watch.jsonl` for passive samples of delayed passes. See [passive lease timing](../../Changes/Research/Supervisor/Runtime/PassiveLeaseTiming.md) for record fields, retention and diagnostic limits.
 
 ## Before you start
 
@@ -226,6 +234,33 @@ This sampled threshold is not an operating-system allocation limit.
 A missing required measurement stops active sessions and exits after cleanup.
 See [resource headroom](../../Changes/Research/Supervisor/ResearchResourceHeadroom.md) for bounds and remaining limits.
 
+## Capture guard host admission
+
+The optional capture guard host policy selects seven, five, or three workers from measured native group memory.
+Seven workers require an `expanded` host record and a verified memory budget.
+Startup failures follow the recorded 7-to-5-to-3-to-incident-one ladder.
+Memory selection cannot promote a recorded failure ceiling.
+
+The budget uses the largest measured concurrent group peak per instance with a 25 percent margin.
+Admission requires the projected free memory to remain at least 6 GiB.
+The guard selects a host before sealing a new cohort and checks live memory again before launch.
+Sealed cohorts retain their host bytes.
+A memory wait exceeding ten minutes becomes a recorded repair incident.
+Operator capture pauses prevent successor preparation and launch.
+
+The existing desktop scheduler retains its own physical-memory, commit, CPU, and startup checks.
+Its 2 GiB reserve does not establish the guard's 6 GiB target.
+Native commit settings and existing hard-stop controls remain unchanged.
+See [seven-worker admission](../../Changes/Research/Operations/SevenWorkerAdmission.md) for configuration, verification, and limits.
+
+New successor cohorts can use the separate
+[passing-selection patch](../../../re/automation/Operations/CaptureGuard/SuccessorSelection.md).
+It requires three distinct accepted cases and zero rejections on the generation source pin.
+Thin and cut revolve remain held for separate fix-canary promotion.
+The patch preserves sealed cohorts and the global startup-failure ceiling.
+It does not provide active-cohort supersession or an automatic deployment service.
+See the [change entry](../../Changes/Research/Operations/PassingSuccessorSelection.md) for measured limits.
+
 ## Versioned memory learning
 
 Accepted completions with a positive sampled process-group peak enter private `state/memory-history.json`.
@@ -349,3 +384,166 @@ These limits are intentional for A08a:
 - [Parallel research sessions](ParallelSessions.md)
 - [Durable research controller](ResearchController.md)
 - [Step register](AutomationSteps.md)
+
+## SOLIDWORKS retained comparisons
+
+For the completion supervisor, enable `registry` and `retained_replay`
+together. Follow the [checkpoint and restart procedure](../../Changes/Research/Supervisor/Catalogue/Scheduling/SupervisedRegistryReplay.md)
+to inspect interrupted runs. Keep independent qualification separate from
+the replay of previously observed samples.
+
+## Independent native qualification
+
+Use the [cohort configuration and recovery procedure](../../Changes/Research/Supervisor/Catalogue/Scheduling/IndependentCohort.md)
+for bounded fresh evidence after ordinary capture has drained. Keep the same
+exposure database across runs. Check each rule in Validation.json before use.
+
+For bounded start-offset comparisons, pass the separate SDK pin described in
+[typed offset registry comparison](../../Changes/Research/Readers/SolidWorks/FeatureOwnership/TypedOffsetRegistryComparison.md).
+Use `--typed-offset-only` for that projection's verification. Its receipts explicitly record the restricted scope.
+The normal replay keeps existing projections on their original reader.
+
+## Typed offset replay
+
+Use the [separate SDK configuration](../../Changes/Research/Supervisor/Catalogue/Scheduling/SupervisedTypedReplay.md)
+to compare the typed start offset alongside the retained registry.
+The supervisor requires both reader identity and revision.
+
+## Mixed assembly and part reads
+
+Use [mixed research supervision](../../Changes/Research/Supervisor/Catalogue/Scheduling/MixedAssemblyReads.md)
+for independent offline assembly reads alongside qualified part fields.
+A settled queue may include missing dependencies and unresolved data.
+
+## Pinned part discovery
+
+Use [paired part reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/PinnedPartDiscovery.md)
+to read the native part manifest and compare standalone documents with
+the components of verified research assemblies. Preserve both receipts.
+
+[Part session recovery](../../Changes/Research/Supervisor/Catalogue/Checkpoints/PartSessionRecovery.md)
+continues untouched sources after an offline worker exit when the durable
+roster advanced. Check the held rows in Parts.json and the exit boundary
+in Parts.log. Preserve the output directory and Attempts.json on resume.
+
+## Automatic field selection
+
+Omit the slot in a pinned field request to use
+[automatic selection](../../Changes/Research/Supervisor/Catalogue/Integration/AutomaticFieldSelection.md).
+A file with no unique eligible match stays held. Other requests continue.
+
+For a retained input, [measured field supervision](../../Changes/Research/Supervisor/Catalogue/Integration/MeasuredFieldSupervision.md)
+also permits omitting the application build. The receipt must bind the
+source hash to native capture evidence. Preserve the original output
+and ledger when investigating a refusal.
+
+## Assembly dependency coverage
+
+Inspect [assembly dependency coverage](../../Changes/Research/Supervisor/Catalogue/Integration/AssemblyCoverage.md)
+alongside component checks. The latter compare published part links only.
+Dependencies.json includes missing references and held assemblies.
+
+[Held assembly component recovery](../../Changes/Research/Supervisor/Catalogue/Integration/HeldComponents.md)
+records paired standalone documents and owner-local placements separately
+from fully linked assembly outputs.
+
+[Root mate recovery](../../Changes/Research/Supervisor/Catalogue/Integration/RootMates.md)
+compares published constraints and exposes held local mates with per-entity
+occurrence evidence in Dependencies.json.
+
+[Historical mate ownership](../../Changes/Research/Supervisor/Catalogue/Integration/VisualOwners.md)
+adds visual state evidence for renamed root occurrences without replacing
+direct instance paths or releasing missing sources.
+
+[Anonymous mate placements](../../Changes/Research/Supervisor/Catalogue/Integration/MatePlacements.md)
+records duplicated endpoint transforms and paired ownership separately from
+native component paths.
+
+[Run a pinned document job](../../Changes/Research/Supervisor/Catalogue/Integration/DecodeJob.md)
+to discover assembly dependencies, read the selected corpus in paired sessions
+and collect document and receipt paths with per-source holds in Documents.json.
+
+[Spatial sketch points](../../Changes/Research/Supervisor/Catalogue/Integration/SpatialPoints.md)
+adds paired part coordinates and matching native reference locations to the
+document index without qualifying the source sketches.
+## Independently checked field reads
+
+Use [qualified field reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/QualifiedFieldReads.md)
+with the frozen evidence ledger. A held or withdrawn slot cannot publish
+fields through this entry point.
+
+For a standalone read without a known recipe, use
+[automatic rule selection](../../Changes/Research/Supervisor/Catalogue/Integration/SelectQualifiedRule.md).
+Keep the exposure store. For frozen training archives the reader can
+[resolve the native build](../../Changes/Research/Supervisor/Catalogue/Integration/MeasuredSourceBuild.md)
+and compare projected values against the original reopened observations.
+
+## Frozen field coverage
+
+Use the [field roster command](../../Changes/Research/Supervisor/Catalogue/Integration/FieldRoster.md)
+to select retained sources, supervise automatic rule and build selection, and
+reconcile each receipt with native measurements. Inspect both held requests
+and unqualified rules before interpreting the result.
+
+After the default supervised run, use [paired field replay](../../Changes/Research/Supervisor/Catalogue/Integration/PairedFieldBatch.md)
+to check every retained training save against the same independently validated
+rules. Preserve the original coverage hash and field receipts together.
+
+For held rules with no independent cases, [prepare disjoint challenges](../../Changes/Research/Supervisor/Catalogue/Integration/DisjointChallenges.md)
+to check native variation and replay proposed inputs offline. A successful
+plan leaves capture holds, exposure and budgets unchanged.
+
+Use [conditional cut replay](../../Changes/Research/Supervisor/Catalogue/Integration/ConditionalCut.md)
+for P04 bundles with both blind and through-all terminations. The research
+comparison keeps the original registry admission unchanged.
+
+Use [conditional cut challenge planning](../../Changes/Research/Supervisor/Catalogue/Integration/CutChallenges.md)
+to test new P04 inputs against the measured conditional contract while keeping
+the frozen blind-depth rule held.
+
+## Discovery and control exposure
+
+[Combined workflow and evidence](../../Changes/Research/Workers/SolidWorks/Documents/UnifiedDiscoveryValidation.md)
+covers the discovery, qualification and document routes. Use a version 2
+freeze for independent checks. Preserve all prior reservations. Older field
+receipts cannot substitute for qualification on the new baseline.
+
+Assembly demonstrator jobs require fresh component configuration, rotation and scale measurements. Earlier position-only receipts fail closed. See [component parity](../../Changes/Research/Workers/SolidWorks/Documents/AssemblyComponentParity.md).
+
+Use [the SOLIDWORKS launcher and automatic field expansion](../../Changes/Research/Workers/SolidWorks/Documents/UnattendedFields.md)
+for full pinned corpus jobs and paired retained replay after qualification.
+Pass local paths for [working-file intake](../../Changes/Research/Workers/SolidWorks/Documents/WorkingSolidWorks.md).
+Configure [working field learning](../../Changes/Research/Workers/SolidWorks/Documents/WorkingFieldLearning.md) for controlled part inference.
+See [independent working save replay](../../Changes/Research/Workers/SolidWorks/Documents/IndependentWorkingReplay.md) for validation-only archive handling.
+See [working angle inference and offline experiment routing](../../Changes/Research/Workers/SolidWorks/Documents/WorkingAngleInference.md).
+The learner also [replays pinned native experiments](../../Changes/Research/Workers/SolidWorks/Documents/WorkingExperimentReplay.md) before returning a projection.
+See [working challenge generation](../../Changes/Research/Workers/SolidWorks/Documents/WorkingChallenges.md) for executable controls and guard status.
+
+See [working fillet radius learning](../../Changes/Research/Workers/SolidWorks/Documents/WorkingRadiusInference.md) for the optional two-case native capture owner.
+
+[Structural fillet replay](../../Changes/Research/Workers/SolidWorks/Documents/StructuralFilletReplay.md) records unverified readings for additional owners.
+
+[Native fillet comparisons](../../Changes/Research/Workers/SolidWorks/Documents/NativeFilletComparison.md) bind working predictions to a separate pinned capture.
+
+## Capture guard startup recovery
+
+For the December discovery guard, use the [scoped activation and restore procedure](../../Changes/Research/Operations/KnownRecoveryDefault.md).
+
+The proposed future-observation policy can classify a single successful startup retry without lowering its ceiling.
+It records native identities and lifetime hashes, and retains fallback for unsuccessful retries and repeated exits within 600 seconds.
+Historical signature-based reclassification remains separate.
+The [capture profile procedure](../../../re/automation/Operations/CaptureGuard/Profiles/StartupProfile.md) prepares reversible Marketplace startup changes for a dedicated account.
+The current shared interactive account requires migration before that profile change can apply.
+Historical reclassification preserves original bytes and recomputes the highest memory-admitted effective rung.
+Every rung can recover through twelve clean batches and measured memory admission up to seven.
+Serial probation records an incident-clearance receipt before a rise. Memory refusals are re-evaluated at each boundary.
+See [the operator procedure](../../../re/automation/Operations/CaptureGuard/KnownStartupRecovery.md) and [the change record](../../Changes/Research/Supervisor/Runtime/KnownStartupRecovery.md).
+
+## Catalogue attachment recovery
+
+Desktop catalogue capture recovers confirmed registration timeouts and late owned native exits within each group's three-attempt limit.
+Inspect the failed worker's `Lifetime.json` and its group's `.Recovery.json` before interpreting a partial or rejected batch.
+Unconfirmed exit still blocks launches, and successful sibling evidence remains intact.
+See [owned attachment recovery](../../Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md) for diagnostic compatibility, evidence limits, and pinned-source deployment requirements.
+
+The consolidated startup recovery policy and its evidence boundary are described in [Startup Capture Consolidation](../../Changes/Research/Operations/StartupCaptureConsolidation.md) and [Startup Exit Evidence and Recovery](../../Gotchas/Research/Supervisor/Runtime/StartupExitEvidenceBoundary.md). Interrupted or unconfirmed startup failures do not qualify clean recovery batches; the native and deployment conditions remain separate.

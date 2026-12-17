@@ -8,6 +8,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 public sealed partial class SolidWorksCapture
@@ -28,7 +29,9 @@ public sealed partial class SolidWorksCapture
     static double NumberValue(Dictionary<string,object> Value,string Name)
     {
         Check(Value.ContainsKey(Name) && (Value[Name] is int || Value[Name] is long || Value[Name] is double || Value[Name] is decimal),"Missing recipe number "+Name);
-        double Number=Convert.ToDouble(Value[Name]);
+        double Number=Value[Name] is decimal
+            ? double.Parse(((decimal)Value[Name]).ToString(CultureInfo.InvariantCulture),CultureInfo.InvariantCulture)
+            : Convert.ToDouble(Value[Name]);
         Check(!double.IsNaN(Number) && !double.IsInfinity(Number),"Nonfinite recipe number "+Name);
         return Number;
     }
@@ -41,6 +44,9 @@ public sealed partial class SolidWorksCapture
     }
     static void CheckProgram(Dictionary<string,object> Program)
     {
+        if(IsReferenceProgram(Program)) { CheckReferenceProgram(Program); return; }
+        if(IsRelationProgram(Program)) { CheckRelationProgram(Program); return; }
+        if(IsSketchProgram(Program)) { CheckSketchProgram(Program); return; }
         Check(Convert.ToInt32(Program["schema"])==1,"Unsupported recipe program schema");
         string Pin=TextValue(Program,"recipe_sha256");
         Check(Pin.Length==64 && Pin.All(Symbol=>"0123456789abcdef".Contains(Symbol)),"Invalid written recipe pin");

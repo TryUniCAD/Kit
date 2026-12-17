@@ -48,6 +48,10 @@ def RunAuthorBatch(
     if Directory.is_relative_to(SourceRoot):
         raise ValueError("use an authoring run directory outside the source checkout")
     PlanValue = BuildAuthorPlan(Catalogues, Revision, CasePath, ModeValue, GridValue)
+    if PlanValue.get("document_demonstrators") and HostPath is not None:
+        host = read_record(HostPath)
+        if "desktop_workers" in host or host.get("verification_mode") != "fresh_process":
+            raise ValueError("document demonstrators require explicit fresh_process verification")
     _, ChunkGate = read_gate(Directory / "Store")
     if ChunkGate is not None and "solidworks_batch_size" in PlanValue:
         PlanValue["solidworks_batch_size"] = min(
@@ -172,7 +176,7 @@ def FinishAuthor(
             SubmitFusion(Directory, PlanValue, (Path(Native[0]), Native[1], Native[2]))
         )
     write_private(Directory / "AuthoringSubmissions.json", {"submissions": Submissions})
-    prepare_gate(Directory / "Store", Submissions)
+    prepare_gate(Directory / "Store", Submissions, document_stages=PlanValue.get("document_demonstrators", False))
     if NativeReady:
         with Ledger(Directory / "Store") as StateValue:
             for Resource in RunValue["resources"].values():
@@ -208,16 +212,18 @@ def FinishAuthor(
             Directory / "SolidWorksHost.json",
             PlanValue["source_revision"],
         )
-        if SolidCaptures
+        if SolidCaptures and read_record(Directory / "SolidWorksHost.json").get("routine_owner") != "batch"
         else nullcontext()
     )
     with SolidLife as SolidOwner, Lifecycle as GuardValue:
         # both native coordinators must remain alive while the independent decoder pool executes
         def CheckOwners():
             if SolidOwner is not None and SolidOwner.poll() is not None:
-                raise RuntimeError(
-                    "persistent SOLIDWORKS owner exited; inspect SolidWorksQueue"
-                )
+                from InferenceGrid.Authoring.RoutineFallback import MarkFallback
+                if not MarkFallback(Directory, SolidOwner.poll()):
+                    raise RuntimeError(
+                        "persistent SOLIDWORKS owner exited; inspect SolidWorksQueue"
+                    )
             if GuardValue is not None:
                 GuardValue.CheckAlive()
 
