@@ -4,7 +4,7 @@ Task `TrustedCodeqlTransition` is in progress. Owner: Stephen316; agent: Codex
 T3 on `codex/trusted-codeql-stage-one`; runner: OpenAI. The scope is a temporary
 trusted verifier for the exact workflow transition in PR #601. Its dependency is
 the accepted default-branch policy and the exact PR head named below. Delivery
-is [PR #610](https://github.com/TryUniCAD/Kit/pull/610); its project item is `PVTI_lADOFJcHKs4BtfoKzhRryDU`.
+is [PR #611](https://github.com/TryUniCAD/Kit/pull/611), superseding [PR #610](https://github.com/TryUniCAD/Kit/pull/610); its project item is `PVTI_lADOFJcHKs4BtfoKzhRryDU`.
 Exit requires process-boundary refusal checks, actual current-head CI and
 configured approval. Candidate queue acceptance remains separate.
 
