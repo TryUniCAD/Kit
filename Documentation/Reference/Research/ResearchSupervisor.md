@@ -346,6 +346,7 @@ These limits are intentional for A08a:
 
 ## Related information
 
+- [Supplementary angles and line declarations](../../Changes/Solidworks/Inspection/Parts/AngleModes.md)
 - [Counted angular endpoints](../../Changes/Solidworks/Inspection/Parts/CountedEnds.md)
 - [Directed line angles](../../Changes/Solidworks/Inspection/Parts/LineAngles.md)
 - [Parallel line distances](../../Changes/Solidworks/Inspection/Parts/ParallelDistances.md)
