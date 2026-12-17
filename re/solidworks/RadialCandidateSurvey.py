@@ -4,7 +4,7 @@ from Corpus import open_blob_batch,read_pinned_blob
 from convert.adapters.solidworks.Core.Adapter import NativePartModel,MarkerCircular
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Container.Archive import ReadTag,ArchiveError
-p=pathlib.Path(sys.argv[1]); scan=pathlib.Path(sys.argv[2]); docs=json.loads((p/'Documents.json').read_text(encoding='utf-8'))['documents']; assets={a['path']:a for a in json.loads((r/'re/automation/Corpus.json').read_text(encoding='utf-8'))['assets']}; rows=json.loads(scan.read_text(encoding='utf-8')); groups=collections.defaultdict(list)
+p=pathlib.Path(sys.argv[1]); scan=pathlib.Path(sys.argv[2]); assert hashlib.sha256((p/'Documents.json').read_bytes()).hexdigest()=='9040d38e610a0cdddb7c89704f264bd05ce0cc50c8380823d70f2176a024a1e53'; assert hashlib.sha256(scan.read_bytes()).hexdigest()=='f8b189d6339cb136156e001d41855fb0a502e144403f0c0d8600f56abec4dec0'; docs=json.loads((p/'Documents.json').read_text(encoding='utf-8'))['documents']; assets={a['path']:a for a in json.loads((r/'re/automation/Corpus.json').read_text(encoding='utf-8'))['assets']}; rows=json.loads(scan.read_text(encoding='utf-8')); groups=collections.defaultdict(list)
 for x in rows:
  if len(x['ops'])==1 and x['raw']:groups[x['name']].append(x)
 counts=collections.Counter(); examples=[]
