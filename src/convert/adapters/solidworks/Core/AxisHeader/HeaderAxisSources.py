@@ -1,8 +1,8 @@
 from dataclasses import replace as Replace
 
 from convert.adapters.solidworks.Container.Container import SldprtArchive
-from convert.adapters.solidworks.Core.AxisHeaderLogs import AxisHeaderLogs
-from convert.adapters.solidworks.Core.HeaderAxisMarker import BindAxisMarker
+from convert.adapters.solidworks.Core.AxisHeader.AxisHeaderLogs import AxisHeaderLogs
+from convert.adapters.solidworks.Core.AxisHeader.HeaderAxisMarker import BindAxisMarker
 from convert.adapters.solidworks.Core.Native import NativeFeature, NativeModel
 
 

@@ -1,6 +1,6 @@
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
-from convert.adapters.solidworks.Core.AxisLogStamps import AxisLogStamps
+from convert.adapters.solidworks.Core.AxisHeader.AxisLogStamps import AxisLogStamps
 
 
 # a creation time must distinguish a single retained feature within the selected configuration

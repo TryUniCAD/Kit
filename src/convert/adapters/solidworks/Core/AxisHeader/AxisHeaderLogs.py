@@ -5,7 +5,9 @@ from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClas
 from convert.adapters.solidworks.Archive.Reading.BinaryReader import BinaryReader
 from convert.adapters.solidworks.Archive.Reading.GraphReader import GraphReader
 from convert.adapters.solidworks.Archive.Reading.ReadTypedNode import ReadTypedMut
-from convert.adapters.solidworks.Core.UniqueAxisCreations import AxisCreations
+from convert.adapters.solidworks.Core.AxisHeader.UniqueAxisCreations import (
+    AxisCreations,
+)
 
 
 # creation records carry producer identity even when the resolved feature has no surface stamp
