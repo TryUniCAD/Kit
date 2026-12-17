@@ -3,6 +3,7 @@ from convert.adapters.solidworks.Core.LengthAttrs import LengthAttrs
 from convert.adapters.solidworks.Core.Dimensions.RuleContext import RuleContext
 from convert.adapters.solidworks.Core.Dimensions.CountValue import CountValue
 from convert.adapters.solidworks.Core.Dimensions.BindRuleRefsMut import BindRuleRefsMut
+from convert.adapters.solidworks.Core.Dimensions.ProfileGapRefs import ProfileGapRefs
 from collections import defaultdict as Defaultdict
 from contextlib import suppress as Suppress
 from dataclasses import dataclass as DataClass, replace as Replace
@@ -3071,6 +3072,12 @@ def SketchA(Sketch: NativeSketch, ParamIds: set[str]) -> SketchData:
                 and "profile_index" in Entity.attributes
             ),
         ],
+        tuple(
+            Entity
+            for Entity in Entities
+            if isinstance(Entity.geometry, LineGeom)
+            and "profile_index" in Entity.attributes
+        ),
     )
     ClosedProfiles = ClosedSketch(Sketch)
     Entries = ParamEntries(Sketch.object_id, Sketch.dimensions)
@@ -3548,7 +3555,10 @@ def NativeMarkerA(Marker: NativeMarker, EntityType: str | None = None) -> Native
 
 # this definition exists because rule resolution needs indexed dimensions and profiles
 def RuleContextA(
-    Sketch: NativeSketch, ParamIds: set[str], MarkerValues: Sequence[SketchEntity] = ()
+    Sketch: NativeSketch,
+    ParamIds: set[str],
+    MarkerValues: Sequence[SketchEntity] = (),
+    ProfileLines: tuple[SketchEntity, ...] = (),
 ) -> RuleContext:
     Candidates: Defaultdict[float, list[tuple[str, str]]] = Defaultdict(list)
     for ProfileIndex, Profile in enumerate(Sketch.profiles):
@@ -3579,6 +3589,7 @@ def RuleContextA(
         tuple(
             Entity for Entity in MarkerValues if isinstance(Entity.geometry, CircleGeom)
         ),
+        ProfileLines,
     )
 
 
@@ -3605,6 +3616,8 @@ def RulePartsMut(
     References, KindValue = BindRuleRefsMut(
         RuleValue, RefMap, ContextMut, Dimension, Dimensions
     )
+    if not References:
+        References = ProfileGapRefs(RuleValue, ContextMut, Dimension, len(Dimensions))
     ParamId = None
     if RuleValue.parameter is not None:
         AvailableIds = ContextMut.ParamIdsByName.get(NativeName, [])
@@ -3695,8 +3708,9 @@ def SketchB(
     RefMap: dict[str, str],
     ParamIds: set[str],
     MarkerValues: Sequence[SketchEntity] = (),
+    ProfileLines: tuple[SketchEntity, ...] = (),
 ) -> tuple[SketchRule, ...]:
-    ContextMut = RuleContextA(Sketch, ParamIds, MarkerValues)
+    ContextMut = RuleContextA(Sketch, ParamIds, MarkerValues, ProfileLines)
     ExplicitRules = tuple(
         (
             BuildSketchRule(Sketch, RuleValue, RefMap, ContextMut)

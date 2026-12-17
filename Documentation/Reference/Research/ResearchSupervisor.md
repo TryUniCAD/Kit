@@ -358,6 +358,7 @@ These limits are intentional for A08a:
 - [Counted angular endpoints](../../Changes/Solidworks/Inspection/Parts/CountedEnds.md)
 - [Directed line angles](../../Changes/Solidworks/Inspection/Parts/LineAngles.md)
 - [Parallel line distances](../../Changes/Solidworks/Inspection/Parts/ParallelDistances.md)
+- [Closed profile distance references](../../Changes/Solidworks/Inspection/Parts/References/ClosedProfileDistances.md)
 - [Circle center to line distances](../../Changes/Solidworks/Inspection/Parts/CenterDistances.md)
 - [Resolve planar sketch references across legacy and axis records](../../Changes/Solidworks/Inspection/Parts/References/UnifiedPoints.md)
 - [Keep rejected sketch origins out of generic dimension references](../../Changes/Solidworks/Inspection/Parts/References/ReaderSteering.md)

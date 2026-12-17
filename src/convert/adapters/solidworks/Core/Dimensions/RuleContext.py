@@ -18,3 +18,4 @@ class RuleContext:
     ParamIds: set[str]
     MarkerGeometry: tuple[SketchEntity, ...] = ()
     MarkerCircles: tuple[SketchEntity, ...] = ()
+    ProfileLines: tuple[SketchEntity, ...] = ()
