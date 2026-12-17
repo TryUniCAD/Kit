@@ -233,3 +233,9 @@ The feature id identifies the target independently of the display label.
 
 Inspect [six-edge loops](../../Changes/Solidworks/Inspection/Presentation/CheckedPolylineLoops.md)
 in traversal order. The saved edge direction is recorded separately.
+
+## Counted full circles
+
+The reader checks center and seam adjacency against the native diameter record
+before exporting an isolated circle. See [counted circle profiles](../../Changes/Solidworks/Inspection/Presentation/CountedArcProfiles.md)
+for replay commands, retained measurements and limits.
