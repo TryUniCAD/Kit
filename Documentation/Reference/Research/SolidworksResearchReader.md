@@ -198,3 +198,9 @@ compares both ordered endpoints with the sketch point table. Use
 `projected_handles` for the geometry. The original segment slots
 remain available in `endpoint_indices`. The external association is
 unqualified even when the planar line has been recovered.
+
+## Counted construction lines
+
+The [counted line reader](../../Changes/Solidworks/Inspection/Presentation/CountedConstructionLines.md)
+checks mode, flags and both ordered point owners. A construction line
+does not by itself identify an operation's selected axis.
