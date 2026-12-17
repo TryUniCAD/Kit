@@ -1533,14 +1533,21 @@ def BuildNativeList(
                 for Entry in Dimensions
             )
         ):
-            CircleMarkers = ParseMarkers(Resolved, Record.offset, EndsValue[Record.offset])
+            CircleMarkers = ParseMarkers(
+                Resolved, Record.offset, EndsValue[Record.offset]
+            )
             Occurrences = Counter(Entry.name for Entry in Dimensions)
             Dimensions = tuple(
-                PairedInchDiameter(
-                    Entry, NamedScalars.get(Entry.name, ()), CircleMarkers, Display.Decimals
+                (
+                    PairedInchDiameter(
+                        Entry,
+                        NamedScalars.get(Entry.name, ()),
+                        CircleMarkers,
+                        Display.Decimals,
+                    )
+                    if Occurrences[Entry.name] == 1
+                    else Entry
                 )
-                if Occurrences[Entry.name] == 1
-                else Entry
                 for Entry in Dimensions
             )
         Dimensions = ProjectCounts(

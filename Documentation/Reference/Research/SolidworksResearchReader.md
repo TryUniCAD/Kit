@@ -176,3 +176,10 @@ The bounded positive offset-plane refinement uses a dedicated live definition an
 For [rounded diameter displays](../../Changes/Solidworks/Inspection/Presentation/RoundedDiameter.md)
 inspect the retained native scalar, its operand and the owning sketch.
 The display string can have fewer decimal places than the authored value.
+
+## Paired inch diameters
+
+The [paired diameter check](../../Changes/Solidworks/Inspection/Presentation/PairedInchDiameter.md)
+uses independently measured circle geometry to distinguish the driving
+record from a same-name display record. Check the original native
+reference and parameter provenance before interpreting the result.
