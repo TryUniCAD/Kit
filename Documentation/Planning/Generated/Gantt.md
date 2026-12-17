@@ -231,6 +231,7 @@ flowchart LR
   ProjectDecoderStatuses["ProjectDecoderStatuses: Separate project categories and automatic decoder status synchronization"]
   NormalPrHandoffs["NormalPrHandoffs: Normal PR handoffs"]
   ReadmeLiveProgress["ReadmeLiveProgress: Live README feature progress and streamlined onboarding"]
+  PolicySentryStdlibBackport["PolicySentryStdlibBackport: Strict JSON backport for policy-sentry scanner dependency"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

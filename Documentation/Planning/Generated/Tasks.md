@@ -127,6 +127,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | ProjectDecoderStatuses | Separate project categories and automatic decoder status synchronization | blocked | Stephen316 | ; See source | See source for migration, publication and acceptance ([source](../../../Documentation/Planning/DecoderStatuses.md)) |
 | NormalPrHandoffs | Normal PR handoffs | checking | Stephen316 | ; See source | See source; CI and configured approval pending ([source](../../../Documentation/Changes/Policy/NormalPullRequestHandoffs.md)) |
 | ReadmeLiveProgress | Live README feature progress and streamlined onboarding | blocked | Stephen316 | ; See source | Project backed cyan progress images and concise accurate README with valid guide links; refresh independently of README commits; process checks and current revision review ([source](../../../Documentation/Changes/Planning/ReadmeLiveProgress.md)) |
+| PolicySentryStdlibBackport | Strict JSON backport for policy-sentry scanner dependency | active | Stephen316 | ; See source | Verify source provenance and policy enforcement, scanner behavior and security coverage; pass current-head review and CI and full native candidate acceptance ([source](../../../Documentation/Changes/Dependencies/PolicySentryBackport.md)) |
 
 ## Detailed research rows
 

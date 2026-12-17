@@ -2744,6 +2744,21 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/607",
       "Evidence": "Documentation/Changes/Planning/ReadmeLiveProgress.md",
       "Details": "PR #607 classification repair requires explicit feature progress; six generator and publisher process scenarios passed locally. Current-head CI and review, the project credential, and a live refresh remain outstanding."
+    },
+    {
+      "Id": "PolicySentryStdlibBackport",
+      "Name": "Strict JSON backport for policy-sentry scanner dependency",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex T3 t3-0b200c2b-a55596f5c07209c7",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Dependencies/PolicySentryBackport.md",
+      "Branch": "t3/policy-sentry-stdlib-backport",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/613",
+      "Exit": "Verify source provenance and policy enforcement, scanner behavior and security coverage; pass current-head review and CI and full native candidate acceptance",
+      "Blocker": "Current-head remote review and CI, candidate OSV and cross-platform acceptance pending; source PRs remain independent"
     }
   ],
   "Dependencies": {
