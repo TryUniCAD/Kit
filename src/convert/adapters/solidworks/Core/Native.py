@@ -1786,6 +1786,44 @@ def BindFinish(
 
 
 
+# only rounded metric dimensions with a unique named scalar need the point proof
+def RefineSketchLen(
+    Dimensions: tuple[NativeDimension, ...],
+    Scalars: Mapping[str, tuple[NativeScalar, ...]],
+    Resolved: bytes,
+    OwnerBounds: tuple[int, int],
+    Display: LinearDisplay,
+    Stream: str,
+) -> tuple[NativeDimension, ...]:
+    Start, EndValue = OwnerBounds
+    Occurrences = Counter(Entry.name for Entry in Dimensions)
+    Markers: tuple[NativeMarker, ...] | None = None
+    Result: list[NativeDimension] = []
+    for Dimension in Dimensions:
+        Named = Scalars.get(Dimension.name, ())
+        if (
+            Dimension.kind == "length"
+            and Dimension.native_offset is None
+            and Occurrences[Dimension.name] == len(Named) == 1
+        ):
+            (Scalar,) = Named
+            if (
+                Scalar.object_id is not None
+                and Scalar.role == "native"
+                and 0 < Scalar.value < 1e9
+                and Start < Scalar.name_offset < Scalar.value_offset
+                and Scalar.value_offset + 68 <= EndValue
+            ):
+                if Markers is None:
+                    Markers = ParseMarkers(Resolved, Start, EndValue)
+                Trailer = Resolved[Scalar.value_offset + 8 : Scalar.value_offset + 68]
+                Dimension = ReadSketchLen(
+                    Dimension, Scalar, Trailer, Markers, Display, Stream
+                )
+        Result.append(Dimension)
+    return tuple(Result)
+
+
 # dimension rebinding owns child scalar recovery for native features
 def RebindDimsMut(
     NativeFeatures: list[NativeFeature],
