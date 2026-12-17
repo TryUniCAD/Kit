@@ -601,3 +601,29 @@ def CheckVertices(TmpPath: FilePath) -> None:
         assert "external_feature_id" not in Entity["attributes"]
     Receipt = DecodeJson((Target / "receipt.json").read_bytes())
     assert Receipt["portable_complete"] is False
+
+
+# counted distance handles must retain their ordered closed profile edges
+def CheckProfileGap(TmpPath: FilePath) -> None:
+    Asset = (
+        "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
+        "BLOQUE V8.SLDPRT"
+    )
+    Target = TmpPath / "ProfileGap"
+    Result = DirectReader(
+        TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)
+    )
+    assert Result.returncode == 0, Result.stderr
+    Document = DecodeJson((Target / "document.json").read_bytes())
+    GapRule = next(
+        Constraint
+        for Sketch in Document["sketches"]["$tuple"]
+        for Constraint in Sketch["constraints"]["$tuple"]
+        if Constraint["id"] == "sldprt:constraint:605:dimension:D1"
+    )
+    assert GapRule["kind"] == "distance"
+    assert GapRule["attributes"]["native_value"] == 100.0
+    assert [RefValue["entity_id"] for RefValue in GapRule["references"]["$tuple"]] == [
+        "sldprt:sketch:605:profile:0:edge:1",
+        "sldprt:sketch:605:profile:0:edge:3",
+    ]
