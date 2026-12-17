@@ -4,6 +4,12 @@
   "MainRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
   "ScopeLinks": [
     {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "B04-SW2026-SKETCH-PROPS",
+      "Boundary": "Explicit null cut list owner in version 19000 empty sketch property managers",
+      "Stages": {"decode": {"Status": "checking", "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md", "Revision": ""}}
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
@@ -1064,6 +1070,23 @@
   ],
   "Schedules": [],
   "ExtraTasks": [
+    {
+      "Id": "B04-SW2026-SKETCH-PROPS",
+      "Name": "Qualify absent cut list property ownership",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex empty sketch properties",
+      "Runner": "Local Codex",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["B04"],
+      "Source": "Documentation/Maintenance/ConversionBacklog.md",
+      "Branch": "codex/solidworks-empty-sketch-properties",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSCobs",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/619",
+      "Exit": "Strict reader admits the measured empty manager and refuses altered owners",
+      "Blocker": "Depends on PR #612 and passing current head checks and review",
+      "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md"
+    },
     {
       "Id": "CliAutomaticWorkflow",
       "Name": "Automatic catalogue workflow and cross platform native verification hosts",

@@ -44,14 +44,9 @@ def ReadPropManager(BufferValue: bytes, VersionValue: int) -> str:
     ):
         raise ValueError("part properties require an empty compatible native manager")
     try:
-        CheckEmptyProps(RootValue)
+        return CheckEmptyProps(RootValue, AllowNoCutList=VersionValue == 19000)
     except ValueError:
         if VersionValue == 18000:
             raise
         MessageValue = "part properties require an empty compatible native manager"
         raise ValueError(MessageValue) from None
-    return (
-        "empty_key_zero_file_and_cut_list"
-        if RootValue.FieldsValue["f20"]
-        else "compatible_empty"
-    )

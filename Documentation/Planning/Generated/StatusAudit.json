@@ -127,6 +127,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "B04-SW2026-SKETCH-PROPS",
+      "Boundary": "Explicit null cut list owner in version 19000 empty sketch property managers",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",

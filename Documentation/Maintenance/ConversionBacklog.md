@@ -958,3 +958,13 @@ B02, B03, B05 and the production support boundary remain unchanged.
 
 PR #530 integrates lifecycle main `679457827236f2ed79ebfb46614cc16e20149c8f` with both source histories and all original evidence retained.
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) records process proof and current delivery gates.
+
+### B04-SW2026-SKETCH-PROPS
+
+Status is checking. Stephen316 / Codex owns this property reader child on
+`codex/solidworks-empty-sketch-properties`, project item
+`PVTI_lADOFJcHKs4BtfoKzhSCobs` (In Progress), delivery [PR #619](https://github.com/TryUniCAD/Kit/pull/619).
+Depends on [PR #612](https://github.com/TryUniCAD/Kit/pull/612) and the
+sealed native P02 and P03 cases. Exit requires proven owner admission and
+refusal controls, preserved model evidence, CI and configured review.
+[Change and evidence](../Changes/Solidworks/Inspection/Properties/SolidworksSketchOnlyPropertyOwners.md).
