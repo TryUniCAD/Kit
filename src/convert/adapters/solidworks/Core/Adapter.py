@@ -2841,7 +2841,9 @@ def SketchMarkers(
     MarkerSemantics = tuple(
         (
             "point"
-            if Index in ProjectedPoints or Marker.PointSlot is not None
+            if Index in ProjectedPoints
+            or Marker.PointSlot is not None
+            or Marker.OriginOwner is not None
             else (
                 "line"
                 if Index in DatumIndices
@@ -2984,6 +2986,9 @@ def MarkerLinear(
     CoordinatesByIndex: tuple[tuple[float, float] | None, ...],
     ResolvedSemantic: str,
 ) -> tuple[GeomKind, KGeometryTypes] | None:
+    if Marker.OriginOwner is not None:
+        XValue, YValue = Struct.unpack_from("<dd", Marker.data, len(Marker.data) - 76)
+        return (GeomKind.POINT, PointGeom(VectorTwo(XValue * 1000, YValue * 1000)))
     if ResolvedSemantic == "point" and Marker.coordinates_mm is not None:
         return (GeomKind.POINT, PointGeom(VectorTwo(*Marker.coordinates_mm)))
     Handles = Marker.ProjectedHandles or Marker.endpoint_indices
@@ -3071,7 +3076,11 @@ def MarkerEntity(
         construction=Marker.construction,
         provenance=ProvenanceA(
             f"{Sketch.object_id}:{Marker.offset}",
-            Marker.offset - 10 if Marker.PointSlot is not None else Marker.offset,
+            (
+                Marker.offset - 10
+                if Marker.PointSlot is not None or Marker.OriginOwner is not None
+                else Marker.offset
+            ),
             142 if Marker.PointSlot is not None else Marker.length,
             "sketch-native-marker",
             Stream=Sketch.native_stream,
@@ -3098,6 +3107,15 @@ def MarkerEntity(
                 ),
                 "endpoint_indices": Marker.endpoint_indices,
                 "semantic": ResolvedSemantic,
+                **(
+                    {
+                        "origin_feature_id": Marker.OriginOwner,
+                        "origin_point_slot": 0,
+                        "record_data": Marker.data[:-10],
+                    }
+                    if Marker.OriginOwner is not None
+                    else {}
+                ),
                 "marker_prefix": Marker.prefix,
                 **(
                     {

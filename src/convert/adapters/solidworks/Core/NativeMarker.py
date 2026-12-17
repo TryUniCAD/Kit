@@ -22,3 +22,4 @@ class NativeMarker:
     ProjectedHandles: tuple[int, int] | None = None
     CountedConstruction: bool = False
     PointSlot: int | None = None
+    OriginOwner: int | None = None

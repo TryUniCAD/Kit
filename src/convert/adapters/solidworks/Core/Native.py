@@ -31,6 +31,7 @@ from convert.adapters.solidworks.Core.NativeMarker import NativeMarker as Native
 from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
 from convert.adapters.solidworks.Core.ConstructionLines import ConstructionLines
 from convert.adapters.solidworks.Core.CountedPoints import CountedPoints
+from convert.adapters.solidworks.Core.OriginPoints import OriginPoints
 from convert.adapters.solidworks.Core.Dimensions.InlineAxis import InlineAxis
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
 from convert.adapters.solidworks.Core.BindMirrorField import (
@@ -322,6 +323,11 @@ def ApplySketchMut(StateData: DecodeState, Feature: NativeFeature) -> None:
         Support,
         NativeStream=StateData.StreamName,
         SupportKind=SketchSupport(StateData.Classes, RefValue, SketchStart, SketchEnd),
+        Origins=tuple(
+            (Item.object_id, Item.native_offset, Item.native_end)
+            for Item in StateData.NativeFeatures
+            if IsOriginFeature(Item) and Item.native_stream == StateData.StreamName
+        ),
         SupportPlane=RefValue,
         SupportSource=SupportSource,
         UnframedSupportPlaneId=UnframedSupport,
@@ -3010,6 +3016,7 @@ def DecodeSketch(
     SupportPlane: NativeSketchPlane | None = None,
     SupportSource: str = KRefSupportSource,
     UnframedSupportPlaneId: int | None = None,
+    Origins: tuple[tuple[int, int | None, int | None], ...] = (),
 ) -> NativeSketch:
     Start = Feature.native_offset or 0
     EndValue = Feature.native_end or len(DataValue)
@@ -3020,6 +3027,7 @@ def DecodeSketch(
     Projected = ProjectedEdges(DataValue, Markers, Start)
     Construction = ConstructionLines(DataValue, Markers, Start)
     PointSlots = CountedPoints(DataValue, Markers, Start)
+    Owners = OriginPoints(DataValue, Markers, Start, Dimensions, Origins)
     NormalizedMarkers = tuple(
         (
             NativeMarker(
@@ -3033,7 +3041,7 @@ def DecodeSketch(
                 object_index=Marker.object_index,
                 local_id=(
                     Marker.object_index
-                    if Marker.offset in PointSlots
+                    if Marker.offset in PointSlots or Marker.offset in Owners
                     else Marker.local_id
                 ),
                 coordinates_mm=Marker.coordinates_mm,
@@ -3048,6 +3056,7 @@ def DecodeSketch(
                 ProjectedHandles=Projected.get(Marker.offset),
                 CountedConstruction=Marker.offset in Construction,
                 PointSlot=PointSlots.get(Marker.offset),
+                OriginOwner=Owners.get(Marker.offset),
             )
             for Marker in Markers
         )
