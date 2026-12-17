@@ -222,3 +222,9 @@ preserve conflicting classes and inconsistent measurements for research.
 The [axis reader](../../Changes/Solidworks/Inspection/Presentation/InlineDistanceAxis.md)
 checks inline point distance declarations. Inspect the constraint's
 `native_distance_class` alongside its projected kind and references.
+
+## Origin point references
+
+Inspect `origin_feature_id` and `origin_point_slot` on
+[resolved origin points](../../Changes/Solidworks/Inspection/Presentation/ResolvedOriginPoints.md).
+The feature id identifies the target independently of the display label.
