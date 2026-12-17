@@ -250,3 +250,9 @@ The report includes the disjoint hole cases only after the ownership checks pass
 matches equivalent Unicode spellings and retains exact manifest paths.
 Use the inventory command to distinguish ambiguous or absent dependencies
 from references confirmed by the paired supervisor.
+
+## Thin revolve identity
+
+The [thin revolve reader](../../Changes/Research/Readers/SolidWorks/FeatureOwnership/ThinRevolveKeyword.md)
+recognizes the saved family. Inspect the native definition for the retained
+wall data. A revolution label alone does not qualify the wall geometry.
