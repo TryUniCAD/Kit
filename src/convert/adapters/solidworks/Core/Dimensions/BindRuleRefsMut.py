@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math as MathValue
+from interchange.geometry.Models.GeometryCurves import PointGeometry
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING
 from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
@@ -12,6 +14,56 @@ if TYPE_CHECKING:
     from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
 
 
+# local indices repeat across handle classes so a point pair needs independent geometric checks
+def ConflictingPair(
+    Dimension: NativeDimension,
+    RuleValue: NativeRule,
+    Context: RuleContext,
+    Resolved: Sequence[str | None],
+) -> bool:
+    if (
+        Dimension.kind != "length"
+        or Dimension.SegmentIndices is not None
+        or len(Dimension.operands) != 2
+        or len(Resolved) != 2
+        or not all(Resolved)
+    ):
+        return False
+    Points = {
+        Entity.id: Entity.geometry.point
+        for Entity in Context.MarkerGeometry
+        if Entity.id in Resolved and isinstance(Entity.geometry, PointGeometry)
+    }
+    FirstId, SecondId = Resolved
+    if (
+        FirstId is None
+        or SecondId is None
+        or FirstId not in Points
+        or SecondId not in Points
+    ):
+        return False
+    First, Second = Dimension.operands
+    if (
+        First.kind_code != Second.kind_code
+        or First.entity_index == Second.entity_index
+        or FirstId == SecondId
+        or Dimension.value_mm is None
+        or not MathValue.isfinite(Dimension.value_mm)
+        or RuleValue.references
+        != tuple(
+            f"native:{Item.kind_code:04x}:{Item.entity_index}"
+            for Item in Dimension.operands
+        )
+    ):
+        return True
+    DeltaX = abs(Points[FirstId].x - Points[SecondId].x)
+    DeltaY = abs(Points[FirstId].y - Points[SecondId].y)
+    return not any(
+        MathValue.isclose(Length, Dimension.value_mm, rel_tol=1e-10, abs_tol=1e-8)
+        for Length in (DeltaX, DeltaY, MathValue.hypot(DeltaX, DeltaY))
+    )
+
+
 # native circle operands and rectangle measurements need distinct reference binding rules
 def BindRuleRefsMut(
     RuleValue: NativeRule,
@@ -21,6 +73,10 @@ def BindRuleRefsMut(
     Dimensions: Sequence[NativeDimension],
 ) -> tuple[list[RuleRef], str]:
     ResolvedRefs = [RefMap.get(RefValue) for RefValue in RuleValue.references]
+    if Dimension is not None and ConflictingPair(
+        Dimension, RuleValue, ContextMut, ResolvedRefs
+    ):
+        return [], RuleValue.kind
     References = (
         [RuleRef(Resolved) for Resolved in ResolvedRefs if Resolved is not None]
         if ResolvedRefs and all(ResolvedRefs)

@@ -3388,6 +3388,7 @@ def RuleContextA(
         Defaultdict(int),
         Defaultdict(int),
         ParamIds,
+        tuple(MarkerValues),
         tuple(
             Entity for Entity in MarkerValues if isinstance(Entity.geometry, CircleGeom)
         ),
