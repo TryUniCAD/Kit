@@ -346,6 +346,7 @@ These limits are intentional for A08a:
 
 ## Related information
 
+- [Alternate axis layouts](../../Changes/Solidworks/Inspection/Parts/AxisLayouts.md)
 - [Axis source features](../../Changes/Solidworks/Inspection/Parts/AxisSources.md)
 - [Temporary axis geometry](../../Changes/Solidworks/Inspection/Parts/ProxyAxes.md)
 - [Alternate point references](../../Changes/Solidworks/Inspection/Parts/ProxyClasses.md)
