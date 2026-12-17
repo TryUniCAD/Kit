@@ -675,3 +675,8 @@ A completed retry does not remove the failed attempt or qualify unresolved decod
 Parallel native workers share `open-attempts.jsonl` within their capture.
 The [serialized telemetry writer](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueOpenAttemptTelemetry.md) retains complete records and rejects unresolved file failures.
 Keep failed logs and their checkpoint receipts. Never edit a log to qualify a capture.
+
+## SOLIDWORKS diameter evidence
+
+For part receipts inspect [source-bound radial operands](../Changes/Research/Readers/SolidWorks/Readback/RadialSource.md)
+in the field entries. A typed reference remains unqualified for conversion.
