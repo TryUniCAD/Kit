@@ -18,3 +18,4 @@ class NativeDimension:
     inch_display_value: float | None = None
     native_stream: str | None = None
     TypedOwner: Mapping[str, object] | None = None
+    SegmentIndices: tuple[int, int] | None = None

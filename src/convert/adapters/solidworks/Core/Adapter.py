@@ -2830,7 +2830,15 @@ def SketchMarkers(
         for Prefix in {Marker.prefix for Marker in Sketch.markers}
     }
     CoordinatesByIndex = tuple((Marker.coordinates_mm for Marker in Sketch.markers))
-    MarkerSemantics = tuple((MarkerCurve(Marker) for Marker in Sketch.markers))
+    DatumIndices = {
+        Dimension.SegmentIndices[1]
+        for Dimension in Sketch.dimensions
+        if Dimension.SegmentIndices is not None
+    }
+    MarkerSemantics = tuple(
+        "line" if Index in DatumIndices else MarkerCurve(Marker)
+        for Index, Marker in enumerate(Sketch.markers)
+    )
     CurveRefIndices = {
         RefValue
         for Marker, Semantic in zip(Sketch.markers, MarkerSemantics, strict=True)
@@ -2878,7 +2886,7 @@ def MarkerRefsMut(
     RefMapMut: dict[str, str],
 ) -> None:
     for Dimension in Sketch.dimensions:
-        if Dimension.kind != "length":
+        if Dimension.kind != "length" or Dimension.SegmentIndices is not None:
             continue
         for Operand in Dimension.operands:
             EntityId = MarkerEntities.get(Operand.entity_index)

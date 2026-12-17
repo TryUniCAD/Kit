@@ -35,6 +35,7 @@ from convert.adapters.solidworks.Core.BindMirrorField import (
 )
 from convert.adapters.solidworks.Core.Inch.BindInch import BindInch
 from convert.adapters.solidworks.Core.Inch.IndexInch import IndexInch
+from convert.adapters.solidworks.Core.Inch.InchOffsets import InchOffsets
 from convert.adapters.solidworks.Core.Inch.PairedInchDiameter import PairedInchDiameter
 from convert.adapters.solidworks.Core.Dimensions.RoundedDiameter import RoundedDiameter
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
@@ -1550,6 +1551,30 @@ def BuildNativeList(
                 )
                 for Entry in Dimensions
             )
+        if (
+            Feature.kind == "Sketch"
+            and Record
+            and Record.name == Feature.name
+            and Display
+            and Display.UnitName == "in"
+            and Record.offset in EndsValue
+            and len(Dimensions) == 2
+            and all(
+                Entry.kind == "length" and Entry.inch_display_value is not None
+                for Entry in Dimensions
+            )
+        ):
+            Segments = ParseMarkers(Resolved, Record.offset, EndsValue[Record.offset])
+            Profiles, _, _ = DecodeProfiles(list(Segments), Dimensions)
+            if len(Profiles) == 1 and Profiles[0].kind == "rectangle":
+                Dimensions = InchOffsets(
+                    Resolved,
+                    Segments,
+                    Profiles[0].marker_offsets,
+                    Dimensions,
+                    NamedScalars,
+                    Display.Decimals,
+                )
         Dimensions = ProjectCounts(
             Dimensions, Counts, SketchCounts, Feature.object_id, ResolvedStream
         )
@@ -4189,10 +4214,14 @@ def Constraints(
             NativeRule(
                 id=f"{Feature.object_id}:dimension:{Dimension.name}",
                 kind="distance",
-                references=tuple(
-                    (
-                        f"native:{Operand.kind_code:04x}:{Operand.entity_index}"
-                        for Operand in Dimension.operands
+                references=(
+                    tuple(f"native-index:{Index}" for Index in Dimension.SegmentIndices)
+                    if Dimension.SegmentIndices is not None
+                    else tuple(
+                        (
+                            f"native:{Operand.kind_code:04x}:{Operand.entity_index}"
+                            for Operand in Dimension.operands
+                        )
                     )
                 ),
                 parameter=f"{Feature.object_id}:{Dimension.name}",
