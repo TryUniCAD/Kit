@@ -12,7 +12,7 @@ KLegacyPointGeneration = 10000
 
 
 # a declaration can bound an opaque visual body only when it occurs once in the lane
-def UniqueDeclaration(DataValue: bytes, ClassName: str) -> tuple[int, int]:
+def FindDeclaration(DataValue: bytes, ClassName: str) -> tuple[int, int]:
     NameValue = ClassName.encode("ascii")
     Declaration = PackValue("<3H", 0xFFFF, 1, len(NameValue)) + NameValue
     Offset = DataValue.find(Declaration)
@@ -21,17 +21,17 @@ def UniqueDeclaration(DataValue: bytes, ClassName: str) -> tuple[int, int]:
     return Offset, Offset + len(Declaration)
 
 
-# the root walk proves the unit-component class slot used by subsequent sketch handles
+# the root walk proves the unit component class slot used by subsequent sketch handles
 def LegacyUnitEntry(DataValue: bytes) -> EntryStop:
     RootTag = ReadTag(DataValue, 0)
     _, _, Generation = FieldCursor(DataValue, RootTag.size).ReadInts("<3I")
     RequireArch(Generation, KLegacyPointGeneration, "legacy configuration generation")
-    _, VisualBody = UniqueDeclaration(DataValue, "moVisualProperties_c")
-    UnitsOffset, _ = UniqueDeclaration(DataValue, "moUnitsTable_c")
+    _, VisualBody = FindDeclaration(DataValue, "moVisualProperties_c")
+    UnitsOffset, _ = FindDeclaration(DataValue, "moUnitsTable_c")
     if UnitsOffset <= VisualBody:
         raise ArchiveError("legacy visual properties precede the units table")
     Prefix = LoadPartLayouts().Prefix
-    Root = Prefix[KRootClass]
+    RootLayout = Prefix[KRootClass]
     Visual = Prefix["moVisualProperties_c"]
     Density = Prefix["moDensityUnits_c"]
     Layouts = ReplaceData(
@@ -39,15 +39,15 @@ def LegacyUnitEntry(DataValue: bytes) -> EntryStop:
         classes={
             **Prefix.classes,
             KRootClass: ReplaceData(
-                Root,
+                RootLayout,
                 variable_runs={
                     "lead": (
                         ReplaceData(
-                            Root.variable_runs["lead"][0],
+                            RootLayout.variable_runs["lead"][0],
                             values=(KLegacyPointGeneration,),
                         ),
                     ),
-                    "0": Root.variable_runs["0"],
+                    "0": RootLayout.variable_runs["0"],
                 },
             ),
             Visual.name: ReplaceData(
