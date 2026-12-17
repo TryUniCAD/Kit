@@ -30,6 +30,7 @@ from convert.adapters.solidworks.Core.NativeDimension import (
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker as NativeMarker
 from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
 from convert.adapters.solidworks.Core.ConstructionLines import ConstructionLines
+from convert.adapters.solidworks.Core.CountedPoints import CountedPoints
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
 from convert.adapters.solidworks.Core.BindMirrorField import (
     BindMirrorField,
@@ -3015,6 +3016,7 @@ def DecodeSketch(
     )
     Projected = ProjectedEdges(DataValue, Markers, Start)
     Construction = ConstructionLines(DataValue, Markers, Start)
+    PointSlots = CountedPoints(DataValue, Markers, Start)
     NormalizedMarkers = tuple(
         (
             NativeMarker(
@@ -3026,7 +3028,11 @@ def DecodeSketch(
                 profile_role=Marker.profile_role,
                 state=Marker.state,
                 object_index=Marker.object_index,
-                local_id=Marker.local_id,
+                local_id=(
+                    Marker.object_index
+                    if Marker.offset in PointSlots
+                    else Marker.local_id
+                ),
                 coordinates_mm=Marker.coordinates_mm,
                 endpoint_indices=Marker.endpoint_indices,
                 construction=Marker.construction
@@ -3038,6 +3044,7 @@ def DecodeSketch(
                 coordinates_metres=Marker.coordinates_metres,
                 ProjectedHandles=Projected.get(Marker.offset),
                 CountedConstruction=Marker.offset in Construction,
+                PointSlot=PointSlots.get(Marker.offset),
             )
             for Marker in Markers
         )

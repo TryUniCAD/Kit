@@ -2841,7 +2841,7 @@ def SketchMarkers(
     MarkerSemantics = tuple(
         (
             "point"
-            if Index in ProjectedPoints
+            if Index in ProjectedPoints or Marker.PointSlot is not None
             else (
                 "line"
                 if Index in DatumIndices
@@ -3071,8 +3071,8 @@ def MarkerEntity(
         construction=Marker.construction,
         provenance=ProvenanceA(
             f"{Sketch.object_id}:{Marker.offset}",
-            Marker.offset,
-            Marker.length,
+            Marker.offset - 10 if Marker.PointSlot is not None else Marker.offset,
+            142 if Marker.PointSlot is not None else Marker.length,
             "sketch-native-marker",
             Stream=Sketch.native_stream,
         ),
@@ -3084,6 +3084,18 @@ def MarkerEntity(
                 "state": Marker.state,
                 "object_index": Marker.object_index,
                 "local_id": Marker.local_id,
+                **(
+                    {
+                        "point_slot": Marker.PointSlot,
+                        "relation_count": Marker.native_kind,
+                        "member_flags": Struct.unpack_from("<H", Marker.data, 37)[0],
+                        "point_flags": Struct.unpack_from("<H", Marker.data, 64)[0],
+                        "point_state": Struct.unpack_from("<2H", Marker.data, 82),
+                        "point_tail": Struct.unpack_from("<H", Marker.data, 130)[0],
+                    }
+                    if Marker.PointSlot is not None
+                    else {}
+                ),
                 "endpoint_indices": Marker.endpoint_indices,
                 "semantic": ResolvedSemantic,
                 "marker_prefix": Marker.prefix,
