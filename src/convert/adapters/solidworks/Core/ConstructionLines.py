@@ -67,7 +67,7 @@ def ConstructionMember(
     return Points[A].coordinates_mm != Points[B].coordinates_mm
 
 
-# only the declared line table can supply construction members, never the trailing constraints
+# only the declared line table can supply construction members and never the trailing constraints
 def ConstructionLines(
     Data: bytes, Markers: Sequence[NativeMarker], Start: int
 ) -> set[int]:

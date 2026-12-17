@@ -243,7 +243,7 @@ def CheckNestedLink(TmpPath: FilePath) -> None:
     assert Receipt["portable_complete"] is False
 
 
-# equal radii and overlapping point handles require slot-specific diameter references
+# equal radii and overlapping point handles require slot specific diameter references
 def CheckDiameterSlots(TmpPath: FilePath) -> None:
     Asset = (
         "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"

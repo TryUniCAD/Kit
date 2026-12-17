@@ -5344,7 +5344,7 @@ def ProxyTarget(
     return Owner, int(Slot), Target
 
 
-# require a second copy of the filed reference within the named producer's own earlier stream span
+# require a second copy of the filed reference within the earlier stream span of the named producer
 def AxisProducer(
     State: DecodeState, Item: NativeMarker, Start: int
 ) -> tuple[int, int, int, int, int] | None:

@@ -10,7 +10,7 @@ from tests.Convert.Solidworks.Core.InchIndex.ScalarFrame import ScalarFrame
 from tests.Convert.Solidworks.Core.MarkerFrame import MarkerFrame
 
 
-# compact class declarations establish each circular object's payload boundary
+# compact class declarations establish each circular object payload boundary
 def ArcClass(Name: bytes) -> bytes:
     return PackBytes("<HHH", 65535, 1, len(Name)) + Name
 

@@ -4,11 +4,11 @@ from math import ulp as FloatUlp
 
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 from convert.adapters.solidworks.Core.Native import NativeDimension
-from convert.adapters.solidworks.Core.RectBindings import (
+from convert.adapters.solidworks.Core.Rectangle.RectBindings import (
     KPointToleranceMm,
     RectBindings,
 )
-from convert.adapters.solidworks.Core.RectSource import RectSource
+from convert.adapters.solidworks.Core.Rectangle.RectSource import RectSource
 from convert.adapters.solidworks.Resolved.ProfileSketch import ProfileSketch
 from convert.adapters.solidworks.Sketch.GeometryTypes import KSketchDistance
 from convert.adapters.solidworks.Sketch.MemberSpans import DistanceSpan
