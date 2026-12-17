@@ -4001,6 +4001,8 @@ def MatchCircleMut(
 ) -> tuple[tuple[float, float, float], str | None, str | None]:
     Matches: list[tuple[int, str, float]] = []
     for Index, Dimension in enumerate(Dimensions):
+        if len(Dimension.operands) == 2 and Dimension.kind == "length":
+            continue
         Match = CircleDimension(Dimension.value_mm, Radius)
         if Match is not None:
             Matches.append((Index, *Match))
@@ -4164,6 +4166,8 @@ def CircleSet(
                 continue
             StartAngle = MarkerStart(CenterMarker, RimMarker)
             for Index, Dimension in enumerate(Dimensions):
+                if len(Dimension.operands) == 2 and Dimension.kind == "length":
+                    continue
                 Match = CircleDimension(Dimension.value_mm, RadiusValue)
                 if Match is None:
                     continue
