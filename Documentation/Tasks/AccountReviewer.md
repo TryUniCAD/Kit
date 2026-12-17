@@ -238,7 +238,7 @@ The restricted source reader supports 65,536-byte pages with a 98,304-byte encod
 
 The source collector keeps patches when the context fits. Before rejecting source snapshots for the 900,000-byte encoded budget, it removes duplicate patches for entries whose complete before and after text is retained. Proposed and live-target source text is unchanged. Partial or unavailable source keeps its omission status, and a context that still cannot fit remains incomplete or fails the final byte guard.
 
-The inventory limit is now eighty files; the 160,000-byte per-source limit remains enforced. It does not qualify binary input, change generated-source verification or replace an actual approving review. [Change and verification](../Changes/Review/CompleteSourceBudget.md) · [Duplicate patch gotcha](../Gotchas/Review/RedundantPatchCapacity.md)
+The inventory limit is eighty files. The per-source limit is 160,000 bytes, except `Documentation/Planning/Links.json`, which permits 200,000 bytes. It does not qualify binary input, change generated-source verification or replace an actual approving review. [Planning input limit](../Changes/Review/Inputs/PlanningInputReviewCapacity.md) · [Duplicate patch gotcha](../Gotchas/Review/RedundantPatchCapacity.md)
 
 Final coverage metadata and generated receipts count toward the same encoded budget. The collector retries patch removal and explicit source omission after finalization, recomputing generated proof from remaining sources. On Windows, isolated proof processes provide their own writable temporary directory for SQLite. See [final coverage limits](../Gotchas/Review/FinalCoverageBudget.md) and [proof temporary files](../Gotchas/Review/IsolatedProofTemporaryFiles.md).
 
@@ -276,3 +276,9 @@ Small source changes retain complete diffs; large changes receive larger excerpt
 Complete planning snapshots replace duplicate excerpts when available.
 The model prioritizes changed contracts and failure paths and keeps its output concise.
 Scope selection reduces avoidable budget consumption but cannot guarantee provider completion or approval.
+
+## Runtime failure categories
+
+Adaptive review records a fixed failure category and guarded event counters when available. Unknown values remain unknown; freeform provider errors and stderr are not retained. The receipt cannot recover earlier discarded details or establish approval. See [scoped failure categories](../Changes/Review/Runtime/ScopedFailureCategories.md).
+
+Adaptive scoped assessments use streaming HTTP for the configured Responses provider with zero transport retries. See [scoped HTTP transport](../Changes/Review/Runtime/ScopedHttpTransport.md).

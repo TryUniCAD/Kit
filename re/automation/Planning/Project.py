@@ -2,10 +2,14 @@ import argparse
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from Prompt import task_prompt
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from Lease import project_lock
+from Status.Category import imported_status
+from Planning.Status.Remote import metadata
 
 
 def rest(token, path, payload=None, method="PATCH"):
@@ -61,8 +65,9 @@ def main():
         state_path.write_text(json.dumps(state, indent=2) + "\n")
         print(project["url"], flush=True)
     with project_lock(state["id"]):
+        metadata(state["id"], token, provision=True)
         fields = {"Scope ID": "TEXT", "Agent": "TEXT", "Area": "TEXT", "Scope type": "TEXT", "Recorded status": "TEXT",
-                  "Start date": "DATE", "Target date": "DATE", "Dependencies": "TEXT", "Schedule basis": "TEXT", "Source": "TEXT", "Dispatch": "TEXT", "Runner": "SINGLE_SELECT"}
+                  "Start date": "DATE", "Target date": "DATE", "Dependencies": "TEXT", "Schedule basis": "TEXT", "Source": "TEXT", "Dispatch": "TEXT", "Runner": "SINGLE_SELECT", "Decoder state": "TEXT", "Decoder evidence": "TEXT"}
         existing = graphql(token, 'query($id:ID!){node(id:$id){... on ProjectV2{fields(first:100){nodes{... on ProjectV2Field{id name} ... on ProjectV2SingleSelectField{id name}}}}}}', {"id": state["id"]})["node"]["fields"]["nodes"]
         by_name = {field["name"]: field["id"] for field in existing if "name" in field}
         for name, kind in fields.items():
@@ -125,8 +130,8 @@ def main():
             else:
                 existing = state.get("RemoteFields", {}).get(item["Id"], {})
                 values = {name: value for name, value in values.items() if name not in existing}
-            if not state.get("NativeStatus", {}).get(item["Id"]) or (state.get("NativeStatus", {}).get(item["Id"]) == "Todo" and item["Status"].lower() in {"complete", "active", "checking", "open"}) or (item["Kind"] == "Merged PR" and state.get("NativeStatus", {}).get(item["Id"]) != "Done"):
-                native_status = "Done" if item["Status"].lower() == "complete" else "In Progress" if item["Status"].lower() in {"active", "checking", "open"} else "Todo"
+            native_status = imported_status(item, state.get("NativeStatus", {}).get(item["Id"]), state.get("RemoteFields", {}).get(item["Id"], {}).get("Recorded status"))
+            if native_status != state.get("NativeStatus", {}).get(item["Id"]):
                 values["Status"] = status_options[native_status]
             if not values:
                 return item["Id"], remote_id

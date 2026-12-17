@@ -86,6 +86,13 @@ Use React for frontend work.
 Use project-owned PascalCase paths.
 The `re/` exemption does not waive product acceptance.
 
+## Licensing
+
+Verify license statements against the governing license and any applicable
+third-party terms. Kit's repository license is [MIT](../../../LICENSE).
+Preserve third-party attribution and identify the material it covers.
+Resolve conflicting historical notices before changing them.
+
 ## Completion evidence
 
 Record the accepted head SHA, full CI inventory, each reviewer identity, reviewed SHAs, and mergeability.

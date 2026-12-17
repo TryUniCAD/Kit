@@ -1,6 +1,6 @@
 # Open delivery collision inventory
 
-Observed 2026-12-04; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
+Observed 2026-12-09; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
@@ -150,3 +150,65 @@ Observed 2026-12-04; contacts are PR authors, not inferred owners. Refresh live 
 | [#476](https://github.com/TryUniCAD/Kit/pull/476) | Decode measured SolidWorks and Fusion feature semantics with native evidence | jdharcourt | feat/cad-semantic-decoding-20261204 → main |
 | [#477](https://github.com/TryUniCAD/Kit/pull/477) | Repair owned CAD capture and controller recovery with PC compile evidence | jdharcourt | feat/cad-capture-controller-20261204 → main |
 | [#478](https://github.com/TryUniCAD/Kit/pull/478) | fix: preserve solidworks phase failure diagnostics | Stephen316 | codex/catalogue-failure-diagnostics → codex/catalogue-native-batching (stack parent #474) |
+| [#479](https://github.com/TryUniCAD/Kit/pull/479) | feat(research): coordinate ready catalogue phase admission | Stephen316 | codex/catalogue-phase-coordination → main |
+| [#480](https://github.com/TryUniCAD/Kit/pull/480) | feat(research): bound experimental learned catalogue commit margin | Stephen316 | codex/catalogue-commit-margin → main |
+| [#481](https://github.com/TryUniCAD/Kit/pull/481) | Group fresh SOLIDWORKS reopens by desktop trial | Stephen316 | codex/trial-first-reopens → main |
+| [#482](https://github.com/TryUniCAD/Kit/pull/482) | Cache unresolved catalogue stages and batch sealed reader replay | Stephen316 | codex/batched-failure-recovery → main |
+| [#483](https://github.com/TryUniCAD/Kit/pull/483) | feat(research): resume catalogue captures from sealed groups | Stephen316 | codex/trial-group-checkpoints → main |
+| [#484](https://github.com/TryUniCAD/Kit/pull/484) | feat(research): replay retained SOLIDWORKS catalogue archives offline | Stephen316 | codex/catalogue-offline-replay → main |
+| [#485](https://github.com/TryUniCAD/Kit/pull/485) | perf(research): reuse native edge measurements and pinned writer decodes | Stephen316 | codex/trial-measurement-reuse → main |
+| [#486](https://github.com/TryUniCAD/Kit/pull/486) | fix(cli): route desktop trials before catalogue preset defaults | Stephen316 | codex/trial-desktop-handoff → main |
+| [#487](https://github.com/TryUniCAD/Kit/pull/487) | fix(research): wait safely for catalogue oracle ownership | Stephen316 | codex/catalogue-oracle-wait → main |
+| [#488](https://github.com/TryUniCAD/Kit/pull/488) | fix(research): apply catalogue retry backoff | Stephen316 | codex/catalogue-retry-backoff → main |
+| [#489](https://github.com/TryUniCAD/Kit/pull/489) | fix(research): preserve native build failures through document cleanup | Stephen316 | codex/catalogue-primary-failure → main |
+| [#490](https://github.com/TryUniCAD/Kit/pull/490) | fix(research): serialize shared native open telemetry | Stephen316 | codex/catalogue-open-telemetry → main |
+| [#495](https://github.com/TryUniCAD/Kit/pull/495) | feat(research): add bounded angle-distance chamfer catalogue builder | Stephen316 | codex/catalogue-chamfer-builder → main |
+| [#497](https://github.com/TryUniCAD/Kit/pull/497) | fix(solidworks): omit fabricated chamfer termination metadata | Stephen316 | codex/catalogue-decoder-root-causes → main |
+| [#498](https://github.com/TryUniCAD/Kit/pull/498) | feat(research): add bounded typed simple hole catalogue builder | Stephen316 | codex/catalogue-simple-hole-builder → main |
+| [#499](https://github.com/TryUniCAD/Kit/pull/499) | feat(research): retain measured chamfer qualification composition | Stephen316 | codex/programme-chamfer-qualification → main |
+| [#500](https://github.com/TryUniCAD/Kit/pull/500) | docs(research): prepare bounded chamfer semantic controls | Stephen316 | codex/chamfer-semantic-controls → main |
+| [#504](https://github.com/TryUniCAD/Kit/pull/504) | docs: record matched solidworks desktop timing | Stephen316 | codex/fair-trial-comparison → main |
+| [#505](https://github.com/TryUniCAD/Kit/pull/505) | research(solidworks): preserve grouped simple-hole decoder findings | Stephen316 | codex/simple-hole-decoder → main |
+| [#506](https://github.com/TryUniCAD/Kit/pull/506) | Add qualification-only inward-shell catalogue builder | Stephen316 | codex/catalogue-inward-shell-builder → main |
+| [#507](https://github.com/TryUniCAD/Kit/pull/507) | fix(research): retain pending work during sqlite contention | Stephen316 | codex/supervisor-native-pending-lock → main |
+| [#508](https://github.com/TryUniCAD/Kit/pull/508) | Decode Fusion tracking ownership and restore native form reports | jdharcourt | feat/cad-scope-completion-20261205 → fix/reviewer-source-completeness-20261205 (stack parent #516) |
+| [#509](https://github.com/TryUniCAD/Kit/pull/509) | feat(research): deliver bounded positive-x move controls | Stephen316 | codex/catalogue-move-body-delivery → main |
+| [#510](https://github.com/TryUniCAD/Kit/pull/510) | Decode checked Fusion top face offset semantics | jdharcourt | feat/fusion-offset-face-strict-20261205 → feat/cad-scope-completion-20261205 (stack parent #508) |
+| [#511](https://github.com/TryUniCAD/Kit/pull/511) | fix(solidworks): preserve exact metric move coordinates | Stephen316 | codex/catalogue-move-metric-delivery → main |
+| [#512](https://github.com/TryUniCAD/Kit/pull/512) | feat(research): qualify uniform origin scale-body controls | Stephen316 | codex/catalogue-scale-body-delivery → main |
+| [#513](https://github.com/TryUniCAD/Kit/pull/513) | Decode checked blind-hole semantics and retained sketch snapshots | jdharcourt | feat/fusion-hole-strict-20261205 → feat/fusion-offset-face-strict-20261205 (stack parent #510) |
+| [#515](https://github.com/TryUniCAD/Kit/pull/515) | Decode checked Fusion body mirror semantics | jdharcourt | feat/fusion-mirror-strict-20261205 → feat/fusion-hole-strict-20261205 (stack parent #513) |
+| [#516](https://github.com/TryUniCAD/Kit/pull/516) | fix(review): require complete source assessment within existing limits | jdharcourt | fix/reviewer-source-completeness-20261205 → main |
+| [#517](https://github.com/TryUniCAD/Kit/pull/517) | feat(research): add bounded inward neutral draft controls | Stephen316 | codex/catalogue-neutral-draft-delivery → main |
+| [#518](https://github.com/TryUniCAD/Kit/pull/518) | fix(solidworks): read saved point-distance records and handles | Stephen316 | codex/catalogue-sketch-g2-decoder → main |
+| [#520](https://github.com/TryUniCAD/Kit/pull/520) | fix(research): preserve first-phase primary failures | Stephen316 | codex/catalogue-first-primary-failure → main |
+| [#521](https://github.com/TryUniCAD/Kit/pull/521) | research: add bounded unmerged mirror-body qualification | Stephen316 | codex/catalogue-mirror-body-builder → main |
+| [#522](https://github.com/TryUniCAD/Kit/pull/522) | feat(research): group unresolved rules for Codex and offline replay | Stephen316 | feat/solidworks-codex-gap-replay → main |
+| [#523](https://github.com/TryUniCAD/Kit/pull/523) | fix(research): prevent repeated SOLIDWORKS desktop trial failures | Stephen316 | codex/trial-pipeline-redesign → main |
+| [#524](https://github.com/TryUniCAD/Kit/pull/524) | feat: run saved SOLIDWORKS repairs in the automated programme | Stephen316 | codex/solidworks-auto-repair → feat/solidworks-codex-gap-replay (stack parent #522) |
+| [#525](https://github.com/TryUniCAD/Kit/pull/525) | docs: accept explicit merges from users with merge permission | Stephen316 | codex/merge-permission-guidance → main |
+| [#526](https://github.com/TryUniCAD/Kit/pull/526) | feat: show expected and actual saved SOLIDWORKS failures to Codex | Stephen316 | codex/solidworks-failure-details → codex/solidworks-auto-repair (stack parent #524) |
+| [#527](https://github.com/TryUniCAD/Kit/pull/527) | perf: cache and batch saved SOLIDWORKS repair checks | Stephen316 | codex/solidworks-replay-speed → codex/solidworks-failure-details (stack parent #526) |
+| [#529](https://github.com/TryUniCAD/Kit/pull/529) | feat(research): consolidate catalogue lifecycle and recovery | Stephen316 | codex/catalogue-lifecycle-integration-20261205 → main |
+| [#530](https://github.com/TryUniCAD/Kit/pull/530) | feat(research): integrate bounded catalogue builders | Stephen316 | codex/catalogue-builder-integration → main |
+| [#531](https://github.com/TryUniCAD/Kit/pull/531) | docs: clarify normal pull request handoffs | Stephen316 | codex/normal-pr-handoffs → main |
+| [#536](https://github.com/TryUniCAD/Kit/pull/536) | feat(research): consolidate remaining SOLIDWORKS research deliveries | Stephen316 | codex/remaining-research-consolidation → main |
+| [#537](https://github.com/TryUniCAD/Kit/pull/537) | feat: optimise decoding research and reuse Fusion indexes | Stephen316 | codex/decoding-optimisations → main |
+| [#538](https://github.com/TryUniCAD/Kit/pull/538) | feat(research): keep SOLIDWORKS capture ahead of AI repairs | Stephen316 | codex/solidworks-capture-priority → codex/remaining-research-consolidation (stack parent #536) |
+| [#539](https://github.com/TryUniCAD/Kit/pull/539) | fix(research): recover native batch reports and isolate tooling repairs | Stephen316 | codex/solidworks-reader-recovery → codex/solidworks-capture-priority (stack parent #538) |
+| [#540](https://github.com/TryUniCAD/Kit/pull/540) | fix(research): wait for shared repair ownership | Stephen316 | codex/shared-repair-wait → codex/solidworks-reader-recovery (stack parent #539) |
+| [#541](https://github.com/TryUniCAD/Kit/pull/541) | feat(research): add a persistent typed tool investigator | Stephen316 | codex/research-investigator → codex/shared-repair-wait (stack parent #540) |
+| [#542](https://github.com/TryUniCAD/Kit/pull/542) | feat(research): expose authenticated local loader queries | Stephen316 | codex/local-loader-evidence → main |
+| [#543](https://github.com/TryUniCAD/Kit/pull/543) | feat(research): authenticate investigator loader queries | Stephen316 | codex/investigator-loader-integration → codex/research-investigator (stack parent #541) |
+| [#544](https://github.com/TryUniCAD/Kit/pull/544) | feat(research): trace authenticated serializer owners | Stephen316 | codex/serializer-owner-chain → main |
+| [#545](https://github.com/TryUniCAD/Kit/pull/545) | feat(research): expose authenticated retained owner evidence | Stephen316 | codex/investigator-operator-boundary → codex/investigator-loader-integration (stack parent #543) |
+| [#546](https://github.com/TryUniCAD/Kit/pull/546) | feat(research): diagnose constrained sketch promotion boundary | Stephen316 | codex/sketch-state-contract → main |
+| [#547](https://github.com/TryUniCAD/Kit/pull/547) | feat(research): register retained sketch identity readback | Stephen316 | codex/sketch-identity-executable → codex/sketch-state-contract (stack parent #546) |
+| [#548](https://github.com/TryUniCAD/Kit/pull/548) | fix(research): retain investigator progress across upgrades | Stephen316 | codex/investigator-lifecycle-context → codex/investigator-operator-boundary (stack parent #545) |
+| [#549](https://github.com/TryUniCAD/Kit/pull/549) | feat(research): register independent sketch creation order controls | Stephen316 | codex/sketch-creation-order-controls → codex/sketch-identity-executable (stack parent #547) |
+| [#550](https://github.com/TryUniCAD/Kit/pull/550) | feat(research): correlate measured sketch identity observations | Stephen316 | codex/sketch-identity-correlation → codex/sketch-identity-executable (stack parent #547) |
+| [#551](https://github.com/TryUniCAD/Kit/pull/551) | feat(research): capture explicit native sketch owner scope | Stephen316 | codex/native-sketch-owner-scope → codex/sketch-creation-order-controls (stack parent #549) |
+| [#552](https://github.com/TryUniCAD/Kit/pull/552) | fix: default research workers to maximum capacity | Stephen316 | fix/max-default-workers → main |
+| [#553](https://github.com/TryUniCAD/Kit/pull/553) | feat: run catalogue decoders in parallel by default | Stephen316 | feat/parallel-default-decoder → main |
+| [#554](https://github.com/TryUniCAD/Kit/pull/554) | fix(research): acquire evidence before retrying saved repairs | Stephen316 | codex/automatic-evidence-retry → codex/investigator-lifecycle-context (stack parent #548) |
+| [#555](https://github.com/TryUniCAD/Kit/pull/555) | feat: add live progress and streamline README | Stephen316 | codex/readme-live-progress → main |

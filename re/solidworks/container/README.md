@@ -115,7 +115,7 @@ and `../archive/Grammar.md`.
 ## Also relevant
 
 - `../records/Answers.md` **Q7** is the full derivation of the signature table, including the
-  decompiled initialiser loop. `../../data/SldmfcuSigtableRefs.txt` is that function's decompiled C.
+  initialiser findings. `../../data/Serialization/SldmfcuSigtableRefs.txt` records the address references and a summary.
 - `../corpus/CorpusTwo.md` §9 shows the container being rebuilt end to end four times — donor stream
   reused, `Partition` dropped, file id and triplet carried over — with measured volumes agreeing to
   12 significant figures.

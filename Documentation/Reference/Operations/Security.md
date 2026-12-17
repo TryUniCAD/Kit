@@ -89,3 +89,7 @@ This procedure does not authorize an agent to send a report without a user reque
 - [Archive validation](../../../src/convert/adapters/freecad/Archive.py)
 - [Write boundaries](../Architecture/Engine.md)
 - [Feedback](../../Maintenance/Feedback.md)
+
+## Vendored scanner dependency
+
+The development scanner uses a [maintained policy-sentry JSON backport](../../Changes/Dependencies/PolicySentryBackport.md) with pinned source provenance and additional vendored-source security scans.

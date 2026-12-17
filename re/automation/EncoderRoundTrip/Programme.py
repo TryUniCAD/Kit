@@ -11,9 +11,9 @@ sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
 
 def automatic_arguments(arguments):
     defaults = {
-        "--workers": "6", "--builder-workers": "1", "--batch-size": "24",
+        "--batch-size": "24",
         "--files-per-builder": "12", "--files-per-editor": "16", "--files-per-reopen": "24",
-        "--writer-workers": "24", "--comparison-workers": "32", "--launch-offset": "1",
+        "--launch-offset": "1",
         "--attempts": "3", "--native-schedule": "phased",
         "--preparation-schedule": "streamed", "--source-cache": "on",
     }
