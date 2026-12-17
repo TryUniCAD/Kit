@@ -216,3 +216,9 @@ Inspect the source span for the complete typed record.
 Inspect native references on an empty distance binding. The
 [operand checks](../../Changes/Solidworks/Inspection/Presentation/DistanceOperands.md)
 preserve conflicting classes and inconsistent measurements for research.
+
+## Declared point distances
+
+The [axis reader](../../Changes/Solidworks/Inspection/Presentation/InlineDistanceAxis.md)
+checks inline point distance declarations. Inspect the constraint's
+`native_distance_class` alongside its projected kind and references.
