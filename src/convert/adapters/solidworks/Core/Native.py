@@ -35,6 +35,7 @@ from convert.adapters.solidworks.Core.BindMirrorField import (
 )
 from convert.adapters.solidworks.Core.Inch.BindInch import BindInch
 from convert.adapters.solidworks.Core.Inch.IndexInch import IndexInch
+from convert.adapters.solidworks.Core.Inch.PairedInchDiameter import PairedInchDiameter
 from convert.adapters.solidworks.Core.Dimensions.RoundedDiameter import RoundedDiameter
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineLoop import LineLoop
@@ -1519,6 +1520,28 @@ def BuildNativeList(
                     else Dimension
                 )
                 for Dimension in Dimensions
+            )
+        if (
+            Feature.kind == "Sketch"
+            and Record
+            and Record.name == Feature.name
+            and Display
+            and Display.UnitName == "in"
+            and Record.offset in EndsValue
+            and any(
+                Entry.kind == "diameter" and len(NamedScalars.get(Entry.name, ())) == 2
+                for Entry in Dimensions
+            )
+        ):
+            CircleMarkers = ParseMarkers(Resolved, Record.offset, EndsValue[Record.offset])
+            Occurrences = Counter(Entry.name for Entry in Dimensions)
+            Dimensions = tuple(
+                PairedInchDiameter(
+                    Entry, NamedScalars.get(Entry.name, ()), CircleMarkers, Display.Decimals
+                )
+                if Occurrences[Entry.name] == 1
+                else Entry
+                for Entry in Dimensions
             )
         Dimensions = ProjectCounts(
             Dimensions, Counts, SketchCounts, Feature.object_id, ResolvedStream
