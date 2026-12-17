@@ -16,18 +16,35 @@ with open_blob_batch(r) as batch:
   asset=next(a for a in manifest['assets'] if a['path'].endswith('/'+suffix)); assert asset['sha256']==source_hash
   archive=SldprtArchive.FromBytes(read_pinned_blob(batch,asset)); data=archive.require('Contents/Config-0-ResolvedFeatures')
   assert hashlib.sha256(data).hexdigest()==stream_hash
-  classes={}; checked=0
+  classes={}; objects={}; counter=trace['base_map_index']; checked=0
   for event in trace['segments']:
    tag=ReadTag(data,event['offset']); assert tag.token==event['tag'] and tag.kind==event['kind']
+   assert counter==event['map_index']==event['modelled_index']
    if tag.kind=='definition':
     assert tag.class_name==event['class_name'] and event['class_index']==event['map_index'] and event['object_index']==event['map_index']+1
     assert event['class_index'] not in classes
     classes[event['class_index']]=tag.class_name
+    objects[counter+1]=tag.class_name; counter+=2
    elif tag.kind=='classref' and tag.index in classes:
     assert tag.index==event['class_index'] and classes[tag.index]==event['class_name'] and event['object_index']==event['map_index']
-    checked+=1
+    objects[counter]=classes[tag.index]; counter+=1; checked+=1
+   elif tag.kind=='classref':
+    assert tag.index<trace['base_map_index'] and tag.index==event['class_index'] and event['object_index']==counter
+    objects[counter]=event['class_name']; counter+=1
+   elif tag.kind=='objectref':
+    assert tag.index==event['object_index'] and (tag.index<trace['base_map_index'] or tag.index in objects)
+    if tag.index in objects:
+     assert event['class_name'] in (objects[tag.index], 'backref->'+str(tag.index))
+   else:
+    assert tag.kind=='null'
   names=('sgArcHandle','sgCircleDim','sgEntHandle')
   assert tuple(trace['class_index'][name] for name in names)==indices
+  first=next(i for i,event in enumerate(trace['segments']) if event['class_name']=='sgCircleDim')
+  anchor=trace['segments'][first]; parameter=trace['segments'][first+1]
+  assert anchor['kind']=='definition' and anchor['class_index']==indices[1]
+  assert parameter['kind']=='definition' and parameter['class_name']=='moLengthParameter_c' and parameter['class_index']==indices[1]+2
+  second=next(event for event in trace['segments'][first+1:] if event['class_name']=='sgCircleDim')
+  assert second['kind']=='classref' and second['class_index']==indices[1]
   for row in rows:
    for offset,name,index in zip(row,('sgCircleDim','sgArcHandle','sgEntHandle'),(indices[1],indices[0],indices[2])):
     event=next(e for e in trace['segments'] if e['offset']==offset); assert event['class_name']==name and event['class_index']==index
