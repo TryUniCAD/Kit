@@ -1,5 +1,5 @@
 from dataclasses import replace as Replace
-from math import isclose as IsClose, isfinite as IsFinite
+from math import isclose as IsClose, isfinite as IsFinite, nextafter as NextAfter
 
 from convert.adapters.solidworks.Core.Inch.InchDecimal import InchDecimal
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
@@ -31,6 +31,9 @@ def RoundedDiameter(
         return None
     Scalar = Named[0]
     Exact = Scalar.value * KLengthFactors["m"]
+    HalfStep = 0.5 * 10**-Display.Decimals
+    Lower = NextAfter(Label[0] - HalfStep, -float("inf"), steps=2)
+    Upper = NextAfter(Label[0] + HalfStep, float("inf"), steps=2)
     if (
         Scalar.object_id is None
         or Scalar.role != "driving"
@@ -39,7 +42,7 @@ def RoundedDiameter(
         or Exact <= 0
         or Label[0] <= 0
         or IsClose(Exact, Label[0], rel_tol=1e-9, abs_tol=1e-9)
-        or abs(Exact - Label[0]) >= 0.5 * 10 ** -Display.Decimals
+        or not Lower <= Exact <= Upper
     ):
         return None
     return Replace(
