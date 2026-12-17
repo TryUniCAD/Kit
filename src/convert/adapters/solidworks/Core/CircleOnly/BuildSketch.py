@@ -15,7 +15,9 @@ from convert.adapters.solidworks.Core.CircularSketch import (
     BindRoundSketch,
     IsDiameterText,
 )
+from convert.adapters.solidworks.Core.CircleOnly.KeywordTimeline import ProjectKeywords
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
+from convert.adapters.solidworks.Core.CircleOnly.SceneTimeline import ProjectScene
 from convert.adapters.solidworks.Resolved.Circular.CircleOnly import CircleOnly
 from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
@@ -121,5 +123,6 @@ def BuildSoloDoc(
         ),
         bodies=(),
     )
+    Result = ProjectScene(ProjectKeywords(Result), Saved.Scene, Stream)
     Result.assert_valid()
     return Result

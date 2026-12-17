@@ -66,3 +66,5 @@ paths because the existing `re/` exclusion also matches the suffix of `Core/`.
 The integration edit adds only one import and one composition call in Adapter.
 
 [Reading rounded diameter keywords](Sketch/CircleDiameterPrecision.md) extends the same checked standalone layout.
+
+The [standalone scene timeline](Circle/CircleSceneTimeline.md) binds the saved environment alias and child ordering.
