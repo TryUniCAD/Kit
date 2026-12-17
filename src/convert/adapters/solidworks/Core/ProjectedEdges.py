@@ -3,10 +3,7 @@ from math import isclose as IsClose
 from struct import unpack_from as UnpackFrom
 
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker
-
-# the serialized edge label anchors a pair of point handles after a unit parameter interval
-KEdgeLabel = b"\xff\xfe\xff\x04" + "Edge".encode("utf-16le")
-
+from convert.adapters.solidworks.Core.Records.EdgeLabel import EdgeLabel
 
 # the archive declares a straight backup class before reusing its local class handles
 KLineClass = b"\xff\xff\x01\x00\x14\x00moLineBackedUpData_c"
@@ -60,26 +57,28 @@ def ProjectedEnds(
     Marker: NativeMarker, Points: Sequence[NativeMarker], Stream: bytes
 ) -> tuple[int, int] | None:
     MarkerData = Marker.data
-    Label = MarkerData.find(KEdgeLabel)
+    LabelBounds = EdgeLabel(MarkerData)
+    if LabelBounds is None:
+        return None
+    Label, TailOffset = LabelBounds
     if (
         Marker.native_kind != 1
         or Marker.profile_role != 1
         or Marker.locus != "04000200"
         or Marker.coordinates_mm is not None
         or Label < 68
-        or Label + 57 > len(MarkerData)
-        or MarkerData.find(KEdgeLabel, Label + 1) != -1
+        or TailOffset + 45 > len(MarkerData)
         or MarkerData[Label - 66 : Label - 64] != MarkerData[Label - 40 : Label - 38]
         or not 0x8000 <= UnpackFrom("<H", MarkerData, Label - 66)[0] < 0xFFFF
         or not HasLineLayout(Stream, Marker.offset + Label - 66)
         or MarkerData[Label - 14 : Label] != bytes(14)
-        or MarkerData[Label + 12 : Label + 39]
+        or MarkerData[TailOffset : TailOffset + 27]
         != bytes.fromhex("0400000000000000000000000000000000f03f0000000000000000")
-        or MarkerData[Label + 43 : Label + 57]
+        or MarkerData[TailOffset + 31 : TailOffset + 45]
         != bytes.fromhex("00000000000000000000f0bf0000")
     ):
         return None
-    First, Second = UnpackFrom("<HH", MarkerData, Label + 39)
+    First, Second = UnpackFrom("<HH", MarkerData, TailOffset + 27)
     if First == Second or max(First, Second) >= len(Points):
         return None
     if (
