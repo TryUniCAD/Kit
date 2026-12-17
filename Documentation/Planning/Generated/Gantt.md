@@ -88,6 +88,10 @@ flowchart LR
   AccountReviewerFailureCategories["AccountReviewerFailureCategories: Safe review runtime failure categories"]
   ReviewerCoverage --> AccountReviewerFailureCategories
   TrustedCodeqlTransition["TrustedCodeqlTransition: Bounded trusted CodeQL workflow transition"]
+  A08b-MaxWorkerDefaults["A08b-MaxWorkerDefaults: Maximum automatic worker ceilings"]
+  A08 --> A08b-MaxWorkerDefaults
+  A08b-ParallelDecoder["A08b-ParallelDecoder: Parallel SOLIDWORKS decoder execution by default"]
+  A08 --> A08b-ParallelDecoder
   CliAutomaticWorkflow["CliAutomaticWorkflow: Automatic catalogue workflow and cross platform native verification hosts"]
   B10 --> CliAutomaticWorkflow
   ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]

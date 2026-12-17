@@ -2,6 +2,16 @@
 
 ## Status and ownership
 
+Task `A08-ReaderClaimRecovery` is active, owned by the Codex implementation worker on `t3/reader-claim-recovery`.
+Consolidation is in progress in [PR #602](https://github.com/TryUniCAD/Kit/pull/602), retaining PR #575's history and evidence.
+[PR #603](https://github.com/TryUniCAD/Kit/pull/603) also includes the exact source tip for its separate capture recovery scope.
+The canonical project card links both deliveries and reads back In Progress with Stephen316 assigned; current-head CI and review remain pending.
+PR #575 closed as superseded after its exact tip and project links were verified; its source branch remains available.
+Scope: prevent one cancelled resident-reader claim from failing healthy queued decodes. Dependencies: the existing resident catalogue reader and supervisor claim gates. No native resource is claimed.
+Delivery is [PR #575](https://github.com/TryUniCAD/Kit/pull/575). Implementation `d402efa03d24f8f2fb7fa426dbdb6fff30febfb7` passed the failing-before process reproduction and native Windows claim/client/budget gates recorded below. Current-head configured review remains required; lease-expiry diagnosis and CAD semantic qualification remain separate.
+The project owner set canonical card `PVTI_lADOFJcHKs4BtfoKzhQPjzk` to In Progress; live readback hit the GraphQL rate limit and remains pending. Duplicate draft `PVTI_lADOFJcHKs4BtfoKzhQPhz8` was created concurrently; no deletion or ownership override was performed.
+The [change entry](../../Changes/Research/Readers/Sessions/ResidentClaimRecovery.md) records the local process evidence. No live campaign, pinned checkout or settled ledger record is modified.
+
 Catalogue replacement status, 2026-12-05: PRs #474, #475, #478, #479, #480, #483, #487, #488, #489 and #490 are closed as superseded by [PR #529](https://github.com/TryUniCAD/Kit/pull/529). Their exact original base/head scopes were audited in combined source `6ce8b2a6d54edd7c10a788933709da852d2a7028`; all original branches and evidence remain intact. The [source union and closure readback](../../../re/automation/Acceptance/CatalogueLifecycleIntegration20261205/SourceUnion.json) records each retained branch, closure time and overlapping feature resolution. This current replacement status supersedes historical open-PR observations below for those delivery scopes. Original owners, native qualification limits and unfinished requirements carry forward; closure is not merge or feature completion.
 
 The recorded combined source passed all applicable PR checks and received a 5/5 scoped code assessment without findings; draft status prevented actual approval. PR #529 is now ready for review. Fresh checks and actual configured approval on its final metadata head, complete merge-queue acceptance, and the separately recorded native acceptance obligations remain required. PRs #484, #485 and #486 remain separate with their unmerged prerequisites; the builder stack remains separate.
@@ -1890,13 +1900,51 @@ Four complete compiler checks and two lifecycle/telemetry process checks passed 
 Native project item `PVTI_lADOFJcHKs4BtfoKzhOzIEI` is In Progress, assigned to `Stephen316`, with Agent and OpenAI Runner read back.
 Status remains checking until fresh exact-head CI, actual configured approval and native queue acceptance pass.
 
-
 Queue repair update: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `84f95d95b3ef699e1a7ee7b41bc14e82c7674224` failed Windows shard 8 on the stale disabled-campaign fixture count.
 The scoped correction verifies the complete independent alias grouping and absence of execution, native verification, builder jobs and model spend; production behavior and queue gates remain unchanged.
 The [repair evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/DisabledModeRepair.json) records process results and revision pins; exact-head CI, actual configured approval and native candidate acceptance remain the exit condition.
 
-
 Written-campaign repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `4cb5b03f891c133974df945d94572e144031e03a` failed the same stale fixture count on Linux shard 10 and Windows shard 6. The independent exact recipe roster now complements alias-group verification while preserving repetition and fingerprint checks. The [campaign receipt](../../../re/automation/Acceptance/CatalogueBuilderIntegration/CampaignCoverageRepair.json) records the source and process evidence. Scope, owner, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
 
-
 Temporary-checkout repair: `A08c-CatalogueIntegration` remains checking in [PR #530](https://github.com/TryUniCAD/Kit/pull/530) after candidate `d34e07793437c1545c5095890722eb6611b8f38c` encountered an accepted-base admission fixture teardown race. Clone-local automatic maintenance controls preserve all refusal and cleanup checks; [process evidence](../../../re/automation/Acceptance/CatalogueBuilderIntegration/FusionTeardownRepair.json) records seven passing cases and a forced-host Git control. Owner, selected builder scope, dependencies and fresh CI/review/native queue exit conditions remain unchanged.
+
+## Maximum worker defaults
+
+### A08b-MaxWorkerDefaults
+
+Consolidation is in progress in [PR #602](https://github.com/TryUniCAD/Kit/pull/602) with PR #552's history retained.
+The project card links the consolidation and reads back In Progress with Stephen316 assigned; current-head CI and review remain pending.
+PR #552 closed as superseded after its exact tip and project links were verified; its source branch remains available.
+
+Status: active.
+Codex `/root` owns maximum automatic worker defaults on `fix/max-default-workers`.
+The dependency is the existing catalogue supervisor and desktop resource scheduler on main.
+Scope: remove programme worker caps and default desktop and measurement ceilings to their supported maxima.
+Explicit overrides, resource admission, shared application ownership and saved runs remain authoritative.
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhPzb_I)
+is In Progress; delivery is [PR #552](https://github.com/TryUniCAD/Kit/pull/552).
+Exit requires installed-command compatibility evidence, current-head CI and configured approval.
+Merge-group acceptance remains separate; no native oracle is used by this task.
+See [maximum worker defaults](../../Changes/Research/Supervisor/DecoderOperations/MaximumWorkerDefaults.md).
+
+## A08b-ParallelDecoder
+
+Consolidation is in progress in [PR #602](https://github.com/TryUniCAD/Kit/pull/602) with PR #553's history retained.
+The project card links the consolidation and reads back In Progress with Stephen316 assigned; current-head CI and review remain pending.
+PR #553 closed as superseded after its exact tip and project links were verified; its source branch remains available.
+
+Status: checking. Owner: Stephen316; Codex `/root` session `1a1d1bf4-e568-4f30-a138-b8a105e3833e`.
+Scope: default independent SDK decoder processes for concurrent catalogue jobs, with concurrent rescan group members and measured process execution intervals.
+Dependencies: the existing supervisor, controller and worker SDK entry points on main.
+Branch: `feat/parallel-default-decoder`; delivery [PR #553](https://github.com/TryUniCAD/Kit/pull/553), separate from PR #552.
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhP0RVE) is In Progress.
+Exit requires overlapping SDK intervals in distinct processes, serial-equivalent neutral output, clean claim exits and current-head CI and configured approval.
+No vendor application is needed for the offline workload; native queue acceptance and production qualification remain separate.
+See [parallel decoding by default](../../Changes/Research/Supervisor/DecoderOperations/ParallelDecoderDefault.md).
+
+The [workload receipt](../../../re/automation/Acceptance/ParallelDecoderDefault/Workload.json) verifies eight simultaneous SDK decodes on `c39635e378e1032fdfaabdfc050915355a8b9fc5`.
+All eight neutral hashes matched independent serial reads, with clean exits and no stale or orphaned workers.
+Shared-suite execution, current-head CI and configured approval remain pending; external review service credits are exhausted.
+
+The decode scope completed, but automatic native verification refused a fresh control while another SOLIDWORKS session was open.
+The existing session was preserved; native acceptance remains unestablished.
