@@ -346,6 +346,7 @@ These limits are intentional for A08a:
 
 ## Related information
 
+- [Temporary axis geometry](../../Changes/Solidworks/Inspection/Parts/ProxyAxes.md)
 - [External point owners](../../Changes/Solidworks/Inspection/Parts/PointOwners.md)
 - [External point coordinates](../../Changes/Solidworks/Inspection/Parts/ProxyPoints.md)
 - [Supplementary angles and line declarations](../../Changes/Solidworks/Inspection/Parts/AngleModes.md)
