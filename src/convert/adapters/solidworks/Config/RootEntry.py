@@ -82,14 +82,16 @@ def ResolveSeedMut(
 
 
 # early entry is available only through the common checked archive segment walker
-def FindEntry(BlobValue: bytes, Layouts: LayoutTable, StopClass: str) -> EntryStop:
+def FindEntry(
+    BlobValue: bytes, Layouts: LayoutTable, StopClass: str, Generation: int = KConfigGen
+) -> EntryStop:
     try:
         _ = Segment(
             BlobValue,
             4,
             Layouts,
             HeaderSize=0,
-            MoVersion=KConfigGen,
+            MoVersion=Generation,
             ResolveValue=Partial(ResolveSeedMut, StopClass),
         )
     except EntryStop as Entry:

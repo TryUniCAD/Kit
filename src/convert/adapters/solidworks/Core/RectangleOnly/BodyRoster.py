@@ -10,6 +10,9 @@ from convert.adapters.solidworks.Core.Native import KeywordOnlyObjectIds, Native
 from convert.adapters.solidworks.Core.Partition.Current.ReadActiveModel import (
     ReadActiveModel,
 )
+from convert.adapters.solidworks.Core.RectangleOnly.EmptyPartition import (
+    IsRectPartEmpty,
+)
 from convert.adapters.solidworks.Core.Scope.ScopeDocument import KScopeUnresolved
 from convert.adapters.solidworks.Resolved.Configuration.ReadRectMap import ReadRectMap
 from convert.adapters.solidworks.Resolved.RectanglePart import ReadRectPart
@@ -20,7 +23,7 @@ from interchange.Enums.EnumDocument import Severity
 from interchange.Records.RecordDiagnostic import Diagnostic
 
 
-# closed empty ownership proves the sketch roster without assigning meaning to retained partition state
+# closed history proves sketch ownership while the active partition can corroborate an empty roster
 def ProjectRectBody(
     Document: CadDocument, Model: NativeModel, Archive: SldprtArchive
 ) -> CadDocument:
@@ -123,11 +126,12 @@ def ProjectRectBody(
             "standalone datum origin and sketch dependencies",
         )
         Partition = Archive.get(f"{ConfigName}-Partition")
-        for Payload in (
+        Payloads = (
             DecodePartition(Partition, f"{ConfigName}-Partition")
             if Partition is not None
             else ()
-        ):
+        )
+        for Payload in Payloads:
             Geometry = (
                 ReadActiveModel(Payload.data) if Payload.kind == "partition" else None
             )
@@ -138,6 +142,8 @@ def ProjectRectBody(
             )
     except (KeyError, IndexError, ValueError, StructError):
         return Document
+    if Partition is not None and IsRectPartEmpty(Partition, Payloads):
+        return Replace(Document, bodies=())
     return Replace(
         Document,
         bodies=(),

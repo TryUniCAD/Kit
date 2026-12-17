@@ -24,13 +24,8 @@ KPropManager = RuntimeClass("moCusPropMgr_c", 1)
 KPropertyLayoutVersion = 19000
 
 
-# a fully walked empty native graph still lacks modern literal text qualification
-class EmptyPropOwner(ValueError):
-    __slots__ = ()
-
-
 # the binary manager must establish that xml has no competing property value owners
-def ReadPropManager(BufferValue: bytes, VersionValue: int) -> None:
+def ReadPropManager(BufferValue: bytes, VersionValue: int) -> str:
     if VersionValue not in (18000, 19000):
         raise ValueError("part property manager requires supported archive version")
     ContextValue = BodyContext(
@@ -48,14 +43,10 @@ def ReadPropManager(BufferValue: bytes, VersionValue: int) -> None:
         or ReaderValue.Cursor.GetRemaining()
     ):
         raise ValueError("part properties require an empty compatible native manager")
-    if VersionValue == 18000:
-        CheckEmptyProps(RootValue)
-    elif tuple(
-        RootValue.FieldsValue[NameValue] for NameValue in ("f0c", "f08", "n20", "f54")
-    ) != (-1, 0, 0, 0):
-        Message = "part properties require an empty compatible native manager"
-        try:
-            CheckEmptyProps(RootValue)
-        except ValueError:
-            raise ValueError(Message) from None
-        raise EmptyPropOwner(Message)
+    try:
+        return CheckEmptyProps(RootValue, AllowNoCutList=VersionValue == 19000)
+    except ValueError:
+        if VersionValue == 18000:
+            raise
+        MessageValue = "part properties require an empty compatible native manager"
+        raise ValueError(MessageValue) from None

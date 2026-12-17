@@ -8,6 +8,7 @@
 
 from dataclasses import dataclass as Dataclass
 
+from convert.adapters.solidworks.Resolved.Circular.CircleScene import CircleScene
 from convert.adapters.solidworks.Resolved.Circular.Records import CircularSupport
 from convert.adapters.solidworks.Resolved.OriginProfile import OriginProfile
 from convert.adapters.solidworks.Resolved.PrincipalDatum import PrincipalDatum
@@ -37,3 +38,4 @@ class CircleOnly:
     Reference: PrincipalRef
     StateWord: int
     EndOffset: int
+    Scene: CircleScene

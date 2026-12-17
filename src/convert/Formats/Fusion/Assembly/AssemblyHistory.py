@@ -1,3 +1,4 @@
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.Assembly.AssemblyModel import NativeAssembly
 from convert.Formats.Fusion.Assembly.ComponentRead import KComponentGuid
 from convert.Formats.Fusion.HistoryPart import HistoryPart
@@ -25,9 +26,7 @@ def ReadAsmHistory(
     Assembly: NativeAssembly,
     Parts: tuple[HistoryPart, ...],
 ) -> dict[int, HistoryPart]:
-    Primary = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Primary = PrimarySpans(Spans)
     Indexed = {
         SpanValue.ObjectId
         for SpanValue in Primary.values()

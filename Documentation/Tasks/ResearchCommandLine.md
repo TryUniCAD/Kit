@@ -73,6 +73,10 @@ The command reads existing decoded JSON and reports every pair.
 It copies the first folder's original JSON to `NewComparison/unified/` for each pair that compares equal at zero tolerance with no unresolved issues.
 See the [comparison procedure](CompareDecodedDocuments.md) for pairing rules, reports and exit codes.
 
+The [SOLIDWORKS radial operand check](../Changes/Research/Readers/SolidWorks/Readback/RadialOperandEvidence.md)
+uses the typed circle binding to distinguish an interpreted operand from
+its retained raw token in offline reader evidence.
+
 ## Keep a reader alive across requests
 
 The SOLIDWORKS reader supports a resident offline session. The feature inventory session uses it automatically, keeping the same reader process across its sequential chunks. Use `kit research --offline --root CHECKOUT solidworks --session` for a controlled JSON-lines request stream. It initializes once, preserves per-request source checks and exits when input closes. See [the resident reader contract and verification](../Changes/Research/Readers/Sessions/SolidworksResidentReader.md).
@@ -98,6 +102,13 @@ Research documents carry `kit.research_read_status: unqualified` in their existi
 The CLI refuses conversion of those marked documents, including marked nested components, before staging output.
 Keep the marker and receipt; the CLI does not promote research results into qualified conversion inputs.
 The separate receipt binds source, SDK, tools, options, hashes, and unresolved evidence.
+
+For a pinned assembly, use the same single-asset command with an
+`.SLDASM` path and add `--offline` immediately after `research`. The reader
+uses verified part and assembly siblings for component links and nested mates.
+`assembly_sources` records staged identities; `linked_sources` records loaded documents.
+Missing-source flags and deferred nested links remain explicit.
+See [pinned component links](../Changes/Research/Readers/Assembly/PinnedComponentLinks.md).
 
 For several SOLIDWORKS parts, use a checkout with batch support.
 Add `--batch` and repeat `--asset` for up to 1000 distinct pinned parts.
@@ -664,3 +675,10 @@ A completed retry does not remove the failed attempt or qualify unresolved decod
 Parallel native workers share `open-attempts.jsonl` within their capture.
 The [serialized telemetry writer](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueOpenAttemptTelemetry.md) retains complete records and rejects unresolved file failures.
 Keep failed logs and their checkpoint receipts. Never edit a log to qualify a capture.
+
+## SOLIDWORKS diameter evidence
+
+For part receipts inspect [source-bound radial operands](../Changes/Research/Readers/SolidWorks/Readback/RadialSource.md)
+in the field entries. A typed reference remains unqualified for conversion.
+
+For native-only SOLIDWORKS plane definitions, `python -B re/automation/VerifyPlaneObservations.py OUTPUT` checks each partial frame observation against its published support plane, retained source span and unresolved receipt. A zero count establishes no coverage. See [partial plane observations](../Changes/Research/Readers/SolidWorks/FeatureOwnership/PlaneFrameObservations.md).

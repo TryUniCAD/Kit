@@ -1,0 +1,362 @@
+{
+  "assemblies": {
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Cylinder Head Assy 1.SLDASM": {
+      "document_bytes": 32993943,
+      "exact": 5,
+      "missing": [],
+      "recovered": [
+        {
+          "id": 20,
+          "reference": "ARBOL DE LEVAS DE ADMISI\u00d3N_DERECHO.SLDPRT",
+          "sha256": "73f0b499c5829b5bfbdcdbb0700eee22e97c7ad6dc0a4d78c177c4d45ff5aa2c",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ADMISIO\u0301N_DERECHO.SLDPRT"
+        },
+        {
+          "id": 38,
+          "reference": "V\u00c1LVULA.SLDPRT",
+          "sha256": "ac21eddabb419b27bec03601c9250387f55d71446d4e57812bf41ab821e4c84f",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/VA\u0301LVULA.SLDPRT"
+        },
+        {
+          "id": 56,
+          "reference": "RESORTE DE V\u00c1LVULA.SLDPRT",
+          "sha256": "757e3e41c18f2f7b312ab34c4d508d9c3dd2fdc81f959f2776052874e8f74eab",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RESORTE DE VA\u0301LVULA.SLDPRT"
+        },
+        {
+          "id": 74,
+          "reference": "EJE DE CONTROL DE V\u00c1LVULAS.SLDPRT",
+          "sha256": "7cde35b78fc2a00c02b2f86fa3c7e0dbe36ce13c65a6e61a387e0d294c990782",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/EJE DE CONTROL DE VA\u0301LVULAS.SLDPRT"
+        },
+        {
+          "id": 92,
+          "reference": "SOPORTE DE SEGUIDOR DE V\u00c1LVULA.SLDPRT",
+          "sha256": "1fabc5ca0dae4cff2357ac4f49df8b6d4dd6ffc8a6156970cd257cb27d10eafa",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE SEGUIDOR DE VA\u0301LVULA.SLDPRT"
+        },
+        {
+          "id": 95,
+          "reference": "SEGUIDOR DE V\u00c1VULA.SLDPRT",
+          "sha256": "b6bf3e8eeeeaedd1c3ebda1ebf0728fe0ea4a9b1cdfaa35c9cac6114ec8e29f2",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGUIDOR DE VA\u0301VULA.SLDPRT"
+        }
+      ],
+      "state": "research",
+      "summary": "11 linked documents, 240 mates, unqualified"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENSAMBLAJE DE MOTOR V8.SLDASM": {
+      "exact": 34,
+      "missing": [
+        {
+          "id": 363,
+          "kind": "PART",
+          "name": "formed hex screw_am.sldprt"
+        },
+        {
+          "id": 380,
+          "kind": "PART",
+          "name": "hex bolt gradeb_iso.sldprt"
+        },
+        {
+          "id": 334,
+          "kind": "ASSEMBLY",
+          "name": "ENSAMBLAJE TURBO.SLDASM"
+        },
+        {
+          "id": 456,
+          "kind": "PART",
+          "name": "TORNILLO CABEZA HEXAGONAL_ENGRANE DE ARBOL DE LEVAS.SLDPRT"
+        },
+        {
+          "id": 462,
+          "kind": "PART",
+          "name": "TORNILLO CABEZA HEXAGONAL_ENGRANE DE ARBOL DE CIG\u00dcE\u00d1AL.SLDPRT"
+        },
+        {
+          "id": 485,
+          "kind": "PART",
+          "name": "RECOLECTOR DE GASES DE ESCAPE.SLDPRT"
+        }
+      ],
+      "recovered": [
+        {
+          "id": 11,
+          "reference": "CIGUE\u00d1AL.SLDPRT",
+          "sha256": "9bea605a6cca572b95ff5ad95a7f52bd97f106809f5d1de45d5778b4251226ba",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CIGUEN\u0303AL.SLDPRT"
+        },
+        {
+          "id": 23,
+          "reference": "BUL\u00d3N.SLDPRT",
+          "sha256": "20c5bbe995cf636662ecad5271a4db76cd5ff36559f42a90a0600e865b4a2209",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BULO\u0301N.SLDPRT"
+        },
+        {
+          "id": 35,
+          "reference": "PIST\u00d3N.SLDPRT",
+          "sha256": "988b3066cb60c1f967930e36e073e094cdb8e095028186eb953f08c4329a0e9d",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PISTO\u0301N.SLDPRT"
+        },
+        {
+          "id": 90,
+          "reference": "SEGURO DE CIG\u00dcE\u00d1AL DE 18mm.SLDPRT",
+          "sha256": "9d15011bce22077c93556f3d586baf9a71a2fb78dcc4131bcb36ebc92a375c50",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 18mm.SLDPRT"
+        },
+        {
+          "id": 93,
+          "reference": "SEGURO DE CIG\u00dcE\u00d1AL DE 36mm.SLDPRT",
+          "sha256": "b9b3d637667d95d9a98b4d53517eb62bfcb29cf22aa210f96adfed90bc83212a",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 36mm.SLDPRT"
+        },
+        {
+          "id": 96,
+          "reference": "SEGURO DE CIG\u00dcE\u00d1AL DE 38mm.SLDPRT",
+          "sha256": "4325b7ad8bcf28107826d45fd3e9790c8e780e43c09e7d455c5469d36b62fcbe",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 38mm.SLDPRT"
+        },
+        {
+          "id": 101,
+          "reference": "ARBOL DE LEVAS DE ADMISI\u00d3N_IZQUIERDO.SLDPRT",
+          "sha256": "23e006616ceee47c8bcf789c1dbf5e1fbff2fc9c2f7db168c4c1c4eec3b914a5",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ADMISIO\u0301N_IZQUIERDO.SLDPRT"
+        },
+        {
+          "id": 114,
+          "reference": "ARBOL DE LEVAS DE ADMISI\u00d3N_DERECHO.SLDPRT",
+          "sha256": "73f0b499c5829b5bfbdcdbb0700eee22e97c7ad6dc0a4d78c177c4d45ff5aa2c",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ADMISIO\u0301N_DERECHO.SLDPRT"
+        },
+        {
+          "id": 125,
+          "reference": "EJE DE CONTROL DE V\u00c1LVULAS.SLDPRT",
+          "sha256": "7cde35b78fc2a00c02b2f86fa3c7e0dbe36ce13c65a6e61a387e0d294c990782",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/EJE DE CONTROL DE VA\u0301LVULAS.SLDPRT"
+        },
+        {
+          "id": 128,
+          "reference": "RESORTE DE V\u00c1LVULA.SLDPRT",
+          "sha256": "757e3e41c18f2f7b312ab34c4d508d9c3dd2fdc81f959f2776052874e8f74eab",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RESORTE DE VA\u0301LVULA.SLDPRT"
+        },
+        {
+          "id": 134,
+          "reference": "SOPORTE DE SEGUIDOR DE V\u00c1LVULA.SLDPRT",
+          "sha256": "1fabc5ca0dae4cff2357ac4f49df8b6d4dd6ffc8a6156970cd257cb27d10eafa",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE SEGUIDOR DE VA\u0301LVULA.SLDPRT"
+        },
+        {
+          "id": 137,
+          "reference": "V\u00c1LVULA.SLDPRT",
+          "sha256": "ac21eddabb419b27bec03601c9250387f55d71446d4e57812bf41ab821e4c84f",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/VA\u0301LVULA.SLDPRT"
+        },
+        {
+          "id": 327,
+          "reference": "MULTIPLE DE ADMISI\u00d3N.SLDPRT",
+          "sha256": "f80ac7122e2d4444d3540cd9290b49a1b80888414c7dfece7574f2f670e7d11c",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT"
+        },
+        {
+          "id": 450,
+          "reference": "ENGRANE CIGUE\u00d1AL.SLDPRT",
+          "sha256": "f544b0a192ffd896542c49c59e9c5f6ae0296e0901862d131025ac2c7a773295",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENGRANE CIGUEN\u0303AL.SLDPRT"
+        },
+        {
+          "id": 482,
+          "reference": "BANDA DE DISTRIBUCI\u00d3N.SLDPRT",
+          "sha256": "f958d53c32cb6eb76efac95a3568eb7f5e4e2cceba5db31afdc8f092f5c3718b",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BANDA DE DISTRIBUCIO\u0301N.SLDPRT"
+        }
+      ],
+      "state": "held"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENSAMBLAJE DE SEGURO DE ARBOL DE LEVAS.SLDASM": {
+      "document_bytes": 2435415,
+      "exact": 2,
+      "missing": [],
+      "recovered": [],
+      "state": "research",
+      "summary": "2 linked documents, 3 mates, unqualified"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENSAMBLE 3_IZQUIERDO.SLDASM": {
+      "document_bytes": 30807586,
+      "exact": 7,
+      "missing": [],
+      "recovered": [
+        {
+          "id": 5,
+          "reference": "ARBOL DE LEVAS DE ADMISI\u00d3N_IZQUIERDO.SLDPRT",
+          "sha256": "23e006616ceee47c8bcf789c1dbf5e1fbff2fc9c2f7db168c4c1c4eec3b914a5",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ADMISIO\u0301N_IZQUIERDO.SLDPRT"
+        },
+        {
+          "id": 36,
+          "reference": "EJE DE CONTROL DE V\u00c1LVULAS.SLDPRT",
+          "sha256": "7cde35b78fc2a00c02b2f86fa3c7e0dbe36ce13c65a6e61a387e0d294c990782",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/EJE DE CONTROL DE VA\u0301LVULAS.SLDPRT"
+        },
+        {
+          "id": 39,
+          "reference": "RESORTE DE V\u00c1LVULA.SLDPRT",
+          "sha256": "757e3e41c18f2f7b312ab34c4d508d9c3dd2fdc81f959f2776052874e8f74eab",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RESORTE DE VA\u0301LVULA.SLDPRT"
+        },
+        {
+          "id": 45,
+          "reference": "SOPORTE DE SEGUIDOR DE V\u00c1LVULA.SLDPRT",
+          "sha256": "1fabc5ca0dae4cff2357ac4f49df8b6d4dd6ffc8a6156970cd257cb27d10eafa",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE SEGUIDOR DE VA\u0301LVULA.SLDPRT"
+        },
+        {
+          "id": 48,
+          "reference": "V\u00c1LVULA.SLDPRT",
+          "sha256": "ac21eddabb419b27bec03601c9250387f55d71446d4e57812bf41ab821e4c84f",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/VA\u0301LVULA.SLDPRT"
+        }
+      ],
+      "state": "research",
+      "summary": "12 linked documents, 124 mates, unqualified"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Engine Assy KF EDIT 2.SLDASM": {
+      "document_bytes": 262156380,
+      "exact": 45,
+      "missing": [
+        {
+          "id": 471,
+          "kind": "PART",
+          "name": "hex bolt gradeb_iso.sldprt"
+        }
+      ],
+      "recovered": [
+        {
+          "id": 48,
+          "reference": "PIST\u00d3N.SLDPRT",
+          "sha256": "988b3066cb60c1f967930e36e073e094cdb8e095028186eb953f08c4329a0e9d",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PISTO\u0301N.SLDPRT"
+        },
+        {
+          "id": 54,
+          "reference": "BUL\u00d3N.SLDPRT",
+          "sha256": "20c5bbe995cf636662ecad5271a4db76cd5ff36559f42a90a0600e865b4a2209",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BULO\u0301N.SLDPRT"
+        },
+        {
+          "id": 57,
+          "reference": "CIGUE\u00d1AL.SLDPRT",
+          "sha256": "9bea605a6cca572b95ff5ad95a7f52bd97f106809f5d1de45d5778b4251226ba",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CIGUEN\u0303AL.SLDPRT"
+        },
+        {
+          "id": 118,
+          "reference": "ARBOL DE LEVAS DE ADMISI\u00d3N_DERECHO.SLDPRT",
+          "sha256": "73f0b499c5829b5bfbdcdbb0700eee22e97c7ad6dc0a4d78c177c4d45ff5aa2c",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ADMISIO\u0301N_DERECHO.SLDPRT"
+        },
+        {
+          "id": 136,
+          "reference": "V\u00c1LVULA.SLDPRT",
+          "sha256": "ac21eddabb419b27bec03601c9250387f55d71446d4e57812bf41ab821e4c84f",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/VA\u0301LVULA.SLDPRT"
+        },
+        {
+          "id": 154,
+          "reference": "RESORTE DE V\u00c1LVULA.SLDPRT",
+          "sha256": "757e3e41c18f2f7b312ab34c4d508d9c3dd2fdc81f959f2776052874e8f74eab",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RESORTE DE VA\u0301LVULA.SLDPRT"
+        },
+        {
+          "id": 172,
+          "reference": "EJE DE CONTROL DE V\u00c1LVULAS.SLDPRT",
+          "sha256": "7cde35b78fc2a00c02b2f86fa3c7e0dbe36ce13c65a6e61a387e0d294c990782",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/EJE DE CONTROL DE VA\u0301LVULAS.SLDPRT"
+        },
+        {
+          "id": 190,
+          "reference": "SOPORTE DE SEGUIDOR DE V\u00c1LVULA.SLDPRT",
+          "sha256": "1fabc5ca0dae4cff2357ac4f49df8b6d4dd6ffc8a6156970cd257cb27d10eafa",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE SEGUIDOR DE VA\u0301LVULA.SLDPRT"
+        },
+        {
+          "id": 193,
+          "reference": "SEGUIDOR DE V\u00c1VULA.SLDPRT",
+          "sha256": "b6bf3e8eeeeaedd1c3ebda1ebf0728fe0ea4a9b1cdfaa35c9cac6114ec8e29f2",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGUIDOR DE VA\u0301VULA.SLDPRT"
+        },
+        {
+          "id": 247,
+          "reference": "ARBOL DE LEVAS DE ADMISI\u00d3N_IZQUIERDO.SLDPRT",
+          "sha256": "23e006616ceee47c8bcf789c1dbf5e1fbff2fc9c2f7db168c4c1c4eec3b914a5",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ARBOL DE LEVAS DE ADMISIO\u0301N_IZQUIERDO.SLDPRT"
+        },
+        {
+          "id": 370,
+          "reference": "SEGURO DE CIG\u00dcE\u00d1AL DE 18mm.SLDPRT",
+          "sha256": "9d15011bce22077c93556f3d586baf9a71a2fb78dcc4131bcb36ebc92a375c50",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 18mm.SLDPRT"
+        },
+        {
+          "id": 374,
+          "reference": "SEGURO DE CIG\u00dcE\u00d1AL DE 38mm.SLDPRT",
+          "sha256": "4325b7ad8bcf28107826d45fd3e9790c8e780e43c09e7d455c5469d36b62fcbe",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 38mm.SLDPRT"
+        },
+        {
+          "id": 377,
+          "reference": "SEGURO DE CIG\u00dcE\u00d1AL DE 36mm.SLDPRT",
+          "sha256": "b9b3d637667d95d9a98b4d53517eb62bfcb29cf22aa210f96adfed90bc83212a",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGURO DE CIGU\u0308EN\u0303AL DE 36mm.SLDPRT"
+        },
+        {
+          "id": 381,
+          "reference": "MULTIPLE DE ADMISI\u00d3N.SLDPRT",
+          "sha256": "f80ac7122e2d4444d3540cd9290b49a1b80888414c7dfece7574f2f670e7d11c",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT"
+        },
+        {
+          "id": 401,
+          "reference": "ENGRANE CIGUE\u00d1AL.SLDPRT",
+          "sha256": "f544b0a192ffd896542c49c59e9c5f6ae0296e0901862d131025ac2c7a773295",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ENGRANE CIGUEN\u0303AL.SLDPRT"
+        },
+        {
+          "id": 423,
+          "reference": "BANDA DE DISTRIBUCI\u00d3N.SLDPRT",
+          "sha256": "f958d53c32cb6eb76efac95a3568eb7f5e4e2cceba5db31afdc8f092f5c3718b",
+          "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BANDA DE DISTRIBUCIO\u0301N.SLDPRT"
+        }
+      ],
+      "state": "research",
+      "summary": "61 linked documents, 772 mates, unqualified"
+    },
+    "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Turbo Assy KF.SLDASM": {
+      "document_bytes": 48391938,
+      "exact": 11,
+      "missing": [
+        {
+          "id": 37,
+          "kind": "PART",
+          "name": "hex bolt gradeb_iso.sldprt"
+        }
+      ],
+      "recovered": [],
+      "state": "research",
+      "summary": "11 linked documents, 65 mates, unqualified"
+    }
+  },
+  "links": 92,
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "native_acceptance": "not_established",
+  "paired_parts": 58,
+  "prior_links": 65,
+  "receipts": {
+    "ComponentChecks.json": "061d2b30ede315b230bc8f9f05b6605af616bf431378f55f42c997bef86adb63",
+    "Parts.json": "64cbdc1e00e0bab5f2293abc6b3aaa08cd5f7c68c9ed3dabd8099a4148918468",
+    "Supervisor.json": "816cbbd7b0fd09ca2dda636d8d6bed7cd153a1e27a8c8933f7ce56da147cc37a"
+  },
+  "revision": "9a69314af94f9a928fee8829eb5d3a48f636e751",
+  "supervisor": "4007f6049c6f78b0c94000450620e2c01c232c40",
+  "unique_parts": 57
+}

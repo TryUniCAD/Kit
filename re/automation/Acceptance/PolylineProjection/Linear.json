@@ -1,0 +1,524 @@
+{
+  "counts": {
+    "changed_parts": 12,
+    "radius": 14,
+    "profiles_removed": 18,
+    "preserved_loops": 5,
+    "diameter": 4,
+    "topology_changes": 4
+  },
+  "changes": [
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BIELA.SLDPRT",
+      "id": "sldprt:parameter:215:D3",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 12,
+          "kind_code": 32975,
+          "offset": 108148
+        },
+        {
+          "entity_index": 0,
+          "kind_code": 32975,
+          "offset": 108160
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "id": "sldprt:parameter:23:D1",
+      "previous": "diameter",
+      "operands": [
+        {
+          "entity_index": 0,
+          "kind_code": 33038,
+          "offset": 12040
+        },
+        {
+          "entity_index": 1,
+          "kind_code": 33038,
+          "offset": 12052
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/BLOQUE V8.SLDPRT",
+      "previous_topology": {
+        "$type": "TopologySummary",
+        "bounding_box": {
+          "$type": "BoundingBox",
+          "maximum": {
+            "$type": "Vector3",
+            "x": 275.0,
+            "y": 472.0,
+            "z": 482.0
+          },
+          "minimum": {
+            "$type": "Vector3",
+            "x": -255.0,
+            "y": -482.0,
+            "z": -472.0
+          }
+        },
+        "edge_count": 0,
+        "face_count": 0,
+        "shell_count": 0,
+        "solid_count": 1,
+        "surface_area": null,
+        "valid": null,
+        "vertex_count": 0,
+        "volume": null
+      },
+      "current_topology": {
+        "$type": "TopologySummary",
+        "bounding_box": {
+          "$type": "BoundingBox",
+          "maximum": {
+            "$type": "Vector3",
+            "x": 275.0,
+            "y": 472.0,
+            "z": 472.0
+          },
+          "minimum": {
+            "$type": "Vector3",
+            "x": -255.0,
+            "y": -482.0,
+            "z": -472.0
+          }
+        },
+        "edge_count": 0,
+        "face_count": 0,
+        "shell_count": 0,
+        "solid_count": 1,
+        "surface_area": null,
+        "valid": null,
+        "vertex_count": 0,
+        "volume": null
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA DE SOPORTE DE ARBOL DE LEVAS.SLDPRT",
+      "id": "sldprt:parameter:39:D3",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 1,
+          "kind_code": 32960,
+          "offset": 30869
+        },
+        {
+          "entity_index": 3,
+          "kind_code": 32960,
+          "offset": 30881
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CUBIERTA.SLDPRT",
+      "id": "sldprt:parameter:702:D2",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 0,
+          "kind_code": 33095,
+          "offset": 598828
+        },
+        {
+          "entity_index": 1,
+          "kind_code": 33095,
+          "offset": 598840
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "id": "sldprt:parameter:228:D8",
+      "previous": "diameter",
+      "operands": [
+        {
+          "entity_index": 35,
+          "kind_code": 33023,
+          "offset": 367672
+        },
+        {
+          "entity_index": 36,
+          "kind_code": 33023,
+          "offset": 367684
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "id": "sldprt:parameter:345:D1",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 6,
+          "kind_code": 33023,
+          "offset": 532149
+        },
+        {
+          "entity_index": 7,
+          "kind_code": 33023,
+          "offset": 532161
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_DERECHO.SLDPRT",
+      "id": "sldprt:parameter:385:D1",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 7,
+          "kind_code": 33023,
+          "offset": 615887
+        },
+        {
+          "entity_index": 47,
+          "kind_code": 33023,
+          "offset": 615899
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "id": "sldprt:parameter:140:D3",
+      "previous": "diameter",
+      "operands": [
+        {
+          "entity_index": 3,
+          "kind_code": 33032,
+          "offset": 176095
+        },
+        {
+          "entity_index": 0,
+          "kind_code": 33032,
+          "offset": 176107
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/CULATA_IZQUIERDO.SLDPRT",
+      "id": "sldprt:parameter:181:D10",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 22,
+          "kind_code": 33022,
+          "offset": 274498
+        },
+        {
+          "entity_index": 23,
+          "kind_code": 33022,
+          "offset": 274510
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/EJE DE CONTROL DE VA\u0301LVULAS.SLDPRT",
+      "id": "sldprt:parameter:51:D2",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 0,
+          "kind_code": 32956,
+          "offset": 22678
+        },
+        {
+          "entity_index": 0,
+          "kind_code": 32966,
+          "offset": 22690
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/EJE DE CONTROL DE VA\u0301LVULAS.SLDPRT",
+      "previous_topology": {
+        "$type": "TopologySummary",
+        "bounding_box": {
+          "$type": "BoundingBox",
+          "maximum": {
+            "$type": "Vector3",
+            "x": 46.0,
+            "y": 46.0,
+            "z": 7.0
+          },
+          "minimum": {
+            "$type": "Vector3",
+            "x": -46.0,
+            "y": -46.0,
+            "z": 0.0
+          }
+        },
+        "edge_count": 0,
+        "face_count": 0,
+        "shell_count": 0,
+        "solid_count": 1,
+        "surface_area": null,
+        "valid": null,
+        "vertex_count": 0,
+        "volume": null
+      },
+      "current_topology": {
+        "$type": "TopologySummary",
+        "bounding_box": null,
+        "edge_count": 0,
+        "face_count": 0,
+        "shell_count": 0,
+        "solid_count": 1,
+        "surface_area": null,
+        "valid": null,
+        "vertex_count": 0,
+        "volume": null
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ADMISIO\u0301N.SLDPRT",
+      "id": "sldprt:parameter:347:D7",
+      "previous": "diameter",
+      "operands": [
+        {
+          "entity_index": 6,
+          "kind_code": 33040,
+          "offset": 710756
+        },
+        {
+          "entity_index": 12,
+          "kind_code": 33042,
+          "offset": 710768
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PISTO\u0301N.SLDPRT",
+      "id": "sldprt:parameter:124:D1",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 1,
+          "kind_code": 33073,
+          "offset": 74609
+        },
+        {
+          "entity_index": 3,
+          "kind_code": 33073,
+          "offset": 74621
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PISTO\u0301N.SLDPRT",
+      "id": "sldprt:parameter:160:D3",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 2,
+          "kind_code": 33073,
+          "offset": 98812
+        },
+        {
+          "entity_index": 4,
+          "kind_code": 33073,
+          "offset": 98824
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RODAMIENTO DE BANDA.SLDPRT",
+      "id": "sldprt:parameter:267:D2",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 4,
+          "kind_code": 33020,
+          "offset": 203447
+        },
+        {
+          "entity_index": 0,
+          "kind_code": 33020,
+          "offset": 203459
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/RODAMIENTO DE BANDA.SLDPRT",
+      "previous_topology": {
+        "$type": "TopologySummary",
+        "bounding_box": {
+          "$type": "BoundingBox",
+          "maximum": {
+            "$type": "Vector3",
+            "x": 10.0,
+            "y": 35.540221879875,
+            "z": 10.0
+          },
+          "minimum": {
+            "$type": "Vector3",
+            "x": -53.798380788982996,
+            "y": -19.459778120125,
+            "z": 9.0
+          }
+        },
+        "edge_count": 0,
+        "face_count": 0,
+        "shell_count": 0,
+        "solid_count": 1,
+        "surface_area": null,
+        "valid": null,
+        "vertex_count": 0,
+        "volume": null
+      },
+      "current_topology": {
+        "$type": "TopologySummary",
+        "bounding_box": {
+          "$type": "BoundingBox",
+          "maximum": {
+            "$type": "Vector3",
+            "x": 1.2016192110170003,
+            "y": 35.540221879875,
+            "z": 10.0
+          },
+          "minimum": {
+            "$type": "Vector3",
+            "x": -53.798380788982996,
+            "y": -19.459778120125,
+            "z": 9.0
+          }
+        },
+        "edge_count": 0,
+        "face_count": 0,
+        "shell_count": 0,
+        "solid_count": 1,
+        "surface_area": null,
+        "valid": null,
+        "vertex_count": 0,
+        "volume": null
+      }
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOPORTE DE ARBOL DE LEVAS.SLDPRT",
+      "id": "sldprt:parameter:141:D1",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 7,
+          "kind_code": 32982,
+          "offset": 101336
+        },
+        {
+          "entity_index": 5,
+          "kind_code": 32982,
+          "offset": 101348
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "id": "sldprt:parameter:24:D4",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 6,
+          "kind_code": 32979,
+          "offset": 10883
+        },
+        {
+          "entity_index": 7,
+          "kind_code": 32979,
+          "offset": 10895
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "id": "sldprt:parameter:47:D3",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 14,
+          "kind_code": 32979,
+          "offset": 32770
+        },
+        {
+          "entity_index": 15,
+          "kind_code": 32979,
+          "offset": 32782
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "id": "sldprt:parameter:215:D2",
+      "previous": "radius",
+      "operands": [
+        {
+          "entity_index": 15,
+          "kind_code": 32979,
+          "offset": 309631
+        },
+        {
+          "entity_index": 11,
+          "kind_code": 32989,
+          "offset": 309643
+        }
+      ]
+    },
+    {
+      "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TAPA DE CULATA IZQUIERDO.SLDPRT",
+      "previous_topology": {
+        "$type": "TopologySummary",
+        "bounding_box": {
+          "$type": "BoundingBox",
+          "maximum": {
+            "$type": "Vector3",
+            "x": 476.75,
+            "y": 149.46,
+            "z": 100.0
+          },
+          "minimum": {
+            "$type": "Vector3",
+            "x": -20.92,
+            "y": 0.0,
+            "z": 0.0
+          }
+        },
+        "edge_count": 0,
+        "face_count": 0,
+        "shell_count": 0,
+        "solid_count": 1,
+        "surface_area": null,
+        "valid": null,
+        "vertex_count": 0,
+        "volume": null
+      },
+      "current_topology": {
+        "$type": "TopologySummary",
+        "bounding_box": {
+          "$type": "BoundingBox",
+          "maximum": {
+            "$type": "Vector3",
+            "x": 476.75,
+            "y": 149.46,
+            "z": 61.0
+          },
+          "minimum": {
+            "$type": "Vector3",
+            "x": 466.75,
+            "y": 30.92,
+            "z": 0.0
+          }
+        },
+        "edge_count": 0,
+        "face_count": 0,
+        "shell_count": 0,
+        "solid_count": 1,
+        "surface_area": null,
+        "valid": null,
+        "vertex_count": 0,
+        "volume": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "base_revision": "81742db6f3a67087ad644d4d8f45a11f25377812",
+  "candidate_sources": {
+    "src/convert/adapters/solidworks/Archive/Properties/CheckEmptyProps.py": "87753c24a1d288bd90d8ce0eed6c039f51c9b0e443700136c77fae559bdd8d29",
+    "src/convert/adapters/solidworks/Archive/Properties/ReadPropManager.py": "8a0ad990fc028baff7fcbd111e3936a81245553c4ffc9e15feddfbae90d54b3b",
+    "src/convert/adapters/solidworks/Core/Properties/KeepEmptyProps.py": "295b7aa4e653b571a73088ff20adc24b75e4ffce38f9a78e14b0609b4027b15c",
+    "src/convert/adapters/solidworks/Core/Properties/WithPartProps.py": "7991cb38b2c878bee501a7af795df85a0ed82bbc07df40c193198f31b8a02fb6"
+  },
+  "coverage_complete": false,
+  "coverage_limitation": "reserved cases without independent native qualification are not replayed",
+  "image": "sha256:04a8ca8b48f26e0f188546a3d5a49debc658c73d6aa37b0fd8a2fdb4e58177dc",
+  "native_acceptance": "not_established",
+  "native_launches": 0,
+  "native_volume_proof": {
+    "baseline_sources_sha256": "97fd83c5d7c6bc26ad26e058e62a27e735f6d5734a38a1001ae68a3735c85861",
+    "candidate_sources_sha256": "6d0660fdaac2917694cd40512dac96f7fc0a96ef1ec3d610e4bb2421d86bf237",
+    "exact_source_copies": true,
+    "worker_timeout_unchanged": true
+  },
+  "passed": true,
+  "requested_withheld_cases": 8,
+  "schema": "kit.research.empty-manager-replay.v1",
+  "scope": "property admission and retained native matches only",
+  "source_pins": [
+    {
+      "bundle_sha256": "946f8a4268154fa0f057c0271d508732b84b184eaa6a20d10b242677dd1271a1",
+      "category": "discovery",
+      "source_sha256": "9dc638c756984ad35a70939b25f094105b61a478745a134291fb72cde203a12c"
+    },
+    {
+      "bundle_sha256": "946f8a4268154fa0f057c0271d508732b84b184eaa6a20d10b242677dd1271a1",
+      "category": "discovery",
+      "source_sha256": "dbdafcd8ec210eb3a1a3061def959de6d30d067bde08dcdf2accef403fc2cc6c"
+    },
+    {
+      "bundle_sha256": "946f8a4268154fa0f057c0271d508732b84b184eaa6a20d10b242677dd1271a1",
+      "category": "discovery",
+      "source_sha256": "3a495d45ee77a88b15d62d353941f5e0e8a0531220be11c49796879575d01a4e"
+    },
+    {
+      "bundle_sha256": "946f8a4268154fa0f057c0271d508732b84b184eaa6a20d10b242677dd1271a1",
+      "category": "discovery",
+      "source_sha256": "1ceff9b0e1e533904bd4a68d393f60ab03a81760e594eaa84aeb65e9664051d0"
+    },
+    {
+      "bundle_sha256": "946f8a4268154fa0f057c0271d508732b84b184eaa6a20d10b242677dd1271a1",
+      "category": "discovery",
+      "source_sha256": "07286a1e8d504d005c794ba4d2a342c9dc16c3925b7d50b4f3e979d4dce3d0cf"
+    },
+    {
+      "bundle_sha256": "946f8a4268154fa0f057c0271d508732b84b184eaa6a20d10b242677dd1271a1",
+      "category": "discovery",
+      "source_sha256": "301433068a44c8310edc4e2212d4d77e66595c0af8eea6db8d32e2cd69e3d1c2"
+    },
+    {
+      "bundle_sha256": "946f8a4268154fa0f057c0271d508732b84b184eaa6a20d10b242677dd1271a1",
+      "category": "discovery",
+      "source_sha256": "90f2ee30f09ab90735e7258c60599d504ad41008a5e717e1e9ef7bf19e60b58a"
+    },
+    {
+      "bundle_sha256": "946f8a4268154fa0f057c0271d508732b84b184eaa6a20d10b242677dd1271a1",
+      "category": "discovery",
+      "source_sha256": "3a39f43f2004f3d3972e30782f0078f5d7c9d4408e96539df3b7197a60e2530d"
+    },
+    {
+      "bundle_sha256": "f76bb9bbdc04e6c46e66d7f35d322ba50d74a9cc6c308fd22c716464caf0f844",
+      "category": "withheld",
+      "source_sha256": "c71156dd5e1bd7c5181a0f623e6e245b04d14c06d82f311fe6a560fb4356e616"
+    },
+    {
+      "bundle_sha256": "f76bb9bbdc04e6c46e66d7f35d322ba50d74a9cc6c308fd22c716464caf0f844",
+      "category": "withheld",
+      "source_sha256": "59c7c020148c15769d05730a2a4e5c2f919ccfb63107f23f2075448e7217c76e"
+    },
+    {
+      "bundle_sha256": "f76bb9bbdc04e6c46e66d7f35d322ba50d74a9cc6c308fd22c716464caf0f844",
+      "category": "withheld",
+      "source_sha256": "333f50a32e7a38f4010a3cbeb8ce3913386857b02f0e95978db18d9eb43519d7"
+    },
+    {
+      "bundle_sha256": "f76bb9bbdc04e6c46e66d7f35d322ba50d74a9cc6c308fd22c716464caf0f844",
+      "category": "withheld",
+      "source_sha256": "b9a9690bbe0f43a98040090346a2bb9209c045dd84fc8b32243670c2bab3985a"
+    },
+    {
+      "bundle_sha256": "f76bb9bbdc04e6c46e66d7f35d322ba50d74a9cc6c308fd22c716464caf0f844",
+      "category": "withheld",
+      "source_sha256": "6d6780e6be9148bbca9669c4f592918589d349a8be3bfadc73e53766fd2f76eb"
+    },
+    {
+      "bundle_sha256": "f76bb9bbdc04e6c46e66d7f35d322ba50d74a9cc6c308fd22c716464caf0f844",
+      "category": "withheld",
+      "source_sha256": "9b1ae0d7d2af0e2815cdaac1a10e31f0c2b0b96ab8644cae485b3c3c18571015"
+    },
+    {
+      "bundle_sha256": "f76bb9bbdc04e6c46e66d7f35d322ba50d74a9cc6c308fd22c716464caf0f844",
+      "category": "withheld",
+      "source_sha256": "bbc52b6ff38191739adeb89f5cda8a27060705dccc0950f1962bba508811871f"
+    },
+    {
+      "bundle_sha256": "f76bb9bbdc04e6c46e66d7f35d322ba50d74a9cc6c308fd22c716464caf0f844",
+      "category": "withheld",
+      "source_sha256": "3e1ebd82c88338bae4c21623b246582ce72af1af638c303eef13d3dff5fb7042"
+    },
+    {
+      "bundle_sha256": "560ee07595bfe6e9ab7f260d07a195220bfbdb38566156866036dc88c9daf0c7",
+      "category": "withheld",
+      "source_sha256": "1d191ab2d77909e20df9e13e67a3e30f8e3e470a26444edb5fa5583fe4fb35d1"
+    },
+    {
+      "bundle_sha256": "560ee07595bfe6e9ab7f260d07a195220bfbdb38566156866036dc88c9daf0c7",
+      "category": "withheld",
+      "source_sha256": "bb31fcc8ad9a9e5fc64cb501345138f762be7d4d524bd6f60ad1677534817774"
+    },
+    {
+      "bundle_sha256": "560ee07595bfe6e9ab7f260d07a195220bfbdb38566156866036dc88c9daf0c7",
+      "category": "withheld",
+      "source_sha256": "74ee18d6986b66a5aff80d64a2ea2cd4926cd25167915c118828030a30a8a895"
+    },
+    {
+      "bundle_sha256": "560ee07595bfe6e9ab7f260d07a195220bfbdb38566156866036dc88c9daf0c7",
+      "category": "withheld",
+      "source_sha256": "c0e4678ff28f11e94ffdb36164c6f5cc4be6bb97b093c4739c310767042f4139"
+    },
+    {
+      "bundle_sha256": "560ee07595bfe6e9ab7f260d07a195220bfbdb38566156866036dc88c9daf0c7",
+      "category": "withheld",
+      "source_sha256": "4a659e5ffb660c33832412fdc482d62ca3f5b12284c2603b8338b8e2d1475a07"
+    },
+    {
+      "bundle_sha256": "560ee07595bfe6e9ab7f260d07a195220bfbdb38566156866036dc88c9daf0c7",
+      "category": "withheld",
+      "source_sha256": "7d44b95dbb34f563c44fd88b43f6576d22034f0e05293457c7518f966509d7ab"
+    },
+    {
+      "bundle_sha256": "560ee07595bfe6e9ab7f260d07a195220bfbdb38566156866036dc88c9daf0c7",
+      "category": "withheld",
+      "source_sha256": "848ec45707b1724fa30ed642c71f1bcbed8dbe291ca788b8044d8ad00ca734c9"
+    }
+  ],
+  "totals": {
+    "discovery": {
+      "archives": 8,
+      "cases": 1,
+      "guard_resolved": 8,
+      "native_matches": 216,
+      "unchanged_other_documents": 0
+    },
+    "withheld": {
+      "archives": 15,
+      "cases": 2,
+      "guard_resolved": 15,
+      "native_matches": 433,
+      "unchanged_other_documents": 0
+    }
+  },
+  "unavailable_withheld_cases": 6
+}

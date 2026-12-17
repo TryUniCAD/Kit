@@ -10,6 +10,9 @@ The command preserves what the reader returns.
 It does not establish complete portable semantics, fix mappings or qualify a native conversion.
 It never launches CAD applications or models.
 
+For face sketches, inspect [the saved circle role](../../Changes/Research/Readers/SolidWorks/FeatureOwnership/FaceCircleRole.md)
+and the driving diameter constraint separately from closed profile and support resolution.
+
 ## Before you start
 
 Use Python 3.11 or later, Git and a complete repository checkout containing the pinned corpus commit.
@@ -170,3 +173,96 @@ Rendered usability and full language conformance remain unverified.
 Unresolved equation and inch-dimension markers block public and direct interchange writes even after the source format is relabeled. See [retained semantic markers](../../Changes/Research/Qualification/ReidentifiedWriteMarkers.md).
 
 The bounded positive offset-plane refinement uses a dedicated live definition and the actual source-owned distance rather than a parameter-name heuristic. It reconciles the complete inverse transform in source metres before converting the world frame to millimetres. See [live offset-plane source intent](../../Changes/Solidworks/Inspection/Parts/SolidworksBoundOffsetPlane.md) for the measured domain, native-principal producer limitation and pending qualification. Unsupported source branches retain native custody; writers refuse the dedicated definition.
+
+## Metric diameter precision
+
+For [rounded diameter displays](../../Changes/Solidworks/Inspection/Presentation/RoundedDiameter.md)
+inspect the retained native scalar, its operand and the owning sketch.
+The display string can have fewer decimal places than the authored value.
+
+## Paired inch diameters
+
+The [paired diameter check](../../Changes/Solidworks/Inspection/Presentation/PairedInchDiameter.md)
+uses independently measured circle geometry to distinguish the driving
+record from a same-name display record. Check the original native
+reference and parameter provenance before interpreting the result.
+
+## Opposite inch lengths
+
+Inspect the two distance constraints together. The
+[segment check](../../Changes/Solidworks/Inspection/Presentation/InchSegmentOwners.md)
+binds each to its measured rectangle edge and the shared construction
+line. A conflicting count, display or measurement leaves the pair open.
+
+## Projected sketch lines
+
+The [edge backup check](../../Changes/Solidworks/Inspection/Presentation/ProjectedSketchLines.md)
+compares both ordered endpoints with the sketch point table. Use
+`projected_handles` for the geometry. The original segment slots
+remain available in `endpoint_indices`. The external association is
+unqualified even when the planar line has been recovered.
+
+## Counted construction lines
+
+The [counted line reader](../../Changes/Solidworks/Inspection/Presentation/CountedConstructionLines.md)
+checks mode, flags and both ordered point owners. A construction line
+does not by itself identify an operation's selected axis.
+
+## Counted planar points
+
+The [point reader](../../Changes/Solidworks/Inspection/Presentation/CountedSketchPoints.md)
+reports a table slot separately from the native member identity.
+Inspect the source span for the complete typed record.
+
+## Point distance checks
+
+Inspect native references on an empty distance binding. The
+[operand checks](../../Changes/Solidworks/Inspection/Presentation/DistanceOperands.md)
+preserve conflicting classes and inconsistent measurements for research.
+
+## Declared point distances
+
+The [axis reader](../../Changes/Solidworks/Inspection/Presentation/InlineDistanceAxis.md)
+checks inline point distance declarations. Inspect the constraint's
+`native_distance_class` alongside its projected kind and references.
+
+## Origin point references
+
+Inspect `origin_feature_id` and `origin_point_slot` on
+[resolved origin points](../../Changes/Solidworks/Inspection/Presentation/ResolvedOriginPoints.md).
+The feature id identifies the target independently of the display label.
+
+## Three-dimensional point observations
+
+Counted 3D point candidates retain native geometry and the source bytes. Inspect
+`point_metres_3d` and `point_3d_status` for the bounded observation. The
+[change record](../../Changes/Research/Readers/SolidWorks/Layout/CountedThreeDimensionalPointObservations.md)
+describes the cursor checks and unresolved reference forms.
+
+## Checked polyline loops
+
+Inspect [six-edge loops](../../Changes/Solidworks/Inspection/Presentation/CheckedPolylineLoops.md)
+in traversal order. The saved edge direction is recorded separately.
+
+## Counted full circles
+
+The reader checks center and seam adjacency against the native diameter record
+before exporting an isolated circle. See [counted circle profiles](../../Changes/Solidworks/Inspection/Presentation/CountedArcProfiles.md)
+for replay commands, retained measurements and limits.
+
+For a combined replay supply the cohort owner's validation report and pinned
+hash as described in [independent circle replay](../../Changes/Solidworks/Inspection/Presentation/IndependentCircleProof.md).
+The report includes the disjoint hole cases only after the ownership checks pass.
+
+## Assembly component names
+
+[Canonical component resolution](../../Changes/Solidworks/Inspection/Assemblies/CanonicalComponents.md)
+matches equivalent Unicode spellings and retains exact manifest paths.
+Use the inventory command to distinguish ambiguous or absent dependencies
+from references confirmed by the paired supervisor.
+
+## Thin revolve identity
+
+The [thin revolve reader](../../Changes/Research/Readers/SolidWorks/FeatureOwnership/ThinRevolveKeyword.md)
+recognizes the saved family. Inspect the native definition for the retained
+wall data. A revolution label alone does not qualify the wall geometry.

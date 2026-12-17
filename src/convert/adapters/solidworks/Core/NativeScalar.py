@@ -13,3 +13,4 @@ class NativeScalar:
     object_id: int | None
     role: str
     operands: tuple[NativeOperand, ...]
+    AxisClass: str | None = None

@@ -53,6 +53,25 @@ def AssertBaseBoss(Document: CadDocument) -> None:
         Document.source.sha256
         == "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43"
     )
+    Names = tuple(StepValue.name for StepValue in Document.feature_timeline)
+    assert tuple(StepValue.order for StepValue in Document.feature_timeline) == tuple(
+        range(len(Names))
+    )
+    Start = Names.index("Lights and Cameras")
+    assert Names[Start : Start + 6] == (
+        "Lights and Cameras",
+        "Ambient",
+        "Directional1",
+        "Directional2",
+        "Directional3",
+        "Markups",
+    )
+    assert "Exploded Views 19" not in Names
+    assert Document.metadata["solidworks.keyword_only_exploded_views"] == {
+        "id": "19",
+        "Name": "",
+        "Type": "Exploded Views",
+    }
     (BossStep,) = (
         StepItem
         for StepItem in Document.feature_timeline

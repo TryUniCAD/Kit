@@ -1,0 +1,446 @@
+{
+  "task": "A04c",
+  "baseline": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+  "automation": "9796019f7dddef0bda4adc9b88f21813c5762118",
+  "comparison_reader": "d58f4b5e9d827b35ce3d7efa615a78d64e1f2915",
+  "implementation_sha256": {
+    "BodyRoster.py": "979ee8295411f95ec239acdcc85525ec87b5253b0dffbe7a579d8f84cd41f41c",
+    "EmptyPartition.py": "934f1f732539873d51fae7cfddfa1787fc3e32c4fcc7d7176bf133b5ae09560d"
+  },
+  "scope": "fresh-process Run34 capture receipts; saved empty active world and matching history only",
+  "native_acceptance": "not_established",
+  "files": [
+    {
+      "sample": "solidworks:1f798310e88bd3e7",
+      "source_sha256": "0a6d6107edf9c236f977cb9fe3b9dd30090dfb3c21d656c0f953283b0498866c",
+      "file": "P01-solidworks-baseline-a.SLDPRT",
+      "capture_sha256": "d0eac1455fdccfb9040315af13de46f70d288e1d8fb051f84dfee8a135008b96",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:1f798310e88bd3e7",
+      "source_sha256": "238d100e97451a570638c533ec4c18f86ed8c7946af4bb71af12f8e311e3d84b",
+      "file": "P01-solidworks-baseline-b.SLDPRT",
+      "capture_sha256": "d0eac1455fdccfb9040315af13de46f70d288e1d8fb051f84dfee8a135008b96",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:1f798310e88bd3e7",
+      "source_sha256": "3edd987c5efa51d660acb0486d6eb86d318f9f2f064bfcaf667a49c03fa803d8",
+      "file": "P01-solidworks-edit-height_mm-22.SLDPRT",
+      "capture_sha256": "d0eac1455fdccfb9040315af13de46f70d288e1d8fb051f84dfee8a135008b96",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:1f798310e88bd3e7",
+      "source_sha256": "5d87fb72e27089e47d4c3d0b1a44e95e3bb65b6ec060f9db78ac059a36b6f6c6",
+      "file": "P01-solidworks-edit-width_mm-194.68493.SLDPRT",
+      "capture_sha256": "d0eac1455fdccfb9040315af13de46f70d288e1d8fb051f84dfee8a135008b96",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:1f798310e88bd3e7",
+      "source_sha256": "4f721913eb32d2c74da1e4bd0a363563434ae8746a203ff15fc72245aa8a2b42",
+      "file": "P01-solidworks-plane-yz.SLDPRT",
+      "capture_sha256": "d0eac1455fdccfb9040315af13de46f70d288e1d8fb051f84dfee8a135008b96",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:1f798310e88bd3e7",
+      "source_sha256": "ce66b94071e6e05a98d3d83400aa1b6b56f710f4e58c163d88f08b9c7158b32d",
+      "file": "P01-solidworks-units-inch.SLDPRT",
+      "capture_sha256": "d0eac1455fdccfb9040315af13de46f70d288e1d8fb051f84dfee8a135008b96",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:25476ce44b4aaf9b",
+      "source_sha256": "4db88e99560f6c2cb0bf9b8f700dd4b174c92a4ed2e1bb4212a70fc450090add",
+      "file": "P01-solidworks-baseline-a.SLDPRT",
+      "capture_sha256": "2bca86e9103cb91b627d9e2d9619e201af136adcc12a4ed91a9ebaa1028507d7",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:25476ce44b4aaf9b",
+      "source_sha256": "3398b463ef3a56802553c07e6a4032a63e7e6bd633a94fe2b4fe023ac362df6b",
+      "file": "P01-solidworks-baseline-b.SLDPRT",
+      "capture_sha256": "2bca86e9103cb91b627d9e2d9619e201af136adcc12a4ed91a9ebaa1028507d7",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:25476ce44b4aaf9b",
+      "source_sha256": "c9e117853eb269b7bb5e38b9fb79c491553403c21ea69b555bb9d881cf152202",
+      "file": "P01-solidworks-edit-height_mm-22.SLDPRT",
+      "capture_sha256": "2bca86e9103cb91b627d9e2d9619e201af136adcc12a4ed91a9ebaa1028507d7",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:25476ce44b4aaf9b",
+      "source_sha256": "dddc3741ff11611ff75d1ef7a3e851203d7d9e731aad00642e7f75ee3480d5ec",
+      "file": "P01-solidworks-edit-width_mm-196.25221.SLDPRT",
+      "capture_sha256": "2bca86e9103cb91b627d9e2d9619e201af136adcc12a4ed91a9ebaa1028507d7",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:25476ce44b4aaf9b",
+      "source_sha256": "014861e2ae6ed98703f1e71b805622eaeece43c910f4ebfb397aefa6bb31d2d5",
+      "file": "P01-solidworks-plane-yz.SLDPRT",
+      "capture_sha256": "2bca86e9103cb91b627d9e2d9619e201af136adcc12a4ed91a9ebaa1028507d7",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:25476ce44b4aaf9b",
+      "source_sha256": "806d603b168154bbad5a80859471095f0eff89e86222a7eed0af36e8b9701cc4",
+      "file": "P01-solidworks-units-inch.SLDPRT",
+      "capture_sha256": "2bca86e9103cb91b627d9e2d9619e201af136adcc12a4ed91a9ebaa1028507d7",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:3d21e9a1d92e329c",
+      "source_sha256": "00fd3bf26267d515fa165a51a8a7a01ff139acd35e7eca30ca25585d6eb467f8",
+      "file": "P01-solidworks-baseline-a.SLDPRT",
+      "capture_sha256": "6b338ff211c5e06eab415742b8c34f0cb13fbaf025b1d6d918e244bf5cf28e9f",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:3d21e9a1d92e329c",
+      "source_sha256": "7ef12dde1434e8505c51cb684ac2ae3150b0f5780f9bcf72d7fb09f266ced306",
+      "file": "P01-solidworks-baseline-b.SLDPRT",
+      "capture_sha256": "6b338ff211c5e06eab415742b8c34f0cb13fbaf025b1d6d918e244bf5cf28e9f",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:3d21e9a1d92e329c",
+      "source_sha256": "dee65ff291c9308c0337e16ea059a6247bfc325f3c6c2e00940b34a329136e67",
+      "file": "P01-solidworks-edit-height_mm-22.SLDPRT",
+      "capture_sha256": "6b338ff211c5e06eab415742b8c34f0cb13fbaf025b1d6d918e244bf5cf28e9f",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:3d21e9a1d92e329c",
+      "source_sha256": "148b2c3b6bce08b79fd39f86458aa1e9bde3ba31920908ccc36eb9f7f2aeefd4",
+      "file": "P01-solidworks-edit-width_mm-195.64941.SLDPRT",
+      "capture_sha256": "6b338ff211c5e06eab415742b8c34f0cb13fbaf025b1d6d918e244bf5cf28e9f",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:3d21e9a1d92e329c",
+      "source_sha256": "c5790da36670513ec58c085072aa793a08e256d5921511b6e771ac8a71993334",
+      "file": "P01-solidworks-plane-yz.SLDPRT",
+      "capture_sha256": "6b338ff211c5e06eab415742b8c34f0cb13fbaf025b1d6d918e244bf5cf28e9f",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "sample": "solidworks:3d21e9a1d92e329c",
+      "source_sha256": "c86728fbe988dc39fc14e15b0f01ca2dd83f1aa36713b0b8a8278d0779bb48a8",
+      "file": "P01-solidworks-units-inch.SLDPRT",
+      "capture_sha256": "6b338ff211c5e06eab415742b8c34f0cb13fbaf025b1d6d918e244bf5cf28e9f",
+      "states": [
+        {
+          "include_brep": false,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        },
+        {
+          "include_brep": true,
+          "sketches": 1,
+          "body_count": 0,
+          "diagnostics": [
+            "solidworks.part_text_properties_unavailable"
+          ]
+        }
+      ]
+    }
+  ]
+}

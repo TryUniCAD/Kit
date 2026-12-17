@@ -1,0 +1,23 @@
+# Reader and research consolidation
+
+This delivery combines the decoder research tools and Fusion index reuse from [PR #537](https://github.com/TryUniCAD/Kit/pull/537), the bounded SOLIDWORKS property-owner admission from [PR #560](https://github.com/TryUniCAD/Kit/pull/560), and the default timeline observations from draft [PR #605](https://github.com/TryUniCAD/Kit/pull/605). The original commits and evidence remain in the history. Use the existing [decoding guide](../../../../Reference/Research/AutomationPlan.md#offline-decoding-optimisations) and [property admission record](../../../../../re/solidworks/PropertyResearch/EmptyManagerAdmission.md) for usage and limits.
+
+The timeline census describes sampled observations. Its correlations require loader evidence and independent held-out validation before promotion to decoder or writer rules. The property admission remains unverified against six of eight reserved cases. This delivery does not establish native output acceptance or change the CAD success criteria.
+
+Verification: five selected decoding process and Fusion API checks and 13 SOLIDWORKS property checks passed on Python 3.14.6. Planning views were regenerated and checked with UTF-8 and LF inputs, and their source hashes matched committed blobs. The donor replay scan found no recorded payloads in 4,844 production files. The vendor binary path guard passed. Source PRs contain their own historical process evidence; that evidence is not a new acceptance run for this combined revision. Current-head CI, configured review and merge-group acceptance remain required.
+
+The existing document-properties project card was verified In Progress. Bounded project searches found no matching cards for the optimization or timeline research; no new mapping was inferred. The source delivery links and owners remain recorded pending verified transfer.
+
+The path-policy follow-up moves only the two added research change records into this focused reader directory, corrects their relative links and owning source references, and regenerates planning outputs from canonical LF inputs in UTF-8 mode. Full-tree path policy, relocated document links, planning freshness and every staged input hash match passed locally. Other hosted failures remain separate and unresolved.
+
+The CI repair adds typed decoder contracts and validates the standalone structure command against a declared workspace and an operator-controlled predicate allowlist. See the [decoder change record](DecodingOptimisations.md) and [predicate trust gotcha](../../../../Gotchas/Research/Decoding/PredicateCommandTrust.md) for the limits. The [planning review capacity change](../../../Review/Inputs/PlanningInputReviewCapacity.md) retains the general file and total context limits.
+
+Local verification included nine selected decoder and property process checks, three source-tip process comparisons, and both generated-review reconstruction and budget process cases. A Linux-targeted full mypy pass covered 7,259 sources; final current-head hosted checks and code review remain required. These checks do not qualify native CAD acceptance.
+
+On code revision `8e19bba40bb9947a66cd255e74824437e18a73d6`, Linux-targeted full pyright reported zero errors and 12 warnings, and full mypy reported no errors in 7,259 sources. Ten selected decoding, Fusion and property process checks and both planning budget process cases passed. The live document-properties card retained its In Progress status and owner, and its evidence now links the consolidation candidate without transferring source delivery.
+
+A separate full-source collector probe at that revision included 80 of 131 changed paths and reported incomplete input with no generated verification receipts. It does not establish generated-output review coverage. The configured adaptive review is a separate scoped assessment; hosted CI and review evidence are still required.
+
+## Delivery supersession
+
+On 2026-12-15, source PRs 537, 560 and 605 were closed unmerged as superseded by [PR #612](https://github.com/TryUniCAD/Kit/pull/612). Their exact tips were verified as ancestors of `561cfeac70b6c1da618ae82882310ea416431702`, which passed all 86 PR checks. Each source retains its branch and an explicit replacement link. Existing task statuses, owners, historical evidence and unfinished exits are retained; closure does not complete their scope. The configured current-head review returned no reliable verdict or approval, and native merge-group acceptance remains outstanding. The replacement and its prerequisites are now covered by the user's explicit merge request, subject to all existing gates.

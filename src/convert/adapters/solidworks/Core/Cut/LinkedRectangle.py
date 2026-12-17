@@ -2,8 +2,8 @@ from dataclasses import replace as Replace
 
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 from convert.adapters.solidworks.Core.Cut.CutLoop import BuildCutLoop
-from convert.adapters.solidworks.Core.RectBindings import ReadMmPoints
-from convert.adapters.solidworks.Core.RectSource import RectSource
+from convert.adapters.solidworks.Core.Rectangle.RectBindings import ReadMmPoints
+from convert.adapters.solidworks.Core.Rectangle.RectSource import RectSource
 from convert.adapters.solidworks.Resolved.ProfileSketch import ProfileSketch
 from convert.adapters.solidworks.Sketch.InlineSketch import InlineRead
 from interchange.Core.Common import FreezeMapping

@@ -1,5 +1,6 @@
 from collections.abc import Callable
 
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.DesignZip import ReadDesignZip
 from convert.Formats.Fusion.NumericParam import KParamGuid, ReadNativeNum
 from convert.Formats.Fusion.ParamBinding import ResolveOwner
@@ -25,9 +26,7 @@ def ReadZipParams(
 def ReadBulkParams(
     BulkData: bytes, Spans: tuple[RecordSpan, ...]
 ) -> tuple[tuple[Parameter, ...], tuple[Diagnostic, ...]]:
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     Parameters: list[Parameter] = []
     Diagnostics: list[Diagnostic] = []
     for SpanValue in Spans:

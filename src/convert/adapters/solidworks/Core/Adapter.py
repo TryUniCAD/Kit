@@ -3,6 +3,7 @@ from convert.adapters.solidworks.Core.LengthAttrs import LengthAttrs
 from convert.adapters.solidworks.Core.Dimensions.RuleContext import RuleContext
 from convert.adapters.solidworks.Core.Dimensions.CountValue import CountValue
 from convert.adapters.solidworks.Core.Dimensions.BindRuleRefsMut import BindRuleRefsMut
+from convert.adapters.solidworks.Core.Dimensions.ProfileGapRefs import ProfileGapRefs
 from collections import defaultdict as Defaultdict
 from contextlib import suppress as Suppress
 from dataclasses import dataclass as DataClass, replace as Replace
@@ -15,6 +16,7 @@ from pathlib import Path as FilePath, PureWindowsPath
 import re as RegexLib
 import struct as Struct
 import tempfile as Tempfile
+from unicodedata import normalize as NormalizeUnicode
 from typing import Mapping, Sequence
 
 from convert.adapters.base import (
@@ -151,10 +153,13 @@ from convert.adapters.solidworks.Core.EquationTarget import (
     ResolveTarget,
 )
 from convert.adapters.solidworks.Core.Inch.BindInch import KUnresolvedInchDimension
+from convert.adapters.solidworks.Core.Hole.BindHole import BindHole
 from convert.adapters.solidworks.Core.AnnularProjection import ProjectAnnular
 from convert.adapters.solidworks.Core.BossProjection import BindBossAxis
 from convert.adapters.solidworks.Core.CircularProjection import ProjectRoundDoc
 from convert.adapters.solidworks.Core.CircleOnly.Projection import ProjectSoloDoc
+from convert.adapters.solidworks.Core.CircleOnly.BossScene import BindBossScene
+from convert.adapters.solidworks.Core.Dimensions.FaceRim import IsActiveRim
 from convert.adapters.solidworks.Core.Thin.ProjectThinDoc import ProjectThinDoc
 from convert.adapters.solidworks.Core.Planes.ProjectOffsetPlane import ProjectOffset
 from convert.adapters.solidworks.Core.ParseDisplay import (
@@ -177,6 +182,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.LocalBody.ReadLocal
 )
 from convert.adapters.solidworks.Core.Records.XmlFeature import XmlFeature
 from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
+from convert.adapters.solidworks.Core.AxisHeader.HeaderAxisSources import (
+    BindAxisSources,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle import (
     ColdRectangle,
@@ -193,6 +201,7 @@ from convert.adapters.solidworks.Core.TypedResolved.TypedProvenance import (
 from convert.adapters.solidworks.Core.TypedResolved.WithTypedNative import (
     WithTypedNative,
 )
+from convert.adapters.solidworks.Core.Planes.PlaneObservation import PlanePartial
 from convert.adapters.solidworks.Core.Native import (
     NativeDimension,
     NativeFeature,
@@ -222,7 +231,7 @@ from convert.adapters.solidworks.Core.OrdinaryRead import (
     KArchiveSupport,
     ReadRectSupport,
 )
-from convert.adapters.solidworks.Core.RectProjection import ProjectRect
+from convert.adapters.solidworks.Core.Rectangle.RectProjection import ProjectRect
 from convert.adapters.solidworks.Core.RectangleOnly.BodyRoster import ProjectRectBody
 from convert.adapters.solidworks.Core.Scope.ScopeDocument import (
     KScopeUnresolved,
@@ -654,6 +663,7 @@ def ProjectPartDoc(
     DocValue = ProjectCutDoc(DocValue, Model.cut_source)
     DocValue = ProjectScopeDoc(DocValue, Model, Archive, Payloads, Settings)
     DocValue = ProjectPadDoc(DocValue, Archive, Model.active_configuration_id)
+    DocValue = BindBossScene(DocValue, Model, Archive)
     DocValue = ProjectSoloDoc(DocValue, Model, Archive)
     DocValue = ProjectRectBody(DocValue, Model, Archive)
     DocValue = ProjectAnnular(DocValue, Model, Archive)
@@ -1190,6 +1200,11 @@ def AsmDoc(
     return DocValue
 
 
+# native references and checked out files can encode the same accent differently
+def ComponentKey(Value: str) -> str:
+    return NormalizeUnicode("NFC", Value.casefold())
+
+
 # this definition exists because focused behavior needs one stable owner
 def ComponentFile(
     Label: str, Settings: ReadOptions
@@ -1207,7 +1222,7 @@ def ComponentFile(
     Result: Defaultdict[str, list[PathValue]] = Defaultdict(list)
     for FilePath in RootValue.rglob("*"):
         if FilePath.is_file() and FilePath.suffix.casefold() in FormatIdBySuffix:
-            Result[FilePath.name.casefold()].append(FilePath.resolve())
+            Result[ComponentKey(FilePath.name)].append(FilePath.resolve())
 
     # this callback exists because local behavior needs one focused transformation
     return {
@@ -1221,22 +1236,24 @@ def ResolvedPath(
     SourcePath: str, Index: dict[str, tuple[Path, ...]]
 ) -> PathValue | None:
     Native = PureWindowsPath(SourcePath)
-    Candidates = Index.get(Native.name.casefold(), ())
+    Candidates = Index.get(ComponentKey(Native.name), ())
     if not Candidates:
         return None
-    NativeParts = tuple((PartValue.casefold() for PartValue in Native.parts))
+    NativeParts = tuple((ComponentKey(PartValue) for PartValue in Native.parts))
 
     # this definition exists because focused behavior needs one stable owner
-    def Score(Choice: Path) -> tuple[int, str]:
-        ChoiceParts = tuple((PartValue.casefold() for PartValue in Choice.parts))
+    def Score(Choice: Path) -> int:
+        ChoiceParts = tuple((ComponentKey(PartValue) for PartValue in Choice.parts))
         Matches = 0
         for LeftValue, Right in zip(reversed(NativeParts), reversed(ChoiceParts)):
             if LeftValue != Right:
                 break
             Matches += 1
-        return (Matches, str(Choice).casefold())
+        return Matches
 
-    return max(Candidates, key=Score)
+    BestMatch = max(map(Score, Candidates))
+    Winners = [Choice for Choice in Candidates if Score(Choice) == BestMatch]
+    return Winners[0] if len(Winners) == 1 else None
 
 
 # this definition exists because assembly source discovery must retain diagnostics
@@ -1653,7 +1670,7 @@ def MateSources(
 # this definition exists because focused behavior needs one stable owner
 def NativeKey(Definition: NativeAssemblyDefinition) -> tuple[str, str, str]:
     return (
-        PureWindowsPath(Definition.source_path).name.casefold(),
+        ComponentKey(PureWindowsPath(Definition.source_path).name),
         Definition.configuration_name.casefold(),
         Definition.document_type.casefold(),
     )
@@ -2360,7 +2377,10 @@ def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeMode
     if SelectedStream == KitResolvedStream:
         return Model
 
-    Model = WithTypedNative(Model, Archive)
+    Model = BindHole(
+        WithTypedNative(BindAxisSources(Model, Archive, Resolved, SelectedStream), Archive),
+        Archive, Resolved, SelectedStream,
+    )
     Generation = ContainerMo(Archive.streams)
     Ordinary = ReadRectSupport(
         Model,
@@ -2723,7 +2743,75 @@ def Sketches(Model: NativeModel, ParamIds: set[str]) -> tuple[SketchData, ...]:
     )
 
 
-# this definition exists because profile primitives share one entity mapping pass
+# loop order drives edge orientation while saved slots preserve the original direction
+def PolylineEdges(Sketch: NativeSketch, ProfileIndex: int) -> list[SketchEntity]:
+    Profile = Sketch.profiles[ProfileIndex]
+    Members = {
+        EntryValue.offset: (SlotIndex, EntryValue)
+        for SlotIndex, EntryValue in enumerate(Sketch.markers)
+    }
+    Points = [
+        VectorTwo(Profile.coordinates[2 * Index], Profile.coordinates[2 * Index + 1])
+        for Index in range(6)
+    ]
+    Result: list[SketchEntity] = []
+    for Index in range(6):
+        EdgeOffset = Profile.marker_offsets[Index]
+        PointOffset = Profile.marker_offsets[6 + Index]
+        SlotIndex, Point = Members[PointOffset]
+        EdgeItem = Members[EdgeOffset][1]
+        Result.append(
+            SketchEntity(
+                id=MarkerId(Sketch.object_id, PointOffset),
+                kind=GeomKind.POINT,
+                geometry=PointGeom(Points[Index]),
+                provenance=ProvenanceA(
+                    f"{Sketch.object_id}:{PointOffset}",
+                    PointOffset - 10,
+                    Point.length - (4 if Point.length in (166, 182) else 0),
+                    "sketch-profile-point",
+                    Stream=Sketch.native_stream,
+                ),
+                attributes=FrozenMapping(
+                    {
+                        "profile_index": ProfileIndex,
+                        "point_slot": SlotIndex,
+                        "line_handle_code": Struct.unpack_from(
+                            "<H", Point.data, 114 if Point.length in (178, 182) else 98
+                        )[0],
+                        "local_id": Point.object_index,
+                        "relation_count": Point.native_kind,
+                    }
+                ),
+            )
+        )
+        Result.append(
+            SketchEntity(
+                id=ProfileEdgeId(Sketch.object_id, ProfileIndex, Index),
+                kind=GeomKind.LINE,
+                geometry=LineGeom(Points[Index], Points[(Index + 1) % 6]),
+                provenance=ProvenanceA(
+                    f"{Sketch.object_id}:{EdgeOffset}",
+                    EdgeOffset - 10,
+                    92,
+                    "sketch-profile-line",
+                    Stream=Sketch.native_stream,
+                ),
+                attributes=FrozenMapping(
+                    {
+                        "profile_index": ProfileIndex,
+                        "local_id": EdgeItem.object_index,
+                        "endpoint_indices": EdgeItem.endpoint_indices,
+                        "native_reversed": EdgeItem.endpoint_indices is not None
+                        and EdgeItem.endpoint_indices[0] != SlotIndex,
+                    }
+                ),
+            )
+        )
+    return Result
+
+
+# primitive and checked loop points share the marker map used by dimension binding
 def ProfileSketch(
     Sketch: NativeSketch,
 ) -> tuple[list[SketchEntity], dict[str, str], dict[int, str], set[int]]:
@@ -2794,11 +2882,15 @@ def ProfileSketch(
                             (
                                 ProvenanceSpan(
                                     Sketch.native_stream,
-                                    Offset,
-                                    142,
+                                    Offset - 10 if Profile.CheckedArc else Offset,
+                                    (
+                                        (142, 167, 112)[Index]
+                                        if Profile.CheckedArc
+                                        else 142
+                                    ),
                                     "sketch-circle-marker",
                                 )
-                                for Offset in Profile.marker_offsets
+                                for Index, Offset in enumerate(Profile.marker_offsets)
                             )
                         ),
                     ),
@@ -2809,6 +2901,9 @@ def ProfileSketch(
             ProfileEntities.update(
                 {Offset: EntityId for Offset in Profile.marker_offsets}
             )
+        elif Profile.kind == "polyline" and Profile.CheckedLoop:
+            LoopItems = PolylineEdges(Sketch, ProfileIndex)
+            Entities.extend(LoopItems)
     return (Entities, RefMap, ProfileEntities, ProfileOffsets)
 
 
@@ -2830,10 +2925,43 @@ def SketchMarkers(
         for Prefix in {Marker.prefix for Marker in Sketch.markers}
     }
     CoordinatesByIndex = tuple((Marker.coordinates_mm for Marker in Sketch.markers))
-    MarkerSemantics = tuple((MarkerCurve(Marker) for Marker in Sketch.markers))
+    DatumIndices = {
+        Dimension.SegmentIndices[1]
+        for Dimension in Sketch.dimensions
+        if Dimension.SegmentIndices is not None
+    }
+    AngleLines = {
+        Offset
+        for Dimension in Sketch.dimensions
+        if Dimension.kind == "angle"
+        for Offset in (Dimension.LinePairOffsets or ())
+    }
+    ProjectedPoints = {
+        Handle
+        for EntryValue in Sketch.markers
+        for Handle in (EntryValue.ProjectedHandles or ())
+    }
+    MarkerSemantics = tuple(
+        (
+            "point"
+            if Index in ProjectedPoints
+            or Marker.PointSlot is not None
+            or Marker.OriginOwner is not None
+            or Marker.ProxyMetres is not None
+            else (
+                "line"
+                if Index in DatumIndices
+                or Marker.ProjectedHandles is not None
+                or Marker.CountedConstruction
+                else MarkerCurve(Marker)
+            )
+        )
+        for Index, Marker in enumerate(Sketch.markers)
+    )
     CurveRefIndices = {
         RefValue
         for Marker, Semantic in zip(Sketch.markers, MarkerSemantics, strict=True)
+        if Marker.ProjectedHandles is None
         for RefValue in MarkerCurveRef(Marker, Semantic)
     } | {
         RefValue
@@ -2864,7 +2992,15 @@ def SketchMarkers(
         if Marker.endpoint_indices is None and b"sgSlot_c" in Marker.data:
             continue
         Entity = MarkerEntity(
-            Sketch, Marker, CoordinatesByPrefix, CoordinatesByIndex, Semantic
+            Sketch,
+            Marker,
+            (
+                {Marker.prefix: CoordinatesByIndex}
+                if Marker.offset in AngleLines
+                else CoordinatesByPrefix
+            ),
+            CoordinatesByIndex,
+            Semantic,
         )
         Entities.append(Entity)
         MarkerEntities[MarkerIndex] = Entity.id
@@ -2878,7 +3014,7 @@ def MarkerRefsMut(
     RefMapMut: dict[str, str],
 ) -> None:
     for Dimension in Sketch.dimensions:
-        if Dimension.kind != "length":
+        if Dimension.kind != "length" or Dimension.SegmentIndices is not None:
             continue
         for Operand in Dimension.operands:
             EntityId = MarkerEntities.get(Operand.entity_index)
@@ -2903,6 +3039,13 @@ def ClosedSketch(Sketch: NativeSketch) -> tuple[tuple[str, ...], ...]:
             )
         elif Profile.kind == "circle":
             ClosedProfiles.append((ProfileId(Sketch.object_id, ProfileIndex),))
+        elif Profile.kind == "polyline" and Profile.CheckedLoop:
+            ClosedProfiles.append(
+                tuple(
+                    ProfileEdgeId(Sketch.object_id, ProfileIndex, Index)
+                    for Index in range(6)
+                )
+            )
     return tuple(ClosedProfiles)
 
 
@@ -2922,7 +3065,26 @@ def SketchA(Sketch: NativeSketch, ParamIds: set[str]) -> SketchData:
         }
     )
     MarkerRefsMut(Sketch, MarkerEntities, RefMap)
-    Constraints = SketchB(Sketch, RefMap, ParamIds, MarkerValues)
+    Constraints = SketchB(
+        Sketch,
+        RefMap,
+        ParamIds,
+        [
+            *MarkerValues,
+            *(
+                Entity
+                for Entity in Entities
+                if isinstance(Entity.geometry, PointGeom)
+                and "profile_index" in Entity.attributes
+            ),
+        ],
+        tuple(
+            Entity
+            for Entity in Entities
+            if isinstance(Entity.geometry, LineGeom)
+            and "profile_index" in Entity.attributes
+        ),
+    )
     ClosedProfiles = ClosedSketch(Sketch)
     Entries = ParamEntries(Sketch.object_id, Sketch.dimensions)
     SketchParamIds = tuple((ParamId for _, ParamId in Entries if ParamId in ParamIds))
@@ -2962,18 +3124,27 @@ def MarkerLinear(
     CoordinatesByIndex: tuple[tuple[float, float] | None, ...],
     ResolvedSemantic: str,
 ) -> tuple[GeomKind, KGeometryTypes] | None:
+    if Marker.ProxyMetres is not None:
+        XProxy, YProxy = Marker.ProxyMetres
+        return (GeomKind.POINT, PointGeom(VectorTwo(XProxy * 1000, YProxy * 1000)))
+    if Marker.OriginOwner is not None:
+        XValue, YValue = Struct.unpack_from("<dd", Marker.data, len(Marker.data) - 76)
+        return (GeomKind.POINT, PointGeom(VectorTwo(XValue * 1000, YValue * 1000)))
     if ResolvedSemantic == "point" and Marker.coordinates_mm is not None:
         return (GeomKind.POINT, PointGeom(VectorTwo(*Marker.coordinates_mm)))
-    if ResolvedSemantic != "line" or Marker.endpoint_indices is None:
+    Handles = Marker.ProjectedHandles or Marker.endpoint_indices
+    if ResolvedSemantic != "line" or Handles is None:
         return None
     Coordinates = (
         CoordinatesByIndex
-        if ResolvedSemantic != Marker.semantic
+        if Marker.ProjectedHandles is not None
+        or Marker.CountedConstruction
+        or ResolvedSemantic != Marker.semantic
         or (Marker.profile_role == 2 and Marker.native_kind == 2)
         else CoordinatesByPrefix[Marker.prefix]
     )
-    Start = CoordinateRef(Coordinates, Marker.endpoint_indices[0])
-    EndValue = CoordinateRef(Coordinates, Marker.endpoint_indices[1])
+    Start = CoordinateRef(Coordinates, Handles[0])
+    EndValue = CoordinateRef(Coordinates, Handles[1])
     if Start is not None and EndValue is not None and (Start != EndValue):
         return (GeomKind.LINE, LineGeom(VectorTwo(*Start), VectorTwo(*EndValue)))
     return (GeomKind.NATIVE, NativeMarkerA(Marker))
@@ -3015,6 +3186,8 @@ def MarkerGeometry(
     CoordinatesByIndex: tuple[tuple[float, float] | None, ...],
     ResolvedSemantic: str,
 ) -> tuple[GeomKind, KGeometryTypes]:
+    if Marker.SpatialMetres is not None:
+        return (GeomKind.NATIVE, NativeMarkerA(Marker, "point"))
     Linear = MarkerLinear(
         Marker, CoordinatesByPrefix, CoordinatesByIndex, ResolvedSemantic
     )
@@ -3034,17 +3207,29 @@ def MarkerEntity(
     EntityId = MarkerId(Sketch.object_id, Marker.offset)
     ResolvedSemantic = Semantic or Marker.semantic
     KindValue, GeomValue = MarkerGeometry(
-        Marker, CoordinatesByPrefix, CoordinatesByIndex, ResolvedSemantic
+        Marker,
+        CoordinatesByPrefix,
+        CoordinatesByIndex,
+        ResolvedSemantic,
     )
     return SketchEntity(
         id=EntityId,
         kind=KindValue,
         geometry=GeomValue,
-        construction=Marker.construction,
+        construction=Marker.construction
+        and not (
+            KindValue == GeomKind.CIRCLE
+            and not Sketch.profiles
+            and IsActiveRim(Sketch.markers, Marker)
+        ),
         provenance=ProvenanceA(
             f"{Sketch.object_id}:{Marker.offset}",
-            Marker.offset,
-            Marker.length,
+            (
+                Marker.offset - 10
+                if Marker.PointSlot is not None or Marker.OriginOwner is not None
+                else Marker.offset
+            ),
+            142 if Marker.PointSlot is not None else Marker.length,
             "sketch-native-marker",
             Stream=Sketch.native_stream,
         ),
@@ -3056,9 +3241,103 @@ def MarkerEntity(
                 "state": Marker.state,
                 "object_index": Marker.object_index,
                 "local_id": Marker.local_id,
+                **(
+                    {
+                        "point_slot": Marker.PointSlot,
+                        "relation_count": Marker.native_kind,
+                        "member_flags": Struct.unpack_from("<H", Marker.data, 37)[0],
+                        "point_flags": Struct.unpack_from("<H", Marker.data, 64)[0],
+                        "point_state": Struct.unpack_from("<2H", Marker.data, 82),
+                        "point_tail": Struct.unpack_from("<H", Marker.data, 130)[0],
+                    }
+                    if Marker.PointSlot is not None
+                    else {}
+                ),
                 "endpoint_indices": Marker.endpoint_indices,
                 "semantic": ResolvedSemantic,
+                **(
+                    {
+                        "origin_feature_id": Marker.OriginOwner,
+                        "origin_point_slot": 0,
+                        "record_data": Marker.data[:-10],
+                    }
+                    if Marker.OriginOwner is not None
+                    else {}
+                ),
+                **(
+                    {
+                        **(
+                            {
+                                "external_feature_id": Marker.ProxyOwner[0],
+                                "external_point_slot": Marker.ProxyOwner[1],
+                                "external_point_id": Marker.ProxyOwner[2],
+                            }
+                            if Marker.ProxyOwner is not None
+                            else {}
+                        ),
+                        **(
+                            {
+                                "temporary_axis_point_metres": Marker.ProxyAxis[:3],
+                                "temporary_axis_direction": Marker.ProxyAxis[3:],
+                            }
+                            if Marker.ProxyAxis is not None
+                            else {}
+                        ),
+                        **(
+                            {
+                                "axis_source_feature_id": Marker.AxisSource[0],
+                                "axis_file_reference": Marker.AxisSource[1],
+                                "axis_time_word": Marker.AxisSource[2],
+                                "axis_reference_offset": Marker.AxisSource[3],
+                                "axis_source_offset": Marker.AxisSource[4],
+                            }
+                            if Marker.AxisSource is not None
+                            else {}
+                        ),
+                        **(
+                            {"axis_source_stream": Marker.AxisSourceStream}
+                            if Marker.AxisSourceStream is not None
+                            else {}
+                        ),
+                        "external_point_metres": Marker.ProxyMetres,
+                        "record_data": Marker.data,
+                    }
+                    if Marker.ProxyMetres is not None
+                    else {}
+                ),
+                **(
+                    {
+                        "point_slot": Marker.SpatialSlot,
+                        "point_metres_3d": Marker.SpatialMetres,
+                        "point_3d_status": "partial",
+                    }
+                    if Marker.SpatialMetres is not None
+                    else {}
+                ),
                 "marker_prefix": Marker.prefix,
+                **(
+                    {
+                        "line_mode": 2,
+                        "member_flags": 12,
+                        "relation_count": Marker.native_kind,
+                        **(
+                            {"record_data": Marker.data[82:]}
+                            if Marker.length > 92
+                            else {}
+                        ),
+                    }
+                    if Marker.CountedConstruction
+                    else {}
+                ),
+                **(
+                    {
+                        "projected_handles": Marker.ProjectedHandles,
+                        "external_edge": "unqualified",
+                        "record_data": Marker.data,
+                    }
+                    if Marker.ProjectedHandles is not None
+                    else {}
+                ),
             }
         ),
     )
@@ -3291,6 +3570,11 @@ def NativeMarkerA(Marker: NativeMarker, EntityType: str | None = None) -> Native
                 "coordinates_mm": Marker.coordinates_mm,
                 "endpoint_indices": Marker.endpoint_indices,
                 "record_data": Marker.data,
+                **(
+                    {"point_metres_3d": Marker.SpatialMetres}
+                    if Marker.SpatialMetres is not None
+                    else {}
+                ),
             }
         ),
     )
@@ -3298,7 +3582,10 @@ def NativeMarkerA(Marker: NativeMarker, EntityType: str | None = None) -> Native
 
 # this definition exists because rule resolution needs indexed dimensions and profiles
 def RuleContextA(
-    Sketch: NativeSketch, ParamIds: set[str], MarkerValues: Sequence[SketchEntity] = ()
+    Sketch: NativeSketch,
+    ParamIds: set[str],
+    MarkerValues: Sequence[SketchEntity] = (),
+    ProfileLines: tuple[SketchEntity, ...] = (),
 ) -> RuleContext:
     Candidates: Defaultdict[float, list[tuple[str, str]]] = Defaultdict(list)
     for ProfileIndex, Profile in enumerate(Sketch.profiles):
@@ -3325,9 +3612,11 @@ def RuleContextA(
         Defaultdict(int),
         Defaultdict(int),
         ParamIds,
+        tuple(MarkerValues),
         tuple(
             Entity for Entity in MarkerValues if isinstance(Entity.geometry, CircleGeom)
         ),
+        ProfileLines,
     )
 
 
@@ -3354,6 +3643,8 @@ def RulePartsMut(
     References, KindValue = BindRuleRefsMut(
         RuleValue, RefMap, ContextMut, Dimension, Dimensions
     )
+    if not References:
+        References = ProfileGapRefs(RuleValue, ContextMut, Dimension, len(Dimensions))
     ParamId = None
     if RuleValue.parameter is not None:
         AvailableIds = ContextMut.ParamIdsByName.get(NativeName, [])
@@ -3399,8 +3690,18 @@ def BuildSketchRule(
             {
                 "native_code": RuleValue.native_code,
                 "native_references": RuleValue.references,
+                **(
+                    {"native_angle_mode": 3}
+                    if Dimension and Dimension.Supplementary and KindValue == "angle"
+                    else {}
+                ),
                 "native_value": RuleValue.value,
                 "parameter_occurrence": ItemValue + 1 if NativeName else None,
+                **(
+                    {"native_distance_class": Dimension.AxisClass}
+                    if Dimension is not None and Dimension.AxisClass is not None
+                    else {}
+                ),
             }
         ),
     )
@@ -3434,8 +3735,9 @@ def SketchB(
     RefMap: dict[str, str],
     ParamIds: set[str],
     MarkerValues: Sequence[SketchEntity] = (),
+    ProfileLines: tuple[SketchEntity, ...] = (),
 ) -> tuple[SketchRule, ...]:
-    ContextMut = RuleContextA(Sketch, ParamIds, MarkerValues)
+    ContextMut = RuleContextA(Sketch, ParamIds, MarkerValues, ProfileLines)
     ExplicitRules = tuple(
         (
             BuildSketchRule(Sketch, RuleValue, RefMap, ContextMut)
@@ -3847,8 +4149,9 @@ def OperationAttrs(Operation: NativeOperation) -> dict[str, object]:
 
 # this definition exists because unknown features need lossless native metadata
 def NativeFallback(
-    Feature: NativeFeature, Operation: NativeOperation | None
+    Feature: NativeFeature, Operation: NativeOperation | None, Plane: NativePlane | None
 ) -> NativeFeatureDefinition:
+    Observation = PlanePartial(Feature, Plane)
     return NativeFeatureDefinition(
         format_id=KFormatId,
         type_id=Feature.kind or Feature.xml_tag,
@@ -3889,6 +4192,7 @@ def NativeFallback(
                     )
                 ),
                 "record_data": Feature.data,
+                **({"plane_observation": Observation} if Observation else {}),
                 "operation": (
                     OperationAttrs(Operation) if Operation is not None else None
                 ),
@@ -3972,10 +4276,18 @@ def BuildDetail(
     if (
         Operation.kind == "chamfer"
         and Operation.length_mm is not None
-        and Operation.mode == "equal_distance"
+        and Operation.mode is not None
+        and Operation.mode in {"equal_distance", "distance_angle"}
     ):
+        AngleValue = Operation.angle_degrees
         return ChamferFeature(
-            distance=ParamValue(Operation.length_mm, ValueKind.LENGTH, "mm")
+            distance=ParamValue(Operation.length_mm, ValueKind.LENGTH, "mm"),
+            mode=Operation.mode,
+            angle=(
+                ParamValue(AngleValue, ValueKind.ANGLE, "deg")
+                if AngleValue is not None
+                else None
+            ),
         )
     if Operation.kind == "shell" and Operation.length_mm is not None:
         return ShellFeature(
@@ -4040,7 +4352,7 @@ def BuildFeature(
             reference_plane_id=PlaneId(RefIds[0]),
             offset=ParamValue(Offset, ValueKind.LENGTH, "mm"),
         )
-    return NativeFallback(Feature, Operation)
+    return NativeFallback(Feature, Operation, Planes.get(Feature.object_id))
 
 
 # this definition exists because focused behavior needs one stable owner
