@@ -395,7 +395,7 @@ def CheckSupplementary(TmpPath: FilePath) -> None:
     )
 
 
-# external point coordinates can be measured locally while the source dependency remains unresolved
+# saved proxies keep their local coordinates and independently resolved configuration points
 def CheckProxyPoint(TmpPath: FilePath) -> None:
     Asset = (
         "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/"
@@ -419,12 +419,24 @@ def CheckProxyPoint(TmpPath: FilePath) -> None:
         for Item in Sketch["entities"]["$tuple"]
         if Item["id"] == "sldprt:sketch:152:native:20820"
     )
+    SecondPoint = next(
+        Item["attributes"]
+        for Sketch in Document["sketches"]["$tuple"]
+        for Item in Sketch["entities"]["$tuple"]
+        if Item["id"] == "sldprt:sketch:225:native:30392"
+    )
     assert (
         Origin["external_feature_id"] == 5
         and Origin["external_point_slot"] == 0
         and Origin["external_point_id"] == 1
     )
-    assert "external_feature_id" not in Point["attributes"]
+    for Attributes, Slot, Identity in (
+        (Point["attributes"], 24, 25),
+        (SecondPoint, 28, 32),
+    ):
+        assert Attributes["external_feature_id"] == 63
+        assert Attributes["external_point_slot"] == Slot
+        assert Attributes["external_point_id"] == Identity
     assert Point["geometry"]["$type"] == "PointGeometry"
     assert Point["geometry"]["point"]["y"] == 4.0
     assert Point["attributes"]["external_point_metres"]["$tuple"] == [0.0, 0.004]

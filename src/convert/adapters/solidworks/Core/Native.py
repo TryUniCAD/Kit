@@ -1,4 +1,5 @@
 from __future__ import annotations as Annotations
+from convert.adapters.solidworks.Config.LegacyPointSketch import LegacyProxyPoints
 from convert.adapters.solidworks.Archive.Construction.System.PrincipalFrame import (
     PrincipalFrame,
 )
@@ -284,6 +285,8 @@ class DecodeState:
     PlaneOwners: dict[int, tuple[int, int, int] | None]
     ScalarGroups: dict[int, tuple[NativeScalar, ...]] = Field(default_factory=dict)
     DisplayUnits: LinearDisplay | None = None
+    RelatedConfiguration: bytes = b""
+    RelatedPointTables: dict[int, tuple[int, ...]] = Field(default_factory=dict)
 
 
 # plane state handling preserves the latest framed support context
@@ -1879,6 +1882,8 @@ def DecodeNative(
     )
     StateData.ScalarGroups = ScalarOwner
     StateData.DisplayUnits = Display
+    if ConfigStream and ResolvedStream == ConfigStream + "-ResolvedFeatures":
+        StateData.RelatedConfiguration = ConfigData
     DecodeTreeMut(StateData, Author)
     SketchesById = {Sketch.object_id: Sketch for Sketch in StateData.Sketches}
     StateData.Operations = [
@@ -5325,7 +5330,28 @@ def ProxyTarget(
     if len(Sketches) != 1 or Sketches[0].name != Name:
         return None
     Markers = Sketches[0].markers
-    if not Markers or Markers[0].offset < Sketches[0].native_offset + 14:
+    if not Markers:
+        Begin = Feature.native_offset
+        if (
+            State.RelatedConfiguration
+            and Feature.class_name == "moProfileFeature_c"
+            and Begin is not None
+            and 0 <= Begin < Feature.native_end
+        ):
+            if Owner not in State.RelatedPointTables:
+                State.RelatedPointTables[Owner] = LegacyProxyPoints(
+                    State.RelatedConfiguration,
+                    State.Resolved,
+                    Begin,
+                    Feature.native_end,
+                    Owner,
+                    Name,
+                )
+            Points = State.RelatedPointTables[Owner]
+            if 0 <= Slot < len(Points) and str(Points[Slot]) == Number:
+                return Owner, Slot, Points[Slot]
+        return None
+    if Markers[0].offset < Sketches[0].native_offset + 14:
         return None
     Count = Struct.unpack_from("<i", State.Resolved, Markers[0].offset - 14)[0]
     if not 0 <= Slot < Count <= len(Markers):
