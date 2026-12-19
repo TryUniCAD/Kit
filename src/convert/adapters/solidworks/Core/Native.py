@@ -3848,30 +3848,31 @@ def ProfileLineRuns(
 
 
 # independent sketch lines can share rectangle corners without bounding a profile
-def HasOpenRectEdges(
+def HasOpenSides(
     Rectangle: tuple[float, float, float, float], Markers: Sequence[NativeMarker]
 ) -> bool:
-    Left, Bottom, Right, Top = Rectangle
-    Corners = ((Left, Bottom), (Right, Bottom), (Right, Top), (Left, Top))
+    LowerX, LowerY, UpperX, UpperY = Rectangle
+    Corners = ((LowerX, LowerY), (UpperX, LowerY), (UpperX, UpperY), (LowerX, UpperY))
     Coordinates = {
         Marker.coordinates_mm for Marker in Markers if Marker.coordinates_mm is not None
     }
     if Coordinates != set(Corners):
         return False
     Sides = {
-        frozenset((Corners[Index - 1], Corner))
-        for Index, Corner in enumerate(Corners)
+        frozenset((Corners[Index - 1], Corner)) for Index, Corner in enumerate(Corners)
     }
     SavedEdges: list[frozenset[tuple[float, float]]] = []
     for Marker in Markers:
         Handles = Marker.endpoint_indices
-        if Marker.semantic != "line" or Handles is None or not all(
-            0 <= Handle < len(Markers) for Handle in Handles
+        if (
+            Marker.semantic != "line"
+            or Handles is None
+            or not all(0 <= Handle < len(Markers) for Handle in Handles)
         ):
             continue
-        Start, End = (Markers[Handle].coordinates_mm for Handle in Handles)
-        if Start is not None and End is not None:
-            SavedEdges.append(frozenset((Start, End)))
+        StartPoint, EndPoint = (Markers[Handle].coordinates_mm for Handle in Handles)
+        if StartPoint is not None and EndPoint is not None:
+            SavedEdges.append(frozenset((StartPoint, EndPoint)))
     return len(SavedEdges) == len(set(SavedEdges)) == 2 and set(SavedEdges) <= Sides
 
 
@@ -3898,7 +3899,7 @@ def AppendRectsMut(
                 for Marker in (ProfileLines[Index] if Index < len(ProfileLines) else ())
             )
         )
-        if not SpanValue and HasOpenRectEdges(Rectangle, Markers):
+        if not SpanValue and HasOpenSides(Rectangle, Markers):
             continue
         if CircleProfileValues and len(SpanValue) != 4:
             continue
