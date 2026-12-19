@@ -3281,9 +3281,7 @@ def DecodeSketch(
                     None if Marker.offset in SpatialSlots else Marker.endpoint_indices
                 ),
                 construction=Marker.construction
-                or (
-                    Marker.offset not in ProfileMarkers and Marker.semantic != "native"
-                ),
+                or (Marker.semantic != "native" and len(Marker.data) > 37 and bool(Marker.data[37] & 8)),
                 semantic=(
                     "point" if Marker.offset in SpatialSlots else Marker.semantic
                 ),

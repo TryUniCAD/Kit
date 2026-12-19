@@ -2875,6 +2875,15 @@ def ProfileSketch(
                     id=EntityId,
                     kind=GeomKind.CIRCLE,
                     geometry=CircleGeom(VectorTwo(FirstCoord, SecondCoord), Radius),
+                    construction=any(
+                        Marker.construction
+                        and Marker.endpoint_indices is not None
+                        and Marker.endpoint_indices[0] == Marker.endpoint_indices[1]
+                        and 0 <= Marker.endpoint_indices[0] < len(Sketch.markers)
+                        and Sketch.markers[Marker.endpoint_indices[0]].offset
+                        in Profile.marker_offsets
+                        for Marker in Sketch.markers
+                    ),
                     provenance=Provenance(
                         adapter=KFormatId,
                         native_id=f"{Sketch.object_id}:profile:{ProfileIndex}",
@@ -2976,6 +2985,18 @@ def SketchMarkers(
             EntityId = ProfileEntities.get(Marker.offset)
             if EntityId is not None:
                 MarkerEntities[MarkerIndex] = EntityId
+            continue
+        Rim = (
+            Sketch.markers[Marker.endpoint_indices[0]]
+            if Semantic == "circle"
+            and Marker.endpoint_indices is not None
+            and Marker.endpoint_indices[0] == Marker.endpoint_indices[1]
+            and 0 <= Marker.endpoint_indices[0] < len(Sketch.markers)
+            else None
+        )
+        # a circle closure whose rim point already built a profile circle is that same curve
+        if Rim is not None and Rim.offset in ProfileEntities:
+            MarkerEntities[MarkerIndex] = ProfileEntities[Rim.offset]
             continue
         if (
             MarkerIndex in CurveRefIndices
@@ -3348,10 +3369,15 @@ def MarkerCurve(Marker: NativeMarker) -> str:
     Endpoints = Marker.endpoint_indices
     if Endpoints is None:
         return Marker.semantic
+    Circular = len(Marker.data) >= 102 and Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
+    # slot arcs share the point locus with lines but keep the circular record signature
+    if Circular:
+        return "circle" if Endpoints[0] == Endpoints[1] else "arc"
     if Marker.semantic == "line" and b"cptsSplineList_c" not in Marker.data[:192]:
         return "line"
-    if len(Marker.data) >= 102 and Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4:
-        return "circle" if Endpoints[0] == Endpoints[1] else "arc"
+    # flag bit 0 marks the hidden centre spoke that rectangles and polygons keep for their own solve
+    if Marker.locus == "05000100" and len(Marker.data) > 37 and Marker.data[37] & 1:
+        return Marker.semantic
     if (
         Marker.length == 92 or (Marker.length == 104 and Endpoints[0] != Endpoints[1])
     ) and (Marker.locus == "05000100" or Marker.profile_role == 1):
