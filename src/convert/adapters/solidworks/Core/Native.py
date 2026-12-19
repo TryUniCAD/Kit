@@ -162,7 +162,7 @@ KEdgeSelectionIdentity = bytes.fromhex("7dc39425ad49b2547dc39425ad49b254")
 KRevolutionFeatureTypes = frozenset({"revolve", "revolution", "cut-revolve", "revcut"})
 
 # this binding exists because shared behavior needs one stable value
-KSurfaceExtrusionFeature = frozenset({"surface-extrude", "extrurefsurface"})
+KSurfaceExtrusionFeature = frozenset({"surface-extrude", "extrurefsurface", "surface-plane"})
 
 # this binding exists because shared behavior needs one stable value
 KMoveBodyFeatureTypes = frozenset({"body-move/copy", "movecopybody"})
