@@ -23,6 +23,24 @@ public sealed partial class SolidWorksCapture
         Document.SketchAddConstraints(Kind);
     }
 
+    // inference would add relations that make held endpoints redundant, so lone held lines skip it
+    static ISketchSegment ExactLine(IModelDoc2 Document,double X1,double Y1,double X2,double Y2)
+    {
+        bool Prior=Document.SketchManager.AddToDB;
+        try { Document.SketchManager.AddToDB=true; return Document.SketchManager.CreateLine(X1,Y1,0,X2,Y2,0); }
+        finally { Document.SketchManager.AddToDB=Prior; }
+    }
+
+    // a fixed relation on a lone line segment leaves its endpoints free, so each endpoint is held directly
+    static void FixLine(IModelDoc2 Document,object Segment)
+    {
+        var Line=SketchInterface<ISketchLine>(Segment);
+        foreach(var Point in new[]{Line.IGetStartPoint2(),Line.IGetEndPoint2()}) {
+            if(Math.Abs(Point.X)<1e-12 && Math.Abs(Point.Y)<1e-12) SketchAnchor(Document,Point);
+            else SketchRelation(Document,"sgFIXED",Point);
+        }
+    }
+
     static void SketchAnchor(IModelDoc2 Document,ISketchPoint Point)
     {
         Document.ClearSelection2(true); Origin(Document); Select(Point,true);
@@ -61,12 +79,285 @@ public sealed partial class SolidWorksCapture
     {
         var Profile=MapValue(Program["profile"]);
         string Recipe=TextValue(Profile,"recipe"); var Params=MapValue(Profile["parameters"]);
-        var Sketch=BeginSketch(Document,"XY",null);
+        var Sketch=Recipe=="sketch-3d"?BeginRelation3D(Document):BeginSketch(Document,"XY",null);
         var Manager=Document.SketchManager;
         bool Previous=Manager.AddToDB;
         Manager.AddToDB=true;
         try {
-            if(Recipe=="line") {
+            if(Recipe=="sketch-3d") {
+                var First=Manager.CreateLine(0,0,0,.030,0,0);
+                var Second=Manager.CreateLine(.030,0,0,.030,.020,.010);
+                Check(First!=null && Second!=null,"Create 3D polyline");
+                SketchRelation(Document,"sgFIXED",First); SketchRelation(Document,"sgFIXED",Second);
+            } else if(Recipe=="spline") {
+                var Curve=NativeCast<ISketchSegment>(Manager.CreateSpline(new[]{0.0,0.0,0.0,.010,.010,0.0,.020,0.0,0.0,.030,.010,0.0}));
+                Check(Curve!=null,"Create interpolation spline"); SketchRelation(Document,"sgFIXED",Curve);
+            } else if(Recipe=="sk-linear-pattern") {
+                var Source=Manager.CreateCircleByRadius(.005,.005,0,.002);
+                Check(Source!=null,"Create linear sketch pattern seed");
+                SketchRelation(Document,"sgFIXED",Source);
+                Manager.AddToDB=false; Document.ClearSelection2(true); Select(Source);
+                Check(Manager.CreateLinearSketchStepAndRepeat(4,1,Millimetres(Params,"spacing_mm"),0,0,0,"",true,false,false,false,false),"Create linear sketch pattern");
+            } else if(Recipe=="sketch-planar") {
+                double Base=Millimetres(Params,"base_mm"), Height=Millimetres(Params,"height_mm");
+                // inference snaps near square triangles, so the corners are joined by explicit relations
+                var A=SketchInterface<ISketchLine>(ExactLine(Document,0,0,Base,0));
+                var B=SketchInterface<ISketchLine>(ExactLine(Document,Base,0,0,Height));
+                var C=SketchInterface<ISketchLine>(ExactLine(Document,0,Height,0,0));
+                SketchAnchor(Document,A.IGetStartPoint2());
+                SketchRelation(Document,"sgCOINCIDENT",A.IGetEndPoint2(),B.IGetStartPoint2());
+                SketchRelation(Document,"sgCOINCIDENT",B.IGetEndPoint2(),C.IGetStartPoint2());
+                SketchRelation(Document,"sgCOINCIDENT",C.IGetEndPoint2(),A.IGetStartPoint2());
+                SketchRelation(Document,"sgHORIZONTAL",(ISketchSegment)A);
+                SketchRelation(Document,"sgVERTICAL",(ISketchSegment)C);
+                EdgeDimension(Document,(ISketchSegment)A,"base_mm",Base);
+                EdgeDimension(Document,(ISketchSegment)C,"height_mm",Height);
+            } else if(Recipe=="sk-segment") {
+                var Source=SketchLine(Document,0,0,30,0);
+                Manager.AddToDB=false;
+                Check(Source.EqualSegment(2,3),"Segment line into three native segments");
+                foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()) SketchRelation(Document,"sgFIXED",Segment);
+            } else if(Recipe=="sk-circular-pattern") {
+                var Source=Manager.CreateCircleByRadius(.010,0,0,.002);
+                Check(Source!=null,"Create circular pattern seed");
+                SketchRelation(Document,"sgFIXED",Source);
+                Manager.AddToDB=false; Document.ClearSelection2(true); Select(Source);
+                Check(Manager.CreateCircularSketchStepAndRepeat(.010,Math.PI,6,Math.PI/3,true,"",false,false,false),"Create circular sketch pattern");
+            } else if(Recipe=="sk-mirror" || Recipe=="sk-dynamic-mirror") {
+                Manager.AddToDB=false;
+                var Axis=SketchLine(Document,0,-10,0,20,true);
+                ISketchSegment Source;
+                if(Recipe=="sk-dynamic-mirror") {
+                    Document.ClearSelection2(true); Select(Axis);
+                    Check(Manager.SetDynamicMirror(true),"Enable dynamic sketch mirror");
+                    try { Source=SketchLine(Document,5,0,15,10); }
+                    finally { Check(Manager.SetDynamicMirror(false),"Disable dynamic sketch mirror"); }
+                } else {
+                    Source=SketchLine(Document,5,0,15,10);
+                    Document.ClearSelection2(true);
+                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.010,.005,0,false,1,null,0),"Select mirror source");
+                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",0,-.005,0,true,2,null,0),"Select mirror axis");
+                    Document.SketchMirror();
+                }
+                SketchRelation(Document,"sgFIXED",Axis);
+                SketchRelation(Document,"sgFIXED",Source);
+            } else if(Recipe=="sk-path" || Recipe=="sk-chamfer" || Recipe=="sk-fillet") {
+                Manager.AddToDB=false;
+                var Edges=Rectangle(Document,Sketch,"XY",0,0,.030,.020,0);
+                if(Recipe=="sk-path") {
+                    Document.ClearSelection2(true); foreach(var EdgeValue in Edges) Select(EdgeValue,true);
+                    Check(Manager.MakeSketchChain(),"Create native four-edge sketch path");
+                    foreach(var EdgeValue in Edges) SketchRelation(Document,"sgFIXED",EdgeValue);
+                } else {
+                    Document.ClearSelection2(true);
+                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.030,.018,0,false,0,null,0),"Select right corner edge");
+                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.028,.020,0,true,0,null,0),"Select top corner edge");
+                    var EditedCorner=Recipe=="sk-chamfer"?Manager.CreateChamfer(2,.005,0):Manager.CreateFillet(Millimetres(Params,"radius_mm"),1);
+                    Check(EditedCorner!=null,"Create native sketch corner edit");
+                    if(Recipe=="sk-chamfer") {
+                        foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()) SketchRelation(Document,"sgFIXED",Segment);
+                    } else {
+                        SketchAnchor(Document,Corner(Sketch,"XY",0,0,0));
+                        var Remaining=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Segment=>OptionalSketchInterface<ISketchLine>(Segment)!=null).ToArray();
+                        EdgeDimension(Document,Edge(Sketch,Remaining,"XY",1,0),"sketch_width_mm",.030);
+                        EdgeDimension(Document,Edge(Sketch,Remaining,"XY",0,0),"sketch_height_mm",.020);
+                        // a sketch fillet can dimension its own arc, so that native radius becomes the driver instead of a second, driven one
+                        var Own=Dimensions((IFeature)Sketch).Where(Found=>Math.Abs(Found.SystemValue-Millimetres(Params,"radius_mm"))<1e-9).ToArray();
+                        if(Own.Length==1) { Own[0].Name="radius_mm"; Check(Own[0].Name=="radius_mm" && Own[0].DrivenState==2,"Adopt native fillet radius as driver: state "+Own[0].DrivenState); }
+                        else { Document.ClearSelection2(true); Select(EditedCorner);
+                            var Radius=SetName(Document.IAddRadialDimension2(.025,.025,0),"radius_mm",Millimetres(Params,"radius_mm")); Check(Radius.DrivenState==2,"Fillet radius must drive: state "+Radius.DrivenState+" own "+Own.Length); }
+                    }
+                }
+            } else if(new[]{"sk-trim","sk-extend","sk-split","sk-move","sk-copy","sk-rotate","sk-scale"}.Contains(Recipe)) {
+                if(Recipe=="sk-trim") {
+                    SketchLine(Document,0,0,20,20);
+                    SketchLine(Document,0,20,20,0);
+                    Manager.AddToDB=false; Document.ClearSelection2(true);
+                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.015,.005,0,false,0,null,0),"Select trim side");
+                    Check(Manager.SketchTrim(0,0,0,0),"Trim selected line to intersection");
+                } else if(Recipe=="sk-extend") {
+                    var Boundary=SketchLine(Document,20,0,20,20); SketchRelation(Document,"sgFIXED",Boundary);
+                    SketchLine(Document,0,10,10,10);
+                    Manager.AddToDB=false; Document.ClearSelection2(true);
+                    Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.009,.010,0,false,0,null,0),"Select extend side");
+                    Check(Manager.SketchExtend(0,0,0),"Extend selected line to boundary");
+                } else if(Recipe=="sk-split") {
+                    var Line=SketchLine(Document,0,0,30,0);
+                    Manager.AddToDB=false; Document.ClearSelection2(true); Select(Line);
+                    Line.SplitEntity(.015,0,0,0,0,0);
+                } else {
+                    var Selected=new List<ISketchSegment>();
+                    if(Recipe=="sk-rotate") Selected.Add(SketchLine(Document,0,0,20,0));
+                    else {
+                        var Coordinates=new[]{new[]{0.0,0.0},new[]{10.0,0.0},new[]{10.0,10.0},new[]{0.0,10.0}};
+                        for(int Index=0;Index<4;Index++) Selected.Add(SketchLine(Document,Coordinates[Index][0],Coordinates[Index][1],Coordinates[(Index+1)%4][0],Coordinates[(Index+1)%4][1]));
+                    }
+                    Manager.AddToDB=false; Document.ClearSelection2(true);
+                    foreach(var Segment in Selected) Select(Segment,true);
+                    if(Recipe=="sk-move") Document.Extension.MoveOrCopy(false,1,false,0,0,0,.005,.005,0);
+                    else if(Recipe=="sk-copy") Document.Extension.MoveOrCopy(true,1,false,0,0,0,.015,0,0);
+                    else if(Recipe=="sk-rotate") Document.Extension.RotateOrCopy(false,1,false,0,0,0,0,0,1,Math.PI/2);
+                    else Document.Extension.ScaleOrCopy(false,1,0,0,0,2);
+                }
+                var Result=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
+                int Expected=Recipe=="sk-copy"?8:Recipe=="sk-move" || Recipe=="sk-scale"?4:Recipe=="sk-rotate"?1:2;
+                Check(Result.Length==Expected,"Edited sketch segment count differs");
+                foreach(var Segment in Result) {
+                    if(Recipe=="sk-extend" && Math.Abs(Segment.GetLength()-.020)<1e-8) {
+                        var Line=SketchInterface<ISketchLine>(Segment);
+                        if(Math.Abs(Line.IGetStartPoint2().X-.020)<1e-8 && Math.Abs(Line.IGetEndPoint2().X-.020)<1e-8) continue;
+                    }
+                    SketchRelation(Document,"sgFIXED",Segment);
+                }
+            } else if(Recipe=="dim-arc-length") {
+                double Length=Millimetres(Params,"arc_length_mm"), Radius=.010, Sweep=Length/Radius;
+                var Segment=Manager.CreateArc(0,0,0,Radius,0,0,Radius*Math.Cos(Sweep),Radius*Math.Sin(Sweep),0,1);
+                Check(Segment!=null,"Create arc-length dimension target");
+                var Arc=SketchInterface<ISketchArc>(Segment);
+                SketchAnchor(Document,Arc.IGetCenterPoint2());
+                SketchRelation(Document,"sgHORIZPOINTS",Arc.IGetCenterPoint2(),Arc.IGetStartPoint2());
+                Document.ClearSelection2(true); Select(Segment);
+                SetName(Document.IAddRadialDimension2(.025,.025,0),"fixed_radius_mm",Radius);
+                Document.ClearSelection2(true); Select(Arc.IGetStartPoint2()); Select(Arc.IGetEndPoint2(),true); Select(Segment,true);
+                var Display=Document.IAddDimension2(.030,.030,0);
+                Check(Display!=null && Display.Type2==4,"Native arc length dimension is required");
+                SetName(Display,"arc_length_mm",Length);
+            } else if(Recipe=="dim-ordinate") {
+                var Points=new[]{Manager.CreatePoint(0,0,0),Manager.CreatePoint(.010,0,0),Manager.CreatePoint(.025,0,0)};
+                Check(Points.All(Point=>Point!=null),"Create ordinate sketch points");
+                // fixed dimensioned points would over define the sketch and raise a modal driven dimension prompt
+                SketchRelation(Document,"sgFIXED",Points[0]);
+                SketchRelation(Document,"sgHORIZPOINTS",Points[0],Points[1]); SketchRelation(Document,"sgHORIZPOINTS",Points[0],Points[2]);
+                Document.ClearSelection2(true); Select(Points[0]); Select(Points[1],true); Select(Points[2],true);
+                try { Check(Document.Extension.AddOrdinateDimension(3,0,-.015,0)==0,"Create horizontal ordinate dimension group"); }
+                finally { Document.SetPickMode(); }
+            } else if(Recipe=="dim-driven") {
+                double Width=Millimetres(Params,"width_mm"), Height=Millimetres(Params,"height_mm");
+                Manager.AddToDB=false;
+                var Edges=Rectangle(Document,Sketch,"XY",0,0,Width,Height,0);
+                var First=Corner(Sketch,"XY",0,0,0); var Opposite=Corner(Sketch,"XY",Width,Height,0);
+                SketchAnchor(Document,First);
+                EdgeDimension(Document,Edge(Sketch,Edges,"XY",1,0),"width_mm",Width);
+                EdgeDimension(Document,Edge(Sketch,Edges,"XY",0,0),"height_mm",Height);
+                Document.ClearSelection2(true); Select(First); Select(Opposite,true);
+                var Diagonal=SetName(Document.IAddDimension2(Width,Height,0),"diagonal_mm",Math.Sqrt(Width*Width+Height*Height));
+                Diagonal.DrivenState=1;
+                Check(Diagonal.DrivenState==1,"Rectangle diagonal must be driven");
+            } else if(Recipe=="dim-linked") {
+                double Length=Millimetres(Params,"len_mm");
+                var First=SketchLine(Document,0,0,Length*1000,0);
+                var Second=SketchLine(Document,0,10,Length*1000,10);
+                SketchRelation(Document,"sgHORIZONTAL",First); SketchRelation(Document,"sgHORIZONTAL",Second);
+                SketchAnchor(Document,SketchInterface<ISketchLine>(First).IGetStartPoint2());
+                SketchRelation(Document,"sgFIXED",SketchInterface<ISketchLine>(Second).IGetStartPoint2());
+                Document.ClearSelection2(true); Select(First); var A=Document.IAddDimension2(.02,-.01,0); SetName(A,"len_mm",Length);
+                Document.ClearSelection2(true); Select(Second); var B=Document.IAddDimension2(.02,.02,0); SetName(B,"peer_len_mm",Length);
+                Check(A.SetLinkedText("SharedSketchLength")==1 && B.SetLinkedText("SharedSketchLength")==1,"Link both sketch dimensions");
+                Check(A.IsLinked && B.IsLinked && A.GetLinkedText()=="SharedSketchLength" && B.GetLinkedText()=="SharedSketchLength","Read back shared dimension identity");
+            } else if(Recipe=="dim-tolerance") {
+                var Segment=SketchLine(Document,0,0,30,0);
+                SketchRelation(Document,"sgHORIZONTAL",Segment);
+                SketchAnchor(Document,SketchInterface<ISketchLine>(Segment).IGetStartPoint2());
+                var Dimension=EdgeDimension(Document,Segment,"tolerance_length_mm",.030);
+                var Tolerance=Dimension.Tolerance;
+                Check(Tolerance!=null,"Sketch dimension tolerance unavailable");
+                Tolerance.Type=4;
+                Check(Tolerance.Type==4 && Tolerance.SetValues2(-.0001,.0001,1,null),"Set symmetric tolerance");
+            } else if(Recipe=="dim-angular") {
+                double Angle=NumberValue(Params,"angle_deg")*Math.PI/180;
+                bool Prior=Manager.AddToDB; ISketchSegment Guide, Target;
+                try { Manager.AddToDB=true; Guide=SketchLine(Document,0,0,20,0); Target=SketchLine(Document,0,0,20*Math.Cos(Angle),20*Math.Sin(Angle)); }
+                finally { Manager.AddToDB=Prior; }
+                SketchRelation(Document,"sgFIXED",SketchInterface<ISketchLine>(Guide).IGetStartPoint2());
+                SketchRelation(Document,"sgFIXED",SketchInterface<ISketchLine>(Guide).IGetEndPoint2());
+                SketchAnchor(Document,SketchInterface<ISketchLine>(Target).IGetStartPoint2());
+                EdgeDimension(Document,Target,"line_length_mm",.020);
+                Document.ClearSelection2(true); Select(Guide); Select(Target,true);
+                var AngleDisplay=Document.IAddDimension2(.012*Math.Cos(Angle/2),.012*Math.Sin(Angle/2),0);
+                Check(AngleDisplay!=null,"Create angular sketch dimension");
+                var AngleDimension=SetName(AngleDisplay,"angle_deg",Angle);
+                Check(AngleDimension.DrivenState==2,"Angular sketch dimension driven state "+AngleDimension.DrivenState+" type "+AngleDisplay.Type2);
+            } else if(Recipe=="dim-radius") {
+                double Radius=Millimetres(Params,"radius_mm"), Angle=2*Math.PI/3;
+                var Segment=Manager.CreateArc(0,0,0,Radius,0,0,Radius*Math.Cos(Angle),Radius*Math.Sin(Angle),0,1);
+                Check(Segment!=null,"Create radius-dimension arc");
+                var Arc=SketchInterface<ISketchArc>(Segment);
+                var Guide=SketchLine(Document,0,0,-5,10*Math.Sin(Angle),true);
+                SketchRelation(Document,"sgFIXED",Guide);
+                SketchAnchor(Document,Arc.IGetCenterPoint2());
+                SketchRelation(Document,"sgHORIZPOINTS",Arc.IGetCenterPoint2(),Arc.IGetStartPoint2());
+                SketchRelation(Document,"sgCOINCIDENT",Arc.IGetEndPoint2(),Guide);
+                Document.ClearSelection2(true); Select(Segment);
+                SetName(Document.IAddRadialDimension2(.025,.025,0),"radius_mm",Radius);
+            } else if(Recipe=="ellipse" || Recipe=="partial-ellipse" || Recipe=="parabola") {
+                ISketchSegment Segment;
+                if(Recipe=="parabola") {
+                    Segment=Manager.CreateParabola(0,.005,0,0,0,0,-.010,.005,0,.010,.005,0);
+                } else {
+                    double Major=Recipe=="ellipse"?Millimetres(Params,"major_mm"):.020;
+                    double Minor=Recipe=="ellipse"?Millimetres(Params,"minor_mm"):.010;
+                    Check(Minor<Major,"Ellipse axes must remain strictly ordered");
+                    Segment=Recipe=="ellipse" ? Manager.CreateEllipse(0,0,0,Major,0,0,0,Minor,0)
+                        : Manager.CreateEllipticalArc(0,0,0,Major,0,0,0,Minor,0,Major,0,0,0,Minor,0,1);
+                }
+                Check(Segment!=null,"Create native conic segment");
+                if(Recipe=="ellipse") {
+                    var Ellipse=SketchInterface<ISketchEllipse>(Segment);
+                    var Center=Ellipse.IGetCenterPoint2(); var MajorPoint=Ellipse.IGetMajorPoint2(); var MinorPoint=Ellipse.IGetMinorPoint2();
+                    SketchAnchor(Document,Center);
+                    SketchRelation(Document,"sgHORIZPOINTS",Center,MajorPoint);
+                    SketchRelation(Document,"sgVERTPOINTS",Center,MinorPoint);
+                    OriginDimension(Document,Sketch,MajorPoint,"XY",0,"major_mm",Millimetres(Params,"major_mm"));
+                    OriginDimension(Document,Sketch,MinorPoint,"XY",1,"minor_mm",Millimetres(Params,"minor_mm"));
+                } else SketchRelation(Document,"sgFIXED",Segment);
+            } else if(Recipe=="straight-slot" || Recipe=="centerpoint-straight-slot" || Recipe=="three-point-arc-slot" || Recipe=="centerpoint-arc-slot") {
+                int Kind=Recipe=="straight-slot"?0:Recipe=="centerpoint-straight-slot"?1:Recipe=="centerpoint-arc-slot"?2:3;
+                double Width=Recipe=="straight-slot"?Millimetres(Params,"width_mm"):Kind==1?.010:.006;
+                double X1=Kind==3?-.020:0, Y1=0;
+                double X2=Kind==0?.030:Kind==1?.015:.020, Y2=0;
+                double X3=Kind==0?.030:Kind==1?.015:0, Y3=Kind<=1?Width/2:.020;
+                Manager.AddToDB=false;
+                var Slot=Manager.CreateSketchSlot(Kind,0,Width,X1,Y1,0,X2,Y2,0,X3,Y3,0,1,false);
+                Check(Slot!=null,"Create requested native slot");
+                // a centre point straight slot reads back as a straight slot; its geometry is checked downstream
+                Check((Slot.CreationType==Kind || (Kind==1 && Slot.CreationType==0)) && Math.Abs(Slot.Width-Width)<1e-8,"Native slot type "+Slot.CreationType+" width "+Slot.Width);
+                var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
+                Check(Segments.Length==5 && Segments.Count(Segment=>Segment.ConstructionGeometry)==1,"Native slot entity roster differs");
+                if(Kind==0) {
+                    var Centre=Segments.Single(Segment=>Segment.ConstructionGeometry);
+                    FixLine(Document,Centre);
+                    var Caps=Segments.Where(Segment=>!Segment.ConstructionGeometry && OptionalSketchInterface<ISketchArc>(Segment)!=null).ToArray();
+                    Check(Caps.Length==2,"Straight slot requires two arc caps");
+                    Document.ClearSelection2(true); Select(Caps[0]);
+                    SetName(Document.IAddDiameterDimension2(.04,.02,0),"width_mm",Width);
+                } else {
+                    foreach(var Segment in Segments) SketchRelation(Document,"sgFIXED",Segment);
+                }
+            } else if(Recipe=="center-rectangle") {
+                double Width=Millimetres(Params,"width_mm"), Height=Millimetres(Params,"height_mm");
+                Manager.AddToDB=false;
+                var Segments=Array(Manager.CreateCenterRectangle(0,0,0,Width/2,Height/2,0)).Cast<ISketchSegment>().ToArray();
+                Check(Segments.Length==6 && Segments.Count(Segment=>Segment.ConstructionGeometry)==2,"Create native centered rectangle and diagonals");
+                var Edges=Segments.Where(Segment=>!Segment.ConstructionGeometry).ToArray();
+                var Diagonal=Segments.First(Segment=>Segment.ConstructionGeometry);
+                Document.ClearSelection2(true); Origin(Document); Select(Diagonal,true); Document.SketchAddConstraints("sgATMIDDLE");
+                EdgeDimension(Document,Edge(Sketch,Edges,"XY",1,-Height/2),"width_mm",Width);
+                EdgeDimension(Document,Edge(Sketch,Edges,"XY",0,-Width/2),"height_mm",Height);
+            } else if(Recipe=="polygon") {
+                double Diameter=Millimetres(Params,"diameter_mm"), Radius=Diameter/2;
+                Manager.AddToDB=false;
+                var Segments=Array(Manager.CreatePolygon(0,0,0,Radius,0,0,6,false)).Cast<ISketchSegment>().ToArray();
+                var Circles=Segments.Where(Segment=>OptionalSketchInterface<ISketchArc>(Segment)!=null).ToArray();
+                var Edges=Segments.Where(Segment=>OptionalSketchInterface<ISketchLine>(Segment)!=null).ToArray();
+                Check(Circles.Length==1 && Edges.Length==6 && Circles[0].ConstructionGeometry,"Create native inscribed hexagon and circumcircle");
+                var Centre=SketchInterface<ISketchArc>(Circles[0]).IGetCenterPoint2();
+                SketchAnchor(Document,Centre);
+                var Vertex=Edges.SelectMany(EdgeValue=>new[]{SketchInterface<ISketchLine>(EdgeValue).IGetStartPoint2(),SketchInterface<ISketchLine>(EdgeValue).IGetEndPoint2()})
+                    .First(Point=>Math.Abs(Point.X-Radius)<1e-8 && Math.Abs(Point.Y)<1e-8);
+                SketchRelation(Document,"sgHORIZPOINTS",Centre,Vertex);
+                Document.ClearSelection2(true); Select(Circles[0]);
+                SetName(Document.IAddDiameterDimension2(Radius*1.5,Radius*1.5,0),"diameter_mm",Diameter);
+            } else if(Recipe=="line") {
                 double Length=NumberValue(Params,"length_mm");
                 var Segment=SketchLine(Document,0,0,.6*Length,.8*Length);
                 var Guide=SketchLine(Document,0,0,10,0,true);
@@ -137,6 +428,13 @@ public sealed partial class SolidWorksCapture
                 SketchChain(Document,new[]{new[]{0.0,0.0},new[]{30.0,0.0},new[]{40.0,20.0},new[]{10.0,20.0}},true);
             }
         } finally { Manager.AddToDB=Previous; }
-        EndSketch(Document,Sketch,"RecipeProfile");
+        if(Recipe=="sketch-3d") { EndRelation3D(Document,Sketch,"RecipeProfile"); return; }
+        var Owner=EndSketch(Document,Sketch,"RecipeProfile");
+        if(Recipe=="sk-linear-pattern") {
+            var Candidates=Dimensions(Owner).Where(Dimension=>Dimension.DrivenState==2 && Math.Abs(Dimension.SystemValue-Millimetres(Params,"spacing_mm"))<1e-8).ToArray();
+            Check(Candidates.Length==1,"Linear pattern spacing must have exactly one native driving dimension");
+            Candidates[0].Name="spacing_mm";
+            Check(Candidates[0].Name=="spacing_mm","Name the native linear pattern spacing driver");
+        }
     }
 }

@@ -41,8 +41,22 @@ def RecipeRules(CaseValue):
         "direction",
         "variant",
         "program",
+        "seed_height_mm",
+        "hole_depth_mm",
     }:
         raise ValueError("unknown reusable recipe option")
+    if "seed_height_mm" in Options:
+        Height = Options["seed_height_mm"]
+        if RecipeKey != "hole-support-qualification" or type(Height) not in (int, float) or not isfinite(Height) or not 6 <= Height <= 50:
+            raise ValueError("seed height qualification requires a finite hole seed height from 6 to 50 mm")
+    if RecipeKey == "hole-support-qualification" and "seed_height_mm" not in Options:
+        raise ValueError("hole support qualification requires an explicit seed height")
+    if "hole_depth_mm" in Options:
+        Depth = Options["hole_depth_mm"]
+        if RecipeKey != "hole-depth-qualification" or type(Depth) not in (int, float) or not isfinite(Depth) or not 2 <= Depth <= 8:
+            raise ValueError("hole depth qualification requires a finite blind depth from 2 to 8 mm")
+    if RecipeKey == "hole-depth-qualification" and "hole_depth_mm" not in Options:
+        raise ValueError("hole depth qualification requires an explicit blind depth")
     Parameters = {**Descriptor["defaults"], **Overrides}
     for ParamName, ParamValue in Parameters.items():
         Lower, Upper = Descriptor["domains"][ParamName]
@@ -55,9 +69,13 @@ def RecipeRules(CaseValue):
                 f"recipe parameter {ParamName} is outside its finite numeric domain"
             )
         Parameters[ParamName] = float(ParamValue)
+    if RecipeKey in ("pattern-linear", "pattern-circular") and Parameters["count"] not in ((2,3) if RecipeKey=="pattern-linear" else (3,4)):
+        raise ValueError("pattern count must be an admitted integer")
     Basis = Options.get("basis", "XZ" if Descriptor["operation"] == "revolve" else "XY")
     Direction = Options.get("direction", 1)
     Variant = Options.get("variant", "baseline")
+    if RecipeKey == "hole-depth-qualification" and Variant != "baseline":
+        raise ValueError("hole depth qualification only supports blind baseline")
     if not isinstance(Basis, str) or Basis not in Descriptor["basis"]:
         raise ValueError("reusable recipe does not support the selected basis")
     if type(Direction) is not int or Direction not in Descriptor["direction"]:
@@ -67,9 +85,11 @@ def RecipeRules(CaseValue):
         or Variant not in ("baseline", "units-inch", "midplane-wall", "tangent-chain-off", "through-all")
         or (Variant == "midplane-wall" and RecipeKey != "extrude-thin")
         or (Variant == "tangent-chain-off" and RecipeKey != "fillet-constant")
-        or (Variant == "through-all" and RecipeKey != "hole-simple")
+        or (Variant == "through-all" and RecipeKey not in ("hole-simple", "hole-support-qualification"))
     ):
         raise ValueError("reusable recipe does not implement the selected variant")
+    if "minor_mm" in Parameters and Parameters["minor_mm"] >= Parameters["major_mm"]:
+        raise ValueError("ellipse minor radius must be below major radius")
     if (
         "inner_radius_mm" in Parameters
         and Parameters["inner_radius_mm"] >= Parameters["outer_radius_mm"]
@@ -82,10 +102,15 @@ def RecipeRules(CaseValue):
         raise ValueError(
             "two direction revolution angles must sum to at most 360 degrees"
         )
+    NormalOptions = {"basis": Basis, "direction": Direction, "variant": Variant}
+    if "seed_height_mm" in Options:
+        NormalOptions["seed_height_mm"] = float(Options["seed_height_mm"])
+    if "hole_depth_mm" in Options:
+        NormalOptions["hole_depth_mm"] = float(Options["hole_depth_mm"])
     return {
         "recipe": RecipeKey,
         "parameters": Parameters,
-        "options": {"basis": Basis, "direction": Direction, "variant": Variant},
+        "options": NormalOptions,
     }, Descriptor
 
 
@@ -135,6 +160,8 @@ def DocumentRules(CaseValue):
     if not isinstance(Options, dict) or set(Options) - {"program"}:
         raise ValueError("unknown document recipe option")
     Parameters = {Name: TypedValue(Name, Spec, Overrides.get(Name, Spec["default"])) for Name, Spec in Specs.items()}
+    if CaseValue["recipe"] in ("assembly-parallel-face-qualification", "assembly-coincident-face-qualification", "assembly-concentric-face-qualification", "assembly-perpendicular-face-qualification") and any(Parameters[Name]["value"] != Specs[Name]["default"] for Name in ("first_component", "second_component")):
+        raise ValueError("assembly face fixture requires its pinned component cases")
     Prerequisites = []
     for Name, Spec in Specs.items():
         if Spec["type"] == "document" and Parameters[Name]["value"] not in Prerequisites:

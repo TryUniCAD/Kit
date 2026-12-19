@@ -90,6 +90,38 @@ describe the limits. No selection promotes a decoder rule.
 
 ## Existing operation projections
 
+[Fillet tangent propagation](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/FilletTangentPropagation.md) reads the loader-owned switch and prepares guarded contrast controls.
+
+[Adjacent-tangent fillet fixture](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/AdjacentTangentFilletFixture.md) describes the generated witness for a rebuild that traverses a line?arc?line tangent chain.
+
+The [owned tangent fixture capture procedure](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/OwnedTangentFilletCapture.md) covers admission, the fixed allowance, and the separately owned author and reopen phases.
+
+The [working tangent fixture bridge](../../Changes/Research/Inference/Offsets/WorkingTangentFixture.md) connects a pinned working-file challenge to that fixture and records the request when capture is held.
+
+The [sharp-exit tangent counterexample](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/TangentSharpExitChallenge.md) checks whether an established tangent chain stops at a subsequent sharp junction.
+
+The [working tangent switch comparison](../../Changes/Research/Inference/Offsets/WorkingTangentComparison.md) ranks frozen bit candidates against sealed ordinary fillet controls.
+
+The [ordinary tangent dispatch cycle](../../Changes/Research/Inference/Offsets/WorkingTangentDispatch.md) can submit and consume those three requests through the configured capture owner and its fixed allowance.
+
+The [independent tangent qualification handoff](../../Changes/Research/Inference/Offsets/WorkingTangentQualification.md) prepares and checks three fresh saved-switch controls after sealed ordinary discovery.
+
+The [tangent holdout capture cycle](../../Changes/Research/Inference/Offsets/WorkingTangentValidationDispatch.md) can resume those requests through their fixed native owner allowance.
+
+The [qualified working tangent projection](../../Changes/Research/Inference/Offsets/WorkingQualifiedTangent.md) binds the saved switch qualification to each strict single-edge fillet source.
+
+[Boss direction state](../../Changes/Research/Workers/SolidWorks/Extrusions/BossDirectionState.md) reads the native two-direction switch on a typed source owner and preserves the single-direction midplane mode.
+
+[Working start-offset reversal](../../Changes/Research/Inference/Offsets/WorkingOffsetSwitch.md) records the typed start switch alongside the independently saved extrusion direction in a strict working read.
+
+The [crossed-offset dispatch cycle](../../Changes/Research/Inference/Offsets/WorkingOffsetDispatch.md) can submit and consume one admitted reversed-start, forward-extrusion control through the existing capture owner.
+
+The [independent offset qualification handoff](../../Changes/Research/Inference/Offsets/WorkingOffsetQualification.md) prepares and checks three new cases after sealed crossed-offset discovery.
+
+The [offset holdout capture cycle](../../Changes/Research/Inference/Offsets/WorkingOffsetValidationDispatch.md) can submit that frozen roster through a fixed native owner allowance.
+
+The [qualified working offset projection](../../Changes/Research/Inference/Offsets/WorkingQualifiedOffset.md) binds the sealed qualification to each strict source and its typed XY rectangle Boss.
+
 For tied draft angles the discovery worker consults the retained operation
 reader. Inspect operation_field and reader_location alongside remaining
 candidates in edit_contrasts. [Projection evidence](../../Changes/Research/Workers/SolidWorks/Documents/RetainedEditProjection.md)

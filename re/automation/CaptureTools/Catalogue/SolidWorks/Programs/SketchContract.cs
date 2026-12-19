@@ -13,6 +13,40 @@ using System.Linq;
 public sealed partial class SolidWorksCapture
 {
     static readonly Dictionary<string,string[]> SketchParameters=new Dictionary<string,string[]> {
+        {"sk-mirror",new string[0]},
+        {"sk-dynamic-mirror",new string[0]},
+        {"sk-linear-pattern",new[]{"spacing_mm"}},
+        {"sketch-3d",new string[0]},
+        {"spline",new string[0]},
+        {"sketch-planar",new[]{"base_mm","height_mm"}},
+        {"sk-segment",new string[0]},
+        {"sk-circular-pattern",new string[0]},
+        {"sk-path",new string[0]},
+        {"sk-chamfer",new string[0]},
+        {"sk-fillet",new[]{"radius_mm"}},
+        {"sk-trim",new string[0]},
+        {"sk-extend",new string[0]},
+        {"sk-split",new string[0]},
+        {"sk-move",new string[0]},
+        {"sk-copy",new string[0]},
+        {"sk-rotate",new string[0]},
+        {"sk-scale",new string[0]},
+        {"dim-arc-length",new[]{"arc_length_mm"}},
+        {"dim-ordinate",new string[0]},
+        {"dim-driven",new[]{"width_mm","height_mm"}},
+        {"dim-linked",new[]{"len_mm"}},
+        {"dim-tolerance",new string[0]},
+        {"dim-angular",new[]{"angle_deg"}},
+        {"dim-radius",new[]{"radius_mm"}},
+        {"ellipse",new[]{"major_mm","minor_mm"}},
+        {"partial-ellipse",new string[0]},
+        {"parabola",new string[0]},
+        {"straight-slot",new[]{"width_mm"}},
+        {"centerpoint-straight-slot",new string[0]},
+        {"three-point-arc-slot",new string[0]},
+        {"centerpoint-arc-slot",new string[0]},
+        {"center-rectangle",new[]{"width_mm","height_mm"}},
+        {"polygon",new[]{"diameter_mm"}},
         {"line",new[]{"length_mm"}},
         {"midpoint-line",new[]{"length_mm"}},
         {"sketch-point",new[]{"x_mm","y_mm"}},
@@ -30,6 +64,40 @@ public sealed partial class SolidWorksCapture
         {"tangent-arc",new string[0]},
     };
     static readonly Dictionary<string,string> SketchPins=new Dictionary<string,string> {
+        {"sk-mirror","bd0a492cc37c67230d9a546b9a4ac9b9eaa0e16573c67db339e5081f6d196009"},
+        {"sk-dynamic-mirror","9e0183c6a4c1265d97eb08f4273a51a71d67e6e3277b8f2902a9c8058ceaa53d"},
+        {"sk-linear-pattern","ff576c169549e2948e9a2e91c4b1bd3191226e7fad86e99d5b151bc93dad6068"},
+        {"sketch-3d","af909469586ea65ea6ff6877c452520a41e416355e4af1e73f6afbdd1b898e01"},
+        {"spline","2419f6280c3e729dd71da8e64d256246be9b95f4cd82afce7ad944c67bdd1869"},
+        {"sketch-planar","8f909cff9ec1b4d2922390a07fc0cf1e3563d9e2ae41fb3cab06c32b6383dbef"},
+        {"sk-segment","4583b88e82c9015605a21b00694b619af247fa4d7b379ce8ef34a0bb98424a7d"},
+        {"sk-circular-pattern","529ed9495504b57a23ce031615270a829a8c91967833bf46e85070617e4fb406"},
+        {"sk-path","1b0235ed9d57bd855ee7ce32ae6f8fcffb1afa294f3ee157b3431a6655df8434"},
+        {"sk-chamfer","af9d02c181a0bdf23f333e8f4a93bd1d820200e96fd19f40b8351b8c74190462"},
+        {"sk-fillet","232a5df4997756ab600419d6734cdd5d2bcff9069d8de6fbc5eebca5b54fb231"},
+        {"sk-trim","637dd33c1e8d0770d6efc555dc19c21a0b5d697d7b2eed37d4ab3424e2e42055"},
+        {"sk-extend","a19332a18e6c301a17491e82a1b4491a1dad592d5606b831d754c579514ba3b1"},
+        {"sk-split","73e5b65829313d0212bf3a2f314173fc5c1a22031ffc8f72a43d8c0ff9f23293"},
+        {"sk-move","8c68e1f906cf3f98d311e53ec340d776dd328fa4ce2ed11a95f8468805625a9b"},
+        {"sk-copy","dbc842c5c11e4c491d98e7145f8983ccb5df1ba7c0d9b1599cd19c82bd53a55e"},
+        {"sk-rotate","5c1f59d7609159df7c4b2dce105880e6196a38dba37167a36d6acea63c9120f6"},
+        {"sk-scale","5e272236d1875972650193785784733605ebca9a1b6be799388487f6e8dbe097"},
+        {"dim-arc-length","4aa86a7d29ed573452ccaf37586e21a290b73d3fe5a730f7d11412459dd7faac"},
+        {"dim-ordinate","4c08f99639c2e146e89930d8206d75ac3893d6254c2c14b382b113b7c4b2c588"},
+        {"dim-driven","aea679f71fa4383fd0a6a082e22754a6e1e485827726bca5ebb00ddd00b011da"},
+        {"dim-linked","d5a07ed8c0367e4a0171f8053adefdab55800c3a8726d9464e8b36393e3b6d0f"},
+        {"dim-tolerance","4b0db04791540c838b8e51f338b1ecc9671a11734fae0e3ae1d55a39b0407c06"},
+        {"dim-angular","95261e4d699eb2d376140b1f38d4b6e07627d94879898164f531c9e328e5baa5"},
+        {"dim-radius","785de4d08d86d92b2e49176f98fbbf07df463b14521b3058386e33b818101872"},
+        {"ellipse","0bbab1ced3578ac30be7afd1bf7a774da184c5ae0fc8d88d48f5a812fa4998e8"},
+        {"partial-ellipse","300e421c9ffbd78058a044339e8e259a1d5d787c0521229e61da33934b7a2808"},
+        {"parabola","76a8752669f3add96884e4dff9bc1d352653325d9e16f74584c4991bada9ca48"},
+        {"straight-slot","639bf137da45b4f07f4732aed788a689ad55ea84705e9863da36157e3610d595"},
+        {"centerpoint-straight-slot","87c89dff20d7560cdb1d1d1c2e86e70c0c35079b0fe353e8c30a821d27b3a4f3"},
+        {"three-point-arc-slot","77702805266ac0ef821feaa49b5b0a8dfeb5b89d8fb4a9c46105abeaa0bd5833"},
+        {"centerpoint-arc-slot","e8dfb35685c13525a567223a9f5e5e6015f8f76cd424973187c881e734d6b98f"},
+        {"center-rectangle","d0ebd83fd10627069b2508af2019434f3a5afafe9eb8fac59e08fff4bf7b5f9d"},
+        {"polygon","38f2758a053b031210ebcaf6674d90552a6d782827eb447cf0324b416fe78633"},
         {"line","4a83e501e289c2a2e1a51cfd475bdd8a1ad57b3d6bf4e3470cf27c14adef2194"},
         {"midpoint-line","270a043270c77a27f0e986cbad7562314809973f2c70b1d878efee77626110f7"},
         {"sketch-point","6e819d1205072d21e68b224d8d3dd1a41b34051d8900a9f8f0e6846a05f6277d"},
@@ -56,9 +124,9 @@ public sealed partial class SolidWorksCapture
         Check(Program.Keys.OrderBy(Name=>Name).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"}),"Invalid sketch program fields");
         Check(Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null,"Invalid standalone sketch schema or seed");
         var Profile=MapValue(Program["profile"]); var Operation=MapValue(Program["operation"]);
-        Check(Profile.Count==5 && TextValue(Profile,"kind")=="sketch_geometry" && TextValue(Profile,"support")=="plane"
-            && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Invalid standalone sketch support");
         string Recipe=TextValue(Profile,"recipe"); string[] Names;
+        Check(Profile.Count==5 && TextValue(Profile,"kind")=="sketch_geometry" && TextValue(Profile,"support")== (Recipe=="sketch-3d"?"space":"plane")
+            && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Invalid standalone sketch support");
         Check(SketchParameters.TryGetValue(Recipe,out Names) && TextValue(Program,"recipe_sha256")==SketchPins[Recipe],"Unbound standalone sketch recipe source");
         Check(Operation.Count==3 && TextValue(Operation,"kind")=="sketch" && TextValue(Operation,"effect")=="none"
             && TextValue(Operation,"feature_name")=="RecipeProfile","Invalid standalone sketch operation");
@@ -68,6 +136,11 @@ public sealed partial class SolidWorksCapture
             double Value=NumberValue(Params,Name); var Binding=MapValue(Bindings[Name]);
             Check(Value>=1 && Value<=1000 && Binding.Count==2 && TextValue(Binding,"owner")=="RecipeProfile" && TextValue(Binding,"field")=="profile."+Name,"Invalid sketch driver binding or domain");
         }
+        if(Recipe=="sk-linear-pattern") Check(NumberValue(Params,"spacing_mm")>=5 && NumberValue(Params,"spacing_mm")<=100,"Linear pattern spacing outside supported domain");
+        if(Recipe=="sk-fillet") Check(NumberValue(Params,"radius_mm")<=9,"Sketch fillet radius exceeds supported domain");
+        if(Recipe=="dim-arc-length") Check(NumberValue(Params,"arc_length_mm")<=60,"Arc-length exceeds supported sweep");
+        if(Recipe=="dim-angular") Check(NumberValue(Params,"angle_deg")<=179,"Angular dimension exceeds supported range");
+        if(Recipe=="ellipse") Check(NumberValue(Params,"minor_mm")<NumberValue(Params,"major_mm"),"Ellipse axes must remain strictly ordered");
         Check(Array(Program["edits"]).Length==Names.Length,"Sketch program omits independent edits");
         Check(Array(Program["variants"]).Length<=1,"Sketch program has unexpected variants");
     }

@@ -497,9 +497,8 @@ Use [conditional cut replay](../../Changes/Research/Supervisor/Catalogue/Integra
 for P04 bundles with both blind and through-all terminations. The research
 comparison keeps the original registry admission unchanged.
 
-Use [conditional cut challenge planning](../../Changes/Research/Supervisor/Catalogue/Integration/CutChallenges.md)
-to test new P04 inputs against the measured conditional contract while keeping
-the frozen blind-depth rule held.
+Use [automatic conditional P04 controls](../../Changes/Research/Supervisor/Catalogue/Integration/AutomaticConditionalCutControls.md)
+to prepare disjoint controls when the held rule matches the retained conditional evidence.
 
 ## Discovery and control exposure
 
@@ -547,3 +546,222 @@ Unconfirmed exit still blocks launches, and successful sibling evidence remains 
 See [owned attachment recovery](../../Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md) for diagnostic compatibility, evidence limits, and pinned-source deployment requirements.
 
 The consolidated startup recovery policy and its evidence boundary are described in [Startup Capture Consolidation](../../Changes/Research/Operations/StartupCaptureConsolidation.md) and [Startup Exit Evidence and Recovery](../../Gotchas/Research/Supervisor/Runtime/StartupExitEvidenceBoundary.md). Interrupted or unconfirmed startup failures do not qualify clean recovery batches; the native and deployment conditions remain separate.
+
+Omit the comparison report to enable [automatic radius evidence selection](../../Changes/Research/Workers/SolidWorks/Documents/AutomaticRadiusEvidence.md).
+
+[Automatic radius reservation](../../Changes/Research/Workers/SolidWorks/Documents/AutomaticRadiusReservation.md) removes the need to enter a learned digest in advance.
+
+[Midplane sweep learning](../../Changes/Research/Workers/SolidWorks/Documents/MidplaneSweepLearning.md) uses the guarded pair workflow for revolve angles.
+
+[Working sweep comparisons](../../Changes/Research/Workers/SolidWorks/Documents/WorkingSweepComparisons.md) identify native comparisons and validation replays in the same batch.
+
+[Working property inspection](../../Changes/Research/Workers/SolidWorks/Documents/WorkingMassProperties.md) decodes empty text scopes and compares saved mass values with native checkpoints.
+
+[Mass rule reload](../../Changes/Research/Workers/SolidWorks/Documents/MassRuleReload.md) covers publication reuse and automatic native measurement lookup.
+
+[Assembly working queue](../../Changes/Research/Workers/SolidWorks/Documents/AssemblyWorkingQueue.md) describes automatic component intake and child holds.
+
+[Competing extrusion controls](../../Changes/Research/Workers/SolidWorks/Extrusions/ExtrusionControlComparison.md) retain offline comparisons even when native capture is held.
+
+[Up-to-plane references](../../Changes/Research/Workers/SolidWorks/Extrusions/UpToPlaneReference.md) describes the provisional local datum recovery and the outstanding native retarget controls.
+
+[Boss Merge Result](../../Changes/Research/Workers/SolidWorks/Extrusions/BossMergeResult.md) identifies the authored native flag and its byte span on supported boss layouts.
+
+[Extrusion dimension learning](../../Changes/Research/Workers/SolidWorks/Extrusions/ExtrusionDimensionLearning.md) covers owner-local field candidates and retained challenges.
+
+[Extrusion counterexample selection](../../Changes/Research/Workers/SolidWorks/Extrusions/ExtrusionCounterexampleSelection.md) ranks additional training cases and records exhaustion of unchanged evidence.
+
+[Working extrusion reservations](../../Changes/Research/Workers/SolidWorks/Extrusions/WorkingExtrusionReservations.md) explains inactive ownership, restart and sealed evidence intake.
+
+[Competing extrusion admission](../../Changes/Research/Workers/SolidWorks/Extrusions/CompetingExtrusionAdmission.md) reports whether exact reserved controls are disjoint, owned and held by the native guard.
+
+[Guarded working cycle](../../Changes/Research/Workers/SolidWorks/Extrusions/GuardedWorkingCycle.md) describes the two owner profiles, working SDK isolation and current holds.
+
+For parked P04 cases, follow [measured cut recovery](../../Changes/Research/Workers/SolidWorks/Extrusions/MeasuredCutRecovery.md) before resuming the owner.
+
+For source build attribution see [working build receipts](../../Changes/Research/Workers/SolidWorks/Extrusions/WorkingBuildReceipts.md).
+
+For an explicitly precharged held catalogue cohort, the opt-in [capture claim fence](../../Changes/Research/Inference/Capture/PrechargedCaptureClaimFence.md) limits claims to named original jobs and one attempt each. It does not release supervisor holds or replace native admission checks. Use a controller revision that includes the fence.
+
+See [measured timeline owners](../../Changes/Research/Workers/SolidWorks/Extrusions/MeasuredTimelineOwners.md) for per-source feature type comparisons and [cut admission](../../Changes/Research/Workers/SolidWorks/Extrusions/DisjointCutAdmission.md) for validation holds.
+
+See [timeline class learning](../../Changes/Research/Workers/SolidWorks/Extrusions/TimelineClassLearning.md) for the training split, candidate fields and sketch-only checks.
+
+See [working owner transfer](../../Changes/Research/Workers/SolidWorks/Extrusions/WorkingOwnerTransfer.md) for per-file sketch, mirror and extrusion results.
+
+For pinned dependency lookup and child receipts see [working component libraries](../../Changes/Research/Inference/Assemblies/WorkingComponentLibraries.md).
+
+For working SOLIDWORKS assemblies, inspect the [placement receipt](../../Changes/Research/Inference/Assemblies/WorkingAssemblyPlacementReceipt.md) beside the document. The command compares saved transforms and reports selector counts. Missing selectors leave mate topology unresolved even when both placements and component metadata agree.
+
+For typed fillets, see [working tangent challenges](../../Changes/Research/Inference/Offsets/WorkingTangentChallenges.md). The working command selects opposite switch settings independently of radius learning and leaves capture ownership with the supervisor.
+
+For strict working parts, [working property scopes](../../Changes/Research/Inference/Working/WorkingPropertyScopes.md) explains how to distinguish decoded empty fields from missing fields. Check property_read.attached before consuming these scopes.
+
+For a measured constant fillet replay, follow the [working radius model](../../Changes/Research/Inference/Working/WorkingRadiusModel.md) link in this guide and the measured radius path in Results.txt. RadiusModel.json carries the precise field while document.json retains the original reader result.
+
+For bosses and face-supported cuts, inspect [working sketch projections](../../Changes/Research/Bosses/AutomaticFeatureRectangleProjection.md). The working command preserves typed sketch equations and links in feature_rectangles. A provisional sketch cannot authorize native publication.
+
+For missing written scopes, [compile the fork draft cases](../../Changes/Research/Inference/Authoring/OfflineDraftCases.md) to obtain the proposed variation and refusal inputs. Keep these out of the native queue. For working fillet controls the [fixture bridge](../../Changes/Research/Inference/Offsets/WorkingTangentFixture.md) now runs automatically after challenge planning. With no dedicated owner it records a held request.
+
+[Shared route refill](../../Changes/Research/Inference/Capture/SharedRouteRefill.md) uses distinct grid identities for compatible catalogue features. A parked primary remains excluded across its aliases.
+
+[Working revolve profiles](../../Changes/Research/Inference/Sketches/WorkingRevolveProfiles.md) retain source-bound geometry, provisional dimensions and a separate selected-axis status. For extrusions inspect offset_switches in the working receipt independently of the direction flag.
+
+To [resume a working read](../../Changes/Research/Inference/Working/StrictWorkingResume.md), pass --resume with its run directory using the original configuration and runner revision. A second owner is refused. Recovered part metadata is checked separately from fresh learning and admission.
+
+Working runs with automatic learning show [local hole geometry and offset challenges](../../Changes/Research/Inference/Holes/WorkingHoleAndOffset.md). The measured center applies only to the exact retained source. OffsetChallenge.json records a plan without authorizing capture.
+
+[Working feature controls](../../Changes/Research/Inference/Capture/WorkingFeatureControls.md) describes typed operation checks and independent support planning.
+
+[Assembly fixation discovery](../../Changes/Research/Inference/Assemblies/AssemblyStateLearning.md) covers automatic case generation, controller handoff and comparison of reciprocal fixed and floating edits.
+
+### Working assembly controls
+
+Set learning.assembly_staging_host to the path and sha256 of a serial fresh-process host in the working configuration. Inspect assembly_challenge.controller in Documents.json for the durable queue and attempts. Resume the original run with --resume. Staging grants no native allowance. See [assembly staging](../../Changes/Research/Inference/Assemblies/AssemblyStateController.md).
+
+Use [assembly reservation](../../Changes/Research/Inference/Assemblies/AssemblyReservation.md) for a fixed four-case owner policy. Individual batch charges are rejected for this queue.
+
+The [assembly owner handoff](../../Changes/Research/Inference/Assemblies/AssemblyOwnerHandoff.md) attaches a pre-existing fixed policy through learning.assembly_staging_host.owner_policy. With no policy configured the runner only stages jobs.
+
+[Working hole depth and radius replay](../../Changes/Research/Inference/Working/WorkingDepthAndRadius.md) describes the four-role depth challenge and proof-bound validation retries. Inspect the depth challenge in Documents.json and the separate RadiusModel.json for qualified fillets.
+
+[Working batch checkpoint order](../../Changes/Research/Inference/Working/WorkingBatchReadAhead.md) describes the two-pass working command. Review the final report after all inputs have been read and learning has run.
+
+[Scalar batch routing](../../Changes/Research/Inference/Working/WorkingScalarBatch.md) describes the shared training pass, per-source checks and held outcomes when evidence changes.
+
+[Exclusive native hole capture](../../Changes/Research/Inference/Holes/HoleCaptureOwnership.md) describes the shared application owner across support, depth and termination qualification.
+
+When a termination challenge is prepared, the working runner checks the hole model against the strict source and document hashes. Inspect hole_models in the report and hole_model in the part receipt for provisional fields or a hold. The command displays the artifact name or hold reason. This step authorizes no capture.
+
+The runner records tangent_projection and offset_projection separately from provisional switches. Each linked row must match the source path, strict document and projection digest. Through-all hole models need termination evidence but can omit blind depth.
+
+The batch learner replays each exact independent case once per batch after successful verification. Every target still runs its own paired decoder processes and checks the live exposure ledger. Hole recovery retains both capture claim checks. The model now waits for support replay before binding a provisional frame.
+
+Use `learning.tangent_fixture_variant` to select `smooth` or `sharp_exit` under the same owner allowance. The hole learner challenges the saved schema-1 end mode against native simple blind and through-all controls. Inspect the per-feature `hole_ends` receipt even when learning is disabled. Inspect hole_termination_challenge for separate validation needs.
+
+Use the [combined hole qualification owner](../../Changes/Research/Inference/Working/WorkingQualificationOwners.md) for a shared pinned capture policy. The working runner schedules P04 face calibration separately. Inspect `face_calibration_cycle` for holds and proof status. Neither profile grants capture permission on its own.
+
+Source attestation checks the active sketch, hole and face capture configurations in batches. A matching report locates evidence only. Reopening checks and the pinned owner claim remain required.
+
+A saved blind hole provides `depth_m`, `depth_mm` and typed parameter provenance under `hole_ends`. Through-all has no blind depth. Inspect `depth_hold` if only the ending could be decoded. Independent approval still needs varied native controls.
+
+Use [working mate sources](../../Changes/Research/Inference/Assemblies/WorkingMateSources.md) to trace assembly endpoints to component documents. A linked endpoint may refer to a component with holds. Inspect `hole_supports` for saved sketch-hole support references independently of native face validation.
+
+Inspect `hole_diameters` for direct stored radial dimensions and `diameter_owner` on corroborated scalar results. A conflicting value or location holds the learned field.
+
+[Working simple hole fields](../../Changes/Research/Inference/Holes/WorkingSimpleHoleFields.md) are attached on the feature timeline under `solidworks.research_simple_hole` when the end and dimension share one source, owner and sketch. The original feature definition and qualification metadata remain intact.
+
+Run RunSolidWorks.py on a supported simple-hole part and inspect
+`solidworks.research_simple_hole.placement` in the feature timeline.
+The center uses model millimetres and the unit bore axis points into material.
+A placement hold preserves independently decoded dimensions. These fields
+remain provisional. Fresh and resumed reads at 2fa209e202 recovered the
+same center and axis for blind and through-all controls. Both retained the
+SDK text-property warning.
+
+Strict RunSolidWorks.py reads record the SDK empty-manager information
+message in `recovered_diagnostics` after attaching verified empty file,
+cut-list and configuration scopes. The original document diagnostic remains.
+Only this exact resolved message leaves the retry queue. At 944805aa34
+the blind and through-all controls both completed fresh and resumed reads
+with exit zero and no pending retries with learning disabled. Native
+qualification and publication remain separate.
+
+Run RunSolidWorks.py with a learning configuration. When a matching
+scalar model can read the source but its native build is unverified,
+inspect `scalar_proposal` in Documents.json and the adjacent per-document
+ScalarProposal.json. The latter records the assumed build, rule, fields,
+source, document and validation pins. It cannot authorize publication,
+training or registry admission. A new measurement is still needed.
+
+At 0f16464e48 a modified compression padding bit preserved all uncompressed
+streams in the simple-hole control but changed its source digest. The
+runner returned exit 3 with a held diameter candidate, matching artifact
+digest and no qualified projection.
+
+At a71bcd0764 fresh and resumed strict reads located both simple-hole
+endings through the owning graph root and retained depth only for the
+blind cut. Both roots were terminal. The CircularProperties replay kept
+different file and configuration KitRevision values. Its circular projection
+and native record diagnostics still block completion.
+
+Assembly phase measurements now include mate endpoint identities where
+available. No mate-bearing fixture has run natively. Surface, thin and cut
+sweeps have offline qualification builders. Native acceptance remains open.
+
+Run RunSolidWorks.py with learning enabled to compare a retained extrusion
+against its training checkpoint. Inspect `extrusion_candidates` for the
+source, owner, document, native measurements in metres and any differences.
+A mismatch holds the model before validation planning. Matches remain
+training evidence only. Two-direction blind ends also expose both parameters
+and byte spans on `solidworks.research_two_direction` in the feature timeline.
+
+At 1e73d9831b a two-direction boss matched 10 and 5 mm. An offset boss
+matched 4.1875 mm depth and 5 mm offset magnitude. The mixed run exited
+3 with five holds including independent qualification and offset controls.
+
+When assembly mates link to their component documents, learning prepares
+parallel-face endpoint controls in MateControls.json. Resume checks both
+role plans and their working source bindings before reuse. This calibration
+cannot determine the original mate types or authorize capture. At 86e9dfaa60
+the planner reused both plans on a three-mate assembly and refused a changed
+validation plan. The coincident fixture is available separately.
+
+Sketch block definition and instance builders and three guided pattern
+builders passed offline compilation. Native solving and reopen remain open.
+
+For a supported thin boss, RunSolidWorks.py binds the timeline length
+to D1 after checking the native owner, dimension identities and byte
+spans. Inspect `solidworks.research_thin_extent` for the previous generic
+length, both wall values and signed extents. Secondary wall activity and
+independent editing remain unqualified. The working reader names the
+operation Extrusion while the native measurement calls it ExtruThin.
+
+At 74dbaf928a all four strict real controls returned 10 mm axial depth.
+Three had reported 2 mm in the generic length attribute. After correcting
+the native type comparison at de321a91f0, replay against the four retained
+training checkpoints matched the three lengths. Substituting the first
+wall value for depth held the model in every case. This comparison does
+not independently qualify the learned rule.
+
+At f776ed120f the linked three-mate assembly selected coincident control
+plans and reused them on resume. A changed validation plan was refused.
+Concentric and perpendicular fixtures and helix, spiral and XYZ curve
+builders passed offline compilation. No new native solver or reopen
+measurements were made.
+
+RunSolidWorks.py reports a derived up-to-plane extent in Results.txt
+and attaches `solidworks.research_plane_extent` to the timeline owner.
+The support, profile and end reference must agree. The derived length
+does not populate the absent driving depth. At 14c8c8b601 four real
+controls returned 20, 30, 20 and 20 mm with no authored depth.
+
+The full learning runner at cf28b4aafb matched four thin boss checkpoints
+using their native ExtruThin identity. The four results remain held for
+independent qualification.
+
+When RunSolidWorks.py learns extrusion dimensions that agree with the
+working file's native training checkpoint, it can replay the frozen pair
+of qualification plans while the capture owner is stopped. This runs
+the pinned guard and capture planners offline. It requires disjoint,
+reserved inputs and no live controller attempts. Inspect the corresponding
+entry in `Challenges.json` under `extrusions.intents`. A compatible proof
+does not authorize native execution. A failed comparison stops repeat
+attempts for unchanged replay inputs.
+
+RunExtrusionPairs.py reproduced the two thin-boss plans from the
+cf28b4aafb replay on guard 3d6f8f40a9 and capture 8f0791af90. The second
+pass reused the cached proof. Both runs retained the native scope and
+allowance holds with no dispatch.
+
+At 031edfaaf6 the strict fillet command retained R3.75 as displayed
+text while binding D1 and the feature radius to the exact 3.7536 mm
+stored value. SDK JSON round-trip and learned radius owner replay
+agreed on the live value and offset 16602. Edge identity remains open.
+At e29ee62f3a MatePlacements.json retained six component matrices from
+the three-mate control. These describe occurrence placements only.
+
+At d9e70c3a45 three symmetric boss controls decoded to 10 mm total
+and 5 mm on each side. At 88cf78ef75 the assembly placement audit
+matched two declared mate classes and retained one unresolved reference.
+Neither measurement establishes independent qualification or mate topology.

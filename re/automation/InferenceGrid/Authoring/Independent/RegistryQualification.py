@@ -1,0 +1,595 @@
+# SPDX-License-Identifier: MIT
+"""Qualify every parametric registry recipe through one planned capture and binding learner."""
+import json
+import math
+import os
+import sqlite3
+import subprocess
+import sys
+import time
+from contextlib import closing
+from dataclasses import fields, is_dataclass
+from hashlib import sha256
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[5]
+ROLES = ("training_a", "training_b", "validation_a", "validation_b")
+ADMISSION = "no eligible progress-qualified successor cohort"
+
+
+# ownership checks fail closed with the exact reason
+def Require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+# hashes give stable identities for plans batches and receipts
+def Digest(value):
+    return sha256(json.dumps(value, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
+# pinned inputs must not be redirected or edited under the owner
+def Load(path, pin=None):
+    Require(path.resolve(strict=True) == path.absolute(), "redirected input: " + path.name)
+    raw = path.read_bytes()
+    Require(pin is None or sha256(raw).hexdigest() == pin, "input changed: " + path.name)
+    return json.loads(raw)
+
+
+# evidence files are written once and never replaced
+def WriteNew(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as stream:
+        json.dump(value, stream, indent=2, sort_keys=True, allow_nan=False)
+
+
+# progress files are replaced atomically while observers hold brief read locks
+def Publish(path, value):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False), encoding="utf-8")
+    for attempt in range(20):
+        try:
+            return os.replace(temporary, path)
+        except PermissionError:
+            time.sleep(0.5)
+    os.replace(temporary, path)
+
+
+# a checkout is trusted only at its pinned clean revision
+def Clean(root, revision):
+    head = subprocess.check_output(["git", "-C", root, "rev-parse", "HEAD"]).decode().strip()
+    dirty = subprocess.check_output(["git", "-C", root, "status", "--porcelain", "--untracked-files=all"])
+    Require(head == revision and not dirty, "checkout changed: " + str(root))
+
+
+# the owner runs only while the main cohort guard is settled and idle
+def Admitted(guard, raw):
+    Require(not (guard / "Stop.json").exists(), "native capture stopped by the owner")
+    Require((guard / "Status.json").read_bytes() == raw, "guard status changed")
+    state = json.loads(raw)
+    Require(state["status"] in ("settled", "failed") and not state["pending_capture_batches"]
+            and state.get("reason") == ADMISSION and not state.get("adopted_supervisors"), "native owner boundary changed")
+    for entry in state["cohorts"]:
+        ledger = Path(entry["run"]) / "Store/ledger.sqlite3"
+        with closing(sqlite3.connect(ledger.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
+            Require(not db.execute("select 1 from attempts where ended is null limit 1").fetchone(),
+                    "controller still owns a live attempt")
+    return state
+
+
+# the scope binds the owner config guard host reader and capture checkout
+def Scope(config):
+    settings = Load(config)
+    guard_path = Path(settings["guard"]).resolve(strict=True)
+    guard = Load(guard_path, settings["guard_sha256"])
+    Require(guard.get("registry_qualification_capture_authorized") is True, "registry capture not authorized")
+    output = Path(settings["output"])
+    output.mkdir(parents=True, exist_ok=True)
+    raw = (guard_path.parent / "Status.json").read_bytes()
+    scope = dict(settings=settings, config=config, config_raw=config.read_bytes(), guard_path=guard_path,
+                 guard=guard, status_raw=raw, output=output.resolve(strict=True),
+                 root=Path(guard["capture_root"]).resolve(strict=True), revision=guard["capture_revision"],
+                 host=Load(Path(guard["host"]).resolve(strict=True), guard["host_sha256"]),
+                 reader=Path(settings["reader"]).resolve(strict=True), budget=guard["registry_qualification_budget"])
+    Require(scope["root"] == ROOT, "owner must run from the capture checkout")
+    Check(scope)
+    return scope
+
+
+# every native step rechecks the whole admission boundary
+def Check(scope):
+    Require(scope["config"].read_bytes() == scope["config_raw"], "owner config changed")
+    Load(scope["guard_path"], scope["settings"]["guard_sha256"])
+    Admitted(scope["guard_path"].parent, scope["status_raw"])
+    Clean(scope["root"], scope["revision"])
+    Clean(scope["reader"], scope["settings"]["reader_revision"])
+
+
+# planned values stay near the known good default inside the declared domain
+def Value(builder, name, seed, index, position):
+    low, high = builder["domains"][name]
+    default = builder["defaults"].get(name)
+    if builder["units"].get(name) == "count":
+        return int(low + (seed + index) % (int(high) - int(low) + 1))
+    if type(default) in (int, float) and default > 0:
+        low, high = max(low, default * 0.5), min(high, default * 1.5)
+    fraction = 0.15 + 0.7 * ((0.37 + 0.618034 * (index + 1 + 5 * seed) + 0.41421 * position * (1 + seed // 16)) % 1)
+    return round(low + (high - low) * fraction, 4)
+
+
+# validation values must be unseen by training for every continuous control
+def Separated(builder, cases):
+    for name, unit in builder["units"].items():
+        seen = [cases[role]["parameters"][name] for role in ROLES]
+        if unit == "count":
+            Require(len(set(seen)) >= 2, "count control does not vary")
+        else:
+            Require(len(set(seen)) == len(seen), "planned control values collide")
+
+
+# every role must reach the native batch as a distinct configured case
+def Distinct(plan):
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    if "error" in plan:
+        return plan
+    pins = [Digest(ValidateSolid(case)) for case in plan["cases"].values()]
+    if len(set(pins)) != len(pins):
+        return dict(recipe=plan["recipe"], error="control domain cannot supply distinct held out cases")
+    return plan
+
+
+# one frozen plan per recipe with four parametric roles or one structural role
+def Plan(recipe, builder):
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    if not builder.get("domains"):
+        case = dict(recipe=recipe, parameters={})
+        try:
+            ValidateSolid(case)
+        except ValueError as exc:
+            return dict(recipe=recipe, error=str(exc))
+        return dict(recipe=recipe, seed=None, kind="structure", cases=dict(structure=case))
+    reason = "no admissible plan"
+    for seed in range(256):
+        names = sorted(builder["domains"])
+        cases = {role: dict(recipe=recipe, parameters={n: Value(builder, n, seed, k, i) for i, n in enumerate(names)})
+                 for k, role in enumerate(ROLES)}
+        try:
+            Separated(builder, cases)
+            for case in cases.values():
+                ValidateSolid(case)
+        except ValueError as exc:
+            reason = str(exc)
+            continue
+        plan = Distinct(dict(recipe=recipe, seed=seed, kind="parametric", cases=cases))
+        if "error" not in plan:
+            return plan
+        reason = plan["error"]
+    return dict(recipe=recipe, error=reason)
+
+
+# runnable solidworks recipes from the registry with parametric ones first
+def Recipes(selected, scope_structure):
+    from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+    rows = []
+    for recipe, builder in sorted(KRecipeBuilders.items()):
+        if "solidworks" not in builder.get("applications", ("solidworks",)):
+            continue
+        if not builder.get("domains") and not scope_structure:
+            continue
+        if selected and recipe not in selected:
+            continue
+        rows.append((recipe, builder))
+    return sorted(rows, key=lambda row: not row[1].get("domains"))
+
+
+# plans are frozen once so retries never shift the evidence
+def Plans(scope):
+    plans = {}
+    for recipe, builder in Recipes(scope["settings"].get("recipes"), scope["settings"].get("structure", False)):
+        path = scope["output"] / "Plans" / (recipe + ".json")
+        if not path.exists():
+            WriteNew(path, Plan(recipe, builder))
+        elif "error" in Load(path):
+            Publish(path, Plan(recipe, builder))
+        plans[recipe] = Distinct(Load(path))
+    return plans
+
+
+# the allowance ledger charges each role before native execution
+def Ledger(scope):
+    path = scope["guard_path"].parent / "ProgressCapture" / "RegistryQualification.sqlite3"
+    path.parent.mkdir(exist_ok=True)
+    db = sqlite3.connect(path, timeout=30)
+    db.execute("create table if not exists charge(recipe text, role text, request text, status text, "
+               "charged real, primary key(recipe, role))")
+    db.execute("create table if not exists retired(recipe text, role text, request text, status text, "
+               "charged real, retired real)")
+    return db
+
+
+# the capture tool tree fingerprints which builders and verifiers produced a receipt
+def Tools():
+    return subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD:re/automation/CaptureTools"],
+                                   text=True).strip()
+
+
+# recipes rejected under older capture tools retry once under the current tools and keep the old receipts
+def Retire(db, scope):
+    for recipe in sorted({r for (r,) in db.execute("select recipe from charge where status='rejected'").fetchall()}):
+        folder = scope["output"] / "Captures" / recipe
+        receipts = sorted(folder.glob("*.json"))
+        if all(Load(p).get("capture_tools") == scope["tools"] for p in receipts if "native_rejection" in Load(p)):
+            continue
+        retired = folder / "Retired" / time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        retired.mkdir(parents=True)
+        for path in receipts:
+            os.replace(path, retired / path.name)
+        for path in sorted((scope["output"] / "Results").glob("*/" + recipe + ".json")):
+            os.replace(path, retired / ("result-" + path.parent.name + ".json"))
+        with db:
+            db.execute("insert into retired select *, ? from charge where recipe=?", (time.time(), recipe))
+            db.execute("delete from charge where recipe=?", (recipe,))
+
+
+# charged roles without a receipt stay held for owner recovery
+def Orphans(db, scope):
+    held = {}
+    for recipe, role in db.execute("select recipe, role from charge where status='charged'").fetchall():
+        if not (scope["output"] / "Captures" / recipe / (role + ".json")).exists():
+            held[recipe] = "charged role with no report holds for owner recovery"
+    return held
+
+
+# the next batch fills whole recipes while the allowance lasts
+def Next(db, scope, plans, held):
+    charged = {(r, k) for r, k in db.execute("select recipe, role from charge").fetchall()}
+    remaining = scope["budget"] - len(charged)
+    batch = []
+    for recipe, plan in plans.items():
+        if "error" in plan or recipe in held:
+            continue
+        roles = [role for role in plan["cases"] if (recipe, role) not in charged]
+        if roles and len(batch) + len(roles) <= min(remaining, scope["settings"]["batch"]):
+            batch += [(recipe, role, plan["cases"][role]) for role in roles]
+    return batch
+
+
+# charges commit before the native process can observe the cases
+def Charge(db, scope, batch):
+    with db:
+        db.execute("begin immediate")
+        used = db.execute("select count(*) from charge").fetchone()[0]
+        Require(used + len(batch) <= scope["budget"], "registry allowance exhausted")
+        for recipe, role, case in batch:
+            db.execute("insert into charge values(?,?,?,?,?)", (recipe, role, Digest(case), "charged", time.time()))
+
+
+# one parallel native batch with per case receipts
+def Capture(db, scope, batch):
+    from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    pins = [Digest(ValidateSolid(case)) for _, _, case in batch]
+    Require(len(set(pins)) == len(pins), "batch repeats a configured case")
+    Charge(db, scope, batch)
+    folder = scope["output"] / "Batches" / Digest([[b[:2] for b in batch], scope["tools"], time.time()])[:16]
+    folder.mkdir(parents=True, exist_ok=True)
+    reports = RunSolidBatch([b[2] for b in batch], folder / "Native", scope["host"], Revision=scope["revision"],
+                            WaitCheck=lambda: Check(scope))
+    Check(scope)
+    for (recipe, role, case), report in zip(batch, reports, strict=True):
+        Require(report["case"] == ValidateSolid(case), "native batch reordered cases")
+        WriteNew(scope["output"] / "Captures" / recipe / (role + ".json"), dict(report, capture_tools=scope["tools"]))
+        status = "rejected" if "native_rejection" in report else "reported"
+        with db:
+            db.execute("update charge set status=? where recipe=? and role=?", (status, recipe, role))
+
+
+# reader scalars normalized to recipe units by owner and name
+def Scalars(raw):
+    from convert import open_document
+    document = open_document(raw, source_format="solidworks.sldprt", strict=True,
+                             include_brep=False, include_tessellation=False)
+    names = {step.id: step.name for step in document.feature_timeline}
+    values = {}
+    for p in document.parameters:
+        if p.role.value != "driving" or type(p.value.value) not in (int, float):
+            continue
+        value = p.value.value * (1000 if p.value.unit == "m" else 180 / math.pi if p.value.unit == "rad" else 1)
+        key = names.get(p.owner_id, str(p.owner_id)) + "/" + p.name
+        Require(key not in values, "duplicate reader scalar " + key)
+        values[key] = value
+    owners = {p.owner_id for p in document.parameters if p.role.value == "driving"}
+    for step in document.feature_timeline:
+        if step.id in owners or not is_dataclass(step.definition):
+            continue
+        for field in fields(step.definition):
+            value = getattr(step.definition, field.name)
+            parts = [getattr(value, a) for a in ("x", "y", "z")] if all(hasattr(value, a) for a in ("x", "y", "z")) else [value]
+            if all(type(v) in (int, float) for v in parts) and len(set(parts)) == 1:
+                values[step.name + "/definition." + field.name] = parts[0]
+    return values
+
+
+# native bindings arrive keyed in recipe units, as listed driving dimensions in system units, or as face edit readback
+def Truth(recipe, reading):
+    from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+    bindings = reading.get("parameter_bindings")
+    fields = KRecipeBuilders[recipe].get("native_fields", {})
+    if bindings is None and "face_edit" in reading:
+        return {k: reading["face_edit"]["distance_m"] * 1000 for k, (_, field) in fields.items() if field == "face.distance"}
+    if bindings is None:
+        return {}
+    if isinstance(bindings, dict):
+        return {k: v["value"] for k, v in bindings.items()}
+    units = KRecipeBuilders[recipe]["units"]
+    return {row["name"]: row["system_value"] * (180 / math.pi if units[row["name"]] == "deg" else 1000)
+            for row in bindings if row.get("name") in units and row.get("driven_state") == 2}
+
+
+# binding rows pair native truth with reader scalars for each authored file
+def Rows(report):
+    rows = []
+    reopened = report["measurements"]["observations"]["reopened_files"]
+    for archive in report["archives"]:
+        name = archive["file"]
+        if "-baseline-" not in name and "-edit-" not in name:
+            continue
+        raw = Path(archive["path"]).read_bytes()
+        Require(sha256(raw).hexdigest() == archive["sha256"], "native archive changed")
+        truth = Truth(report["case"]["recipe"], reopened[name])
+        rows.append(dict(file=name, source=archive["sha256"], truth=truth, values=Scalars(raw)))
+    Require(rows, "no authored files")
+    return rows
+
+
+# values agree to double precision after unit normalization
+def Close(left, right):
+    return math.isclose(left, right, rel_tol=1e-9, abs_tol=1e-7)
+
+
+# a control binds only to the one scalar that tracks it in every training file
+def Bind(rows, name):
+    Require(len({r["truth"][name] for r in rows}) >= 2, "control does not vary in training")
+    keys = [k for k in rows[0]["values"]
+            if all(k in r["values"] and Close(r["values"][k], r["truth"][name]) for r in rows)]
+    Require(keys, "no reader scalar tracks the control")
+    Require(len(keys) == 1, "ambiguous reader scalars " + ",".join(keys))
+    return keys[0]
+
+
+# held out captures must decode every bound control exactly
+def Validate(rows, name, key):
+    for row in rows:
+        Require(key in row["values"], "bound scalar missing in validation " + row["file"])
+        Require(Close(row["values"][key], row["truth"][name]), "validation mismatch " + row["file"])
+    return len(rows)
+
+
+# per field learning keeps partial progress visible
+def Field(training, validation, name):
+    try:
+        key = Bind(training, name)
+        return dict(status="qualified", key=key, training=len(training), validation=Validate(validation, name, key))
+    except (ValueError, KeyError) as exc:
+        return dict(status="held", reason=str(exc))
+
+
+# a recipe qualifies when every native control binds and validates
+def Learn(scope, recipe):
+    reports = {role: Load(scope["output"] / "Captures" / recipe / (role + ".json")) for role in ROLES}
+    rejected = {role: r["native_rejection"] for role, r in reports.items() if "native_rejection" in r}
+    if rejected:
+        return dict(status="held", stage="capture", reason=sorted(set(map(str, rejected.values())))[0], roles=rejected)
+    try:
+        training = [row for role in ROLES[:2] for row in Rows(reports[role])]
+        validation = [row for role in ROLES[2:] for row in Rows(reports[role])]
+    except (ValueError, KeyError, OSError) as exc:
+        return dict(status="held", stage="read", reason=str(exc))
+    names = sorted(training[0]["truth"])
+    if not names:
+        return Structure(scope, recipe, ROLES)
+    fields = {name: Field(training, validation, name) for name in names}
+    done = all(f["status"] == "qualified" for f in fields.values())
+    return dict(status="qualified" if done else "partial", stage="learn", fields=fields)
+
+
+# native operation facts normalized to the reader length and angle units
+def Facts(reopened):
+    tree = reopened.get("feature_tree") or []
+    features = [f for f in tree if f["name"] == "RecipeFeature"] or [f for f in tree if f["name"] == "RecipeProfile"] or tree[-1:]
+    Require(len(features) == 1, "native report has no single recipe feature")
+    blocks = {"operation": features[0].get("operation") or {}}
+    blocks.update({k: v for k, v in reopened.items() if isinstance(v, dict)
+                   and k not in ("result_body", "open_status", "parameter_bindings")})
+    facts = {}
+    for block, values in blocks.items():
+        for name, value in values.items():
+            if not name.endswith(("_m", "_rad")):
+                continue
+            items = [(name, value)] if type(value) in (int, float) and value != 0 else [
+                (name + "[" + str(i) + "]", v) for i, v in enumerate(value) if type(v) in (int, float) and v != 0
+            ] if isinstance(value, list) else []
+            for label, number in items:
+                if type(number) in (int, float):
+                    facts[block + "." + label] = number * 1000 if name.endswith("_m") else math.degrees(number)
+    return facts
+
+
+# reader sketch entities in sketch millimetres keyed by sketch name
+def Sketches(raw):
+    from convert import open_document
+    document = open_document(raw, source_format="solidworks.sldprt", strict=True,
+                             include_brep=False, include_tessellation=False)
+    return {sketch.name: [e for e in sketch.entities if e.kind.value not in ("point", "native")] for sketch in document.sketches}
+
+
+# a native sketch entity reads when exactly one reader entity of its kind and construction carries its geometry
+def Entity(native, decoded):
+    def near(a, b):
+        return all(abs(x - y) <= 1e-7 for x, y in zip(a, b))
+    def same(entity):
+        g = entity.geometry
+        if entity.kind.value != native["kind"] or entity.construction is not native["construction"]:
+            return False
+        if native["kind"] == "line":
+            ends = [[g.start.x, g.start.y], [g.end.x, g.end.y]]
+            want = [native["start_mm"][:2], native["end_mm"][:2]]
+            return (near(ends[0], want[0]) and near(ends[1], want[1])) or (near(ends[0], want[1]) and near(ends[1], want[0]))
+        if native["kind"] in ("arc", "circle"):
+            if not (near([g.center.x, g.center.y], native["center_mm"][:2]) and abs(g.radius - native["radius_mm"]) <= 1e-7):
+                return False
+            if native["kind"] == "circle":
+                return True
+            ends = [[g.center.x + g.radius * math.cos(a), g.center.y + g.radius * math.sin(a)] for a in (g.start_angle, g.end_angle)]
+            want = [native["start_mm"][:2], native["end_mm"][:2]]
+            return (near(ends[0], want[0]) and near(ends[1], want[1])) or (near(ends[0], want[1]) and near(ends[1], want[0]))
+        if native["kind"] == "ellipse":
+            center, major, minor = (native[k][:2] for k in ("center_mm", "major_mm", "minor_mm"))
+            axis = [major[0] - center[0], major[1] - center[1]]
+            cross = g.major_axis.x * axis[1] - g.major_axis.y * axis[0]
+            return (near([g.center.x, g.center.y], center) and abs(g.major_radius - math.dist(center, major)) <= 1e-7
+                    and abs(g.minor_radius - math.dist(center, minor)) <= 1e-7 and abs(cross) <= 1e-7)
+        return False
+    return sum(map(same, decoded)) == 1
+
+
+# every native sketch entity must decode once and the reader must invent no extra curves
+def SketchFields(native, decoded):
+    fields = {}
+    for sketch in native:
+        name = sketch["name"]
+        transform = sketch.get("model_to_sketch_transform") or [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+        got = decoded.get(name, [])
+        for index, entity in enumerate(sketch["entities"]):
+            local = Local(entity, transform)
+            ok = local is not None and local["kind"] in ("line", "arc", "circle", "ellipse") and Entity(local, got)
+            fields["sketch." + name + "." + str(index) + "." + str(entity.get("kind") or entity.get("type"))] = dict(status="read") if ok else dict(
+                status="held", reason="reader does not decode the native sketch entity")
+        if len(got) != len(sketch["entities"]):
+            fields["sketch." + name + ".count"] = dict(status="held", reason="reader curve count %d differs from native %d" % (len(got), len(sketch["entities"])))
+    return fields
+
+
+# world observations map into sketch millimetres by the row vector convention p R + t that the native transform uses
+def Local(entity, transform):
+    if "kind" in entity:
+        return entity if transform[:9] == [1, 0, 0, 0, 1, 0, 0, 0, 1] else None
+    def place(point):
+        local = [sum(point[j] * transform[3 * j + i] for j in range(3)) + transform[9 + i] * 1000 for i in range(3)]
+        return local if abs(local[2]) <= 1e-7 else None
+    if entity.get("type") == 0:
+        ends = [place(entity["start_world_mm"]), place(entity["end_world_mm"])]
+        return None if None in ends else dict(kind="line", construction=entity["construction"], start_mm=ends[0], end_mm=ends[1])
+    if entity.get("type") == 1 and abs(entity["length_mm"] - 2 * math.pi * entity["radius_mm"]) <= 1e-6:
+        center = place(entity["center_world_mm"])
+        return None if center is None else dict(kind="circle", construction=entity["construction"], center_mm=center, radius_mm=entity["radius_mm"])
+    return None
+
+
+# a parameterless recipe reads when the reader names the recipe feature's native parents in every authored file
+def Graph(pairs):
+    from convert import open_document
+    result = {}
+    for report, row in pairs:
+        tree = report["measurements"]["observations"]["reopened_files"][row["file"]].get("feature_tree") or []
+        native = [f for f in tree if f["name"] == "RecipeFeature"]
+        if len(native) != 1 or not native[0].get("parents"):
+            return {}
+        raw = next(Path(a["path"]).read_bytes() for a in report["archives"] if a["file"] == row["file"])
+        timeline = open_document(raw, source_format="solidworks.sldprt", strict=True,
+                                 include_brep=False, include_tessellation=False).FeatureTimeline
+        names = {f.EntityId: f.EntityName for f in timeline}
+        decoded = [f for f in timeline if f.EntityName == "RecipeFeature"]
+        parents = sorted(names[i] for i in decoded[0].InputFeatureIds) if len(decoded) == 1 else None
+        if parents != sorted(native[0]["parents"]):
+            return {"graph.parents": dict(status="held", reason="reader parents " + str(parents) + " differ from native " + str(sorted(native[0]["parents"])))}
+        result = {"graph.parents": dict(status="read", keys=parents)}
+    return result
+
+
+# a structural recipe reads when every native operation fact is decoded in every authored file
+def Structure(scope, recipe, names=("structure",)):
+    reports = [Load(scope["output"] / "Captures" / recipe / (name + ".json")) for name in names]
+    rejected = [r["native_rejection"] for r in reports if "native_rejection" in r]
+    if rejected:
+        return dict(status="held", stage="capture", reason=str(rejected[0]))
+    try:
+        pairs = [(report, row) for report in reports for row in Rows(report)]
+        rows = [dict(row, facts=Facts(report["measurements"]["observations"]["reopened_files"][row["file"]])) for report, row in pairs]
+    except (ValueError, KeyError, OSError) as exc:
+        return dict(status="held", stage="read", reason=str(exc))
+    fields = {}
+    for report, row in pairs:
+        reading = report["measurements"]["observations"]["reopened_files"][row["file"]]
+        raw = next(Path(a["path"]).read_bytes() for a in report["archives"] if a["file"] == row["file"])
+        for key, value in SketchFields(reading.get("sketches") or [], Sketches(raw)).items():
+            if fields.get(key, dict(status="read"))["status"] == "read":
+                fields[key] = value
+    for name in sorted(rows[0]["facts"]):
+        keys = [k for k in rows[0]["values"] if all(k in r["values"] and name in r["facts"]
+                                                     and Close(r["values"][k], r["facts"][name]) for r in rows)]
+        fields[name] = dict(status="read", keys=keys) if keys else dict(status="held", reason="no reader scalar carries the native fact")
+    if not fields:
+        fields = Graph(pairs)
+    if not fields:
+        return dict(status="held", stage="structure", reason="native report exposes no numeric operation facts or sketches")
+    done = all(f["status"] == "read" for f in fields.values())
+    return dict(status="read" if done else "partial", stage="structure", facts=len(fields), files=len(rows), fields=fields)
+
+
+# results are learned once per reader revision after all four roles report
+def Results(scope, plans, held):
+    results = {}
+    for recipe, plan in plans.items():
+        path = scope["output"] / "Results" / (scope["settings"]["reader_revision"][:12] + "-" + scope["revision"][:8]) / (recipe + ".json")
+        if "error" in plan:
+            results[recipe] = dict(status="held", stage="plan", reason=plan["error"])
+        elif recipe in held:
+            results[recipe] = dict(status="held", stage="charge", reason=held[recipe])
+        elif path.exists():
+            results[recipe] = Load(path)
+        elif all((scope["output"] / "Captures" / recipe / (r + ".json")).exists() for r in plan["cases"]):
+            try:
+                result = Structure(scope, recipe) if plan.get("kind") == "structure" else Learn(scope, recipe)
+            except Exception as exc:
+                results[recipe] = dict(status="held", stage="learn", reason=type(exc).__name__ + ": " + str(exc))
+                continue
+            WriteNew(path, result)
+            results[recipe] = Load(path)
+    return results
+
+
+# the summary is the single progress surface for the loop and dashboard
+def Summary(scope, plans, results, state):
+    counts = {}
+    for result in results.values():
+        counts[result["status"]] = counts.get(result["status"], 0) + 1
+    Publish(scope["output"] / "Summary.json", dict(
+        state=state, pid=os.getpid(), updated=time.time(), revision=scope["revision"], recipes=len(plans),
+        pending=len(plans) - len(results), counts=counts, native_acceptance="not_established",
+        results={k: {f: v.get(f) for f in ("status", "stage", "reason")} for k, v in results.items()}))
+
+
+# batches run until the plan or allowance is exhausted then results are learned
+def Run(config):
+    scope = Scope(config)
+    sys.path.insert(0, str(scope["reader"] / "src"))
+    import convert
+    Require(Path(convert.__file__).resolve().is_relative_to(scope["reader"] / "src"), "unexpected reader")
+    scope["tools"] = Tools()
+    plans = Plans(scope)
+    with closing(Ledger(scope)) as db:
+        Retire(db, scope)
+        held = Orphans(db, scope)
+        Summary(scope, plans, Results(scope, plans, held), "capturing")
+        stop = scope["output"] / "Stop.json"
+        while not stop.exists() and (batch := Next(db, scope, plans, held)):
+            Check(scope)
+            Capture(db, scope, batch)
+            Summary(scope, plans, Results(scope, plans, held), "capturing")
+        Summary(scope, plans, Results(scope, plans, held), "stopped" if stop.exists() else "drained")
+
+
+if __name__ == "__main__":
+    sys.path[:0] = [str(ROOT / "re/automation"), str(ROOT / "src")]
+    Run(Path(sys.argv[1]).resolve(strict=True))

@@ -20,6 +20,43 @@ public sealed partial class SolidWorksCapture
         Check(Document!=null,"Create typed recipe part");
         try {
             Units(Document,5);
+            if(IsSheetFoldProgram(Program)) { SheetFoldBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsSheetFlatPatternProgram(Program)) { SheetFlatPatternBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsSheetEdgeFlangeProgram(Program)) { SheetEdgeFlangeBuild(Document); Rebuild(Document); return Document; }
+            if(IsCircularLoftProgram(Program)) { CircularLoftBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsSquarePatchProgram(Program)) { SquarePatchBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsLoftPairProgram(Program)) { LoftPairBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsCurveProgram(Program)) { CurveBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsGuidedPatternProgram(Program)) { GuidedPatternBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsSketchBlockProgram(Program)) { SketchBlockBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsCutSweepProgram(Program)) { CutSweepBuild(Document); Rebuild(Document); return Document; }
+            if(IsThinSweepProgram(Program)) { ThinSweepBuild(Document); Rebuild(Document); return Document; }
+            if(IsSurfaceSweepProgram(Program)) { SurfaceSweepBuild(Document); Rebuild(Document); return Document; }
+            if(IsBossSweepProgram(Program)) { BossSweepBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsRevolveSurfaceProgram(Program)) { RevolveSurfaceBuild(Document); Rebuild(Document); return Document; }
+            if(IsExtrudeSurfaceProgram(Program)) { ExtrudeSurfaceBuild(Document); Rebuild(Document); return Document; }
+            if(IsThickenSurfaceProgram(Program)) { ThickenSurfaceBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsExtendSurfaceProgram(Program)) { ExtendSurfaceBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsOffsetSurfaceProgram(Program)) { OffsetSurfaceBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsPlanarSurfaceProgram(Program)) { PlanarSurfaceBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsConvertFaceEdgesProgram(Program)) { ConvertFaceEdgesBuild(Document); Rebuild(Document); return Document; }
+            if(IsMassReferenceProgram(Program)) { MassReferenceBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsFaceSketchProgram(Program)) { FaceSketchBuild(Document); Rebuild(Document); return Document; }
+            if(IsSheetJogProgram(Program)) { SheetJogBuild(Document); Rebuild(Document); return Document; }
+            if(IsSheetSketchedBendProgram(Program)) { SheetSketchedBendBuild(Document); Rebuild(Document); return Document; }
+            if(IsSheetBreakCornerProgram(Program)) { SheetBreakCornerBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsSheetCrossBreakProgram(Program)) { SheetCrossBreakBuild(Document); Rebuild(Document); return Document; }
+            if(IsSheetConvertProgram(Program)) { SheetConvertBuild(Document); Rebuild(Document); return Document; }
+            if(IsSheetTabProgram(Program)) { SheetTabBuild(Document); Rebuild(Document); return Document; }
+            if(IsSheetParametersProgram(Program)) { SheetParametersBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsSheetBaseProgram(Program)) { SheetBaseBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsFaceDeleteProgram(Program)) { FaceDeleteBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsFaceEditProgram(Program)) { FaceEditBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsFeaturePatternProgram(Program)) { FeaturePatternBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsFixedFilletProgram(Program)) { FixedFilletBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsFixedChamferProgram(Program)) { FixedChamferBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsBodyOpsProgram(Program)) { BodyOpsBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsCombineProgram(Program)) { CombineBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsRelationProgram(Program)) { RelationBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsSketchProgram(Program)) {
                 SketchBuild(Document,Program);

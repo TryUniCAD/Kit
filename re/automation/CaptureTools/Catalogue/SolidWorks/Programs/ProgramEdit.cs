@@ -45,13 +45,62 @@ public sealed partial class SolidWorksCapture
         return Dimension.SystemValue*(FieldName.EndsWith("_deg")?180/Math.PI:1000);
     }
 
+    static IDimension SketchDriver(IFeature Owner,Dictionary<string,object> Program,string Parameter)
+    {
+        if(TextValue(MapValue(Program["profile"]),"recipe")!="dim-linked" || Parameter!="len_mm")
+            return Dimensions(Owner).Single(Found=>Found.Name==Parameter);
+        var Candidates=new List<IDimension>(); var Named=new List<IDimension>(); var Seen=new List<string>(); var Linked=new List<IDimension>();
+        for(object Item=Owner.GetFirstDisplayDimension();Item!=null;Item=Owner.GetNextDisplayDimension(Item)) {
+            var Display=(IDisplayDimension)Item; string Text=Display.IsLinked?Display.GetLinkedText():null;
+            Seen.Add(((IDimension)Display.GetDimension2(0)).Name+"/"+Display.IsLinked+"/"+Text);
+            // linked values can come back qualified, so the shared name is matched as a prefix
+            if(!Display.IsLinked || Text==null || !Text.StartsWith("SharedSketchLength")) continue;
+            Linked.Add((IDimension)Display.GetDimension2(0));
+            if(((IDimension)Display.GetDimension2(0)).Name==Parameter) Named.Add((IDimension)Display.GetDimension2(0));
+            var Annotation=Display.GetAnnotation() as IAnnotation;
+            if(Annotation==null) continue;
+            var Segments=Array(Annotation.GetAttachedEntities3()).Select(Value=>Value as ISketchSegment).Where(Value=>Value!=null).ToArray();
+            if(Segments.Length!=1) continue;
+            var Line=Segments[0] as ISketchLine;
+            if(Line==null) continue;
+            var Start=Line.IGetStartPoint2(); var End=Line.IGetEndPoint2();
+            if((Math.Abs(Start.X)<1e-8 && Math.Abs(Start.Y)<1e-8) || (Math.Abs(End.X)<1e-8 && Math.Abs(End.Y)<1e-8))
+                Candidates.Add((IDimension)Display.GetDimension2(0));
+        }
+        if(Candidates.Count!=1 && Named.Count==1) return Named[0];
+        // SOLIDWORKS renames linked dimensions to their shared name and either one drives the one shared value
+        if(Candidates.Count==0 && Linked.Count>=2) return Linked[0];
+        Check(Candidates.Count==1,"Linked driver must own the origin line: candidates "+Candidates.Count+" named "+Named.Count+" seen "+string.Join(";",Seen));
+        return Candidates[0];
+    }
+
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
+        if(IsBossSweepProgram(Program)) { BossSweepEdit(Document,Parameter,Value); return; }
+        if(IsThickenSurfaceProgram(Program)) { ThickenSurfaceEdit(Document,Parameter,Value); return; }
+        if(IsExtendSurfaceProgram(Program)) { ExtendSurfaceEdit(Document,Parameter,Value); return; }
+        if(IsOffsetSurfaceProgram(Program)) { OffsetSurfaceEdit(Document,Parameter,Value); return; }
+        if(IsPlanarSurfaceProgram(Program)) { PlanarSurfaceEdit(Document,Parameter,Value); return; }
+        if(IsMassReferenceProgram(Program)) { MassReferenceEdit(Document,Parameter,Value); return; }
+        if(IsSheetBreakCornerProgram(Program)) { SheetBreakCornerEdit(Document,Parameter,Value); return; }
+        if(IsSheetParametersProgram(Program)) { Check(Parameter=="thickness_mm","Invalid sheet parameter edit"); SetSheetParameters(Document,Value); return; }
+        if(IsSheetBaseProgram(Program)) { SheetBaseEdit(Document,Parameter,Value); return; }
+        if(IsFaceEditProgram(Program)) { FaceEditEdit(Document,Program,Parameter,Value); return; }
+        if(IsBodyOpsProgram(Program) && TextValue(MapValue(Program["operation"]),"method")=="split") {
+            Check(Parameter=="split_x_mm" && Value>=5 && Value<=35,"Split position outside supported domain");
+            var Plane=Features(Document).Single(Found=>Found.Name=="SplitPlane");
+            var Driver=Dimensions(Plane).Single(Found=>Found.Name=="split_x_mm");
+            Check(Driver.DrivenState==2 && Driver.SetSystemValue3(Value*.001,1,null)==0,"Set split plane offset");
+            Rebuild(Document); return;
+        }
+        if(IsFeaturePatternProgram(Program)) { FeaturePatternEdit(Document,Program,Parameter,Value); return; }
         if(IsReferenceProgram(Program)) { ReferenceProgramEdit(Document,Program,Parameter,Value); return; }
         if(IsSketchProgram(Program)) {
             var Owner=Features(Document).Single(Found=>Found.Name=="RecipeProfile");
-            var Driver=Dimensions(Owner).Single(Found=>Found.Name==Parameter);
-            Check(Driver.DrivenState==2 && Value>=1 && Value<=1000 && Driver.SetSystemValue3(Value*.001,1,null)==0,"Set owned sketch driving dimension");
+            var Driver=SketchDriver(Owner,Program,Parameter);
+            if(TextValue(MapValue(Program["profile"]),"recipe")=="sk-linear-pattern")
+                Check(Parameter=="spacing_mm" && Value>=5 && Value<=100,"Linear pattern spacing edit outside supported domain");
+            Check(Driver.DrivenState==2 && Value>=1 && Value<=1000 && Driver.SetSystemValue3(Value*(Parameter.EndsWith("_deg")?Math.PI/180:.001),1,null)==0,"Set owned sketch driving dimension");
             Rebuild(Document);
             return;
         }

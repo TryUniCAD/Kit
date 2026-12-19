@@ -6,7 +6,8 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
-from math import isclose, isfinite
+from math import isclose, isfinite, pi
+from json import dumps
 
 from CaptureTools.Catalogue.Recipes.SketchGeometry import SketchGeometry
 
@@ -28,12 +29,31 @@ def VectorNear(Actual, Expected):
 
 
 def MatchEntity(Actual, Expected):
+    if Expected["kind"] == "spline":
+        Fit = Actual.get("fit_points_mm", [])
+        Closest = Actual.get("closest_points_mm", [])
+        return (Actual.get("kind") == "spline" and Actual.get("construction") is False
+                and type(Actual.get("length_mm")) in (int,float) and isfinite(Actual["length_mm"]) and Actual["length_mm"] > 0
+                and len(Fit) == len(Closest) == len(Expected["fit_points_mm"])
+                and all(VectorNear(F, E) and VectorNear(C, E) for F, C, E in zip(Fit, Closest, Expected["fit_points_mm"])))
     if (
         Actual["kind"] != Expected["kind"]
         or Actual["construction"] is not Expected["construction"]
-        or not Near(Actual["length_mm"], Expected["length_mm"])
+        or not (
+            Near(Actual["length_mm"], Expected["length_mm"])
+            # native elliptical curve length is a numerical integral
+            or (Expected["kind"] == "ellipse" and isclose(Actual["length_mm"], Expected["length_mm"], rel_tol=1e-7))
+        )
     ):
         return False
+    if Expected["kind"] in ("ellipse", "parabola"):
+        Fields = ("center_mm", "major_mm", "minor_mm") if Expected["kind"] == "ellipse" else ("apex_mm", "focus_mm")
+        if not all(VectorNear(Actual.get(Name), Expected[Name]) for Name in Fields):
+            return False
+        if "start_mm" not in Expected:
+            return True
+        return (VectorNear(Actual.get("start_mm"), Expected["start_mm"]) and VectorNear(Actual.get("end_mm"), Expected["end_mm"])) or (
+            VectorNear(Actual.get("end_mm"), Expected["start_mm"]) and VectorNear(Actual.get("start_mm"), Expected["end_mm"]))
     if Expected["kind"] == "line":
         return (
             VectorNear(Actual["start_mm"], Expected["start_mm"])
@@ -48,6 +68,8 @@ def MatchEntity(Actual, Expected):
         return False
     if Expected["kind"] == "circle":
         return True
+    if "midpoint_mm" in Expected and not VectorNear(Actual.get("midpoint_mm"), Expected["midpoint_mm"]):
+        return False
     return (
         VectorNear(Actual["start_mm"], Expected["start_mm"])
         and VectorNear(Actual["end_mm"], Expected["end_mm"])
@@ -88,7 +110,8 @@ def CheckSketch(CaseValue, Observed):
     Sketch = Observed["sketches"][0]
     if (
         Sketch["name"] != "RecipeProfile"
-        or Sketch["support_name"] != "Front Plane"
+        or Sketch.get("is_3d", False) is not (CaseValue["recipe"] == "sketch-3d")
+        or Sketch["support_name"] != (None if CaseValue["recipe"] == "sketch-3d" else "Front Plane")
         or Sketch["fully_defined"] is not True
         or Sketch["constraint_status"] != 3
     ):
@@ -99,6 +122,11 @@ def CheckSketch(CaseValue, Observed):
         or (
             Expected["area_mm2"] is not None
             and not Near(Sketch["section_area_mm2"], Expected["area_mm2"])
+            # native region area integrates an approximated elliptical boundary
+            and not (
+                any(Entity["kind"] == "ellipse" for Entity in Expected["entities"])
+                and isclose(Sketch["section_area_mm2"], Expected["area_mm2"], rel_tol=1e-3)
+            )
         )
     ):
         raise ValueError("standalone sketch profile regions or area differ")
@@ -135,10 +163,33 @@ def CheckSketch(CaseValue, Observed):
         raise ValueError("standalone sketch lost a required native geometric relation")
     if (
         not CaseValue["parameters"]
-        and CaseValue["recipe"] != "tangent-arc"
+        and CaseValue["recipe"] not in ("tangent-arc", "dim-tolerance", "dim-ordinate", "sk-mirror", "sk-dynamic-mirror", "sk-circular-pattern")
         and Types.count(17) != len(Expected["entities"])
     ):
         raise ValueError("fixed written geometry lost its native fixing constraints")
+    if CaseValue["recipe"] in ("sk-circular-pattern", "sk-linear-pattern"):
+        Patterned = [R for R in Sketch["relations"] if R["type"] == 57]
+        Ids = {dumps(E["id"], sort_keys=True) for E in Sketch["entities"]}
+        Related = {dumps(E["id"], sort_keys=True) for R in Patterned for E in R["entities"] if "segment_type" in E}
+        if not Patterned or not Ids <= Related:
+            raise ValueError("sketch pattern relation does not bind every circle")
+    if CaseValue["recipe"] in ("sk-mirror", "sk-dynamic-mirror"):
+        Axis = next(E for E in Sketch["entities"] if E["construction"])
+        Points = {}
+        for Entity in Sketch["entities"]:
+            if not Entity["construction"]:
+                for Side in ("start", "end"):
+                    Position = Entity[Side+"_mm"]
+                    Points[tuple(Position)] = dumps(Entity[Side+"_id"], sort_keys=True)
+        AxisId = dumps(Axis["id"], sort_keys=True)
+        for First, Second in (((5,0,0),(-5,0,0)), ((15,10,0),(-15,10,0))):
+            ExpectedIds = sorted((Points[First], Points[Second]))
+            Matches = [R for R in Sketch["relations"] if R["type"] == 11
+                and sorted(dumps(E["id"], sort_keys=True) for E in R["entities"] if "point_local_mm" in E) == ExpectedIds
+                and [dumps(E["id"], sort_keys=True) for E in R["entities"] if "segment_type" in E] == [AxisId]
+                and len(R["entities"]) == 3]
+            if len(Matches) != 1:
+                raise ValueError("mirror relation does not bind the exact endpoints and axis")
     if CaseValue["recipe"] == "tangent-arc":
         SegmentIds = [Entity["id"] for Entity in Sketch["entities"]]
         Tangencies = [
@@ -159,7 +210,7 @@ def CheckSketch(CaseValue, Observed):
     for Name, Value in CaseValue["parameters"].items():
         Binding = Bindings[Name]
         Drivers = [
-            Dimension for Dimension in Owner["dimensions"] if Dimension["name"] == Name
+            Dimension for Dimension in Owner["dimensions"] if Dimension["full_name"] == Binding["full_name"]
         ]
         if (
             Binding["owner"] != "RecipeProfile"
@@ -168,10 +219,91 @@ def CheckSketch(CaseValue, Observed):
             or not Near(Binding["value"], Value)
             or len(Drivers) != 1
             or Drivers[0]["driven_state"] != 2
-            or not Near(Drivers[0]["system_value"] * 1000, Value)
+            or not Near(Drivers[0]["system_value"] * (180 / pi if Name.endswith("_deg") else 1000), Value)
             or Drivers[0]["full_name"] != Binding["full_name"]
         ):
             raise ValueError("standalone sketch lost an owned driving dimension")
+    if CaseValue["recipe"] == "dim-arc-length":
+        Values = [D for D in Owner["dimensions"] if D["name"] == "arc_length_mm"]
+        if len(Values) != 1 or Values[0]["dimension_type"] != 4 or Values[0]["driven_state"] != 2:
+            raise ValueError("native arc length driving dimension differs")
+        Arc = Sketch["entities"][0]
+        Attached = Values[0]["attachments"]
+        Segments = [dumps(E["id"], sort_keys=True) for E in Attached if "segment_type" in E]
+        Points = [dumps(E["id"], sort_keys=True) for E in Attached if "point_local_mm" in E]
+        if Segments != [dumps(Arc["id"], sort_keys=True)] or sorted(Points) != sorted(dumps(Arc[Name], sort_keys=True) for Name in ("start_id","end_id")) or len(Attached) != 3:
+            raise ValueError("arc-length dimension attachments differ")
+    if CaseValue["recipe"] == "dim-ordinate":
+        Points = Sketch["point_records"]
+        Expected = [[0,0,0],[10,0,0],[25,0,0]]
+        if len(Points) != 3 or any(sum(VectorNear(P["position_mm"], ExpectedValue) for P in Points) != 1 for ExpectedValue in Expected):
+            raise ValueError("ordinate point identities differ")
+        ExpectedIds = {dumps(next(P["id"] for P in Points if VectorNear(P["position_mm"], Position)), sort_keys=True): Position[0] for Position in Expected}
+        Ordinate = [D for D in Owner["dimensions"] if D["dimension_type"] in (1,7)]
+        if len(Ordinate) != 3 or sum(D["dimension_type"] == 7 for D in Ordinate) < 2:
+            raise ValueError("horizontal ordinate dimension roster differs")
+        Seen = set()
+        for D in Ordinate:
+            Ids = [dumps(E["id"], sort_keys=True) for E in D["attachments"] if "point_local_mm" in E]
+            if len(Ids) != 1 or Ids[0] not in ExpectedIds or Ids[0] in Seen:
+                raise ValueError("ordinate dimension point attachment differs")
+            Seen.add(Ids[0]); Value = ExpectedIds[Ids[0]]
+            if not Near(D["system_value"]*1000, Value) or (Value and D["driven_state"] != 1) or (not Value and D["driven_state"] not in (0,1)):
+                raise ValueError("ordinate reference dimension value or state differs")
+    if CaseValue["recipe"] == "dim-driven":
+        Diagonals = [D for D in Owner["dimensions"] if D["name"] == "diagonal_mm"]
+        if len(Diagonals) != 1:
+            raise ValueError("driven diagonal dimension is absent or ambiguous")
+        D = Diagonals[0]
+        ExpectedDiagonal = (CaseValue["parameters"]["width_mm"]**2 + CaseValue["parameters"]["height_mm"]**2)**0.5
+        if D["driven_state"] != 1 or D["dimension_type"] != 2 or not Near(D["system_value"]*1000, ExpectedDiagonal):
+            raise ValueError("driven diagonal state, type or value differs")
+        Points = []
+        for Entity in Sketch["entities"]:
+            for Side in ("start", "end"):
+                if any(VectorNear(Entity[Side+"_mm"], Point) for Point in ([0,0,0], [CaseValue["parameters"]["width_mm"], CaseValue["parameters"]["height_mm"],0])):
+                    Points.append(dumps(Entity[Side+"_id"], sort_keys=True))
+        Actual = [dumps(E["id"], sort_keys=True) for E in D["attachments"] if "point_local_mm" in E]
+        if len(set(Points)) != 2 or sorted(Actual) != sorted(set(Points)):
+            raise ValueError("driven diagonal attachments differ")
+    if CaseValue["recipe"] == "dim-linked":
+        Linked = [D for D in Owner["dimensions"] if D["is_linked"] and D["linked_text"] == "SharedSketchLength"]
+        if len(Linked) != 2 or len({D["full_name"] for D in Linked}) != 2 or any(D["driven_state"] != 2 or D["dimension_type"] not in (2,11) or not Near(D["system_value"]*1000, CaseValue["parameters"]["len_mm"]) for D in Linked):
+            raise ValueError("linked dimensions differ")
+        Attached = [dumps(E["id"], sort_keys=True) for D in Linked for E in D["attachments"] if "segment_type" in E]
+        Segments = [dumps(E["id"], sort_keys=True) for E in Sketch["entities"]]
+        if len(Attached) != 2 or sorted(Attached) != sorted(Segments):
+            raise ValueError("linked dimensions do not own both separate lines")
+    if CaseValue["recipe"] == "dim-tolerance":
+        Matches = [D for D in Owner["dimensions"] if D["name"] == "tolerance_length_mm"]
+        if len(Matches) != 1:
+            raise ValueError("toleranced dimension is absent or ambiguous")
+        D = Matches[0]; T = D.get("tolerance", {})
+        if (D["driven_state"] != 2 or D["dimension_type"] not in (2,11) or not Near(D["system_value"]*1000, 30)
+                or T.get("type") != 4 or T.get("minimum_status") != 0 or T.get("maximum_status") != 0
+                or not Near(T.get("minimum_m", float("nan"))*1000, -.1) or not Near(T.get("maximum_m", float("nan"))*1000, .1)):
+            raise ValueError("symmetric tolerance state, type or bounds differ")
+        Attached = [dumps(E["id"], sort_keys=True) for E in D["attachments"] if "segment_type" in E]
+        if len(Attached) != 1 or Attached[0] != dumps(Sketch["entities"][0]["id"], sort_keys=True):
+            raise ValueError("toleranced dimension owns a different line")
+    if CaseValue["recipe"] == "sk-path":
+        Paths = Sketch.get("paths", [])
+        ExpectedIds = sorted(dumps(Entity["id"], sort_keys=True) for Entity in Sketch["entities"])
+        if (len(Paths) != 1 or Paths[0]["member_count"] != 4
+                or len(set(ExpectedIds)) != 4
+                or sorted(dumps(Id, sort_keys=True) for Id in Paths[0]["member_ids"]) != ExpectedIds):
+            raise ValueError("native sketch path membership differs")
+    DimensionRequirements = {"dim-angular": ("angle_deg", 3, "line"), "dim-radius": ("radius_mm", 5, "arc"), "sk-fillet": ("radius_mm", 5, "arc")}
+    if CaseValue["recipe"] in DimensionRequirements:
+        Name, Type, Kind = DimensionRequirements[CaseValue["recipe"]]
+        Dimension, = [D for D in Owner["dimensions"] if D["name"] == Name]
+        if Dimension["dimension_type"] != Type:
+            raise ValueError("native dimension type differs")
+        Actual = Dimension["attachments"]
+        Segments = [Entity for Entity in Sketch["entities"] if Entity["kind"] == Kind and not Entity["construction"]]
+        Ids = lambda Rows: sorted(dumps(Row["id"], sort_keys=True) for Row in Rows if "segment_type" in Row)
+        if len(Actual) != len(Segments) or Ids(Actual) != Ids([dict(Entity,segment_type=Entity["type"]) for Entity in Segments]):
+            raise ValueError("native dimension attachment identities differ")
     if Observed["units_code"] != (
         3 if CaseValue["options"]["variant"] == "units-inch" else 5
     ):

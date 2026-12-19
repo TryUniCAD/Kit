@@ -16,6 +16,117 @@ from CaptureTools.Catalogue.SolidWorks.CheckFillet import CheckFilletSeed
 
 # written recipes require measured native semantics beyond coincident solid geometry
 def CheckProgramShape(CaseValue, Observed):
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_fold_operation":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetFold import CheckSheetFold
+        return CheckSheetFold(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_flat_config":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetFlatConfig import CheckSheetFlatConfig
+        return CheckSheetFlatConfig(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_flat_pattern":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetFlatPattern import CheckSheetFlatPattern
+        return CheckSheetFlatPattern(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_edge_flange":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetEdgeFlange import CheckSheetEdgeFlange
+        return CheckSheetEdgeFlange(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "circular_loft":
+        from CaptureTools.Catalogue.SolidWorks.CheckCircularLoft import CheckCircularLoft
+        return CheckCircularLoft(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "square_patch":
+        from CaptureTools.Catalogue.SolidWorks.CheckSquarePatch import CheckSquarePatch
+        return CheckSquarePatch(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] in ("loft_pair","boundary_pair"):
+        from CaptureTools.Catalogue.SolidWorks.CheckLoftPair import CheckLoftPair
+        return CheckLoftPair(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "reference_curve":
+        from CaptureTools.Catalogue.SolidWorks.CheckReferenceCurve import CheckReferenceCurve
+        return CheckReferenceCurve(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "guided_pattern":
+        from CaptureTools.Catalogue.SolidWorks.CheckGuidedPattern import CheckGuidedPattern
+        return CheckGuidedPattern(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sketch_block":
+        from CaptureTools.Catalogue.SolidWorks.CheckSketchBlock import CheckSketchBlock
+        return CheckSketchBlock(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "cut_sweep":
+        from CaptureTools.Catalogue.SolidWorks.CheckCutSweep import CheckCutSweep
+        return CheckCutSweep(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "thin_sweep":
+        from CaptureTools.Catalogue.SolidWorks.CheckThinSweep import CheckThinSweep
+        return CheckThinSweep(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "surface_sweep":
+        from CaptureTools.Catalogue.SolidWorks.CheckSurfaceSweep import CheckSurfaceSweep
+        return CheckSurfaceSweep(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "boss_sweep":
+        from CaptureTools.Catalogue.SolidWorks.CheckBossSweep import CheckBossSweep
+        return CheckBossSweep(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "revolve_surface":
+        from CaptureTools.Catalogue.SolidWorks.CheckRevolveSurface import CheckRevolveSurface
+        return CheckRevolveSurface(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "extrude_surface":
+        from CaptureTools.Catalogue.SolidWorks.CheckExtrudeSurface import CheckExtrudeSurface
+        return CheckExtrudeSurface(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "thicken_surface":
+        from CaptureTools.Catalogue.SolidWorks.CheckThickenSurface import CheckThickenSurface
+        return CheckThickenSurface(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "extend_surface":
+        from CaptureTools.Catalogue.SolidWorks.CheckExtendSurface import CheckExtendSurface
+        return CheckExtendSurface(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "offset_surface":
+        from CaptureTools.Catalogue.SolidWorks.CheckOffsetSurface import CheckOffsetSurface
+        return CheckOffsetSurface(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "planar_surface":
+        from CaptureTools.Catalogue.SolidWorks.CheckPlanarSurface import CheckPlanarSurface
+        return CheckPlanarSurface(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "convert_face_edges":
+        from CaptureTools.Catalogue.SolidWorks.CheckConvertFaceEdges import CheckConvertFaceEdges
+        return CheckConvertFaceEdges(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "center_of_mass_reference":
+        from CaptureTools.Catalogue.SolidWorks.CheckMassReference import CheckMassReference
+        return CheckMassReference(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "face_sketch":
+        from CaptureTools.Catalogue.SolidWorks.CheckFaceSketch import CheckFaceSketch
+        return CheckFaceSketch(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_jog":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetJog import CheckSheetJog
+        return CheckSheetJog(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_sketched_bend":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetSketchedBend import CheckSheetSketchedBend
+        return CheckSheetSketchedBend(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_break_corner":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetBreakCorner import CheckSheetBreakCorner
+        return CheckSheetBreakCorner(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_cross_break":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetCrossBreak import CheckSheetCrossBreak
+        return CheckSheetCrossBreak(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_convert":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetConvert import CheckSheetConvert
+        return CheckSheetConvert(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "sheet_tab":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetTab import CheckSheetTab
+        return CheckSheetTab(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] in ("sheet_base", "sheet_parameters"):
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetBase import CheckSheetBase
+        return CheckSheetBase(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "face_delete":
+        from CaptureTools.Catalogue.SolidWorks.CheckFaceDelete import CheckFaceDelete
+        return CheckFaceDelete(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "face_edit":
+        from CaptureTools.Catalogue.SolidWorks.CheckFaceEdit import CheckFaceEdit
+        return CheckFaceEdit(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "feature_pattern":
+        from CaptureTools.Catalogue.SolidWorks.CheckPattern import CheckPattern
+        return CheckPattern(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "fixed_fillet":
+        from CaptureTools.Catalogue.SolidWorks.CheckFixedFillet import CheckFixedFillet
+        return CheckFixedFillet(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "fixed_chamfer":
+        from CaptureTools.Catalogue.SolidWorks.CheckFixedChamfer import CheckFixedChamfer
+        return CheckFixedChamfer(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "body_operation":
+        from CaptureTools.Catalogue.SolidWorks.CheckBodyOps import CheckBodyOps
+        return CheckBodyOps(CaseValue, Observed)
+    if CaseValue["options"]["program"]["operation"]["kind"] == "combine":
+        from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckCombine
+        return CheckCombine(CaseValue, Observed)
     if CaseValue["options"]["program"]["operation"]["kind"] == "reference":
         from CaptureTools.Catalogue.SolidWorks.Reference.CheckReference import CheckReference
 

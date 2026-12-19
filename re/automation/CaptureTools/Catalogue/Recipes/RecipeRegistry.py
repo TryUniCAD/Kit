@@ -7,15 +7,37 @@
 # to you under it immediately and permanently.
 
 # reviewed descriptors bind written identities to reusable typed operations and explicit native controls
+from CaptureTools.Catalogue.Recipes.CircularLoftRegistry import KCircularLoftBuilders
+from CaptureTools.Catalogue.Recipes.PatchRegistry import KPatchBuilders
+from CaptureTools.Catalogue.Recipes.LoftRegistry import KLoftBuilders
+from CaptureTools.Catalogue.Recipes.CurveRegistry import KCurveBuilders
 from CaptureTools.Catalogue.Recipes.SketchRegistry import KSketchBuilders
+from CaptureTools.Catalogue.Recipes.CombineRegistry import KCombineBuilders
+from CaptureTools.Catalogue.Recipes.BodyOpsRegistry import KBodyOpsBuilders
+from CaptureTools.Catalogue.Recipes.FixedChamferRegistry import KFixedChamferBuilders
+from CaptureTools.Catalogue.Recipes.FixedFilletRegistry import KFixedFilletBuilders
+from CaptureTools.Catalogue.Recipes.PatternRegistry import KPatternBuilders
+from CaptureTools.Catalogue.Recipes.FaceEditRegistry import KFaceEditBuilders
+from CaptureTools.Catalogue.Recipes.SheetRegistry import KSheetBuilders
 
 from CaptureTools.Catalogue.Recipes.RelationRegistry import KRelationBuilders
 from CaptureTools.Catalogue.Recipes.ReferenceRegistry import KReferenceBuilders
 
 KRecipeBuilders = {
+    **KCircularLoftBuilders,
+    **KPatchBuilders,
+    **KLoftBuilders,
+    **KCurveBuilders,
     **KReferenceBuilders,
     **KRelationBuilders,
     **KSketchBuilders,
+    **KCombineBuilders,
+    **KBodyOpsBuilders,
+    **KFixedChamferBuilders,
+    **KFixedFilletBuilders,
+    **KPatternBuilders,
+    **KFaceEditBuilders,
+    **KSheetBuilders,
     "mirror-body": {'applications': ('solidworks',), 'modes': ('qualification',), 'profile': 'rectangle', 'operation': 'mirror_body', 'extent': 'mirror_plane', 'effect': 'adds', 'seed': 'block', 'defaults': {'seed_width_mm': 40}, 'units': {'seed_width_mm': 'mm'}, 'domains': {'seed_width_mm': (32, 48)}, 'native_fields': {'seed_width_mm': ('SeedProfile', 'seed_width_mm')}, 'basis': ('XY',), 'direction': (1,), 'supported_variants': ('units-inch',), 'unsupported_variants': ('merge-result', 'feature-mirror', 'other-planes'), 'written_edit': None, 'written_recipe_sha256': '717a00e18847828fa737ab061aa261ce53f3789d392134e4499369c5f08f52f7'},
 
     "draft-neutral": {'applications': ('solidworks',),
@@ -474,6 +496,9 @@ KRecipeBuilders = {
     },
 }
 
+KRecipeBuilders["hole-support-qualification"] = {**KRecipeBuilders["hole-simple"], "applications": ("solidworks",), "modes": ("qualification",), "written_recipe_sha256": "8bc2fc0f89626d9c7bc2ad885e6935279a632ed6380593cc64d868888cff2a07"}
+KRecipeBuilders["hole-depth-qualification"] = {**KRecipeBuilders["hole-simple"], "supported_variants": (), "written_recipe_sha256": "8626b393e32c865dc55cdabce55a1aa4bb852980966e9fe848fb6b53ade5c870"}
+
 # These research fixtures exercise document references without adding catalogue routes.
 KDocumentBuilders = {
     "assembly-demonstrator": {
@@ -494,4 +519,47 @@ KDocumentBuilders = {
             "scale": {"type": "integer", "default": 1, "domain": [1, 10], "edit": 2},
         },
     },
+}
+
+
+KDocumentBuilders["assembly-component-state"] = {
+    "document_kind": "assembly",
+    "parameters": {
+        "first_component": {k:v for k,v in KDocumentBuilders["assembly-demonstrator"]["parameters"]["first_component"].items() if k!="edit"},
+        "second_component": KDocumentBuilders["assembly-demonstrator"]["parameters"]["second_component"].copy(),
+        "offset_mm": {"type":"real","default":50,"domain":[-80,80]},
+        "fixed": {"type":"boolean","default":False,"edit":True},
+    },
+}
+
+
+KDocumentBuilders["assembly-parallel-face-qualification"] = {
+    "document_kind": "assembly",
+    "parameters": {
+        "first_component": {k:v for k,v in KDocumentBuilders["assembly-demonstrator"]["parameters"]["first_component"].items() if k!="edit"},
+        "second_component": KDocumentBuilders["assembly-demonstrator"]["parameters"]["second_component"].copy(),
+        "offset_mm": {"type":"real","default":50,"domain":[20,80],"edit":60},
+    },
+}
+
+
+KDocumentBuilders["assembly-coincident-face-qualification"] = {
+    "document_kind": "assembly",
+    "parameters": {Name: Spec.copy() for Name, Spec in KDocumentBuilders["assembly-parallel-face-qualification"]["parameters"].items()},
+}
+
+
+KDocumentBuilders["assembly-concentric-face-qualification"] = {
+    "document_kind": "assembly",
+    "parameters": {
+        "first_component": {"type":"document","role":"component","kind":"part","default":{"recipe":"hole-simple","case":"54baa3c3f6a592a7","role":"component","kind":"part"}},
+        "second_component": {"type":"document","role":"component","kind":"part","default":{"recipe":"extrude-up-to","case":"d32dc6a5ef970c6f","role":"component","kind":"part"}},
+        "offset_mm": {"type":"real","default":50,"domain":[20,80],"edit":60},
+    },
+}
+
+
+KDocumentBuilders["assembly-perpendicular-face-qualification"] = {
+    "document_kind": "assembly",
+    "parameters": {Name: Spec.copy() for Name, Spec in KDocumentBuilders["assembly-parallel-face-qualification"]["parameters"].items()},
 }

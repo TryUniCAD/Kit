@@ -25,6 +25,32 @@ public sealed partial class SolidWorksCapture
         return Value as T;
     }
 
+    static object[] SketchDimensionReports(IFeature Feature)
+    {
+        var Rows=new List<object>();
+        for(object Item=Feature.GetFirstDisplayDimension();Item!=null;Item=Feature.GetNextDisplayDimension(Item)) {
+            var Display=(IDisplayDimension)Item; var Dimension=Display.GetDimension2(0) as IDimension;
+            if(Dimension==null || Dimension.FullName.Split('@').Skip(1).FirstOrDefault()!=Feature.Name) continue;
+            var Annotation=Display.GetAnnotation() as IAnnotation;
+            Check(Annotation!=null && !Annotation.IsDangling(),"Sketch dimension annotation missing or dangling");
+            var Attached=Array(Annotation.GetAttachedEntities3());
+            Check(Annotation.GetAttachedEntityCount3()==Attached.Length,"Sketch dimension attachment count differs");
+            var Data=Row("name",Dimension.Name,"full_name",Dimension.FullName,"driven_state",Dimension.DrivenState,
+                "system_value",Dimension.SystemValue,"dimension_type",Display.Type2,
+                "attachments",Attached.Select(DescribeEntity).ToArray(),"is_linked",Display.IsLinked,
+                "linked_text",Display.IsLinked?Display.GetLinkedText():null);
+            var Tolerance=Dimension.Tolerance;
+            if(Tolerance!=null && Tolerance.Type==4) {
+                double Minimum,Maximum;
+                int MinStatus=Tolerance.GetMinValue2(out Minimum), MaxStatus=Tolerance.GetMaxValue2(out Maximum);
+                Data["tolerance"]=Row("type",Tolerance.Type,"minimum_m",Minimum,"maximum_m",Maximum,
+                                      "minimum_status",MinStatus,"maximum_status",MaxStatus);
+            }
+            Rows.Add(Data);
+        }
+        return Rows.ToArray();
+    }
+
     Dictionary<string,object> SketchMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
         var Reading=Measure(Document,Label,false);
@@ -34,31 +60,63 @@ public sealed partial class SolidWorksCapture
             bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
             Tree.Add(Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),
                 "error_code",Error,"warning",Warning,"parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray(),
-                "dimensions",Dimensions(Feature).Select(Dimension=>Row("name",Dimension.Name,"full_name",Dimension.FullName,
-                "driven_state",Dimension.DrivenState,"system_value",Dimension.SystemValue)).ToArray()));
-            if(Feature.GetTypeName2()!="ProfileFeature") continue;
-            var Sketch=SketchInterface<ISketch>(Feature.GetSpecificFeature2()); var Inverse=Sketch.ModelToSketchTransform.IInverse();
+                "dimensions",SketchDimensionReports(Feature)));
+            if(Feature.GetTypeName2()!="ProfileFeature" && Feature.GetTypeName2()!="3DProfileFeature") continue;
+            var Sketch=SketchInterface<ISketch>(Feature.GetSpecificFeature2());
+            var Inverse=Sketch.Is3D()?null:Sketch.ModelToSketchTransform.IInverse();
             var Entities=new List<object>();
             foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()) {
                 var Line=OptionalSketchInterface<ISketchLine>(Segment); var Arc=OptionalSketchInterface<ISketchArc>(Segment);
-                Check(Line!=null || Arc!=null,"Unexpected native sketch entity type");
-                var Entity=Row("kind",Line!=null?"line":Arc.IsCircle()!=0?"circle":"arc","id",Segment.GetID(),
+                var Ellipse=OptionalSketchInterface<ISketchEllipse>(Segment); var Parabola=OptionalSketchInterface<ISketchParabola>(Segment);
+                var Spline=OptionalSketchInterface<ISketchSpline>(Segment);
+                Check(Line!=null || Arc!=null || Ellipse!=null || Parabola!=null || Spline!=null,"Unexpected native sketch entity type");
+                var Entity=Row("kind",Line!=null?"line":Arc!=null?(Arc.IsCircle()!=0?"circle":"arc"):Ellipse!=null?"ellipse":Parabola!=null?"parabola":"spline","id",Segment.GetID(),
                     "type",Segment.GetType(),"construction",Segment.ConstructionGeometry,"length_mm",Segment.GetLength()*1000);
                 if(Line!=null) {
-                    Entity["start_mm"]=Scale(Transform(V(Line.IGetStartPoint2()),Inverse),1000);
-                    Entity["end_mm"]=Scale(Transform(V(Line.IGetEndPoint2()),Inverse),1000);
+                    Entity["start_mm"]=RelationPosition(Sketch,V(Line.IGetStartPoint2()));
+                    Entity["end_mm"]=RelationPosition(Sketch,V(Line.IGetEndPoint2()));
+                    Entity["start_id"]=Line.IGetStartPoint2().GetID(); Entity["end_id"]=Line.IGetEndPoint2().GetID();
+                } else if(Ellipse!=null) {
+                    Entity["center_mm"]=Scale(Transform(V(Ellipse.IGetCenterPoint2()),Inverse),1000);
+                    Entity["major_mm"]=Scale(Transform(V(Ellipse.IGetMajorPoint2()),Inverse),1000);
+                    Entity["minor_mm"]=Scale(Transform(V(Ellipse.IGetMinorPoint2()),Inverse),1000);
+                    var Start=Ellipse.IGetStartPoint2(); var End=Ellipse.IGetEndPoint2();
+                    if(Start!=null && End!=null) {
+                        Entity["start_mm"]=Scale(Transform(V(Start),Inverse),1000);
+                        Entity["end_mm"]=Scale(Transform(V(End),Inverse),1000);
+                    }
+                } else if(Parabola!=null) {
+                    Entity["apex_mm"]=Scale(Transform(V(Parabola.IGetApexPoint2()),Inverse),1000);
+                    Entity["focus_mm"]=Scale(Transform(V(Parabola.IGetFocalPoint2()),Inverse),1000);
+                    Entity["start_mm"]=Scale(Transform(V(Parabola.IGetStartPoint2()),Inverse),1000);
+                    Entity["end_mm"]=Scale(Transform(V(Parabola.IGetEndPoint2()),Inverse),1000);
+                } else if(Spline!=null) {
+                    var Points=Array(Spline.GetPoints2()).Cast<ISketchPoint>().ToArray();
+                    Check(Points.Length==Spline.GetPointCount(),"Spline point count differs");
+                    var Curve=SketchInterface<ICurve>(Segment.GetCurve());
+                    Entity["fit_points_mm"]=Points.Select(Point=>RelationPosition(Sketch,V(Point))).ToArray();
+                    Entity["closest_points_mm"]=Points.Select(Point=> {
+                        var P=V(Point); var Closest=(double[])Curve.GetClosestPointOn(P[0],P[1],P[2]);
+                        Check(Closest!=null && Closest.Length>=3,"Spline closest-point evaluation failed");
+                        return RelationPosition(Sketch,Closest.Take(3).ToArray());
+                    }).ToArray();
                 } else {
                     Entity["center_mm"]=Scale(Transform(V(Arc.IGetCenterPoint2()),Inverse),1000);
                     Entity["radius_mm"]=Arc.GetRadius()*1000;
                     if(Arc.IsCircle()==0) {
                         Entity["start_mm"]=Scale(Transform(V(Arc.IGetStartPoint2()),Inverse),1000);
                         Entity["end_mm"]=Scale(Transform(V(Arc.IGetEndPoint2()),Inverse),1000);
+                        Entity["start_id"]=Arc.IGetStartPoint2().GetID(); Entity["end_id"]=Arc.IGetEndPoint2().GetID();
+                        var Centre=Arc.IGetCenterPoint2(); var Start=Arc.IGetStartPoint2();
+                        int Direction=Arc.GetRotationDir(); Check(Direction==1 || Direction==-1,"Invalid sketch arc direction");
+                        double Angle=Math.Atan2(Start.Y-Centre.Y,Start.X-Centre.X)+Direction*Segment.GetLength()/(2*Arc.GetRadius());
+                        Entity["midpoint_mm"]=Scale(Transform(new[]{Centre.X+Arc.GetRadius()*Math.Cos(Angle),Centre.Y+Arc.GetRadius()*Math.Sin(Angle),Centre.Z},Inverse),1000);
                     }
                 }
                 Entities.Add(Entity);
             }
-            int SupportType=0; var Support=OptionalSketchInterface<IFeature>(Sketch.GetReferenceEntity(ref SupportType));
-            int Regions=Sketch.GetSketchRegionCount(); object Area=null;
+            int SupportType=0; var Support=Sketch.Is3D()?null:OptionalSketchInterface<IFeature>(Sketch.GetReferenceEntity(ref SupportType));
+            int Regions=Sketch.Is3D()?0:Sketch.GetSketchRegionCount(); object Area=null;
             if(Regions>0) {
                 Document.ClearSelection2(true); Check(Feature.Select2(false,0),"Select closed sketch for section measurement");
                 var Section=Document.Extension.GetSectionProperties2(new object[]{Feature}) as double[];
@@ -66,20 +124,30 @@ public sealed partial class SolidWorksCapture
                     throw new InvalidOperationException("Native closed sketch section measurement failed");
                 Area=Section[1]*1e6; Document.ClearSelection2(true);
             }
-            Sketches.Add(Row("name",Feature.Name,"support_type",SupportType,"support_name",Support==null?null:Support.Name,
-                "model_to_sketch_transform",Sketch.ModelToSketchTransform.ArrayData,"constraint_status",Sketch.GetConstrainedStatus(),
+            var SketchRow=Row("name",Feature.Name,"support_type",SupportType,"support_name",Support==null?null:Support.Name,
+                "support_face_owner",Sketch.Is3D()?null:SketchFaceOwner(Sketch),
+                "support_face_identity",Sketch.Is3D()?null:SketchFaceIdentity(Document,Sketch),
+                "is_3d",Sketch.Is3D(),"model_to_sketch_transform",Sketch.Is3D()?null:Sketch.ModelToSketchTransform.ArrayData,"constraint_status",Sketch.GetConstrainedStatus(),
                 "fully_defined",Sketch.GetConstrainedStatus()==3,"region_count",Regions,"section_area_mm2",Area,"entities",Entities,
-                "points_mm",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>Scale(Transform(V(Point),Inverse),1000)).ToArray(),
+                "points_mm",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>RelationPosition(Sketch,V(Point))).ToArray(),
+                "point_records",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>Row("id",Point.GetID(),"position_mm",RelationPosition(Sketch,V(Point)))).ToArray(),
                 "relations",Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Select(Relation=>Row("type",Relation.GetRelationType(),
-                "entity_types",Relation.GetEntitiesType(),"entities",Array(Relation.GetEntities()).Select(DescribeEntity).ToArray())).ToArray()));
+                "entity_types",Relation.GetEntitiesType(),"entities",Array(Relation.GetEntities()).Select(DescribeEntity).ToArray())).ToArray());
+            if(TextValue(MapValue(Program["profile"]),"recipe")=="sk-path") {
+                var Paths=Array(Sketch.GetSketchPaths()).Cast<ISketchPath>().ToArray();
+                Check(Paths.Length==Sketch.GetSketchPathCount(),"Sketch path count differs");
+                SketchRow["paths"]=Paths.Select(PathValue=>Row("member_count",PathValue.GetSketchSegmentCount(),
+                    "member_ids",Array(PathValue.GetSketchSegments()).Cast<ISketchSegment>().Select(Segment=>Segment.GetID()).ToArray())).ToArray();
+            }
+            Sketches.Add(SketchRow);
         }
         Reading["feature_tree"]=Tree; Reading["sketches"]=Sketches;
         var Owner=Features(Document).Single(Feature=>Feature.Name=="RecipeProfile");
         var Bindings=new Dictionary<string,object>();
         foreach(var Binding in MapValue(Program["bindings"])) {
-            var Driver=Dimensions(Owner).Single(Dimension=>Dimension.Name==Binding.Key);
+            var Driver=SketchDriver(Owner,Program,Binding.Key);
             Bindings[Binding.Key]=Row("owner",Owner.Name,"field",TextValue(MapValue(Binding.Value),"field"),
-                "name",Driver.Name,"full_name",Driver.FullName,"driven_state",Driver.DrivenState,"value",Driver.SystemValue*1000);
+                "name",Driver.Name,"full_name",Driver.FullName,"driven_state",Driver.DrivenState,"value",Driver.SystemValue*(Binding.Key.EndsWith("_deg")?180/Math.PI:1000));
         }
         Reading["parameter_bindings"]=Bindings;
         return Reading;
