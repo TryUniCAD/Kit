@@ -2624,7 +2624,9 @@ def Semantic(
     Selected = Primary(Dimensions)
     return tuple(
         (
-            Replace(Dimension, kind=Semantic) if Index == Selected else Dimension
+            Replace(Dimension, kind="angle" if Dimension.source_text.strip().endswith("\u00b0") else Semantic)
+            if Index == Selected
+            else Dimension
             for Index, Dimension in enumerate(Dimensions)
         )
     )
