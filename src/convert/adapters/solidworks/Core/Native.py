@@ -3916,11 +3916,16 @@ def HasOpenRectEdges(
 ) -> bool:
     Left, Bottom, Right, Top = Rectangle
     Corners = ((Left, Bottom), (Right, Bottom), (Right, Top), (Left, Top))
+    Coordinates = {
+        Marker.coordinates_mm for Marker in Markers if Marker.coordinates_mm is not None
+    }
+    if Coordinates != set(Corners):
+        return False
     Sides = {
         frozenset((Corners[Index - 1], Corner))
         for Index, Corner in enumerate(Corners)
     }
-    SavedSides = set()
+    SavedEdges: list[frozenset[tuple[float, float]]] = []
     for Marker in Markers:
         Handles = Marker.endpoint_indices
         if Marker.semantic != "line" or Handles is None or not all(
@@ -3929,10 +3934,8 @@ def HasOpenRectEdges(
             continue
         Start, End = (Markers[Handle].coordinates_mm for Handle in Handles)
         if Start is not None and End is not None:
-            Side = frozenset((Start, End))
-            if Side in Sides:
-                SavedSides.add(Side)
-    return bool(SavedSides) and SavedSides != Sides
+            SavedEdges.append(frozenset((Start, End)))
+    return len(SavedEdges) == len(set(SavedEdges)) == 2 and set(SavedEdges) <= Sides
 
 
 # rectangle attachment owns marker consumption and profile construction
@@ -3958,9 +3961,9 @@ def AppendRectsMut(
                 for Marker in (ProfileLines[Index] if Index < len(ProfileLines) else ())
             )
         )
-        if (CircleProfileValues and len(SpanValue) != 4) or HasOpenRectEdges(
-            Rectangle, Markers
-        ):
+        if not SpanValue and HasOpenRectEdges(Rectangle, Markers):
+            continue
+        if CircleProfileValues and len(SpanValue) != 4:
             continue
         Corners = {
             (Rectangle[0], Rectangle[1]),
