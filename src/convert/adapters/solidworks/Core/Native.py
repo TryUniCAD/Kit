@@ -3910,6 +3910,31 @@ def ProfileLineRuns(
     return ProfileLines
 
 
+# independent sketch lines can share rectangle corners without bounding a profile
+def HasOpenRectEdges(
+    Rectangle: tuple[float, float, float, float], Markers: Sequence[NativeMarker]
+) -> bool:
+    Left, Bottom, Right, Top = Rectangle
+    Corners = ((Left, Bottom), (Right, Bottom), (Right, Top), (Left, Top))
+    Sides = {
+        frozenset((Corners[Index - 1], Corner))
+        for Index, Corner in enumerate(Corners)
+    }
+    SavedSides = set()
+    for Marker in Markers:
+        Handles = Marker.endpoint_indices
+        if Marker.semantic != "line" or Handles is None or not all(
+            0 <= Handle < len(Markers) for Handle in Handles
+        ):
+            continue
+        Start, End = (Markers[Handle].coordinates_mm for Handle in Handles)
+        if Start is not None and End is not None:
+            Side = frozenset((Start, End))
+            if Side in Sides:
+                SavedSides.add(Side)
+    return bool(SavedSides) and SavedSides != Sides
+
+
 # rectangle attachment owns marker consumption and profile construction
 def AppendRectsMut(
     Profiles: list[NativeProfile],
@@ -3933,7 +3958,9 @@ def AppendRectsMut(
                 for Marker in (ProfileLines[Index] if Index < len(ProfileLines) else ())
             )
         )
-        if CircleProfileValues and len(SpanValue) != 4:
+        if (CircleProfileValues and len(SpanValue) != 4) or HasOpenRectEdges(
+            Rectangle, Markers
+        ):
             continue
         Corners = {
             (Rectangle[0], Rectangle[1]),

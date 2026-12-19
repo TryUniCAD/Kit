@@ -4073,6 +4073,25 @@ def BodyRefs(Data: bytes, Orders: Mapping[int, int], Order: int, Floor: int, Ear
 DatumClasses = frozenset({"moRefAxis_c", "moRefPoint_c", "moCoordSys_c"})
 
 
+# split trim planes need their own owner even when the body reference run omits them
+def SplitPlaneInput(
+    Feature: NativeFeature, PlaneById: Mapping[int, NativePlane]
+) -> int | None:
+    Data = Feature.data
+    Wrapper = b"\xff\xff\x01\x00\x0c\x00moPlaneRef_w"
+    Start = Data.find(Wrapper)
+    if Start < 0 or Data.find(Wrapper, Start + len(Wrapper)) >= 0:
+        return None
+    Prefix = Start + len(Wrapper) + 83
+    if Prefix + 12 > len(Data) or not Data.startswith(b"\x38\x4a\x00\x00", Prefix):
+        return None
+    Owner, Stamp = Struct.unpack_from("<II", Data, Prefix + 4)
+    SurfaceRef = Struct.pack("<III", Feature.object_id, Stamp, Owner)
+    if Owner in PlaneById and Stamp and Data.count(SurfaceRef) >= 2:
+        return Owner
+    return None
+
+
 # this definition exists because focused behavior needs one stable owner
 def TimelineInputs(
     Feature: NativeFeature,
@@ -4090,7 +4109,14 @@ def TimelineInputs(
     if Sketch is not None:
         return [Sketch.support_plane_id]
     if Feature.object_id not in PlaneById:
-        return [] if Feature.class_name in DatumClasses else BodyRefs(Feature.data, Orders, Orders[Feature.object_id], Floor, Earlier)
+        if Feature.class_name in DatumClasses:
+            return []
+        Inputs = BodyRefs(Feature.data, Orders, Orders[Feature.object_id], Floor, Earlier)
+        if Feature.class_name == "moSplit_c":
+            TrimPlane = SplitPlaneInput(Feature, PlaneById)
+            if TrimPlane is not None and TrimPlane not in Inputs:
+                Inputs.append(TrimPlane)
+        return Inputs
     RefIds = list(PlaneById[Feature.object_id].reference_ids)
     if (
         not RefIds
