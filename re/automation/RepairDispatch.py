@@ -1,6 +1,7 @@
 ﻿import argparse
 import json
 import os
+import re
 import subprocess
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -21,6 +22,8 @@ Never launch SOLIDWORKS or edit owner configs or D:/Cg27A. Do not access secrets
 No unit tests and no comments except for hacks. Work only in this repair worktree.
 Change only re/automation CaptureTools, Check*.py, or SOLIDWORKS reader sources.
 Leave the changes for the dispatcher to verify and commit. Do not commit or push.
+Finish with SUMMARY: <conventional commit subject> on its own line, followed by a short
+body explaining the root cause and evidence.
 """
 
 
@@ -77,6 +80,21 @@ def Agent(args, root, evidence, log, model):
             process.close()
 
 
+def CommitMessage(log, ticket):
+    text = log.read_text(encoding="utf-8", errors="replace")
+    matches = list(re.finditer(r"(?m)^SUMMARY: ([^\r\n]+)\r?$", text))
+    match = matches[-1] if matches else None
+    if match and re.fullmatch(r"[a-z]+(?:\([^)\r\n]+\))?!?: .+", match.group(1)):
+        subject = match.group(1).strip()
+        body = text[match.end():].strip()
+    else:
+        subject = f"fix(capture): repair {ticket['class']} for {', '.join(sorted(ticket['recipes']))}"
+        body = ""
+    trailers = (f"Ticket: {ticket['id']}\nRecipes: {', '.join(sorted(ticket['recipes']))}\n"
+                f"Failure-Class: {ticket['class']}\n{COAUTHOR}")
+    return "\n\n".join(part for part in (subject, body, trailers) if part)
+
+
 def Attempt(args, repairs, ticket, number):
     identity = ticket["id"]
     model = MODELS[min(number - 1, len(MODELS) - 1)]
@@ -105,8 +123,7 @@ def Attempt(args, repairs, ticket, number):
             Git(tree, "diff", "--exit-code", "--")
             if Git(tree, "write-tree").stdout.strip() != staged:
                 raise ValueError("the verified index changed during replay")
-            Git(tree, "commit", "-m", f"fix: repair registry failure {identity}",
-                "-m", COAUTHOR)
+            Git(tree, "commit", "-m", CommitMessage(log, ticket))
             if Git(tree, "rev-parse", "HEAD^{tree}").stdout.strip() != staged:
                 raise ValueError("committed tree differs from the verified index")
             commit = Git(tree, "rev-parse", "HEAD").stdout.strip()
