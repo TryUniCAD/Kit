@@ -3985,16 +3985,40 @@ def OperationId(Operation: NativeOperation, Producer: int, LocalId: int) -> str:
 
 
 # a model reference is a class tag pair, the second three past the first, then the owning feature id,
-# or an earlier model feature id followed by one creation stamp per feature that rises with feature order
-def BodyRefs(Data: bytes, Orders: Mapping[int, int], Order: int, Floor: int) -> list[int]:
-    Found: list[int] = []
-    Stamps: dict[int, set[int]] = {}
+# or an earlier model feature id followed by one creation stamp per feature that rises with feature order;
+# a run of adjacent model references copied verbatim from exactly one earlier feature names that feature as the source
+def BodyRefs(Data: bytes, Orders: Mapping[int, int], Order: int, Floor: int, Earlier: Mapping[int, bytes]) -> list[int]:
+    Handles: list[tuple[int, int]] = []
+    StampAt: list[tuple[int, int, int]] = []
     for Index in range(len(Data) - 7):
         First, Second = Struct.unpack_from("<HH", Data, Index)
         Owner, Stamp = Struct.unpack_from("<II", Data, Index)
         if First & 0x8000 and Second == (First & 0x7FFF) + 3:
-            Found.append(Struct.unpack_from("<I", Data, Index + 4)[0])
+            Handles.append((Index, Struct.unpack_from("<I", Data, Index + 4)[0]))
         if Floor < Orders.get(Owner, -1) < Order and 10**9 <= Stamp < 2**31:
+            StampAt.append((Index, Owner, Stamp))
+    Runs: list[list[tuple[int, int]]] = []
+    for Handle in Handles:
+        if Runs and Handle[0] - Runs[-1][-1][0] <= 32:
+            Runs[-1].append(Handle)
+        else:
+            Runs.append([Handle])
+    Found: list[int] = []
+    Copied: list[tuple[int, int]] = []
+    for Run in Runs:
+        Start, End = Run[0][0], Run[-1][0] + 16
+        Sources = [
+            Key for Key, Value in Earlier.items()
+            if len(Run) > 1 and Floor < Orders.get(Key, -1) < Order and Data[Start:End] in Value
+        ]
+        if len(Sources) == 1:
+            Found.append(Sources[0])
+            Copied.append((Start, End))
+        else:
+            Found.extend(Owner for _, Owner in Run)
+    Stamps: dict[int, set[int]] = {}
+    for Index, Owner, Stamp in StampAt:
+        if not any(Start <= Index < End for Start, End in Copied):
             Stamps.setdefault(Owner, set()).add(Stamp)
     Single = sorted((Orders[Key], min(Value), Key) for Key, Value in Stamps.items() if len(Value) == 1)
     if all(Left[1] < Right[1] for Left, Right in zip(Single, Single[1:])):
@@ -4015,13 +4039,14 @@ def TimelineInputs(
     PreviousValue: int | None,
     Orders: Mapping[int, int],
     Floor: int,
+    Earlier: Mapping[int, bytes],
 ) -> list[int]:
     if Operation is not None:
         return list(Operation.dependencies)
     if Sketch is not None:
         return [Sketch.support_plane_id]
     if Feature.object_id not in PlaneById:
-        return [] if Feature.class_name in DatumClasses else BodyRefs(Feature.data, Orders, Orders[Feature.object_id], Floor)
+        return [] if Feature.class_name in DatumClasses else BodyRefs(Feature.data, Orders, Orders[Feature.object_id], Floor, Earlier)
     RefIds = list(PlaneById[Feature.object_id].reference_ids)
     if (
         not RefIds
@@ -4077,6 +4102,7 @@ def Timeline(
         Feature.object_id: Order for Order, Feature in enumerate(Model.features)
     }
     SelectionIds = {Selection.id for Selection in Selections}
+    DataById = {Feature.object_id: Feature.data for Feature in Model.features if Feature.data}
     PrincipalPlaneIds = {Plane.object_id for Plane in Model.planes if Plane.principal}
     OriginLink = OriginOwner(Model)
     OriginOrder = next(
@@ -4089,7 +4115,8 @@ def Timeline(
         Operation = OperationById.get(Feature.object_id)
         Sketch = SketchById.get(Feature.object_id)
         Inputs = TimelineInputs(
-            Feature, Operation, Sketch, PlaneById, PrincipalPlaneIds, PreviousOperation, OrderById, OriginOrder
+            Feature, Operation, Sketch, PlaneById, PrincipalPlaneIds, PreviousOperation, OrderById, OriginOrder,
+            DataById,
         )
         Inputs, Proof = BindOrigin(
             OriginLink, Feature, OrderById, Inputs, OpProvenance(Feature, Operation)

@@ -60,6 +60,7 @@ from convert.adapters.solidworks.Core.Inch.InchOffsets import InchOffsets
 from convert.adapters.solidworks.Core.Inch.PairedInchDiameter import PairedInchDiameter
 from convert.adapters.solidworks.Core.Dimensions.RoundedDiameter import RoundedDiameter
 from convert.adapters.solidworks.Core.Dimensions.RoundedAngle import RoundedAngle
+from convert.adapters.solidworks.Core.Dimensions.RoundedCell import CellValues, RoundedCell
 from convert.adapters.solidworks.Core.Dimensions.RoundedSketch import RoundedSketch
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
 from convert.adapters.solidworks.Core.Dimensions.RefineFinish import (
@@ -1584,10 +1585,12 @@ def BuildNativeList(
             NameValue = f"{Feature.kind or Feature.xml_tag} {Feature.object_id}"
         Owned = ScalarOwner.get(Feature.object_id, ())
         NamedScalars = InchByOwner.get(Feature.object_id, {})
+        Cells = CellValues(Resolved, Record.offset, EndsValue[Record.offset]) if Record is not None else ()
         Dimensions = tuple(
             (
-                BindDimension(ItemValue, Owned, Display, NamedScalars)
+                RoundedCell(Bound, Cells, Display) or Bound
                 for ItemValue in Semantic(Feature.kind, tuple(Feature.dimensions))
+                for Bound in (BindDimension(ItemValue, Owned, Display, NamedScalars),)
             )
         )
         Dimensions = BindSketchDims(
