@@ -3948,6 +3948,16 @@ def OperationId(Operation: NativeOperation, Producer: int, LocalId: int) -> str:
     )
 
 
+# body references in an untyped record name their owning feature after the dc80df00 marker
+def BodyRefs(Data: bytes) -> list[int]:
+    Found: list[int] = []
+    Index = Data.find(b"\xdc\x80\xdf\x00")
+    while 0 <= Index <= len(Data) - 8:
+        Found.append(Struct.unpack_from("<I", Data, Index + 4)[0])
+        Index = Data.find(b"\xdc\x80\xdf\x00", Index + 4)
+    return list(dict.fromkeys(Found))
+
+
 # this definition exists because focused behavior needs one stable owner
 def TimelineInputs(
     Feature: NativeFeature,
@@ -3962,7 +3972,7 @@ def TimelineInputs(
     if Sketch is not None:
         return [Sketch.support_plane_id]
     if Feature.object_id not in PlaneById:
-        return []
+        return BodyRefs(Feature.data)
     RefIds = list(PlaneById[Feature.object_id].reference_ids)
     if (
         not RefIds
