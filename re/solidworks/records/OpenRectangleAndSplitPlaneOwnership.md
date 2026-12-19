@@ -7,7 +7,10 @@ In all 12 baseline or edit archives the native sketch contains two separate
 horizontal lines of equal length at different heights. The saved line
 markers attach to pairs of points along two opposite sides. The pinned
 reader used these four points to synthesize a second set of lines with two
-invented sides. The rectangle fallback now checks the saved side roster.
+invented sides. The rectangle fallback now checks that the saved coordinate
+set is exactly the four corners and that exactly two resolved line records
+cover two distinct rectangle sides. An invalid handle pair in the same span
+does not identify a line. A separate four-edge marker run retains its profile.
 The owner replay compares each native line's endpoints and construction
 state and requires the decoded curve count to match.
 
