@@ -3948,14 +3948,25 @@ def OperationId(Operation: NativeOperation, Producer: int, LocalId: int) -> str:
     )
 
 
-# body references in an untyped record name their owning feature after the dc80df00 marker
-def BodyRefs(Data: bytes) -> list[int]:
+# a model reference is a class tag pair, the second three past the first, then the owning feature id,
+# or an earlier model feature id followed by one creation stamp per feature that rises with feature order
+def BodyRefs(Data: bytes, Orders: Mapping[int, int], Order: int, Floor: int) -> list[int]:
     Found: list[int] = []
-    Index = Data.find(b"\xdc\x80\xdf\x00")
-    while 0 <= Index <= len(Data) - 8:
-        Found.append(Struct.unpack_from("<I", Data, Index + 4)[0])
-        Index = Data.find(b"\xdc\x80\xdf\x00", Index + 4)
-    return list(dict.fromkeys(Found))
+    Stamps: dict[int, set[int]] = {}
+    for Index in range(len(Data) - 7):
+        First, Second = Struct.unpack_from("<HH", Data, Index)
+        Owner, Stamp = Struct.unpack_from("<II", Data, Index)
+        if First & 0x8000 and Second == (First & 0x7FFF) + 3:
+            Found.append(Struct.unpack_from("<I", Data, Index + 4)[0])
+        if Floor < Orders.get(Owner, -1) < Order and 10**9 <= Stamp < 2**31:
+            Stamps.setdefault(Owner, set()).add(Stamp)
+    Single = sorted((Orders[Key], min(Value), Key) for Key, Value in Stamps.items() if len(Value) == 1)
+    if all(Left[1] < Right[1] for Left, Right in zip(Single, Single[1:])):
+        Found.extend(Key for _, _, Key in Single)
+    return [Key for Key in dict.fromkeys(Found) if Floor < Orders.get(Key, -1) < Order]
+
+
+DatumClasses = frozenset({"moRefAxis_c", "moRefPoint_c", "moCoordSys_c"})
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -3966,13 +3977,15 @@ def TimelineInputs(
     PlaneById: Mapping[int, NativePlane],
     PrincipalIds: set[int],
     PreviousValue: int | None,
+    Orders: Mapping[int, int],
+    Floor: int,
 ) -> list[int]:
     if Operation is not None:
         return list(Operation.dependencies)
     if Sketch is not None:
         return [Sketch.support_plane_id]
     if Feature.object_id not in PlaneById:
-        return BodyRefs(Feature.data)
+        return [] if Feature.class_name in DatumClasses else BodyRefs(Feature.data, Orders, Orders[Feature.object_id], Floor)
     RefIds = list(PlaneById[Feature.object_id].reference_ids)
     if (
         not RefIds
@@ -4030,13 +4043,17 @@ def Timeline(
     SelectionIds = {Selection.id for Selection in Selections}
     PrincipalPlaneIds = {Plane.object_id for Plane in Model.planes if Plane.principal}
     OriginLink = OriginOwner(Model)
+    OriginOrder = next(
+        (OrderById[Feature.object_id] for Feature in Model.features if Feature.class_name == "moOriginProfileFeature_c"),
+        len(Model.features),
+    )
     PreviousOperation: int | None = None
     Result: list[FeatureStep] = []
     for Order, Feature in enumerate(Model.features):
         Operation = OperationById.get(Feature.object_id)
         Sketch = SketchById.get(Feature.object_id)
         Inputs = TimelineInputs(
-            Feature, Operation, Sketch, PlaneById, PrincipalPlaneIds, PreviousOperation
+            Feature, Operation, Sketch, PlaneById, PrincipalPlaneIds, PreviousOperation, OrderById, OriginOrder
         )
         Inputs, Proof = BindOrigin(
             OriginLink, Feature, OrderById, Inputs, OpProvenance(Feature, Operation)
