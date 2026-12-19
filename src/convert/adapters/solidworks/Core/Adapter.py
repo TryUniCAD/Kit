@@ -2958,9 +2958,10 @@ def SketchMarkers(
             or Marker.OriginOwner is not None
             or Marker.ProxyMetres is not None
             else (
-                "line"
+                "native"
+                if Marker.ProjectedHandles is not None and Index not in DatumIndices
+                else "line"
                 if Index in DatumIndices
-                or Marker.ProjectedHandles is not None
                 or Marker.CountedConstruction
                 else MarkerCurve(Marker)
             )
@@ -3373,6 +3374,15 @@ def MarkerCurve(Marker: NativeMarker) -> str:
     # slot arcs share the point locus with lines but keep the circular record signature
     if Circular:
         return "circle" if Endpoints[0] == Endpoints[1] else "arc"
+    Axes = Struct.unpack_from("<4H", Marker.data, 86) if len(Marker.data) >= 94 else ()
+    # conic records name their four axis points where circular records hold sentinels
+    if (
+        Marker.data[80:84] == b"\x01\x00\x00\x00"
+        and len(set(Axes)) == 4
+        and max(Axes) < 0xFFF0
+        and b"cptsSplineList_c" not in Marker.data[:192]
+    ):
+        return "ellipse" if Endpoints[0] == Endpoints[1] else "arc_ellipse"
     if Marker.semantic == "line" and b"cptsSplineList_c" not in Marker.data[:192]:
         return "line"
     # flag bit 0 marks the hidden centre spoke that rectangles and polygons keep for their own solve

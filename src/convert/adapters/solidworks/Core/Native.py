@@ -3869,13 +3869,24 @@ def AppendRectsMut(
         )
         if CircleProfileValues and len(SpanValue) != 4:
             continue
-        UsedValue.update(SpanValue)
         Corners = {
             (Rectangle[0], Rectangle[1]),
             (Rectangle[0], Rectangle[3]),
             (Rectangle[2], Rectangle[1]),
             (Rectangle[2], Rectangle[3]),
         }
+        # a circular record joining two corners makes that side a slot cap, not a rectangle edge
+        if any(
+            Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
+            and Marker.endpoint_indices is not None
+            and all(
+                0 <= Point < len(Markers) and Markers[Point].coordinates_mm in Corners
+                for Point in Marker.endpoint_indices
+            )
+            for Marker in Markers
+        ):
+            continue
+        UsedValue.update(SpanValue)
         UsedValue.update(
             (
                 Marker.offset
@@ -4052,6 +4063,9 @@ def RectComponent(
     MarkerIndexes: Mapping[int, int],
 ) -> NativeProfile | None:
     if len(Component) != 4 or len(Vertices) != 4:
+        return None
+    # slot caps join the same four corners but keep the circular record signature
+    if any(Edges[Index].data[86:102] == b"\xfe\xff\xff\xff" * 4 for Index in Component):
         return None
     Degrees = {Vertex: 0 for Vertex in Vertices}
     for Index in Component:
