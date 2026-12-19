@@ -59,6 +59,7 @@ from convert.adapters.solidworks.Core.Inch.IndexInch import IndexInch
 from convert.adapters.solidworks.Core.Inch.InchOffsets import InchOffsets
 from convert.adapters.solidworks.Core.Inch.PairedInchDiameter import PairedInchDiameter
 from convert.adapters.solidworks.Core.Dimensions.RoundedDiameter import RoundedDiameter
+from convert.adapters.solidworks.Core.Dimensions.RoundedAngle import RoundedAngle
 from convert.adapters.solidworks.Core.Dimensions.RoundedSketch import RoundedSketch
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
 from convert.adapters.solidworks.Core.Dimensions.RefineFinish import (
@@ -2466,8 +2467,10 @@ def BindDimension(
             NamedScalars if NamedScalars is not None else IndexInch(Scalars),
             Display.Decimals,
         )
-    Rounded = RoundedDiameter(Dimension, Scalars, Display) or RoundedSketch(
-        Dimension, Scalars, Display
+    Rounded = (
+        RoundedDiameter(Dimension, Scalars, Display)
+        or RoundedSketch(Dimension, Scalars, Display)
+        or RoundedAngle(Dimension, Scalars)
     )
     if Rounded is not None:
         return Rounded
