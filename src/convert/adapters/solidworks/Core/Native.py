@@ -18,6 +18,11 @@ from convert.adapters.solidworks.Core.Records.XmlFeature import XmlFeature
 from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
 from convert.adapters.solidworks.Core.Records.NativeClass import NativeClass
 from convert.adapters.solidworks.Core.Records.NativeName import NativeName
+from convert.adapters.solidworks.Core.AxisGeometry import (
+    AxisGeometry,
+    ReadAxis,
+    ReadPatternLine,
+)
 from convert.adapters.solidworks.Core.NativeOperand import (
     NativeOperand as NativeOperand,
 )
@@ -1238,6 +1243,7 @@ class NativeFeature:
     class_name: str = ""
     native_stream: str = ResolvedFeaturesStream
     EmptySheetMetalMaster: bool = False
+    Axes: tuple[AxisGeometry, ...] = ()
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -1671,6 +1677,62 @@ def BuildNativeList(
     return (RecordById, ScalarOwner, NativeFeatures, InchByOwner)
 
 
+# references need stable ownership even when their features have no dimensions
+def BindAxesMut(Features: list[NativeFeature], Classes: tuple[NativeClass, ...]) -> None:
+    Axes: dict[int, AxisGeometry] = {}
+    for Index, Feature in enumerate(Features):
+        Kind = Feature.kind.casefold()
+        if Kind not in {
+            "axis",
+            "refaxis",
+            "lpattern",
+            "linearpattern",
+            "cirpattern",
+            "circularpattern",
+        }:
+            continue
+        Start = Feature.native_offset
+        if Start is None or not Feature.data:
+            continue
+        Tags = tuple(
+            (Item.name, Item.offset - Start, Item.offset - Start + 6 + len(Item.name))
+            for Item in Classes
+            if Start <= Item.offset < Start + len(Feature.data)
+        )
+        if Kind in {"axis", "refaxis"}:
+            Axis = ReadAxis(
+                Feature.data,
+                tuple((At, Body) for Name, At, Body in Tags if Name.endswith("AxisData_c")),
+            )
+            if Axis is not None:
+                Axes[Feature.object_id] = Axis
+                Features[Index] = Replace(Feature, Axes=(Axis,))
+        else:
+            Lines = PatternLines(Feature.data, Tags, Axes)
+            if Lines:
+                Features[Index] = Replace(Feature, Axes=Lines)
+
+
+# each line reference must resolve within its own native feature and class span
+def PatternLines(
+    Data: bytes,
+    Tags: tuple[tuple[str, int, int], ...],
+    Axes: dict[int, AxisGeometry],
+) -> tuple[AxisGeometry, ...]:
+    Starts = [Body for Name, _, Body in Tags if Name == "moLineRef_w"]
+    Found = []
+    Ends = (*Starts[1:], len(Data)) if Starts else ()
+    for Start, End in zip(Starts, Ends, strict=True):
+        OwnerBody = next(
+            (Body for Name, Tag, Body in Tags if Tag == Start and Name == "moCompRefAxis_c"),
+            None,
+        )
+        Line = ReadPatternLine(Data, Start, End, OwnerBody, Axes)
+        if Line is not None:
+            Found.append(Line)
+    return tuple(Found)
+
+
 # sketch display measures need their own record and retain source units through dimension binding
 def BindSketchDims(
     Feature: XmlFeature,
@@ -2027,6 +2089,7 @@ def DecodeNative(
     RecordById, ScalarOwner, NativeFeatures, InchByOwner = BuildNativeList(
         XmlFeatures, Names, Resolved, Classes, Scalars, ResolvedStream, Display
     )
+    BindAxesMut(NativeFeatures, Classes)
     FeatureIndexes = RebindDimsMut(NativeFeatures, ScalarOwner, InchByOwner, Display)
     StateData, Author, Planes, UnframedPlanes = CreateState(
         Resolved,

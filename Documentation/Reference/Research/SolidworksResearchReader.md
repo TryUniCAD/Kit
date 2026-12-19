@@ -164,6 +164,8 @@ Rendered usability and full language conformance remain unverified.
 
 ## Related information
 
+- [Reference axis coordinates and pattern direction witnesses](../../Changes/Solidworks/Readers/ReferenceAxisCoordinates.md)
+
 - [Reader source](../../../re/automation/SolidworksReader.py)
 - [Evidence census](../../../re/automation/ReaderEvidence.py)
 - [Neutral contract audit](NeutralContractAudit.md)

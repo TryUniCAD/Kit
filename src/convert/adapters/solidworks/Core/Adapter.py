@@ -202,6 +202,7 @@ from convert.adapters.solidworks.Core.TypedResolved.WithTypedNative import (
     WithTypedNative,
 )
 from convert.adapters.solidworks.Core.Planes.PlaneObservation import PlanePartial
+from convert.adapters.solidworks.Core.AxisGeometry import AxisGeometry
 from convert.adapters.solidworks.Core.Native import (
     NativeDimension,
     NativeFeature,
@@ -2447,6 +2448,10 @@ def Parameters(
     DimensionIds: dict[tuple[str, str], str] = {}
     AmbiguousDims: set[tuple[str, str]] = set()
     for Feature in Model.features:
+        Parameters.extend(
+            AxisParameter(Feature, Name, Axis, Coordinate)
+            for Name, Axis, Coordinate in AxisCoordinates(Feature)
+        )
         for Dimension, ParamId in ParamEntries(Feature.object_id, Feature.dimensions):
             NativeValue = (
                 Dimension.native_value
@@ -2527,6 +2532,45 @@ def Parameters(
                 DimensionIds[QualifiedName] = ParamId
     return ApplyNativeMut(
         Parameters, Model, DimensionIds, frozenset(AmbiguousDims), UnresolvedTargets
+    )
+
+
+# axes share the same component names in parameter records and timeline references
+def AxisCoordinates(
+    Feature: NativeFeature,
+) -> tuple[tuple[str, AxisGeometry, int], ...]:
+    return tuple(
+        (f"Axis{Index}{Component}", Axis, Coordinate)
+        for Index, Axis in enumerate(Feature.Axes, 1)
+        if Axis.Owner is None
+        for Coordinate, Component in enumerate(
+            ("StartX", "StartY", "StartZ", "EndX", "EndY", "EndZ")
+        )
+    )
+
+
+# measured axis coordinates remain reference parameters with their saved byte spans
+def AxisParameter(
+    Feature: NativeFeature, Name: str, Axis: AxisGeometry, Coordinate: int
+) -> Param:
+    Offset = (Feature.native_offset or 0) + Axis.Offset
+    Size = Axis.Size
+    if Size == 48:
+        Offset += Coordinate * 8
+        Size = 8
+    return Param(
+        id=ParamId(Feature.object_id, Name),
+        name=Name,
+        value=ParamValue(Axis.Endpoints[Coordinate], ValueKind.LENGTH, "m"),
+        role=ParamRole.REFERENCE,
+        owner_id=FeatureId(Feature.object_id),
+        provenance=ProvenanceA(
+            f"{Feature.object_id}:{Name}",
+            Offset,
+            Size,
+            "axis-coordinate",
+            Stream=Feature.native_stream,
+        ),
     )
 
 
@@ -4118,6 +4162,7 @@ def Timeline(
             Feature, Operation, Sketch, PlaneById, PrincipalPlaneIds, PreviousOperation, OrderById, OriginOrder,
             DataById,
         )
+        Inputs.extend(Axis.Owner for Axis in Feature.Axes if Axis.Owner is not None)
         Inputs, Proof = BindOrigin(
             OriginLink, Feature, OrderById, Inputs, OpProvenance(Feature, Operation)
         )
@@ -4133,6 +4178,10 @@ def Timeline(
                 ParamId
                 for _, ParamId in ParamEntries(Feature.object_id, Feature.dimensions)
             )
+        )
+        ParamIds += tuple(
+            ParamId(Feature.object_id, Name)
+            for Name, _, _ in AxisCoordinates(Feature)
         )
         Attributes = TimelineAttrs(Feature)
         OperationValue, Selected = TimelineOp(Operation, SelectionIds)
@@ -4186,6 +4235,17 @@ def TimelineAttrs(Feature: NativeFeature) -> dict[str, object]:
     }
     if Feature.EmptySheetMetalMaster:
         Attributes["solidworks.empty_sheet_metal_master"] = True
+    if Feature.Axes:
+        Attributes["solidworks.axis_geometry"] = tuple(
+            {
+                "endpoints_m": Axis.Endpoints,
+                "source_feature_id": (
+                    FeatureId(Axis.Owner) if Axis.Owner is not None else None
+                ),
+                "encoding": "endpoints" if Axis.Size == 48 else "line_stations",
+            }
+            for Axis in Feature.Axes
+        )
     return Attributes
 
 
