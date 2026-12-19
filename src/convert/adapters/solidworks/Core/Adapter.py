@@ -3380,10 +3380,11 @@ def MarkerCurve(Marker: NativeMarker) -> str:
         Marker.data[80:84] == b"\x01\x00\x00\x00"
         and len(set(Axes)) == 4
         and max(Axes) < 0xFFF0
-        and b"cptsSplineList_c" not in Marker.data[:192]
+        and b"SplineList_c" not in Marker.data[:192]
     ):
         return "ellipse" if Endpoints[0] == Endpoints[1] else "arc_ellipse"
-    if Marker.semantic == "line" and b"cptsSplineList_c" not in Marker.data[:192]:
+    # control point and fit point spline records both carry a spline list class beside their two end points
+    if Marker.semantic == "line" and b"SplineList_c" not in Marker.data[:192]:
         return "line"
     # flag bit 0 marks the hidden centre spoke that rectangles and polygons keep for their own solve
     if Marker.locus == "05000100" and len(Marker.data) > 37 and Marker.data[37] & 1:
@@ -3539,6 +3540,9 @@ def MarkerArcGeom(
 def MarkerSpline(
     Marker: NativeMarker, Coordinates: tuple[tuple[float, float] | None, ...]
 ) -> SplineGeom | None:
+    Stored = MarkerBSpline(Marker.data)
+    if Stored is not None:
+        return Stored
     References = MarkerSplineRef(Marker.data)
     Points = tuple(
         (
@@ -3551,6 +3555,38 @@ def MarkerSpline(
         return None
     Degree = min(3, len(Points) - 1)
     return SplineGeom(tuple((VectorTwo(*Point) for Point in Points)), Degree)
+
+
+# spline records store a knot count and clamped knots, then a pole count and planar poles in sketch metres
+def MarkerBSpline(DataValue: bytes) -> SplineGeom | None:
+    Start = DataValue.find(b"SplineList_c")
+    if Start < 0:
+        return None
+    for Offset in range(Start, len(DataValue) - 12):
+        KnotCount = Struct.unpack_from("<I", DataValue, Offset)[0]
+        if not 4 <= KnotCount <= 4096 or Offset + 8 + 8 * KnotCount > len(DataValue):
+            continue
+        Knots = Struct.unpack_from("<" + "d" * KnotCount, DataValue, Offset + 4)
+        if not all(MathValue.isfinite(Value) for Value in Knots) or any(Right < Left for Left, Right in zip(Knots, Knots[1:])) or Knots[-1] <= Knots[0]:
+            continue
+        PoleOffset = Offset + 4 + 8 * KnotCount
+        PoleCount = Struct.unpack_from("<I", DataValue, PoleOffset)[0]
+        Degree = KnotCount - PoleCount - 1
+        if not 1 <= Degree <= 9 or PoleOffset + 4 + 24 * PoleCount > len(DataValue):
+            continue
+        Poles = Struct.unpack_from("<" + "d" * (3 * PoleCount), DataValue, PoleOffset + 4)
+        if not all(MathValue.isfinite(Value) and abs(Value) < 1e3 for Value in Poles) or any(abs(Value) > 1e-12 for Value in Poles[2::3]):
+            continue
+        if Knots[: Degree + 1] != (Knots[0],) * (Degree + 1) or Knots[-Degree - 1 :] != (Knots[-1],) * (Degree + 1):
+            continue
+        Distinct = tuple(dict.fromkeys(Knots))
+        return SplineGeom(
+            tuple(VectorTwo(round(Poles[3 * Index] * 1000, 12) + 0.0, round(Poles[3 * Index + 1] * 1000, 12) + 0.0) for Index in range(PoleCount)),
+            Degree,
+            knots=Distinct,
+            multiplicities=tuple(Knots.count(Value) for Value in Distinct),
+        )
+    return None
 
 
 # this definition exists because focused behavior needs one stable owner
