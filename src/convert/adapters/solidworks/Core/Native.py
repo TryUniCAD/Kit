@@ -4782,13 +4782,23 @@ def NativeScale(
     if EndValue - Start < 38:
         return None
     Block = DataValue[EndValue - 38 : EndValue]
+    # newer saves end the scale block with a second unit flag and no trailing class tag
+    Flagged = DataValue[EndValue - 40 : EndValue]
     if (
-        Block[:4] != Struct.pack("<I", 1)
-        or Block[28:36] != b"\x00" * 8
-        or Struct.unpack_from("<H", Block, 36)[0] < 32768
+        Block[:4] == Struct.pack("<I", 1)
+        and Block[28:36] == b"\x00" * 8
+        and Struct.unpack_from("<H", Block, 36)[0] >= 32768
     ):
+        Factors = Struct.unpack_from("<3d", Block, 4)
+    elif (
+        EndValue - Start >= 40
+        and Flagged[:4] == Struct.pack("<I", 1)
+        and Flagged[28:32] == Struct.pack("<I", 1)
+        and Flagged[32:40] == b"\x00" * 8
+    ):
+        Factors = Struct.unpack_from("<3d", Flagged, 4)
+    else:
         return None
-    Factors = Struct.unpack_from("<3d", Block, 4)
     if not all((MathValue.isfinite(Value) and Value > 0.0 for Value in Factors)):
         return None
     return Factors
