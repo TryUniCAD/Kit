@@ -8,20 +8,20 @@ from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
 from convert.adapters.solidworks.Core.NativeScalar import NativeScalar
 
 
-# a rounded sketch radius or length label can hide one exact named driving scalar
+# a rounded sketch or feature length label can hide one exact named scalar
 def RoundedSketch(
     Dimension: NativeDimension,
     Scalars: tuple[NativeScalar, ...],
     Display: LinearDisplay | None,
 ) -> NativeDimension | None:
     Label = FullMatch(
-        r"(R?)([0-9]{1,12}(?:[.][0-9]{1,12})?)", Dimension.source_text.strip()
+        r"(R|<MOD-DIAM>)?([0-9]{1,12}(?:[.][0-9]{1,12})?)", Dimension.source_text.strip()
     )
     if (
-        Dimension.kind not in ("length", "radius")
+        Dimension.kind not in ("length", "radius", "diameter", "offset")
         or not Dimension.name
         or Label is None
-        or (Label.group(1) == "R") != (Dimension.kind == "radius")
+        or Label.group(1) != {"radius": "R", "diameter": "<MOD-DIAM>"}.get(Dimension.kind)
         or Display is None
         or Display.UnitName != "mm"
         or Display.Decimals is None
@@ -34,8 +34,8 @@ def RoundedSketch(
     Scalar = Named[0]
     if (
         Scalar.object_id is None
-        or Scalar.role != "driving"
-        or not Scalar.operands
+        or Scalar.role not in ("driving", "native")
+        or (Scalar.role == "driving" and Dimension.kind != "diameter" and not Scalar.operands)
         or not IsFinite(Scalar.value)
         or not 0 < Scalar.value < 1e6
     ):
@@ -50,5 +50,5 @@ def RoundedSketch(
         native_value=Scalar.value,
         native_offset=Scalar.value_offset,
         native_role=Scalar.role,
-        operands=Scalar.operands,
+        operands=Scalar.operands or Dimension.operands,
     )
