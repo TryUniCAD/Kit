@@ -59,6 +59,8 @@ from convert.adapters.solidworks.Core.Inch.IndexInch import IndexInch
 from convert.adapters.solidworks.Core.Inch.InchOffsets import InchOffsets
 from convert.adapters.solidworks.Core.Inch.PairedInchDiameter import PairedInchDiameter
 from convert.adapters.solidworks.Core.Dimensions.RoundedDiameter import RoundedDiameter
+from convert.adapters.solidworks.Core.Dimensions.RoundedAngle import RoundedAngle
+from convert.adapters.solidworks.Core.Dimensions.RoundedSketch import RoundedSketch
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
 from convert.adapters.solidworks.Core.Dimensions.RefineFinish import (
     FinishLength,
@@ -2400,7 +2402,8 @@ def ScalarTrailer(
     Legacy = (
         DataValue[Trailer : Trailer + 3] == b"\x00\x00\x00"
         and DataValue[Trailer + 7 : Trailer + 24] == b"\x00" * 17
-        and (DataValue[Trailer + 24 : Trailer + 30] == b"\x0f\x00\x00\x00\x02\x00")
+        and DataValue[Trailer + 24 : Trailer + 25] in (b"\x0f", b"\x03", b"\x2c")
+        and (DataValue[Trailer + 25 : Trailer + 30] == b"\x00\x00\x00\x02\x00")
     )
     if Compact:
         RoleOffset, Cells, SizeValue = (Trailer + 27, (Trailer + 35, Trailer + 43), 8)
@@ -2464,7 +2467,11 @@ def BindDimension(
             NamedScalars if NamedScalars is not None else IndexInch(Scalars),
             Display.Decimals,
         )
-    Rounded = RoundedDiameter(Dimension, Scalars, Display)
+    Rounded = (
+        RoundedDiameter(Dimension, Scalars, Display)
+        or RoundedSketch(Dimension, Scalars, Display)
+        or RoundedAngle(Dimension, Scalars)
+    )
     if Rounded is not None:
         return Rounded
     Value = Dimension.value_mm
@@ -2617,7 +2624,9 @@ def Semantic(
     Selected = Primary(Dimensions)
     return tuple(
         (
-            Replace(Dimension, kind=Semantic) if Index == Selected else Dimension
+            Replace(Dimension, kind="angle" if Dimension.source_text.strip().endswith("\u00b0") else Semantic)
+            if Index == Selected
+            else Dimension
             for Index, Dimension in enumerate(Dimensions)
         )
     )
@@ -3272,9 +3281,7 @@ def DecodeSketch(
                     None if Marker.offset in SpatialSlots else Marker.endpoint_indices
                 ),
                 construction=Marker.construction
-                or (
-                    Marker.offset not in ProfileMarkers and Marker.semantic != "native"
-                ),
+                or (Marker.semantic != "native" and len(Marker.data) > 37 and bool(Marker.data[37] & 8)),
                 semantic=(
                     "point" if Marker.offset in SpatialSlots else Marker.semantic
                 ),
@@ -3862,13 +3869,24 @@ def AppendRectsMut(
         )
         if CircleProfileValues and len(SpanValue) != 4:
             continue
-        UsedValue.update(SpanValue)
         Corners = {
             (Rectangle[0], Rectangle[1]),
             (Rectangle[0], Rectangle[3]),
             (Rectangle[2], Rectangle[1]),
             (Rectangle[2], Rectangle[3]),
         }
+        # a circular record joining two corners makes that side a slot cap, not a rectangle edge
+        if any(
+            Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
+            and Marker.endpoint_indices is not None
+            and all(
+                0 <= Point < len(Markers) and Markers[Point].coordinates_mm in Corners
+                for Point in Marker.endpoint_indices
+            )
+            for Marker in Markers
+        ):
+            continue
+        UsedValue.update(SpanValue)
         UsedValue.update(
             (
                 Marker.offset
@@ -4045,6 +4063,9 @@ def RectComponent(
     MarkerIndexes: Mapping[int, int],
 ) -> NativeProfile | None:
     if len(Component) != 4 or len(Vertices) != 4:
+        return None
+    # slot caps join the same four corners but keep the circular record signature
+    if any(Edges[Index].data[86:102] == b"\xfe\xff\xff\xff" * 4 for Index in Component):
         return None
     Degrees = {Vertex: 0 for Vertex in Vertices}
     for Index in Component:
@@ -4773,13 +4794,23 @@ def NativeScale(
     if EndValue - Start < 38:
         return None
     Block = DataValue[EndValue - 38 : EndValue]
+    # newer saves end the scale block with a second unit flag and no trailing class tag
+    Flagged = DataValue[EndValue - 40 : EndValue]
     if (
-        Block[:4] != Struct.pack("<I", 1)
-        or Block[28:36] != b"\x00" * 8
-        or Struct.unpack_from("<H", Block, 36)[0] < 32768
+        Block[:4] == Struct.pack("<I", 1)
+        and Block[28:36] == b"\x00" * 8
+        and Struct.unpack_from("<H", Block, 36)[0] >= 32768
     ):
+        Factors = Struct.unpack_from("<3d", Block, 4)
+    elif (
+        EndValue - Start >= 40
+        and Flagged[:4] == Struct.pack("<I", 1)
+        and Flagged[28:32] == Struct.pack("<I", 1)
+        and Flagged[32:40] == b"\x00" * 8
+    ):
+        Factors = Struct.unpack_from("<3d", Flagged, 4)
+    else:
         return None
-    Factors = Struct.unpack_from("<3d", Block, 4)
     if not all((MathValue.isfinite(Value) and Value > 0.0 for Value in Factors)):
         return None
     return Factors

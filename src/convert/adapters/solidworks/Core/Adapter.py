@@ -2875,6 +2875,15 @@ def ProfileSketch(
                     id=EntityId,
                     kind=GeomKind.CIRCLE,
                     geometry=CircleGeom(VectorTwo(FirstCoord, SecondCoord), Radius),
+                    construction=any(
+                        Marker.construction
+                        and Marker.endpoint_indices is not None
+                        and Marker.endpoint_indices[0] == Marker.endpoint_indices[1]
+                        and 0 <= Marker.endpoint_indices[0] < len(Sketch.markers)
+                        and Sketch.markers[Marker.endpoint_indices[0]].offset
+                        in Profile.marker_offsets
+                        for Marker in Sketch.markers
+                    ),
                     provenance=Provenance(
                         adapter=KFormatId,
                         native_id=f"{Sketch.object_id}:profile:{ProfileIndex}",
@@ -2949,9 +2958,10 @@ def SketchMarkers(
             or Marker.OriginOwner is not None
             or Marker.ProxyMetres is not None
             else (
-                "line"
+                "native"
+                if Marker.ProjectedHandles is not None and Index not in DatumIndices
+                else "line"
                 if Index in DatumIndices
-                or Marker.ProjectedHandles is not None
                 or Marker.CountedConstruction
                 else MarkerCurve(Marker)
             )
@@ -2976,6 +2986,18 @@ def SketchMarkers(
             EntityId = ProfileEntities.get(Marker.offset)
             if EntityId is not None:
                 MarkerEntities[MarkerIndex] = EntityId
+            continue
+        Rim = (
+            Sketch.markers[Marker.endpoint_indices[0]]
+            if Semantic == "circle"
+            and Marker.endpoint_indices is not None
+            and Marker.endpoint_indices[0] == Marker.endpoint_indices[1]
+            and 0 <= Marker.endpoint_indices[0] < len(Sketch.markers)
+            else None
+        )
+        # a circle closure whose rim point already built a profile circle is that same curve
+        if Rim is not None and Rim.offset in ProfileEntities:
+            MarkerEntities[MarkerIndex] = ProfileEntities[Rim.offset]
             continue
         if (
             MarkerIndex in CurveRefIndices
@@ -3348,10 +3370,24 @@ def MarkerCurve(Marker: NativeMarker) -> str:
     Endpoints = Marker.endpoint_indices
     if Endpoints is None:
         return Marker.semantic
+    Circular = len(Marker.data) >= 102 and Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
+    # slot arcs share the point locus with lines but keep the circular record signature
+    if Circular:
+        return "circle" if Endpoints[0] == Endpoints[1] else "arc"
+    Axes = Struct.unpack_from("<4H", Marker.data, 86) if len(Marker.data) >= 94 else ()
+    # conic records name their four axis points where circular records hold sentinels
+    if (
+        Marker.data[80:84] == b"\x01\x00\x00\x00"
+        and len(set(Axes)) == 4
+        and max(Axes) < 0xFFF0
+        and b"cptsSplineList_c" not in Marker.data[:192]
+    ):
+        return "ellipse" if Endpoints[0] == Endpoints[1] else "arc_ellipse"
     if Marker.semantic == "line" and b"cptsSplineList_c" not in Marker.data[:192]:
         return "line"
-    if len(Marker.data) >= 102 and Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4:
-        return "circle" if Endpoints[0] == Endpoints[1] else "arc"
+    # flag bit 0 marks the hidden centre spoke that rectangles and polygons keep for their own solve
+    if Marker.locus == "05000100" and len(Marker.data) > 37 and Marker.data[37] & 1:
+        return Marker.semantic
     if (
         Marker.length == 92 or (Marker.length == 104 and Endpoints[0] != Endpoints[1])
     ) and (Marker.locus == "05000100" or Marker.profile_role == 1):
@@ -3912,6 +3948,16 @@ def OperationId(Operation: NativeOperation, Producer: int, LocalId: int) -> str:
     )
 
 
+# body references in an untyped record name their owning feature after the dc80df00 marker
+def BodyRefs(Data: bytes) -> list[int]:
+    Found: list[int] = []
+    Index = Data.find(b"\xdc\x80\xdf\x00")
+    while 0 <= Index <= len(Data) - 8:
+        Found.append(Struct.unpack_from("<I", Data, Index + 4)[0])
+        Index = Data.find(b"\xdc\x80\xdf\x00", Index + 4)
+    return list(dict.fromkeys(Found))
+
+
 # this definition exists because focused behavior needs one stable owner
 def TimelineInputs(
     Feature: NativeFeature,
@@ -3926,7 +3972,7 @@ def TimelineInputs(
     if Sketch is not None:
         return [Sketch.support_plane_id]
     if Feature.object_id not in PlaneById:
-        return []
+        return BodyRefs(Feature.data)
     RefIds = list(PlaneById[Feature.object_id].reference_ids)
     if (
         not RefIds
