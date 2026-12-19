@@ -8,17 +8,20 @@ from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
 from convert.adapters.solidworks.Core.NativeScalar import NativeScalar
 
 
-# a rounded sketch radius label can hide one exact named driving scalar
-def RoundedRadius(
+# a rounded sketch radius or length label can hide one exact named driving scalar
+def RoundedSketch(
     Dimension: NativeDimension,
     Scalars: tuple[NativeScalar, ...],
     Display: LinearDisplay | None,
 ) -> NativeDimension | None:
-    Label = FullMatch(r"R([0-9]{1,12}(?:[.][0-9]{1,12})?)", Dimension.source_text.strip())
+    Label = FullMatch(
+        r"(R?)([0-9]{1,12}(?:[.][0-9]{1,12})?)", Dimension.source_text.strip()
+    )
     if (
-        Dimension.kind != "radius"
+        Dimension.kind not in ("length", "radius")
         or not Dimension.name
         or Label is None
+        or (Label.group(1) == "R") != (Dimension.kind == "radius")
         or Display is None
         or Display.UnitName != "mm"
         or Display.Decimals is None
@@ -39,7 +42,7 @@ def RoundedRadius(
         return None
     with localcontext(Context(prec=34, rounding=ROUND_HALF_UP)):
         Measured = Decimal(repr(Scalar.value)) * 1000
-        if Measured.quantize(Decimal(1).scaleb(-Display.Decimals)) != Decimal(Label.group(1)):
+        if Measured.quantize(Decimal(1).scaleb(-Display.Decimals)) != Decimal(Label.group(2)):
             return None
     return Replace(
         Dimension,

@@ -59,7 +59,7 @@ from convert.adapters.solidworks.Core.Inch.IndexInch import IndexInch
 from convert.adapters.solidworks.Core.Inch.InchOffsets import InchOffsets
 from convert.adapters.solidworks.Core.Inch.PairedInchDiameter import PairedInchDiameter
 from convert.adapters.solidworks.Core.Dimensions.RoundedDiameter import RoundedDiameter
-from convert.adapters.solidworks.Core.Dimensions.RoundedRadius import RoundedRadius
+from convert.adapters.solidworks.Core.Dimensions.RoundedSketch import RoundedSketch
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
 from convert.adapters.solidworks.Core.Dimensions.RefineFinish import (
     FinishLength,
@@ -2401,7 +2401,7 @@ def ScalarTrailer(
     Legacy = (
         DataValue[Trailer : Trailer + 3] == b"\x00\x00\x00"
         and DataValue[Trailer + 7 : Trailer + 24] == b"\x00" * 17
-        and DataValue[Trailer + 24 : Trailer + 25] in (b"\x0f", b"\x03")
+        and DataValue[Trailer + 24 : Trailer + 25] in (b"\x0f", b"\x03", b"\x2c")
         and (DataValue[Trailer + 25 : Trailer + 30] == b"\x00\x00\x00\x02\x00")
     )
     if Compact:
@@ -2466,7 +2466,7 @@ def BindDimension(
             NamedScalars if NamedScalars is not None else IndexInch(Scalars),
             Display.Decimals,
         )
-    Rounded = RoundedDiameter(Dimension, Scalars, Display) or RoundedRadius(
+    Rounded = RoundedDiameter(Dimension, Scalars, Display) or RoundedSketch(
         Dimension, Scalars, Display
     )
     if Rounded is not None:
