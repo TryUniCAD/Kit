@@ -5,7 +5,10 @@ from re import fullmatch as FullMatch
 from struct import unpack_from as UnpackFrom
 
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
-from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
+from convert.adapters.solidworks.Core.NativeDimension import (
+    KLinearKinds,
+    NativeDimension,
+)
 
 # a parameter value cell frames its double twice around a fixed width and flag tail, the copies within a few ulps
 KCellLead = b"\xff\xff\xff\xff"
@@ -18,8 +21,13 @@ def CellValues(Data: bytes, Start: int, End: int) -> tuple[tuple[int, float], ..
     Index = Data.find(KCellTail, Start + 12, End)
     while Index >= 0:
         Offset = Index - 8
-        Value, Copy = UnpackFrom("<d", Data, Offset)[0], UnpackFrom("<d", Data, Index + 16)[0]
-        if Data[Offset - 4 : Offset] == KCellLead and IsClose(Value, Copy, rel_tol=1e-12, abs_tol=0.0):
+        Value, Copy = (
+            UnpackFrom("<d", Data, Offset)[0],
+            UnpackFrom("<d", Data, Index + 16)[0],
+        )
+        if Data[Offset - 4 : Offset] == KCellLead and IsClose(
+            Value, Copy, rel_tol=1e-12, abs_tol=0.0
+        ):
             Found.append((Offset, Value))
         Index = Data.find(KCellTail, Index + 1, End)
     return tuple(Found)
@@ -32,13 +40,15 @@ def RoundedCell(
     Display: LinearDisplay | None,
 ) -> NativeDimension | None:
     Label = FullMatch(
-        r"(R|<MOD-DIAM>)?([0-9]{1,12}(?:[.][0-9]{1,12})?)", Dimension.source_text.strip()
+        r"(R|<MOD-DIAM>)?([0-9]{1,12}(?:[.][0-9]{1,12})?)",
+        Dimension.source_text.strip(),
     )
     if (
-        Dimension.kind not in ("length", "radius", "diameter", "offset")
+        Dimension.kind not in KLinearKinds
         or Dimension.native_value is not None
         or Label is None
-        or Label.group(1) != {"radius": "R", "diameter": "<MOD-DIAM>"}.get(Dimension.kind)
+        or Label.group(1)
+        != {"radius": "R", "diameter": "<MOD-DIAM>"}.get(Dimension.kind)
         or Display is None
         or Display.UnitName != "mm"
         or Display.Decimals is None
@@ -51,7 +61,8 @@ def RoundedCell(
         Matches = [
             (Offset, Value)
             for Offset, Value in Cells
-            if IsFinite(Value) and 0 < Value < 1e6
+            if IsFinite(Value)
+            and 0 < Value < 1e6
             and (Decimal(repr(Value)) * 1000).quantize(Step) == Target
         ]
     if len({Value for _, Value in Matches}) != 1:
