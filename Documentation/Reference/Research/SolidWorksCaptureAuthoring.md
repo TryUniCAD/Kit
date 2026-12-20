@@ -184,3 +184,18 @@ examples often use different geometry and options.
 Registry capture records checker exceptions and capture infrastructure failures as
 per-case rejections with diagnostic tracebacks. A failure with unconfirmed owned
 cleanup still stops the owner. See [checker isolation](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryCheckerIsolation.md).
+
+### Registry coverage census
+
+Run `python re/automation/CaptureTools/FeatureCoverage.py --api-docs PATH`
+to refresh the [part coverage report](../../../re/automation/CaptureTools/FeatureCoverage.md)
+from extracted SOLIDWORKS help and interop enum metadata. Use the uncovered
+families and API links to identify the next recipe targets. The census counts
+configured recipe targets. Native qualification requires separate capture evidence.
+
+Add reviewed scalar insert contracts to
+[FeatureInsertRecipes.json](../../../re/automation/CaptureTools/Catalogue/Recipes/FeatureInsertRecipes.json)
+when the available seed and selection kinds cover the feature's prerequisites.
+A control ties a documented insert argument in metres to a writable definition
+property. Run API preflight before authoring to check signatures, enum arguments
+and readback properties. See the [change entry](../../Changes/Research/Automation/SolidWorksRegistryFeatureCoverage.md).
