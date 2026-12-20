@@ -182,6 +182,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.LocalBody.ReadLocal
 )
 from convert.adapters.solidworks.Core.Records.XmlFeature import XmlFeature
 from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
+from convert.adapters.solidworks.Core.Records.DeleteFaceRefs import DeleteFaceRefs
+from convert.adapters.solidworks.Core.Records.PlaneInputRef import PlaneInputRef
+from convert.adapters.solidworks.Core.TimelineOrder import TimelineOrder
 from convert.adapters.solidworks.Core.AxisHeader.HeaderAxisSources import (
     BindAxisSources,
 )
@@ -4039,7 +4042,11 @@ def BodyRefs(Data: bytes, Orders: Mapping[int, int], Order: int, Floor: int, Ear
         Owner, Stamp = Struct.unpack_from("<II", Data, Index)
         if First & 0x8000 and Second == (First & 0x7FFF) + 3:
             Handles.append((Index, Struct.unpack_from("<I", Data, Index + 4)[0]))
-        if Floor < Orders.get(Owner, -1) < Order and 10**9 <= Stamp < 2**31:
+        if (
+            Owner in Earlier
+            and Floor < Orders.get(Owner, -1) < Order
+            and 10**9 <= Stamp < 2**31
+        ):
             StampAt.append((Index, Owner, Stamp))
     Runs: list[list[tuple[int, int]]] = []
     for Handle in Handles:
@@ -4067,7 +4074,11 @@ def BodyRefs(Data: bytes, Orders: Mapping[int, int], Order: int, Floor: int, Ear
     Single = sorted((Orders[Key], min(Value), Key) for Key, Value in Stamps.items() if len(Value) == 1)
     if all(Left[1] < Right[1] for Left, Right in zip(Single, Single[1:])):
         Found.extend(Key for _, _, Key in Single)
-    return [Key for Key in dict.fromkeys(Found) if Floor < Orders.get(Key, -1) < Order]
+    return [
+        Key
+        for Key in dict.fromkeys(Found)
+        if Key in Earlier and Floor < Orders.get(Key, -1) < Order
+    ]
 
 
 DatumClasses = frozenset({"moRefAxis_c", "moRefPoint_c", "moCoordSys_c"})
@@ -4078,19 +4089,12 @@ def SplitPlaneInput(
     Feature: NativeFeature, PlaneById: Mapping[int, NativePlane]
 ) -> int | None:
     Payload = Feature.data
-    Wrapper = b"\xff\xff\x01\x00\x0c\x00moPlaneRef_w"
-    Start = Payload.find(Wrapper)
-    if Start < 0 or Payload.find(Wrapper, Start + len(Wrapper)) >= 0:
+    PlaneRef = PlaneInputRef(Payload)
+    if PlaneRef is None:
         return None
-    Prefix = Start + len(Wrapper) + 83
-    if Prefix + 12 > len(Payload) or not Payload.startswith(
-        b"\x38\x4a\x00\x00", Prefix
-    ):
-        return None
-    PlaneRef: tuple[int, int] = Struct.unpack_from("<II", Payload, Prefix + 4)
     Owner, Stamp = PlaneRef
     SurfaceRef = Struct.pack("<III", Feature.object_id, Stamp, Owner)
-    if Owner in PlaneById and Stamp and Payload.count(SurfaceRef) >= 2:
+    if Owner in PlaneById and Payload.count(SurfaceRef) >= 2:
         return Owner
     return None
 
@@ -4108,12 +4112,29 @@ def TimelineInputs(
     Earlier: Mapping[int, bytes],
 ) -> list[int]:
     if Operation is not None:
-        return list(Operation.dependencies)
+        Inputs = list(Operation.dependencies)
+        if Operation.kind in {"join", "cut"} and Operation.termination_code == 4:
+            PlaneRef = PlaneInputRef(Feature.data)
+            if PlaneRef is not None and PlaneRef[0] in PlaneById:
+                Inputs.append(PlaneRef[0])
+        return Inputs
     if Sketch is not None:
+        if (
+            Sketch.FaceOwner is not None
+            and Floor < Orders.get(Sketch.FaceOwner, -1) < Orders[Feature.object_id]
+        ):
+            return [Sketch.FaceOwner]
         return [Sketch.support_plane_id]
     if Feature.object_id not in PlaneById:
         if Feature.class_name in DatumClasses:
             return []
+        if Feature.class_name == "moDelFace_c":
+            Owners = DeleteFaceRefs(Feature.data)
+            if Owners and all(
+                Floor < Orders.get(Owner, -1) < Orders[Feature.object_id]
+                for Owner in Owners
+            ):
+                return Owners
         Inputs = BodyRefs(
             Feature.data, Orders, Orders[Feature.object_id], Floor, Earlier
         )
@@ -4170,11 +4191,12 @@ def Timeline(
     Model: NativeModel, Selections: tuple[Selection, ...]
 ) -> tuple[FeatureStep, ...]:
     OperationById = {Operation.object_id: Operation for Operation in Model.operations}
+    OrderedFeatures = TimelineOrder(Model.features, OperationById)
     SketchById = {Sketch.object_id: Sketch for Sketch in Model.sketches}
     PlaneById = {Plane.object_id: Plane for Plane in Model.planes}
     FeatureIds = {Feature.object_id for Feature in Model.features}
     OrderById = {
-        Feature.object_id: Order for Order, Feature in enumerate(Model.features)
+        Feature.object_id: Order for Order, Feature in enumerate(OrderedFeatures)
     }
     SelectionIds = {Selection.id for Selection in Selections}
     DataById = {Feature.object_id: Feature.data for Feature in Model.features if Feature.data}
@@ -4186,7 +4208,7 @@ def Timeline(
     )
     PreviousOperation: int | None = None
     Result: list[FeatureStep] = []
-    for Order, Feature in enumerate(Model.features):
+    for Order, Feature in enumerate(OrderedFeatures):
         Operation = OperationById.get(Feature.object_id)
         Sketch = SketchById.get(Feature.object_id)
         Inputs = TimelineInputs(

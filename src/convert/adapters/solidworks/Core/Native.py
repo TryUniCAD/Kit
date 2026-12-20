@@ -9,6 +9,10 @@ from convert.adapters.solidworks.Core.Records.ReadPlanePose import (
 )
 from convert.adapters.solidworks.Core.Records.ReadPlaneOwner import ReadPlaneOwner
 from convert.adapters.solidworks.Core.Records.ReadLocalOwner import ReadLocalOwner
+from convert.adapters.solidworks.Core.Records.ReadFaceOwner import (
+    KFaceMarker as KEdgeSelectionIdentity,
+)
+from convert.adapters.solidworks.Core.Records.ReadSketchFace import ReadSketchFace
 from convert.adapters.solidworks.Container.Archive import (
     ArchiveError,
     KClassRefKind,
@@ -160,9 +164,6 @@ KCircleLocus = bytes.fromhex("05000100")
 
 # this binding exists because shared behavior needs one stable value
 KNumber = RegexLib.compile("[-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][-+]?\\d+)?")
-
-# this binding exists because shared behavior needs one stable value
-KEdgeSelectionIdentity = bytes.fromhex("7dc39425ad49b2547dc39425ad49b254")
 
 # this binding exists because shared behavior needs one stable value
 KRevolutionFeatureTypes = frozenset({"revolve", "revolution", "cut-revolve", "revcut"})
@@ -386,6 +387,17 @@ def ApplySketchMut(StateData: DecodeState, Feature: NativeFeature) -> None:
                     else Marker
                 )
                 for Marker in StateData.LatestSketch.markers
+            ),
+        )
+    if StateData.LatestSketch.support_kind == KFaceSupportKind:
+        StateData.LatestSketch = Replace(
+            StateData.LatestSketch,
+            FaceOwner=ReadSketchFace(
+                StateData.Resolved,
+                StateData.Classes,
+                SketchStart,
+                SketchEnd,
+                StateData.PlaneOwners[0],
             ),
         )
     NativeIndex = StateData.NativeIndexById[Feature.object_id]
@@ -1154,6 +1166,7 @@ class NativeSketch:
     rectangle_geometry_stream: str | None = None
     TypedLines: LineLoop | None = None
     TypedFrame: Transform | None = None
+    FaceOwner: int | None = None
 
 
 # this definition exists because focused behavior needs one stable owner
