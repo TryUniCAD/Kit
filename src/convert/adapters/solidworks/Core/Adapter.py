@@ -4099,6 +4099,36 @@ def SplitPlaneInput(
     return None
 
 
+# projected curves must preserve the authored sketch even when topology references identify only its target body
+def ProjectionSketchInput(
+    SketchesById: Mapping[int, NativeSketch],
+    OperationsById: Mapping[int, NativeOperation],
+    Orders: Mapping[int, int],
+    Order: int,
+    Floor: int,
+) -> int | None:
+    Consumed = {
+        Operation.profile_id
+        for Operation in OperationsById.values()
+        if Orders.get(Operation.object_id, -1) < Order
+    }
+    Candidates = [
+        Sketch.object_id
+        for Sketch in SketchesById.values()
+        if Floor < Orders.get(Sketch.object_id, -1) < Order
+        and Sketch.object_id not in Consumed
+        and any(
+            Marker.prefix == "ffff1f0003"
+            and not Marker.construction
+            and Marker.semantic != "point"
+            and len(Marker.data) >= 39
+            and Struct.unpack_from("<H", Marker.data, 37)[0] & 0x40
+            for Marker in Sketch.markers
+        )
+    ]
+    return Candidates[0] if len(Candidates) == 1 else None
+
+
 # this definition exists because focused behavior needs one stable owner
 def TimelineInputs(
     Feature: NativeFeature,
@@ -4215,6 +4245,12 @@ def Timeline(
             Feature, Operation, Sketch, PlaneById, PrincipalPlaneIds, PreviousOperation, OrderById, OriginOrder,
             DataById,
         )
+        if Feature.class_name == "moRefCurve_c":
+            ProfileInput = ProjectionSketchInput(
+                SketchById, OperationById, OrderById, Order, OriginOrder
+            )
+            if ProfileInput is not None:
+                Inputs.append(ProfileInput)
         Inputs.extend(Axis.Owner for Axis in Feature.Axes if Axis.Owner is not None)
         Inputs, Proof = BindOrigin(
             OriginLink, Feature, OrderById, Inputs, OpProvenance(Feature, Operation)

@@ -9,6 +9,8 @@ from convert.adapters.solidworks.Core.Records.ReadPlanePose import (
 )
 from convert.adapters.solidworks.Core.Records.ReadPlaneOwner import ReadPlaneOwner
 from convert.adapters.solidworks.Core.Records.ReadLocalOwner import ReadLocalOwner
+from convert.adapters.solidworks.Container.ArchiveCursor import FieldCursor
+from convert.adapters.solidworks.Container.LocalFrame import ReadLocalPose
 from convert.adapters.solidworks.Core.Records.ReadFaceOwner import (
     KFaceMarker as KEdgeSelectionIdentity,
 )
@@ -104,7 +106,7 @@ from convert.Geometry.Opencascade import decode_ascii_brep as DecodeAsciiBrep
 from convert.adapters.base import ParseUntrusted
 from convert.adapters.base.SafeParsing import CheckXmlDoctype
 from convert.adapters.solidworks.Container.Container import SldprtFormatError
-from convert.adapters.solidworks.Container.PlaneBasis import IsOrthonormal
+from convert.adapters.solidworks.Container.PlaneBasis import IsOrthonormal, MatrixAxes
 from convert.adapters.solidworks.Container.Format import (
     ASSEMBLY_SUFFIX as AsmSuffix,
     CANONICAL_PLANE_FEATURE_TYPE as CanonicalPlaneFeatureType,
@@ -345,6 +347,17 @@ def ApplySketchMut(StateData: DecodeState, Feature: NativeFeature) -> None:
         if RefValue is None
         else None
     )
+    DatumSupport = (
+        OwnedSketchDatum(
+            StateData.Resolved,
+            SketchStart,
+            SketchEnd,
+            StateData.PlaneOwners[0],
+            StateData.PlaneById,
+        )
+        if RefValue is None
+        else None
+    )
     Support, SupportSource, UnframedSupport = SupportPlaneRef(
         StateData.Resolved,
         SketchStart,
@@ -356,6 +369,8 @@ def ApplySketchMut(StateData: DecodeState, Feature: NativeFeature) -> None:
         StateData.UnframedPlaneIds,
         BadRefs=BadRefs,
     )
+    if DatumSupport is not None:
+        Support, SupportSource, UnframedSupport = DatumSupport, KRefSupportSource, None
     StateData.LatestSketch = DecodeSketch(
         StateData.Resolved,
         Feature,
@@ -2986,6 +3001,50 @@ def SupportPlaneRef(
     if UnframedFallback is not None:
         return (FramedFallback, KUnresolvedSupportSource, UnframedFallback)
     return (FramedFallback, KStreamOrderSupportSource, None)
+
+
+# local offset and rotated datums must resolve through their saved owner instead of timeline proximity
+def OwnedSketchDatum(
+    DataValue: bytes,
+    Start: int,
+    EndValue: int,
+    OwnerValue: tuple[int, int, int] | None,
+    Planes: Mapping[int, NativePlane],
+) -> int | None:
+    if OwnerValue is None:
+        return None
+    Sources: set[int] = set()
+    for Prefix in FindAll(DataValue, Struct.pack("<I", OwnerValue[0]), Start, EndValue):
+        Offset = Prefix + 4
+        if Offset - 87 < Start or Offset + 15 > EndValue:
+            continue
+        if ReadLocalOwner(DataValue, Offset - 85, EndValue) != (*OwnerValue, Offset):
+            continue
+        Identity, Stamp, Child, Axis = Struct.unpack_from("<IIHi", DataValue, Offset)
+        Plane = Planes.get(Identity)
+        if (
+            Plane is None
+            or Plane.principal
+            or Plane.native_offset is None
+            or Plane.native_offset >= Start
+            or not Stamp
+            or Child
+            or Axis
+        ):
+            continue
+        Cursor = FieldCursor(DataValue, Offset + 14)
+        try:
+            Basis, ShiftScale = ReadLocalPose(Cursor)
+        except ArchiveError:
+            continue
+        if (
+            Cursor.Offset <= EndValue
+            and ShiftScale[-1] == 1.0
+            and all(MathValue.isfinite(Value) for Value in ShiftScale)
+            and (Basis is None or IsOrthonormal(MatrixAxes(Basis)))
+        ):
+            Sources.add(Identity)
+    return next(iter(Sources)) if len(Sources) == 1 else None
 
 
 # the compatibility scan cannot authenticate a pose whose authored owner failed
