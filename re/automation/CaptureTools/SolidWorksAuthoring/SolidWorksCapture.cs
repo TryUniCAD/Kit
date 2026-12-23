@@ -218,27 +218,22 @@ public sealed partial class SolidWorksCapture
             Action<string> residual = label =>
             {
                 if (sketch.GetConstrainedStatus() != (int)swConstrainedStatus_e.swUnderConstrained) return;
-                foreach (var point in Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>())
-                    if (sketch.GetConstrainedStatus() == under && point.Status == under)
-                        fix(() => point.Select4(false, null), "Fix " + label + " sketch point " + Json.Serialize(point.GetID()));
-                foreach (var segment in Array(sketch.GetSketchSegments()).Cast<ISketchSegment>())
-                    if (sketch.GetConstrainedStatus() == under && segment.Status == under)
-                        fix(() => segment.Select4(false, null), "Fix " + label + " sketch segment " + Json.Serialize(segment.GetID()));
+                foreach (var point in Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>().Where(item => sketch.GetConstrainedStatus() == under && item.Status == under))
+                    fix(() => point.Select4(false, null), "Fix " + label + " sketch point " + Json.Serialize(point.GetID()));
+                foreach (var segment in Array(sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(item => sketch.GetConstrainedStatus() == under && item.Status == under))
+                    fix(() => segment.Select4(false, null), "Fix " + label + " sketch segment " + Json.Serialize(segment.GetID()));
             };
             if (sketch.Is3D())
                 residual("free 3D");
             else if (segments.Length + points.Length != 0)
             {
-                foreach (var point in points)
-                    if (sketch.GetConstrainedStatus() == under && point.Status == under)
-                        fix(() => point.Select4(false, null), "Fix free sketch point " + Json.Serialize(point.GetID()));
+                foreach (var point in points.Where(item => sketch.GetConstrainedStatus() == under && item.Status == under))
+                    fix(() => point.Select4(false, null), "Fix free sketch point " + Json.Serialize(point.GetID()));
                 if (sketch.GetConstrainedStatus() == under)
                 {
-                foreach (var segment in segments)
-                    if (segment.Status == under)
+                    foreach (var segment in segments.Where(item => item.Status == under))
                         Check(segment.Select4(true, null), "Select free sketch segment " + Json.Serialize(segment.GetID()));
-                foreach (var point in points)
-                    if (point.Status == under)
+                    foreach (var point in points.Where(item => item.Status == under))
                         Check(point.Select4(true, null), "Select free sketch point " + Json.Serialize(point.GetID()));
                 // Both axes use the same origin. SOLIDWORKS requires their selection marks combined.
                 Check(doc.Extension.SelectByID2("Point1@Origin", "EXTSKETCHPOINT", 0, 0, 0, true, 6, null, 0),
