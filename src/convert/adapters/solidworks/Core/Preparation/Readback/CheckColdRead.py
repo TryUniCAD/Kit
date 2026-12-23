@@ -9,7 +9,10 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 
 # matching the source projection prevents omitted geometry from hiding changes to retained state
-def CheckColdRead(Document: CadDocument, Payload: bytes) -> None:
+def CheckColdRead(
+    Document: CadDocument, Payload: bytes, *, IncludeBrep: bool | None = None
+) -> None:
+    BrepMode = Document.brep is not None if IncludeBrep is None else IncludeBrep
     SourceName = Document.source.path
     Archive = SldprtArchive.from_bytes(Payload, SourceName)
     Expected = ReadNativePart(
@@ -17,7 +20,9 @@ def CheckColdRead(Document: CadDocument, Payload: bytes) -> None:
         Archive,
         Payload,
         SourceName,
-        ReadOptions(include_brep=Document.brep is not None),
+        ReadOptions(include_brep=BrepMode),
     )
-    if ToJson(Document, IndentSize=None) != ToJson(Expected, IndentSize=None):
+    if (Expected.brep is not None) != BrepMode or ToJson(
+        Document, IndentSize=None
+    ) != ToJson(Expected, IndentSize=None):
         raise ValueError("SOLIDWORKS cold readback differs from its regenerated part")

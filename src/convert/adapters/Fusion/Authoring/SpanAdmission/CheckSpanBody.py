@@ -59,6 +59,8 @@ def CheckSpanBody(
     )
     if Native or Document.brep is not None:
         CheckSpanShape(Document.brep, Geometry, "analytic B-rep")
+    if Material.ColorValue is None:
+        raise ValueError("Fusion span material requires an explicit appearance colour")
     RedValue, GreenValue, BlueValue, AlphaValue = Material.ColorValue
     Channels = (RedValue, GreenValue, BlueValue, AlphaValue)
     CheckSpanShape(

@@ -52,9 +52,8 @@ def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         if SavedValue is not None:
             return SavedValue
     try:
-        return ProjectTyped(
-            Model, ReadNativeLink(Archive, Model.active_configuration_id)
-        )
+        LinkValue = ReadNativeLink(Archive, Model.active_configuration_id)
+        return WithPrismFrame(ProjectTyped(Model, LinkValue), LinkValue, Archive)
     except (ValueError, TypeError, KeyError) as ErrorInfo:
         Related = TryWidthDepth(Model, Archive)
         if Related is not None:
@@ -78,6 +77,34 @@ def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         )
 
 
+# a cold single boss also keeps the typed loop frame so its analytic prism can be derived
+def WithPrismFrame(
+    Model: NativeModel, LinkValue: NativeLink, Archive: SldprtArchive
+) -> NativeModel:
+    if (
+        len(Model.sketches) != 1
+        or len(Model.operations) != 1
+        or Model.sketches[0].TypedFrame is not None
+        or any(KCacheStation.fullmatch(Record.name) for Record in Archive.records)
+    ):
+        return Model
+    try:
+        Typed, _ = BindPrismIntent(Model, LinkValue)
+    except (KeyError, TypeError, ValueError):
+        return Model
+    (SketchValue,), (Bound,) = Model.sketches, Typed.sketches
+    return ReplaceValue(
+        Model,
+        sketches=(
+            ReplaceValue(
+                SketchValue,
+                TypedLines=SketchValue.TypedLines or Bound.TypedLines,
+                TypedFrame=Bound.TypedFrame,
+            ),
+        ),
+    )
+
+
 # saved source parts keep their strict single blind boss lane while every other archive uses the general projection
 def TrySavedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel | None:
     HasActive = KPartitionStream in Archive.streams
@@ -88,18 +115,18 @@ def TrySavedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel | 
             ReadSource=True if HasActive else None,
         )
     except (KeyError, TypeError, ValueError):
-        return Model if HasActive else None
+        return None
     if not LinkValue.SavedSource:
         return None
     if not HasActive and any(
         KCacheStation.fullmatch(Record.name) for Record in Archive.records
     ):
-        return Model
+        return None
     try:
         Typed, Owner = BindPrismIntent(Model, LinkValue)
         return BindSavedPrism(Typed, Owner, LinkValue, Archive, HasActive=HasActive)
     except (KeyError, TypeError, ValueError, OverflowError):
-        return Model
+        return None
 
 
 # source geometry requires agreement between the typed sketch and the existing public owners

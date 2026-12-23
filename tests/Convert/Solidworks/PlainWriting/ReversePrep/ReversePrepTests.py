@@ -2,6 +2,12 @@ from io import BytesIO
 from math import isclose as IsClose
 from typing import cast as CastValue
 
+from convert.adapters.solidworks.Archive.Construction.Part.Neutral.BlindPlan import (
+    BlindPlan,
+)
+from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import (
+    PartCandidate,
+)
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 
 from pytest import mark as MarkTests
@@ -32,6 +38,8 @@ def CheckPrepRead(CaseValue: PrepCase) -> None:
             }
         ),
     )
+    assert isinstance(Candidate, PartCandidate)
+    assert isinstance(Candidate.PlanValue, BlindPlan)
     assert Candidate.PlanValue.IsReversed is CaseValue.IsReversed
     assert Candidate.BossValue.EndValue.FieldsValue["f8c"] == int(CaseValue.IsReversed)
     StartValue = Candidate.BossValue.EndValue.FieldsValue["f140"]

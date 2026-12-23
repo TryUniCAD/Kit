@@ -16,8 +16,7 @@ class FusionWriter:
         return True
 
     # an f3d archive must occupy the whole caller stream for its measured digest to apply
-    @property
-    def IsWholeStream(self) -> bool:
+    def IsWholeStream(self, DocumentValue: CadDocument) -> bool:
         return True
 
     # the info contract needs a shared interpretation so public document claims remain grounded in native records

@@ -66,7 +66,9 @@ def TestDirectSdk(TmpPath: FilePath) -> None:
     Strict = OpenDocument(Target, strict=True)
     assert Strict.source.sha256 == Candidate.Digest
     CheckSpanDoc(Model, Strict)
-    AssertFinish(Candidate.Payload, Model.materials[0].ColorValue)
+    Color = Model.materials[0].ColorValue
+    assert Color is not None
+    AssertFinish(Candidate.Payload, Color)
 
 
 # both command entry points stage the same strategy while retaining unqualified status
@@ -89,7 +91,9 @@ def TestDirectCli(TmpPath: FilePath, ModuleName: str) -> None:
         "application_usable": False,
     }
     CheckSpanDoc(Model, OpenDocument(Target, strict=True))
-    AssertFinish(Payload, Model.materials[0].ColorValue)
+    Color = Model.materials[0].ColorValue
+    assert Color is not None
+    AssertFinish(Payload, Color)
     assert RunPrepCli(TmpPath, ModuleName, *Arguments).returncode == 1
     assert set(TmpPath.iterdir()) == {Source, Target}
     assert Source.read_bytes() == Original and Target.read_bytes() == Payload

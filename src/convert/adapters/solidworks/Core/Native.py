@@ -1,4 +1,5 @@
 from __future__ import annotations as Annotations
+from interchange.geometry.Models.Transform import Transform
 from convert.adapters.solidworks.Archive.Construction.System.PrincipalFrame import (
     PrincipalFrame,
 )
@@ -1134,6 +1135,7 @@ class NativeSketch:
     TypedCircle: LocalCircle | None = None
     rectangle: RectanglePart | None = None
     rectangle_geometry_stream: str | None = None
+    TypedFrame: Transform | None = None
 
 
 # this definition exists because focused behavior needs one stable owner

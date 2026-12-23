@@ -60,7 +60,8 @@ def ReadHeaderBox(LinkValue: NativeLink, HeaderValue: ArchiveNode) -> tuple[floa
     Extrusion, LoopValue = ReadSavedPrism(LinkValue)
     CheckRevision(HeaderValue, Extrusion.ProfileValue, Extrusion.NodeValue)
     PointsValue = tuple(
-        NativeRecord(Point.FieldsValue["pos"]) for Point in LoopValue.PointsValue
+        NativeRecord(Point.FieldsValue["pos"])
+        for Point in LoopValue.PointsValue.values()
     )
     XValues, YValues = (
         tuple(RequireScalar(Point.get(AxisValue)) for Point in PointsValue)
@@ -70,7 +71,7 @@ def ReadHeaderBox(LinkValue: NativeLink, HeaderValue: ArchiveNode) -> tuple[floa
     Upper = (
         max(XValues),
         max(YValues),
-        RequireScalar(Extrusion.DepthValue.DepthValue.native_value),
+        RequireScalar(Extrusion.RequireDepth().DepthValue.native_value),
     )
     Center = tuple(
         (Start + Finish) * 0.5 for Start, Finish in zip(Lower, Upper, strict=True)

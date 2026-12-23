@@ -27,7 +27,7 @@ def ReadKeywordPlan(
     Profile = RequireNative(Roots[-2], "moProfileFeature_c")
     BossValue = RequireNative(Roots[-1], "moExtrusion_c")
     Owner = ReadExtrude(LinkValue, BossValue, Features)
-    Depth = Owner.DepthValue
+    Depth = Owner.RequireDepth()
     NativeDepth = Depth.DepthValue.native_value
     DepthId = Depth.Dimension.FieldsValue.get("f50")
     BossId = NativeNodeId(BossValue)

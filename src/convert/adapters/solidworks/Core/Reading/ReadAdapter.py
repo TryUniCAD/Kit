@@ -374,6 +374,8 @@ from convert.adapters.solidworks.Core.TypedResolved.SavedBody.ReadSavedBlindBody
 )
 from interchange.Features.FeatureBody import DesignBody
 from interchange.Records.RecordTopology import TopologyCounts
+from convert.adapters.solidworks.Core.Partition.PartTopology import ActivePartMass
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
 from convert.adapters.solidworks.Core.Partition.BindBodyFolder import BindBodyFolder
 from convert.adapters.solidworks.Core.Partition.BuildPartBody import (
     BuildPartBody,
@@ -636,6 +638,7 @@ def PartBodyValue(
     LocalOwner: NativeFeature | None,
     TopologyValue: TopologyCounts,
     Payloads: tuple[BrepPayload, ...],
+    DerivedBrep: BrepModel | None = None,
 ) -> DesignBody:
     BodyFeature = LocalOwner or SolidBody(Model.features)
     SavedProof = SavedBodyProof(Model, ActivePart, FinalFeature)
@@ -656,6 +659,19 @@ def PartBodyValue(
             else FeatureA(BodyFeature) if BodyFeature is not None else None
         ),
     )
+    if ActivePart is None and DerivedBrep is not None:
+        Summary, Measures = ActivePartMass(DerivedBrep, BodyValue.topology, KPartBodyId)
+        if Measures is not None:
+            BodyValue = Replace(
+                BodyValue,
+                topology=Summary,
+                attributes=FrozenMapping(
+                    {
+                        **BodyValue.attributes,
+                        "solidworks.body_centroid_mm": Measures.Centroid,
+                    }
+                ),
+            )
     if SavedProof is None:
         return BodyValue
     return Replace(
@@ -738,7 +754,13 @@ def ReadNativePart(
             )
         Bodies = (
             PartBodyValue(
-                Model, ActivePart, FinalFeature, LocalOwner, TopologyValue, Payloads
+                Model,
+                ActivePart,
+                FinalFeature,
+                LocalOwner,
+                TopologyValue,
+                Payloads,
+                BrepValue if not Payloads else None,
             ),
         )
     Diagnostics = (
@@ -4583,7 +4605,8 @@ def ReadPartSolid(
     if DerivedValue is not None:
         return (*ReadGeomParts(DerivedValue), None, None)
     ColdBrep = (
-        ColdRectangle(Archive, Model, SketchValues, KPartBodyId)
+        ColdPrism(Model, KPartBodyId)
+        or ColdRectangle(Archive, Model, SketchValues, KPartBodyId)
         if Settings.include_brep
         and not Settings.extract_raw_brep
         and ShellValue is None

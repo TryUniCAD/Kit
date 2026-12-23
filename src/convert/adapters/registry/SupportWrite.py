@@ -1,4 +1,3 @@
-from convert.adapters.base.NativeEvidence import KRefSupportSource
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.document.Models.DocumentWalk import WalkDocuments
 from interchange.geometry.Models.Sketch import Sketch

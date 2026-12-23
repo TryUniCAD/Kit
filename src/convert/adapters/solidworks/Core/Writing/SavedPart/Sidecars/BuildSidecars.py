@@ -62,7 +62,7 @@ def BuildSidecars(
         )
     Nodes = IndexFeatures(LinkValue)
     BossNode = RequireNative(Nodes.get(BossOwner[1]), "moExtrusion_c")
-    Depth = ReadExtrude(LinkValue, BossNode, Nodes).DepthValue
+    Depth = ReadExtrude(LinkValue, BossNode, Nodes).RequireDepth()
     if (
         ReadNativeName(BossNode) != BossOwner[0]
         or ReadNativeName(Depth.Parameter) != DepthOwner[0]

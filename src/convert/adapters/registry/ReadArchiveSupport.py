@@ -1,7 +1,9 @@
+from dataclasses import replace as ReplaceData
 from hashlib import sha256 as HashBytes
 from struct import error as StructError
 
 from convert.adapters.solidworks.Core.Native import NativeModel
+from interchange.Core.Common import FreezeMapping as FrozenMapping
 from interchange.document.Models.DocumentModel import CadDocument
 
 
@@ -46,9 +48,18 @@ def ReadSupport(Document: CadDocument) -> NativeModel | None:
         Model = NativePartModel(Archive, None)
     except (SldprtFormatError, StructError):
         return None
-    if (
-        not Model.configurations
-        or Configurations(Model, None) != Document.configurations
+    if not Model.configurations or Configurations(Model, None) != tuple(
+        ReplaceData(
+            Value,
+            attributes=FrozenMapping(
+                {
+                    KeyName: ItemValue
+                    for KeyName, ItemValue in Value.attributes.items()
+                    if KeyName != "custom_properties"
+                }
+            ),
+        )
+        for Value in Document.configurations
     ):
         return None
     return Model
