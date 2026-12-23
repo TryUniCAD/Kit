@@ -3018,6 +3018,7 @@ public sealed partial class SolidWorksCapture
                 Sources=Array(Sources[0]);
         }
         Tuple<bool[],bool[]>[] AlignedEvidence=null;
+        bool[][] AlignedRepresentatives=null;
         bool[][] RetainedGroupedAssignment=null;
         bool[][] RetainedPartitionAssignment=null;
         int[][] Groups=new int[0][];
@@ -3028,6 +3029,13 @@ public sealed partial class SolidWorksCapture
             var CurveSketches=Resolved.Select(Item=>Item.Item2).ToArray();
             if(Sources.Length==Count) {
                 AlignedEvidence=BoundaryLiveCurveEvidence(Document,Sources,CurveProfiles,CurveSketches);
+                AlignedRepresentatives=Sources.Select((Source,Index)=> {
+                    var Evidence=AlignedEvidence[Index];
+                    if(Evidence==null || Evidence.Item1.Any(Value=>Value)) return new bool[CurveProfiles.Length];
+                    var Identity=BoundaryLiveSketchProfileMatches(Document,Source,CurveProfiles,CurveSketches,true);
+                    var Geometry=BoundaryLineProfileMatches(Source,CurveSketches,true);
+                    return Identity.Select((Value,Target)=>Value && (!Geometry.Any(Match=>Match) || Geometry[Target])).ToArray();
+                }).ToArray();
                 return;
             }
             if(Count==0) return;
@@ -3102,7 +3110,7 @@ public sealed partial class SolidWorksCapture
             return BoundaryProfileEqualities(Document,new object[Count],Profiles,Sketches,Direction,ResolveSelections);
         if(Sources.Length==Count) {
             Sources=Sources.Select(Source=>BoundarySourceMembers(Source).All(Member=>Member==null)?null:Source).ToArray();
-            return BoundaryProfileEqualities(Document,Sources,Profiles,Sketches,Direction,ResolveSelections,AlignedEvidence);
+            return BoundaryProfileEqualities(Document,Sources,Profiles,Sketches,Direction,ResolveSelections,AlignedEvidence,AlignedRepresentatives);
         }
         if(RetainedGroupedAssignment!=null)
             return RetainedGroupedAssignment.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
@@ -4167,7 +4175,7 @@ public sealed partial class SolidWorksCapture
         return Matches.Select((Value,Target)=>Value && Selected.Item2[Target]).ToArray();
     }
     int[][] BoundaryProfileEqualities(IModelDoc2 Document,object[] Sources,IFeature[] Profiles,ISketch[] Sketches,int Direction,
-        Func<Tuple<object,bool[],bool>[]> ResolveSelections,Tuple<bool[],bool[]>[] RetainedEvidence=null)
+        Func<Tuple<object,bool[],bool>[]> ResolveSelections,Tuple<bool[],bool[]>[] RetainedEvidence=null,bool[][] RetainedRepresentatives=null)
     {
         var Equalities=new List<bool[]>();
         var ResolvedSources=(object[])Sources.Clone();
@@ -4217,8 +4225,18 @@ public sealed partial class SolidWorksCapture
             }
             if(Selections.Length==0 || Selections.Length==Sources.Length) {
                 bool AllowOpaque=Selections.Length==Sources.Length && Selections.All(Item=>Item.Item2.Count(Value=>Value)==1);
-                var Representatives=Equalities.Select((Values,Index)=>Incomplete[Index]?Values:
-                    BoundaryCorroboratedProfileMatches(Document,ResolvedSources[Index],Values,Profiles,Sketches,Selections,Index,AllowOpaque)).ToArray();
+                bool CompleteSelections=Selections.Length==Sources.Length && Selections.All(Item=>!Item.Item3 && Item.Item2.Count(Value=>Value)==1)
+                    && UniqueBoundaryAssignment(Selections.Select(Item=>Item.Item2).ToArray())!=null;
+                var Representatives=Equalities.Select((Values,Index)=> {
+                    if(Incomplete[Index]) return Values;
+                    if(CompleteSelections && RetainedRepresentatives!=null && RetainedRepresentatives[Index].Any(Value=>Value)) {
+                        var Corroborated=RetainedRepresentatives[Index].Select((Value,Target)=>Value && Selections[Index].Item2[Target]
+                            && (!Values.Any(Match=>Match) || Values[Target])).ToArray();
+                        Check(Corroborated.Any(Value=>Value),"Boundary retained curve representative conflicts with native direction selection: direction="+Direction+" curve="+Index);
+                        return Corroborated;
+                    }
+                    return BoundaryCorroboratedProfileMatches(Document,ResolvedSources[Index],Values,Profiles,Sketches,Selections,Index,AllowOpaque);
+                }).ToArray();
                 var Assignment=UniqueBoundaryAssignment(Representatives);
                 if(Assignment!=null) Equalities=Assignment.ToList();
                 else if((!MissingSources && Selections.Length==0
