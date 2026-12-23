@@ -1,6 +1,6 @@
 from dataclasses import replace as Replace
 from decimal import Context, Decimal, ROUND_HALF_UP, localcontext
-from math import degrees as Degrees, isfinite as IsFinite, pi as Pi
+from math import degrees as Degrees, isfinite as IsFinite, pi as CirclePi
 from re import fullmatch as FullMatch
 
 from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
@@ -12,10 +12,12 @@ def RoundedAngle(
     Dimension: NativeDimension,
     Scalars: tuple[NativeScalar, ...],
 ) -> NativeDimension | None:
-    Label = FullMatch(r"([0-9]{1,3}(?:[.]([0-9]{1,12}))?)\D?", Dimension.source_text.strip())
+    Label = FullMatch(
+        r"([0-9]{1,3}(?:[.]([0-9]{1,12}))?)\D?", Dimension.source_text.strip()
+    )
     if Dimension.kind != "angle" or not Dimension.name or Label is None:
         return None
-    Named = [Item for Item in Scalars if Item.name == Dimension.name]
+    Named = [Candidate for Candidate in Scalars if Candidate.name == Dimension.name]
     if len(Named) != 1:
         return None
     Scalar = Named[0]
@@ -23,7 +25,7 @@ def RoundedAngle(
         Scalar.object_id is None
         or Scalar.role not in ("driving", "native")
         or not IsFinite(Scalar.value)
-        or not 0 < Scalar.value < 2 * Pi
+        or not 0 < Scalar.value < 2 * CirclePi
     ):
         return None
     Shown = Decimal(Label.group(1))

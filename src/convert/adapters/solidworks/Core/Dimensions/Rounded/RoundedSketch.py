@@ -33,7 +33,7 @@ def RoundedSketch(
         or not 0 <= Display.Decimals <= 12
     ):
         return None
-    Named = [Item for Item in Scalars if Item.name == Dimension.name]
+    Named = [Candidate for Candidate in Scalars if Candidate.name == Dimension.name]
     if len(Named) != 1:
         return None
     Scalar = Named[0]

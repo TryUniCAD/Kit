@@ -205,7 +205,7 @@ from convert.adapters.solidworks.Core.TypedResolved.WithTypedNative import (
     WithTypedNative,
 )
 from convert.adapters.solidworks.Core.Planes.PlaneObservation import PlanePartial
-from convert.adapters.solidworks.Core.AxisGeometry import AxisGeometry
+from convert.adapters.solidworks.Core.Axes.AxisGeometry import AxisGeometry
 from convert.adapters.solidworks.Core.Native import (
     NativeDimension,
     NativeFeature,
@@ -2456,8 +2456,8 @@ def Parameters(
     AmbiguousDims: set[tuple[str, str]] = set()
     for Feature in Model.features:
         Parameters.extend(
-            AxisParameter(Feature, Name, Axis, Coordinate)
-            for Name, Axis, Coordinate in AxisCoordinates(Feature)
+            AxisParameter(Feature, AxisName, AxisValue, Coordinate)
+            for AxisName, AxisValue, Coordinate in AxisCoordinates(Feature)
         )
         for Dimension, ParamId in ParamEntries(Feature.object_id, Feature.dimensions):
             NativeValue = (
@@ -2547,9 +2547,9 @@ def AxisCoordinates(
     Feature: NativeFeature,
 ) -> tuple[tuple[str, AxisGeometry, int], ...]:
     return tuple(
-        (f"Axis{Index}{Component}", Axis, Coordinate)
-        for Index, Axis in enumerate(Feature.Axes, 1)
-        if Axis.Owner is None
+        (f"Axis{Index}{Component}", AxisValue, Coordinate)
+        for Index, AxisValue in enumerate(Feature.Axes, 1)
+        if AxisValue.Owner is None
         for Coordinate, Component in enumerate(
             ("StartX", "StartY", "StartZ", "EndX", "EndY", "EndZ")
         )
@@ -2558,23 +2558,23 @@ def AxisCoordinates(
 
 # measured axis coordinates remain reference parameters with their saved byte spans
 def AxisParameter(
-    Feature: NativeFeature, Name: str, Axis: AxisGeometry, Coordinate: int
+    Feature: NativeFeature, AxisName: str, AxisValue: AxisGeometry, Coordinate: int
 ) -> Param:
-    Offset = (Feature.native_offset or 0) + Axis.Offset
-    Size = Axis.Size
-    if Size == 48:
+    Offset = (Feature.native_offset or 0) + AxisValue.Offset
+    SpanSize = AxisValue.Size
+    if SpanSize == 48:
         Offset += Coordinate * 8
-        Size = 8
+        SpanSize = 8
     return Param(
-        id=ParamId(Feature.object_id, Name),
-        name=Name,
-        value=ParamValue(Axis.Endpoints[Coordinate], ValueKind.LENGTH, "m"),
+        id=ParamId(Feature.object_id, AxisName),
+        name=AxisName,
+        value=ParamValue(AxisValue.Endpoints[Coordinate], ValueKind.LENGTH, "m"),
         role=ParamRole.REFERENCE,
         owner_id=FeatureId(Feature.object_id),
         provenance=ProvenanceA(
-            f"{Feature.object_id}:{Name}",
+            f"{Feature.object_id}:{AxisName}",
             Offset,
-            Size,
+            SpanSize,
             "axis-coordinate",
             Stream=Feature.native_stream,
         ),
@@ -3011,10 +3011,11 @@ def SketchMarkers(
             else (
                 "native"
                 if Marker.ProjectedHandles is not None and Index not in DatumIndices
-                else "line"
-                if Index in DatumIndices
-                or Marker.CountedConstruction
-                else MarkerCurve(Marker)
+                else (
+                    "line"
+                    if Index in DatumIndices or Marker.CountedConstruction
+                    else MarkerCurve(Marker)
+                )
             )
         )
         for Index, Marker in enumerate(Sketch.markers)
@@ -3038,7 +3039,7 @@ def SketchMarkers(
             if EntityId is not None:
                 MarkerEntities[MarkerIndex] = EntityId
             continue
-        Rim = (
+        RimPoint = (
             Sketch.markers[Marker.endpoint_indices[0]]
             if Semantic == "circle"
             and Marker.endpoint_indices is not None
@@ -3046,9 +3047,8 @@ def SketchMarkers(
             and 0 <= Marker.endpoint_indices[0] < len(Sketch.markers)
             else None
         )
-        # a circle closure whose rim point already built a profile circle is that same curve
-        if Rim is not None and Rim.offset in ProfileEntities:
-            MarkerEntities[MarkerIndex] = ProfileEntities[Rim.offset]
+        if RimPoint is not None and RimPoint.offset in ProfileEntities:
+            MarkerEntities[MarkerIndex] = ProfileEntities[RimPoint.offset]
             continue
         if (
             MarkerIndex in CurveRefIndices
@@ -3421,23 +3421,23 @@ def MarkerCurve(Marker: NativeMarker) -> str:
     Endpoints = Marker.endpoint_indices
     if Endpoints is None:
         return Marker.semantic
-    Circular = len(Marker.data) >= 102 and Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
-    # slot arcs share the point locus with lines but keep the circular record signature
+    Circular = (
+        len(Marker.data) >= 102 and Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
+    )
     if Circular:
         return "circle" if Endpoints[0] == Endpoints[1] else "arc"
-    Axes = Struct.unpack_from("<4H", Marker.data, 86) if len(Marker.data) >= 94 else ()
-    # conic records name their four axis points where circular records hold sentinels
+    AxisIndices = (
+        Struct.unpack_from("<4H", Marker.data, 86) if len(Marker.data) >= 94 else ()
+    )
     if (
         Marker.data[80:84] == b"\x01\x00\x00\x00"
-        and len(set(Axes)) == 4
-        and max(Axes) < 0xFFF0
+        and len(set(AxisIndices)) == 4
+        and max(AxisIndices) < 0xFFF0
         and b"SplineList_c" not in Marker.data[:192]
     ):
         return "ellipse" if Endpoints[0] == Endpoints[1] else "arc_ellipse"
-    # control point and fit point spline records both carry a spline list class beside their two end points
     if Marker.semantic == "line" and b"SplineList_c" not in Marker.data[:192]:
         return "line"
-    # flag bit 0 marks the hidden centre spoke that rectangles and polygons keep for their own solve
     if Marker.locus == "05000100" and len(Marker.data) > 37 and Marker.data[37] & 1:
         return Marker.semantic
     if (
@@ -3608,7 +3608,7 @@ def MarkerSpline(
     return SplineGeom(tuple((VectorTwo(*Point) for Point in Points)), Degree)
 
 
-# spline records store a knot count and clamped knots, then a pole count and planar poles in sketch metres
+# spline records need knot and pole counts to preserve planar geometry in sketch metres
 def MarkerBSpline(DataValue: bytes) -> SplineGeom | None:
     Start = DataValue.find(b"SplineList_c")
     if Start < 0:
@@ -3618,21 +3618,37 @@ def MarkerBSpline(DataValue: bytes) -> SplineGeom | None:
         if not 4 <= KnotCount <= 4096 or Offset + 8 + 8 * KnotCount > len(DataValue):
             continue
         Knots = Struct.unpack_from("<" + "d" * KnotCount, DataValue, Offset + 4)
-        if not all(MathValue.isfinite(Value) for Value in Knots) or any(Right < Left for Left, Right in zip(Knots, Knots[1:])) or Knots[-1] <= Knots[0]:
+        if (
+            not all(MathValue.isfinite(Value) for Value in Knots)
+            or any(Right < LeftKnot for LeftKnot, Right in zip(Knots, Knots[1:]))
+            or Knots[-1] <= Knots[0]
+        ):
             continue
         PoleOffset = Offset + 4 + 8 * KnotCount
         PoleCount = Struct.unpack_from("<I", DataValue, PoleOffset)[0]
         Degree = KnotCount - PoleCount - 1
         if not 1 <= Degree <= 9 or PoleOffset + 4 + 24 * PoleCount > len(DataValue):
             continue
-        Poles = Struct.unpack_from("<" + "d" * (3 * PoleCount), DataValue, PoleOffset + 4)
-        if not all(MathValue.isfinite(Value) and abs(Value) < 1e3 for Value in Poles) or any(abs(Value) > 1e-12 for Value in Poles[2::3]):
+        Poles = Struct.unpack_from(
+            "<" + "d" * (3 * PoleCount), DataValue, PoleOffset + 4
+        )
+        if not all(
+            MathValue.isfinite(Value) and abs(Value) < 1e3 for Value in Poles
+        ) or any(abs(Value) > 1e-12 for Value in Poles[2::3]):
             continue
-        if Knots[: Degree + 1] != (Knots[0],) * (Degree + 1) or Knots[-Degree - 1 :] != (Knots[-1],) * (Degree + 1):
+        if Knots[: Degree + 1] != (Knots[0],) * (Degree + 1) or Knots[
+            -Degree - 1 :
+        ] != (Knots[-1],) * (Degree + 1):
             continue
         Distinct = tuple(dict.fromkeys(Knots))
         return SplineGeom(
-            tuple(VectorTwo(round(Poles[3 * Index] * 1000, 12) + 0.0, round(Poles[3 * Index + 1] * 1000, 12) + 0.0) for Index in range(PoleCount)),
+            tuple(
+                VectorTwo(
+                    round(Poles[3 * Index] * 1000, 12) + 0.0,
+                    round(Poles[3 * Index + 1] * 1000, 12) + 0.0,
+                )
+                for Index in range(PoleCount)
+            ),
             Degree,
             knots=Distinct,
             multiplicities=tuple(Knots.count(Value) for Value in Distinct),
@@ -4035,57 +4051,81 @@ def OperationId(Operation: NativeOperation, Producer: int, LocalId: int) -> str:
     )
 
 
-# a model reference is a class tag pair, the second three past the first, then the owning feature id,
-# or an earlier model feature id followed by one creation stamp per feature that rises with feature order;
-# a run of adjacent model references copied verbatim from exactly one earlier feature names that feature as the source
-def BodyRefs(Data: bytes, Orders: Mapping[int, int], Order: int, Floor: int, Earlier: Mapping[int, bytes]) -> list[int]:
+# scanning candidate handles and stamps needs a common feature order boundary
+def BodyRefOffsets(
+    RawData: bytes,
+    Orders: Mapping[int, int],
+    Order: int,
+    Floor: int,
+    Earlier: Mapping[int, bytes],
+) -> tuple[list[tuple[int, int]], list[tuple[int, int, int]]]:
     Handles: list[tuple[int, int]] = []
     StampAt: list[tuple[int, int, int]] = []
-    for Index in range(len(Data) - 7):
-        First, Second = Struct.unpack_from("<HH", Data, Index)
-        Owner, Stamp = Struct.unpack_from("<II", Data, Index)
+    for Index in range(len(RawData) - 7):
+        First, Second = Struct.unpack_from("<HH", RawData, Index)
+        Owner, Stamp = Struct.unpack_from("<II", RawData, Index)
         if First & 0x8000 and Second == (First & 0x7FFF) + 3:
-            Handles.append((Index, Struct.unpack_from("<I", Data, Index + 4)[0]))
+            Handles.append((Index, Struct.unpack_from("<I", RawData, Index + 4)[0]))
         if (
             Owner in Earlier
             and Floor < Orders.get(Owner, -1) < Order
             and 10**9 <= Stamp < 2**31
         ):
             StampAt.append((Index, Owner, Stamp))
-    Runs: list[list[tuple[int, int]]] = []
+    return Handles, StampAt
+
+
+# copied reference runs and ordered creation stamps preserve their earlier feature ownership
+def BodyRefs(
+    RawData: bytes,
+    Orders: Mapping[int, int],
+    Order: int,
+    Floor: int,
+    Earlier: Mapping[int, bytes],
+) -> list[int]:
+    Handles, StampAt = BodyRefOffsets(RawData, Orders, Order, Floor, Earlier)
+    HandleRuns: list[list[tuple[int, int]]] = []
     for Handle in Handles:
-        if Runs and Handle[0] - Runs[-1][-1][0] <= 32:
-            Runs[-1].append(Handle)
+        if HandleRuns and Handle[0] - HandleRuns[-1][-1][0] <= 32:
+            HandleRuns[-1].append(Handle)
         else:
-            Runs.append([Handle])
+            HandleRuns.append([Handle])
     Found: list[int] = []
     Copied: list[tuple[int, int]] = []
-    for Run in Runs:
-        Start, End = Run[0][0], Run[-1][0] + 16
+    for HandleRun in HandleRuns:
+        Start, EndOffset = HandleRun[0][0], HandleRun[-1][0] + 16
         Sources = [
-            Key for Key, Value in Earlier.items()
-            if len(Run) > 1 and Floor < Orders.get(Key, -1) < Order and Data[Start:End] in Value
+            OwnerId
+            for OwnerId, Value in Earlier.items()
+            if len(HandleRun) > 1
+            and Floor < Orders.get(OwnerId, -1) < Order
+            and RawData[Start:EndOffset] in Value
         ]
         if len(Sources) == 1:
             Found.append(Sources[0])
-            Copied.append((Start, End))
+            Copied.append((Start, EndOffset))
         else:
-            Found.extend(Owner for _, Owner in Run)
+            Found.extend(Owner for _, Owner in HandleRun)
     Stamps: dict[int, set[int]] = {}
     for Index, Owner, Stamp in StampAt:
-        if not any(Start <= Index < End for Start, End in Copied):
+        if not any(Start <= Index < EndOffset for Start, EndOffset in Copied):
             Stamps.setdefault(Owner, set()).add(Stamp)
-    Single = sorted((Orders[Key], min(Value), Key) for Key, Value in Stamps.items() if len(Value) == 1)
-    if all(Left[1] < Right[1] for Left, Right in zip(Single, Single[1:])):
-        Found.extend(Key for _, _, Key in Single)
+    Single = sorted(
+        (Orders[OwnerId], min(Value), OwnerId)
+        for OwnerId, Value in Stamps.items()
+        if len(Value) == 1
+    )
+    if all(LeftStamp[1] < Right[1] for LeftStamp, Right in zip(Single, Single[1:])):
+        Found.extend(OwnerId for _, _, OwnerId in Single)
     return [
-        Key
-        for Key in dict.fromkeys(Found)
-        if Key in Earlier and Floor < Orders.get(Key, -1) < Order
+        OwnerId
+        for OwnerId in dict.fromkeys(Found)
+        if OwnerId in Earlier and Floor < Orders.get(OwnerId, -1) < Order
     ]
 
 
-DatumClasses = frozenset({"moRefAxis_c", "moRefPoint_c", "moCoordSys_c"})
+# datum feature classes have no body dependency to preserve
+KDatumClasses = frozenset({"moRefAxis_c", "moRefPoint_c", "moCoordSys_c"})
 
 
 # split trim planes need their own owner even when the body reference run omits them
@@ -4104,7 +4144,7 @@ def SplitPlaneInput(
 
 
 # projected curves must preserve the authored sketch even when topology references identify only its target body
-def ProjectionSketchInput(
+def ProjSketchInput(
     SketchesById: Mapping[int, NativeSketch],
     OperationsById: Mapping[int, NativeOperation],
     Orders: Mapping[int, int],
@@ -4160,7 +4200,7 @@ def TimelineInputs(
             return [Sketch.FaceOwner]
         return [Sketch.support_plane_id]
     if Feature.object_id not in PlaneById:
-        if Feature.class_name in DatumClasses:
+        if Feature.class_name in KDatumClasses:
             return []
         if Feature.class_name == "moDelFace_c":
             Owners = DeleteFaceRefs(Feature.data)
@@ -4220,6 +4260,36 @@ def TimelineOp(
     return (OperationValue, Selected)
 
 
+# timeline operation metadata must preserve first body creation and the previous solid owner
+def TimelineStatus(
+    Feature: NativeFeature,
+    Operation: NativeOperation | None,
+    SelectionIds: set[str],
+    SketchById: Mapping[int, NativeSketch],
+    PreviousOperation: int | None,
+) -> tuple[dict[str, object], BoolOperation | str | None, tuple[str, ...], int | None]:
+    Attributes = TimelineAttrs(Feature)
+    OperationValue, Selected = TimelineOp(Operation, SelectionIds)
+    if Operation is not None:
+        ProfileValue = (
+            SketchById.get(Operation.profile_id)
+            if Operation.profile_id is not None
+            else None
+        )
+        if (
+            Operation.kind == "join"
+            and PreviousOperation is None
+            and ProfileValue is not None
+            and (Operation.creates_base_body or ProfileValue.TypedLines is not None)
+            and Operation.dependencies == (ProfileValue.object_id,)
+        ):
+            OperationValue = BoolOperation.CREATE
+        Attributes.update(OperationAttrs(Operation))
+        if Operation.kind != "surface":
+            PreviousOperation = Operation.object_id
+    return Attributes, OperationValue, Selected, PreviousOperation
+
+
 # this definition exists because focused behavior needs one stable owner
 def Timeline(
     Model: NativeModel, Selections: tuple[Selection, ...]
@@ -4233,11 +4303,17 @@ def Timeline(
         Feature.object_id: Order for Order, Feature in enumerate(OrderedFeatures)
     }
     SelectionIds = {Selection.id for Selection in Selections}
-    DataById = {Feature.object_id: Feature.data for Feature in Model.features if Feature.data}
+    DataById = {
+        Feature.object_id: Feature.data for Feature in Model.features if Feature.data
+    }
     PrincipalPlaneIds = {Plane.object_id for Plane in Model.planes if Plane.principal}
     OriginLink = OriginOwner(Model)
     OriginOrder = next(
-        (OrderById[Feature.object_id] for Feature in Model.features if Feature.class_name == "moOriginProfileFeature_c"),
+        (
+            OrderById[Feature.object_id]
+            for Feature in Model.features
+            if Feature.class_name == "moOriginProfileFeature_c"
+        ),
         len(Model.features),
     )
     PreviousOperation: int | None = None
@@ -4246,16 +4322,25 @@ def Timeline(
         Operation = OperationById.get(Feature.object_id)
         Sketch = SketchById.get(Feature.object_id)
         Inputs = TimelineInputs(
-            Feature, Operation, Sketch, PlaneById, PrincipalPlaneIds, PreviousOperation, OrderById, OriginOrder,
+            Feature,
+            Operation,
+            Sketch,
+            PlaneById,
+            PrincipalPlaneIds,
+            PreviousOperation,
+            OrderById,
+            OriginOrder,
             DataById,
         )
         if Feature.class_name == "moRefCurve_c":
-            ProfileInput = ProjectionSketchInput(
+            ProfileInput = ProjSketchInput(
                 SketchById, OperationById, OrderById, Order, OriginOrder
             )
             if ProfileInput is not None:
                 Inputs.append(ProfileInput)
-        Inputs.extend(Axis.Owner for Axis in Feature.Axes if Axis.Owner is not None)
+        Inputs.extend(
+            AxisValue.Owner for AxisValue in Feature.Axes if AxisValue.Owner is not None
+        )
         Inputs, Proof = BindOrigin(
             OriginLink, Feature, OrderById, Inputs, OpProvenance(Feature, Operation)
         )
@@ -4273,28 +4358,12 @@ def Timeline(
             )
         )
         ParamIds += tuple(
-            ParamId(Feature.object_id, Name)
-            for Name, _, _ in AxisCoordinates(Feature)
+            ParamId(Feature.object_id, AxisName)
+            for AxisName, _, _ in AxisCoordinates(Feature)
         )
-        Attributes = TimelineAttrs(Feature)
-        OperationValue, Selected = TimelineOp(Operation, SelectionIds)
-        if Operation is not None:
-            ProfileValue = (
-                SketchById.get(Operation.profile_id)
-                if Operation.profile_id is not None
-                else None
-            )
-            if (
-                Operation.kind == "join"
-                and PreviousOperation is None
-                and ProfileValue is not None
-                and (Operation.creates_base_body or ProfileValue.TypedLines is not None)
-                and Operation.dependencies == (ProfileValue.object_id,)
-            ):
-                OperationValue = BoolOperation.CREATE
-            Attributes.update(OperationAttrs(Operation))
-            if Operation.kind != "surface":
-                PreviousOperation = Operation.object_id
+        Attributes, OperationValue, Selected, PreviousOperation = TimelineStatus(
+            Feature, Operation, SelectionIds, SketchById, PreviousOperation
+        )
         Result.append(
             FeatureStep(
                 id=FeatureId(Feature.object_id),
@@ -4331,13 +4400,13 @@ def TimelineAttrs(Feature: NativeFeature) -> dict[str, object]:
     if Feature.Axes:
         Attributes["solidworks.axis_geometry"] = tuple(
             {
-                "endpoints_m": Axis.Endpoints,
+                "endpoints_m": AxisValue.Endpoints,
                 "source_feature_id": (
-                    FeatureId(Axis.Owner) if Axis.Owner is not None else None
+                    FeatureId(AxisValue.Owner) if AxisValue.Owner is not None else None
                 ),
-                "encoding": "endpoints" if Axis.Size == 48 else "line_stations",
+                "encoding": "endpoints" if AxisValue.Size == 48 else "line_stations",
             }
-            for Axis in Feature.Axes
+            for AxisValue in Feature.Axes
         )
     return Attributes
 

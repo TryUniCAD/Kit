@@ -24,7 +24,7 @@ from convert.adapters.solidworks.Core.Records.XmlFeature import XmlFeature
 from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
 from convert.adapters.solidworks.Core.Records.NativeClass import NativeClass
 from convert.adapters.solidworks.Core.Records.NativeName import NativeName
-from convert.adapters.solidworks.Core.AxisGeometry import (
+from convert.adapters.solidworks.Core.Axes.AxisGeometry import (
     AxisGeometry,
     ReadAxis,
     ReadPatternLine,
@@ -70,9 +70,16 @@ from convert.adapters.solidworks.Core.Inch.IndexInch import IndexInch
 from convert.adapters.solidworks.Core.Inch.InchOffsets import InchOffsets
 from convert.adapters.solidworks.Core.Inch.PairedInchDiameter import PairedInchDiameter
 from convert.adapters.solidworks.Core.Dimensions.RoundedDiameter import RoundedDiameter
-from convert.adapters.solidworks.Core.Dimensions.RoundedAngle import RoundedAngle
-from convert.adapters.solidworks.Core.Dimensions.RoundedCell import CellValues, RoundedCell
-from convert.adapters.solidworks.Core.Dimensions.RoundedSketch import RoundedSketch
+from convert.adapters.solidworks.Core.Dimensions.Rounded.RoundedAngle import (
+    RoundedAngle,
+)
+from convert.adapters.solidworks.Core.Dimensions.Rounded.RoundedCell import (
+    CellValues,
+    RoundedCell,
+)
+from convert.adapters.solidworks.Core.Dimensions.Rounded.RoundedSketch import (
+    RoundedSketch,
+)
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
 from convert.adapters.solidworks.Core.Dimensions.RefineFinish import (
     FinishLength,
@@ -171,7 +178,9 @@ KNumber = RegexLib.compile("[-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][-+]?\\d+)?"
 KRevolutionFeatureTypes = frozenset({"revolve", "revolution", "cut-revolve", "revcut"})
 
 # this binding exists because shared behavior needs one stable value
-KSurfaceExtrusionFeature = frozenset({"surface-extrude", "extrurefsurface", "surface-plane"})
+KSurfaceExtrusionFeature = frozenset(
+    {"surface-extrude", "extrurefsurface", "surface-plane"}
+)
 
 # this binding exists because shared behavior needs one stable value
 KMoveBodyFeatureTypes = frozenset({"body-move/copy", "movecopybody"})
@@ -348,7 +357,7 @@ def ApplySketchMut(StateData: DecodeState, Feature: NativeFeature) -> None:
         else None
     )
     DatumSupport = (
-        OwnedSketchDatum(
+        OwnedDatum(
             StateData.Resolved,
             SketchStart,
             SketchEnd,
@@ -1619,7 +1628,11 @@ def BuildNativeList(
             NameValue = f"{Feature.kind or Feature.xml_tag} {Feature.object_id}"
         Owned = ScalarOwner.get(Feature.object_id, ())
         NamedScalars = InchByOwner.get(Feature.object_id, {})
-        Cells = CellValues(Resolved, Record.offset, EndsValue[Record.offset]) if Record is not None else ()
+        Cells = (
+            CellValues(Resolved, Record.offset, EndsValue[Record.offset])
+            if Record is not None
+            else ()
+        )
         Dimensions = tuple(
             (
                 RoundedCell(Bound, Cells, Display) or Bound
@@ -1705,11 +1718,13 @@ def BuildNativeList(
 
 
 # references need stable ownership even when their features have no dimensions
-def BindAxesMut(Features: list[NativeFeature], Classes: tuple[NativeClass, ...]) -> None:
-    Axes: dict[int, AxisGeometry] = {}
+def BindAxesMut(
+    Features: list[NativeFeature], Classes: tuple[NativeClass, ...]
+) -> None:
+    AxisMap: dict[int, AxisGeometry] = {}
     for Index, Feature in enumerate(Features):
-        Kind = Feature.kind.casefold()
-        if Kind not in {
+        FeatureKind = Feature.kind.casefold()
+        if FeatureKind not in {
             "axis",
             "refaxis",
             "lpattern",
@@ -1721,42 +1736,58 @@ def BindAxesMut(Features: list[NativeFeature], Classes: tuple[NativeClass, ...])
         Start = Feature.native_offset
         if Start is None or not Feature.data:
             continue
-        Tags = tuple(
-            (Item.name, Item.offset - Start, Item.offset - Start + 6 + len(Item.name))
-            for Item in Classes
-            if Start <= Item.offset < Start + len(Feature.data)
-        )
-        if Kind in {"axis", "refaxis"}:
-            Axis = ReadAxis(
-                Feature.data,
-                tuple((At, Body) for Name, At, Body in Tags if Name.endswith("AxisData_c")),
+        ClassTags = tuple(
+            (
+                ClassItem.name,
+                ClassItem.offset - Start,
+                ClassItem.offset - Start + 6 + len(ClassItem.name),
             )
-            if Axis is not None:
-                Axes[Feature.object_id] = Axis
-                Features[Index] = Replace(Feature, Axes=(Axis,))
+            for ClassItem in Classes
+            if Start <= ClassItem.offset < Start + len(Feature.data)
+        )
+        if FeatureKind in {"axis", "refaxis"}:
+            AxisValue = ReadAxis(
+                Feature.data,
+                tuple(
+                    (TagOffset, BodyOffset)
+                    for ClassName, TagOffset, BodyOffset in ClassTags
+                    if ClassName.endswith("AxisData_c")
+                ),
+            )
+            if AxisValue is not None:
+                AxisMap[Feature.object_id] = AxisValue
+                Features[Index] = Replace(Feature, Axes=(AxisValue,))
         else:
-            Lines = PatternLines(Feature.data, Tags, Axes)
+            Lines = PatternLines(Feature.data, ClassTags, AxisMap)
             if Lines:
                 Features[Index] = Replace(Feature, Axes=Lines)
 
 
 # each line reference must resolve within its own native feature and class span
 def PatternLines(
-    Data: bytes,
-    Tags: tuple[tuple[str, int, int], ...],
-    Axes: dict[int, AxisGeometry],
+    RawData: bytes,
+    ClassTags: tuple[tuple[str, int, int], ...],
+    AxisMap: dict[int, AxisGeometry],
 ) -> tuple[AxisGeometry, ...]:
-    Starts = [Body for Name, _, Body in Tags if Name == "moLineRef_w"]
-    Found = []
-    Ends = (*Starts[1:], len(Data)) if Starts else ()
-    for Start, End in zip(Starts, Ends, strict=True):
+    Starts = [
+        BodyOffset
+        for ClassName, _, BodyOffset in ClassTags
+        if ClassName == "moLineRef_w"
+    ]
+    Found: list[AxisGeometry] = []
+    EndOffsets = (*Starts[1:], len(RawData)) if Starts else ()
+    for Start, EndOffset in zip(Starts, EndOffsets, strict=True):
         OwnerBody = next(
-            (Body for Name, Tag, Body in Tags if Tag == Start and Name == "moCompRefAxis_c"),
+            (
+                BodyOffset
+                for ClassName, TagOffset, BodyOffset in ClassTags
+                if TagOffset == Start and ClassName == "moCompRefAxis_c"
+            ),
             None,
         )
-        Line = ReadPatternLine(Data, Start, End, OwnerBody, Axes)
-        if Line is not None:
-            Found.append(Line)
+        LineValue = ReadPatternLine(RawData, Start, EndOffset, OwnerBody, AxisMap)
+        if LineValue is not None:
+            Found.append(LineValue)
     return tuple(Found)
 
 
@@ -2724,9 +2755,18 @@ def Semantic(
     Selected = Primary(Dimensions)
     return tuple(
         (
-            Replace(Dimension, kind="angle" if Dimension.source_text.strip().endswith("\u00b0") else Semantic)
-            if Index == Selected
-            else Dimension
+            (
+                Replace(
+                    Dimension,
+                    kind=(
+                        "angle"
+                        if Dimension.source_text.strip().endswith("\u00b0")
+                        else Semantic
+                    ),
+                )
+                if Index == Selected
+                else Dimension
+            )
             for Index, Dimension in enumerate(Dimensions)
         )
     )
@@ -3010,7 +3050,7 @@ def SupportPlaneRef(
 
 
 # local offset and rotated datums must resolve through their saved owner instead of timeline proximity
-def OwnedSketchDatum(
+def OwnedDatum(
     DataValue: bytes,
     Start: int,
     EndValue: int,
@@ -3026,7 +3066,9 @@ def OwnedSketchDatum(
             continue
         if ReadLocalOwner(DataValue, Offset - 85, EndValue) != (*OwnerValue, Offset):
             continue
-        Identity, Stamp, Child, Axis = Struct.unpack_from("<IIHi", DataValue, Offset)
+        Identity, Stamp, Child, AxisValue = Struct.unpack_from(
+            "<IIHi", DataValue, Offset
+        )
         Plane = Planes.get(Identity)
         if (
             Plane is None
@@ -3035,7 +3077,7 @@ def OwnedSketchDatum(
             or Plane.native_offset >= Start
             or not Stamp
             or Child
-            or Axis
+            or AxisValue
         ):
             continue
         Cursor = FieldCursor(DataValue, Offset + 14)
@@ -3425,7 +3467,11 @@ def DecodeSketch(
                     None if Marker.offset in SpatialSlots else Marker.endpoint_indices
                 ),
                 construction=Marker.construction
-                or (Marker.semantic != "native" and len(Marker.data) > 37 and bool(Marker.data[37] & 8)),
+                or (
+                    Marker.semantic != "native"
+                    and len(Marker.data) > 37
+                    and bool(Marker.data[37] & 8)
+                ),
                 semantic=(
                     "point" if Marker.offset in SpatialSlots else Marker.semantic
                 ),
@@ -4050,7 +4096,6 @@ def AppendRectsMut(
             (Rectangle[2], Rectangle[1]),
             (Rectangle[2], Rectangle[3]),
         }
-        # a circular record joining two corners makes that side a slot cap, not a rectangle edge
         if any(
             Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
             and Marker.endpoint_indices is not None
@@ -4239,7 +4284,6 @@ def RectComponent(
 ) -> NativeProfile | None:
     if len(Component) != 4 or len(Vertices) != 4:
         return None
-    # slot caps join the same four corners but keep the circular record signature
     if any(Edges[Index].data[86:102] == b"\xfe\xff\xff\xff" * 4 for Index in Component):
         return None
     Degrees = {Vertex: 0 for Vertex in Vertices}
@@ -4969,7 +5013,6 @@ def NativeScale(
     if EndValue - Start < 38:
         return None
     Block = DataValue[EndValue - 38 : EndValue]
-    # newer saves end the scale block with a second unit flag and no trailing class tag
     Flagged = DataValue[EndValue - 40 : EndValue]
     if (
         Block[:4] == Struct.pack("<I", 1)

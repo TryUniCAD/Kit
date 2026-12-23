@@ -18,4 +18,4 @@ For an axis check, compare the complete ordered pair under
 `solidworks.axis_geometry` with the native endpoint pair. For a pattern that
 selects a datum, verify the source feature ID in the timeline and document
 which sample provides the native identity evidence. Check spacing and count
-through their existing dimension bindings. See the [reader change](../../../Changes/Solidworks/Readers/ReferenceAxisCoordinates.md).
+through their existing dimension bindings. See the [reader change](../../../../Changes/Solidworks/Readers/ReferenceAxisCoordinates.md).

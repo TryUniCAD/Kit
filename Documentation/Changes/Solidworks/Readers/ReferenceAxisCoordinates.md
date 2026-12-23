@@ -20,5 +20,5 @@ existing reader refusals agreed across the two revisions.
 
 The [format evidence](../../../../re/solidworks/records/PatternAxisCoordinates.md)
 records the saved fields and coverage limits. The
-[qualification note](../../../Gotchas/Research/Readers/SolidWorksAxisCoordinatesAreReferences.md)
+[qualification note](../../../Gotchas/Research/Readers/SolidWorks/SolidWorksAxisCoordinatesAreReferences.md)
 explains how to compare the endpoint witness.
