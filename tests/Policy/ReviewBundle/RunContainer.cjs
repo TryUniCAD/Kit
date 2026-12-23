@@ -169,6 +169,50 @@ require("./RunBundle.cjs")
         "authentication failure produced review content",
       );
       assert.doesNotMatch(bootstrap.stderr, /Code Mode is unavailable/);
+      fs.copyFileSync(
+        path.resolve(scripts, "../ReviewSchema.json"),
+        path.join(root, ".github/scripts/Review/ReviewSchema.json"),
+      );
+      const scoped = JSON.parse(
+        execFileSync(
+          python,
+          [
+            "-c",
+            "import json,sys;from Runtime.Scoped.ScopedArguments import ScopedArguments;r=json.loads(sys.argv[1]);print(json.dumps(ScopedArguments(r,r['budget_cents']*10000-32768)))",
+            JSON.stringify({
+              ...runtime,
+              budget_cents: settings.ReviewBudgetCents,
+            }),
+          ],
+          {
+            cwd: root,
+            encoding: "utf8",
+            timeout: 30000,
+            env: {
+              ...process.env,
+              PYTHONPATH: path.dirname(scripts),
+              GITHUB_RUN_ID: String(Date.now()),
+              GITHUB_RUN_ATTEMPT: "1",
+            },
+          },
+        ),
+      );
+      execFileSync(
+        "docker",
+        [
+          ...scoped.slice(1, scoped.indexOf("kit-review-runtime")),
+          "--network=none",
+          "--mount",
+          `type=bind,src=${path.join(__dirname, "ScopedClient.cjs")},dst=/probe/ScopedClient.cjs,readonly`,
+          "kit-review-runtime",
+          "node",
+          "/probe/ScopedClient.cjs",
+        ],
+        {
+          input: JSON.stringify(scoped.slice(scoped.indexOf("codex") + 1)),
+          timeout: 75000,
+        },
+      );
       const container = execFileSync(
         "docker",
         ["create", "kit-review-runtime"],

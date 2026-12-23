@@ -2,60 +2,42 @@ import json as JsonTools
 from pathlib import Path
 
 from ObjectMap import ObjectMap
-from Runtime.ModelArguments import ModelArguments
 from Runtime.RunAttempt import RunAttempt
 from Runtime.Scoped.FinishScoped import FinishScoped
 from Runtime.Scoped.SafeCategory import SafeCategory
+from Runtime.Scoped.ReviewFailures import KReviewFailures
+from Runtime.Scoped.ScopedArguments import ScopedArguments
 
 
-# preflight fits one cheap assessment before execution and always finalizes its declared outcome
+# preflight binds one attempt to the prepared scope and keeps private client errors out of the report
 def RunScoped(
     Runtime: dict[str, object], Prompt: str, Timeout: float, Counts: dict[str, int]
-) -> None:
+) -> str:
     Context = ObjectMap(JsonTools.loads(Path("ReviewInput/Context.json").read_text()))
     Budget = ObjectMap(ObjectMap(Context["review_scope"])["budget"])
     if not Budget["can_run"]:
-        FinishScoped(Context, "context_bound")
-        return
+        return FinishScoped(Context, "context_bound")
     if len(Prompt.encode()) > int(str(Budget["prompt_limit_bytes"])):
-        FinishScoped(Context, "preflight_mismatch")
-        return
+        return FinishScoped(Context, "preflight_mismatch")
+    Category = None
     try:
-        Current = ModelArguments(
-            {
-                **Runtime,
-                "budget_units": Budget["run_units"],
-                "reasoning_effort": "low",
-                "service_tier": "default",
-            }
-        )
-        Current[-1:-1] = [
-            "-c",
-            "mcp_servers.review_source.enabled=false",
-            "-c",
-            "mcp_servers.review_source.required=false",
-            "-c",
-            'model_provider="scoped"',
-            "-c",
-            (
-                'model_providers.scoped={name="OpenAI",requires_openai_auth=true,'
-                + 'wire_api="responses",request_max_retries=0,stream_max_retries=0,'
-                + "supports_websockets=false}"
-            ),
-            "-c",
-            "model_context_window=872000",
-            "--disable",
-            "context_management",
-            "--disable",
-            "token_budget",
-        ]
+        Current = ScopedArguments(Runtime, int(str(Budget["run_units"])))
         _ = RunAttempt(Current, Prompt, Timeout, None, Counts)
+        Reason = "model_returned"
+    except TimeoutError:
+        return FinishScoped(Context, "timeout", "timeout")
     except Exception as ErrorInfo:
-        Reason = (
-            "TimeoutError"
-            if isinstance(ErrorInfo, TimeoutError)
-            else "RuntimeError" if isinstance(ErrorInfo, RuntimeError) else "Exception"
-        )
-        FinishScoped(Context, Reason, SafeCategory(ErrorInfo, Counts))
-        return
-    FinishScoped(Context, "model_returned")
+        Category = SafeCategory(ErrorInfo, Counts)
+        Reason = "failed"
+    return FinishScoped(
+        Context,
+        next(
+            (
+                KindName
+                for KindName in KReviewFailures
+                if Counts.get("failure." + KindName)
+            ),
+            Reason,
+        ),
+        Category,
+    )

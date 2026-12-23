@@ -130,6 +130,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | NormalPrHandoffs | Normal PR handoffs | checking | Stephen316 | ; See source | See source; CI and configured approval pending ([source](../../../Documentation/Changes/Policy/NormalPullRequestHandoffs.md)) |
 | ReadmeLiveProgress | Live README feature progress and streamlined onboarding | blocked | Stephen316 | ; See source | Project backed cyan progress images and concise accurate README with valid guide links; refresh independently of README commits; process checks and current revision review ([source](../../../Documentation/Changes/Planning/ReadmeLiveProgress.md)) |
 | PolicySentryStdlibBackport | Strict JSON backport for policy-sentry scanner dependency | active | Stephen316 | ; See source | Verify source provenance and policy enforcement, scanner behavior and security coverage; pass current-head review and CI and full native candidate acceptance ([source](../../../Documentation/Changes/Dependencies/PolicySentryBackport.md)) |
+| ReviewerVerdictReasons | Harden review execution and explain every verdict | checking | jdharcourt | ; See source | Verify real process outcomes, private error classification, approvals, unscored failures and retained findings without public spending notices. Confirm live assessment after protected rollout. ([source](../../../Documentation/Changes/Review/Publication/VerdictReasons.md)) |
 
 ## Detailed research rows
 

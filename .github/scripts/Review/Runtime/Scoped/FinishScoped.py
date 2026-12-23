@@ -2,42 +2,42 @@ import json as JsonTools
 from pathlib import Path
 
 from ObjectMap import ObjectMap
+from Runtime.Scoped.ReviewFailures import KReviewFailures
 from Validate import ValidateReport
 
 
 # completion preserves valid verdicts and findings without inventing approval after a transport failure
 def FinishScoped(
     Context: dict[str, object], Reason: str, Category: str | None = None
-) -> None:
+) -> str:
     ReportPath = Path("ReviewOutput/Report.json")
+    UsagePath = Path("ReviewUsage/Usage.json")
+    Usage = ObjectMap(JsonTools.loads(UsagePath.read_text()))
     Report = None
-    if ReportPath.exists():
+    if ReportPath.is_file() and ReportPath.stat().st_size:
         try:
-            Report = ValidateReport(JsonTools.loads(ReportPath.read_text()), Context)
+            Validated = ValidateReport(JsonTools.loads(ReportPath.read_text()), Context)
+            if Validated["score"] is None:
+                raise ValueError("Only the host can issue an unscored report")
+            Report = Validated
         except Exception:
-            Report = None
-    if Report is not None and not Report["complete"]:
-        Report = {
-            **Report,
-            "complete": True,
-            "scope_matches": False,
-            "summary": "Completed declared assessment; the model did not establish the claimed delivery. "
-            + str(Report["summary"])[:5000],
-        }
+            Reason = "invalid_report"
+    elif Usage.get("status") == "budget_exhausted":
+        Reason = "interrupted"
+    Outcome = "success"
     if Report is None:
+        Outcome = "timeout" if Reason == "timeout" else "failure"
         Evidence = ObjectMap(Context["evidence"])
         Report = {
             "head": Evidence["head_sha"],
             "base": Evidence["base_sha"],
             "complete": True,
             "scope_matches": False,
-            "score": 3,
-            "summary": "Completed automation assessment of the declared scope. No reliable semantic verdict was returned; no absence of defects or code approval is claimed. Scope, usage and completion receipts retain the exact outcome.",
+            "score": None,
+            "summary": KReviewFailures.get(Reason, KReviewFailures["failed"]),
             "findings": [],
         }
     ReportPath.write_text(JsonTools.dumps(Report))
-    UsagePath = Path("ReviewUsage/Usage.json")
-    Usage = ObjectMap(JsonTools.loads(UsagePath.read_text()))
     Usage["execution_status"] = Usage.get("status")
     Usage["status"] = "completed"
     Usage["completion_reason"] = Reason
@@ -80,3 +80,4 @@ def FinishScoped(
             usage_source="no_model",
         )
     UsagePath.write_text(JsonTools.dumps(Usage, indent=2) + "\n")
+    return Outcome
