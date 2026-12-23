@@ -3048,13 +3048,19 @@ public sealed partial class SolidWorksCapture
             var CurveProfiles=Resolved.Select(Item=>Item.Item1).ToArray();
             var CurveSketches=Resolved.Select(Item=>Item.Item2).ToArray();
             if(Sources.Length==Count) {
+                var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+                var Specifications=Sources.Select(Source=>BoundarySourceSpecificationMatches(Document,Selection,Source,CurveProfiles,CurveSketches,true)).ToArray();
                 AlignedEvidence=BoundaryLiveCurveEvidence(Document,Sources,CurveProfiles,CurveSketches);
                 AlignedRepresentatives=Sources.Select((Source,Index)=> {
                     var Evidence=AlignedEvidence[Index];
                     if(Evidence==null || Evidence.Item1.Any(Value=>Value)) return new bool[CurveProfiles.Length];
                     var Identity=BoundaryLiveSketchProfileMatches(Document,Source,CurveProfiles,CurveSketches,true);
+                    var Specification=Specifications[Index];
                     var Geometry=BoundaryLineProfileMatches(Source,CurveSketches,true);
-                    return Identity.Select((Value,Target)=>Value && (!Geometry.Any(Match=>Match) || Geometry[Target])).ToArray();
+                    bool HasIdentity=Identity.Any(Value=>Value), HasSpecification=Specification.Any(Value=>Value);
+                    return Identity.Select((Value,Target)=>(HasIdentity || HasSpecification)
+                        && (!HasIdentity || Value) && (!HasSpecification || Specification[Target])
+                        && (!Geometry.Any(Match=>Match) || Geometry[Target])).ToArray();
                 }).ToArray();
                 return;
             }
@@ -4208,15 +4214,23 @@ public sealed partial class SolidWorksCapture
         }).ToArray();
         var Result=UniqueBoundaryAssignment(LiveEqualities);
         if(Result==null) {
-            var GeometryEqualities=LiveEvidence.Select((Evidence,Index)=>Evidence==null || Evidence.Item1.Any(Value=>Value)
-                ?LiveEqualities[Index]:Evidence.Item2).ToArray();
-            if(GeometryEqualities.Select((Values,Index)=>Incomplete[Index] || Values.Any(Value=>Value)).All(Value=>Value)) {
+            var RepresentativeRows=LiveEvidence.Select((Evidence,Index)=>Evidence!=null && !Evidence.Item1.Any(Value=>Value)
+                && RetainedRepresentatives!=null && RetainedRepresentatives[Index].Any(Value=>Value)).ToArray();
+            var CorroborationCandidates=LiveEvidence.Select((Evidence,Index)=> {
+                if(Evidence==null || Evidence.Item1.Any(Value=>Value)) return LiveEqualities[Index];
+                if(!RepresentativeRows[Index]) return Evidence.Item2;
+                bool HasGeometry=Evidence.Item2.Any(Value=>Value);
+                return RetainedRepresentatives[Index].Select((Value,Target)=>Value && (!HasGeometry || Evidence.Item2[Target])).ToArray();
+            }).ToArray();
+            if(CorroborationCandidates.Select((Values,Index)=>Incomplete[Index] || Values.Any(Value=>Value)).All(Value=>Value)) {
                 try {
                     var Selections=ResolveSelections();
-                    if(Selections.Length==Sources.Length) {
+                    bool CompleteSelections=Selections.Length==Sources.Length && Selections.All(Item=>!Item.Item3 && Item.Item2.Count(Value=>Value)==1)
+                        && UniqueBoundaryAssignment(Selections.Select(Item=>Item.Item2).ToArray())!=null;
+                    if(Selections.Length==Sources.Length && (!RepresentativeRows.Any(Value=>Value) || CompleteSelections)) {
                         var Corroborated=Selections.Select((Item,Index)=>Incomplete[Index]
                             ?BoundaryIncompleteProfileMatches(Document,Sources[Index],Profiles,Sketches,Item)
-                            :GeometryEqualities[Index]
+                            :CorroborationCandidates[Index]
                             .Select((Value,Target)=>Value && Item.Item2[Target]
                                 && (!Item.Item3 || LiveEvidence[Index].Item2[Target])).ToArray()).ToArray();
                         Result=UniqueBoundaryAssignment(Corroborated);
