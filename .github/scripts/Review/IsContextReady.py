@@ -16,7 +16,7 @@ def IsContextReady(
     FileList = ReadChanges(Evidence)
     try:
         Content = BuildBundle(Evidence, PullData, FileList, Settings, RequestId)
-    except ValueError as ErrorInfo:
+    except ValueError:
         ApiCall(
             f"repos/{RepoName}/check-runs",
             {
@@ -26,8 +26,9 @@ def IsContextReady(
                 "status": "completed",
                 "conclusion": "failure",
                 "output": {
-                    "title": "Review input exceeds supported bounds",
-                    "summary": str(ErrorInfo)
+                    "title": "Review input could not be prepared",
+                    "summary": "## Not approved\n\n**Unscored**\n\n"
+                    "**Why approval was withheld** — The workflow could not validate the review input. Check the revision and request another review."
                     + (
                         f"\n\nMention comment: {RequestId}"
                         if RequestId is not None

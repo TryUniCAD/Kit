@@ -21,7 +21,11 @@ def ReportBudget() -> None:
         )
     )
     Settings = ObjectMap(Config["AccountReview"])
-    Summary = f"The shared ${int(str(Settings['DailyBudgetCents'])) / 100:.2f} daily API-equivalent review budget is spent or reserved across all workers. No model was started for this request. Source data has not been omitted and no code approval has been issued.\n\n[Budget report](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
+    Summary = (
+        "## Not approved\n\n**Unscored**\n\n"
+        "**Why approval was withheld** — No review capacity was available. The review did not start. Request another review later.\n\n"
+        f"[Workflow log](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
+    )
     CheckData = ObjectMap(
         ApiCall(
             f"repos/{OsTools.environ['GITHUB_REPOSITORY']}/check-runs",
@@ -32,7 +36,7 @@ def ReportBudget() -> None:
                 "status": "completed",
                 "conclusion": "neutral",
                 "output": {
-                    "title": "Review paused at shared daily budget",
+                    "title": "Review could not start",
                     "summary": Summary,
                 },
             },

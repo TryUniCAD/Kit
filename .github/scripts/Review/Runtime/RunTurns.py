@@ -13,10 +13,9 @@ from Runtime.Scoped.RunScoped import RunScoped
 # hosted failures need actionable categories without exposing account credentials or untrusted model output
 def RunTurns(
     Runtime: dict[str, object], Prompt: str, Timeout: float, Counts: dict[str, int]
-) -> None:
+) -> str:
     if Runtime.get("review_mode") == "adaptive-diff":
-        RunScoped(Runtime, Prompt, Timeout, Counts)
-        return
+        return RunScoped(Runtime, Prompt, Timeout, Counts)
     CurrentRuntime = {**Runtime}
     Deadline = TimeTools.monotonic() + Timeout
     Session = None
@@ -53,7 +52,8 @@ def RunTurns(
             or (not Missing and (Report["complete"] or ContextRetried))
         ):
             ReportPath.replace("ReviewOutput/Report.json")
-            return
+            return "success"
         Previous = Missing
         ContextRetried = not Missing
         Prompt = ContinuePrompt(Missing)
+    raise RuntimeError("Review ended without a final report")

@@ -33,7 +33,7 @@ def ValidateReport(Value: object, Context: dict[str, object]) -> dict[str, objec
                 or not 1 <= len(cast(str, Finding[Field])) <= 3000
             ):
                 raise ValueError("Invalid finding text")
-    if Report["complete"] and "bundle" in Context:
+    if "bundle" in Context and (Report["complete"] or "review_scope" in Context):
         CheckCoverage(Context)
     return Report
 

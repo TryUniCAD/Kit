@@ -1,10 +1,15 @@
 from typing import BinaryIO
 
+from Runtime.FailureKind import FailureKind
+
 
 # failures must expose actionable categories without exposing private model or authentication text
-def CheckFailureMut(ErrorFile: BinaryIO, ReturnCode: int) -> None:
+def CheckFailureMut(
+    ErrorFile: BinaryIO, ReturnCode: int, Counts: dict[str, int]
+) -> None:
     ErrorFile.seek(max(0, ErrorFile.tell() - 65536))
     ErrorText = ErrorFile.read().decode(errors="replace").lower()
+    Counts["failure." + FailureKind(ErrorText)] = 1
     for Marker, Category in (
         ("session budget", "review spending budget exhausted"),
         (

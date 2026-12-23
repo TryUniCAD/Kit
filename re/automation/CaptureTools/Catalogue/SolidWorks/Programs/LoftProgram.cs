@@ -117,8 +117,7 @@ public sealed partial class SolidWorksCapture
         IEnumerable<BoundaryFeatureObservation> Candidates,List<BoundaryFeatureObservation> Selected,HashSet<int> Resolved,List<string> Attempts)
     {
         var Boundaries=Candidates.Where(Item=>IsBoundaryType(Item.Type)).Distinct().ToArray();
-        foreach(var Slot in Captured) {
-            if(Resolved.Contains(Slot.Key)) continue;
+        foreach(var Slot in Captured.Where(Entry=>!Resolved.Contains(Entry.Key))) {
             var Specification=Slot.Value.Item2;
             if(Specification==null || String.IsNullOrEmpty(Specification.Item1) || String.IsNullOrEmpty(Specification.Item2)) continue;
             var Matches=new List<BoundaryFeatureObservation>();
@@ -543,8 +542,7 @@ public sealed partial class SolidWorksCapture
                 if(Profiles.All(Profile=>Parents.Contains(Profile.Key) || OwnedProfiles.Contains(Profile.Key))) break;
             }
         }
-        foreach(var Profile in Profiles) {
-            if(Parents.Contains(Profile.Key) || OwnedProfiles.Contains(Profile.Key)) continue;
+        foreach(var Profile in Profiles.Where(Entry=>!Parents.Contains(Entry.Key) && !OwnedProfiles.Contains(Entry.Key))) {
             var Dependency=BoundaryDependencyLookups(Document,new[]{Profile},ID,Type,Attempts).FirstOrDefault();
             if(Dependency.Value==null) {
                 Attempts.Add("Missing native boundary profile dependency: "+Profile.Key+"; direct parents="+Json.Serialize(Parents.ToArray())
@@ -1080,11 +1078,11 @@ public sealed partial class SolidWorksCapture
         IFeature Returned;
         BoundaryFeatureObservation[] Added;
         try {
-            var SetupBoundaries=SelectNetBlendProfiles(Document,Directions,!Solid,InventoryAttempts)
+            var SetupBoundaries=SelectNetBlendProfiles(Document,Directions,InventoryAttempts)
                 .Where(Item=>Item!=null && IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
             var Arguments=new object[]{Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,Solid,Solid,FeatureScope,AutoSelect,false,
-                NetBlendInactiveLength,NetBlendInactiveLength,false,(short)-1,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true};
-            Context=ProgramCall("IFeatureManager.InsertNetBlend",Context,Arguments);
+                NetBlendInactiveLength,NetBlendInactiveLength,false,(short)-1,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true,false};
+            Context=ProgramCall("IFeatureManager.InsertNetBlend2",Context,Arguments);
             var NotifiedNames=new List<string>();
             DPartDocEvents_Event Events=null;
             bool RecordingNotifications=false;
@@ -1108,6 +1106,8 @@ public sealed partial class SolidWorksCapture
             bool EnumeratedImmediately;
             bool ImmediateInventoryComplete=false;
             bool TopLevelProvesInsertion=false;
+            var ImmediateTopLevel=new List<BoundaryFeatureObservation>();
+            bool ImmediateTopLevelProvesDelta=false;
             BoundaryFeatureObservation ReturnObservation;
             BoundaryFeatureObservation[] ImmediateLast=new BoundaryFeatureObservation[0];
             BoundaryFeatureObservation[] ImmediateDependencies=new BoundaryFeatureObservation[0];
@@ -1122,8 +1122,8 @@ public sealed partial class SolidWorksCapture
             try {
                 var PreviousLast=BoundaryLastFeature(Document,InventoryAttempts,false).SingleOrDefault();
                 RecordingNotifications=true;
-                Returned=Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,Solid,Solid,FeatureScope,AutoSelect,false,
-                    NetBlendInactiveLength,NetBlendInactiveLength,false,-1,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
+                Returned=Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,Solid,Solid,FeatureScope,AutoSelect,false,
+                    NetBlendInactiveLength,NetBlendInactiveLength,false,-1,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true,false);
                 RecordingNotifications=false;
                 ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
                 int SelectedCount=0;
@@ -1146,6 +1146,15 @@ public sealed partial class SolidWorksCapture
                     SelectionState.Add(Metadata);
                     CapturedSelections[Index]=Tuple.Create(Selected,Specification);
                 }
+                if(ReturnObservation==null) {
+                    ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray();
+                    if(BeforeTopLevelComplete) {
+                        bool Complete=CollectTopLevelBoundaryInventory(Document,ImmediateTopLevel,InventoryAttempts);
+                        var NewTopLevel=ImmediateTopLevel.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+                        ImmediateTopLevelProvesDelta=Complete && NewTopLevel.Select(Item=>Item.ID).Distinct().Count()==1
+                            && NewTopLevel.All(Item=>Item.Type==ExpectedType) && RetainsExistingBoundaries(BeforeTopLevel,ImmediateTopLevel);
+                    }
+                }
                 foreach(var Captured in CapturedSelections) {
                     int Index=Captured.Key;
                     object Selected=Captured.Value.Item1;
@@ -1161,8 +1170,6 @@ public sealed partial class SolidWorksCapture
                     } catch(COMException Error) { SelectionAttempts.Add("Immediate selection "+Index+" identity: "+Error.Message); }
                     catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selection "+Index+" identity: "+Error.Message); }
                 }
-                if(ReturnObservation==null)
-                    ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray();
                 EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
                     Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature));
                 if(BeforeComplete && EnumeratedImmediately) {
@@ -1173,6 +1180,15 @@ public sealed partial class SolidWorksCapture
                     catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
                 }
                 if(ReturnObservation==null) {
+                    var TopLevelBoundaries=ImmediateTopLevel.Where(Item=>IsBoundaryType(Item.Type)).ToArray();
+                    if(TopLevelBoundaries.Any(Item=>!ImmediateEnumeration.Any(Existing=>Existing.ID==Item.ID && Existing.Type==Item.Type))) {
+                        ImmediateInventoryComplete=false;
+                        EnumeratedImmediately=false;
+                        InventoryAttempts.Add("Immediate top-level inventory exposed boundary identities absent from GetFeatures(false)");
+                    }
+                    var TopLevelNew=TopLevelBoundaries.Where(Item=>!Before.Contains(Item.ID)).ToArray();
+                    TopLevelNew=TopLevelNew.Select(Item=>RefreshBoundaryReference(Document,Item,InventoryAttempts)).ToArray();
+                    ImmediateEnumeration.InsertRange(0,TopLevelBoundaries.Concat(TopLevelNew));
                     var TreeBoundaries=RefreshedBoundaryTree(Document,InventoryAttempts)
                         .Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
                     if(TreeBoundaries.Any(Item=>!ImmediateEnumeration.Any(Existing=>Existing.ID==Item.ID && Existing.Type==Item.Type))) {
@@ -1181,12 +1197,16 @@ public sealed partial class SolidWorksCapture
                         InventoryAttempts.Add("Refreshed feature tree exposed native boundary identities absent from GetFeatures");
                     }
                     ImmediateEnumeration.InsertRange(0,TreeBoundaries);
-                    var InitialCandidates=ImmediateEnumeration.Concat(ImmediateLast).Concat(ImmediateSelected).Concat(SetupBoundaries)
+                    var InitialCandidates=TopLevelNew.Concat(ImmediateEnumeration).Concat(ImmediateLast).Concat(ImmediateSelected).Concat(SetupBoundaries)
                         .Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
                     RetainBoundarySelectionSpecifications(Selection,CapturedSelections,InitialCandidates,ImmediateSelected,ResolvedSelections,SelectionAttempts);
                     if(InitialCandidates.Select(Item=>Item.ID).Distinct().Count()==1 && InitialCandidates.All(Item=>Item.Type==ExpectedType)) {
-                        var Candidate=InitialCandidates.FirstOrDefault(Item=>!String.IsNullOrEmpty(Item.Name)
-                            && (BeforeComplete || (NotifiedNames.Contains(Item.Name) && ImmediateLast.Any(Last=>Last.ID==Item.ID))));
+                        var Candidate=InitialCandidates.FirstOrDefault(Item=>{
+                            if(String.IsNullOrEmpty(Item.Name)) return false;
+                            if(BeforeComplete) return true;
+                            if(ImmediateTopLevelProvesDelta && TopLevelNew.Any(Current=>Current.ID==Item.ID && Current.Type==Item.Type)) return true;
+                            return NotifiedNames.Contains(Item.Name) && ImmediateLast.Any(Last=>Last.ID==Item.ID);
+                        });
                         if(Candidate!=null) {
                             var Retained=RefreshBoundaryReference(Document,Candidate,InventoryAttempts);
                             Recovered.Add(Retained);
@@ -1267,8 +1287,8 @@ public sealed partial class SolidWorksCapture
                     }
                 }
                 if(ReturnObservation==null && !ImmediateInventoryComplete && BeforeTopLevelComplete) {
-                    var AfterTopLevel=new List<BoundaryFeatureObservation>();
-                    bool AfterTopLevelComplete=CollectTopLevelBoundaryInventory(Document,AfterTopLevel,InventoryAttempts);
+                    var AfterTopLevel=ImmediateTopLevelProvesDelta?ImmediateTopLevel:new List<BoundaryFeatureObservation>();
+                    bool AfterTopLevelComplete=ImmediateTopLevelProvesDelta || CollectTopLevelBoundaryInventory(Document,AfterTopLevel,InventoryAttempts);
                     var TopLevelAdded=AfterTopLevel.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID))
                         .GroupBy(Item=>new { Item.ID,Item.Type }).Select(Group=>Group.Last()).ToArray();
                     if(AfterTopLevelComplete && TopLevelAdded.Length==1 && TopLevelAdded[0].Type==ExpectedType
@@ -1338,8 +1358,7 @@ public sealed partial class SolidWorksCapture
                 }
             }
             var EnumeratedBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
-            foreach(var Captured in CapturedSelections) {
-                if(ResolvedSelections.Contains(Captured.Key)) continue;
+            foreach(var Captured in CapturedSelections.Where(Entry=>!ResolvedSelections.Contains(Entry.Key))) {
                 var Face=Captured.Value.Item1 as IFace2;
                 if(Face==null) continue;
                 foreach(var Candidate in ImmediateLast.Concat(EnumeratedBoundaries).Where(Item=>Item.Type==ExpectedType)
@@ -1395,8 +1414,7 @@ public sealed partial class SolidWorksCapture
             }
             var ImmediateSelectionInventory=ImmediateLast.Concat(ImmediateEnumeration).ToArray();
             if(ReturnObservation==null && RecoverImmediateSelection) {
-                foreach(var Captured in CapturedSelections) {
-                    if(ResolvedSelections.Contains(Captured.Key)) continue;
+                foreach(var Captured in CapturedSelections.Where(Entry=>!ResolvedSelections.Contains(Entry.Key))) {
                     try {
                         var Handle=SelectedBoundaryFeature(Document,Selection,Captured.Key,SelectionAttempts,Captured.Value,ImmediateSelectionInventory);
                         var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,true);
@@ -1615,8 +1633,7 @@ public sealed partial class SolidWorksCapture
             State+="; rebuilt_inventory_attempts="+Json.Serialize(InventoryAttempts);
             var LiveLookupAttempts=new List<string>();
             var Resolved=new List<BoundaryFeatureObservation>();
-            foreach(var Group in Candidates.GroupBy(Item=>Item.ID)) {
-                if(RebuiltIDs.Contains(Group.Key)) continue;
+            foreach(var Group in Candidates.GroupBy(Item=>Item.ID).Where(Entry=>!RebuiltIDs.Contains(Entry.Key))) {
                 var LiveNames=Group.Select(Item=>Item.Name);
                 if(NamedID==Group.Key) LiveNames=new[]{FeatureName}.Concat(LiveNames);
                 var LiveLookups=Group.Where(Item=>Item.Type==ExpectedType).Select(Item=>Item.Handle).Distinct()
@@ -1787,9 +1804,9 @@ public sealed partial class SolidWorksCapture
     {
         return Type=="NetBlend" || Type=="NetBlendCut";
     }
-    static int NetBlendMark(int Direction,int Curve,bool Surface)
+    static int NetBlendMark(int Direction,int Curve)
     {
-        return (Surface?0:8192*(Curve+1))+Direction+1;
+        return 8192*(Curve+1)+Direction+1;
     }
     static bool NetBlendProfileMarkMatches(int Actual,int Expected)
     {
@@ -2004,12 +2021,12 @@ public sealed partial class SolidWorksCapture
             if(!NetBlendProfileSlotsMatch(Document,Selection,Profiles[Index],Marks[Index],Groups[Index],PickPoints[Index],Attempts)) return false;
         return true;
     }
-    BoundaryFeatureObservation[] SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface,List<string> Attempts)
+    BoundaryFeatureObservation[] SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,List<string> Attempts)
     {
         Check(Directions.Length==2,"Boundary requires two direction sets");
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Profiles=Directions.SelectMany(Items=>Items).ToArray();
-        var Marks=Directions.SelectMany((Items,Direction)=>Items.Select((Profile,Curve)=>NetBlendMark(Direction,Curve,Surface))).ToArray();
+        var Marks=Directions.SelectMany((Items,Direction)=>Items.Select((Profile,Curve)=>NetBlendMark(Direction,Curve))).ToArray();
         int[] Types=null;
         object[] Sources=null;
         Tuple<string,string,int>[] Specifications=null;
@@ -2681,6 +2698,20 @@ public sealed partial class SolidWorksCapture
         foreach(var Member in BoundarySourceMembers(Source)) {
             if(Member==null) return new bool[Profiles.Length];
             try {
+                var Contour=Member as ISketchContour;
+                var Path=Member as ISketchPath;
+                if(Contour!=null || Path!=null) {
+                    var Segments=BoundarySourceMembers(Contour!=null?Contour.GetSketchSegments():Path.GetSketchSegments());
+                    if(Segments.Any(Item=>!(Item is ISketchSegment))) return new bool[Profiles.Length];
+                    foreach(var Item in Segments.Cast<ISketchSegment>()) {
+                        if(Item.ConstructionGeometry) return new bool[Profiles.Length];
+                        string QualifiedName=BoundarySegmentSelectionName(Selection,Item,null);
+                        int SegmentKind=(int)swSelectType_e.swSelEXTSKETCHSEGS;
+                        if(!BoundaryQualifiedSegment(QualifiedName,SegmentKind)) return new bool[Profiles.Length];
+                        Specifications.Add(Tuple.Create(QualifiedName,"EXTSKETCHSEGMENT",SegmentKind));
+                    }
+                    continue;
+                }
                 var Segment=Member as ISketchSegment;
                 if(Segment!=null) {
                     string QualifiedName=BoundarySegmentSelectionName(Selection,Segment,null);
@@ -3028,13 +3059,22 @@ public sealed partial class SolidWorksCapture
             var CurveProfiles=Resolved.Select(Item=>Item.Item1).ToArray();
             var CurveSketches=Resolved.Select(Item=>Item.Item2).ToArray();
             if(Sources.Length==Count) {
+                var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
+                var Specifications=Sources.Select(Source=>BoundarySourceSpecificationMatches(Document,Selection,Source,CurveProfiles,CurveSketches,true)).ToArray();
                 AlignedEvidence=BoundaryLiveCurveEvidence(Document,Sources,CurveProfiles,CurveSketches);
                 AlignedRepresentatives=Sources.Select((Source,Index)=> {
                     var Evidence=AlignedEvidence[Index];
                     if(Evidence==null || Evidence.Item1.Any(Value=>Value)) return new bool[CurveProfiles.Length];
                     var Identity=BoundaryLiveSketchProfileMatches(Document,Source,CurveProfiles,CurveSketches,true);
+                    var Specification=Specifications[Index];
                     var Geometry=BoundaryLineProfileMatches(Source,CurveSketches,true);
-                    return Identity.Select((Value,Target)=>Value && (!Geometry.Any(Match=>Match) || Geometry[Target])).ToArray();
+                    bool HasIdentity=Identity.Any(Value=>Value), HasSpecification=Specification.Any(Value=>Value);
+                    return Identity.Select((Value,Target)=>{
+                        if(!HasIdentity && !HasSpecification) return false;
+                        if(HasIdentity && !Value) return false;
+                        if(HasSpecification && !Specification[Target]) return false;
+                        return !Geometry.Any(Match=>Match) || Geometry[Target];
+                    }).ToArray();
                 }).ToArray();
                 return;
             }
@@ -3398,6 +3438,7 @@ public sealed partial class SolidWorksCapture
         var Representative=new bool[Profiles.Length];
         if(AllowRepresentative && !Evidence.Item1.Any(Value=>Value) && !Matches.Any(Value=>Value)) {
             var Candidates=new[]{BoundaryLiveSketchProfileMatches(Document,Source,Profiles,Sketches,true),
+                BoundarySourceSpecificationMatches(Document,Selection,Source,Profiles,Sketches,true),
                 Specifications.All(Item=>Item!=null)?BoundaryProfileSpecificationMatches(Document,Selection,Specifications,Profiles,Sketches,true):new bool[Profiles.Length],
                 BoundaryLineProfileMatches(Source,Sketches,true)}.Where(Values=>Values.Any(Value=>Value)).ToArray();
             if(Candidates.Length>0) {
@@ -3518,8 +3559,7 @@ public sealed partial class SolidWorksCapture
         var Candidates=new List<ISketchSegment>();
         try {
             for(int Index=0;Index<Sketches.Length;Index++) {
-                foreach(var Segment in Array(Sketches[Index].GetSketchSegments()).Cast<ISketchSegment>()) {
-                    if(Segment.ConstructionGeometry) continue;
+                foreach(var Segment in Array(Sketches[Index].GetSketchSegments()).Cast<ISketchSegment>().Where(Entry=>!Entry.ConstructionGeometry)) {
                     if(BoundarySegmentNameMatches(Document,Selection,Specification.Item1,Segment,Profiles[Index])) Candidates.Add(Segment);
                 }
             }
@@ -4188,15 +4228,23 @@ public sealed partial class SolidWorksCapture
         }).ToArray();
         var Result=UniqueBoundaryAssignment(LiveEqualities);
         if(Result==null) {
-            var GeometryEqualities=LiveEvidence.Select((Evidence,Index)=>Evidence==null || Evidence.Item1.Any(Value=>Value)
-                ?LiveEqualities[Index]:Evidence.Item2).ToArray();
-            if(GeometryEqualities.Select((Values,Index)=>Incomplete[Index] || Values.Any(Value=>Value)).All(Value=>Value)) {
+            var RepresentativeRows=LiveEvidence.Select((Evidence,Index)=>Evidence!=null && !Evidence.Item1.Any(Value=>Value)
+                && RetainedRepresentatives!=null && RetainedRepresentatives[Index].Any(Value=>Value)).ToArray();
+            var CorroborationCandidates=LiveEvidence.Select((Evidence,Index)=> {
+                if(Evidence==null || Evidence.Item1.Any(Value=>Value)) return LiveEqualities[Index];
+                if(!RepresentativeRows[Index]) return Evidence.Item2;
+                bool HasGeometry=Evidence.Item2.Any(Value=>Value);
+                return RetainedRepresentatives[Index].Select((Value,Target)=>Value && (!HasGeometry || Evidence.Item2[Target])).ToArray();
+            }).ToArray();
+            if(CorroborationCandidates.Select((Values,Index)=>Incomplete[Index] || Values.Any(Value=>Value)).All(Value=>Value)) {
                 try {
                     var Selections=ResolveSelections();
-                    if(Selections.Length==Sources.Length) {
+                    bool CompleteSelections=Selections.Length==Sources.Length && Selections.All(Item=>!Item.Item3 && Item.Item2.Count(Value=>Value)==1)
+                        && UniqueBoundaryAssignment(Selections.Select(Item=>Item.Item2).ToArray())!=null;
+                    if(Selections.Length==Sources.Length && (!RepresentativeRows.Any(Value=>Value) || CompleteSelections)) {
                         var Corroborated=Selections.Select((Item,Index)=>Incomplete[Index]
                             ?BoundaryIncompleteProfileMatches(Document,Sources[Index],Profiles,Sketches,Item)
-                            :GeometryEqualities[Index]
+                            :CorroborationCandidates[Index]
                             .Select((Value,Target)=>Value && Item.Item2[Target]
                                 && (!Item.Item3 || LiveEvidence[Index].Item2[Target])).ToArray()).ToArray();
                         Result=UniqueBoundaryAssignment(Corroborated);
