@@ -2698,6 +2698,20 @@ public sealed partial class SolidWorksCapture
         foreach(var Member in BoundarySourceMembers(Source)) {
             if(Member==null) return new bool[Profiles.Length];
             try {
+                var Contour=Member as ISketchContour;
+                var Path=Member as ISketchPath;
+                if(Contour!=null || Path!=null) {
+                    var Segments=BoundarySourceMembers(Contour!=null?Contour.GetSketchSegments():Path.GetSketchSegments());
+                    if(Segments.Any(Item=>!(Item is ISketchSegment))) return new bool[Profiles.Length];
+                    foreach(var Item in Segments.Cast<ISketchSegment>()) {
+                        if(Item.ConstructionGeometry) return new bool[Profiles.Length];
+                        string QualifiedName=BoundarySegmentSelectionName(Selection,Item,null);
+                        int SegmentKind=(int)swSelectType_e.swSelEXTSKETCHSEGS;
+                        if(!BoundaryQualifiedSegment(QualifiedName,SegmentKind)) return new bool[Profiles.Length];
+                        Specifications.Add(Tuple.Create(QualifiedName,"EXTSKETCHSEGMENT",SegmentKind));
+                    }
+                    continue;
+                }
                 var Segment=Member as ISketchSegment;
                 if(Segment!=null) {
                     string QualifiedName=BoundarySegmentSelectionName(Selection,Segment,null);
@@ -3424,6 +3438,7 @@ public sealed partial class SolidWorksCapture
         var Representative=new bool[Profiles.Length];
         if(AllowRepresentative && !Evidence.Item1.Any(Value=>Value) && !Matches.Any(Value=>Value)) {
             var Candidates=new[]{BoundaryLiveSketchProfileMatches(Document,Source,Profiles,Sketches,true),
+                BoundarySourceSpecificationMatches(Document,Selection,Source,Profiles,Sketches,true),
                 Specifications.All(Item=>Item!=null)?BoundaryProfileSpecificationMatches(Document,Selection,Specifications,Profiles,Sketches,true):new bool[Profiles.Length],
                 BoundaryLineProfileMatches(Source,Sketches,true)}.Where(Values=>Values.Any(Value=>Value)).ToArray();
             if(Candidates.Length>0) {
