@@ -8,6 +8,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Diagnostics;
 using System.ComponentModel;
 using System.IO;
@@ -117,7 +118,7 @@ public static class ReferenceOwner
         string[] Keys={"schema_version","phase","observe_lifetime","exit_wait_seconds","nominal_sample_seconds","maximum_windows","maximum_depth",
             "maximum_enumeration_visits","maximum_caption_utf16","source_revision","source_receipt_sha256","manifest_sha256"};
         if(Settings==null || Settings.Count!=Keys.Length) throw new InvalidOperationException("Lifetime settings roster changed");
-        foreach(string Key in Keys) if(!Settings.ContainsKey(Key)) throw new InvalidOperationException("Lifetime settings field missing");
+        if(Keys.Any(Key=>!Settings.ContainsKey(Key))) throw new InvalidOperationException("Lifetime settings field missing");
         if(!Object.Equals(Settings["schema_version"],1) || !Object.Equals(Settings["phase"],Phase) || !Object.Equals(Settings["observe_lifetime"],true) ||
             !Object.Equals(Settings["exit_wait_seconds"],180) || !Object.Equals(Settings["maximum_windows"],256) ||
             !Object.Equals(Settings["maximum_depth"],8) || !Object.Equals(Settings["maximum_enumeration_visits"],8192) || !Object.Equals(Settings["maximum_caption_utf16"],4096))

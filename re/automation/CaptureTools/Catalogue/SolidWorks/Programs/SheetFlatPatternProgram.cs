@@ -78,8 +78,9 @@ public sealed partial class SolidWorksCapture
         var Lines=new List<object>();
         foreach(var Feature in Children.Where(Item=>Item.GetTypeName2()=="ProfileFeature")) {
             var Sketch=NativeCast<ISketch>(Feature.GetSpecificFeature2());
-            foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(Item=>Item.IsBendLine())) {
-                var Line=MapValue(RelationEntity(Segment)); Line["sketch_visibility"]=Feature.Visible; Lines.Add(Line);
+            foreach(var Line in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
+                .Where(Item=>Item.IsBendLine()).Select(Item=>MapValue(RelationEntity(Item)))) {
+                Line["sketch_visibility"]=Feature.Visible; Lines.Add(Line);
             }
         }
         var Data=Flat.GetDefinition() as IFlatPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access flat fixed face");

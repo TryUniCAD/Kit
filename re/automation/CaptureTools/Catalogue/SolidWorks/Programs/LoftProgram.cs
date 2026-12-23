@@ -502,8 +502,8 @@ public sealed partial class SolidWorksCapture
                     Attempts.Add(Lookup.Key+" profile identity: "+Error.Message);
                     continue;
                 }
-                foreach(var Candidate in BoundaryProfileDependencies(Document,new[]{Handle},Attempts,false)) {
-                    if(Candidate.ID!=ID || Candidate.Type!=Type || !SeenBoundaries.Add(Candidate.Handle)) continue;
+                foreach(var Candidate in BoundaryProfileDependencies(Document,new[]{Handle},Attempts,false)
+                    .Where(Item=>Item.ID==ID && Item.Type==Type && SeenBoundaries.Add(Item.Handle))) {
                     yield return new KeyValuePair<string,Func<object>>("Profile dependency: "+Profile.Key+" via "+Lookup.Key,()=>Candidate.Handle);
                 }
             }
@@ -756,9 +756,8 @@ public sealed partial class SolidWorksCapture
             Array(Document.FeatureManager.GetFeatures(true)).Select(Item=>Item as IFeature));
         foreach(var Observation in TopLevel.Where(Item=>Item.ID==ID))
             yield return new KeyValuePair<string,Func<object>>("Live top-level feature inventory",()=>Observation.Handle);
-        foreach(var Observation in BoundaryLastFeature(Document,Attempts,false)) {
-            if(Observation.ID==ID)
-                yield return new KeyValuePair<string,Func<object>>("Live last-added feature",()=>Observation.Handle);
+        foreach(var Observation in BoundaryLastFeature(Document,Attempts,false).Where(Item=>Item.ID==ID)) {
+            yield return new KeyValuePair<string,Func<object>>("Live last-added feature",()=>Observation.Handle);
         }
         foreach(var Handle in BoundaryReverseFeatureHandles(Document,Attempts)) {
             int? ObservedID=null;
@@ -1841,9 +1840,7 @@ public sealed partial class SolidWorksCapture
         if(Sketch!=null) {
             var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
                 .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
-            foreach(var Segment in Segments) {
-                var Point=SketchSegmentPickPoint(Segment);
-                if(Point==null) continue;
+            foreach(var Point in Segments.Select(Item=>SketchSegmentPickPoint(Item)).Where(Item=>Item!=null)) {
                 SketchPoint=Point;
                 ModelPoint=Sketch.Is3D()?Point:Transform(Point,Sketch.ModelToSketchTransform.IInverse());
                 Check(ModelPoint.Length==3 && ModelPoint.All(CurveFinite),"Invalid boundary selection point");
@@ -3562,9 +3559,8 @@ public sealed partial class SolidWorksCapture
         var Candidates=new List<ISketchSegment>();
         try {
             for(int Index=0;Index<Sketches.Length;Index++) {
-                foreach(var Segment in Array(Sketches[Index].GetSketchSegments()).Cast<ISketchSegment>().Where(Entry=>!Entry.ConstructionGeometry)) {
-                    if(BoundarySegmentNameMatches(Document,Selection,Specification.Item1,Segment,Profiles[Index])) Candidates.Add(Segment);
-                }
+                Candidates.AddRange(Array(Sketches[Index].GetSketchSegments()).Cast<ISketchSegment>()
+                    .Where(Entry=>!Entry.ConstructionGeometry && BoundarySegmentNameMatches(Document,Selection,Specification.Item1,Entry,Profiles[Index])));
             }
         } catch(COMException) { return null; }
         catch(InvalidComObjectException) { return null; }
@@ -3680,8 +3676,7 @@ public sealed partial class SolidWorksCapture
     {
         var Actual=BoundarySourceMembers(Source);
         if(Actual.Length==0 || Actual.Any(Item=>!(Item is ISketchSegment) && !(Item is IEdge) && !(Item is ICurve))) return false;
-        foreach(bool Edges in new[]{false,true}) {
-            var MemberSets=BoundaryCurveGroupMembers(Selected,Edges);
+        foreach(var MemberSets in new[]{false,true}.Select(Edges=>BoundaryCurveGroupMembers(Selected,Edges))) {
             if(MemberSets.Any(Members=>BoundaryMemberSetsMatch(Document,Actual,Members,AllowRepresentative:true))) return true;
         }
         return false;

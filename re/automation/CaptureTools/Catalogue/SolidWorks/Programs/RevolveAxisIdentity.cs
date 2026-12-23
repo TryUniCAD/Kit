@@ -8,6 +8,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
@@ -37,8 +38,7 @@ public sealed partial class SolidWorksCapture
         if(Axis==null || !Axis.ConstructionGeometry || Axis.GetType()!=0)
             return Row("status","held","reason","axis is not a construction line");
         var Matches=new List<IFeature>();
-        foreach(var Feature in Features(Document)) {
-            if(Feature.GetTypeName2()!="ProfileFeature") continue;
+        foreach(var Feature in Features(Document).Where(Item=>Item.GetTypeName2()=="ProfileFeature")) {
             var Sketch=Feature.GetSpecificFeature2() as ISketch;
             if(Sketch==null) continue;
             foreach(var Item in Array(Sketch.GetSketchSegments())) {
