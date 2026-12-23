@@ -1033,8 +1033,7 @@ def AsmDoc(
         SelectValues,
         TimeValues,
     ) = AsmPartFields(Archive, Settings)
-    CachedMeshes, MeshIds = AsmMeshes(Native)
-    Meshes = CachedMeshes if Settings.include_tessellation else ()
+    Meshes, MeshIds = AsmMeshes(Native) if Settings.include_tessellation else ((), {})
     Index = ComponentFile(Label, Settings) if Readback is None else Readback.IndexValue
     ResolveComponents = Settings.values.get("resolve_components", True) is not False
     Documents, DocIds, ResolvedPaths, DocDiagnostics = AsmDocuments(
@@ -1050,7 +1049,7 @@ def AsmDoc(
         DocIds,
         ResolvedPaths,
         LinkedDocuments,
-        MeshIds if Settings.include_tessellation else {},
+        MeshIds,
         Label,
         ResolveComponents=ResolveComponents,
         RootPath=None if Readback is None else PathValue(Label),

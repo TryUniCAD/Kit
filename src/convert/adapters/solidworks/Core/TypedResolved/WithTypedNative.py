@@ -55,7 +55,7 @@ def WithTypedNative(
     ):
         return Model
     if not HasActive:
-        DimValue = BindDimensionedPrism(Model, Archive, Strict=Strict)
+        DimValue = BindDimPrism(Model, Archive, Strict=Strict)
         if DimValue is not Model:
             return DimValue
     try:
@@ -153,7 +153,7 @@ def BindSavedPrism(
 
 
 # measured dimensioned leaves retain the ordered sketch drivers on their public owners
-def BindDimensionedPrism(
+def BindDimPrism(
     Model: NativeModel, Archive: SldprtArchive, *, Strict: bool
 ) -> NativeModel:
     try:
