@@ -154,6 +154,7 @@ The original native checkout and repair reservations are preserved by the live c
 At source publication, GitHub rejected the remote audit because Actions was disabled; replacement current-head CI and configured approval remain required.
 See the [revision-bound process reports](../../../re/automation/Acceptance/CapturePriority/Evidence.json).
 See [behavior, usage and verification](../../Changes/Research/Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md).
+
 ## Capture recovery consolidation delivery
 
 [PR #603](https://github.com/TryUniCAD/Kit/pull/603) consolidates the deliveries linked below while retaining their historical PRs and acceptance evidence. It is a partial delivery for `A08-CombinedCandidate`; the other owners and their separate work remain in place. The affected verified project items are `A08-CohortSelection`, `A08-CeilingRecovery`, `A08-KnownSignatureRecovery`, `A08-CombinedCandidate`, `A08-CATALOGUE-DESKTOP-STANDBY`, `A08-OwnedAttachRecovery`, `A08-RotAttachDiagnostics`, `A08-WrittenEditRoundTrip`, `A08-CustodyHandshake`, `A08c-ReopenModeComparison`, `B13-SW-PARALLEL-SEVEN-20261210`, `B13-CAPTURE-AUTOGATE-20261210`, `B13-REVOLVE-TRANSPORT-20261210`, `B13-REVOLVE-AXIS-20261210` and the bounded diagnostic contribution to `sw:family:revolve:cut-revolve`. Their existing statuses, dependencies and unfinished exits remain unchanged. The later known-recovery policy reclassifies non-exit registration observations instead of lowering the ceiling on them. The consolidation does not establish native acceptance or authorize deployment.
@@ -300,6 +301,7 @@ Scope: prevent one cancelled resident-reader claim from failing healthy queued d
 Delivery is [PR #575](https://github.com/TryUniCAD/Kit/pull/575). Implementation `d402efa03d24f8f2fb7fa426dbdb6fff30febfb7` passed the failing-before process reproduction and native Windows claim/client/budget gates recorded below. Current-head configured review remains required; lease-expiry diagnosis and CAD semantic qualification remain separate.
 The project owner set canonical card `PVTI_lADOFJcHKs4BtfoKzhQPjzk` to In Progress; live readback hit the GraphQL rate limit and remains pending. Duplicate draft `PVTI_lADOFJcHKs4BtfoKzhQPhz8` was created concurrently; no deletion or ownership override was performed.
 The [change entry](../../Changes/Research/Readers/Sessions/ResidentClaimRecovery.md) records the local process evidence. No live campaign, pinned checkout or settled ledger record is modified.
+
 ## Status and ownership
 
 Task `A08c-CircleDriving` is active, owned by the circle repair implementation agent on `fix/recipe-circle-driving-20261210`.
@@ -2592,6 +2594,7 @@ and [gotcha](../../Gotchas/Research/Supervisor/Investigator/SparseRuntimeFingerp
 ## ResearchStackUnion
 
 Owner: Codex. Status: In Progress. Scope: integrate pinned PRs #536, #538, #539, #540, #541, #543, #545, #548, #554, #557 and #561 without changing their individual feature owners or acceptance exits. Dependencies: source histories and current main. Delivery: [PR #600](https://github.com/TryUniCAD/Kit/pull/600). Exit: verified inclusive replacement, source supersession with traceability, current-head CI and configured review; native qualification remains separate. After source-head and ancestry readback, all eleven source PRs were closed unmerged as superseded by PR #600; their branches and original task evidence remain intact. Seven identified project records retain the replacement and closure readback without changing native status. Project relationships for #536, #543, #554 and #561 remain unverified; their original PR bodies and these owning records retain the exact replacement and unfinished exits. [Integration record](../../Changes/Research/Integration/ResearchStackUnion.md).
+
 ## A08b-EvidenceRefill
 
 Status is checking. Stephen316 / Codex owns the bounded SOLIDWORKS refill selector on
@@ -2805,6 +2808,7 @@ In Progress under the pipeline owner on codex/sw-part-discovery above
 covers all 58 pinned parts and 65 references from five assemblies.
 Exit still requires complete feature semantics, independent native
 qualification, missing dependencies and whole-document acceptance.
+
 ## A08b-DisjointValidation
 
 ### A08b-IndependentRefill
@@ -2847,6 +2851,7 @@ SW-AUTO-PIPELINE ? codex/sw-component-parity above #744 ? Assembly readback requ
 SW-AUTO-PIPELINE - codex/sw-unattended-fields above #745 - Prioritize one-command
 SOLIDWORKS automation first. The pinned corpus launcher and supervised field
 expansion keep partial results separate from completion. Eight rules remain held.
+
 ## A08c-IndependentReadback
 
 Status is active. Stephen316 / Codex owns the independent native readback
@@ -2875,6 +2880,7 @@ is In Progress. Delivery [#632](https://github.com/TryUniCAD/Kit/pull/632) depen
 Exit requires independently checking the complete circle and blind boss
 timelines and rejecting measured-only matches with extra rows. See
 [measured feature progress](../../Changes/Research/Offline/Readback/MeasuredFeatureProgress.md).
+
 ## A08c-RectangleReadback
 
 Status is checking. Stephen316 / Codex owns P01 native distance and
@@ -2885,6 +2891,7 @@ Depends on [PR #620](https://github.com/TryUniCAD/Kit/pull/620) and
 [matching native regions and distance operands](../../Changes/Research/Offline/Readback/RectangleDrivingPairs.md),
 a swapped-owner refusal, CI and configured review. Retained partition
 semantics and complete native qualification remain open.
+
 ## A08c-BossDirectionReadback
 
 Status is active. Stephen316 / Codex owns `codex/boss-direction-readback`.
@@ -2893,6 +2900,7 @@ The task depends on [PR #620](https://github.com/TryUniCAD/Kit/pull/620) and sea
 Exit requires exact archive and decoded output identities with a bound feature,
 profile, measured depth, reversal and frame on original, edited and variant
 archives. Full operation and document acceptance remain separate obligations.
+
 ## Catalogue cut-revolve authoring
 
 Task `family:revolve:cut-revolve` is active, owned by Codex on
@@ -2904,6 +2912,7 @@ requires controlled native capture, a driving-angle edit, fresh reopen and
 revision-bound measurements. Compile-only checks passed for all four
 revolve recipes. The failed cohorts remain sealed and no new capture has run
 on this revision.
+
 ## A08-CohortSelection
 
 Task `A08-CohortSelection` is In Progress. Owner: Stephen316 / implementation agent on `t3/guard-cohort-selection-fix`.
@@ -2994,10 +3003,12 @@ Merge-queue acceptance, native startup root-cause analysis, and later-cohort dep
 The operator retains the native oracle and prohibits a canary.
 No live process or file under the capture and runner roots is changed.
 See the [change and evidence record](../../Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md).
+
 ### A08-CatalogueDecodeFindings
 
 Status: active. Owner: Codex. Project item: `PVTI_lADOFJcHKs4BtfoKzhSB1dE`, In Progress. Scope: deterministic grouping of unresolved reader findings from retained catalogue attempts, with one traced exemplar per finding and decoder revision. Dependencies: a retained authoring plan, submission roster, SQLite ledger and content-addressed receipt and result objects. Delivery: [PR #614](https://github.com/TryUniCAD/Kit/pull/614).
 Exit: show exact-path groups and qualification blockers on retained runs, verify content mismatches fail at the command boundary, and pass the normal PR and queue gates. Follow the [command and verification record](../../Changes/Research/Automation/CatalogueDecodeFindings.md). Decoder-rule repair, independent native acceptance and portable qualification remain separate open work.
+
 ## A08-LocalLoaderEvidence
 
 Owner: Codex implementation child on `codex/local-loader-evidence`.
@@ -3039,6 +3050,7 @@ Pending project updates are the child claim, native In Progress status, agent/ru
 Remote readback at source commit `ec5a33bcbae015770f3434f0bf08c3cb705567cc` found a mergeable PR but no qualifying CI or configured approval.
 The external code-owner report failed; its accompanying review was skipped because the integration had no remaining credits.
 This child is not formally merge-ready, and no merge, queue enrollment or watch was requested.
+
 ## B13-SW-GuardRecoveryParallel
 
 Task `B13-SW-GUARD-RECOVERY-PARALLEL-20261210` is owned by the guard recovery implementation agent. It depends on PR #568 and the pinned capture deployment. The active scope fixes counts initialization before generated entries reach the same-loop status summary and retains stopped-guard custody evidence. The [change entry](../../Changes/Research/Operations/GuardGeneratedCountsRecovery.md) records local regression and resumed capture evidence. Original progress baselines, sealed Run09 and source/configuration pins are preserved. Run08 drained before sealing, so no surviving owner required adoption. Exit still requires current delivery review and five-process native concurrency/memory evidence; conversion qualification remains separate.
@@ -3046,7 +3058,6 @@ Task `B13-SW-GUARD-RECOVERY-PARALLEL-20261210` is owned by the guard recovery im
 Project synchronization was attempted after the recovery. PR #568 has no directly linked project item; the broader native project inventory request failed with an API rate-limit error. Updating and reading back the existing capture task card remains pending; no remote status change is claimed.
 
 Original delivery [PR #569](https://github.com/TryUniCAD/Kit/pull/569), stacked on #568, closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601); the local focused gate passed and live capture resumed. Configured review was requested, remote checks are not yet reported, and no merge or five-process acceptance is claimed.
-
 
 ### Research delivery consolidation follow-up
 
@@ -3194,11 +3205,11 @@ a writable owner remote. Its exit condition is a failing recipe ticket that
 passes isolated agent dispatch, compilation, checker replay, integration and
 one-time retry selection. Native feature acceptance remains in the owner loop.
 
-See [Registry repair dispatch](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryRepairDispatch.md)
+See [Registry repair dispatch](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RegistryRepairDispatch.md)
 for operation and the verification boundary.
 If the dispatcher waits during shutdown, check the
 [early failure record](../../Changes/Research/Supervisor/Runtime/DispatchFailureEvidence.md)
-and [lock behavior](../../Gotchas/Research/Supervisor/Runtime/DispatcherShutdownWait.md).
+and [lock behavior](../../Gotchas/Research/Supervisor/Runtime/RegistryLifecycle/DispatcherShutdownWait.md).
 
 The follow-up `SW-RegistryReaderRepairRoute` delivers on
 `fix/repair-reader-route` above `codex/sw-owner-evidence`. The registry
@@ -3210,7 +3221,7 @@ and selects its covered recipes for one retry after handoff.
 GitHub Projects synchronization was attempted through the CLI and GraphQL.
 The CLI returned an unknown owner type and GraphQL was rate-limited.
 
-See [Registry reader repair route](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryReaderRepairRoute.md)
+See [Registry reader repair route](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RegistryReaderRepairRoute.md)
 for operation, limitations and verification.
 
 Guided-pattern owner selection reports same-name typed candidates on ambiguity; see [the change entry](../../Changes/Research/Capture/GuidedPatternOwnerDiagnostics.md). Live capture remains necessary to identify and resolve historical anonymous lookup failures.

@@ -466,6 +466,7 @@ and collect document and receipt paths with per-source holds in Documents.json.
 [Spatial sketch points](../../Changes/Research/Supervisor/Catalogue/Integration/SpatialPoints.md)
 adds paired part coordinates and matching native reference locations to the
 document index without qualifying the source sketches.
+
 ## Independently checked field reads
 
 Use [qualified field reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/QualifiedFieldReads.md)
@@ -766,29 +767,29 @@ and 5 mm on each side. At 88cf78ef75 the assembly placement audit
 matched two declared mate classes and retained one unresolved reference.
 Neither measurement establishes independent qualification or mate topology.
 
-Desktop workers [publish attachment markers atomically](../../Changes/Research/Supervisor/Catalogue/Scheduling/AtomicDesktopAttachment.md). An unsafe shutdown still requires owner recovery before resuming.
+Desktop workers [publish attachment markers atomically](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/AtomicDesktopAttachment.md). An unsafe shutdown still requires owner recovery before resuming.
 
-[Outstanding capture charges](../../Changes/Research/Supervisor/Catalogue/Scheduling/OutstandingCaptureCharges.md) prevent a repair handoff from retiring an interrupted recipe.
+[Outstanding capture charges](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/OutstandingCaptureCharges.md) prevent a repair handoff from retiring an interrupted recipe.
 
-[Repair conflict recovery](../../Changes/Research/Supervisor/Catalogue/Scheduling/RepairConflictRecovery.md) holds unmerged candidates until their inputs change.
+[Repair conflict recovery](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RepairConflictRecovery.md) holds unmerged candidates until their inputs change.
 
-The [sparse feature census](../../Changes/Research/Supervisor/Catalogue/Scheduling/SparseFeatureCensus.md) runs against pinned capture tools before dispatch.
+The [sparse feature census](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/SparseFeatureCensus.md) runs against pinned capture tools before dispatch.
 
-[Overnight registry recovery](../../Changes/Research/Supervisor/Catalogue/Scheduling/OvernightRecovery.md) covers receipt isolation, repair pauses and provider cooldown.
+[Overnight registry recovery](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/OvernightRecovery.md) covers receipt isolation, repair pauses and provider cooldown.
 
-[Measured control learning](../../Changes/Research/Supervisor/Catalogue/Scheduling/MeasuredControlLearning.md) uses reopened native controls and requires separate validation archives.
+[Measured control learning](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/MeasuredControlLearning.md) uses reopened native controls and requires separate validation archives.
 
-[Training contrasts](../../Changes/Research/Supervisor/Catalogue/Scheduling/TrainingContrast.md) accompany missing scalar repair tickets without promoting inferred positions.
+[Training contrasts](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/TrainingContrast.md) accompany missing scalar repair tickets without promoting inferred positions.
 
 ### Upgrading structure-only captures
 
-When a selected builder gains editable parameters the registry owner preserves its original structure plan under `Plans/Structure`. It schedules separate training and validation roles under the existing allowance. Keep the original receipts and charges. A structure read alone cannot qualify the parameter. See [plan upgrades](../../Changes/Research/Supervisor/Catalogue/Scheduling/StructureUpgrade.md).
+When a selected builder gains editable parameters the registry owner preserves its original structure plan under `Plans/Structure`. It schedules separate training and validation roles under the existing allowance. Keep the original receipts and charges. A structure read alone cannot qualify the parameter. See [plan upgrades](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/StructureUpgrade.md).
 
 The owner can also vary the offset-face chamfer distance and the separate radius-driven perimeter circle. The original fixed circle stays available for replay.
 
 ### Working parts from the drained registry
 
-Run `RunSolidWorks.py --config <registry-output>/ScalarRunner.json <file-or-directory>` from the owner revision. The offline runner attaches typed scalar research candidates to strict part receipts. See [typed catalogue](../../Changes/Research/Readers/TypedScalarCatalogue.md). A separate centerpoint slot recipe varies its width while the original fixed recipe remains available.
+Run `RunSolidWorks.py --config <registry-output>/ScalarRunner.json <file-or-directory>` from the owner revision. The offline runner attaches typed scalar research candidates to strict part receipts. See [typed catalogue](../../Changes/Research/Readers/ScalarControls/TypedScalarCatalogue.md). A separate centerpoint slot recipe varies its width while the original fixed recipe remains available.
 
 Integer operation modes such as thin-wall mode participate in selector identity. Two-distance chamfer intervention captures vary one requested side at a time and remain excluded from field learning. The sketch segmentation builder checks the number and length of resulting lines before fixing them.
 
@@ -796,7 +797,7 @@ The perimeter circle, centerpoint slot and parallelogram controls must agree wit
 
 Partial ellipse comparison requires measured endpoints and arc length in addition to the planar axes. Edge flange capture failures identify the failed creation or rebuild phase. Neither diagnostic establishes a qualified decoder rule.
 
-Use the [training operand comparison](../../Changes/Research/Readers/TrainingOperandComparison.md) to compare raw sketch operands without exposing validation cases.
+Use the [training operand comparison](../../Changes/Research/Readers/ScalarControls/TrainingOperandComparison.md) to compare raw sketch operands without exposing validation cases.
 
 See [native capture readback](../../Changes/Research/Capture/SolidWorks/NativeCaptureReadback.md) for boundary feature identity, sweep rebuild checks, curve failure stages and partial ellipse length comparison.
 
@@ -812,10 +813,10 @@ Keep [scalar source history](../../Changes/Research/Readers/SolidWorks/Readback/
 Preserve the [pending capture marker](../../Changes/Research/Supervisor/Runtime/PendingScalarHistory.md) until the owner drains and reconciles unreported part saves.
 Keep the original allowance database for [receipt recovery](../../Changes/Research/Supervisor/Runtime/BoundReceiptRecovery.md) after a writer exits between file creation and charge settlement.
 
-Check [retry archive exclusions](../../Changes/Research/RetryArchives.md) for both [recovery layouts](../../Gotchas/Research/RetryArchives.md) before treating a saved part as independent.
-Owner-only repair integration uses a [scoped checkout](../../Changes/Research/RecoveryEvidence.md) when worktree-local configuration is already enabled. Coverage batches retain the previous checkout path.
+Check [retry archive exclusions](../../Changes/Research/ProjectionRecovery/RetryArchives.md) for both [recovery layouts](../../Gotchas/Research/ProjectionRecovery/RetryArchives.md) before treating a saved part as independent.
+Owner-only repair integration uses a [scoped checkout](../../Changes/Research/ProjectionRecovery/RecoveryEvidence.md) when worktree-local configuration is already enabled. Coverage batches retain the previous checkout path.
 
-Require the [verified runner revision](../../Changes/Research/RecoveryEvidence.md) before using [interrupted working results](../../Gotchas/Research/RecoveryEvidence.md).
+Require the [verified runner revision](../../Changes/Research/ProjectionRecovery/RecoveryEvidence.md) before using [interrupted working results](../../Gotchas/Research/ProjectionRecovery/RecoveryEvidence.md).
 
 ## Sweep source repairs
 
@@ -824,4 +825,4 @@ compile step also compares managed source selections with the compiled
 reader and Python checker. Inspect SweepCompatibility.jsonl in the repair
 scratch directory for channel evidence. A failed comparison blocks the
 repair. A pass still requires the regular retained replay and native
-qualification. See [recovery evidence](../../Changes/Research/RecoveryEvidence.md).
+qualification. See [recovery evidence](../../Changes/Research/ProjectionRecovery/RecoveryEvidence.md).

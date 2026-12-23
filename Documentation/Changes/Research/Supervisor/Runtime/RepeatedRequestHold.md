@@ -22,4 +22,4 @@ the charge. A scoped repair released the repeated request once. After another
 rejection and restart only the independent control was selected. No native
 process ran in this verification.
 
-See [why a tree change can repeat a failed capture](../../../../Gotchas/Research/Supervisor/Runtime/CaptureTreeRetry.md).
+See [why a tree change can repeat a failed capture](../../../../Gotchas/Research/Supervisor/Runtime/RegistryLifecycle/CaptureTreeRetry.md).
