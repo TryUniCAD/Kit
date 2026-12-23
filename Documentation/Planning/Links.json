@@ -2669,7 +2669,7 @@
     {
       "Id": "ReviewerVerdictReasons",
       "Name": "Explain every review decision and distinguish missing assessments",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex 01a2a507-f9d2-7363-a01e-bd07c0bb3d92",
       "Runner": "OpenAI",
@@ -2678,7 +2678,8 @@
       "Dependencies": [],
       "ExternalResource": "None",
       "Branch": "fix/review-reasons-20261223-2231",
-      "DeliveryPR": "Pending",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/760",
+      "Verification": "Implementation 4d7ac1fe66bf283fa8968623b1145b6a6ce646ba on 218701b09e38ac8832d59273a0183dc17b3a5c55. Syntax, formatting, fixture types and planning freshness checked. Remote process checks, review and protected rollout pending.",
       "Source": "Documentation/Changes/Review/Publication/VerdictReasons.md",
       "Exit": "Publisher process verifies reasons for all verdicts, unscored failures, retained findings and receipts, and no spending notices in reports.",
       "Blocker": "Project sync pending. Current credential lacks project access."
