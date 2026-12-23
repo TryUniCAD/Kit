@@ -43,18 +43,18 @@ from convert.adapters.solidworks.Core.TypedResolved.SavedBody.ReadSavedBlindBody
 
 # unsupported typed modes must stay explicit while established public readers retain their prior behavior
 def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
-    if (
+    SingleBoss = (
         ContainerMo(Archive.streams) == 19000
         and len(Model.sketches) == 1
         and len(Model.operations) == 1
-    ):
-        SavedValue = TrySavedNative(Model, Archive)
-        if SavedValue is not None:
-            return SavedValue
+    )
     try:
         LinkValue = ReadNativeLink(Archive, Model.active_configuration_id)
-        return WithPrismFrame(ProjectTyped(Model, LinkValue), LinkValue, Archive)
+        Projected = WithPrismFrame(ProjectTyped(Model, LinkValue), LinkValue, Archive)
     except (ValueError, TypeError, KeyError) as ErrorInfo:
+        SavedValue = TrySavedNative(Model, Archive) if SingleBoss else None
+        if SavedValue is not None:
+            return SavedValue
         Related = TryWidthDepth(Model, Archive)
         if Related is not None:
             return Related
@@ -75,6 +75,8 @@ def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
                 "public_writer_qualified": False,
             },
         )
+    SavedValue = TrySavedNative(Projected, Archive) if SingleBoss else None
+    return Projected if SavedValue is None else SavedValue
 
 
 # a cold single boss also keeps the typed loop frame so its analytic prism can be derived

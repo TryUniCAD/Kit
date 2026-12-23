@@ -30,7 +30,11 @@ def WithPartProps(
         return Document
     try:
         PropsValue = ReadPartText(Document, Archive, LinkedConfig=LinkedConfig)
-        return Document if PropsValue is None else ApplyPartText(Document, PropsValue)
+        return (
+            Document
+            if PropsValue is None
+            else WithSaveProofs(ApplyPartText(Document, PropsValue), Archive)
+        )
     except (TypeError, ValueError, KeyError, SyntaxError) as ErrorInfo:
         Metadata = dict(Document.metadata)
         PropertyState = {
@@ -59,3 +63,20 @@ def WithPartProps(
             metadata=FreezeMapping(Metadata),
             diagnostics=Document.diagnostics + (DiagnosticValue,),
         )
+
+
+# an admitted empty owner still retains the independently parsed save clocks and configured bag
+def WithSaveProofs(Document: CadDocument, Archive: SldprtArchive) -> CadDocument:
+    if Document.metadata.get("document_summary") or Document.metadata.get(
+        "custom_properties"
+    ):
+        return Document
+    Metadata = dict(Document.metadata)
+    Summary = Archive.get("docProps/core.xml")
+    if Summary is not None and (SavedValue := ReadSummarySave(Summary)) is not None:
+        Metadata["solidworks.summary_save_provenance"] = SavedValue
+    if (OwnerValue := ReadConfigEmpty(Document, Archive)) is not None:
+        Metadata["solidworks.empty_configuration_property_owner"] = OwnerValue
+    if len(Metadata) == len(Document.metadata):
+        return Document
+    return ReplaceValue(Document, metadata=FreezeMapping(Metadata))

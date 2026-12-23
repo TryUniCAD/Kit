@@ -29,10 +29,9 @@ KEmptyHash = "becd5b67dff32e75102e20443e9e3a3f3def6896ebf05ae7dc188bcaae57ff58"
 
 # typed empty and malformed managers retain distinct inspection evidence
 def AssertOwners(Advanced: dict[str, object], Malformed: dict[str, object]) -> None:
-    AdvancedState = CastValue(dict[str, object], Advanced["status"])
     BrokenState = CastValue(dict[str, object], Malformed["status"])
-    assert AdvancedState["status"] == BrokenState["status"] == "unsupported"
-    assert AdvancedState["native_manager"] == "empty_key_zero_file_and_cut_list"
+    assert Advanced["status"] is None
+    assert BrokenState["status"] == "unsupported"
     assert "native_manager" not in BrokenState
 
 

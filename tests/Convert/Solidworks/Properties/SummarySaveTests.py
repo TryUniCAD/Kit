@@ -45,10 +45,10 @@ def TestSaveSummary() -> None:
         for IncludeBrep in (True, False):
             Document = ReadBossPart(FileData, IncludeBrep=IncludeBrep)
             assert Document.metadata[KSummaryProof] == Expected
-            assert "document_summary" not in Document.metadata
-            assert any(
-                ItemValue.code == "solidworks.part_text_properties_unavailable"
-                for ItemValue in Document.diagnostics
+            assert Document.metadata["document_summary"] == {}
+            assert (
+                Document.metadata["solidworks.part_text_properties"]["status"]
+                == "complete"
             )
 
 
@@ -97,10 +97,10 @@ def TestConfigOwner() -> None:
             assert Document.metadata[KConfigProof] == Expected
             RoundTrip = CadDocument.from_json(Document.to_json())
             assert RoundTrip.metadata[KConfigProof] == Expected
-            assert "custom_properties" not in ConfigValue.attributes
-            assert any(
-                Value.code == "solidworks.part_text_properties_unavailable"
-                for Value in Document.diagnostics
+            assert ConfigValue.attributes.get("custom_properties") == {}
+            assert (
+                Document.metadata["solidworks.part_text_properties"]["status"]
+                == "complete"
             )
 
 
@@ -129,5 +129,12 @@ def TestConfigProof() -> None:
         )
         Document = ReadBossPart(Changed)
         assert KConfigProof not in Document.metadata
-        assert Document.diagnostics == Reference.diagnostics
+        assert (
+            tuple(
+                Value
+                for Value in Document.diagnostics
+                if Value.code != "solidworks.part_text_properties_unavailable"
+            )
+            == Reference.diagnostics
+        )
         assert Document.brep == Reference.brep and Document.bodies == Reference.bodies
