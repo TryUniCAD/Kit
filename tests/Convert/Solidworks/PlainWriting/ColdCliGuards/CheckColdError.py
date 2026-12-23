@@ -9,5 +9,5 @@ def CheckColdError(ErrorValue: dict[str, object], ModeName: str) -> None:
         assert ErrorValue["error"] == "ValueError"
         assert "unqualified SOLIDWORKS sketch support references" in Message
     else:
-        assert ErrorValue["error"] == "AdapterNotFoundError"
-        assert "does not support the destination" in Message
+        assert ErrorValue["error"] == "ValueError"
+        assert "NativeFeature records are not conversion-ready" in Message

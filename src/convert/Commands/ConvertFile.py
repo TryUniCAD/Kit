@@ -54,7 +54,7 @@ def ConvertFile(Options: CliOptions) -> dict[str, object]:
     if (
         Options.NativeMeasurePath is not None
         and type(Writer) is SldprtWriter
-        and not IsPartWriter
+        and Options.Destination.suffix.casefold() != KPartSuffix
     ):
         raise ValueError("native measurement requires the SOLIDWORKS part writer")
     ProofValue = FindBoxProof(Writer, Document) if IsPartWriter else None
