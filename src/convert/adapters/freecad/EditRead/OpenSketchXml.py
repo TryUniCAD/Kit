@@ -57,9 +57,10 @@ def CheckOpenEntity(NodeValue: Element, Entity: SketchEntity) -> None:
         or Flags.get("id") != NodeValue.get("id")
         or Flags.get("internalGeometryType") != "0"
         or Flags.get("geometryLayer") != "0"
-        or EditAttr(Flags, "geometryModeFlags") != "0" * 32
+        or EditAttr(Flags, "geometryModeFlags")
+        != ("0" * 30 + "10" if Entity.construction else "0" * 32)
         or len(Construction) != 1
-        or Construction[0].get("value") != "0"
+        or Construction[0].get("value") != ("1" if Entity.construction else "0")
     ):
         raise ValueError("FreeCAD independent sketch construction flags changed")
 

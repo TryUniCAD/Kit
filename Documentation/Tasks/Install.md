@@ -92,6 +92,7 @@ Do not infer an import name from the distribution name.
 The separate console-script declaration installs the `kit` executable.
 Keep `--no-default-groups` on subsequent repository commands to avoid installing development groups automatically.
 For contributor tooling, follow the task's declared group and extra requirements.
+The locked scanner dependencies include the [filelock security override](../Changes/Ci/Dependencies/FilelockSecurityUpgrade.md).
 Windows native research supervision also requires the locked `dev` extra.
 See [research prerequisites](ResearchCommandLine.md).
 The `kit` plugin entry-point group continues to expose the SDK function.

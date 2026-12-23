@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "semantic_head": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
+  "capture_initial_head": "2286dbe784134f455e1b0d2cd05ef032d06e1d44",
+  "entries": [
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksBidirectionalSemantics/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksBidirectionalSemantics/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksBossGeometry/Evidence/Report.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksBossGeometry/Evidence/Report.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionOperations/Evidence/SemanticReport.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionOperations/Evidence/SemanticReport.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/Evidence/Report.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionScaleSemantics/Evidence/Report.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionSeedSemantics/ProcessChecks.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionSeedSemantics/ProcessChecks.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionCurvedSemantics/Evidence/AxialReport.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionCurvedSemantics/Evidence/AxialReport.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionSelectionSemantics/Evidence/Report.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionSelectionSemantics/Evidence/Report.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionMoveSemantics/Handoff.md",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionMoveSemantics/Handoff.md"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksCutSemantics/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksRectangleSemantics/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksRectangleSemantics/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/IntentReport.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/IntentReport.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionActTail/NativeContrast/ArtifactIndex.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionActTail/NativeContrast/ArtifactIndex.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/StageManifest.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/StageManifest.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionAttributes/TypedCodec/VerificationReport.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionAttributes/TypedCodec/VerificationReport.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionScaleSemantics/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionSeedSemantics/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionSeedSemantics/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksBidirectionalSemantics/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksBidirectionalSemantics/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionMoveSemantics/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionMoveSemantics/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksCutSemantics/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksRectangleSemantics/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksRectangleSemantics/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/RootAcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Production/RootAcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionMoveSemantics/StrictGate/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/StrictGate/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionScaleSemantics/StrictGate/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Production/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/Production/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/IntentReport.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/IntentReport.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/StageManifest.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/StageManifest.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksResume/BusyOracleRepair/ProcessChecks.json",
+      "availability": "capture_local",
+      "reference": "re/CadCampaign20261204/SolidWorksResume/BusyOracleRepair/ProcessChecks.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/ProfileRegions/SourceHandoff.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/ProfileRegions/SourceHandoff.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionOperations/GroundTruth.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionOperations/GroundTruth.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionMoveSemantics/StrictGate/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksCutSemantics"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksRectangleSemantics",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksRectangleSemantics"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionHoleSemantics",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionHoleSemantics"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionActTail",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionActTail"
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "availability": "capture_local",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/Window1919/CoordinateSystemRefusal.json",
+      "availability": "capture_local",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919/CoordinateSystemRefusal.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/Register.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/Register.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/StrictGate/AcceptedSource.json",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionScaleSemantics/StrictGate/AcceptedSource.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal",
+      "availability": "semantic_delivery",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionHoleSemantics/IntentProposal"
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Register.json",
+      "availability": "capture_local",
+      "reference": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Register.json"
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/AxisSemantics",
+      "availability": "historical_not_bundled",
+      "reference": "re/CadCampaign20261204/ReferenceNative/AxisSemantics"
+    },
+    {
+      "path": "re/CadCampaign20261204/DeliveryPlanning",
+      "availability": "capture_local",
+      "reference": "re/CadCampaign20261204/DeliveryPlanning"
+    }
+  ],
+  "historical_missing_paths_are_not_claimed_delivered": true
+}

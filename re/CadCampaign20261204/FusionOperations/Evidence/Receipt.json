@@ -1,0 +1,7 @@
+{
+  "ground_truth_sha256": "226ab32b420fc0a25ae0a76a3dd274c3bce7118a0370c5d07522e41a46fcf176",
+  "report_sha256": "bf49667cdd172703a9239c79cb0973f47c552e6b5ce68e5051620faa2e80e1ac",
+  "source_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "strict_decode_qualified": false,
+  "tool_sha256": "9378756f7a0cb2f226cdc833272ce1bb373b1cbf123c3bd9efe26e9fb44c540b"
+}

@@ -1,0 +1,306 @@
+{
+  "entries": [
+    {
+      "scope": "sw:family:sketchlines:corner-rectangle",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/ExecutionClaims.json"
+    },
+    {
+      "scope": "sw:family:sketchlines:corner-rectangle",
+      "stage": "semantics",
+      "availability": "semantic_delivery",
+      "original": "re/CadCampaign20261204/SolidWorksRectangleSemantics/AcceptedSource.json",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksRectangleSemantics/AcceptedSource.json"
+    },
+    {
+      "scope": "sw:family:sketchdimensions:diameter-dimension",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/ExecutionClaims.json"
+    },
+    {
+      "scope": "sw:family:extrude:cut-extrude",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/ExecutionClaims.json"
+    },
+    {
+      "scope": "sw:family:extrude:cut-extrude",
+      "stage": "semantics",
+      "availability": "semantic_delivery",
+      "original": "re/CadCampaign20261204/SolidWorksCutSemantics/AcceptedSource.json",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksCutSemantics/AcceptedSource.json"
+    },
+    {
+      "scope": "sw:family:extrude:thin-extrude",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/ExecutionClaims.json"
+    },
+    {
+      "scope": "sw:family:extrude:thin-extrude",
+      "stage": "semantics",
+      "availability": "semantic_delivery",
+      "original": "re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/AcceptedSource.json",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/AcceptedSource.json"
+    },
+    {
+      "scope": "sw:family:extrude:two-direction-extrude",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/ExecutionClaims.json"
+    },
+    {
+      "scope": "sw:family:extrude:two-direction-extrude",
+      "stage": "semantics",
+      "availability": "semantic_delivery",
+      "original": "re/CadCampaign20261204/SolidWorksBidirectionalSemantics/AcceptedSource.json",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksBidirectionalSemantics/AcceptedSource.json"
+    },
+    {
+      "scope": "sw:family:extrude:midplane-extrude",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/ExecutionClaims.json"
+    },
+    {
+      "scope": "sw:family:extrude:midplane-extrude",
+      "stage": "semantics",
+      "availability": "semantic_delivery",
+      "original": "re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json"
+    },
+    {
+      "scope": "sw:family:extrude:offset-start-extrude",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/ExecutionClaims.json"
+    },
+    {
+      "scope": "sw:family:extrude:offset-start-extrude",
+      "stage": "semantics",
+      "availability": "semantic_delivery",
+      "original": "re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json"
+    },
+    {
+      "scope": "sw:family:extrude:up-to-geometry-extrude",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/ExecutionClaims.json"
+    },
+    {
+      "scope": "sw:family:revolve:cut-revolve",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/ExecutionClaims.json"
+    },
+    {
+      "scope": "sw:family:revolve:two-direction-revolve",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/ExecutionClaims.json"
+    },
+    {
+      "scope": "sw:family:revolve:midplane-revolve",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/ExecutionClaims.json"
+    },
+    {
+      "scope": "fusion:api:adsk.fusion.ChamferFeature",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/FusionExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/FusionExecutionClaims.json"
+    },
+    {
+      "scope": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/FusionExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/FusionExecutionClaims.json"
+    },
+    {
+      "scope": "fusion:api:adsk.fusion.HoleFeature",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/FusionExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/FusionExecutionClaims.json"
+    },
+    {
+      "scope": "fusion:api:adsk.fusion.MirrorFeature",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/FusionExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/FusionExecutionClaims.json"
+    },
+    {
+      "scope": "fusion:api:adsk.fusion.MoveFeature",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/FusionExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/FusionExecutionClaims.json"
+    },
+    {
+      "scope": "fusion:api:adsk.fusion.MoveFeature",
+      "stage": "semantics",
+      "availability": "semantic_delivery",
+      "original": "re/CadCampaign20261204/FusionMoveSemantics/AcceptedSource.json",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionMoveSemantics/AcceptedSource.json"
+    },
+    {
+      "scope": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/FusionExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/FusionExecutionClaims.json"
+    },
+    {
+      "scope": "fusion:api:adsk.fusion.RectangularPatternFeature",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/FusionExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/FusionExecutionClaims.json"
+    },
+    {
+      "scope": "fusion:api:adsk.fusion.ScaleFeature",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/FusionExecutionClaims.json",
+      "reference": "re/CadCampaign20261204/FusionExecutionClaims.json"
+    },
+    {
+      "scope": "fusion:api:adsk.fusion.ScaleFeature",
+      "stage": "semantics",
+      "availability": "semantic_delivery",
+      "original": "re/CadCampaign20261204/FusionScaleSemantics/StrictGate/AcceptedSource.json",
+      "reference": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionScaleSemantics/StrictGate/AcceptedSource.json"
+    },
+    {
+      "scope": "sw:family:reference:reference-plane",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:reference:reference-axis",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:reference:reference-point",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:reference:coordinate-system",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:reference:center-of-mass-reference",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:reference:bounding-box",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:reference:mate-reference",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:planes:coincident-plane",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:planes:offset-plane",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:planes:mid-plane",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:planes:angled-plane",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:planes:parallel-plane",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:planes:perpendicular-plane",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:planes:tangent-plane",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:planes:projected-plane",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    },
+    {
+      "scope": "sw:family:planes:view-parallel-plane",
+      "stage": "capture",
+      "availability": "capture_local",
+      "original": "re/CadCampaign20261204/ReferenceNative/Window1919",
+      "reference": "re/CadCampaign20261204/ReferenceNative/Window1919"
+    }
+  ],
+  "no_missing_history_is_claimed_delivered": true
+}

@@ -1,0 +1,778 @@
+{
+  "observed_at": "2026-12-04T22:26:08.182145+00:00",
+  "source": "live native project readback after explicit bounded evidence update",
+  "scopes": [
+    {
+      "scope_id": "sw:family:sketchlines:corner-rectangle",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcV3s",
+      "fields": {
+        "Title": "sw:family:sketchlines:corner-rectangle \u00b7 Sketch linear geometry / Corner rectangle",
+        "Scope ID": "sw:family:sketchlines:corner-rectangle",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Status": "In Progress",
+        "Recorded status": "In Progress; 12 native controls /684 intent comparisons; accepted365ba3be9; complete feature open;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:sketchdimensions:diameter-dimension",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcWsM",
+      "fields": {
+        "Title": "sw:family:sketchdimensions:diameter-dimension \u00b7 Sketch dimensions / Diameter dimension",
+        "Scope ID": "sw:family:sketchdimensions:diameter-dimension",
+        "Status": "In Progress",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:extrude:cut-extrude",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXk4",
+      "fields": {
+        "Title": "sw:family:extrude:cut-extrude \u00b7 Extrusion family / Cut extrude",
+        "Status": "In Progress",
+        "Scope ID": "sw:family:extrude:cut-extrude",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; 66 native controls /2616 intent and geometry comparisons; accepted501af185c; full domains/holdouts open;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:extrude:thin-extrude",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXpA",
+      "fields": {
+        "Title": "sw:family:extrude:thin-extrude \u00b7 Extrusion family / Thin extrude",
+        "Scope ID": "sw:family:extrude:thin-extrude",
+        "Status": "In Progress",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; 40 native controls /920 intent and geometry comparisons; accepted2c7820a8a; D6 activity/domain/holdouts open;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:extrude:two-direction-extrude",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXqw",
+      "fields": {
+        "Title": "sw:family:extrude:two-direction-extrude \u00b7 Extrusion family / Two direction extrude",
+        "Scope ID": "sw:family:extrude:two-direction-extrude",
+        "Status": "In Progress",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; 30 native controls /owned D1/D2, direction and geometry verified; accepteda7cf9be55; complete feature open;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:extrude:midplane-extrude",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXs4",
+      "fields": {
+        "Title": "sw:family:extrude:midplane-extrude \u00b7 Extrusion family / Midplane extrude",
+        "Scope ID": "sw:family:extrude:midplane-extrude",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; bounded midplane/offset corpus live depth and full geometry verified; acceptedde83a5cb; full domains/holdouts open;0 complete families;semantic PR476;capture PR477",
+        "Status": "In Progress",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:extrude:offset-start-extrude",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXvU",
+      "fields": {
+        "Title": "sw:family:extrude:offset-start-extrude \u00b7 Extrusion family / Offset start extrude",
+        "Scope ID": "sw:family:extrude:offset-start-extrude",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Status": "In Progress",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; bounded midplane/offset corpus live start/depth and full geometry verified; acceptedde83a5cb; full domains/holdouts open;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:extrude:up-to-geometry-extrude",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXwE",
+      "fields": {
+        "Title": "sw:family:extrude:up-to-geometry-extrude \u00b7 Extrusion family / Up to geometry extrude",
+        "Scope ID": "sw:family:extrude:up-to-geometry-extrude",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Status": "In Progress",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; 3 native cases withheld by selected-region verification; instrumentation exists but native qualification open;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:revolve:cut-revolve",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcXx4",
+      "fields": {
+        "Title": "sw:family:revolve:cut-revolve \u00b7 Revolution family / Cut revolve",
+        "Scope ID": "sw:family:revolve:cut-revolve",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Status": "In Progress",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:revolve:two-direction-revolve",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcX44",
+      "fields": {
+        "Title": "sw:family:revolve:two-direction-revolve \u00b7 Revolution family / Two direction revolve",
+        "Scope ID": "sw:family:revolve:two-direction-revolve",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Status": "In Progress",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:revolve:midplane-revolve",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcX5Y",
+      "fields": {
+        "Title": "sw:family:revolve:midplane-revolve \u00b7 Revolution family / Midplane revolve",
+        "Scope ID": "sw:family:revolve:midplane-revolve",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Status": "In Progress",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Observed or inventory-only scope; no dates asserted",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.ChamferFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMchms",
+      "fields": {
+        "Title": "fusion:api:adsk.fusion.ChamferFeature \u00b7 API feature declarations / ChamferFeature",
+        "Scope ID": "fusion:api:adsk.fusion.ChamferFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "Fusion",
+        "Scope type": "Decoding scope",
+        "Status": "In Progress",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMchoc",
+      "fields": {
+        "Title": "fusion:api:adsk.fusion.CircularPatternFeature \u00b7 API feature declarations / CircularPatternFeature",
+        "Scope ID": "fusion:api:adsk.fusion.CircularPatternFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "Fusion",
+        "Scope type": "Decoding scope",
+        "Status": "In Progress",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.HoleFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMciHs",
+      "fields": {
+        "Title": "fusion:api:adsk.fusion.HoleFeature \u00b7 API type declarations / HoleFeature",
+        "Scope ID": "fusion:api:adsk.fusion.HoleFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "Fusion",
+        "Status": "In Progress",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.MirrorFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcidw",
+      "fields": {
+        "Title": "fusion:api:adsk.fusion.MirrorFeature \u00b7 API type declarations / MirrorFeature",
+        "Status": "In Progress",
+        "Scope ID": "fusion:api:adsk.fusion.MirrorFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "Fusion",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.MoveFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcif8",
+      "fields": {
+        "Title": "fusion:api:adsk.fusion.MoveFeature \u00b7 API type declarations / MoveFeature",
+        "Scope ID": "fusion:api:adsk.fusion.MoveFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "Fusion",
+        "Status": "In Progress",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcihM",
+      "fields": {
+        "Title": "fusion:api:adsk.fusion.OffsetFacesFeature \u00b7 API type declarations / OffsetFacesFeature",
+        "Scope ID": "fusion:api:adsk.fusion.OffsetFacesFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "Fusion",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Status": "In Progress",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.RectangularPatternFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcimE",
+      "fields": {
+        "Title": "fusion:api:adsk.fusion.RectangularPatternFeature \u00b7 API type declarations / RectangularPatternFeature",
+        "Scope ID": "fusion:api:adsk.fusion.RectangularPatternFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Status": "In Progress",
+        "Area": "Fusion",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "fusion:api:adsk.fusion.ScaleFeature",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMci20",
+      "fields": {
+        "Title": "fusion:api:adsk.fusion.ScaleFeature \u00b7 API type declarations / ScaleFeature",
+        "Scope ID": "fusion:api:adsk.fusion.ScaleFeature",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Status": "In Progress",
+        "Area": "Fusion",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/Fusion/PlannerCatalog/Data/Catalog.sqlite",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:reference:reference-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVQQ",
+      "fields": {
+        "Title": "sw:family:reference:reference-plane \u00b7 Reference geometry / Reference plane",
+        "Status": "In Progress",
+        "Scope ID": "sw:family:reference:reference-plane",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; 3 discovery cases /9 archives native verified; c002 deterministic decode unresolved; semantic qualification open;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:reference:reference-axis",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVPw",
+      "fields": {
+        "Title": "sw:family:reference:reference-axis \u00b7 Reference geometry / Reference axis",
+        "Status": "In Progress",
+        "Scope ID": "sw:family:reference:reference-axis",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; 3 discovery cases /9 archives native verified; c002 deterministic decode unresolved; semantic qualification open;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:reference:reference-point",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVVA",
+      "fields": {
+        "Title": "sw:family:reference:reference-point \u00b7 Reference geometry / Reference point",
+        "Scope ID": "sw:family:reference:reference-point",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Status": "In Progress",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; 3 discovery cases /9 archives native verified; c002 deterministic decode unresolved; semantic qualification open;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:reference:coordinate-system",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVWI",
+      "fields": {
+        "Title": "sw:family:reference:coordinate-system \u00b7 Reference geometry / Coordinate system",
+        "Status": "In Progress",
+        "Scope ID": "sw:family:reference:coordinate-system",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; 3 discovery cases native captured but independent basis refused; source017 orientation repair; new compile/capture pending;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:reference:center-of-mass-reference",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVW0",
+      "fields": {
+        "Title": "sw:family:reference:center-of-mass-reference \u00b7 Reference geometry / Center of mass reference",
+        "Scope ID": "sw:family:reference:center-of-mass-reference",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Status": "In Progress",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; specificinterface cast failed;3controlledlifecycleattempts inclold0153 forcedownedcleanup; native stopped, no source-specific cause proven;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:reference:bounding-box",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVXo",
+      "fields": {
+        "Title": "sw:family:reference:bounding-box \u00b7 Reference geometry / Bounding box",
+        "Scope ID": "sw:family:reference:bounding-box",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Status": "In Progress",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:reference:mate-reference",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVZU",
+      "fields": {
+        "Title": "sw:family:reference:mate-reference \u00b7 Reference geometry / Mate reference",
+        "Status": "In Progress",
+        "Scope ID": "sw:family:reference:mate-reference",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:planes:coincident-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVc8",
+      "fields": {
+        "Title": "sw:family:planes:coincident-plane \u00b7 Plane definitions / Coincident plane",
+        "Scope ID": "sw:family:planes:coincident-plane",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Status": "In Progress",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:planes:offset-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVdM",
+      "fields": {
+        "Title": "sw:family:planes:offset-plane \u00b7 Plane definitions / Offset plane",
+        "Scope ID": "sw:family:planes:offset-plane",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Status": "In Progress",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; 3 original live OffsetPlane intents;6 public reads/30 exact contradictions/12 fullDoc processes; sourceb6ae99f72;3 source-owned live control/fullframe agreements; domains/holdouts/native output open;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:planes:mid-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVdY",
+      "fields": {
+        "Title": "sw:family:planes:mid-plane \u00b7 Plane definitions / Mid plane",
+        "Scope ID": "sw:family:planes:mid-plane",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Status": "In Progress",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:planes:angled-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVfU",
+      "fields": {
+        "Title": "sw:family:planes:angled-plane \u00b7 Plane definitions / Angled plane",
+        "Scope ID": "sw:family:planes:angled-plane",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Status": "In Progress",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:planes:parallel-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVhU",
+      "fields": {
+        "Title": "sw:family:planes:parallel-plane \u00b7 Plane definitions / Parallel plane",
+        "Scope ID": "sw:family:planes:parallel-plane",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Status": "In Progress",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:planes:perpendicular-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVhs",
+      "fields": {
+        "Title": "sw:family:planes:perpendicular-plane \u00b7 Plane definitions / Perpendicular plane",
+        "Scope ID": "sw:family:planes:perpendicular-plane",
+        "Status": "In Progress",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:planes:tangent-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVh8",
+      "fields": {
+        "Title": "sw:family:planes:tangent-plane \u00b7 Plane definitions / Tangent plane",
+        "Scope ID": "sw:family:planes:tangent-plane",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Status": "In Progress",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:planes:projected-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVjs",
+      "fields": {
+        "Title": "sw:family:planes:projected-plane \u00b7 Plane definitions / Projected plane",
+        "Scope ID": "sw:family:planes:projected-plane",
+        "Status": "In Progress",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    },
+    {
+      "scope_id": "sw:family:planes:view-parallel-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVmM",
+      "fields": {
+        "Title": "sw:family:planes:view-parallel-plane \u00b7 Plane definitions / View parallel plane",
+        "Scope ID": "sw:family:planes:view-parallel-plane",
+        "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+        "Area": "SOLIDWORKS",
+        "Scope type": "Decoding scope",
+        "Recorded status": "In Progress; implemented bounded capture recipe; native discovery/decoding remains unfinished; historical retry budgets preserved;0 complete families;semantic PR476;capture PR477",
+        "Status": "In Progress",
+        "Schedule basis": "Proposed investigation timebox",
+        "Source": "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json",
+        "Dispatch": "Native experiments withdrawn by root; another batch held mutex atlast21:42:49UTC observation. No new runs authorized. Semantic/evidence PR476 and capture/controller PR477; exact revision/stages re/CadCampaign20261204/Task.json; domains/heldouts/native output acceptance remain open",
+        "Runner": "OpenAI"
+      },
+      "assignees": [
+        {
+          "login": "jdharcourt"
+        }
+      ]
+    }
+  ],
+  "native_done_changes": 0,
+  "completed_features": 0
+}

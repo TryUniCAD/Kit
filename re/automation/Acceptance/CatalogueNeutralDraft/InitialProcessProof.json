@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "scope": "A08c-NeutralDraft",
+  "base_revision": "3ccf169f7d94b8e9d2556c1e855678ab46a86d8f",
+  "source_state": "exact task-owned runtime hashes at execution; clean freeze follows",
+  "runtime_sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedDraft.py",
+      "sha256": "02dd4c86fb9971b9a388254050cdc942085020f0bfb8e2fcdb5d717ba6c6df3c"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "sha256": "e0a0e62069df386be19b05c543194e3fc9d8af68d132911b3326e05e29d325fd"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "sha256": "b5ed526030e00ca3b2c0aaa15326de538d59ac2fa9d8070789aa56a3e757649f"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "sha256": "cb02200b25edefbb654c22fe7ad63dda211d5855c2f99c4a7c27bc592682da56"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckDraft.py",
+      "sha256": "762f59869814ecaf2d4fcb4d8ab4b5d47ecb783aeeea08812a6b924a075ff2f2"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py",
+      "sha256": "3e547c61e803ff51ad6216af5263e880a35899b838a15011b6f3a8b639907b5e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramOps.py",
+      "sha256": "3efc7aea2f7b3ec09f009b684961d4ab1bad3906ec47189b4f9a444c61c7775d"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "sha256": "d41a7049981ea424dfbb33d3a7d0782645a1d895b191793cc42648b921b21234"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "sha256": "8e6d87b57f683077e88b13ea88543bdefaafb9bbf3f2da1a1095d8d7e0c272e8"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/DraftSelectorProbe.ps1",
+      "sha256": "d62344cc34043fc5add1193e9f090c32bb158b767be5da9447c6f51c71d93630"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+      "sha256": "c163173ffd1d87ed8ce669f4cad67b28205e52b7f975a1f41916473235d537c3"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+      "sha256": "096d79e000482e6595366f092fd595d46fa51e3b8af419a58e6597d7e57bde7d"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "sha256": "9765ed7021463d4394eacc80ee5333948d37948410a12bc07d3bf000ee209874"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "sha256": "f14d2b73ee9060e788022273b30bcf8d067a0b9303feb3bab13919cc1635c0b0"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "sha256": "b617b94e9f82794b3d6b67e654847f614ba6e4d1dd24157fc39a09a04254e98f"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "31bb6c6e6e31deb2d1110b52deff2825c46bbd8d16d28b4ace9da0ba7039417b"
+    }
+  ],
+  "cases_sha256": "c9ee5495d42b4c86aef9fc591332d6220c3dd03748455382e74eb3925b301920",
+  "written_recipe_sha256": "619f1e0afcfb77737c4410b38a64cb3e21585f42f667708893dbb239d839e092",
+  "interop_sha256": "423c0fd109006a13700a7b4703b56200ccde38552c96c327af371921408d7477",
+  "executable_sha256": "200ac2597814daaead89c1de698a45341850fa2fe0d8c094debb316009e7ea7f",
+  "reports": [
+    {
+      "name": "NeutralDraftCompiler20261205",
+      "junit_sha256": "bbe553bab9345fca8e72eb8d9effa4fbe4972d901b9af207d4284beae01dc02c",
+      "tests": 3,
+      "failures": 1,
+      "errors": 0,
+      "seconds": 11.031
+    },
+    {
+      "name": "NeutralDraftCompilerRepair20261205",
+      "junit_sha256": "91acda80a95198a059dbd105327a81efd1044b5e8b3ae53688a528e5352f1b5a",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 10.149
+    },
+    {
+      "name": "NeutralDraftCompatibility20261205",
+      "junit_sha256": "de6270fa0881fda32b84f1be2093de6d512951f93865db9206a23c08881d64ce",
+      "tests": 155,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 185.067
+    }
+  ],
+  "initial_failure": "PowerShell second Add-Type generated anonymous type collision; native harness compiled and no CAD started",
+  "repair": "probe corner construction uses explicit arrays/loops; selector and twelve native-entrypoint refusals retained",
+  "native_launched": false,
+  "sdk_reader_executed": false,
+  "held_move_delivery_or_generated_budget_checks_executed": false,
+  "unverified": [
+    "inward direction mapping on actual neutral bottom face",
+    "actual draft source face readback, typed edit/restore/fresh reopen and controls",
+    "portable semantics/product acceptance",
+    "current delivery CI/configured review/queue acceptance"
+  ]
+}

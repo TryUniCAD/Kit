@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "result": "passed",
+  "production_source_files_rechecked": 7,
+  "previous23research_artifacts_unchanged": true,
+  "native_originals_unchanged_and_private": true,
+  "document_links_checked": 11,
+  "report_source_and_public_bridge_hashes_checked": true,
+  "zero_fixture_eligibility_checked": true,
+  "no_vendor_artifacts_or_private_native_bytes_in_owned_packet": true,
+  "remote_private_corpus_and_suite_registration": "unresolved",
+  "fully_decoded_features": 0
+}

@@ -1,10 +1,12 @@
+from CaptureTools.Catalogue.SolidWorks.SolidAttemptBudget import solid_counted_attempts
+
 ADMITTED = "fusion_archived_retry_admitted"
 RETRY_ATTEMPT = 2
 
 
 # opted-in recovery lowers the cap only for the exact admitted job snapshot
 def attempts_exhausted(ledger, row, spec):
-    attempts = row["attempts"]
+    attempts = solid_counted_attempts(ledger, row, spec)
     if attempts >= spec["max_attempts"]:
         return True
     if attempts < RETRY_ATTEMPT or not row["id"].startswith("fusion-phase:"):

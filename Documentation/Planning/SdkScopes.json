@@ -1666,6 +1666,44 @@
       "SourceFormat": "Kit JSON",
       "TargetFormat": "Kit JSON",
       "Stages": {}
+    },
+    {
+      "Id": "Replay20261204",
+      "Name": "Replay merged decoder against 79 pinned parts",
+      "Kind": "SDK read replay",
+      "Area": "SDK",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex 100c3313-e3dd-4430-aa6b-c231dfa6a502 gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Dependencies": ["OfflinePartCorpusReplay"],
+      "Source": "re/MergedDecoderReplay20261204/README.md",
+      "Exit": "Strict offline replay of all 79 inputs, verified receipts and comparison with the previous baseline; no native acceptance claim",
+      "ScheduleEligible": false,
+      "Format": "SOLIDWORKS / Fusion",
+      "Stages": {},
+      "Branch": "feat/offline-merged-decoder-replay-20261204",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/465",
+      "DecoderRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+      "ExternalResource": "None; offline immutable inputs; no CAD oracle",
+      "AcceptedRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+      "Evidence": "re/MergedDecoderReplay20261204/Result.json",
+      "DeliveryRepair": {
+        "previous_head": "37784c344864ed27e7d958e370cbf4ea6dcb6b4d",
+        "base_revision": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+        "evidence": "re/MergedDecoderReplay20261204/ConflictResolution02.json",
+        "status_at_publication": "planning conflicts resolved locally; fresh CI and review pending",
+        "remaining_at_publication": "Verify combined planning, publish and refresh CI/configured approval"
+      },
+      "DeliveryRepairHistory": [
+        {
+          "status": "conflicts resolved and verified locally; publication CI/review pending",
+          "previous_head": "d722576a7f6b9aea2a0aed1b094da9665a6d0d3e",
+          "base_revision": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+          "evidence": "re/MergedDecoderReplay20261204/ConflictResolution.json",
+          "remaining": "Publish repaired head and obtain fresh CI/configured approval"
+        }
+      ]
     }
   ]
 }

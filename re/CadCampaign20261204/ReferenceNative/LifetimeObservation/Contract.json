@@ -1,0 +1,70 @@
+{
+  "status": "root_approved_implementation_in_progress",
+  "flag": "-ObserveLifetime",
+  "off": {
+    "wait_seconds": 30,
+    "additional_getters": false,
+    "window_enumeration": false,
+    "diagnostic_settings_file": false
+  },
+  "on": {
+    "diagnostic_exit_wait_seconds": 180,
+    "default_changed": false,
+    "settings_path": "<OutputDirectory>/<Phase>-lifetime-settings.json",
+    "settings_write": "create-only, UTF8, exact raw bytes SHA256, before any native launch",
+    "settings_fields": [
+      "schema_version",
+      "phase",
+      "observe_lifetime=true",
+      "exit_wait_seconds=180",
+      "nominal_sample_seconds=[0,5,10,20,30,45,60,90,120,150,180]",
+      "maximum_windows=256",
+      "maximum_depth=8",
+      "maximum_enumeration_visits=8192",
+      "maximum_caption_utf16=4096",
+      "source_revision",
+      "source_receipt_sha256",
+      "manifest_sha256"
+    ],
+    "native_binding": "existing Run body adds optional trailing bool ObserveLifetime=false,string LifetimeSettingsHash=null; native and owner receipts include same settings hash",
+    "api_stages": [
+      "after_attachment",
+      "before_capture_call",
+      "after_phase_or_failure",
+      "before_exit_request"
+    ],
+    "api_fields": [
+      "GetProcessID",
+      "StartupProcessCompleted",
+      "UserControl",
+      "UserControlBackground",
+      "CommandInProgress",
+      "Visible",
+      "GetDocumentCount"
+    ],
+    "api_value_record": "known Boolean; when known include primitive value, when unknown include exception type/HResult/message SHA only",
+    "windows": "PID-only filter before any metadata; exact original process creation/exe/session guards before/after record; owned top-level caption length+SHA only, child caption unread; class length+SHA and known dialog Boolean, style/exstyle, visible/enabled; related handles only if samePID",
+    "bounds": "256retainedwindows/sample, depth8,8192PID-onlyvisits,11nominalwaitsamples; explicit truncation/unknown states",
+    "timing": "samehost Stopwatch timestamp immediately before ExitApp; wait only remaining180s after original finalizers; actual/nominal times separate. If noExitApp attempted label fallbackorigin phase_return_without_exit_request",
+    "outer_deadline": "existingCOM/finalizer calls still governed by outerphase deadline; no newRCW/thread or claimallcallsbounded",
+    "failure": "identity mismatch refuses, observation getter errors retainedexplicitly without substituting values or overwriting originalfailure; originalnormalexit/force/mutex/source/inventory gates retained",
+    "tamper": "settings rawSHA must stillmatch before/after invocation, otherwise explicitfailedbinding; neveroverwriteoriginalphasefailure"
+  },
+  "forbidden": [
+    "native dispatch",
+    "Frame RCWs",
+    "new flag setters",
+    "UI actions",
+    "global COM",
+    "unrelated process/service changes",
+    "restarts",
+    "budget reset",
+    "guard relaxation",
+    "claimlongerwaitfixesanything"
+  ],
+  "base_source_pins": {
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceOwner.cs": "29a271de9dcc6f3316d08e5880845f77598d3e4bf2b849939973a066a8509093",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/RunReference.ps1": "9268b463ca09f74525162a1aa53f3b44902560f9a2119c0a7c5f3cf6c430075f"
+  },
+  "native_calls": 0
+}

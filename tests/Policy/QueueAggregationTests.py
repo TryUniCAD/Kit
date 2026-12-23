@@ -23,12 +23,18 @@ import pytest as Pytest
         "Test suite / Platform (windows-2025) / shard-3",
         "Test suite / Platform (windows-2025) / shard-4",
         "Test suite / Platform (windows-2025) / shard-5",
+        "Test suite / Platform (windows-2025) / shard-6",
+        "Test suite / Platform (windows-2025) / shard-7",
+        "Test suite / Platform (windows-2025) / shard-8",
         "Test suite / Platform (macos-26)",
         "Test suite / Platform (macos-26) / shard-1",
         "Test suite / Platform (macos-26) / shard-2",
         "Test suite / Platform (macos-26) / shard-3",
         "Test suite / Platform (macos-26) / shard-4",
         "Test suite / Platform (macos-26) / shard-5",
+        "Test suite / Platform (macos-26) / shard-6",
+        "Test suite / Platform (macos-26) / shard-7",
+        "Test suite / Platform (macos-26) / shard-8",
         "Pyright",
         "Mypy",
         "Python steering",
@@ -54,9 +60,13 @@ import pytest as Pytest
 def TestQueueGate(CheckName: str, Verdict: str, CaseMode: str) -> None:
     RootPath = FilePath(__file__).resolve().parents[2]
     ScriptPath = RootPath / "tests/Policy/CiAggregation/RunAggregate.cjs"
-    OptionalShard = CheckName.endswith(" / shard-5")
+    OptionalShard = CheckName.endswith(
+        tuple(f" / shard-{Index}" for Index in (5, 6, 7, 8))
+    )
     Passed = Verdict == "success" or (
-        OptionalShard and CaseMode == "queue" and Verdict == "skipped"
+        (OptionalShard or CheckName.startswith("Analyze "))
+        and CaseMode == "queue"
+        and Verdict == "skipped"
     )
     with Tempfile.TemporaryDirectory() as TempPath:
         ResultInfo = Subprocess.run(
@@ -66,7 +76,7 @@ def TestQueueGate(CheckName: str, Verdict: str, CaseMode: str) -> None:
                 CaseMode,
                 Verdict,
                 CheckName,
-                "5" if OptionalShard else "4",
+                "8" if OptionalShard else "4",
             ],
             cwd=TempPath,
             env={**SystemEnv.environ, "RUNNER_TEMP": TempPath},
@@ -100,6 +110,16 @@ def TestQueueGate(CheckName: str, Verdict: str, CaseMode: str) -> None:
             "failure",
             False,
             ("CI failed: Merge queue acceptance", "poll 30 s", "detected 60 s"),
+        ),
+        ("allowed-skip", True, ("gates 3; charged 1; reads 2",)),
+        *[
+            (CaseItem, False, ("CI failed: Test suite / Shard (2)",))
+            for CaseItem in ("page-limit", "read-limit", "lag", "bad-skip")
+        ],
+        (
+            "job-failure",
+            False,
+            ("CI failed: Test suite / Shard (2)\n", "detected 60 s"),
         ),
     ),
 )

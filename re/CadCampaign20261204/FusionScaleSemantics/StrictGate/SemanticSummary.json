@@ -1,0 +1,66 @@
+{
+  "actual_sketch_constraints": {
+    "coincident": 1,
+    "distance_x": 1,
+    "distance_y": 1,
+    "underconstrained": true
+  },
+  "baseline_decoded_json_sha256": "b2ec4ecd5b32123448b8ed8cf802c63f8c5cb16ed0cd67da2c1054d444af58c5",
+  "baseline_gzip_sha256": "fbdd49150ecccbaf0f6d522a7631337b3df1b34fab41a6a2f094a7d0642e44b6",
+  "center_kind": "component_origin_point with complete reciprocal ownership",
+  "center_mm": [
+    0,
+    0,
+    0
+  ],
+  "completed_features": 0,
+  "decode_limit_bytes": 67108864,
+  "edited_refusal": "Native Scale strict projection retains unqualified bulk stream slack",
+  "edited_retained_tail_bytes": 2,
+  "exact_neutral_and_full_native_state_roundtrip": true,
+  "feature_family_or_native_writing_qualified": false,
+  "feature_history": [
+    "sketch",
+    "extrusion",
+    "scale"
+  ],
+  "gzip_bytes": 339436,
+  "gzip_filename": "",
+  "gzip_mtime": 0,
+  "historical_source_bodies": 1,
+  "json_bytes": 12446122,
+  "legacy_partial_facts_passed": 114,
+  "live_uniform_factor": 2.0,
+  "native_calls": 0,
+  "real_archive_and_cli_integration_cases_passed": 91,
+  "result": {
+    "area_mm2": 11200,
+    "bounds_mm": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        80,
+        40,
+        20
+      ]
+    ],
+    "edges": 12,
+    "faces": 6,
+    "vertices": 8,
+    "volume_mm3": 64000
+  },
+  "schema": 1,
+  "snapshot_custody_gzip_sha256": "225a9ea0a9e256b47e2a8cf3d2f0b3c0d7378323a70fb1eecdc95e0c2ce61225",
+  "snapshot_custody_json_sha256": "674620ddbe80b468516c1511a1b9bf656986cd3ab5b5b580ef92c4408f2ebcd0",
+  "source_inputs": {
+    "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d": "e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d",
+    "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d": "c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8"
+  },
+  "strict_baselines": 1,
+  "strict_edited_archives_admitted": 0,
+  "strict_native_facts_passed": 53,
+  "writer_refusal_verified": true
+}

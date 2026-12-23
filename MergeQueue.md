@@ -14,6 +14,18 @@ queue commits, where PR reviewers do not report. Native review requirements
 apply to PR readiness through the reviewer workflow below. Inspect the
 checked-in desired ruleset and live rules separately.
 
+PRs also run [early reviewer regression and Bandit checks](Documentation/Changes/Ci/Testing/EarlyQueueRegressions.md).
+Runtime-enabled Linux shards target 600 test-seconds and at most 500 cases; the full candidate suite remains required.
+PRs also run [conversion contract compatibility](Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.md): complete document and Python compatibility modules, real rim SDK/JSON reads, installed-CLI conversion refusals, Fusion source-custody and publication-refusal modules, and cold SOLIDWORKS source guards. The owner explicitly authorized this permanent PR-phase check on 2026-12-02 even if its complete hosted duration exceeds the general 45-second split. The same cases remain in complete candidate acceptance; their PR outcomes do not replace candidate results.
+
+## Decoding research checks
+
+[Decoding research candidate checks](Documentation/Changes/Ci/DecodingResearchQueue.md)
+supplement full candidate acceptance for eligible evidence changes. Classification
+does not skip tests, platform compatibility or other security/SBOM jobs. Only the
+administrator-authorized conditional CodeQL policy changes scan applicability;
+CodeQL runs once before enrollment on non-decoding PRs and skips decoding-only PRs.
+
 ## Validation phases
 
 The [post-merge rationale audit](Documentation/Changes/Ci/PostMergeQueueAudit.md)
@@ -36,15 +48,23 @@ PR validation includes Ruff, Black, Pyright, Mypy, Python steering, explicit imp
 comments, skill preservation, workflow pins, Zizmor, actionlint, release artifact
 validation, and metadata labeling. Queue validation includes Pyright, Mypy,
 Python steering, CI process policy, Windows research CLI compatibility, the full suite,
-CodeQL, and the other security and SBOM scans. Fusion and CLI compatibility
+and security and SBOM scans other than CodeQL. CodeQL runs once on non-decoding PRs before enrollment. Fusion and CLI compatibility
 execute through the complete suite.
+
+PR validation also generates a validated runtime SBOM with the locked CycloneDX CLI.
+The same script feeds both CycloneDX SBOM and Grype on the queue candidate.
+This [command compatibility check](Documentation/Changes/Ci/Security/CycloneDxQueueCompatibility.md)
+catches removed CLI options before enrollment; candidate security scans remain required.
 
 Load every entry in `Reviewers` from
 [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json).
-Submit each `Comment` verbatim once per head unless that reviewer already has a
-request or review for that revision. Every configured reviewer must pass its
+Review is mention only. When a PR is nearly ready, needs approval, or is being prepared for merge,
+post one complete `AccountReview.MentionCommands` entry as a new PR comment.
+Opening or updating the PR does not request review; never invoke removed reviewer slash commands.
+Every configured reviewer must pass its
 native reports and submit an actual `APPROVED` review on the current head.
-Address every finding from its verified account or app. Missing, pending,
+Fix or answer blocking P1 and P2 findings with evidence; P3 suggestions remain advisory.
+Missing, pending,
 failed, stale, or dismissed evidence blocks readiness. Independently enforced
 GitHub requirements remain separate from the agent workflow.
 
@@ -71,8 +91,9 @@ publishes an immutable composition report for each new PR head from trusted base
 
 GitHub-managed Code Quality has separate repository settings and still starts
 PR scans while enabled. Repository workflows cannot disable that service.
-The queue preserves its three languages and adds Actions analysis.
+The conditional PR workflow retains the existing languages and adds Actions analysis.
 Its security-and-quality and security-experimental suites retain blocking findings.
+Merge-group candidates skip duplicate CodeQL; explicit manual audits retain it.
 A repository administrator must turn off managed Code Quality separately to
 complete removal of the managed duplicate. This PR changes no live settings.
 
@@ -82,6 +103,9 @@ those workflows and verify its reports during PR review follow-up.
 
 Removing metadata from the JSON does not change integration-owned settings.
 Do not change live rulesets as part of this workflow.
+
+PRs also run [complete-suite collection preflight](Documentation/Changes/Ci/Testing/CollectionPreflight.md)
+to catch cross-directory import failures before enrollment; test execution and planning remain on queue candidates.
 
 ## Phase selection and rollout
 
@@ -110,6 +134,9 @@ That job remains required by aggregation and runs in parallel after the same com
 See [parallel queue gates](Documentation/Changes/Ci/Scheduling/ParallelQueueGates.md).
 Both contexts remain required by the
 live ruleset. The aggregate's 80-minute wait remains within its 90-minute limit.
+Between full reads, the queue aggregate also polls job results. A failed job fails
+`CI Agg` within one poll, even while other jobs in its workflow are still queued, so
+GitHub removes the failing entry. See [queue job failure detection](Documentation/Changes/Ci/Scheduling/QueueJobFailureDetection.md).
 
 [MergeQueue.yml](.github/workflows/MergeQueue.yml) reports the required
 `Merge queue acceptance` context on PRs with an explicit deferral summary.
@@ -126,9 +153,9 @@ JSON reports are summarized in the job log, command failures fail the job, and
 Scorecard API. See [the repair and verification entry](Documentation/Changes/QueueScorecard.md).
 
 On `merge_group.checks_requested`, the same workflow runs the complete pytest
-suite, all four CodeQL language analyses, and every existing heavy security/SBOM scanner
-as direct jobs in the queue workflow. No tests, assertions, scanner jobs, or security
-thresholds are removed. The stable acceptance gate depends explicitly on every heavy job, runs with `always()` and
+suite and the other heavy security/SBOM scanners as direct jobs in the queue workflow.
+CodeQL is required on non-decoding PRs and skipped on the merge-group candidate.
+Tests, assertions and the other scanner thresholds remain required. The stable acceptance gate depends explicitly on every heavy job, runs with `always()` and
 requires every acceptance and heavy security job to succeed; failures, cancellations,
 timeouts, and unexpected skips fail the gate. CI policy and pytest compatibility process checks run on the candidate.
 Queue-only type, steering, and Windows research CLI jobs also gate the aggregate.
@@ -156,7 +183,7 @@ The plan [reuses verified results](Documentation/Changes/QueueTestReuse.md) of t
 Every other collected test runs in a shard.
 Each shard holds at most 1,200 tests, which is 300 tests for each CPU of its 4-CPU runner.
 Measured Linux durations can request additional shards with a 256-shard runtime budget.
-The trusted Enterprise marker enables a 1,200-test-second runtime target and a 1,000-test cap independently of live queue batching settings.
+The trusted Enterprise marker enables a 600-test-second runtime target and a 500-test cap independently of live queue batching settings.
 Earlier markers retain their live-settings guard; native platform expansion keeps its separate settings and audit checks.
 See [Enterprise runtime activation](Documentation/Changes/Ci/Scheduling/EnterpriseRuntimeActivation.md).
 The count cap takes precedence if it requires more shards.
@@ -273,3 +300,17 @@ The catalogue fixture roster and trusted native shell checks are described in
 The [abandoned workflow cleanup](Documentation/Changes/Ci/Scheduling/AbandonedWorkflowLanes.md) releases both known heavy workflow families.
 Deleted candidate branches can leave `WorkflowQuality.yml` jobs waiting on shared lanes after their native queue run stops.
 The same active-head, missing-ref, repository, event, and PR-entry checks protect current work.
+
+Independent scanners and test planning share workload admission, then execute concurrently. CI policy and pytest compatibility run on PRs, main cache warming, and candidates to expose workflow regressions before enrollment. This intentional duplicate validation follows the CI-speed request; see [concurrent queue scans](Documentation/Changes/Ci/Scheduling/ConcurrentQueueScans.md).
+
+Trusted Enterprise candidates use eight native process shards per platform; older resource markers and manual audits retain their prior counts. See [native shard expansion](Documentation/Changes/Ci/Scheduling/NativeShardExpansion.md) for reporting guarantees, timing evidence and runner cost.
+
+## Conditional PR CodeQL rollout
+
+[Conditional pull request CodeQL](Documentation/Changes/Ci/DecodingPrCodeql.md)
+replaces GitHub-managed PR Code Quality after verified rollout. The trusted-base
+selector skips only eligible decoding scope. Other PRs retain five language
+analyses and an aggregate result before enrollment. Queue candidates and
+post-merge pushes skip duplicate CodeQL. Explicit manual audits retain it.
+Other queue security follows its independent policy.
+Managed scanning remains enabled until the replacement has merged and passed.

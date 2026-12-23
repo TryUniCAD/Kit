@@ -5,6 +5,11 @@ Open the [organization scope board](https://github.com/orgs/TryUniCAD/projects/1
 Use this page before selecting or handing off repository work. It joins the existing
 planning sources without transferring their ownership or changing acceptance criteria.
 
+The [decoded promotion links](DecodedPromotion.md) join the existing A16 programme
+and its eight decided children to this register. All remain active at bounded scope.
+Their [project synchronization record](DecodedPromotionSync.json) retains the pending
+remote update; no new dates, feature ownership or native acceptance are assigned.
+
 ## Read the current views
 
 Read [the agent workflow](AgentWorkflow.md) for the required start, update and handoff checklist.
@@ -63,6 +68,9 @@ head/base and evidence before relying on any such row. No new CAD acceptance is 
 2. Claim a bounded task in its owning register. Record task ID, owner, exact scope,
    dependencies, branch, delivery PR, external resource and observable exit condition.
    Use the existing controller's exclusive native-host leases; this chart is not a lock.
+   Keep task claims concise and link the complete owning register through `Source`.
+   Use `Details` for preserved supplemental history outside `Links.json`.
+   Read both records before treating a scope as available.
 3. Add an explicit `ScopeLinks` entry for each relevant catalogue scope. Use the IDs
    printed in the feature index. Link the owning task; never move ownership merely
    by editing this file. Parent edges belong in `Dependencies`; detailed child and
@@ -110,6 +118,14 @@ edits are exported as a draft `Links.json` and require review and regeneration.
 `Schedules` entries contain `TaskId`, ISO `Start`, ISO `Finish` and a nonempty `Basis`.
 They are estimates, not acceptance dates. Label research windows as investigations and retain unknown completion dates. Inspect the dependency chart and task
 exit conditions when estimating dependent work.
+
+On Windows, set UTF-8 mode before generation and freshness checks:
+
+```powershell
+$env:PYTHONUTF8 = "1"
+```
+
+The [UTF-8 mode gotcha](../Gotchas/Research/Planning/PlanningBuilderUtfMode.md) records the observed locale-dependent mismatch.
 
 ## Decoding campaign handoff
 
@@ -161,6 +177,11 @@ already published fields unchanged, preserving manual agent claims and schedules
 Update those fields through GitHub when work changes, then update the owning repo
 register in the delivery PR. This is explicit synchronization, not a background
 two-way sync service. The repo board remains a dated offline snapshot.
+
+Keep live project progress synchronized at each material state change and verify the native field readback.
+If project access fails, request a classic GitHub token with the `project` scope through a private credential tool.
+Retry access before reporting a remote update.
+If access remains unavailable, record the synchronization blocker without claiming that local edits changed the live project.
 
 The provisioner is invoked with `--owner-id`, `--token-file` and a separate `--state`
 path outside the repository. Add `--populate` to import missing scope items. The

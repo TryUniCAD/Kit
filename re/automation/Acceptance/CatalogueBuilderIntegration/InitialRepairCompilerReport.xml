@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="4.940" timestamp="2026-12-05T23:31:08.644823+00:00" hostname="thy-pc"><testcase classname="tests.Research.Inference.Authoring.Recipes.Mirror.MirrorCompilerTests" name="CheckMirror[baseline]" time="1.409"><failure message="AssertionError: Add-Type : USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\&#10;  SolidWorks\Programs\ProgramPhases.cs(39) : A throw statement with no arguments is not allowed in a finally clause that &#10;  is nested inside the nearest enclosing catch clause&#10;  USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\&#10;  Programs\ProgramPhases.cs(38) :             try { CloseAfterFailure(Document,failure); }&#10;  USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\&#10;  Programs\ProgramPhases.cs(39) : &gt;&gt;&gt;             finally { throw; }&#10;  USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\&#10;  Programs\ProgramPhases.cs(40) :         }&#10;  At USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWor&#10;  ks\RunSolidWorks.ps1:48 char:1&#10;  + Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring ...&#10;  + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&#10;      + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except &#10;     ion&#10;      + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand&#10;   &#10;  &#10;assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe', '-NoProfile', '-NonInteractiv...], Except \n   ion\n    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand\n \n&quot;).returncode">TmpPath = WindowsPath('USER_HOME/AppData/Local/Temp/pytest-of-jdhar/pytest-187/CheckMirror_baseline_0')
+Variant = 'baseline'
+
+    @CaseMark.parametrize("Variant", ("baseline", "units-inch"))
+    def CheckMirror(TmpPath: FilePath, Variant: str) -&gt; None:
+        Compiled = RunProbe(
+            TmpPath,
+            "compile",
+            {
+                "recipe": "mirror-body",
+                "parameters": {"seed_width_mm": 43.5},
+                "options": {"variant": Variant},
+            },
+        )
+        assert Compiled.returncode == 0, Compiled.stderr
+        CasePath = TmpPath / "Case.json"
+        _ = CasePath.write_text(Compiled.stdout, encoding="utf-8")
+        OutputPath = TmpPath / "NeverCreated"
+        Process = CompileCapture(CasePath, OutputPath)
+&gt;       assert Process.returncode == 0, Process.stdout + Process.stderr
+E       AssertionError: Add-Type : USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\
+E         SolidWorks\Programs\ProgramPhases.cs(39) : A throw statement with no arguments is not allowed in a finally clause that
+E         is nested inside the nearest enclosing catch clause
+E         USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\
+E         Programs\ProgramPhases.cs(38) :             try { CloseAfterFailure(Document,failure); }
+E         USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\
+E         Programs\ProgramPhases.cs(39) : &gt;&gt;&gt;             finally { throw; }
+E         USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\
+E         Programs\ProgramPhases.cs(40) :         }
+E         At USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWor
+E         ks\RunSolidWorks.ps1:48 char:1
+E         + Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring ...
+E         + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+E             + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except
+E            ion
+E             + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand
+E
+E
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe', '-NoProfile', '-NonInteractiv...], Except \n   ion\n    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand\n \n").returncode
+
+tests\Research\Inference\Authoring\Recipes\Mirror\MirrorCompilerTests.py:34: AssertionError</failure></testcase><testcase classname="tests.Research.Inference.Authoring.Recipes.Mirror.MirrorCompilerTests" name="CheckMirror[units-inch]" time="1.123"><failure message="AssertionError: Add-Type : USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\&#10;  SolidWorks\Programs\ProgramPhases.cs(39) : A throw statement with no arguments is not allowed in a finally clause that &#10;  is nested inside the nearest enclosing catch clause&#10;  USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\&#10;  Programs\ProgramPhases.cs(38) :             try { CloseAfterFailure(Document,failure); }&#10;  USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\&#10;  Programs\ProgramPhases.cs(39) : &gt;&gt;&gt;             finally { throw; }&#10;  USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\&#10;  Programs\ProgramPhases.cs(40) :         }&#10;  At USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWor&#10;  ks\RunSolidWorks.ps1:48 char:1&#10;  + Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring ...&#10;  + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&#10;      + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except &#10;     ion&#10;      + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand&#10;   &#10;  &#10;assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe', '-NoProfile', '-NonInteractiv...], Except \n   ion\n    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand\n \n&quot;).returncode">TmpPath = WindowsPath('USER_HOME/AppData/Local/Temp/pytest-of-jdhar/pytest-187/CheckMirror_units_inch_0')
+Variant = 'units-inch'
+
+    @CaseMark.parametrize("Variant", ("baseline", "units-inch"))
+    def CheckMirror(TmpPath: FilePath, Variant: str) -&gt; None:
+        Compiled = RunProbe(
+            TmpPath,
+            "compile",
+            {
+                "recipe": "mirror-body",
+                "parameters": {"seed_width_mm": 43.5},
+                "options": {"variant": Variant},
+            },
+        )
+        assert Compiled.returncode == 0, Compiled.stderr
+        CasePath = TmpPath / "Case.json"
+        _ = CasePath.write_text(Compiled.stdout, encoding="utf-8")
+        OutputPath = TmpPath / "NeverCreated"
+        Process = CompileCapture(CasePath, OutputPath)
+&gt;       assert Process.returncode == 0, Process.stdout + Process.stderr
+E       AssertionError: Add-Type : USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\
+E         SolidWorks\Programs\ProgramPhases.cs(39) : A throw statement with no arguments is not allowed in a finally clause that
+E         is nested inside the nearest enclosing catch clause
+E         USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\
+E         Programs\ProgramPhases.cs(38) :             try { CloseAfterFailure(Document,failure); }
+E         USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\
+E         Programs\ProgramPhases.cs(39) : &gt;&gt;&gt;             finally { throw; }
+E         USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\
+E         Programs\ProgramPhases.cs(40) :         }
+E         At USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWor
+E         ks\RunSolidWorks.ps1:48 char:1
+E         + Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring ...
+E         + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+E             + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except
+E            ion
+E             + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand
+E
+E
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe', '-NoProfile', '-NonInteractiv...], Except \n   ion\n    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand\n \n").returncode
+
+tests\Research\Inference\Authoring\Recipes\Mirror\MirrorCompilerTests.py:34: AssertionError</failure></testcase><testcase classname="tests.Research.Inference.Authoring.Recipes.Draft.DraftCompilerTests" name="CheckDraft[baseline]" time="1.118"><failure message="AssertionError: Add-Type : USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\&#10;  SolidWorks\Programs\ProgramPhases.cs(39) : A throw statement with no arguments is not allowed in a finally clause that &#10;  is nested inside the nearest enclosing catch clause&#10;  USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\&#10;  Programs\ProgramPhases.cs(38) :             try { CloseAfterFailure(Document,failure); }&#10;  USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\&#10;  Programs\ProgramPhases.cs(39) : &gt;&gt;&gt;             finally { throw; }&#10;  USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\&#10;  Programs\ProgramPhases.cs(40) :         }&#10;  At USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWor&#10;  ks\RunSolidWorks.ps1:48 char:1&#10;  + Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring ...&#10;  + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&#10;      + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except &#10;     ion&#10;      + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand&#10;   &#10;  &#10;assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe', '-NoProfile', '-NonInteractiv...], Except \n   ion\n    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand\n \n&quot;).returncode">TmpPath = WindowsPath('USER_HOME/AppData/Local/Temp/pytest-of-jdhar/pytest-187/CheckDraft_baseline_0')
+Variant = 'baseline'
+
+    @CaseMark.parametrize("Variant", ("baseline", "units-inch"))
+    def CheckDraft(TmpPath: FilePath, Variant: str) -&gt; None:
+        Compiled = RunProbe(
+            TmpPath,
+            "compile",
+            {
+                "recipe": "draft-neutral",
+                "parameters": {"angle_deg": 7.25},
+                "options": {"variant": Variant},
+            },
+        )
+        assert Compiled.returncode == 0, Compiled.stderr
+        CasePath = TmpPath / "Case.json"
+        _ = CasePath.write_text(Compiled.stdout, encoding="utf-8")
+        OutputPath = TmpPath / "NeverCreated"
+        Process = CompileCapture(CasePath, OutputPath)
+&gt;       assert Process.returncode == 0, Process.stdout + Process.stderr
+E       AssertionError: Add-Type : USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\
+E         SolidWorks\Programs\ProgramPhases.cs(39) : A throw statement with no arguments is not allowed in a finally clause that
+E         is nested inside the nearest enclosing catch clause
+E         USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\
+E         Programs\ProgramPhases.cs(38) :             try { CloseAfterFailure(Document,failure); }
+E         USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\
+E         Programs\ProgramPhases.cs(39) : &gt;&gt;&gt;             finally { throw; }
+E         USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\
+E         Programs\ProgramPhases.cs(40) :         }
+E         At USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWor
+E         ks\RunSolidWorks.ps1:48 char:1
+E         + Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring ...
+E         + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+E             + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except
+E            ion
+E             + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand
+E
+E
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe', '-NoProfile', '-NonInteractiv...], Except \n   ion\n    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand\n \n").returncode
+
+tests\Research\Inference\Authoring\Recipes\Draft\DraftCompilerTests.py:34: AssertionError</failure></testcase><testcase classname="tests.Research.Inference.Authoring.Recipes.Draft.DraftCompilerTests" name="CheckDraft[units-inch]" time="1.111"><failure message="AssertionError: Add-Type : USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\&#10;  SolidWorks\Programs\ProgramPhases.cs(39) : A throw statement with no arguments is not allowed in a finally clause that &#10;  is nested inside the nearest enclosing catch clause&#10;  USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\&#10;  Programs\ProgramPhases.cs(38) :             try { CloseAfterFailure(Document,failure); }&#10;  USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\&#10;  Programs\ProgramPhases.cs(39) : &gt;&gt;&gt;             finally { throw; }&#10;  USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\&#10;  Programs\ProgramPhases.cs(40) :         }&#10;  At USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWor&#10;  ks\RunSolidWorks.ps1:48 char:1&#10;  + Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring ...&#10;  + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&#10;      + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except &#10;     ion&#10;      + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand&#10;   &#10;  &#10;assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe', '-NoProfile', '-NonInteractiv...], Except \n   ion\n    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand\n \n&quot;).returncode">TmpPath = WindowsPath('USER_HOME/AppData/Local/Temp/pytest-of-jdhar/pytest-187/CheckDraft_units_inch_0')
+Variant = 'units-inch'
+
+    @CaseMark.parametrize("Variant", ("baseline", "units-inch"))
+    def CheckDraft(TmpPath: FilePath, Variant: str) -&gt; None:
+        Compiled = RunProbe(
+            TmpPath,
+            "compile",
+            {
+                "recipe": "draft-neutral",
+                "parameters": {"angle_deg": 7.25},
+                "options": {"variant": Variant},
+            },
+        )
+        assert Compiled.returncode == 0, Compiled.stderr
+        CasePath = TmpPath / "Case.json"
+        _ = CasePath.write_text(Compiled.stdout, encoding="utf-8")
+        OutputPath = TmpPath / "NeverCreated"
+        Process = CompileCapture(CasePath, OutputPath)
+&gt;       assert Process.returncode == 0, Process.stdout + Process.stderr
+E       AssertionError: Add-Type : USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\
+E         SolidWorks\Programs\ProgramPhases.cs(39) : A throw statement with no arguments is not allowed in a finally clause that
+E         is nested inside the nearest enclosing catch clause
+E         USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\
+E         Programs\ProgramPhases.cs(38) :             try { CloseAfterFailure(Document,failure); }
+E         USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\
+E         Programs\ProgramPhases.cs(39) : &gt;&gt;&gt;             finally { throw; }
+E         USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWorks\
+E         Programs\ProgramPhases.cs(40) :         }
+E         At USER_HOME\.codex\worktrees\catalogue-builder-integration\Kit-main\re\automation\CaptureTools\Catalogue\SolidWor
+E         ks\RunSolidWorks.ps1:48 char:1
+E         + Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring ...
+E         + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+E             + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except
+E            ion
+E             + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand
+E
+E
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe', '-NoProfile', '-NonInteractiv...], Except \n   ion\n    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand\n \n").returncode
+
+tests\Research\Inference\Authoring\Recipes\Draft\DraftCompilerTests.py:34: AssertionError</failure></testcase></testsuite></testsuites>

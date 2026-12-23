@@ -1,0 +1,25 @@
+{
+  "source_sha256": "0a586ffa0954d8fbf01d820246e9f17957c35752beea8543fed547da72165846",
+  "exceptions": [
+    {
+      "function": "<genexpr>",
+      "line": 90,
+      "exception": "GeneratorExit",
+      "message": ""
+    },
+    {
+      "function": "BindSavedPrism",
+      "line": 131,
+      "exception": "KeyError",
+      "message": "'BODY_MATCH'"
+    },
+    {
+      "function": "WithTypedNative",
+      "line": 65,
+      "exception": "KeyError",
+      "message": "'BODY_MATCH'"
+    }
+  ],
+  "sdk_modified": false,
+  "native_application_started": false
+}

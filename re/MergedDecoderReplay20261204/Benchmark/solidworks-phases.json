@@ -1,0 +1,139 @@
+{
+  "format": "solidworks",
+  "module_import_seconds": 0.008644375018775463,
+  "reader_seconds": 2.531194042006973,
+  "total_seconds": 2.539974167011678,
+  "events": [
+    {
+      "stage": "load_manifest",
+      "seconds": 0.009763000009115785
+    },
+    {
+      "stage": "read_tree",
+      "seconds": 0.15550191700458527
+    },
+    {
+      "stage": "source_digests",
+      "seconds": 0.3150479160249233
+    },
+    {
+      "stage": "read_pinned_blob",
+      "seconds": 0.008981041028164327
+    },
+    {
+      "stage": "prepare_reader",
+      "seconds": 0.7354832080309279
+    },
+    {
+      "stage": "parse_validate_serialize_reconstruct",
+      "seconds": 0.17700254096416757
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.0005891660111956298
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.0007129579898901284
+    },
+    {
+      "stage": "write_asset",
+      "seconds": 0.19741012499434873,
+      "input": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PINZA DE COMPRESOR.SLDPRT"
+    },
+    {
+      "stage": "read_pinned_blob",
+      "seconds": 0.000758665963076055
+    },
+    {
+      "stage": "parse_validate_serialize_reconstruct",
+      "seconds": 0.11489937495207414
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.0005855420022271574
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.0006716249627061188
+    },
+    {
+      "stage": "write_asset",
+      "seconds": 0.13259049999760464,
+      "input": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE INFERIOR.SLDPRT"
+    },
+    {
+      "stage": "read_pinned_blob",
+      "seconds": 0.0009377910173498094
+    },
+    {
+      "stage": "parse_validate_serialize_reconstruct",
+      "seconds": 0.15363866603001952
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.0007648749742656946
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.0010669589973986149
+    },
+    {
+      "stage": "write_asset",
+      "seconds": 0.17458545800764114,
+      "input": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE SUPERIOR.SLDPRT"
+    },
+    {
+      "stage": "read_pinned_blob",
+      "seconds": 0.0009505419875495136
+    },
+    {
+      "stage": "parse_validate_serialize_reconstruct",
+      "seconds": 0.15780450002057478
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.0006949999951757491
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.0007104160031303763
+    },
+    {
+      "stage": "write_asset",
+      "seconds": 0.1770296249887906,
+      "input": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGUIDOR DE LEVA.SLDPRT"
+    },
+    {
+      "stage": "read_pinned_blob",
+      "seconds": 0.0010519169736653566
+    },
+    {
+      "stage": "parse_validate_serialize_reconstruct",
+      "seconds": 0.28416275000199676
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.0008382500382140279
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.0013952089939266443
+    },
+    {
+      "stage": "write_asset",
+      "seconds": 0.3162817910197191,
+      "input": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ABRAZADERA DE CUBIERTA DE TURBINA.SLDPRT"
+    },
+    {
+      "stage": "source_digests",
+      "seconds": 0.2636285830521956
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.00045237503945827484
+    }
+  ],
+  "output": "${benchmark}/profiled-solidworks",
+  "instrumentation": "temporary timing wrappers around unchanged research functions; separate run from the uninstrumented CLI benchmark"
+}

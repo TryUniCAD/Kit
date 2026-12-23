@@ -10,9 +10,22 @@ def MakeContext(
         "title": PullData["title"],
         "body": PullData["body"],
         "mention_comment": RequestId,
+        **(
+            {"review_target": Settings["ReviewTarget"]}
+            if "ReviewTarget" in Settings
+            else {}
+        ),
         "review_runtime": {
             "model": Settings["Model"],
             "reasoning_effort": Settings["ReasoningEffort"],
+            "budget_cents": Settings.get("ReviewBudgetCents", 25),
+            "target_cents": Settings.get("ReviewTargetCents", 20),
+            "execution_seconds": Settings.get("ExecutionSeconds", 300),
+            **(
+                {"service_tier": Settings["ServiceTier"]}
+                if "ServiceTier" in Settings
+                else {}
+            ),
         },
         "policy_sha": Settings["PolicyRevision"],
         "input_complete": False,

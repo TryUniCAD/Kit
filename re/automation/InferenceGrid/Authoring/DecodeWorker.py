@@ -23,7 +23,7 @@ from Sessions import write_private
 
 
 # accepted native samples automatically continue through deterministic public decoding
-def RunDecode(SessionPath):
+def RunDecode(SessionPath, ResultPath=None):
     PacketValue, Execution = read_session(SessionPath)
     JobValue = PacketValue["job"]
     if (
@@ -53,7 +53,7 @@ def RunDecode(SessionPath):
                 "size_bytes": len(RawValue),
             }
     write_private(
-        SessionPath / "result.json",
+        SessionPath / "result.json" if ResultPath is None else ResultPath,
         {
             "outcome": "completed",
             "reason": "recorded deterministic reader results for accepted native samples",
@@ -76,8 +76,16 @@ def RunDecode(SessionPath):
 def MainDecode():
     ParserValue = ArgumentParser(allow_abbrev=False)
     ParserValue.add_argument("session", type=Path)
+    ParserValue.add_argument("--resident-directory", type=Path)
     ArgsValue = ParserValue.parse_args()
-    RunDecode(ArgsValue.session.resolve())
+    SessionPath = ArgsValue.session.resolve()
+    PacketValue, _ = read_session(SessionPath)
+    if ArgsValue.resident_directory is not None and PacketValue["job"]["options"].get("application") == "solidworks":
+        from CatalogueReader.Request import request_session
+
+        request_session(ArgsValue.resident_directory, SessionPath)
+    else:
+        RunDecode(SessionPath)
 
 
 if __name__ == "__main__":

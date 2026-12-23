@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "sample": "MoveBodyBaseline",
+      "mode": "strict",
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "convert",
+        "decode",
+        "/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+        "-o",
+        "/private/tmp/KitMoveStrictCli20261204/MoveBodyBaseline-strict.json"
+      ],
+      "seconds": 11.051,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "output_exists": true,
+      "output_sha256": "d09c8ef266191f088b24cf083a2850e72c418e1cf87e71ade6338c6a31a3471e",
+      "output_size_bytes": 12894520
+    },
+    {
+      "sample": "MoveBodyEditDxMm",
+      "mode": "strict",
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "convert",
+        "decode",
+        "/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+        "-o",
+        "/private/tmp/KitMoveStrictCli20261204/MoveBodyEditDxMm-strict.json"
+      ],
+      "seconds": 5.81,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "{\"error\": \"ValueError\", \"message\": \"Native Move strict projection retains unqualified bulk stream slack\"}\n",
+      "output_exists": false
+    },
+    {
+      "sample": "MoveBodyEditDxMm",
+      "mode": "partial",
+      "argv": [
+        "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+        "-m",
+        "convert",
+        "decode",
+        "/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+        "-o",
+        "/private/tmp/KitMoveStrictCli20261204/MoveBodyEditDxMm-partial.json",
+        "--partial"
+      ],
+      "seconds": 4.671,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "output_exists": true,
+      "output_sha256": "5afdbd7e1d6493904de75715b79fb542dad27c70eda805aed31818c0c07b868b",
+      "output_size_bytes": 221234
+    }
+  ],
+  "completed_features": 0
+}

@@ -74,6 +74,24 @@ flowchart LR
   A16["A16: Broader features and additional CAD families"]
   A13 --> A16
   A15 --> A16
+  A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
+  A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  CliAutomaticWorkflow["CliAutomaticWorkflow: Automatic catalogue workflow and cross platform native verification hosts"]
+  B10 --> CliAutomaticWorkflow
+  ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]
+  ReviewerCoverage --> ReviewerCompleteInputs20261129
+  CaptureRpcRecovery["CaptureRpcRecovery: Count SOLIDWORKS RPC recovery independently of unrelated retries"]
+  A03 --> CaptureRpcRecovery
+  A08 --> CaptureRpcRecovery
+  ReviewerViewCoverage["ReviewerViewCoverage: Exact reconstruction for omitted generated planning views"]
+  ReviewerCoverage --> ReviewerViewCoverage
+  ReviewerCloudflare["ReviewerCloudflare: Free webhook acknowledgement and fast hosted account review"]
+  ReviewerInline --> ReviewerCloudflare
+  ReviewerLatency["ReviewerLatency: Immediate mention response and bounded review runtime"]
+  ReviewerInline --> ReviewerLatency
+  ReviewerInline["ReviewerInline: Native inline findings and mention driven advisory approval"]
+  ReviewerPresentation["ReviewerPresentation: Readable native review verdicts findings and verification"]
+  ReviewerCoverage["ReviewerCoverage: Verified generated planning coverage for account reviews"]
   ReviewerHosted["ReviewerHosted: Hosted reviewer runtime and message lifecycle acceptance"]
   ReviewerContinuous["ReviewerContinuous: Review each proposed revision independently of approval gates"]
   ReviewerLiveEvidence["ReviewerLiveEvidence: Live review base and mergeability qualification"]
@@ -101,3 +119,100 @@ flowchart LR
   AgentDispatch["AgentDispatch: Direct local and Hoplite agent dispatch"]
   A03 --> AgentDispatch
   UiPlanning --> AgentDispatch
+  AutomationRegisterFreshness["AutomationRegisterFreshness: Regenerate planning views after the PR288 register correction"]
+  PlanningViews --> AutomationRegisterFreshness
+  ReviewerMateriality["ReviewerMateriality: Proportionate reviewer acceptance"]
+  ReviewerPatchBudget["ReviewerPatchBudget: Complete source snapshots within the encoded review budget"]
+  ReviewerHosted --> ReviewerPatchBudget
+  ReviewerDiagnostics["ReviewerDiagnostics: Sanitized model execution diagnostics"]
+  ReviewerExecutionResume["ReviewerExecutionResume: Resume unfinished source assessment in the exact model session"]
+  A11b-GeneratedSnapshot20261126["A11b-GeneratedSnapshot20261126: Independent fixed-corner Fusion snapshot research"]
+  A05 --> A11b-GeneratedSnapshot20261126
+  A05c-FusionLegacyAppearanceDescriptor20261126["A05c-FusionLegacyAppearanceDescriptor20261126: Fusion legacy appearance declaration and logical property streams"]
+  A05 --> A05c-FusionLegacyAppearanceDescriptor20261126
+  ReviewerConcurrency["ReviewerConcurrency: Fifteen independently authenticated review slots"]
+  ReviewerContextBudget["ReviewerContextBudget: Bound review context and retain safe usage counters"]
+  ReviewerAuthorizedLimits["ReviewerAuthorizedLimits: Authorize one-dollar reviews and forty-dollar daily pool"]
+  Pr404QueueSecurity["Pr404QueueSecurity: Repair PR 404 queue gates and embedded assembly mesh filtering"]
+  ReviewerSourcePages["ReviewerSourcePages: Reduce review round trips with larger bounded source pages"]
+  Pr403QueueSecurity["Pr403QueueSecurity: Repair PR 403 inherited queue security and process fixtures"]
+  ReviewerBudgetCompletion["ReviewerBudgetCompletion: Budget sized review completion and one dollar twenty allowance"]
+  ReviewerExecutionDeadline["ReviewerExecutionDeadline: Bound review execution and publish failures"]
+  ReviewerBudgetBootstrap["ReviewerBudgetBootstrap: Bootstrap the authorized 120 cent review allowance"]
+  ReviewerDailyBudget100["ReviewerDailyBudget100: Raise the shared daily review allowance to one hundred dollars"]
+  ScopedChangedCodeApproval["ScopedChangedCodeApproval: Approve completed five point scoped changed code reviews"]
+  Pr405QueueSecurity["Pr405QueueSecurity: Repair native dispatch queue security and integration findings"]
+  ReviewRuntimeScannerIntegration["ReviewRuntimeScannerIntegration: Integrate shared runtime isolation flags with complete source delivery"]
+  ReviewerCompleteInputs20261129 --> ReviewRuntimeScannerIntegration
+  ReaderWriterSwarmDelivery["ReaderWriterSwarmDelivery: Coordinate complete reader and writer implementation"]
+  SwarmSolidworksClosure["SwarmSolidworksClosure: Implement SOLIDWORKS reader and writer semantic closure"]
+  A04 --> SwarmSolidworksClosure
+  A12 --> SwarmSolidworksClosure
+  SwarmFusionClosure["SwarmFusionClosure: Implement Fusion reader and writer semantic closure"]
+  A05 --> SwarmFusionClosure
+  A11 --> SwarmFusionClosure
+  SwarmSharedClosure["SwarmSharedClosure: Implement shared conversion and independent native verification"]
+  A03 --> SwarmSharedClosure
+  A06 --> SwarmSharedClosure
+  A08 --> SwarmSharedClosure
+  A13 --> SwarmSharedClosure
+  A16-DecodedReadWrite20261127["A16-DecodedReadWrite20261127: Decoded SOLIDWORKS and Fusion SDK/CLI read write programme"]
+  A04 --> A16-DecodedReadWrite20261127
+  A05 --> A16-DecodedReadWrite20261127
+  A11 --> A16-DecodedReadWrite20261127
+  A12 --> A16-DecodedReadWrite20261127
+  A13 --> A16-DecodedReadWrite20261127
+  A14 --> A16-DecodedReadWrite20261127
+  A11-GeneratedOffsetSpan20261127["A11-GeneratedOffsetSpan20261127: Source free circular offset span generation"]
+  A11-CircularStatePromotion20261127["A11-CircularStatePromotion20261127: Circular typed state preservation and candidate qualification"]
+  A12-ReverseBlindBoss20261127["A12-ReverseBlindBoss20261127: Reversed cold blind boss reading and guarded preparation"]
+  A11-DualDraftGeometry20261127["A11-DualDraftGeometry20261127: Independent circular draft geometry and complete mass proof"]
+  A11-DualDraftRead20261127["A11-DualDraftRead20261127: Bounded independent XY circular draft SDK/CLI reads"]
+  A11-DualDraftGeometry20261127 --> A11-DualDraftRead20261127
+  A11-DualDraftFrame20261127["A11-DualDraftFrame20261127: Source selected principal XZ circular draft reading"]
+  A11-DualDraftRead20261127 --> A11-DualDraftFrame20261127
+  A12-ColdCliParity20261127["A12-ColdCliParity20261127: Exact measured SOLIDWORKS cold read SDK/CLI parity"]
+  A11-RimFilletRead20261127["A11-RimFilletRead20261127: Bounded constant top circular rim fillet reading"]
+  A05c-FusionOffsetReader20261127["A05c-FusionOffsetReader20261127: Bounded signed offset circular SDK and CLI reader"]
+  QueueEarlyRegression20261201["QueueEarlyRegression20261201: Catch recurring queue regressions on PRs and shorten Linux shard workloads"]
+  A16-ConversionContracts20261202["A16-ConversionContracts20261202: Run serialization and conversion compatibility before queue enrollment"]
+  QueueScannerConcurrency20261203["QueueScannerConcurrency20261203: Start independent queue security scans alongside test planning"]
+  CodeQualityRuntime20261203["CodeQualityRuntime20261203: Repair confirmed scene probe and optimized verification failures"]
+  SbomCliQueue20261203["SbomCliQueue20261203: Repair locked CycloneDX command compatibility before queue enrollment"]
+  CheckovQueue20261203["CheckovQueue20261203: Integrate the Checkov dependency update after accepted SBOM repair"]
+  SbomCliQueue20261203 --> CheckovQueue20261203
+  PrQueueTimingProbe20261203["PrQueueTimingProbe20261203: Measure unchanged PR CI and merge-queue paths after native shard expansion"]
+  NativeQueueFanout20261203["NativeQueueFanout20261203: Shorten native queue work through eight-way exact-once sharding"]
+  ReviewerAdaptivePriority["ReviewerAdaptivePriority: Prioritize coherent important code within adaptive review budgets"]
+  OfflinePartCorpusReplay["OfflinePartCorpusReplay: Offline replay delivery"]
+  A03 --> OfflinePartCorpusReplay
+  OfflinePartReplayDecode["OfflinePartReplayDecode: Offline replay"]
+  A03 --> OfflinePartReplayDecode
+  OfflineSemanticInventory["OfflineSemanticInventory: Gap inventory"]
+  OfflinePartReplayDecode --> OfflineSemanticInventory
+  SolidWorksNativeSemanticRepair["SolidWorksNativeSemanticRepair: Repair native feature and sketch semantic verification"]
+  A14 --> SolidWorksNativeSemanticRepair
+  SolidWorksResidentReader["SolidWorksResidentReader: Keep one reader process for the complete decode session"]
+  A14 --> SolidWorksResidentReader
+  SolidWorksSerialTen["SolidWorksSerialTen: Ten serial reader writer native research runs"]
+  A14 --> SolidWorksSerialTen
+  SolidWorksCatalogueResident["SolidWorksCatalogueResident: Share the resident reader across automatic SOLIDWORKS catalogue workers"]
+  A14 --> SolidWorksCatalogueResident
+  SolidWorksResidentReader --> SolidWorksCatalogueResident
+  SolidWorksNativeSemanticRepair --> SolidWorksCatalogueResident
+  SavedEditReaderRepair["SavedEditReaderRepair: Repair native saved blind prism reader"]
+  A14 --> SavedEditReaderRepair
+  DecodingResearchCi["DecodingResearchCi: Research artifact checks with full candidate acceptance"]
+  CadCampaign20261204["CadCampaign20261204: Multi-family SOLIDWORKS and Fusion deterministic decoding campaign"]
+  A14 --> CadCampaign20261204
+  CadCampaignFusionBuilders["CadCampaignFusionBuilders: Eight selected Fusion capture builders and verifiers"]
+  A14 --> CadCampaignFusionBuilders
+  CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
+  A14 --> CadCampaignReferenceBuilders
+  PR491ConflictRepair["PR491ConflictRepair: Integrate reserved recipe status planning with main"]
+  A08 --> PR491ConflictRepair
+  SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
+  SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
+  DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
+  DecodingResearchCi --> DecodingPrCodeql
+  A08c-MoveBody["A08c-MoveBody: Move"]

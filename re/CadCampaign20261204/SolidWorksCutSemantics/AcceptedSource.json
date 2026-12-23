@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "accepted_source_revision": "501af185c4a3a3d8ab0086caa4307baf06a88760",
+  "production_pins": {
+    "src/convert/adapters/solidworks/Core/Cut/CutBaseBoss.py": "bd7e19f4a086ffa780d43f845235963bf7a8b1cccb3a583b9240b14fed867c89",
+    "src/convert/adapters/solidworks/Core/Cut/CutOpProjection.py": "ed1c18ed9e2b7c974b4721efb9958dabb142fee36a22f5ad3b8aec8be69eaf71",
+    "src/convert/adapters/solidworks/Core/Cut/FaceProjection.py": "72c8f6cc6e2e1ac93f27b3a2e734ab18d6aa13a30556b13a24191361a5252b40"
+  },
+  "root_report_sha256": "dd8b322263d86aa989c7c980022437ffd0a51a6f903966abb7aaf4b3dcd90b74",
+  "matches_recorded_report": true,
+  "native_archives": 66,
+  "native_comparisons": 2616,
+  "public_compatibility_checks": 52,
+  "fully_decoded_features": 0
+}

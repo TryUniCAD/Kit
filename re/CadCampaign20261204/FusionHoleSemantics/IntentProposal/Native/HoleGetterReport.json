@@ -1,0 +1,708 @@
+{
+  "all_timeline_markers_restored": true,
+  "application_build": "2706.1.17",
+  "completed_features": 0,
+  "ended_unix_seconds": 1796418254.2810264,
+  "errors": [],
+  "export_calls": 0,
+  "healthy_control_after": {
+    "after_recompute": {
+      "bodies": [
+        {
+          "solid": true
+        }
+      ],
+      "body_count": 1,
+      "center_of_mass_mm": [
+        20.0,
+        15.0,
+        12.5
+      ],
+      "feature_tree": [
+        {
+          "health": {
+            "raw": 0,
+            "state": "healthy"
+          },
+          "rolled_back": false,
+          "suppressed": false
+        },
+        {
+          "health": {
+            "raw": 0,
+            "state": "healthy"
+          },
+          "rolled_back": false,
+          "suppressed": false
+        }
+      ],
+      "volume_mm3": 30000.0
+    },
+    "before_recompute": {
+      "bodies": [
+        {
+          "solid": true
+        }
+      ],
+      "body_count": 1,
+      "center_of_mass_mm": [
+        20.0,
+        15.0,
+        12.5
+      ],
+      "feature_tree": [
+        {
+          "health": {
+            "raw": 0,
+            "state": "healthy"
+          },
+          "rolled_back": false,
+          "suppressed": false
+        },
+        {
+          "health": {
+            "raw": 0,
+            "state": "healthy"
+          },
+          "rolled_back": false,
+          "suppressed": false
+        }
+      ],
+      "volume_mm3": 30000.0
+    },
+    "compute_all_return": true,
+    "native_input": {
+      "path": "re/Fusion/Study/thinextrudes-c1632bcb5efe/ordinary_rectangle_control.f3d",
+      "sha256": "09980af5a2c9e03e0fc9246ed0b20e796c8f5574c8838d255c85bdd08ea1aa9c",
+      "size_bytes": 67084
+    }
+  },
+  "healthy_control_before": {
+    "after_recompute": {
+      "bodies": [
+        {
+          "solid": true
+        }
+      ],
+      "body_count": 1,
+      "center_of_mass_mm": [
+        20.0,
+        15.0,
+        12.5
+      ],
+      "feature_tree": [
+        {
+          "health": {
+            "raw": 0,
+            "state": "healthy"
+          },
+          "rolled_back": false,
+          "suppressed": false
+        },
+        {
+          "health": {
+            "raw": 0,
+            "state": "healthy"
+          },
+          "rolled_back": false,
+          "suppressed": false
+        }
+      ],
+      "volume_mm3": 30000.0
+    },
+    "before_recompute": {
+      "bodies": [
+        {
+          "solid": true
+        }
+      ],
+      "body_count": 1,
+      "center_of_mass_mm": [
+        20.0,
+        15.0,
+        12.5
+      ],
+      "feature_tree": [
+        {
+          "health": {
+            "raw": 0,
+            "state": "healthy"
+          },
+          "rolled_back": false,
+          "suppressed": false
+        },
+        {
+          "health": {
+            "raw": 0,
+            "state": "healthy"
+          },
+          "rolled_back": false,
+          "suppressed": false
+        }
+      ],
+      "volume_mm3": 30000.0
+    },
+    "compute_all_return": true,
+    "native_input": {
+      "path": "re/Fusion/Study/thinextrudes-c1632bcb5efe/ordinary_rectangle_control.f3d",
+      "sha256": "09980af5a2c9e03e0fc9246ed0b20e796c8f5574c8838d255c85bdd08ea1aa9c",
+      "size_bytes": 67084
+    }
+  },
+  "helper_source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+  "imported_helper_sources": {
+    "re/automation/CaptureTools/Catalogue/Fusion/CheckReading.py": "aaa93e37bfc375b5462ef517105b38e1379f2b566d6201de097b867a1d27f0ad",
+    "re/automation/CaptureTools/Catalogue/Fusion/CheckRecipe.py": "1d12daec2acf1b371031ac12d861dc5eb2895b28dd004d96a9cf04b2f3c8413f",
+    "re/automation/CaptureTools/Catalogue/Fusion/CompileFusion.py": "814e55f24d42aeaa84c72859b80466e7331660b1a637b68d5f7f24214cb2751e",
+    "re/automation/CaptureTools/Catalogue/Fusion/ExpectRecipe.py": "1c6a37e79e063debc6408e382021984c325a34c03daeb530317714d89cc94a7d",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionBatch.py": "5739f1c2076bdcc38aea490ae1be4088beba0d14fc913c7ab8a18d75337c32d4",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionCases.py": "56635fffd54abaa40aa5da3866ccdb590f59eb61e4ecf6af70e7fa266656dcc4",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionEdits.py": "b5d899acd97bd0a52db5b752241b18b09533e51dee2540536d9b6648f90dc24e",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionExpected.py": "3158b14c7dca066368ab9600e08d23c064545acbabade080d012d90bba2bf00d",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionInputs.py": "7acb5508ae1b761df87bc31d8d3f8425720ca2af2dd8c343751a8d2428fbe872",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionParams.py": "0d78c6d4f7ace8a3b22ab49202354a895631d2363a740e95eab3aa35304d7811",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionRecipes.py": "50d55b9fb8966e3bb8063a1fcb0c3f2f87cec97f93656de93aeff0ec70d3ee5b",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionSketch.py": "74cd6018514ae49cec940e071c8f91f7db9dd43a4bbee6153ef13fb1da49852f"
+  },
+  "inputs": {
+    "HoleBaseline.f3d": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+    "HoleSimpleEditDiameterMm.f3d": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+    "HoleSimpleEditHoleDepthMm.f3d": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68"
+  },
+  "native_model_setters": 0,
+  "pins": {
+    "control": {
+      "path": "re/Fusion/Study/thinextrudes-c1632bcb5efe/ordinary_rectangle_control.f3d",
+      "sha256": "09980af5a2c9e03e0fc9246ed0b20e796c8f5574c8838d255c85bdd08ea1aa9c",
+      "size_bytes": 67084
+    },
+    "re/automation/CaptureTools/Catalogue/Fusion/VerifyReport.py": "39965c05a906f111fcceb8b32d281a146827ebf6195077e938faa057b78886be",
+    "re/automation/PairedCaptures/FusionBindings.py": "bac7b4426fba087cce738e816871b9419c4adecad6c88c9470d9a6d4b0f3e3d9",
+    "re/automation/PairedCaptures/FusionCapture.py": "afb47d9939aad5892c770ba127e50633cc78349a815849121a8ae66533a3771e",
+    "re/automation/PairedCaptures/FusionFreshProcess.py": "4238a34afd4812a708281fd6865d62d24bc0a3a357595aeeee1eda3feaedcc87"
+  },
+  "process": {
+    "pid": 6284,
+    "start_unix_seconds": 1796418210.4023952
+  },
+  "save_calls": 0,
+  "schema": 1,
+  "script_sha256": "0210d4a7eb4f64bdbb9ad780a457ce2d6ef17290803c8a4ce0194806c8160566",
+  "stages": [
+    {
+      "file": "HoleBaseline.f3d",
+      "observed": {
+        "at_end": {
+          "depth": {
+            "expression": "hole_depth_mm",
+            "name": "d7",
+            "object_type": "adsk::fusion::ModelParameter",
+            "unit": "mm",
+            "value_internal": 0.5
+          },
+          "diameter": {
+            "expression": "diameter_mm",
+            "name": "d8",
+            "object_type": "adsk::fusion::ModelParameter",
+            "unit": "mm",
+            "value_internal": 0.6000000000000001
+          },
+          "extent_object_type": "adsk::fusion::DistanceExtentDefinition",
+          "health_state": 0,
+          "hole_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "hole_position_internal_cm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hole_tap_type": 0,
+          "hole_type": 0,
+          "is_default_direction": true,
+          "is_parametric": true,
+          "is_suppressed": false,
+          "position_definition": {
+            "definition_point_internal_cm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "planar_entity_object_type": "adsk::fusion::BRepFace",
+            "point_is_brep_vertex": false,
+            "point_is_point3d": true,
+            "point_object_type": "adsk::core::Point3D",
+            "position_definition_object_type": "adsk::fusion::PointHolePositionDefinition",
+            "support_face_edge_count": 5,
+            "support_face_is_param_reversed": false,
+            "support_face_outward_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "support_plane_origin_internal_cm": [
+              2.0,
+              1.0,
+              1.0
+            ],
+            "support_plane_parametric_normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "tip_angle": {
+            "expression": "180 deg",
+            "name": "d9",
+            "object_type": "adsk::fusion::ModelParameter",
+            "unit": "deg",
+            "value_internal": 3.141592653589793
+          }
+        },
+        "before_hole": {
+          "participant_count": 1,
+          "position_definition": {
+            "definition_point_internal_cm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "planar_entity_object_type": "adsk::fusion::BRepFace",
+            "point_is_brep_vertex": false,
+            "point_is_point3d": true,
+            "point_object_type": "adsk::core::Point3D",
+            "position_definition_object_type": "adsk::fusion::PointHolePositionDefinition",
+            "support_face_edge_count": 4,
+            "support_face_is_param_reversed": false,
+            "support_face_outward_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "support_plane_origin_internal_cm": [
+              2.0,
+              1.0,
+              1.0
+            ],
+            "support_plane_parametric_normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "source_face_edge_endpoints": [
+            {
+              "end_internal_cm": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object_type": "adsk::core::Line3D",
+              "start_internal_cm": [
+                0.0,
+                2.0,
+                1.0
+              ]
+            },
+            {
+              "end_internal_cm": [
+                4.0,
+                0.0,
+                1.0
+              ],
+              "object_type": "adsk::core::Line3D",
+              "start_internal_cm": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            {
+              "end_internal_cm": [
+                4.0,
+                2.0,
+                1.0
+              ],
+              "object_type": "adsk::core::Line3D",
+              "start_internal_cm": [
+                4.0,
+                0.0,
+                1.0
+              ]
+            },
+            {
+              "end_internal_cm": [
+                0.0,
+                2.0,
+                1.0
+              ],
+              "object_type": "adsk::core::Line3D",
+              "start_internal_cm": [
+                4.0,
+                2.0,
+                1.0
+              ]
+            }
+          ],
+          "support_body_matches_participant": true,
+          "support_body_matches_seed": true,
+          "support_face_matches_seed_end_count": 1,
+          "support_face_matches_seed_start_count": 0,
+          "timeline_marker": 2
+        },
+        "hole_timeline_index": 2,
+        "original_timeline_marker": 3,
+        "timeline_marker_restored": 3
+      },
+      "sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "status": "complete"
+    },
+    {
+      "file": "HoleSimpleEditDiameterMm.f3d",
+      "observed": {
+        "at_end": {
+          "depth": {
+            "expression": "hole_depth_mm",
+            "name": "d7",
+            "object_type": "adsk::fusion::ModelParameter",
+            "unit": "mm",
+            "value_internal": 0.5
+          },
+          "diameter": {
+            "expression": "diameter_mm",
+            "name": "d8",
+            "object_type": "adsk::fusion::ModelParameter",
+            "unit": "mm",
+            "value_internal": 0.8
+          },
+          "extent_object_type": "adsk::fusion::DistanceExtentDefinition",
+          "health_state": 0,
+          "hole_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "hole_position_internal_cm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hole_tap_type": 0,
+          "hole_type": 0,
+          "is_default_direction": true,
+          "is_parametric": true,
+          "is_suppressed": false,
+          "position_definition": {
+            "definition_point_internal_cm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "planar_entity_object_type": "adsk::fusion::BRepFace",
+            "point_is_brep_vertex": false,
+            "point_is_point3d": true,
+            "point_object_type": "adsk::core::Point3D",
+            "position_definition_object_type": "adsk::fusion::PointHolePositionDefinition",
+            "support_face_edge_count": 5,
+            "support_face_is_param_reversed": false,
+            "support_face_outward_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "support_plane_origin_internal_cm": [
+              2.0,
+              1.0,
+              1.0
+            ],
+            "support_plane_parametric_normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "tip_angle": {
+            "expression": "180 deg",
+            "name": "d9",
+            "object_type": "adsk::fusion::ModelParameter",
+            "unit": "deg",
+            "value_internal": 3.141592653589793
+          }
+        },
+        "before_hole": {
+          "participant_count": 1,
+          "position_definition": {
+            "definition_point_internal_cm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "planar_entity_object_type": "adsk::fusion::BRepFace",
+            "point_is_brep_vertex": false,
+            "point_is_point3d": true,
+            "point_object_type": "adsk::core::Point3D",
+            "position_definition_object_type": "adsk::fusion::PointHolePositionDefinition",
+            "support_face_edge_count": 4,
+            "support_face_is_param_reversed": false,
+            "support_face_outward_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "support_plane_origin_internal_cm": [
+              2.0,
+              1.0,
+              1.0
+            ],
+            "support_plane_parametric_normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "source_face_edge_endpoints": [
+            {
+              "end_internal_cm": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object_type": "adsk::core::Line3D",
+              "start_internal_cm": [
+                0.0,
+                2.0,
+                1.0
+              ]
+            },
+            {
+              "end_internal_cm": [
+                4.0,
+                0.0,
+                1.0
+              ],
+              "object_type": "adsk::core::Line3D",
+              "start_internal_cm": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            {
+              "end_internal_cm": [
+                4.0,
+                2.0,
+                1.0
+              ],
+              "object_type": "adsk::core::Line3D",
+              "start_internal_cm": [
+                4.0,
+                0.0,
+                1.0
+              ]
+            },
+            {
+              "end_internal_cm": [
+                0.0,
+                2.0,
+                1.0
+              ],
+              "object_type": "adsk::core::Line3D",
+              "start_internal_cm": [
+                4.0,
+                2.0,
+                1.0
+              ]
+            }
+          ],
+          "support_body_matches_participant": true,
+          "support_body_matches_seed": true,
+          "support_face_matches_seed_end_count": 1,
+          "support_face_matches_seed_start_count": 0,
+          "timeline_marker": 2
+        },
+        "hole_timeline_index": 2,
+        "original_timeline_marker": 3,
+        "timeline_marker_restored": 3
+      },
+      "sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "status": "complete"
+    },
+    {
+      "file": "HoleSimpleEditHoleDepthMm.f3d",
+      "observed": {
+        "at_end": {
+          "depth": {
+            "expression": "hole_depth_mm",
+            "name": "d7",
+            "object_type": "adsk::fusion::ModelParameter",
+            "unit": "mm",
+            "value_internal": 0.525
+          },
+          "diameter": {
+            "expression": "diameter_mm",
+            "name": "d8",
+            "object_type": "adsk::fusion::ModelParameter",
+            "unit": "mm",
+            "value_internal": 0.6000000000000001
+          },
+          "extent_object_type": "adsk::fusion::DistanceExtentDefinition",
+          "health_state": 0,
+          "hole_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "hole_position_internal_cm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hole_tap_type": 0,
+          "hole_type": 0,
+          "is_default_direction": true,
+          "is_parametric": true,
+          "is_suppressed": false,
+          "position_definition": {
+            "definition_point_internal_cm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "planar_entity_object_type": "adsk::fusion::BRepFace",
+            "point_is_brep_vertex": false,
+            "point_is_point3d": true,
+            "point_object_type": "adsk::core::Point3D",
+            "position_definition_object_type": "adsk::fusion::PointHolePositionDefinition",
+            "support_face_edge_count": 5,
+            "support_face_is_param_reversed": false,
+            "support_face_outward_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "support_plane_origin_internal_cm": [
+              2.0,
+              1.0,
+              1.0
+            ],
+            "support_plane_parametric_normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "tip_angle": {
+            "expression": "180 deg",
+            "name": "d9",
+            "object_type": "adsk::fusion::ModelParameter",
+            "unit": "deg",
+            "value_internal": 3.141592653589793
+          }
+        },
+        "before_hole": {
+          "participant_count": 1,
+          "position_definition": {
+            "definition_point_internal_cm": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "planar_entity_object_type": "adsk::fusion::BRepFace",
+            "point_is_brep_vertex": false,
+            "point_is_point3d": true,
+            "point_object_type": "adsk::core::Point3D",
+            "position_definition_object_type": "adsk::fusion::PointHolePositionDefinition",
+            "support_face_edge_count": 4,
+            "support_face_is_param_reversed": false,
+            "support_face_outward_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "support_plane_origin_internal_cm": [
+              2.0,
+              1.0,
+              1.0
+            ],
+            "support_plane_parametric_normal": [
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "source_face_edge_endpoints": [
+            {
+              "end_internal_cm": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "object_type": "adsk::core::Line3D",
+              "start_internal_cm": [
+                0.0,
+                2.0,
+                1.0
+              ]
+            },
+            {
+              "end_internal_cm": [
+                4.0,
+                0.0,
+                1.0
+              ],
+              "object_type": "adsk::core::Line3D",
+              "start_internal_cm": [
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            {
+              "end_internal_cm": [
+                4.0,
+                2.0,
+                1.0
+              ],
+              "object_type": "adsk::core::Line3D",
+              "start_internal_cm": [
+                4.0,
+                0.0,
+                1.0
+              ]
+            },
+            {
+              "end_internal_cm": [
+                0.0,
+                2.0,
+                1.0
+              ],
+              "object_type": "adsk::core::Line3D",
+              "start_internal_cm": [
+                4.0,
+                2.0,
+                1.0
+              ]
+            }
+          ],
+          "support_body_matches_participant": true,
+          "support_body_matches_seed": true,
+          "support_face_matches_seed_end_count": 1,
+          "support_face_matches_seed_start_count": 0,
+          "timeline_marker": 2
+        },
+        "hole_timeline_index": 2,
+        "original_timeline_marker": 3,
+        "timeline_marker_restored": 3
+      },
+      "sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "status": "complete"
+    }
+  ],
+  "started_unix_seconds": 1796418244.3075733,
+  "status": "complete",
+  "strict_decode_qualified": false,
+  "task_id": "CadCampaignFusionHoleIntentProposal",
+  "timeline_policy": "navigation only; all owned markers must be restored"
+}

@@ -33,9 +33,261 @@ jobs:
             const { SetPhase } = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/CiPhase.cjs`);
             await SetPhase({ github, context, core });
 
+  reviewer-preflight:
+    if: github.event_name == 'pull_request'
+    name: Reviewer process compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - *ReadPhase
+
+      - name: Set up uv
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.5"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Synchronize the locked test environment
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: uv sync --frozen --extra dev --python 3.14
+      - name: Exercise reviewer collection and publication processes
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: >-
+          uv run --no-sync --python 3.14 pytest
+          tests/Policy/ReviewBundle/BundleTests.py
+          tests/Policy/ReviewPublication/BudgetNoticeTests.py
+          tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py
+          tests/Policy/Scheduling/SchedulerFlowTests.py
+          tests/Policy/InlinePhaseTests.py
+
+  conversion-preflight:
+    if: github.event_name == 'pull_request'
+    name: Conversion contract compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      KIT_RESEARCH_CHECKOUT: ${{ github.workspace }}/ResearchCheckout
+    steps:
+      - name: Checkout candidate CLI source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - *ReadPhase
+
+      - name: Checkout candidate research tools separately
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: ResearchCheckout
+          fetch-depth: 1
+          sparse-checkout: |
+            src
+            re/Fusion/RimFilletPack
+          persist-credentials: false
+
+      - name: Set up uv
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.5"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install CLI and compatibility dependencies
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: uv sync --frozen --no-default-groups --extra dev --group codec-promotion --python 3.14
+
+      - name: Exercise serialization and conversion refusal contracts
+        id: tests
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: |
+          mkdir -p "${RUNNER_TEMP}/ConversionContracts"
+          uv run --no-sync --python 3.14 python -m pytest -v -p no:cacheprovider \
+            --durations=20 \
+            --report-log="${RUNNER_TEMP}/ConversionContracts/Report.jsonl" \
+            tests/Interchange/Document/DocumentTests.py \
+            tests/Interchange/Compatibility/PythonCompatibilityTests.py \
+            tests/Convert/Api/Fusion/SourceAttributes/SourceAttrTests.py \
+            tests/Convert/Api/Fusion/SourceAttributes/SourceWireTests.py \
+            tests/Convert/Integration/Fusion/RimFillet/Public/RimReadTests.py \
+            tests/CliResearch/RimFillets/ConversionTests.py \
+            tests/Convert/Integration/Solidworks/Reverse/SourceGuardTests.py
+
+      - name: Preserve conversion contract outcomes
+        if: always() && (steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request') && steps.tests.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ConversionContracts-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ConversionContracts
+          if-no-files-found: error
+          retention-days: 14
+
+  bandit-preflight:
+    if: github.event_name == 'pull_request'
+    name: Bandit preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - *ReadPhase
+
+      - name: Set up uv
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.5"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Synchronize the locked scanner environment
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: uv sync --frozen --all-groups --all-extras --python 3.11
+      - name: Run the candidate Bandit rules before queue enrollment
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: uv run bandit -q -r src Cli tools .github/scripts -x .venv,examples,modules,re,tests -s B101,B105,B314,B404,B405,B603,B607
+
+  sbom-preflight:
+    if: github.event_name == 'pull_request'
+    name: SBOM CLI compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - *ReadPhase
+
+      - name: Set up uv
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.5"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Synchronize the locked scanner environment
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: uv sync --frozen --all-groups --all-extras --python 3.11
+
+      - name: Exercise the queue SBOM command
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: bash .github/scripts/Sbom/BuildRuntimeSbom.sh
+
+  python-paths:
+    needs: pr-ci-reuse
+    if: github.event_name == 'pull_request' && needs.pr-ci-reuse.result == 'success'
+    name: Python path security preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: read # Reads workflow metadata for CodeQL initialization.
+      contents: read
+      security-events: read # Reads CodeQL Action API metadata without publishing findings.
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Prepare CodeQL model extensions
+        run: |
+          mkdir -p .github/codeql
+          cp -R .github/CodeQL/extensions .github/codeql/extensions
+
+      - name: Initialize Python path analysis
+        uses: github/codeql-action/init@faaa5d804fc648d0fdb28822a8e36cf7d0a6132c # v4.37.7
+        with:
+          languages: python
+          build-mode: none
+          config-file: ./.github/CodeQL/PathInjection.yml
+
+      - name: Analyze Python path boundaries
+        uses: github/codeql-action/analyze@faaa5d804fc648d0fdb28822a8e36cf7d0a6132c # v4.37.7
+        with:
+          category: /python-path-preflight
+          post-processed-sarif-path: CodeqlResults
+          upload: never
+          upload-database: false
+
+      - name: Verify exact dependency ownership build
+        run: |
+          npm ci --ignore-scripts --prefix re/automation/Planning/Board
+          npm run build --prefix re/automation/Planning/Board
+          git diff --exit-code -- Documentation/Planning/Generated/Board.js Documentation/Planning/Generated/Board.css Documentation/Planning/Generated/BoardSourceMap.json Documentation/Planning/BundleManifest.json
+
+      - name: Block reported findings
+        run: python3 -m tools.Security.Codeql.CheckFindings
+
+      - name: Retain path analysis evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: PythonPathEvidence
+          path: |
+            CodeqlResults
+            CodeqlClassification.json
+            CodeqlSummary.md
+          if-no-files-found: warn
+          retention-days: 14
+
+  collection:
+    if: github.event_name == 'pull_request'
+    name: Test collection preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+
+      - *ReadPhase
+
+      - name: Set up uv
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.5"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Synchronize the locked collection environment
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: uv sync --frozen --no-default-groups --extra dev --python 3.14
+
+      - name: Verify packaged native schema provenance
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: uv run --no-sync --python 3.14 python re/Fusion/Reconstruction/EntityGraph/PromoteCatalog.py --check
+
+      - name: Hydrate sealed original research inputs before collection
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: uv run --no-sync --python 3.14 python re/automation/CaptureHistory.py fetch
+
+      - name: Collect the complete test suite
+        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
+        run: |
+          set -euo pipefail
+          if ! uv run --no-sync --python 3.14 pytest --collect-only -q -p no:cacheprovider > "${RUNNER_TEMP}/Collected.txt"; then
+            cat "${RUNNER_TEMP}/Collected.txt"
+            exit 1
+          fi
+          tail -n 1 "${RUNNER_TEMP}/Collected.txt"
+
   policy:
     if: >-
-      always() && !cancelled() && (needs.pr-ci-reuse.outputs.phase == 'legacy' || needs.pr-ci-reuse.outputs.phase == 'merge_group')
+      always() && !cancelled() && needs.pr-ci-reuse.result == 'success'
     needs: pr-ci-reuse
     name: Verify CI policy and pytest compatibility
     runs-on: ubuntu-24.04
@@ -62,6 +314,9 @@ jobs:
           tests/Policy/CiReportsTests.py tests/Policy/QueueAggregationTests.py
           tests/Policy/ReviewerAggregationTests.py tests/Steering/AgentSkillsMigrationTests.py
           tests/Convert/Api/ApiMetadataTests.py tests/Policy/DiffBreakdownTests.py
+          tests/Policy/Shards/PlatformPlanTests.py
+          tests/Policy/QueueTailTests.py
+          tests/Policy/ResearchCi
           tests/Policy/ShardPlanTests.py
           tests/Convert/Commands/CliRuntimeTests.py
 
@@ -197,7 +452,10 @@ jobs:
           QualificationImage: python@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
         run: |
           docker pull "$QualificationImage"
-          ImageId=$(docker image inspect --format '{{.Id}}' "$QualificationImage")
+          uv export --frozen --no-default-groups --no-emit-project --output-file "${RUNNER_TEMP}/CodecRuntime.txt"
+          uv pip install --python-version 3.14 --no-build --require-hashes --target "${RUNNER_TEMP}/CodecRuntime" --requirements "${RUNNER_TEMP}/CodecRuntime.txt"
+          docker build --network=none --build-arg "BaseImage=$QualificationImage" --file re/automation/CodecPromotion/Runtime.Dockerfile --tag kit-codec-runtime "${RUNNER_TEMP}/CodecRuntime"
+          ImageId=$(docker image inspect --format '{{.Id}}' kit-codec-runtime)
           uv run --frozen --no-default-groups --group codec-promotion --extra dev --python 3.14 python re/automation/CodecPromotion/ProcessGate.py "$ImageId"
 
   research-cli-windows-shard:
@@ -270,6 +528,7 @@ jobs:
             tests/CliResearch/ReaderRejectTests.py \
             tests/CliResearch/RimFillets \
             tests/CliResearch/NativeVerification \
+            tests/CliResearch/ReaderSession \
             tests/CliResearch/InterruptTests.py \
             tests/CliResearch/LeaseFlowTests.py > "${RUNNER_TEMP}/WindowsCli/Collection.txt"; then
             cat "${RUNNER_TEMP}/WindowsCli/Collection.txt"

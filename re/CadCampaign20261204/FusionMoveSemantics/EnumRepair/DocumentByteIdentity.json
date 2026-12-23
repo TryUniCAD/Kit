@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "stage": "enum repair",
+  "complete_documents": [
+    {
+      "document": "MoveBodyBaseline.Document.json",
+      "same_bytes": true,
+      "sha256": "37a7aa33410f6d5638385106ac116d6f2021cf2d13d0b10912736c845d0d623e",
+      "size_bytes": 213066
+    },
+    {
+      "document": "MoveBodyEditDxMm.Document.json",
+      "same_bytes": true,
+      "sha256": "0bcbc7b571f29054418596d7914be94afc97ea70c839aa14ab535fb3148224a8",
+      "size_bytes": 213567
+    }
+  ],
+  "qualification": "unqualified; no writer or feature family acceptance"
+}

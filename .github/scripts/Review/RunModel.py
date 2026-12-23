@@ -1,5 +1,6 @@
 import json as JsonTools
 import os as OsTools
+import subprocess as ProcessTools
 from pathlib import Path
 
 from ObjectMap import ObjectMap
@@ -10,7 +11,25 @@ from Runtime.RunProcess import RunProcess
 def RunModel() -> None:
     ContextText = Path("ReviewInput/Context.json").read_text()
     Runtime = ObjectMap(ObjectMap(JsonTools.loads(ContextText))["review_runtime"])
-    AuthPath = Path(OsTools.environ["RUNNER_TEMP"]) / "ReviewAuth"
+    Timeout = Runtime.get("execution_seconds", 300)
+    if type(Timeout) is not int or not 1 <= Timeout <= 1800:
+        raise ValueError("Invalid review execution deadline")
+    BundleData = ObjectMap(ObjectMap(JsonTools.loads(ContextText))["bundle"])
+    Runtime["bundle_sha256"] = BundleData["sha256"]
+    ProcessTools.run(
+        [
+            "node",
+            (
+                ".github/scripts/Review/Bundle/Scoped/BuildScoped.cjs"
+                if Runtime.get("review_mode") == "adaptive-diff"
+                else ".github/scripts/Review/Bundle/BuildPrompt.cjs"
+            ),
+            str(BundleData["sha256"]),
+        ],
+        check=True,
+        timeout=30,
+    )
+    AuthPath = Path("ReviewAuth")
     AuthPath.mkdir(mode=0o700)
     AuthFile = AuthPath / "auth.json"
     AuthFile.write_text(OsTools.environ["CODEX_AUTH_JSON"])
@@ -22,93 +41,9 @@ def RunModel() -> None:
         raise ValueError("CI needs a dedicated managed ChatGPT login")
     OutputPath = Path("ReviewOutput").resolve()
     OutputPath.mkdir()
-    Prompt = Path(".github/scripts/Review/ReviewPrompt.md").read_text()
-    Prompt += "\n\nUntrusted review input follows:\n" + ContextText
-    Arguments = [
-        "docker",
-        "run",
-        "--rm",
-        "--read-only",
-        "--user",
-        f"{OsTools.getuid()}:{OsTools.getgid()}",
-        "--cap-drop=ALL",
-        "--security-opt=no-new-privileges",
-        "--pids-limit=128",
-        "--memory=4g",
-        "--cpus=2",
-        "--tmpfs",
-        "/tmp:rw,noexec,nosuid,size=256m",
-        "--interactive",
-        "--mount",
-        f"type=bind,src={AuthPath},dst=/auth",
-        "--mount",
-        f"type=bind,src={OutputPath},dst=/output",
-        "--mount",
-        f"type=bind,src={Path('.github/scripts/Review/ReviewSchema.json').resolve()},dst=/schema/ReviewSchema.json,readonly",
-        "--env",
-        "CODEX_HOME=/auth",
-        "--env",
-        "HOME=/tmp",
-        "--workdir",
-        "/tmp",
-        "kit-review-runtime",
-        "codex",
-        "exec",
-        "--model",
-        str(Runtime["model"]),
-        "-c",
-        f'model_reasoning_effort="{Runtime["reasoning_effort"]}"',
-        "--ignore-user-config",
-        "--ignore-rules",
-        "--ephemeral",
-        "--skip-git-repo-check",
-        "--sandbox",
-        "read-only",
-        "--disable",
-        "shell_tool",
-        "--disable",
-        "unified_exec",
-        "--disable",
-        "apps",
-        "--disable",
-        "plugins",
-        "--disable",
-        "browser_use",
-        "--disable",
-        "computer_use",
-        "--disable",
-        "code_mode_host",
-        "--disable",
-        "multi_agent",
-        "--disable",
-        "multi_agent_v2",
-        "--disable",
-        "view_image",
-        "--disable",
-        "image_generation",
-        "--disable",
-        "skill_search",
-        "--disable",
-        "tool_suggest",
-        "--disable",
-        "goals",
-        "--disable",
-        "artifact",
-        "--disable",
-        "sleep_tool",
-        "--disable",
-        "hooks",
-        "-c",
-        'web_search="disabled"',
-        "-c",
-        'cli_auth_credentials_store="file"',
-        "--output-schema",
-        "/schema/ReviewSchema.json",
-        "--output-last-message",
-        "/output/Report.json",
-        "-",
-    ]
-    RunProcess(Arguments, Prompt)
+    Runtime["budget_cents"] = int(OsTools.environ.get("REVIEW_BUDGET_CENTS", "25"))
+    Prompt = Path("ReviewInput/Prompt.txt").read_text()
+    RunProcess(Runtime, Prompt, Timeout)
 
 
 if __name__ == "__main__":

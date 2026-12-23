@@ -25,6 +25,19 @@ acceptance. Forecast windows do not qualify a feature or reserve a CAD host.
 7. Add explicit catalogue/task links in `Links.json`. A related PR title does not
    assign an entire feature family to its author.
 
+## Restore project access
+
+If the available credential cannot read or update the project, request a classic GitHub personal access token.
+The token needs the `project` scope and only additional repository permissions required by the task.
+Use the host's private credential card or secret-input tool.
+Never request or expose a token in ordinary chat, logs or repository files.
+Retry the project request with the private credential.
+Apply the pending progress updates and read back their native fields.
+
+If access remains unavailable, record the synchronization blocker in the owning register.
+State which remote updates remain pending.
+Continue independent authorized work without claiming that local records changed the live project.
+
 ## Prepare an agent handoff
 
 Use **Copy agent prompt**, **Copy local handoff** or **Copy Hoplite handoff** in
@@ -53,6 +66,11 @@ Keep **capture**, **decode**, **semantics**, **write** and **native** separate.
 A decode receipt, open PR, green PR checks or generated file does not establish
 conversion acceptance. One supported variant does not complete a catalogue family.
 Never clear another owner's claim merely to make a scope dispatchable.
+
+Update the live project at each material progress change, PR publication or revision, blocker change and handoff.
+Read back Status, Assignees, Agent, Runner, delivery links and evidence after each update.
+An offline replay child can finish while its feature-semantic and native-qualification parents remain In Progress.
+Use separate bounded task records for these exits.
 
 Set native **Status** to **Done only after the claimed scope's exit evidence is
 recorded**. Keep `Recorded status` and the owning register aligned. If the scope is

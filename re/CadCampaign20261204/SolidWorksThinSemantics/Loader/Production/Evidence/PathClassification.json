@@ -1,0 +1,1616 @@
+{
+  "schema_version": 1,
+  "inspector_sha256": "d6e08ee7ab691b3865f8a0911f1ee356731d435dbcfb6025927a051d99990822",
+  "audit_sha256": "0f29bf6cfdcc5f4a168d1c723f3fcee9464767ef4f44e0472b67139878d1c291",
+  "native_truth_sha256": "237fbc4e1e10b0912c81e8546eb4a8f438efa61c0d1af1e18542fcdd21049bde",
+  "archives": 40,
+  "category_counts": {
+    "unclassified": 80,
+    "user_home": 48
+  },
+  "eligible_case_hashes": [],
+  "fixture_publication_approved": false,
+  "privacy_qualification": "bounded path classification only; no sensitive values or bytes emitted",
+  "results": [
+    {
+      "archive_sha256": "dde51a9698f791655b69800e3be689f90b1e77e4c4785165663a3703f5d39fe6",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "0c5b2562ff9f92c15e20c1ba1f394ba1ce12e4a7ce6399b7cee2f37dd1954856",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "32418af3d1600f627df02e7dbad60e7e2c59fefcd878816fbd88b4a4ad2e64d6",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "33635276bfa4d03020061b66866c201e9a1d6853e15b7e84417d7e6d396155eb",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "7dba58307fdec6f2dd623c11d7ceb25fc42fb9a2e213a9ec2e290632ef4f19b5",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "6eb5f3d2f8a692d4129e9b171dfa1ecf8d6eb249f2282e89a062ee2ac96ecc0d",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "7e6eace4a51c8234f431e332ca197961bba442e425f5e3e85b36127107c0c6c6",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "5a3964bf82a7cbe78d920289f26abbb2389d1dfc722318b6b3bc3974684b5def",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "d6c7e390ae1bc31977e6ebe7c113334106332e0cf87a83bfe84718c58fd95ba1",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "9295ba7c57ad0d9df3e1b16e619aeff8be0fba6e411e968c66d6843bd92951a4",
+          "category_counts": {
+            "user_home": 1,
+            "unclassified": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "a58ebdea772b8e6d6447623969acac182b179eac3fa53ea21f5c6d32659d617d",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "2902a9e93df2e75fca8a9dac65ff4fb6d5b295d23493ce8a2871d7ae2bc32fdc",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "9158c7a640d82ce83272d8c231e987b69189a50da00b51b875703dd3f64c9ba9",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "c951309fe87665ab49b76564ad5a2b65b63d0c40c7b0576bb7f4be134f1dd824",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "e9b30ed922d56b9ecd3920b391e7d0ede989c9b441a49c5d9bcf3e6091dae591",
+          "category_counts": {
+            "user_home": 1,
+            "unclassified": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "5fe40509d7ac0dc80db93c3d522587eefd4e668d8b2f4732a9feb782e55c281c",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "0b7cdf4a046c28dc2a2d77f0eeecf75838c6732ace684656f8bfa0ce708bec21",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "a4cb36c7f7fbae895ee75b80a4c7008edb96b69a405c067c2bd84fac273a6cf6",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "78eca5e17037a1b4ffbc4e0819fbb26af125b5b5751d0f9537bc26a00c1da135",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "9957db8d7d8e31c1abf4a9186e94e54c7ee718fd1c05e259c378a96671bf4716",
+          "category_counts": {
+            "user_home": 1,
+            "unclassified": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "0c0bbdb63748b6496f97c6b55ae0b4927fe4334d84aa12a02207e6d16da1f61b",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "326df48b82de073aa478e625affb965c5e8b1d75f91e5e8219eb9e982941caec",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "80ae64ca733cc3f7657713bcec843935e205d915828805f0fcfa2d25bd863cca",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "bb40870389b5d95983ba6f8399e2a9d13f10ffcc060da11e3155c2b309d1040b",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "15a163124c84c4f5f4b08cd366e227b0cfb83a33c1173ad0cb07b1413dcba645",
+          "category_counts": {
+            "user_home": 1,
+            "unclassified": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "1e1cf0576d7a502b56aea507a953d747e9eeb01b4ec878a7440da0a5aea9fee7",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "fc10ecf830e55090550c3c00ca61853a853679405de8abfd09cea48100a78120",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "13eabf8231b291bc6ef1c83babeca8c487b3cbdb1cf4283527032259079430d8",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "e39b2a91979557413c34ebd81c583f5bc97f8d44e90397b5be96cfd15a326dde",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "05796fe6f9bba22bf63cce4cb13b9ddfa3e4280eee7969a1122178f61c2b5ca6",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "fca28d10b251acaac4b0a18746ed2578cddfe895302d321fc88e59de57a90600",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "053ebc5cb9eae0cc5b375a954610e21d4e11cf71b30348de318752474c2a8574",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "102875d5d8fe21376abbaf5674e2346462f4931ae672083b6ee1046d5a14760c",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "fc3b7d8fa2db7c30178ec3afcf7afac7e5c503db9e064aa537d44592fc1ab2be",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "c1a1ba3168930af67cfd505b553389fb0c6b884a306033eb67b35439d7233c38",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "6c408a8356f113c08ff82f57f5eaf099781338471d896067718c8c244dfddcd2",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "4b5e2d2cf22379062c1fd7a37770627ee78b53476a42bc1a5289e3b13c0d64bb",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "d50f6d277e7ad3d75467f2cf31cc8a31c43b36ce9d4d3872f5739af0ead3ad83",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "1c617527c0c7c1aef0bc884f790022d2ebd7619a219e9285661e3bd43e76020c",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "7ccdea6d354514c2b0053785852670d12d2f420d8aa9a48a0e98b76ca934e6d7",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "789dbe837547f4338d9b6331cce1aba0c68add394ccff39a5b852a692b8e0ded",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "a46ed17c178c64062a1e624929eef824d35da2cd0d884298dc5e497943f1830a",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "5c5a2acfaebae6859c165f52d216f4d4214847f2b7a674ad8d401584d87c1a65",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "e1bc8bb7acf34bff5380e37f1739c31eaadd93d2fbd97f44ad15f8742f188c44",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "2b07176df8573fdd8d09ccb4789ce208f9684d77e2b0a116a2ca7a9fbeb18cf0",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "864cbac03dc42062afcf6923fdead83bad1595303d8531c546a5f5bd5071d0df",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "0882725f3b2f7e96d8b977b406fa86f8c30f52eaff93903cbe068c44d46ce5fb",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "e45c89b08f25dc9f0db0e5621c58f8ef79357c21adeaf14b36b15c80ba44436d",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "9826debb59b5ce8cd2754210caf8940cdff7f32a28e294f38f0077a534dd5fec",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "646de1977939585715282187eb20097fc5c31cbf4d1fce5054d9793962333bc3",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "efc6ea134029ecde2472b8c34b0641010e81ef888480e7713745d65a9c847ab0",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "d2dd75b55596db84719a9908397e33f16a203d61c273640543436ee76e9e1650",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "1eeb8e22096d5418b9e57b2c7c2807d556d494dac766ee779f385a44166b890b",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "ecdc063664496d631bfec4263a3542d562fbe74fce999ee2e46901de37241b7d",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "b4922adf4cd45b6053de0c22ddb70c94eb5092497f1bc46c9f56dd36e3bb0d78",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "5600d216006a6c5b260ecd4ac3b82b8bc411cb5df516c8b961863a072363a1f5",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "422ad4cea1f08876a1af91335e344d0f56c66da98ea2c2265e92c75daa53f931",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "3246cc4d819dafa62b8c949a91d5b18856f5af55a8adc69917183f28efae4239",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "1504e8ae3ee43ab07672345cf470ff206370bfd65eb762615c5f0555b48b2850",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "7863856241da43971e63185b438a98b10df9cf3de8f9b3e8d1269a269a9ee408",
+          "category_counts": {
+            "user_home": 1,
+            "unclassified": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "c5e7fca33c71ebcdd760a025f0aa07c9a388984cfa4a80ce7355f66901b2c6bf",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "8fddb309bf961451b6214a293faad994c5bebfdfb703fa0a10485fac334890b5",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "eab516f5bd557c36c9cf1c1c78a4dd8157afd12946988ebdfb924e3df5ce0f71",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "a3507b31693aa8421ea0d5be2340540ea511f6b93739c9d2156c6f36883152b8",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "2eac92520506fdb30a69f84e391a6e1a3fb5d01ce52a0b9e9f8661b03d11fa75",
+          "category_counts": {
+            "user_home": 1,
+            "unclassified": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "ec356045bc4ec983bd7daa3c6582cb99efabfdf5fc5f0a233acc6f2ad9d230ef",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "2f443e0278e6ababda21c55a9492de8707714399cce928d47c2e4ebddcd55cda",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "328adf467343bcbd98270e610540ce5cf4875fcf0eabd581802f9be67a4cfbcd",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "61a3cade7a3029bb58896782f167bb11221975a11b4656f21f42d1cb9dabb3bd",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "9f3bb34b690cafd00ba751f69fe86e3898ec1763a44d43cc321515136354ab96",
+          "category_counts": {
+            "user_home": 1,
+            "unclassified": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "7a22f24c482742ed0eb3d1228c4f40e4a4f7611760e0a177a7fc80de78325da7",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "61e4992e1631a63a9c2dbbb5bd883c219b3fdcfdd112ad3b39f40848ca6b280c",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "33d805e09c29daa521dfbde8f80eff2cdb65321233f0fdf01691463df0fb7f7a",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "6517ae2ec03c65e99523d65c6cd2938d1c4b9262a739c3fcdece8e4b71287e17",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "5531b348acc32d4e06571dd5e538e332ecd0f97d5ee88f6fbd7fe92c202cc084",
+          "category_counts": {
+            "user_home": 1,
+            "unclassified": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "9cc3950522494f537d5d0581a5403be5dd7c61a83c4c7e59924a227d8390c511",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "63ec822198f04bc3b5a56ba3299f6c80e47663ba787fa551eb68d9c60e2e2bba",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "96da1e8740a6b65489db8ec068d787c44da2ded21aa06ece6a3cf913d2b7c62a",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "9c4c16739a3e0c7f634da589590a2099fd5d26d54d072c75caabaedbf8b9e9e4",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "45e8db6e065a36e0114d9ed3bdb2f452858e79ca432256e2d4fc53434f2e02ef",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "e2c2ce13414945b55a9a9869db3397408445f471f9cb7c01c466635ae460088e",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "6da17023c3876476bd37955ed4582f9bc3c877a120f7097b8ffa92dda7371f58",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "7b8052bbc23d9fc717eaf21aaf2c649acfe30b3096e7fb4b007a3085dc1b8eb2",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "b17d2d8c10e451b8bb9a398098605505b635b6f41c1b32053134d15d527871e2",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "10679333e2a719027feb5c99e3e60a16137c86365044bd4b369d0f2b370ebdb4",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "ea3448091a061e795dabdfb8d8a75bb1c850056ab94eb48f449e5c41ef7da590",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "f26dfcd96781adc064cbb5f8e2028c4c80962b75658590864b107b1905b005cd",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "ad5d4aa314104b04c1fcb77e22ca5988c866d286f5f809d72c0e35b2138ac357",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "5b1406f8fc0843e31037961c2a44fd05555a12459dcfcb747c1fde5c67a3d163",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "fcf7920a1a074bac6a05d57344186fc5de68cb37408283ee3af328699677ec50",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "17e8a887d39695ff36ab03978a0b68f5a0a3d0eb1f4a2b586bf45ca9c6e205d2",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "d3aee15f773d24f03c580c75e11e26874888b480cd5d79b8edb5dcaff1f1d683",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "675446ce8ecd7e43f876e24f0fb6178f1097fc094ff191621ee7a1c94e16b85b",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "aff16c2fa09c0b1ceb99bb97c9ac165a71c792981c9fbea255515b6651204b66",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "6ef482bb38a115b72e5cb048d7915b9b89fb8dc5c64b4b1625f683c44be19090",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "aa588908c967a77045fc74ad0b4e68efb9004ec93790b08cefe88cf313bc3e49",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "11a250ce339a14c96e356db0a8ddd8c33104835cc2d0268088f6abc1948a3e8a",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "289319b4b4cc5a661404e7140eeeab394381bf44e73a1ce6842d9617ce90af75",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "e309cc9a21d9dea4dc9cbdeeee69e9eea7797312f12fb1b58a8c5a83ed70cde4",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "91a6bf8b4a63c3a325ee365a1337d63267c5f3a41304df182304bb18f8fc0596",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "05fa6da92d5590db996cede8b6e7669bfead91f58a317edb9a22f140f529d0e3",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "2eac018d9e9e452f627e766f1fcd5fdd1425bdc2f8ce6297c9cb4ce2ee10be0c",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "ca3810b11579b7463e803b2a1e6985ef1df2d190cc1caddc9961036bd40bbd9f",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "bd6725dc3efaea9e152cdde6caddf6268f9ddbe9e9054707229e433ca4e2bc30",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "920518fee568d950af013722fa53aa3d34ca91929cdc6ffca774c8c30f2c43a9",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "d488ea2db0e8607238b0bdd28a4b18a58bdbdd90351f5940ff09d57d1a78fbea",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "a332d8d87cf059c9f365defc1e228ab80df84db06208756f615dcc8fe5d9054e",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "2930fa4e325482dfe330dace443b6ada6f0bbdcbd9f247b796d7629333c47d25",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "b8860fe870530a257b54c10570b1eb0f32e816ee4507b2cdc3405f6d9f92e3bf",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "cf3116783cee0579406b13371e6742c85d57f20c06f0afe5194a8b5312a5cd3f",
+          "category_counts": {
+            "user_home": 1,
+            "unclassified": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "5eef2c20092158844533ab789499156bc2208710208887be0fbd5325baadd684",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "421e93957000f0a648eb5550b62d15e2c3dba967aa7af878d284a93afb5a03ff",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "652df187c91dafd4ee0f9be805b3a72799aaf6b1b59a2160df99eaa1d14dcac6",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "6d90669b013bbc8091d58e77224d12882e82f2b1543abce7f3d77d5097fde11a",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "8fa3f6e1996fc83e6d0d17097208f75919e230146d60530b90f4c0d6d57b6231",
+          "category_counts": {
+            "user_home": 1,
+            "unclassified": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "217079e0ced47df88f6932451eb0dca0b8234c605da65f1311a4be2b926a4de0",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "6c27d99e1811a881c8a92cf328b6c557c081a0da07260916dd903e0bdec576e7",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "600684bbcd83ce7770e822a44aecc06ebdd401073c7cf0758912a2a9a5df1c3c",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "13ce978cee83cec2b48db9c4cce4ae6d410ca3a07eeac4aa73916288c31d3627",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "06d9ea8b44016317b2ab4c0b8ff3aadfb271b8ea8acbb41e51748e14166d324e",
+          "category_counts": {
+            "user_home": 1,
+            "unclassified": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "adf810654e3a33497b405350a61493f0d959ab2d0dc8e6439740f9e3a6ae0dca",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "fc043623cbd31949939bc64aafbae41c254f1a2dc7832262be9e2235a3f763d2",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "afb7d0d2c8c60a06fab011b2bab685040a315d366bb09a17adcbd1671c05fb6a",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "9347112abb3c2a44fb8135768a04fbe1984bbca6a69c4f49cd75ab5757a02775",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "5d866efc3fdb7f69d69816e3cb99f54083c8de2198ac9282c37b1a91bcd5bb7d",
+          "category_counts": {
+            "user_home": 1,
+            "unclassified": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "21fed2f306d70a62b92e58ee5469dba033451fe70603ced396183d59cdb517e4",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "ed920a902827d2b9aff7a690e2710d2b24d2fd772c17fedc77540bf9afb5792b",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "6f1ddf6620806d7905f8d233d7010d0caa94dcdd1afe2421ea01a5ba6d338538",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "9df0a373f9a07fac97c5290770119d442a80887ebb775f4bedd0478f01951b3c",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "dc0afdb88bf004d1184646697e52182a8fecee00f45dd176a72a00af9d3a6a7d",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "f5113965783a52b65b4f26ca1eb8ddf2d30a2762e65cabafe5066eb69e8d4ff8",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "5107d87ea78069b1425972827f4400914a2df4ad8b266bbd2ad4c5f0b2f77c93",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "109ca83e5809347d1c377010e64bfb59bac0b47e085dd24a04948c57fc55532e",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "16e266e7e7261d048e3994afe6511a735d4b7fcca1fe0deb08b1ab87c2227adb",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "db2f51ba99de4cec98911b6dd0b0ca9f2132b4284f93a3b86f8b79bc23df8d63",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "5aa4f4480aa0891ae7c53d0f57b494f9b3d0bfdcfd183c3733a55d5a1f5b7e91",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "81fb06f8aca7b661f97d7cca9b274cfa702bde03cbdd56cc8f9c788b4cce8738",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "9a2e936f1e61b59f3c30777295bf015d58c22dead8b24fa50f0f3e97267b7c2b",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "54d99f72724ef23c19d8fd0cfd896dba2da9695eacad4dc1175c1ccec7bb0845",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "4f5051a0a654271af30b7aceb5867d7bb1271ac25072b67e912022feab970501",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "fce66aaa7d44ad31f36afe244e47bd59333a33b22fad14242fde731084ca4cc1",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "461690cf8778bc8cb709370ac762714634361a1881751b2462537f823881c0d6",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "42eae4b0cc17f6f420a0294976eca09c5fa0ad9002fb009f70c86ddab7da7a3b",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "1fc3bcb6f46a236c59822aeb4ecd62e751abcfcc359b7b336128a0e84213237e",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "62d19c4940ea4f5ebe6cd674aef012ed465c1b2d6ffa81216829ddc7c26a1b46",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "2b936356726434556069beb4ffcdb4630e964418bcb6fa1d0968516ee522a97b",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "3f2277b49ea2c95255341ac221d75026b642fef5840883841649747e28a73e21",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "1138f880712db4439cd709fdfbfb6b62f49786e8ff025598c2f51bdbb2707b60",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "c62d1bc5247ee5a857a943c7a84199130a0268ff0f3f595a9776d7bf8fce4300",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "6c94ab29b04fc5e9e3be603bcca2b4ca26a30365c970540906d9843dbc033e8c",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "f5245648bbdf9bc3202fb1288c565c4d02ee7cc6c30f5d5c1d7b667507c50acd",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "8c5f8e2e01933fb82e600f6a607703e74dd76027f51ac57b43088ea2bacbc009",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "23d0ce27128b9c093a65b6ea9efc6fbd53237b94568b553a2a2119a35b7e3ff0",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "1e6ec5ebf9897f89a8dc46e4c7cfe60d2a5dae179fe6afda6d01288b572eab07",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "3f97d942c2837e982ce489c75cbf9e75f14a12febac90f14375d7c1c3b1c6345",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "8c817377ba868bac601b57a601b5d6d639539f499bcb45f60cac55ea1bfef654",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "023f74ba93b3325d4b9434390518e95af8c64e71062237f5043ae7513878980a",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "679a82ad90f19a1afba8e11869e0e4a82c27fddd60da72b4990eb65cf3079e74",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "1af5e629efda4d3c11adc5282de15973a57888d391929fb9502028efcd9a76ce",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "cf61fce7ecb2d12a6f1fbdcd3947deb8825fe0dd4ca84906030276a1d9b71e3a",
+          "category_counts": {
+            "unclassified": 1,
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "5a930cbefe7bf05184f275e27212ccb4c15091224247eb9e2c392cccec23bcbc",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "c47e68cd7a6968d1d01a0931f906aaf7c6ae5f6dd30fb5851d173d91ac4d8f6e",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "0da7af00882c6970715952a06e92fbf952135652878f3570ffce117bda871eff",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "44de1d07c3ea7caae7013235aecba7c11b2324f2b4a441fd387edcb35ff78a5c",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "6cdbe7c16573231b33a52cc11f499b8286e33c7462ee6784969d471d26066cef",
+          "category_counts": {
+            "unclassified": 1,
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "f0fb44824bbb86e194351c52a0171eba5859d928703e63159df0e08463b713f9",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "b28008b1f21d089c19c289602edfb4fed33d0aaaf5951a0dad8f11aaec5c75d0",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "49844e68ff57af4d329a53f751bc66d3b8fe56cff93ffd9495e16ad0e888a526",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "0347b25064a451c332f3d3fef13f9772ecea384ac4c352b7dc254256df33cb39",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "51a3358142ef3a5687f041acdba9e36a9a928147c038f23057f2fef875b0dcac",
+          "category_counts": {
+            "unclassified": 1,
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "eefe96d10f5d6ab026f4ee692915f3293441087479868dad124f38c1c9c1e5e2",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "3f4ab6306c64557f106528cd2714a950cd723603c02085dfd623a1b07d0d8c48",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "7119a9e951c5f2510bf0c3bf74234257575f236b2e3ef9d5899f8928bc24aec9",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "49493864963b0e3a8c5bcd2d001fe146e25548cff4e15f6c12da43a2f6124b68",
+          "category_counts": {
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "3c84b4eb597654df2b6ca654a9007ba3e5f6948d3a141a66338e1b5b48aa7fbd",
+          "category_counts": {
+            "unclassified": 1,
+            "user_home": 1
+          },
+          "other_sensitive_marker": true,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "caa97eba7f5bfaa9001fcf72a7ec4d072972a39d9d3d7fcb761a683136862c0a",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "627357d542991103e20cc7fb5d7e3976e7ead6125cfb536550fed09665939612",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "26d15e90ce8686402f43053f7153790db8c286e3d31c98004e7ee41ab6b5c361",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "173904581747a59e7a53cef8aaedd95e782949b96bd6c3e7f343b9f75f6a17e7",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "f9fa961cec954e5fcc1d57e672688836958377a32f83e1576af3e8f4cca19b9f",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "acaaf131c860f3c1f220e394c48324c2e5546eab9be5c96c6c1f4c88c0a2c307",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "6d3381991265247e137e401ee6d2f5dc5fd8453a16038e45d611a04e0e15b282",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "7af2e71279c5d1a051017985dc38c89358f7c5f49c00ef7f7d1f00d8dd7e7ffd",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "6199893985cf1fd17edbb47e94ef9bb1a368bc52e4265b9343fcd80b88feaa1f",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "de14d650d23beda5909a2815049beb7b23b9e2d9e3c2732eb386de5899471e96",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "2b05dd2304a12005f912e1bdcca76240b3d9b562ecd8ee22305d95ac2ce06aa6",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "50a394bc559f246f624a7ed0f5511a6785cfd5ebd66adb48a2a787740180b033",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "fb9d57f16b9c38459a6c0b817ec387b1a9960b172b9d2199e716971fd90a8340",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "df5f6970cf419a8deec1c974d620f3fa73ea89872439b5510e59a6783b961482",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "575e1d0b08e7538b2f8a17e95043f25ef61eb1be73ca12b12383ba1a8f4c2bcd",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "7f21dd3bb357a2f45edd41d67d2adec33bd2b4b6d56e742a21d615c9b937776c",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "2df95095cc4b5d31a7e8280a8293e44c882f581c1a384fce64a9b233bdf2c41e",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "f9e5b946c4d8b829763912c6c15d908674a69665935b923f45a332f1071ab93b",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "6de384fe1511773281ca17fa2a98bdaa69d4705d1c66ce88ea38b2a104b0e318",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "90bdf06d36452ca1a9ceef65089f16f97df0020096be85ff4eb992e78b24f886",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    },
+    {
+      "archive_sha256": "db9779f85c81d28ff256b78db9dec74f99a3362e41a037a4cbb01f2b6c6fbb14",
+      "streams": [
+        {
+          "stream": "Contents/Config-0",
+          "sha256": "8fd458099a17e4be6f81136a7d620d3723ac56e3759a32d8f49cf4cd165f0c09",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        },
+        {
+          "stream": "Contents/Config-0-ResolvedFeatures",
+          "sha256": "2bbd024a64e622d4027e9db69bc05d24382675ada5c91b05222e06aae6b1f053",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/Config-0-ModelHeader",
+          "sha256": "d0935962356bd6d11bb1775a76268709566969138f8278777358a50c2dc7a493",
+          "category_counts": {},
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": true
+        },
+        {
+          "stream": "Contents/CMgr",
+          "sha256": "1e623d751451199f62d28ea4cbfc0c772452fc83562029c7a39de52e0a8be1a9",
+          "category_counts": {
+            "unclassified": 1
+          },
+          "other_sensitive_marker": false,
+          "eligible_by_bounded_path_classification": false
+        }
+      ],
+      "all_required_streams_pass_bounded_path_classification": false
+    }
+  ]
+}

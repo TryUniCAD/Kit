@@ -1,0 +1,39 @@
+{
+  "canonical_verifier_sources": {
+    "re/automation/CaptureTools/Catalogue/Fusion/CheckReading.py": "aaa93e37bfc375b5462ef517105b38e1379f2b566d6201de097b867a1d27f0ad",
+    "re/automation/CaptureTools/Catalogue/Fusion/CheckRecipe.py": "4736e980f3b9d470ef8816882543926a9b13c184d3c57988c171c41d2051ba66",
+    "re/automation/CaptureTools/Catalogue/Fusion/CompileFusion.py": "814e55f24d42aeaa84c72859b80466e7331660b1a637b68d5f7f24214cb2751e",
+    "re/automation/CaptureTools/Catalogue/Fusion/ExpectRecipe.py": "7e777e469015c3d8a21fafc2e6dd8e703e2f51815b75c3a6071f0a0acb8484de",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionBatch.py": "5739f1c2076bdcc38aea490ae1be4088beba0d14fc913c7ab8a18d75337c32d4",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionCases.py": "56635fffd54abaa40aa5da3866ccdb590f59eb61e4ecf6af70e7fa266656dcc4",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionEdits.py": "b5d899acd97bd0a52db5b752241b18b09533e51dee2540536d9b6648f90dc24e",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionExpected.py": "3158b14c7dca066368ab9600e08d23c064545acbabade080d012d90bba2bf00d",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionInputs.py": "7acb5508ae1b761df87bc31d8d3f8425720ca2af2dd8c343751a8d2428fbe872",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionParams.py": "0d78c6d4f7ace8a3b22ab49202354a895631d2363a740e95eab3aa35304d7811",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionRecipes.py": "50d55b9fb8966e3bb8063a1fcb0c3f2f87cec97f93656de93aeff0ec70d3ee5b",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionSketch.py": "74cd6018514ae49cec940e071c8f91f7db9dd43a4bbee6153ef13fb1da49852f",
+    "re/automation/CaptureTools/Catalogue/Fusion/VerifyReport.py": "39965c05a906f111fcceb8b32d281a146827ebf6195077e938faa057b78886be"
+  },
+  "exports": {
+    "ActContrast-00-current.f3d": "f47f06f09e33e9e219fe6c0994d1ed3865b406ee00630e95aaa5dc1aac00ad15",
+    "ActContrast-01-noop.f3d": "dfd198e37c52d4cf47cd88fdd309961fb79c9baec14ad3a4dda09cbe90115c47",
+    "ActContrast-02-value-edit.f3d": "ff776af75f4223f17499742aaed3d6f0902f8a7e5065229800d386dcab2e5819",
+    "ActContrast-03-restored.f3d": "30ac62248f916f583572d6e8ea4d8221a1b0dd125caf28bc1d2398d0d90bd1b2",
+    "ActContrast-04-restored-reopened.f3d": "bca39bb21048e04b6480bb57aca5ff6278fb19aa91a692d9addad55a6c5632f7"
+  },
+  "external_evidence": {
+    "area_report": "42dadf8203b5c990e1042317dc56abe333f971db560d5e98256afc0509761ce8",
+    "capture_receipt": "3d359128011f8420e2618404ef196d26f9f40baa2a725ce08495aada25e8583a",
+    "capture_report": "d76cee709831fd24c98a20570ad0d529b0c0dad7765afbf94f8aa05efe395956",
+    "initial_assessment": "74cd17bc2eaf3846d0e9052b305ec9ca16a3f3aea307b8adf1472eba582f7386",
+    "remote_preservation": "62a3f2b7ec56137b3a317de67c40ef6ce0656a9456f979bbe57d1a5b3f96918e",
+    "root_driver": "91311ba75c47b0bbc633a227e9c762b1d50334bec77c1841c1bfe725181c5fdd",
+    "root_revalidation": "f1ecb0ef9467f8b61a8420c82b22dc3dce6f6f18b65499f2d58240dbe70e085e"
+  },
+  "manifest_sha256": "8dc7366b0fda3d603b54387274298d678f41f8b616ba046d280ee098557a979a",
+  "schema": 1,
+  "tools": {
+    "ProcessChecks.py": "79992221bbe0f24409bdafdca0b29457c10288f866cee7187886d694ed0a8969",
+    "VerifyAdmission.py": "c113f237189e77366f6187f80478a40098fd1861b6541d0ec023c70987774eb6"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://help.solidworks.com/2022/english/api/swconst/SolidWorks.Interop.swconst~SolidWorks.Interop.swconst.swRefPlaneReferenceConstraints_e.html?id=2.10.1.634",
+      "supports": "public API constraint domain is a bitmask: distance8, optionFlip256",
+      "limits": "does not establish the serialized member encoding or selected source ownership"
+    },
+    {
+      "url": "https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IRefPlaneFeatureData.html?id=2.2.1.307",
+      "supports": "public plane interface distinguishes constraint-based planes and offset-distance references",
+      "limits": "source graph still requires actual loader-qualified class/owner proof"
+    }
+  ],
+  "current_2026_direct_pages": "returned generic shell without API content; not used as support",
+  "native_calls": 0
+}
