@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "original_claimed_receipt": {
+    "path": "EnumRepair/ProcessChecks.json",
+    "sha256": "e2be29e888ce8a27ab520b364e18483757f1f23d23c8d5353b83175132b071b6",
+    "size_bytes": 14016,
+    "exact_bytes_available": false
+  },
+  "reason": "An independent root rerun used the former in-place checker output and replaced the first enum receipt. The first receipt cannot be restored exactly; it is not reconstructed or claimed present.",
+  "replacement_root_receipt": {
+    "path": "EnumRepair/RootProcessChecks.json",
+    "external_original": "/private/tmp/KitFusionMoveEnumRootProcessChecks20261204.json",
+    "sha256": "5eb651ada9947d3275de5df6a75c9ec23a8281f5d85d24fe8295ab5e8efb9eba"
+  },
+  "current_reproduction_receipt": "EnumRepair/ReproProcessChecks.json",
+  "historical_move33_manifest_and_receipts_unchanged": true
+}

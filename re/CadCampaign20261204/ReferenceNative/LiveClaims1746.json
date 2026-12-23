@@ -1,0 +1,211 @@
+{
+  "observed_utc": "2026-12-04T17:44:03.151486+00:00",
+  "verified_claims": 16,
+  "parent_verified_in_progress": true,
+  "rows": [
+    {
+      "scope_id": "sw:family:reference:reference-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVQQ",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:reference:reference-axis",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVPw",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:reference:reference-point",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVVA",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:reference:coordinate-system",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVWI",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:reference:center-of-mass-reference",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVW0",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:reference:bounding-box",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVXo",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:reference:mate-reference",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVZU",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:planes:coincident-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVc8",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:planes:offset-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVdM",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:planes:mid-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVdY",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:planes:angled-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVfU",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:planes:parallel-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVhU",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:planes:perpendicular-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVhs",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:planes:tangent-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVh8",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:planes:projected-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVjs",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "sw:family:planes:view-parallel-plane",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhMcVmM",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high; CadCampaign20261204",
+      "runner": "OpenAI",
+      "dispatch": "feat/cad-decoding-campaign-20261204-1144; root native owner THY-PC; re/CadCampaign20261204/CapturePlan.json",
+      "dependencies": null
+    },
+    {
+      "scope_id": "CadCampaign20261204",
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhOa644",
+      "status": "In Progress",
+      "assignees": [
+        "jdharcourt"
+      ],
+      "agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+      "runner": "OpenAI",
+      "dispatch": "Root owns native oracle; SW terminal evidence retained, busy/profile/semantic repairs parallel; Fusion typed API codec committedcd2dbb45d, strict feature semantics open",
+      "dependencies": "Semantic decoding active: SOLIDWORKS midplane/offset intent fixed and checked on120 native archives; bidirectional30 and full-Brep120 verification active. Fusion operation/scale/seed semantics verified in recorded samples; all18 final bodies now have measured planar or axial geometry evidence. Full field domains, same-family holdouts,308 automation gaps and native output acceptance remain open;0 complete features;no PR"
+    }
+  ]
+}

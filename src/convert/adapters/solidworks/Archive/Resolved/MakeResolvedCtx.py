@@ -17,6 +17,12 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Patterns.PatLay
     KPatSchemas,
     KPatVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayouts import (
+    KSavedAuxTypes,
+    KSavedLayouts,
+    KSavedSchemas,
+    KSavedVirtuals,
+)
 from convert.adapters.solidworks.Archive.Bodies.NewBodyUsage import NewBodyUsage
 from convert.adapters.solidworks.Archive.Maps.MapSnapshot import MapSnapshot
 from convert.adapters.solidworks.Archive.Resolved.FindModelRoot import FindModelRoot
@@ -30,6 +36,7 @@ def MakeResolvedCtx(
     UsageValue: BodyUsage | None,
     *,
     PartPattern: bool = False,
+    ReadSource: bool = False,
 ) -> BodyContext:
     UsageValue = NewBodyUsage(VersionValue, UsageValue)
     if set(LinkContext) != {
@@ -49,23 +56,37 @@ def MakeResolvedCtx(
         raise BodyUnsupported(
             "resolved context does not match the inherited ordinary model"
         )
-    if LinkContext["cmgr_f658"] != 0:
+    SuffixValue = LinkContext["cmgr_f658"]
+    if SuffixValue not in (0, 1) or (SuffixValue and not ReadSource):
         raise BodyUnsupported(
             "ordinary resolved graph has an unsupported manager suffix"
         )
-    FlagsValue = dict(LinkContext)
-    if PartPattern:
-        FlagsValue["part_local_pattern"] = 1
     return BodyContext(
         VersionValue,
-        dict(KResolvedLayouts) | dict(KPatFields) if PartPattern else KResolvedLayouts,
         (
-            dict(KResolvedVirtuals) | dict(KPatVirtuals)
+            KResolvedLayouts | KPatFields
             if PartPattern
-            else KResolvedVirtuals
+            else KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts
         ),
-        dict(KResolvedSchemas) | dict(KPatSchemas) if PartPattern else KResolvedSchemas,
+        (
+            KResolvedVirtuals | KPatVirtuals
+            if PartPattern
+            else KResolvedVirtuals | KSavedVirtuals if ReadSource else KResolvedVirtuals
+        ),
+        (
+            KResolvedSchemas | KPatSchemas
+            if PartPattern
+            else (
+                KResolvedSchemas | KSavedSchemas | KSavedAuxTypes
+                if ReadSource
+                else KResolvedSchemas
+            )
+        ),
         UsageValue,
-        FlagsValue=FlagsValue,
+        FlagsValue={
+            **LinkContext,
+            "resolved_saved_layout": int(ReadSource or PartPattern),
+            "part_local_pattern": int(PartPattern),
+        },
         PartRootValue=OwnerValue,
     )

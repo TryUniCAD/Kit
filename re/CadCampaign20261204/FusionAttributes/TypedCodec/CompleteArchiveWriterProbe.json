@@ -1,0 +1,72 @@
+{
+  "scope": "offline existing source-to-source EmitParsed availability probe; not a new neutral writer or native acceptance",
+  "results": [
+    {
+      "input": "HoleBaseline.f3d",
+      "read_emit_read": true,
+      "original_sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "emitted_sha256": "4d3992595b5d5f6b97add2ed3851d86c1a8c2a596e11ce0c903f7377b18d3c35",
+      "zip_bytes_equal": false,
+      "members_equal": false,
+      "missing_members": [],
+      "extra_members": [],
+      "different_members": [
+        "FusionAssetName[Active]/ProteinAssets.BlobParts/ProteinAsset.ce256b4d-87fc-4eeb-a5f3-d7445658115c.protein"
+      ],
+      "native_acceptance": false,
+      "remaining_opaque_record_group_bytes": 0
+    },
+    {
+      "input": "ChamferBaseline.f3d",
+      "read_emit_read": true,
+      "original_sha256": "928a87a7f6c8fe9d5576d745cb5421194da76b3b35077347c1c175a050854b11",
+      "emitted_sha256": "4961299facb55904bbbeae0023aece3d17e97d94e6d309b5a7935ceac94925e8",
+      "zip_bytes_equal": false,
+      "members_equal": false,
+      "missing_members": [],
+      "extra_members": [],
+      "different_members": [
+        "FusionAssetName[Active]/Breps.BlobParts/BREP.985532ad-1a9a-491c-9fbb-823d8a5c6faf.smb",
+        "FusionAssetName[Active]/ProteinAssets.BlobParts/ProteinAsset.8c103b75-f007-4ea0-9495-5578828210f4.protein"
+      ],
+      "native_acceptance": false,
+      "remaining_opaque_record_group_bytes": 0
+    },
+    {
+      "input": "MoveBodyBaseline.f3d",
+      "read_emit_read": true,
+      "original_sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd",
+      "emitted_sha256": "8a912b4aeb69145ace217e1ef2a90d371727bf20d1799ba97915b5cc84131c4d",
+      "zip_bytes_equal": false,
+      "members_equal": false,
+      "missing_members": [],
+      "extra_members": [],
+      "different_members": [
+        "FusionAssetName[Active]/Breps.BlobParts/BREP.897bd885-4c96-4e1d-86a9-d94188fbeef6.smb",
+        "FusionAssetName[Active]/ProteinAssets.BlobParts/ProteinAsset.44418077-0355-4bda-bb10-dbe430b98aa8.protein"
+      ],
+      "native_acceptance": false,
+      "remaining_opaque_record_group_bytes": 0
+    },
+    {
+      "input": "PatternLinearBaseline.f3d",
+      "read_emit_read": true,
+      "original_sha256": "fceb4d7d4c1ca62000746bd95adaaf551457ba656b78f22500b11bb69b86c149",
+      "emitted_sha256": "01f973240766062e030b9cec55c24e2dc73e13029bbb0d13ab27be64cf0b964b",
+      "zip_bytes_equal": false,
+      "members_equal": false,
+      "missing_members": [],
+      "extra_members": [],
+      "different_members": [
+        "FusionAssetName[Active]/ProteinAssets.BlobParts/ProteinAsset.b377411f-8350-432f-afbe-7201d2321ff9.protein"
+      ],
+      "native_acceptance": false,
+      "remaining_opaque_record_group_bytes": 0
+    }
+  ],
+  "unqualified_carriers": [
+    "changed material protein members",
+    "changed BRep history members",
+    "all other carrier semantics not established by a zero record Group.Opaque count"
+  ]
+}

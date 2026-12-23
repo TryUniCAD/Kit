@@ -50,9 +50,11 @@ def CheckFocused(Files, Decode, Summary, ZstdLibrary):
             BulkData, Records, Features, Member, Members, Stream["body_blob_bindings"]
         )
         if Summary in Stream:
-            assert Result == Stream[Summary], Filename
+            if not (Result == Stream[Summary]):
+                raise AssertionError(Filename)
         else:
-            assert not Result["decoded"] and not Result["unresolved"], Filename
+            if not (not Result['decoded'] and (not Result['unresolved'])):
+                raise AssertionError(Filename)
         Count += len(Result["decoded"])
     return Count
 
@@ -64,25 +66,32 @@ def CheckArcs(Parsed, Graph, Start, Finish):
     for EdgeIndex in Graph["edge_indices"]:
         Edge = Records[EdgeIndex]["tokens"]
         CurveIndex = Edge[8]["value"]
-        assert CurveIndex >= 0
+        if not (CurveIndex >= 0):
+            raise AssertionError('Focused verification failed')
         Curve = Records[CurveIndex]
         if Curve["name"] != "ellipse-curve":
             continue
         NormalX, NormalY, NormalZ = Curve["tokens"][4]["value"]
         RefX, RefY, RefZ = Curve["tokens"][5]["value"]
-        assert abs(NormalX) + abs(NormalZ) + abs(RefY) < 1e-9
-        assert isclose(abs(NormalY), 1.0, abs_tol=1e-9)
-        assert Curve["tokens"][6]["value"] == 1.0
+        if not (abs(NormalX) + abs(NormalZ) + abs(RefY) < 1e-09):
+            raise AssertionError('Focused verification failed')
+        if not (isclose(abs(NormalY), 1.0, abs_tol=1e-09)):
+            raise AssertionError('Focused verification failed')
+        if not (Curve['tokens'][6]['value'] == 1.0):
+            raise AssertionError('Focused verification failed')
         Lower, Upper = Edge[4]["value"], Edge[6]["value"]
         Middle = (Lower + Upper) / 2
         RadialX = cos(Middle) * RefX + sin(Middle) * NormalY * RefZ
         RadialZ = cos(Middle) * RefZ - sin(Middle) * NormalY * RefX
         Phase = atan2(RadialZ, RadialX)
         Offset = (Phase - (Start + Finish) / 2 + pi) % (2 * pi) - pi
-        assert isclose(abs(Upper - Lower), Finish - Start, abs_tol=1e-9)
-        assert abs(Offset) < 1e-9
+        if not (isclose(abs(Upper - Lower), Finish - Start, abs_tol=1e-09)):
+            raise AssertionError('Focused verification failed')
+        if not (abs(Offset) < 1e-09):
+            raise AssertionError('Focused verification failed')
         Count += 1
-    assert Count == 4
+    if not (Count == 4):
+        raise AssertionError('Focused verification failed')
 
 
 # saved reference sectors verify the decoder without sharing the source branch computation
@@ -98,17 +107,21 @@ def CheckRevolves(ZstdLibrary, CheckKit=False):
         Result = decode_basics(FilePath, ZstdLibrary, AllowPlaneLimits=True)
         (Stream,) = Result["streams"]
         Summary = Stream["revolve_reconstruction"]
-        assert not Summary["unresolved"], (Name, Summary["unresolved"])
+        if not (not Summary['unresolved']):
+            raise AssertionError((Name, Summary['unresolved']))
         (Reconstruction,) = Summary["decoded"]
         Evidence = Reconstruction["plane_limit_evidence"]
-        assert len(Evidence["source_plane_radial_roots_radians"]) == PlaneCount, Name
+        if not (len(Evidence['source_plane_radial_roots_radians']) == PlaneCount):
+            raise AssertionError(Name)
         Expected = tuple(map(radians, Degrees))
         for Angle, Target in zip(
             Evidence["source_directed_interval_radians"], Expected
         ):
-            assert isclose(Angle, Target, abs_tol=1e-9), Name
+            if not (isclose(Angle, Target, abs_tol=1e-09)):
+                raise AssertionError(Name)
         Proof = Reconstruction["native_cache_geometry_corroboration"]
-        assert Proof["complete_bundle_residual_raw"] < 1e-8, Name
+        if not (Proof['complete_bundle_residual_raw'] < 1e-08):
+            raise AssertionError(Name)
         Cache = Reconstruction["history_blob_member"]
         Parsed = inspect_asm(
             read_members(FilePath, ZstdLibrary, MemberSuffixes=(Cache,))[Cache]
@@ -118,7 +131,8 @@ def CheckRevolves(ZstdLibrary, CheckKit=False):
             for Graph in decode_topology(Parsed)["body_graphs"]
             if Graph["body_index"] == Reconstruction["asm_body_index"]
         )
-        assert Graph["counts"] == Proof["counts"], Name
+        if not (Graph['counts'] == Proof['counts']):
+            raise AssertionError(Name)
         CheckArcs(Parsed, Graph, *Expected)
         (Feature,) = (
             Feature for Feature in Stream["features"] if Feature["kind"] == "Revolve"
@@ -127,11 +141,13 @@ def CheckRevolves(ZstdLibrary, CheckKit=False):
             CheckKitRev(
                 FilePath, ZstdLibrary, Feature, Parsed, Graph, Expected, Reconstruction
             )
-        assert Feature.pop("revolve_reconstruction") == Reconstruction
+        if not (Feature.pop('revolve_reconstruction') == Reconstruction):
+            raise AssertionError('Focused verification failed')
         Stream["revolve_reconstruction"] = Original["streams"][0][
             "revolve_reconstruction"
         ]
-        assert Result == Original, Name
+        if not (Result == Original):
+            raise AssertionError(Name)
 
 
 # the sdk definition must survive json and match independently evaluated cache arcs
@@ -146,62 +162,54 @@ def CheckKitRev(
     if ZstdLibrary is not None or not hasattr(ZipModule, "ZIP_ZSTANDARD"):
         Codec = Partial(InflateZstd, library_path=ZstdLibrary)
     Document = ReadFusionDoc(FilePath, InflateZstd=Codec)
-    assert CadDocument.from_json(Document.to_json()) == Document
+    if not (CadDocument.from_json(Document.to_json()) == Document):
+        raise AssertionError('Focused verification failed')
     CheckKitBody(Document, Graph, Reconstruction)
     (StepValue,) = (
         Value for Value in Document.feature_timeline if Value.kind.value == "revolution"
     )
     Definition = StepValue.definition
-    assert isinstance(Definition, PlaneRevolve)
+    if not (isinstance(Definition, PlaneRevolve)):
+        raise AssertionError('Focused verification failed')
     Actual = Definition.StartRadians, Definition.EndRadians
-    assert all(
-        isclose(Value, Target, abs_tol=1e-9) for Value, Target in zip(Actual, Expected)
-    )
+    if not (all((isclose(Value, Target, abs_tol=1e-09) for Value, Target in zip(Actual, Expected)))):
+        raise AssertionError('Focused verification failed')
     CheckArcs(Parsed, Graph, *Actual)
     Selections = {Value.id: Value for Value in Document.selections}
     Controls = NativeFeature["revolve"]
-    assert (
-        int(Selections[Definition.AxisSelectionId].provenance.native_id)
-        == Controls["axis_selection_record_object_id"]
-    )
-    assert tuple(
-        int(Selections[Identity].provenance.native_id)
-        for Identity in Definition.PlaneSelectionIds
-    ) == tuple(
-        Controls[Side]["selection_record_object_id"]
-        for Side in ("side_one", "side_two")
-        if Side in Controls
-    )
+    if not (int(Selections[Definition.AxisSelectionId].provenance.native_id) == Controls['axis_selection_record_object_id']):
+        raise AssertionError('Focused verification failed')
+    if not (tuple((int(Selections[Identity].provenance.native_id) for Identity in Definition.PlaneSelectionIds)) == tuple((Controls[Side]['selection_record_object_id'] for Side in ('side_one', 'side_two') if Side in Controls))):
+        raise AssertionError('Focused verification failed')
 
 
 # the neutral body must match the mapped result without reusing cached topology
 def CheckKitBody(Document, Graph, Reconstruction):
     (Body,) = Document.bodies
     Model = Document.brep
-    assert Model is not None and not Model.GetErrors(frozenset((Body.id,)))
+    if not (Model is not None and (not Model.GetErrors(frozenset((Body.id,))))):
+        raise AssertionError('Focused verification failed')
     (BrepBody,) = Model.bodies
-    assert BrepBody.design_body_id == Body.id
-    assert (
-        int(Body.provenance.native_id) == Reconstruction["source_native_body_object_id"]
-    )
-    assert Body.attributes["fusion.geometry_source"] == "source_profile_revolve"
+    if not (BrepBody.design_body_id == Body.id):
+        raise AssertionError('Focused verification failed')
+    if not (int(Body.provenance.native_id) == Reconstruction['source_native_body_object_id']):
+        raise AssertionError('Focused verification failed')
+    if not (Body.attributes['fusion.geometry_source'] == 'source_profile_revolve'):
+        raise AssertionError('Focused verification failed')
     for NameValue in ("vertex", "edge", "face", "shell"):
-        assert (
-            getattr(Body.topology, f"{NameValue}_count") == Graph["counts"][NameValue]
-        )
+        if not (getattr(Body.topology, f'{NameValue}_count') == Graph['counts'][NameValue]):
+            raise AssertionError('Focused verification failed')
     Source = Reconstruction["derived_geometry"]
-    assert isclose(Body.topology.volume, Source["volume_cm3"] * 1000, rel_tol=1e-9)
-    assert isclose(
-        Body.topology.surface_area, Source["surface_area_cm2"] * 100, rel_tol=1e-9
-    )
+    if not (isclose(Body.topology.volume, Source['volume_cm3'] * 1000, rel_tol=1e-09)):
+        raise AssertionError('Focused verification failed')
+    if not (isclose(Body.topology.surface_area, Source['surface_area_cm2'] * 100, rel_tol=1e-09)):
+        raise AssertionError('Focused verification failed')
     Bounds = Body.topology.bounding_box
     for BoundName in ("minimum", "maximum"):
         Position = getattr(Bounds, BoundName)
         Expected = Source["component_axis_aligned_bounds_cm"][BoundName]
-        assert all(
-            isclose(Value, Target * 10, rel_tol=1e-9, abs_tol=1e-8)
-            for Value, Target in zip((Position.x, Position.y, Position.z), Expected)
-        )
+        if not (all((isclose(Value, Target * 10, rel_tol=1e-09, abs_tol=1e-08) for Value, Target in zip((Position.x, Position.y, Position.z), Expected)))):
+            raise AssertionError('Focused verification failed')
 
 
 # oracle sectors exercise target order and branches beyond the tracked fixtures
@@ -229,7 +237,8 @@ def CheckPlaneRule():
         Expected = tuple(map(radians, Sector))
         for Order in (Roots, list(reversed(Roots))):
             for Actual, Target in zip(SelectPlaneSpan(Order), Expected):
-                assert isclose(Actual, Target, abs_tol=1e-9), Angles
+                if not (isclose(Actual, Target, abs_tol=1e-09)):
+                    raise AssertionError(Angles)
 
 
 # a captured legacy record exercises the observed extension and rejects unknown bytes
@@ -260,17 +269,13 @@ def CheckParamLayout(ZstdLibrary):
         Modified = Data[:RoleOffset] + ByteValue + Data[RoleOffset:]
         Decoded, Rejected = decode_stream(Modified, (Extended,))
         if ByteValue == b"\0":
-            assert not Rejected
-            assert Decoded == [
-                dict(
-                    Angle,
-                    role_offset=RoleOffset + 1,
-                    value_offset=Angle["value_offset"] + 1,
-                    expression_metadata_hex=Angle["expression_metadata_hex"] + "00",
-                )
-            ]
+            if not (not Rejected):
+                raise AssertionError('Focused verification failed')
+            if not (Decoded == [dict(Angle, role_offset=RoleOffset + 1, value_offset=Angle['value_offset'] + 1, expression_metadata_hex=Angle['expression_metadata_hex'] + '00')]):
+                raise AssertionError('Focused verification failed')
         else:
-            assert not Decoded and len(Rejected) == 1
+            if not (not Decoded and len(Rejected) == 1):
+                raise AssertionError('Focused verification failed')
 
 
 if __name__ == "__main__":
@@ -281,24 +286,10 @@ if __name__ == "__main__":
     CheckPlaneRule()
     CheckParamLayout(Options.zstd_library)
     CheckRevolves(Options.zstd_library, Options.kit)
-    assert (
-        CheckFocused(
-            ShellFiles,
-            decode_shell_reconstruction,
-            "shell_reconstruction",
-            Options.zstd_library,
-        )
-        == 13
-    )
-    assert (
-        CheckFocused(
-            ExtrudeFiles,
-            decode_plane_extrusion_reconstruction,
-            "plane_extrusion_reconstruction",
-            Options.zstd_library,
-        )
-        == 3
-    )
+    if not (CheckFocused(ShellFiles, decode_shell_reconstruction, 'shell_reconstruction', Options.zstd_library) == 13):
+        raise AssertionError('Focused verification failed')
+    if not (CheckFocused(ExtrudeFiles, decode_plane_extrusion_reconstruction, 'plane_extrusion_reconstruction', Options.zstd_library) == 3):
+        raise AssertionError('Focused verification failed')
     print(
         "Verified 3 plane-limited Revolves, 15 Shell fixtures and 8 Extrude fixtures."
     )

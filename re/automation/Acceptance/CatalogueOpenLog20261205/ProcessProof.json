@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-05",
+  "base_revision": "06e2e13a98830960055fa486a1a28ba811324222",
+  "command": "python -B -m CaptureTools.Catalogue.SolidWorks.Telemetry.OpenLogProbe",
+  "exit_code": 0,
+  "wall_seconds": 22.392092399999456,
+  "native_cad_launched": false,
+  "writers": 8,
+  "records": 640,
+  "existing_record_preserved": true,
+  "per_writer_order": true,
+  "utf8_without_bom": true,
+  "external_lock_failure": "System.IO.IOException",
+  "primary_and_log_failure_preserved": true,
+  "incomplete_trailing_record_preserved_and_refused": true,
+  "all_owned_exits_confirmed": true,
+  "complete_compiler_input_hashes": {
+    "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs": "8364cfe13676da0348be33ac14d53faaef3a9c51a0dccac4089adafddc72c15a",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs": "c9e1b530b7c93c33b3f3d5fdef2ffdff44c0dff164b454c643448333eee72495",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/SolidOwner.cs": "501bea45b1bfe2cf4d2428d50f138b9c87febf56249e3e7c17d5547b926953b8",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/AnnularLifecycle.cs": "1fea1e97db6288a70ba17651a894e122f02e1cc414bd2c8ad321094a9ebe8b90",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs": "80bec27f2c811493175a8cfa858dd6813e254d5173f7181b92a4aa904b54c745",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DesktopRetained.cs": "6094a618411334a51006b0bb0350c571a918d166714dfd86105fe57c984c45d7",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/OpenSketchRead.cs": "52b6d8b49d74238caeab52a89d6fa8089a44ecd6f9eb60e9bede1fc9dcc23951",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/PhaseTiming.cs": "00ad82882e96f2d74376ea6e1513fa8a8070f0d533df59529ae88ac3ff7b8463",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileContours.cs": "53a33ff503e0f37cd31f09c9af14483999d71b5c020ae704f05fe7d98d81edcc",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramBatch.cs": "2f113b3023c12e2a911271fa3c4d0ed2af0e8dda71c3d08a165eaa1a44782bef",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs": "56e17b502a7c7c2ee2afbbed1c7caa73990a920b107d51b4a5cedc245634b9d9",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs": "b59574ac4b13e0fa91534e2b87a044e53f7a02a98212d793df2c7433e9db83ea",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramFrame.cs": "ad593d7514b58c6d2dd63cf86afc85570db72ee670934141accac3c8736b8f4d",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs": "c7734e40f45a6776e4c173b4db5b9c9228af91328f25883dfc241549973abc57",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramPhases.cs": "33bfcdf0dc7d63fb6324be0c825246b0192ec3e89e2ec84b6c2da06b2b3ff94d",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramProfile.cs": "847566dd62f10a56c917d7db973f238d0b53dbd2128685b7b726844a6c756c1d",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RevolveProgram.cs": "9251645bb71d9c42403746a2f979b823b015e40ff37176d34da41f4c8445e72a",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RoutineServer.cs": "ce41d1227ccdc6b5404ca5487a89b6d8bda4efcb13670f631f9b34c171d01aad"
+  },
+  "proof_source_hashes": {
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Telemetry/OpenLogPeer.ps1": "26ae7102267be99e3a3d40be6588ffda7489fd4940fc982bdc2b4d40f3323f76",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Telemetry/OpenLogProbe.py": "85400f40b6fccb3f6b3fecd420f6c56b7ecbdb571d4d2748b37f67c7952c068f"
+  },
+  "prior_proofs": [
+    {
+      "outcome": "fixture failed while reading its own exclusively held file",
+      "observed_tool_wall_seconds": 9.2554754
+    },
+    {
+      "outcome": "append concurrency and external failure proof passed",
+      "wall_seconds": 8.972181400000409
+    },
+    {
+      "outcome": "fixture assumed aggregate outer message contained inner text",
+      "outcome_limit": "inner exception types were preserved; fixture corrected to inspect inner messages"
+    },
+    {
+      "outcome": "primary and log failure proof passed",
+      "wall_seconds": 9.686563900000692
+    }
+  ],
+  "limitations": [
+    "controlled logging proof does not establish native crash prevention",
+    "interprocess order follows mutex acquisition; each writer order is preserved",
+    "external nonparticipating writers or file aliases remain outside the named mutex contract"
+  ]
+}

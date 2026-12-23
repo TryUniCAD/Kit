@@ -1,0 +1,120 @@
+{
+  "model_calls": 0,
+  "native_calls": 0,
+  "python": "3.14.6 (main, Jul 23 2026, 14:51:00) [Clang 22.1.3 ]",
+  "runs": [
+    {
+      "case": "Discovery",
+      "expected_returncode": 0,
+      "grid": "baseline",
+      "mode": "discovery",
+      "passed": true,
+      "plan_sha256": "f059801c919b4233cdb3e71818051a7b9d64900554553053c5efc74416465cca",
+      "returncode": 0,
+      "samples": 6,
+      "scope_ids": [
+        "api:adsk.fusion.ChamferFeature",
+        "api:adsk.fusion.HoleFeature",
+        "api:adsk.fusion.MoveFeature",
+        "api:adsk.fusion.OffsetFacesFeature",
+        "api:adsk.fusion.RectangularPatternFeature"
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ca8ff34746960aaec836f4956e2f41e162b6a486c9183c12444839296e11ce0d"
+    },
+    {
+      "case": "Qualification",
+      "expected_returncode": 0,
+      "grid": "three-values",
+      "mode": "qualification",
+      "passed": true,
+      "plan_sha256": "95a684fabb643b81b9fd5a0100870049865d7868798ee8ed2121246b9c6841b3",
+      "returncode": 0,
+      "samples": 6,
+      "scope_ids": [
+        "api:adsk.fusion.CircularPatternFeature",
+        "api:adsk.fusion.ScaleFeature"
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8608c883523cd0a64980c397504bd894b2767a10224a5c70ba15452d91990da1"
+    },
+    {
+      "case": "Holdout",
+      "expected_returncode": 0,
+      "grid": "three-values",
+      "mode": "holdout",
+      "passed": true,
+      "plan_sha256": "844fcf73c243e8d408e47d356c21bdffe422d7440d68a344fa9f7a818513d1cc",
+      "returncode": 0,
+      "samples": 3,
+      "scope_ids": [
+        "api:adsk.fusion.MirrorFeature"
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "949f7bc015b2673f9fcd96653adf9c2756c20e0da8a47316b5833f31b3fcb801"
+    },
+    {
+      "atomic_refusal": true,
+      "case": "UnsupportedVariant",
+      "diagnostic": "catalogue run refused: fusion recipe implements only its written XY baseline variant",
+      "expected_returncode": 1,
+      "grid": "baseline",
+      "mode": "discovery",
+      "passed": true,
+      "returncode": 1,
+      "stderr_sha256": "92a15a744ee778ddc60afe3b238e10c7adf2982d17ccc5fb33fec96e0109cb59",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "atomic_refusal": true,
+      "case": "WrongMode",
+      "diagnostic": "catalogue run refused: feature has no executable authoring recipe in the selected capture mode",
+      "expected_returncode": 1,
+      "grid": "baseline",
+      "mode": "holdout",
+      "passed": true,
+      "returncode": 1,
+      "stderr_sha256": "ac2369269bb8c0a6d815c52ff314680f2c841e72dcac2a222b684a23c02dd477",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "atomic_refusal": true,
+      "case": "FractionalCount",
+      "diagnostic": "catalogue run refused: fusion pattern count must be an integer",
+      "expected_returncode": 1,
+      "grid": "baseline",
+      "mode": "qualification",
+      "passed": true,
+      "returncode": 1,
+      "stderr_sha256": "1054a6f13a0afebf1b796a57241778929f4d54058f154a21278c93a93414ac79",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "atomic_refusal": true,
+      "case": "ChangedProgram",
+      "diagnostic": "catalogue run refused: fusion compiled program differs from exact recipe recomputation",
+      "expected_returncode": 1,
+      "grid": "baseline",
+      "mode": "discovery",
+      "passed": true,
+      "returncode": 1,
+      "stderr_sha256": "aefbc1c6a7919d7ac7424db4a0059dc297435946084d5b7efa0ee367ef0084d6",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "atomic_refusal": true,
+      "case": "Discovery",
+      "diagnostic": "catalogue run refused: cannot construct three legal values for pattern-linear count",
+      "expected_returncode": 1,
+      "grid": "three-values",
+      "mode": "discovery",
+      "passed": true,
+      "returncode": 1,
+      "stderr_sha256": "014b6fc8166761219d8681cec518c8e5573c68bbaf2fa4e1305f392f39b7cc18",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schema": 1,
+  "source_revision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "status": "passed"
+}

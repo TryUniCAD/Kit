@@ -1,0 +1,130 @@
+{
+  "all_after_bytes_equal": true,
+  "before_actual_generator_outputs": 19,
+  "before_proof": "BeforeReconstruction.json",
+  "before_total_view_files_compared": 22,
+  "freshness_check_passed": true,
+  "generated_outputs_reconstructed": 19,
+  "generator_dependencies_unchanged": true,
+  "no_generated_files_copied_from_aggregate": true,
+  "reconstructed_outputs": [
+    {
+      "bytes": 2270,
+      "path": "Documentation/Planning/Generated/Manifest.json",
+      "sha256": "5906ab409f58abcb700588a20fe8494f15b93d390bc38dbfe734c2b0c2bae7e5",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 50447,
+      "path": "Documentation/Planning/Generated/Tasks.jsonl",
+      "sha256": "175fd02f2a19d457f2bf7cfe3e501ff17ddb13065f193f1e49ad8c6d935695ac",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 217368,
+      "path": "Documentation/Planning/Generated/Claims.jsonl",
+      "sha256": "18c90a920d1f6d09cf8472801277ecfcdd6121330c480cc5434a813233ffa1cd",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 42084,
+      "path": "Documentation/Planning/Generated/StatusAudit.json",
+      "sha256": "b45b7b209eb960ff50a27ec8e1c898d8c805909cbcc0eab9e760c1796122fa2c",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 6191468,
+      "path": "Documentation/Planning/Generated/NativeInventory.jsonl",
+      "sha256": "307b7ec243d59c62809af290b340876a32e48ab4e29128268c37b675ae6af119",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 367,
+      "path": "Documentation/Planning/Generated/Coverage.json",
+      "sha256": "a0ff0fb2877fb3d66e511e0a17e30b6fb3014834cefa3dd9cf4024174a51e771",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 6304111,
+      "path": "Documentation/Planning/Generated/Scopes.jsonl",
+      "sha256": "8566cd2d9349721c9ba2ff1d072cf5f6463609d7849577ce65d4c146128e3182",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 79648,
+      "path": "Documentation/Planning/Generated/Tasks.md",
+      "sha256": "707a01c7ddd514ed2cb341d288e5658d544cf68bc0abf2919bdcda9dccddb201",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 710622,
+      "path": "Documentation/Planning/Generated/Features.md",
+      "sha256": "76b244482f7973d8534c25c395013d7fe50c9bd2f49504c709220ec4eff4c321",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 12807,
+      "path": "Documentation/Planning/Generated/Dependencies.mmd",
+      "sha256": "571caaca0703dd132064ee446557de6036d1044fadebe66be7db5b4ba8d798ad",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 19431,
+      "path": "Documentation/Planning/Generated/Gantt.svg",
+      "sha256": "ea247298795bad6fcfb3b2e449076b28fcb1c611bb469f10c2e3e6060ee92ad8",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 13165,
+      "path": "Documentation/Planning/Generated/Gantt.md",
+      "sha256": "bd88dcb0f6a3ec95edce7f4ade8ee4e01f757ead2a535b87ccaad041edd20cd2",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 28149,
+      "path": "Documentation/Planning/Generated/Deliveries.md",
+      "sha256": "56dd23b9645020ac42a62597ed09bef08447f2e5bc32a6386d5da69660654aed",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 134,
+      "path": "Documentation/Planning/Generated/Calendar.md",
+      "sha256": "edb926d608edc55ddf4ee8c435a607bdb9a836150acb78318c4ce3e12fbaeed6",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 19561,
+      "path": "Documentation/Planning/Generated/Gantt.html",
+      "sha256": "19da028bbf9e4d27d49894ca42071e1d98f427b09701a7a237e35c0d5607066b",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 52781,
+      "path": "Documentation/Planning/Generated/DependencyTiers.svg",
+      "sha256": "1636782986f211a857896ef41b5c8d1c7728cb3269f456e7699ed94176c03e15",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 8237519,
+      "path": "Documentation/Planning/Generated/BoardData.json",
+      "sha256": "176ece7bf61de182fde552ab0edb973d7bc61c031d765a6a132c3860ce299ec9",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 8237541,
+      "path": "Documentation/Planning/Generated/BoardData.js",
+      "sha256": "669a7337c9faa8af80d1481339f975263044692ef8cbb9f7a763d7f9b6a92f3a",
+      "trusted_reconstruction_byte_equal": true
+    },
+    {
+      "bytes": 482,
+      "path": "Documentation/Planning/Generated/Board.html",
+      "sha256": "7157ab63a60d9c5d66d56a1b1deb5f871cd3cafb6fbacbf417d1138e21e7aa54",
+      "trusted_reconstruction_byte_equal": true
+    }
+  ],
+  "schema_version": 1,
+  "trusted_generator_root": "/private/tmp/KitCadPlanningTrustedMain734",
+  "trusted_main": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "unchanged_trusted_bundle_assets": 3
+}

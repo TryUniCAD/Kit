@@ -1,7 +1,7 @@
 from types import MappingProxyType
 
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Patterns.PatOnlyField import (
-    PatOnlyField,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBodyRules import (
+    SavedBodyRules,
 )
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
@@ -61,11 +61,9 @@ KMaterialFields = MappingProxyType(
                 "Array",
                 "f2b0",
                 "i32",
-                BodyValue=(
-                    PatOnlyField(
-                        NativeField("Scalar", "v", "i32"),
-                        "alternate moDisplayItem_c.Serialize f2b0",
-                    ),
+                BodyValue=SavedBodyRules(
+                    (NativeField("Scalar", "v", "i32"),),
+                    (NativeField("Fail", "alternate moDisplayItem_c.Serialize f2b0"),),
                 ),
                 CountValue="n2b0",
                 ModeValue="Positive",

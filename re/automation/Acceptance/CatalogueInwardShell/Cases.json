@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "solidworks",
+      "feature": "family:prismatic:shell",
+      "parameters": {
+        "thickness_mm": 0.5
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:prismatic:shell",
+      "parameters": {
+        "thickness_mm": 1
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:prismatic:shell",
+      "parameters": {
+        "thickness_mm": 1.75
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:prismatic:shell",
+      "parameters": {
+        "thickness_mm": 3
+      }
+    }
+  ]
+}

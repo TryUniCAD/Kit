@@ -12,7 +12,7 @@ param(
     [Parameter(Mandatory)] [string]$OutputDirectory,
     [Parameter(Mandatory)] [string]$InteropAssembly,
     [Parameter(Mandatory)] [string]$ExecutablePath,
-    [Parameter(Mandatory)] [ValidateSet('first', 'second')] [string]$Phase,
+    [Parameter(Mandatory)] [ValidateSet('first', 'second', 'annular-restore', 'annular-reopen')] [string]$Phase,
     [switch]$CompileOnly,
     [switch]$Batch,
     [string]$QueueDirectory,
@@ -48,7 +48,12 @@ $ProgramSources = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Program
 Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring/SolidWorksCapture.cs'),
     (Join-Path $PSScriptRoot 'ConfiguredCapture.cs'),
     (Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources) -ReferencedAssemblies @($Interop.FullName, 'System.Core.dll', $WebExtensions)
-if ($QueueDirectory) {
+$Annular = $Phase -in @('annular-restore', 'annular-reopen')
+if ($Annular -and ($Batch -or $QueueDirectory)) {
+    throw 'The annular continuation requires its own single-case native phases.'
+}
+if ($Annular) { [SolidWorksCapture]::CheckAnnularConfiguration($CaseFile) }
+elseif ($QueueDirectory) {
     if ($SourceRevision -cnotmatch '^[0-9a-f]{40}$' -or
         (Resolve-Path -LiteralPath $QueueDirectory).Path -cne $Destination) { throw 'Invalid routine queue identity.' }
 }
@@ -65,17 +70,23 @@ $Native = $null
 $ExitObserved = $false
 $ForcedCleanup = $false
 $Failure = $null
+$RpcLost = $false
+$OracleBusy = $false
+$ExistingProcesses = @()
+$UnrelatedUnchanged = $true
 . (Join-Path $PSScriptRoot 'StartOwnedSolid.ps1')
 $FrameHandle = 0
 try {
     try { $Acquired = $Mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $Acquired = $true }
-    if (-not $Acquired) { throw 'The shared SOLIDWORKS oracle is owned by another operation.' }
-    if (Get-Process -Name SLDWORKS -ErrorAction SilentlyContinue) {
-        throw 'Preserve the existing SOLIDWORKS session and use an idle native host.'
+    if (-not $Acquired) {
+        $OracleBusy = $true
+        throw 'The shared SOLIDWORKS oracle is owned by another operation.'
     }
+    $ExistingProcesses = @(Get-Process -Name SLDWORKS -ErrorAction SilentlyContinue |
+        Sort-Object Id | ForEach-Object { '{0}:{1}' -f $_.Id, $_.StartTime.ToUniversalTime().ToFileTimeUtc() })
     $Native = Start-OwnedSolid -Executable $Executable -Destination $Destination -Phase $Phase
     $Created = $Native.StartTime.ToUniversalTime().ToFileTimeUtc()
-    if (@(Get-Process -Name SLDWORKS -ErrorAction SilentlyContinue).Count -ne 1 -or
+    if ($Native.HasExited -or
         $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -ne $Created) {
         throw 'The application identity changed before authoring.'
     }
@@ -94,19 +105,40 @@ try {
         }
         $FrameHandle = [long]$Receipt.frame_handle
     }
-} catch { $Failure = $_ } finally {
+} catch {
+    $Failure = $_
+    for ($Cause = $_.Exception; $null -ne $Cause; $Cause = $Cause.InnerException) {
+        # RPC server unavailable, call failed, call failed before execution, disconnected, server died with or without execution.
+        if ($Cause.HResult -in @(-2147023174, -2147023170, -2147023169, -2147417848, -2147418105, -2147418094)) {
+            $RpcLost = $true
+            break
+        }
+    }
+} finally {
     if ($null -ne $Native) {
         $NativeExit = Wait-OwnedExit -Process $Native -Created $Created -AllowClose ($null -eq $Failure) -FrameHandle $FrameHandle
         $ExitObserved = $NativeExit.Observed
         if (-not $ExitObserved -and $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -eq $Created) {
-            $Native.Kill()
-            $ForcedCleanup = $Native.WaitForExit(10000)
+            try {
+                $Native.Kill()
+                $ForcedCleanup = $Native.WaitForExit(10000)
+            } catch {
+                if (-not $Native.WaitForExit(0)) { throw }
+                $ExitObserved = $true
+            }
         }
         $ProcessId = $Native.Id
+        $RemainingProcesses = @(Get-Process -Name SLDWORKS -ErrorAction SilentlyContinue |
+            Where-Object { $_.Id -ne $ProcessId } | Sort-Object Id |
+            ForEach-Object { '{0}:{1}' -f $_.Id, $_.StartTime.ToUniversalTime().ToFileTimeUtc() })
+        $UnrelatedUnchanged = ($ExistingProcesses -join ',') -ceq ($RemainingProcesses -join ',')
         $Native.Dispose()
         if (-not (Test-Path -LiteralPath $Destination)) { [IO.Directory]::CreateDirectory($Destination) | Out-Null }
         $OwnerPath = Join-Path $Destination ($Phase + '-owner.json')
         $Owner = [ordered]@{ phase = $Phase; pid = $ProcessId; created = $Created; owned_process_exit_observed = $ExitObserved; forced_owned_cleanup = $ForcedCleanup }
+        $Owner.existing_processes_before = $ExistingProcesses
+        $Owner.existing_processes_after = $RemainingProcesses
+        $Owner.unrelated_processes_preserved = $UnrelatedUnchanged
         $Owner.window_close_requested = $NativeExit.CloseRequested
         if ($null -ne $NativeExit.CloseError) { $Owner.window_close_error = $NativeExit.CloseError }
         $OwnerJson = ($Owner | ConvertTo-Json -Compress) + [Environment]::NewLine
@@ -117,5 +149,20 @@ try {
     if ($Acquired) { $Mutex.ReleaseMutex() }
     $Mutex.Dispose()
 }
+if (-not $UnrelatedUnchanged) { throw 'The unrelated SOLIDWORKS process inventory changed during authoring.' }
+if ($OracleBusy) {
+    [Console]::Error.WriteLine('The shared SOLIDWORKS oracle is owned by another operation.')
+    exit 73
+}
+if ($RpcLost -and ($ExitObserved -or $ForcedCleanup) -and -not $QueueDirectory) {
+    [Console]::Error.WriteLine("SOLIDWORKS COM/RPC session lost: " + $Failure.Exception.ToString())
+    exit 71
+}
 if ($null -ne $Failure) { throw $Failure }
-if (-not $ExitObserved) { throw 'The owned SOLIDWORKS process did not exit normally.' }
+if (-not $ExitObserved) {
+    if ($ForcedCleanup -and -not $QueueDirectory) {
+        [Console]::Error.WriteLine('SOLIDWORKS shutdown grace expired; terminated owned application.')
+        exit 72
+    }
+    throw 'The owned SOLIDWORKS process did not exit normally.'
+}

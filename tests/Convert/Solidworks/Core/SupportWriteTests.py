@@ -35,14 +35,16 @@ from tests.Convert.Solidworks.Core.RejectWrites import RejectWrites
 @TestMark.parametrize("IsNested", (False, True))
 @TestMark.parametrize("RelabelSource", (False, True))
 def TestSupportGate(
-    TmpPath: FilePath, NativePath: str, SupportSources: tuple[str, ...],
-    IsNested: bool, RelabelSource: bool
+    TmpPath: FilePath,
+    NativePath: str,
+    SupportSources: tuple[str, ...],
+    IsNested: bool,
+    RelabelSource: bool,
 ) -> None:
     Marked = OpenDocument(KRootPath / "re/automation/PairedCaptures" / NativePath)
     assert Marked.metadata.get(KResearchReadStatus) != "unqualified"
     assert any(
-        Sketch.attributes.get("support_plane_source")
-        in SupportSources
+        Sketch.attributes.get("support_plane_source") in SupportSources
         for Sketch in Marked.sketches
     )
     if RelabelSource:
@@ -57,11 +59,24 @@ def TestSupportGate(
     SourcePath = TmpPath / "Source.json"
     _ = SourcePath.write_text(Document.to_json(), encoding="utf-8")
     Document = OpenDocument(SourcePath)
+    ErrorText = (
+        "SOLIDWORKS part text properties are unavailable for writing"
+        if SupportSources == (KArchiveSupport,) and not IsNested and not RelabelSource
+        else "unqualified SOLIDWORKS sketch support"
+    )
     TargetPath = TmpPath / "Public.json"
     _ = TargetPath.write_bytes(b"existing public destination")
-    with RaisesError(ValueError, match="unqualified SOLIDWORKS sketch support"):
+    with RaisesError(ValueError, match=ErrorText):
         _ = WriteDocument(Document, TargetPath, overwrite=True, validate=False)
-    with RaisesError(ValueError, match="unqualified SOLIDWORKS sketch support"):
+    with RaisesError(ValueError, match=ErrorText):
         _ = ConvertFile(SourcePath, TargetPath, overwrite=True)
     assert TargetPath.read_bytes() == b"existing public destination"
-    RejectWrites(Document, TmpPath, "unqualified SOLIDWORKS sketch support")
+    RejectWrites(
+        Document,
+        TmpPath,
+        (
+            "native-only feature definitions cannot be exported"
+            if ErrorText.startswith("SOLIDWORKS part text")
+            else ErrorText
+        ),
+    )

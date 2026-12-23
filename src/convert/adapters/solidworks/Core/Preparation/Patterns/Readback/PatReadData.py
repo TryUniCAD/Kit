@@ -13,7 +13,7 @@ def IsPatWrite(Document: CadDocument) -> bool:
 
 # the dedicated pattern writer also recompares snapshots requested without derived geometry
 def IsPatRead(Document: CadDocument) -> bool:
-    return IsPatWrite(Document) and IsColdRead(Document, NeedBrep=False)
+    return IsPatWrite(Document) and IsColdRead(Document)
 
 
 # round trips use a verified cold projection while fresh authored models keep their own name

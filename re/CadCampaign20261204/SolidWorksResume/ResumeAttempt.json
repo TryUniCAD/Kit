@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-04T14:54:44.707110+00:00",
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "status": "external_oracle_mutex_blocked_again_before_dispatch",
+  "initial_probe": {
+    "observed_utc": "2026-12-04T14:52:45.782517+00:00",
+    "oracle_mutex_free": true,
+    "solidworks_running": false,
+    "sha256": "b580b2cb2fa74ed9ce35f900947411be090bfcdaf0676e5d9b10f0a868fb5ecb"
+  },
+  "controller_job_states": {
+    "failed": 2,
+    "waiting_application": 3,
+    "waiting_evidence": 55
+  },
+  "capture_batches": [
+    {
+      "id": "catalogue-capture-batch:00d498e3f231c97b0eda1f65f4f605c4709d0fc22afe1d5c8fdeb2181b748717",
+      "state": "failed",
+      "attempts": 3,
+      "reason": "lease or execution timeout expired"
+    },
+    {
+      "id": "catalogue-capture-batch:4deb5333d1bb3504ee7761b499dff6414d98fa66685647b0597f239e6d5dc574",
+      "state": "waiting_application",
+      "attempts": 0,
+      "reason": "prerequisites changed"
+    },
+    {
+      "id": "catalogue-capture-batch:599a015b0ed527e33b62e9933e804cc6537a4e44160198a30f60496de8190ed0",
+      "state": "waiting_application",
+      "attempts": 0,
+      "reason": "prerequisites changed"
+    },
+    {
+      "id": "catalogue-capture-batch:d5ed2230c335aaad57413188153e71b2faaad0659b3ee96ce96ce396ae5199be",
+      "state": "failed",
+      "attempts": 3,
+      "reason": "runner exited with status 1"
+    },
+    {
+      "id": "catalogue-capture-batch:e05c5b0a74fe8e943bc96058b21c68758fa7419941e0bf51454d4514ec143103",
+      "state": "waiting_application",
+      "attempts": 0,
+      "reason": "prerequisites changed"
+    }
+  ],
+  "resume_command": [
+    "python",
+    "re/automation/InferenceGrid/RunFeatureCatalogue.py",
+    "--directory",
+    "TASK_RUN_d1",
+    "--resume",
+    "--native-ready",
+    "--max-seconds",
+    "7200"
+  ],
+  "resume_result": {
+    "dispatch": false,
+    "error": "external oracle mutex became occupied; no launch",
+    "raw_error_sha256": "6277c65edd3a22a001d9769257e7667ba7041316617368ae4b45cc128a569641"
+  },
+  "native_calls": 0,
+  "new_native_archives": 0,
+  "fully_decoded_features": 0,
+  "source_or_plan_changed": false,
+  "attempt_budgets_changed": false,
+  "competing_operations_preserved": true,
+  "raw_evidence_storage": "private external task evidence directory",
+  "next": "Coordinate exclusive shared-oracle window before canonical resumption; failed exhausted capture batches also require a supported fresh retry preparation without deleting history"
+}

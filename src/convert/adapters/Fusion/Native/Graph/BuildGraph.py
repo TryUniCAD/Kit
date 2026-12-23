@@ -1,3 +1,4 @@
+from convert.adapters.Fusion.Native.Graph.CheckSavedScale import CheckSavedScale
 from convert.adapters.Fusion.Native.Graph.DesignNames import DesignNames
 from convert.adapters.Fusion.Native.Graph.NativeGraph import NativeGraph
 from convert.adapters.Fusion.Native.Graph.NativeNode import NativeNode
@@ -30,6 +31,7 @@ def BuildGraph(Value: DocumentModel) -> NativeGraph:
             ClassGuid = Groups[0].ClassGuid.upper()
             Schema = Catalog.get(ClassGuid)
             if Schema is not None:
+                CheckSavedScale(Segment.Metadata, Schema, Groups)
                 ClassName = Schema.NameValue
             elif ClassGuid in Names:
                 ClassName = Names[ClassGuid]

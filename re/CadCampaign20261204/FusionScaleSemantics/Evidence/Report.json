@@ -1,0 +1,168 @@
+{
+  "all_comparisons_passed": true,
+  "all_repeat_decodes_deterministic": true,
+  "cases": 2,
+  "fully_decoded_features": 0,
+  "native_report": {
+    "application_build": "2706.1.17",
+    "plan_sha256": "37161cb17e66b601439f8ef3e708c0958f9d253988fabd4845a438943f34e3de",
+    "sha256": "97796bad39efe882bd4bfff17bc2b1e9852f5f8efaf34ac8ca6e2b0f3d747c39",
+    "source_revision": "3a1eff0113583a06d2643123d658958191ac0004",
+    "status": "complete"
+  },
+  "native_semantic_comparisons": 114,
+  "outputs": [
+    {
+      "path": "ScaleBodyBaseline.json",
+      "sha256": "f6103432caf2804b41a079b86fd9221027253982e83a86c3c575bc5a5583bc72"
+    },
+    {
+      "path": "ScaleBodyEditScaleFactor.json",
+      "sha256": "65e895dbbc383c6b79859d04c81aec68d12ec3335f04ce647bc3319926a12ea8"
+    }
+  ],
+  "schema_version": 1,
+  "source_pins": [
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/Decode.py",
+      "sha256": "c80da52ac234d919f0ca827a71ea0c93c016e034244b9f6ee88a7c6743278787"
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionScaleSemantics/NativeTruth.json",
+      "sha256": "17a0dbfd4cdabd564e1d52d53dfa83a5dd2b1c2c7b8361fc1a5c0df2bafd7c93"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/BodyInput.py",
+      "sha256": "4c202895f2180aad75498956096758f211cfbdb23a2bdf781d9496da3540db12"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/BodyInputProject.py",
+      "sha256": "fff11ab5bca55439c0ca6f67859a4c7913493d1855eb67a0371a2dea81c8aeb8"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/CombineInputs.py",
+      "sha256": "2823e2f1c9a601673c916aa441f07b349c05f048d2b1a1a1ae943bc09e7a01ba"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/CutInputs.py",
+      "sha256": "525680274cb1967e98406c1ebfa64cddf4b83095cae934b384491637ea290bae"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/HistoricalPick.py",
+      "sha256": "bbbd73367cc234602047a0dcf1dde83905a17c8b9b94c606a5778268df6e31b0"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/InputContext.py",
+      "sha256": "90e36b26eaaf6205eacef4b5423797557af117e2debbda19248184480999528d"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/InputReaders.py",
+      "sha256": "33194c223d70d5a7cc241e97290700b73cdd1890c484883afec915f55296a1b1"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/InputRefs.py",
+      "sha256": "e15d0a2d8892573c0ad2e11834326bc83e4092ef755f3d084d5124902f1077c9"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/InputStep.py",
+      "sha256": "aa6105059a2a94a60e39c5c41ce8b6b55137a7b601244ff03ff947b2adeedc6c"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/MirrorInputs.py",
+      "sha256": "b0ad33d56ceacd6246071215f9d4ec57e0f2cdf2b76ed1a1ee3065fed28415d3"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/ProxyInputCheck.py",
+      "sha256": "4be0c32b252f551fc3c9240c3af11f33e66bfaf740530e2ac5a12aa2cc3c98db"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/ScaleControls.py",
+      "sha256": "a7c5e1721684e94346696d2a6b4c246f8053582888830e0d364f5820da77c464"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/ScaleInputs.py",
+      "sha256": "afebedc116fbdf5d9e541ae04ff39cc819a96edcd139ee5c9fd87038f9552411"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/ShellInputs.py",
+      "sha256": "b856ef0506b4bbcd66051553628957862d3d0126a759d0b19eb09a63bc6ffdc6"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/SourceBody.py",
+      "sha256": "da22673c1bc681f4e01934a1c9aa65152e42bf67f8afb2984859e35922e594cd"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/DocumentRead.py",
+      "sha256": "42991df1efab65556214f5783fa58eb4abfadf3a323f1051b47138b2acfbe5bb"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/Scales/ConstructionCenter.py",
+      "sha256": "d9da086d8159a3e4c6f82b3aebd51b0cb55977b4a31010c0d987788e64380a6b"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/Scales/OriginCenter.py",
+      "sha256": "e2f19bfc3bbf3f24d6514bbcb5d5fcdcf681e0248009a7bb9f8edd745e3359c5"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/Scales/PointBackend.py",
+      "sha256": "45d83fb35cf4d88acdb1e586fa9d87bd5e91270bea7912626cfd1e320941f2e5"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/Scales/PointCollection.py",
+      "sha256": "f69b5966ac45642797f38b18a6eba3439ad4395ea30f7e362d84ef837b91abee"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/Scales/ScaleBodies.py",
+      "sha256": "d51c2d96ff86e4bb18fa99983c26ee93fcddc480b2b662927113a4f1d7686881"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/Scales/ScaleCenter.py",
+      "sha256": "707619c8f3b97a32a95715c0ffa90c49063a522e0dcd205ce4f584923bfed948"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/Scales/ScaleFactorIds.py",
+      "sha256": "73ad2a3043c5f4b9789e1b4fc834c620a89fbc87d87f2d3054ce258cdf0df1f2"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/Scales/ScaleInputsPlan.py",
+      "sha256": "b3d4cf3578908baec853dbc4f2413cc0760449e7b5972a542b3a6683d537db0c"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/Scales/ScaleProject.py",
+      "sha256": "b960d4aaf2439afc155f4cefd56e0d8b6e4713c23c140b220be40678e032a51a"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/Scales/ScaleSeed.py",
+      "sha256": "c3864d53023a8b42f7efec6b92fa545eaafcbbd90589555679456a8d56f03e80"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/Scales/ScaleSnapshot.py",
+      "sha256": "d24a6f60d877776712a13122a3c26f19cd3f17c8148e9206787277ad9042a305"
+    },
+    {
+      "path": "src/convert/Formats/Fusion/Scales/SketchCenter.py",
+      "sha256": "09b63bb4289107b70187c6c3471b51ecfabf1d4f8cd0b713a1f7545b865f5745"
+    }
+  ],
+  "source_revision": "32797e732f19658ae9aeb2e5c13068b8864ed8e6",
+  "source_state": "working tree pins authoritative",
+  "status": "scale_stage_verified_partial_document",
+  "strict": [
+    {
+      "exit_code": 1,
+      "input": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d",
+      "output_created": false,
+      "partial_requested": false,
+      "stderr": "{\"error\": \"ValueError\", \"message\": \"Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 304\"}\n",
+      "stdout": ""
+    },
+    {
+      "exit_code": 1,
+      "input": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d",
+      "output_created": false,
+      "partial_requested": false,
+      "stderr": "{\"error\": \"ValueError\", \"message\": \"Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 304\"}\n",
+      "stdout": ""
+    }
+  ]
+}

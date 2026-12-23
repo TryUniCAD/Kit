@@ -1,0 +1,115 @@
+{
+  "accepted_prior19_source_files_unchanged": true,
+  "act_investigation_owner": "/root/sw_semantic_correlate",
+  "completed_features": 0,
+  "files": {
+    "Documentation/Changes/Conversion/Fusion/History/FusionStrictMoveBaseline.md": {
+      "sha256": "7bf28f6de4ad04e620bea94a851df962d28c3c1ba559898b89ab27d710e42cac",
+      "size_bytes": 2367
+    },
+    "Documentation/Gotchas/Conversion/Fusion/History/MoveSeedPreservesUnderconstraint.md": {
+      "sha256": "44432eea7f6d2bfc418dc979be9cd486ca0d702a81877066cc44876e2d4057a4",
+      "size_bytes": 1290
+    },
+    "Documentation/Gotchas/Conversion/Fusion/Snapshots/MoveSnapshotRolesUsePassiveOwnership.md": {
+      "sha256": "ac720a412ebfc270943b5deaf57736a031ceae7ff4542877d1f1e5aca46bc435",
+      "size_bytes": 1463
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/ActCursor.json": {
+      "sha256": "dd7b17a9ada8e5aec68adf81049f7148178804b70f767ba9ae6a23775d2ad1d7",
+      "size_bytes": 16013
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/CliChecks.json": {
+      "sha256": "4c96da3a3bd6558ea0c9cb27216d76a2699e857d3feb2aafbaac717f3683f729",
+      "size_bytes": 2058
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/MoveBodyBaseline.StrictDocument.json": {
+      "sha256": "5c6a75081ecd3d43022b2bf5a0f7fecc7833b20da531e5ab0e89248fc8c3fa25",
+      "size_bytes": 12466684
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/ProbeActCursor.py": {
+      "sha256": "ab9c0bfd842a3ddca843c2dcd99031510163f2604764cf72524ae5d86644581b",
+      "size_bytes": 4562
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/ProbeSnapshotRoles.py": {
+      "sha256": "76f0460765333c613b8e0e9747108a13925f77ca398dd693c8f6805f898166ec",
+      "size_bytes": 6246
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/ProcessChecks.json": {
+      "sha256": "c2388cacd647081baa4c2be8650290f8c4af1a7dd2daeca0f52057dae7b58d3d",
+      "size_bytes": 6977
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/README.md": {
+      "sha256": "e1eb318730db516d051e04a1b13164a0b507caef8a1910febb7bd25f733f30de",
+      "size_bytes": 5416
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/RunStrictChecks.py": {
+      "sha256": "7cf5c7864cae0965e4089f4cdbea4031842cc6668087239cb80f2b6af0df37e2",
+      "size_bytes": 2992
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/SnapshotRoles.json": {
+      "sha256": "555f4d9b1c0873e7b054d3c9ff966ae9807bdc2b68b47645293ca70f4deefcf7",
+      "size_bytes": 6561
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/SourcePins.json": {
+      "sha256": "ed996bbabb86444b0ae3f60430597ecdda6fb9d013a697b78afce274b74ac6f4",
+      "size_bytes": 514657
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/StrictSemanticReport.json": {
+      "sha256": "4dc7164004da4184453550c7e386b2b03ffbaf68acf9a133ad696d08f0f639da",
+      "size_bytes": 7656
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/StrictGate/VerifyStrict.py": {
+      "sha256": "e2c8f13c807d133287dae67b316c5d85b0aff850c9b479a24ec5d56d87f5c12b",
+      "size_bytes": 4546
+    },
+    "src/convert/adapters/Fusion/Native/Moves/CheckMoveAttrs.py": {
+      "sha256": "2a5bd51a954d2755bfc39fed9d5f20b10e4d7272cd0eb31592226961031444c7",
+      "size_bytes": 4423
+    },
+    "src/convert/adapters/Fusion/Native/Moves/CheckMoveAux.py": {
+      "sha256": "5f2741e7ebcec2bf3c3e9cfbe3ec42c0f8ff5041e0bdca31b277016648e9bf12",
+      "size_bytes": 10852
+    },
+    "src/convert/adapters/Fusion/Native/Moves/CheckMoveGraph.py": {
+      "sha256": "37f3c639fedefa1a687219b68e2cfd63b656b818188e4a6dcd8a0765db0e7ff8",
+      "size_bytes": 18269
+    },
+    "src/convert/adapters/Fusion/Native/Moves/CheckMoveSketch.py": {
+      "sha256": "7ffa3d0651758fa9f3bacba3ac7933f4e268bcca61db8d92a127d37c7b820418",
+      "size_bytes": 10415
+    },
+    "src/convert/adapters/Fusion/Native/Moves/ProjectMove.py": {
+      "sha256": "c09ec9c8315bcb125bdc9810569571e12f0833690defe96ea0537bce0517533a",
+      "size_bytes": 3325
+    },
+    "src/convert/adapters/Fusion/Native/Moves/SelectMove.py": {
+      "sha256": "38be88594274f8c6c591141dc942fcce102ba5ebcb44d2256ca61d0ce2ef1d96",
+      "size_bytes": 2049
+    },
+    "src/convert/adapters/Fusion/Native/Projection/ProjectVendor.py": {
+      "sha256": "54123e7d2fbc4a5d6ce6c9746291af59abca0aaf85955e57e4a55cb6e48b8a5b",
+      "size_bytes": 1488
+    },
+    "tests/Convert/Api/MoveStrictProjectionTests.py": {
+      "sha256": "01978b1d0e551751c89287558a3bc1e31f588d7c2591c8b50d66c01d0e6810c5",
+      "size_bytes": 6976
+    },
+    "tests/Convert/Api/MoveStrictSourceTests.py": {
+      "sha256": "fd5c0e30bff4419d07e83b23e9202c6ea96c40e7c706967451ccef5421cd2e25",
+      "size_bytes": 4992
+    }
+  },
+  "owner": "/root/sw_busy_repair",
+  "schema": 1,
+  "scope": "strict Move closed baseline; edited ACT tail unqualified",
+  "strict_archives_admitted": 1,
+  "test_head": "365ba3be9b9420572fad9895c472ecdbf9f74a50",
+  "unclaimed": [
+    "edited ACT tail",
+    "same-family holdouts",
+    "wider Move modes",
+    "native writing",
+    "vendor conversion acceptance"
+  ]
+}

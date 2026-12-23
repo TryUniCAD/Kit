@@ -1,0 +1,127 @@
+{
+  "OriginalRawSHA256": "6856d282bea92967c68ae1e56664275ba4431596220e2bb55f9e0382a0215790",
+  "OriginalEncoding": "utf-8",
+  "OriginalLineEnding": "CRLF",
+  "Reconstruction": "UTF-8 json.dumps(Receipt, indent=2) plus final newline, replace LF with CRLF",
+  "CanonicalPayloadSHA256": "d9789455a6e77753957521d3fbe9d4fb99b4162b2c30fb1687b6c04d1668c798",
+  "Receipt": {
+    "schema": 1,
+    "host_build": "34.4.1.1011",
+    "source_revision": "0bcffa8",
+    "native_application_started": false,
+    "originals_changed": false,
+    "module": "sldapiu.dll",
+    "module_sha256": "0b49965b538d26d5b6520e9b73453181917e07557c41352687b4a4606c0ed5ca",
+    "interop": {
+      "Interface": "SolidWorks.Interop.sldworks.IDraftFeatureData2",
+      "Guid": "fd9b0999-d519-41ab-acaa-4f2adedd7015",
+      "AssemblySha256": "423c0fd109006a13700a7b4703b56200ccde38552c96c327af371921408d7477",
+      "Methods": [
+        {
+          "Name": "get_Type",
+          "Token": 100682177,
+          "Slot": 7
+        },
+        {
+          "Name": "GetFacesToDraftCount",
+          "Token": 100682186,
+          "Slot": 16
+        },
+        {
+          "Name": "IGetFacesToDraft",
+          "Token": 100682187,
+          "Slot": 17
+        },
+        {
+          "Name": "ISetFacesToDraft",
+          "Token": 100682188,
+          "Slot": 18
+        },
+        {
+          "Name": "get_FacesToDraft",
+          "Token": 100682189,
+          "Slot": 19
+        },
+        {
+          "Name": "set_FacesToDraft",
+          "Token": 100682190,
+          "Slot": 20
+        },
+        {
+          "Name": "GetPartingLinesCount",
+          "Token": 100682191,
+          "Slot": 21
+        },
+        {
+          "Name": "IGetPartingLines",
+          "Token": 100682192,
+          "Slot": 22
+        },
+        {
+          "Name": "ISetPartingLines",
+          "Token": 100682193,
+          "Slot": 23
+        },
+        {
+          "Name": "get_PartingLines",
+          "Token": 100682194,
+          "Slot": 24
+        },
+        {
+          "Name": "set_PartingLines",
+          "Token": 100682195,
+          "Slot": 25
+        }
+      ],
+      "NativeApplicationStarted": false
+    },
+    "vtable": "0x431f7310",
+    "rtti_owner": "auDraftFeatureData_c::XDispatch2",
+    "getter_methods": {
+      "GetFacesToDraftCount": {
+        "slot": 16,
+        "address": "0x429a45e0"
+      },
+      "GetPartingLinesCount": {
+        "slot": 21,
+        "address": "0x429a4950"
+      },
+      "FacesToDraft": {
+        "slot": 19,
+        "address": "0x429a5c20",
+        "population_helper": "0x429a6470"
+      },
+      "PartingLines": {
+        "slot": 24,
+        "address": "0x429a5ec0",
+        "population_helper": "0x429a6620"
+      }
+    },
+    "api_logging_labels": {
+      "0x431f79b0": "auDraftFeatureData_c::XDispatch2::GetFacesToDraftCount",
+      "0x431f7ac8": "auDraftFeatureData_c::XDispatch2::GetPartingLinesCount",
+      "0x431f7a58": "auDraftFeatureData_c::XDispatch2::get_FacesToDraft",
+      "0x431f7b70": "auDraftFeatureData_c::XDispatch2::get_PartingLines"
+    },
+    "confirmed_count_semantics": "Both count getters read exactly the same 16-bit count through the same object/member chain, without a draft-type branch; API logging label is their only semantic difference",
+    "array_semantics_limit": "Property getters use distinct entity-wrapping helpers; the inactive PartingLines array was not measured and must not be inferred empty or called for acceptance",
+    "verified_observations": 38,
+    "observation_comparison_sha256": "7fcfca3b1d008044695b4747681c96791115c36d2ceb6002b66ded95d2644a64",
+    "repair_candidate": "For neutral draft Type0 retain four exact typed source faces, neutral source identity and all geometry/options checks; require raw parting_line_count == faces_to_draft_count instead of guessed zero; retain raw observed4",
+    "repair_owner": "/root/resume_native",
+    "script_log_sha256": "fd075ef3ffcafdddac45e6ba200d477ad7a0dab9cf1c3c8610ce5b9b32ec36d9",
+    "independent_probe_sha256": "25bc0887e71c28caed357f5fa0b925ff9f433e3a789cc73a270b9f09423740c2",
+    "private_decompilation_sha256": {
+      "Private_429a45e0.c": "357d90956e856ce4b3394e10e6bef6e0037a72ac425849d254855a401c534a7b",
+      "Private_429a4950.c": "ee5f49a7dfc1adbcb75e5b0818643c019e24727340bdf518578f8859d5e9c40e",
+      "Private_429a5c20.c": "53094c6d49219efa5af773d6049ccdcdefca6ca9856620962ab112689c0d4fa6",
+      "Private_429a5ec0.c": "be7c0e89760e20a5f35345a5169c8799167e491244f53c8bce9089e3eadaf98c"
+    },
+    "private_artifacts_published": false,
+    "native_recapture": false,
+    "official_sources": [
+      "https://help.solidworks.com/2026/English/api/sldworksapi/SOLIDWORKS.Interop.sldworks~SOLIDWORKS.Interop.sldworks.IDraftFeatureData2~PartingLines.html",
+      "https://help.solidworks.com/2025/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IDraftFeatureData2_members.html"
+    ]
+  }
+}

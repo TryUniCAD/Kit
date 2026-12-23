@@ -1,0 +1,1676 @@
+{
+  "cases": [
+    {
+      "input_sha256": "ffca5d42506e8fbcb2c566c045ac92cebf0cac3e102af1f8b8649d80466c54dd",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/00-empty.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_309",
+        "body_chain": {
+          "actual_body_handle": 0,
+          "anchor_id": 315,
+          "body_uuid_sha256": "26c1ab536dd78c42f4eda798289b9b245ee8631169bc30a51a552e7ecab8ba9e",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "current_state": 5,
+            "kind": "PrismHistory",
+            "typed_identity_body_key": 0
+          },
+          "history_part_sha256": "711553300998439fa7f2586defe14ad9d8e54b5b92e3474091f36bf35139623c",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "3760b6f83a94b36f44b326438c7b1001962db3406e07ee9235b7fea352a93962",
+          "Geometry": "0d5bad98ec0e60af19e8c3e58790f27799c5e61c9ec5d47bfe37a9904d745a7a",
+          "PhysicalMaterial": "371bc0941c101f03350219299b1d30eccd6e8b18b4e285a247bdd52a521fbdcb",
+          "Properties": "1fa9745298b64590a84c7d8942c33763892d6d65e6c57dd6754618933dc8ca60"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 309,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "06976a54eddac3346a3478b959df64c7f990f46443aadfbaea370367488105f7",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/01-ascii.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_309",
+        "body_chain": {
+          "actual_body_handle": 0,
+          "anchor_id": 315,
+          "body_uuid_sha256": "8c508f14a39d50f87a78e35a19590aaa6371b359555ab1dd31d9baec5a1205c2",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "current_state": 5,
+            "kind": "PrismHistory",
+            "typed_identity_body_key": 0
+          },
+          "history_part_sha256": "27c3a581ca3f07b42b3a2d63313ff4793eb51fd8c9357c685f31c14e0ede7f43",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "7a4409144f2a8e02a9bd58b36587d62f953b34886372758f9016471f30ea1757",
+          "Geometry": "719a34c9e992e9057ead8a4ceac6de1b5f73304238737230bda88251d5d0f4da",
+          "PhysicalMaterial": "a0936160009c4b0ba25a9bc03efc5ee0f3d1b53c794140c51bfdfe573949bbe3",
+          "Properties": "8f955efd662e02de18f080c0208ddda2bd72b7c029fe387a0cb1e3eb688987b1"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 309,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "cbec1f7bec415b0fa21e8257e6561493f497b258e6ab725adcd047540a2f3a68",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/02-unicode.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_309",
+        "body_chain": {
+          "actual_body_handle": 0,
+          "anchor_id": 315,
+          "body_uuid_sha256": "4cc92ebe7213d3411f789ee32019c37e25eb1838a48b044888d5b548eeb6e301",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "current_state": 5,
+            "kind": "PrismHistory",
+            "typed_identity_body_key": 0
+          },
+          "history_part_sha256": "4ebe3879bf252737c9ae049fc454c98f9bcaf62f624e206735e5930180e1abaa",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "b8796638bdf49ef0a1a545284c80e33cf8cf9032225e5f8eddf06722752a1aca",
+          "Geometry": "59b4041b92894e77c77192191f6930957dde3309933c554224fdfd836d353224",
+          "PhysicalMaterial": "1ba6b83e7fedd237314fcfbacfc61a5fbebfc6f932c6209e17b5ed8bd627c3db",
+          "Properties": "9447272db5da890fe65f9a53bb8ddfbea8e3b930a5c697f149faf7cf40f7108b"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 309,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "1bd1dbb18b9be42fbcbca3d144531fe0db9bfdaae8b6bc5fbd930cc7ea396b90",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/03-empty-value.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_309",
+        "body_chain": {
+          "actual_body_handle": 0,
+          "anchor_id": 315,
+          "body_uuid_sha256": "84102e29e693539ba546df00bb34435a2e1b3ddbfdb5647e407e159fa11f1a65",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "current_state": 5,
+            "kind": "PrismHistory",
+            "typed_identity_body_key": 0
+          },
+          "history_part_sha256": "579d6d36a0b1f20a46acdaaa295968df987d6e463577e994fd56e814396031e1",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "c8f0a38c507064131bb7debeefa7c5d4c643f431224057766e1a8d18372d7122",
+          "Geometry": "89b9708574088c65530c5f5e881f6815a3b6a813762502160148fddc74c9acf9",
+          "PhysicalMaterial": "b73ca4a5c7b7a6f68b63f2be763e67ebc710c727fef8313826efda4a6cf911cf",
+          "Properties": "419a35b543902f63e315eac434901fcd4eae899dabdeec7d063c52b31e5e3d9b"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 309,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "def77cc6a54bbe1c5a9131cace07a5991a3a2c266e35e7cf00e92a53d53efda3",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/04-two-names.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_309",
+        "body_chain": {
+          "actual_body_handle": 0,
+          "anchor_id": 315,
+          "body_uuid_sha256": "4bf286b185f19e2f47775c0187b470ae56ac69c137fd5e464024871beafe5ff6",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "current_state": 5,
+            "kind": "PrismHistory",
+            "typed_identity_body_key": 0
+          },
+          "history_part_sha256": "b37956782abe54616b571efc4f83d55ed8561665c5a279d273997d060db81149",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "1bcbed131e8d8938508200cb7b48e99da26734b50b58caea7722aa6a02b3e828",
+          "Geometry": "06e481e1e8f0c0a8b28f150a4e4019479eba9b959890fd255e97738af99ad0ae",
+          "PhysicalMaterial": "2fe0c2c5d48e508f8c3cf704acf24ca47a9c98936fb24437e81e88c3bcbc45b2",
+          "Properties": "19f23733e3f14c3e407ca14cdd04416ff980b00bfb274e39776a82821fb3f68f"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 309,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "ddc3e7420fc4203cc79e22e24b00cb7e12ef864c85adcb918c80ddfd83540e8d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/05-two-groups.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_309",
+        "body_chain": {
+          "actual_body_handle": 0,
+          "anchor_id": 315,
+          "body_uuid_sha256": "1e498112705ba31302a3c568283d8e4851041f779d7e7df509eda185da2a21a5",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "current_state": 5,
+            "kind": "PrismHistory",
+            "typed_identity_body_key": 0
+          },
+          "history_part_sha256": "dfce8dc726d9f237269045db55a5e565f0302ed1012df579d9a5967697adc30b",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "27929852fa6331c69e0e5ca34148e1b718cbbfea3fff7c0de8a0b6f1fdf4a7d2",
+          "Geometry": "46bb613b2824bb413380c221024d50338a732806773e2bb01c67c71af959c1bc",
+          "PhysicalMaterial": "46bdd9363bd5ff36664cf1a95b945a0a7712a7db05ed456ea196b9f2d62056a0",
+          "Properties": "a60bc1f597ae9b3583d8c913f2e11f1689332c9cf93014f12354dedfbbdbc83d"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 309,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "9c9c1e7398953122c97ff6ee44554a488a977e10c9ea2a23c917c2f9999e4b11",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/06-delete.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_309",
+        "body_chain": {
+          "actual_body_handle": 0,
+          "anchor_id": 315,
+          "body_uuid_sha256": "2da655e90be94bb751b832c39264e5cb5825edd3f8ef16f67b3bc22751e7c0c8",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "current_state": 5,
+            "kind": "PrismHistory",
+            "typed_identity_body_key": 0
+          },
+          "history_part_sha256": "df53524492ae048c85072833857a7e27d949e6f8b55ae6052898cf977dd5e652",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "4edaaa7a4398e5d0deb598652e0491aaaf43979b3d989decd65bcb1785c2e9f8",
+          "Geometry": "36c1a84a062816bfc7a63f202f92d9b0bf76be554e4ae5c552508087c4458c83",
+          "PhysicalMaterial": "3b5ec8cb477ab2f3fec07f91ad801ed178984710c4b05028852245b1f1cb604c",
+          "Properties": "39c2e49a688adb9877f530f96e988c6f2d4e8d39b07f7b914fa019692f59c728"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 309,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "3ee6908f9a99dc02bd03cac9ddaa89fbf955b10131b65455a67b1d856047bad4",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/07-component.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_309",
+        "body_chain": {
+          "actual_body_handle": 0,
+          "anchor_id": 315,
+          "body_uuid_sha256": "768bcb9b26162ca6896120486c147d7baab53c5c213c6c74ee2ffb06bbd60ef8",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "current_state": 5,
+            "kind": "PrismHistory",
+            "typed_identity_body_key": 0
+          },
+          "history_part_sha256": "2c79ce9ea7b1e02621452a42e06589502015b3bfdbdf5b0773dd3d72591151f9",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "8451273c85c2486fc901f7ea016365ed438d8923b62483b7eb3de70b8b396bb9",
+          "Geometry": "de60dad656e1f2ae26e009d55c2c42ab1921dafdf14ac6ab793354b23f2ac084",
+          "PhysicalMaterial": "cbf18d96e6e74650a5480e87a43609a893b3c0e39beada508717ef4549ec8da1",
+          "Properties": "b6eb22a2412ade3c31e03b33c6c14d5434e13e5719dcbf92edbe3c98c44a40a9"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 309,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "db374973e9f50f8c91ce0af4f1ef5a6a7b706371e1a76e24ff8828fe59ec4d17",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/08-body.f3d",
+      "record_owner_closed": false,
+      "unresolved": "Unknown native Fusion entity class 77102857-FEA3-4B85-8608-3AEF9C8ABF37 in segment 0, object 343"
+    },
+    {
+      "input_sha256": "7d76fbaaa5d07bb587a9036016f36ade6ff02785d7079051870cc239c61b834d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/09-feature.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_309",
+        "body_chain": {
+          "actual_body_handle": 0,
+          "anchor_id": 315,
+          "body_uuid_sha256": "d1848fdfa2e2f3e6b466d579b3d94c21f1b7987c0a1f047f197f6c2a14281237",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "current_state": 5,
+            "kind": "PrismHistory",
+            "typed_identity_body_key": 0
+          },
+          "history_part_sha256": "86319cad3a44a5a86923656be382359a2a196730456948d686146a8979432653",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "5b5943e47d7bdd3eeefa20e70d54844f672c1e9fac7a9859e696c8d0481d5cda",
+          "Geometry": "9ddb962bfdd3ab6b978f12d821424212a5a0e3cf2bfda8cf0edaf2a9a6f9143e",
+          "PhysicalMaterial": "fb32602129f4a494e3b7053fc1a6a228bb227ff9da421ef878f02de28afa7f8f",
+          "Properties": "6acb9ffa48834d1061b9b93b25a42cfc90f7a6c1a94104c81ee4eebf52ba030b"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 309,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "ee5262263d3dda4177074c2e58c327976762db1669d341727760833eff13f14f",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/10-mixed-owners.f3d",
+      "record_owner_closed": false,
+      "unresolved": "Unknown native Fusion entity class 77102857-FEA3-4B85-8608-3AEF9C8ABF37 in segment 0, object 340"
+    },
+    {
+      "input_sha256": "7343f47fe17ae05cdbd8352f802523811ecf623783da18fe401b41c3e0268c72",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/11-mixed-delete-all.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_309",
+        "body_chain": {
+          "actual_body_handle": 0,
+          "anchor_id": 315,
+          "body_uuid_sha256": "d9c1d4b939eeca7cacafe352033f00c24b3785f76e62202477e5883fcae11bc5",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "current_state": 5,
+            "kind": "PrismHistory",
+            "typed_identity_body_key": 0
+          },
+          "history_part_sha256": "0e8ad354259a6b9f5beefe611634c83424faddd14c27f6ee4c57ec5bb73d4f40",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "fab02ce2d7b04785c11cfeaeb069babece684ebf3e423293c164bfcfb0aac10a",
+          "Geometry": "c0632cc3d722cd8410ca4d3e7b5a34cd8e0fdd9e028a6d38094d9746a9e41502",
+          "PhysicalMaterial": "55416dbd44356ca4a54635d5d61860cd0abf3b747b390be39d4d54a945c82626",
+          "Properties": "6b01a8b5f2131a89594451eeaeee17ff79740ce0a71bffcd4de66e6fb32a3dfd"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 309,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "a3ec47196d2ab430aa53bea7ddc928f8dc173bed9fd3bb454ccfb214100982bf",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/12-independent-unicode.f3d",
+      "record_owner_closed": false,
+      "unresolved": "Unknown native Fusion entity class 77102857-FEA3-4B85-8608-3AEF9C8ABF37 in segment 0, object 301"
+    },
+    {
+      "input_sha256": "10aa872219e230f812056081cb4d5ece80146d00c83644bed2fe75caa4400ec3",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/13-independent-repeated-key.f3d",
+      "record_owner_closed": false,
+      "unresolved": "Unknown native Fusion entity class 77102857-FEA3-4B85-8608-3AEF9C8ABF37 in segment 0, object 301"
+    },
+    {
+      "input_sha256": "234b4026d68b33bcefa6213ffadb4e31472cb92e1528e50f9434bf5d0627374c",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/14-component-two-groups.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_309",
+        "body_chain": {
+          "actual_body_handle": 0,
+          "anchor_id": 315,
+          "body_uuid_sha256": "074cecd7d675c9d1cadbfb63eed8385097aa59b075e87f4d8845b10c03ff2ce9",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "current_state": 5,
+            "kind": "PrismHistory",
+            "typed_identity_body_key": 0
+          },
+          "history_part_sha256": "e9676ac7da7fbcb5e753d55ba745761d644ab1760a83f0aa7a988301ce657dfd",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "fd791bc41a4b5203fb9a7b61c0f2f2a1eb5d176b34dd7143b5c590982b9fb5ab",
+          "Geometry": "c4b33cba42e4fbed185af82407308ec1b50aac9e1efb739eae4db63f16ea48ba",
+          "PhysicalMaterial": "85d9aa4881eac1e323c94a36b33671acfc61eea3e8a855793f990ddf67c91889",
+          "Properties": "c9348f01fd243e7494d6113f2a896dce864e595a69911ab72e3dc9ab39e9c77b"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 309,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "928a87a7f6c8fe9d5576d745cb5421194da76b3b35077347c1c175a050854b11",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/ChamferBaseline.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_296",
+        "body_chain": {
+          "actual_body_handle": 44,
+          "anchor_id": 302,
+          "body_uuid_sha256": "3c2b0dc05d7a1292d46e4519d677c4f51075f16299a7f00ca0f3439231a33e97",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "body_record": 1,
+            "body_slot": 1,
+            "current_state": 14,
+            "kind": "JournalModel"
+          },
+          "history_part_sha256": "8ebd86310d73a6aeb8f2c7dd549f0cf37b98ecbcbef0636d58f79f8b2bab4c1e",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "444b9f74a807ab8f225432826accac7e6df04d539477b2c7c88c8f3d5e87e4be",
+          "Geometry": "5774a42c146d38ce95a1b94a71d71b25d56e40280e1ff5a17e225af430b34bbd",
+          "PhysicalMaterial": "48a27635f543be0a235a75417d64934307d31a789c92287dac4c44c3bd7e6e1d",
+          "Properties": "022b2df254fce4cf2f8ca0a923f873259bc4fe26032f2c3060770264df0f85a8"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 296,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "b930f38b8b70a3b9d87a133f4343c3a1aaaa05fd679e8406f7c8247236c46877",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_296",
+        "body_chain": {
+          "actual_body_handle": 75,
+          "anchor_id": 302,
+          "body_uuid_sha256": "3c2b0dc05d7a1292d46e4519d677c4f51075f16299a7f00ca0f3439231a33e97",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "body_record": 1,
+            "body_slot": 1,
+            "current_state": 29,
+            "kind": "JournalModel"
+          },
+          "history_part_sha256": "e076e5b977788193db70bc461dc906a0ae6279623f2ddf1ecc93cca4fb25d82d",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 2,
+        "retained_tail_sha256": "198dea392afc21d070f8abfc7c06d11060f1b278e5d62501bd57f1159a72ebac",
+        "revision_role_value_hashes": {
+          "Appearance": "629dcc7bc1c9d7b819e9304f369faf441d6de8863447d74efcdfb210265eb43e",
+          "Geometry": "c3c14f06c2a3786a8b5fd899545113ec24103cb8780935c4b96bcb46daec3f5d",
+          "PhysicalMaterial": "48a27635f543be0a235a75417d64934307d31a789c92287dac4c44c3bd7e6e1d",
+          "Properties": "022b2df254fce4cf2f8ca0a923f873259bc4fe26032f2c3060770264df0f85a8"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 296,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "4ab716f36c4ecc2abf9549ad69dc6a377145358c30a52a26cc503bfd0acab7b1",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceYMm.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_296",
+        "body_chain": {
+          "actual_body_handle": 96,
+          "anchor_id": 302,
+          "body_uuid_sha256": "3c2b0dc05d7a1292d46e4519d677c4f51075f16299a7f00ca0f3439231a33e97",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "body_record": 1,
+            "body_slot": 1,
+            "current_state": 39,
+            "kind": "JournalModel"
+          },
+          "history_part_sha256": "2743d9688c25e858c81cf1cc1d037eb527a29334b4260d8965bdc443350ced88",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 2,
+        "retained_tail_sha256": "198dea392afc21d070f8abfc7c06d11060f1b278e5d62501bd57f1159a72ebac",
+        "revision_role_value_hashes": {
+          "Appearance": "fec60e58406d1c11f257b246f480a1f39123e93d42a78ffdafd6edcfecfae848",
+          "Geometry": "22e166e4f2ffc707d87966088d58c606b92d983ea19d872e246ed0ebdf6bef44",
+          "PhysicalMaterial": "48a27635f543be0a235a75417d64934307d31a789c92287dac4c44c3bd7e6e1d",
+          "Properties": "022b2df254fce4cf2f8ca0a923f873259bc4fe26032f2c3060770264df0f85a8"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 296,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_296",
+        "body_chain": {
+          "actual_body_handle": 1,
+          "anchor_id": 302,
+          "body_uuid_sha256": "eb94f634a8fae7c78c1821269809146335f9379538d3b92a40361a3cf68a8ad5",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "body_record": 1,
+            "body_slot": 1,
+            "current_state": 10,
+            "kind": "JournalModel"
+          },
+          "history_part_sha256": "ab707e30dbabacacba7ff3a4606f8a7ca4eabffb94a8ad68c707e3a24da52345",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "bebc4d772934b0276a325806c0a495b11099430ccc3bf08c6f52a61737021924",
+          "Geometry": "b19a2287c005cc4f50c31ad442710004a73d87895ae543a2a558c3fd910636fb",
+          "PhysicalMaterial": "b532c56fcc353a54d2c8956dfb63646d39afdf8008557266869ee78cb7935359",
+          "Properties": "e1521567efcca03951959dd09038b4a4f3d20f07fb487cf920e79130c41e321b"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 296,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_296",
+        "body_chain": {
+          "actual_body_handle": 2,
+          "anchor_id": 302,
+          "body_uuid_sha256": "eb94f634a8fae7c78c1821269809146335f9379538d3b92a40361a3cf68a8ad5",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "body_record": 1,
+            "body_slot": 1,
+            "current_state": 25,
+            "kind": "JournalModel"
+          },
+          "history_part_sha256": "1c3533a42ad53b120f6a0e98daa49da1436a1d886ab05a5d6a31922ead457569",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 2,
+        "retained_tail_sha256": "198dea392afc21d070f8abfc7c06d11060f1b278e5d62501bd57f1159a72ebac",
+        "revision_role_value_hashes": {
+          "Appearance": "c5a04127b86549e09853e628f6a6089ab6cc8e69ff0a31c5823fcbd2e5f42774",
+          "Geometry": "14da4707c0c2636f4428d57477ac85fbf0f1ea6b201ba5dd21d7aa424688878b",
+          "PhysicalMaterial": "b532c56fcc353a54d2c8956dfb63646d39afdf8008557266869ee78cb7935359",
+          "Properties": "e1521567efcca03951959dd09038b4a4f3d20f07fb487cf920e79130c41e321b"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 296,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_296",
+        "body_chain": {
+          "actual_body_handle": 3,
+          "anchor_id": 302,
+          "body_uuid_sha256": "eb94f634a8fae7c78c1821269809146335f9379538d3b92a40361a3cf68a8ad5",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "body_record": 1,
+            "body_slot": 1,
+            "current_state": 35,
+            "kind": "JournalModel"
+          },
+          "history_part_sha256": "eabee52e4df74d6028f21ac9f169e37e62ee127c74c85ee30a0ccfeae4ec2c57",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 2,
+        "retained_tail_sha256": "08f52087a8cba4b63f8ae140f1aabea04455a86ba2425916ec7cd7af1ffc92ea",
+        "revision_role_value_hashes": {
+          "Appearance": "1dc1e6972fce40e6b77cb5fe763039486ec1be702ea870e4bff9581f88e1d1f2",
+          "Geometry": "e602b6d634cc706b2c93d917fcfd73d081378f5a32602f196f84e926aa601077",
+          "PhysicalMaterial": "b532c56fcc353a54d2c8956dfb63646d39afdf8008557266869ee78cb7935359",
+          "Properties": "e1521567efcca03951959dd09038b4a4f3d20f07fb487cf920e79130c41e321b"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 296,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_296",
+        "body_chain": {
+          "actual_body_handle": 0,
+          "anchor_id": 302,
+          "body_uuid_sha256": "acdcaf8ff35e59bd1d6ad0cd2cc6742e039038898aea219d3fc891813ecad94f",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "body_record": 1,
+            "body_slot": 1,
+            "current_state": 10,
+            "kind": "JournalModel"
+          },
+          "history_part_sha256": "5c94722c7c88211daa02224f91ac4ba984697a07f56683df764d7ae0275bdedd",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "8e90455855362aa3329b6f4bd18a9c313974ab3d9462b7d3f73542a97c05af8d",
+          "Geometry": "3a14644ceaf458f60faded4ec2858f7b701b6144d4992ee240e3f1f658560c2d",
+          "PhysicalMaterial": "cba712a9a86591cb9edbfbb6f1ec36563c8c672bec8b28ede0d039a3db1348e0",
+          "Properties": "ef821f453fa4e7e86b11e6c50498ad5e6c38966f92369cf6d2b524d323ae74a2"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 296,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_296",
+        "body_chain": {
+          "actual_body_handle": 1,
+          "anchor_id": 302,
+          "body_uuid_sha256": "acdcaf8ff35e59bd1d6ad0cd2cc6742e039038898aea219d3fc891813ecad94f",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "body_record": 1,
+            "body_slot": 1,
+            "current_state": 25,
+            "kind": "JournalModel"
+          },
+          "history_part_sha256": "dd9a207d87cc4190cab15b856bdfdfefe280924ee9fba62e83230e6b47918027",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 2,
+        "retained_tail_sha256": "198dea392afc21d070f8abfc7c06d11060f1b278e5d62501bd57f1159a72ebac",
+        "revision_role_value_hashes": {
+          "Appearance": "ee739104965b3b68ce172d606db4a752e334a1723d564cc080d18d1c4d01f7ea",
+          "Geometry": "7591d6e0fbd6e2ad7535dc4c5f473f177f09140905908c3de0bd0a9f2c1fc38e",
+          "PhysicalMaterial": "cba712a9a86591cb9edbfbb6f1ec36563c8c672bec8b28ede0d039a3db1348e0",
+          "Properties": "ef821f453fa4e7e86b11e6c50498ad5e6c38966f92369cf6d2b524d323ae74a2"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 296,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "fceb4d7d4c1ca62000746bd95adaaf551457ba656b78f22500b11bb69b86c149",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearBaseline.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_304",
+        "body_chain": null,
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 11,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "d52b147acba91d163f27d8453e3af363ff24bcdcae6defd2ef97e84e1426d958",
+          "Geometry": "b7f846da99e1958f93b211afe70094160e82632799aa6002917c5af924fe5558",
+          "Properties": "8a9faa533a5aea7d43f092bf637ea31117bf768baa38ac43af15c8074723236e"
+        },
+        "table_entry_count": 5,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "MSketch",
+        "target_object_id": 304,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "c1160dd07cf81d2cbebc59171dc0cd6dcac6af50340ee7a8e4c2bd480bfb023a",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearEditCount.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_304",
+        "body_chain": null,
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 11,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 2,
+        "retained_tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "revision_role_value_hashes": {
+          "Appearance": "d52b147acba91d163f27d8453e3af363ff24bcdcae6defd2ef97e84e1426d958",
+          "Geometry": "b06772aee5dfb7970cc89b73aa4e7e71107af869d2a6509c995811d5bbac9c65",
+          "Properties": "8a9faa533a5aea7d43f092bf637ea31117bf768baa38ac43af15c8074723236e"
+        },
+        "table_entry_count": 5,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "MSketch",
+        "target_object_id": 304,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "a13f790b730c7db6d487ca361b391047db903329b4abe6317ec475571aa0bb58",
+      "label": "re/Fusion/LocalOracle/ActSlack/Saves/FreshFirst.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "1_6",
+        "body_chain": null,
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 7,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "Geometry": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "PhysicalMaterial": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "Properties": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "StructureChange": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "Transform": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b"
+        },
+        "table_entry_count": 2,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "ACTInstance",
+        "target_object_id": 6,
+        "target_segment_id": 1
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "753d02cb3340968041a35a7c5d1ed9cf357bd5c48d6026d56ae433dacf698b8e",
+      "label": "re/Fusion/LocalOracle/ActSlack/Saves/FreshSecond.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "1_6",
+        "body_chain": null,
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 7,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "Geometry": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "PhysicalMaterial": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "Properties": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "StructureChange": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "Transform": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b"
+        },
+        "table_entry_count": 2,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "ACTInstance",
+        "target_object_id": 6,
+        "target_segment_id": 1
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "e122fee14996b2559d352ac115372bdd6123cbe55ac9532f0dc5e6b26d6b6a60",
+      "label": "re/Fusion/LocalOracle/ActSlack/Saves/FreshReopened.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "1_6",
+        "body_chain": null,
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 7,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 2,
+        "retained_tail_sha256": "aa4fb8a61cab7db73f42671f2bb987a7291a436929b3d5f17ffe05f96be13371",
+        "revision_role_value_hashes": {
+          "Appearance": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "Geometry": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "PhysicalMaterial": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "Properties": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "StructureChange": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b",
+          "Transform": "be6ff257bf2813bcfd6fb4d7e930b340a8eb11b020b11139a7d59ebf052e240b"
+        },
+        "table_entry_count": 2,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "ACTInstance",
+        "target_object_id": 6,
+        "target_segment_id": 1
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "0933e4de12d010d80b359fc6b78a9528be24abdac3098ee95fa4562e7b197b72",
+      "label": "re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "record_owner_closed": false,
+      "unresolved": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202"
+    },
+    {
+      "input_sha256": "73112eb2fd4b93571e49f8516a7d84cabf4dde502b11f9656922994dff184873",
+      "label": "re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "record_owner_closed": false,
+      "unresolved": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202"
+    },
+    {
+      "input_sha256": "e199835505e2c41273f430698bc1c7075d84178885833a381708698bf79f4e45",
+      "label": "re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "record_owner_closed": false,
+      "unresolved": "Unknown native Fusion entity class 6C90740C-229E-4EE5-8F35-A4E5AE4F7C73 in segment 0, object 202"
+    },
+    {
+      "input_sha256": "98cd0b822e3ca4e23255ce5d2723eb3dfda3c8e63793b945ef1bd37e37c89949",
+      "label": "re/Fusion/LocalOracle/Authored/vendor_authored_parameter.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "1_102",
+        "body_chain": null,
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 107,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 28,
+        "retained_tail_sha256": "b0c5f86cf7fe65003aa8d663739854cd67ee66186b171d9a50fa33e7167f464a",
+        "revision_role_value_hashes": {
+          "Appearance": "6eb5d361b144525d1803eef223a64cbbab0978cf27ac032acd5db115dfa5effa",
+          "Geometry": "6eb5d361b144525d1803eef223a64cbbab0978cf27ac032acd5db115dfa5effa",
+          "PhysicalMaterial": "6eb5d361b144525d1803eef223a64cbbab0978cf27ac032acd5db115dfa5effa",
+          "Properties": "6eb5d361b144525d1803eef223a64cbbab0978cf27ac032acd5db115dfa5effa",
+          "StructureChange": "6eb5d361b144525d1803eef223a64cbbab0978cf27ac032acd5db115dfa5effa",
+          "Transform": "6eb5d361b144525d1803eef223a64cbbab0978cf27ac032acd5db115dfa5effa"
+        },
+        "table_entry_count": 2,
+        "table_id": 103,
+        "tail_semantic_owner_proven": false,
+        "target_class": "ACTInstance",
+        "target_object_id": 102,
+        "target_segment_id": 1
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "40f99790a141f2b8538aa46f44f56f7ebe74c3b8e30ec850937d01fd401af506",
+      "label": "re/Fusion/LocalOracle/Authored/vendor_fresh_parameter.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "1_102",
+        "body_chain": null,
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 107,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 28,
+        "retained_tail_sha256": "9858ef97ce42e19bb8b1a2cc43a84ebf4b94bb8756500171756dd2c60209f6c4",
+        "revision_role_value_hashes": {
+          "Appearance": "65c3aab5077d37de4306fd0ce615bd2f45555dc39b1c298797206ebf1150e4e8",
+          "Geometry": "65c3aab5077d37de4306fd0ce615bd2f45555dc39b1c298797206ebf1150e4e8",
+          "PhysicalMaterial": "65c3aab5077d37de4306fd0ce615bd2f45555dc39b1c298797206ebf1150e4e8",
+          "Properties": "65c3aab5077d37de4306fd0ce615bd2f45555dc39b1c298797206ebf1150e4e8",
+          "StructureChange": "65c3aab5077d37de4306fd0ce615bd2f45555dc39b1c298797206ebf1150e4e8",
+          "Transform": "65c3aab5077d37de4306fd0ce615bd2f45555dc39b1c298797206ebf1150e4e8"
+        },
+        "table_entry_count": 2,
+        "table_id": 103,
+        "tail_semantic_owner_proven": false,
+        "target_class": "ACTInstance",
+        "target_object_id": 102,
+        "target_segment_id": 1
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "50a0f9f58e6f0895c92ae84855f4b7234c5afff17c438d9128873da9a5cf5c17",
+      "label": "re/Fusion/LocalOracle/Authored/vendor_production_parameter.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "1_102",
+        "body_chain": null,
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 107,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 26,
+        "retained_tail_sha256": "659d36ca563ba4622daabb36a71dafaf6060cdcbf89bb12e75426198496d272c",
+        "revision_role_value_hashes": {
+          "Appearance": "fc7487f4b9dbb77fdfc6e42b0037d0cfc565ee5f2c209c298b481bab747b0ac1",
+          "Geometry": "fc7487f4b9dbb77fdfc6e42b0037d0cfc565ee5f2c209c298b481bab747b0ac1",
+          "PhysicalMaterial": "fc7487f4b9dbb77fdfc6e42b0037d0cfc565ee5f2c209c298b481bab747b0ac1",
+          "Properties": "fc7487f4b9dbb77fdfc6e42b0037d0cfc565ee5f2c209c298b481bab747b0ac1",
+          "StructureChange": "fc7487f4b9dbb77fdfc6e42b0037d0cfc565ee5f2c209c298b481bab747b0ac1",
+          "Transform": "fc7487f4b9dbb77fdfc6e42b0037d0cfc565ee5f2c209c298b481bab747b0ac1"
+        },
+        "table_entry_count": 2,
+        "table_id": 103,
+        "tail_semantic_owner_proven": false,
+        "target_class": "ACTInstance",
+        "target_object_id": 102,
+        "target_segment_id": 1
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "42a5b2dd2f1fe47588b9a7e3296c6c90ed5a79028b159c2d8b4f23d0eab15697",
+      "label": "re/Fusion/LocalOracle/PublicAdapter/vendor_parameterEdited.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "1_102",
+        "body_chain": null,
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 107,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 16,
+        "retained_tail_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "revision_role_value_hashes": {
+          "Appearance": "725e0d376fa3bd992ca40b1e13c3e464c390bfd80ad508c805f77afd13e8d968",
+          "Geometry": "725e0d376fa3bd992ca40b1e13c3e464c390bfd80ad508c805f77afd13e8d968",
+          "PhysicalMaterial": "725e0d376fa3bd992ca40b1e13c3e464c390bfd80ad508c805f77afd13e8d968",
+          "Properties": "725e0d376fa3bd992ca40b1e13c3e464c390bfd80ad508c805f77afd13e8d968",
+          "StructureChange": "725e0d376fa3bd992ca40b1e13c3e464c390bfd80ad508c805f77afd13e8d968",
+          "Transform": "725e0d376fa3bd992ca40b1e13c3e464c390bfd80ad508c805f77afd13e8d968"
+        },
+        "table_entry_count": 2,
+        "table_id": 103,
+        "tail_semantic_owner_proven": false,
+        "target_class": "ACTInstance",
+        "target_object_id": 102,
+        "target_segment_id": 1
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "f6e92a059e3e9db0c914f93b17191d6019fc34b5cd321e97ee83a3c75ab813c6",
+      "label": "re/Fusion/Reconstruction/ContainerAuthoring/BrowserBindings/AuthoredParameter.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "1_102",
+        "body_chain": null,
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 107,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "6eb5d361b144525d1803eef223a64cbbab0978cf27ac032acd5db115dfa5effa",
+          "Geometry": "6eb5d361b144525d1803eef223a64cbbab0978cf27ac032acd5db115dfa5effa",
+          "PhysicalMaterial": "6eb5d361b144525d1803eef223a64cbbab0978cf27ac032acd5db115dfa5effa",
+          "Properties": "6eb5d361b144525d1803eef223a64cbbab0978cf27ac032acd5db115dfa5effa",
+          "StructureChange": "6eb5d361b144525d1803eef223a64cbbab0978cf27ac032acd5db115dfa5effa",
+          "Transform": "6eb5d361b144525d1803eef223a64cbbab0978cf27ac032acd5db115dfa5effa"
+        },
+        "table_entry_count": 2,
+        "table_id": 103,
+        "tail_semantic_owner_proven": false,
+        "target_class": "ACTInstance",
+        "target_object_id": 102,
+        "target_segment_id": 1
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "126dc166545a8c9156d6492d4b0913c675c7bf56aaa2fe33493dde03c05ae970",
+      "label": "re/Fusion/Reconstruction/ContainerAuthoring/FreshParameter/AuthoredParameter.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "1_102",
+        "body_chain": null,
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 107,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "65c3aab5077d37de4306fd0ce615bd2f45555dc39b1c298797206ebf1150e4e8",
+          "Geometry": "65c3aab5077d37de4306fd0ce615bd2f45555dc39b1c298797206ebf1150e4e8",
+          "PhysicalMaterial": "65c3aab5077d37de4306fd0ce615bd2f45555dc39b1c298797206ebf1150e4e8",
+          "Properties": "65c3aab5077d37de4306fd0ce615bd2f45555dc39b1c298797206ebf1150e4e8",
+          "StructureChange": "65c3aab5077d37de4306fd0ce615bd2f45555dc39b1c298797206ebf1150e4e8",
+          "Transform": "65c3aab5077d37de4306fd0ce615bd2f45555dc39b1c298797206ebf1150e4e8"
+        },
+        "table_entry_count": 2,
+        "table_id": 103,
+        "tail_semantic_owner_proven": false,
+        "target_class": "ACTInstance",
+        "target_object_id": 102,
+        "target_segment_id": 1
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "2ffcaf982519c106fa900192451b665828974f6192f4d84b879c123b3e80f997",
+      "label": "re/Fusion/LocalOracle/Authored/ProductionParameter.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "1_102",
+        "body_chain": null,
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 107,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "fc7487f4b9dbb77fdfc6e42b0037d0cfc565ee5f2c209c298b481bab747b0ac1",
+          "Geometry": "fc7487f4b9dbb77fdfc6e42b0037d0cfc565ee5f2c209c298b481bab747b0ac1",
+          "PhysicalMaterial": "fc7487f4b9dbb77fdfc6e42b0037d0cfc565ee5f2c209c298b481bab747b0ac1",
+          "Properties": "fc7487f4b9dbb77fdfc6e42b0037d0cfc565ee5f2c209c298b481bab747b0ac1",
+          "StructureChange": "fc7487f4b9dbb77fdfc6e42b0037d0cfc565ee5f2c209c298b481bab747b0ac1",
+          "Transform": "fc7487f4b9dbb77fdfc6e42b0037d0cfc565ee5f2c209c298b481bab747b0ac1"
+        },
+        "table_entry_count": 2,
+        "table_id": 103,
+        "tail_semantic_owner_proven": false,
+        "target_class": "ACTInstance",
+        "target_object_id": 102,
+        "target_segment_id": 1
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "11c175f89ad9677816cf4c21b0f8d7f1abb179444109d4bb120200a6bdecff07",
+      "label": "re/Fusion/LocalOracle/PublicAdapter/parameter.reemit.f3d",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "1_102",
+        "body_chain": null,
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 107,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 0,
+        "retained_tail_sha256": null,
+        "revision_role_value_hashes": {
+          "Appearance": "725e0d376fa3bd992ca40b1e13c3e464c390bfd80ad508c805f77afd13e8d968",
+          "Geometry": "725e0d376fa3bd992ca40b1e13c3e464c390bfd80ad508c805f77afd13e8d968",
+          "PhysicalMaterial": "725e0d376fa3bd992ca40b1e13c3e464c390bfd80ad508c805f77afd13e8d968",
+          "Properties": "725e0d376fa3bd992ca40b1e13c3e464c390bfd80ad508c805f77afd13e8d968",
+          "StructureChange": "725e0d376fa3bd992ca40b1e13c3e464c390bfd80ad508c805f77afd13e8d968",
+          "Transform": "725e0d376fa3bd992ca40b1e13c3e464c390bfd80ad508c805f77afd13e8d968"
+        },
+        "table_entry_count": 2,
+        "table_id": 103,
+        "tail_semantic_owner_proven": false,
+        "target_class": "ACTInstance",
+        "target_object_id": 102,
+        "target_segment_id": 1
+      },
+      "parsed_archive_contradiction_refusals": [],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "f47f06f09e33e9e219fe6c0994d1ed3865b406ee00630e95aaa5dc1aac00ad15",
+      "label": "00-current",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_296",
+        "body_chain": {
+          "actual_body_handle": 1,
+          "anchor_id": 302,
+          "body_uuid_sha256": "acdcaf8ff35e59bd1d6ad0cd2cc6742e039038898aea219d3fc891813ecad94f",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "body_record": 1,
+            "body_slot": 1,
+            "current_state": 12,
+            "kind": "JournalModel"
+          },
+          "history_part_sha256": "c3875fc8c584d4679127fd7445d587c0579e83698f90bc29f9c58db2bafbdec8",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 2,
+        "retained_tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "revision_role_value_hashes": {
+          "Appearance": "a9fc2edd094e3e32c6c37bb166759e1ad0b864cda601f133d0b32e05ae3a8c1a",
+          "Geometry": "336e53da580916c1788628d499acf844ed5b8c2cf8086ca07cf90b1652d4f1be",
+          "PhysicalMaterial": "cba712a9a86591cb9edbfbb6f1ec36563c8c672bec8b28ede0d039a3db1348e0",
+          "Properties": "ef821f453fa4e7e86b11e6c50498ad5e6c38966f92369cf6d2b524d323ae74a2"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 296,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [
+        {
+          "case": "foreign_revision_key",
+          "reason": "ACT table and revision record key disagree",
+          "refused": true
+        },
+        {
+          "case": "foreign_target_key",
+          "reason": "ACT target does not reciprocate actual identity",
+          "refused": true
+        },
+        {
+          "case": "foreign_body_uuid",
+          "reason": "body persistent identity/anchor differs",
+          "refused": true
+        }
+      ],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "dfd198e37c52d4cf47cd88fdd309961fb79c9baec14ad3a4dda09cbe90115c47",
+      "label": "01-noop",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_296",
+        "body_chain": {
+          "actual_body_handle": 2,
+          "anchor_id": 302,
+          "body_uuid_sha256": "acdcaf8ff35e59bd1d6ad0cd2cc6742e039038898aea219d3fc891813ecad94f",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "body_record": 1,
+            "body_slot": 1,
+            "current_state": 14,
+            "kind": "JournalModel"
+          },
+          "history_part_sha256": "e3dde57bc9b7ea719df53f3bb980c5508fd29c77df5381c7e7ac19068031a7f8",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 2,
+        "retained_tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "revision_role_value_hashes": {
+          "Appearance": "02e99cfcb620ff00f8a1ef60575f17c17e2d35e21c94514c103f949d3d583ba8",
+          "Geometry": "bc9ab2c3a2396048f85d4512564b41a9ef38f0eacbba0214b97325ffa443cd63",
+          "PhysicalMaterial": "cba712a9a86591cb9edbfbb6f1ec36563c8c672bec8b28ede0d039a3db1348e0",
+          "Properties": "ef821f453fa4e7e86b11e6c50498ad5e6c38966f92369cf6d2b524d323ae74a2"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 296,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [
+        {
+          "case": "foreign_revision_key",
+          "reason": "ACT table and revision record key disagree",
+          "refused": true
+        },
+        {
+          "case": "foreign_target_key",
+          "reason": "ACT target does not reciprocate actual identity",
+          "refused": true
+        },
+        {
+          "case": "foreign_body_uuid",
+          "reason": "body persistent identity/anchor differs",
+          "refused": true
+        }
+      ],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "ff776af75f4223f17499742aaed3d6f0902f8a7e5065229800d386dcab2e5819",
+      "label": "02-value-edit",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_296",
+        "body_chain": {
+          "actual_body_handle": 3,
+          "anchor_id": 302,
+          "body_uuid_sha256": "acdcaf8ff35e59bd1d6ad0cd2cc6742e039038898aea219d3fc891813ecad94f",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "body_record": 1,
+            "body_slot": 1,
+            "current_state": 17,
+            "kind": "JournalModel"
+          },
+          "history_part_sha256": "8932b6533f3a6826d1a8b6d0046a4dfa1cdc96b55a2501c4281172d1126dc351",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 2,
+        "retained_tail_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2",
+        "revision_role_value_hashes": {
+          "Appearance": "b2507d285551a73c1b9c91c7385492985d2a78129a4fef5dda5a1f0cb0d2bde9",
+          "Geometry": "1068940c5c3655e108d3d9bd7fb71619763f23037d73d4e713d3e7e7425a22ed",
+          "PhysicalMaterial": "cba712a9a86591cb9edbfbb6f1ec36563c8c672bec8b28ede0d039a3db1348e0",
+          "Properties": "ef821f453fa4e7e86b11e6c50498ad5e6c38966f92369cf6d2b524d323ae74a2"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 296,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [
+        {
+          "case": "foreign_revision_key",
+          "reason": "ACT table and revision record key disagree",
+          "refused": true
+        },
+        {
+          "case": "foreign_target_key",
+          "reason": "ACT target does not reciprocate actual identity",
+          "refused": true
+        },
+        {
+          "case": "foreign_body_uuid",
+          "reason": "body persistent identity/anchor differs",
+          "refused": true
+        }
+      ],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "30ac62248f916f583572d6e8ea4d8221a1b0dd125caf28bc1d2398d0d90bd1b2",
+      "label": "03-restored",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_296",
+        "body_chain": {
+          "actual_body_handle": 4,
+          "anchor_id": 302,
+          "body_uuid_sha256": "acdcaf8ff35e59bd1d6ad0cd2cc6742e039038898aea219d3fc891813ecad94f",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "body_record": 1,
+            "body_slot": 1,
+            "current_state": 20,
+            "kind": "JournalModel"
+          },
+          "history_part_sha256": "efdc6eec6ce841cbabb6591bf8e780080e38aa9946ce0095617ac0bd8a9eb1da",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 2,
+        "retained_tail_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2",
+        "revision_role_value_hashes": {
+          "Appearance": "b59e0f20d1277dac813c1c9fd75381bab78220bd703c6b48b79a6a62fb065564",
+          "Geometry": "43da73656fea7c3b100e08ab2c3d9c3962471f0a799a252e550002caa30a3b94",
+          "PhysicalMaterial": "cba712a9a86591cb9edbfbb6f1ec36563c8c672bec8b28ede0d039a3db1348e0",
+          "Properties": "ef821f453fa4e7e86b11e6c50498ad5e6c38966f92369cf6d2b524d323ae74a2"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 296,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [
+        {
+          "case": "foreign_revision_key",
+          "reason": "ACT table and revision record key disagree",
+          "refused": true
+        },
+        {
+          "case": "foreign_target_key",
+          "reason": "ACT target does not reciprocate actual identity",
+          "refused": true
+        },
+        {
+          "case": "foreign_body_uuid",
+          "reason": "body persistent identity/anchor differs",
+          "refused": true
+        }
+      ],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    },
+    {
+      "input_sha256": "bca39bb21048e04b6480bb57aca5ff6278fb19aa91a692d9addad55a6c5632f7",
+      "label": "04-restored-reopened",
+      "owner": {
+        "ACT_segment_id": 1,
+        "act_identifier": "0_296",
+        "body_chain": {
+          "actual_body_handle": 5,
+          "anchor_id": 302,
+          "body_uuid_sha256": "acdcaf8ff35e59bd1d6ad0cd2cc6742e039038898aea219d3fc891813ecad94f",
+          "collection_id": 7,
+          "component_id": 3,
+          "fragment_id": 26,
+          "history": {
+            "body_record": 1,
+            "body_slot": 1,
+            "current_state": 22,
+            "kind": "JournalModel"
+          },
+          "history_part_sha256": "6831bf551d559f6d9fc03b8953525d38c6d504038d5153d47390a6e90c808bdc",
+          "serializer_id": 8
+        },
+        "feature_qualified": false,
+        "final_record_class": "RevGUIDACTDataMany",
+        "final_record_id": 9,
+        "record_owner_closed": true,
+        "retained_tail_bytes": 2,
+        "retained_tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "revision_role_value_hashes": {
+          "Appearance": "d2da5288505a50eca9d9b3c8bd4779fe3b2c3b9cee18b5f774d9300ec383ddea",
+          "Geometry": "fdba5b9806ce3514f4d38f4ad64bee492ef71549f1bb6a21831b76a193aac98f",
+          "PhysicalMaterial": "cba712a9a86591cb9edbfbb6f1ec36563c8c672bec8b28ede0d039a3db1348e0",
+          "Properties": "ef821f453fa4e7e86b11e6c50498ad5e6c38966f92369cf6d2b524d323ae74a2"
+        },
+        "table_entry_count": 4,
+        "table_id": 0,
+        "tail_semantic_owner_proven": false,
+        "target_class": "Body",
+        "target_object_id": 296,
+        "target_segment_id": 0
+      },
+      "parsed_archive_contradiction_refusals": [
+        {
+          "case": "foreign_revision_key",
+          "reason": "ACT table and revision record key disagree",
+          "refused": true
+        },
+        {
+          "case": "foreign_target_key",
+          "reason": "ACT target does not reciprocate actual identity",
+          "refused": true
+        },
+        {
+          "case": "foreign_body_uuid",
+          "reason": "body persistent identity/anchor differs",
+          "refused": true
+        }
+      ],
+      "record_owner_closed": true,
+      "repeat_identical": true
+    }
+  ],
+  "native_role_comparisons": [
+    {
+      "after": "01-noop",
+      "before": "00-current",
+      "changed_revision_role_labels": [
+        "Appearance",
+        "Geometry"
+      ],
+      "no_tail_value_rule_claimed": true,
+      "same_logical_body_owner": true,
+      "tail_hash_equal": true
+    },
+    {
+      "after": "02-value-edit",
+      "before": "01-noop",
+      "changed_revision_role_labels": [
+        "Appearance",
+        "Geometry"
+      ],
+      "no_tail_value_rule_claimed": true,
+      "same_logical_body_owner": true,
+      "tail_hash_equal": false
+    },
+    {
+      "after": "03-restored",
+      "before": "02-value-edit",
+      "changed_revision_role_labels": [
+        "Appearance",
+        "Geometry"
+      ],
+      "no_tail_value_rule_claimed": true,
+      "same_logical_body_owner": true,
+      "tail_hash_equal": true
+    },
+    {
+      "after": "04-restored-reopened",
+      "before": "03-restored",
+      "changed_revision_role_labels": [
+        "Appearance",
+        "Geometry"
+      ],
+      "no_tail_value_rule_claimed": true,
+      "same_logical_body_owner": true,
+      "tail_hash_equal": false
+    }
+  ],
+  "schema": 1,
+  "source_pins_sha256": "63046498cc97f55d606b9546ff9126b0f87473a09b49ca9e0ff225e49c01674a",
+  "status": "typed ACT record owners mapped; seven explicit graph-class boundaries retained; trailing byte semantics unresolved",
+  "strict_move_edit_qualified": false,
+  "tail_semantic_owner_proven": false,
+  "totals": {
+    "body_history_kind_counts": {
+      "JournalModel": 13,
+      "PrismHistory": 11
+    },
+    "completed_features": 0,
+    "distinct_unresolved_graph_class_guids": 2,
+    "files": 44,
+    "files_with_unresolved_graph_class": 7,
+    "native_calls": 0,
+    "owner_class_counts": {
+      "ACTInstance": 11,
+      "Body": 24,
+      "MSketch": 2
+    },
+    "parsed_archive_contradiction_refusals": 15,
+    "raw_CAD_published": false,
+    "tail_byte_rules_added": 0,
+    "typed_record_owner_closed": 37
+  }
+}

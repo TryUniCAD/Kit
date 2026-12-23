@@ -244,21 +244,21 @@ def TestBodyCounts() -> None:
             assert ActiveKinds == (["deltas", "partition"] if IncludeBrep else [])
 
 
-# contradictory and opaque geometry must preserve the established neutral fallback
+# actual solids and unproved histories retain fallback while proved sketches retain unqualified partition custody
 def TestPartGuard() -> None:
     SketchData = KPlaneFile.read_bytes()
     BossData = KBossFile.read_bytes()
     BlankPart = SldprtArchive.from_bytes(SketchData).require(KPartStream)
     BossArchive = SldprtArchive.from_bytes(BossData)
     Candidates = (
-        (SketchData, BossArchive.require(KPartStream), 1),
-        (BossData, BlankPart, 0),
-        (SketchData, BossArchive.require("Contents/Config-0-GhostPartition"), 0),
-        (SketchData, BlankPart + b"opaque trailer", 0),
-        (SketchData, BlankPart[:24], 0),
-        (SketchData, None, 0),
+        (SketchData, BossArchive.require(KPartStream), 1, 1),
+        (BossData, BlankPart, 0, 1),
+        (SketchData, BossArchive.require("Contents/Config-0-GhostPartition"), 0, 0),
+        (SketchData, BlankPart + b"opaque trailer", 0, 0),
+        (SketchData, BlankPart[:24], 0, 1),
+        (SketchData, None, 0, 0),
     )
-    for Original, Replacement, BodyCount in Candidates:
+    for Original, Replacement, BodyCount, RosterCount in Candidates:
         Archive = SldprtArchive.from_bytes(Original)
         Streams = Archive.streams
         if Replacement is None:
@@ -268,9 +268,15 @@ def TestPartGuard() -> None:
         Updated = RebuildPart(Original, Archive, Streams)
         for IncludeBrep in (False, True):
             Document = ReadSwFixture(Updated, IncludeBrep)
-            assert len(Document.bodies) == 1
+            assert len(Document.bodies) == RosterCount
             assert len(Document.sketches[0].closed_profile_entity_ids[0]) == 4
             assert (Document.brep is not None) is bool(IncludeBrep and BodyCount)
+            if RosterCount == 0:
+                assert any(
+                    Value.code == "sldprt.rectangle_partition_unqualified"
+                    for Value in Document.diagnostics
+                )
+                assert Document.metadata["solidworks_source_bytes"] == Updated
 
 
 # independent archives distinguish empty live and stale first cache lists

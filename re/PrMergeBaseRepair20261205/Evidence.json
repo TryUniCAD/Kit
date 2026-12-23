@@ -1,0 +1,12 @@
+{
+  "SourceBase": "e5da87f8278de6ef42816b4a0abce9c71fdc6137",
+  "CachedPrBase": "179d35c4111fa27165e63144b8d0612d97cccef6",
+  "VerifiedLiveBase": "e5da87f8278de6ef42816b4a0abce9c71fdc6137",
+  "PrHead": "15cdefbaa5a98b2c707727571ee0b4d8206b2473",
+  "VerifiedSyntheticMerge": "aea3083a7767983ec9068e05a9033fdb13ed31de",
+  "Smoke": "node re/PrMergeBaseRepair20261205/Verify.cjs: passed against real GitHub API",
+  "Syntax": "node --check .github/scripts/CiReports.cjs: passed",
+  "Planning": "Generated 19 views; all recorded sources match",
+  "RemoteChecks": "pending publication",
+  "LocalUnitTests": "not run"
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "status": "unresolved",
+  "capture_source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "reader_source_revision": "5125595bd9031683fd3dfa853eccfdb730977238",
+  "observed_head": "5125595bd9031683fd3dfa853eccfdb730977238",
+  "source_pins_sha256": "ddc809a548f74ee1b3a9acf03a69f6632fc011ba802498dcfa288cc2212c0df2",
+  "input_scope_sha256": "a461b4b93ec6e5c46fa4452b66c1d1e7f6fe1016dee283cb641b18febeb42971",
+  "native_truth_sha256": "237fbc4e1e10b0912c81e8546eb4a8f438efa61c0d1af1e18542fcdd21049bde",
+  "cases": 28,
+  "archives": 268,
+  "driving_edit_archives": 111,
+  "native_api_builds": [
+    "34.4.1.1011"
+  ],
+  "fully_decoded_features": 0,
+  "portable_complete": false,
+  "new_confirmed_rules": 0,
+  "native_candidate_acceptance": "not_established",
+  "comparison_counts": {
+    "agreement": 9314,
+    "mismatch": 1011
+  },
+  "comparison_subjects": {
+    "1": {
+      "agreement": 278
+    },
+    "2": {
+      "agreement": 278
+    },
+    "3": {
+      "agreement": 278
+    },
+    "4": {
+      "agreement": 278
+    },
+    "None": {
+      "agreement": 40
+    },
+    "boolean": {
+      "mismatch": 150
+    },
+    "bounds_mm": {
+      "mismatch": 190
+    },
+    "count": {
+      "agreement": 260,
+      "mismatch": 8
+    },
+    "depth1_mm": {
+      "agreement": 250,
+      "mismatch": 72
+    },
+    "depth2_mm": {
+      "agreement": 292,
+      "mismatch": 30
+    },
+    "driving": {
+      "agreement": 1226
+    },
+    "frame_origin": {
+      "agreement": 334
+    },
+    "frame_x_axis": {
+      "agreement": 334
+    },
+    "frame_y_axis": {
+      "agreement": 334
+    },
+    "frame_z_axis": {
+      "agreement": 334
+    },
+    "mm": {
+      "agreement": 1223,
+      "mismatch": 3
+    },
+    "present": {
+      "agreement": 1560
+    },
+    "reverse_flag": {
+      "agreement": 250,
+      "mismatch": 72
+    },
+    "start_offset_mm": {
+      "mismatch": 80
+    },
+    "symmetric": {
+      "agreement": 282,
+      "mismatch": 40
+    },
+    "termination": {
+      "agreement": 252,
+      "mismatch": 70
+    },
+    "thin_definition_present": {
+      "mismatch": 40
+    },
+    "volume_mm3": {
+      "mismatch": 256,
+      "agreement": 8
+    },
+    "wire_m": {
+      "agreement": 1223
+    }
+  },
+  "retained_native_bytes": 18056460,
+  "original_unresolved_archive_counts": {
+    "direction_frame_operation_require_independent_evidence": 256,
+    "independent_source_inventory_and_native_acceptance_unavailable": 268,
+    "native_only_record": 268,
+    "reader_diagnostic": 268,
+    "retained_bytes_are_not_portable_semantics": 268,
+    "uninterpreted_native_code": 70
+  },
+  "report_sha256": "a6328ec182d46d0d9fdf91b200d6c8f6dd6529d349584563752be97633eab5c9",
+  "limitations": "Initial audit used native new_body spelling against neutral create and native midplane spelling against mid_plane; all initial repaired cases were join/native6 so substantive mismatches remain. API cut ReverseDirection and public physical reversal have different conventions; compare stored direction code in current correlator."
+}

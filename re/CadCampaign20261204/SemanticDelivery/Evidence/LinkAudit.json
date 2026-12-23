@@ -1,0 +1,22 @@
+{
+  "base_paths_only_omitted_by_sparse_checkout": [
+    {
+      "source": "Documentation/Gotchas/Conversion/Solidworks/Readers/CutReverseFlagUsesInwardSketchDirection.md",
+      "target": "re/solidworks/records/Serialize.md"
+    },
+    {
+      "source": "Documentation/Gotchas/Conversion/Solidworks/Readers/StandaloneSketchBodyRosterIsNotPartitionFingerprint.md",
+      "target": "re/solidworks/records/CircularSketchOnly.md"
+    },
+    {
+      "source": "Documentation/Reference/Research/FusionResearchReader.md",
+      "target": "re/Fusion/RectangleRecovery/README.md"
+    }
+  ],
+  "boundary": "relative links in selected maintained Markdown against current filesystem plus complete base Git tree and selected new paths; external links and anchors excluded",
+  "checked_links": 184,
+  "missing_from_candidate": [],
+  "native_calls": 0,
+  "schema": 1,
+  "source_edits": 0
+}
