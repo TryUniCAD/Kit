@@ -38,6 +38,7 @@ public static class ReferenceOwner
             try {
                 Marshal.ThrowExceptionForHR(GetRunningObjectTable(0,out Table));
                 Marshal.ThrowExceptionForHR(CreateItemMoniker(null,"SolidWorks_PID_"+Owned.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),out Moniker));
+                if(Table==null || Moniker==null) throw new InvalidOperationException("Running object table or process moniker is unavailable");
                 Marshal.ThrowExceptionForHR(Table.GetObject(Moniker,out Found));
                 var Application=Found as ISldWorks;
                 if(Application==null || Application.GetProcessID()!=Owned.Id || Owned.HasExited || Owned.StartTime.ToUniversalTime().ToFileTimeUtc()!=Created)
