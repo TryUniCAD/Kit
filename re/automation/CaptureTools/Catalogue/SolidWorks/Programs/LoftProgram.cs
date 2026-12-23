@@ -3881,13 +3881,15 @@ public sealed partial class SolidWorksCapture
         if(Result==null && LiveEvidence.All(Evidence=>Evidence!=null)) {
             var GeometryEqualities=LiveEvidence.Select((Evidence,Index)=>Evidence.Item1.Any(Value=>Value)
                 ?LiveEqualities[Index]:Evidence.Item2).ToArray();
-            var GeometryAssignment=UniqueBoundaryAssignment(GeometryEqualities);
-            if(GeometryAssignment!=null) {
+            if(GeometryEqualities.All(Values=>Values.Any(Value=>Value))) {
                 try {
                     var Selections=ResolveSelections();
-                    if(Selections.Length==Sources.Length && Selections.All(Item=>!Item.Item3 && Item.Item2.Count(Value=>Value)==1)
-                        && Selections.Select((Item,Index)=>Item.Item2.SequenceEqual(GeometryAssignment[Index])).All(Value=>Value))
-                        Result=GeometryAssignment;
+                    if(Selections.Length==Sources.Length && Selections.All(Item=>Item.Item2.Count(Value=>Value)==1)) {
+                        var Corroborated=Selections.Select((Item,Index)=>GeometryEqualities[Index]
+                            .Select((Value,Target)=>Value && Item.Item2[Target]
+                                && (!Item.Item3 || LiveEvidence[Index].Item2[Target])).ToArray()).ToArray();
+                        Result=UniqueBoundaryAssignment(Corroborated);
+                    }
                 } catch(COMException) { }
                 catch(InvalidComObjectException) { }
                 catch(InvalidOperationException) { }
