@@ -1600,7 +1600,6 @@ def BuildNativeList(
             EndsValue,
         )
 
-
         Dimensions = ProjectCounts(
             Dimensions, Counts, SketchCounts, Feature.object_id, ResolvedStream
         )
@@ -1688,8 +1687,12 @@ def BindSketchDims(
         Occurrences = Counter(Entry.name for Entry in Dimensions)
         ScalarsByName = IndexInch(Owned)
         Dimensions = BindFaceDims(
-            Dimensions, ScalarsByName, Resolved,
-            (Record.offset, EndsValue[Record.offset]), Display, ResolvedStream,
+            Dimensions,
+            ScalarsByName,
+            Resolved,
+            (Record.offset, EndsValue[Record.offset]),
+            Display,
+            ResolvedStream,
         )
         Dimensions = tuple(
             (
@@ -1705,8 +1708,12 @@ def BindSketchDims(
             for Dimension in Dimensions
         )
         Dimensions = RefineSketchLen(
-            Dimensions, ScalarsByName, Resolved,
-            (Record.offset, EndsValue[Record.offset]), Display, ResolvedStream,
+            Dimensions,
+            ScalarsByName,
+            Resolved,
+            (Record.offset, EndsValue[Record.offset]),
+            Display,
+            ResolvedStream,
         )
     if (
         Feature.kind == "Sketch"
@@ -1783,7 +1790,6 @@ def BindFinish(
             Layout,
         ),
     )
-
 
 
 # only rounded metric dimensions with a unique named scalar need the point proof

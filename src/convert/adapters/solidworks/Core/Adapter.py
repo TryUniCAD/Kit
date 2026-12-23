@@ -2378,8 +2378,12 @@ def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeMode
         return Model
 
     Model = BindHole(
-        WithTypedNative(BindAxisSources(Model, Archive, Resolved, SelectedStream), Archive),
-        Archive, Resolved, SelectedStream,
+        WithTypedNative(
+            BindAxisSources(Model, Archive, Resolved, SelectedStream), Archive
+        ),
+        Archive,
+        Resolved,
+        SelectedStream,
     )
     Generation = ContainerMo(Archive.streams)
     Ordinary = ReadRectSupport(
