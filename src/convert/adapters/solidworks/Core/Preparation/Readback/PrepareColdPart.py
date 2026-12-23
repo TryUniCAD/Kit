@@ -68,6 +68,6 @@ def PrepareColdPart(
     CheckColdRead(
         DocumentValue,
         Candidate.BytesValue,
-        IncludeBrep=not CircleRead or DocumentValue.brep is not None,
+        IncludeBrep=DocumentValue.brep is not None,
     )
     return Candidate

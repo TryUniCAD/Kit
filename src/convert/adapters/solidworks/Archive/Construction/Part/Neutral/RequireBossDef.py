@@ -12,13 +12,13 @@ from interchange.Features.FeatureStep import FeatureStep
 
 # a blind create operation must retain the expected reversal and actual support normal
 def RequireBossDef(
-    FeatureValue: FeatureStep, AxisValue: str = "z", IsReversed: bool = False
+    FeatureValue: FeatureStep, AxisValue: str = "z", IsReversed: bool | None = None
 ) -> ExtrudeFeature:
     Definition = RequireExtrude(FeatureValue)
     if (
         Definition.end_condition != ExtrudeEnd.KBlind
         or type(CastValue(object, Definition.reversed)) is not bool
-        or Definition.reversed != IsReversed
+        or (IsReversed is not None and Definition.reversed != IsReversed)
         or Definition.symmetric
     ):
         raise ValueError("plain boss requires its admitted single blind direction")
