@@ -10,7 +10,8 @@ Run automated reviews on GitHub-hosted runners without an always-on server.
 The [free Cloudflare webhook](../Changes/Review/CloudflareAccountReviewer.md) acknowledges signed authorized mentions and dispatches the same protected runtime.
 GitHub Container Registry can store the public digest-pinned runtime image; standard GitHub runners execute it.
 No free reserved runner capacity or fixed startup latency is available.
-The GitHub App posts findings, a five-point soundness score, a native check, and a revision-bound review.
+The GitHub App posts a revision-bound review and a native check with the same verdict, reason and findings.
+The report shows a five-point soundness score when the assessment supports one.
 The workflow never merges a PR or enrolls it in the merge queue.
 A metadata-only dispatcher requests review only after an authorized mention on an open PR.
 Opening, pushing, editing, ready-for-review events, and scheduled scans do not start model review.
@@ -139,9 +140,24 @@ Reactions and review comments are not substitutes for actual approval.
 The workflow and scripts must be deployed on the protected default branch before mention-only behavior is live.
 Registration, installation, configuration, activation, and implementation publication remain separate facts.
 
+## Read a review report
+
+Read the [decision and reason](../Changes/Review/Publication/VerdictReasons.md) above the verification details.
+An approval identifies a clean assessment or advisory suggestions.
+A change request names the blocking finding or explains why a previous approval must be withdrawn.
+A neutral report explains what prevented approval, even when there are no code findings.
+
+An unscored report cannot authorize approval.
+If the reviewer failed, follow the recovery step and request another review.
+If a low rating lacks a blocking finding, request a fresh assessment.
+An incomplete assessment retains its findings and cannot qualify for scoped approval.
+The check and review omit spending notices. Inspect workflow artifacts for those details.
+See [completed jobs without an assessment](../Gotchas/Review/Publication/UnscoredReview.md).
+
 ## Approval policy
 
-Approval requires complete source coverage, a complete scope-matching review, a score of at least four, and no unresolved P1 or P2 findings.
+Full-source approval requires complete coverage, a matching scope, a score of at least four and no P1 or P2 findings.
+See [five-point changed-code approval](#five-point-changed-code-approval) for the adaptive review exception.
 P3 suggestions remain advisory and can accompany approval.
 Blocking findings need concrete evidence of a defect, regression, security exposure, or unsupported claim.
 Optional polish and unrelated unfinished parent work do not block a sound bounded delivery.
@@ -152,7 +168,8 @@ It also requires a non-draft mergeable PR and matching current head and live tar
 CI is independent of code approval; completed successful CI and native queue acceptance remain required for merge.
 The score alone never authorizes approval.
 Reviews use a [verdict-first presentation](../Changes/Review/ReviewPresentation.md) with priority-grouped findings and collapsible verification details; presentation never changes the approval decision.
-Malformed output, fork PRs, changed revisions, and unauthorized requests stop publication.
+Malformed model output prevents approval. The adaptive workflow reports an unscored result after input verification.
+Fork PRs, changed revisions and unauthorized requests stop publication.
 CI failure permits code approval; drafts and conflicts permit review publication but forbid approval.
 GitHub must report the PR as mergeable.
 The approval publisher no longer selects or verifies CI aggregate receipts.
@@ -164,7 +181,7 @@ The host verifies required read coverage before accepting a complete verdict. Ve
 Generated planning views can instead carry exact reconstruction receipts under the [strict generated coverage requirements](../Changes/Review/GeneratedPlanningCoverage.md). All nineteen explicit generator outputs are eligible when the unchanged trusted generator reproduces both revisions from fully supplied changed inputs; a generated filename or cached hash alone never establishes coverage.
 This requires an unchanged trusted generator, unchanged other dependencies, fully supplied supported input changes, matching before and after bytes, and a current trusted base.
 Failed or unsupported reconstruction retains partial coverage and never authorizes approval.
-The available source can still receive a partial review, but the trusted publisher refuses approval whenever source coverage is incomplete.
+The full-source reviewer can publish partial findings, but incomplete source coverage prevents full-source approval.
 The model must report incomplete review when surrounding context is insufficient.
 Before-content comes from the merge base; target-content shows concurrent changes on the live target.
 Project policy comes from the trusted workflow revision, so older stacked branches do not need to contain newer policy files.
@@ -245,7 +262,11 @@ Final coverage metadata and generated receipts count toward the same encoded bud
 ## Execution diagnostics
 
 Download `Diagnostics.json` from the one-day `ReviewCoverage` artifact for model runs, including failed executions.
-Inspect aggregate event counters across resumed attempts, usage, completed tool calls, process outcome, final-report availability and recorded source-delivery counts.
+Inspect aggregate event counters across attempts, usage, completed tool calls, process outcome, final-report availability and recorded source-delivery counts.
+For scoped reviews, `report_available` can include a failure notice.
+Check `assessment_available` before treating a report as a code assessment.
+If the attempt failed, compare `failure.*` event flags with `completion_reason` in `Usage.json`.
+Use the workflow link in an unscored report to locate those artifacts.
 Unknown events and all payload text are excluded. No account credentials or raw execution streams are published.
 A completed turn with a successful process distinguishes a normal final response from an observable turn failure or timeout.
 It does not explain every model or service stopping decision.
@@ -257,7 +278,12 @@ Unfinished source assessment resumes in the exact session using [trusted unread 
 
 The trusted registry selects `ReviewMode: adaptive-diff` with a $1.20 per-run allowance and a $100 shared daily pool. Reviews vary depth within a risk-prioritized, budget-sized immutable diff packet. They can approve a sound completed scoped assessment without reading every whole file. Published coverage states selected-file counts and excerpt limitations; it does not certify excluded code or replace CI and native acceptance.
 
-The scoped path uses one model assessment with source exploration disabled. Budget interruptions preserve a valid report and blocking findings. If no reliable semantic verdict exists, a completed nonapproving outcome is published instead of inventing approval. Authentication, provider, timeout and integrity errors remain explicit. [Behavior and verification](../Changes/Review/Runtime/BudgetSizedReview.md).
+The scoped path uses [one HTTPS attempt](../Changes/Review/Publication/VerdictReasons.md#one-attempt) without a WebSocket upgrade, transport retries or source exploration.
+Keep [connection recovery](../Gotchas/Review/Runtime/Diagnostics/ConnectionRetries.md) disabled as well as request and stream retries.
+An interruption preserves a valid report and blocking findings.
+If no valid assessment exists, the host publishes an unscored report with a recovery step.
+The reviewer uses only fixed error categories. Unknown failures do not expose private service messages.
+See the [scope and execution limits](../Changes/Review/Runtime/BudgetSizedReview.md).
 
 Adaptive review reserves separate spaces for diff excerpts, complete reconstructed planning inputs and referenced evidence. The $1.20 allowance includes a 30-cent final-answer reserve and client overhead. The complete prompt fits the remaining allowance and at most 830,000 encoded bytes; low-priority excerpts are removed first. Full planning snapshots retain their 512,000-byte allocation and references their 64,000-byte allocation, subject to the combined fit. Missing mandatory evidence is disclosed; it does not alone block a completed 5/5 changed-code approval. Context that cannot support an affordable semantic assessment finishes without a paid request. External links alone do not establish acceptance.
 
