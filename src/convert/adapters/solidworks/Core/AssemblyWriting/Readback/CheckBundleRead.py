@@ -21,7 +21,8 @@ def CheckBundleRead(
     SourcePaths = {FilePath(Value.source_path) for Value in GraphValue.definitions}
     NamesValue = {Value.name.casefold(): Value for Value in SourcePaths}
     FilesValue = {
-        PathValue.name.casefold(): Payload.BytesValue for PathValue, Payload in Candidates
+        PathValue.name.casefold(): Payload.BytesValue
+        for PathValue, Payload in Candidates
     }
     if (
         len(SourcePaths) != len(NamesValue)

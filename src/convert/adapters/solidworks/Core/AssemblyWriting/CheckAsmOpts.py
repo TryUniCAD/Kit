@@ -10,7 +10,9 @@ from convert.adapters.solidworks.Container.Format import (
     KAsmFormatId,
     KAsmSuffix,
 )
-from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import KPartMeasureOpt
+from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
+    KPartMeasureOpt,
+)
 
 
 # existing companion backup limitations require assembly replacement to stay closed while all admitted options retain exact domains
