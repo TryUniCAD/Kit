@@ -96,8 +96,15 @@ public sealed partial class SolidWorksCapture
         }
         return Lookups.ToArray();
     }
+    static bool BoundaryBodyFeatureSpecificationMatches(string FeatureName,string Name,string Type,int SelectionType)
+    {
+        return !String.IsNullOrEmpty(Name) && FeatureName==Name
+            && Type=="BODYFEATURE" && SelectionType==(int)swSelectType_e.swSelBODYFEATURES;
+    }
     static bool BoundaryFeatureMatchesSpecification(ISelectionMgr Selection,IFeature Feature,string Name,string Type,int SelectionType)
     {
+        if(Type=="BODYFEATURE" && SelectionType==(int)swSelectType_e.swSelBODYFEATURES
+            && IsBoundaryFeature(Feature) && BoundaryBodyFeatureSpecificationMatches(Feature.Name,Name,Type,SelectionType)) return true;
         string CandidateName,CandidateType;
         int CandidateSelectionType;
         try {
@@ -117,8 +124,7 @@ public sealed partial class SolidWorksCapture
             if(Specification==null || String.IsNullOrEmpty(Specification.Item1) || String.IsNullOrEmpty(Specification.Item2)) continue;
             var Matches=new List<BoundaryFeatureObservation>();
             foreach(var Candidate in Boundaries) {
-                if(Specification.Item3==(int)swSelectType_e.swSelBODYFEATURES && Specification.Item2=="BODYFEATURE"
-                    && Candidate.Name==Specification.Item1) {
+                if(BoundaryBodyFeatureSpecificationMatches(Candidate.Name,Specification.Item1,Specification.Item2,Specification.Item3)) {
                     Matches.Add(Candidate);
                     continue;
                 }
@@ -170,7 +176,8 @@ public sealed partial class SolidWorksCapture
                 foreach(var Candidate in (Inventory??BoundaryFeatureSnapshot(Document,Attempts,RequireInventory:false))
                     .Where(Item=>IsBoundaryType(Item.Type)).GroupBy(Item=>Item.Handle).Select(Group=>Group.First())) {
                     try {
-                        if((Candidate.SelectionName==Name && Candidate.SelectionType==Type)
+                        if(BoundaryBodyFeatureSpecificationMatches(Candidate.Name,Name,Type,SelectionType)
+                            || (Candidate.SelectionName==Name && Candidate.SelectionType==Type)
                             || BoundaryFeatureMatchesSpecification(Selection,Candidate.Handle,Name,Type,SelectionType))
                             Matches.Add(Candidate);
                     } catch(COMException Error) { Attempts.Add("Boundary selection specification lookup: "+Error.Message); }
@@ -1091,10 +1098,10 @@ public sealed partial class SolidWorksCapture
                         Metadata["type"]=Selection.GetSelectedObjectType3(Index,-1);
                     } catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
                     catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" metadata: "+Error.Message); }
-                    var Specification=NetBlendSelectionSpecification(Selection,Index);
                     try { Selected=Selection.GetSelectedObject6(Index,-1); }
                     catch(COMException Error) { SelectionAttempts.Add("Selection "+Index+" object: "+Error.Message); }
                     catch(InvalidComObjectException Error) { SelectionAttempts.Add("Selection "+Index+" object: "+Error.Message); }
+                    var Specification=NetBlendSelectionSpecification(Selection,Index);
                     Metadata["specification"]=Specification==null?null:Row("name",Specification.Item1,"type",Specification.Item2,"selection_type",Specification.Item3);
                     SelectionState.Add(Metadata);
                     CapturedSelections[Index]=Tuple.Create(Selected,Specification);
@@ -1116,7 +1123,17 @@ public sealed partial class SolidWorksCapture
                 }
                 if(ReturnObservation==null)
                     ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
-                RetainBoundarySelectionSpecifications(Selection,CapturedSelections,ImmediateLast,ImmediateSelected,ResolvedSelections,SelectionAttempts);
+                EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
+                    Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),true);
+                var NewBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+                if(BeforeComplete && EnumeratedImmediately) {
+                    try {
+                        ImmediateInventoryComplete=CompleteBoundaryInventory(ImmediateEnumeration,null,Manager.GetFeatureCount(false))
+                            && RetainsExistingBoundaries(PreviousBoundaries,ImmediateEnumeration);
+                    } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+                }
+                RetainBoundarySelectionSpecifications(Selection,CapturedSelections,ImmediateLast.Concat(NewBoundaries),ImmediateSelected,ResolvedSelections,SelectionAttempts);
                 if(ReturnObservation==null && PreviousLast!=null && ImmediateLast.Length==1) {
                     var Last=ImmediateLast[0];
                     bool UnmarkedSelection=SelectedCount==1 && SelectionState.Count==1
@@ -1136,22 +1153,13 @@ public sealed partial class SolidWorksCapture
                     if(Last.ID!=PreviousLast.ID && Last.Type==ExpectedType && !Before.Contains(Last.ID)
                         && SetupBoundaries.Length==0
                         && ImmediateSelected.All(Item=>Item.ID==Last.ID && Item.Type==Last.Type)
+                        && NewBoundaries.All(Item=>Item.ID==Last.ID && Item.Type==Last.Type)
                         && (BeforeComplete || NotifiedNames.Contains(Last.Name) || SelectedInsertion)) {
                         InventoryAttempts.Add("Null insertion return: last-added feature changed during insertion from "+PreviousLast.ID+" to "+Last.ID);
                         EarlyLast=Last;
-                        Named=NameInsertedBoundary(Document,ImmediateSelected.Concat(new[]{Last}).ToArray(),ExpectedType,FeatureName,RequestedProfiles,true,
+                        Named=NameInsertedBoundary(Document,ImmediateSelected.Concat(new[]{Last}).Concat(NewBoundaries).ToArray(),ExpectedType,FeatureName,RequestedProfiles,true,
                             InventoryAttempts,Recovered,ImmediateOnly:true);
                     }
-                }
-                EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
-                    Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),true);
-                var NewBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
-                if(BeforeComplete && EnumeratedImmediately) {
-                    try {
-                        ImmediateInventoryComplete=CompleteBoundaryInventory(ImmediateEnumeration,null,Manager.GetFeatureCount(false))
-                            && RetainsExistingBoundaries(PreviousBoundaries,ImmediateEnumeration);
-                    } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
-                    catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
                 }
                 if(ReturnObservation==null && !ImmediateInventoryComplete && BeforeTopLevelComplete) {
                     var AfterTopLevel=new List<BoundaryFeatureObservation>();
