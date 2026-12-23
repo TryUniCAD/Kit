@@ -44,8 +44,8 @@ def CheckScope(TmpPath: Path, CaseName: str) -> None:
     (TmpPath / "CodeqlResults").mkdir()
     _ = (TmpPath / "CodeqlResults/Result.sarif").write_text(JsonTools.dumps(Sarif))
     Environ = {**OsTools.environ, "PYTHONPATH": str(RootPath)}
-    _ = Environ.pop("CODEQL_CHANGED_FILES", None)
-    ListPath = TmpPath / "Changed.bin"
+    _ = Environ.pop("CODEQL_CHANGED_SCOPE", None)
+    ListPath = TmpPath / "CodeqlChangedFiles.bin"
     if CaseName == "out-of-scope":
         _ = ListPath.write_bytes(b"docs/Unrelated.md\0")
     elif CaseName == "in-scope":
@@ -53,7 +53,7 @@ def CheckScope(TmpPath: Path, CaseName: str) -> None:
     elif CaseName == "empty-list":
         _ = ListPath.write_bytes(b"")
     if CaseName != "no-list":
-        Environ["CODEQL_CHANGED_FILES"] = str(ListPath)
+        Environ["CODEQL_CHANGED_SCOPE"] = "1"
     Result = ProcessTools.run(
         [SysTools.executable, "-m", "tools.Security.Codeql.CheckFindings"],
         cwd=TmpPath,

@@ -7,15 +7,17 @@ from tools.Security.Codeql.Classify import Classify
 from tools.Security.Codeql.ReadOwnership import ReadOwnership
 from tools.Security.Codeql.ReadRule import ReadRule
 
+# the workflow writes the complete changed file list beside the sarif results it scopes
+KChangedList = "CodeqlChangedFiles.bin"
 
-# a supplied changed file list must be readable and non empty so skipped diff analysis cannot widen or void the gate
-def ReadChanged() -> set[str] | None:
-    Location = OsTools.environ.get("CODEQL_CHANGED_FILES")
-    if Location is None:
+
+# a requested changed file list must be readable and non empty so skipped diff analysis cannot widen or void the gate
+def ReadChanged(RootPath: Path) -> set[str] | None:
+    if OsTools.environ.get("CODEQL_CHANGED_SCOPE") != "1":
         return None
     Names = {
         Entry.removeprefix("./")
-        for Entry in Path(Location).read_text().split("\0")
+        for Entry in (RootPath / KChangedList).read_text().split("\0")
         if Entry
     }
     if not Names:
@@ -43,7 +45,7 @@ def IsOutOfScope(Result: dict[str, object], Changed: set[str] | None) -> bool:
 def MainRun() -> int:
     RootPath = Path.cwd()
     Owners = ReadOwnership(RootPath)
-    Changed = ReadChanged()
+    Changed = ReadChanged(RootPath)
     Paths = sorted((RootPath / "CodeqlResults").rglob("*.sarif"))
     if not Paths:
         raise ValueError("CodeQL produced no SARIF output")
