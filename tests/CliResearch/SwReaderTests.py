@@ -472,12 +472,6 @@ def CheckProxyPoint(TmpPath: FilePath) -> None:
         for Entity in Sketch["entities"]["$tuple"]
         if Entity["id"] == "sldprt:sketch:225:native:30392"
     )
-    SecondPoint = next(
-        Entity["attributes"]
-        for Sketch in Document["sketches"]["$tuple"]
-        for Entity in Sketch["entities"]["$tuple"]
-        if Entity["id"] == "sldprt:sketch:225:native:30392"
-    )
     assert (
         Origin["external_feature_id"] == 5
         and Origin["external_point_slot"] == 0
