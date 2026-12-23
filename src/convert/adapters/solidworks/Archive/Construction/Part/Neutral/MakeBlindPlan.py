@@ -42,5 +42,5 @@ def MakeBlindPlan(
         max(YValues) - min(YValues),
         DepthName=DepthName,
         PrincipalAxis=AxisValue,
-        Reversed=IsReversed,
+        IsReversed=IsReversed,
     )

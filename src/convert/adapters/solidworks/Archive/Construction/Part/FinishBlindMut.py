@@ -54,7 +54,7 @@ def FinishBlindMut(
         SystemValue.RootValue,
         ProfileValue,
         BlindEndInput(
-            PlanValue.DepthValue, PlanValue.Reversed, 19000, PlanValue.DepthName
+            PlanValue.DepthValue, PlanValue.IsReversed, 19000, PlanValue.DepthName
         ),
         InputValue.TargetValue,
         Allocator,

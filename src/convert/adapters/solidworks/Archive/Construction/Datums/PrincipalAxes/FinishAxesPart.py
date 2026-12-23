@@ -46,7 +46,7 @@ def FinishAxesPart(
     if (
         type(PlanValue) is not BlindPlan
         or PlanValue.AxisValue != "y"
-        or not PlanValue.Reversed
+        or not PlanValue.IsReversed
         or len(SketchDims) != 2
         or len(SystemValue.ConfigValues) != 1
         or SystemValue.ManagerValue.FieldsValue.get("f360")
