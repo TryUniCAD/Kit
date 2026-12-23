@@ -667,15 +667,20 @@ public sealed partial class SolidWorksCapture
                 Attempts.Add(BodyType+" face inventory: "+Error.Message+" (HRESULT="+Error.ErrorCode+")");
                 continue;
             }
+            catch(InvalidComObjectException Error) {
+                Attempts.Add(BodyType+" face inventory: "+Error.Message);
+                continue;
+            }
             foreach(var Face in Faces.OfType<IFace2>()) {
-                IFeature Owner=null;
-                try { Owner=Face.IGetFeature(); }
-                catch(COMException Error) { Attempts.Add("Typed face owner: "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
-                if(Owner==null) {
-                    try { Owner=Face.GetFeature() as IFeature; }
-                    catch(COMException Error) { Attempts.Add("Automation face owner: "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
+                var Readers=new[]{new KeyValuePair<string,Func<IFeature>>("Typed face owner",Face.IGetFeature),
+                    new KeyValuePair<string,Func<IFeature>>("Automation face owner",()=>Face.GetFeature() as IFeature)};
+                foreach(var Reader in Readers) {
+                    IFeature Owner=null;
+                    try { Owner=Reader.Value(); }
+                    catch(COMException Error) { Attempts.Add(Reader.Key+": "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
+                    catch(InvalidComObjectException Error) { Attempts.Add(Reader.Key+": "+Error.Message); }
+                    if(Owner!=null) yield return Owner;
                 }
-                if(Owner!=null) yield return Owner;
             }
         }
     }
@@ -715,6 +720,11 @@ public sealed partial class SolidWorksCapture
             Array(Document.FeatureManager.GetFeatures(false)).Select(Item=>Item as IFeature));
         foreach(var Observation in Inventory.Where(Item=>Item.ID==ID))
             yield return new KeyValuePair<string,Func<object>>("Live feature inventory",()=>Observation.Handle);
+        var TopLevel=new List<BoundaryFeatureObservation>();
+        CollectBoundaryFeatureObservations(Document,TopLevel,Attempts,"Live top-level GetFeatures",()=>
+            Array(Document.FeatureManager.GetFeatures(true)).Select(Item=>Item as IFeature));
+        foreach(var Observation in TopLevel.Where(Item=>Item.ID==ID))
+            yield return new KeyValuePair<string,Func<object>>("Live top-level feature inventory",()=>Observation.Handle);
         foreach(var Observation in BoundaryLastFeature(Document,Attempts,false)) {
             if(Observation.ID==ID)
                 yield return new KeyValuePair<string,Func<object>>("Live last-added feature",()=>Observation.Handle);
@@ -740,6 +750,13 @@ public sealed partial class SolidWorksCapture
             catch(InvalidComObjectException Error) { Attempts.Add("FeatureManager tree feature identity: "+Error.Message); }
             if(ObservedID==ID)
                 yield return new KeyValuePair<string,Func<object>>("Live FeatureManager tree feature",()=>Handle);
+        }
+        foreach(var BodyType in new[]{swBodyType_e.swSolidBody,swBodyType_e.swSheetBody}) {
+            var Observations=new List<BoundaryFeatureObservation>();
+            CollectBoundaryFeatureObservations(Document,Observations,Attempts,"Live "+BodyType+" face owners",()=>
+                BoundaryFaceFeatureHandles(Document,BodyType,Attempts).Distinct());
+            foreach(var Observation in Observations.Where(Item=>Item.ID==ID))
+                yield return new KeyValuePair<string,Func<object>>("Live "+BodyType+" face owner",()=>Observation.Handle);
         }
     }
     static KeyValuePair<string,Func<IEnumerable<IFeature>>>[] BoundaryFeatureTraversals(IModelDoc2 Document)
