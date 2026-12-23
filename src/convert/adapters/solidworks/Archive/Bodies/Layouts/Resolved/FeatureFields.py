@@ -1,8 +1,5 @@
 from types import MappingProxyType
 
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBodyRules import (
-    SavedBodyRules,
-)
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 # current resolved owner field order comes from proven serializer rules rather than saved programs
@@ -39,10 +36,7 @@ KFeatureFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=SavedBodyRules(
-                    (NativeField("Embed", "f28", "rf.suObArray"),),
-                    (NativeField("Fail", "alternate moEndSpec_c Branch"),),
-                ),
+                BodyValue=(NativeField("Embed", "f28", "rf.suObArray"),),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",
@@ -67,10 +61,7 @@ KFeatureFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=SavedBodyRules(
-                    (NativeField("Embed", "f48", "rf.suObArray"),),
-                    (NativeField("Fail", "alternate moEndSpec_c Branch"),),
-                ),
+                BodyValue=(NativeField("Embed", "f48", "rf.suObArray"),),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",

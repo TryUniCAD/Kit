@@ -119,14 +119,6 @@ def ReadResolvedMut(
         LinkContext,
         UsageValue,
         ReadSource=ReadSource,
-        ManagerLane=(
-            ReadFillets
-            or ReadChamfers
-            or ReadEllipses
-            or ReadShells
-            or SavedSweep
-            or ColdSweep
-        ),
     )
     BodyReader = MakeBodyReader(
         ContextValue,

@@ -1,8 +1,5 @@
 from types import MappingProxyType
 
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBodyRules import (
-    SavedBodyRules,
-)
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 # current resolved owner field order comes from proven serializer rules rather than saved programs
@@ -29,10 +26,7 @@ KCoreFields = MappingProxyType(
                 "Array",
                 "items",
                 "Count",
-                BodyValue=SavedBodyRules(
-                    (NativeField("Node", "o"),),
-                    (NativeField("Fail", "alternate rf.suObArray items"),),
-                ),
+                BodyValue=(NativeField("Node", "o"),),
                 CountValue="n",
             ),
         ),

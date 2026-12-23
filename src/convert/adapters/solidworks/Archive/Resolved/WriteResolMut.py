@@ -102,7 +102,6 @@ def WriteResolMut(
         LinkContext,
         UsageValue,
         ReadSource=WriteSource,
-        ManagerLane=not WriteSource,
     )
     if WriteSource and ContextValue.FlagsValue["cmgr_f658"] != 1:
         raise BodyUnsupported(

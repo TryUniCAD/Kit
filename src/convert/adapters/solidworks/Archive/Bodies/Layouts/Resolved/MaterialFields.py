@@ -1,8 +1,5 @@
 from types import MappingProxyType
 
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBodyRules import (
-    SavedBodyRules,
-)
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 # current resolved owner field order comes from proven serializer rules rather than saved programs
@@ -57,10 +54,7 @@ KMaterialFields = MappingProxyType(
                 "Array",
                 "f2b0",
                 "i32",
-                BodyValue=SavedBodyRules(
-                    (NativeField("Scalar", "v", "i32"),),
-                    (NativeField("Fail", "alternate moDisplayItem_c.Serialize f2b0"),),
-                ),
+                BodyValue=(NativeField("Scalar", "v", "i32"),),
                 CountValue="n2b0",
                 ModeValue="Positive",
             ),

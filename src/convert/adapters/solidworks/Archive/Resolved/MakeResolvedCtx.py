@@ -32,7 +32,6 @@ def MakeResolvedCtx(
     UsageValue: BodyUsage | None,
     *,
     ReadSource: bool = False,
-    ManagerLane: bool = False,
 ) -> BodyContext:
     UsageValue = NewBodyUsage(VersionValue, UsageValue)
     if set(LinkContext) != {
@@ -51,10 +50,7 @@ def MakeResolvedCtx(
         raise BodyUnsupported(
             "resolved context does not match the inherited ordinary model"
         )
-    SuffixValue = LinkContext["cmgr_f658"]
-    if SuffixValue not in (0, 1) or (
-        IsPart and SuffixValue and not (ReadSource or ManagerLane)
-    ):
+    if LinkContext["cmgr_f658"] not in (0, 1):
         raise BodyUnsupported(
             "ordinary resolved graph has an unsupported manager suffix"
         )

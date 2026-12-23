@@ -37,7 +37,7 @@ def CheckSourceGap(CaseName: str) -> None:
     SourceStreams = Archive.streams.copy()
     with RaisesError(
         BodyUnsupported,
-        match="^ordinary resolved graph has an unsupported manager suffix$",
+        match="^unsupported SOLIDWORKS body class moSimpleSurfIdRep_c schema 1$",
     ):
         _ = ReadNativeLink(Archive, 0)
     assert Archive.streams == SourceStreams
