@@ -69,6 +69,10 @@ def MakeResolvedCtx(
             else KResolvedSchemas
         ),
         UsageValue,
-        FlagsValue={**LinkContext, "resolved_saved_layout": int(ReadSource)},
+        FlagsValue=(
+            dict(LinkContext)
+            if EllipseScope
+            else {**LinkContext, "resolved_saved_layout": int(ReadSource)}
+        ),
         PartRootValue=OwnerValue,
     )
