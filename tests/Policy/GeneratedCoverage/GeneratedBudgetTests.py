@@ -53,10 +53,13 @@ def CheckPlanBudget(TmpPath: Path) -> None:
         Source.get("target_matches_before") is True for Source in Context["files"]
     )
     assert not any("omitted" in Source for Source in Context["files"])
-    assert (
-        len([Source for Source in Context["files"] if "verified_generated" in Source])
-        == 2
-    )
+    assert {
+        Source["path"] for Source in Context["files"] if "verified_generated" in Source
+    } == {
+        "Documentation/Planning/Generated/BoardData.js",
+        "Documentation/Planning/Generated/BoardData.json",
+        "Documentation/Planning/Generated/Tasks.md",
+    }
 
 
 # oversized planning sources must fail closed even when generated outputs can otherwise be rebuilt

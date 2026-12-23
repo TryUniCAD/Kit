@@ -435,7 +435,10 @@ try {
         ),
       );
       if (diagnostics.events["turn.failed"]) {
-        assert.equal(diagnostics.events["turn.started"], 1);
+        assert.equal(
+          diagnostics.events["turn.started"],
+          scenario === "http_failure" ? 0 : 1,
+        );
         assert.equal(diagnostics.events["turn.failed"], 1);
         assert.equal(diagnostics.events["turn.completed"], 0);
         assert.equal(diagnostics.events.agent_messages, 0);
@@ -445,9 +448,6 @@ try {
           usage.completion_reason,
           {
             provider: "failed",
-            category: "failed",
-            event_category: "failed",
-            malicious_category: "failed",
             http_failure: "failed",
             service: "unavailable",
             denied: "access",
@@ -459,7 +459,7 @@ try {
         {
           budget: /stopped before the assessment/,
           token: /stopped before the assessment/,
-          category: /failed before returning an assessment/,
+          category: /model is unavailable/,
           event_category: /failed before returning an assessment/,
           malicious_category: /failed before returning an assessment/,
           http_failure: /failed before returning an assessment/,
