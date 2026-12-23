@@ -117,8 +117,7 @@ public sealed partial class SolidWorksCapture
         IEnumerable<BoundaryFeatureObservation> Candidates,List<BoundaryFeatureObservation> Selected,HashSet<int> Resolved,List<string> Attempts)
     {
         var Boundaries=Candidates.Where(Item=>IsBoundaryType(Item.Type)).Distinct().ToArray();
-        foreach(var Slot in Captured) {
-            if(Resolved.Contains(Slot.Key)) continue;
+        foreach(var Slot in Captured.Where(Entry=>!Resolved.Contains(Entry.Key))) {
             var Specification=Slot.Value.Item2;
             if(Specification==null || String.IsNullOrEmpty(Specification.Item1) || String.IsNullOrEmpty(Specification.Item2)) continue;
             var Matches=new List<BoundaryFeatureObservation>();
@@ -543,8 +542,7 @@ public sealed partial class SolidWorksCapture
                 if(Profiles.All(Profile=>Parents.Contains(Profile.Key) || OwnedProfiles.Contains(Profile.Key))) break;
             }
         }
-        foreach(var Profile in Profiles) {
-            if(Parents.Contains(Profile.Key) || OwnedProfiles.Contains(Profile.Key)) continue;
+        foreach(var Profile in Profiles.Where(Entry=>!Parents.Contains(Entry.Key) && !OwnedProfiles.Contains(Entry.Key))) {
             var Dependency=BoundaryDependencyLookups(Document,new[]{Profile},ID,Type,Attempts).FirstOrDefault();
             if(Dependency.Value==null) {
                 Attempts.Add("Missing native boundary profile dependency: "+Profile.Key+"; direct parents="+Json.Serialize(Parents.ToArray())
@@ -1360,8 +1358,7 @@ public sealed partial class SolidWorksCapture
                 }
             }
             var EnumeratedBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
-            foreach(var Captured in CapturedSelections) {
-                if(ResolvedSelections.Contains(Captured.Key)) continue;
+            foreach(var Captured in CapturedSelections.Where(Entry=>!ResolvedSelections.Contains(Entry.Key))) {
                 var Face=Captured.Value.Item1 as IFace2;
                 if(Face==null) continue;
                 foreach(var Candidate in ImmediateLast.Concat(EnumeratedBoundaries).Where(Item=>Item.Type==ExpectedType)
@@ -1417,8 +1414,7 @@ public sealed partial class SolidWorksCapture
             }
             var ImmediateSelectionInventory=ImmediateLast.Concat(ImmediateEnumeration).ToArray();
             if(ReturnObservation==null && RecoverImmediateSelection) {
-                foreach(var Captured in CapturedSelections) {
-                    if(ResolvedSelections.Contains(Captured.Key)) continue;
+                foreach(var Captured in CapturedSelections.Where(Entry=>!ResolvedSelections.Contains(Entry.Key))) {
                     try {
                         var Handle=SelectedBoundaryFeature(Document,Selection,Captured.Key,SelectionAttempts,Captured.Value,ImmediateSelectionInventory);
                         var Selected=ObserveBoundaryFeature(Document,Handle,SelectionAttempts,true);
@@ -1637,8 +1633,7 @@ public sealed partial class SolidWorksCapture
             State+="; rebuilt_inventory_attempts="+Json.Serialize(InventoryAttempts);
             var LiveLookupAttempts=new List<string>();
             var Resolved=new List<BoundaryFeatureObservation>();
-            foreach(var Group in Candidates.GroupBy(Item=>Item.ID)) {
-                if(RebuiltIDs.Contains(Group.Key)) continue;
+            foreach(var Group in Candidates.GroupBy(Item=>Item.ID).Where(Entry=>!RebuiltIDs.Contains(Entry.Key))) {
                 var LiveNames=Group.Select(Item=>Item.Name);
                 if(NamedID==Group.Key) LiveNames=new[]{FeatureName}.Concat(LiveNames);
                 var LiveLookups=Group.Where(Item=>Item.Type==ExpectedType).Select(Item=>Item.Handle).Distinct()
@@ -3549,8 +3544,7 @@ public sealed partial class SolidWorksCapture
         var Candidates=new List<ISketchSegment>();
         try {
             for(int Index=0;Index<Sketches.Length;Index++) {
-                foreach(var Segment in Array(Sketches[Index].GetSketchSegments()).Cast<ISketchSegment>()) {
-                    if(Segment.ConstructionGeometry) continue;
+                foreach(var Segment in Array(Sketches[Index].GetSketchSegments()).Cast<ISketchSegment>().Where(Entry=>!Entry.ConstructionGeometry)) {
                     if(BoundarySegmentNameMatches(Document,Selection,Specification.Item1,Segment,Profiles[Index])) Candidates.Add(Segment);
                 }
             }
