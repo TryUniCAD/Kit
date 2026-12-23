@@ -3614,8 +3614,7 @@ public sealed partial class SolidWorksCapture
             if(Groups.Any(Group=>Group==null || Group.Length==0)) return Matches;
             var Lines=Groups.SelectMany(Group=>Group).ToArray();
             if(Lines.Length==0) return Matches;
-            var SketchSpaceCandidates=Groups.SelectMany((Group,Index)=>Enumerable.Repeat(
-                Members[Index] is ICurve || Members[Index] is IEdge || Members[Index] is ISketchRegion,Group.Length)).ToArray();
+            var SketchSpaceCandidates=Members.Select(Member=>Member is ICurve || Member is IEdge || Member is ISketchRegion).ToArray();
             bool Representative=AllowRepresentative && Members.All(Member=>Member is ISketchSegment || Member is IEdge || Member is ICurve);
             for(int Index=0;Index<Sketches.Length;Index++) {
                 var Sketch=Sketches[Index];
@@ -3627,9 +3626,24 @@ public sealed partial class SolidWorksCapture
                 Matches[Index]=UniqueBoundaryAssignment(Equalities)!=null;
                 if(!Matches[Index] && SketchSpaceCandidates.Any(Value=>Value) && !Sketch.Is3D()) {
                     var SketchExpected=Segments.Select(Segment=>BoundaryLineEndpoints(Segment,Sketch,SketchSpace:true)).ToArray();
-                    var SketchEqualities=Lines.Select((Line,LineIndex)=>(SketchSpaceCandidates[LineIndex]?SketchExpected:Expected)
-                        .Select(Target=>BoundaryLinesMatch(Line,Target)).ToArray()).ToArray();
-                    Matches[Index]=UniqueBoundaryAssignment(SketchEqualities)!=null;
+                    var LocalCandidates=Groups.SelectMany((Group,GroupIndex)=>Enumerable.Repeat(SketchSpaceCandidates[GroupIndex],Group.Length)).ToArray();
+                    var LocalEqualities=Lines.Select((Line,LineIndex)=>LocalCandidates[LineIndex]
+                        ?SketchExpected.Select(Target=>BoundaryLinesMatch(Line,Target)).ToArray():Equalities[LineIndex]).ToArray();
+                    Matches[Index]=UniqueBoundaryAssignment(LocalEqualities)!=null;
+                    if(Matches[Index]) continue;
+                    var Combined=Equalities.Select((Row,LineIndex)=>Row.Select((Value,Target)=>Value || LocalEqualities[LineIndex][Target]).ToArray()).ToArray();
+                    var Assignment=UniqueBoundaryAssignment(Combined);
+                    if(Assignment==null) continue;
+                    int Offset=0;
+                    Matches[Index]=true;
+                    foreach(var Group in Groups) {
+                        var Slots=Enumerable.Range(Offset,Group.Length).ToArray();
+                        if(!new[]{Equalities,LocalEqualities}.Any(Frame=>Slots.All(Slot=>Frame[Slot][System.Array.IndexOf(Assignment[Slot],true)]))) {
+                            Matches[Index]=false;
+                            break;
+                        }
+                        Offset+=Group.Length;
+                    }
                 }
             }
         } catch(COMException) { return new bool[Sketches.Length]; }
