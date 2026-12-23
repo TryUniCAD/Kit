@@ -32,7 +32,7 @@ def WriteResolMut(
     ContextValue = MakeResolvedCtx(
         VersionValue, SeedValue, LinkContext, UsageValue, ReadSource=WriteSource
     )
-    if ContextValue.FlagsValue["cmgr_f658"] != int(WriteSource):
+    if WriteSource and ContextValue.FlagsValue["cmgr_f658"] != 1:
         raise BodyUnsupported(
             "ordinary resolved graph has an unsupported manager suffix"
         )

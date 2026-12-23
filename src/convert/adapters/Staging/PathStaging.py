@@ -15,6 +15,7 @@ from convert.adapters.Staging.CheckOutputKind import CheckOutputKind
 from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.base.WritePolicy import RunCheckedMut
 from convert.adapters.base.WriteResult import WriteResult
+from convert.adapters.Staging.StageFileScope import StageFileScope
 
 
 # symlink aware existence protects replacement checks from dangling destination entries
@@ -211,18 +212,19 @@ def WritePathStaged(
             OptionValues = dict(OptionsData.OptionValues)
             OptionValues["final_destination"] = str(FinalPath)
             OptionValues["final_overwrite"] = OptionsData.Overwrite
-            ResultData = RunCheckedMut(
-                DocumentData,
-                AdapterData,
-                StagedTarget,
-                ReplaceValue(
-                    OptionsData,
-                    overwrite=False,
-                    values=FreezeMapping(OptionValues),
-                ),
-                AllowCarrier,
-                NeedSelfContained,
-            )
+            with StageFileScope(StagedTarget, FinalPath):
+                ResultData = RunCheckedMut(
+                    DocumentData,
+                    AdapterData,
+                    StagedTarget,
+                    ReplaceValue(
+                        OptionsData,
+                        overwrite=False,
+                        values=FreezeMapping(OptionValues),
+                    ),
+                    AllowCarrier,
+                    NeedSelfContained,
+                )
             if (
                 ResultData.OutputPath is None
                 or ResultData.OutputPath.resolve() != StagedTarget.resolve()

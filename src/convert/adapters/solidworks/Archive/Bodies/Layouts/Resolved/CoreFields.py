@@ -1,5 +1,8 @@
 from types import MappingProxyType
 
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.LocalBodyBranch import (
+    LocalBodyBranch,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBodyRules import (
     SavedBodyRules,
 )
@@ -19,7 +22,7 @@ KCoreFields = MappingProxyType(
                 "Count",
                 BodyValue=SavedBodyRules(
                     (NativeField("Node", "o"),),
-                    (NativeField("Fail", "alternate rf.suObArray items"),),
+                    (LocalBodyBranch(NativeField("Node", "o", "moAtom_c")),),
                 ),
                 CountValue="n",
             ),

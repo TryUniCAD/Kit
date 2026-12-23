@@ -1,5 +1,9 @@
 from collections.abc import Mapping
 
+from convert.adapters.solidworks.Archive.Resolved.CheckImpScope import (
+    CheckImpScope,
+)
+
 from convert.adapters.solidworks.Archive.Bodies.BodyContext import BodyContext
 from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
 from convert.adapters.solidworks.Archive.Bodies.BodyUsage import BodyUsage
@@ -51,13 +55,19 @@ def MakeResolvedCtx(
             "resolved context does not match the inherited ordinary model"
         )
     SuffixValue = LinkContext["cmgr_f658"]
-    if SuffixValue not in (0, 1) or (SuffixValue and not ReadSource):
+    if SuffixValue == 1 and not ReadSource:
+        CheckImpScope(VersionValue, OwnerValue)
+    elif SuffixValue not in (0, 1):
         raise BodyUnsupported(
             "ordinary resolved graph has an unsupported manager suffix"
         )
+    LayoutValues = KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts
+    if SuffixValue == 1 and not ReadSource:
+        MappingName = "moPartConfiguration_c.SerializeMBSMDataObjects"
+        LayoutValues = {**LayoutValues, MappingName: KSavedLayouts[MappingName]}
     return BodyContext(
         VersionValue,
-        KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts,
+        LayoutValues,
         KResolvedVirtuals | KSavedVirtuals if ReadSource else KResolvedVirtuals,
         (
             KResolvedSchemas | KSavedSchemas | KSavedAuxTypes
