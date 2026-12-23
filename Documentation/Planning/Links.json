@@ -2533,7 +2533,8 @@
       "Exit": "Trusted classification, artifact checks and scoped PR and queue gates. Mixed and executable changes retain full validation.",
       "Blocker": "Current revision CI, review and queue acceptance pending. Project sync lacks project scope.",
       "Resource": "No native host or scheduled window",
-      "DeliveryPR": "Pending"
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/759",
+      "Verification": "Initial head 80ae7d37ade90582bd903b61bd85a222991c19b6 against main 218701b09e38ac8832d59273a0183dc17b3a5c55. Locked planning check, static workflow audit, formatting and syntax passed. Hosted checks and review pending."
     },
     {
       "Id": "DecodingResearchCi",
