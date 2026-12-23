@@ -2051,6 +2051,15 @@ public sealed partial class SolidWorksCapture
     {
         if(Source==null || Expected==null) return false;
         if(ReferenceEquals(Source,Expected)) return true;
+        var SourceFeatureIdentity=Source as IFeature;
+        var ExpectedFeatureIdentity=Expected as IFeature;
+        if(SourceFeatureIdentity!=null && ExpectedFeatureIdentity!=null) {
+            try {
+                return SourceFeatureIdentity.GetID()==ExpectedFeatureIdentity.GetID()
+                    && SourceFeatureIdentity.GetTypeName2()==ExpectedFeatureIdentity.GetTypeName2();
+            } catch(COMException) { }
+            catch(InvalidComObjectException) { }
+        }
         var SourceSegment=Source as ISketchSegment;
         var ExpectedSegment=Expected as ISketchSegment;
         if(SourceSegment!=null && ExpectedSegment!=null) {
@@ -3710,8 +3719,12 @@ public sealed partial class SolidWorksCapture
         if(Owner==null) return new bool[Profiles.Length];
         var Feature=Owner as IFeature;
         if(Feature!=null) {
-            int ID=Feature.GetID();
-            return Profiles.Select(Profile=>Profile.GetID()==ID).ToArray();
+            try {
+                int ID=Feature.GetID();
+                string Type=Feature.GetTypeName2();
+                return Profiles.Select(Profile=>Profile.GetID()==ID && Profile.GetTypeName2()==Type).ToArray();
+            } catch(COMException) { }
+            catch(InvalidComObjectException) { }
         }
         var Identical=Sketches.Select(Sketch=>ReferenceEquals(Owner,Sketch)).ToArray();
         if(Identical.Any(Value=>Value)) return Identical;
@@ -3745,8 +3758,20 @@ public sealed partial class SolidWorksCapture
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
             string Name,Type;
             int Kind;
-            if(Selection.GetSelectByIdSpecification(Owner,out Name,out Type,out Kind))
-                return Profiles.Select(Profile=>BoundarySketchSpecificationMatches(Document,Name,Type,Kind,Profile)).ToArray();
+            if(Selection.GetSelectByIdSpecification(Owner,out Name,out Type,out Kind)
+                && !String.IsNullOrEmpty(Name) && !String.IsNullOrEmpty(Type)) {
+                var Named=Profiles.Select(Profile=>BoundarySketchSpecificationMatches(Document,Name,Type,Kind,Profile)).ToArray();
+                if(Named.Any(Value=>Value)) return Named;
+            }
+        } catch(COMException) { }
+        catch(InvalidComObjectException) { }
+        try {
+            var ResolvedOwner=BoundarySketchOwner(Document,Owner);
+            if(ResolvedOwner!=null) {
+                int ID=ResolvedOwner.GetID();
+                string Type=ResolvedOwner.GetTypeName2();
+                return Profiles.Select(Profile=>Profile.GetID()==ID && Profile.GetTypeName2()==Type).ToArray();
+            }
         } catch(COMException) { }
         catch(InvalidComObjectException) { }
         return new bool[Profiles.Length];
