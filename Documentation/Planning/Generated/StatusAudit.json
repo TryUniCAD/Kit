@@ -1,0 +1,1153 @@
+{
+  "RecordedCompleteTasks": [
+    "A07d",
+    "A08f",
+    "A08g",
+    "A01",
+    "A03",
+    "A02a",
+    "A02b",
+    "A02c",
+    "A03a",
+    "A03b",
+    "A03c",
+    "A03d",
+    "A03e",
+    "A04a",
+    "A04b",
+    "A05a",
+    "A05b",
+    "A06e",
+    "A06f",
+    "A08a",
+    "A08b",
+    "A08d",
+    "A14a"
+  ],
+  "RecordedActiveTasks": [
+    "B01",
+    "B08",
+    "A11c",
+    "A12a",
+    "A13a",
+    "A08i",
+    "A04",
+    "A05",
+    "A06",
+    "A08",
+    "A13-P03AdmissionMatrix",
+    "A13-P03FusionBossRequest",
+    "A13-P03FusionNativePlan",
+    "A14",
+    "A04c",
+    "A05c",
+    "A06a",
+    "A06c",
+    "A06d",
+    "A06d-P03DirectionOwner",
+    "A11a",
+    "A16a",
+    "A16b",
+    "A16c",
+    "A16d",
+    "A16e",
+    "A16f",
+    "A16g",
+    "A08c",
+    "A08e",
+    "A14b",
+    "A08c-ScaleBody",
+    "A08c-NeutralDraft",
+    "A08c-CatalogueIntegration",
+    "A08-Retry",
+    "A08-OpenLog"
+  ],
+  "OpenDeliveryPRs": [
+    120,
+    121,
+    200,
+    225,
+    232,
+    236,
+    237,
+    238,
+    239,
+    240,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    252,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478
+  ],
+  "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "PR373",
+      "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/373",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
+      "TaskId": "PR380",
+      "Boundary": "Bounded sketch dimension record bindings",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/380",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:driving-dimension",
+      "TaskId": "PR369",
+      "Boundary": "Dimension field search; hypothesis evidence remains incomplete",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/369",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "PR366",
+      "Boundary": "Offline blind-boss milestone preparation; native acceptance remains separate",
+      "Stages": {
+        "write": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/366",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "PR314",
+      "Boundary": "Ordered constrained P03 Boss intent; broader source families remain open",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/314",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:revolve:boss-base-revolve",
+      "TaskId": "PR244",
+      "Boundary": "Measured principal revolution subset",
+      "Stages": {
+        "write": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/244",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:revolve:thin-revolve",
+      "TaskId": "PR247",
+      "Boundary": "Six measured thin-revolution cases",
+      "Stages": {
+        "write": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/247",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sweep:boss-base-sweep",
+      "TaskId": "PR238",
+      "Boundary": "Measured Standard sweep subset",
+      "Stages": {
+        "write": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/238",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sweep:boss-base-sweep",
+      "TaskId": "PR245",
+      "Boundary": "Measured native-saved sweep history subset",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/245",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:chamfer:distance-distance-chamfer",
+      "TaskId": "PR240",
+      "Boundary": "Measured distance-chamfer subset; inspect exact parameter domain",
+      "Stages": {
+        "write": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/240",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "PR255",
+      "Boundary": "Saved inward open-shell subset",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/255",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:pattern:linear-pattern",
+      "TaskId": "PR243",
+      "Boundary": "Measured local linear pattern subset",
+      "Stages": {
+        "write": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/243",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:subassembly",
+      "TaskId": "PR236",
+      "Boundary": "Receipt-gated nested assembly subset",
+      "Stages": {
+        "write": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/236",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:properties:part-material",
+      "TaskId": "PR260",
+      "Boundary": "Assigned part material read subset",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/260",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:configuration:configuration",
+      "TaskId": "PR200",
+      "Boundary": "Bounded configuration master bridge",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/200",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:configuration:equation",
+      "TaskId": "PR258",
+      "Boundary": "Measured width-to-depth equation only",
+      "Stages": {
+        "write": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/258",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "A11-FusionMeasuredPublication",
+      "Boundary": "Exact offline cuboid publication awaits material-matched native acceptance",
+      "Stages": {
+        "write": {
+          "Status": "blocked",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/406",
+          "Revision": "25bec20ef896111b70ea13861bef469963978cbc"
+        },
+        "native": {
+          "Status": "blocked",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/406#pullrequestreview-6100232596",
+          "Revision": "9d623e913ec3dc2d7d1d2d19cf403836d8b44d8c"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "PR299",
+      "Boundary": "Saved fixed-corner cuboid subset",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/299",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "PR303",
+      "Boundary": "Saved cuboid writer research; wider qualification remains open",
+      "Stages": {
+        "write": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/303",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.Parameter",
+      "TaskId": "PR326",
+      "Boundary": "Saved cuboid parameter binding subset",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/326",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.core.Appearance",
+      "TaskId": "PR337",
+      "Boundary": "Distinct Fusion material appearances research",
+      "Stages": {
+        "write": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/337",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "PR339",
+      "Boundary": "Witnessed P03 Fusion Boss replay subset",
+      "Stages": {
+        "native": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/339",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.RevolveFeature",
+      "TaskId": "PR393",
+      "Boundary": "Unequal two-sided explicit construction-axis capture campaign; strict admission and complete reconstruction remain unresolved",
+      "Stages": {
+        "capture": {
+          "Status": "checking",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/393",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "PR394",
+      "Boundary": "Independent two-sided circular extrusion drafts; 66 drafted strict states remain rejected and complete reconstruction remains open",
+      "Stages": {
+        "capture": {
+          "Status": "checking",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/394",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.BRepBody",
+      "TaskId": "A11b-GeneratedSnapshot20261126",
+      "Boundary": "One independently generated fixed-corner cuboid snapshot and reciprocal owners only; no complete BRepBody, saved-source writing or native acceptance claim",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
+          "Revision": "382af3ea57c5fdbe74b8271c9cb6711aa96ec18a"
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.core.Appearance",
+      "TaskId": "A05c-FusionLegacyAppearanceDescriptor20261126",
+      "Boundary": "Untextured GenericSchema legacy definition and instance logical streams only; full schema/package generation, resource and alias semantics, native and held-out acceptance remain open",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": "b83d253b1876d027655e79384058ebd5b9a0dda5"
+        },
+        "write": {
+          "Status": "blocked",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": ""
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "SwarmSolidworksClosure",
+      "Boundary": "Selected saved-part semantic and generative increments; existing PR ownership and full family qualification remain separate",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "SwarmFusionClosure",
+      "Boundary": "Selected decoded-family reader and source-free writer increments; no blanket extrusion or native qualification claim",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "A12-ReverseBlindBoss20261127",
+      "Boundary": "Bounded reversed cold line loop blind boss reader and generative preparation; broader grammar and measured reverse output publication remain unfinished",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "write": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "A12-ColdCliParity20261127",
+      "Boundary": "Exact existing measured cold part SDK/CLI route parity; no new feature family or native acceptance",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "write": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "A11-GeneratedOffsetSpan20261127",
+      "Boundary": "Only source free XY circular unequal two sided signed offset prototypes; native generated edit and reopen qualification remains unfinished",
+      "Stages": {
+        "write": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "A11-CircularStatePromotion20261127",
+      "Boundary": "Only recorded circular typed state preservation and reconstruction candidates; neutral generation remains separate",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "write": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "A11-DualDraftGeometry20261127",
+      "Boundary": "Only independently drafted circular side analytic geometry and full measured mass proof; this link is not whole extrusion support",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "A11-DualDraftRead20261127",
+      "Boundary": "Only recorded independent XY circular NewBody two sided drafts with full source gates; inspection only",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "A11-DualDraftFrame20261127",
+      "Boundary": "Only source selected principal XZ extension of the bounded circular draft reader; arbitrary frames and offsets remain separate",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.FilletFeature",
+      "TaskId": "A11-RimFilletRead20261127",
+      "Boundary": "Only one constant top circular rim on canonical XY blind extrusion across 22 measured sources; source remains read only",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ConstantRadiusFilletEdgeSet",
+      "TaskId": "A11-RimFilletRead20261127",
+      "Boundary": "Only recorded constant radius unit tangency and rolling ball chain mode with actual selected predecessor rim; other modes unverified",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        },
+        "semantics": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "A05c-FusionOffsetReader20261127",
+      "Boundary": "Identity XY single-circle untapered NewBody unequal two-sided distances with signed OffsetStart; read-only inspection only",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/Fusion/OffsetAdmission20261127/README.md",
+          "Revision": "7ce58d3962f89c5c184e1fd993126e4927f9d73d"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "Replay20261204",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "Replay20261204",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:sketchlines:corner-rectangle",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "365ba3be9b9420572fad9895c472ecdbf9f74a50",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksRectangleSemantics/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:diameter-dimension",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:cut-extrude",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "501af185c4a3a3d8ab0086caa4307baf06a88760",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksCutSemantics/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:thin-extrude",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "9e8d2368d8419ac645847c5758e5870c33c091d6",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksThinSemantics/RosterRepair/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:two-direction-extrude",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "a7cf9be554b10c9ceb6d42e7b9f44c0308c6671d",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksBidirectionalSemantics/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:midplane-extrude",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:offset-start-extrude",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksSemantics/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:up-to-geometry-extrude",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:revolve:cut-revolve",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:revolve:two-direction-revolve",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:revolve:midplane-revolve",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded committed-recipe capture, deterministic decoding and qualification; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/ExecutionClaims.json",
+          "Revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/IntentReport.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MoveFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "448a1ee69fabe65381ed06aceba7dd6535948db0",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionMoveSemantics/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.RectangularPatternFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ScaleFeature",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Bounded native capture and deterministic decoding for newly implemented baseline binding; existing broader owners retained; no completion claim",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/CadCampaign20261204/FusionExecutionClaims.json",
+          "Revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "8e22f606e144e3080d89c8b58946cf3eb101363d",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/FusionScaleSemantics/StrictGate/AcceptedSource.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:reference-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "checking",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:reference-axis",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "checking",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:reference-point",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "checking",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:coordinate-system",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:center-of-mass-reference",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:bounding-box",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:reference:mate-reference",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:coincident-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:offset-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "checking",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/StageManifest.json"
+        },
+        "decode": {
+          "Status": "checking",
+          "Revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
+          "Evidence": "https://github.com/TryUniCAD/Kit/blob/b6ee827a1c9b204afb4300c572c1e2ee977bf4a5/re/CadCampaign20261204/SolidWorksOffsetPlaneSemantics/BoundIntent/StageManifest.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:mid-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:angled-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:parallel-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:perpendicular-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:tangent-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:projected-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:view-parallel-plane",
+      "TaskId": "CadCampaign20261204",
+      "Boundary": "Claimed bounded reference/plane contribution;10cases/30archives native verified; csysbasis and COMinterface refusals retained; three controlled lifecycles includingold0153 forcedownedcleanup; allSWnative stopped. Complete semantics/holdouts/outputacceptance remain open",
+      "Stages": {
+        "capture": {
+          "Status": "blocked",
+          "Evidence": "re/CadCampaign20261204/ReferenceNative/Window1919",
+          "Revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:bodytransform:move-bodies",
+      "TaskId": "A08c-MoveBody",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "re/automation/Acceptance/CatalogueMoveBody/README.md"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:bodytransform:scale",
+      "TaskId": "A08c-ScaleBody",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:prismatic:neutral-plane-draft",
+      "TaskId": "A08c-NeutralDraft",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A08-Retry",
+      "Stages": {}
+    }
+  ],
+  "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"
+}

@@ -1,0 +1,19 @@
+{
+  "application": "solidworks",
+  "role": "edited",
+  "run_fingerprint": "39d84416f731aa0bfbcc7d3f7ab55818b18d5e045950ba3e3021393311ff2a47",
+  "source_sha256": "88d1562ad30ad16a25431100307448796a12a9c7177f06740f61dd46e7f446b8",
+  "candidate_sha256": "5e9270b081a077f5b7d99e8d3de8996cf605000b20e133690f1907390e9eeb79",
+  "sdk_revision": "7032f9d7d5766b4a5d86235fcab8a06cd585e325",
+  "application_build": "34.4.1",
+  "measurement_status": "observed",
+  "receipt": {
+    "path": "edited-receipt.json",
+    "sha256": "f9a927c964014d6b1138d10923f9d07adb9e45c9d75ba60be95d73f9f0e8c055",
+    "bytes": 85344
+  },
+  "status": "receipt_attached",
+  "native_qualification": "pending",
+  "vendor_loadable": false,
+  "application_usable": false
+}

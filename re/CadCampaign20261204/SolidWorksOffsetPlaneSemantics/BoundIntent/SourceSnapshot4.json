@@ -1,0 +1,15 @@
+{
+  "accepted_src_tree_unchanged": true,
+  "archive_bytes": 2837810,
+  "archive_sha256": "d8a2c0e4ceac9d0af098b4aeac73c0167119f7c7892e2c5ca2d69903552f59f3",
+  "base_revision": "9f82ccebe06b63aab813f9bb371ae489768bec52",
+  "changed_from_source3": [
+    "src/convert/adapters/solidworks/Core/Planes/ReadOffsetSource.py",
+    "src/convert/adapters/solidworks/Core/Planes/ProjectOffsetPlane.py",
+    "src/convert/adapters/solidworks/Core/Planes/OffsetSourceError.py"
+  ],
+  "overlays": 20,
+  "pins_sha256": "c79a3ab3e7c42ee8c0b5f24c5eac87f27f2d3c11591e4026ccb27c2594a7ae36",
+  "schema_version": 1,
+  "source_files": 4843
+}

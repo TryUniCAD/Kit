@@ -1,0 +1,919 @@
+{
+  "schema": 1,
+  "native_reports": [
+    {
+      "id": "PatternMove",
+      "sha256": "52d9e7117404e23fc0439099b2a9910c3039834253741cb19c663b5190ae087f",
+      "source_revision": "44b4e49cb2286c83aca7c4df26aea728eaa3df74"
+    },
+    {
+      "id": "Circular",
+      "sha256": "97796bad39efe882bd4bfff17bc2b1e9852f5f8efaf34ac8ca6e2b0f3d747c39",
+      "source_revision": "3a1eff0113583a06d2643123d658958191ac0004"
+    },
+    {
+      "id": "Offset",
+      "sha256": "c62853fbd6d4990882225841bbaa86c2a2e171d78b4014179b678505565a22bf",
+      "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7"
+    },
+    {
+      "id": "Mirror",
+      "sha256": "070b8be7605432c902634fa2cedcabc0de34ab62e37b6562f522e27435000609",
+      "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7"
+    }
+  ],
+  "cases": [
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearBaseline.f3d",
+      "sha256": "fceb4d7d4c1ca62000746bd95adaaf551457ba656b78f22500b11bb69b86c149",
+      "recipe": "pattern-linear",
+      "native_report": "PatternMove",
+      "definition": {
+        "compute_option": 2,
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "distance_type": 1,
+        "input_entities": [
+          {
+            "name": "PatternSeed",
+            "type": "ExtrudeFeature"
+          }
+        ],
+        "parameters": {
+          "count": {
+            "dependencies": [
+              "count"
+            ],
+            "expression": "count",
+            "name": "d9",
+            "unit": "",
+            "value_internal": 2.0
+          }
+        },
+        "parametric": true,
+        "quantity_two": {
+          "dependencies": [],
+          "expression": "1",
+          "name": "d10",
+          "unit": "",
+          "value_internal": 1.0
+        },
+        "spacing": {
+          "dependencies": [],
+          "expression": "15 mm",
+          "name": "d11",
+          "unit": "mm",
+          "value_internal": 1.5
+        },
+        "suppressed_ids": [],
+        "symmetric_one": false,
+        "symmetric_two": false,
+        "type": "RectangularPatternFeature"
+      },
+      "feature_history": [
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 0,
+          "name": "SeedProfile",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "Sketch"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 1,
+          "name": "SeedExtrusion",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "ExtrudeFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 2,
+          "name": "PatternProfile",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "Sketch"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 3,
+          "name": "PatternSeed",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "ExtrudeFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 4,
+          "name": "RecipeFeature",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "RectangularPatternFeature"
+        }
+      ],
+      "volume_mm3": 8282.743338823,
+      "center_of_mass_mm": [
+        19.743976729,
+        10.0,
+        5.256023271
+      ]
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearEditCount.f3d",
+      "sha256": "c1160dd07cf81d2cbebc59171dc0cd6dcac6af50340ee7a8e4c2bd480bfb023a",
+      "recipe": "pattern-linear",
+      "native_report": "PatternMove",
+      "definition": {
+        "compute_option": 2,
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "distance_type": 1,
+        "input_entities": [
+          {
+            "name": "PatternSeed",
+            "type": "ExtrudeFeature"
+          }
+        ],
+        "parameters": {
+          "count": {
+            "dependencies": [
+              "count"
+            ],
+            "expression": "count",
+            "name": "d9",
+            "unit": "",
+            "value_internal": 3.0
+          }
+        },
+        "parametric": true,
+        "quantity_two": {
+          "dependencies": [],
+          "expression": "1",
+          "name": "d10",
+          "unit": "",
+          "value_internal": 1.0
+        },
+        "spacing": {
+          "dependencies": [],
+          "expression": "15 mm",
+          "name": "d11",
+          "unit": "mm",
+          "value_internal": 1.5
+        },
+        "suppressed_ids": [],
+        "symmetric_one": false,
+        "symmetric_two": false,
+        "type": "RectangularPatternFeature"
+      },
+      "feature_history": [
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 0,
+          "name": "SeedProfile",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "Sketch"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 1,
+          "name": "SeedExtrusion",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "ExtrudeFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 2,
+          "name": "PatternProfile",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "Sketch"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 3,
+          "name": "PatternSeed",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "ExtrudeFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 4,
+          "name": "RecipeFeature",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "RectangularPatternFeature"
+        }
+      ],
+      "volume_mm3": 8424.115008235,
+      "center_of_mass_mm": [
+        20.0,
+        10.0,
+        5.377590116
+      ]
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+      "sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd",
+      "recipe": "move-body",
+      "native_report": "PatternMove",
+      "definition": {
+        "definition_type": "MoveFeatureTranslateXYZDefinition",
+        "design_space": true,
+        "input_entities": [
+          {
+            "name": "SeedBody",
+            "type": "BRepBody"
+          }
+        ],
+        "parameters": {
+          "dx_mm": {
+            "dependencies": [
+              "dx_mm"
+            ],
+            "expression": "dx_mm",
+            "name": "d6",
+            "unit": "mm",
+            "value_internal": 1.0
+          }
+        },
+        "parametric": true,
+        "type": "MoveFeature",
+        "y_distance": {
+          "dependencies": [],
+          "expression": "0 mm",
+          "name": "d7",
+          "unit": "mm",
+          "value_internal": 0.0
+        },
+        "z_distance": {
+          "dependencies": [],
+          "expression": "0 mm",
+          "name": "d8",
+          "unit": "mm",
+          "value_internal": 0.0
+        }
+      },
+      "feature_history": [
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 0,
+          "name": "SeedProfile",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "Sketch"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 1,
+          "name": "SeedExtrusion",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "ExtrudeFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 2,
+          "name": "RecipeFeature",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "MoveFeature"
+        }
+      ],
+      "volume_mm3": 8000.0,
+      "center_of_mass_mm": [
+        30.0,
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+      "sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8",
+      "recipe": "move-body",
+      "native_report": "PatternMove",
+      "definition": {
+        "definition_type": "MoveFeatureTranslateXYZDefinition",
+        "design_space": true,
+        "input_entities": [
+          {
+            "name": "SeedBody",
+            "type": "BRepBody"
+          }
+        ],
+        "parameters": {
+          "dx_mm": {
+            "dependencies": [
+              "dx_mm"
+            ],
+            "expression": "dx_mm",
+            "name": "d6",
+            "unit": "mm",
+            "value_internal": 1.5
+          }
+        },
+        "parametric": true,
+        "type": "MoveFeature",
+        "y_distance": {
+          "dependencies": [],
+          "expression": "0 mm",
+          "name": "d7",
+          "unit": "mm",
+          "value_internal": 0.0
+        },
+        "z_distance": {
+          "dependencies": [],
+          "expression": "0 mm",
+          "name": "d8",
+          "unit": "mm",
+          "value_internal": 0.0
+        }
+      },
+      "feature_history": [
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 0,
+          "name": "SeedProfile",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "Sketch"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 1,
+          "name": "SeedExtrusion",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "ExtrudeFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 2,
+          "name": "RecipeFeature",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "MoveFeature"
+        }
+      ],
+      "volume_mm3": 8000.0,
+      "center_of_mass_mm": [
+        35.0,
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularBaseline.f3d",
+      "sha256": "878cb7bda5c81ec213d58975e20d4b9064d0282207a3a88467de21214f480de5",
+      "recipe": "pattern-circular",
+      "native_report": "Circular",
+      "definition": {
+        "axis_direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "compute_option": 1,
+        "input_entities": [
+          {
+            "name": "PatternSeed",
+            "type": "HoleFeature"
+          }
+        ],
+        "parameters": {
+          "count": {
+            "dependencies": [
+              "count"
+            ],
+            "expression": "count",
+            "name": "d7",
+            "unit": "",
+            "value_internal": 4.0
+          }
+        },
+        "parametric": true,
+        "suppressed_ids": [],
+        "symmetric": false,
+        "total_angle": {
+          "dependencies": [],
+          "expression": "360 deg",
+          "name": "d8",
+          "unit": "deg",
+          "value_internal": 6.283185307179586
+        },
+        "type": "CircularPatternFeature"
+      },
+      "feature_history": [
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 0,
+          "name": "SeedProfile",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "Sketch"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 1,
+          "name": "SeedExtrusion",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "ExtrudeFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 2,
+          "name": "PatternSeed",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "HoleFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 3,
+          "name": "RecipeFeature",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "CircularPatternFeature"
+        }
+      ],
+      "volume_mm3": 2638.937829016,
+      "center_of_mass_mm": [
+        0.0,
+        -0.0,
+        5.0
+      ]
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularEditCount.f3d",
+      "sha256": "f3415115c06b3e85417739b4af4286ce4bb7d81081835c41a342bc19c1423c8f",
+      "recipe": "pattern-circular",
+      "native_report": "Circular",
+      "definition": {
+        "axis_direction": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "compute_option": 1,
+        "input_entities": [
+          {
+            "name": "PatternSeed",
+            "type": "HoleFeature"
+          }
+        ],
+        "parameters": {
+          "count": {
+            "dependencies": [
+              "count"
+            ],
+            "expression": "count",
+            "name": "d7",
+            "unit": "",
+            "value_internal": 3.0
+          }
+        },
+        "parametric": true,
+        "suppressed_ids": [],
+        "symmetric": false,
+        "total_angle": {
+          "dependencies": [],
+          "expression": "360 deg",
+          "name": "d8",
+          "unit": "deg",
+          "value_internal": 6.283185307179586
+        },
+        "type": "CircularPatternFeature"
+      },
+      "feature_history": [
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 0,
+          "name": "SeedProfile",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "Sketch"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 1,
+          "name": "SeedExtrusion",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "ExtrudeFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 2,
+          "name": "PatternSeed",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "HoleFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 3,
+          "name": "RecipeFeature",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "CircularPatternFeature"
+        }
+      ],
+      "volume_mm3": 2764.601535159,
+      "center_of_mass_mm": [
+        0.0,
+        -0.0,
+        5.0
+      ]
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceBaseline.f3d",
+      "sha256": "c2adc8db664923703019ea2bdaa7fc927607d6f18c80071fd00c00f7c2394a86",
+      "recipe": "offset-face",
+      "native_report": "Offset",
+      "definition": {
+        "input_faces": [
+          {
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin_mm": [
+              20.0,
+              10.0,
+              10.0
+            ],
+            "type": "Plane"
+          }
+        ],
+        "parameters": {
+          "distance_mm": {
+            "dependencies": [
+              "distance_mm"
+            ],
+            "expression": "distance_mm",
+            "name": "d6",
+            "unit": "mm",
+            "value_internal": 0.2
+          }
+        },
+        "parametric": true,
+        "type": "OffsetFacesFeature"
+      },
+      "feature_history": [
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 0,
+          "name": "SeedProfile",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "Sketch"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 1,
+          "name": "SeedExtrusion",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "ExtrudeFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 2,
+          "name": "RecipeFeature",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "OffsetFacesFeature"
+        }
+      ],
+      "volume_mm3": 9600.0,
+      "center_of_mass_mm": [
+        20.0,
+        10.0,
+        6.0
+      ]
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceEditDistanceMm.f3d",
+      "sha256": "fa14408aa3ba1279ca2b5730e5b470f4b51cc17f41d2326316c00bcaee9d0ace",
+      "recipe": "offset-face",
+      "native_report": "Offset",
+      "definition": {
+        "input_faces": [
+          {
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "origin_mm": [
+              20.0,
+              10.0,
+              10.0
+            ],
+            "type": "Plane"
+          }
+        ],
+        "parameters": {
+          "distance_mm": {
+            "dependencies": [
+              "distance_mm"
+            ],
+            "expression": "distance_mm",
+            "name": "d6",
+            "unit": "mm",
+            "value_internal": 0.30000000000000004
+          }
+        },
+        "parametric": true,
+        "type": "OffsetFacesFeature"
+      },
+      "feature_history": [
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 0,
+          "name": "SeedProfile",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "Sketch"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 1,
+          "name": "SeedExtrusion",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "ExtrudeFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 2,
+          "name": "RecipeFeature",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "OffsetFacesFeature"
+        }
+      ],
+      "volume_mm3": 10400.0,
+      "center_of_mass_mm": [
+        20.0,
+        10.0,
+        6.5
+      ]
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyBaseline.f3d",
+      "sha256": "63866b3ba016bb612483fc0dfe801d08e06fb1bdaaed732b0f8f9f43de2c339c",
+      "recipe": "mirror-body",
+      "native_report": "Mirror",
+      "definition": {
+        "combine": false,
+        "input_entities": [
+          {
+            "name": "SeedBody",
+            "type": "BRepBody"
+          }
+        ],
+        "parameters": {
+          "seed_width_mm": {
+            "dependencies": [],
+            "expression": "40 mm",
+            "name": "seed_width_mm",
+            "unit": "mm",
+            "value_internal": 4.0
+          }
+        },
+        "parametric": true,
+        "plane_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "plane_origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "MirrorFeature"
+      },
+      "feature_history": [
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 0,
+          "name": "SeedProfile",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "Sketch"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 1,
+          "name": "SeedExtrusion",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "ExtrudeFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 2,
+          "name": "RecipeFeature",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "MirrorFeature"
+        }
+      ],
+      "volume_mm3": 16000.0,
+      "center_of_mass_mm": [
+        0.0,
+        10.0,
+        5.0
+      ]
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyEditSeedWidthMm.f3d",
+      "sha256": "39e7cf71addbc593a9b2bd0df8672d82fb5ca019de86e9ff12e5cebc396ad768",
+      "recipe": "mirror-body",
+      "native_report": "Mirror",
+      "definition": {
+        "combine": false,
+        "input_entities": [
+          {
+            "name": "SeedBody",
+            "type": "BRepBody"
+          }
+        ],
+        "parameters": {
+          "seed_width_mm": {
+            "dependencies": [],
+            "expression": "42 mm",
+            "name": "seed_width_mm",
+            "unit": "mm",
+            "value_internal": 4.2
+          }
+        },
+        "parametric": true,
+        "plane_normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "plane_origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "type": "MirrorFeature"
+      },
+      "feature_history": [
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 0,
+          "name": "SeedProfile",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "Sketch"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 1,
+          "name": "SeedExtrusion",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "ExtrudeFeature"
+        },
+        {
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "index": 2,
+          "name": "RecipeFeature",
+          "rolled_back": false,
+          "suppressed": false,
+          "type": "MirrorFeature"
+        }
+      ],
+      "volume_mm3": 16800.0,
+      "center_of_mass_mm": [
+        0.0,
+        10.0,
+        5.0
+      ]
+    }
+  ]
+}

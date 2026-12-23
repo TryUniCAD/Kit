@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "capture_source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "native_truth_sha256": "b5cefd6d09c6a18d1f47b251070ed52d3229cdc3b83498a7358b3bb426c98615",
+  "batches": [
+    {
+      "batch": 1,
+      "report": "NativeReport-18ee1928.json",
+      "report_sha256": "9964d544d5d7355e156025774adcefc735b83676a74d241d361e4677854b60d8",
+      "verification": "re/CadCampaign20261204/SolidWorksResume/Batch1Verification.json",
+      "verification_sha256": "2b4f6b84349662f3c2c674cc973fb5afda5d7f96d4fa586c4fbe5b0ae66ff2f3",
+      "bundles": [
+        {
+          "sha256": "3410162bc71b915e10d223c4314b5b4abb43427e770c210d58e6737e8fdaa49b",
+          "size_bytes": 269342,
+          "archives": 6,
+          "recipe": "P01",
+          "configuration_sha256": "15d201796285169974047c830b48396332ce8ca9acd84051886d52bc1c964ce7"
+        }
+      ],
+      "decode_results": []
+    },
+    {
+      "batch": 3,
+      "report": "NativeReport-Batch3.json",
+      "report_sha256": "48115500181fbc9e1b67b4d0cafe36aea217d122fd3b37f19797ab2686a18bf4",
+      "verification": "re/CadCampaign20261204/SolidWorksResume/Batch3Verification.json",
+      "verification_sha256": "96e03dbdc2069741f9c72cb32973a4c649fd9e54a1afeb16c10740c38a8d9642",
+      "bundles": [
+        {
+          "sha256": "063ffde6b02976559fe90581c7362e8164448df05206094366d106e9953ee476",
+          "size_bytes": 268501,
+          "archives": 6,
+          "recipe": "P01",
+          "configuration_sha256": "f7f266c562fe693935f001d8677ef1b39965158bd1f7c9f51c15d81b533550d3"
+        }
+      ],
+      "decode_results": []
+    }
+  ],
+  "expected_cases": 2,
+  "expected_archives": 12,
+  "production_acceptance": "not_established",
+  "parent_native_truth_sha256": "237fbc4e1e10b0912c81e8546eb4a8f438efa61c0d1af1e18542fcdd21049bde"
+}

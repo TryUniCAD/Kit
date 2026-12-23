@@ -1,0 +1,25 @@
+{
+  "completed_features": 0,
+  "corrected_live_run": {
+    "evidence": "tool execution output in parent thread before freeze; final independently recorded frozen50 +liveCLI3 in ProcessChecks.json",
+    "outcome": "53 passed in13.09s"
+  },
+  "correction": "maintained harness uses existing kit research --root ... --offline fusion --manifest ... --asset ... --allow-partial boundary; no CLI implementation or admission policy change",
+  "final_runs": {
+    "frozen_sdk_archive_document_checks": 50,
+    "live_strict_and_offline_partial_cli_checks": 3,
+    "prior_scale_move_compatibility_checks": 91,
+    "process_checks_sha256": "890a7bba0b71acfd6a97d680d63b22e2f5edf8df0b35fbea4705baf8897ffd39"
+  },
+  "first_run": {
+    "command": ".venv/bin/python -m pytest tests/Convert/Api/HoleIntentTests.py tests/Convert/Integration/Fusion/Hole/HoleIntentCliTests.py tests/Interchange/Document/DocumentTests.py -q",
+    "log_sha256": "92e7beba5aef17e5a8cabfe514390174d54eacee732164cd93a5cb4f64bcce40",
+    "outcome": "50 passed,3 failed",
+    "published_log": "Evidence/InitialHarness.txt.gz",
+    "published_log_custody": "Evidence/InitialHarnessCustody.json",
+    "reason": "test harness incorrectly supplied --allow-partial to plain kit decode; unsupported CLI flag, not source semantic failure",
+    "retained_log": "Evidence/InitialHarness.txt"
+  },
+  "native_calls": 0,
+  "schema": 1
+}

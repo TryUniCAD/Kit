@@ -1,6 +1,7 @@
 from collections.abc import Mapping, MutableMapping
 
 from convert.adapters.solidworks.Archive.Bodies.BodyReport import GetBodyReport
+from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
 from convert.adapters.solidworks.Archive.Bodies.BodyUsage import BodyUsage
 from convert.adapters.solidworks.Archive.Bodies.BodyWriter import BodyWriter
 from convert.adapters.solidworks.Archive.Bodies.NormalizeCount import NormalizeCount
@@ -30,13 +31,22 @@ def WriteResolMut(
     UsageValue: BodyUsage | None = None,
     AssemblyValue: bool = False,
     RectangleDims: bool = False,
+    WriteSource: bool = False,
 ) -> tuple[bytes, ResolvedGraph]:
-    MakeContext = MakeAsmResCtx if AssemblyValue else MakeResolvedCtx
-    ContextValue = MakeContext(VersionValue, SeedValue, LinkContext, UsageValue)
-    if RectangleDims:
-        if AssemblyValue:
-            raise ValueError("SOLIDWORKS rectangle dimensions require their part graph")
-        BindRectCtxMut(ContextValue)
+    if AssemblyValue:
+        if RectangleDims or WriteSource:
+            raise ValueError("SOLIDWORKS assembly graphs cannot encode part fields")
+        ContextValue = MakeAsmResCtx(VersionValue, SeedValue, LinkContext, UsageValue)
+    else:
+        ContextValue = MakeResolvedCtx(
+            VersionValue, SeedValue, LinkContext, UsageValue, ReadSource=WriteSource
+        )
+        if ContextValue.FlagsValue["cmgr_f658"] != int(WriteSource):
+            raise BodyUnsupported(
+                "ordinary resolved graph has an unsupported manager suffix"
+            )
+        if RectangleDims:
+            BindRectCtxMut(ContextValue)
     _ = NormalizeCount(len(RootsValue), "")
     WriterValue = BodyWriter(
         ArchiveMaps(SeedValue.CounterValue, SeedValue), ContextValue, WriteBodyMut

@@ -1,0 +1,175 @@
+{
+  "format": "fusion",
+  "module_import_seconds": 0.03744566603563726,
+  "reader_seconds": 7.952151375007816,
+  "total_seconds": 7.990106083045248,
+  "events": [
+    {
+      "stage": "load_manifest",
+      "seconds": 0.01186883298214525
+    },
+    {
+      "stage": "read_tree",
+      "seconds": 0.17343274998711422
+    },
+    {
+      "stage": "source_digests",
+      "seconds": 0.9173640409717336
+    },
+    {
+      "stage": "read_pinned_blob",
+      "seconds": 0.011943374993279576
+    },
+    {
+      "stage": "read_document",
+      "seconds": 2.0733615839853883
+    },
+    {
+      "stage": "encode_document",
+      "seconds": 0.5359677910455503
+    },
+    {
+      "stage": "build_receipt",
+      "seconds": 0.19946083304239437
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.0021595829748548567
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.008569874975364655
+    },
+    {
+      "stage": "decode_asset",
+      "seconds": 2.833682292024605,
+      "input": "re/Fusion/Study/output-7230965e9265/depth07_a.f3d"
+    },
+    {
+      "stage": "read_pinned_blob",
+      "seconds": 0.0005345420213416219
+    },
+    {
+      "stage": "read_document",
+      "seconds": 0.12238429096760228
+    },
+    {
+      "stage": "encode_document",
+      "seconds": 0.5022170839947648
+    },
+    {
+      "stage": "build_receipt",
+      "seconds": 0.2030572080402635
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.006510125007480383
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.010898459004238248
+    },
+    {
+      "stage": "decode_asset",
+      "seconds": 0.8567817920120433,
+      "input": "re/Fusion/Study/output-7230965e9265/depth07_b.f3d"
+    },
+    {
+      "stage": "read_pinned_blob",
+      "seconds": 0.0013175829662941396
+    },
+    {
+      "stage": "read_document",
+      "seconds": 0.15338570898165926
+    },
+    {
+      "stage": "encode_document",
+      "seconds": 0.5014917500084266
+    },
+    {
+      "stage": "build_receipt",
+      "seconds": 0.2028905419865623
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.008430249989032745
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.05803225003182888
+    },
+    {
+      "stage": "decode_asset",
+      "seconds": 0.9364342920016497,
+      "input": "re/Fusion/Study/output-7230965e9265/depth07_return.f3d"
+    },
+    {
+      "stage": "read_pinned_blob",
+      "seconds": 0.0015101670287549496
+    },
+    {
+      "stage": "read_document",
+      "seconds": 0.11977541696978733
+    },
+    {
+      "stage": "encode_document",
+      "seconds": 0.4769568329793401
+    },
+    {
+      "stage": "build_receipt",
+      "seconds": 0.25900450005428866
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.004364792024716735
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.02249800000572577
+    },
+    {
+      "stage": "decode_asset",
+      "seconds": 0.8945494160288945,
+      "input": "re/Fusion/Study/output-7230965e9265/depth13.f3d"
+    },
+    {
+      "stage": "read_pinned_blob",
+      "seconds": 0.0027420420083217323
+    },
+    {
+      "stage": "read_document",
+      "seconds": 0.12032954202732071
+    },
+    {
+      "stage": "encode_document",
+      "seconds": 0.6500526669551618
+    },
+    {
+      "stage": "build_receipt",
+      "seconds": 0.2057982090045698
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.005969833000563085
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.019307332986500114
+    },
+    {
+      "stage": "decode_asset",
+      "seconds": 1.0127626250032336,
+      "input": "re/Fusion/Study/output-7230965e9265/depth29.f3d"
+    },
+    {
+      "stage": "source_digests",
+      "seconds": 0.270984333998058
+    },
+    {
+      "stage": "write_private",
+      "seconds": 0.00031637499341741204
+    }
+  ],
+  "output": "${benchmark}/profiled-fusion",
+  "instrumentation": "temporary timing wrappers around unchanged research functions; separate run from the uninstrumented CLI benchmark"
+}

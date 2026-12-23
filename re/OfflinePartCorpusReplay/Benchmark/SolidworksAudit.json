@@ -1,0 +1,181 @@
+{
+  "status": "offline_artifact_checks_passed",
+  "sdk_revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+  "corpus_revision": "74a0bc353421c25f7a6c539897baadf593a05766",
+  "selected_files": 5,
+  "decoded_files": 5,
+  "failed_files": 0,
+  "partial_fallback_files": 0,
+  "source_pins_verified": 5,
+  "receipt_fingerprints_verified": 5,
+  "neutral_hashes_verified": 5,
+  "typed_reconstructions_passed": 5,
+  "evidence_recomputations_matched": 5,
+  "totals": {
+    "feature_timeline": 139,
+    "sketches": 8,
+    "parameters": 28,
+    "bodies": 5
+  },
+  "receipt_totals": {
+    "records": 1848,
+    "fields": 14541,
+    "unresolved": 484
+  },
+  "unresolved_reasons": {
+    "direction_frame_operation_require_independent_evidence": 7,
+    "independent_source_inventory_and_native_acceptance_unavailable": 5,
+    "native_only_record": 151,
+    "reader_diagnostic": 8,
+    "retained_bytes_are_not_portable_semantics": 292,
+    "uninterpreted_native_code": 21
+  },
+  "files": [
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PINZA DE COMPRESOR.SLDPRT",
+      "counts": {
+        "feature_timeline": 26,
+        "sketches": 1,
+        "parameters": 8,
+        "bodies": 1
+      },
+      "receipt_counts": {
+        "fields": 3553,
+        "records": 479,
+        "unresolved": 108
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 1,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 29,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 68,
+        "uninterpreted_native_code": 7
+      },
+      "source_sha256": "223fb7a78a60b0f893ec8e4e91ff0df60587a87f592e5c15c56a8828f12cacb7",
+      "neutral_sha256": "684bff47df733cb40b493a47fffb04ef3c6d0cf14f5f8485afc07b6966229c61",
+      "fingerprint": "34ef7e26bd4ca156b35e3d66ecc578aef1ccde8e196916f96c15f0c26838445e",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "profiled_document_equal": true
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE INFERIOR.SLDPRT",
+      "counts": {
+        "feature_timeline": 26,
+        "sketches": 1,
+        "parameters": 3,
+        "bodies": 1
+      },
+      "receipt_counts": {
+        "fields": 2252,
+        "records": 278,
+        "unresolved": 83
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 1,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 27,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 49,
+        "uninterpreted_native_code": 4
+      },
+      "source_sha256": "c9834f264bec844a19b605246f907f44104c5b97773938b124a93cef6c65fb90",
+      "neutral_sha256": "998e03c9df14c642b65b74315bde53ab4cee183300fb47981101cba02cd343fa",
+      "fingerprint": "1e276393329e09f758858595999f8bd805d42fa0564242788396403f44b3d4b1",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "profiled_document_equal": true
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE SUPERIOR.SLDPRT",
+      "counts": {
+        "feature_timeline": 29,
+        "sketches": 2,
+        "parameters": 5,
+        "bodies": 1
+      },
+      "receipt_counts": {
+        "fields": 1730,
+        "records": 166,
+        "unresolved": 74
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 2,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 31,
+        "reader_diagnostic": 1,
+        "retained_bytes_are_not_portable_semantics": 35,
+        "uninterpreted_native_code": 4
+      },
+      "source_sha256": "746b03d3d1ba42393b938e3d01449f434683795f10497e09cbe65d511e2d599d",
+      "neutral_sha256": "63fb4fad9b72f528a1a23af6037061fc89e2cccd1422e6f8e981ca6613fab1cb",
+      "fingerprint": "08f750f340ca8b22e28db76aa6db9bf3902ae7eb83423e916fb956855094a7da",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "profiled_document_equal": true
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGUIDOR DE LEVA.SLDPRT",
+      "counts": {
+        "feature_timeline": 27,
+        "sketches": 2,
+        "parameters": 3,
+        "bodies": 1
+      },
+      "receipt_counts": {
+        "fields": 1926,
+        "records": 230,
+        "unresolved": 77
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 1,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 29,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 42,
+        "uninterpreted_native_code": 2
+      },
+      "source_sha256": "a999f7ac24281f55e1a04d6ca0a492107d4a8a269f9b109642325fb07874f6d7",
+      "neutral_sha256": "1a5a0c12e1193920d4f30d990ffd04d2222d2ce192730d4882f89f52647c27d1",
+      "fingerprint": "8a4d09703cc63ae6555ec96ce1da3056da2da6b27d322b271ee99d00625d9ea3",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "profiled_document_equal": true
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ABRAZADERA DE CUBIERTA DE TURBINA.SLDPRT",
+      "counts": {
+        "feature_timeline": 31,
+        "sketches": 2,
+        "parameters": 9,
+        "bodies": 1
+      },
+      "receipt_counts": {
+        "fields": 5080,
+        "records": 695,
+        "unresolved": 142
+      },
+      "unresolved_reasons": {
+        "direction_frame_operation_require_independent_evidence": 2,
+        "independent_source_inventory_and_native_acceptance_unavailable": 1,
+        "native_only_record": 35,
+        "reader_diagnostic": 2,
+        "retained_bytes_are_not_portable_semantics": 98,
+        "uninterpreted_native_code": 4
+      },
+      "source_sha256": "e02257d4bfb77656f39c03ddafe0db521ca2e00b9528f621a6df3ee0908561ba",
+      "neutral_sha256": "f6050cbd6b7ad1a7fa8ffcb9ef5b07f4bc02c68589f742efb50457a3ee32808c",
+      "fingerprint": "241f7b8c31957a4cf06a39124fc195cf77621d85277f1c6cc0b23c5656b15abf",
+      "integrity": "passed",
+      "typed_reconstruction": "passed",
+      "profiled_document_equal": true
+    }
+  ],
+  "native_acceptance": "not_established",
+  "portable_complete": false,
+  "rule_inference": "not_performed",
+  "profiled_documents_compared": 5,
+  "cad_api_or_applications_contacted": false,
+  "stopping_conditions_quote": "There are two acceptable stopping conditions. The first is success under every criterion on this page. The second is the end of the available context."
+}

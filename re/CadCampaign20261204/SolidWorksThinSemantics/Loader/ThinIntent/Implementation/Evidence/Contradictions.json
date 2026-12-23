@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "inspector_sha256": "172898d0d4255e6e609a812972f21f96e64b5c903701210e581ea9266a02aff1",
+  "source_pins_sha256": "7af1512bd225e348478274dc753b69960c16fb4007ee9074592bf0de2afa5774",
+  "original_archive_sha256": "dde51a9698f791655b69800e3be689f90b1e77e4c4785165663a3703f5d39fe6",
+  "original_resolved_graph_digest": "394189951f16775a14ba70f71c77cbf10e085872334b5f2c680c95b19a0675a7",
+  "decoded_graph_contradictions_refused": 9,
+  "original_native_bytes_modified": false,
+  "original_graph_restored_after_each_case": true,
+  "solidworks_writer_support_refused_stripped_metadata": true,
+  "ordinary_freecad_extrusion_type_refused": true,
+  "freecad_feature_gate_refused": true,
+  "message_sha256": "7c9010251baffd5156716b209530d5a1b3f152b1e8278985ab5fae79aa166a20",
+  "writer_outputs": 0,
+  "native_calls": 0,
+  "results": [
+    {
+      "case": "configured_atom_producer",
+      "refused": true,
+      "exception_type": "ValueError",
+      "message": "thin configured atom has another producer or modifier"
+    },
+    {
+      "case": "body_match",
+      "refused": true,
+      "exception_type": "ValueError",
+      "message": "native body atom and feature identity domains disagree"
+    },
+    {
+      "case": "wall_role",
+      "refused": true,
+      "exception_type": "ValueError",
+      "message": "thin wall control has an unqualified role or value override"
+    },
+    {
+      "case": "negative_second_wall",
+      "refused": true,
+      "exception_type": "ValueError",
+      "message": "thin wall control has invalid live or primary cached values"
+    },
+    {
+      "case": "first_wall_owner_alias",
+      "refused": true,
+      "exception_type": "ValueError",
+      "message": "thin wall control has invalid live or primary cached values"
+    },
+    {
+      "case": "axis_raw_roster_selector",
+      "refused": true,
+      "exception_type": "ValueError",
+      "message": "thin axis does not constrain the actual line"
+    },
+    {
+      "case": "origin_part_owner",
+      "refused": true,
+      "exception_type": "ValueError",
+      "message": "annular Origin peer is outside the actual local part"
+    },
+    {
+      "case": "coincidence_operands",
+      "refused": true,
+      "exception_type": "ValueError",
+      "message": "thin coincidence operands are invalid"
+    },
+    {
+      "case": "live_depth_disagrees_saved_body",
+      "refused": true,
+      "exception_type": "ValueError",
+      "message": "selected partition does not match the typed blind prism"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import math
 from itertools import product
 
+from NativeAcceptance.SolidWorksProjection import FeatureRows, NativeRows
 from NativeAcceptance.NeutralBrep import NeutralBrep
 from NativeAcceptance.NeutralSemantics import Expression, NeutralSemantics, ParameterNames, Scalar
 
@@ -98,6 +99,8 @@ def UnorderedEqual(left, right, unique=False):
 
 
 def SemanticEqual(left, right):
+    if isinstance(left, (list, tuple)) and isinstance(right, (list, tuple)):
+        return len(left) == len(right) and all(SemanticEqual(a, b) for a, b in zip(left, right))
     if not isinstance(left, dict) or not isinstance(right, dict):
         return SameValues(left, right)
     if left.keys() != right.keys():
@@ -142,9 +145,11 @@ def CompareDocument(document, native, application):
     bodies = native["bodies"]
     Compare("body_count", len(document.bodies), len(bodies))
     Compare("volume_mm3", sum(body.topology.volume for body in document.bodies) if document.bodies and all(body.topology.volume is not None for body in document.bodies) else None, sum(body["volume_mm3"] for body in bodies) if bodies else None, True)
-    Compare("feature_tree", [[item.name, item.suppressed] for item in document.feature_timeline], [[item["name"], item["suppressed"]] for item in native["features"]])
+    decoded_features = FeatureRows(document) if application == "solidworks" else [{"name": item.name, "suppressed": item.suppressed} for item in document.feature_timeline]
+    native_features = NativeRows(native) if application == "solidworks" else native["features"]
+    Compare("feature_tree", [[item["name"], item["suppressed"]] for item in decoded_features], [[item["name"], item["suppressed"]] for item in native_features])
     if application == "solidworks":
-        Compare("feature_types", [item.attributes.get("native_type") for item in document.feature_timeline], [item["type"] for item in native["features"]])
+        Compare("feature_types", [item["type"] for item in decoded_features], [item["type"] for item in native_features])
         active = [item.name for item in document.configurations if item.active]
         Compare("active_configuration", active[0] if len(active) == 1 else None, native.get("configuration"))
     names = ParameterNames(document, application)

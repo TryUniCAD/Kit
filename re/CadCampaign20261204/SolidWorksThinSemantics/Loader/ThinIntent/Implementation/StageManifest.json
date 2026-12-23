@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scope": "CadCampaign20261204SolidWorksBoundThinIntent",
+  "accepted_grammar_revision": "d38d36090",
+  "new_source_files": {
+    "src/convert/adapters/solidworks/Core/Thin/BindThinBody.py": "d3bf78f7a62d9de92935fe44c0d2c3bd21d7067f0526b496597391cc74d8ba1f",
+    "src/convert/adapters/solidworks/Core/Thin/ProjectThinDoc.py": "b394bab0420ed291e409860cd8471a5e1723e216de2afa0fe67fbbd4f9862ab4",
+    "src/convert/adapters/solidworks/Core/Thin/ReadThinBody.py": "64d04bc652416987203c1a455fea7a7439f32764e2d940a0462f4751808fd341",
+    "src/convert/adapters/solidworks/Core/Thin/ReadThinLine.py": "9edade21672b5a74b8b9a435f65819bca5e3c37a03cb4be3f923f1cb140205f7",
+    "src/convert/adapters/solidworks/Core/Thin/ReadThinOrigin.py": "b5092da444d59e702b266f3be6f0af0b49468d9003a51638e1520afe16ea97bb",
+    "src/convert/adapters/solidworks/Core/Thin/ReadThinRules.py": "b4c676d3c32f085598062657c6b05a4be5e460330e3d20b21ee1b5225d1fa9ed",
+    "src/convert/adapters/solidworks/Core/Thin/ReadThinSource.py": "e058db9cd7307b71a1b2436212ca4d186178b588d996c5824e8eb2b7001544c0",
+    "src/convert/adapters/solidworks/Core/Thin/ReadWallOwner.py": "ec24fcdaa531cd647bfe2855fc1066cc882b2490f6139b314b62b1ad04362244",
+    "src/convert/adapters/solidworks/Core/Thin/RefuseThinDoc.py": "121042ea80ee739e0f71ae1350ce8e83fc42fb8cafe09bb1ac943aa6a315e8a8",
+    "src/convert/adapters/solidworks/Core/Thin/ThinBody.py": "c79772b3a2bc66a85d0d51aca8b6d514b46204f1bcfd81479fee8077fba90ded",
+    "src/convert/adapters/solidworks/Core/Thin/ThinGeometry.py": "ac37b84cb01132b0d1f7e4b3e2f44efaa57f4b801667d16847f9d16041bf2ae1",
+    "src/convert/adapters/solidworks/Core/Thin/ThinLine.py": "5f9d98121b834972920b675a34f6657514f1c252b61974168e517945ad3ff44b",
+    "src/convert/adapters/solidworks/Core/Thin/ThinParams.py": "a8289e8529824ec024480a722b792161d000aa17c08a45f516422dd79b47214e",
+    "src/convert/adapters/solidworks/Core/Thin/ThinSketch.py": "dd57c7e25323af7565251482878b97f95dfcf699e598634c31bcccffba877466",
+    "src/convert/adapters/solidworks/Core/Thin/ThinSource.py": "166c7af8423ea01c02874e93b16caad67bcc2e259c5e925c6373d79196c9a209",
+    "src/convert/adapters/solidworks/Core/Thin/WallOwner.py": "c9b0c8b6b00018f0f96ec5a250d707b9d4d58bc299a2134699af61203965e5b6",
+    "src/interchange/Features/FeatureThinExt.py": "870b08f76a15df373bdfbdd0710e7fb65b9a2d6e199fefb9fc3140aa780088e7",
+    "src/interchange/Features/ThinParams.py": "8c4f8ebffd1d9cb36b07e3c7391506a9c650170ed613e2183f4588ae5da295c9",
+    "src/interchange/Features/ThinValues.py": "5163bca6b5715e11e60661c92b9ce567e87b0dacf49fea11dfd107b902006119",
+    "src/interchange/document/Validation/ThinDefErrors.py": "677a70004f30ab7db375de52e115f104b9930833b23f1c62759ce461f47537b9"
+  },
+  "shared_source_files": {
+    "src/convert/adapters/solidworks/Core/Adapter.py": "bb6571da8d03ad628af4c9b5752b47741894736c7fafe2e7373548265cae6ba3",
+    "src/interchange/__init__.py": "4b7f7f34154bb9d10f2effcae34573014f2300c485d4b0ba707e9bf08f913da0",
+    "src/interchange/document/Validation/DocumentDefValidate.py": "f15131e1d36d547db06a4f18177fe3e659b3e94272e537957053b5e756ec92b4"
+  },
+  "normal_suite_integration_modules": {
+    "tests/Interchange/Document/ThinModelTests.py": "707b9cb633b99d5ef125d90a159b5df4109d6a1df0516570d20c7194542756e2",
+    "tests/Convert/Geometry/ThinExtrudeTests.py": "7a2f0ab2bc490e6f2ffdd50e5e0e5105d6008483aa4cb260841e2b1aab141629"
+  },
+  "counts": {
+    "new_source": 20,
+    "shared_source": 3,
+    "normal_suite_modules": 2,
+    "total_source_and_test": 25
+  },
+  "frozen_snapshot": "/private/tmp/KitThinIntentSourcePinned20261204",
+  "frozen_files": 4808,
+  "snapshot_pins_sha256": "7af1512bd225e348478274dc753b69960c16fb4007ee9074592bf0de2afa5774",
+  "intent_report_sha256": "d316c3b4a68f0e5fe5237935da48fbeb5e6f282355ce8928294c91bc18c74cb3",
+  "decoded_data_sha256": "5e6fb8e05547ec0431607348d32e6618f973e17c08540e5bd6de25017b79884e"
+}

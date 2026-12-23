@@ -1,0 +1,39 @@
+{
+  "exit_code": 0,
+  "passed": 1,
+  "elapsed_seconds": 3.56,
+  "exec_wall_seconds": 4.355292,
+  "native_launched": false,
+  "compiler_only": true,
+  "fixture_at_execution": "tests/Research/Inference/Authoring/Recipes/Hole/SelectorTests.py",
+  "fixture_current_name": "tests/Research/Inference/Authoring/Recipes/Hole/HoleSelectorTests.py",
+  "selector_scope": [
+    "unique top face",
+    "vertex ordering",
+    "inch equivalent geometry",
+    "half versus twice tolerance",
+    "missing refusal",
+    "near ambiguity refusal",
+    "duplicate refusal"
+  ],
+  "sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+      "sha256": "4c2cbd1d8bb68cf3e4a17b9a9629369c59700c0aa11cca3f7be21c00700218b1"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/HoleSelectorProbe.ps1",
+      "sha256": "fc4481d563f0c3b9b8a0071fb64348276065af821294b4836207f5d8c1373763"
+    }
+  ],
+  "initial_setup_failure": {
+    "exit_code": 1,
+    "pytest_seconds": 0.2,
+    "exec_wall_seconds": 1.011221,
+    "stage": "pytest temporary directory setup before compiler",
+    "cause": "basetemp parent directory did not exist",
+    "native_launched": false,
+    "compiler_executed": false,
+    "repair": "create task-owned scratch parent; use a distinct corrected basetemp directory"
+  }
+}

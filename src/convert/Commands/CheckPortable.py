@@ -5,6 +5,7 @@ from convert.Commands.CheckFeatures import CheckFeatures
 from convert.Commands.Qualified.CheckDocHistory import CheckDocHistory
 from convert.Commands.CheckRetained import CheckRetained
 from convert.Commands.Qualified.CheckGeometry import CheckGeometry
+from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import IsColdRead
 from interchange.assembly.AssemblyEnums import ComponentKind
 from interchange.brep.Curves.BrepCurves import NativeCurve
 from interchange.brep.Curves.BrepPcurves import NativePcurve
@@ -27,6 +28,8 @@ def CheckPortable(
     WriterQualifiedPart: bool = False,
     WriterQualifiedAssembly: bool = False,
 ) -> None:
+    if WriterQualifiedPart and IsColdRead(Document):
+        return
     for PartValue in WalkDocuments(Document):
         Freecad = PartValue.metadata.get("freecad")
         for RecordName, IsBlocked in (

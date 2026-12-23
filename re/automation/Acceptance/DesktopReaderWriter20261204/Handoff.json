@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "dimension_unit": "metre",
+  "probe_source_sha256": "e685b7fdcaee35daa194b72950900d56db13211f9c218ba77cbf3fcd3956cfd4",
+  "modes": [
+    {
+      "status": "passed",
+      "mode": "immutable_copy",
+      "direct_open_refused": null,
+      "summary_sha256": "6294dcc22aff7c67072365124c47898bddec19735ce4f7bd12c3b7235246d621",
+      "attempts": [
+        {
+          "attempt": 1,
+          "owned_processes": {
+            "Editor": {
+              "request_sha256": "97cff069120307bbd7656773481a1c9b5adc8781fcabb3957d81ead69b7c44a2",
+              "ready_sha256": "80abd7a3aa8153e6fd55914284bc2c7993d1c4401f74816148197e01c113edb8",
+              "lifetime_sha256": "7307fbef7ab090c231eba0827d8b731827d1dc042101418d13bdeb87f5648a17",
+              "build": "34.4.1",
+              "source_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+              "saved_sha256": "77ed44f5cf58d5b429109e4fe404dbf7998cb484c15256e0ddf6063dad70adba",
+              "open_read_only": false,
+              "open_errors": 0,
+              "open_warnings": 0,
+              "documents_at_ready": 1,
+              "forced_stop": true
+            },
+            "LiveVerifier": {
+              "request_sha256": "f1541fde7362fe19106185bbc27c6feb34d718d7d505dd1b31e9ba872e8f8579",
+              "ready_sha256": "11c562458ecd6a797149d3b406b1720cef7cbd856f3f75493e77d0787a26c6e3",
+              "remeasure_sha256": "d2f9b146ee4c6c6fc4118a0f378b6281b6968fceb248219588e60dc8c1639026",
+              "lifetime_sha256": "0703d1d804683b7c9488466328068a18aca25e1e8d7a67db16587b3761c54181",
+              "build": "34.4.1",
+              "source_sha256": "77ed44f5cf58d5b429109e4fe404dbf7998cb484c15256e0ddf6063dad70adba",
+              "open_read_only": true,
+              "open_errors": 0,
+              "open_warnings": 0,
+              "documents_at_ready": 1,
+              "forced_stop": true
+            },
+            "FreshVerifier": {
+              "request_sha256": "c2b8298f4c2ffde3925323de5786edfb069ca606d9523bd6888edd939f22ba41",
+              "ready_sha256": "5e3ab7de7620c8b214ff9ee25655756ddc15758490e124ffaa8cf0ed1023af79",
+              "lifetime_sha256": "14b7e274ca4559bf8c500d0027ffe7172949882ef1e0ffb34a830725407f5a22",
+              "build": "34.4.1",
+              "source_sha256": "77ed44f5cf58d5b429109e4fe404dbf7998cb484c15256e0ddf6063dad70adba",
+              "open_read_only": true,
+              "open_errors": 0,
+              "open_warnings": 0,
+              "documents_at_ready": 1,
+              "forced_stop": true
+            }
+          }
+        }
+      ],
+      "dimension": "D1@Boss-Extrude1",
+      "original_dimension": 0.00973,
+      "edited_dimension": 0.010703000000000002,
+      "application_build": "34.4.1",
+      "source_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+      "saved_sha256": "77ed44f5cf58d5b429109e4fe404dbf7998cb484c15256e0ddf6063dad70adba",
+      "simultaneous_lifetime_seconds": 11.495312213897705,
+      "wall_seconds": 65.50756100000581,
+      "shared_read_fallback_winerrors": [],
+      "post_editor_stop_rebuild_observed": true,
+      "final_process_started_after_both_exits": true,
+      "distinct_process_ids": 3
+    },
+    {
+      "status": "passed",
+      "mode": "same_path",
+      "direct_open_refused": false,
+      "summary_sha256": "110e0a790c559c12aef7cb35d52498e1d5d6c61b2f2fb90099ef2d3e563b6299",
+      "attempts": [
+        {
+          "attempt": 1,
+          "owned_processes": {
+            "Editor": {
+              "request_sha256": "4d7163d2c6acc2d37a0ab442cd4432b9af48b91bf109df44c85cdc071bca05ca",
+              "ready_sha256": "4cc61c7e126985c7c7e28354b9b9172e527378bc2ab5a7bfd05cbe2f255fba6d",
+              "lifetime_sha256": "54512fc3cf493848813515c8dd699ed9e846a14f5b32cfafa78f683bd59e23ad",
+              "build": "34.4.1",
+              "source_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+              "saved_sha256": "b02c483d9d98559416eeae6b66c34556c30ea8483434fe3e52be514fb8628c11",
+              "open_read_only": false,
+              "open_errors": 0,
+              "open_warnings": 0,
+              "documents_at_ready": 1,
+              "forced_stop": true
+            },
+            "LiveVerifier": {
+              "request_sha256": "dd87d20a79eb7d85b6699bf692271f8d8d8617e8fc26285b2bd52104a8538b6a",
+              "ready_sha256": "9df7cb964ffad7b95b806b04f598f4855e22d02f2813eb3c3d94d4b13888033f",
+              "remeasure_sha256": "d2b18ba27667d68b9b83d8b89510eddfd13abc6f058d7e2c40b34968925e9ddc",
+              "lifetime_sha256": "4e6dfcba56cbe1fbf600ed25861a627b6c275b0791e1c050d5eb03191783d7d4",
+              "build": "34.4.1",
+              "source_sha256": "b02c483d9d98559416eeae6b66c34556c30ea8483434fe3e52be514fb8628c11",
+              "open_read_only": true,
+              "open_errors": 0,
+              "open_warnings": 0,
+              "documents_at_ready": 1,
+              "forced_stop": true
+            },
+            "FreshVerifier": {
+              "request_sha256": "25a05f9865b0c077485acf35f617c78e8de3385de40266d0171692bf733127bd",
+              "ready_sha256": "01f04af4b2cd5613f2d9dff8a7f04fb71a2ac3191740be49eb41870a3c5c07b4",
+              "lifetime_sha256": "0be6b8ab19a80a8d94996779ee93264c453f0bd7026961d5a05a14bd5b7d61ce",
+              "build": "34.4.1",
+              "source_sha256": "b02c483d9d98559416eeae6b66c34556c30ea8483434fe3e52be514fb8628c11",
+              "open_read_only": true,
+              "open_errors": 0,
+              "open_warnings": 0,
+              "documents_at_ready": 1,
+              "forced_stop": true
+            }
+          }
+        }
+      ],
+      "dimension": "D1@Boss-Extrude1",
+      "original_dimension": 0.00973,
+      "edited_dimension": 0.010703000000000002,
+      "application_build": "34.4.1",
+      "source_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+      "saved_sha256": "b02c483d9d98559416eeae6b66c34556c30ea8483434fe3e52be514fb8628c11",
+      "simultaneous_lifetime_seconds": 10.595282554626465,
+      "wall_seconds": 66.0116079999716,
+      "shared_read_fallback_winerrors": [],
+      "post_editor_stop_rebuild_observed": true,
+      "final_process_started_after_both_exits": true,
+      "distinct_process_ids": 3
+    }
+  ]
+}

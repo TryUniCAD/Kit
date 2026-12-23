@@ -1,3 +1,4 @@
+from convert.Commands.Fusion.FusionCommandArgs import AddFusionMut
 from argparse import ArgumentParser
 from pathlib import Path as FilePath
 
@@ -24,7 +25,16 @@ def BuildParser(VersionText: str | None = None) -> ArgumentParser:
     )
     Commands = Parser.add_subparsers(dest="Command", required=True)
     Formats = Commands.add_parser(
-        "formats", help="List registered readers and writers", allow_abbrev=False
+        "formats",
+        help="List registered readers and writers",
+        description="List registry metadata, not qualified feature or conversion support.",
+        allow_abbrev=False,
+    )
+    _ = Formats.add_argument(
+        "FormatName",
+        nargs="?",
+        metavar="FORMAT",
+        help="Select a registered format identifier or alias",
     )
     _ = Formats.add_argument(
         "--json",
@@ -41,6 +51,22 @@ def BuildParser(VersionText: str | None = None) -> ArgumentParser:
     )
     _ = Decode.add_argument("Source", type=FilePath, metavar="SOURCE")
     AddDecodeMut(Decode)
+    _ = Commands.add_parser(
+        "compare",
+        help="Cross check two decoded folders with kit compare LEFT RIGHT",
+        allow_abbrev=False,
+    )
+    Candidate = Commands.add_parser(
+        "prepare-fusion",
+        help="Prepare an unqualified Fusion circular span candidate for measurement",
+        allow_abbrev=False,
+    )
+    Published = Commands.add_parser(
+        "publish-fusion",
+        help="Publish an exact qualified Fusion circular span candidate",
+        allow_abbrev=False,
+    )
+    AddFusionMut(Candidate, Published)
     Research = Commands.add_parser(
         "research",
         help="Run PR94 deterministic research tools from a trusted checkout",

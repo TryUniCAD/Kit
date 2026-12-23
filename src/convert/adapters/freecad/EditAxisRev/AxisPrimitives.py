@@ -34,7 +34,7 @@ def ReadAxisPoint(Entity: SketchEntity) -> PlaneVector:
     CheckAxisEntity(Entity, GeometryKind.KPoint)
     Geometry = Entity.geometry
     if (
-        Entity.construction
+        (Entity.construction and not IsFixedOrigin(Entity))
         or not isinstance(Geometry, PointGeometry)
         or not IsFinitePlane(Geometry.point)
     ):

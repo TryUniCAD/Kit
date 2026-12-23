@@ -1,0 +1,42 @@
+{
+  "files": {
+    "Run01CliRetry.json": {
+      "original_sha256": "7a487aa9b2a85463f224296620c4e6455e1adab611eb764ff8112fd637531d4d",
+      "retained_sha256": "61c6668bc9785ef8c7bfaab39ab96d976b06a337235df3c1a75d9c53fdc145ac",
+      "bytes": 298015
+    },
+    "Run01Compared.json": {
+      "original_sha256": "71a87452a32cc157abb07c63934aae96974c6dc7e92234331c1a90b00fbd8d2c",
+      "retained_sha256": "71a87452a32cc157abb07c63934aae96974c6dc7e92234331c1a90b00fbd8d2c",
+      "bytes": 21827
+    },
+    "Run01Document.json": {
+      "original_sha256": "d4708d43d16ccc01b6c8fcc2bbc0f69a925523cdf74b67cdf5c1a6354c7361a3",
+      "retained_sha256": "3eba4a3c36ac3d4e2658d0181c99bc27e42c7885b81b784b1bff7961716ae737",
+      "bytes": 284245
+    },
+    "Run10Cli.json": {
+      "original_sha256": "c6137a658fbbbd1234425894e5bbe7e903249e24e12d2385220b097ba6f387ca",
+      "retained_sha256": "e02ca29595f639da3ce67d89c3112ed94e034100a19ff982035392834eeed07d",
+      "bytes": 297595
+    },
+    "Run10Compared.json": {
+      "original_sha256": "e6a097209ee5133b804997f5e4000e94e671cd3a868b3ac95c80e94a262c7b19",
+      "retained_sha256": "e6a097209ee5133b804997f5e4000e94e671cd3a868b3ac95c80e94a262c7b19",
+      "bytes": 20091
+    },
+    "Run10Document.json": {
+      "original_sha256": "5a268e51fbe0f309193167ee4022bcb155945a38db7093df5dc5720ad4cbe2e9",
+      "retained_sha256": "5a78c18edd8589af7dfffbb03cfb69a4ee6248a74cf6482be6d805afb7165352",
+      "bytes": 283825
+    }
+  },
+  "path_scrubbing": "home paths replaced; runtime references retain original digests; source and retained digests are recorded per member",
+  "vendor_software_included": false,
+  "archive_sha256": "26d689b4f3d0a325ee49c369a7db53a1b81c5905e7ba0d0746de6750b316f096",
+  "decoded_without_partial": 2,
+  "full_comparisons_passed": 2,
+  "native_application_started_by_cli": false,
+  "production_revision": "986fd63ec6ebd3cb8aef19a07de56210b4ddd1a8",
+  "initial_restricted_attempt": "CLI publication failed with WinError 5 during atomic rename; same command succeeded in native execution context with unused output path"
+}

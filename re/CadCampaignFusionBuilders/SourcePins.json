@@ -1,0 +1,114 @@
+{
+  "re/automation/CaptureTools/Catalogue/Fusion/BuildFusion.py": {
+    "sha256": "baffa182179c11378c5b27632932fba5f435abacc3b77f43952e135e8b26d8fc",
+    "size_bytes": 2316
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/BuildRecipe.py": {
+    "sha256": "9bbea78d499778cc371e98ced96e7010bbda42cfbe33bb5e6ecd0f5b4e4e958c",
+    "size_bytes": 3054
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/CaptureFusion.py": {
+    "sha256": "aa7ecc9cdc3ca4fb22bfc427573f66cde843c21eace78675c3ee174bb8e8a820",
+    "size_bytes": 11211
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/CheckFusion.py": {
+    "sha256": "bb7bbd7207ea35ef72cd5b1c82c6a0abd1b807d9d0187e46d93ef45a5b3a24e8",
+    "size_bytes": 1106
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/CheckReading.py": {
+    "sha256": "aaa93e37bfc375b5462ef517105b38e1379f2b566d6201de097b867a1d27f0ad",
+    "size_bytes": 4216
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/CheckRecipe.py": {
+    "sha256": "1d12daec2acf1b371031ac12d861dc5eb2895b28dd004d96a9cf04b2f3c8413f",
+    "size_bytes": 10718
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/CompileFusion.py": {
+    "sha256": "814e55f24d42aeaa84c72859b80466e7331660b1a637b68d5f7f24214cb2751e",
+    "size_bytes": 5685
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/ExpectRecipe.py": {
+    "sha256": "1c6a37e79e063debc6408e382021984c325a34c03daeb530317714d89cc94a7d",
+    "size_bytes": 3872
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionBatch.py": {
+    "sha256": "5739f1c2076bdcc38aea490ae1be4088beba0d14fc913c7ab8a18d75337c32d4",
+    "size_bytes": 3215
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionCalls.py": {
+    "sha256": "379d07ecbd14d6a5af8f7da86c8cdbfede2c8c2eca3c661bb1131f8332236a73",
+    "size_bytes": 2905
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionCases.py": {
+    "sha256": "56635fffd54abaa40aa5da3866ccdb590f59eb61e4ecf6af70e7fa266656dcc4",
+    "size_bytes": 1197
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionChamfer.py": {
+    "sha256": "ee6ef1f9151215507ca2db00130b94c0ac45bbe49d8b639d73c3905f8a7c0f9a",
+    "size_bytes": 3507
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionEdits.py": {
+    "sha256": "b5d899acd97bd0a52db5b752241b18b09533e51dee2540536d9b6648f90dc24e",
+    "size_bytes": 1935
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionExpected.py": {
+    "sha256": "3158b14c7dca066368ab9600e08d23c064545acbabade080d012d90bba2bf00d",
+    "size_bytes": 2709
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionHole.py": {
+    "sha256": "c71c32d077f002449a92452ee7716049131f7f2267d81ee064a573ac02fe92f4",
+    "size_bytes": 1538
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionInputs.py": {
+    "sha256": "7acb5508ae1b761df87bc31d8d3f8425720ca2af2dd8c343751a8d2428fbe872",
+    "size_bytes": 3418
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionParams.py": {
+    "sha256": "0d78c6d4f7ace8a3b22ab49202354a895631d2363a740e95eab3aa35304d7811",
+    "size_bytes": 4121
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionPatterns.py": {
+    "sha256": "61c55eda3cc39482e91676b6fe175c12599e3ed59b0bf6c97645161d335097a4",
+    "size_bytes": 2366
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionPhase.py": {
+    "sha256": "16c881308daab6abdcc666f40041ff4ecd1dc109fcb09c7c445b166a4117bfad",
+    "size_bytes": 7875
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionReadback.py": {
+    "sha256": "a5fde595d22874e1106853d86925c4d95facaafeda9bd15ab75f58f6ca55e298",
+    "size_bytes": 3813
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionRecipes.py": {
+    "sha256": "50d55b9fb8966e3bb8063a1fcb0c3f2f87cec97f93656de93aeff0ec70d3ee5b",
+    "size_bytes": 4242
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionSeed.py": {
+    "sha256": "6ec6e7e5312886b870fbd90ecbd5caa57e3abc487e29302f60f69a8366512a9d",
+    "size_bytes": 4614
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionSketch.py": {
+    "sha256": "74cd6018514ae49cec940e071c8f91f7db9dd43a4bbee6153ef13fb1da49852f",
+    "size_bytes": 5636
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/FusionTransforms.py": {
+    "sha256": "9e1554b6e4a9aa7b9ae07bd00c2940a8b1294851bfba4deb47bba33a11614d34",
+    "size_bytes": 1973
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/ReadFusionPlan.py": {
+    "sha256": "2e91718d82ce934415a786aa45c3641c16d43d09833010386ba1a50299f94af1",
+    "size_bytes": 3489
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/ReadRecipe.py": {
+    "sha256": "ab179a4fef6a0b75044bef501090133b0173752c9e413b7891fcade3c2bb3024",
+    "size_bytes": 8669
+  },
+  "re/automation/CaptureTools/Catalogue/Fusion/VerifyReport.py": {
+    "sha256": "39965c05a906f111fcceb8b32d281a146827ebf6195077e938faa057b78886be",
+    "size_bytes": 7809
+  },
+  "re/automation/FeatureRecipeSpecs.json": {
+    "sha256": "5d88faa6c435ee11153e815f8e4365bdb89c1db2aaeec8e74e7f88252cb19525",
+    "size_bytes": 189938
+  }
+}

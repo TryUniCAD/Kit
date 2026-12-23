@@ -1,0 +1,54 @@
+{
+  "Id": "CadCampaignSolidWorksSemantics",
+  "Parent": "CadCampaign20261204",
+  "Status": "checking",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex /root/sw_semantic_correlate session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
+  "Runner": "OpenAI",
+  "Branch": "feat/cad-decoding-campaign-20261204-1144",
+  "DeliveryPR": null,
+  "CaptureRevision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "ReaderBaseRevision": "32797e732f19658ae9aeb2e5c13068b8864ed8e6",
+  "SourcePatchPendingCommit": true,
+  "SourcePins": "re/CadCampaign20261204/SolidWorksSemantics/SourcePins.json",
+  "Scope": [
+    "midplane extrusion intent",
+    "offset-start extrusion intent",
+    "terminal first-body operation binding",
+    "existing closed cursor top principal datum support"
+  ],
+  "NativeInputs": 268,
+  "NativeCases": 28,
+  "RepairedScopeArchives": 120,
+  "DrivingEditArchives": 111,
+  "CompletedFeatures": 0,
+  "Exit": "Preserve each measured forward length, signed start offset, reversal, symmetry and base operation; retain strict frame/source guards and unresolved acceptance; root validates accepted source revision",
+  "Evidence": [
+    "Evidence/RepairedSummary.json",
+    "Evidence/RepairedIntent.json",
+    "Evidence/ProcessChecks.json",
+    "Evidence/LocalChecks.json"
+  ],
+  "Remaining": [
+    "root code review and source-bound accepted commit",
+    "same-family held-out qualification",
+    "clean native fixture publication",
+    "two-direction and thin extrusion decoding",
+    "native-only retained records",
+    "complete body/source inventory",
+    "writer and native candidate acceptance"
+  ],
+  "NativeJobsLaunched": 0,
+  "PrivateNativeArchivesPublished": 0,
+  "SourcePaths": [
+    "src/convert/adapters/solidworks/Core/Adapter.py",
+    "src/convert/adapters/solidworks/Core/BossProjection.py",
+    "src/convert/adapters/solidworks/Core/Native.py",
+    "src/convert/adapters/solidworks/Core/BindBossDims.py",
+    "src/convert/adapters/solidworks/Resolved/BossEnd.py",
+    "src/convert/adapters/solidworks/Resolved/BossEntry.py",
+    "src/convert/adapters/solidworks/Resolved/ProfilePlane.py",
+    "src/convert/adapters/solidworks/Resolved/ReadBossStart.py",
+    "tests/Convert/Solidworks/Core/Support/PrincipalSupportProofTests.py"
+  ]
+}

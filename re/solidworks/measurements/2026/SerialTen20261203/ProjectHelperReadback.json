@@ -1,0 +1,22 @@
+{
+  "scope": "ProjectDrivenDecodeCheck",
+  "main_revision": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+  "existing_graphql_helper": "read_succeeded",
+  "existing_rest_helper": "read_succeeded",
+  "project_fields": 23,
+  "native_status": "In Progress",
+  "missing_field_names": [
+    "Area",
+    "Dependencies",
+    "Dispatch",
+    "Recorded status",
+    "Scope type",
+    "Source"
+  ],
+  "preserved_existing_status": true,
+  "decode_launched": false,
+  "project_mutations_performed": false,
+  "selection_source": "repository BoardData.json; not decoder job completion receipts",
+  "dispatcher_wiring": "not_found_in_checked_sources",
+  "probe_note": "The first readback wrapper assumed every union member had field metadata; the retry ignores unselected union members, as the existing importer already does"
+}

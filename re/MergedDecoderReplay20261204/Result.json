@@ -1,0 +1,38 @@
+{
+  "task": "Replay20261204",
+  "sdk_revision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+  "baseline_sdk_revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+  "corpus_revision": "74a0bc353421c25f7a6c539897baadf593a05766",
+  "files": {
+    "selected": 79,
+    "strict_decoded": 79,
+    "rejected": 0,
+    "reader_error": 0,
+    "partial": 0,
+    "unique_new_inputs": 0
+  },
+  "workers": 4,
+  "batches": 8,
+  "decoding_wall_seconds": 102.80802237498574,
+  "benchmark_files": 10,
+  "benchmark_wall_seconds": 21.910919499990996,
+  "independently_audited": 79,
+  "baseline_byte_identical_documents": 79,
+  "baseline_equal_unresolved_inventories": 79,
+  "benchmark_bulk_byte_matches": 10,
+  "timeline_entries": 3084,
+  "sketches": 765,
+  "parameters": 2498,
+  "bodies": 75,
+  "unresolved": {
+    "solidworks": 21244,
+    "fusion": 22,
+    "total": 21266
+  },
+  "new_semantic_changes_observed": 0,
+  "new_decoder_rules": 0,
+  "native_api_calls": 0,
+  "native_acceptance": "not established",
+  "portable_complete": false,
+  "status": "complete bounded offline replay; PR delivery gates tracked separately"
+}

@@ -30,10 +30,13 @@ def ReadResolvedMut(
     LinkContext: Mapping[str, int],
     *,
     UsageValue: BodyUsage | None = None,
+    ReadSource: bool = False,
     NodeMaker: Callable[[RuntimeClass | ExternalClass], ArchiveNode] | None = None,
     RectangleDims: bool = False,
 ) -> ResolvedGraph:
-    ContextValue = MakeResolvedCtx(VersionValue, SeedValue, LinkContext, UsageValue)
+    ContextValue = MakeResolvedCtx(
+        VersionValue, SeedValue, LinkContext, UsageValue, ReadSource=ReadSource
+    )
     if RectangleDims:
         BindRectCtxMut(ContextValue)
     Cursor = BinaryReader(BufferValue)

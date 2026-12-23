@@ -10,12 +10,16 @@ from argparse import ArgumentParser
 from hashlib import sha256
 from json import dumps
 from pathlib import Path
-from sys import path
+from sys import path, stderr
 
 path[:0] = [str(Path(__file__).resolve().parents[2])]
 
+from CaptureTools.Catalogue.SolidWorks.DesktopCheckpoints import CatalogueCheckpoints
 from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
+from CaptureTools.Catalogue.SolidWorks.CatalogueOracle import OracleWaitEnd
+from InferenceGrid.Authoring.OracleSession import OracleSession
 from CaptureTools.Catalogue.SolidWorks.SolidBatchSize import KSolidBatchCases
+from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery
 from InferenceGrid.Authoring.PackNative import PackNative
 from InferenceGrid.Authoring.NativeAttempt import MakeNativePath
 from InferenceGrid.Authoring.SolidSources import ReadSolidPins
@@ -59,12 +63,30 @@ def RunBatchJob(SessionPath, HostPath):
         Identities.add(Sample["sample"])
     SourcePins = ReadSolidPins(JobValue["tool_version"])
     WorkPath = SessionPath / "work"
-    Reports = RunSolidBatch(
-        [Sample["case"] for Sample in Samples],
-        MakeNativePath(SessionPath, HostPath),
-        read_record(HostPath),
-        Revision=JobValue["tool_version"],
+    HostValue = read_record(HostPath)
+    OutputPath = MakeNativePath(SessionPath, HostPath)
+    Checkpoints = (
+        CatalogueCheckpoints(HostPath.parent, Execution, HostValue, SourcePins)
+        if "desktop_workers" in HostValue
+        else None
     )
+    WaitCheck = OracleSession(SessionPath, HostPath, PacketValue, HostValue) if HostValue.get("desktop_oracle_wait_seconds", 0) else None
+    try:
+        Reports = RunSolidBatch(
+            [Sample["case"] for Sample in Samples],
+            OutputPath,
+            HostValue,
+            Revision=JobValue["tool_version"],
+            WaitCheck=WaitCheck,
+            Checkpoints=Checkpoints,
+        )
+    except OracleWaitEnd as Fault:
+        write_private(SessionPath / "result.json", {
+            "outcome": "waiting_application", "reason": str(Fault),
+            "records": {"application": "solidworks", "native_admitted": False,
+                "portable_complete": False, "native_acceptance": "not_established"},
+        })
+        return
     if not isinstance(Reports, list) or len(Reports) != len(Samples):
         raise ValueError("native batch lacks a result for every case")
     Bundles, Cases, Artifacts = {}, {}, {}
@@ -129,7 +151,11 @@ def MainBatchJob():
     Parser.add_argument("--host", required=True, type=Path)
     Parser.add_argument("session", type=Path)
     Args = Parser.parse_args()
-    RunBatchJob(Args.session.resolve(), Args.host.resolve())
+    try:
+        RunBatchJob(Args.session.resolve(), Args.host.resolve())
+    except SolidRecovery as Fault:
+        print(Fault, file=stderr)
+        raise SystemExit(Fault.status) from None
 
 
 if __name__ == "__main__":

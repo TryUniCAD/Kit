@@ -1,0 +1,269 @@
+{
+  "cad_launched": false,
+  "exit_status": 0,
+  "native_acceptance": "not_established",
+  "passed": 11,
+  "runtime": "CPython 3.14.6",
+  "scenarios": [
+    {
+      "admission": {
+        "elapsed_seconds": 0.053161300000056144,
+        "ended": 1796432820.901325,
+        "failure": "prepared catalogue configuration changed while awaiting its oracle",
+        "requested_wait_seconds": 15,
+        "started": 1796432820.8481653,
+        "status": "not_admitted"
+      },
+      "admission_sha256": "ab0a7c5a805b3ae07ad8ba45cf45705de8fd56702bc834c547429da8683ab22b",
+      "outcome": {
+        "admitted": false,
+        "reason": "prepared catalogue configuration changed while awaiting its oracle",
+        "seconds": 0.09865590000003976
+      },
+      "scenario": "alter",
+      "schedule": {
+        "groups": [],
+        "lock_wait_seconds": null,
+        "status": "failed"
+      },
+      "schedule_sha256": "c45b71cf9ce70b044c4f82f935f140714017469ad0fba2a37687a9cc8b79028e"
+    },
+    {
+      "admission": {
+        "elapsed_seconds": 0.3631666999999652,
+        "ended": 1796432820.2298107,
+        "failure": "catalogue oracle wait stopped because its programme is paused",
+        "requested_wait_seconds": 15,
+        "started": 1796432819.866645,
+        "status": "not_admitted"
+      },
+      "admission_sha256": "e03e758e635343077c565a6d9e3219ec7ca3175c8ef71a757ce130225580ee75",
+      "outcome": {
+        "admitted": false,
+        "reason": "catalogue oracle wait stopped because its programme is paused",
+        "seconds": 0.44671149999999216
+      },
+      "scenario": "cancel",
+      "schedule": {
+        "groups": [],
+        "lock_wait_seconds": null,
+        "status": "failed"
+      },
+      "schedule_sha256": "535513c9a6bc1e5bbd2e72f25c41d3c946acf0e9af0e40321e55427d31a462f0"
+    },
+    {
+      "admission": {
+        "elapsed_seconds": 1.0857053000001997,
+        "ended": 1796432827.5661683,
+        "failure": "catalogue oracle wait reached its session stop deadline",
+        "requested_wait_seconds": 15,
+        "started": 1796432826.4804635,
+        "status": "not_admitted"
+      },
+      "admission_sha256": "0d5e55623789c7b0e1c251e925b8109a230f82870e9fba898d94cc6749a95ab0",
+      "outcome": {
+        "admitted": false,
+        "reason": "catalogue oracle wait reached its session stop deadline",
+        "seconds": 1.1300149999999576
+      },
+      "scenario": "deadline",
+      "schedule": {
+        "groups": [],
+        "lock_wait_seconds": null,
+        "status": "failed"
+      },
+      "schedule_sha256": "7fe5706ddb63616693d15e06e3d4e871f02a1531e8612346fcf103c2fc5248ae"
+    },
+    {
+      "admission": {
+        "elapsed_seconds": 1.0014530999999351,
+        "ended": 1796432822.5880148,
+        "failure": "bounded catalogue oracle wait expired before native admission",
+        "requested_wait_seconds": 1,
+        "started": 1796432821.586563,
+        "status": "not_admitted"
+      },
+      "admission_sha256": "ab1b35e38bc5332e42deff34f9cf491f577f83d6ff65320af38c522c110aba51",
+      "outcome": {
+        "admitted": false,
+        "reason": "bounded catalogue oracle wait expired before native admission",
+        "seconds": 1.0456457000000228
+      },
+      "scenario": "expire",
+      "schedule": {
+        "groups": [],
+        "lock_wait_seconds": null,
+        "status": "failed"
+      },
+      "schedule_sha256": "09fc0143a30cc7b96cbc9f16e965fbb3ef52354a0b4b44c0bd95cc2de145d3ea"
+    },
+    {
+      "admission": {
+        "elapsed_seconds": 0.3620759000000362,
+        "ended": 1796432824.1974046,
+        "failure": "catalogue session or host changed while awaiting its oracle",
+        "requested_wait_seconds": 15,
+        "started": 1796432823.8353298,
+        "status": "not_admitted"
+      },
+      "admission_sha256": "7c4a711928006d438bb9214d28633fe0a5d9adb7c21ed15ad88e0429ce9af290",
+      "outcome": {
+        "admitted": false,
+        "reason": "catalogue session or host changed while awaiting its oracle",
+        "seconds": 0.40500679999991007
+      },
+      "scenario": "host",
+      "schedule": {
+        "groups": [],
+        "lock_wait_seconds": null,
+        "status": "failed"
+      },
+      "schedule_sha256": "9a1f8fd481dad965edd0d1e89f9fcab84444ab7e4e190337e45acf782b6fd596"
+    },
+    {
+      "admission": {
+        "elapsed_seconds": 0.3604579999998805,
+        "ended": 1796432828.541624,
+        "failure": "catalogue session or host changed while awaiting its oracle",
+        "requested_wait_seconds": 15,
+        "started": 1796432828.1811674,
+        "status": "not_admitted"
+      },
+      "admission_sha256": "7c796661f10eabde43b727c41d7ba3792866215f6b304389877278a57b96d951",
+      "outcome": {
+        "admitted": false,
+        "reason": "catalogue session or host changed while awaiting its oracle",
+        "seconds": 0.40618300000005547
+      },
+      "scenario": "input",
+      "schedule": {
+        "groups": [],
+        "lock_wait_seconds": null,
+        "status": "failed"
+      },
+      "schedule_sha256": "c03bf512ad860360f13703fdef7ecd2433e030db3a299aafd0783a281971715c"
+    },
+    {
+      "admission": {
+        "elapsed_seconds": 0.366508500000009,
+        "ended": 1796432829.5405884,
+        "failure": "catalogue session or host changed while awaiting its oracle",
+        "requested_wait_seconds": 15,
+        "started": 1796432829.174081,
+        "status": "not_admitted"
+      },
+      "admission_sha256": "664f811f8ffd3d62c7a2ac63ff2473b7956472237224e045e4e42f1ad8515b25",
+      "outcome": {
+        "admitted": false,
+        "reason": "catalogue session or host changed while awaiting its oracle",
+        "seconds": 0.4111503999999968
+      },
+      "scenario": "job",
+      "schedule": {
+        "groups": [],
+        "lock_wait_seconds": null,
+        "status": "failed"
+      },
+      "schedule_sha256": "94e8d280f7daf703c10cb5051400974ee4d26cab2df624a5011f940003c64803"
+    },
+    {
+      "admission": {
+        "elapsed_seconds": 0.005306900000050518,
+        "ended": 1796432823.2171926,
+        "failure": "preserve the existing SOLIDWORKS owner and use an idle native host",
+        "requested_wait_seconds": 0,
+        "started": 1796432823.2118866,
+        "status": "not_admitted"
+      },
+      "admission_sha256": "2296f32d5a3f8178bf76e26398ff1cf7810201d945645bd5410581b02b16c286",
+      "outcome": {
+        "admitted": false,
+        "reason": "preserve the existing SOLIDWORKS owner and use an idle native host",
+        "seconds": 0.05186140000000705
+      },
+      "scenario": "legacy",
+      "schedule": {
+        "groups": [],
+        "lock_wait_seconds": null,
+        "status": "failed"
+      },
+      "schedule_sha256": "114729e0d67e55a901dc8c2a4b019ae8864f0162ca2fd2d54b9d8fdd9e62f634"
+    },
+    {
+      "admission": {
+        "elapsed_seconds": 0.040808200000128636,
+        "ended": 1796432824.8726254,
+        "failure": "prepared catalogue manifest changed while awaiting its oracle",
+        "requested_wait_seconds": 15,
+        "started": 1796432824.8318186,
+        "status": "not_admitted"
+      },
+      "admission_sha256": "df385efdcf37004ff163680be2b887b394125135e47b7f496cfec57fbcaeb5bb",
+      "outcome": {
+        "admitted": false,
+        "reason": "prepared catalogue manifest changed while awaiting its oracle",
+        "seconds": 0.0857340000000022
+      },
+      "scenario": "manifest",
+      "schedule": {
+        "groups": [],
+        "lock_wait_seconds": null,
+        "status": "failed"
+      },
+      "schedule_sha256": "86318110cd5afab306c649f4c3448cc89d2e3b44f528f2eeae510ae277c252cc"
+    },
+    {
+      "admission": {
+        "elapsed_seconds": 0.36517109999999775,
+        "ended": 1796432825.8335457,
+        "failure": "catalogue oracle wait stopped because its authoring pool is paused",
+        "requested_wait_seconds": 15,
+        "started": 1796432825.4683762,
+        "status": "not_admitted"
+      },
+      "admission_sha256": "da2da620356406a1537a6be44a2ccbe776418b859e5cadad6ab3ffd92aaacff4",
+      "outcome": {
+        "admitted": false,
+        "reason": "catalogue oracle wait stopped because its authoring pool is paused",
+        "seconds": 0.4087909000002128
+      },
+      "scenario": "pool",
+      "schedule": {
+        "groups": [],
+        "lock_wait_seconds": null,
+        "status": "failed"
+      },
+      "schedule_sha256": "2bff81bc22ff9a5d8ac2784c8c96f040c68c7579a60e051b9d496e42662e551a"
+    },
+    {
+      "admission": {
+        "elapsed_seconds": 0.0735440999999355,
+        "ended": 1796432819.2349346,
+        "lock_wait_seconds": 0.06734069999993153,
+        "requested_wait_seconds": 15,
+        "started": 1796432819.1613917,
+        "status": "completed"
+      },
+      "admission_sha256": "918d332ef3ce3c411e84629e3ad66a8c41f06874b6005771b71244aa49522c74",
+      "outcome": {
+        "admitted": true,
+        "seconds": 0.08396910000010394
+      },
+      "scenario": "wait"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "actual Windows mutex and filesystem admission; controller persistence and native acceptance are not newly qualified",
+  "source_sha256": {
+    "re/automation/CaptureTools/Catalogue/SolidWorks/CatalogueOracle.py": "efed880e74d0a03c2419b663eb863b7c1b1779a30b9000134dcd79f17ee6c524",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/DesktopCatalogue.py": "b21d83573407db4cc65e2ec7f64fcfddcdb53ad99770e0d160721dbe55a91168",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/OracleAdmissionChecks.py": "9eeca00e3648e5df34dfa0d41f96676ab709a0ea6db556900fb55986f233e28c",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/OracleAdmissionProbe.py": "8af974103aaca3dbfa8e542cdd9d521f717ee3b1915a3b694b59762d40af486c",
+    "re/automation/InferenceGrid/Authoring/OracleSession.py": "0213c7f580061b753f1f77fd832b5132fdc16098386e6e78f9be8a2c63a6e67a",
+    "tests/Research/Windows/OracleAdmission/OracleAdmissionTests.py": "68332e56882f6b556d9fe7581971447fbcb24db5ba894a169d63a96d68571a5a"
+  },
+  "suite": "tests/Research/Windows/OracleAdmission/OracleAdmissionTests.py",
+  "suite_seconds": 11.27,
+  "test_runner": "pytest 9.1.1",
+  "tested_revision": "06f2b6623c73d1570ef6ad66f57f210e2ba3bb17"
+}

@@ -3,7 +3,7 @@ function ExpandGroups(Block, NativeCount) {
     /include: \$\{\{ fromJSON\(needs\.test-plan\.outputs\.native \|\| '([^']+)'\) \}\}/,
   );
   if (Dynamic) {
-    if (![4, 5].includes(NativeCount))
+    if (![4, 5, 8].includes(NativeCount))
       throw new Error("Invalid native fixture count");
     const Groups = JSON.parse(Dynamic[1]).map((Entry) => Entry.group);
     if (Groups.join(",") !== "shard-1,shard-2,shard-3,shard-4")

@@ -1,0 +1,424 @@
+{
+  "accepted_complete_runs": 0,
+  "checked_main": "3148537f5ee87f0a9e867386b6090f41a911e7a9",
+  "conversion_qualified": false,
+  "edit_save_reopen_cycles": 40,
+  "execution_complete": true,
+  "healthy_batches": 10,
+  "merge_group_acceptance": "unrun; no administrator merge request",
+  "models_used": false,
+  "native_authored_controls": 20,
+  "native_control_semantic_failures": 20,
+  "native_model_cases": 40,
+  "portable_complete": false,
+  "reader_exit_code": 0,
+  "reader_initializations": 1,
+  "reader_pid": 41880,
+  "reader_requests": 10,
+  "requested_main": "c1dc7a0f593939302bd40912c0a3aedcaec06d4e",
+  "resident_head": "f5edb8aeabaff0abcf641a05a1f760ecf15d3edf",
+  "resident_pr": 461,
+  "runner_exit_code": 1,
+  "runs": [
+    {
+      "archive": "Run01.tar.xz",
+      "body_count": 1,
+      "controls_healthy": true,
+      "edit_save_reopen_cycles": 4,
+      "edited_center_mm": [
+        2.3184840425531914,
+        2.016622340425532,
+        1.185
+      ],
+      "edited_depth_mm": 2.37,
+      "edited_volume_mm3": 1782.2400000000007,
+      "elapsed_seconds": 161.25306730001466,
+      "native_control_failures": 2,
+      "native_semantic_gap_counts": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "native_status": "failed",
+      "original_center_mm": [
+        2.3184840425531905,
+        2.0166223404255312,
+        4.864999999999999
+      ],
+      "original_volume_mm3": 7316.960000000003,
+      "reader_pid": 41880,
+      "run": 1,
+      "sources_unchanged": true,
+      "status": "failed",
+      "topology": {
+        "edges": 21,
+        "faces": 9,
+        "vertices": 14
+      },
+      "writer_native_passes": 2
+    },
+    {
+      "archive": "Run02.tar.xz",
+      "body_count": 1,
+      "controls_healthy": true,
+      "edit_save_reopen_cycles": 4,
+      "edited_center_mm": [
+        2.31848404255319,
+        2.0166223404255312,
+        1.915
+      ],
+      "edited_depth_mm": 3.83,
+      "edited_volume_mm3": 2880.16,
+      "elapsed_seconds": 146.1693443999975,
+      "native_control_failures": 2,
+      "native_semantic_gap_counts": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "native_status": "failed",
+      "original_center_mm": [
+        2.3184840425531905,
+        2.0166223404255312,
+        4.865
+      ],
+      "original_volume_mm3": 7316.960000000002,
+      "reader_pid": 41880,
+      "run": 2,
+      "sources_unchanged": true,
+      "status": "failed",
+      "topology": {
+        "edges": 21,
+        "faces": 9,
+        "vertices": 14
+      },
+      "writer_native_passes": 2
+    },
+    {
+      "archive": "Run03.tar.xz",
+      "body_count": 1,
+      "controls_healthy": true,
+      "edit_save_reopen_cycles": 4,
+      "edited_center_mm": [
+        2.3184840425531914,
+        2.0166223404255312,
+        2.645
+      ],
+      "edited_depth_mm": 5.29,
+      "edited_volume_mm3": 3978.0800000000004,
+      "elapsed_seconds": 146.2148540999915,
+      "native_control_failures": 2,
+      "native_semantic_gap_counts": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "native_status": "failed",
+      "original_center_mm": [
+        2.3184840425531905,
+        2.0166223404255312,
+        4.865
+      ],
+      "original_volume_mm3": 7316.960000000002,
+      "reader_pid": 41880,
+      "run": 3,
+      "sources_unchanged": true,
+      "status": "failed",
+      "topology": {
+        "edges": 21,
+        "faces": 9,
+        "vertices": 14
+      },
+      "writer_native_passes": 2
+    },
+    {
+      "archive": "Run04.tar.xz",
+      "body_count": 1,
+      "controls_healthy": true,
+      "edit_save_reopen_cycles": 4,
+      "edited_center_mm": [
+        2.31848404255319,
+        2.0166223404255312,
+        3.8049999999999997
+      ],
+      "edited_depth_mm": 7.61,
+      "edited_volume_mm3": 5722.720000000001,
+      "elapsed_seconds": 152.1610304999922,
+      "native_control_failures": 2,
+      "native_semantic_gap_counts": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "native_status": "failed",
+      "original_center_mm": [
+        2.318484042553191,
+        2.0166223404255312,
+        4.865
+      ],
+      "original_volume_mm3": 7316.960000000002,
+      "reader_pid": 41880,
+      "run": 4,
+      "sources_unchanged": true,
+      "status": "failed",
+      "topology": {
+        "edges": 21,
+        "faces": 9,
+        "vertices": 14
+      },
+      "writer_native_passes": 2
+    },
+    {
+      "archive": "Run05.tar.xz",
+      "body_count": 1,
+      "controls_healthy": true,
+      "edit_save_reopen_cycles": 4,
+      "edited_center_mm": [
+        2.3184840425531905,
+        2.0166223404255312,
+        5.735
+      ],
+      "edited_depth_mm": 11.47,
+      "edited_volume_mm3": 8625.440000000002,
+      "elapsed_seconds": 161.14084499998717,
+      "native_control_failures": 2,
+      "native_semantic_gap_counts": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "native_status": "failed",
+      "original_center_mm": [
+        2.318484042553191,
+        2.016622340425531,
+        4.865
+      ],
+      "original_volume_mm3": 7316.960000000001,
+      "reader_pid": 41880,
+      "run": 5,
+      "sources_unchanged": true,
+      "status": "failed",
+      "topology": {
+        "edges": 21,
+        "faces": 9,
+        "vertices": 14
+      },
+      "writer_native_passes": 2
+    },
+    {
+      "archive": "Run06.tar.xz",
+      "body_count": 1,
+      "controls_healthy": true,
+      "edit_save_reopen_cycles": 4,
+      "edited_center_mm": [
+        2.3184840425531905,
+        2.0166223404255312,
+        6.965
+      ],
+      "edited_depth_mm": 13.93,
+      "edited_volume_mm3": 10475.36,
+      "elapsed_seconds": 159.9007486999908,
+      "native_control_failures": 2,
+      "native_semantic_gap_counts": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "native_status": "failed",
+      "original_center_mm": [
+        2.3184840425531905,
+        2.0166223404255312,
+        4.865
+      ],
+      "original_volume_mm3": 7316.960000000002,
+      "reader_pid": 41880,
+      "run": 6,
+      "sources_unchanged": true,
+      "status": "failed",
+      "topology": {
+        "edges": 21,
+        "faces": 9,
+        "vertices": 14
+      },
+      "writer_native_passes": 2
+    },
+    {
+      "archive": "Run07.tar.xz",
+      "body_count": 1,
+      "controls_healthy": true,
+      "edit_save_reopen_cycles": 4,
+      "edited_center_mm": [
+        2.3184840425531914,
+        2.0166223404255303,
+        8.945
+      ],
+      "edited_depth_mm": 17.89,
+      "edited_volume_mm3": 13453.280000000002,
+      "elapsed_seconds": 148.17863050001324,
+      "native_control_failures": 2,
+      "native_semantic_gap_counts": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "native_status": "failed",
+      "original_center_mm": [
+        2.318484042553191,
+        2.0166223404255312,
+        4.865
+      ],
+      "original_volume_mm3": 7316.960000000002,
+      "reader_pid": 41880,
+      "run": 7,
+      "sources_unchanged": true,
+      "status": "failed",
+      "topology": {
+        "edges": 21,
+        "faces": 9,
+        "vertices": 14
+      },
+      "writer_native_passes": 2
+    },
+    {
+      "archive": "Run08.tar.xz",
+      "body_count": 1,
+      "controls_healthy": true,
+      "edit_save_reopen_cycles": 4,
+      "edited_center_mm": [
+        2.318484042553191,
+        2.016622340425532,
+        11.705
+      ],
+      "edited_depth_mm": 23.41,
+      "edited_volume_mm3": 17604.320000000007,
+      "elapsed_seconds": 154.52547250001226,
+      "native_control_failures": 2,
+      "native_semantic_gap_counts": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "native_status": "failed",
+      "original_center_mm": [
+        2.318484042553191,
+        2.0166223404255312,
+        4.864999999999999
+      ],
+      "original_volume_mm3": 7316.960000000002,
+      "reader_pid": 41880,
+      "run": 8,
+      "sources_unchanged": true,
+      "status": "failed",
+      "topology": {
+        "edges": 21,
+        "faces": 9,
+        "vertices": 14
+      },
+      "writer_native_passes": 2
+    },
+    {
+      "archive": "Run09.tar.xz",
+      "body_count": 1,
+      "controls_healthy": true,
+      "edit_save_reopen_cycles": 4,
+      "edited_center_mm": [
+        2.3184840425531914,
+        2.016622340425531,
+        15.835000000000003
+      ],
+      "edited_depth_mm": 31.67,
+      "edited_volume_mm3": 23815.84,
+      "elapsed_seconds": 154.64171540000825,
+      "native_control_failures": 2,
+      "native_semantic_gap_counts": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "native_status": "failed",
+      "original_center_mm": [
+        2.3184840425531905,
+        2.0166223404255312,
+        4.865
+      ],
+      "original_volume_mm3": 7316.960000000002,
+      "reader_pid": 41880,
+      "run": 9,
+      "sources_unchanged": true,
+      "status": "failed",
+      "topology": {
+        "edges": 21,
+        "faces": 9,
+        "vertices": 14
+      },
+      "writer_native_passes": 2
+    },
+    {
+      "archive": "Run10.tar.xz",
+      "body_count": 1,
+      "controls_healthy": true,
+      "edit_save_reopen_cycles": 4,
+      "edited_center_mm": [
+        2.318484042553191,
+        2.0166223404255317,
+        21.595
+      ],
+      "edited_depth_mm": 43.19,
+      "edited_volume_mm3": 32478.880000000012,
+      "elapsed_seconds": 164.07980939999106,
+      "native_control_failures": 2,
+      "native_semantic_gap_counts": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "native_status": "failed",
+      "original_center_mm": [
+        2.3184840425531905,
+        2.0166223404255312,
+        4.865
+      ],
+      "original_volume_mm3": 7316.960000000002,
+      "reader_pid": 41880,
+      "run": 10,
+      "sources_unchanged": true,
+      "status": "failed",
+      "topology": {
+        "edges": 21,
+        "faces": 9,
+        "vertices": 14
+      },
+      "writer_native_passes": 2
+    }
+  ],
+  "saved_body_trace": {
+    "all_body_match_key_errors": true,
+    "cmgr_f658": [
+      1
+    ],
+    "extra_fields_present": true,
+    "files": 20
+  },
+  "schema": 1,
+  "script_sha256": "6016c7b948224630314bd4b9bfcf9995d19b9da564422fa59e9ce196c1a1fdee",
+  "sdk_publication": "unperformed; generic receipt qualification pending",
+  "semantic_head": "a9783984e21c62b9bd07537570a479d4dfa9f6ee",
+  "semantic_pr": 459,
+  "source": "re/solidworks/measurements/2026/AutomationSemantics/Acceptance703/Writer/reconstruction.SLDPRT",
+  "source_producer": "kit",
+  "source_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+  "sources_unchanged": true,
+  "task": "SolidWorksSerialTen",
+  "tested_revision": "1940c5dbc6ca110be8a48e783889ff5ecdf0d4a5",
+  "writer_native_passes": 20
+}

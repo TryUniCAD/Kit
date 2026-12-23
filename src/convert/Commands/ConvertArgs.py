@@ -34,7 +34,7 @@ def AddConvertMut(Parser: ArgumentParser) -> None:
         dest="NativeMeasurePath",
         type=FilePath,
         metavar="RECEIPT",
-        help="Trusted offline measurement receipt for an exact SOLIDWORKS output",
+        help="Trusted offline measurement receipt for an exact SOLIDWORKS or Fusion output",
     )
     _ = Parser.add_argument(
         "--native-destination",

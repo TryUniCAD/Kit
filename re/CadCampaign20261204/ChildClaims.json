@@ -1,0 +1,82 @@
+{
+  "children": [
+    {
+      "task": {
+        "Id": "CadCampaignFusionBuilders",
+        "Name": "Eight selected Fusion capture builders and verifiers",
+        "Branch": "feat/cad-campaign-fusion-builders-20261204",
+        "Thread": "thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449",
+        "Scope": "hole-simple, chamfer-distance-distance, pattern-linear, pattern-circular, mirror-body, move-body, scale-body, offset-face; excludes generic FilletFeature",
+        "OwnRegister": "re/CadCampaignFusionBuilders",
+        "Status": "active",
+        "Owner": "jdharcourt",
+        "Agent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449 gpt-6.1-sol high",
+        "Runner": "OpenAI",
+        "Source": "re/CadCampaign20261204/Task.json",
+        "Area": "Fusion",
+        "Dependencies": [
+          "A14"
+        ],
+        "ExternalResource": "None for offline implementation; root exclusively owns native CAD dispatch",
+        "Exit": "Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit"
+      },
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhObYZk",
+      "fields": {
+        "null": null,
+        "Title": "CadCampaignFusionBuilders \u00b7 Eight selected Fusion capture builders and verifiers",
+        "Status": "In Progress",
+        "Scope ID": "CadCampaignFusionBuilders",
+        "Agent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449 gpt-6.1-sol high",
+        "Runner": "OpenAI",
+        "Recorded status": "active builder implementation; native dispatch and completion pending",
+        "Source": "re/CadCampaign20261204/Task.json",
+        "Area": "Fusion",
+        "Dependencies": "A14; root native claims and dispatch; current-head process checks and native evidence",
+        "Dispatch": "Dispatched supported T3 isolated worker on feat/cad-campaign-fusion-builders-20261204"
+      }
+    },
+    {
+      "task": {
+        "Id": "CadCampaignReferenceBuilders",
+        "Name": "Sixteen selected SOLIDWORKS reference and plane capture builders",
+        "Branch": "feat/cad-campaign-reference-builders-20261204",
+        "Thread": "thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0",
+        "Scope": "16 reference and plane scopes from343 candidate matrix; existing parent owners retained",
+        "OwnRegister": "re/CadCampaignReferenceBuilders",
+        "Status": "active",
+        "Owner": "jdharcourt",
+        "Agent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0 gpt-6.1-sol high",
+        "Runner": "OpenAI",
+        "Source": "re/CadCampaign20261204/Task.json",
+        "Area": "SOLIDWORKS",
+        "Dependencies": [
+          "A14"
+        ],
+        "ExternalResource": "None for offline implementation; root exclusively owns native CAD dispatch",
+        "Exit": "Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit"
+      },
+      "item_id": "PVTI_lADOFJcHKs4BtfoKzhObYi0",
+      "fields": {
+        "null": null,
+        "Title": "CadCampaignReferenceBuilders \u00b7 Sixteen selected SOLIDWORKS reference and plane capture builders",
+        "Status": "In Progress",
+        "Scope ID": "CadCampaignReferenceBuilders",
+        "Agent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A271b3642-73e4-401c-804f-e70125ea3cc0 gpt-6.1-sol high",
+        "Runner": "OpenAI",
+        "Recorded status": "active builder implementation; native dispatch and completion pending",
+        "Source": "re/CadCampaign20261204/Task.json",
+        "Area": "SOLIDWORKS",
+        "Dependencies": "A14; root native claims and dispatch; current-head process checks and native evidence",
+        "Dispatch": "Dispatched supported T3 isolated worker on feat/cad-campaign-reference-builders-20261204"
+      }
+    }
+  ],
+  "delivery_handoff": {
+    "observed_at": "2026-12-04T22:22:40.210138+00:00",
+    "semantic_pr": "https://github.com/TryUniCAD/Kit/pull/476",
+    "capture_pr": "https://github.com/TryUniCAD/Kit/pull/477",
+    "native_authorization": "withdrawn; no experiments authorized",
+    "historical_rows_preserved": true,
+    "completed_feature_families": 0
+  }
+}

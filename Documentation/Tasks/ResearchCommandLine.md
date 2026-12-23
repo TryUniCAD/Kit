@@ -14,6 +14,8 @@ For bounded SOLIDWORKS and Fusion reconstruction, use the [encoder round-trip wo
 It persists neutral JSON, generates reconstruction and depth-edited candidates, and records their runtime, hashes, and stage timings.
 Attach native observations with the workflow's separate receipt command.
 The manifest remains immutable and keeps native qualification pending.
+Fusion candidate preparation uses the public SDKâ€™s unqualified generation mode and refuses dropped content, carriers or claimed native acceptance.
+See [unqualified candidate generation](../Changes/Research/Encoder/Generation/FusionUnqualifiedCandidates.md); strict SDK and CLI publication still require exact native measurement evidence.
 Receipt attachment writes a separate bound receipt; the format's measured SDK publication gate remains a separate step.
 
 ## Before you start
@@ -39,9 +41,24 @@ Replace it with its absolute path; the installed CLI checkout can be different.
 Replace example output paths with unused directories that you own.
 Preserve the original CAD files.
 
+## Short workflow commands
+
+The SOLIDWORKS `kit run --root CHECKOUT solidworks` entry point selects continuous catalogue execution when the checkout supplies the programme controller. Use `--directory OUTPUT` to select its saved run directory. The programme advances pending catalogue cases in hour-sized chunks and retains the catalogue ledger across pause and resume. See [continuous SOLIDWORKS programme controls](../Changes/Research/Encoder/Desktop/ContinuousSolidworksProgramme.md) for automatic continuation, native setup and the separate source/depth batch form.
+
+From a trusted research checkout, run `kit run solidworks` or `kit run fusion`.
+Saved presets retain precedence; an unconfigured command uses the selected checkout catalogue.
+Results go to fresh directories below `~/.kit/Runs`.
+Native host configuration and feature qualification retain their existing requirements.
+Configure [native verification hosts](../Changes/Commands/Automation/AutomaticNativeHosts.md) for Windows, Linux, and macOS clients.
+See [automatic workflow commands](../Changes/Commands/Automation/AutomaticWorkflow.md) for checkout selection and limits.
+
 ## Compare decoded JSON exports
 
-From a trusted checkout with the comparison command, run:
+Use `kit compare SolidWorks Fusion` for two folders of decoded documents.
+Reports go to a fresh directory below `~/.kit/Comparisons`.
+The shortcut assumes millimeter geometry; declare other units with the unit flags.
+
+For explicit research routing, run:
 
 ```sh
 kit research --root . compare SolidWorks Fusion --unit mm -o NewComparison
@@ -55,6 +72,15 @@ Declare the actual geometry units. Use `--left-unit` and `--right-unit` instead 
 The command reads existing decoded JSON and reports every pair.
 It copies the first folder's original JSON to `NewComparison/unified/` for each pair that compares equal at zero tolerance with no unresolved issues.
 See the [comparison procedure](CompareDecodedDocuments.md) for pairing rules, reports and exit codes.
+
+## Keep a reader alive across requests
+
+The SOLIDWORKS reader supports a resident offline session. The feature inventory session uses it automatically, keeping the same reader process across its sequential chunks. Use `kit research --offline --root CHECKOUT solidworks --session` for a controlled JSON-lines request stream. It initializes once, preserves per-request source checks and exits when input closes. See [the resident reader contract and verification](../Changes/Research/Readers/Sessions/SolidworksResidentReader.md).
+
+`kit run solidworks` also shares one reader across its scheduled SOLIDWORKS rescans and native-authoring decode jobs.
+Inspect `SolidworksReaderSession.json` in the run directory for process reuse and shutdown evidence.
+Pause closes the reader, and resume starts a new invocation at the same required source revision.
+See [catalogue reader reuse](../Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md) for its receipt, deadline and coverage boundaries.
 
 ## Decode committed inputs
 
@@ -113,6 +139,17 @@ Use `kit research --root /path/to/KitPr94 fusion --help` for the authoritative r
 Expected result: the existing reader publishes its normal artifacts or reports its existing failure.
 Successful receipts do not establish portable completeness or native conversion acceptance.
 
+The [Fusion saved cuboid binding procedure](../Changes/Research/Encoder/SavedState/FusionSavedParameterBindings.md) uses a persisted semantic request to verify parameter names, order and feature ownership.
+Run this offline research procedure from a checkout. Its result has no direct Fusion application verification.
+
+The [named-camera procedure](../Changes/Research/Encoder/SavedState/FusionSavedNamedCameras.md) extends the request with the ordered cameras of this saved cuboid scope.
+
+The [configuration procedure](../Changes/Research/Encoder/SavedState/FusionSavedConfigEnvelope.md) preserves the optional empty configuration pair and its member order.
+
+The [authored material procedure](../Changes/Research/Encoder/SavedState/FusionAuthoredMaterialProperties.md) adds mechanical, thermal and finish data to the typed cuboid request.
+
+The [distinct appearance procedure](../Changes/Research/Encoder/SavedState/FusionDistinctMaterialAppearances.md) adds independently editable body and physical aspect finishes.
+
 The [blind-boss audit](../Changes/Research/Solidworks/BlindBossDecodeAudit.md) records an executed offline scope and its limits.
 Offline readers decode existing native files without launching CAD applications.
 Archived application measurements support replay checks, not fresh vendor acceptance.
@@ -125,6 +162,8 @@ The offline option also supports Fusion and must precede the tool name.
 Offline runs preserve reader exit codes and artifacts without contacting a native API.
 Native verification remains pending, and vendor acceptance is not established.
 Read `NativeVerification.json` for the application observations and case comparisons.
+The [ten-run SOLIDWORKS campaign](../Changes/Research/Automation/SolidWorksSerialTen.md) records independent native construction and cold-part writer verification separately.
+Its fixed-model regression scope does not establish project-driven job selection or wider conversion qualification.
 An unavailable API returns status `4` with instructions for the local machine.
 Failed or invalid native verification returns status `5`.
 Fusion decoding failures retain status `3`.
@@ -270,6 +309,18 @@ kit run --root . fusion --directory /tmp/KitFusion --resume
 Resume from the same source revision. Kit reuses the original catalogue and worker settings.
 To retry a parked native job after its owner restores the application, add `--native-ready` to `--resume`.
 
+## Read recipe availability
+
+`AuthoringPlan.json` reports `authoring_mode_unselected` when a registered recipe belongs to another capture mode.
+Its `available_capture_modes` list identifies those existing reservations.
+`authoring_recipe_unavailable` remains the status for an entry without an executable route.
+Explicit case filters retain `not_selected` for omitted entries.
+
+The status does not authorize a mode change or start native work.
+Qualification and holdout cases retain their execution guards.
+These entries keep full catalogue coverage incomplete.
+See [reserved recipe modes](../Changes/Research/Supervisor/Catalogue/Planning/ReservedRecipeModes.md) for the measured boundary.
+
 ## Keep the interfaces distinct
 
 ### Author new catalogue samples
@@ -277,6 +328,8 @@ To retry a parked native job after its owner restores the application, add `--na
 New SOLIDWORKS runs keep an owned application session open across batches.
 Document close and reopen checks release completed bundles to the separate decoder pool.
 Set `verification_mode` to `fresh_process` in the private host configuration for independent-process evidence.
+For optional CPU/RAM-admitted catalogue groups and overlapping fresh verification, see [catalogue desktop batching](../Changes/Research/Supervisor/Catalogue/CatalogueDesktopBatching.md).
+A resumed desktop capture can reuse already verified groups from an earlier worker attempt. Keep `NativeCheckpoints` and the referenced `NativeAttempts` folders together. See [catalogue group checkpoints](../Changes/Research/Supervisor/Catalogue/Checkpoints/CatalogueGroupCheckpoints.md).
 See [continuous SOLIDWORKS capture](../Changes/Research/Supervisor/Catalogue/ContinuousSolidWorksSession.md) for lifecycle and evidence limits.
 Startup and part opens retry up to three times.
 Inspect the startup receipts, open-attempt log and separate [capture stage timings](../Changes/Research/Supervisor/Catalogue/SolidWorksOpenRetriesAndTiming.md) when a run is slow or cannot open.
@@ -297,7 +350,7 @@ plans keep their recorded grouping. See
 [larger SOLIDWORKS batches](../Changes/Research/Supervisor/Catalogue/LargeSolidWorksVerificationBatches.md).
 Native execution requires a Windows desktop context outside AppContainer.
 Native outputs persist under the run's `NativeAttempts` directory.
-New SOLIDWORKS authoring plans automatically share application startup across batches of up to three P01–P05 or written-recipe cases.
+New SOLIDWORKS authoring plans automatically share application startup across batches of up to three P01â€“P05 or written-recipe cases.
 Each batch uses one authoring process and a separate fresh verification process.
 Per-case decoder jobs start after native acceptance.
 Saved plans retain their original job definitions.
@@ -404,7 +457,7 @@ Parameter projection also uses fully exported study captures that measured the m
 
 On a SOLIDWORKS part with a decoded document and container, Input-dimension-evidence.json searches numeric encodings and displacements after a tagged dimension name in resolved feature streams. The runner trains on measured edits from other recipes and checks the input's named dimensions against actual stream bytes, neutral-reader spans and available vendor edit measurements. Missing or repeated names remain unresolved.
 
-The dimension scan covers numbered configuration streams and their resolved-feature streams. After training, it scans the input directly for framed named dimension records, even when neutral projection fails. Each candidate retains its name, stream, byte offset and raw system value. Comparing named owners and spans requires a neutral document.
+The dimension scan covers numbered configuration streams and their resolved-feature streams. After training, it scans the input directly for framed named dimension records, even when neutral projection fails. Each candidate retains its name, stream, byte offset and raw system value. Comparing named owners and spans requires a neutral document. The [degree symbol classifier](../Changes/Solidworks/Archive/DegreeSymbolClassification.md) preserves angular declarations before owner and measured-value comparison.
 
 The SOLIDWORKS dimension report includes saved equations from numbered configuration streams. For a sum or difference of two named dimensions divided by a positive integer, it replays the expression using the recovered native values. Across sibling edit-and-restore measurements it tests both signs and divisors 1 through 16. The strongest result requires independent changes to each operand, a unique surviving operation, and agreement with a held-out export's vendor measurements and equation text.
 
@@ -507,6 +560,8 @@ See [native verification queue repairs](../Changes/Research/Automation/NativeVer
 
 Supply a reviewed format rule, a completed scope and at least two tracked files with independently measured semantic values. Pin the checkout to the request's full Git revision. Use a trusted local Docker image with Python 3.14 and any dependencies the selected adapter requires. Pass its immutable image ID (from `docker image inspect --format '{{.Id}}' IMAGE`).
 
+The hosted promotion gate [builds its image with frozen, hash-verified SDK runtime requirements](../Changes/Ci/Testing/CodecRuntimeDependencies.md) before qualification. Dependencies installed on the host are unavailable inside a bare image. Probes retain network isolation and separate read-only candidate and reference sources.
+
 ```sh
 kit run --root . fusion --catalogue Catalog.sqlite --directory Run \
   --codec-request request.json --codec-image "$IMAGE_ID" --codec-output reader.patch
@@ -525,7 +580,7 @@ A request contains these fields.
 
 | Field                                     | Required value                                                                                                                                                |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`, `base`, `scope`                   | PascalCase patch name of 4–19 letters, full Git commit and exact scheduled scope                                                                              |
+| `name`, `base`, `scope`                   | PascalCase patch name of 4â€“19 letters, full Git commit and exact scheduled scope                                                                            |
 | `reference`, `rule`                       | Tracked research Markdown path under `re/` and a written interpretation of the corroborated finding                                                           |
 | `modules`                                 | Explicit Python source paths under `src/convert/adapters/` or `src/convert/Formats/`                                                                          |
 | `contract.mode`, `contract.target_suffix` | `reader` with an empty suffix, or `writer` with the output extension                                                                                          |
@@ -553,3 +608,59 @@ The [shadowed launcher gotcha](../Gotchas/Research/Supervisor/Runtime/ShadowedKi
 
 The [rim-fillet pack](../../re/Fusion/RimFilletPack/README.md) separates source-free writer acceptance, typed reconstruction and public conversion refusals.
 Replay uses existing codecs without a CAD runtime. Native measurements remain revision-bound research evidence.
+
+Conversion refusal checks must follow the first applicable strict reader or writer boundary. A reader improvement can expose an existing feature-history, material or manager-context refusal without admitting conversion. Preserve exact diagnostics, input bytes and destination controls; see [native refusal compatibility](../Changes/Ci/Testing/Refusals/NativeRefusalCompatibility.md).
+
+## Bounded fillet recipe qualification
+
+The research `fillet-constant` builder is reserved for qualification mode.
+Its [validation contract](../Changes/Research/Catalogue/FilletValidationContracts.md) requires an object parameter map and exact finite seed and radius identity.
+Select it through an explicit `--authoring-cases` file with
+`--capture-mode qualification --authoring-grid baseline`. It accepts only the
+bounded circular symmetric XY block-edge contract; unsupported orientations,
+radii and curvature-continuous profile fail before native scheduling.
+See [the scoped contract](../../re/automation/Acceptance/CatalogueFillet/README.md)
+for the measured composed-source desktop scope and remaining limits. Compiler success does not admit
+this family into discovery or establish conversion acceptance.
+
+## Bounded chamfer recipe qualification
+
+The research `chamfer-angle-distance` builder stays qualification-only. An explicit
+case supplies `distance_mm`; angle remains the written 45 degrees. Unknown angles,
+orientations, modes and selectors are refused before native dispatch.
+[The scoped contract](../../re/automation/Acceptance/CatalogueChamfer/README.md)
+retains provisional domain limits and pending native readback. A compiler pass
+does not establish native or portable CAD acceptance.
+
+## Bounded simple-hole qualification
+
+Select family:holes:simple-hole through an explicit authoring case with diameter_mm, --capture-mode qualification and --authoring-grid baseline. Blind flat-bottom and through-all programs have independent typed end-condition contracts; the 118-degree drill-point variation remains unsupported. [The scoped evidence](../../re/automation/Acceptance/CatalogueSimpleHole/README.md) retains process verification and pending native placement/readback. This does not admit discovery or establish portable CAD acceptance.
+
+## Qualification-only inward shell
+
+The bounded shell builder uses feature `family:prismatic:shell`, `thickness_mm`, `--capture-mode qualification` and `--authoring-grid baseline`. Pass the selected checkout's `re/automation/Acceptance/CatalogueInwardShell/Cases.json` through `--authoring-cases` to the existing `kit run --root CHECKOUT solidworks` programme, with an unused output directory and exclusively owned configured native host. The generated top face is removed inward; outward and alternate-thickness requests remain unsupported. The .5/1/1.75/3 mm cases remain research qualification inputs, without discovery or portable acceptance. [Contract and measured process evidence](../Changes/Research/Catalogue/InwardShellAuthoring.md) distinguishes compiler/planner proof from the pending native creation/edit/fresh-reopen boundary.
+
+## Combined catalogue builder delivery
+
+The [catalogue builder integration](../Changes/Research/Builders/CatalogueBuilderIntegration.md) combines the bounded chamfer, hole, shell, move, scale, draft and mirror research builders.
+Use the existing qualification mode, written recipe names and explicit case files.
+Existing unsupported-mode refusals remain required.
+Historical native evidence stays bound to its original source; the combined delivery does not establish portable or product CAD acceptance.
+
+Staggered catalogue groups use [bounded ready-phase coordination](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueReadyPhaseCoordination.md) to offer a finished author's fresh verifier an admission opportunity. Resource limits remain authoritative; inspect its separate phase scheduling events beside the native utilization timeline.
+
+For explicitly authorized memory experiments only, a desktop host may set `"desktop_learned_commit_margin": 1.10`. This changes mature same-bucket commit estimates, adds held-process allocation limits and owned pressure cleanup, and falls back conservatively for an affected group. The [experiment entry](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueLearnedCommitExperiment.md) describes the exact unchanged reserves, sampling prerequisite, receipts and descendant-containment limits. Omit the option for the conservative default.
+
+## Wait for an occupied desktop oracle
+
+For desktop SOLIDWORKS catalogue runs, the host JSON can set `desktop_oracle_wait_seconds` to an integer from zero to 1800. Omission or zero preserves immediate refusal. Waiting requires `desktop_workers` and fresh-process verification. Pause and deadline cancellation preserve controller records; resume a cancelled run with its existing command and `--native-ready` after the oracle owner releases the application. See [oracle admission behavior and evidence limits](../Changes/Research/Supervisor/Catalogue/Admission/CatalogueOracleWait.md).
+
+### Inspect catalogue native retries
+
+Read failed phase `Lifetime.json` together with each `DesktopGroup*.Recovery.json` before interpreting resource summaries.
+The [catalogue retry repair](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueRetryBackoff.md) records cooldown decisions and separates author and reopen failure counters.
+A completed retry does not remove the failed attempt or qualify unresolved decoding.
+
+Parallel native workers share `open-attempts.jsonl` within their capture.
+The [serialized telemetry writer](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueOpenAttemptTelemetry.md) retains complete records and rejects unresolved file failures.
+Keep failed logs and their checkpoint receipts. Never edit a log to qualify a capture.

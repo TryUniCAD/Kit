@@ -8,6 +8,8 @@
 
 from CaptureTools.Catalogue.Fusion.FusionCases import KFusionDefaults
 from CaptureTools.Catalogue.Fusion.FusionParams import ValidateFusion
+from CaptureTools.Catalogue.Fusion.BuildRecipe import BuildRecipe
+from CaptureTools.Catalogue.Fusion.FusionRecipes import KFusionRecipes
 
 
 # dependency ordering avoids invalid intermediate pocket and annular profile dimensions
@@ -27,6 +29,8 @@ def ParamOrder(Case):
 # new cases reuse actual native builders without changing sealed historical capture code
 def BuildFusion(Helper, Application, Case):
     Normal = ValidateFusion(Case)
+    if Normal["recipe"] in KFusionRecipes:
+        return BuildRecipe(Helper, Application, Normal)
     Document = Helper["BUILDERS"][Normal["recipe"]](Application, Normal["options"])
     Design = Helper["design_of"](Document)
     for ParamName in ParamOrder(Normal):
