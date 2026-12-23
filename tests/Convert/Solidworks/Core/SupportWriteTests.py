@@ -77,8 +77,13 @@ def TestSupportGate(
         Document,
         TmpPath,
         (
-            "native-only feature definitions cannot be exported"
-            "|offline native measurement receipt|does not support the destination"
+            "|".join(
+                (
+                    "native-only feature definitions cannot be exported",
+                    "offline native measurement receipt",
+                    "does not support the destination",
+                )
+            )
             if Admitted
             else ErrorText
         ),

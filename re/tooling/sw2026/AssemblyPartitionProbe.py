@@ -158,7 +158,7 @@ def read_history(child, before, expected, dimensions, child_path):
             "cache changed the independent SDK history read")
     require(sketch.id == f"sldprt:sketch:{sketch_id}" and feature.sketch_id == sketch.id
             and feature.input_feature_ids == (f"sldprt:feature:{sketch_id}",)
-            and str(feature.operation) == "join" and str(feature.definition.end_condition) == "blind"
+            and str(feature.operation) == "create" and str(feature.definition.end_condition) == "blind"
             and child.bodies[0].final_feature_id == feature_id and not feature.definition.reversed,
             "SDK history does not preserve the generated sketch/boss/body relationship")
     left, bottom, right, top, depth = dimensions
@@ -236,7 +236,7 @@ def cold_geometry(parent_path, child_path, baseline, expected, dimensions, expec
     feature_id = f"sldprt:feature:{expected['extrusion_id']}"
     step, = (value for value in child.feature_timeline if value.id == feature_id)
     predecessor, = (value for value in baseline.feature_timeline if value.id == feature_id)
-    require(str(step.operation) == "create" and str(predecessor.operation) == "join",
+    require(str(step.operation) == "create" and str(predecessor.operation) == "create",
             "the first cold boss did not retain its independently bound create operation")
     compatible = tuple(replace(value, operation=predecessor.operation) if value is step else value
                        for value in child.feature_timeline)

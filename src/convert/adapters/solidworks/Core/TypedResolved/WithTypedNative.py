@@ -107,7 +107,7 @@ def WithPrismFrame(
     )
 
 
-# saved source parts keep their strict single blind boss lane while every other archive uses the general projection
+# saved source parts keep the strict single blind boss lane only for dimension free loops while every other archive uses the general projection
 def TrySavedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel | None:
     HasActive = KPartitionStream in Archive.streams
     try:
@@ -126,6 +126,8 @@ def TrySavedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel | 
         return None
     try:
         Typed, Owner = BindPrismIntent(Model, LinkValue)
+        if any(Sketch.dimensions for Sketch in Typed.sketches):
+            return None
         return BindSavedPrism(Typed, Owner, LinkValue, Archive, HasActive=HasActive)
     except (KeyError, TypeError, ValueError, OverflowError):
         return None

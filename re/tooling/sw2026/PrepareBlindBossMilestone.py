@@ -115,12 +115,23 @@ def extract_plain_blind_boss(decoded: CadDocument, name: str, depth_mm: float) -
     loop_ids = sketch.closed_profile_entity_ids[0]
     by_id = {entity.id: entity for entity in sketch.entities}
     entities = []
+    segments = []
     for index, entity_id in enumerate(loop_ids):
         orig = by_id[entity_id]
         if orig.kind != GeometryKind.KLine or not isinstance(orig.geometry, LineGeometry):
             raise ValueError("expected closed straight-line loop")
         start = PlaneVector(float(orig.geometry.start.x), float(orig.geometry.start.y))
         end = PlaneVector(float(orig.geometry.end.x), float(orig.geometry.end.y))
+        segments.append((start, end))
+    # saved lines keep their own direction; the plain writer needs a head-to-tail loop
+    for index in range(len(segments)):
+        start, end = segments[index]
+        following = segments[(index + 1) % len(segments)]
+        if index == 0 and end not in following:
+            start, end = end, start
+        elif index > 0 and start != segments[index - 1][1]:
+            start, end = end, start
+        segments[index] = (start, end)
         entities.append(
             SketchEntity(f"edge/{index}", GeometryKind.KLine, LineGeometry(start, end))
         )

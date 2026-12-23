@@ -22,7 +22,7 @@ from tests.Research.Archives.Comparison.SemanticComparisonTests import (
 )
 
 # the issue inventory seal preserves every existing path and reason including the native owner definition
-KIssueSha = "17e69a4ab049d41653a39a5348750a0a4c7a48b3b9241cd74a17fbee901886f9"
+KIssueSha = "debc3f4e71b6fb81a327de4c5641ea69e8cd806377a771a9338647f4cde1132b"
 
 
 # comparison must retain all preexisting issues while withholding the unsupported ownership observation

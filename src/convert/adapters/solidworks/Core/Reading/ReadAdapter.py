@@ -379,10 +379,10 @@ from convert.adapters.solidworks.Core.Partition.PartTopology import (
     PartTopology,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
-from convert.adapters.solidworks.Core.Partition.BindBodyFolder import (
-    BaseBodyAtom,
-    BindBodyFolder,
+from convert.adapters.solidworks.Archive.ContentBody.ReadFolders import (
+    KBodyFolderStream,
 )
+from convert.adapters.solidworks.Core.Partition.BindBodyFolder import BindBodyFolder
 from convert.adapters.solidworks.Core.Partition.BuildPartBody import (
     BuildPartBody,
 )
@@ -645,10 +645,9 @@ def PartBodyValue(
     TopologyValue: TopologyCounts,
     Payloads: tuple[BrepPayload, ...],
     DerivedBrep: BrepModel | None = None,
+    FolderOwned: bool = False,
 ) -> DesignBody:
-    BodyFeature = LocalOwner or (
-        None if BaseBodyAtom(Model) is not None else SolidBody(Model.features)
-    )
+    BodyFeature = LocalOwner or (None if FolderOwned else SolidBody(Model.features))
     SavedProof = SavedBodyProof(Model, ActivePart, FinalFeature)
     BodyValue = BuildPartBody(
         KPartBodyId,
@@ -777,6 +776,7 @@ def ReadNativePart(
                 TopologyValue,
                 Payloads,
                 BrepValue if not Payloads else None,
+                Archive.get(KBodyFolderStream) is not None,
             ),
         )
     Diagnostics = (

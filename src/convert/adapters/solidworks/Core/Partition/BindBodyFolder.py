@@ -11,6 +11,9 @@ from interchange.Core.Common import FreezeMapping
 from interchange.Features.FeatureBody import DesignBody
 from interchange.Records.RecordProvenance import Provenance
 
+# a saved partition proof names only the kernel body so the folder record may still supply its identity
+KPartitionBody = "partition:body:"
+
 
 # the body folder can identify only an atom reachable from the fully bound terminal boss
 def BaseBodyAtom(Model: NativeModel) -> int | None:
@@ -44,7 +47,10 @@ def BindBodyFolder(
 def BindBodyAtom(
     BodyValue: DesignBody, Model: NativeModel, Archive: SldprtArchive, AtomId: int
 ) -> DesignBody:
-    if BodyValue.provenance is not None or len(Model.configurations) != 1:
+    Saved = BodyValue.provenance
+    if (Saved is not None and not Saved.native_id.startswith(KPartitionBody)) or len(
+        Model.configurations
+    ) != 1:
         return BodyValue
     (Config,) = Model.configurations
     if Config.configuration_id != Model.active_configuration_id:
@@ -63,6 +69,11 @@ def BindBodyAtom(
                 **BodyValue.attributes,
                 "native_body_atom_id": AtomId,
                 "solidworks.body_visible": State.Visible,
+                **(
+                    {"solidworks.partition_body_id": Saved.native_id}
+                    if Saved is not None
+                    else {}
+                ),
             }
         ),
     )
