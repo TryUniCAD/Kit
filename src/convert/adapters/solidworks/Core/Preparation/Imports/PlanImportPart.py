@@ -7,8 +7,11 @@ from convert.adapters.solidworks.Archive.Partition.LocalPrism.MakeLocalPrism imp
 from convert.adapters.solidworks.Core.Preparation.Imports.BoxImportPlan import (
     BoxImportPlan,
 )
-from convert.adapters.solidworks.Core.Preparation.Imports.CheckBoxPlanes import (
-    CheckBoxPlanes,
+from convert.adapters.solidworks.Core.Preparation.Imports.CheckAxisPlanes import (
+    CheckAxisPlanes,
+)
+from convert.adapters.solidworks.Core.Preparation.Imports.CheckLPrism import (
+    CheckLPrism,
 )
 from convert.adapters.solidworks.Core.Preparation.Imports.HasBoxCorners import (
     HasBoxCorners,
@@ -40,10 +43,17 @@ def PlanImportPart(DocumentValue: CadDocument, NameValue: str) -> BoxImportPlan:
         for LabelValue in (NameValue, ConfigValue.name)
     ):
         raise ValueError("local solid import requires printable names")
-    if not HasBoxCorners(ModelValue):
+    OwnedBody = not HasBoxCorners(ModelValue)
+    if OwnedBody and (
+        len(ModelValue.faces),
+        len(ModelValue.edges),
+        len(ModelValue.vertices),
+    ) != (8, 18, 12):
         raise ValueError(
-            "local solid import requires one exact axis-aligned rectangular solid"
+            "local solid import requires one rectangular or L shaped prism"
         )
     NodesValue = MakeLocalPrism(ModelValue)
-    CheckBoxPlanes(ModelValue)
-    return BoxImportPlan(NameValue, ConfigValue.name, NodesValue)
+    CheckAxisPlanes(ModelValue)
+    if OwnedBody:
+        CheckLPrism(ModelValue)
+    return BoxImportPlan(NameValue, ConfigValue.name, NodesValue, OwnedBody=OwnedBody)
