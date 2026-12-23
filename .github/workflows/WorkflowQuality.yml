@@ -18,11 +18,22 @@ jobs:
     timeout-minutes: 5
     outputs:
       phase: ${{ steps.phase.outputs.phase }}
+      scope: ${{ steps.scope.outputs.scope }}
     steps:
       - name: Checkout phase selector
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ github.event.merge_group.base_sha || github.event.pull_request.base.sha }}
+          sparse-checkout: .github/scripts
+
+      - name: Select decoding data checks from the trusted base
+        id: scope
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { SelectResearch } = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/Research/SelectResearch.cjs`);
+            core.setOutput("scope", SelectResearch ? await SelectResearch(github, context) : "full");
 
       - &ReadPhase
         name: Read the trusted base validation phase
@@ -34,7 +45,8 @@ jobs:
             await SetPhase({ github, context, core });
 
   reviewer-preflight:
-    if: github.event_name == 'pull_request'
+    needs: pr-ci-reuse
+    if: &ProductPreflight github.event_name == 'pull_request' && needs.pr-ci-reuse.outputs.scope != 'data'
     name: Reviewer process compatibility
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -66,7 +78,8 @@ jobs:
           tests/Policy/InlinePhaseTests.py
 
   conversion-preflight:
-    if: github.event_name == 'pull_request'
+    needs: pr-ci-reuse
+    if: *ProductPreflight
     name: Conversion contract compatibility
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -130,7 +143,8 @@ jobs:
           retention-days: 14
 
   bandit-preflight:
-    if: github.event_name == 'pull_request'
+    needs: pr-ci-reuse
+    if: *ProductPreflight
     name: Bandit preflight
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -156,7 +170,8 @@ jobs:
         run: uv run bandit -q -r src Cli tools .github/scripts -x .venv,examples,modules,re,tests -s B101,B105,B314,B404,B405,B603,B607
 
   sbom-preflight:
-    if: github.event_name == 'pull_request'
+    needs: pr-ci-reuse
+    if: *ProductPreflight
     name: SBOM CLI compatibility
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -185,7 +200,7 @@ jobs:
 
   python-paths:
     needs: pr-ci-reuse
-    if: github.event_name == 'pull_request' && needs.pr-ci-reuse.result == 'success'
+    if: github.event_name == 'pull_request' && needs.pr-ci-reuse.result == 'success' && needs.pr-ci-reuse.outputs.scope != 'data'
     name: Python path security preflight
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -241,7 +256,8 @@ jobs:
           retention-days: 14
 
   collection:
-    if: github.event_name == 'pull_request'
+    needs: pr-ci-reuse
+    if: *ProductPreflight
     name: Test collection preflight
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -287,7 +303,7 @@ jobs:
 
   policy:
     if: >-
-      always() && !cancelled() && needs.pr-ci-reuse.result == 'success'
+      always() && !cancelled() && needs.pr-ci-reuse.result == 'success' && needs.pr-ci-reuse.outputs.scope != 'data'
     needs: pr-ci-reuse
     name: Verify CI policy and pytest compatibility
     runs-on: ubuntu-24.04
@@ -322,7 +338,7 @@ jobs:
 
   native-compatibility-shard:
     if: >-
-      always() && !cancelled() && (needs.pr-ci-reuse.outputs.phase == 'legacy' || needs.pr-ci-reuse.outputs.phase == 'merge_group')
+      always() && !cancelled() && needs.pr-ci-reuse.outputs.scope != 'data' && (needs.pr-ci-reuse.outputs.phase == 'legacy' || needs.pr-ci-reuse.outputs.phase == 'merge_group')
     needs: pr-ci-reuse
     name: Native file compatibility / ${{ matrix.group }}
     runs-on: ubuntu-24.04
@@ -401,7 +417,7 @@ jobs:
 
   native-compatibility:
     if: >-
-      always() && !cancelled() && (needs.pr-ci-reuse.outputs.phase == 'legacy' || needs.pr-ci-reuse.outputs.phase == 'merge_group')
+      always() && !cancelled() && needs.pr-ci-reuse.outputs.scope != 'data' && (needs.pr-ci-reuse.outputs.phase == 'legacy' || needs.pr-ci-reuse.outputs.phase == 'merge_group')
     needs: [pr-ci-reuse, native-compatibility-shard]
     name: Native file compatibility
     runs-on: ubuntu-24.04
@@ -431,7 +447,7 @@ jobs:
 
   codec-promotion:
     if: >-
-      always() && !cancelled() && (needs.pr-ci-reuse.outputs.phase == 'legacy' || needs.pr-ci-reuse.outputs.phase == 'merge_group')
+      always() && !cancelled() && needs.pr-ci-reuse.outputs.scope != 'data' && (needs.pr-ci-reuse.outputs.phase == 'legacy' || needs.pr-ci-reuse.outputs.phase == 'merge_group')
     needs: pr-ci-reuse
     name: Qualify reader and writer patches
     runs-on: ubuntu-24.04
@@ -460,7 +476,7 @@ jobs:
 
   research-cli-windows-shard:
     if: >-
-      always() && !cancelled() && (needs.pr-ci-reuse.outputs.phase == 'legacy' || needs.pr-ci-reuse.outputs.phase == 'merge_group')
+      always() && !cancelled() && needs.pr-ci-reuse.outputs.scope != 'data' && (needs.pr-ci-reuse.outputs.phase == 'legacy' || needs.pr-ci-reuse.outputs.phase == 'merge_group')
     needs: pr-ci-reuse
     name: Research CLI Windows compatibility / ${{ matrix.group }}
     runs-on: windows-2025
@@ -562,7 +578,7 @@ jobs:
 
   research-cli-windows:
     if: >-
-      always() && !cancelled() && (needs.pr-ci-reuse.outputs.phase == 'legacy' || needs.pr-ci-reuse.outputs.phase == 'merge_group')
+      always() && !cancelled() && needs.pr-ci-reuse.outputs.scope != 'data' && (needs.pr-ci-reuse.outputs.phase == 'legacy' || needs.pr-ci-reuse.outputs.phase == 'merge_group')
     needs: [pr-ci-reuse, research-cli-windows-shard]
     name: Research CLI Windows compatibility
     runs-on: ubuntu-24.04

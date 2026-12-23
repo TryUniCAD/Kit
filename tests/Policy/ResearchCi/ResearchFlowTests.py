@@ -9,6 +9,15 @@ from pytest import mark as TestMark
     "CaseMode",
     (
         "research",
+        "runtime-data",
+        "manifest",
+        "corpus",
+        "data-rename",
+        "source-rename",
+        "unknown-rename",
+        "hidden",
+        "mixed-data",
+        "production",
         "binary",
         "missing-patch",
         "binary-rename",
@@ -44,10 +53,18 @@ def CheckScopeFlow(CaseMode: str) -> None:
         1 if CaseMode in {"denied", "invalid"} else 0
     ), Result.stderr
     if Result.returncode == 0:
-        assert (
-            f"research={str(CaseMode in {'research', 'companions'}).lower()}"
-            in Result.stdout
-        )
+        Scope = "full"
+        if CaseMode in {"binary", "runtime-data", "manifest", "corpus", "data-rename"}:
+            Scope = "data"
+        elif CaseMode in {
+            "research",
+            "companions",
+            "mixed-data",
+            "unknown-rename",
+            "hidden",
+        }:
+            Scope = "research"
+        assert f"scope={Scope}" in Result.stdout
         assert (
             f"phase={'pull_request' if CaseMode == 'pull' else 'merge_group'}"
             in Result.stdout
@@ -96,6 +113,9 @@ def CheckQueueFlow(
     "CaseMode",
     (
         "research",
+        "manifest",
+        "corpus",
+        "runtime-data",
         "production",
         "production-models",
         "production-tests",
@@ -141,7 +161,7 @@ def CheckPrScope(CaseMode: str) -> None:
     ), Result.stderr
     if Result.returncode == 0:
         assert (
-            f"research={str(CaseMode in {'research', 'companions', 'binary', 'missing-patch', 'binary-rename', 'production', 'production-tests'}).lower()}"
+            f"research={str(CaseMode in {'research', 'companions', 'binary', 'missing-patch', 'binary-rename', 'production', 'production-tests', 'manifest', 'corpus', 'runtime-data'}).lower()}"
             in Result.stdout
         )
         assert "phase=pull_request" in Result.stdout
@@ -197,3 +217,47 @@ def CheckCodeqlGate(CheckName: str, Verdict: str, TmpPath: FilePath) -> None:
     assert Result.returncode == (0 if Verdict == "success" else 1), (
         Result.stdout + Result.stderr
     )
+
+
+# the aggregate must allow only planned omissions and reject failures across both data phases
+@TestMark.parametrize(
+    "Phase,CheckName,Verdict,ExitCode",
+    (
+        ("queue", "Decoding research checks", "success", 0),
+        ("queue", "Decoding research checks", "skipped", 1),
+        ("queue", "Decoding research checks", "failure", 1),
+        ("queue", "Queue workload admission", "skipped", 1),
+        ("queue", "Merge queue acceptance", "skipped", 1),
+        ("queue", "Run the complete test suite", "skipped", 0),
+        ("queue", "Test suite / Shard (1)", "skipped", 0),
+        ("queue", "Bandit", "skipped", 0),
+        ("queue", "Bandit", "failure", 1),
+        ("queue", "Native file compatibility", "skipped", 0),
+        ("queue", "Research CLI Windows compatibility", "skipped", 0),
+        ("queue", "Pyright", "skipped", 1),
+        ("queue", "Mypy", "skipped", 1),
+        ("queue", "Python steering", "skipped", 1),
+        ("pull", "Test collection preflight", "skipped", 0),
+        ("pull", "Conversion contract compatibility", "skipped", 0),
+        ("pull", "Conversion contract compatibility", "failure", 1),
+        ("pull", "Zizmor", "skipped", 1),
+    ),
+)
+def CheckDataFlow(
+    Phase: str, CheckName: str, Verdict: str, ExitCode: int, TmpPath: FilePath
+) -> None:
+    RootPath = FilePath(__file__).resolve().parents[3]
+    Result = RunProcess(
+        [
+            "node",
+            str(RootPath / "tests/Policy/CiAggregation/RunAggregate.cjs"),
+            f"{Phase}-research-data",
+            Verdict,
+            CheckName,
+        ],
+        cwd=TmpPath,
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    assert Result.returncode == ExitCode, Result.stdout + Result.stderr

@@ -61,7 +61,7 @@ function CiWorkflows(
   IsPull,
   IncludeAgg = false,
   Opened = false,
-  Research = false,
+  Scope = "full",
 ) {
   const Event = IsPull ? "pull_request" : "merge_group";
   const Required = IsPull ? Phases.PullRequest : Phases.MergeQueue;
@@ -71,7 +71,15 @@ function CiWorkflows(
       const OtherPhaseOnly = Deferred[File].filter(
         (Job) => !Required[File].includes(Job),
       );
-      if (IsPull && File === "WorkflowQuality.yml")
+      const DataOnly = Scope === "data" && File === "WorkflowQuality.yml";
+      const RequiredJobs = DataOnly
+        ? Required[File].filter((Job) => ["Zizmor", "actionlint"].includes(Job))
+        : Required[File];
+      if (DataOnly)
+        OtherPhaseOnly.push(
+          ...Required[File].filter((Job) => !RequiredJobs.includes(Job)),
+        );
+      if ((IsPull || DataOnly) && File === "WorkflowQuality.yml")
         OtherPhaseOnly.push(
           "Research CLI Windows compatibility / ${{ matrix.group }}",
           "Native file compatibility / ${{ matrix.group }}",
@@ -80,7 +88,7 @@ function CiWorkflows(
         WorkflowRoot + File,
         {
           event: Event,
-          required: Required[File],
+          required: RequiredJobs,
           optional: OtherPhaseOnly,
           skip: OtherPhaseOnly,
           preflight: Name,
@@ -126,11 +134,27 @@ function CiWorkflows(
         "Test suite / Platform (macos-26) / shard-8",
       ],
     });
-    if (Research)
-      Workflows.get(QueuePath).required.push("Decoding research checks");
+    const Queue = Workflows.get(QueuePath);
+    if (Scope === "data") {
+      const DeferredJobs = [
+        ...QueueJobs.filter((Name) => Name !== "Queue workload admission"),
+        "Test suite / Shard (${{ matrix.shard }})",
+        "Test suite / Platform (windows-2025) / ${{ matrix.group }}",
+        "Test suite / Platform (macos-26) / ${{ matrix.group }}",
+      ];
+      Queue.required = [
+        QueueGate,
+        "Queue workload admission",
+        "Decoding research checks",
+      ];
+      Queue.optional.push(...DeferredJobs);
+      Queue.skip.push(...DeferredJobs);
+      Queue.skipMatching = [ShardJobs];
+    } else if (Scope === "research")
+      Queue.required.push("Decoding research checks");
     else {
-      Workflows.get(QueuePath).optional.push("Decoding research checks");
-      Workflows.get(QueuePath).skip.push("Decoding research checks");
+      Queue.optional.push("Decoding research checks");
+      Queue.skip.push("Decoding research checks");
     }
     return Workflows;
   }

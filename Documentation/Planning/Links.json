@@ -2520,6 +2520,22 @@
       "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
     },
     {
+      "Id": "DecodingDataCi",
+      "Name": "Reduce validation for decoding data and corpus changes",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex 01a2a4f0-93bb-7d11-a54e-97b0bf6bf0f3",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": ["DecodingResearchCi"],
+      "Source": "Documentation/Changes/Ci/DecodingDataCi.md",
+      "Branch": "feat/decoding-data-ci-218701b-1223",
+      "Exit": "Trusted classification, artifact checks and scoped PR and queue gates. Mixed and executable changes retain full validation.",
+      "Blocker": "Current revision CI, review and queue acceptance pending. Project sync lacks project scope.",
+      "Resource": "No native host or scheduled window",
+      "DeliveryPR": "Pending"
+    },
+    {
       "Id": "DecodingResearchCi",
       "Name": "Research artifact checks with full candidate acceptance",
       "Status": "active",

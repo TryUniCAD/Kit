@@ -15,16 +15,19 @@ apply to PR readiness through the reviewer workflow below. Inspect the
 checked-in desired ruleset and live rules separately.
 
 PRs also run [early reviewer regression and Bandit checks](Documentation/Changes/Ci/Testing/EarlyQueueRegressions.md).
-Runtime-enabled Linux shards target 600 test-seconds and at most 500 cases; the full candidate suite remains required.
+Runtime-enabled Linux shards target 600 test-seconds and at most 500 cases; the full suite applies outside the decoding data exception.
 PRs also run [conversion contract compatibility](Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.md): complete document and Python compatibility modules, real rim SDK/JSON reads, installed-CLI conversion refusals, Fusion source-custody and publication-refusal modules, and cold SOLIDWORKS source guards. The owner explicitly authorized this permanent PR-phase check on 2026-12-02 even if its complete hosted duration exceeds the general 45-second split. The same cases remain in complete candidate acceptance; their PR outcomes do not replace candidate results.
 
 ## Decoding research checks
 
-[Decoding research candidate checks](Documentation/Changes/Ci/DecodingResearchQueue.md)
-supplement full candidate acceptance for eligible evidence changes. Classification
-does not skip tests, platform compatibility or other security/SBOM jobs. Only the
-administrator-authorized conditional CodeQL policy changes scan applicability;
-CodeQL runs once before enrollment on non-decoding PRs and skips decoding-only PRs.
+[Decoding data and corpus changes](Documentation/Changes/Ci/DecodingDataCi.md)
+use fewer PR checks and a shorter queue path. The trusted base selects the entire
+comparison. Data candidates require admission, artifact and secret checks,
+Pyright, Mypy, Python steering, CI Agg and merge queue acceptance.
+Mixed groups and executable changes retain full validation.
+[Research code checks](Documentation/Changes/Ci/DecodingResearchQueue.md)
+continue to supplement full acceptance for qualifying text changes.
+The following general phase rules apply outside the data exception.
 
 ## Validation phases
 

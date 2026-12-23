@@ -38,7 +38,7 @@ jobs:
       contents: read
       pull-requests: read # Reads native queue metadata before admitting manual audits.
     outputs:
-      research: ${{ steps.research.outputs.research }}
+      scope: ${{ steps.research.outputs.scope }}
     steps:
       - name: Checkout trusted classification policy
         if: github.event_name == 'merge_group'
@@ -57,8 +57,11 @@ jobs:
           script: |
             const Fs = require('node:fs');
             const Selector = `${process.env.GITHUB_WORKSPACE}/TrustedResearch/.github/scripts/Research/SelectResearch.cjs`;
-            const Research = Fs.existsSync(Selector) && await require(Selector).IsResearch(github, context);
-            core.setOutput('research', String(Research));
+            const Policy = Fs.existsSync(Selector) && require(Selector);
+            const Scope = Policy.SelectResearch
+              ? await Policy.SelectResearch(github, context)
+              : Policy && await Policy.IsResearch(github, context) ? "research" : "full";
+            core.setOutput("scope", Scope);
 
       - &AuditSource
         name: Validate the requested audit source
@@ -90,7 +93,7 @@ jobs:
 
   decoding-research:
     needs: admission
-    if: github.event_name == 'merge_group' && needs.admission.outputs.research == 'true'
+    if: github.event_name == 'merge_group' && (needs.admission.outputs.scope == 'research' || needs.admission.outputs.scope == 'data')
     name: Decoding research checks
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -166,7 +169,7 @@ jobs:
 
   test-plan:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: &FullAcceptance (github.event_name == 'merge_group' && needs.admission.outputs.scope != 'data') || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     name: Test suite / Plan
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 75 || 15 }}
@@ -1029,7 +1032,7 @@ jobs:
 
   bandit:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: Bandit
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1057,7 +1060,7 @@ jobs:
 
   semgrep:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: Semgrep
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1088,7 +1091,7 @@ jobs:
 
   pip-audit:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: pip-audit
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1118,7 +1121,7 @@ jobs:
 
   safety:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: Safety
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1148,7 +1151,7 @@ jobs:
 
   checkov:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: Checkov
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1176,7 +1179,7 @@ jobs:
 
   detect-secrets:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: detect-secrets
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1204,7 +1207,7 @@ jobs:
 
   syft:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: Syft
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1241,7 +1244,7 @@ jobs:
 
   cyclonedx-sbom:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: CycloneDX SBOM
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1268,7 +1271,7 @@ jobs:
 
   dlint:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: dlint
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1299,7 +1302,7 @@ jobs:
 
   gitleaks:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: Gitleaks
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1419,7 +1422,7 @@ jobs:
 
   grype:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: Grype
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1465,7 +1468,7 @@ jobs:
 
   osv-scanner:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: OSV-Scanner
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1495,7 +1498,7 @@ jobs:
 
   scorecard:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: Scorecard
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1550,7 +1553,7 @@ jobs:
 
   trivy:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: Trivy
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1586,7 +1589,7 @@ jobs:
 
   trufflehog:
     needs: admission
-    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: *FullAcceptance
     name: TruffleHog
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1668,7 +1671,7 @@ jobs:
       contents: read
     env:
       EVENT_NAME: ${{ github.event_name }}
-      RESEARCH_ONLY: ${{ needs.admission.outputs.research }}
+      RESEARCH_SCOPE: ${{ needs.admission.outputs.scope }}
       JOB_RESULTS: ${{ toJSON(needs) }}
     steps:
       - name: Enforce the validation phase
@@ -1678,10 +1681,13 @@ jobs:
           if [ "$EVENT_NAME" = pull_request ]; then
             echo "$JOB_RESULTS" | jq --exit-status 'length > 0 and all(.[]; .result == "skipped")'
             echo "Acceptance and heavy security scans are deferred to the merge queue" >> "$GITHUB_STEP_SUMMARY"
-          elif [ "$EVENT_NAME" = merge_group ] && [ "$RESEARCH_ONLY" = true ]; then
+          elif [ "$EVENT_NAME" = merge_group ] && [ "$RESEARCH_SCOPE" = data ]; then
+            echo "$JOB_RESULTS" | jq --exit-status '.admission.result == "success" and .["decoding-research"].result == "success" and (del(.admission, .["decoding-research"]) | length > 0 and all(.[]; .result == "skipped"))'
+            echo "Decoding data passed artifact and secret checks" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$EVENT_NAME" = merge_group ] && [ "$RESEARCH_SCOPE" = research ]; then
             echo "$JOB_RESULTS" | jq --exit-status '.admission.result == "success" and .["decoding-research"].result == "success" and .analyze.result == "skipped" and (del(.admission, .["decoding-research"], .analyze) | all(.[]; .result == "success"))'
             echo "Research artifact checks and full candidate gates passed; applicable CodeQL ran before enrollment" >> "$GITHUB_STEP_SUMMARY"
-          elif [ "$EVENT_NAME" = merge_group ]; then
+          elif [ "$EVENT_NAME" = merge_group ] && [ "$RESEARCH_SCOPE" = full ]; then
             echo "$JOB_RESULTS" | jq --exit-status '.["decoding-research"].result == "skipped" and .analyze.result == "skipped" and (del(.["decoding-research"], .analyze) | length > 0 and all(.[]; .result == "success"))'
             echo "Every acceptance and heavy security job passed on this merge-group candidate" >> "$GITHUB_STEP_SUMMARY"
           elif [ "$EVENT_NAME" = push ]; then
