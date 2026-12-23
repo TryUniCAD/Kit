@@ -16,6 +16,7 @@ def ReadNativeLink(
     ConfigId: int | None,
     *,
     RectangleDims: bool = False,
+    AssemblyValue: bool = False,
     ReadSource: bool | None = False,
 ) -> NativeLink:
     VersionValue = ContainerMo(Archive.streams)
@@ -33,8 +34,15 @@ def ReadNativeLink(
     HeaderValue = ReadHeaderGraph(
         Archive.require(ConfigName + "-ModelHeader"), VersionValue
     )
-    ConfigValue = ReadConfigMut(Archive.require(ConfigName), VersionValue, HeaderValue)
-    ManagerValue = ReadCmgrMut(Archive.require("Contents/CMgr"), VersionValue)
+    ConfigValue = ReadConfigMut(
+        Archive.require(ConfigName),
+        VersionValue,
+        HeaderValue,
+        AssemblyValue=AssemblyValue,
+    )
+    ManagerValue = ReadCmgrMut(
+        Archive.require("Contents/CMgr"), VersionValue, AssemblyValue=AssemblyValue
+    )
     ContextValue = MakeLinkContext(ConfigValue, ManagerValue)
     SourceValue = ContextValue["cmgr_f658"] == 1 if ReadSource is None else ReadSource
     ResolvedValue = ReadResolvedMut(
@@ -44,5 +52,6 @@ def ReadNativeLink(
         ContextValue,
         ReadSource=SourceValue,
         RectangleDims=RectangleDims,
+        AssemblyValue=AssemblyValue,
     )
     return NativeLink(ConfigValue, ResolvedValue, ConfigName, StreamName, SourceValue)
