@@ -431,7 +431,7 @@ public sealed partial class SolidWorksCapture
         opened=path;
         if(DesktopReopenDirectory!=null) {
             CheckFreshOpen(path);
-            opened=Path.Combine(DesktopReopenDirectory,"r-"+Guid.NewGuid().ToString("N")+Path.GetExtension(path));
+            opened=DocumentChild(DesktopReopenDirectory,"r-"+Guid.NewGuid().ToString("N")+Path.GetExtension(path));
             File.Copy(path,opened);
             Check(Hash(opened)==pin,"Verification copy differs from saved bytes "+path);
         }
@@ -688,7 +688,7 @@ public sealed partial class SolidWorksCapture
     void First(Dictionary<string,object> recipe)
     {
         var id=(string)recipe["id"];
-        var dir=Path.Combine(output,id);
+        var dir=DocumentChild(output,id);
         Directory.CreateDirectory(dir);
         MarkStage("healthy_control_before");
         var observations=Row("healthy_control_before",Control("before"));
@@ -698,23 +698,23 @@ public sealed partial class SolidWorksCapture
         try
         {
             observations["baseline"]=Measure(doc,"as built",true);
-            var save=Save(doc,Path.Combine(dir,Filename(id,"baseline-a")),false);
-            Write(Path.Combine(dir,"first.json"),Row("observations",observations,"first_save",save,"authoring_process_id",app.GetProcessID()));
+            var save=Save(doc,DocumentChild(dir,Filename(id,"baseline-a")),false);
+            Write(DocumentChild(dir,"first.json"),Row("observations",observations,"first_save",save,"authoring_process_id",app.GetProcessID()));
         }
         finally { Close(doc); }
     }
     void Second(Dictionary<string,object> recipe)
     {
         var id=(string)recipe["id"];
-        var dir=Path.Combine(output,id);
-        var first=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(Path.Combine(dir,"first.json")));
+        var dir=DocumentChild(output,id);
+        var first=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(DocumentChild(dir,"first.json")));
         var observations=(Dictionary<string,object>)first["observations"];
         var saves=new List<Dictionary<string,object>> { (Dictionary<string,object>)first["first_save"] };
         var initial=(Dictionary<string,object>)recipe["driving_parameters"];
         var edits=new List<object>();
         var variants=new List<object>();
         string basis=Basis(id);
-        Func<string,string> path=suffix=>Path.Combine(dir,Filename(id,suffix));
+        Func<string,string> path=suffix=>DocumentChild(dir,Filename(id,suffix));
         object status;
         Check(RoutineReadback || Convert.ToInt32(first["authoring_process_id"])!=app.GetProcessID(),"Baseline repeat requires a fresh SOLIDWORKS process");
         string baseline=path("baseline-a"), baselinePin=(string)saves[0]["sha256"], opened;
@@ -754,20 +754,20 @@ public sealed partial class SolidWorksCapture
         foreach(var save in saves)
         {
             var file=(string)save["file"];
-            var saved=Path.Combine(dir,file);
+            var saved=DocumentChild(dir,file);
             reopened[file]=Reopen(saved,(string)save["sha256"]);
         }
         observations["reopened_files"]=reopened;
         MarkStage("healthy_control_after");
         observations["healthy_control_after"]=Control("after");
         MarkStage("receipt_publication");
-        var measurements=Path.Combine(dir,"measurements.json");
+        var measurements=DocumentChild(dir,"measurements.json");
         var binary=System.Diagnostics.Process.GetProcessById(app.GetProcessID()).MainModule.FileVersionInfo.FileVersion;
         Write(measurements,Row("recipe_id",id,"application","SOLIDWORKS 2026","exact_application_build",app.RevisionNumber(),"executable_file_version",binary,
             "specifications_sha256",Hash(spec),"authoring_origin","Independently authored in SOLIDWORKS from PairSpecs.json through the SOLIDWORKS API.",
             "world_basis",basis,"authoring_process_id",first["authoring_process_id"],"reopen_process_id",app.GetProcessID(),
             "observations",observations,"saves",saves,"errors",new object[0]));
-        Write(Path.Combine(dir,"receipt.json"),Row("recipe_id",id,"measurements","measurements.json","measurement_receipt_sha256",Hash(measurements),"native_files",saves,"errors",0));
+        Write(DocumentChild(dir,"receipt.json"),Row("recipe_id",id,"measurements","measurements.json","measurement_receipt_sha256",Hash(measurements),"native_files",saves,"errors",0));
     }
     void CaptureVariant(string id, string dir, string suffix, string basis, bool reverse, bool through,
         List<Dictionary<string,object>> saves, List<object> variants)
@@ -776,7 +776,7 @@ public sealed partial class SolidWorksCapture
         try
         {
             variants.Add(Row("variant",suffix,"reading",Measure(built,suffix,true)));
-            saves.Add(Save(built,Path.Combine(dir,Filename(id,suffix)),false));
+            saves.Add(Save(built,DocumentChild(dir,Filename(id,suffix)),false));
         }
         finally { Close(built); }
     }

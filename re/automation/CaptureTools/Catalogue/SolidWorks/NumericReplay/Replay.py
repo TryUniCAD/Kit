@@ -71,6 +71,7 @@ def Replay():
             sources = [folder / 'Replay.cs', root / 're/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs',
                        folder.parent / 'ConfiguredCapture.cs', folder.parent / 'SolidOwner.cs']
             sources += sorted((folder.parent / 'Programs').rglob('*.cs'))
+            sources += [folder.parent / 'Reference' / name for name in ('ReferenceBuild.cs', 'ReferenceRead.cs')]
             command += ['/define:CAPTURE', '/r:' + str(args.interop)]
             (temp / args.interop.name).write_bytes(args.interop.read_bytes())
         compiled = run(command + list(map(str, sources)), capture_output=True)
