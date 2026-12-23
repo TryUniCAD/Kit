@@ -15,6 +15,10 @@
       "Conversion contract compatibility",
       "Bandit preflight",
       "Verify CI policy and pytest compatibility",
+      "CI policy / shard-1",
+      "CI policy / shard-2",
+      "CI policy / shard-3",
+      "CI policy / shard-4",
       "SBOM CLI compatibility",
       "Test collection preflight",
       "Python path security preflight"
@@ -30,17 +34,29 @@
     "RationaleComments.yml": [],
     "WorkflowQuality.yml": [
       "Verify CI policy and pytest compatibility",
+      "CI policy / shard-1",
+      "CI policy / shard-2",
+      "CI policy / shard-3",
+      "CI policy / shard-4",
       "Native file compatibility",
       "Native file compatibility / shard-1",
       "Native file compatibility / shard-2",
       "Native file compatibility / shard-3",
       "Native file compatibility / shard-4",
+      "Native file compatibility / shard-5",
+      "Native file compatibility / shard-6",
+      "Native file compatibility / shard-7",
+      "Native file compatibility / shard-8",
       "Qualify reader and writer patches",
       "Research CLI Windows compatibility",
       "Research CLI Windows compatibility / shard-1",
       "Research CLI Windows compatibility / shard-2",
       "Research CLI Windows compatibility / shard-3",
-      "Research CLI Windows compatibility / shard-4"
+      "Research CLI Windows compatibility / shard-4",
+      "Research CLI Windows compatibility / shard-5",
+      "Research CLI Windows compatibility / shard-6",
+      "Research CLI Windows compatibility / shard-7",
+      "Research CLI Windows compatibility / shard-8"
     ]
   }
 }

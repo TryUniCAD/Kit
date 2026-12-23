@@ -1,0 +1,61 @@
+# Parallel PR and merge queue checks
+
+The target is less than ten minutes per job, including runner pickup, checkout, execution and reporting.
+Existing timeouts, protections and required checks remain in effect.
+[Decoding data](../DecodingDataCi.md) keeps its shorter route.
+
+## Work distribution
+
+The trusted [resource marker](../../../../.github/CiResources.json) selects the Enterprise test budget.
+The [scheduler](../../../../.github/scripts/Scheduling/SelectBudget.cjs) skips six possible API requests for rules and audit activity that cannot change this budget.
+
+| Work                                               | Distribution                                               |
+| -------------------------------------------------- | ---------------------------------------------------------- |
+| CI policy on PRs and candidates                    | Four shards with a complete roster and a combined report   |
+| PR conversion contracts and reviewer compatibility | Four pytest workers per job                                |
+| Pyright                                            | Four threads with the same project configuration           |
+| Enterprise Linux suite                             | 300 estimated test-seconds and at most 250 tests per shard |
+| Enterprise platform processes                      | Twelve shards each for Windows and macOS                   |
+| Native file and Windows research CLI compatibility | Eight shards per suite                                     |
+
+The planner retrieves independent duration histories concurrently.
+Linux shards select their dependency groups before the first sync.
+CLI shards create a separate detached checkout at the candidate SHA and share the Git object store for historical inputs.
+Sparse checkouts keep workflow selectors, reporters and code checks from downloading unused research assets.
+The type checks retain research Python files and stubs needed for imports.
+
+## History scans
+
+Gitleaks sorts all commit IDs reachable from the selected revision.
+Eight workers take every eighth ID from different starting positions.
+Each worker passes batches of at most 512 IDs to [Git without ancestor traversal](https://git-scm.com/docs/git-rev-list).
+Git reads each original patch with the existing history and change filters.
+The historical exceptions, redaction and detection controls remain enabled.
+
+TruffleHog applies the existing exclusions on each worker.
+The first matching group owns each eligible path in this order.
+
+1. `Documentation/Planning/Generated/BoardData.js`
+2. `Documentation/Planning/Generated/BoardData.json`
+3. Other paths under `Documentation/`
+4. Paths under `src/`
+5. All remaining eligible paths
+
+Each worker excludes only the earlier groups in addition to the existing exclusions.
+The last worker has no inclusion filter.
+The native scan retains all fetched refs. Manual audits pass the selected SHA to `--branch`.
+The [pinned scanner](../../../Gotchas/Ci/Audits/TrufflehogUpdates.md) keeps verified results enabled.
+A failed matrix blocks both the corresponding named check and queue acceptance.
+
+## Evidence and limits
+
+On [queue attempt 1](https://github.com/TryUniCAD/Kit/actions/runs/47719487056/attempts/1), TruffleHog ran for 24 minutes 56 seconds and Gitleaks ran for 14 minutes 11 seconds.
+The longest Linux test shard ran for 5 minutes 11 seconds.
+[Windows CLI compatibility](https://github.com/TryUniCAD/Kit/actions/runs/47719487069/attempts/1) took up to 7 minutes 37 seconds per shard.
+These are baseline start-to-finish durations. Add any runner wait when evaluating the target.
+
+The [PR workflow](https://github.com/TryUniCAD/Kit/actions/runs/51450827226) took 93 seconds for conversion contracts and 85 seconds for CI policy on `637926830dcac11b0cf0ffc81301eb0d1b9153dc`.
+Offline workflow analysis and JavaScript syntax checks passed for the changes.
+Remote process checks cover scheduler decisions, missing reports and failed or skipped shards.
+A new merge group must establish scanner timings and acceptance.
+Parallel jobs consume additional runner slots. A busy pool, large file history or single long test can still exceed the target.

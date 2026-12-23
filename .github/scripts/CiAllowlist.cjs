@@ -3,6 +3,17 @@ const WorkflowRoot = ".github/workflows/";
 const WorkflowPath = WorkflowRoot + "PullRequest.yml";
 const QueuePath = WorkflowRoot + "MergeQueue.yml";
 const QueueGate = "Merge queue acceptance";
+const PlatformExtras = ["windows-2025", "macos-26"].flatMap((Platform) =>
+  Array.from(
+    { length: 8 },
+    (Value, Index) =>
+      `Test suite / Platform (${Platform}) / shard-${Index + 5}`,
+  ),
+);
+const ScannerMatrices = [
+  "Gitleaks / ${{ matrix.group }}",
+  "TruffleHog / ${{ matrix.group }}",
+];
 const QueueJobs = [
   "Queue workload admission",
   "Run the complete test suite",
@@ -29,11 +40,20 @@ const QueueJobs = [
   "CycloneDX SBOM",
   "dlint",
   "Gitleaks",
+  ...Array.from(
+    { length: 8 },
+    (Value, Index) => `Gitleaks / shard-${Index + 1}`,
+  ),
   "Grype",
   "OSV-Scanner",
   "Scorecard",
   "Trivy",
   "TruffleHog",
+  "TruffleHog / board-script",
+  "TruffleHog / board-json",
+  "TruffleHog / documentation",
+  "TruffleHog / source",
+  "TruffleHog / remaining",
 ];
 const ShardJobs = /^Test suite \/ Shard \(\d+\)$/;
 const PreflightNames = {
@@ -79,6 +99,7 @@ function CiWorkflows(
         OtherPhaseOnly.push(
           ...Required[File].filter((Job) => !RequiredJobs.includes(Job)),
         );
+      if (DataOnly) OtherPhaseOnly.push("CI policy / ${{ matrix.group }}");
       if ((IsPull || DataOnly) && File === "WorkflowQuality.yml")
         OtherPhaseOnly.push(
           "Research CLI Windows compatibility / ${{ matrix.group }}",
@@ -108,14 +129,7 @@ function CiWorkflows(
         "Analyze java-kotlin",
         "Analyze ${{ matrix.language }}",
         "CAD feature decoding session",
-        "Test suite / Platform (windows-2025) / shard-5",
-        "Test suite / Platform (windows-2025) / shard-6",
-        "Test suite / Platform (windows-2025) / shard-7",
-        "Test suite / Platform (windows-2025) / shard-8",
-        "Test suite / Platform (macos-26) / shard-5",
-        "Test suite / Platform (macos-26) / shard-6",
-        "Test suite / Platform (macos-26) / shard-7",
-        "Test suite / Platform (macos-26) / shard-8",
+        ...PlatformExtras,
       ],
       skip: [
         "Analyze actions",
@@ -124,19 +138,13 @@ function CiWorkflows(
         "Analyze java-kotlin",
         "Analyze ${{ matrix.language }}",
         "CAD feature decoding session",
-        "Test suite / Platform (windows-2025) / shard-5",
-        "Test suite / Platform (windows-2025) / shard-6",
-        "Test suite / Platform (windows-2025) / shard-7",
-        "Test suite / Platform (windows-2025) / shard-8",
-        "Test suite / Platform (macos-26) / shard-5",
-        "Test suite / Platform (macos-26) / shard-6",
-        "Test suite / Platform (macos-26) / shard-7",
-        "Test suite / Platform (macos-26) / shard-8",
+        ...PlatformExtras,
       ],
     });
     const Queue = Workflows.get(QueuePath);
     if (Scope === "data") {
       const DeferredJobs = [
+        ...ScannerMatrices,
         ...QueueJobs.filter((Name) => Name !== "Queue workload admission"),
         "Test suite / Shard (${{ matrix.shard }})",
         "Test suite / Platform (windows-2025) / ${{ matrix.group }}",
@@ -193,16 +201,10 @@ function CiWorkflows(
   });
 
   const QueueDeferred = [
+    ...ScannerMatrices,
     ...QueueJobs,
     "Decoding research checks",
-    "Test suite / Platform (windows-2025) / shard-5",
-    "Test suite / Platform (windows-2025) / shard-6",
-    "Test suite / Platform (windows-2025) / shard-7",
-    "Test suite / Platform (windows-2025) / shard-8",
-    "Test suite / Platform (macos-26) / shard-5",
-    "Test suite / Platform (macos-26) / shard-6",
-    "Test suite / Platform (macos-26) / shard-7",
-    "Test suite / Platform (macos-26) / shard-8",
+    ...PlatformExtras,
     "CAD feature decoding session",
     "Analyze ${{ matrix.language }}",
     "Test suite / Shard (${{ matrix.shard }})",

@@ -12,7 +12,16 @@ from tests.Policy.Shards.FindTestShell import FindTestShell
 
 # the real gate command must retain its direct completeness dependencies without serializing an identical compatibility verdict
 @TestMark.parametrize(
-    "CheckName", ("admission", "test-plan", "test-shard", "test-report", "analyze")
+    "CheckName",
+    (
+        "admission",
+        "test-plan",
+        "test-shard",
+        "test-report",
+        "gitleaks-shard",
+        "trufflehog-shard",
+        "analyze",
+    ),
 )
 @TestMark.parametrize(
     "Verdict", ("success", "failure", "cancelled", "skipped", "timed_out", "pending")

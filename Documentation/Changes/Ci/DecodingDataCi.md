@@ -38,7 +38,6 @@ The change does not enroll or merge a PR, reorder the queue or change branch pro
 
 ## Verification
 
-The locked planning rebuild and freshness check passed.
-Offline Zizmor reported no findings in the two modified workflows.
-Selector, artifact, aggregate and shell gate process cases run in remote CI.
-Hosted timings and merge-group acceptance remain unverified.
+[PR checks](https://github.com/TryUniCAD/Kit/actions/runs/51450827226) passed on `637926830dcac11b0cf0ffc81301eb0d1b9153dc`, including selector, artifact, aggregation and shell gate processes.
+[Parallel validation](Scheduling/ParallelValidation.md) preserves the data exception when the workflow skips entire matrices.
+Data-only timings and merge-group acceptance remain unverified.

@@ -351,9 +351,9 @@
 <text x="16" y="4024">SavedEditReaderRepair · Repair native saved blind prism reader</text>
 <text x="16" y="4038" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="820.0" y="4013" width="62.0" height="22" rx="2" fill="#9b773f"><title>SavedEditReaderRepair: Full contract and unresolved scope retained in History</title></rect>
-<text x="16" y="4060">DecodingDataCi · Reduce validation for decoding data and corpus changes</text>
+<text x="16" y="4060">DecodingDataCi · Streamline decoding data checks and shard PR and queue CI</text>
 <text x="16" y="4074" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="680.0" y="4049" width="62.0" height="22" rx="2" fill="#9b773f"><title>DecodingDataCi: Trusted classification, artifact checks and scoped PR and queue gates. Mixed and executable changes retain full validation.</title></rect>
+<rect x="680.0" y="4049" width="62.0" height="22" rx="2" fill="#9b773f"><title>DecodingDataCi: Trusted data-only checks, parallel PR and queue validation, complete test and scanner coverage for full candidates.</title></rect>
 <text x="16" y="4096">DecodingResearchCi · Research artifact checks with full candidate acceptance</text>
 <text x="16" y="4110" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="610.0" y="4085" width="62.0" height="22" rx="2" fill="#9b773f"><title>DecodingResearchCi: Trusted complete candidate classification adds artifact and diff plus history secret checks for research; all product platform security and SBOM gates remain required apart from the explicit conditional PR CodeQL policy; real process coverage and current-head CI and configured review</title></rect>

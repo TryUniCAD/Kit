@@ -70,7 +70,7 @@ jobs:
       - name: Exercise reviewer collection and publication processes
         if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
         run: >-
-          uv run --no-sync --python 3.14 pytest
+          uv run --no-sync --python 3.14 pytest --numprocesses 4 --dist load --maxschedchunk 1
           tests/Policy/ReviewBundle/BundleTests.py
           tests/Policy/ReviewPublication/BudgetNoticeTests.py
           tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py
@@ -91,6 +91,14 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout: |
+            src
+            Cli
+            .github/scripts
+            tools
+            tests
+            re/Fusion/RimFilletPack
+            re/automation/PairedCaptures/P03/solidworks-db1390476325
       - *ReadPhase
 
       - name: Checkout candidate research tools separately
@@ -123,6 +131,7 @@ jobs:
         run: |
           mkdir -p "${RUNNER_TEMP}/ConversionContracts"
           uv run --no-sync --python 3.14 python -m pytest -v -p no:cacheprovider \
+            --numprocesses 4 --dist load --maxschedchunk 1 \
             --durations=20 \
             --report-log="${RUNNER_TEMP}/ConversionContracts/Report.jsonl" \
             tests/Interchange/Document/DocumentTests.py \
@@ -153,6 +162,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout: |
+            src
+            Cli
+            tools
+            .github/scripts
       - *ReadPhase
 
       - name: Set up uv
@@ -180,6 +194,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout: |
+            src
+            Cli
+            .github/scripts
       - *ReadPhase
 
       - name: Set up uv
@@ -213,6 +231,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/re/**
+            /re/automation/Planning/Board/**
 
       - name: Prepare CodeQL model extensions
         run: |
@@ -301,18 +324,33 @@ jobs:
           fi
           tail -n 1 "${RUNNER_TEMP}/Collected.txt"
 
-  policy:
+  policy-shard:
     if: >-
       always() && !cancelled() && needs.pr-ci-reuse.result == 'success' && needs.pr-ci-reuse.outputs.scope != 'data'
     needs: pr-ci-reuse
-    name: Verify CI policy and pytest compatibility
+    name: CI policy / ${{ matrix.group }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: shard-1
+          - group: shard-2
+          - group: shard-3
+          - group: shard-4
+    env:
+      ShardIndex: ${{ strategy.job-index }}
+      ShardCount: ${{ strategy.job-total }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/re/**
 
       - name: Set up uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
@@ -324,17 +362,79 @@ jobs:
       - name: Synchronize the locked environment
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
-      - name: Verify repository CI contracts at process boundaries
+      - name: Collect and shard the complete CI policy roster
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/CiPolicy"
+          uv run --no-sync --python 3.11 python -m pytest --collect-only -q -p no:cacheprovider \
+            tests/Policy/CodeqlPolicyTests.py \
+            tests/Policy/CiReportsTests.py \
+            tests/Policy/QueueAggregationTests.py \
+            tests/Policy/ReviewerAggregationTests.py \
+            tests/Steering/AgentSkillsMigrationTests.py \
+            tests/Convert/Api/ApiMetadataTests.py \
+            tests/Policy/DiffBreakdownTests.py \
+            tests/Policy/Shards/PlatformPlanTests.py \
+            tests/Policy/QueueTailTests.py \
+            tests/Policy/ResearchCi \
+            tests/Policy/ShardPlanTests.py \
+            tests/Convert/Commands/CliRuntimeTests.py > "${RUNNER_TEMP}/CiPolicy/Collection.txt"
+          grep -E '^tests/.*::' "${RUNNER_TEMP}/CiPolicy/Collection.txt" \
+            | LC_ALL=C sort > "${RUNNER_TEMP}/CiPolicy/Collected.txt"
+          uv run --no-sync --python 3.11 python -m tools.TestShards.Platform.SelectShard \
+            --collected "${RUNNER_TEMP}/CiPolicy/Collected.txt" \
+            --history "${RUNNER_TEMP}/CiPolicy/NoHistory.json" \
+            --index "$ShardIndex" --count "$ShardCount" \
+            --output "${RUNNER_TEMP}/CiPolicy/Selected.txt"
+
+      - name: Exercise this CI policy shard
+        id: tests
         run: >-
-          uv run pytest tests/Policy/CodeqlPolicyTests.py
-          tests/Policy/CiReportsTests.py tests/Policy/QueueAggregationTests.py
-          tests/Policy/ReviewerAggregationTests.py tests/Steering/AgentSkillsMigrationTests.py
-          tests/Convert/Api/ApiMetadataTests.py tests/Policy/DiffBreakdownTests.py
-          tests/Policy/Shards/PlatformPlanTests.py
-          tests/Policy/QueueTailTests.py
-          tests/Policy/ResearchCi
-          tests/Policy/ShardPlanTests.py
-          tests/Convert/Commands/CliRuntimeTests.py
+          uv run --no-sync --python 3.11 python -m pytest -p no:cacheprovider
+          --durations=20
+          --report-log="${RUNNER_TEMP}/CiPolicy/Report.jsonl"
+          "@${RUNNER_TEMP}/CiPolicy/Selected.txt"
+
+      - name: Preserve exact CI policy selection and outcomes
+        if: always() && steps.tests.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CiPolicy-${{ matrix.group }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/CiPolicy
+          if-no-files-found: error
+          retention-days: 14
+
+  policy:
+    if: >-
+      always() && !cancelled() && needs.pr-ci-reuse.result == 'success' && needs.pr-ci-reuse.outputs.scope != 'data'
+    needs: [pr-ci-reuse, policy-shard]
+    name: Verify CI policy and pytest compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every CI policy shard to succeed
+        env:
+          ShardResult: ${{ needs.policy-shard.result }}
+        run: test "$ShardResult" = success
+
+      - name: Download the CI policy reports
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: CiPolicy-shard-*
+          path: ${{ runner.temp }}/CiPolicyReports
+
+      - name: Checkout candidate reporting code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts/VerifyShardReports.sh
+          sparse-checkout-cone-mode: false
+
+      - name: Require every CI policy case exactly once
+        env:
+          ReportRoot: ${{ runner.temp }}/CiPolicyReports
+          RunAttempt: ${{ github.run_attempt }}
+        run: bash .github/scripts/VerifyShardReports.sh "$ReportRoot" CiPolicy "$RunAttempt"
 
   native-compatibility-shard:
     if: >-
@@ -348,19 +448,16 @@ jobs:
       matrix:
         include:
           - group: shard-1
-            index: 0
-            lane: 1
           - group: shard-2
-            index: 1
-            lane: 2
           - group: shard-3
-            index: 2
-            lane: 3
           - group: shard-4
-            index: 3
-            lane: 4
+          - group: shard-5
+          - group: shard-6
+          - group: shard-7
+          - group: shard-8
     env:
-      ShardIndex: ${{ matrix.index }}
+      ShardIndex: ${{ strategy.job-index }}
+      ShardCount: ${{ strategy.job-total }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -395,7 +492,7 @@ jobs:
           uv run --no-sync --python 3.11 python -m tools.TestShards.Platform.SelectShard \
             --collected "${RUNNER_TEMP}/NativeCompatibility/Collected.txt" \
             --history "${RUNNER_TEMP}/NativeCompatibility/NoHistory.json" \
-            --index "$ShardIndex" --count 4 \
+            --index "$ShardIndex" --count "$ShardCount" \
             --output "${RUNNER_TEMP}/NativeCompatibility/Selected.txt"
 
       - name: Exercise this native compatibility shard
@@ -438,12 +535,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout: .github/scripts/VerifyShardReports.sh
+          sparse-checkout-cone-mode: false
 
       - name: Require every native compatibility case exactly once
         env:
           ReportRoot: ${{ runner.temp }}/NativeCompatibilityReports
           RunAttempt: ${{ github.run_attempt }}
-        run: bash .github/scripts/VerifyShardReports.sh "$ReportRoot" NativeCompatibility "$RunAttempt"
+        run: bash .github/scripts/VerifyShardReports.sh "$ReportRoot" NativeCompatibility "$RunAttempt" "" "" 8
 
   codec-promotion:
     if: >-
@@ -486,33 +585,33 @@ jobs:
       matrix:
         include:
           - group: shard-1
-            index: 0
           - group: shard-2
-            index: 1
           - group: shard-3
-            index: 2
           - group: shard-4
-            index: 3
+          - group: shard-5
+          - group: shard-6
+          - group: shard-7
+          - group: shard-8
     defaults:
       run:
         shell: bash
     env:
-      ShardIndex: ${{ matrix.index }}
+      ShardIndex: ${{ strategy.job-index }}
+      ShardCount: ${{ strategy.job-total }}
       KIT_RESEARCH_CHECKOUT: ${{ github.workspace }}/ResearchCheckout
     steps:
       - name: Checkout candidate CLI source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      - name: Checkout candidate research tools separately
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.sha }}
-          path: ResearchCheckout
           fetch-depth: 0
           filter: blob:none
-          persist-credentials: false
+
+      - name: Materialize the separate research checkout from the candidate
+        run: |
+          set -euo pipefail
+          git worktree add --quiet --detach ResearchCheckout "$GITHUB_SHA"
+          test "$(git -C ResearchCheckout rev-parse HEAD)" = "$GITHUB_SHA"
 
       - name: Set up uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
@@ -553,7 +652,7 @@ jobs:
           tr -d '\r' < "${RUNNER_TEMP}/WindowsCli/Collection.txt" \
             | grep -E '^tests/.*::' | LC_ALL=C sort -u > "${RUNNER_TEMP}/WindowsCli/Collected.txt"
           test -s "${RUNNER_TEMP}/WindowsCli/Collected.txt"
-          awk -v ShardIndex="$ShardIndex" '(NR - 1) % 4 == ShardIndex' \
+          awk -v ShardIndex="$ShardIndex" -v ShardCount="$ShardCount" '(NR - 1) % ShardCount == ShardIndex' \
             "${RUNNER_TEMP}/WindowsCli/Collected.txt" > "${RUNNER_TEMP}/WindowsCli/Selected.txt"
           test -s "${RUNNER_TEMP}/WindowsCli/Selected.txt"
           echo "Shard $ShardIndex runs $(wc -l < "${RUNNER_TEMP}/WindowsCli/Selected.txt") CLI cases" >> "$GITHUB_STEP_SUMMARY"
@@ -599,12 +698,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout: .github/scripts/VerifyShardReports.sh
+          sparse-checkout-cone-mode: false
 
       - name: Require every collected Windows CLI case exactly once
         env:
           ReportRoot: ${{ runner.temp }}/WindowsCliReports
           RunAttempt: ${{ github.run_attempt }}
-        run: bash .github/scripts/VerifyShardReports.sh "$ReportRoot" WindowsCli "$RunAttempt"
+        run: bash .github/scripts/VerifyShardReports.sh "$ReportRoot" WindowsCli "$RunAttempt" "" "" 8
 
   zizmor:
     if: github.event_name == 'pull_request'
@@ -612,11 +713,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - name: Checkout full repository
+      - name: Checkout workflows and audit environment
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
+          sparse-checkout: |
+            src
+            Cli
+            .github
 
       - *ReadPhase
 
@@ -646,17 +750,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout: .github
 
       - *ReadPhase
-
-      - name: Checkout pinned actionlint concurrency support
-        if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: rhysd/actionlint
-          ref: 644076a59742c2d1540ebd4686eab3c308f0e562
-          path: ActionlintSource
-          persist-credentials: false
 
       - name: Restore the pinned workflow analyzer
         if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
@@ -665,6 +761,15 @@ jobs:
         with:
           path: ${{ runner.temp }}/Actionlint
           key: actionlint-${{ runner.os }}-${{ runner.arch }}-go1.26.0-644076a59742c2d1540ebd4686eab3c308f0e562
+
+      - name: Checkout pinned actionlint concurrency support
+        if: (steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request') && steps.analyzer.outputs.cache-hit != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rhysd/actionlint
+          ref: 644076a59742c2d1540ebd4686eab3c308f0e562
+          path: ActionlintSource
+          persist-credentials: false
 
       - name: Build pinned actionlint
         if: (steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request') && steps.analyzer.outputs.cache-hit != 'true'

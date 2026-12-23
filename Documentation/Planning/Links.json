@@ -2521,7 +2521,7 @@
     },
     {
       "Id": "DecodingDataCi",
-      "Name": "Reduce validation for decoding data and corpus changes",
+      "Name": "Streamline decoding data checks and shard PR and queue CI",
       "Status": "active",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex 01a2a4f0-93bb-7d11-a54e-97b0bf6bf0f3",
@@ -2530,11 +2530,11 @@
       "Dependencies": ["DecodingResearchCi"],
       "Source": "Documentation/Changes/Ci/DecodingDataCi.md",
       "Branch": "feat/decoding-data-ci-218701b-1223",
-      "Exit": "Trusted classification, artifact checks and scoped PR and queue gates. Mixed and executable changes retain full validation.",
+      "Exit": "Trusted data-only checks, parallel PR and queue validation, complete test and scanner coverage for full candidates.",
       "Blocker": "Current revision CI, review and queue acceptance pending. Project sync lacks project scope.",
       "Resource": "No native host or scheduled window",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/759",
-      "Verification": "Initial head 80ae7d37ade90582bd903b61bd85a222991c19b6 against main 218701b09e38ac8832d59273a0183dc17b3a5c55. Locked planning check, static workflow audit, formatting and syntax passed. Hosted checks and review pending."
+      "Verification": "Data routing head 637926830dcac11b0cf0ffc81301eb0d1b9153dc passed PR CI against main 218701b09e38ac8832d59273a0183dc17b3a5c55. Sharding changes await hosted verification."
     },
     {
       "Id": "DecodingResearchCi",

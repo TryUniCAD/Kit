@@ -136,6 +136,7 @@ jobs:
 
       - &ResearchControls
         name: Verify research secret scan controls
+        if: github.job == 'decoding-research' || strategy.job-index == 0
         env:
           HarnessSha: ${{ github.sha }}
           GH_TOKEN: ${{ github.token }}
@@ -254,10 +255,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          bash .github/scripts/Queue/FetchDurations.sh TestDurations "${RUNNER_TEMP}/History"
+          bash .github/scripts/Queue/FetchDurations.sh TestDurations "${RUNNER_TEMP}/History" &
+          Downloads=("$!")
           for Platform in windows-2025 macos-26; do
             bash .github/scripts/Queue/FetchDurations.sh "PlatformDurations-${Platform}" \
-              "${RUNNER_TEMP}/ShardPlan/History-${Platform}"
+              "${RUNNER_TEMP}/ShardPlan/History-${Platform}" &
+            Downloads+=("$!")
+          done
+          for Download in "${Downloads[@]}"; do
+            wait "$Download"
           done
 
       - name: Fetch test results that an accepted ancestor verified
@@ -415,25 +421,6 @@ jobs:
           cache-suffix: queue-python-3.14
           cache-python: true
 
-      - name: Synchronize the locked environment
-        run: uv sync --frozen --no-default-groups --extra dev --python 3.14 --compile-bytecode
-
-      - name: Restore compiled repository bytecode
-        id: bytecode
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            src/**/__pycache__
-            Cli/**/__pycache__
-            tools/**/__pycache__
-            tests/**/__pycache__
-          key: queue-bytecode-${{ github.event.merge_group.base_sha || env.AuditSha }}
-          restore-keys: queue-bytecode-
-
-      - name: Precompile repository bytecode
-        if: steps.bytecode.outputs.cache-matched-key == ''
-        run: uv run --no-sync --python 3.14 python -m compileall -q -j 0 src Cli tools tests
-
       - name: Download the shard plan
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -461,27 +448,44 @@ jobs:
             echo "lineage=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Checkout candidate tools separately for research CLI cases
-        if: steps.selection.outputs.research == 'true'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Synchronize the locked environment
+        env:
+          IncludeDev: ${{ steps.selection.outputs.inference == 'true' || steps.selection.outputs.research == 'true' }}
+        run: |
+          set -euo pipefail
+          Groups=()
+          if [ "$IncludeDev" = true ]; then
+            Groups+=(--group dev)
+          fi
+          uv sync --frozen --no-default-groups --extra dev "${Groups[@]}" --python 3.14 --compile-bytecode
+
+      - name: Restore compiled repository bytecode
+        id: bytecode
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          ref: ${{ env.AuditSha }}
-          path: ResearchCheckout
-          filter: blob:none
-          fetch-depth: 0
-          persist-credentials: false
+          path: |
+            src/**/__pycache__
+            Cli/**/__pycache__
+            tools/**/__pycache__
+            tests/**/__pycache__
+          key: queue-bytecode-${{ github.event.merge_group.base_sha || env.AuditSha }}
+          restore-keys: queue-bytecode-
 
-      - name: Synchronize locked dependencies for inference and research CLI shards
-        if: steps.selection.outputs.inference == 'true' || steps.selection.outputs.research == 'true'
-        run: uv sync --frozen --no-default-groups --extra dev --group dev --python 3.14 --compile-bytecode
+      - name: Precompile repository bytecode
+        if: steps.bytecode.outputs.cache-matched-key == ''
+        run: uv run --no-sync --python 3.14 python -m compileall -q -j 0 src Cli tools tests
 
-      - name: Hydrate sealed original inputs for research shards
+      - name: Materialize the separate candidate checkout for research CLI cases
+        if: steps.selection.outputs.research == 'true'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$AuditSha"
+          git worktree add --quiet --detach ResearchCheckout "$AuditSha"
+          test "$(git -C ResearchCheckout rev-parse HEAD)" = "$AuditSha"
+
+      - name: Hydrate sealed original inputs in the shared Git object store
         if: steps.selection.outputs.lineage == 'true'
         run: uv run --no-sync --python 3.14 python re/automation/CaptureHistory.py fetch
-
-      - name: Hydrate candidate CLI fixture inputs
-        if: steps.selection.outputs.research == 'true'
-        run: uv run --no-sync --python 3.14 python re/automation/CaptureHistory.py fetch --root ResearchCheckout
 
       - name: Run this shard's tests
         id: tests
@@ -862,6 +866,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout: |
+            src
+            Cli
+            tools
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -902,6 +910,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: TestDurations
+          overwrite: true
           path: ${{ runner.temp }}/TestDurations/TestDurations.json
           if-no-files-found: warn
           retention-days: 30
@@ -1038,11 +1047,15 @@ jobs:
     timeout-minutes: 45
     steps:
       - *AuditSource
-      - name: Checkout full repository
+      - name: Checkout audit inputs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
+          sparse-checkout: |
+            src
+            Cli
+            tools
+            .github/scripts
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1066,11 +1079,14 @@ jobs:
     timeout-minutes: 45
     steps:
       - *AuditSource
-      - name: Checkout full repository
+      - name: Checkout audit inputs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/re/**
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1097,11 +1113,13 @@ jobs:
     timeout-minutes: 45
     steps:
       - *AuditSource
-      - name: Checkout full repository
+      - name: Checkout audit inputs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
+          sparse-checkout: |
+            src
+            Cli
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1127,11 +1145,13 @@ jobs:
     timeout-minutes: 45
     steps:
       - *AuditSource
-      - name: Checkout full repository
+      - name: Checkout audit inputs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
+          sparse-checkout: |
+            src
+            Cli
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1157,11 +1177,14 @@ jobs:
     timeout-minutes: 45
     steps:
       - *AuditSource
-      - name: Checkout full repository
+      - name: Checkout audit inputs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/re/**
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1250,10 +1273,14 @@ jobs:
     timeout-minutes: 45
     steps:
       - *AuditSource
-      - name: Checkout full repository
+      - name: Checkout audit inputs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout: |
+            src
+            Cli
+            .github/scripts
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1277,11 +1304,15 @@ jobs:
     timeout-minutes: 45
     steps:
       - *AuditSource
-      - name: Checkout full repository
+      - name: Checkout audit inputs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
+          sparse-checkout: |
+            src
+            Cli
+            tools
+            .github/scripts
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1300,12 +1331,27 @@ jobs:
           --exclude=.venv,examples,modules,re,tests
           src Cli tools .github/scripts
 
-  gitleaks:
+  gitleaks-shard:
     needs: admission
     if: *FullAcceptance
-    name: Gitleaks
+    name: Gitleaks / ${{ matrix.group }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: shard-1
+          - group: shard-2
+          - group: shard-3
+          - group: shard-4
+          - group: shard-5
+          - group: shard-6
+          - group: shard-7
+          - group: shard-8
+    env:
+      ShardIndex: ${{ strategy.job-index }}
+      ShardCount: ${{ strategy.job-total }}
     steps:
       - *AuditSource
       - name: Checkout full repository
@@ -1320,6 +1366,7 @@ jobs:
       - *ResearchControls
 
       - name: Verify the history exception stays narrow
+        if: strategy.job-index == 0
         run: |
           set -euo pipefail
           if printf 'end_spec_offset=%s, axis_kind=%s if AxisValue is None\n' 'Token' 'None' \
@@ -1332,6 +1379,7 @@ jobs:
           fi
 
       - name: Verify public checksum classification stays narrow
+        if: strategy.job-index == 0
         env:
           HarnessSha: ${{ github.sha }}
         run: |
@@ -1373,6 +1421,7 @@ jobs:
           fi
 
       - name: Verify historical webhook checksum classification stays narrow
+        if: strategy.job-index == 0
         env:
           HarnessSha: ${{ github.sha }}
         run: |
@@ -1413,12 +1462,34 @@ jobs:
             test "$?" -eq 23
           fi
 
-      - name: Run Gitleaks history secret audit
-        run: >-
-          "${RUNNER_TEMP}/gitleaks" git
-          --config .github/config/Gitleaks.toml
-          --log-opts="--full-history --diff-filter=tuxdb HEAD"
-          --redact --verbose .
+      - name: Scan a disjoint share of all reachable commits
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$AuditSha"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          git rev-list HEAD | LC_ALL=C sort \
+            | awk -v Index="$ShardIndex" -v Count="$ShardCount" '(NR - 1) % Count == Index' > "$RUNNER_TEMP/Commits"
+          test -s "$RUNNER_TEMP/Commits"
+          mapfile -t Commits < "$RUNNER_TEMP/Commits"
+          echo "Scanning ${#Commits[@]} commits from $AuditSha" >> "$GITHUB_STEP_SUMMARY"
+          for ((Start=0; Start<${#Commits[@]}; Start+=512)); do
+            "${RUNNER_TEMP}/gitleaks" git \
+              --config .github/config/Gitleaks.toml \
+              --log-opts="--full-history --diff-filter=tuxdb --no-walk=unsorted ${Commits[*]:Start:512}" \
+              --redact --verbose .
+          done
+
+  gitleaks:
+    needs: [admission, gitleaks-shard]
+    if: *FullAcceptance
+    name: Gitleaks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require all Gitleaks shards
+        env:
+          ShardResult: ${{ needs.gitleaks-shard.result }}
+        run: test "$ShardResult" = success
 
   grype:
     needs: admission
@@ -1587,12 +1658,24 @@ jobs:
           --ignorefile .github/config/TrivyIgnore.txt
           --exit-code 1 .
 
-  trufflehog:
+  trufflehog-shard:
     needs: admission
     if: *FullAcceptance
-    name: TruffleHog
+    name: TruffleHog / ${{ matrix.group }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: board-script
+          - group: board-json
+          - group: documentation
+          - group: source
+          - group: remaining
+    env:
+      ShardIndex: ${{ strategy.job-index }}
+      ShardCount: ${{ strategy.job-total }}
     steps:
       - *AuditSource
       - name: Checkout full repository
@@ -1625,13 +1708,41 @@ jobs:
           (^|/)modules/
           (^|/)re/
           EOF
+          test "$(git rev-parse HEAD)" = "$AuditSha"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          Paths=(
+            '^Documentation/Planning/Generated/BoardData\.js$'
+            '^Documentation/Planning/Generated/BoardData\.json$'
+            '^Documentation/'
+            '^src/'
+          )
+          (( ShardCount == ${#Paths[@]} + 1 ))
           ScanArgs=()
+          for ((Index=0; Index<ShardIndex; Index++)); do
+            printf '%s\n' "${Paths[Index]}" >> "$RUNNER_TEMP/TrufflehogExcludes"
+          done
+          if (( ShardIndex < ${#Paths[@]} )); then
+            printf '%s\n' "${Paths[ShardIndex]}" > "$RUNNER_TEMP/TrufflehogIncludes"
+            ScanArgs+=(--include-paths="$RUNNER_TEMP/TrufflehogIncludes")
+          fi
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
             ScanArgs+=(--branch "$AuditSha")
           fi
           "${RUNNER_TEMP}/trufflehog" git file://. "${ScanArgs[@]}" \
-            --only-verified \
+            --no-update --only-verified \
             --exclude-paths="${RUNNER_TEMP}/TrufflehogExcludes"
+
+  trufflehog:
+    needs: [admission, trufflehog-shard]
+    if: *FullAcceptance
+    name: TruffleHog
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require all TruffleHog shards
+        env:
+          ShardResult: ${{ needs.trufflehog-shard.result }}
+        run: test "$ShardResult" = success
 
   gate:
     name: Merge queue acceptance
@@ -1659,11 +1770,13 @@ jobs:
         cyclonedx-sbom,
         dlint,
         gitleaks,
+        gitleaks-shard,
         grype,
         osv-scanner,
         scorecard,
         trivy,
         trufflehog,
+        trufflehog-shard,
       ]
     runs-on: ubuntu-24.04
     timeout-minutes: 90
