@@ -2531,10 +2531,10 @@
       "Source": "Documentation/Changes/Ci/DecodingDataCi.md",
       "Branch": "feat/decoding-data-ci-218701b-1223",
       "Exit": "Trusted data-only checks, parallel PR and queue validation, complete test and scanner coverage for full candidates.",
-      "Blocker": "Review runtime failed before a verdict on ef4256d88aa0782bf2507ab24bffc4333c69b78e. Request reassessment after recovery. Queue acceptance and scanner timings remain unverified. Project sync lacks project scope.",
+      "Blocker": "Fresh CI and review required after rebasing onto 68cc0de3f78c6dcf7f41d9c6424aae24eab9310a with the reviewer fix from PR 760. Queue acceptance and scanner timings remain unverified. Project sync lacks project scope.",
       "Resource": "No native host or scheduled window",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/759",
-      "Verification": "Data routing passed on 637926830dcac11b0cf0ffc81301eb0d1b9153dc. After steering rejected 75f91bca6f7a2023fcd33b5d3b3bc7f407826c37, ef4256d88aa0782bf2507ab24bffc4333c69b78e passed PR CI against 218701b09e38ac8832d59273a0183dc17b3a5c55. All 54 running jobs finished within 428 seconds each. https://github.com/TryUniCAD/Kit/actions/runs/51455806190/job/159008427858 Review evidence https://github.com/TryUniCAD/Kit/pull/759#pullrequestreview-6488054067"
+      "Verification": "Before the rebase, 2f8d29b7cb53238ac53f081cd133315a40cf9f1a passed PR CI against 218701b09e38ac8832d59273a0183dc17b3a5c55. All 54 jobs that ran finished within 433 seconds each. https://github.com/TryUniCAD/Kit/actions/runs/51458147987/job/159016371259 The earlier reviewer failed before a verdict. https://github.com/TryUniCAD/Kit/pull/759#pullrequestreview-6488303681"
     },
     {
       "Id": "DecodingResearchCi",

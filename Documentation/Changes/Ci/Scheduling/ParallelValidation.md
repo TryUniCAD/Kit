@@ -68,7 +68,7 @@ These times include runner pickup, from job creation through completion.
 [Python CodeQL](https://github.com/TryUniCAD/Kit/actions/runs/51455814413/job/159009043714) was the longest analysis at 5 minutes 36 seconds.
 [Python steering](https://github.com/TryUniCAD/Kit/actions/runs/51455814428/job/159008455448) passed in 47 seconds.
 The [four policy shards and their combined report](https://github.com/TryUniCAD/Kit/actions/runs/51455814336) finished in 56 seconds from the first shard's creation.
-The [separate review](https://github.com/TryUniCAD/Kit/pull/759#pullrequestreview-6488054067) could not issue a verdict after a [failed model turn](../../../Gotchas/Review/Runtime/ScopedTurnFailure.md).
+The [separate review](https://github.com/TryUniCAD/Kit/pull/759#pullrequestreview-6488054067) could not issue a verdict after a [failed model turn](../../../Gotchas/Review/Runtime/Diagnostics/ScopedTurnFailure.md).
 
 A new merge group must establish scanner timings and acceptance.
 Parallel jobs consume additional runner slots. A busy pool, large file history or single long test can still exceed the target.
