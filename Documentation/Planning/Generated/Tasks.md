@@ -122,6 +122,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | SolidWorksDesktopReaderWriterBatch | Batch native builds and fresh reopens | active | Stephen316 | SolidWorksResidentReader; See source | Matched timings, edit receipts and owned exits ([source](../../../Documentation/Changes/Research/Encoder/SolidworksDesktopReaderWriterBatch.md)) |
 | DecodingPrCodeql | Selective CodeQL scanning for decoding pull requests | active | jdharcourt | DecodingResearchCi; See source | Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification ([source](../../../Documentation/Changes/Ci/DecodingPrCodeql.md)) |
 | A08c-MoveBody | Move | checking | Stephen316 | ; See source | See source ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
+| ReviewerVerdictReasons | Harden review execution and explain every verdict | checking | jdharcourt | ; See source | Verify real process outcomes, private error classification, approvals, unscored failures and retained findings without public spending notices. Confirm live assessment after protected rollout. ([source](../../../Documentation/Changes/Review/Publication/VerdictReasons.md)) |
 
 ## Detailed research rows
 

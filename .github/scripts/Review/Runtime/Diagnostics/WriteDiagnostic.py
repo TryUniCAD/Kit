@@ -8,11 +8,13 @@ from Runtime.Diagnostics.ReadCoverage import ReadCoverage
 def WriteDiagnostic(Counts: dict[str, int], Outcome: str, Digest: str) -> None:
     OutputPath = Path("ReviewOutput")
     OutputPath.mkdir(exist_ok=True)
+    HasReport = (OutputPath / "Report.json").is_file()
     Result = {
         "schema": 1,
         "process": Outcome,
         "events": Counts,
         "source_delivery": ReadCoverage(Digest),
-        "report_available": (OutputPath / "Report.json").is_file(),
+        "report_available": HasReport,
+        "assessment_available": HasReport and Outcome == "success",
     }
     (OutputPath / "Diagnostics.json").write_text(JsonTools.dumps(Result) + "\n")

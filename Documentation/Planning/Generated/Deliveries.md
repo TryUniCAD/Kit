@@ -1,6 +1,6 @@
 # Open delivery collision inventory
 
-Observed 2026-12-04; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
+Observed 2026-12-23; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
@@ -138,15 +138,42 @@ Observed 2026-12-04; contacts are PR authors, not inferred owners. Refresh live 
 | [#464](https://github.com/TryUniCAD/Kit/pull/464) | fix(solidworks): preserve typed readback after native saved edits | Stephen316 | codex/solidworks-saved-edit-fix-20261203 → main |
 | [#465](https://github.com/TryUniCAD/Kit/pull/465) | chore(research): verify merged decoder against 79-part baseline | jdharcourt | feat/offline-merged-decoder-replay-20261204 → main |
 | [#466](https://github.com/TryUniCAD/Kit/pull/466) | feat(research): batch SOLIDWORKS builds and fresh saved-edit checks on one desktop | Stephen316 | codex/solidworks-reader-writer-batching → main |
-| [#467](https://github.com/TryUniCAD/Kit/pull/467) | feat(ci): use lightweight queue acceptance for decoding research | jdharcourt | feat/decoding-research-ci-20261204 → main |
-| [#468](https://github.com/TryUniCAD/Kit/pull/468) | feat: run continuous SOLIDWORKS catalogue chunks through kit run | Stephen316 | codex/solidworks-run-batch → codex/solidworks-reader-writer-batching (stack parent #466) |
+| [#467](https://github.com/TryUniCAD/Kit/pull/467) | feat(ci): run CodeQL once on non-decoding PRs and retain queue gates | jdharcourt | feat/decoding-research-ci-20261204 → main |
+| [#468](https://github.com/TryUniCAD/Kit/pull/468) | feat: run continuous SOLIDWORKS catalogue chunks through kit run | Stephen316 | codex/solidworks-run-batch → main |
 | [#469](https://github.com/TryUniCAD/Kit/pull/469) | fix(solidworks): preserve midplane extrusion intent | Stephen316 | codex/solidworks-catalogue-gap-repair → main |
 | [#470](https://github.com/TryUniCAD/Kit/pull/470) | feat: measure generated keyword native inventory | Stephen316 | codex/native-inventory-mismatch → main |
 | [#471](https://github.com/TryUniCAD/Kit/pull/471) | fix(research): bind catalogue native source evidence | Stephen316 | codex/native-capture-evidence-binding → main |
 | [#472](https://github.com/TryUniCAD/Kit/pull/472) | fix(solidworks): consume selected primary extrusion dimension | Stephen316 | codex/native-depth-mismatch → main |
-| [#473](https://github.com/TryUniCAD/Kit/pull/473) | fix(research): enable native defaults for modern solidworks programmes | Stephen316 | codex/explicit-root-run-defaults → codex/solidworks-run-batch (stack parent #468) |
-| [#474](https://github.com/TryUniCAD/Kit/pull/474) | feat(research): schedule retained catalogue native groups | Stephen316 | codex/catalogue-native-batching → codex/solidworks-run-batch (stack parent #468) |
-| [#475](https://github.com/TryUniCAD/Kit/pull/475) | fix: retry failed catalogue groups without replaying successful captures | Stephen316 | codex/catalogue-group-recovery → codex/catalogue-native-batching (stack parent #474) |
+| [#473](https://github.com/TryUniCAD/Kit/pull/473) | fix(research): enable native defaults for modern solidworks programmes | Stephen316 | codex/explicit-root-run-defaults → main |
+| [#474](https://github.com/TryUniCAD/Kit/pull/474) | feat(research): schedule retained catalogue native groups | Stephen316 | codex/catalogue-native-batching → main |
+| [#475](https://github.com/TryUniCAD/Kit/pull/475) | fix: retry failed catalogue groups without replaying successful captures | Stephen316 | codex/catalogue-group-recovery → main |
 | [#476](https://github.com/TryUniCAD/Kit/pull/476) | Decode measured SolidWorks and Fusion feature semantics with native evidence | jdharcourt | feat/cad-semantic-decoding-20261204 → main |
 | [#477](https://github.com/TryUniCAD/Kit/pull/477) | Repair owned CAD capture and controller recovery with PC compile evidence | jdharcourt | feat/cad-capture-controller-20261204 → main |
-| [#478](https://github.com/TryUniCAD/Kit/pull/478) | fix: preserve solidworks phase failure diagnostics | Stephen316 | codex/catalogue-failure-diagnostics → codex/catalogue-native-batching (stack parent #474) |
+| [#478](https://github.com/TryUniCAD/Kit/pull/478) | fix: preserve solidworks phase failure diagnostics | Stephen316 | codex/catalogue-failure-diagnostics → main |
+| [#508](https://github.com/TryUniCAD/Kit/pull/508) | Decode Fusion tracking ownership and restore native form reports | jdharcourt | feat/cad-scope-completion-20261205 → fix/reviewer-source-completeness-20261205 (stack parent #516) |
+| [#510](https://github.com/TryUniCAD/Kit/pull/510) | Decode checked Fusion top face offset semantics | jdharcourt | feat/fusion-offset-face-strict-20261205 → feat/cad-scope-completion-20261205 (stack parent #508) |
+| [#513](https://github.com/TryUniCAD/Kit/pull/513) | Decode checked blind-hole semantics and retained sketch snapshots | jdharcourt | feat/fusion-hole-strict-20261205 → feat/fusion-offset-face-strict-20261205 (stack parent #510) |
+| [#515](https://github.com/TryUniCAD/Kit/pull/515) | Decode checked Fusion body mirror semantics | jdharcourt | feat/fusion-mirror-strict-20261205 → feat/fusion-hole-strict-20261205 (stack parent #513) |
+| [#516](https://github.com/TryUniCAD/Kit/pull/516) | fix(review): require complete source assessment within existing limits | jdharcourt | fix/reviewer-source-completeness-20261205 → main |
+| [#589](https://github.com/TryUniCAD/Kit/pull/589) | fix(deps): bump astral-sh/setup-uv from 10.4.0 to 10.4.2 | dependabot[bot] | dependabot/github_actions/astral-sh/setup-uv-10.4.2 → main |
+| [#590](https://github.com/TryUniCAD/Kit/pull/590) | fix(deps): bump github/codeql-action/upload-sarif from faaa5d804fc648d0fdb28822a8e36cf7d0a6132c to ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd | dependabot[bot] | dependabot/github_actions/github/codeql-action/upload-sarif-ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd → main |
+| [#591](https://github.com/TryUniCAD/Kit/pull/591) | fix(deps-dev): bump checkov from 3.4.11 to 3.4.14 | dependabot[bot] | dependabot/uv/checkov-3.4.14 → main |
+| [#592](https://github.com/TryUniCAD/Kit/pull/592) | fix(deps-dev): bump cyclonedx-bom from 9.0.0 to 9.0.2 | dependabot[bot] | dependabot/uv/cyclonedx-bom-9.0.2 → main |
+| [#593](https://github.com/TryUniCAD/Kit/pull/593) | fix(deps-dev): bump black from 26.10.1 to 26.12.0 | dependabot[bot] | dependabot/uv/black-26.12.0 → main |
+| [#594](https://github.com/TryUniCAD/Kit/pull/594) | fix(deps-dev): bump types-pywin32 from 312.0.0.20261122 to 312.0.0.20261202 | dependabot[bot] | dependabot/uv/types-pywin32-312.0.0.20261202 → main |
+| [#595](https://github.com/TryUniCAD/Kit/pull/595) | fix(deps-dev): bump semgrep from 1.187.0 to 1.188.0 | dependabot[bot] | dependabot/uv/semgrep-1.188.0 → main |
+| [#600](https://github.com/TryUniCAD/Kit/pull/600) | consolidate research automation and evidence deliveries | Stephen316 | t3/research-stack-union → main |
+| [#611](https://github.com/TryUniCAD/Kit/pull/611) | feat: consolidate repository operations and decoder delivery | Stephen316 | t3/repository-operations-union → main |
+| [#612](https://github.com/TryUniCAD/Kit/pull/612) | feat: consolidate reader and research deliveries | Stephen316 | codex/consolidate-reader-research → main |
+| [#749](https://github.com/TryUniCAD/Kit/pull/749) | Discover independent SOLIDWORKS radius evidence from capture claims | Stephen316 | codex/sw-owner-evidence → t3/research-stack-union (stack parent #600) |
+| [#750](https://github.com/TryUniCAD/Kit/pull/750) | feat(research): select retained extrusion counterexamples | Stephen316 | codex/sw-extrusion-counterexamples → codex/sw-owner-evidence (stack parent #749) |
+| [#751](https://github.com/TryUniCAD/Kit/pull/751) | fix(reader): bind exact sketch radii and arc lengths behind rounded labels | Stephen316 | codex/sketch-radius-scalars → codex/consolidate-reader-research (stack parent #612) |
+| [#752](https://github.com/TryUniCAD/Kit/pull/752) | Check SolidWorks capture API usage before native capture | Stephen316 | fix/api-preflight → codex/sw-owner-evidence (stack parent #749) |
+| [#753](https://github.com/TryUniCAD/Kit/pull/753) | fix(reader): preserve open sketches and split trim planes | Stephen316 | fix/reader-scalar-binding → codex/sketch-radius-scalars (stack parent #751) |
+| [#754](https://github.com/TryUniCAD/Kit/pull/754) | feat(capture): inventory solidworks features and configure shared inserts | Stephen316 | feat/registry-feature-coverage → codex/sw-owner-evidence (stack parent #749) |
+| [#755](https://github.com/TryUniCAD/Kit/pull/755) | fix(capture): verify reference process identity through its held handle | Stephen316 | codex/reference-process-identity → main |
+| [#756](https://github.com/TryUniCAD/Kit/pull/756) | feat(solidworks): read saved sketch slots, circular patterns and arc lengths | Stephen316 | codex/sldprt-sketch-pattern-records → main |
+| [#757](https://github.com/TryUniCAD/Kit/pull/757) | feat(research): run the offline gap supervisor unattended on Windows | Stephen316 | codex/fork-gap-integration → codex/sw-owner-evidence (stack parent #749) |
+| [#758](https://github.com/TryUniCAD/Kit/pull/758) | ci: scope PR CodeQL blocking to changed files for large PRs | usehoplite[bot] | hoplite/codeql-large-pr-workflow-pr-964bebe3 → main |
+| [#759](https://github.com/TryUniCAD/Kit/pull/759) | feat(ci): fast-track decoding data and shard pr and queue checks | jdharcourt | feat/decoding-data-ci-218701b-1223 → main |
+| [#760](https://github.com/TryUniCAD/Kit/pull/760) | fix(review): explain approval decisions and stop scoring failed reviews | jdharcourt | fix/review-reasons-20261223-2231 → main |

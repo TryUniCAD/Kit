@@ -8,8 +8,7 @@ def RunProcess(Runtime: dict[str, object], Prompt: str, Timeout: float) -> None:
     Counts = EventCounts()
     Outcome = "failure"
     try:
-        RunTurns(Runtime, Prompt, Timeout, Counts)
-        Outcome = "success"
+        Outcome = RunTurns(Runtime, Prompt, Timeout, Counts)
     except TimeoutError:
         Outcome = "timeout"
         raise

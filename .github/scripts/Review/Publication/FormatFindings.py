@@ -8,8 +8,6 @@ from Publication.SafeText import SafeText
 # priority grouping makes actionable defects easy to scan without burying lower priority findings
 def FormatFindings(Report: dict[str, object], Context: dict[str, object]) -> str:
     Findings = [ObjectMap(Entry) for Entry in cast(list[object], Report["findings"])]
-    if not Findings:
-        return "### Findings\n\nNo findings reported."
     Sections = ["### Findings"]
     RepoName = quote(str(Context["repository_name"]), safe="/")
     SourceStatus = {

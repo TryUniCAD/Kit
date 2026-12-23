@@ -21,6 +21,7 @@ def NoticeFixture(WorkPath: Path) -> None:
                 "  result={'user':{'id':config['Reviewers'][0]['UserId']},'body':payload['body']}",
                 "  state['comments'].append(result)",
                 " else:",
+                "  state.setdefault('checks',[]).append(payload)",
                 "  result={'app':{'id':config['AccountReview']['AppId']}}",
                 "elif route.endswith('/issues/comments/11'):",
                 " result={'id':11,'body':config['AccountReview']['MentionCommands'][0],'created_at':'2026-12-01T00:00:00Z','updated_at':'2026-12-01T00:00:00Z','issue_url':'https://api.github.com/repos/TryUniCAD/Kit/issues/7','user':{'id':7,'login':'fixture-owner','type':'User'}}",
