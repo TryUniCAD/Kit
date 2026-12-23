@@ -630,12 +630,9 @@ jobs:
         with:
           python-version: "3.12.7"
           architecture: x64
-          update-environment: false
 
       - name: Execute the required platform process cases
         id: tests
-        env:
-          KIT_MEASURED_PART_PYTHON: ${{ steps.measured-part-python.outputs.python-path }}
         run: >-
           env GITHUB_SHA="$AuditSha" uv run --no-sync --python 3.14 python -m pytest -p no:cacheprovider
           --durations=20

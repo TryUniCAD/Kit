@@ -12,7 +12,11 @@ from convert.adapters.solidworks.Core.TypedResolved.NativeLink import NativeLink
 
 # public semantic reads must enter through the same proven configuration and resolved alias chain
 def ReadNativeLink(
-    Archive: SldprtArchive, ConfigId: int | None, *, ReadSource: bool | None = False
+    Archive: SldprtArchive,
+    ConfigId: int | None,
+    *,
+    ReadSource: bool | None = False,
+    ReadLocalImport: bool = False,
 ) -> NativeLink:
     VersionValue = ContainerMo(Archive.streams)
     if (
@@ -33,6 +37,10 @@ def ReadNativeLink(
     ManagerValue = ReadCmgrMut(Archive.require("Contents/CMgr"), VersionValue)
     ContextValue = MakeLinkContext(ConfigValue, ManagerValue)
     SourceValue = ContextValue["cmgr_f658"] == 1 if ReadSource is None else ReadSource
+    if ContextValue["cmgr_f658"] == 1 and not (SourceValue or ReadLocalImport):
+        raise BodyUnsupported(
+            "ordinary resolved graph has an unsupported manager suffix"
+        )
     ResolvedValue = ReadResolvedMut(
         Archive.require(StreamName),
         VersionValue,

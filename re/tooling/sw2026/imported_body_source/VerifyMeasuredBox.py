@@ -134,7 +134,7 @@ def moments(model):
 
 def read_back(payload, case):
     archive = SldprtArchive.from_bytes(payload)
-    linked = ReadNativeLink(archive, 0)
+    linked = ReadNativeLink(archive, 0, ReadLocalImport=True)
     feature, = (row for row in linked.ResolvedValue.RootsValue
                 if row is not None and row.ClassValue.NameValue == "moBaseBody_c")
     root = linked.ConfigValue.RootValue

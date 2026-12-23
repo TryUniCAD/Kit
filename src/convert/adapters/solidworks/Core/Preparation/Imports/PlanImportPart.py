@@ -25,17 +25,25 @@ def PlanImportPart(DocumentValue: CadDocument, NameValue: str) -> BoxImportPlan:
     ConfigValue = ReadBareConfig(DocumentValue)
     SourceValue = DocumentValue.source
     if any(
-        (SourceValue.path, SourceValue.sha256, SourceValue.container_version,
-         SourceValue.application_version)
+        (
+            SourceValue.path,
+            SourceValue.sha256,
+            SourceValue.container_version,
+            SourceValue.application_version,
+        )
     ):
         raise ValueError("local solid import cannot retain source file identity")
     if any(
-        type(LabelValue) is not str or not LabelValue.strip() or not LabelValue.isprintable()
+        type(LabelValue) is not str
+        or not LabelValue.strip()
+        or not LabelValue.isprintable()
         for LabelValue in (NameValue, ConfigValue.name)
     ):
         raise ValueError("local solid import requires printable names")
     if not HasBoxCorners(ModelValue):
-        raise ValueError("local solid import requires one exact axis-aligned rectangular solid")
+        raise ValueError(
+            "local solid import requires one exact axis-aligned rectangular solid"
+        )
     NodesValue = MakeLocalPrism(ModelValue)
     CheckBoxPlanes(ModelValue)
     return BoxImportPlan(NameValue, ConfigValue.name, NodesValue)

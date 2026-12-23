@@ -10,7 +10,8 @@ from interchange.Core.Common import FreezeMapping
 
 # the claimed self locator cannot detach a physical part write from its actual final destination
 def ImportTarget(
-    TargetValue: KTargetType, SettingsValue: WriteOptions,
+    TargetValue: KTargetType,
+    SettingsValue: WriteOptions,
 ) -> tuple[FilePath | None, WriteOptions]:
     if not isinstance(TargetValue, (str, FilePath)):
         return None, SettingsValue
@@ -25,7 +26,8 @@ def ImportTarget(
     ):
         raise ValueError("local solid needs its actual measured Windows destination")
     return OutputPath, ReplaceValue(
-        SettingsValue, values=FreezeMapping(
+        SettingsValue,
+        values=FreezeMapping(
             dict(SettingsValue.values) | {"final_destination": str(FinalPath)}
-        )
+        ),
     )

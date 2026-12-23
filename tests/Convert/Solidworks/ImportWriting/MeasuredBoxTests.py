@@ -48,15 +48,25 @@ def TestBoxWinPath() -> None:
     ScriptPath = (
         KRootPath / "re/tooling/sw2026/imported_body_source/VerifyMeasuredBoxPaths.py"
     )
-    RuntimePath = Environment.get("KIT_MEASURED_PART_PYTHON")
-    if (
-        not RuntimePath
-        and "zlib-ng" in DeflateRuntime
-        and Environment.get("GITHUB_ACTIONS") != "true"
-    ):
+    UseMeasuredRuntime = Environment.get("GITHUB_ACTIONS") == "true"
+    if not UseMeasuredRuntime and "zlib-ng" in DeflateRuntime:
         SkipCase("measured Windows publication requires the matching runtime")
+    RuntimeCommand = (
+        (
+            "uv",
+            "run",
+            "--no-project",
+            "--no-managed-python",
+            "--no-python-downloads",
+            "--python",
+            "3.12.7",
+            "python",
+        )
+        if UseMeasuredRuntime
+        else (PythonExec,)
+    )
     Outcome = RunProcess(
-        (RuntimePath or PythonExec, "-I", "-B", str(ScriptPath)),
+        (*RuntimeCommand, "-I", "-B", str(ScriptPath)),
         capture_output=True,
         encoding="utf-8",
         timeout=90,

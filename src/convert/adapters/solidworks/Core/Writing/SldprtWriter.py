@@ -16,7 +16,9 @@ from convert.adapters.solidworks.Core.Writing.PartWriteInfo import KPartWriteInf
 from interchange.document.Models.DocumentModel import CadDocument
 
 
-from convert.adapters.solidworks.Core.Preparation.Imports.CanImportBox import CanImportBox
+from convert.adapters.solidworks.Core.Preparation.Imports.CanImportBox import (
+    CanImportBox,
+)
 from convert.adapters.solidworks.Core.Preparation.Imports.HasBareBrep import HasBareBrep
 
 
