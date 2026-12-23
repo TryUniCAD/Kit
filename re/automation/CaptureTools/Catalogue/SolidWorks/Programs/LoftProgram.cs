@@ -3557,16 +3557,20 @@ public sealed partial class SolidWorksCapture
                 var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
                     .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
                 if(Members.Length>Segments.Length) return false;
-                foreach(bool SketchSpace in Sketch.Is3D()?new[]{false}:new[]{false,true}) {
-                    var Equalities=Members.Select((Member,Index)=>Segments.Select(Segment=> {
-                        if(Lines[Index]!=null)
-                            return BoundaryPointsOnUnderlyingLine(BoundaryLineEndpoints(Segment,Sketch,SketchSpace),Lines[Index]);
-                        return BoundaryCurveMemberMatches(Document,Member,Segment)
-                            || ((Member is ICurve || Member is IEdge)
-                                && BoundaryLinesMatch(BoundaryLineEndpoints(Member),BoundaryLineEndpoints(Segment,Sketch,SketchSpace)));
-                    }).ToArray()).ToArray();
-                    if(UniqueBoundaryAssignment(Equalities)!=null) return true;
-                }
+                var ModelEndpoints=Segments.Select(Segment=>BoundaryLineEndpoints(Segment,Sketch)).ToArray();
+                var LocalEndpoints=Sketch.Is3D()?ModelEndpoints:
+                    Segments.Select(Segment=>BoundaryLineEndpoints(Segment,Sketch,SketchSpace:true)).ToArray();
+                var Equalities=Members.Select((Member,Index)=> {
+                    if(Lines[Index]!=null)
+                        return Segments.Select((Segment,Target)=>
+                            BoundaryPointsOnUnderlyingLine(ModelEndpoints[Target],Lines[Index])
+                            || BoundaryPointsOnUnderlyingLine(LocalEndpoints[Target],Lines[Index])).ToArray();
+                    var Endpoints=Member is ICurve || Member is IEdge?BoundaryLineEndpoints(Member):null;
+                    return Segments.Select((Segment,Target)=>BoundaryCurveMemberMatches(Document,Member,Segment)
+                        || BoundaryLinesMatch(Endpoints,ModelEndpoints[Target])
+                        || BoundaryLinesMatch(Endpoints,LocalEndpoints[Target])).ToArray();
+                }).ToArray();
+                return UniqueBoundaryAssignment(Equalities)!=null;
             } catch(COMException) { }
             catch(InvalidComObjectException) { }
             return false;
