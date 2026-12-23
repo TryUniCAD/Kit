@@ -12,18 +12,22 @@ def FormatEvidence(Report: dict[str, object], Context: dict[str, object]) -> str
             (
                 "Complete"
                 if Report["complete"] and Context["input_complete"]
-                else "Incomplete; approval blocked"
+                else "Incomplete"
             ),
         ),
         (
             "Scope",
             (
-                "Matches claimed delivery"
-                if Report["scope_matches"]
-                else "Needs attention"
+                "Not assessed"
+                if Report["score"] is None
+                else (
+                    "Matches claimed delivery"
+                    if Report["scope_matches"]
+                    else "Needs attention"
+                )
             ),
         ),
-        ("Approval gate", GateInfo["reason"]),
+        ("PR readiness", GateInfo["reason"]),
         ("Reviewed head", Report["head"]),
         ("Reviewed base", Report["base"]),
         ("Model", f"{Runtime['model']} / {Runtime['reasoning_effort']} reasoning"),
@@ -38,20 +42,29 @@ def FormatEvidence(Report: dict[str, object], Context: dict[str, object]) -> str
         )
     if "review_scope" in Context:
         Scope = ObjectMap(Context["review_scope"])
-        EvidenceRows.append(("Review mode", "Budget sized diff assessment"))
+        EvidenceRows.append(("Review mode", "Changed code excerpts"))
         EvidenceRows.append(
             ("Selected files", f"{Scope['selected_files']} of {Scope['changed_files']}")
         )
         EvidenceRows.append(("Outside scope files", Scope["outside_scope_files"]))
+        EvidenceRows.append(("Complete planning inputs", Scope["planning_input_files"]))
         EvidenceRows.append(
             (
                 "Approval scope",
-                "Assessed changed-code excerpts only; no native acceptance or reconstruction certification",
+                "Changed code only. Native acceptance and reconstruction require separate evidence.",
             )
         )
         EvidenceRows[0] = (
             "Coverage",
-            "Declared excerpts only; no exhaustive coverage claimed",
+            (
+                "Not assessed"
+                if Report["score"] is None
+                else (
+                    "Declared excerpts only"
+                    if Report["complete"]
+                    else "Partial assessment"
+                )
+            ),
         )
     Content = [
         "<details>",

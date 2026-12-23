@@ -37,12 +37,11 @@ def WriteReview(
             ProcessTools.CalledProcessError,
             ProcessTools.TimeoutExpired,
         ):
-            PublishContext["approval_gate"] = {
-                "passed": False,
-                "reason": "Prior approval dismissal could not be verified; changes requested to withdraw approval",
-            }
+            Reason = "GitHub could not confirm withdrawal of the previous approval. This request supersedes it."
+            PublishContext["approval_gate"] = {"passed": False, "reason": Reason}
+            Publication.update(verdict="REQUEST_CHANGES", reason=Reason)
             Payload["event"] = "REQUEST_CHANGES"
-            Payload["body"] = ReviewBody(Report, PublishContext, "REQUEST_CHANGES")
+            Payload["body"] = ReviewBody(Report, PublishContext, Publication)
         CheckPull(RepoName, Evidence)
     ReviewData = ObjectMap(ApiCall(f"{PullRoute}/reviews", Payload))
     if (

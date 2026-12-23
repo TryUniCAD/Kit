@@ -27,7 +27,7 @@ def WriteCheck(
                     "REQUEST_CHANGES": "failure",
                 }[str(ReviewData["event"])],
                 "output": {
-                    "title": f"Soundness {Report['score']}/5",
+                    "title": Publication["rating"],
                     "summary": ReviewData["body"],
                     "text": JsonTools.dumps(
                         {"approval_eligible": Publication["eligible"]}

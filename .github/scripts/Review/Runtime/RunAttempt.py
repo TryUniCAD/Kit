@@ -78,5 +78,5 @@ def RunAttempt(
         if Outcome == "timeout":
             raise TimeoutError("Model exceeded its execution safety limit")
         if ReturnCode:
-            CheckFailureMut(ErrorFile, ReturnCode)
+            CheckFailureMut(ErrorFile, ReturnCode, Counts)
         return ReadSessionMut(EventsFile, Session)

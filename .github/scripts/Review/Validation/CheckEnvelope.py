@@ -1,4 +1,5 @@
 from ObjectMap import ObjectMap
+from Runtime.Scoped.ReviewFailures import KReviewFailures
 
 
 # publication requires a valid revision bound report before any findings can influence approval
@@ -16,7 +17,16 @@ def CheckEnvelope(Report: dict[str, object], Context: dict[str, object]) -> None
     Evidence = ObjectMap(Context["evidence"])
     if Report["head"] != Evidence["head_sha"] or Report["base"] != Evidence["base_sha"]:
         raise ValueError("Report revision mismatch")
-    if type(Report["score"]) is not int or not 1 <= Report["score"] <= 5:
+    if Report["score"] is None:
+        if (
+            "review_scope" not in Context
+            or Report["complete"] is not True
+            or Report["scope_matches"] is not False
+            or Report["findings"] != []
+            or Report["summary"] not in KReviewFailures.values()
+        ):
+            raise ValueError("Invalid unscored review outcome")
+    elif type(Report["score"]) is not int or not 1 <= Report["score"] <= 5:
         raise ValueError("Score must be an integer between one and five")
     if (
         type(Report["complete"]) is not bool

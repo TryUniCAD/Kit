@@ -1,5 +1,7 @@
 import json as JsonTools
 
+from Runtime.FailureKind import FailureKind
+
 
 # unknown names and arbitrary strings must never become diagnostic keys or values
 def CountEventMut(Payload: bytes, Counts: dict[str, int]) -> None:
@@ -25,7 +27,11 @@ def CountEventMut(Payload: bytes, Counts: dict[str, int]) -> None:
         Counts["unknown_events"] += 1
         return
     Counts[EventType] += 1
-    if EventType == "turn.completed" and isinstance(Event.get("usage"), dict):
+    if EventType in ("error", "turn.failed"):
+        Failure = Event.get("error") if EventType == "turn.failed" else Event
+        if isinstance(Failure, dict) and isinstance(Failure.get("message"), str):
+            Counts["failure." + FailureKind(Failure["message"])] = 1
+    elif EventType == "turn.completed" and isinstance(Event.get("usage"), dict):
         for Field in (
             "input_tokens",
             "cached_input_tokens",
@@ -39,9 +45,7 @@ def CountEventMut(Payload: bytes, Counts: dict[str, int]) -> None:
     ItemData = Event.get("item")
     if EventType != "item.completed" or not isinstance(ItemData, dict):
         return
-    if ItemData.get("type") == "agent_message":
-        Counts["agent_messages"] += 1
+    Counts["agent_messages"] += int(ItemData.get("type") == "agent_message")
     if ItemData.get("type") == "mcp_tool_call":
         Counts["tool_calls"] += 1
-        if ItemData.get("status") == "failed":
-            Counts["tool_failures"] += 1
+        Counts["tool_failures"] += int(ItemData.get("status") == "failed")

@@ -128,6 +128,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | DecoderOptimisations | Offline decoding optimisations and shared Fusion indexes | checking | Stephen316 | ; See source | Process CLI and public SDK equality evidence on the upstream port plus current-head CI and configured review; native acceptance remains unclaimed ([source](../../../Documentation/Changes/Research/Readers/Decoding/DecodingOptimisations.md)) |
 | B04-SW2026-PARTPROPS-EMPTY | Qualify empty advanced part property owners | checking | Stephen316 | B04; See source | All eight sealed controls preserve independent native matches and unrelated source semantics; required CI and configured review ([source](../../../Documentation/Maintenance/ConversionBacklog.md)) |
 | A08c-FinishExtentOwnership | Decode owned SOLIDWORKS finish dimensions | active | Stephen316 | A08; See source | Readback and refusal controls, CI and configured approval ([source](../../../Documentation/Changes/Research/Readers/SolidWorks/Finishes/FinishDimensionOwnership.md)) |
+| ReviewerVerdictReasons | Harden review execution and explain every verdict | checking | jdharcourt | ; See source | Verify real process outcomes, private error classification, approvals, unscored failures and retained findings without public spending notices. Confirm live assessment after protected rollout. ([source](../../../Documentation/Changes/Review/Publication/VerdictReasons.md)) |
 
 ## Detailed research rows
 
