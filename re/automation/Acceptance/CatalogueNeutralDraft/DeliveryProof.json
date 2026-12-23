@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "scope": "A08c-NeutralDraft",
+  "delivery_base": "aab594b3aaf135b79b228274825258ad155e77f9",
+  "measured_producer": "0bcffa883fa56e3f01ef48b04733392a78e88ce2",
+  "corrected_verifier": "e0b920986d97ba585cdf80f030a1086c53142e77",
+  "runtime_sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedDraft.py",
+      "working_sha256": "da1de11f7c5afd16e324155d432679df258503fdfaceb6adc56b7bd780849c5f",
+      "committed_bytes_sha256": "02dd4c86fb9971b9a388254050cdc942085020f0bfb8e2fcdb5d717ba6c6df3c",
+      "measured_verifier_source_sha256": "02dd4c86fb9971b9a388254050cdc942085020f0bfb8e2fcdb5d717ba6c6df3c",
+      "byte_equal_to_measured_source": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "working_sha256": "9c8dfa9f908b26633c3d64498761f431103a4a3c5c9527defe685a5da275b0ed",
+      "committed_bytes_sha256": "e0a0e62069df386be19b05c543194e3fc9d8af68d132911b3326e05e29d325fd",
+      "measured_verifier_source_sha256": "e0a0e62069df386be19b05c543194e3fc9d8af68d132911b3326e05e29d325fd",
+      "byte_equal_to_measured_source": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "working_sha256": "3a25d6eb81f21f131860a18aedd347bc6ddd2c613a54cb72f9b72367292a365f",
+      "committed_bytes_sha256": "eb74c751cde44857001f5201225a6759c1746709c7875528bd1136df1b935e00",
+      "measured_verifier_source_sha256": "eb74c751cde44857001f5201225a6759c1746709c7875528bd1136df1b935e00",
+      "byte_equal_to_measured_source": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "working_sha256": "1795992a73dee6fbc18d12d0ac7d8f79e441f02741e2c9f44d3e4049e79595d6",
+      "committed_bytes_sha256": "cb02200b25edefbb654c22fe7ad63dda211d5855c2f99c4a7c27bc592682da56",
+      "measured_verifier_source_sha256": "cb02200b25edefbb654c22fe7ad63dda211d5855c2f99c4a7c27bc592682da56",
+      "byte_equal_to_measured_source": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckDraft.py",
+      "working_sha256": "48a78a0c1e2502722767339cf4fef19c78307bcdc7ff1106b611a7f944958885",
+      "committed_bytes_sha256": "5ed5eb4d6f333c6f8f291626c85064a1f926d08b914546ce6e2f49ff0b526e8b",
+      "measured_verifier_source_sha256": "5ed5eb4d6f333c6f8f291626c85064a1f926d08b914546ce6e2f49ff0b526e8b",
+      "byte_equal_to_measured_source": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py",
+      "working_sha256": "cf6f463ef8acb807aeee687917459dde2d4464b3f566059ad139c2bcbc5af127",
+      "committed_bytes_sha256": "3e547c61e803ff51ad6216af5263e880a35899b838a15011b6f3a8b639907b5e",
+      "measured_verifier_source_sha256": "3e547c61e803ff51ad6216af5263e880a35899b838a15011b6f3a8b639907b5e",
+      "byte_equal_to_measured_source": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramOps.py",
+      "working_sha256": "b56bafad04e85280077ada70288a6dfb47d9e5426ecaaa24a8f7dfabbc40616e",
+      "committed_bytes_sha256": "3efc7aea2f7b3ec09f009b684961d4ab1bad3906ec47189b4f9a444c61c7775d",
+      "measured_verifier_source_sha256": "3efc7aea2f7b3ec09f009b684961d4ab1bad3906ec47189b4f9a444c61c7775d",
+      "byte_equal_to_measured_source": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "working_sha256": "e78d7ab6ede4c24fc879b81509cae7b66021c6abec3b516956e01ef1e6832fd8",
+      "committed_bytes_sha256": "d41a7049981ea424dfbb33d3a7d0782645a1d895b191793cc42648b921b21234",
+      "measured_verifier_source_sha256": "d41a7049981ea424dfbb33d3a7d0782645a1d895b191793cc42648b921b21234",
+      "byte_equal_to_measured_source": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "working_sha256": "e23c1b34601e7d66662facbd9e10fa612bbe7f97112bdf327c30c8fd3fb0689b",
+      "committed_bytes_sha256": "c5397083fae41029876dcdd4774a6ed6e9a91c7d7f2b62a1cbf5698632a5167a",
+      "measured_verifier_source_sha256": "8e6d87b57f683077e88b13ea88543bdefaafb9bbf3f2da1a1095d8d7e0c272e8",
+      "byte_equal_to_measured_source": false
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/DraftSelectorProbe.ps1",
+      "working_sha256": "dbbbfd9c43a20c34e2eb5cc3aca7c318c696ba559f4c7b5abe9726a1b83840e3",
+      "committed_bytes_sha256": "0e166348f63ef7ea4eb30b3a1c4177c534b063f18df95fa67d4e70feb5da0fa5",
+      "measured_verifier_source_sha256": "0e166348f63ef7ea4eb30b3a1c4177c534b063f18df95fa67d4e70feb5da0fa5",
+      "byte_equal_to_measured_source": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+      "working_sha256": "c43326469ed04f1e18a44dd766f42934bc1cde539c996251a659c85b2eec9faf",
+      "committed_bytes_sha256": "c163173ffd1d87ed8ce669f4cad67b28205e52b7f975a1f41916473235d537c3",
+      "measured_verifier_source_sha256": "c163173ffd1d87ed8ce669f4cad67b28205e52b7f975a1f41916473235d537c3",
+      "byte_equal_to_measured_source": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+      "working_sha256": "bf09a4ec05d020a83200bc2c0c829a10220001dbc224091204f77c5eb766302b",
+      "committed_bytes_sha256": "fff192ec745253f0472d6380b4083d5f01316a282bf460c41c652e6162c8cfb2",
+      "measured_verifier_source_sha256": "fff192ec745253f0472d6380b4083d5f01316a282bf460c41c652e6162c8cfb2",
+      "byte_equal_to_measured_source": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "working_sha256": "40e92fa8ad7dddfa74f4bac042662a4a21f854de2b86b83d9b4ca4c44bfb8700",
+      "committed_bytes_sha256": "9c8d4126d3c315166144199e9433c2737ccc9e2565cc4396a6ed5ab171d36a6d",
+      "measured_verifier_source_sha256": "9765ed7021463d4394eacc80ee5333948d37948410a12bc07d3bf000ee209874",
+      "byte_equal_to_measured_source": false
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "working_sha256": "7fcf7562406c8964136357e8fa9eea05adf37e8663f5289a853beb74d112cceb",
+      "committed_bytes_sha256": "f14d2b73ee9060e788022273b30bcf8d067a0b9303feb3bab13919cc1635c0b0",
+      "measured_verifier_source_sha256": "f14d2b73ee9060e788022273b30bcf8d067a0b9303feb3bab13919cc1635c0b0",
+      "byte_equal_to_measured_source": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "working_sha256": "0550ed416212623f09ea71b035ba086f78c88571900a1af980079d084618bc0f",
+      "committed_bytes_sha256": "fa5e44ea53c3b08af326caf50130083558bb0cea5428a128e779aa45634db1d3",
+      "measured_verifier_source_sha256": "fa5e44ea53c3b08af326caf50130083558bb0cea5428a128e779aa45634db1d3",
+      "byte_equal_to_measured_source": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "working_sha256": "3af2fef7b41c23d3abdc8ebbf31cd9b91b8f4597a01f78636e7aa859c5d74a59",
+      "committed_bytes_sha256": "31bb6c6e6e31deb2d1110b52deff2825c46bbd8d16d28b4ace9da0ba7039417b",
+      "measured_verifier_source_sha256": "31bb6c6e6e31deb2d1110b52deff2825c46bbd8d16d28b4ace9da0ba7039417b",
+      "byte_equal_to_measured_source": true
+    }
+  ],
+  "composition": "narrow draft-only patch onto PR512; preserved base shared desktop admission and cleanup changes in two C# files;14of16runtime files equal measured verifier Git bytes",
+  "actual_process_proof": {
+    "report_path": "D:\\KitRuns\\NeutralDraftDeliveryProcess20261205\\Proof.xml",
+    "sha256": "6f766db8537878246a8dfca0ec939b965ce87fdc0204de34e083fbe4fe47ac7e",
+    "tests": 3,
+    "failures": 0,
+    "seconds_stdout": 10.59,
+    "seconds_junit": 10.55,
+    "cad_started": false
+  },
+  "source_bound_recovery": {
+    "cases": 4,
+    "archives": 15,
+    "geometry_witnesses": 38,
+    "tamper_refusals": 10,
+    "recovery_sha256": "aef307eb718cc27fa6dc02d2ec703de23d9df9bc51a91848736d5ae07304d487",
+    "provenance_sha256": "77a42f25240e86f5c0c41994784d43e4306bee75a2dcfc67a12d5b7e954b06cc"
+  },
+  "delivery_native_recapture": false,
+  "portable_complete": false,
+  "held_move_delivery_or_generated_budget_tests_run": false,
+  "planning": "19views generated and checked in UTF8mode; unchanged source size guard retained",
+  "unverified": [
+    "current delivery CI/configured actual approval",
+    "source-bound controller import decoder outcome",
+    "discovery and unsupported draft modes",
+    "portable conversion and merge-group acceptance"
+  ]
+}

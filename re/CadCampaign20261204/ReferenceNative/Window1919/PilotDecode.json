@@ -1,0 +1,737 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-04T19:25:08.075153+00:00",
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "source_pin_count": 5358,
+  "source_pins_sha256": "429cfd0f7ffb4b51d2c83d0a4abb1c7a54c475186068ac91e1a56c96d005196f",
+  "native_verification_sha256": "2b4b4118696dbee8db3869ced0530ffeac5485838dff5ea76d4437dd3aa26139",
+  "samples": [
+    {
+      "file": "A.SLDPRT",
+      "source_sha256": "74b6c008d945db24c6e299cc1412ccf16ac14774bc999d9f6735070d1d3efffe",
+      "neutral_sha256": "fb34e391eff519d3e545b5195fb23060570d0f004a2479c13c9e26e60919e8c7",
+      "status": "unresolved",
+      "deterministic": true,
+      "portable_complete": false,
+      "native_acceptance": "not_established",
+      "counts": {
+        "records": 154,
+        "fields": 1419,
+        "unresolved": 56
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/0/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/0/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/1/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/1/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/10/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/10/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/11/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/11/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/12/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/12/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/13/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/13/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/14/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/14/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/15/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/15/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/16/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/16/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/17/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/17/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/18/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/18/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/19/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/19/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/20/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/20/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/21/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/21/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/22/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/22/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/23/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/23/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/24/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/24/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/25/definition",
+          "reason": "direction_frame_operation_require_independent_evidence"
+        },
+        {
+          "path": "/feature_timeline/$tuple/3/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/3/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/4/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/4/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/5/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/5/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/6/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/6/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/7/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/7/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/8/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/8/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/9/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/9/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/metadata/solidworks_source_bytes",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/sketches/$tuple/0/entities/$tuple/8/geometry",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/sketches/$tuple/0/entities/$tuple/8/geometry/data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        }
+      ]
+    },
+    {
+      "file": "E.SLDPRT",
+      "source_sha256": "2847dd23847bdc22fb7f9c0a33e00f60bae5921ea81303dd0e0665f709733c66",
+      "neutral_sha256": "7eb981652c9fe6955b17ecc7e08678b2f987359221826c16ceee6b4b63d82db7",
+      "status": "unresolved",
+      "deterministic": true,
+      "portable_complete": false,
+      "native_acceptance": "not_established",
+      "counts": {
+        "records": 154,
+        "fields": 1422,
+        "unresolved": 56
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/0/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/0/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/1/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/1/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/10/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/10/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/11/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/11/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/12/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/12/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/13/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/13/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/14/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/14/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/15/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/15/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/16/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/16/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/17/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/17/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/18/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/18/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/19/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/19/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/20/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/20/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/21/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/21/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/22/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/22/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/23/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/23/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/24/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/24/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/25/definition",
+          "reason": "direction_frame_operation_require_independent_evidence"
+        },
+        {
+          "path": "/feature_timeline/$tuple/3/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/3/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/4/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/4/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/5/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/5/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/6/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/6/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/7/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/7/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/8/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/8/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/9/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/9/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/metadata/solidworks_source_bytes",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/sketches/$tuple/0/entities/$tuple/8/geometry",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/sketches/$tuple/0/entities/$tuple/8/geometry/data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        }
+      ]
+    },
+    {
+      "file": "B.SLDPRT",
+      "source_sha256": "85f9c5e5559e6300705f028f0a926befac2671a5b8c0f715c5784e26ef57cf83",
+      "neutral_sha256": "712264a731ea0f5caf13462892168b5db1549759eb7fd8c208f21d64f27a917c",
+      "status": "unresolved",
+      "deterministic": true,
+      "portable_complete": false,
+      "native_acceptance": "not_established",
+      "counts": {
+        "records": 154,
+        "fields": 1422,
+        "unresolved": 56
+      },
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/0/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/0/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/1/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/1/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/10/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/10/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/11/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/11/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/12/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/12/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/13/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/13/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/14/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/14/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/15/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/15/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/16/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/16/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/17/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/17/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/18/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/18/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/19/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/19/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/20/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/20/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/21/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/21/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/22/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/22/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/23/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/23/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/24/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/24/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/25/definition",
+          "reason": "direction_frame_operation_require_independent_evidence"
+        },
+        {
+          "path": "/feature_timeline/$tuple/3/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/3/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/4/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/4/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/5/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/5/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/6/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/6/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/7/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/7/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/8/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/8/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/feature_timeline/$tuple/9/definition",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/feature_timeline/$tuple/9/definition/object_data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/metadata/solidworks_source_bytes",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "path": "/sketches/$tuple/0/entities/$tuple/8/geometry",
+          "reason": "native_only_record"
+        },
+        {
+          "path": "/sketches/$tuple/0/entities/$tuple/8/geometry/data/record_data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        }
+      ]
+    }
+  ],
+  "all_source_pins_unchanged": true,
+  "native_calls": 0,
+  "fully_decoded_features": 0,
+  "capture_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+  "scope": "existing deterministic catalogue DecodeCapture, private native reference archives; no native application calls",
+  "decoder_index_matches_source_head": true,
+  "committed_source_proof": "Every recorded SDK/research file matches its Git blob; the index has no staged differences from the recorded HEAD"
+}

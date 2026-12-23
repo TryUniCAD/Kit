@@ -1,0 +1,145 @@
+{
+  "task": "A08c-CatalogueIntegration",
+  "owner": "Codex /root/integration_builder",
+  "head_before_repair": "de1354da96625964b64f925b3a9d98b4c100697a",
+  "integrated_main": "679457827236f2ed79ebfb46614cc16e20149c8f",
+  "accepted_main_pr": 529,
+  "source_heads_retained": [
+    {
+      "pr": 495,
+      "branch": "codex/catalogue-chamfer-builder",
+      "head": "136c501dfd2010efb4b5350cbc1332d9697e466f",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/495"
+    },
+    {
+      "pr": 498,
+      "branch": "codex/catalogue-simple-hole-builder",
+      "head": "4ce3123081e39790a0d4ac098aeb236d9d4b3d4f",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/498"
+    },
+    {
+      "pr": 506,
+      "branch": "codex/catalogue-inward-shell-builder",
+      "head": "6b6e7846ab43bd292b1dd2c08743522ebd1f0f92",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/506"
+    },
+    {
+      "pr": 509,
+      "branch": "codex/catalogue-move-body-delivery",
+      "head": "4acbf49b88947667327976f9784ec179d3464f54",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/509"
+    },
+    {
+      "pr": 512,
+      "branch": "codex/catalogue-scale-body-delivery",
+      "head": "aab594b3aaf135b79b228274825258ad155e77f9",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/512"
+    },
+    {
+      "pr": 517,
+      "branch": "codex/catalogue-neutral-draft-delivery",
+      "head": "cb9fbb1f0187613dedd60ed4a569aa5dec497854",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/517"
+    },
+    {
+      "pr": 520,
+      "branch": "codex/catalogue-first-primary-failure",
+      "head": "c2243b7fa67a52666d9cb493ff65783070f9f66a",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/520"
+    },
+    {
+      "pr": 521,
+      "branch": "codex/catalogue-mirror-body-builder",
+      "head": "ed85a267df84e1f9fbe773b00a2c8e229a0fa135",
+      "ancestor_of_integration": true,
+      "url": "https://github.com/TryUniCAD/Kit/pull/521"
+    }
+  ],
+  "historical_evidence_files_unchanged": 61,
+  "manual_source_conflicts": [
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DocumentFailure.cs",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramPhases.cs"
+  ],
+  "resolution": {
+    "cleanup": "accepted main bounded cleanup dispatcher retained byte for byte",
+    "first_phase": "original primary exception stack retained through exception dispatch info with main retention aware document count check",
+    "second_phase": "main retention aware count retained",
+    "builder_admission": "automatic composition retains every builder and accepted stage process and failure finalization",
+    "planning": "three way field merge preserves both sets of claims and dependencies; generated views rebuilt"
+  },
+  "reports": [
+    {
+      "path": "re/automation/Acceptance/CatalogueBuilderIntegration/MainConflictCompilerReport.xml",
+      "sha256": "924f4a671ddc655995345f0eea792daf890d8df84aff7defee35239f1d900573",
+      "tests": 4,
+      "failures": 0,
+      "seconds": 9.013
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueBuilderIntegration/MainConflictLifecycleReport.xml",
+      "sha256": "f8a61c78ac3f99be860c7fa1a62961658e7cc8eb53749e5e6edf8f7d6e6f7094",
+      "tests": 2,
+      "failures": 0,
+      "seconds": 16.949
+    }
+  ],
+  "execution_source_hashes": {
+    "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs": "30a04cc87a010548e57576f1c870d78272544f0340780463ae0829d7c7a7dde7",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/OwnedFrameClose.cs": "6e198cb4ab58ad6e7d7bf56091265d88928fb6bfc270c9c692fb299643dd7402",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/AnnularLifecycle.cs": "1fea1e97db6288a70ba17651a894e122f02e1cc414bd2c8ad321094a9ebe8b90",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs": "e5ece9e68ee0ac0ca53832ac1a2a5dbf35a7dad0f1551346347d3b386d9ea57a",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ChamferProgram.cs": "7e435a19dea8d1518be40050ce476a997c05142bb8d0939c38ddcb76c55bc65b",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DesktopRetained.cs": "6094a618411334a51006b0bb0350c571a918d166714dfd86105fe57c984c45d7",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DocumentFailure.cs": "e83a4432f8e9effb8bd1910d144aa40dff69ddbec9f8edffaf1c4698a601f862",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs": "5cb68bcb603f3696586553f7531f54df0774719e5c8d50b490756a9715f66417",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs": "ef03ab19332724faac4861de0f0947a2c26f99d81710c99153dbc20415a0bd77",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/FilletProgram.cs": "667ecb3d4ffdd16808fe3d2712118fe24114e65ce89131fdb0e7cc2a32a560c9",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs": "5cfc19baed2e70330c42f5bbe91934e457f5f8a179f3d6cd9e1ccd430380b00b",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorBodies.cs": "cf08c77411bf36ed4ea53c38c50dcdcfd82b9ae777fbef4cb1af5511ce1be280",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs": "5749f396839d179d6deeb3d6d014e3c9f84c4ca83213f9cad9bc9c0c38c0da16",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs": "7bdee278fe888a8205f6f6dea8ac50d81c515503b9fc7b92383e4ccf5001f859",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/NativeReference.cs": "51e5fc495513011a3fbe0c6727045cf7ed4fbd5aa14310538a5f258b940eb9a7",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/OpenSketchRead.cs": "52b6d8b49d74238caeab52a89d6fa8089a44ecd6f9eb60e9bede1fc9dcc23951",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/PhaseTiming.cs": "9f9d7845475450002e165fe0c22883d2a0dfdb08927bed2298c59ea3ee851eda",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileContours.cs": "53a33ff503e0f37cd31f09c9af14483999d71b5c020ae704f05fe7d98d81edcc",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileRegionRead.cs": "eac09eab8d2cbc26c05bae70003399d7efc2e8feef577a81d7ccfaaeb24e7fe9",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramBatch.cs": "2f113b3023c12e2a911271fa3c4d0ed2af0e8dda71c3d08a165eaa1a44782bef",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs": "7bdb1c609073561e4efac64cf93f1a5a70bbcf14f94526c91564b8d93af4540f",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs": "1fab295062a1188a9b87db5703cb7b794ba0cb4a68cdb6c1e024a6e979f2117c",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramFrame.cs": "ad593d7514b58c6d2dd63cf86afc85570db72ee670934141accac3c8736b8f4d",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs": "4f285170282821cd39528d578233989887f67594469ba10ebe79fe868410c1ad",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramPhases.cs": "cc7595655d56f17b767b9ebd98f7dd9ef232f2e0daff76729fe3f651d854aedd",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramProfile.cs": "847566dd62f10a56c917d7db973f238d0b53dbd2128685b7b726844a6c756c1d",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RevolveProgram.cs": "9251645bb71d9c42403746a2f979b823b015e40ff37176d34da41f4c8445e72a",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RoutineServer.cs": "ce41d1227ccdc6b5404ca5487a89b6d8bda4efcb13670f631f9b34c171d01aad",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs": "83a5d1203cf58efd22310662c1252212234d0564c47eff421ad5c0e6b23fe9b5",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleSource.cs": "e5aa3039c992b8513baa66b46ce1faf5b22340f903dc1015edc99e918912515a",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs": "31826ded70cbccb82eada4450723c5ce4f10d1e7fe2ee29d5e2e2678e7d5aeb8",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceBuild.cs": "88575e3a1daa905c8acd929dc00bf78e6c8e09c750dd47888aea8faa828356d6",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceOwner.cs": "6feecdfc5c56aabac0b3f4b32a650ad1a66ca473f7273f5a02c37cef0e52c071",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferencePhases.cs": "9288fcbdfb0659bff0fbac1b06d04ecdd3750882b0c5791bf77145d6db419497",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceRead.cs": "8119d7577ad17864290f16173b6c8cc9949df9ce50b0ebf5ba3b643e39fb873e",
+    "re/automation/CaptureTools/Catalogue/SolidWorks/SolidOwner.cs": "a6e69b189748a7aa52f6bb21e27f1e5b675f053fd212502dea19acce11b44a26"
+  },
+  "native_project": {
+    "item": "PVTI_lADOFJcHKs4BtfoKzhOzIEI",
+    "scope": "A08c-CatalogueIntegration:f2d6916e428f",
+    "status": "In Progress",
+    "assignee": "Stephen316",
+    "agent": "Codex /root/integration_builder gpt-6.1-sol",
+    "runner": "OpenAI",
+    "readback_verified": true
+  },
+  "native_oracle_run": false,
+  "unit_tests_run": false,
+  "current_head_ci_and_review_pending": true,
+  "merge_group_acceptance_pending": true,
+  "gates_changed": false
+}

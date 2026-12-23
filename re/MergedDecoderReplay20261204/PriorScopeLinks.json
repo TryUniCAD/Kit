@@ -1,0 +1,29 @@
+{
+  "purpose": "Original bounded replay annotations retained in full; their evidence remains linked in planning",
+  "links": [
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Boundary": "Offline replay only",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md",
+          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
+      "TaskId": "OfflinePartCorpusReplay",
+      "Boundary": "Offline replay only",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/OfflinePartCorpusReplay/README.md",
+          "Revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2"
+        }
+      }
+    }
+  ]
+}

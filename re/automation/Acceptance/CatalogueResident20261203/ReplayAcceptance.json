@@ -1,0 +1,143 @@
+{
+  "archives": 70,
+  "current_decode_revision": "519bae0d1f2c53a460b52136d1a48c310d5d45d1",
+  "decode_jobs": [
+    {
+      "archives": 7,
+      "bundle_sha256": "fbc352794613ef72d60687ca6038f53e4e7cd60100e0badc89325fe019c5947a",
+      "job": "catalogue-decode:0ba0e9e990113ab7d7a48479f86ab8329cc8c669da067efcb87e322cdefffcff",
+      "prior_job": "catalogue-decode:778d35bbd66a74c2b65fbeb615f76200affcca546d928be24f0ad004250b6c5b",
+      "reader": {
+        "pid": 12016,
+        "reader_initializations": 1,
+        "request_id": "6",
+        "sdk_revision": "519bae0d1f2c53a460b52136d1a48c310d5d45d1"
+      },
+      "receipt": "dfc488c34a3248fcf73e3b22937f0bf348a5f97ce69eb7fc7f1def635708c3cd",
+      "result_sha256": "7e54f6ef5f2988f8fddfc44129cfee5c5361412a4576a434c591a0b508592044"
+    },
+    {
+      "archives": 10,
+      "bundle_sha256": "7d1d010d7412c59eb3b1d1a8b9f25118b5f48e3e63f83dbe377c7ecde2a0b6cc",
+      "job": "catalogue-decode:158a25d3f90f7bb79ce1a454e262a6e212918583de15b8f44460b248d9e0a6fc",
+      "prior_job": "catalogue-decode:520934e49b089c30643ba829d095e5d3b7c8a85041ed49c49a4cad8132085f9d",
+      "reader": {
+        "pid": 12016,
+        "reader_initializations": 1,
+        "request_id": "3",
+        "sdk_revision": "519bae0d1f2c53a460b52136d1a48c310d5d45d1"
+      },
+      "receipt": "2dfb775aae64b969cc6f46cc7d4291c9639a8d15638eca64d5ea149840332a6b",
+      "result_sha256": "3be2b3e9990093c645082b61b64ace32d57576ccf8eed78c434e54617fb87b75"
+    },
+    {
+      "archives": 11,
+      "bundle_sha256": "081817c146c8c3018349f7c78e1037db38af49be83b642e716faead903b106d0",
+      "job": "catalogue-decode:18ea82c16fd4547daca37232f2900ece34e410396beb5e47c29b0e267a0ec5bf",
+      "prior_job": "catalogue-decode:28209f38e55901dacd2363bd14f03b36b45d9bc7232fc130f331faa4fed3b80e",
+      "reader": {
+        "pid": 12016,
+        "reader_initializations": 1,
+        "request_id": "5",
+        "sdk_revision": "519bae0d1f2c53a460b52136d1a48c310d5d45d1"
+      },
+      "receipt": "4d1ac144787d5b8bc4c249207772b3060b0f4dffd86191e059033ebf1d6586d7",
+      "result_sha256": "ca704bbbe0b8f324a167553db86ad7cbd20c9c5d227b0bc5664db7b755fb7d83"
+    },
+    {
+      "archives": 6,
+      "bundle_sha256": "c6318f377035a613d5f7411c15ea1ee21d6533f9219743ac2812cc0568f7329c",
+      "job": "catalogue-decode:658e77dd5ad9ccd9fd8bf30af346da4dcdae46e85b7177e195d24e82c8506553",
+      "prior_job": "catalogue-decode:55cf474a3ee50d16f630c067bbd36d6b41b6d07a38f9c758bab61a436449a9db",
+      "reader": {
+        "pid": 12016,
+        "reader_initializations": 1,
+        "request_id": "7",
+        "sdk_revision": "519bae0d1f2c53a460b52136d1a48c310d5d45d1"
+      },
+      "receipt": "00e1c362a904b2d933e5f6afb352b7dcb352336df68600b2cb6eba123b805c13",
+      "result_sha256": "2ee7440792fa55673fc4f4d015820354dfec82e282e2016b6dc43c8ba0bba11e"
+    },
+    {
+      "archives": 8,
+      "bundle_sha256": "d7d4ba0929ac24e2091eb1e0425edc7a2d257aed9169debf7c357e652ccf29a7",
+      "job": "catalogue-decode:91a79d3308d60d4e51a870812e69ee67717a56c0b310319f03da6b485335fda2",
+      "prior_job": "catalogue-decode:027aa66e5f29822ab7e913cba6e5f2d217da1edfb255b3b03f58621f976a6908",
+      "reader": {
+        "pid": 12016,
+        "reader_initializations": 1,
+        "request_id": "1",
+        "sdk_revision": "519bae0d1f2c53a460b52136d1a48c310d5d45d1"
+      },
+      "receipt": "1991b2a7e5dade8b623cd7ca5eb55548cd6b42bc5a143254138eae49cab482e6",
+      "result_sha256": "3a0a05dacbd18c63593eee66d9b8645e8fb803d8247723cd75148a42a23d4aec"
+    },
+    {
+      "archives": 8,
+      "bundle_sha256": "06b94fbfb0dd9694471eb709e33d1cf8217514aa9c347e290faab08da34eb3c6",
+      "job": "catalogue-decode:e74aa909d2f15fb1dec2c3ed54421cb4500908d0abd508f15b80529e0e236024",
+      "prior_job": "catalogue-decode:3755c5f6cf1a2baf6a56810e57751852f320d2ee6eea3a09a57c97ac54cd7220",
+      "reader": {
+        "pid": 12016,
+        "reader_initializations": 1,
+        "request_id": "4",
+        "sdk_revision": "519bae0d1f2c53a460b52136d1a48c310d5d45d1"
+      },
+      "receipt": "9072e293323df36eb2e1ce8aed3e204eac77310a0d9d3225c674e238afd18520",
+      "result_sha256": "9085ba65ad75fdcbfcc0c89fca8d222386a96629b49e43d2462a501c213b6e6f"
+    },
+    {
+      "archives": 10,
+      "bundle_sha256": "c93a08b662155a6a486482c7c5cf625f3a3510306c24032bd954b7c0578fd3ef",
+      "job": "catalogue-decode:e9f8e43755f6e96242598cf7e2a42e69a52fbe210972e30c5787c9d84f217574",
+      "prior_job": "catalogue-decode:aa316d8e8f6cb511b4e8d62a35d35e739381bdf7bc57de7f3cfeaddb2e65b37f",
+      "reader": {
+        "pid": 12016,
+        "reader_initializations": 1,
+        "request_id": "2",
+        "sdk_revision": "519bae0d1f2c53a460b52136d1a48c310d5d45d1"
+      },
+      "receipt": "964fc05bd80da51857b30bd7f0eef896c8b0cee3a491ce0bdbec3a568fb900b9",
+      "result_sha256": "9374402d532e81b34f78629133054befae81b11a9de7457d003d2474ef16b13e"
+    },
+    {
+      "archives": 10,
+      "bundle_sha256": "6ce060ff4850918f3e7c7873577993ea287aa78df7b0f2c78d1ae03f9c9348db",
+      "job": "catalogue-decode:ef8b4f659b40442dfdaf494040cae153dbcd2a15d162e4312055dfaaa1d0a40b",
+      "prior_job": "catalogue-decode:323efcb1d487fac27e6b30161b561e4d7eb305210b42f06dd90dfa8ea321f07a",
+      "reader": {
+        "pid": 12016,
+        "reader_initializations": 1,
+        "request_id": "8",
+        "sdk_revision": "519bae0d1f2c53a460b52136d1a48c310d5d45d1"
+      },
+      "receipt": "bb8e23e55afdc3b15279bf712028dde12f84dff1ae720e40a92d9aeba2895e50",
+      "result_sha256": "4225503a27ba63f70dced3e4f2a7fc1ac1e7bcf2291a6c2baf252a789597462a"
+    }
+  ],
+  "existing_jobs_preserved": 9,
+  "native_application_launched": false,
+  "native_input_revision": "681691cbeb88232819caaa7998301c188a0bfce1",
+  "ordinary_sdk_parity": true,
+  "portable_complete": false,
+  "prior_decode_record_parity": true,
+  "reader": {
+    "cancelled": null,
+    "directory": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\SwCatalogueAcceptance20261203\\Replay519Portable\\ReaderSessions\\a3ba33dfc7bc4b76b1614efda83599ac",
+    "failures": [],
+    "init_seconds": 3.189519199950155,
+    "memory_failure": null,
+    "memory_limits_mib": { "catalogue.decode": 1024 },
+    "pid": 12016,
+    "protocol": 1,
+    "reader_initializations": 1,
+    "reader_peak_memory_bytes": 150360064,
+    "requests": 8,
+    "resident_reserved_memory_mib": 1024,
+    "returncode": 0,
+    "sdk_revision": "519bae0d1f2c53a460b52136d1a48c310d5d45d1",
+    "sdk_sources_sha256": "107d39822f11c5d9a120e891a81dac8802bc84b51f9293cc5a618bcb77471f24",
+    "status": "ready"
+  },
+  "scope": "current controller and resident reader replay of previously accepted native input bundles"
+}

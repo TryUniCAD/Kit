@@ -1,0 +1,21 @@
+{
+  "files": {
+    "Documentation/Changes/Research/Readers/FusionActTailCapacityAudit.md": "56ec7cc0e2ae2af007a495da449e16cbd5c1dbf2077dbea3f67b0c10542a009a",
+    "Documentation/Gotchas/Conversion/Fusion/Records/ActComponentNameLengthChangesRetainedExtent.md": "561ed3f962ea3c8adcad33d4165871162f5ae2d66e49293462ba326c02ec7405",
+    "re/CadCampaign20261204/FusionActTail/AuditAct.py": "38a819c225c12e9ee802cd6a69a31d8868be9236d1bec7cf5c1da323cb3519b7",
+    "re/CadCampaign20261204/FusionActTail/CaptureContrast.py": "377f535f6cfdf50063e1ea4f069e9d0fdcfa09800ba3887b0dffe2bc3ef94dd1",
+    "re/CadCampaign20261204/FusionActTail/Evidence/ProcessChecks.json": "ff7612fc460ec7d4acd7c346d72ee9eddd547c6ede59de68f230b40292fb1a02",
+    "re/CadCampaign20261204/FusionActTail/Evidence/Receipt.json": "eff7bd50b2550ffc4490838f9500e8c270ac02f8223bc391ab874c6f0c424418",
+    "re/CadCampaign20261204/FusionActTail/Evidence/Report.json": "4cd43696a43c923b51b4a86c01024426f8df80868cf6a7c2ab3d81341b7f3a8e",
+    "re/CadCampaign20261204/FusionActTail/Evidence/SourcePins.json": "2db1e9e7a4b52e0a67c5ca32448dd6b5e69d24bb4d60523c3de03e44af309923",
+    "re/CadCampaign20261204/FusionActTail/Handoff.md": "10d10e26f4ea958886aa3e207b8d2cad23927d9d5fd0a7101b110b8c5e3e751d",
+    "re/CadCampaign20261204/FusionActTail/InputScope.json": "e01ddf2edbf6c1caafc9d5a1c72114a87f02fdb374d680e8c10814c1a404a72c",
+    "re/CadCampaign20261204/FusionActTail/NativeContrastPlan.md": "c1554ea646ab49ffb9d92a53bc4223d9c6de25037f6a62890ba1502fbaa89a9d",
+    "re/CadCampaign20261204/FusionActTail/ProcessChecks.py": "32533ce93a4f8c971735829b3678d101ed0eff8efb5ddc4a4a95cc1483d37e58",
+    "re/CadCampaign20261204/FusionActTail/README.md": "93bbbcfcb959342db11d2e352fe684f001dccb76349f32d606a3d683315ee964",
+    "re/CadCampaign20261204/FusionActTail/Register.json": "3409b08fa9b9d61fea2f984955f454903b0e24d38f318d7e204c9802bc050440",
+    "re/CadCampaign20261204/FusionActTail/Verify.py": "8d3498edc8039673e3531ddecd5d6fc3b60632ded774439bfdc24a260fe1fa20"
+  },
+  "owned_file_count": 15,
+  "task_id": "CadCampaignFusionActTail"
+}

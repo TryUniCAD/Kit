@@ -13,13 +13,26 @@ def CheckLearning() -> None:
         Harness = MakeLearnHost(RootPath)
         Harness.SubmitJobs(
             [
-                FixtureJob(f"learn:{Index}", "fixture.decode", max_attempts=1)
+                FixtureJob(
+                    f"learn:{Index}",
+                    "fixture.decode",
+                    max_attempts=1,
+                    lease_seconds=30,
+                )
                 for Index in range(5)
             ]
         )
         Events = JsonCodec.loads(JsonCodec.dumps(Harness.RunIdle()))
         Learned = [Event for Event in Events if Event.get("event") == "memory_estimate"]
-        assert len(Learned) == 5
+        assert len(Learned) == 5, {
+            "events": Events,
+            "receipts": [
+                JsonCodec.loads(Receipt.read_text(encoding="utf-8"))
+                for Receipt in (RootPath / "SupervisorState" / "sessions").glob(
+                    "*/receipt.json"
+                )
+            ],
+        }
         assert [Event["source"] for Event in Learned[:4]] == ["initial"] * 4
         HistoryFile = RootPath / "SupervisorState" / "memory-history.json"
         History = JsonCodec.loads(HistoryFile.read_text(encoding="utf-8"))
@@ -34,6 +47,7 @@ def CheckLearning() -> None:
                     "learn:version",
                     "fixture.decode",
                     max_attempts=1,
+                    lease_seconds=30,
                     tool_version="tool@2",
                 )
             ]

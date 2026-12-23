@@ -17,6 +17,7 @@ class BlindPlan:
     DepthValue: float
     WidthValue: float
     HeightValue: float
+    IsReversed: bool = False
 
     # a plain blind extrusion uses the canonical front support
     @property

@@ -135,6 +135,8 @@ Unsupported domains remain explicit issues.
 For eligible SOLIDWORKS sources, inspect `sources.left.observations` or `sources.right.observations` in the detailed report.
 The `reader_reported_native_sketch_owner` observation identifies a feature and its unique typed sketch with matching native provenance.
 It lists each sketch constraint and its ordered references.
+A provenance-only identity or span change can remove this observation while leaving the typed graph unchanged.
+Unresolved source records still require `unresolved` status; see the [ownership comparison expectations](../Changes/Research/Readers/Comparison/Ownership/NativeSketchComparisonExpectations.md).
 The source inventory and native acceptance require separate evidence.
 See the [native sketch ownership change entry](../Changes/Research/Encoder/NativeSketchOwnership.md).
 
@@ -188,3 +190,8 @@ Do not remove source evidence or increase tolerances merely to obtain equality.
 - [Reader sidecar and path gotcha](../Gotchas/Research/Comparison/DecodedExportPairing.md)
 - [CAD acceptance criteria](../Reference/Operations/CadSuccessCriteria.md)
 - [Historyless unified exports](../Gotchas/Research/Comparison/HistorylessUnifiedExports.md)
+
+For performance measurements, use `summary.json`. Each pair has an `elapsed_ns`
+value that includes evaluation and writing the pair report. `timings.comparison_ns`
+sums the pair times; `timings.elapsed_ns` is batch wall time before summary publication.
+See [offline research timings](../Changes/Research/Offline/OfflineResearchTimings.md).

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "status": "unresolved",
+  "capture_source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "reader_source_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "observed_head": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "source_patch_pending_commit": true,
+  "reader_python": "3.14.6 (main, Jul 23 2026, 14:51:00) [Clang 22.1.3 ]",
+  "source_pins_sha256": "feda921b304b8d3394cec2dced08ba3547987e0e38b804740de63308a7addb02",
+  "input_scope_sha256": "fa0e84ebd624cf3ba54b6698045198c5e61055e8af5fa729310b4dd16bae9234",
+  "native_truth_sha256": "f9b0c47a297d6d1b4587f0358e6036579b3509f25effcd2b6d85b774d2822dc4",
+  "cases": 3,
+  "archives": 30,
+  "driving_edit_archives": 12,
+  "native_api_builds": [
+    "34.4.1.1011"
+  ],
+  "fully_decoded_features": 0,
+  "portable_complete": false,
+  "new_confirmed_rules": 0,
+  "native_candidate_acceptance": "not_established",
+  "comparison_counts": {
+    "agreement": 990,
+    "mismatch": 0,
+    "not_requested": 30
+  },
+  "comparison_subjects": {
+    "1": {
+      "agreement": 30
+    },
+    "2": {
+      "agreement": 30
+    },
+    "3": {
+      "agreement": 30
+    },
+    "4": {
+      "agreement": 30
+    },
+    "boolean": {
+      "agreement": 30
+    },
+    "bounds_mm": {
+      "agreement": 30
+    },
+    "count": {
+      "agreement": 30
+    },
+    "depth1_mm": {
+      "agreement": 30
+    },
+    "depth2_mm": {
+      "agreement": 30
+    },
+    "driving": {
+      "agreement": 120
+    },
+    "frame_origin": {
+      "agreement": 30
+    },
+    "frame_x_axis": {
+      "agreement": 30
+    },
+    "frame_y_axis": {
+      "agreement": 30
+    },
+    "frame_z_axis": {
+      "agreement": 30
+    },
+    "mm": {
+      "agreement": 120
+    },
+    "present": {
+      "agreement": 150
+    },
+    "stored_reverse_flag": {
+      "agreement": 30
+    },
+    "symmetric": {
+      "agreement": 30
+    },
+    "termination": {
+      "agreement": 30
+    },
+    "volume_mm3": {
+      "not_requested": 30
+    },
+    "wire_m": {
+      "agreement": 120
+    }
+  },
+  "retained_native_bytes": 2006600,
+  "original_unresolved_archive_counts": {
+    "direction_frame_operation_require_independent_evidence": 30,
+    "independent_source_inventory_and_native_acceptance_unavailable": 30,
+    "native_only_record": 30,
+    "reader_diagnostic": 30,
+    "retained_bytes_are_not_portable_semantics": 30,
+    "uninterpreted_native_code": 30
+  },
+  "design_only_comparison_counts_raw": {
+    "agreement": 990,
+    "mismatch": 30
+  },
+  "full_sdk_and_derived_geometry_comparisons": {
+    "agreement": 180,
+    "mismatch": 0
+  },
+  "verified_owned_bidirectional_archives": 30,
+  "strict_native_scalar_owner_comparisons": 60,
+  "completed_features": 0,
+  "same_family_holdout_qualification": "not_established",
+  "report_sha256": "699117fe0835224ea832137d2f2b7ab2ee9857aa25465e79a0aed18b76e1c34b",
+  "report_bytes": 1141375
+}

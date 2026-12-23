@@ -1,0 +1,130 @@
+{
+  "sdk_revision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+  "corpus_revision": "74a0bc353421c25f7a6c539897baadf593a05766",
+  "offline": true,
+  "allow_partial": false,
+  "solidworks": [
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/PINZA DE COMPRESOR.SLDPRT",
+      "git_blob": "fc7baded3584c7675dd456476dc43d0a5bb1208a",
+      "sha256": "223fb7a78a60b0f893ec8e4e91ff0df60587a87f592e5c15c56a8828f12cacb7",
+      "size_bytes": 67631,
+      "kind": "native",
+      "prefix_hex": "527666af00000004c9b8908ac77d45a0",
+      "format": "sldprt",
+      "lineage": "solidworks-v8-project",
+      "split": "holdout",
+      "capture_authorship": "unverified"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE INFERIOR.SLDPRT",
+      "git_blob": "f1688553e233633ddfb024c7a911c492e021d595",
+      "sha256": "c9834f264bec844a19b605246f907f44104c5b97773938b124a93cef6c65fb90",
+      "size_bytes": 70641,
+      "kind": "native",
+      "prefix_hex": "cfef2203000000043d4092fb50943285",
+      "format": "sldprt",
+      "lineage": "solidworks-v8-project",
+      "split": "holdout",
+      "capture_authorship": "unverified"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/COJINETE SUPERIOR.SLDPRT",
+      "git_blob": "ca1d5b4f214ed79d2793679ee8bcf6c837cb6524",
+      "sha256": "746b03d3d1ba42393b938e3d01449f434683795f10497e09cbe65d511e2d599d",
+      "size_bytes": 80514,
+      "kind": "native",
+      "prefix_hex": "3bcb32eb00000004505331565cdadadb",
+      "format": "sldprt",
+      "lineage": "solidworks-v8-project",
+      "split": "holdout",
+      "capture_authorship": "unverified"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SEGUIDOR DE LEVA.SLDPRT",
+      "git_blob": "7bb7bb1abd0f3b5c63f9b97c646df277f983ef15",
+      "sha256": "a999f7ac24281f55e1a04d6ca0a492107d4a8a269f9b109642325fb07874f6d7",
+      "size_bytes": 84328,
+      "kind": "native",
+      "prefix_hex": "2cf1d1d800000004505331565cdadadb",
+      "format": "sldprt",
+      "lineage": "solidworks-v8-project",
+      "split": "holdout",
+      "capture_authorship": "unverified"
+    },
+    {
+      "path": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/ABRAZADERA DE CUBIERTA DE TURBINA.SLDPRT",
+      "git_blob": "e795a89edb5756b8daa99562dc2415f733222bbe",
+      "sha256": "e02257d4bfb77656f39c03ddafe0db521ca2e00b9528f621a6df3ee0908561ba",
+      "size_bytes": 87494,
+      "kind": "native",
+      "prefix_hex": "c0f6876c0000000401b946349fedc614",
+      "format": "sldprt",
+      "lineage": "solidworks-v8-project",
+      "split": "holdout",
+      "capture_authorship": "unverified"
+    }
+  ],
+  "fusion": [
+    {
+      "path": "re/Fusion/Study/output-7230965e9265/depth07_a.f3d",
+      "git_blob": "f9bb042aabbae6b15a5c19e0e991f1468ec40840",
+      "sha256": "47683457b8b16b4463554c06a66ef4fef5c916fc7e6c926f73a65479b28b620b",
+      "size_bytes": 112079,
+      "kind": "native",
+      "prefix_hex": "504b03040a0000080000bd7c545d0000",
+      "format": "f3d",
+      "lineage": "fusion-imported-study",
+      "split": "discovery",
+      "capture_authorship": "unverified"
+    },
+    {
+      "path": "re/Fusion/Study/output-7230965e9265/depth07_b.f3d",
+      "git_blob": "e6fba8555df0cfba4a573a9fa34f313ccab7f79b",
+      "sha256": "feebc8ce61263c8102421c18d529af186201ab29340710bbd5d9b67faa86ff83",
+      "size_bytes": 112885,
+      "kind": "native",
+      "prefix_hex": "504b03040a0000080000bd7c545d0000",
+      "format": "f3d",
+      "lineage": "fusion-imported-study",
+      "split": "discovery",
+      "capture_authorship": "unverified"
+    },
+    {
+      "path": "re/Fusion/Study/output-7230965e9265/depth07_return.f3d",
+      "git_blob": "151618a4ef96f177d556280ad5c8d9fbd732bb5d",
+      "sha256": "2016d42d2d87b5c04d687085b1d3b4bafc9f4c274f12e54df6e172e3051e032a",
+      "size_bytes": 112765,
+      "kind": "native",
+      "prefix_hex": "504b03040a0000080000bd7c545d0000",
+      "format": "f3d",
+      "lineage": "fusion-imported-study",
+      "split": "discovery",
+      "capture_authorship": "unverified"
+    },
+    {
+      "path": "re/Fusion/Study/output-7230965e9265/depth13.f3d",
+      "git_blob": "c99a7589e6c58557169f898736817acafa559eff",
+      "sha256": "f7153c32b51d4f9d38ccc047259fcd57b891b68883731abfa63766724c3ffa98",
+      "size_bytes": 142313,
+      "kind": "native",
+      "prefix_hex": "504b03040a0000080000bd7c545d0000",
+      "format": "f3d",
+      "lineage": "fusion-imported-study",
+      "split": "discovery",
+      "capture_authorship": "unverified"
+    },
+    {
+      "path": "re/Fusion/Study/output-7230965e9265/depth29.f3d",
+      "git_blob": "53908c3d861e0d554d8fd3294aabd2f269d73d38",
+      "sha256": "f024244132a9aa48f904fc898ae6a3ab9e36d1017846b4723a228f777d74c8e3",
+      "size_bytes": 180086,
+      "kind": "native",
+      "prefix_hex": "504b03040a0000080000bd7c545d0000",
+      "format": "f3d",
+      "lineage": "fusion-imported-study",
+      "split": "discovery",
+      "capture_authorship": "unverified"
+    }
+  ]
+}

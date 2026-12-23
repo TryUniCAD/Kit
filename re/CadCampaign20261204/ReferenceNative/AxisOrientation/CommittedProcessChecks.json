@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "source_revision": "017d714975000a2602dd724942d94bc57c4489c2",
+  "command": "PYTHONPATH=src:. .venv/bin/python -m pytest -q tests/Research/Inference/Authoring/Reference",
+  "passed": 4,
+  "failed": 0,
+  "seconds": 1.29,
+  "native_calls": 0,
+  "precommit_source_refusals_preserved": "re/CadCampaign20261204/ReferenceNative/AxisOrientation/SourceRepair.json",
+  "native_compile": "pending",
+  "native_capture": "pending",
+  "completed_features": 0
+}
