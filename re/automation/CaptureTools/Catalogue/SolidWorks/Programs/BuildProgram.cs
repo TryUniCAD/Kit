@@ -140,7 +140,8 @@ public sealed partial class SolidWorksCapture
                 try {
                     if(app.FrameState!=FrameState) app.FrameState=FrameState;
                     if(app.UserControl!=UserControl) app.UserControl=UserControl;
-                    if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
+                    if(app.UserControlBackground!=Background || (Background && !ApplicationVisible && app.Visible))
+                        app.UserControlBackground=Background;
                     if(app.Visible!=ApplicationVisible) app.Visible=ApplicationVisible;
                 } finally { Frame.KeepInvisible=KeepInvisible; }
             }
