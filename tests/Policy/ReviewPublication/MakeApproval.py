@@ -34,11 +34,22 @@ def MakeApproval(
     if CaseName == "partial":
         Context["input_complete"] = False
         Report["complete"] = False
+    if CaseName == "scope":
+        Report["scope_matches"] = False
+    if CaseName == "unsupported":
+        Report.update(score=3, summary="Could not confirm who can edit the record.")
     if CaseName.startswith("scoped-"):
         cast(dict[str, object], Context["review_runtime"])[
             "review_mode"
         ] = "adaptive-diff"
         Context["input_complete"] = False
+        Context["review_scope"] = {
+            "selected_files": 16,
+            "changed_files": 1832,
+            "outside_scope_files": 1816,
+            "planning_input_files": 0,
+            "material_excluded": ["Evidence.md"],
+        }
         Report.update(
             score=4 if CaseName == "scoped-four" else 5,
             scope_matches=False,
@@ -54,9 +65,15 @@ def MakeApproval(
                     "body": "Concrete changed-code process finding",
                 }
             ]
+        if CaseName == "scoped-failed":
+            Report.update(
+                score=None,
+                summary="The reviewer failed before returning an assessment. Check the workflow run and request another review.",
+            )
     RepoData = {"full_name": "example/repository", "id": 123}
     Fixture: dict[str, object] = {
         "ci": "failed" if CaseName == "failed" else "pending",
+        "withdrawal": CaseName == "withdrawal",
         "reviewer": Config["Reviewers"][0],
         "pull": {
             "state": "open",
@@ -67,7 +84,7 @@ def MakeApproval(
             "base": {"ref": "main", "repo": RepoData},
             "title": Context["title"],
             "body": Context["body"],
-            "draft": CaseName == "draft",
+            "draft": CaseName in ("draft", "withdrawal"),
             "mergeable": None if CaseName == "unknown" else CaseName != "conflict",
         },
     }

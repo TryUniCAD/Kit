@@ -17,13 +17,12 @@ def BuildReview(
     ChangedFiles: list[dict[str, object]],
 ) -> dict[str, object]:
     Decision = ReadDecision(Report, Context)
-    Verdict = str(Decision["verdict"])
     return {
-        "eligible": Decision["eligible"],
+        **Decision,
         "review": {
             "commit_id": Report["head"],
-            "event": Verdict,
-            "body": ReviewBody(Report, Context, Verdict),
+            "event": Decision["verdict"],
+            "body": ReviewBody(Report, Context, Decision),
             "comments": BuildComments(Report, ChangedFiles),
         },
     }
