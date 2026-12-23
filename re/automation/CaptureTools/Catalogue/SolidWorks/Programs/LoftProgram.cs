@@ -1106,6 +1106,23 @@ public sealed partial class SolidWorksCapture
                     SelectionState.Add(Metadata);
                     CapturedSelections[Index]=Tuple.Create(Selected,Specification);
                 }
+                EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
+                    Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature));
+                if(BeforeComplete && EnumeratedImmediately) {
+                    try {
+                        ImmediateInventoryComplete=CompleteBoundaryInventory(ImmediateEnumeration,null,Manager.GetFeatureCount(false))
+                            && RetainsExistingBoundaries(PreviousBoundaries,ImmediateEnumeration);
+                    } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+                }
+                if(ReturnObservation==null)
+                    ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray();
+                var InitialBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+                foreach(var Observation in InitialBoundaries) {
+                    var Referenced=RefreshBoundaryReference(Document,Observation,InventoryAttempts);
+                    if(!ReferenceEquals(Referenced,Observation)) ImmediateEnumeration.Add(Referenced);
+                }
+                ImmediateLast=ImmediateLast.Select(Item=>RefreshBoundaryReference(Document,Item,InventoryAttempts)).ToArray();
                 foreach(var Captured in CapturedSelections) {
                     int Index=Captured.Key;
                     object Selected=Captured.Value.Item1;
@@ -1121,18 +1138,7 @@ public sealed partial class SolidWorksCapture
                     } catch(COMException Error) { SelectionAttempts.Add("Immediate selection "+Index+" identity: "+Error.Message); }
                     catch(InvalidComObjectException Error) { SelectionAttempts.Add("Immediate selection "+Index+" identity: "+Error.Message); }
                 }
-                if(ReturnObservation==null)
-                    ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
-                EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
-                    Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature),true);
                 var NewBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
-                if(BeforeComplete && EnumeratedImmediately) {
-                    try {
-                        ImmediateInventoryComplete=CompleteBoundaryInventory(ImmediateEnumeration,null,Manager.GetFeatureCount(false))
-                            && RetainsExistingBoundaries(PreviousBoundaries,ImmediateEnumeration);
-                    } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
-                    catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
-                }
                 RetainBoundarySelectionSpecifications(Selection,CapturedSelections,ImmediateLast.Concat(NewBoundaries),ImmediateSelected,ResolvedSelections,SelectionAttempts);
                 if(ReturnObservation==null && PreviousLast!=null && ImmediateLast.Length==1) {
                     var Last=ImmediateLast[0];
