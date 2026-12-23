@@ -11,7 +11,7 @@ from convert.adapters.solidworks.Archive.Construction.OffsetPlane.OffsetFrame im
 )
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Core.TypedResolved.DepthOwner import DepthOwner
-from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismAtom import (
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.Checks.CheckPrismAtom import (
     CheckPrismAtom,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismRef import (

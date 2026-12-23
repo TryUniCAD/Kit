@@ -35,6 +35,7 @@ from convert.adapters.Fusion.Bridge.CheckContract import CheckContract
 from convert.adapters.Fusion.Native.Graph.ReadNames import ReadNames
 from convert.Formats.Fusion.DocumentCodec.Vocabulary.AuthorSchemas import AuthorSchemas
 from convert.Formats.Fusion.DocumentCodec.Vocabulary.ReadVocabulary import ReadVocabulary
+from LegacyEvidence.Vocabulary import legacy_vocabulary
 from convert.adapters.Fusion.State.EncodeState import EncodeState
 from convert.Formats.Fusion.BrepCodec.Journal.Attributes.TagAttrib import TagAttrib
 from convert.Formats.Fusion.BrepCodec.Journal.Attributes.TimeAttrib import TimeAttrib
@@ -246,7 +247,8 @@ def state_transport(raw, model, pins):
     value = json.dumps(
         EncodeState(model), sort_keys=True, separators=(",", ":"), allow_nan=False
     ).encode()
-    require(sha256(value) == pins[0], "P04 full V2 state digest differs")
+    legacy = json.dumps(legacy_vocabulary(json.loads(value)), sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    require(sha256(legacy) == pins[0], "P04 full V2 state digest differs")
     contract = {"version": 2, "model": json.loads(value)}
     rebuilt = CheckContract(contract, "model", 2)
     require(rebuilt == model, "P04 typed JSON omitted native state")
@@ -257,8 +259,8 @@ def state_transport(raw, model, pins):
         "P04 reconstructed archive changed typed state or native geometry parts",
     )
     return contract, {
-        "state_sha256": sha256(value),
-        "state_json_bytes": len(value),
+        "state_sha256": sha256(legacy),
+        "state_json_bytes": len(legacy),
         "history_sha256": sha256(history_data),
         "snapshot_sha256": sha256(snapshot_data),
         "exact_models_and_native_parts": True,

@@ -61,7 +61,7 @@ def MakeAnchorPart(
     BodyName: str | None = None,
 ) -> PartCandidate:
     if (DormantDepth is not None or BodyName is not None) and (
-        not WidthDepth or AnchorValue.KindValue != "corner" or PlanValue.Reversed
+        not WidthDepth or AnchorValue.KindValue != "corner" or PlanValue.IsReversed
     ):
         raise ValueError(
             "anchored output owners require an actual forward corner equation"

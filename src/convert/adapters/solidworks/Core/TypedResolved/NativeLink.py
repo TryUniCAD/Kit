@@ -13,3 +13,4 @@ class NativeLink:
     ConfigName: str
     StreamName: str
     ManagerValue: CmgrGraph | None = None
+    SavedSource: bool = False

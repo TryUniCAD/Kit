@@ -2,7 +2,7 @@ from collections.abc import Mapping
 
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Core.TypedResolved.ExtrudeOwner import ExtrudeOwner
-from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismAtom import (
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.Checks.CheckPrismAtom import (
     CheckPrismAtom,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismBoss import (

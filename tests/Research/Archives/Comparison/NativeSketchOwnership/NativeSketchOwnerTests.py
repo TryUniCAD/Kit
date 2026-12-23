@@ -30,7 +30,13 @@ KIssueSha = "17e69a4ab049d41653a39a5348750a0a4c7a48b3b9241cd74a17fbee901886f9"
 def CheckOwnerLink(TmpPath: FilePath, ModeName: str) -> None:
     Document = ReadSketchPart()
     Arguments = WriteInputs(TmpPath, Document, ChangeSketch(Document, ModeName))
-    Report = ReadReport(RunComparison(Arguments), "different", 2)
+    Report = ReadReport(RunComparison(Arguments), "unresolved", 3)
+    Comparison = CastValue(dict[str, object], Report["comparison"])
+    MatchesGraph = CastValue(list[dict[str, object]], Comparison["matches"])
+    assert len(MatchesGraph) == 57
+    assert all(not Entry["differences"] for Entry in MatchesGraph)
+    assert not Comparison["reference_differences"]
+    assert not Comparison["unmatched_left"] and not Comparison["unmatched_right"]
     Sources = CastValue(dict[str, dict[str, object]], Report["sources"])
     for Source in Sources.values():
         assert Source["source_sha256"] == KSourceSha

@@ -1,0 +1,213 @@
+{
+  "source_revision": "9fe5a9f61dfa5d8bb2ec20c702316d8aa9799b9c",
+  "status": "blocked native repeat, not acceptance",
+  "archive": "BlockedNativeRepeat.tar.xz",
+  "sha256": "4b034dec3e53277dbff02554b64d46b8408a4d40692adda38e5b4d29c82df2b6",
+  "members": [
+    {
+      "path": "FinalNative/AuthoringPlan.json",
+      "sha256": "6ff48bea00454a34079e999e0c6296a16ee8a489220896eba46d74f2bf59d9e6",
+      "bytes": 5609
+    },
+    {
+      "path": "FinalNative/AuthoringRun.json",
+      "sha256": "002b730e523bb9fc7940e61d674898b7405085bed36579f7ae50753817d5b5a8",
+      "bytes": 911
+    },
+    {
+      "path": "FinalNative/AuthoringSubmissions.json",
+      "sha256": "29d29e88e751a4e9e3e5376bb9a1477097ce922072fe8d36ca0cccafa0ca82cd",
+      "bytes": 259
+    },
+    {
+      "path": "FinalNative/AuthoringSupervisor.log",
+      "sha256": "7857ecc125faadb05f71692ba977a9495e0d2dc5ab057987ab23546784f0da82",
+      "bytes": 6312
+    },
+    {
+      "path": "FinalNative/AuthorResultSchema.json",
+      "sha256": "9091a8164f97eaca182b3d06d0e5a59e923c880ebc0148056c453c651f5b46cb",
+      "bytes": 18
+    },
+    {
+      "path": "FinalNative/Catalogue.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "FinalNative/CatalogueResult.json",
+      "sha256": "2a1004c2b251977e9ffaf978621d6c7ba945ae6ccd47fc6c652bd685dfcb4db5",
+      "bytes": 1117
+    },
+    {
+      "path": "FinalNative/InferenceResult.json",
+      "sha256": "cb82cc3ca6828835089fc5b557c63e5608adc0c4b108b48b3dbd75b73ed42d42",
+      "bytes": 949
+    },
+    {
+      "path": "FinalNative/NativeAttempts/18ede27d34965f24-97997ff0/Capture/BatchManifest.json",
+      "sha256": "b094031b5bb4aca8a5ab05aca574eb9b7f5585dc4dffc719275f96aebb9f49a0",
+      "bytes": 413
+    },
+    {
+      "path": "FinalNative/NativeAttempts/18ede27d34965f24-97997ff0/Capture/Case807bc444704dde78/ConfiguredCase.json",
+      "sha256": "807bc444704dde781a61d6fc886f1420adbe789e0ea2dd6ae3cf52b0d70c5943",
+      "bytes": 5424
+    },
+    {
+      "path": "FinalNative/NativeAttempts/18ede27d34965f24-97997ff0/Capture/first.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "FinalNative/NativeAttempts/18ede27d34965f24-97997ff0/Capture/first.stderr.log",
+      "sha256": "77b7ebd9d3550a58de9c218a648f3f12f35e4e53af85988fa751b64a178326a8",
+      "bytes": 580
+    },
+    {
+      "path": "FinalNative/NativeAttempts/18ede27f71f9cf84-ccda2c7b/Capture/BatchManifest.json",
+      "sha256": "94008f27d6158d648ca187ed9e00633d3bfc5a6065115aec47d30e20fc92d07c",
+      "bytes": 413
+    },
+    {
+      "path": "FinalNative/NativeAttempts/18ede27f71f9cf84-ccda2c7b/Capture/Case807bc444704dde78/ConfiguredCase.json",
+      "sha256": "807bc444704dde781a61d6fc886f1420adbe789e0ea2dd6ae3cf52b0d70c5943",
+      "bytes": 5424
+    },
+    {
+      "path": "FinalNative/NativeAttempts/18ede27f71f9cf84-ccda2c7b/Capture/first.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "FinalNative/NativeAttempts/18ede27f71f9cf84-ccda2c7b/Capture/first.stderr.log",
+      "sha256": "77b7ebd9d3550a58de9c218a648f3f12f35e4e53af85988fa751b64a178326a8",
+      "bytes": 580
+    },
+    {
+      "path": "FinalNative/NativeAttempts/18ede281d380ef88-4631ead9/Capture/BatchManifest.json",
+      "sha256": "cdf982711ade179c5652e6cb3059644fb7d6a48421faf28391c11aae2fd66b49",
+      "bytes": 413
+    },
+    {
+      "path": "FinalNative/NativeAttempts/18ede281d380ef88-4631ead9/Capture/Case807bc444704dde78/ConfiguredCase.json",
+      "sha256": "807bc444704dde781a61d6fc886f1420adbe789e0ea2dd6ae3cf52b0d70c5943",
+      "bytes": 5424
+    },
+    {
+      "path": "FinalNative/NativeAttempts/18ede281d380ef88-4631ead9/Capture/first.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "FinalNative/NativeAttempts/18ede281d380ef88-4631ead9/Capture/first.stderr.log",
+      "sha256": "77b7ebd9d3550a58de9c218a648f3f12f35e4e53af85988fa751b64a178326a8",
+      "bytes": 580
+    },
+    {
+      "path": "FinalNative/ReaderSessions/420322a3da98402098ff29c58199088f/Endpoint.json",
+      "sha256": "26ce6023745bafb6887f3dc24869c533c7ab9cc27e25a9cb7642f0028d9c1e34",
+      "bytes": 252
+    },
+    {
+      "path": "FinalNative/ReaderSessions/420322a3da98402098ff29c58199088f/Registry.json",
+      "sha256": "56475164b76c97a87e74035e325ed610d24a557639774d6512e069d1d015ccb4",
+      "bytes": 3641
+    },
+    {
+      "path": "FinalNative/ReaderSessions/420322a3da98402098ff29c58199088f/Stopped.json",
+      "sha256": "4c2b986bd67138729551a284bb9298cdc9f71d61f87d436144e3a552b4a6470f",
+      "bytes": 630
+    },
+    {
+      "path": "FinalNative/ReaderSessions/420322a3da98402098ff29c58199088f/Supervisor.json",
+      "sha256": "9e6b83eaf306d3f53bf56b671c23a26fc545c21120b6703fccccb081034c7d64",
+      "bytes": 685
+    },
+    {
+      "path": "FinalNative/Registry.json",
+      "sha256": "aa9daaf854389582ec5f1f8ff67f282410747d6bbaf481c7991deadf1c4b6e40",
+      "bytes": 3307
+    },
+    {
+      "path": "FinalNative/SolidWorksHost.json",
+      "sha256": "5b7d210f738397482742024229505a7148c33988707412d3cf216fc46661628c",
+      "bytes": 847
+    },
+    {
+      "path": "FinalNative/SolidworksReaderSession.json",
+      "sha256": "4c2b986bd67138729551a284bb9298cdc9f71d61f87d436144e3a552b4a6470f",
+      "bytes": 630
+    },
+    {
+      "path": "FinalNative/State/supervisor.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "FinalNative/Store/ledger.sqlite3",
+      "sha256": "a338fe698bfe68ec5ce426755d6af031a0ecf1b95838c3965de2c6565facd3e1",
+      "bytes": 131072
+    },
+    {
+      "path": "FinalNative/Store/objects/22/2220b2a0e55573e8342cd1c2bec36f8368c1451d59537c8e1a3a3f027ea1bb8a",
+      "sha256": "2220b2a0e55573e8342cd1c2bec36f8368c1451d59537c8e1a3a3f027ea1bb8a",
+      "bytes": 5039
+    },
+    {
+      "path": "FinalNative/Store/objects/26/261f940a85c9779518752dfd9fa746dcbb1844bc9c09925c13e50e63199f58e9",
+      "sha256": "261f940a85c9779518752dfd9fa746dcbb1844bc9c09925c13e50e63199f58e9",
+      "bytes": 3021
+    },
+    {
+      "path": "FinalNative/Store/objects/2a/2aadeed0e5ac22f9057d745f139d5f44f938f098d673b2a98ff11bbd1a8600e9",
+      "sha256": "2aadeed0e5ac22f9057d745f139d5f44f938f098d673b2a98ff11bbd1a8600e9",
+      "bytes": 3022
+    },
+    {
+      "path": "FinalNative/Store/objects/2c/2c06010d8ad635e4083f26850261e914bc621deb01d1f2dd0a78b2f7a97f8992",
+      "sha256": "2c06010d8ad635e4083f26850261e914bc621deb01d1f2dd0a78b2f7a97f8992",
+      "bytes": 732
+    },
+    {
+      "path": "FinalNative/Store/objects/32/324e8cc335ff0f5e2fb493ca444bc492521117e95eac05d1102113fea25736b3",
+      "sha256": "324e8cc335ff0f5e2fb493ca444bc492521117e95eac05d1102113fea25736b3",
+      "bytes": 869
+    },
+    {
+      "path": "FinalNative/Store/objects/34/346946a3157196fc9f90741103269776396a35228b1d81ca7bf8803284210751",
+      "sha256": "346946a3157196fc9f90741103269776396a35228b1d81ca7bf8803284210751",
+      "bytes": 868
+    },
+    {
+      "path": "FinalNative/Store/objects/68/68767a3cab41b361bea75f4b1ceb6afa935e6ace06985c257f3f7b03ae6707ec",
+      "sha256": "68767a3cab41b361bea75f4b1ceb6afa935e6ace06985c257f3f7b03ae6707ec",
+      "bytes": 867
+    },
+    {
+      "path": "FinalNative/Store/objects/75/75e8f83cbae38d8820e015982124bc2f25c17b7d07da4de1146b3586534e6231",
+      "sha256": "75e8f83cbae38d8820e015982124bc2f25c17b7d07da4de1146b3586534e6231",
+      "bytes": 3020
+    },
+    {
+      "path": "FinalNative/Store/objects/7a/7a54b0c742422a555bd6ce81f2cf3349e78f3e3375a67bb7aeff30b3aeba2e65",
+      "sha256": "7a54b0c742422a555bd6ce81f2cf3349e78f3e3375a67bb7aeff30b3aeba2e65",
+      "bytes": 294
+    },
+    {
+      "path": "FinalNative/Store/objects/cc/cce19c18cc7a3a9c05542130d8ccd53c9b3eb5b5727f01b1c3a433cc711db152",
+      "sha256": "cce19c18cc7a3a9c05542130d8ccd53c9b3eb5b5727f01b1c3a433cc711db152",
+      "bytes": 587
+    },
+    {
+      "path": "FinalNative/Store/supervisor.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "FinalNative/Supervisor.json",
+      "sha256": "4b555ca61b38194ed1e959502fbd1888af6f66f2ee8a74475d6ef4da33166be8",
+      "bytes": 635
+    }
+  ]
+}

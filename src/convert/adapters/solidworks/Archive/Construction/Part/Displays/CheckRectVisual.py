@@ -11,7 +11,7 @@ def CheckRectVisual(PlanValue: KPartPlan) -> None:
     if (
         type(PlanValue) is not BlindPlan
         or PlanValue.AxisValue != "z"
-        or PlanValue.Reversed
+        or PlanValue.IsReversed
         or PlanValue.DepthValue <= 0
         or len(PlanValue.VerticesValue) != 4
     ):

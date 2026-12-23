@@ -1,0 +1,52 @@
+{
+  "revision": "f492f728d54eed1654a4b4318cd30d9dd3f52e1e",
+  "environment": "Native Windows, existing locked Python environment, registered matching SOLIDWORKS interop assembly",
+  "command": "uv run --locked --no-sync --project <existing-pinned-checkout> python -m pytest tests/Research/Inference/Authoring/SolidWorks/FailureDiagnosticsTests.py -q --basetemp <task-owned-scratch>/CompilerBoundary",
+  "paths_redacted": true,
+  "exit_code": 0,
+  "pytest_result": "1 passed in 3.70s",
+  "exec_wall_seconds": 4.8264779,
+  "native_launch": false,
+  "receipt_sha256": "85e91f336ab6775efbf0cba757b6ed9d020005973c72f7bb6801290faf8b1371",
+  "receipt": {
+    "phase": "first",
+    "completed": false,
+    "pid": 4242,
+    "stages": [
+      {
+        "stage": "baseline_authoring",
+        "seconds": 0.0174005
+      }
+    ],
+    "failed_stage": "baseline_authoring",
+    "failure": "System.InvalidOperationException: primary author failure",
+    "document_cleanup_failures": null
+  },
+  "sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "sha256": "dc78cf614dea9a1ec793a6342eb1de1e451d8c7425ab7b1912c47cf8aa260baf"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramPhases.cs",
+      "sha256": "23f5961c1c0c6786c72e936af6df291f7a6d632d5ee39365217cb61755650644"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DocumentFailure.cs",
+      "sha256": "ceefb6aaa96198255293b865d2f96375dc0eb8f867f4f3ca3b37b5894639abb8"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/PhaseTiming.cs",
+      "sha256": "9f9d7845475450002e165fe0c22883d2a0dfdb08927bed2298c59ea3ee851eda"
+    },
+    {
+      "path": "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs",
+      "sha256": "225a8031ab8cd410c92ddedfdf8c295c553e0051fd91b3f5d959b14a57bf6127"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/SolidWorks/FailureDiagnostics.ps1",
+      "sha256": "0f66e1cf8066aeada046337037a7cb1abbce23fc17a32f30dc6a85cc2640fece"
+    }
+  ],
+  "limits": "Compiles complete capture source and exercises existing receipt/cleanup process scenario; it does not reproduce original build plus failed document cleanup or diagnose native crash"
+}

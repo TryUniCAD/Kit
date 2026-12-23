@@ -25,6 +25,7 @@ def ReadNativeLink(
     ReadEllipses: bool = False,
     ReadShells: bool = False,
     ColdSweep: bool = False,
+    ReadSource: bool | None = False,
 ) -> NativeLink:
     VersionValue = ContainerMo(Archive.streams)
     if (
@@ -61,11 +62,14 @@ def ReadNativeLink(
     ManagerValue = ReadCmgrMut(Archive.require("Contents/CMgr"), VersionValue)
     if RelationConfig is not None:
         CheckEqConfig(ManagerValue.RootValue, RelationConfig)
+    ContextValue = MakeLinkContext(ConfigValue, ManagerValue)
+    SourceValue = ContextValue["cmgr_f658"] == 1 if ReadSource is None else ReadSource
     ResolvedValue = ReadResolvedMut(
         Archive.require(StreamName),
         VersionValue,
         ConfigValue.MapValue,
-        MakeLinkContext(ConfigValue, ManagerValue),
+        ContextValue,
+        ReadSource=SourceValue,
         ReadFillets=ReadFillets,
         ReadChamfers=ReadChamfers,
         ReadEllipses=ReadEllipses,
@@ -79,4 +83,5 @@ def ReadNativeLink(
         ConfigName,
         StreamName,
         ManagerValue if ReadShells or SavedSweep or ColdSweep else None,
+        SourceValue,
     )

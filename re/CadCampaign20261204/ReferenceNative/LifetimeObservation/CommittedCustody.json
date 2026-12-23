@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "accepted_source_revision": "64360b6e9d2331a6497832b9e77b9fe998efe7c8",
+  "captured_index_sha256": "04b507af78fe8b7bfc2a978ed36d02b51bc8e7d70bb06b0057c8e601abddbd82",
+  "boundary": "Git text normalization changed CRLF to LF in four JSON receipts only; the captured hash index and raw private receipts remain historical. Both independently authored source files are byte-identical to their compiled snapshots. No CAD or vendor bytes were altered.",
+  "line_ending_normalization": [
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/BindingGuardException.json",
+      "recorded_sha256": "41cb6658155e9eb9e7b8e757f45fde4b5298646a54fb43201c724d4e5a52bedb",
+      "committed_sha256": "8514f788ca8f6d0b4f81697abd10dcc4162b3df2aff067ffdf13d79cbc9bb6d3",
+      "crlf_to_lf_only": true,
+      "parsed_json_identical": true
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/BindingRepairChecks.json",
+      "recorded_sha256": "8f145585898563b2652e6efcc6ee0f55adda9298af259ba7459c4ef0b57ddb09",
+      "committed_sha256": "1d10eca858d398f75930bc502d1701eacfdcb9c29284825fa9856562c380459c",
+      "crlf_to_lf_only": true,
+      "parsed_json_identical": true
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/ExplicitDefaultBindingRefusal.json",
+      "recorded_sha256": "71718766b1fcb96f569236f580efdc147f36744f2a0b3e3cb40a8ae28b924d7d",
+      "committed_sha256": "f1f3641ac3e6de6491bb5ddba574e06da28d679d74fe5945a04b0b6451db3c8d",
+      "crlf_to_lf_only": true,
+      "parsed_json_identical": true
+    },
+    {
+      "path": "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/Evidence/InitialWindowsProcessChecks.json",
+      "recorded_sha256": "433e42f4ac040389e97e29200b5e7b0611d36c45465ee6fcc5474b37cbab4f61",
+      "committed_sha256": "838f2d039e0e7ebcb4475d8b9c6021ebe902a35491020901119b153f898fcf56",
+      "crlf_to_lf_only": true,
+      "parsed_json_identical": true
+    }
+  ]
+}

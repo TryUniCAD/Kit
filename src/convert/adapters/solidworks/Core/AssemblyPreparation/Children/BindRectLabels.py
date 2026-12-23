@@ -26,7 +26,7 @@ def BindRectLabels(
 ) -> RectDimInput:
     if (
         PlanValue.AxisValue != "z"
-        or PlanValue.Reversed
+        or PlanValue.IsReversed
         or len(ChildValue.sketches) != 1
     ):
         raise ValueError("sketch label intent requires the canonical Front rectangle")

@@ -13,6 +13,12 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedSchemas
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedVirtuals import (
     KResolvedVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayouts import (
+    KSavedAuxTypes,
+    KSavedLayouts,
+    KSavedSchemas,
+    KSavedVirtuals,
+)
 from convert.adapters.solidworks.Archive.Bodies.NewBodyUsage import NewBodyUsage
 from convert.adapters.solidworks.Archive.Maps.MapSnapshot import MapSnapshot
 from convert.adapters.solidworks.Archive.Resolved.FindModelRoot import FindModelRoot
@@ -24,6 +30,9 @@ def MakeResolvedCtx(
     SeedValue: MapSnapshot,
     LinkContext: Mapping[str, int],
     UsageValue: BodyUsage | None,
+    *,
+    ReadSource: bool = False,
+    ManagerLane: bool = False,
 ) -> BodyContext:
     UsageValue = NewBodyUsage(VersionValue, UsageValue)
     if set(LinkContext) != {
@@ -42,12 +51,23 @@ def MakeResolvedCtx(
         raise BodyUnsupported(
             "resolved context does not match the inherited ordinary model"
         )
+    SuffixValue = LinkContext["cmgr_f658"]
+    if SuffixValue not in (0, 1) or (
+        IsPart and SuffixValue and not (ReadSource or ManagerLane)
+    ):
+        raise BodyUnsupported(
+            "ordinary resolved graph has an unsupported manager suffix"
+        )
+    SchemaValue = KPartResolvedSchemas if IsPart else KAssemblyResolvedSchemas
+    FlagsValue = dict(LinkContext)
+    if ReadSource:
+        FlagsValue["resolved_saved_layout"] = 1
     return BodyContext(
         VersionValue,
-        KResolvedLayouts,
-        KResolvedVirtuals,
-        KPartResolvedSchemas if IsPart else KAssemblyResolvedSchemas,
+        KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts,
+        KResolvedVirtuals | KSavedVirtuals if ReadSource else KResolvedVirtuals,
+        (SchemaValue | KSavedSchemas | KSavedAuxTypes if ReadSource else SchemaValue),
         UsageValue,
-        FlagsValue=dict(LinkContext),
+        FlagsValue=FlagsValue,
         PartRootValue=OwnerValue if IsPart else None,
     )

@@ -4,7 +4,6 @@ from convert.adapters.base import ProbeResult, Source
 from convert.adapters.base.ContractTypes import KTargetType
 from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.base.WriteResult import WriteResult
-from convert.adapters.registry import AdapterRegistry
 from convert.adapters.solidworks.Container.Format import (
     KDrawingFormatId as KDrawingFormatId,
 )
@@ -63,7 +62,10 @@ from convert.adapters.solidworks.Core.Reading.ReadAdapter import (
     ReadAction as ReadAction,
     ReadNativePart as ReadNativePart,
     ReadSldprt as ReadSldprt,
+    FeatureSpan as FeatureSpan,
+    Planes as Planes,
     ReferencePlaneFeature as ReferencePlaneFeature,
+    SketchId as SketchId,
     SelectionPathElement as SelectionPathElement,
     SemanticShaTwo as SemanticShaTwo,
     SketchConstraint as SketchConstraint,
@@ -80,7 +82,6 @@ __all__ = (
     "KTargetType",
     "WriteOptions",
     "WriteResult",
-    "AdapterRegistry",
     "KDrawingFormatId",
     "KSourceFormatKey",
     "WithPartProps",
@@ -132,7 +133,10 @@ __all__ = (
     "ReadAction",
     "ReadNativePart",
     "ReadSldprt",
+    "FeatureSpan",
+    "Planes",
     "ReferencePlaneFeature",
+    "SketchId",
     "SelectionPathElement",
     "SemanticShaTwo",
     "SketchConstraint",
@@ -223,6 +227,7 @@ class SldprtAdapter(SldprtReader, PairProtocol):
                 FormatId = KAsmFormatId
             else:
                 FormatId = KFormatId
+        from convert.adapters.registry import AdapterRegistry
         from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 
         RegistryValue = AdapterRegistry()

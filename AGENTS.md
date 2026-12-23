@@ -58,7 +58,19 @@ catalogue and linked into planning before implementation. Include product, CLI,
 UI/UX, documentation, infrastructure and release work; label proposals explicitly.
 Project assignment records ownership; it does not launch an agent. Dispatch only
 through a configured supported runtime after live claim and dependency checks.
-If project access is unavailable, update the repo records and report the pending sync.
+If project access is unavailable, immediately request a classic GitHub personal access token with the `project` scope through
+the available private credential card or secret-input tool. Request only additional
+repository permissions required by the task. Never request a token in ordinary chat,
+print it, or put it in repository files. Retry project access with that credential.
+Do not silently substitute local planning edits for live project updates. If access
+remains unavailable, record the synchronization blocker and state that no remote
+update succeeded. Continue independent authorized work while access is pending.
+
+Keep the live project current at task start, each material progress change, PR
+publication or revision, blocker change, and handoff. Read back native Status,
+Assignees, Agent, Runner and evidence after updates. Mark only an evidenced bounded
+child Done; decoding receipts do not complete unresolved feature semantics or native
+qualification. Retain the broader scope In Progress when those requirements remain.
 
 ## Documentation and gotchas
 
@@ -119,6 +131,7 @@ read its complete standards index and every applicable rule before coding.
 - Unit tests are prohibited, including policy, security, and tooling unit
   tests. Validate through integration, end-to-end, smoke, compatibility, and
   repository policy checks at real component or process boundaries.
+- Decoding research artifact checks supplement full candidate acceptance and security scans. The administrator-authorized CodeQL exception is specific to CodeQL: skip decoding-only PR analysis and duplicate queue analysis, while retaining every other applicable candidate gate. The former lightweight research queue proposal is superseded; it does not waive the full product suite or other security scans.
 - Run heavy acceptance and security checks on the merge-group candidate through
   [the native merge queue](MergeQueue.md). Keep every applicable CI gate enabled.
   Distinguish green PR checks from successful queue acceptance.
@@ -131,8 +144,13 @@ read its complete standards index and every applicable rule before coding.
   Keep automated review out of the allowlist and its workflows. Run Pyright,
   Mypy and Python steering in both phases. Assign other validations to one phase using its complete observed job duration. Jobs below
   45 seconds, including light change-range checks, run on PRs. Jobs at or above
-  45 seconds run on merge-group candidates. Security scans and test planning
-  run on the candidate. Preserve the former job set during trusted-base rollout
+  45 seconds run on merge-group candidates. The owner-authorized conversion contract
+  preflight is a permanent PR-phase exception; retain its complete candidate coverage
+  and the allocation recorded in `MergeQueue.md`. Security scans and test planning
+  run on the candidate, except the administrator-authorized conditional CodeQL
+  workflow: scan non-decoding PRs once before enrollment, skip decoding-only PRs
+  and duplicate queue/post-merge scans, and retain explicit manual audit scans.
+  Preserve the former job set during trusted-base rollout
   until the phase-version marker reaches the base revision. A test module reuses
   a passing result only from an accepted ancestor candidate when every file and
   folder that it recorded is unchanged. Every other test executes on the candidate.

@@ -22,7 +22,7 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismBoss impo
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismEnd import (
     CheckPrismEnd,
 )
-from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismMgr import (
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.Checks.CheckPrismMgr import (
     CheckPrismMgr,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismPlane import (

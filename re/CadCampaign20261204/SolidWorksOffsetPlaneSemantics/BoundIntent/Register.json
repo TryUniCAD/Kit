@@ -1,0 +1,62 @@
+{
+  "accepted_source_revision": "6b34384f5fca73e571fd0381d47686fc9f9676fe",
+  "bounded_source_documents_bound": 3,
+  "branch": "feat/cad-decoding-campaign-20261204-1144",
+  "candidate_snapshot": "/private/tmp/KitOffsetBoundIntentSource4_20261204",
+  "candidate_source_files": 4843,
+  "candidate_source_pins_sha256": "c79a3ab3e7c42ee8c0b5f24c5eac87f27f2d3c11591e4026ccb27c2594a7ae36",
+  "contract": "ProductionContract.md",
+  "delivery_pr": null,
+  "dependencies": [
+    "source5 accepted6b34384",
+    "sole PC worker metadata-only offline execution"
+  ],
+  "evidence": {
+    "atomic_complete_documents": "Source4CompleteDocsReport.json",
+    "contradictions": "Source4ContradictionsReport.json",
+    "positive": "Source4PositiveReport.json"
+  },
+  "exit_condition": "source-pinned positive three-original live binding, exact contradiction refusals and complete unrelated-record preservation verified; root accepted combined revision pending",
+  "frozen_previous_stage": "../Production/StageManifest.json",
+  "full_document_json_egress": false,
+  "fully_decoded_features": 0,
+  "local_checks": "LocalChecksFinal.json",
+  "native_calls": 0,
+  "native_owner": "/root/sw_busy_repair",
+  "native_window": "stopped; no native jobs authorized",
+  "neutral_graph_limitation": "native principal fallback has no declared plane producer link; exact parent identity proven only at source adapter boundary",
+  "new_native_calls": 0,
+  "open": [
+    "root independent review and accepted combined revision replay",
+    "signed and alternate-parent/axis domains",
+    "same-family holdouts",
+    "writer and native converted-output acceptance"
+  ],
+  "owned_source_files": 20,
+  "owner": "/root/sw_profile_region",
+  "parent_task_id": "CadCampaignSolidWorksOffsetPlaneSemantics",
+  "previous_stage_manifest_sha256": "c4f25748356b72527cbed17f3a7a7977cb9c079d326f6a69e652d11a7cd1cb61",
+  "production_edits_authorized": true,
+  "project_sync": "root pending precise bounded-stage claim update",
+  "project_sync_owner": "/root",
+  "public_geometry_modes_verified": 2,
+  "qualification": "unqualified",
+  "raw_cad_egress": false,
+  "root_source_stage_replay": {
+    "fresh_processes": 18,
+    "native_calls": 0,
+    "original_archives": 3,
+    "public_mode_comparisons": 6,
+    "report": "/private/tmp/KitOffsetRootIndependent2035.json",
+    "sha256": "b9cf2e449eb62fb5c92395e6715f67b2db9f27824ca91b49cf79da9e67c8dcca"
+  },
+  "runner": "OpenAI",
+  "schema_version": 1,
+  "scope": "dedicated positive single-control bound plane using actual source owner chain and complete inverse/world frame checks",
+  "scope_ids": [
+    "sw:family:planes:offset-plane"
+  ],
+  "stage": "checking_root_accepted_revision",
+  "status": "InProgress",
+  "task_id": "CadCampaignSolidWorksOffsetPlaneBoundIntent"
+}

@@ -2,21 +2,16 @@ from __future__ import annotations
 
 from dataclasses import replace as ReplaceValue
 from pathlib import Path as FilePath
-from typing import Protocol, TYPE_CHECKING
+from typing import Protocol
 
 from interchange import CadDocument
 
 from convert.adapters.base.AdapterProtocols import CadWriterAdapter
-from convert.adapters.base.Drawing.CheckDrawWrites import CheckDrawWrites
-from convert.adapters.base.Materials.CheckMatState import CheckMatState
-from convert.adapters.base.Materials.CheckMatWrites import CheckMatWrites
 from convert.adapters.base.ContractTypes import KTargetType
 from convert.adapters.Staging.PathStaging import WritePathStaged
-from convert.adapters.registry.EquationWrite import CheckEquations
-from convert.adapters.registry.InchWrite import CheckInchWrite
-from convert.adapters.registry.ResearchWrite import CheckResearch
-from convert.adapters.registry.SupportWrite import CheckSupports
-from convert.adapters.registry.NativeHistory import CheckHistory
+from convert.adapters.registry.CheckCustody import CheckCustody
+from convert.adapters.registry.CheckProfLinks import CheckProfLinks
+from convert.adapters.registry.CheckWriteInput import CheckWriteInput
 from convert.adapters.registry.NativeReadOnly import CheckReadOnly
 from convert.adapters.registry.RegistryErrors import CapLossError
 from convert.adapters.registry.RegistryErrors import NotFoundError
@@ -26,56 +21,6 @@ from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.base.WritePolicy import GetDocumentCaps
 from convert.adapters.base.WritePolicy import GetWriteOptions
 from convert.adapters.base.WriteResult import WriteResult
-from convert.Formats.CheckSourceText import CheckSourceText
-
-if TYPE_CHECKING:
-    from convert.adapters.solidworks.Core.Writing.AttachedBox.BoxProof import BoxProof
-
-
-# source state and selected native ownership must qualify before publication
-def CheckPubNative(
-    DocumentValue: CadDocument, WriterValue: CadWriterAdapter, TargetValue: KTargetType
-) -> BoxProof | None:
-    if WriterValue.info.format_id != "interchange.json":
-        CheckMatState(DocumentValue)
-    CheckResearch(DocumentValue)
-    CheckInchWrite(DocumentValue)
-    CheckEquations(DocumentValue)
-    CheckSupports(DocumentValue)
-    CheckSourceText(DocumentValue)
-    from convert.adapters.solidworks.Core.Preparation.OffsetPlane.IsOffRead import (
-        IsOffRead,
-    )
-    from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import (
-        IsColdRead,
-    )
-    from convert.adapters.solidworks.Core.Preparation.Revolve.Readback.IsRevRead import (
-        IsRevRead,
-    )
-    from convert.adapters.solidworks.Core.Writing.AttachedBox.IsBoxSource import (
-        IsBoxSource,
-    )
-    from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
-
-    ProofValue = None
-    if type(WriterValue) is SldprtWriter and IsBoxSource(DocumentValue):
-        from convert.adapters.solidworks.Core.Writing.AttachedBox.FindBoxProof import (
-            FindBoxProof,
-        )
-
-        ProofValue = FindBoxProof(WriterValue, DocumentValue)
-    if ProofValue is None and (
-        type(WriterValue) is not SldprtWriter
-        or not (
-            IsColdRead(DocumentValue)
-            or IsRevRead(DocumentValue)
-            or IsOffRead(DocumentValue)
-        )
-    ):
-        CheckHistory(DocumentValue, WriterValue, TargetValue)
-    CheckDrawWrites(DocumentValue, WriterValue)
-    return ProofValue
-
 
 # historical destination annotations need local resolution after public methods move to the registry facade
 Destination = KTargetType
@@ -150,7 +95,11 @@ class WriteSelectApi(WriteCatalog):
         DocumentData: CadDocument,
         TargetData: KTargetType,
     ) -> CadWriterAdapter:
-        return SelectWriter(self.GetWriters(), DocumentData, TargetData)
+        try:
+            return SelectWriter(self.GetWriters(), DocumentData, TargetData)
+        except NotFoundError:
+            CheckCustody(DocumentData)
+            raise
 
 
 # write orchestration owns validation policy before transactional output staging
@@ -169,8 +118,7 @@ class WriteApi(WriteLookup):
             if FormatId
             else self.PickWriter(DocumentData, TargetData)
         )
-        BoxProofValue = CheckPubNative(DocumentData, AdapterData, TargetData)
-        CheckMatWrites(DocumentData, AdapterData)
+        BoxProofValue = CheckWriteInput(DocumentData, AdapterData, TargetData)
         SelectedOpts = OptionsData or WriteOptions()
         if FormatId is not None:
             SelectedOpts = ReplaceValue(SelectedOpts, destination_format=FormatId)
@@ -180,6 +128,7 @@ class WriteApi(WriteLookup):
                 f"{AdapterData.info.FormatId} does not support the destination"
             )
         CheckReadOnly(DocumentData)
+        CheckProfLinks(DocumentData, AdapterData.info.FormatId)
         if SelectedOpts.Validate:
             DocumentData.AssertValid()
         InputCaps = (

@@ -15,6 +15,7 @@ def ReadOwnedMut(FrameValue: ReadFrame, RuleValue: NativeField) -> None:
         FrameValue.ContextValue, FrameValue.NodeValue, RuleValue
     )
     NodeValue = Factory(ClassValue)
+    NodeValue.StartOffset = ReaderValue.Cursor.OffsetValue
     ChildFrame = ReadFrame(
         FrameValue.ContextValue,
         ReaderValue,
@@ -24,4 +25,5 @@ def ReadOwnedMut(FrameValue: ReadFrame, RuleValue: NativeField) -> None:
         FrameValue.FieldsReader,
     )
     FrameValue.SchemaReader(ChildFrame, RuleValue.TypeValue)
+    NodeValue.EndOffset = ReaderValue.Cursor.OffsetValue
     FrameValue.ScopeValue.FieldsValue[RuleValue.NameValue] = NodeValue

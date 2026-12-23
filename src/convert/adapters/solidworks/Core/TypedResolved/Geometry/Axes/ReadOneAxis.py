@@ -11,7 +11,7 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.Axes.PrismAxis impo
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.Axes.ReadAxisPick import (
     ReadAxisPick,
 )
-from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismAtom import (
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.Checks.CheckPrismAtom import (
     CheckPrismAtom,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Lines.IsLineState import IsLineState

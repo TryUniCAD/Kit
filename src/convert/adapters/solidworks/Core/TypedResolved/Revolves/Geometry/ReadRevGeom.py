@@ -3,10 +3,10 @@ from convert.adapters.solidworks.Core.Native import NativeModel
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckGeometryState import (
     CheckGeometry,
 )
-from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismAtom import (
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.Checks.CheckPrismAtom import (
     CheckPrismAtom,
 )
-from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismMgr import (
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.Checks.CheckPrismMgr import (
     CheckPrismMgr,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismRels import (

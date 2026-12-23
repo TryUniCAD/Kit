@@ -94,8 +94,20 @@ def WriteResolMut(
     WriteSweeps: bool = False,
     WriteShell: bool = False,
     ReplaySavedSweep: bool = False,
+    WriteSource: bool = False,
 ) -> tuple[bytes, ResolvedGraph]:
-    ContextValue = MakeResolvedCtx(VersionValue, SeedValue, LinkContext, UsageValue)
+    ContextValue = MakeResolvedCtx(
+        VersionValue,
+        SeedValue,
+        LinkContext,
+        UsageValue,
+        ReadSource=WriteSource,
+        ManagerLane=not WriteSource,
+    )
+    if WriteSource and ContextValue.FlagsValue["cmgr_f658"] != 1:
+        raise BodyUnsupported(
+            "ordinary resolved graph has an unsupported manager suffix"
+        )
     BodyWriterValue = UseWriteCtxMut(
         ContextValue,
         ExtraFields,

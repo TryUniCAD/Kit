@@ -13,6 +13,7 @@ from convert.Security.LexicalBoundary import ResolveLexical
 from convert.Security.PathBoundary import ResolveWithin
 from convert.adapters.base.AdapterProtocols import CadWriterAdapter
 from convert.adapters.registry.RegistryErrors import RegistryError
+from convert.adapters.Staging.CheckOutputKind import CheckOutputKind
 from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.base.WritePolicy import RunCheckedMut
 from convert.adapters.base.WriteResult import WriteResult
@@ -93,14 +94,17 @@ def BackupPathsMut(
 ) -> None:
     if not any(HasPath(TargetPair[1]) for TargetPair in TargetValues):
         return
+    for SourcePath, TargetPath in TargetValues:
+        if HasPath(TargetPath):
+            CheckOutputKind(SourcePath, TargetPath, TargetPath)
     BackupPath.mkdir()
-    for TargetPair in TargetValues:
-        TargetPath = TargetPair[1]
+    for SourcePath, TargetPath in TargetValues:
         if not HasPath(TargetPath):
             continue
         SavedPath = BackupPath / TargetPath.name
         OsSystem.replace(TargetPath, SavedPath)
         ReplacedValues.append((SavedPath, TargetPath))
+        CheckOutputKind(SourcePath, SavedPath, TargetPath)
 
 
 # nonoverwriting file publication claims the destination in the publishing operation

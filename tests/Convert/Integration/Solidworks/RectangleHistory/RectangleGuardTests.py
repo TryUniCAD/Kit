@@ -1,0 +1,44 @@
+from hashlib import sha256 as HashBytes
+
+from pytest import mark as TestMark
+
+from convert import open_document as OpenDocument
+from tests.Convert.Api.ApiTestPaths import KRootPath
+from tests.Convert.Integration.Solidworks.RectangleHistory.RectangleDamage import (
+    DamageRectangle,
+)
+
+# the published native sketch and solid exercise incompatible body histories independently
+KSketchFile = (
+    KRootPath
+    / "re/automation/PairedCaptures/P01/solidworks-75b9308cf13e/P01-solidworks-baseline-a.SLDPRT"
+)
+
+# the independent solid supplies actual topology and an additional authored operation
+KBossFile = (
+    KRootPath
+    / "re/automation/PairedCaptures/P03/solidworks-db1390476325/P03-solidworks-baseline-a.SLDPRT"
+)
+
+
+# decoded solids and unknown or extra modeling owners must not gain the new semantic empty roster
+@TestMark.parametrize("Scenario", ("body", "history", "unknown_owner"))
+@TestMark.parametrize("IncludeBrep", (False, True))
+def TestRectGuard(Scenario: str, IncludeBrep: bool) -> None:
+    Original = KSketchFile.read_bytes()
+    Candidate = DamageRectangle(Original, KBossFile, Scenario)
+    Document = OpenDocument(
+        Candidate,
+        source_format="solidworks.sldprt",
+        strict=False,
+        include_brep=IncludeBrep,
+        include_tessellation=False,
+    )
+    assert len(Document.bodies) == 1
+    assert not any(
+        Value.code == "sldprt.rectangle_partition_unqualified"
+        for Value in Document.diagnostics
+    )
+    assert Document.source.sha256 == HashBytes(Candidate).hexdigest()
+    assert Document.metadata["solidworks_source_bytes"] == Candidate
+    assert KSketchFile.read_bytes() == Original

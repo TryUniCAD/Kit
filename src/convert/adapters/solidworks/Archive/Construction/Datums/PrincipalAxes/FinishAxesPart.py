@@ -38,8 +38,8 @@ from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import 
 
 # actual stock corners fix which signed principal envelope supplies the axis displays
 def ReadAxisStock(PlanValue: BlindPlan) -> tuple[KDatumVector, bool]:
-    SignedTop = PlanValue.AxisValue == "y" and PlanValue.Reversed
-    Front = PlanValue.AxisValue == "z" and not PlanValue.Reversed
+    SignedTop = PlanValue.AxisValue == "y" and PlanValue.IsReversed
+    Front = PlanValue.AxisValue == "z" and not PlanValue.IsReversed
     Width, Height, Depth = (
         PlanValue.WidthValue,
         PlanValue.HeightValue,

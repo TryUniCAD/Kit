@@ -104,6 +104,7 @@ def ReadResolvedMut(
     LinkContext: Mapping[str, int],
     *,
     UsageValue: BodyUsage | None = None,
+    ReadSource: bool = False,
     NodeMaker: Callable[[RuntimeClass | ExternalClass], ArchiveNode] | None = None,
     ReadFillets: bool = False,
     ReadChamfers: bool = False,
@@ -112,7 +113,21 @@ def ReadResolvedMut(
     SavedSweep: bool = False,
     ColdSweep: bool = False,
 ) -> ResolvedGraph:
-    ContextValue = MakeResolvedCtx(VersionValue, SeedValue, LinkContext, UsageValue)
+    ContextValue = MakeResolvedCtx(
+        VersionValue,
+        SeedValue,
+        LinkContext,
+        UsageValue,
+        ReadSource=ReadSource,
+        ManagerLane=(
+            ReadFillets
+            or ReadChamfers
+            or ReadEllipses
+            or ReadShells
+            or SavedSweep
+            or ColdSweep
+        ),
+    )
     BodyReader = MakeBodyReader(
         ContextValue,
         ReadFillets,

@@ -20,7 +20,7 @@ class BlindPlan:
     DepthName: str = "D1"
     SketchDriverNames: tuple[str, str] = ("D1", "D2")
     PrincipalAxis: str = "z"
-    Reversed: bool = False
+    IsReversed: bool = False
 
     # the actual principal axis determines the sketch support and plane frame
     @property

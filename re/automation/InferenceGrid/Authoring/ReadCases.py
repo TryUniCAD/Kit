@@ -77,12 +77,15 @@ def MakeCase(Application, FeatureKey, Overrides, ModeValue, *, Required=False):
     if RecipeKey is None and CanBuildRecipe(Application, Written, ModeValue):
         from CaptureTools.Catalogue.Recipes.CompileRecipe import CompileRecipe
 
-        CaseValue = CompileRecipe(
-            {
-                "recipe": Written["id"],
-                "parameters": Overrides.get("parameters", {}),
-                "options": Overrides.get("options", {}),
-            }
+        Inputs = {
+            "recipe": Written["id"],
+            "parameters": Overrides.get("parameters", {}),
+            "options": Overrides.get("options", {}),
+        }
+        CaseValue = (
+            NormalizeCase(Application, Inputs)
+            if Application == "fusion"
+            else CompileRecipe(Inputs)
         )
         return {
             "application": Application,

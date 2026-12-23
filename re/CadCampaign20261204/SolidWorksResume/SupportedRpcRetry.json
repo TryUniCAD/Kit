@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "job_id": "catalogue-capture-batch:e05c5b0a74fe8e943bc96058b21c68758fa7419941e0bf51454d4514ec143103",
+  "failed_attempt": 1,
+  "failed_session": "18ee1a80c0c2ae90-3b4a401b",
+  "failed_result_sha256": "d1384046ac2d66bbf5ff2b019829449bb57473d3ff0e443a673aa857b73bcfcf",
+  "failed_receipt_sha256": "28cbf9fbf646b321b1a8c1cdf1c4fe6af09b1c926fc4fd5acbdca3696b032d66",
+  "exit_status": 71,
+  "diagnostic": "COM/RPC server unavailable (HRESULT 0x800706BA) during SetUserPreferenceToggle before sample authoring",
+  "failed_native_archives": 0,
+  "failed_native_receipts": {
+    "first-owner.json": {
+      "sha256": "56cdc85a08655f4d5ec228515d9f0029adfbaffabd07222925d3dfd1d9401bcb",
+      "value": {
+        "phase": "first",
+        "pid": 22000,
+        "created": 134408760469668140,
+        "owned_process_exit_observed": true,
+        "forced_owned_cleanup": false,
+        "existing_processes_before": [],
+        "existing_processes_after": [],
+        "unrelated_processes_preserved": true,
+        "window_close_requested": false
+      }
+    },
+    "first-native.json": {
+      "sha256": "9691192b2451fe9bca1cfbfb94bd3265708c0ddb6e0a6511efb7bb86aab20d5c",
+      "value": {
+        "pid": 22000,
+        "phase": "first",
+        "normal_exit_requested": false,
+        "initial_documents": 0,
+        "background_control": true,
+        "cleanup_errors": [
+          "System.Runtime.InteropServices.COMException (0x800706BA): The RPC server is unavailable. (Exception from HRESULT: 0x800706BA)\r\n   at SolidWorks.Interop.sldworks.ISldWorks.GetProcessID()\r\n   at SolidOwner.RunOwnedCore(Process process, String executable, String repository, String output, String configuration, String phase, Boolean batch)"
+        ],
+        "failure": "System.Runtime.InteropServices.COMException (0x800706BA): The RPC server is unavailable. (Exception from HRESULT: 0x800706BA)\r\n   at SolidWorks.Interop.sldworks.ISldWorks.SetUserPreferenceToggle(Int32 UserPreferenceValue, Boolean OnFlag)\r\n   at SolidWorksCapture.RunConfigured(Object application, String repo, String output, String configuration, String phase)\r\n   at SolidWorksCapture.RunBatch(Object Application, String Repository, String Output, String Manifest, String Phase)\r\n   at SolidOwner.RunOwnedCore(Process process, String executable, String repository, String output, String configuration, String phase, Boolean batch)"
+      }
+    },
+    "first-startup.json": {
+      "sha256": "cf020e85430ab815f6fddfa691e95433feebf3e15b102213f866a880afefa7c2",
+      "value": {
+        "max_attempts": 3,
+        "seconds": 6.7063684,
+        "attempts": [
+          {
+            "attempt": 1,
+            "ready": true,
+            "pid": 22000,
+            "created": 134408760469668140,
+            "seconds": 6.70158
+          }
+        ]
+      }
+    }
+  },
+  "supported_recovery": "Controller automatically admitted one bounded fresh-process retry under the original max_attempts; no manual launch or budget reset",
+  "accepted_attempt": 2,
+  "accepted_session": "18ee1a89c3120200-9986885a",
+  "accepted_result_sha256": "4482fd919ded5b962f536c2e999d273f201c0c2f11d524bb9fec3bc584b76b7f",
+  "accepted_native_cases": 6,
+  "withheld_native_cases": 1,
+  "events": [
+    {
+      "action": "finished",
+      "at": 1796402845.4415443,
+      "detail": {
+        "outcome": "completed",
+        "receipt": "d6a16396636913596df1f6f61d34a56ba2dbd54676cb703c8b0a3b09e82291f0",
+        "state": "completed"
+      },
+      "id": 222,
+      "job_id": "catalogue-capture-batch:e05c5b0a74fe8e943bc96058b21c68758fa7419941e0bf51454d4514ec143103"
+    },
+    {
+      "action": "claimed",
+      "at": 1796402480.358687,
+      "detail": {
+        "attempt": 2,
+        "worker": "supervisor:offline-pilot-a15a"
+      },
+      "id": 221,
+      "job_id": "catalogue-capture-batch:e05c5b0a74fe8e943bc96058b21c68758fa7419941e0bf51454d4514ec143103"
+    },
+    {
+      "action": "finished",
+      "at": 1796402478.8388574,
+      "detail": {
+        "outcome": "retry",
+        "receipt": "28cbf9fbf646b321b1a8c1cdf1c4fe6af09b1c926fc4fd5acbdca3696b032d66",
+        "state": "queued"
+      },
+      "id": 220,
+      "job_id": "catalogue-capture-batch:e05c5b0a74fe8e943bc96058b21c68758fa7419941e0bf51454d4514ec143103"
+    },
+    {
+      "action": "claimed",
+      "at": 1796402441.666225,
+      "detail": {
+        "attempt": 1,
+        "worker": "supervisor:offline-pilot-a15a"
+      },
+      "id": 197,
+      "job_id": "catalogue-capture-batch:e05c5b0a74fe8e943bc96058b21c68758fa7419941e0bf51454d4514ec143103"
+    }
+  ]
+}

@@ -31,7 +31,7 @@ def SelectBlindEnd(
 ) -> BlindEndInput | BossEndInput:
     if DormantDepth is not None and (
         type(PlanValue) is not BlindPlan
-        or PlanValue.Reversed
+        or PlanValue.IsReversed
         or PocketValue is not None
         or ThroughValue is not None
     ):
@@ -44,7 +44,7 @@ def SelectBlindEnd(
         return BossEndInput(PlanValue.DepthValue, False, 19000, "mid_plane")
     if isinstance(PlanValue, CirclePlan):
         return PlanValue.EndValue
-    if isinstance(PlanValue, BlindPlan) and PlanValue.Reversed:
+    if isinstance(PlanValue, BlindPlan) and PlanValue.IsReversed:
         return BossEndInput(
             PlanValue.DepthValue, True, 19000, "blind", DepthName=PlanValue.DepthName
         )

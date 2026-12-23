@@ -8,7 +8,7 @@ from convert.adapters.solidworks.Core.Preparation.Patterns.Readback.IsPatRead im
 from interchange.document.Models.DocumentModel import CadDocument
 
 
-# only the native typed reader projection requires regeneration and full source comparison
+# native source identity requires exact regeneration even when the caller requested design only
 def IsColdRead(Document: CadDocument) -> bool:
     return (
         IsCircRead(Document)
@@ -20,6 +20,5 @@ def IsColdRead(Document: CadDocument) -> bool:
             and Document.source.format_id == KPartFormatId
             and Document.source.container_version == "4"
             and Document.metadata.get(KSourceFormatKey) == KPartFormatId
-            and Document.brep is not None
         )
     )

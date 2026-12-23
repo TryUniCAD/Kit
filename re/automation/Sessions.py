@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-from CaptureTools.Catalogue.SolidWorks.SolidRecovery import RPC_LOST, SHUTDOWN_TIMEOUT
+from CaptureTools.Catalogue.SolidWorks.SolidRecovery import ORACLE_BUSY, ORACLE_BUSY_REASON, RPC_LOST, SHUTDOWN_TIMEOUT
 from LogCapture import LogCapture
 from LinuxOomProof import verified_oom
 from OutputManifest import InvalidOutput
@@ -255,7 +255,9 @@ class Session:
             status = receipt["exit_status"]
             outcome, reason = "retry", f"runner exited with status {status}"
             if self.spec["kind"] in ("capture.catalogue.solidworks", "capture.catalogue.solidworks.batch"):
-                if status == RPC_LOST:
+                if status == ORACLE_BUSY and len(self.spec["resources"]) == 1:
+                    outcome, reason = "waiting_application", ORACLE_BUSY_REASON
+                elif status == RPC_LOST:
                     reason = "SOLIDWORKS COM/RPC session lost; retry in a fresh owned process"
                     counter = getattr(self.supervisor.adapter, "CountRpcLoss", None)
                     if not callable(counter):

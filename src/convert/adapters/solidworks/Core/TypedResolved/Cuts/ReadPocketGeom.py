@@ -8,7 +8,7 @@ from convert.adapters.solidworks.Core.TypedResolved.Cuts.BuildCircularCut import
 from convert.adapters.solidworks.Core.TypedResolved.Cuts.CheckPublicPocket import (
     CheckPocket,
 )
-from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismMgr import (
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.Checks.CheckPrismMgr import (
     CheckPrismMgr,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.PartGeometry import (

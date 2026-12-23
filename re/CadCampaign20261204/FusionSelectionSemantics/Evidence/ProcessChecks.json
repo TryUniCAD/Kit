@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "expected": "accepted pinned reader and native data",
+      "name": "PinnedRepeat",
+      "output_created": true,
+      "passed": true,
+      "returncode": 0,
+      "stderr_tail": [],
+      "stdout": "{\"report_sha256\": \"5bc39a31b83578e50cd1a9fc29f9e09483e0fd8d3e1e1248341c859906654b5b\", \"source_pins_sha256\": \"6783513b3e3e64d09901ecaccb2ce73057a34e9c4f7a3e55eb43df3e76b06c4f\", \"files\": 5, \"selection_scopes\": 2, \"repeat_decodes_identical\": 5, \"native_checks\": 41, \"parsed_document_refusals\": 50, \"native_calls\": 0, \"fully_decoded_features\": 0}"
+    },
+    {
+      "expected": "reader source hashes differ from accepted pins",
+      "name": "WrongSourcePin",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: reader source hashes differ from accepted pins"
+      ],
+      "stdout": ""
+    },
+    {
+      "expected": "native ground truth hashes differ from accepted pins",
+      "name": "ChangedNativeTruth",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: native ground truth hashes differ from accepted pins"
+      ],
+      "stdout": ""
+    },
+    {
+      "expected": "native input hash differs",
+      "name": "ChangedNativeInput",
+      "output_created": false,
+      "passed": true,
+      "returncode": 1,
+      "stderr_tail": [
+        "ValueError: native input hash differs"
+      ],
+      "stdout": ""
+    }
+  ],
+  "kind": "real archive CLI process integration and integrity refusals",
+  "native_calls": 0,
+  "passed": 4,
+  "private_tamper_inputs": "external temporary inputs only; no mutated archive is accepted or published",
+  "schema": 1,
+  "source_pins_sha256": "6783513b3e3e64d09901ecaccb2ce73057a34e9c4f7a3e55eb43df3e76b06c4f",
+  "tool_sha256": "bc961f602fbd6e42f27ce491c5f8170d62e2c71d9d517dd8c9b27c1ce14e8b12",
+  "total": 4
+}

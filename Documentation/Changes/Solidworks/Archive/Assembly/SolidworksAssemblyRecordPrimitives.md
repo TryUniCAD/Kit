@@ -37,7 +37,7 @@ field classification and unresolved ownership rules. The
 [bounds gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/BoundingBoxSphereState.md)
 and [file-name gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/FileDefinitionNamesExcludeExtensions.md)
 explain the wire layouts that differ from a generic AABB or path string.
-The [initial-state gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/InitialAssemblyConfigurationsContainDefaultState.md)
+The [initial-state gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/Definition/InitialAssemblyConfigurationsContainDefaultState.md)
 explains why an assembly with no inserted components still owns one configuration
 state and three separate options allocations.
 

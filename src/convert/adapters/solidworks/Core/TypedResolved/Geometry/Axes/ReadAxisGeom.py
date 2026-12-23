@@ -69,7 +69,7 @@ def ReadAxisGeom(
         ColdValue,
         DormantValue=None if RelationValue is None else RelationValue.DormantValue,
     )
-    if PlanValue.ReversedBlind == FrontStock:
+    if PlanValue.IsReversedBlind == FrontStock:
         ProfileName = "forward Front" if FrontStock else "signed Top"
         raise ValueError(f"cache free origin axes require the {ProfileName} stock")
     Geometry = BuildPrismGeom(
@@ -78,6 +78,6 @@ def ReadAxisGeom(
     BoundsValue = Geometry.TopologyValue.bounding_box
     if BoundsValue is None:
         raise ValueError("cache free origin axes lack their stock envelope")
-    Views = CheckAxisViews(AxesValue, BoundsValue, SignedTop=PlanValue.ReversedBlind)
+    Views = CheckAxisViews(AxesValue, BoundsValue, SignedTop=PlanValue.IsReversedBlind)
     CheckPrismPlane(Features, LinkValue.ConfigValue.RootValue, Views)
     return ReplaceValue(Geometry, AxesValue=AxesValue)

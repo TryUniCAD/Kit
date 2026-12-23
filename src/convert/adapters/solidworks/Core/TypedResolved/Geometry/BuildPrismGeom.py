@@ -20,7 +20,7 @@ def BuildPrismGeom(
 ) -> PartGeometry:
     LowerMm, UpperMm = (
         (-PlanValue.DepthValue, 0.0)
-        if PlanValue.ReversedBlind
+        if PlanValue.IsReversedBlind
         else (0.0, PlanValue.DepthValue)
     )
     ModelValue, VolumeValue, AreaValue, BoundsValue = BuildPrism(

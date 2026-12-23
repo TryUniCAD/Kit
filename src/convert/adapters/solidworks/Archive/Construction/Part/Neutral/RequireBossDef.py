@@ -1,3 +1,5 @@
+from typing import cast as CastValue
+
 from convert.adapters.solidworks.Archive.Construction.Part.Neutral.RequireExtrusion import (
     RequireExtrude,
 )
@@ -15,6 +17,7 @@ def RequireBossDef(
     Definition = RequireExtrude(FeatureValue)
     if (
         Definition.end_condition != ExtrudeEnd.KBlind
+        or type(CastValue(object, Definition.reversed)) is not bool
         or Definition.reversed != IsReversed
         or Definition.symmetric
     ):

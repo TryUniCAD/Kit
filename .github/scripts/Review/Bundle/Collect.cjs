@@ -196,8 +196,8 @@ const unavailable = manifest.entries.filter(
   (entry) => required.has(entry.id) && entry.unavailable,
 );
 if (request.Settings.ReviewMode === "adaptive-diff") {
-  manifest.review_scope = ScopeDiff(request);
   manifest.scoped_inputs = ScopeInputs(manifest, request, root);
+  manifest.review_scope = ScopeDiff(request, manifest.scoped_inputs);
   manifest.scoped_references = ScopeReferences(manifest, request, root);
   manifest.review_scope.generated_inputs_complete =
     manifest.scoped_inputs.complete;

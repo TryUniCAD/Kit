@@ -15,7 +15,7 @@ from convert.adapters.solidworks.Core.TypedResolved.DepthOwner import DepthOwner
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.Checks.CheckBossState import (
     CheckBossState,
 )
-from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismAtom import (
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.Checks.CheckPrismAtom import (
     CheckPrismAtom,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckPrismProf import (

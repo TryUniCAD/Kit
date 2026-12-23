@@ -1,0 +1,107 @@
+{
+  "barrel_modules_added": false,
+  "cause": "PR476 actual path policy source directory file count failures; no density gate change",
+  "expected_directory_counts_excluding_init": {
+    "src/convert/adapters/solidworks/Core": 32,
+    "src/interchange/Features": 31
+  },
+  "files": {
+    "src/convert/adapters/solidworks/Core/BindBossDims.py": {
+      "new_path": "src/convert/adapters/solidworks/Core/Dimensions/BindBossDims.py",
+      "new_sha256": "12b37824f52a049fa61f9f966d20f2517dc4ff5ab367a43e0fc1607d431cefa0",
+      "old_sha256": "12b37824f52a049fa61f9f966d20f2517dc4ff5ab367a43e0fc1607d431cefa0"
+    },
+    "src/interchange/Features/BoundHoleValues.py": {
+      "new_path": "src/interchange/Features/Hole/BoundHoleValues.py",
+      "new_sha256": "51a4994b92927f6b542d0bacec4e37d6f5a71c8d367e8638bd219d1b8e0cf6b8",
+      "old_sha256": "81213a2677dfe64d833d3d7b1444f43e05a087d577a9d5a367a2493e746bb2ff"
+    },
+    "src/interchange/Features/FeatureBoundHole.py": {
+      "new_path": "src/interchange/Features/Hole/FeatureBoundHole.py",
+      "new_sha256": "ea864b9d7fe12934cd18218942373fd69edf8b711cd601086114f9f7263e7ce1",
+      "old_sha256": "ea864b9d7fe12934cd18218942373fd69edf8b711cd601086114f9f7263e7ce1"
+    },
+    "src/interchange/Features/FeatureBoundMove.py": {
+      "new_path": "src/interchange/Features/Move/FeatureBoundMove.py",
+      "new_sha256": "917aac0c4737759257425dc670cfc9042c53021d6bd10854c819762d23254325",
+      "old_sha256": "917aac0c4737759257425dc670cfc9042c53021d6bd10854c819762d23254325"
+    },
+    "src/interchange/Features/FeatureOffsetPlane.py": {
+      "new_path": "src/interchange/Features/Planes/FeatureOffsetPlane.py",
+      "new_sha256": "09304a805590d6345c7aa5c1532f840b55eb384c4252698dcc2caeb05c34fefd",
+      "old_sha256": "09304a805590d6345c7aa5c1532f840b55eb384c4252698dcc2caeb05c34fefd"
+    },
+    "src/interchange/Features/FeatureThinExt.py": {
+      "new_path": "src/interchange/Features/Thin/FeatureThinExt.py",
+      "new_sha256": "870b08f76a15df373bdfbdd0710e7fb65b9a2d6e199fefb9fc3140aa780088e7",
+      "old_sha256": "870b08f76a15df373bdfbdd0710e7fb65b9a2d6e199fefb9fc3140aa780088e7"
+    },
+    "src/interchange/Features/HolePoseValues.py": {
+      "new_path": "src/interchange/Features/Hole/HolePoseValues.py",
+      "new_sha256": "67d3a93136bdf601ecb6af93c4cb448089192715848bd1c792d9c90cfd94672a",
+      "old_sha256": "c2f2937966fbb2ff14fda3add34f27720320b8fbff92613b37bc69b64dfa5408"
+    },
+    "src/interchange/Features/HoleSelectionValues.py": {
+      "new_path": "src/interchange/Features/Hole/HoleSelectionValues.py",
+      "new_sha256": "816d11064f33983d3cd68b54aa8a012f75c0d595598b0da78deb534e9b2c106b",
+      "old_sha256": "056cf51780a5634cb6d0142d3d8bdd2d3c8c8cc67fd3b00c490e8dc904a2e4d3"
+    },
+    "src/interchange/Features/MoveValues.py": {
+      "new_path": "src/interchange/Features/Move/MoveValues.py",
+      "new_sha256": "9a3a6ad9d6dd0e7c6c2d7c05fdc22710599e97cd51c53ba4b5a9b1008c57da38",
+      "old_sha256": "2da5b6df611ffaa72257b35d6bf3ee8134eb0b98c9ba7f58a9c93562186962a1"
+    },
+    "src/interchange/Features/OffsetPlaneValues.py": {
+      "new_path": "src/interchange/Features/Planes/OffsetPlaneValues.py",
+      "new_sha256": "1452d3c0ddc62989cb226f1aabeed4ee4fb6c99ddf9d92e6b38097f636ec0c1d",
+      "old_sha256": "b8a5f0d55d4f92cb62a28f5efae926c74a64100277d1826a2c320ddf16d6c88f"
+    },
+    "src/interchange/Features/ThinParams.py": {
+      "new_path": "src/interchange/Features/Thin/ThinParams.py",
+      "new_sha256": "2658985116b8a031aa86916b102160100bced367dd55dc9f4cd2df2d9ccb5ba0",
+      "old_sha256": "8c4f8ebffd1d9cb36b07e3c7391506a9c650170ed613e2183f4588ae5da295c9"
+    },
+    "src/interchange/Features/ThinValues.py": {
+      "new_path": "src/interchange/Features/Thin/ThinValues.py",
+      "new_sha256": "b7f44a5d8481887d2e9abcb168af0b21e9d8d630b9d871dc6d73ca220d3cf9a0",
+      "old_sha256": "5163bca6b5715e11e60661c92b9ce567e87b0dacf49fea11dfd107b902006119"
+    }
+  },
+  "historical_research_paths_modified": false,
+  "new_native_calls": 0,
+  "schema": 1,
+  "updated_production_test_import_paths": {
+    "src/convert/Formats/Fusion/Holes/ReadHoleIntent.py": "d34fbd286b59182554b0114699055a48b924693339f12977b94761696ffe2309",
+    "src/convert/Formats/Fusion/Moves/MoveSnapshot.py": "316fcaf343ec8c9f2d23cb85372dcc420da9d3ac6a648d4d8bc2ffa907db851c",
+    "src/convert/adapters/Fusion/Native/Moves/CheckMoveGraph.py": "b23209e2a0752896e25013762ba7d2338b9c3d2546110b58ef54e6c3495b1327",
+    "src/convert/adapters/freecad/Adapter.py": "d8b9a341c2b34f77d4fc4021a4bf06a21bd3150ce3116ebeaaeccf4876bfc84b",
+    "src/convert/adapters/solidworks/Core/BossProjection.py": "5ca3e3f12198389230fc7104a4bd89eeaef26c17bddd5dd600ba227020ae54f5",
+    "src/convert/adapters/solidworks/Core/Planes/BindOffsetPlane.py": "d0a446b9aba6167b3ea6a105a43594838960a33c83b49eb3951b8f0742f27eba",
+    "src/convert/adapters/solidworks/Core/Thin/BindThinBody.py": "a224d6824edc7fa617256b82919444032ba96c1b9132caac516764705d9b8866",
+    "src/convert/adapters/solidworks/Core/Thin/ProjectThinDoc.py": "df355dbe6bcbca7094fc5988eed6073eab1a89d92e9ea996893ddcce9b27d39a",
+    "src/convert/adapters/solidworks/Core/Thin/ThinGeometry.py": "217a3694adb0bff360ea1c74375b86850a5279e642c5e51358a87040e68e7dd1",
+    "src/interchange/Features/Hole/BoundHoleValues.py": "51a4994b92927f6b542d0bacec4e37d6f5a71c8d367e8638bd219d1b8e0cf6b8",
+    "src/interchange/Features/Hole/HolePoseValues.py": "67d3a93136bdf601ecb6af93c4cb448089192715848bd1c792d9c90cfd94672a",
+    "src/interchange/Features/Hole/HoleSelectionValues.py": "816d11064f33983d3cd68b54aa8a012f75c0d595598b0da78deb534e9b2c106b",
+    "src/interchange/Features/Move/MoveValues.py": "9a3a6ad9d6dd0e7c6c2d7c05fdc22710599e97cd51c53ba4b5a9b1008c57da38",
+    "src/interchange/Features/Planes/OffsetPlaneValues.py": "1452d3c0ddc62989cb226f1aabeed4ee4fb6c99ddf9d92e6b38097f636ec0c1d",
+    "src/interchange/Features/Thin/ThinParams.py": "2658985116b8a031aa86916b102160100bced367dd55dc9f4cd2df2d9ccb5ba0",
+    "src/interchange/Features/Thin/ThinValues.py": "b7f44a5d8481887d2e9abcb168af0b21e9d8d630b9d871dc6d73ca220d3cf9a0",
+    "src/interchange/__init__.py": "6d2a0472966f86be02b7c1e3662e346d4cb9b92baec74e4a30b120068beec5d3",
+    "src/interchange/document/Validation/BoundDefErrors.py": "7b256d46f8c8c599cd11d80757648592ca3f8fb51ab67794774fa76071691577",
+    "src/interchange/document/Validation/DocumentDefValidate.py": "4ff725061b3b9e154a80218ecaeb5806a19446bdc1f3a40afa7a28abb93f0dd2",
+    "src/interchange/document/Validation/OffsetPlaneGraph.py": "f9000a4e8059590608d5f4df617ca6df131d30a07a1b943fa5910f8c86c4f9a3",
+    "src/interchange/document/Validation/OffsetPlaneValidate.py": "75da382184cbd3471b6ba13dda27d96dd7d6ad364b31785cb946e21cd992b499",
+    "src/interchange/document/Validation/ThinDefErrors.py": "8bdf563b5af211889a83444c571511dc9e60f3b46eaaa2d05c69565e6c2bf166",
+    "tests/Convert/Api/HoleIntentTests.py": "a4e3104add734e2e0d0494a8d0853d8cf45eb846f2b9f802557308c6561f87d8",
+    "tests/Convert/Api/MoveNativeTests.py": "e9ab4e217cdd3487617db8c9d5b5471851f46d78c469d9e32a4f3dc6352884ae",
+    "tests/Convert/Api/MoveStrictProjectionTests.py": "25b38354f30f9c1ea98bd030e2307c3aef2a8bd28de1de06adf1cb86f4e4c44c",
+    "tests/Convert/Api/MoveStrictSourceTests.py": "f652292f3af2c2be19ad14f5470d49e7befecbd15c03e3147b249a243af46f60",
+    "tests/Convert/Geometry/ThinExtrudeTests.py": "c59225ab46c97126d689d2531a9343aa9414741463c41cb352212df338dbacfe",
+    "tests/Convert/Integration/Solidworks/OffsetPlaneReaderTests.py": "31bcb7c9a05f178cfa07d98ba992751d501269ad066ccca465f5ba50a94cdce1",
+    "tests/Interchange/Document/DocumentTests.py": "fbb4f32fb1df2dbe2e446037c82e3f29632f6d58eb6270d8765952547a0ee338",
+    "tests/Interchange/Document/OffsetPlaneModelTests.py": "9c489830f7951ed4b8ddea720e24f851b902caaae2c4bf95f1b3cd8cb7c0ad76",
+    "tests/Interchange/Document/ThinModelTests.py": "17e60ef10caeead4d219aeeef1fc615f5eae3a5701198b30e2b22e08f156d08a"
+  },
+  "wire_class_names_changed": false
+}

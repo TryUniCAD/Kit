@@ -54,7 +54,7 @@ Its SHA-256 is
 The actual Qt screen capture used `QScreen.grabWindow(native-window-id)` after
 selecting the source's existing native subwindow. A widget capture omitted the
 OpenGL viewport and was rejected; see the
-[capture gotcha](../../../Documentation/Gotchas/Conversion/Freecad/NativeWindowCapture.md).
+[capture gotcha](../../../Documentation/Gotchas/Conversion/Freecad/Runtime/NativeWindowCapture.md).
 
 These observations do not establish source rebuild health or full dependency
 expansion. The cached root contains seven solids and open surface groups;

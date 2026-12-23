@@ -1,5 +1,8 @@
 from types import MappingProxyType
 
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBodyRules import (
+    SavedBodyRules,
+)
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 # current resolved owner field order comes from proven serializer rules rather than saved programs
@@ -57,7 +60,10 @@ KDimensionFields = MappingProxyType(
         "ParallelPlaneDistanceDim_c": (
             NativeField("Base", "moFeatureDim_c.FUN_4c833f00"),
         ),
-        "ThreeDRadiusDim_c": (NativeField("Base", "moFeatureDim_c.FUN_4c833f00"),),
+        "ThreeDRadiusDim_c": SavedBodyRules(
+            (NativeField("Base", "moFeatureDim_c.FUN_4c833f00"),),
+            (NativeField("Fail", "source radius dimension requires saved context"),),
+        ),
         "dm.FUN_4bd03960": (
             NativeField("Scalar", "elem", "u32"),
             NativeField(
@@ -896,9 +902,16 @@ KDimensionFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=(
-                    NativeField("Embed", "fe0", "mgVector_c.restore"),
-                    NativeField("Embed", "fe8", "mgVector_c.restore"),
+                BodyValue=SavedBodyRules(
+                    (
+                        NativeField("Embed", "fe0", "mgVector_c.restore"),
+                        NativeField("Embed", "fe8", "mgVector_c.restore"),
+                    ),
+                    (
+                        NativeField(
+                            "Fail", "alternate moFeatureDim_c.FUN_4c833f00 Branch"
+                        ),
+                    ),
                 ),
                 ModeValue="Expression",
                 ExpressionValue=(
@@ -912,7 +925,14 @@ KDimensionFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=(NativeField("Embed", "ff0", "mgXform_c.restore"),),
+                BodyValue=SavedBodyRules(
+                    (NativeField("Embed", "ff0", "mgXform_c.restore"),),
+                    (
+                        NativeField(
+                            "Fail", "alternate moFeatureDim_c.FUN_4c833f00 Branch"
+                        ),
+                    ),
+                ),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",

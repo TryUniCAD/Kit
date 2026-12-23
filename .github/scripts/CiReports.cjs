@@ -1,4 +1,5 @@
 const Fs = require("node:fs");
+const { IsResearch } = require("./Research/SelectResearch.cjs");
 const { CiWorkflows } = require("./CiAllowlist.cjs");
 
 async function ReadReports(Github, Context, Refs, Workflows, Gate) {
@@ -72,7 +73,9 @@ async function ReadReports(Github, Context, Refs, Workflows, Gate) {
     )
       continue;
     Seen.add(Check.id);
-    const AllowedSkip = Spec.skip?.includes(Check.name);
+    const AllowedSkip =
+      Spec.skip?.includes(Check.name) ||
+      Spec.skipMatching?.some((Pattern) => Pattern.test(Check.name));
     Rows.push({
       name: Check.name,
       workflow: Run.workflow,
@@ -134,8 +137,34 @@ async function PullMergeRef(Github, Context) {
   const Current = (
     await Github.rest.pulls.get({ ...Context.repo, pull_number: Pull.number })
   ).data;
-  if (Current.head.sha === Pull.head.sha && Current.base.sha === Pull.base.sha)
-    Candidates.push(Current.merge_commit_sha);
+  if (
+    Current.state !== "open" ||
+    Current.head.sha !== Pull.head.sha ||
+    Current.base.ref !== Pull.base.ref ||
+    Current.base.repo.id !== Pull.base.repo.id
+  )
+    throw new Error("The PR target changed during merge verification");
+  const BaseSha = (
+    await Github.rest.git.getRef({
+      ...Context.repo,
+      ref: `heads/${Pull.base.ref}`,
+    })
+  ).data.object.sha;
+  if (!/^[0-9a-f]{40}$/.test(BaseSha ?? ""))
+    throw new Error("Invalid live PR base revision");
+  if (BaseSha !== Pull.base.sha) {
+    const Comparison = (
+      await Github.rest.repos.compareCommits({
+        ...Context.repo,
+        base: Pull.base.sha,
+        head: BaseSha,
+        per_page: 1,
+      })
+    ).data;
+    if (Comparison.merge_base_commit.sha !== Pull.base.sha)
+      throw new Error("The PR base history changed during merge verification");
+  }
+  Candidates.push(Current.merge_commit_sha);
   for (const Sha of new Set(Candidates)) {
     if (typeof Sha !== "string" || !/^[0-9a-f]{40}$/.test(Sha)) continue;
     let Commit;
@@ -149,9 +178,12 @@ async function PullMergeRef(Github, Context) {
     }
     if (
       Commit.parents.some((Parent) => Parent.sha === Pull.head.sha) &&
-      Commit.parents.some((Parent) => Parent.sha === Pull.base.sha)
-    )
+      Commit.parents.some((Parent) => Parent.sha === BaseSha) &&
+      Commit.parents.length === 2
+    ) {
+      Pull.base.sha = BaseSha;
       return Sha;
+    }
   }
   return null;
 }
@@ -216,7 +248,9 @@ async function NewJobFailure(Github, Context, Gate, Run, Spec) {
       if (
         Job.status !== "completed" ||
         Job.conclusion === "success" ||
-        (Job.conclusion === "skipped" && Spec.skip?.includes(Job.name))
+        (Job.conclusion === "skipped" &&
+          (Spec.skip?.includes(Job.name) ||
+            Spec.skipMatching?.some((Pattern) => Pattern.test(Job.name))))
       )
         continue;
       Gate.jobFailure = true;
@@ -263,7 +297,11 @@ async function QueueRunsSettled(Github, Context, Workflows, Gate) {
     if (
       Run.status !== "completed" &&
       (await NewJobFailure(
-        Github, Context, Gate, Run, Workflows.get(Run.path?.split("@")[0]),
+        Github,
+        Context,
+        Gate,
+        Run,
+        Workflows.get(Run.path?.split("@")[0]),
       ))
     )
       Failed = true;
@@ -288,7 +326,12 @@ async function QueueDelay(Github, Context, Core, Gate) {
   return Delay;
 }
 
-async function Aggregate({ github: Github, context: Context, core: Core }) {
+async function Aggregate({
+  github: Github,
+  context: Context,
+  core: Core,
+  codeqlResearch: CodeqlResearch = null,
+}) {
   const IsPull = ["pull_request", "pull_request_target"].includes(
     Context.eventName,
   );
@@ -303,7 +346,28 @@ async function Aggregate({ github: Github, context: Context, core: Core }) {
     IsPull,
     false,
     Context.payload.action === "opened",
+    await IsResearch(Github, Context),
   );
+  if (IsPull && CodeqlResearch !== null) {
+    if (!["true", "false"].includes(CodeqlResearch))
+      throw new Error("Missing trusted CodeQL scope verdict");
+    const Spec = Workflows.get(".github/workflows/CodeqlPullRequest.yml");
+    if (CodeqlResearch === "false") {
+      Spec.required.push(
+        ...[
+          "actions",
+          "csharp",
+          "java-kotlin",
+          "javascript-typescript",
+          "python",
+        ].flatMap((Language) => [
+          `PR CodeQL analysis (${Language})`,
+          `Publish PR CodeQL (${Language})`,
+        ]),
+      );
+      Spec.skip = [];
+    }
+  }
   const Deadline = Date.now() + 80 * 60000;
   const Gate = {};
   let Rows;
@@ -426,4 +490,4 @@ async function Aggregate({ github: Github, context: Context, core: Core }) {
   }
 }
 
-module.exports = { Aggregate };
+module.exports = { Aggregate, PullMergeRef };
