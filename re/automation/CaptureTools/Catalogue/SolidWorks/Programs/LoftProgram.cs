@@ -396,19 +396,19 @@ public sealed partial class SolidWorksCapture
         },CaptureReferences);
         return Last.ToArray();
     }
-    static bool SelectBoundaryBodyFeature(IModelDoc2 Document,ISelectionMgr Selection,string Name)
+    static bool SelectBoundaryBodyFeature(IModelDoc2 Document,ISelectionMgr Selection,string Name,bool ClearSelection=true)
     {
-        Document.ClearSelection2(true);
+        if(ClearSelection) Document.ClearSelection2(true);
         if(Selection.EnableContourSelection) Selection.EnableContourSelection=false;
         return Document.Extension.SelectByID2(Name,"BODYFEATURE",0,0,0,false,0,null,0)
             && Selection.GetSelectedObjectCount2(-1)==1;
     }
-    BoundaryFeatureObservation SelectInsertedBoundaryByName(IModelDoc2 Document,string Name,string ExpectedType,HashSet<int> Before,List<string> Attempts,BoundaryFeatureObservation[] Inventory=null)
+    BoundaryFeatureObservation SelectInsertedBoundaryByName(IModelDoc2 Document,string Name,string ExpectedType,HashSet<int> Before,List<string> Attempts,BoundaryFeatureObservation[] Inventory=null,bool ClearSelection=true)
     {
         if(String.IsNullOrEmpty(Name)) return null;
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         try {
-            if(!SelectBoundaryBodyFeature(Document,Selection,Name)) return null;
+            if(!SelectBoundaryBodyFeature(Document,Selection,Name,ClearSelection)) return null;
             var Feature=SelectedBoundaryFeature(Document,Selection,1,Attempts,Inventory:Inventory);
             var Observed=ObserveBoundaryFeature(Document,Feature,Attempts,true);
             if((Observed==null || Observed.Name!=Name || Observed.Type!=ExpectedType || Before.Contains(Observed.ID)) && Inventory!=null) {
@@ -1161,6 +1161,35 @@ public sealed partial class SolidWorksCapture
                     catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
                 }
                 if(ReturnObservation==null) {
+                    var InitialCandidates=ImmediateEnumeration.Concat(ImmediateLast).Concat(ImmediateSelected).Concat(SetupBoundaries)
+                        .Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+                    RetainBoundarySelectionSpecifications(Selection,CapturedSelections,InitialCandidates,ImmediateSelected,ResolvedSelections,SelectionAttempts);
+                    if(InitialCandidates.Select(Item=>Item.ID).Distinct().Count()==1 && InitialCandidates.All(Item=>Item.Type==ExpectedType)) {
+                        var Candidate=InitialCandidates.FirstOrDefault(Item=>!String.IsNullOrEmpty(Item.Name)
+                            && (BeforeComplete || (NotifiedNames.Contains(Item.Name) && ImmediateLast.Any(Last=>Last.ID==Item.ID))));
+                        if(Candidate!=null) {
+                            var Retained=RefreshBoundaryReference(Document,Candidate,InventoryAttempts);
+                            Recovered.Add(Retained);
+                            BoundaryFeatureObservation Selected=null;
+                            bool ContourSelection=Selection.EnableContourSelection;
+                            Selection.SuspendSelectionList();
+                            try {
+                                Selected=SelectInsertedBoundaryByName(Document,Candidate.Name,ExpectedType,Before,SelectionAttempts,InitialCandidates,ClearSelection:false);
+                            } finally {
+                                try {
+                                    if(Selection.EnableContourSelection!=ContourSelection)
+                                        Selection.EnableContourSelection=ContourSelection;
+                                } finally { Selection.ResumeSelectionList2(false); }
+                            }
+                            if(Selected!=null) {
+                                Check(Selected.ID==Candidate.ID,"Immediate BODYFEATURE selection returned a conflicting boundary identity: "+Context);
+                                Recovered.Add(Selected);
+                                if(ImmediateEnumeration.Any(Item=>Item.ID==Selected.ID && Item.Type==Selected.Type))
+                                    ImmediateEnumeration.Insert(0,Selected);
+                                InventoryAttempts.Add("Null insertion return: retained native BODYFEATURE selection before profile dependency queries: "+Selected.ID);
+                            }
+                        }
+                    }
                     var ProfileHandles=RequestedProfiles.Select(Profile=>Profile.Value)
                         .Concat(ImmediateEnumeration.Where(Item=>RequestedProfiles.Any(Profile=>Profile.Key==Item.ID)).Select(Item=>Item.Handle));
                     ImmediateDependencies=BoundaryProfileDependencies(Document,ProfileHandles,InventoryAttempts,false)
