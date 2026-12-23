@@ -1099,6 +1099,7 @@ public sealed partial class SolidWorksCapture
             bool TopLevelProvesInsertion=false;
             BoundaryFeatureObservation ReturnObservation;
             BoundaryFeatureObservation[] ImmediateLast=new BoundaryFeatureObservation[0];
+            BoundaryFeatureObservation[] ImmediateDependencies=new BoundaryFeatureObservation[0];
             var SelectionState=new List<Dictionary<string,object>>();
             var ImmediateSelected=new List<BoundaryFeatureObservation>();
             var SelectionAttempts=new List<string>();
@@ -1159,6 +1160,19 @@ public sealed partial class SolidWorksCapture
                             && RetainsExistingBoundaries(PreviousBoundaries,ImmediateEnumeration);
                     } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
                     catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+                }
+                if(ReturnObservation==null) {
+                    var ProfileHandles=RequestedProfiles.Select(Profile=>Profile.Value)
+                        .Concat(ImmediateEnumeration.Where(Item=>RequestedProfiles.Any(Profile=>Profile.Key==Item.ID)).Select(Item=>Item.Handle));
+                    ImmediateDependencies=BoundaryProfileDependencies(Document,ProfileHandles,InventoryAttempts,false)
+                        .Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+                    bool DependenciesAgree=ImmediateDependencies.All(Item=>ImmediateEnumeration.Any(Candidate=>Candidate.ID==Item.ID && Candidate.Type==Item.Type));
+                    if(!DependenciesAgree) {
+                        ImmediateInventoryComplete=false;
+                        EnumeratedImmediately=false;
+                        InventoryAttempts.Add("Immediate profile dependencies exposed boundary identities absent from GetFeatures");
+                    }
+                    ImmediateEnumeration.InsertRange(0,ImmediateDependencies);
                 }
                 for(int Index=0;Index<ImmediateSelected.Count;Index++)
                     ImmediateSelected[Index]=RefreshBoundaryReference(Document,ImmediateSelected[Index],SelectionAttempts);
@@ -1352,7 +1366,6 @@ public sealed partial class SolidWorksCapture
             if(Named==null && ReturnObservation==null && EstablishedInsertion)
                 Named=NameInsertedBoundary(Document,ImmediateCandidates,ExpectedType,FeatureName,RequestedProfiles,true,InventoryAttempts,Recovered);
             if(Selection.EnableContourSelection) Selection.EnableContourSelection=false;
-            var ImmediateDependencies=new BoundaryFeatureObservation[0];
             if(ReturnObservation==null && ImmediateCandidates.Length==0) {
                 ImmediateDependencies=BoundaryProfileDependencies(Document,RequestedProfiles.Select(Profile=>Profile.Value),InventoryAttempts,true)
                     .Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
