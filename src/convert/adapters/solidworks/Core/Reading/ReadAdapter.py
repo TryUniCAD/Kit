@@ -379,7 +379,10 @@ from convert.adapters.solidworks.Core.Partition.PartTopology import (
     PartTopology,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
-from convert.adapters.solidworks.Core.Partition.BindBodyFolder import BindBodyFolder
+from convert.adapters.solidworks.Core.Partition.BindBodyFolder import (
+    BaseBodyAtom,
+    BindBodyFolder,
+)
 from convert.adapters.solidworks.Core.Partition.BuildPartBody import (
     BuildPartBody,
 )
@@ -643,7 +646,9 @@ def PartBodyValue(
     Payloads: tuple[BrepPayload, ...],
     DerivedBrep: BrepModel | None = None,
 ) -> DesignBody:
-    BodyFeature = LocalOwner or SolidBody(Model.features)
+    BodyFeature = LocalOwner or (
+        None if BaseBodyAtom(Model) is not None else SolidBody(Model.features)
+    )
     SavedProof = SavedBodyProof(Model, ActivePart, FinalFeature)
     BodyValue = BuildPartBody(
         KPartBodyId,
@@ -2716,14 +2721,10 @@ def LegacyPartModel(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
     if ConfigData is None or Resolved is None:
         return Model
     ListCount = int.from_bytes(Resolved[4:6], "little")
-    if (
-        ListCount in (18, 19)
-        and not any(Sketch.TypedLines is not None for Sketch in Model.sketches)
-        and not (
-            len(Model.sketches) == 1
-            and (Profiles := Model.sketches[0].profiles)
-            and all(Profile.kind == "circle" for Profile in Profiles)
-        )
+    if ListCount in (18, 19) and not (
+        len(Model.sketches) == 1
+        and (Profiles := Model.sketches[0].profiles)
+        and all(Profile.kind == "circle" for Profile in Profiles)
     ):
         Model = ReadRectSupport(
             Model,
@@ -2807,7 +2808,33 @@ def NativePartModel(
     return (
         Model
         if SelectedStream == KitResolvedStream
-        else WithTypedNative(Model, Archive)
+        else WithRectModel(WithTypedNative(Model, Archive), Archive)
+    )
+
+
+# the typed rectangle owner binds before every reader lane so body folders and support proofs see it
+def WithRectModel(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
+    ConfigId = Model.active_configuration_id
+    Generation = ContainerMo(Archive.streams)
+    if ConfigId is None or Generation != KConfigGen:
+        return Model
+    Config = f"Contents/Config-{ConfigId}"
+    ConfigData = Archive.get(Config)
+    Resolved = Archive.get(f"{Config}-ResolvedFeatures")
+    if (
+        ConfigData is None
+        or Resolved is None
+        or int.from_bytes(Resolved[4:6], "little") not in (18, 19)
+        or any(Sketch.rectangle is not None for Sketch in Model.sketches)
+        or (
+            len(Model.sketches) == 1
+            and (Profiles := Model.sketches[0].profiles)
+            and all(Profile.kind == "circle" for Profile in Profiles)
+        )
+    ):
+        return Model
+    return ReadRectSupport(
+        Model, ConfigData, Resolved, Generation, Archive.get(Config + "-ModelHeader")
     )
 
 

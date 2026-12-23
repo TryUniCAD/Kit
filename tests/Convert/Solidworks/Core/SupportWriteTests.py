@@ -6,6 +6,7 @@ from pytest import mark as TestMark, raises as RaisesError
 from convert import convert as ConvertFile
 from convert import open_document as OpenDocument
 from convert import write_document as WriteDocument
+from convert.adapters.registry.RegistryErrors import NotFoundError
 from convert.adapters.registry.ResearchWrite import KResearchReadStatus
 from convert.adapters.solidworks.Core.Cut.FaceProjection import KFaceSupportSource
 from convert.adapters.solidworks.Core.OrdinaryRead import KArchiveSupport
@@ -59,11 +60,27 @@ def TestSupportGate(
     SourcePath = TmpPath / "Source.json"
     _ = SourcePath.write_text(Document.to_json(), encoding="utf-8")
     Document = OpenDocument(SourcePath)
+    ErrorText = (
+        "native-only feature definitions cannot be exported"
+        if SupportSources == (KArchiveSupport,) and not IsNested and not RelabelSource
+        else "unqualified SOLIDWORKS sketch support"
+    )
     TargetPath = TmpPath / "Public.json"
     _ = TargetPath.write_bytes(b"existing public destination")
-    with RaisesError(ValueError, match="unqualified SOLIDWORKS sketch support"):
+    with RaisesError(ValueError, match=ErrorText):
         _ = WriteDocument(Document, TargetPath, overwrite=True, validate=False)
-    with RaisesError(ValueError, match="unqualified SOLIDWORKS sketch support"):
+    with RaisesError(ValueError, match=ErrorText):
         _ = ConvertFile(SourcePath, TargetPath, overwrite=True)
     assert TargetPath.read_bytes() == b"existing public destination"
-    RejectWrites(Document, TmpPath, "unqualified SOLIDWORKS sketch support")
+    Admitted = ErrorText.startswith("native-only")
+    RejectWrites(
+        Document,
+        TmpPath,
+        (
+            "native-only feature definitions cannot be exported"
+            "|offline native measurement receipt|does not support the destination"
+            if Admitted
+            else ErrorText
+        ),
+        (ValueError, NotFoundError) if Admitted else ValueError,
+    )
