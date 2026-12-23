@@ -175,7 +175,10 @@ public sealed partial class SolidWorksCapture
             finally { Close(Document); }
             Check(Hash(PathValue)==TextValue(Saved,"sha256"),"Document bytes changed on reopen");
         }
-        Observed["reopened_files"]=Reopened; if(TextValue(configuredCase,"document_kind")=="assembly") MapValue(Observed["assembly_mate_identity"])["reopened_files"]=MateReopened; MarkStage("healthy_control_after"); Observed["healthy_control_after"]=Control("after");
+        Observed["reopened_files"]=Reopened;
+        if(TextValue(configuredCase,"document_kind")=="assembly") MapValue(Observed["assembly_mate_identity"])["reopened_files"]=MateReopened;
+        MarkStage("healthy_control_after");
+        Observed["healthy_control_after"]=Control("after");
         MarkStage("receipt_publication"); string Measurements=DocumentChild(DirectoryName,"measurements.json");
         var Binary=System.Diagnostics.Process.GetProcessById(app.GetProcessID()).MainModule.FileVersionInfo.FileVersion;
         Write(Measurements,Row("recipe_id",Recipe,"document_kind",TextValue(configuredCase,"document_kind"),"application","SOLIDWORKS 2026","exact_application_build",app.RevisionNumber(),"executable_file_version",Binary,"specifications_sha256",Hash(DocumentChild(DocumentChild(DocumentChild(repo,"re"),"automation"),"FeatureRecipeSpecs.json")),"authoring_process_id",First["authoring_process_id"],"reopen_process_id",app.GetProcessID(),"observations",Observed,"saves",Saves,"errors",new object[0]));

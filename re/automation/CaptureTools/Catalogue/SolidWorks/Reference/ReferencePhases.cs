@@ -22,7 +22,8 @@ public sealed partial class SolidWorksCapture
             Check(ReferenceRecipes.Contains(Recipe) && new[]{"discovery","holdout"}.Contains(TextValue(Case,"split")),"Unbound reference recipe or split");
             var Params=MapValue(Case["parameters"]); var Names=new List<string> {"seed_width_mm","seed_depth_mm","seed_height_mm"};
             if(Recipe=="plane-tangent" || Recipe=="plane-projected") Names=new List<string>{"seed_radius_mm","seed_height_mm"};
-            if(Recipe=="plane-offset") Names.Add("offset_mm"); if(Recipe=="plane-angle") Names.Add("angle_deg");
+            if(Recipe=="plane-offset") Names.Add("offset_mm");
+            if(Recipe=="plane-angle") Names.Add("angle_deg");
             Check(Params.Keys.OrderBy(Name=>Name).SequenceEqual(Names.OrderBy(Name=>Name)),"Unexpected reference parameter fields");
             var Edit=MapValue(Case["edit"]); Check(Edit.Count==2 && Edit.ContainsKey("parameter") && Edit.ContainsKey("value"),"Invalid reference edit fields");
             string Edited=TextValue(Edit,"parameter"); Check(Params.ContainsKey(Edited),"Reference edit has no native owner");
