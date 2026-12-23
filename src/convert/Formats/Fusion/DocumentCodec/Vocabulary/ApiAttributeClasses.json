@@ -1,0 +1,205 @@
+[
+  {
+    "ClassGuid": "8D1CF8AB-CC88-4CBA-957B-CE70ED893F1E",
+    "BaseGuid": "98542EB9-A4F2-4137-A808-DBB5B3CD6159",
+    "SchemaVersion": 0,
+    "Members": [],
+    "IsValue": false,
+    "NameValue": "APIAttributeAssetRoot",
+    "ClassSpace": "EntityTracking"
+  },
+  {
+    "ClassGuid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A",
+    "BaseGuid": "98542EB9-A4F2-4137-A808-DBB5B3CD6159",
+    "SchemaVersion": 0,
+    "Members": [
+      {
+        "FieldName": "owners",
+        "ValueType": {
+          "KindValue": "sequence",
+          "Arguments": [
+            {
+              "KindValue": "ref",
+              "ClassGuid": "D77FB9D3-4981-418D-B38D-42D1EB0A804A"
+            }
+          ]
+        },
+        "IsSaved": true
+      },
+      {
+        "FieldName": "parent",
+        "ValueType": {
+          "KindValue": "ref",
+          "ClassGuid": "98542EB9-A4F2-4137-A808-DBB5B3CD6159"
+        },
+        "IsSaved": true
+      }
+    ],
+    "IsValue": false,
+    "NameValue": "APIAttributes",
+    "ClassSpace": "EntityTracking"
+  },
+  {
+    "ClassGuid": "D77FB9D3-4981-418D-B38D-42D1EB0A804A",
+    "BaseGuid": "98542EB9-A4F2-4137-A808-DBB5B3CD6159",
+    "SchemaVersion": 0,
+    "Members": [
+      {
+        "FieldName": "attributes",
+        "ValueType": {
+          "KindValue": "sequence",
+          "Arguments": [
+            {
+              "KindValue": "ref",
+              "ClassGuid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A"
+            }
+          ]
+        },
+        "IsSaved": true
+      },
+      {
+        "FieldName": "parent",
+        "ValueType": {
+          "KindValue": "ref",
+          "ClassGuid": "D77FB9D4-4981-418D-B38D-42D1EB0A804A"
+        },
+        "IsSaved": true
+      }
+    ],
+    "IsValue": false,
+    "NameValue": "APIAttributeOwner",
+    "ClassSpace": "EntityTracking"
+  },
+  {
+    "ClassGuid": "10A0C147-A5CF-4EE0-98A4-CAB6DE438138",
+    "BaseGuid": "D77FB9D3-4981-418D-B38D-42D1EB0A804A",
+    "SchemaVersion": 0,
+    "Members": [
+      {
+        "FieldName": "owningRootEntityName",
+        "ValueType": {
+          "KindValue": "ascii"
+        },
+        "IsSaved": true
+      }
+    ],
+    "IsValue": false,
+    "NameValue": "APIAssetAttributeOwner",
+    "ClassSpace": "EntityTracking"
+  },
+  {
+    "ClassGuid": "9B42FB65-459B-4A8C-B1C1-C1C824450C79",
+    "BaseGuid": "D77FB9D3-4981-418D-B38D-42D1EB0A804A",
+    "SchemaVersion": 0,
+    "Members": [
+      {
+        "FieldName": "owningObjectPath",
+        "ValueType": {
+          "KindValue": "ref",
+          "ClassGuid": "98542EB9-A4F2-4137-A808-DBB5B3CD6159"
+        },
+        "IsSaved": true
+      },
+      {
+        "FieldName": "owningObjectType",
+        "ValueType": {
+          "KindValue": "ascii"
+        },
+        "IsSaved": true
+      }
+    ],
+    "IsValue": false,
+    "NameValue": "APIEntityAttributeOwner",
+    "ClassSpace": "EntityTracking"
+  },
+  {
+    "ClassGuid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A",
+    "BaseGuid": "98542EB9-A4F2-4137-A808-DBB5B3CD6159",
+    "SchemaVersion": 1,
+    "Members": [
+      {
+        "FieldName": "group",
+        "ValueType": {
+          "KindValue": "utf16"
+        },
+        "IsSaved": true
+      },
+      {
+        "FieldName": "isCopied",
+        "ValueType": {
+          "KindValue": "bool"
+        },
+        "IsSaved": true
+      },
+      {
+        "FieldName": "name",
+        "ValueType": {
+          "KindValue": "utf16"
+        },
+        "IsSaved": true
+      },
+      {
+        "FieldName": "owner",
+        "ValueType": {
+          "KindValue": "ref",
+          "ClassGuid": "D77FB9D3-4981-418D-B38D-42D1EB0A804A"
+        },
+        "IsSaved": true
+      },
+      {
+        "FieldName": "value",
+        "ValueType": {
+          "KindValue": "utf8"
+        },
+        "IsSaved": true
+      }
+    ],
+    "IsValue": false,
+    "NameValue": "APIAttribute",
+    "ClassSpace": "EntityTracking"
+  },
+  {
+    "ClassGuid": "D77FB9D5-4981-418D-B38D-42D1EB0A804A",
+    "BaseGuid": "98542EB9-A4F2-4137-A808-DBB5B3CD6159",
+    "SchemaVersion": 0,
+    "Members": [
+      {
+        "FieldName": "attributes",
+        "ValueType": {
+          "KindValue": "sequence",
+          "Arguments": [
+            {
+              "KindValue": "pair",
+              "Arguments": [
+                {
+                  "KindValue": "utf16"
+                },
+                {
+                  "KindValue": "sequence",
+                  "Arguments": [
+                    {
+                      "KindValue": "pair",
+                      "Arguments": [
+                        {
+                          "KindValue": "utf16"
+                        },
+                        {
+                          "KindValue": "ref",
+                          "ClassGuid": "D77FB9D2-4981-418D-B38D-42D1EB0A804A"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "IsSaved": true
+      }
+    ],
+    "IsValue": false,
+    "NameValue": "APIAttributeLookupTable",
+    "ClassSpace": "EntityTracking"
+  }
+]

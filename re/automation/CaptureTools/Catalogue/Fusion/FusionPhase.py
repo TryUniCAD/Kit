@@ -68,12 +68,15 @@ def OwnDesignMut(Helper, Owned):
 
 
 # local development workers author and measure requested geometry outside production conversion paths
-def RunFusionPhase(PlanPath, PlanHash, Phase, Plan, Sources):
-    if Phase not in ("a", "b") or sys.platform != "darwin":
+def RunFusionPhase(PlanPath, PlanHash, Phase, Plan, Sources, ProcessReader=None):
+    Windows = sys.platform == "win32" and callable(ProcessReader)
+    if Phase not in ("a", "b") or not (sys.platform == "darwin" or Windows):
         raise RuntimeError(
-            "parameterized fusion native phases require an admitted macos fusion host"
+            "parameterized fusion native phases require an admitted native process identity"
         )
     Fresh = LoadFusionTool(KFusionInputs["fresh_process"], Sources["fresh_process"])
+    if Windows:
+        Fresh["process_info"] = ProcessReader
     Helper = LoadFusionTool(KFusionInputs["helper"], Sources["helper"])
     Bindings = LoadFusionTool(KFusionInputs["bindings"], Sources["bindings"])
     Helper["capture_sketch_bindings"] = Bindings["capture_sketch_bindings"]

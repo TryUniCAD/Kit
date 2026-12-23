@@ -20,9 +20,14 @@ from interchange.Payloads.PayloadRecord import BrepPayload
 from interchange.Features.FeatureAngleRev import AngularRevolve
 from interchange.Features.FeatureBoundPlane import BoundDatum
 from interchange.Features.FeatureBoundScale import BoundScale
+from interchange.Features.Move.FeatureBoundMove import BoundMove
+from interchange.Features.Hole.FeatureBoundHole import BoundHole
+from interchange.Features.Thin.FeatureThinExt import ThinExtrude
+from interchange.Features.Planes.FeatureOffsetPlane import OffsetPlane
 from interchange.Features.FeatureDistExt import DistanceExtrude
 from interchange.Features.Distance.DistanceCut import DistanceCut
 from interchange.Features.Offsets.FaceOffset import FaceOffset
+from interchange.Features.Fillets.RadiusFillet import RadiusFillet
 from interchange.Features.FeaturePlaneExt import PlaneExtrude
 from interchange.Features.FeaturePlaneRev import PlaneRevolve
 from interchange.serialization.Deserialize import FromData
@@ -85,9 +90,14 @@ def CheckRegistry() -> None:
             AngularRevolve,
             BoundDatum,
             BoundScale,
+            BoundMove,
+            BoundHole,
+            ThinExtrude,
+            OffsetPlane,
             DistanceExtrude,
             DistanceCut,
             FaceOffset,
+            RadiusFillet,
             PlaneExtrude,
             PlaneRevolve,
         )

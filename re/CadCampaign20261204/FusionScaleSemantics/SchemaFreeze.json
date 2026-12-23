@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "candidate_sha256": "5ab85e259dbd9d76476ff536c2dbd2cb7c22d8fe2d54d2ad69165cd4a4976c60",
+  "fields": [
+    "cacheScaleFactor",
+    "refPoint",
+    "scaleFactor",
+    "scaled",
+    "sketchTrackingRef",
+    "uniformScaling",
+    "xScaleFactor",
+    "yScaleFactor",
+    "zScaleFactor"
+  ],
+  "reflection_sha256": "54d93410a407ff808e5824c5ad797bf63fa89b3686e15be848960ca49ba4a161",
+  "rejected_candidate": {
+    "path": "SchemaRejectedCandidate.json",
+    "sha256": "702f53feb509e4a745250f21abd59aaa229cc46b20fc06db73886e958bedfe05",
+    "reason": "initial unexercised empty-vector target guessed as ComponentDataRef; public metadata proves declared EntityDataRef5A1BF548; corrected before8archive acceptance"
+  },
+  "scope": "exactsaved DcScaleFeature3, no production AuthorSchemas admission"
+}

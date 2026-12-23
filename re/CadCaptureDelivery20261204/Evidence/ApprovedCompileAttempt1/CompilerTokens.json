@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "native_calls": 0,
+  "read_only_existing_log": true,
+  "stderr_sha256": "b1127e634748eec705efc101a4ea4474782e508969c487bfc715ba63c5acd81a",
+  "compiler_error_codes": [],
+  "source_locations": [],
+  "known_exception_identifiers": [],
+  "known_diagnostic_identifiers": [],
+  "known_authored_source_symbols": [],
+  "unicode_nul_count": 0,
+  "private_error_text_returned": false
+}

@@ -3,7 +3,9 @@ from types import MappingProxyType
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.LocalBodyBranch import (
     LocalBodyBranch,
 )
-
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBodyRules import (
+    SavedBodyRules,
+)
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 # current resolved owner field order comes from proven serializer rules rather than saved programs
@@ -34,9 +36,12 @@ KBodyFields = MappingProxyType(
                     NativeField(
                         "Branch",
                         "",
-                        BodyValue=(
-                            LocalBodyBranch(
-                                NativeField("Embed", "f528", "rf.suObArray"),
+                        BodyValue=SavedBodyRules(
+                            (NativeField("Embed", "f528", "rf.suObArray"),),
+                            (
+                                LocalBodyBranch(
+                                    NativeField("Embed", "f528", "rf.suObArray"),
+                                ),
                             ),
                         ),
                         ModeValue="Expression",
@@ -51,8 +56,9 @@ KBodyFields = MappingProxyType(
                     NativeField(
                         "Branch",
                         "",
-                        BodyValue=(
-                            NativeField("Fail", "alternate moAtomFeature_c Branch"),
+                        BodyValue=SavedBodyRules(
+                            (NativeField("Embed", "f530", "rf.suObArray"),),
+                            (NativeField("Fail", "alternate moAtomFeature_c Branch"),),
                         ),
                         ModeValue="Expression",
                         ExpressionValue=(
@@ -102,39 +108,73 @@ KBodyFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                OtherValue=(
-                    NativeField(
-                        "Branch",
-                        "",
-                        OtherValue=(
-                            NativeField(
-                                "Array",
-                                "f498",
-                                "i32",
-                                BodyValue=(
-                                    LocalBodyBranch(
-                                        NativeField("Scalar", "v", "i32"),
-                                    ),
+                OtherValue=SavedBodyRules(
+                    (
+                        NativeField(
+                            "Branch",
+                            "",
+                            OtherValue=(
+                                NativeField(
+                                    "Array",
+                                    "f498",
+                                    "i32",
+                                    BodyValue=(NativeField("Scalar", "v", "i32"),),
+                                    CountValue="n494",
+                                    ModeValue="Positive",
                                 ),
-                                CountValue="n494",
-                                ModeValue="Positive",
+                            ),
+                            ModeValue="Expression",
+                            ExpressionValue=(
+                                "compare",
+                                ("NotEq",),
+                                (
+                                    "BitAnd",
+                                    (
+                                        "lookup_or",
+                                        ("context",),
+                                        ("literal", "conditions"),
+                                        ("literal", 0),
+                                    ),
+                                    ("literal", 8192),
+                                ),
+                                ("literal", 0),
                             ),
                         ),
-                        ModeValue="Expression",
-                        ExpressionValue=(
-                            "compare",
-                            ("NotEq",),
-                            (
-                                "BitAnd",
-                                (
-                                    "lookup_or",
-                                    ("context",),
-                                    ("literal", "conditions"),
-                                    ("literal", 0),
+                    ),
+                    (
+                        NativeField(
+                            "Branch",
+                            "",
+                            OtherValue=(
+                                NativeField(
+                                    "Array",
+                                    "f498",
+                                    "i32",
+                                    BodyValue=(
+                                        LocalBodyBranch(
+                                            NativeField("Scalar", "v", "i32")
+                                        ),
+                                    ),
+                                    CountValue="n494",
+                                    ModeValue="Positive",
                                 ),
-                                ("literal", 8192),
                             ),
-                            ("literal", 0),
+                            ModeValue="Expression",
+                            ExpressionValue=(
+                                "compare",
+                                ("NotEq",),
+                                (
+                                    "BitAnd",
+                                    (
+                                        "lookup_or",
+                                        ("context",),
+                                        ("literal", "conditions"),
+                                        ("literal", 0),
+                                    ),
+                                    ("literal", 8192),
+                                ),
+                                ("literal", 0),
+                            ),
                         ),
                     ),
                 ),
@@ -174,7 +214,10 @@ KBodyFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=(NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+                BodyValue=SavedBodyRules(
+                    (NativeField("Embed", "f4a8", "moBodyChooser_c"),),
+                    (NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+                ),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",
@@ -188,7 +231,10 @@ KBodyFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=(NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+                BodyValue=SavedBodyRules(
+                    (NativeField("Embed", "f4b0", "moBodyChooser_c"),),
+                    (NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+                ),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",
@@ -202,7 +248,10 @@ KBodyFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=(NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+                BodyValue=SavedBodyRules(
+                    (NativeField("Embed", "f4c0", "moBodyChooser_c"),),
+                    (NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+                ),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",
@@ -246,12 +295,20 @@ KBodyFields = MappingProxyType(
                     NativeField(
                         "Branch",
                         "",
-                        BodyValue=(
-                            LocalBodyBranch(
+                        BodyValue=SavedBodyRules(
+                            (
                                 NativeField("Node", "f3d0", "moPMarkRecord_c"),
                                 NativeField("Scalar", "f3c0", "i32"),
                                 NativeField("Scalar", "f3c8", "i32"),
                                 NativeField("Scalar", "f580", "i32"),
+                            ),
+                            (
+                                LocalBodyBranch(
+                                    NativeField("Node", "f3d0", "moPMarkRecord_c"),
+                                    NativeField("Scalar", "f3c0", "i32"),
+                                    NativeField("Scalar", "f3c8", "i32"),
+                                    NativeField("Scalar", "f580", "i32"),
+                                ),
                             ),
                         ),
                         ModeValue="Expression",

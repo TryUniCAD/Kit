@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "capture_source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "native_truth_sha256": "f9b0c47a297d6d1b4587f0358e6036579b3509f25effcd2b6d85b774d2822dc4",
+  "batches": [
+    {
+      "batch": 1,
+      "report": "NativeReport-18ee1928.json",
+      "report_sha256": "9964d544d5d7355e156025774adcefc735b83676a74d241d361e4677854b60d8",
+      "verification": "re/CadCampaign20261204/SolidWorksResume/Batch1Verification.json",
+      "verification_sha256": "2b4f6b84349662f3c2c674cc973fb5afda5d7f96d4fa586c4fbe5b0ae66ff2f3",
+      "bundles": [
+        {
+          "sha256": "7ee99d7dd1634defd033410f3cfb53f57c7c045401443cad1f2c05f069b55abd",
+          "size_bytes": 548746,
+          "archives": 10,
+          "recipe": "extrude-two-direction",
+          "configuration_sha256": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908"
+        }
+      ],
+      "decode_results": [
+        {
+          "name": "7c6d3ae1e8b7efe91d0f22cc2cc943f6ef16093070fb9b27805667b8b17e064f",
+          "sha256": "7c6d3ae1e8b7efe91d0f22cc2cc943f6ef16093070fb9b27805667b8b17e064f",
+          "size_bytes": 62991
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "report": "NativeReport-Batch2.json",
+      "report_sha256": "bbb3059224d988e79d5530c6482e1f70c1f7d6de51b45a41ce93cca87a9e150f",
+      "verification": "re/CadCampaign20261204/SolidWorksResume/Batch2Verification.json",
+      "verification_sha256": "9ef952eec00f79ada23c352117b6c29587b9a5b92fa9e3dc56a521135a2fb648",
+      "bundles": [
+        {
+          "sha256": "ac8f767527c855b196bb9331befeace2b188d10a4cac6ab6fe81d2fd7bb6c1f8",
+          "size_bytes": 548121,
+          "archives": 10,
+          "recipe": "extrude-two-direction",
+          "configuration_sha256": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35"
+        }
+      ],
+      "decode_results": [
+        {
+          "name": "4455d107728014189b03cf761a05636416f6dbf65a5b947af1c05af06a56317a",
+          "sha256": "4455d107728014189b03cf761a05636416f6dbf65a5b947af1c05af06a56317a",
+          "size_bytes": 62988
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "report": "NativeReport-Batch3.json",
+      "report_sha256": "48115500181fbc9e1b67b4d0cafe36aea217d122fd3b37f19797ab2686a18bf4",
+      "verification": "re/CadCampaign20261204/SolidWorksResume/Batch3Verification.json",
+      "verification_sha256": "96e03dbdc2069741f9c72cb32973a4c649fd9e54a1afeb16c10740c38a8d9642",
+      "bundles": [
+        {
+          "sha256": "d83b6b22dc9b4ae3bfbe4382f4bfc2e60200e9574ecd68bdd7b2ca4663c47650",
+          "size_bytes": 549099,
+          "archives": 10,
+          "recipe": "extrude-two-direction",
+          "configuration_sha256": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665"
+        }
+      ],
+      "decode_results": [
+        {
+          "name": "9b7e79be920ec63b830c9fd74567736dbb602a1d7344df17376da0e4e487e3b1",
+          "sha256": "9b7e79be920ec63b830c9fd74567736dbb602a1d7344df17376da0e4e487e3b1",
+          "size_bytes": 62988
+        }
+      ]
+    }
+  ],
+  "expected_cases": 3,
+  "expected_archives": 30,
+  "production_acceptance": "not_established"
+}

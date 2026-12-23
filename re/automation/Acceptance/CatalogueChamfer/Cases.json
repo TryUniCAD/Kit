@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "solidworks",
+      "feature": "family:chamfer:angle-distance-chamfer",
+      "parameters": {
+        "distance_mm": 0.5
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:chamfer:angle-distance-chamfer",
+      "parameters": {
+        "distance_mm": 2
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:chamfer:angle-distance-chamfer",
+      "parameters": {
+        "distance_mm": 2.75
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:chamfer:angle-distance-chamfer",
+      "parameters": {
+        "distance_mm": 5
+      }
+    }
+  ]
+}

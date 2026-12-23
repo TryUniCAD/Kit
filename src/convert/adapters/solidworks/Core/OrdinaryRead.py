@@ -99,12 +99,16 @@ def AttachRectPlane(
 
 # existing imports keep their compatibility path when the archive shape is outside the typed scope
 def ReadRectSupport(
-    Model: NativeModel, ConfigData: bytes, Resolved: bytes, Generation: int | None
+    Model: NativeModel,
+    ConfigData: bytes,
+    Resolved: bytes,
+    Generation: int | None,
+    HeaderData: bytes | None = None,
 ) -> NativeModel:
     if Generation != KConfigGen or not ConfigData:
         return Model
     try:
-        Parsed = ReadRectPart(ConfigData, Resolved, Generation)
+        Parsed = ReadRectPart(ConfigData, Resolved, Generation, HeaderData=HeaderData)
     except (ArchiveError, StructError):
         return Model
     return AttachRectBoss(AttachRectPlane(Model, Parsed), Parsed)

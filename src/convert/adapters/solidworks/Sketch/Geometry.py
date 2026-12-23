@@ -19,7 +19,7 @@ from convert.adapters.solidworks.Sketch.Relations import ReadDims, ReadRelations
 KAxisRelations = {4: "horizontal", 5: "vertical"}
 
 
-# axis relations must match a unique serialized line within this sketch
+# line handles select saved roster slots before resolving stable native identities
 def BindRelations(
     Cursor: SketchArchive, Relations: list[KRelationRow], Lines: list[KLineRow]
 ) -> list[SketchRelation]:
@@ -36,7 +36,9 @@ def BindRelations(
         RequireArch(
             TypeValue in KAxisRelations, True, "supported one-member relation type"
         )
-        Segment = Segments[Handle[0]]
+        RequireArch(0 <= Handle[0] < len(Lines), True, "line slot in its sketch")
+        Segment = Lines[Handle[0]]
+        RequireArch(Segment[1] >= 0, True, "relation targets a projected line")
         Records.append(
             {
                 "start": Start,

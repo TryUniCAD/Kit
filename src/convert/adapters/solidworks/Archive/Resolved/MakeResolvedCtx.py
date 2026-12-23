@@ -16,6 +16,12 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedSchemas
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedVirtuals import (
     KResolvedVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayouts import (
+    KSavedAuxTypes,
+    KSavedLayouts,
+    KSavedSchemas,
+    KSavedVirtuals,
+)
 from convert.adapters.solidworks.Archive.Bodies.NewBodyUsage import NewBodyUsage
 from convert.adapters.solidworks.Archive.Maps.MapSnapshot import MapSnapshot
 from convert.adapters.solidworks.Archive.Resolved.FindModelRoot import FindModelRoot
@@ -27,6 +33,8 @@ def MakeResolvedCtx(
     SeedValue: MapSnapshot,
     LinkContext: Mapping[str, int],
     UsageValue: BodyUsage | None,
+    *,
+    ReadSource: bool = False,
 ) -> BodyContext:
     UsageValue = NewBodyUsage(VersionValue, UsageValue)
     if set(LinkContext) != {
@@ -46,18 +54,27 @@ def MakeResolvedCtx(
         raise BodyUnsupported(
             "resolved context does not match the inherited ordinary model"
         )
-    if LinkContext["cmgr_f658"] == 1:
+    SuffixValue = LinkContext["cmgr_f658"]
+    if SuffixValue == 1 and not ReadSource:
         CheckImpScope(VersionValue, OwnerValue)
-    elif LinkContext["cmgr_f658"] != 0:
+    elif SuffixValue not in (0, 1):
         raise BodyUnsupported(
             "ordinary resolved graph has an unsupported manager suffix"
         )
+    LayoutValues = KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts
+    if SuffixValue == 1 and not ReadSource:
+        MappingName = "moPartConfiguration_c.SerializeMBSMDataObjects"
+        LayoutValues = {**LayoutValues, MappingName: KSavedLayouts[MappingName]}
     return BodyContext(
         VersionValue,
-        KResolvedLayouts,
-        KResolvedVirtuals,
-        KResolvedSchemas,
+        LayoutValues,
+        KResolvedVirtuals | KSavedVirtuals if ReadSource else KResolvedVirtuals,
+        (
+            KResolvedSchemas | KSavedSchemas | KSavedAuxTypes
+            if ReadSource
+            else KResolvedSchemas
+        ),
         UsageValue,
-        FlagsValue=dict(LinkContext),
+        FlagsValue={**LinkContext, "resolved_saved_layout": int(ReadSource)},
         PartRootValue=OwnerValue,
     )

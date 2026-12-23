@@ -1,0 +1,20 @@
+{
+  "task_head": "d722576a7f6b9aea2a0aed1b094da9665a6d0d3e",
+  "integration_base": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+  "decoded_sdk_revision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+  "archive_sha256": "8ec00c0f4ffd08dec7d26118d6abd4ace2e1336c75abb9ad1801d7122f73e69b",
+  "archive_unchanged": true,
+  "conflicted_inputs": [
+    "Documentation/Planning/PullRequests.json"
+  ],
+  "generated_views": "Regenerated from combined source records with the unchanged trusted builder",
+  "upstream_changes": "PR461 resident research-reader/session tooling, CI coverage and planning; no rerun of that newer research workflow is claimed",
+  "history": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json",
+  "verification": "Combined planning generation and --check passed; full-tree path policy passed; decoded archive SHA-256 unchanged; current-head CI/review required after publication",
+  "planning_history_validation": {
+    "union_records": 133,
+    "differing_records_preserved": 102,
+    "both_observations_exact": true
+  },
+  "trusted_builder_dependencies_unchanged": true
+}

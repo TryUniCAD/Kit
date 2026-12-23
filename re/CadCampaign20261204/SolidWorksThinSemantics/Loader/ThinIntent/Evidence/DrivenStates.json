@@ -1,0 +1,3265 @@
+{
+  "schema_version": 1,
+  "inspector_sha256": "5e0d340f5509e1ff0b7492bc5dcb9259ec584e5be74b246bced68049e1177ce1",
+  "source_pins_sha256": "ce7c8e019bae59d2e43b2b5cbe54417e5a94ba2c203a7fb6fef4b5999dcaa307",
+  "native_truth_sha256": "237fbc4e1e10b0912c81e8546eb4a8f438efa61c0d1af1e18542fcdd21049bde",
+  "archives": 40,
+  "drive_state_roster": {
+    "D1": [
+      0
+    ],
+    "D5": [
+      0
+    ],
+    "D6": [
+      0
+    ]
+  },
+  "independent_native_d1_d5_driving_states": 80,
+  "native_d6_driven_state_captured": false,
+  "saved_f68_to_postload_api_state_equivalence": false,
+  "activity_qualification": false,
+  "native_calls": 0,
+  "results": [
+    {
+      "file": "extrude-thin-solidworks-baseline-a.SLDPRT",
+      "sha256": "dde51a9698f791655b69800e3be689f90b1e77e4c4785165663a3703f5d39fe6",
+      "configuration_sha256": "02e90f9166c4713b4ccd6c91842dffc1f9c3a2c85befb397ac4112e64f1c7eb6",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.007,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11144,
+            11478
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11180,
+            11223
+          ],
+          "parameter_metres": 0.007,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.007
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13066,
+            13370
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13072,
+            13115
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14803,
+            14953
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14809,
+            14852
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-baseline-b.SLDPRT",
+      "sha256": "6eb5f3d2f8a692d4129e9b171dfa1ecf8d6eb249f2282e89a062ee2ac96ecc0d",
+      "configuration_sha256": "02e90f9166c4713b4ccd6c91842dffc1f9c3a2c85befb397ac4112e64f1c7eb6",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.007,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.007,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.007
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-length_mm-42.SLDPRT",
+      "sha256": "a58ebdea772b8e6d6447623969acac182b179eac3fa53ea21f5c6d32659d617d",
+      "configuration_sha256": "02e90f9166c4713b4ccd6c91842dffc1f9c3a2c85befb397ac4112e64f1c7eb6",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.007,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.007,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.007
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-depth_mm-7.35.SLDPRT",
+      "sha256": "5fe40509d7ac0dc80db93c3d522587eefd4e668d8b2f4732a9feb782e55c281c",
+      "configuration_sha256": "02e90f9166c4713b4ccd6c91842dffc1f9c3a2c85befb397ac4112e64f1c7eb6",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.00735,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.00735,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.00735
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-thickness_mm-3.SLDPRT",
+      "sha256": "0c0bbdb63748b6496f97c6b55ae0b4927fe4334d84aa12a02207e6d16da1f61b",
+      "configuration_sha256": "02e90f9166c4713b4ccd6c91842dffc1f9c3a2c85befb397ac4112e64f1c7eb6",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.007,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.003,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.007,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.007
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.003,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.003
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-units-inch.SLDPRT",
+      "sha256": "1e1cf0576d7a502b56aea507a953d747e9eeb01b4ec878a7440da0a5aea9fee7",
+      "configuration_sha256": "02e90f9166c4713b4ccd6c91842dffc1f9c3a2c85befb397ac4112e64f1c7eb6",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.007,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11144,
+            11478
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11180,
+            11223
+          ],
+          "parameter_metres": 0.007,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.007
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13066,
+            13370
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13072,
+            13115
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14803,
+            14953
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14809,
+            14852
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-basis-yz.SLDPRT",
+      "sha256": "fca28d10b251acaac4b0a18746ed2578cddfe895302d321fc88e59de57a90600",
+      "configuration_sha256": "02e90f9166c4713b4ccd6c91842dffc1f9c3a2c85befb397ac4112e64f1c7eb6",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.007,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 264,
+          "handle_object": 266,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 268,
+          "dimension_span": [
+            11216,
+            11550
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 269,
+          "parameter_span": [
+            11252,
+            11295
+          ],
+          "parameter_metres": 0.007,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.007
+        },
+        {
+          "name": "D5",
+          "display_object": 276,
+          "handle_object": 277,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 278,
+          "dimension_span": [
+            13138,
+            13442
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 279,
+          "parameter_span": [
+            13144,
+            13187
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 282,
+          "handle_object": 283,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 284,
+          "dimension_span": [
+            14875,
+            15025
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 285,
+          "parameter_span": [
+            14881,
+            14924
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-basis-xz.SLDPRT",
+      "sha256": "6c408a8356f113c08ff82f57f5eaf099781338471d896067718c8c244dfddcd2",
+      "configuration_sha256": "02e90f9166c4713b4ccd6c91842dffc1f9c3a2c85befb397ac4112e64f1c7eb6",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.007,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 0,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11216,
+            11550
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11252,
+            11295
+          ],
+          "parameter_metres": 0.007,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.007
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13138,
+            13442
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13144,
+            13187
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14875,
+            15025
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14881,
+            14924
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-direction-negative.SLDPRT",
+      "sha256": "789dbe837547f4338d9b6331cce1aba0c68add394ccff39a5b852a692b8e0ded",
+      "configuration_sha256": "02e90f9166c4713b4ccd6c91842dffc1f9c3a2c85befb397ac4112e64f1c7eb6",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.007,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11144,
+            11478
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11180,
+            11223
+          ],
+          "parameter_metres": 0.007,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.007
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13066,
+            13370
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13072,
+            13115
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14803,
+            14953
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14809,
+            14852
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-midplane-wall.SLDPRT",
+      "sha256": "864cbac03dc42062afcf6923fdead83bad1595303d8531c546a5f5bd5071d0df",
+      "configuration_sha256": "02e90f9166c4713b4ccd6c91842dffc1f9c3a2c85befb397ac4112e64f1c7eb6",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.007,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 2,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11144,
+            11478
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11180,
+            11223
+          ],
+          "parameter_metres": 0.007,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.007
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13066,
+            13370
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13072,
+            13115
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14803,
+            14953
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14809,
+            14852
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-baseline-a.SLDPRT",
+      "sha256": "efc6ea134029ecde2472b8c34b0641010e81ef888480e7713745d65a9c847ab0",
+      "configuration_sha256": "52710f1db2ed5ef55c8d865383cdcf928ccfbc125866f648e6dfaa19e6bf1754",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11142,
+            11476
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11178,
+            11221
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13064,
+            13368
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13070,
+            13113
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14801,
+            14951
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14807,
+            14850
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-baseline-b.SLDPRT",
+      "sha256": "5600d216006a6c5b260ecd4ac3b82b8bc411cb5df516c8b961863a072363a1f5",
+      "configuration_sha256": "52710f1db2ed5ef55c8d865383cdcf928ccfbc125866f648e6dfaa19e6bf1754",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-length_mm-54.6.SLDPRT",
+      "sha256": "c5e7fca33c71ebcdd760a025f0aa07c9a388984cfa4a80ce7355f66901b2c6bf",
+      "configuration_sha256": "52710f1db2ed5ef55c8d865383cdcf928ccfbc125866f648e6dfaa19e6bf1754",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-depth_mm-10.5.SLDPRT",
+      "sha256": "ec356045bc4ec983bd7daa3c6582cb99efabfdf5fc5f0a233acc6f2ad9d230ef",
+      "configuration_sha256": "52710f1db2ed5ef55c8d865383cdcf928ccfbc125866f648e6dfaa19e6bf1754",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.0105,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.0105,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0105
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-thickness_mm-3.SLDPRT",
+      "sha256": "7a22f24c482742ed0eb3d1228c4f40e4a4f7611760e0a177a7fc80de78325da7",
+      "configuration_sha256": "52710f1db2ed5ef55c8d865383cdcf928ccfbc125866f648e6dfaa19e6bf1754",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.003,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.003,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.003
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-units-inch.SLDPRT",
+      "sha256": "9cc3950522494f537d5d0581a5403be5dd7c61a83c4c7e59924a227d8390c511",
+      "configuration_sha256": "52710f1db2ed5ef55c8d865383cdcf928ccfbc125866f648e6dfaa19e6bf1754",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11142,
+            11476
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11178,
+            11221
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13064,
+            13368
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13070,
+            13113
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14801,
+            14951
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14807,
+            14850
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-basis-yz.SLDPRT",
+      "sha256": "e2c2ce13414945b55a9a9869db3397408445f471f9cb7c01c466635ae460088e",
+      "configuration_sha256": "52710f1db2ed5ef55c8d865383cdcf928ccfbc125866f648e6dfaa19e6bf1754",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 264,
+          "handle_object": 266,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 268,
+          "dimension_span": [
+            11214,
+            11548
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 269,
+          "parameter_span": [
+            11250,
+            11293
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 276,
+          "handle_object": 277,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 278,
+          "dimension_span": [
+            13136,
+            13440
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 279,
+          "parameter_span": [
+            13142,
+            13185
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 282,
+          "handle_object": 283,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 284,
+          "dimension_span": [
+            14873,
+            15023
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 285,
+          "parameter_span": [
+            14879,
+            14922
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-basis-xz.SLDPRT",
+      "sha256": "ea3448091a061e795dabdfb8d8a75bb1c850056ab94eb48f449e5c41ef7da590",
+      "configuration_sha256": "52710f1db2ed5ef55c8d865383cdcf928ccfbc125866f648e6dfaa19e6bf1754",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 0,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11214,
+            11548
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11250,
+            11293
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13136,
+            13440
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13142,
+            13185
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14873,
+            15023
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14879,
+            14922
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-direction-negative.SLDPRT",
+      "sha256": "17e8a887d39695ff36ab03978a0b68f5a0a3d0eb1f4a2b586bf45ca9c6e205d2",
+      "configuration_sha256": "52710f1db2ed5ef55c8d865383cdcf928ccfbc125866f648e6dfaa19e6bf1754",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11142,
+            11476
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11178,
+            11221
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13064,
+            13368
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13070,
+            13113
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14801,
+            14951
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14807,
+            14850
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-midplane-wall.SLDPRT",
+      "sha256": "aa588908c967a77045fc74ad0b4e68efb9004ec93790b08cefe88cf313bc3e49",
+      "configuration_sha256": "52710f1db2ed5ef55c8d865383cdcf928ccfbc125866f648e6dfaa19e6bf1754",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 2,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11142,
+            11476
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11178,
+            11221
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13064,
+            13368
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13070,
+            13113
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14801,
+            14951
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14807,
+            14850
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-baseline-a.SLDPRT",
+      "sha256": "05fa6da92d5590db996cede8b6e7669bfead91f58a317edb9a22f140f529d0e3",
+      "configuration_sha256": "39368b3ffebef18e4f9fea250f4baac2dca9bc38aa9c6483ca60aada36e73724",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.0014,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11144,
+            11478
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11180,
+            11223
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13066,
+            13370
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13072,
+            13115
+          ],
+          "parameter_metres": 0.0014,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0014
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14803,
+            14953
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14809,
+            14852
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-baseline-b.SLDPRT",
+      "sha256": "d488ea2db0e8607238b0bdd28a4b18a58bdbdd90351f5940ff09d57d1a78fbea",
+      "configuration_sha256": "39368b3ffebef18e4f9fea250f4baac2dca9bc38aa9c6483ca60aada36e73724",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.0014,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.0014,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0014
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-length_mm-42.SLDPRT",
+      "sha256": "5eef2c20092158844533ab789499156bc2208710208887be0fbd5325baadd684",
+      "configuration_sha256": "39368b3ffebef18e4f9fea250f4baac2dca9bc38aa9c6483ca60aada36e73724",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.0014,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.0014,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0014
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-depth_mm-10.5.SLDPRT",
+      "sha256": "217079e0ced47df88f6932451eb0dca0b8234c605da65f1311a4be2b926a4de0",
+      "configuration_sha256": "39368b3ffebef18e4f9fea250f4baac2dca9bc38aa9c6483ca60aada36e73724",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.0105,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.0014,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.0105,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0105
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.0014,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0014
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-thickness_mm-1.47.SLDPRT",
+      "sha256": "adf810654e3a33497b405350a61493f0d959ab2d0dc8e6439740f9e3a6ae0dca",
+      "configuration_sha256": "39368b3ffebef18e4f9fea250f4baac2dca9bc38aa9c6483ca60aada36e73724",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.00147,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.00147,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.00147
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-units-inch.SLDPRT",
+      "sha256": "21fed2f306d70a62b92e58ee5469dba033451fe70603ced396183d59cdb517e4",
+      "configuration_sha256": "39368b3ffebef18e4f9fea250f4baac2dca9bc38aa9c6483ca60aada36e73724",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.0014,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11144,
+            11478
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11180,
+            11223
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13066,
+            13370
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13072,
+            13115
+          ],
+          "parameter_metres": 0.0014,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0014
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14803,
+            14953
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14809,
+            14852
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-basis-yz.SLDPRT",
+      "sha256": "f5113965783a52b65b4f26ca1eb8ddf2d30a2762e65cabafe5066eb69e8d4ff8",
+      "configuration_sha256": "39368b3ffebef18e4f9fea250f4baac2dca9bc38aa9c6483ca60aada36e73724",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.0014,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 264,
+          "handle_object": 266,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 268,
+          "dimension_span": [
+            11216,
+            11550
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 269,
+          "parameter_span": [
+            11252,
+            11295
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 276,
+          "handle_object": 277,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 278,
+          "dimension_span": [
+            13138,
+            13442
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 279,
+          "parameter_span": [
+            13144,
+            13187
+          ],
+          "parameter_metres": 0.0014,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0014
+        },
+        {
+          "name": "D6",
+          "display_object": 282,
+          "handle_object": 283,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 284,
+          "dimension_span": [
+            14875,
+            15025
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 285,
+          "parameter_span": [
+            14881,
+            14924
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-basis-xz.SLDPRT",
+      "sha256": "5aa4f4480aa0891ae7c53d0f57b494f9b3d0bfdcfd183c3733a55d5a1f5b7e91",
+      "configuration_sha256": "39368b3ffebef18e4f9fea250f4baac2dca9bc38aa9c6483ca60aada36e73724",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.0014,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 0,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11216,
+            11550
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11252,
+            11295
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13138,
+            13442
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13144,
+            13187
+          ],
+          "parameter_metres": 0.0014,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0014
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14875,
+            15025
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14881,
+            14924
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-direction-negative.SLDPRT",
+      "sha256": "fce66aaa7d44ad31f36afe244e47bd59333a33b22fad14242fde731084ca4cc1",
+      "configuration_sha256": "39368b3ffebef18e4f9fea250f4baac2dca9bc38aa9c6483ca60aada36e73724",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.0014,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11144,
+            11478
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11180,
+            11223
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13066,
+            13370
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13072,
+            13115
+          ],
+          "parameter_metres": 0.0014,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0014
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14803,
+            14953
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14809,
+            14852
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-midplane-wall.SLDPRT",
+      "sha256": "2b936356726434556069beb4ffcdb4630e964418bcb6fa1d0968516ee522a97b",
+      "configuration_sha256": "39368b3ffebef18e4f9fea250f4baac2dca9bc38aa9c6483ca60aada36e73724",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.0014,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 2,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11144,
+            11478
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11180,
+            11223
+          ],
+          "parameter_metres": 0.01,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13066,
+            13370
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13072,
+            13115
+          ],
+          "parameter_metres": 0.0014,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0014
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14803,
+            14953
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14809,
+            14852
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-baseline-a.SLDPRT",
+      "sha256": "f5245648bbdf9bc3202fb1288c565c4d02ee7cc6c30f5d5c1d7b667507c50acd",
+      "configuration_sha256": "d4346556e51329878f0904d368b54934af2b749f16a91c8b670c78abe8b00adf",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.013000000000000001,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11142,
+            11476
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11178,
+            11221
+          ],
+          "parameter_metres": 0.013000000000000001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.013000000000000001
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13064,
+            13368
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13070,
+            13113
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14801,
+            14951
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14807,
+            14850
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-baseline-b.SLDPRT",
+      "sha256": "8c817377ba868bac601b57a601b5d6d639539f499bcb45f60cac55ea1bfef654",
+      "configuration_sha256": "d4346556e51329878f0904d368b54934af2b749f16a91c8b670c78abe8b00adf",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.013000000000000001,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.013000000000000001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.013000000000000001
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-length_mm-42.SLDPRT",
+      "sha256": "5a930cbefe7bf05184f275e27212ccb4c15091224247eb9e2c392cccec23bcbc",
+      "configuration_sha256": "d4346556e51329878f0904d368b54934af2b749f16a91c8b670c78abe8b00adf",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.013000000000000001,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.013000000000000001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.013000000000000001
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-depth_mm-13.65.SLDPRT",
+      "sha256": "f0fb44824bbb86e194351c52a0171eba5859d928703e63159df0e08463b713f9",
+      "configuration_sha256": "d4346556e51329878f0904d368b54934af2b749f16a91c8b670c78abe8b00adf",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.01365,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.01365,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.01365
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-edit-thickness_mm-3.SLDPRT",
+      "sha256": "eefe96d10f5d6ab026f4ee692915f3293441087479868dad124f38c1c9c1e5e2",
+      "configuration_sha256": "d4346556e51329878f0904d368b54934af2b749f16a91c8b670c78abe8b00adf",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.013000000000000001,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.003,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11512,
+            11846
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11548,
+            11591
+          ],
+          "parameter_metres": 0.013000000000000001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.013000000000000001
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13434,
+            13738
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13440,
+            13483
+          ],
+          "parameter_metres": 0.003,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.003
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            15171,
+            15321
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            15177,
+            15220
+          ],
+          "parameter_metres": 0.001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-units-inch.SLDPRT",
+      "sha256": "caa97eba7f5bfaa9001fcf72a7ec4d072972a39d9d3d7fcb761a683136862c0a",
+      "configuration_sha256": "d4346556e51329878f0904d368b54934af2b749f16a91c8b670c78abe8b00adf",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.013000000000000001,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11144,
+            11478
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11180,
+            11223
+          ],
+          "parameter_metres": 0.013000000000000001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.013000000000000001
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13066,
+            13370
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13072,
+            13115
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14803,
+            14953
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14809,
+            14852
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-basis-yz.SLDPRT",
+      "sha256": "acaaf131c860f3c1f220e394c48324c2e5546eab9be5c96c6c1f4c88c0a2c307",
+      "configuration_sha256": "d4346556e51329878f0904d368b54934af2b749f16a91c8b670c78abe8b00adf",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.013000000000000001,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 264,
+          "handle_object": 266,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 268,
+          "dimension_span": [
+            11216,
+            11550
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 269,
+          "parameter_span": [
+            11252,
+            11295
+          ],
+          "parameter_metres": 0.013000000000000001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.013000000000000001
+        },
+        {
+          "name": "D5",
+          "display_object": 276,
+          "handle_object": 277,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 278,
+          "dimension_span": [
+            13138,
+            13442
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 279,
+          "parameter_span": [
+            13144,
+            13187
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 282,
+          "handle_object": 283,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 284,
+          "dimension_span": [
+            14875,
+            15025
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 285,
+          "parameter_span": [
+            14881,
+            14924
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-basis-xz.SLDPRT",
+      "sha256": "2b05dd2304a12005f912e1bdcca76240b3d9b562ecd8ee22305d95ac2ce06aa6",
+      "configuration_sha256": "d4346556e51329878f0904d368b54934af2b749f16a91c8b670c78abe8b00adf",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.013000000000000001,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 0,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11216,
+            11550
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11252,
+            11295
+          ],
+          "parameter_metres": 0.013000000000000001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.013000000000000001
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13138,
+            13442
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13144,
+            13187
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14875,
+            15025
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14881,
+            14924
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-direction-negative.SLDPRT",
+      "sha256": "7f21dd3bb357a2f45edd41d67d2adec33bd2b4b6d56e742a21d615c9b937776c",
+      "configuration_sha256": "d4346556e51329878f0904d368b54934af2b749f16a91c8b670c78abe8b00adf",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.013000000000000001,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 1,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11144,
+            11478
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11180,
+            11223
+          ],
+          "parameter_metres": 0.013000000000000001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.013000000000000001
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13066,
+            13370
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13072,
+            13115
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14803,
+            14953
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14809,
+            14852
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    },
+    {
+      "file": "extrude-thin-solidworks-midplane-wall.SLDPRT",
+      "sha256": "db9779f85c81d28ff256b78db9dec74f99a3362e41a037a4cbb01f2b6c6fbb14",
+      "configuration_sha256": "d4346556e51329878f0904d368b54934af2b749f16a91c8b670c78abe8b00adf",
+      "native_dimension_states": [
+        {
+          "name": "D1",
+          "system_value": 0.013000000000000001,
+          "driven_state": 2
+        },
+        {
+          "name": "D5",
+          "system_value": 0.002,
+          "driven_state": 2
+        }
+      ],
+      "native_wall_mode": 2,
+      "controls": [
+        {
+          "name": "D1",
+          "display_object": 265,
+          "handle_object": 267,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 269,
+          "dimension_span": [
+            11144,
+            11478
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 270,
+          "parameter_span": [
+            11180,
+            11223
+          ],
+          "parameter_metres": 0.013000000000000001,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.013000000000000001
+        },
+        {
+          "name": "D5",
+          "display_object": 277,
+          "handle_object": 278,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 279,
+          "dimension_span": [
+            13066,
+            13370
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 280,
+          "parameter_span": [
+            13072,
+            13115
+          ],
+          "parameter_metres": 0.002,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.002
+        },
+        {
+          "name": "D6",
+          "display_object": 283,
+          "handle_object": 284,
+          "dimension_class": "ParallelPlaneDistanceDim_c",
+          "dimension_object": 285,
+          "dimension_span": [
+            14803,
+            14953
+          ],
+          "drive_state_u16": 0,
+          "parameter_object": 286,
+          "parameter_span": [
+            14809,
+            14852
+          ],
+          "parameter_metres": 0.0,
+          "parameter_f28_raw": 1073741824,
+          "display_cache_metres": 0.0
+        }
+      ],
+      "graph_complete": true
+    }
+  ]
+}

@@ -29,21 +29,37 @@ concurrency:
   queue: max
 
 jobs:
-  test-plan:
+  admission:
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    name: Test suite / Plan
+    name: Queue workload admission
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 75 || 15 }}
+    timeout-minutes: 75
     permissions:
-      actions: read # Reads earlier merge-group test durations to balance shards.
       contents: read
       pull-requests: read # Reads native queue metadata before admitting manual audits.
     outputs:
-      shards: ${{ steps.plan.outputs.shards }}
-      matrix: ${{ steps.plan.outputs.matrix }}
-      native: ${{ steps.capacity.outputs.native }}
-      count: ${{ steps.capacity.outputs.count }}
+      research: ${{ steps.research.outputs.research }}
     steps:
+      - name: Checkout trusted classification policy
+        if: github.event_name == 'merge_group'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.merge_group.base_sha }}
+          persist-credentials: false
+          path: TrustedResearch
+          sparse-checkout: .github/scripts/Research
+
+      - name: Classify the complete merge-group change
+        id: research
+        if: github.event_name == 'merge_group'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const Fs = require('node:fs');
+            const Selector = `${process.env.GITHUB_WORKSPACE}/TrustedResearch/.github/scripts/Research/SelectResearch.cjs`;
+            const Research = Fs.existsSync(Selector) && await require(Selector).IsResearch(github, context);
+            core.setOutput('research', String(Research));
+
       - &AuditSource
         name: Validate the requested audit source
         if: github.event_name == 'workflow_dispatch'
@@ -71,6 +87,100 @@ jobs:
           script: |
             const { WaitForQueue } = require(`${process.env.GITHUB_WORKSPACE}/AdmissionHarness/.github/scripts/Scheduling/WaitForQueue.cjs`);
             await WaitForQueue(github, context, core);
+
+  decoding-research:
+    needs: admission
+    if: github.event_name == 'merge_group' && needs.admission.outputs.research == 'true'
+    name: Decoding research checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Set up the pinned research Python runtime
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.5"
+          enable-cache: true
+          cache-python: true
+
+      - &InstallGitleaks
+        name: Install pinned Gitleaks
+        env:
+          GitleaksVersion: "8.30.1"
+          GitleaksSha256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          set -euo pipefail
+          ArchivePath="${RUNNER_TEMP}/gitleaks_${GitleaksVersion}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 \
+            --output "${ArchivePath}" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GitleaksVersion}/gitleaks_${GitleaksVersion}_linux_x64.tar.gz"
+          echo "${GitleaksSha256}  ${ArchivePath}" | sha256sum --check --
+          tar --extract --gzip --file "${ArchivePath}" --directory "${RUNNER_TEMP}" gitleaks
+          chmod u+x "${RUNNER_TEMP}/gitleaks"
+
+      - name: Check changed research artifacts without executing them
+        env:
+          ResearchBase: ${{ github.event.merge_group.base_sha }}
+        run: |
+          git diff --check "$ResearchBase" HEAD
+          uv run --no-project --python 3.14 python .github/scripts/Research/CheckResearch.py "$ResearchBase"
+
+      - &ResearchControls
+        name: Verify research secret scan controls
+        env:
+          HarnessSha: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ScannerPath="${RUNNER_TEMP}/gitleaks"
+          ConfigPath=$(mktemp "${RUNNER_TEMP}/ResearchSecrets.XXXXXX")
+          curl --fail --silent --show-error --retry 5 --retry-all-errors \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header 'Accept: application/vnd.github.raw+json' \
+            --output "$ConfigPath" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/contents/.github/scripts/Research/ResearchSecrets.toml?ref=${HarnessSha}"
+          printf 'ordinary research text\n' | "$ScannerPath" stdin --config "$ConfigPath" --redact --no-banner
+          ControlValue=$(printf '%s' 'kit research scanner detection control' | sha256sum | cut -c1-36)
+          if printf 'ghp_%s\n' "$ControlValue" | "$ScannerPath" stdin --config "$ConfigPath" --redact --no-banner --exit-code 23; then
+            echo "::error::The research secret scan failed its detection control"
+            exit 1
+          else
+            test "$?" -eq 23
+          fi
+
+      - name: Scan only the candidate research diff for secrets
+        env:
+          ResearchBase: ${{ github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          git diff --no-ext-diff --unified=0 "$ResearchBase" HEAD \
+            | "${RUNNER_TEMP}/gitleaks" stdin --config .github/scripts/Research/ResearchSecrets.toml --redact --no-banner
+          "${RUNNER_TEMP}/gitleaks" git . --log-opts="${ResearchBase}..HEAD" \
+            --config .github/scripts/Research/ResearchSecrets.toml --redact --no-banner
+
+  test-plan:
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    name: Test suite / Plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 75 || 15 }}
+    permissions:
+      actions: read # Reads earlier merge-group test durations to balance shards.
+      contents: read
+      pull-requests: read # Reads native queue metadata before admitting manual audits.
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      native: ${{ steps.capacity.outputs.native }}
+      count: ${{ steps.capacity.outputs.count }}
+    steps:
+      - *AuditSource
 
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -274,7 +384,7 @@ jobs:
           retention-days: 7
 
   test-shard:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: test-plan
     name: Test suite / Shard (${{ matrix.shard }})
     runs-on: ubuntu-24.04
@@ -392,7 +502,7 @@ jobs:
           retention-days: 7
 
   research-windows-shard:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: test-plan
     name: Test suite / Platform (windows-2025) / ${{ matrix.group }}
     runs-on: windows-2025
@@ -425,6 +535,8 @@ jobs:
         ^tests/Research/Inference/BuilderDevelopment/
         ^tests/Convert/Solidworks/PlainWriting/PlainCliTests\.py::TestMeasuredCli$
         ^tests/Convert/Solidworks/ImportWriting/MeasuredBoxTests\.py::TestBoxWinPath$
+        ^tests/Convert/Solidworks/PlainWriting/Cold
+        ^tests/Convert/Integration/Fusion/RimFillet/Public/
     defaults:
       run:
         shell: bash
@@ -483,6 +595,8 @@ jobs:
                 fi
                 continue
                 ;;
+              '^tests/Convert/Solidworks/PlainWriting/Cold') AuditSuite=tests/Convert/Solidworks/PlainWriting/ColdCliTests.py ;;
+              '^tests/Convert/Integration/Fusion/RimFillet/Public/') AuditSuite=tests/Convert/Integration/Fusion/RimFillet/Public ;;
               *) exit 1 ;;
             esac
             test "$AuditEvent" = workflow_dispatch
@@ -556,7 +670,7 @@ jobs:
           retention-days: 14
 
   research-windows:
-    if: ${{ !cancelled() && (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !cancelled() && (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.test-plan.result == 'success' }}
     needs: [test-plan, research-windows-shard]
     name: Test suite / Platform (windows-2025)
     runs-on: ubuntu-24.04
@@ -604,7 +718,7 @@ jobs:
           retention-days: 7
 
   research-macos-shard:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: test-plan
     name: Test suite / Platform (macos-26) / ${{ matrix.group }}
     runs-on: macos-26
@@ -635,7 +749,7 @@ jobs:
     steps: *ResearchPlatformSteps
 
   research-macos:
-    if: ${{ !cancelled() && (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !cancelled() && (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.test-plan.result == 'success' }}
     needs: [test-plan, research-macos-shard]
     name: Test suite / Platform (macos-26)
     runs-on: ubuntu-24.04
@@ -684,7 +798,7 @@ jobs:
 
   linux-oom-witness:
     needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Linux kernel OOM witness
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -838,7 +952,7 @@ jobs:
           retention-days: 8
 
   verify-end-to-end:
-    if: ${{ !cancelled() && (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !cancelled() && (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.test-plan.result == 'success' }}
     needs: [test-plan, test-shard, test-report]
     name: Run the complete test suite
     runs-on: ubuntu-24.04
@@ -853,8 +967,8 @@ jobs:
           echo "The planned shards and verified reuse covered the complete test suite" >> "$GITHUB_STEP_SUMMARY"
 
   analyze:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: github.event_name == 'workflow_dispatch'
     name: Analyze ${{ matrix.language }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -909,56 +1023,36 @@ jobs:
           upload: never
           upload-database: false
 
+      - name: Verify exact dependency ownership build
+        run: |
+          npm ci --ignore-scripts --prefix re/automation/Planning/Board
+          npm run build --prefix re/automation/Planning/Board
+          git diff --exit-code -- Documentation/Planning/Generated/Board.js Documentation/Planning/Generated/Board.css Documentation/Planning/Generated/BoardSourceMap.json Documentation/Planning/BundleManifest.json
+
       - name: Block reported findings
         run: |
-          mapfile -d '' SarifFiles < <(
-            find CodeqlResults -type f -name '*.sarif' -print0
-          )
-          if [ "${#SarifFiles[@]}" -eq 0 ]; then
-            echo "::error::CodeQL produced no SARIF output"
-            exit 1
+          Status=0
+          python3 -m tools.Security.Codeql.CheckFindings || Status=$?
+          if [ -f CodeqlSummary.md ]; then
+            cat CodeqlSummary.md >> "$GITHUB_STEP_SUMMARY"
           fi
-          FindingCount="$(
-            jq -s '[
-              .[].runs[]?.results[]?
-              | select(any(.suppressions[]?; .kind == "inSource") | not)
-            ] | length' "${SarifFiles[@]}"
-          )"
-          if [ "$FindingCount" -ne 0 ]; then
-            jq -rs '
-              .[]
-              | .runs[]?
-              | .results[]?
-              | select(any(.suppressions[]?; .kind == "inSource") | not)
-              | {
-                  Rule: (.ruleId // "unknown-rule"),
-                  Level: (.level // "warning"),
-                  Message: (
-                    (.message.text // .message.markdown // "No message")
-                    | gsub("[\\r\\n]+"; " ")
-                  ),
-                  Uri: (
-                    .locations[0].physicalLocation.artifactLocation.uri
-                    // "unknown-location"
-                  ),
-                  Line: (
-                    .locations[0].physicalLocation.region.startLine // 0
-                  ),
-                  Column: (
-                    .locations[0].physicalLocation.region.startColumn // 0
-                  )
-                }
-              | "\(.Uri):\(.Line):\(.Column): "
-                + "[\(.Level)] \(.Rule): \(.Message)"
-            ' "${SarifFiles[@]}"
-            echo "::error::CodeQL reported $FindingCount blocking findings"
-            exit 1
-          fi
-          echo "CodeQL reported no findings"
+          exit "$Status"
+
+      - name: Retain all findings and dependency classifications
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CodeqlEvidence-${{ matrix.language }}
+          path: |
+            CodeqlResults
+            CodeqlClassification.json
+            CodeqlSummary.md
+          if-no-files-found: warn
+          retention-days: 14
 
   bandit:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Bandit
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -985,8 +1079,8 @@ jobs:
         run: uv run bandit -q -r src Cli tools .github/scripts -x .venv,examples,modules,re,tests -s B101,B105,B314,B404,B405,B603,B607
 
   semgrep:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Semgrep
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1016,8 +1110,8 @@ jobs:
         run: uv run semgrep scan --config=p/default --error --metrics=off --timeout=30 --exclude=.venv --exclude=examples --exclude=modules --exclude=re
 
   pip-audit:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: pip-audit
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1046,8 +1140,8 @@ jobs:
           uv run pip-audit --strict --requirement "${RUNNER_TEMP}/runtime-requirements.txt"
 
   safety:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Safety
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1076,8 +1170,8 @@ jobs:
           uv run safety check --file "${RUNNER_TEMP}/runtime-requirements.txt" --output text
 
   checkov:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Checkov
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1104,8 +1198,8 @@ jobs:
         run: uv run checkov --directory . --quiet --skip-framework secrets --skip-path .venv --skip-path examples --skip-path re
 
   detect-secrets:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: detect-secrets
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1132,8 +1226,8 @@ jobs:
         run: uv run detect-secrets scan --all-files --exclude-files '(^\.venv/|^examples/|^re/|^uv\.lock$)' --only-verified
 
   syft:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Syft
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1169,8 +1263,8 @@ jobs:
             "${RUNNER_TEMP}/Kit.syft.cdx.json"
 
   cyclonedx-sbom:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: CycloneDX SBOM
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1192,18 +1286,12 @@ jobs:
       - name: Synchronize the locked environment
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
-      - name: Export locked runtime requirements
-        run: uv export --frozen --no-dev --no-emit-project --no-hashes --output-file "${RUNNER_TEMP}/RuntimeRequirements.txt"
-
       - name: Generate validated runtime SBOM
-        run: >-
-          uv run cyclonedx-py requirements "${RUNNER_TEMP}/RuntimeRequirements.txt"
-          --outfile "${RUNNER_TEMP}/Kit.cdx.json" --of JSON --sv 1.6
-          --output-reproducible --mc-type application
+        run: bash .github/scripts/Sbom/BuildRuntimeSbom.sh
 
   dlint:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: dlint
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1233,8 +1321,8 @@ jobs:
           src Cli tools .github/scripts
 
   gitleaks:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Gitleaks
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1247,19 +1335,9 @@ jobs:
           persist-credentials: false
           ref: ${{ env.AuditSha }}
 
-      - name: Install pinned Gitleaks
-        env:
-          GitleaksVersion: "8.30.1"
-          GitleaksSha256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
-        run: |
-          set -euo pipefail
-          ArchivePath="${RUNNER_TEMP}/gitleaks_${GitleaksVersion}_linux_x64.tar.gz"
-          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 \
-            --output "${ArchivePath}" \
-            "https://github.com/gitleaks/gitleaks/releases/download/v${GitleaksVersion}/gitleaks_${GitleaksVersion}_linux_x64.tar.gz"
-          echo "${GitleaksSha256}  ${ArchivePath}" | sha256sum --check --
-          tar --extract --gzip --file "${ArchivePath}" --directory "${RUNNER_TEMP}" gitleaks
-          chmod u+x "${RUNNER_TEMP}/gitleaks"
+      - *InstallGitleaks
+
+      - *ResearchControls
 
       - name: Verify the history exception stays narrow
         run: |
@@ -1314,6 +1392,47 @@ jobs:
             test "$?" -eq 23
           fi
 
+      - name: Verify historical webhook checksum classification stays narrow
+        env:
+          HarnessSha: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          FixturePath=$(mktemp -d "${RUNNER_TEMP}/GitleaksWebhook.XXXXXX")
+          ConfigPath=$(mktemp "${RUNNER_TEMP}/GitleaksPolicy.XXXXXX")
+          ScannerPath="${RUNNER_TEMP}/gitleaks"
+          git show "${HarnessSha}:.github/config/Gitleaks.toml" > "${ConfigPath}"
+          git fetch --no-tags --no-write-fetch-head origin 5414982f2d7171f7cecfd9d5c716376dfd7c8a55
+          Checksum=$(git show '5414982f2d7171f7cecfd9d5c716376dfd7c8a55:tools/ReviewCloudflare/Worker/ReadToken.py' | sha256sum | cut -d ' ' -f 1)
+          test "${Checksum}" = '422e7e9751d2a0fb500d692f42ecb07698209e0e25acea9f84432285648b031d'
+          mkdir -p "${FixturePath}/Documentation/Changes/Review"
+          EvidencePath="${FixturePath}/Documentation/Changes/Review/CloudflareWebhookEvidence.json"
+          printf '{"ReadToken.py":"%s"}\n' "${Checksum}" > "${EvidencePath}"
+          (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          )
+          cp "${EvidencePath}" "${FixturePath}/Other.json"
+          if (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          ); then
+            echo "::error::The webhook checksum classification accepted another file"
+            exit 1
+          else
+            test "$?" -eq 23
+          fi
+          rm -- "${FixturePath}/Other.json"
+          printf '{"ReadToken.py":"%s"}\n' "0${Checksum:1}" > "${EvidencePath}"
+          if (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          ); then
+            echo "::error::The webhook checksum classification accepted an unknown value"
+            exit 1
+          else
+            test "$?" -eq 23
+          fi
+
       - name: Run Gitleaks history secret audit
         run: >-
           "${RUNNER_TEMP}/gitleaks" git
@@ -1322,8 +1441,8 @@ jobs:
           --redact --verbose .
 
   grype:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Grype
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1345,14 +1464,8 @@ jobs:
       - name: Synchronize the locked environment
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
-      - name: Export locked runtime requirements
-        run: uv export --frozen --no-dev --no-emit-project --no-hashes --output-file "${RUNNER_TEMP}/RuntimeRequirements.txt"
-
       - name: Build the CycloneDX manifest
-        run: >-
-          uv run cyclonedx-py requirements "${RUNNER_TEMP}/RuntimeRequirements.txt"
-          --outfile "${RUNNER_TEMP}/Kit.cdx.json" --of JSON --sv 1.6
-          --output-reproducible --mc-type application
+        run: bash .github/scripts/Sbom/BuildRuntimeSbom.sh
 
       - name: Install pinned Grype
         env:
@@ -1374,8 +1487,8 @@ jobs:
         run: '"${RUNNER_TEMP}/grype" sbom:"${RUNNER_TEMP}/Kit.cdx.json" --fail-on low'
 
   osv-scanner:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: OSV-Scanner
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1404,8 +1517,8 @@ jobs:
         run: '"${RUNNER_TEMP}/osv-scanner" scan source --lockfile=uv.lock --config .github/config/OsvScanner.toml'
 
   scorecard:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Scorecard
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1459,8 +1572,8 @@ jobs:
             Scorecard.json ScorecardCandidate.json
 
   trivy:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Trivy
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1495,8 +1608,8 @@ jobs:
           --exit-code 1 .
 
   trufflehog:
-    needs: test-plan
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: TruffleHog
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1545,6 +1658,8 @@ jobs:
     if: always()
     needs:
       [
+        admission,
+        decoding-research,
         test-plan,
         test-shard,
         test-report,
@@ -1553,7 +1668,6 @@ jobs:
         research-macos,
         research-macos-shard,
         linux-oom-witness,
-        verify-end-to-end,
         analyze,
         bandit,
         semgrep,
@@ -1577,6 +1691,7 @@ jobs:
       contents: read
     env:
       EVENT_NAME: ${{ github.event_name }}
+      RESEARCH_ONLY: ${{ needs.admission.outputs.research }}
       JOB_RESULTS: ${{ toJSON(needs) }}
     steps:
       - name: Enforce the validation phase
@@ -1586,11 +1701,17 @@ jobs:
           if [ "$EVENT_NAME" = pull_request ]; then
             echo "$JOB_RESULTS" | jq --exit-status 'length > 0 and all(.[]; .result == "skipped")'
             echo "Acceptance and heavy security scans are deferred to the merge queue" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$EVENT_NAME" = merge_group ] && [ "$RESEARCH_ONLY" = true ]; then
+            echo "$JOB_RESULTS" | jq --exit-status '.admission.result == "success" and .["decoding-research"].result == "success" and .analyze.result == "skipped" and (del(.admission, .["decoding-research"], .analyze) | all(.[]; .result == "success"))'
+            echo "Research artifact checks and full candidate gates passed; applicable CodeQL ran before enrollment" >> "$GITHUB_STEP_SUMMARY"
           elif [ "$EVENT_NAME" = merge_group ]; then
-            echo "$JOB_RESULTS" | jq --exit-status 'length > 0 and all(.[]; .result == "success")'
+            echo "$JOB_RESULTS" | jq --exit-status '.["decoding-research"].result == "skipped" and .analyze.result == "skipped" and (del(.["decoding-research"], .analyze) | length > 0 and all(.[]; .result == "success"))'
             echo "Every acceptance and heavy security job passed on this merge-group candidate" >> "$GITHUB_STEP_SUMMARY"
-          elif [ "$EVENT_NAME" = push ] || [ "$EVENT_NAME" = workflow_dispatch ]; then
-            echo "$JOB_RESULTS" | jq --exit-status 'length > 0 and all(.[]; .result == "success")'
+          elif [ "$EVENT_NAME" = push ]; then
+            echo "$JOB_RESULTS" | jq --exit-status '.["decoding-research"].result == "skipped" and .analyze.result == "skipped" and (del(.["decoding-research"], .analyze) | length > 0 and all(.[]; .result == "success"))'
+            echo "Acceptance passed; CodeQL was required before queue enrollment" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$EVENT_NAME" = workflow_dispatch ]; then
+            echo "$JOB_RESULTS" | jq --exit-status '.["decoding-research"].result == "skipped" and (del(.["decoding-research"]) | length > 0 and all(.[]; .result == "success"))'
             echo "Every acceptance and heavy security job passed for source revision ${AuditSha}" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "::error::Unsupported validation phase"

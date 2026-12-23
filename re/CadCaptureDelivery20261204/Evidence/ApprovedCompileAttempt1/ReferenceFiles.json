@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "native_calls": 0,
+  "filesystem_metadata_only": true,
+  "references": [
+    {
+      "reference_identifier": "framework64_web",
+      "exists": true,
+      "sha256": "5e6378edc06f5a61920aaadb2aba839dd3cf302d6192e08aacd4454ba4cff0b3"
+    },
+    {
+      "reference_identifier": "framework64_core",
+      "exists": true,
+      "sha256": "8b898bed54ae8cc61f9c58cc3eb062724f8357d2bdda338b5d363654ecff333d"
+    },
+    {
+      "reference_identifier": "framework32_web",
+      "exists": true,
+      "sha256": "5e6378edc06f5a61920aaadb2aba839dd3cf302d6192e08aacd4454ba4cff0b3"
+    },
+    {
+      "reference_identifier": "framework32_core",
+      "exists": true,
+      "sha256": "8b898bed54ae8cc61f9c58cc3eb062724f8357d2bdda338b5d363654ecff333d"
+    },
+    {
+      "reference_identifier": "installed_solidworks_interop",
+      "exists": true,
+      "sha256": "423c0fd109006a13700a7b4703b56200ccde38552c96c327af371921408d7477"
+    }
+  ],
+  "no_paths_or_binary_content_returned": true
+}

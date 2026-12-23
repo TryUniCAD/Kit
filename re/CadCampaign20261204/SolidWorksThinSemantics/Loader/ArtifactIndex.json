@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "scope": "CadCampaign20261204SolidWorksThinLoader",
+  "result": "research closure verified; production promotion proposed",
+  "files": {
+    "Documentation/Changes/Research/Readers/SolidWorksThinGraphClosure.md": {
+      "bytes": 1960,
+      "sha256": "c48fd711b87fe081afc508b3f9cf6d6b81e9c7f76202cb2714bf430d1051d518"
+    },
+    "Documentation/Gotchas/Conversion/Solidworks/Readers/ThinThicknessDisplayCacheIsNotLiveParameter.md": {
+      "bytes": 1402,
+      "sha256": "7331004e44978e8d81f44c8e3195a53d33317ef0cf59c96f96c61dddd3501136"
+    },
+    "Documentation/Gotchas/Research/Workers/Verification/UnwindEntryDoesNotBoundSerializer.md": {
+      "bytes": 948,
+      "sha256": "bc9cdf044f74946a30118ffd0b3df7df7e20223b8d69fbba89af0ec5d4196868"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Evidence/BinaryInventory.json": {
+      "bytes": 33348,
+      "sha256": "7956befdfc2b45498def55a9b3014d8fa1dd8023c9d40475cfb933bec7a8274c"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Evidence/Closure.json": {
+      "bytes": 470050,
+      "sha256": "72a848eecba308db204af9bc2a89393f1c82fa0bcec6fcff13e61900230ba272"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Evidence/PacketChecks.json": {
+      "bytes": 641,
+      "sha256": "223ca1ce6743671ec80fc24ad29a35c7a826caf9436ca0dbda27966966759970"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Evidence/Summary.json": {
+      "bytes": 2418,
+      "sha256": "e584d801eb054f790bbca2902129b9635d46ddfe293a4491bac2c01072d0330f"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/FieldGrammar.md": {
+      "bytes": 7190,
+      "sha256": "1ae9653468a68b6334842973c02d0da8501b6719c68b15e029e25b8b2b854a06"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/InspectControlRoster.py": {
+      "bytes": 3440,
+      "sha256": "9d745cf4a94a17c07e432d317b06c676ae717d5a5b000ead8620f8229f99ddc5"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ProbeClosedGraph.py": {
+      "bytes": 6237,
+      "sha256": "7b475054d004ec0f91afbb9e2994b6e34f0622ed88c14cf13941ea20026cb74f"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ProductionContract.md": {
+      "bytes": 10993,
+      "sha256": "cdce827b1d88f9d030274905fffc51749d2ba18b17f36e06cc675e3a6abd6134"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/README.md": {
+      "bytes": 4981,
+      "sha256": "6d73c83798795026698b5e919c89d67086d7a34819804c885a7d03d2bf5c0a88"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ReadThinGraph.py": {
+      "bytes": 2824,
+      "sha256": "840a67657a29f6e6f21b6737e852e597979af95dabde75141221b574802d44fe"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Register.json": {
+      "bytes": 1772,
+      "sha256": "daa5be70349feeba3c8c3f33f7347cd791836f02998eeeb639f8eea3e37f3d17"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinClosureMetrics.py": {
+      "bytes": 11127,
+      "sha256": "69867aff5fcaead68656c004b6cb6f9663fcfd6c1aa554686c4180baaa4657b9"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinLayouts.py": {
+      "bytes": 1869,
+      "sha256": "de6826be8452d4778491c45383ac894590848acf25ee11d01ca53ea0e05838dc"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinProfileProof.py": {
+      "bytes": 3878,
+      "sha256": "107a05913055a8c1c0c647da0654398b6de7693d4a368eefff899f1213d9e028"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Tools/InspectFields.py": {
+      "bytes": 5948,
+      "sha256": "8f15e86e87f6ff8f5f1bdbab5f7cee7020dec9b8174f1765bfd65f4f2c6b2b47"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Tools/InspectPe.py": {
+      "bytes": 8916,
+      "sha256": "7e8b87dbdf56b942cee583f0a414c858adcb2476fb4d5b46808de776d2094896"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Tools/InspectSurfaceFields.py": {
+      "bytes": 5769,
+      "sha256": "63d9815d593cf43db6e5b68097eafbdb526d7dd14fc9f9d85a271ded68d6c4d9"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Tools/PrepareIsolatedCapstone.py": {
+      "bytes": 1875,
+      "sha256": "92193e095a67b58c1b2381ae36ff927a37442696165d813c114db648698501f9"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/Tools/WalkThinSpec.py": {
+      "bytes": 5982,
+      "sha256": "1731ee6a0418d5397bc951fb854ac32ce3fa9e42fcfe14f1e75ebdbad9f91b2e"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/VerifyThinClosure.py": {
+      "bytes": 8277,
+      "sha256": "f05024a38afeca57022523409a46f9698e9d3b74d279d80779e83ee350a21679"
+    }
+  }
+}

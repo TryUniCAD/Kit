@@ -1,0 +1,53 @@
+{
+  "method": "Signed polygon area and centroid from the serialized neutral writer input; blind-prism volume, center and Euler boundary counts",
+  "cases": [
+    {
+      "role": "reconstruction",
+      "candidate_sha256": "483d819c9b42b8d261a3510745f28a7a2bda3bda90230061df4200996372b773",
+      "polygon_area_mm2": 752.0,
+      "depth_mm": 9.73,
+      "expected_volume_mm3": 7316.96,
+      "measured_volume_mm3": 7316.960000000001,
+      "expected_center_mm": [
+        2.3184840425531914,
+        2.016622340425532,
+        4.865
+      ],
+      "measured_center_mm": [
+        2.3184840425531914,
+        2.016622340425531,
+        4.865
+      ],
+      "expected_topology": {
+        "faces": 9,
+        "edges": 21,
+        "vertices": 14
+      },
+      "status": "passed"
+    },
+    {
+      "role": "edited",
+      "candidate_sha256": "5e9270b081a077f5b7d99e8d3de8996cf605000b20e133690f1907390e9eeb79",
+      "polygon_area_mm2": 752.0,
+      "depth_mm": 12.19,
+      "expected_volume_mm3": 9166.88,
+      "measured_volume_mm3": 9166.880000000001,
+      "expected_center_mm": [
+        2.3184840425531914,
+        2.016622340425532,
+        6.095
+      ],
+      "measured_center_mm": [
+        2.3184840425531923,
+        2.0166223404255317,
+        6.094999999999999
+      ],
+      "expected_topology": {
+        "faces": 9,
+        "edges": 21,
+        "vertices": 14
+      },
+      "status": "passed"
+    }
+  ]
+}

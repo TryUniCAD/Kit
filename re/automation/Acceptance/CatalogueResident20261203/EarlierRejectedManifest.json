@@ -1,0 +1,103 @@
+{
+  "source_revision": "d1f65e8d9c94905d2bb23a1905c0afa5d41c0916",
+  "status": "rejected evidence only; not accepted native verification",
+  "sha256": "835e7143ced65e28866de5f59cde140c890875cfe2fe19a9bc5bfc94d7aa78ef",
+  "bytes": 437020,
+  "members": [
+    {
+      "path": "BossFirst/Run/NativeVerification-solidworks.Evidence-j8u6u7yt/control-after.json",
+      "sha256": "edf9378f662a4591eef625754876b673d6ff7f31c60d41398278a13411a70b3a",
+      "bytes": 260
+    },
+    {
+      "path": "BossFirst/Run/NativeVerification-solidworks.Evidence-j8u6u7yt/control-before.json",
+      "sha256": "98fb3c3ea97b550fc1f2d785b51f721010405d65e8fcb087394cbabbc10d82af",
+      "bytes": 260
+    },
+    {
+      "path": "BossFirst/Run/NativeVerification-solidworks.json",
+      "sha256": "6239e1226c20e86d29e22be59b1f421b6fd4f9b1b5d45a1ae4785a668a5f81f5",
+      "bytes": 1162
+    },
+    {
+      "path": "FullAuthoring/CatalogueResult.json",
+      "sha256": "f00c590364028dee5cfe8a69efbc4fcae673c2d773a374ce28c390a94774025f",
+      "bytes": 9369
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/ConfiguredCase.json",
+      "sha256": "807bc444704dde781a61d6fc886f1420adbe789e0ea2dd6ae3cf52b0d70c5943",
+      "bytes": 5424
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-baseline-a.SLDPRT",
+      "sha256": "5b842ae6cc3ff65117d806d5255b1539fd0310a51e53394bdcb5396cfc15a55d",
+      "bytes": 77542
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-baseline-b.SLDPRT",
+      "sha256": "8ff5265d460d46a5bb58f164af9f0ecd8108f8b04ccf32b791f209dfc370c08f",
+      "bytes": 79958
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-basis-xz.SLDPRT",
+      "sha256": "02a1c117fe4472ef7fa8455ca9f2b84afd775b6eb5b25019aa2438921d0413ff",
+      "bytes": 71703
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-basis-yz.SLDPRT",
+      "sha256": "26efa9ed0ac4d8319574fda2d62b24edba2be3e319ca1a30ffecc6a9d921e634",
+      "bytes": 71407
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-edit-diameter_mm-10.5.SLDPRT",
+      "sha256": "66a22e0558a1c516a216892203b7c7eb17a69f4c1f66f57ac121f40ab1ed856f",
+      "bytes": 78753
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-edit-plane_z_mm-40.SLDPRT",
+      "sha256": "7a4f8bf34b2a3c5ecfdfea612f00a274ff90d47cae69f1ee59b3d0d42d392ebb",
+      "bytes": 78198
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/extrude-up-to/extrude-up-to-solidworks-units-inch.SLDPRT",
+      "sha256": "21a524ba745e34e51a20c20110ab0bb2731838342fff789945b5a2a9e8692445",
+      "bytes": 77600
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/extrude-up-to/first.json",
+      "sha256": "7e3550dfeedb2bd6f6d2c1a1e2ae8512f696d78ac01cf7cdc53ae3db26f0a843",
+      "bytes": 13765
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/extrude-up-to/measurements.json",
+      "sha256": "843c8b9dcb4dab7000d1b60a95f931308cde2d11845bf306bd3e7a80fed59257",
+      "bytes": 149391
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/extrude-up-to/receipt.json",
+      "sha256": "e7ce305ad48c832fe3bf3674c38b948e1e253820ef0dcdc7f774e996b3cfedba",
+      "bytes": 1575
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/first-timings.json",
+      "sha256": "02af6503232098ac5f2536729a756e7b917679966f331fb0ac05f501b7828ec2",
+      "bytes": 216
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/open-attempts.jsonl",
+      "sha256": "bca2578f553fa9e789935f6e216dec9bd4f486bf4542405c58a08d1921fa7a1d",
+      "bytes": 3477
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/Routine.json",
+      "sha256": "05fe6d6bc5c106f24c0aa09d115290719a620c8d46bbe81d1ab85a5e89e0ed0d",
+      "bytes": 482
+    },
+    {
+      "path": "FullAuthoring/NativeAttempts/18ede112dfc52ae0-def107b4/Capture/Case807bc444704dde78/second-timings.json",
+      "sha256": "fd2e7febc10e768843b6f61df2159fefdd6777e823fa966ab2e51b6fcb14dacd",
+      "bytes": 445
+    }
+  ]
+}

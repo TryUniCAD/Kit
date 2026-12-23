@@ -1,0 +1,3028 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only exact seed topology and generic planar geometry investigation; no feature qualification",
+  "inputs": [
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferBaseline.f3d",
+      "sha256": "928a87a7f6c8fe9d5576d745cb5421194da76b3b35077347c1c175a050854b11",
+      "native_observation": {
+        "archive_sha256": "928a87a7f6c8fe9d5576d745cb5421194da76b3b35077347c1c175a050854b11",
+        "recipe": "chamfer-distance-distance",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 7970.0,
+        "native_final_center_mm": [
+          19.927227102,
+          9.966122961,
+          5.0
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "532390ba2477de750deda846889f11e1da72a39ad5c5a9339858c546803708c2",
+        "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+        "phase": "a",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 15,
+            "faces": 7,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 10,
+            "volume_mm3": 7970.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+      "sha256": "b930f38b8b70a3b9d87a133f4343c3a1aaaa05fd679e8406f7c8247236c46877",
+      "native_observation": {
+        "archive_sha256": "b930f38b8b70a3b9d87a133f4343c3a1aaaa05fd679e8406f7c8247236c46877",
+        "recipe": "chamfer-distance-distance",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 7968.5,
+        "native_final_center_mm": [
+          19.923705842,
+          9.964422413,
+          5.0
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "5eb2b8593462d3ff9d18e3879a6b8339a178e27ef6fece40f21668d5182c5a50",
+        "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 15,
+            "faces": 7,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 10,
+            "volume_mm3": 7968.5
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceYMm.f3d",
+      "sha256": "4ab716f36c4ecc2abf9549ad69dc6a377145358c30a52a26cc503bfd0acab7b1",
+      "native_observation": {
+        "archive_sha256": "4ab716f36c4ecc2abf9549ad69dc6a377145358c30a52a26cc503bfd0acab7b1",
+        "recipe": "chamfer-distance-distance",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 7968.5,
+        "native_final_center_mm": [
+          19.923574073,
+          9.964620067,
+          5.0
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "5eb2b8593462d3ff9d18e3879a6b8339a178e27ef6fece40f21668d5182c5a50",
+        "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 15,
+            "faces": 7,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 10,
+            "volume_mm3": 7968.5
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+      "sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "native_observation": {
+        "archive_sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+        "recipe": "hole-simple",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 7858.628330588,
+        "native_final_center_mm": [
+          20.179893569,
+          10.0,
+          4.955026608
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "532390ba2477de750deda846889f11e1da72a39ad5c5a9339858c546803708c2",
+        "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+        "phase": "a",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 14,
+            "faces": 8,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 10,
+            "volume_mm3": 7858.628330588
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+      "sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "native_observation": {
+        "archive_sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+        "recipe": "hole-simple",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 7748.672587713,
+        "native_final_center_mm": [
+          20.324348989,
+          10.0,
+          4.918912753
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "5eb2b8593462d3ff9d18e3879a6b8339a178e27ef6fece40f21668d5182c5a50",
+        "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 14,
+            "faces": 8,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 10,
+            "volume_mm3": 7748.672587713
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+      "sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "native_observation": {
+        "archive_sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+        "recipe": "hole-simple",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 7851.559747118,
+        "native_final_center_mm": [
+          20.189058299,
+          10.0,
+          4.955098654
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "5eb2b8593462d3ff9d18e3879a6b8339a178e27ef6fece40f21668d5182c5a50",
+        "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 14,
+            "faces": 8,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 10,
+            "volume_mm3": 7851.559747118
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyBaseline.f3d",
+      "sha256": "63866b3ba016bb612483fc0dfe801d08e06fb1bdaaed732b0f8f9f43de2c339c",
+      "native_observation": {
+        "archive_sha256": "63866b3ba016bb612483fc0dfe801d08e06fb1bdaaed732b0f8f9f43de2c339c",
+        "recipe": "mirror-body",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 2,
+        "native_final_volume_mm3": 16000.0,
+        "native_final_center_mm": [
+          0.0,
+          10.0,
+          5.0
+        ],
+        "native_final_bounds_mm": [
+          [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "9eca47bdf927fe284c81dfca2742af00c851cb07bf3cecf57405a747621b2643",
+        "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7",
+        "phase": "a",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 12,
+            "faces": 6,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 8000.0
+          },
+          {
+            "bounding_box_mm": [
+              [
+                -40.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 12,
+            "faces": 6,
+            "name": "SeedBody (1)",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 8000.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyEditSeedWidthMm.f3d",
+      "sha256": "39e7cf71addbc593a9b2bd0df8672d82fb5ca019de86e9ff12e5cebc396ad768",
+      "native_observation": {
+        "archive_sha256": "39e7cf71addbc593a9b2bd0df8672d82fb5ca019de86e9ff12e5cebc396ad768",
+        "recipe": "mirror-body",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                42.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                42.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                42.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                42.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "42 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            840.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 2,
+        "native_final_volume_mm3": 16800.0,
+        "native_final_center_mm": [
+          0.0,
+          10.0,
+          5.0
+        ],
+        "native_final_bounds_mm": [
+          [
+            -42.0,
+            0.0,
+            0.0
+          ],
+          [
+            42.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "070b8be7605432c902634fa2cedcabc0de34ab62e37b6562f522e27435000609",
+        "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                42.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 12,
+            "faces": 6,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 8400.0
+          },
+          {
+            "bounding_box_mm": [
+              [
+                -42.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 12,
+            "faces": 6,
+            "name": "SeedBody (1)",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 8400.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+      "sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd",
+      "native_observation": {
+        "archive_sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd",
+        "recipe": "move-body",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 8000.0,
+        "native_final_center_mm": [
+          30.0,
+          10.0,
+          5.0
+        ],
+        "native_final_bounds_mm": [
+          [
+            10.0,
+            0.0,
+            0.0
+          ],
+          [
+            50.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "62a5d78194552426d927c4d82d8dc79c5da477e685b35453080c3c8d1c017a44",
+        "source_revision": "44b4e49cb2286c83aca7c4df26aea728eaa3df74",
+        "phase": "a",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                10.0,
+                0.0,
+                0.0
+              ],
+              [
+                50.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 12,
+            "faces": 6,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 8000.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+      "sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8",
+      "native_observation": {
+        "archive_sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8",
+        "recipe": "move-body",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 8000.0,
+        "native_final_center_mm": [
+          35.0,
+          10.0,
+          5.0
+        ],
+        "native_final_bounds_mm": [
+          [
+            15.0,
+            0.0,
+            0.0
+          ],
+          [
+            55.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "52d9e7117404e23fc0439099b2a9910c3039834253741cb19c663b5190ae087f",
+        "source_revision": "44b4e49cb2286c83aca7c4df26aea728eaa3df74",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                15.0,
+                0.0,
+                0.0
+              ],
+              [
+                55.0,
+                20.0,
+                10.0
+              ]
+            ],
+            "edges": 12,
+            "faces": 6,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 8000.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceBaseline.f3d",
+      "sha256": "c2adc8db664923703019ea2bdaa7fc927607d6f18c80071fd00c00f7c2394a86",
+      "native_observation": {
+        "archive_sha256": "c2adc8db664923703019ea2bdaa7fc927607d6f18c80071fd00c00f7c2394a86",
+        "recipe": "offset-face",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 9600.0,
+        "native_final_center_mm": [
+          20.0,
+          10.0,
+          6.0
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            12.0
+          ]
+        ],
+        "source_report_sha256": "90104e980265898991327c03e0f4a4d33edda622a27353bbd4440047b0dea07f",
+        "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7",
+        "phase": "a",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                12.0
+              ]
+            ],
+            "edges": 12,
+            "faces": 6,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 9600.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceEditDistanceMm.f3d",
+      "sha256": "fa14408aa3ba1279ca2b5730e5b470f4b51cc17f41d2326316c00bcaee9d0ace",
+      "native_observation": {
+        "archive_sha256": "fa14408aa3ba1279ca2b5730e5b470f4b51cc17f41d2326316c00bcaee9d0ace",
+        "recipe": "offset-face",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 10400.0,
+        "native_final_center_mm": [
+          20.0,
+          10.0,
+          6.5
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            13.0
+          ]
+        ],
+        "source_report_sha256": "c62853fbd6d4990882225841bbaa86c2a2e171d78b4014179b678505565a22bf",
+        "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                13.0
+              ]
+            ],
+            "edges": 12,
+            "faces": 6,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 10400.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularBaseline.f3d",
+      "sha256": "878cb7bda5c81ec213d58975e20d4b9064d0282207a3a88467de21214f480de5",
+      "native_observation": {
+        "archive_sha256": "878cb7bda5c81ec213d58975e20d4b9064d0282207a3a88467de21214f480de5",
+        "recipe": "pattern-circular",
+        "seed_sketch": {
+          "constraints": [],
+          "curves": [
+            {
+              "center_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "construction": false,
+              "fixed": false,
+              "index": 0,
+              "radius_mm": 10.0,
+              "reference": false,
+              "type": "SketchCircle"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_diameter_mm",
+              "type": "SketchDiameterDimension"
+            }
+          ],
+          "fully_constrained": true,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 2,
+          "profile_areas_mm2": [
+            314.159265359
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 2638.937829016,
+        "native_final_center_mm": [
+          0.0,
+          -0.0,
+          5.0
+        ],
+        "native_final_bounds_mm": [
+          [
+            -10.0,
+            -10.0,
+            0.0
+          ],
+          [
+            10.0,
+            10.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "0f3beae5ae4f2c0f64f301736b2c8aba19eec1e943c4cbed986b6d25fe9adb42",
+        "source_revision": "3a1eff0113583a06d2643123d658958191ac0004",
+        "phase": "a",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                -10.0,
+                -10.0,
+                0.0
+              ],
+              [
+                10.0,
+                10.0,
+                10.0
+              ]
+            ],
+            "edges": 10,
+            "faces": 7,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 10,
+            "volume_mm3": 2638.937829016
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularEditCount.f3d",
+      "sha256": "f3415115c06b3e85417739b4af4286ce4bb7d81081835c41a342bc19c1423c8f",
+      "native_observation": {
+        "archive_sha256": "f3415115c06b3e85417739b4af4286ce4bb7d81081835c41a342bc19c1423c8f",
+        "recipe": "pattern-circular",
+        "seed_sketch": {
+          "constraints": [],
+          "curves": [
+            {
+              "center_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "construction": false,
+              "fixed": false,
+              "index": 0,
+              "radius_mm": 10.0,
+              "reference": false,
+              "type": "SketchCircle"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_diameter_mm",
+              "type": "SketchDiameterDimension"
+            }
+          ],
+          "fully_constrained": true,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 2,
+          "profile_areas_mm2": [
+            314.159265359
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 2764.601535159,
+        "native_final_center_mm": [
+          0.0,
+          -0.0,
+          5.0
+        ],
+        "native_final_bounds_mm": [
+          [
+            -10.0,
+            -10.0,
+            0.0
+          ],
+          [
+            10.0,
+            10.0,
+            10.0
+          ]
+        ],
+        "source_report_sha256": "97796bad39efe882bd4bfff17bc2b1e9852f5f8efaf34ac8ca6e2b0f3d747c39",
+        "source_revision": "3a1eff0113583a06d2643123d658958191ac0004",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                -10.0,
+                -10.0,
+                0.0
+              ],
+              [
+                10.0,
+                10.0,
+                10.0
+              ]
+            ],
+            "edges": 8,
+            "faces": 6,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 2764.601535159
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearBaseline.f3d",
+      "sha256": "fceb4d7d4c1ca62000746bd95adaaf551457ba656b78f22500b11bb69b86c149",
+      "native_observation": {
+        "archive_sha256": "fceb4d7d4c1ca62000746bd95adaaf551457ba656b78f22500b11bb69b86c149",
+        "recipe": "pattern-linear",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 8282.743338823,
+        "native_final_center_mm": [
+          19.743976729,
+          10.0,
+          5.256023271
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            15.0
+          ]
+        ],
+        "source_report_sha256": "62a5d78194552426d927c4d82d8dc79c5da477e685b35453080c3c8d1c017a44",
+        "source_revision": "44b4e49cb2286c83aca7c4df26aea728eaa3df74",
+        "phase": "a",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                15.0
+              ]
+            ],
+            "edges": 16,
+            "faces": 10,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 12,
+            "volume_mm3": 8282.743338823
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearEditCount.f3d",
+      "sha256": "c1160dd07cf81d2cbebc59171dc0cd6dcac6af50340ee7a8e4c2bd480bfb023a",
+      "native_observation": {
+        "archive_sha256": "c1160dd07cf81d2cbebc59171dc0cd6dcac6af50340ee7a8e4c2bd480bfb023a",
+        "recipe": "pattern-linear",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 8424.115008235,
+        "native_final_center_mm": [
+          20.0,
+          10.0,
+          5.377590116
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            15.0
+          ]
+        ],
+        "source_report_sha256": "52d9e7117404e23fc0439099b2a9910c3039834253741cb19c663b5190ae087f",
+        "source_revision": "44b4e49cb2286c83aca7c4df26aea728eaa3df74",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                40.0,
+                20.0,
+                15.0
+              ]
+            ],
+            "edges": 18,
+            "faces": 12,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 14,
+            "volume_mm3": 8424.115008235
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d",
+      "sha256": "e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d",
+      "native_observation": {
+        "archive_sha256": "e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d",
+        "recipe": "scale-body",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 64000.0,
+        "native_final_center_mm": [
+          40.0,
+          20.0,
+          10.0
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            80.0,
+            40.0,
+            20.0
+          ]
+        ],
+        "source_report_sha256": "0f3beae5ae4f2c0f64f301736b2c8aba19eec1e943c4cbed986b6d25fe9adb42",
+        "source_revision": "3a1eff0113583a06d2643123d658958191ac0004",
+        "phase": "a",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                80.0,
+                40.0,
+                20.0
+              ]
+            ],
+            "edges": 12,
+            "faces": 6,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 64000.0
+          }
+        ]
+      }
+    },
+    {
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d",
+      "sha256": "c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8",
+      "native_observation": {
+        "archive_sha256": "c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8",
+        "recipe": "scale-body",
+        "seed_sketch": {
+          "constraints": [
+            {
+              "type": "CoincidentConstraint"
+            }
+          ],
+          "curves": [
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 0,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 1,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 2,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            },
+            {
+              "construction": false,
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "fixed": false,
+              "index": 3,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "type": "SketchLine"
+            }
+          ],
+          "dimensions": [
+            {
+              "driving": true,
+              "expression": "40 mm",
+              "parameter": "seed_width_mm",
+              "type": "SketchLinearDimension"
+            },
+            {
+              "driving": true,
+              "expression": "20 mm",
+              "parameter": "seed_depth_mm",
+              "type": "SketchLinearDimension"
+            }
+          ],
+          "fully_constrained": false,
+          "health": {
+            "message": "",
+            "state": "healthy"
+          },
+          "name": "SeedProfile",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "point_count": 5,
+          "profile_areas_mm2": [
+            800.0
+          ],
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "native_final_body_count": 1,
+        "native_final_volume_mm3": 74088.0,
+        "native_final_center_mm": [
+          42.0,
+          21.0,
+          10.5
+        ],
+        "native_final_bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            84.0,
+            42.0,
+            21.0
+          ]
+        ],
+        "source_report_sha256": "97796bad39efe882bd4bfff17bc2b1e9852f5f8efaf34ac8ca6e2b0f3d747c39",
+        "source_revision": "3a1eff0113583a06d2643123d658958191ac0004",
+        "phase": "b",
+        "native_final_bodies": [
+          {
+            "bounding_box_mm": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                84.0,
+                42.0,
+                21.0
+              ]
+            ],
+            "edges": 12,
+            "faces": 6,
+            "name": "SeedBody",
+            "solid": true,
+            "vertices": 8,
+            "volume_mm3": 74088.0
+          }
+        ]
+      }
+    }
+  ],
+  "native_report_receipts": [
+    {
+      "phase": "a",
+      "sha256": "532390ba2477de750deda846889f11e1da72a39ad5c5a9339858c546803708c2",
+      "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a"
+    },
+    {
+      "phase": "b",
+      "sha256": "5eb2b8593462d3ff9d18e3879a6b8339a178e27ef6fece40f21668d5182c5a50",
+      "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a"
+    },
+    {
+      "phase": "a",
+      "sha256": "62a5d78194552426d927c4d82d8dc79c5da477e685b35453080c3c8d1c017a44",
+      "source_revision": "44b4e49cb2286c83aca7c4df26aea728eaa3df74"
+    },
+    {
+      "phase": "b",
+      "sha256": "52d9e7117404e23fc0439099b2a9910c3039834253741cb19c663b5190ae087f",
+      "source_revision": "44b4e49cb2286c83aca7c4df26aea728eaa3df74"
+    },
+    {
+      "phase": "a",
+      "sha256": "90104e980265898991327c03e0f4a4d33edda622a27353bbd4440047b0dea07f",
+      "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7"
+    },
+    {
+      "phase": "b",
+      "sha256": "c62853fbd6d4990882225841bbaa86c2a2e171d78b4014179b678505565a22bf",
+      "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7"
+    },
+    {
+      "phase": "a",
+      "sha256": "9eca47bdf927fe284c81dfca2742af00c851cb07bf3cecf57405a747621b2643",
+      "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7"
+    },
+    {
+      "phase": "b",
+      "sha256": "070b8be7605432c902634fa2cedcabc0de34ab62e37b6562f522e27435000609",
+      "source_revision": "af9ffb1294d7323940939c6b07808e54f9147fb7"
+    },
+    {
+      "phase": "a",
+      "sha256": "0f3beae5ae4f2c0f64f301736b2c8aba19eec1e943c4cbed986b6d25fe9adb42",
+      "source_revision": "3a1eff0113583a06d2643123d658958191ac0004"
+    },
+    {
+      "phase": "b",
+      "sha256": "97796bad39efe882bd4bfff17bc2b1e9852f5f8efaf34ac8ca6e2b0f3d747c39",
+      "source_revision": "3a1eff0113583a06d2643123d658958191ac0004"
+    }
+  ]
+}
