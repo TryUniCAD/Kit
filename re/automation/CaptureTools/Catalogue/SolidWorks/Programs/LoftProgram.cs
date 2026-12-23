@@ -2991,14 +2991,42 @@ public sealed partial class SolidWorksCapture
                 Sources=Array(Sources[0]);
         }
         Tuple<bool[],bool[]>[] AlignedEvidence=null;
-        Action<Tuple<IFeature,ISketch>[]> RetainCurveEvidence=Resolved=> {
-            if(Sources==null || Sources.Length!=Count) return;
-            var CurveProfiles=Resolved.Select(Item=>Item.Item1).ToArray();
-            var CurveSketches=Resolved.Select(Item=>Item.Item2).ToArray();
-            AlignedEvidence=BoundaryLiveCurveEvidence(Document,Sources,CurveProfiles,CurveSketches);
-        };
+        bool[][] RetainedGroupedAssignment=null;
         int[][] Groups=new int[0][];
         object[][] SelectedGroups=new object[0][];
+        Action<Tuple<IFeature,ISketch>[]> RetainCurveEvidence=Resolved=> {
+            if(Sources==null) return;
+            var CurveProfiles=Resolved.Select(Item=>Item.Item1).ToArray();
+            var CurveSketches=Resolved.Select(Item=>Item.Item2).ToArray();
+            if(Sources.Length==Count) {
+                AlignedEvidence=BoundaryLiveCurveEvidence(Document,Sources,CurveProfiles,CurveSketches);
+                return;
+            }
+            if(Count==0 || SelectedGroups.Length!=Count || Sources.Any(Source=>Source is System.Array)
+                || SelectedGroups.Sum(Group=>Group.Length)!=Sources.Length) return;
+            int GroupOffset=0;
+            var GroupedSources=SelectedGroups.Select(Group=> {
+                var GroupMembers=Sources.Skip(GroupOffset).Take(Group.Length).ToArray();
+                GroupOffset+=Group.Length;
+                return (object)GroupMembers;
+            }).ToArray();
+            var CurveEvidence=BoundaryLiveCurveEvidence(Document,GroupedSources,CurveProfiles,CurveSketches);
+            var SelectionEvidence=BoundaryLiveCurveEvidence(Document,SelectedGroups.Cast<object>().ToArray(),CurveProfiles,CurveSketches);
+            var CurveAssignment=UniqueBoundaryAssignment(CurveEvidence.Select(Evidence=> {
+                if(Evidence==null) return new bool[CurveProfiles.Length];
+                bool HasIdentity=Evidence.Item1.Any(Value=>Value), HasGeometry=Evidence.Item2.Any(Value=>Value);
+                return Evidence.Item1.Select((Value,Target)=>(HasIdentity || HasGeometry)
+                    && (!HasIdentity || Value) && (!HasGeometry || Evidence.Item2[Target])).ToArray();
+            }).ToArray());
+            var SelectionAssignment=UniqueBoundaryAssignment(SelectionEvidence.Select(Evidence=> {
+                if(Evidence==null) return new bool[CurveProfiles.Length];
+                bool HasGeometry=Evidence.Item2.Any(Value=>Value);
+                return Evidence.Item1.Select((Value,Target)=>Value && (!HasGeometry || Evidence.Item2[Target])).ToArray();
+            }).ToArray());
+            if(CurveAssignment!=null && SelectionAssignment!=null
+                && CurveAssignment.Select((Values,Index)=>Values.SequenceEqual(SelectionAssignment[Index])).All(Value=>Value))
+                RetainedGroupedAssignment=CurveAssignment;
+        };
         Func<Tuple<object,bool[],bool>[]> CapturedSelections;
         try {
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
@@ -3006,10 +3034,13 @@ public sealed partial class SolidWorksCapture
             SelectedGroups=Groups.Select(Group=>Group.Select(Slot=>BoundarySelectionHandle(Selection,Slot)).ToArray()).ToArray();
             CapturedSelections=CaptureBoundaryDirectionSelections(Document,Direction,Count,()=>ResolvedProfiles.Value,true,RetainCurveEvidence);
         } catch(COMException Error) {
+            RetainedGroupedAssignment=null;
             CapturedSelections=()=> { throw new InvalidOperationException("Cannot capture native boundary direction selections: direction="+Direction,Error); };
         } catch(InvalidComObjectException Error) {
+            RetainedGroupedAssignment=null;
             CapturedSelections=()=> { throw new InvalidOperationException("Cannot capture native boundary direction selections: direction="+Direction,Error); };
         } catch(InvalidOperationException Error) {
+            RetainedGroupedAssignment=null;
             CapturedSelections=()=> { throw new InvalidOperationException("Conflicting native boundary direction selections: direction="+Direction,Error); };
         }
         var Profiles=ResolvedProfiles.Value.Select(Item=>Item.Item1).ToArray();
@@ -3031,6 +3062,8 @@ public sealed partial class SolidWorksCapture
             Sources=Sources.Select(Source=>BoundarySourceMembers(Source).All(Member=>Member==null)?null:Source).ToArray();
             return BoundaryProfileEqualities(Document,Sources,Profiles,Sketches,Direction,ResolveSelections,AlignedEvidence);
         }
+        if(RetainedGroupedAssignment!=null)
+            return RetainedGroupedAssignment.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
         var Members=Sources.SelectMany(BoundarySourceMembers).ToArray();
         if(Members.Any(Member=>Member==null))
             return BoundaryPartitionSources(Document,Sources,Count,Profiles,Sketches,Direction,
