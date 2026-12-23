@@ -395,9 +395,11 @@ def ReadNativePart(
 ) -> CadDoc:
     Model, ColdValue = ReadColdRev(
         Archive,
-        NativePartModel(Archive, Settings.configuration)
-        if ModelValue is None
-        else ModelValue,
+        (
+            NativePartModel(Archive, Settings.configuration)
+            if ModelValue is None
+            else ModelValue
+        ),
         Settings,
         KPartBodyId,
     )
