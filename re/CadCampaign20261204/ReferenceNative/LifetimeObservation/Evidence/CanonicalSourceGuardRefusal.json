@@ -1,0 +1,12 @@
+{
+  "status": "pending_committed_candidate",
+  "source_stage": "initial_candidate_before_null_string_repair",
+  "command": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/Research/Inference/Authoring/Reference/ReferenceProcessTests.py tests/Research/Inference/Authoring/Reference/ReferenceRefusalTests.py tests/Research/Inference/Authoring/Reference/ReferenceEvidenceTests.py",
+  "observed_exit_code": 1,
+  "observed_passed": 1,
+  "observed_failed": 3,
+  "failure": "source differs from committed revision: re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceOwner.cs",
+  "source_guard_preserved": true,
+  "canonical_tests_required_after_root_commit": true,
+  "cad_calls": 0
+}

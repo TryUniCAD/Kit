@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "accepted_source_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "reader_pins_sha256": "afd4b4c4479d3ffee7d99d5d79cafc1541b1b11726d4db3a51c7be0d7884f755",
+  "native_truth_sha256": "237fbc4e1e10b0912c81e8546eb4a8f438efa61c0d1af1e18542fcdd21049bde",
+  "verifier_sha256": "a656c6edc954da7f057faea6cf97ebea6441387d843f2e49fefd2435754b0116",
+  "workers": 4,
+  "cases": 13,
+  "archives": 120,
+  "by_recipe": {
+    "extrude-offset-start": 80,
+    "extrude-midplane": 40
+  },
+  "agreements": 1200,
+  "mismatches": 0,
+  "all_full_reads_deterministic": true,
+  "design_only_geometry_status": "not_requested",
+  "fully_decoded_features": 0,
+  "native_output_acceptance": "not_established",
+  "report_sha256": "fcc28aac53531cfbcce946c3d9297e17e073d807e4d9547bbfdfbe56acf8f698",
+  "report_bytes": 606745,
+  "source_patch_required": false,
+  "design_only_archives_without_requested_brep": 120,
+  "unresolved_reasons_retained": [
+    "direction_frame_operation_require_independent_evidence",
+    "independent_source_inventory_and_native_acceptance_unavailable",
+    "native_only_record",
+    "reader_diagnostic",
+    "retained_bytes_are_not_portable_semantics"
+  ],
+  "diagnostic_codes_retained": [
+    "solidworks.part_text_properties_unavailable"
+  ],
+  "qualification": "120 geometry comparisons do not complete native record decoding, same-family holdouts or emitted-file acceptance",
+  "capture_source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4"
+}

@@ -47,6 +47,9 @@ KCorePathBarriers = frozenset(
 # specialized path barriers keep strict labels and executable roots explicit
 KEdgePathBarriers = frozenset(
     (
+        ("Security", "Member[ResolveInput].Member[ResolveInput].ReturnValue"),
+        ("Security", "Member[ResolveChannel].Member[ResolveChannel].ReturnValue"),
+        ("Security", "Member[ResolveSafe].Member[ResolveSafe].ReturnValue"),
         (
             "convert",
             "Member[Security].Member[PathBoundary].Member[ValidateLabel].ReturnValue",
@@ -64,6 +67,8 @@ KPathBarriers = KCorePathBarriers | KEdgePathBarriers
 # modeled command barriers correspond only to strict allowlist validation functions
 KCommandBarriers = frozenset(
     (
+        ("Security", "Member[CheckRoute].Member[CheckRoute].ReturnValue"),
+        ("Security", "Member[CheckModel].Member[CheckModel].ReturnValue"),
         (
             "convert",
             "Member[Security].Member[PathBoundary].Member[ValidateLabel].ReturnValue",
@@ -110,7 +115,9 @@ def TestFlowScope() -> None:
     assert "paths-ignore:\n  - re/**" in ConfigText
     assert "queries: ./.github/CodeQL/PythonMaximal.qls" in SourceText
     assert "- query: AlertSuppression.ql" in SuiteText
-    assert 'select(any(.suppressions[]?; .kind == "inSource") | not)' in SourceText
+    assert "tools.Security.Codeql.CheckFindings" in SourceText
+    assert "git diff --exit-code" in SourceText
+    assert "CodeqlClassification.json" in SourceText
     for LanguageName in ("actions", "python", "javascript-typescript", "java-kotlin"):
         assert f"language: {LanguageName}" in SourceText
     assert "config: ./.github/CodeQL/JavaResearch.yml" in SourceText

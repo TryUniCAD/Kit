@@ -1,0 +1,1505 @@
+{
+  "scope": "CadCampaign20261204-scale-schema-readback",
+  "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+  "application_build": "2706.1.17",
+  "process_id": 4260,
+  "started_unix_seconds": 1796404787.6292837,
+  "ended_unix_seconds": 1796404801.7642407,
+  "pins": {
+    "control": {
+      "path": "re/Fusion/Study/thinextrudes-c1632bcb5efe/ordinary_rectangle_control.f3d",
+      "sha256": "09980af5a2c9e03e0fc9246ed0b20e796c8f5574c8838d255c85bdd08ea1aa9c",
+      "size_bytes": 67084
+    },
+    "re/automation/PairedCaptures/FusionCapture.py": "afb47d9939aad5892c770ba127e50633cc78349a815849121a8ae66533a3771e",
+    "re/automation/PairedCaptures/FusionBindings.py": "bac7b4426fba087cce738e816871b9419c4adecad6c88c9470d9a6d4b0f3e3d9",
+    "re/automation/PairedCaptures/FusionFreshProcess.py": "4238a34afd4812a708281fd6865d62d24bc0a3a357595aeeee1eda3feaedcc87"
+  },
+  "saved_scale_schema": {
+    "attributes": {
+      "Name": "DcScaleFeatureMetaType",
+      "_AddInMod": "Fusion",
+      "_BaseID": "666BFBBC-2150-4C5F-AAF7-09AB3C3D9E47",
+      "_Derived": "Yes",
+      "_ID": "D45FD6C4-161B-4240-BFAC-83A7C2C97A0C",
+      "_InternalType": "No",
+      "_Valid": "Yes",
+      "_Version": "3"
+    },
+    "text": "MemberSet information: size=9 Names=cacheScaleFactor refPoint scaleFactor scaled sketchTrackingRef uniformScaling xScaleFactor yScaleFactor zScaleFactor",
+    "children": []
+  },
+  "schema_xml_sha256": "b33c9e599254915ac2e45b5345f5f0cfe006a4e0d4b965864533881d444f47f5",
+  "schema_xml_size_bytes": 141002,
+  "uploaded_archive_sha256": "e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d",
+  "scale_properties_304": {
+    "raw": "{ \"interfaceId\" : \"Na::DesignCapture::DcScaleFeature\", \"segment\" : 11, \"cacheScaleFactor\" : 2, \"refPoint\" : {\"segId\":11,\"entityId\":319,\"rootId\":\"\"}, \"scaleFactor\" : {\"segId\":11,\"entityId\":306,\"rootId\":\"\"}, \"scaled\" : true, \"sketchTrackingRef\" : [], \"uniformScaling\" : true, \"xScaleFactor\" : {}, \"yScaleFactor\" : {}, \"zScaleFactor\" : {}, \"targetDataRefs\" : [{\"segId\":11,\"entityId\":308,\"rootId\":\"\"}], \"associationId\" : \"00000000-0000-0000-0000-000000000000\", \"bDisabled\" : false, \"bLockedForTimelineReorder\" : false, \"bLockedForTimelineRoll\" : false, \"childNodes\" : [{\"segId\":11,\"entityId\":306,\"rootId\":\"\"} , {\"segId\":11,\"entityId\":308,\"rootId\":\"\"} , {\"segId\":11,\"entityId\":311,\"rootId\":\"\"} , {\"segId\":11,\"entityId\":315,\"rootId\":\"\"} , {\"segId\":11,\"entityId\":319,\"rootId\":\"\"}], \"endModelHS\" : 13, \"featureBaseName\" : \"Scale\", \"featureIndex\" : 1, \"featureUserName\" : \"RecipeFeature\", \"groupMembers\" : [], \"isImplicitlySuppressed\" : false, \"isSuppressed\" : false, \"isZombieFeature\" : false, \"rProgenitorTable\" : {\"segId\":11,\"entityId\":324,\"rootId\":\"\"}, \"rReferencedContext\" : {}, \"startModelHS\" : 12, \"birthday\" : 260, \"computeTime\" : 0.0022530999999999975, \"firstBirthday\" : 260, \"status\" : {\"segId\":11,\"entityId\":323,\"rootId\":\"\"}, \"isActive\" : true, \"isEdited\" : false, \"isEliminated\" : false, \"rDynamicUpdateData\" : {\"segId\":11,\"entityId\":322,\"rootId\":\"\"}, \"rGroupRepresentative\" : {}, \"rParentFeature\" : {}, \"rParent\" : {\"segId\":11,\"entityId\":27,\"rootId\":\"\"}}",
+    "properties": {
+      "interfaceId": "Na::DesignCapture::DcScaleFeature",
+      "segment": 11,
+      "cacheScaleFactor": 2,
+      "refPoint": {
+        "segId": 11,
+        "entityId": 319,
+        "rootId": ""
+      },
+      "scaleFactor": {
+        "segId": 11,
+        "entityId": 306,
+        "rootId": ""
+      },
+      "scaled": true,
+      "sketchTrackingRef": [],
+      "uniformScaling": true,
+      "xScaleFactor": {},
+      "yScaleFactor": {},
+      "zScaleFactor": {},
+      "targetDataRefs": [
+        {
+          "segId": 11,
+          "entityId": 308,
+          "rootId": ""
+        }
+      ],
+      "associationId": "00000000-0000-0000-0000-000000000000",
+      "bDisabled": false,
+      "bLockedForTimelineReorder": false,
+      "bLockedForTimelineRoll": false,
+      "childNodes": [
+        {
+          "segId": 11,
+          "entityId": 306,
+          "rootId": ""
+        },
+        {
+          "segId": 11,
+          "entityId": 308,
+          "rootId": ""
+        },
+        {
+          "segId": 11,
+          "entityId": 311,
+          "rootId": ""
+        },
+        {
+          "segId": 11,
+          "entityId": 315,
+          "rootId": ""
+        },
+        {
+          "segId": 11,
+          "entityId": 319,
+          "rootId": ""
+        }
+      ],
+      "endModelHS": 13,
+      "featureBaseName": "Scale",
+      "featureIndex": 1,
+      "featureUserName": "RecipeFeature",
+      "groupMembers": [],
+      "isImplicitlySuppressed": false,
+      "isSuppressed": false,
+      "isZombieFeature": false,
+      "rProgenitorTable": {
+        "segId": 11,
+        "entityId": 324,
+        "rootId": ""
+      },
+      "rReferencedContext": {},
+      "startModelHS": 12,
+      "birthday": 260,
+      "computeTime": 0.0022530999999999975,
+      "firstBirthday": 260,
+      "status": {
+        "segId": 11,
+        "entityId": 323,
+        "rootId": ""
+      },
+      "isActive": true,
+      "isEdited": false,
+      "isEliminated": false,
+      "rDynamicUpdateData": {
+        "segId": 11,
+        "entityId": 322,
+        "rootId": ""
+      },
+      "rGroupRepresentative": {},
+      "rParentFeature": {},
+      "rParent": {
+        "segId": 11,
+        "entityId": 27,
+        "rootId": ""
+      }
+    }
+  },
+  "documents_remaining": 0,
+  "status": "completed",
+  "errors": [],
+  "healthy_control_before": {
+    "native_input": {
+      "path": "re/Fusion/Study/thinextrudes-c1632bcb5efe/ordinary_rectangle_control.f3d",
+      "sha256": "09980af5a2c9e03e0fc9246ed0b20e796c8f5574c8838d255c85bdd08ea1aa9c",
+      "size_bytes": 67084
+    },
+    "import": {
+      "return": "document",
+      "exception": null,
+      "last_error_on_failure": null,
+      "aggregate_loader_warnings": null,
+      "aggregate_loader_warnings_reason": "The archive import API exposes no warning list"
+    },
+    "before_recompute": {
+      "label": "ordinary_rectangle_control.f3d before recompute",
+      "document_units": 0,
+      "design_type": "parametric",
+      "feature_tree": [
+        {
+          "index": 0,
+          "name": "ThinProbeSource",
+          "type": "Sketch",
+          "suppressed": false,
+          "rolled_back": false,
+          "health": {
+            "raw": 0,
+            "state": "healthy",
+            "message": ""
+          }
+        },
+        {
+          "index": 1,
+          "name": "ProbeOrdinaryExtrudeControl",
+          "type": "ExtrudeFeature",
+          "suppressed": false,
+          "rolled_back": false,
+          "health": {
+            "raw": 0,
+            "state": "healthy",
+            "message": ""
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "d1",
+          "kind": "ModelParameter",
+          "expression": "25.00 mm",
+          "unit": "mm",
+          "value_internal": 2.5,
+          "role": "AlongDistance",
+          "dependencies": [],
+          "dependents": []
+        },
+        {
+          "name": "d2",
+          "kind": "ModelParameter",
+          "expression": "0.0 deg",
+          "unit": "deg",
+          "value_internal": 0.0,
+          "role": "TaperAngle",
+          "dependencies": [],
+          "dependents": []
+        }
+      ],
+      "sketches": [
+        {
+          "name": "ThinProbeSource",
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "curves": [
+            {
+              "type": "SketchLine",
+              "index": 0,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "type": "SketchLine",
+              "index": 1,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "end_world_mm": [
+                40.0,
+                30.0,
+                0.0
+              ]
+            },
+            {
+              "type": "SketchLine",
+              "index": 2,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                30.0,
+                0.0
+              ],
+              "end_world_mm": [
+                0.0,
+                30.0,
+                0.0
+              ]
+            },
+            {
+              "type": "SketchLine",
+              "index": 3,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                30.0,
+                0.0
+              ],
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "point_count": 5,
+          "constraints": [],
+          "dimensions": [],
+          "profile_areas_mm2": [
+            1200.0
+          ],
+          "fully_constrained": false,
+          "health": {
+            "state": "healthy",
+            "message": ""
+          },
+          "bindings": {
+            "schema": 1,
+            "identity_scope": "this sketch observation only; compare native objects, never entity-token strings",
+            "points": [
+              {
+                "id": "point:0",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "is_origin": true
+              },
+              {
+                "id": "point:1",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "is_origin": false
+              },
+              {
+                "id": "point:2",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  40.0,
+                  0.0,
+                  0.0
+                ],
+                "is_origin": false
+              },
+              {
+                "id": "point:3",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  40.0,
+                  30.0,
+                  0.0
+                ],
+                "is_origin": false
+              },
+              {
+                "id": "point:4",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  0.0,
+                  30.0,
+                  0.0
+                ],
+                "is_origin": false
+              }
+            ],
+            "curves": [
+              {
+                "id": "curve:0",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:1"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:2"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              },
+              {
+                "id": "curve:1",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:2"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:3"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              },
+              {
+                "id": "curve:2",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:3"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:4"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              },
+              {
+                "id": "curve:3",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:4"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:1"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              }
+            ],
+            "constraints": [],
+            "dimensions": [],
+            "unresolved_constraint_indices": [],
+            "unresolved_dimension_indices": []
+          }
+        }
+      ],
+      "body_count": 1,
+      "volume_mm3": 30000.0,
+      "center_of_mass_mm": [
+        20.0,
+        15.0,
+        12.5
+      ],
+      "mass_properties": "measured",
+      "bodies": [
+        {
+          "name": "Body1",
+          "solid": true,
+          "volume_mm3": 30000.0,
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8,
+          "bounding_box_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              40.0,
+              30.0,
+              25.0
+            ]
+          ]
+        }
+      ]
+    },
+    "compute_all_return": true,
+    "after_recompute": {
+      "label": "ordinary_rectangle_control.f3d after recompute",
+      "document_units": 0,
+      "design_type": "parametric",
+      "feature_tree": [
+        {
+          "index": 0,
+          "name": "ThinProbeSource",
+          "type": "Sketch",
+          "suppressed": false,
+          "rolled_back": false,
+          "health": {
+            "raw": 0,
+            "state": "healthy",
+            "message": ""
+          }
+        },
+        {
+          "index": 1,
+          "name": "ProbeOrdinaryExtrudeControl",
+          "type": "ExtrudeFeature",
+          "suppressed": false,
+          "rolled_back": false,
+          "health": {
+            "raw": 0,
+            "state": "healthy",
+            "message": ""
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "d1",
+          "kind": "ModelParameter",
+          "expression": "25.00 mm",
+          "unit": "mm",
+          "value_internal": 2.5,
+          "role": "AlongDistance",
+          "dependencies": [],
+          "dependents": []
+        },
+        {
+          "name": "d2",
+          "kind": "ModelParameter",
+          "expression": "0.0 deg",
+          "unit": "deg",
+          "value_internal": 0.0,
+          "role": "TaperAngle",
+          "dependencies": [],
+          "dependents": []
+        }
+      ],
+      "sketches": [
+        {
+          "name": "ThinProbeSource",
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "curves": [
+            {
+              "type": "SketchLine",
+              "index": 0,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "type": "SketchLine",
+              "index": 1,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "end_world_mm": [
+                40.0,
+                30.0,
+                0.0
+              ]
+            },
+            {
+              "type": "SketchLine",
+              "index": 2,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                30.0,
+                0.0
+              ],
+              "end_world_mm": [
+                0.0,
+                30.0,
+                0.0
+              ]
+            },
+            {
+              "type": "SketchLine",
+              "index": 3,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                30.0,
+                0.0
+              ],
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "point_count": 5,
+          "constraints": [],
+          "dimensions": [],
+          "profile_areas_mm2": [
+            1200.0
+          ],
+          "fully_constrained": false,
+          "health": {
+            "state": "healthy",
+            "message": ""
+          },
+          "bindings": {
+            "schema": 1,
+            "identity_scope": "this sketch observation only; compare native objects, never entity-token strings",
+            "points": [
+              {
+                "id": "point:0",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "is_origin": true
+              },
+              {
+                "id": "point:1",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "is_origin": false
+              },
+              {
+                "id": "point:2",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  40.0,
+                  0.0,
+                  0.0
+                ],
+                "is_origin": false
+              },
+              {
+                "id": "point:3",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  40.0,
+                  30.0,
+                  0.0
+                ],
+                "is_origin": false
+              },
+              {
+                "id": "point:4",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  0.0,
+                  30.0,
+                  0.0
+                ],
+                "is_origin": false
+              }
+            ],
+            "curves": [
+              {
+                "id": "curve:0",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:1"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:2"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              },
+              {
+                "id": "curve:1",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:2"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:3"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              },
+              {
+                "id": "curve:2",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:3"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:4"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              },
+              {
+                "id": "curve:3",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:4"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:1"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              }
+            ],
+            "constraints": [],
+            "dimensions": [],
+            "unresolved_constraint_indices": [],
+            "unresolved_dimension_indices": []
+          }
+        }
+      ],
+      "body_count": 1,
+      "volume_mm3": 30000.0,
+      "center_of_mass_mm": [
+        20.0,
+        15.0,
+        12.5
+      ],
+      "mass_properties": "measured",
+      "bodies": [
+        {
+          "name": "Body1",
+          "solid": true,
+          "volume_mm3": 30000.0,
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8,
+          "bounding_box_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              40.0,
+              30.0,
+              25.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "healthy_control_after": {
+    "native_input": {
+      "path": "re/Fusion/Study/thinextrudes-c1632bcb5efe/ordinary_rectangle_control.f3d",
+      "sha256": "09980af5a2c9e03e0fc9246ed0b20e796c8f5574c8838d255c85bdd08ea1aa9c",
+      "size_bytes": 67084
+    },
+    "import": {
+      "return": "document",
+      "exception": null,
+      "last_error_on_failure": null,
+      "aggregate_loader_warnings": null,
+      "aggregate_loader_warnings_reason": "The archive import API exposes no warning list"
+    },
+    "before_recompute": {
+      "label": "ordinary_rectangle_control.f3d before recompute",
+      "document_units": 0,
+      "design_type": "parametric",
+      "feature_tree": [
+        {
+          "index": 0,
+          "name": "ThinProbeSource",
+          "type": "Sketch",
+          "suppressed": false,
+          "rolled_back": false,
+          "health": {
+            "raw": 0,
+            "state": "healthy",
+            "message": ""
+          }
+        },
+        {
+          "index": 1,
+          "name": "ProbeOrdinaryExtrudeControl",
+          "type": "ExtrudeFeature",
+          "suppressed": false,
+          "rolled_back": false,
+          "health": {
+            "raw": 0,
+            "state": "healthy",
+            "message": ""
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "d1",
+          "kind": "ModelParameter",
+          "expression": "25.00 mm",
+          "unit": "mm",
+          "value_internal": 2.5,
+          "role": "AlongDistance",
+          "dependencies": [],
+          "dependents": []
+        },
+        {
+          "name": "d2",
+          "kind": "ModelParameter",
+          "expression": "0.0 deg",
+          "unit": "deg",
+          "value_internal": 0.0,
+          "role": "TaperAngle",
+          "dependencies": [],
+          "dependents": []
+        }
+      ],
+      "sketches": [
+        {
+          "name": "ThinProbeSource",
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "curves": [
+            {
+              "type": "SketchLine",
+              "index": 0,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "type": "SketchLine",
+              "index": 1,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "end_world_mm": [
+                40.0,
+                30.0,
+                0.0
+              ]
+            },
+            {
+              "type": "SketchLine",
+              "index": 2,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                30.0,
+                0.0
+              ],
+              "end_world_mm": [
+                0.0,
+                30.0,
+                0.0
+              ]
+            },
+            {
+              "type": "SketchLine",
+              "index": 3,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                30.0,
+                0.0
+              ],
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "point_count": 5,
+          "constraints": [],
+          "dimensions": [],
+          "profile_areas_mm2": [
+            1200.0
+          ],
+          "fully_constrained": false,
+          "health": {
+            "state": "healthy",
+            "message": ""
+          },
+          "bindings": {
+            "schema": 1,
+            "identity_scope": "this sketch observation only; compare native objects, never entity-token strings",
+            "points": [
+              {
+                "id": "point:0",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "is_origin": true
+              },
+              {
+                "id": "point:1",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "is_origin": false
+              },
+              {
+                "id": "point:2",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  40.0,
+                  0.0,
+                  0.0
+                ],
+                "is_origin": false
+              },
+              {
+                "id": "point:3",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  40.0,
+                  30.0,
+                  0.0
+                ],
+                "is_origin": false
+              },
+              {
+                "id": "point:4",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  0.0,
+                  30.0,
+                  0.0
+                ],
+                "is_origin": false
+              }
+            ],
+            "curves": [
+              {
+                "id": "curve:0",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:1"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:2"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              },
+              {
+                "id": "curve:1",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:2"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:3"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              },
+              {
+                "id": "curve:2",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:3"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:4"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              },
+              {
+                "id": "curve:3",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:4"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:1"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              }
+            ],
+            "constraints": [],
+            "dimensions": [],
+            "unresolved_constraint_indices": [],
+            "unresolved_dimension_indices": []
+          }
+        }
+      ],
+      "body_count": 1,
+      "volume_mm3": 30000.0,
+      "center_of_mass_mm": [
+        20.0,
+        15.0,
+        12.5
+      ],
+      "mass_properties": "measured",
+      "bodies": [
+        {
+          "name": "Body1",
+          "solid": true,
+          "volume_mm3": 30000.0,
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8,
+          "bounding_box_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              40.0,
+              30.0,
+              25.0
+            ]
+          ]
+        }
+      ]
+    },
+    "compute_all_return": true,
+    "after_recompute": {
+      "label": "ordinary_rectangle_control.f3d after recompute",
+      "document_units": 0,
+      "design_type": "parametric",
+      "feature_tree": [
+        {
+          "index": 0,
+          "name": "ThinProbeSource",
+          "type": "Sketch",
+          "suppressed": false,
+          "rolled_back": false,
+          "health": {
+            "raw": 0,
+            "state": "healthy",
+            "message": ""
+          }
+        },
+        {
+          "index": 1,
+          "name": "ProbeOrdinaryExtrudeControl",
+          "type": "ExtrudeFeature",
+          "suppressed": false,
+          "rolled_back": false,
+          "health": {
+            "raw": 0,
+            "state": "healthy",
+            "message": ""
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "d1",
+          "kind": "ModelParameter",
+          "expression": "25.00 mm",
+          "unit": "mm",
+          "value_internal": 2.5,
+          "role": "AlongDistance",
+          "dependencies": [],
+          "dependents": []
+        },
+        {
+          "name": "d2",
+          "kind": "ModelParameter",
+          "expression": "0.0 deg",
+          "unit": "deg",
+          "value_internal": 0.0,
+          "role": "TaperAngle",
+          "dependencies": [],
+          "dependents": []
+        }
+      ],
+      "sketches": [
+        {
+          "name": "ThinProbeSource",
+          "support": "ConstructionPlane",
+          "support_name": "XY",
+          "origin_world_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "x_direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "curves": [
+            {
+              "type": "SketchLine",
+              "index": 0,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "type": "SketchLine",
+              "index": 1,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                0.0,
+                0.0
+              ],
+              "end_world_mm": [
+                40.0,
+                30.0,
+                0.0
+              ]
+            },
+            {
+              "type": "SketchLine",
+              "index": 2,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                40.0,
+                30.0,
+                0.0
+              ],
+              "end_world_mm": [
+                0.0,
+                30.0,
+                0.0
+              ]
+            },
+            {
+              "type": "SketchLine",
+              "index": 3,
+              "construction": false,
+              "fixed": false,
+              "reference": false,
+              "start_world_mm": [
+                0.0,
+                30.0,
+                0.0
+              ],
+              "end_world_mm": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "point_count": 5,
+          "constraints": [],
+          "dimensions": [],
+          "profile_areas_mm2": [
+            1200.0
+          ],
+          "fully_constrained": false,
+          "health": {
+            "state": "healthy",
+            "message": ""
+          },
+          "bindings": {
+            "schema": 1,
+            "identity_scope": "this sketch observation only; compare native objects, never entity-token strings",
+            "points": [
+              {
+                "id": "point:0",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "is_origin": true
+              },
+              {
+                "id": "point:1",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "is_origin": false
+              },
+              {
+                "id": "point:2",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  40.0,
+                  0.0,
+                  0.0
+                ],
+                "is_origin": false
+              },
+              {
+                "id": "point:3",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  40.0,
+                  30.0,
+                  0.0
+                ],
+                "is_origin": false
+              },
+              {
+                "id": "point:4",
+                "type": "adsk::fusion::SketchPoint",
+                "world_mm": [
+                  0.0,
+                  30.0,
+                  0.0
+                ],
+                "is_origin": false
+              }
+            ],
+            "curves": [
+              {
+                "id": "curve:0",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:1"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:2"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              },
+              {
+                "id": "curve:1",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:2"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:3"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              },
+              {
+                "id": "curve:2",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:3"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:4"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              },
+              {
+                "id": "curve:3",
+                "type": "adsk::fusion::SketchLine",
+                "points": {
+                  "startSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:4"
+                    ]
+                  },
+                  "endSketchPoint": {
+                    "status": "resolved",
+                    "type": "adsk::fusion::SketchPoint",
+                    "entity_ids": [
+                      "point:1"
+                    ]
+                  }
+                },
+                "point_binding_status": "supported_type"
+              }
+            ],
+            "constraints": [],
+            "dimensions": [],
+            "unresolved_constraint_indices": [],
+            "unresolved_dimension_indices": []
+          }
+        }
+      ],
+      "body_count": 1,
+      "volume_mm3": 30000.0,
+      "center_of_mass_mm": [
+        20.0,
+        15.0,
+        12.5
+      ],
+      "mass_properties": "measured",
+      "bodies": [
+        {
+          "name": "Body1",
+          "solid": true,
+          "volume_mm3": 30000.0,
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8,
+          "bounding_box_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              40.0,
+              30.0,
+              25.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "original_report_sha256": "e124c03f71d5b2cff4b4e97b7362e730e1d225a8f70987efb1fdcac6c0e8d2ca",
+  "remote_job": "cc2f125ffa10a4606a8250de560320e7",
+  "probe_script_sha256": "4670b3dd89c728485eba64ed2090acce64f351f33ca8c8bc308e3c4bdde93516",
+  "oracle_returned_idle": {
+    "status": "available",
+    "busy": false,
+    "recovery_required": false,
+    "running": false
+  }
+}

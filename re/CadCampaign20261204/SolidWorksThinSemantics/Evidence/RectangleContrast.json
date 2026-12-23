@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "purpose": "Existing rectangle compatibility contrast; not additional campaign scope",
+  "accepted_reader_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "reader_pins_sha256": "afd4b4c4479d3ffee7d99d5d79cafc1541b1b11726d4db3a51c7be0d7884f755",
+  "file_sha256": "94a8e6a537c25b18abbff9c971982ee4ab65ff2e99f981d766b866ac73300037",
+  "configuration_sha256": "817a7a268bd4fea0749c09a6dc088d82cb6e71b262d40cace549d7c7f0d9a4db",
+  "bundle_sha256": "392a2ed01eac5be24eb723c8f4a685f4faeb517980ae7f67e20b9650b24c7d8e",
+  "lines": [
+    {
+      "member_index": 0,
+      "native_id": -1,
+      "flags": 5,
+      "point_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "member_index": 1,
+      "native_id": 1,
+      "flags": 4,
+      "point_indices": [
+        0,
+        3
+      ]
+    },
+    {
+      "member_index": 4,
+      "native_id": 2,
+      "flags": 4,
+      "point_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "member_index": 3,
+      "native_id": 3,
+      "flags": 4,
+      "point_indices": [
+        2,
+        1
+      ]
+    },
+    {
+      "member_index": 2,
+      "native_id": 4,
+      "flags": 4,
+      "point_indices": [
+        3,
+        1
+      ]
+    }
+  ],
+  "member_relations": [
+    {
+      "start": 7769,
+      "end": 7824,
+      "line_handle_object": 210,
+      "line_handle_fields": [
+        2,
+        -1,
+        0
+      ],
+      "segment_native_id": 2,
+      "type_code": 5,
+      "kind": "vertical",
+      "scalar_fields": [
+        65534,
+        0
+      ]
+    },
+    {
+      "start": 7824,
+      "end": 7879,
+      "line_handle_object": 211,
+      "line_handle_fields": [
+        1,
+        -1,
+        0
+      ],
+      "segment_native_id": 1,
+      "type_code": 4,
+      "kind": "horizontal",
+      "scalar_fields": [
+        65534,
+        0
+      ]
+    },
+    {
+      "start": 7879,
+      "end": 7934,
+      "line_handle_object": 212,
+      "line_handle_fields": [
+        4,
+        -1,
+        0
+      ],
+      "segment_native_id": 4,
+      "type_code": 5,
+      "kind": "vertical",
+      "scalar_fields": [
+        65534,
+        0
+      ]
+    },
+    {
+      "start": 7934,
+      "end": 7989,
+      "line_handle_object": 213,
+      "line_handle_fields": [
+        3,
+        -1,
+        0
+      ],
+      "segment_native_id": 3,
+      "type_code": 4,
+      "kind": "horizontal",
+      "scalar_fields": [
+        65534,
+        0
+      ]
+    }
+  ],
+  "matching_relations": 4,
+  "interpretation": "All native IDs match list positions here because a flagged leading member occupies slot0; separate member_index order differs. Thin sole native_id1 occupies slot0. Roster-domain rule still needs final review/compatibility before production change"
+}

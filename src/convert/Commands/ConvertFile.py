@@ -4,8 +4,8 @@ from convert.api.ApiWrite import WriteDocument
 from convert.adapters.solidworks.Container.Format import (
     KAsmFormatId,
     KAsmSuffix,
-    KPartFormatId,
 )
+from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 from convert.Commands.CheckPortable import CheckPortable
 from convert.Commands.CliOptions import CliOptions
 from convert.Commands.NativeMeasVals import NativeMeasVals
@@ -45,7 +45,7 @@ def ConvertFile(Options: CliOptions) -> dict[str, object]:
         StrictMode=True,
     )
     Writer = Registry.GetWriter(DestFormat)
-    IsNativeWriter = Writer.info.FormatId == KPartFormatId
+    IsNativeWriter = type(Writer) is SldprtWriter
     IsAssemblyTarget = (
         IsNativeWriter and Options.Destination.suffix.casefold() == KAsmSuffix
     )
@@ -57,7 +57,7 @@ def ConvertFile(Options: CliOptions) -> dict[str, object]:
         WriterQualifiedAssembly=IsAssemblyTarget,
     )
     InputValues = NativeMeasVals(
-        Options.NativeMeasurePath, Options.Destination, IsNativeWriter
+        Options.NativeMeasurePath, Options.Destination, Writer.info.FormatId
     )
     if Options.NativeDestination is not None:
         if not IsAssemblyTarget:

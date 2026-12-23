@@ -1,0 +1,9 @@
+{
+  "completed_features": 0,
+  "native_capture_complete": true,
+  "report_sha256": "852efd843cd4b8d5e189660fefafcec048fef6e4935c0602bebe2255c3463a66",
+  "schema": 1,
+  "script_sha256": "0210d4a7eb4f64bdbb9ad780a457ce2d6ef17290803c8a4ce0194806c8160566",
+  "status": "complete",
+  "strict_decode_qualified": false
+}

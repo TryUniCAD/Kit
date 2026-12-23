@@ -24,7 +24,9 @@ def EncodePlaceMm(Millimetres: float) -> float:
     ):
         if Candidate * 1000.0 == Millimetres:
             return Candidate
-    raise ValueError("native assembly placement cannot preserve the authored translation")
+    raise ValueError(
+        "native assembly placement cannot preserve the authored translation"
+    )
 
 
 # portable column vector millimetre placement must become the proven native row vector metre frame explicitly

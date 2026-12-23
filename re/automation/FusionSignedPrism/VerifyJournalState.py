@@ -28,6 +28,7 @@ from VerifySignedPrism import body_parts
 from convert import open_document, write_document
 from convert.adapters.Fusion.Bridge.CheckContract import CheckContract
 from convert.adapters.Fusion.Bridge.EncodeDocument import EncodeDocument
+from LegacyEvidence.Vocabulary import legacy_vocabulary
 from convert.adapters.Fusion.State.EncodeState import EncodeState
 from convert.adapters.registry.RegistryErrors import AdapterNotFoundError
 from convert.Formats.Fusion.BrepCodec.Journal.JournalModel import JournalModel
@@ -67,9 +68,10 @@ def transported_state(raw, model):
         body_parts(regenerated, decoded) == original_parts,
         "Reconstructed history or snapshot bytes differ",
     )
+    legacy = json.dumps(legacy_vocabulary(json.loads(encoded)), sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
     return contract, {
-        "state_sha256": sha256(encoded.encode()),
-        "json_bytes": len(encoded.encode()),
+        "state_sha256": sha256(legacy),
+        "json_bytes": len(legacy),
         "document_model_equal": True,
         "native_archive_readback_equal": True,
         "history_sha256": sha256(original_parts[0]),

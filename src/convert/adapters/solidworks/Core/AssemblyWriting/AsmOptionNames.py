@@ -1,4 +1,6 @@
-from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import KPartMeasureOpt
+from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
+    KPartMeasureOpt,
+)
 
 # assembly options carry native proof and the logical locator separately from ordinary write policy
 KAsmOptionNames = frozenset(

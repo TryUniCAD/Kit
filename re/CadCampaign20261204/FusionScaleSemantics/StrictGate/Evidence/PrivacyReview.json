@@ -1,0 +1,30 @@
+{
+  "bounded_decoded_state_credential_pattern_matches": 0,
+  "credential_patterns_found": [],
+  "decoded_state_full_roundtrip": "VerifyStrict report, exact64MiB-bounded gzip+typed JSON+native state proof",
+  "decoded_state_source": "already committed safe ScaleBodyBaseline.f3d only",
+  "decoded_state_source_sha256": "e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d",
+  "prior_ACT_and_Hole_packets_modified": false,
+  "prior_packets_exact_hash_verified": [
+    {
+      "index": "re/CadCampaign20261204/FusionActTail/OwnerBoundary/ArtifactIndex.json",
+      "index_sha256": "f72d8625293c19eae6f658436257f02933c004ce5bf306d9d5d56cf67984d7ed",
+      "indexed_files_unchanged": 12
+    },
+    {
+      "index": "re/CadCampaign20261204/FusionActTail/Admission/ArtifactIndex.json",
+      "index_sha256": "0627e2cc1e833d3cbbee74ad31fb730b75b4f2ed8485a50d3af38e6e4d8be498",
+      "indexed_files_unchanged": 12
+    },
+    {
+      "index": "re/CadCampaign20261204/FusionHoleSemantics/ArtifactIndex.json",
+      "index_sha256": "930831766ff988b016e0ea5ad06aba4df557aea632e12ebcfabedd1b1fdb6df1",
+      "indexed_files_unchanged": 16
+    }
+  ],
+  "private_CAD_published": false,
+  "raw_native_executions": 0,
+  "schema": 1,
+  "scope": "authored packet text/logs and decoded baseline from two already committed safe CAD fixtures",
+  "vendor_software_or_source_published": false
+}

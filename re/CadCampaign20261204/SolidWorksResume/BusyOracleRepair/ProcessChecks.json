@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-04T17:01:02.238945+00:00",
+  "base_revision": "5125595bd9031683fd3dfa853eccfdb730977238",
+  "implementation_state": "tested working tree; root owns commit and native deployment",
+  "command": ".venv/bin/python -m pytest tests/Research/CaptureResilience/BusyOracleTests.py tests/Research/CaptureResilience/CaptureRecoveryTests.py -q --report-log=/private/tmp/KitBusyOracleProcess20261204.jsonl",
+  "exit_code": 0,
+  "checks": [
+    {
+      "nodeid": "tests/Research/CaptureResilience/BusyOracleTests.py::CheckBusyBudget",
+      "outcome": "passed",
+      "duration_seconds": 16.057831792044453
+    },
+    {
+      "nodeid": "tests/Research/CaptureResilience/BusyOracleTests.py::CheckOtherKind",
+      "outcome": "passed",
+      "duration_seconds": 4.590483499981929
+    },
+    {
+      "nodeid": "tests/Research/CaptureResilience/CaptureRecoveryTests.py::CheckRecovery",
+      "outcome": "passed",
+      "duration_seconds": 13.613585749990307
+    }
+  ],
+  "process_report_sha256": "3606ee71dbb7f1d6206a81cadc95ed07e1a457367fee1a732da40f03d57f649d",
+  "source_pins": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1",
+      "sha256": "17760e0038039c36a167f05a532f0f611a0c289f72a940dcb3312d9b4a2d4ee9",
+      "size_bytes": 9111
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidPhase.py",
+      "sha256": "8394cec099458bc085b196a4af04327f564099557ccae16a7ed2039aaedb9b16",
+      "size_bytes": 2941
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/SolidRecovery.py",
+      "sha256": "9d55436cd14565302d45798d2a8d52059c2132da00c24d4665800d9c2a598bc2",
+      "size_bytes": 808
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/SolidAttemptBudget.py",
+      "sha256": "39ec490e8fe4557442df4fd22cc4bbbb9b7683edf08e13c0629204a9eead9378",
+      "size_bytes": 2580
+    },
+    {
+      "path": "re/automation/FusionArchiveRetryBudget.py",
+      "sha256": "f99b5b0d790cb4d14f7c65e6c1125bc44ca32ef996dac84f817c098baa9f67c8",
+      "size_bytes": 1020
+    },
+    {
+      "path": "re/automation/Sessions.py",
+      "sha256": "f2c17666e4c09c658eaf26046efef33ded5eff3858aa6caa0f24029d16f7a20d",
+      "size_bytes": 15338
+    },
+    {
+      "path": "re/automation/ResourceOccupancy.py",
+      "sha256": "8481157d45bad362ea6b00fb83ac09e7731c4e191f1e98744fc0ec3f3a8389c3",
+      "size_bytes": 6259
+    },
+    {
+      "path": "re/automation/Ledger.py",
+      "sha256": "5067588c3747ab1ac030a9e36c39764558cfaaa51c9bcf626942a38a5bed4a6a",
+      "size_bytes": 34018
+    },
+    {
+      "path": "tests/Research/CaptureResilience/BusyOracleTests.py",
+      "sha256": "ccbe19ae617b67a10f7fa12fcaee12c7eaa189c258a3cfa7c08f55f7d8760c75",
+      "size_bytes": 4212
+    },
+    {
+      "path": "tests/Research/CaptureResilience/CaptureFixture.py",
+      "sha256": "560ea3d555cbef69c204037e6cbc60b0ef46241ffee5ac107afe2c93ab806333",
+      "size_bytes": 4026
+    },
+    {
+      "path": "tests/Research/CaptureResilience/SelectMode.py",
+      "sha256": "1342d28377cbdcd0bb191f076fcfd573863f97484eb132d8236a64f720a6867e",
+      "size_bytes": 746
+    },
+    {
+      "path": "tests/Research/CaptureResilience/CaptureRecoveryTests.py",
+      "sha256": "c80de24fb9a0c775ca339654513c5b294cfa5d97fbf5c6e796cd1b9d556f93f5",
+      "size_bytes": 3181
+    }
+  ],
+  "coverage": [
+    "three busy claims remain waiting_application with raw attempts1,2,3 and one native failure allowance",
+    "another supervisor run without resource availability does not launch another attempt",
+    "explicit resource availability permits fourth claim completion or generic failure within one native failure allowance",
+    "unrelated runner exit73 consumes its normal two attempts and fails",
+    "existing RPC history, shutdown timeout and hung owned child recovery"
+  ],
+  "earlier_local_failures": [
+    "sandbox prevented owned process identity access; rerun approved with escalation",
+    "helper named CheckParked was incorrectly collected by pytest; renamed AssertParked",
+    "generic native phase exit19 propagates as worker exit1; expected worker status corrected, native exit19 retained in stderr assertion"
+  ],
+  "verification": {
+    "black": "passed3maintainedPythonfiles",
+    "steering": "passed3maintainedPythonfiles",
+    "diff_check": "passedownedtrackedpaths",
+    "prettier": "cachedformatterusedaftercorepackpnpmfailedmissingpinnedinstallation"
+  },
+  "native_calls": 0,
+  "historical_campaign_ledgers_modified": false,
+  "native_windows_mutex_path": "unverified",
+  "completed_features": 0,
+  "limits": [
+    "no old attempt budget reset or reinterpretation",
+    "root must commit integrated source before new source-bound prepare/native execution",
+    "fresh Windows PowerShell path and actual occupied-mutex exit73 require native verification"
+  ]
+}

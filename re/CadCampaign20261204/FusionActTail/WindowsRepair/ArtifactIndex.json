@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Documentation/Changes/Research/Readers/FusionActTailWindowsKeys.md": "2ba6b21324059c21e105714b675993a32db637499fdf1eb8b6a0006b0c655be9",
+    "Documentation/Gotchas/Research/Workers/Verification/FusionPinKeysUsePortableSeparators.md": "c862072b148500252ed97a0ccd41ec981c678ee984065e1addbc11662be82f57",
+    "re/CadCampaign20261204/FusionActTail/WindowsRepair/CaptureContrastWindows.py": "75a1a2d106835897e0a6569b1544afbe7c7e22b141f580b81eca2e09b742672c",
+    "re/CadCampaign20261204/FusionActTail/WindowsRepair/README.md": "9936df3bf55f886bde61892f8505e896821c96097ac5da1d04aa2cf99b65ead6",
+    "re/CadCampaign20261204/FusionActTail/WindowsRepair/Receipt.json": "d53ea490369b21828f21446b74ef16324e5668c117627e3b2b5ca45c7a74c9c5"
+  },
+  "owned_file_count": 5,
+  "stage": "windows-key-normalization-repair",
+  "task_id": "CadCampaignFusionActTail"
+}

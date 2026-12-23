@@ -1,0 +1,104 @@
+{
+  "ObservedOn": "2026-12-04",
+  "PreviousHead": "9e41e90fe7bd85927d1aac63db37ebaaf73ac81a",
+  "IntegratedBase": "d3430fa4d61ada0138ab85e0177536bb576bec3a",
+  "PreviousTaskRecord": {
+    "Id": "SolidWorksSerialTen",
+    "Name": "Ten serial reader writer native research runs",
+    "Status": "checking",
+    "Owner": "Stephen316",
+    "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+    "Runner": "OpenAI",
+    "Area": "SOLIDWORKS",
+    "Dependencies": [
+      "A14"
+    ],
+    "Source": "Documentation/Changes/Research/Automation/SolidWorksSerialTen.md",
+    "Branch": "codex/solidworks-ten-report-20261203",
+    "Exit": "Ten supported cold line-loop blind-boss runs execute serially with an independent native-built original and edited control, resident decode receipts, two generated candidates, fresh native comparison, dimension edits and reopen evidence, and exact stage outcomes",
+    "Blocker": "Conflict repair integrates main 8c1b6e8c5aee5a0190730d8507cdb34f1739e17b and regenerates combined planning sources; fresh current-head hosted CI and configured review pending; queue acceptance remains deferred because verified requester Stephen316 has write permission and repository policy requires an administrator merge request",
+    "ExternalResource": "Exclusive local SOLIDWORKS oracle mutex",
+    "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/463",
+    "Verification": "At 1940c5dbc6ca110be8a48e783889ff5ecdf0d4a5 all 10 serial executions finished; 20 generated candidates passed native semantic/edit/reopen comparison, 20 native-built controls failed saved-edit reader semantics, 40 edit/save/reopen cycles completed, all 10 control pairs healthy; one reader PID, one initialization, 10 requests, exit 0; all 20 failed controls trace to BODY_MATCH; archive and source attestation in re/solidworks/measurements/2026/SerialTen20261203",
+    "ConflictRepair": {
+      "Date": "2026-12-04",
+      "BaseRevision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+      "PreviousHead": "1cd7f0652fea414fa89b043e4b876033121c130c",
+      "Scope": "Planning source merge and deterministic regeneration; preserve both histories and existing bounded acceptance evidence",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/463"
+    },
+    "ProjectSynchronization": {
+      "Date": "2026-12-04",
+      "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+      "Status": "In Progress",
+      "Agent": "Codex /root chat 01a24061-ce05-7d90-8024-1e2fde4690eb",
+      "Runner": "OpenAI",
+      "Evidence": "Native status, scope, agent, runner and delivery read back after mutation; existing broader acceptance evidence remains separate"
+    }
+  },
+  "PreservedSharedPlanningRecords": {
+    "SwarmSolidworksClosure": {
+      "Before": {
+        "Id": "SwarmSolidworksClosure",
+        "Name": "Implement SOLIDWORKS reader and writer semantic closure",
+        "Status": "active",
+        "Owner": "Codex SOLIDWORKS worker",
+        "Agent": "Codex session 01a23132-f692-7e31-8f06-65199d49523b gpt-6.2-sol medium",
+        "Runner": "OpenAI",
+        "Parent": "ReaderWriterSwarmDelivery",
+        "Dependencies": [
+          "A04",
+          "A12"
+        ],
+        "Source": "Documentation/Reference/Research/AutomationSteps.md",
+        "Branch": "codex/swarm-sw-semantic-closure",
+        "Exit": "Selected saved-part semantic and generative-writer increments preserve source ownership and pass SDK, held-out and measured editable-native acceptance",
+        "Blocker": "Selected annular feature-region/hole ownership, saved-body producer/partition ownership, populated configuration/property writing and generated-annular native qualification remain unfinished; exact loop, radius, centre and first-body subset checks pass",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/440",
+        "ObservedHead": "0e40fbef3e1e845f5fcda95065ddb6821c453699",
+        "Verification": "Owner reports 43 SDK/CLI integration cases and CI Agg at 81669d72aaf919e3950f9ab47a0a5bda9162117f; direct pinned P03 source/candidate graphs match 57 nodes with 0 reference differences, while raw native fields remain unresolved. Exact 29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a passed width/height native edits and fresh reopens in 10 processes with saved-state SDK c0a401a607759fb0c2589647c2a22af65ebb7ce1. Coordinator matched24 native receipt and14 archive digests across independent annular controls; no Kit writer evaluated. Newer header/annular/loader changes retain their own required verification. Coordinator independently verified16 full/design/JSON/CLI reads of four pinned annular archives and12 targeted annular/P03/P04/material SDK/CLI cases on tree eed4b33856c3fa3e05d5aaf6afff57046eae7e63; saved Merge request is preserved separately from first-body Create effect",
+        "CompatibilityLimit": "Expanded root record pins f5b5bc1656df639d9d4f6fd1553f0aa50c73a287; later summary-provenance and collector changes require applicable fresh checks; no native receipt transfers to a changed archive. Later intake verification pins 81669d72aaf919e3950f9ab47a0a5bda9162117f on tree499195b6cf7e64c0aa196eab1b91ded000cdf150 with all205 selected cases verified across attempts; later changes remain unverified by this record",
+        "QueueIntegration": {
+          "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
+          "Branch": "fix/pr440-queue-20261201",
+          "Status": "in progress",
+          "Blocker": "Fresh current-head CI and review and native merge-group acceptance; native project synchronization unavailable; existing native qualification limits remain unchanged",
+          "Verification": "38 real SDK CLI source-custody saved-part and archive comparison/construction process cases passed in 50.09 seconds; static checks and planning freshness pass; source digests retained in FirstBodyResearchCompatibility.json",
+          "History": "re/solidworks/measurements/2026/SerialTen20261203/PlanningHistory.json",
+          "Boundary": "Every unchanged historical revision, repair and qualification limit is retained in History"
+        }
+      },
+      "CurrentBase": {
+        "Id": "SwarmSolidworksClosure",
+        "Name": "Implement SOLIDWORKS reader and writer semantic closure",
+        "Status": "active",
+        "Owner": "Codex SOLIDWORKS worker",
+        "Agent": "Codex session 01a23132-f692-7e31-8f06-65199d49523b gpt-6.2-sol medium",
+        "Runner": "OpenAI",
+        "Parent": "ReaderWriterSwarmDelivery",
+        "Dependencies": [
+          "A04",
+          "A12"
+        ],
+        "Source": "Documentation/Reference/Research/AutomationSteps.md",
+        "Branch": "codex/swarm-sw-semantic-closure",
+        "Exit": "Selected saved-part semantic and generative-writer increments preserve source ownership and pass SDK, held-out and measured editable-native acceptance",
+        "Blocker": "Selected annular feature-region/hole ownership, saved-body producer/partition ownership, populated configuration/property writing and generated-annular native qualification remain unfinished; exact loop, radius, centre and first-body subset checks pass",
+        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/440",
+        "ObservedHead": "0e40fbef3e1e845f5fcda95065ddb6821c453699",
+        "Verification": "Owner reports 43 SDK/CLI integration cases and CI Agg at 81669d72aaf919e3950f9ab47a0a5bda9162117f; direct pinned P03 source/candidate graphs match 57 nodes with 0 reference differences, while raw native fields remain unresolved. Exact 29b581feaf693b2a5e38e2f8bac70d2f3ab2b7f3f4f56be104e64701e0c0a62a passed width/height native edits and fresh reopens in 10 processes with saved-state SDK c0a401a607759fb0c2589647c2a22af65ebb7ce1. Coordinator matched24 native receipt and14 archive digests across independent annular controls; no Kit writer evaluated. Newer header/annular/loader changes retain their own required verification. Coordinator independently verified16 full/design/JSON/CLI reads of four pinned annular archives and12 targeted annular/P03/P04/material SDK/CLI cases on tree eed4b33856c3fa3e05d5aaf6afff57046eae7e63; saved Merge request is preserved separately from first-body Create effect",
+        "CompatibilityLimit": "Expanded root record pins f5b5bc1656df639d9d4f6fd1553f0aa50c73a287; later summary-provenance and collector changes require applicable fresh checks; no native receipt transfers to a changed archive. Later intake verification pins 81669d72aaf919e3950f9ab47a0a5bda9162117f on tree499195b6cf7e64c0aa196eab1b91ded000cdf150 with all205 selected cases verified across attempts; later changes remain unverified by this record",
+        "QueueIntegration": {
+          "Agent": "T3 Code Codex /root, gpt-6.1-sol high",
+          "Branch": "fix/pr440-queue-20261201",
+          "Status": "in progress",
+          "Blocker": "Fresh current-head CI and review and native merge-group acceptance; native project synchronization unavailable; existing native qualification limits remain unchanged",
+          "Verification": "38 real SDK CLI source-custody saved-part and archive comparison/construction process cases passed in 50.09 seconds; static checks and planning freshness pass; source digests retained in FirstBodyResearchCompatibility.json",
+          "History": "re/automation/Acceptance/ResidentReader20261203/PlanningHistory.json",
+          "Boundary": "Every unchanged historical revision, repair and qualification limit is retained in History"
+        }
+      }
+    }
+  },
+  "Resolution": "Retain the current main records and complete linked history; keep the catalogue or campaign scope separate; regenerate views from combined source records"
+}

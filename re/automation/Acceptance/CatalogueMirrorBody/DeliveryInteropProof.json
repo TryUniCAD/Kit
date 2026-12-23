@@ -1,0 +1,426 @@
+{
+  "source_state": "working tree pending freeze",
+  "reports": [
+    {
+      "width_mm": 40,
+      "variant": "baseline",
+      "expected": {
+        "body_count": 2,
+        "volume_mm3": 16000.0,
+        "center_of_mass_mm": [
+          0.0,
+          10.0,
+          5.0
+        ],
+        "bounds_mm": [
+          [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0,
+            10.0
+          ]
+        ],
+        "semantic": {
+          "profile_kind": "rectangle",
+          "profile_support": "plane",
+          "operation_kind": "mirror_body",
+          "effect": "adds",
+          "extent_kind": "mirror_plane",
+          "basis": "XY",
+          "direction": 1,
+          "start_offset_mm": 0.0,
+          "thin_side": null,
+          "end_reference": null,
+          "angles_deg": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "returncode": 0,
+      "seconds": 3.155618000004324
+    },
+    {
+      "width_mm": 43.5,
+      "variant": "units-inch",
+      "expected": {
+        "body_count": 2,
+        "volume_mm3": 17400.0,
+        "center_of_mass_mm": [
+          0.0,
+          10.0,
+          5.0
+        ],
+        "bounds_mm": [
+          [
+            -43.5,
+            0.0,
+            0.0
+          ],
+          [
+            43.5,
+            20.0,
+            10.0
+          ]
+        ],
+        "semantic": {
+          "profile_kind": "rectangle",
+          "profile_support": "plane",
+          "operation_kind": "mirror_body",
+          "effect": "adds",
+          "extent_kind": "mirror_plane",
+          "basis": "XY",
+          "direction": 1,
+          "start_offset_mm": 0.0,
+          "thin_side": null,
+          "end_reference": null,
+          "angles_deg": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "returncode": 0,
+      "seconds": 2.979122799995821
+    }
+  ],
+  "native_started": false,
+  "runtime_sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/CompileRecipe.py",
+      "sha256": "2fb603ea8e5e6b26e315f616374a6848f97dbaa09a6e17dbaa4b4fc0df17c9e7"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedChamfer.py",
+      "sha256": "7f23fcb496ecfc1f4c59d2afd12eb290c254e42211d62ee9853d2b1df4267773"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedDraft.py",
+      "sha256": "02dd4c86fb9971b9a388254050cdc942085020f0bfb8e2fcdb5d717ba6c6df3c"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedExtrude.py",
+      "sha256": "b88917fc0e535b3ae1e1505c855105fc7d4324bb1a7574575a1e802b5fc06d85"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedFillet.py",
+      "sha256": "e50b582c20926333c60758d83c3b7a59fac90e10cbf2130c1e867ff0791792bb"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedHole.py",
+      "sha256": "e9123c7ce6808cfb1a0eb2862220ff2fa24a6b4555fe191ef3277cf8bd1067fc"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedMirror.py",
+      "sha256": "3e42b17986ca007f8a8ba5d4dffe09c51c6805cb9fbec4e170a5b2664438e095"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedMove.py",
+      "sha256": "ce87359f5a8349de698b7139fcb85426ad6623c8a841ec7f8ac869a542978c48"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "sha256": "7cefa2880ab4e1fe498a5b3471895d7c5faf031ad6804c0c4ac47bda803ff355"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRevolve.py",
+      "sha256": "dcbfcd20c1ac98116a49362492102dc59aaf82a39f8145b02bb230b06cddff13"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedScale.py",
+      "sha256": "084020aa63436609010c272c880b219a16d104613373e3740c15bc57e34b1cbe"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedShell.py",
+      "sha256": "a656a3ebeeadaafba8cd166bac369d14876260d9bd33927b5b6f72ec464aa6c8"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ProgramCase.py",
+      "sha256": "c87082b59cda7c6dbad1082e43595cd1ad0385d57d0060ac7b8d0355f5df0d18"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeEdits.py",
+      "sha256": "1864e9af8a8fbd196731d6992b8490ba4b434910ca49bc2fe54d96bc1f57b062"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "sha256": "d177f865fb0320d50070f500bcefcb7e26d57e6cc4c77a9d047a47f223e53e27"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "sha256": "33975eca476e29ba31ab2da69e8ab1382c4d9b041c7a3749f4e1166678b47e09"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRows.py",
+      "sha256": "9889ddf441d341f0a210a2b9517442f1ff420641a2ccdb4b2e855f81dc34da08"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRules.py",
+      "sha256": "49d86d98a06d418b753330698e058f5efe8ef8c4edad8ee52661136c37b3b3d5"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeVariants.py",
+      "sha256": "73e55de414222e4630347b8436870b16909969523a0371fafbebd9c8ea4ec070"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Annular/AnnularLifecycle.py",
+      "sha256": "98d3e5e0822f05ad7f0d8eddb58513870d94a44fc66e412304dd8903294d61f2"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckChamfer.py",
+      "sha256": "a433c15f7ad36de1b3733bd780a3af9a5621ef93f2866f245b807c969b6e7a1d"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckDraft.py",
+      "sha256": "5ed5eb4d6f333c6f8f291626c85064a1f926d08b914546ce6e2f49ff0b526e8b"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckFaceLoop.py",
+      "sha256": "2a71883edc7a0175d9e6436ba045d5dad64bb947990d8902b2a7cdae98402f78"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckFillet.py",
+      "sha256": "cc4e3e966825a139a9aa81cd015f101da87fabe2f8386dfd8f89b91fc1d96994"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckHole.py",
+      "sha256": "2cef8a39889ce4becbea3daea131188bb8e78906f37b70f389bd6295e5ec2ed9"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckMirror.py",
+      "sha256": "bab496ab4929411692f2adf1014e6542e7f59e91980e62c2741bb4bdc411205f"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckMove.py",
+      "sha256": "f9222e5e2e8ec649a7ee8870be886321395aef65c820debba24912f4ea97b93b"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py",
+      "sha256": "763e906cf9470d1c1c7fadbaa4c1cc5cd2a3bb8533d1448eb07694400d150e11"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramOps.py",
+      "sha256": "d1a84079bee588fe6ed35b4660136f9ee686b8a66388031b72361a1dd47c6445"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramReads.py",
+      "sha256": "a71a34da24d91a72b1da1a27830e0f70656033a4bf832b19ba53a77f27c647a0"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "sha256": "70c60ca311a84f0c44a5ae1e05b3671d3bb351c20ec2fc36c4bde13b73e39e10"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckScale.py",
+      "sha256": "e7c9f45ad04567b051243142ff273f473037591f8d4f5522b5468d9e67de0790"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckScaleSource.py",
+      "sha256": "54cd8a17405358ad31e96cce5b31821acb54dff348c1ea3d1f5d34d313c057a0"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckShell.py",
+      "sha256": "5c5768bfe0f07dd53a24d5e7d38d116a79ac186713da05cc5cf01b86581ae2db"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckSolidReads.py",
+      "sha256": "41f528b544f5df3a5eb2f4140b16dfe89f495c6fdcded40833e3acef1648c521"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckSolidShape.py",
+      "sha256": "4031bf5ed93176534cf57817bb2ae5bb1fc39e77c60726ce504bf8a2db8cd614"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "sha256": "8c30d5c7993ab6c4165bafe311b4e1193ba5afbd485a885c8194cd8e62f7f87e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/DraftSelectorProbe.ps1",
+      "sha256": "0e166348f63ef7ea4eb30b3a1c4177c534b063f18df95fa67d4e70feb5da0fa5"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/FilletSelectorProbe.ps1",
+      "sha256": "754d3bc027b673aed61da9b5af8939c574f7e43442d8adec9e19ea0344230c03"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/HoleSelectorProbe.ps1",
+      "sha256": "a033b94ef0775adf40701f6d45b7020a9d7c7d1da638b5706e2f43d7b3160639"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/MoveSelectorProbe.ps1",
+      "sha256": "3bb676799ff68fa65e26d902adeb92c3b6da862a2f2e9668a119d7b2ba2d1e39"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/NativeSolidEnv.py",
+      "sha256": "f091cfa789abbcc28d4d92cdbfa7b13a919f1a79dd13507f05ae217b8692436a"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/OwnedFrameClose.cs",
+      "sha256": "6e198cb4ab58ad6e7d7bf56091265d88928fb6bfc270c9c692fb299643dd7402"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/PrepareBatch.py",
+      "sha256": "44b17e6e50dd5a75aa4c9543f0590c041dd242ba6ae2200f5ef5fedc830dd92e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/AnnularLifecycle.cs",
+      "sha256": "1fea1e97db6288a70ba17651a894e122f02e1cc414bd2c8ad321094a9ebe8b90"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "sha256": "f230b6bfb2993ff292d48e3c7a90aa928d0bff762cdb4aac3c50902c698fce83"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ChamferProgram.cs",
+      "sha256": "a32f1f59b61b6e2ee0fb4e0c33d1594550bc421a239bec700a0f87f0484d9212"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+      "sha256": "c163173ffd1d87ed8ce669f4cad67b28205e52b7f975a1f41916473235d537c3"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+      "sha256": "fff192ec745253f0472d6380b4083d5f01316a282bf460c41c652e6162c8cfb2"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/FilletProgram.cs",
+      "sha256": "80ce8b57a8ada2a11a2fdc94be22c65278ea07697649a8ba2164fc317b4897b7"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+      "sha256": "931a8f762448c9b1507e4fc3c982840117a348c4906d5d3c5f4f43595ca1104f"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorBodies.cs",
+      "sha256": "ddeb3ec9c04c891ec48e1a3a639fcd54dac5788d30982f6b1b885e442010b74b"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
+      "sha256": "29083af06481345cfbb42257be30130268628db5a56c907bc450233936715539"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+      "sha256": "e74346e47913ce06aff5772ff6d7935bf98f0e6f4b79bc97ab5802b7b6032158"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/OpenSketchRead.cs",
+      "sha256": "52b6d8b49d74238caeab52a89d6fa8089a44ecd6f9eb60e9bede1fc9dcc23951"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/PhaseTiming.cs",
+      "sha256": "00ad82882e96f2d74376ea6e1513fa8a8070f0d533df59529ae88ac3ff7b8463"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileContours.cs",
+      "sha256": "53a33ff503e0f37cd31f09c9af14483999d71b5c020ae704f05fe7d98d81edcc"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramBatch.cs",
+      "sha256": "9956686b2de77a7766cfe58e6f03cf046426a42ea5ce3421fb270ff275c28f28"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "sha256": "7bdb1c609073561e4efac64cf93f1a5a70bbcf14f94526c91564b8d93af4540f"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "sha256": "112bf916629e6090a27088b983f5516e29bbeba96ff44e6ca50ab747d65c5433"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramFrame.cs",
+      "sha256": "ad593d7514b58c6d2dd63cf86afc85570db72ee670934141accac3c8736b8f4d"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "44ec9bbc0e51aa0bd2960f3fe05f87c83267d3300c35a6098adbc01209ebd780"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramPhases.cs",
+      "sha256": "60159a9f76e54f3c27f5d2f5ee92ecfa6491be8b32fd2cbfc2f4d5ded0857843"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramProfile.cs",
+      "sha256": "847566dd62f10a56c917d7db973f238d0b53dbd2128685b7b726844a6c756c1d"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RevolveProgram.cs",
+      "sha256": "9251645bb71d9c42403746a2f979b823b015e40ff37176d34da41f4c8445e72a"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RoutineServer.cs",
+      "sha256": "ce41d1227ccdc6b5404ca5487a89b6d8bda4efcb13670f631f9b34c171d01aad"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+      "sha256": "09cd4c9dee255ad3a56643be6b2e342f6130331fc8baa08c82403543057bcba9"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleSource.cs",
+      "sha256": "4d3453a6eed8c3ef6b0e153246ad3fc1b27f103d517308b61716174f9b3afe20"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs",
+      "sha256": "756d34b5ab2813d2493f581f8ca288556868fb589647bfcedf405c3818f40f2e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolid.py",
+      "sha256": "9bfa21a3de49bf5d894ec7055d652179eec5f7e89dc53385d3158087718b8b02"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidBatch.py",
+      "sha256": "162e66ff128905548f1e571d8a4bb435b1c346a47f76d009a7468d974fd06f8d"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidPhase.py",
+      "sha256": "c71ea1bc70966744f6a90ed8f781384af7c0b64a791755d38a33690158df9c22"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1",
+      "sha256": "fec230a393265a942624a83d848799a41f01d7a593c3674dd15dcfe6614b7383"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ScaleSelectorProbe.ps1",
+      "sha256": "5b9323a4f022ed7b33f6207c2d6c29e537fe92c76558831fed2c8c75e05e81cb"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/SolidBatchSize.py",
+      "sha256": "7eb5d3140141ed89601265c663f7bae0c61b812151931d33d20629bc7609c69e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/SolidOwner.cs",
+      "sha256": "c3e83a5cf6a0d7b7dcca7f90f57a5fc3b3b5f2af665a77bcf632fd1f61b81c17"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/SolidPhaseFault.py",
+      "sha256": "86f2e199626dceaaa0d84e08934dac1a1fbb37346686f88b8827c2ab52538d2c"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/SolidRecovery.py",
+      "sha256": "af21a4139f6296fffbfd05024e8a9c0dc1bfc6615590f30345c996c4ef7dc69e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/StartOwnedSolid.ps1",
+      "sha256": "dadf88fc0bc82711c552833f988973bfc7f0fb65d13baa31cf82a380d90cc422"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ValidateSolid.py",
+      "sha256": "3b7d6ab04cffae6da94ac767ea2c6aafe29de657e62ba4e829ff6319c9e53df3"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/VerifyRoutine.py",
+      "sha256": "f34a8e279b3654d00ed63125afbc5450fa968c2f3a6ebbd4375a49342e2c54d6"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/VerifySolid.py",
+      "sha256": "833131d59c45267dff49e4bddeb500da17797b0b1dd1d7486a2f770e45c39c64"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/WaitOwnedExit.ps1",
+      "sha256": "1448db941d9fb000847fa1253de0ec93c143bcc2a29e0e133bcacb06447b4a90"
+    }
+  ]
+}

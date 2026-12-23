@@ -1,0 +1,60 @@
+{
+  "task_id": "CadCampaignFusionBuilders",
+  "parent_task": "CadCampaign20261204",
+  "status": "In Progress",
+  "owner": "jdharcourt",
+  "runner": "OpenAI",
+  "agent": "T3 Code Codex thread:delegated-task:command%3Amcp%3A48d52099-f237-40ab-ac7c-43ec29f1c445%3Adelegate-task%3A7349287d-1617-44b9-a947-4d44d0b50449 gpt-6.1-sol high",
+  "branch": "feat/cad-campaign-fusion-builders-20261204",
+  "base_revision": "024d4a4e4e8b9c697923ea608a52da2f9d409433",
+  "scope_ids": [
+    "fusion:api:adsk.fusion.HoleFeature",
+    "fusion:api:adsk.fusion.ChamferFeature",
+    "fusion:api:adsk.fusion.RectangularPatternFeature",
+    "fusion:api:adsk.fusion.CircularPatternFeature",
+    "fusion:api:adsk.fusion.MirrorFeature",
+    "fusion:api:adsk.fusion.MoveFeature",
+    "fusion:api:adsk.fusion.ScaleFeature",
+    "fusion:api:adsk.fusion.OffsetFacesFeature"
+  ],
+  "source_matrix_sha256": "b9f4392a6966ea6974f5428f6effb32012e991c78f83eb6abc77e006a683c2f0",
+  "scope": "offline Fusion native authoring builders, analytic and semantic verification, focused recipe binding, process evidence",
+  "dependencies": [
+    "written FeatureRecipeSpecs",
+    "root exclusive Fusion host lease and transport",
+    "root deterministic decoder qualification"
+  ],
+  "external_resource": "none owned; native Fusion dispatch exclusively root",
+  "delivery_pr": null,
+  "exit": "eight compiled bindings pass offline process checks and root publishes exact revision native controls, reopen, edit restore, hashes and decoded evidence before PR",
+  "stages": {
+    "implementation": "checking",
+    "capture": "unverified",
+    "decode": "root-owned unverified",
+    "semantics": "unverified",
+    "write": "not claimed",
+    "native": "unverified"
+  },
+  "remaining": [
+    "native dispatch and measurements",
+    "same-family independent holdouts",
+    "full deterministic decoding",
+    "CAD criteria acceptance"
+  ],
+  "native_project_claim_receipt": "re/CadCampaign20261204/ChildClaims.json",
+  "native_project_status": "In Progress; exact owner/runtime/provider verified by root",
+  "offline_evidence": {
+    "source_revision": "385fd83e411da0cdbf9df7b65aebaf4bd50d43b5",
+    "process_report": "Evidence/CommittedSmoke.json",
+    "passed_scenarios": 8,
+    "native_preparation": "Evidence/NativePreparation.json",
+    "native_prepared_samples": 15,
+    "legacy_preparation": "Evidence/LegacyPreparation.json",
+    "legacy_recipes": [
+      "P01",
+      "P03"
+    ],
+    "native_calls": 0,
+    "initial_failed_harness": "Evidence/InitialSmoke.json; expected exit code corrected from two to documented one; no implementation suppression"
+  }
+}

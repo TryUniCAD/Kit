@@ -1,0 +1,116 @@
+{
+  "case": {
+    "edit": {
+      "parameter": "offset_mm",
+      "value": 18.0
+    },
+    "id": "plane-offset-discovery-0",
+    "parameters": {
+      "offset_mm": 15,
+      "seed_depth_mm": 20,
+      "seed_height_mm": 10,
+      "seed_width_mm": 40
+    },
+    "recipe": "plane-offset",
+    "split": "discovery"
+  },
+  "manifest_sha256": "4caca00b434b987d8060cb15334a14583d621a83647d0bfeb290dcaef3bab964",
+  "measurements_sha256": "af7dc0e31f7a2b7c94040204a3e20fe3a48062a3f2070480a17483f3cc890ab0",
+  "application_build": "34.4.1",
+  "process_ids": [
+    37704,
+    32904,
+    28720
+  ],
+  "native_edit": {
+    "parameter": "offset_mm",
+    "full_name": "offset_mm@RecipeFeature@A.Part",
+    "initial_system_value": 0.015,
+    "edited_system_value": 0.018000000000000002,
+    "restored_system_value": 0.015
+  },
+  "reopened_files": [
+    "A.SLDPRT",
+    "E.SLDPRT",
+    "B.SLDPRT"
+  ],
+  "saves": [
+    {
+      "file": "A.SLDPRT",
+      "sha256": "74b6c008d945db24c6e299cc1412ccf16ac14774bc999d9f6735070d1d3efffe",
+      "size_bytes": 62181,
+      "save_errors": 0,
+      "save_warnings": 0,
+      "role": "baseline-a",
+      "writer_process_id": 37704
+    },
+    {
+      "file": "A.step",
+      "sha256": "a911c361a35a3ed7a44b7e2b155adfaa0e2ee474867dc7f0d6b54e18ecc6b32f",
+      "size_bytes": 15816,
+      "save_errors": 0,
+      "save_warnings": 0,
+      "role": "baseline-step",
+      "writer_process_id": 37704
+    },
+    {
+      "file": "A.x_t",
+      "sha256": "e70eff2def63de2530a03f26a462cdbff9cb185a1c6acaa75338205023108c20",
+      "size_bytes": 8370,
+      "save_errors": 0,
+      "save_warnings": 0,
+      "role": "baseline-parasolid",
+      "writer_process_id": 37704
+    },
+    {
+      "file": "E.SLDPRT",
+      "sha256": "2847dd23847bdc22fb7f9c0a33e00f60bae5921ea81303dd0e0665f709733c66",
+      "size_bytes": 63520,
+      "save_errors": 0,
+      "save_warnings": 0,
+      "role": "edited",
+      "writer_process_id": 32904
+    },
+    {
+      "file": "E.step",
+      "sha256": "7670ddd7f4c5e13f67c7941990cc6b1b02fd2a74094bfc67598c6636169ecf5a",
+      "size_bytes": 15800,
+      "save_errors": 0,
+      "save_warnings": 0,
+      "role": "edited-step",
+      "writer_process_id": 32904
+    },
+    {
+      "file": "E.x_t",
+      "sha256": "1b1fa349184979af7327256b76f75afd8c485416d0f6f295453c6bf31f09a578",
+      "size_bytes": 8039,
+      "save_errors": 0,
+      "save_warnings": 0,
+      "role": "edited-parasolid",
+      "writer_process_id": 32904
+    },
+    {
+      "file": "B.SLDPRT",
+      "sha256": "85f9c5e5559e6300705f028f0a926befac2671a5b8c0f715c5784e26ef57cf83",
+      "size_bytes": 62744,
+      "save_errors": 0,
+      "save_warnings": 0,
+      "role": "baseline-b",
+      "writer_process_id": 32904
+    }
+  ],
+  "measurement_stages": [
+    "baseline",
+    "fresh_reopen",
+    "unchanged_rebuild",
+    "edited",
+    "restored",
+    "suppressed",
+    "unsuppressed",
+    "native_edit",
+    "reopened_files"
+  ],
+  "native_capture_verified": true,
+  "decode_qualified": false,
+  "writer_qualified": false
+}
