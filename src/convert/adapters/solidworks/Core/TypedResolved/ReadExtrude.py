@@ -11,7 +11,9 @@ from convert.adapters.solidworks.Core.TypedResolved.RequireNative import Require
 
 # blind boss semantics require actual typed parents and an owned single direction end branch
 def ReadExtrude(
-    LinkValue: NativeLink, NodeValue: ArchiveNode, Features: Mapping[int, ArchiveNode]
+    LinkValue: NativeLink,
+    NodeValue: ArchiveNode,
+    Features: Mapping[int, ArchiveNode],
 ) -> ExtrudeOwner:
     NodeValue = RequireNative(NodeValue, "moExtrusion_c")
     ParentsValue = ReadParents(NodeValue)

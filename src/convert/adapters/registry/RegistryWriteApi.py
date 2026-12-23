@@ -12,6 +12,12 @@ from convert.adapters.Staging.PathStaging import WritePathStaged
 from convert.adapters.registry.CheckCustody import CheckCustody
 from convert.adapters.registry.CheckProfLinks import CheckProfLinks
 from convert.adapters.registry.CheckWriteInput import CheckWriteInput
+from convert.adapters.solidworks.Core.Writing.AttachedBox.CheckBoxTarget import (
+    CheckBoxTarget,
+)
+from convert.adapters.solidworks.Core.Writing.AttachedBox.ReadBoxMeasure import (
+    ReadBoxMeasure,
+)
 from convert.adapters.registry.NativeReadOnly import CheckReadOnly
 from convert.adapters.registry.RegistryErrors import CapLossError
 from convert.adapters.registry.RegistryErrors import NotFoundError
@@ -118,7 +124,7 @@ class WriteApi(WriteLookup):
             if FormatId
             else self.PickWriter(DocumentData, TargetData)
         )
-        CheckWriteInput(DocumentData, AdapterData)
+        SourceProof = CheckWriteInput(DocumentData, AdapterData)
         SelectedOpts = OptionsData or WriteOptions()
         if FormatId is not None:
             SelectedOpts = ReplaceValue(SelectedOpts, destination_format=FormatId)
@@ -131,9 +137,18 @@ class WriteApi(WriteLookup):
         CheckProfLinks(DocumentData, AdapterData.info.FormatId)
         if SelectedOpts.Validate:
             DocumentData.AssertValid()
-        UnsupportedCaps = GetDocumentCaps(DocumentData) - AdapterData.info.Capabilities
+        SourceCaps = (
+            GetDocumentCaps(DocumentData)
+            if SourceProof is None
+            else SourceProof.NativeCaps
+        )
+        UnsupportedCaps = SourceCaps - AdapterData.info.Capabilities
         if UnsupportedCaps:
             raise CapLossError(AdapterData.info.FormatId, UnsupportedCaps)
+        if SourceProof is not None:
+            _ = CheckBoxTarget(
+                TargetData, ReadBoxMeasure(SelectedOpts, SourceProof.PlanValue)
+            )
         if isinstance(TargetData, (str, FilePath)):
             return WritePathStaged(
                 DocumentData,

@@ -33,7 +33,7 @@ def MakeResolvedCtx(
     ReadSource: bool = False,
 ) -> BodyContext:
     UsageValue = NewBodyUsage(VersionValue, UsageValue)
-    if set(LinkContext) != {
+    if set(LinkContext) - {"resolved_box_layout"} != {
         "model_compressed_stream",
         "model_is_part",
         "cmgr_f658",
@@ -65,6 +65,11 @@ def MakeResolvedCtx(
             else KResolvedSchemas
         ),
         UsageValue,
-        FlagsValue={**LinkContext, "resolved_saved_layout": int(ReadSource)},
+        FlagsValue={
+            **LinkContext,
+            "resolved_saved_layout": int(
+                ReadSource or LinkContext.get("resolved_box_layout") == 1
+            ),
+        },
         PartRootValue=OwnerValue,
     )

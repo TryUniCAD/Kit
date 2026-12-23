@@ -5,7 +5,8 @@ from convert.adapters.base.Materials.CheckMatWrites import CheckMatWrites
 from convert.adapters.registry.CheckCustody import CheckCustody
 from convert.adapters.registry.EquationWrite import CheckEquations
 from convert.adapters.registry.InchWrite import CheckInchWrite
-from convert.adapters.registry.NativeHistory import CheckHistory
+from convert.adapters.registry.CheckPartSource import CheckPartSource
+from convert.adapters.solidworks.Core.Writing.AttachedBox.BoxProof import BoxProof
 from convert.adapters.registry.ResearchWrite import CheckResearch
 from convert.adapters.registry.SupportWrite import CheckSupports
 from convert.Formats.CheckSourceText import CheckSourceText
@@ -15,12 +16,7 @@ from convert.Formats.CheckSourceText import CheckSourceText
 def CheckWriteInput(
     DocumentData: CadDocument,
     AdapterData: CadWriterAdapter,
-) -> None:
-    from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import (
-        IsColdRead,
-    )
-    from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
-
+) -> BoxProof | None:
     CheckCustody(DocumentData, AdapterData)
     CheckMatWrites(DocumentData, AdapterData)
     CheckResearch(DocumentData)
@@ -28,5 +24,4 @@ def CheckWriteInput(
     CheckEquations(DocumentData)
     CheckSupports(DocumentData)
     CheckSourceText(DocumentData)
-    if type(AdapterData) is not SldprtWriter or not IsColdRead(DocumentData):
-        CheckHistory(DocumentData)
+    return CheckPartSource(DocumentData, AdapterData)

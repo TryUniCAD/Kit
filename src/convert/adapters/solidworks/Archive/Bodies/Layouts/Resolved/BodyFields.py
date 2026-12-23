@@ -34,7 +34,21 @@ KBodyFields = MappingProxyType(
                         "Branch",
                         "",
                         BodyValue=SavedBodyRules(
-                            (NativeField("Embed", "f528", "rf.suObArray"),),
+                            (
+                                NativeField(
+                                    "Branch",
+                                    "resolved_box_layout",
+                                    BodyValue=(
+                                        NativeField(
+                                            "Embed", "f528", "rf.suObArray.ResultAtoms"
+                                        ),
+                                    ),
+                                    OtherValue=(
+                                        NativeField("Embed", "f528", "rf.suObArray"),
+                                    ),
+                                    ModeValue="Context",
+                                ),
+                            ),
                             (NativeField("Fail", "alternate moAtomFeature_c Branch"),),
                         ),
                         ModeValue="Expression",

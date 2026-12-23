@@ -1,6 +1,9 @@
 from convert.api.ApiContext import GetRegistry
 from convert.api.ApiOpen import OpenDocument
 from convert.api.ApiWrite import WriteDocument
+from convert.adapters.solidworks.Core.Writing.AttachedBox.FindBoxProof import (
+    FindBoxProof,
+)
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 from convert.Commands.CheckPortable import CheckPortable
 from convert.Commands.CliOptions import CliOptions
@@ -42,7 +45,11 @@ def ConvertFile(Options: CliOptions) -> dict[str, object]:
     )
     Writer = Registry.GetWriter(DestFormat)
     IsPartWriter = type(Writer) is SldprtWriter
-    CheckPortable(Document, WriterQualifiedPart=IsPartWriter)
+    ProofValue = FindBoxProof(Writer, Document) if IsPartWriter else None
+    Portable = (
+        Document if ProofValue is None else ProofValue.PlanValue.PartSource.ModelValue
+    )
+    CheckPortable(Portable, WriterQualifiedPart=IsPartWriter)
     Result = WriteDocument(
         Document,
         Options.Destination,
