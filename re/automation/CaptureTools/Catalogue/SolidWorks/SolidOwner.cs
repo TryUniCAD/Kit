@@ -45,6 +45,7 @@ public static class SolidOwner
             Marshal.ThrowExceptionForHR(CreateItemMoniker(null,
                 "SolidWorks_PID_"+pid.ToString(CultureInfo.InvariantCulture),out moniker));
             object found;
+            if(table==null || moniker==null) throw new InvalidOperationException("Running object table or process moniker is unavailable");
             Marshal.ThrowExceptionForHR(table.GetObject(moniker,out found));
             return found;
         } finally {
