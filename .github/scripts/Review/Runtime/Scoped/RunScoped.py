@@ -49,7 +49,24 @@ def RunScoped(
             "token_budget",
         ]
         _ = RunAttempt(Current, Prompt, Timeout, None, Counts)
+    except TimeoutError:
+        FinishScoped(Context, "timeout")
+        return
     except Exception as ErrorInfo:
-        FinishScoped(Context, type(ErrorInfo).__name__)
+        Reason = "failed"
+        if str(ErrorInfo) in {
+            "Review runtime failed: account authentication was rejected",
+            "Review runtime failed: account refresh failed",
+            "Review runtime failed: account refresh token was already rotated",
+        }:
+            Reason = "authentication"
+        elif str(ErrorInfo) in {
+            "Review runtime failed: account service connection failed",
+            "Review runtime failed: account service rate limit was reached",
+            "Review runtime failed: account service quota was reached",
+            "Review runtime failed: requested model is unavailable",
+        }:
+            Reason = "unavailable"
+        FinishScoped(Context, Reason)
         return
     FinishScoped(Context, "model_returned")

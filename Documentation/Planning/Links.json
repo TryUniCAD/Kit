@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-04",
-  "MainRevision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "ObservedOn": "2026-12-23",
+  "MainRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2665,6 +2665,23 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/509",
       "Exit": "See source"
+    },
+    {
+      "Id": "ReviewerVerdictReasons",
+      "Name": "Explain every review decision and distinguish missing assessments",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex 01a2a507-f9d2-7363-a01e-bd07c0bb3d92",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Parent": "ReviewerPresentation",
+      "Dependencies": [],
+      "ExternalResource": "None",
+      "Branch": "fix/review-reasons-20261223-2231",
+      "DeliveryPR": "Pending",
+      "Source": "Documentation/Changes/Review/Publication/VerdictReasons.md",
+      "Exit": "Publisher process verifies reasons for all verdicts, unscored failures, retained findings and receipts, and no spending notices in reports.",
+      "Blocker": "Project sync pending. Current credential lacks project access."
     }
   ],
   "Dependencies": {

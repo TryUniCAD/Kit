@@ -17,8 +17,8 @@ def ScopedReplay() -> None:
         "base": Context["evidence"]["base_sha"],
         "complete": True,
         "scope_matches": True,
-        "score": 5 if CaseName in ("success", "approved") else 3,
-        "summary": "Fixture assessed declared diff excerpts only",
+        "score": 5 if CaseName in ("success", "approved", "partial") else 3,
+        "summary": "The permission check rejects unauthorized writes. This is a budget-sized diff review.",
         "findings": [],
     }
     EmitScopedMut(Report, CaseName)
@@ -47,23 +47,35 @@ def CheckTransport() -> None:
 # fixture report files and process exits exercise finalization without exposing a live account
 def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
     if CaseName == "blocking":
+        Report["summary"] = "The write path bypasses the permission check."
         Report["findings"] = [
             {
                 "priority": "P2",
                 "path": "Security.py",
                 "line": 1,
                 "title": "Retained fixture defect",
-                "body": "Blocking fixture finding survives a spending interruption",
+                "body": "An unauthorized caller can replace an existing record.",
             }
         ]
     if CaseName == "timeout":
         TimeTools.sleep(2)
     if CaseName == "provider":
-        print("fixture provider unavailable", file=SysTools.stderr, flush=True)
+        print(JsonTools.dumps({"type": "turn.failed"}), flush=True)
+        print("private service details", file=SysTools.stderr, flush=True)
+        raise SystemExit(1)
+    if CaseName == "authentication":
+        print(
+            "401 unauthorized private service details", file=SysTools.stderr, flush=True
+        )
         raise SystemExit(1)
     if CaseName == "partial":
         Report["complete"] = False
-    if CaseName not in ("budget", "token", "timeout"):
+        Report["summary"] = "Could not verify the permission check in the caller."
+    if CaseName == "invalid":
+        Report["head"] = "0" * 40
+    if CaseName == "unsupported":
+        Report["summary"] = "The write path needs verification in the caller."
+    if CaseName not in ("budget", "token", "timeout", "missing"):
         _ = Path("ReviewOutput/Report.json").write_text(JsonTools.dumps(Report))
     print(
         JsonTools.dumps(
@@ -74,7 +86,7 @@ def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
         ),
         flush=True,
     )
-    if CaseName != "success":
+    if CaseName not in ("success", "missing", "invalid", "unsupported"):
         print(
             (
                 "token budget exhausted"

@@ -27,6 +27,9 @@ function CheckBudget(root, scripts) {
   );
   assert.equal(report.complete, true);
   assert.equal(report.scope_matches, false);
+  assert.equal(report.score, null);
+  assert.match(report.summary, /could not prepare a usable set of changes/);
+  assert.doesNotMatch(report.summary, /budget|spending|\$/i);
   assert.equal(usage.status, "completed");
   assert.equal(usage.completion_reason, "context_bound");
   assert.equal(usage.attempts.length, 0);

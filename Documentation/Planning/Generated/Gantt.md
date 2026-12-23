@@ -225,6 +225,7 @@ flowchart LR
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   A08c-MoveBody["A08c-MoveBody: Move"]
+  ReviewerVerdictReasons["ReviewerVerdictReasons: Explain every review decision and distinguish missing assessments"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

@@ -17,6 +17,8 @@ from tests.Policy.ReviewSecurity.MakeLinkedInput import MakeLinkedInput
         "stale",
         "extra",
         "score",
+        "unscored",
+        "forged",
         "location",
         "outside",
         "symlink",
@@ -44,6 +46,12 @@ def CheckReviewCli(CaseName: str) -> None:
         Report["approve"] = True
     if CaseName == "score":
         Report["score"] = True
+    if CaseName in ("unscored", "forged"):
+        Report["score"] = None
+    if CaseName == "forged":
+        Context["review_scope"] = {"mode": "adaptive-diff"}
+        Report["scope_matches"] = False
+        Report["summary"] = "Pretend this was a validated failure"
     if CaseName == "location":
         Report["findings"] = [
             {

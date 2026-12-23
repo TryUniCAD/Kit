@@ -23,7 +23,11 @@ from tests.Policy.ReviewPublication.MakeApproval import MakeApproval
         "stale",
         "late",
         "partial",
+        "scope",
+        "unsupported",
+        "withdrawal",
         "scoped-five",
+        "scoped-failed",
         "scoped-four",
         "scoped-blocking",
         "scoped-incomplete",
@@ -89,7 +93,7 @@ def CheckApproval(CaseName: str) -> None:
     assert len(Reviews) == 1
     assert Reviews[0]["event"] == (
         "REQUEST_CHANGES"
-        if CaseName == "scoped-blocking"
+        if CaseName in ("scoped-blocking", "withdrawal")
         else (
             "APPROVE"
             if CaseName in ("pending", "failed", "late", "scoped-five")
@@ -104,10 +108,37 @@ def CheckApproval(CaseName: str) -> None:
     assert len(Checks) == 1
     assert Checks[0]["conclusion"] == (
         "failure"
-        if CaseName == "scoped-blocking"
+        if CaseName in ("scoped-blocking", "withdrawal")
         else (
             "success"
             if CaseName in ("pending", "failed", "late", "scoped-five")
             else "neutral"
         )
     )
+    Message = Reviews[0]["body"]
+    assert Checks[0]["output"]["summary"] == Message
+    assert Checks[0]["output"]["title"] in Message
+    assert Message.endswith(
+        "\n\nMention comment: 123\n\nReview snapshot: review:process-fixture"
+    )
+    assert "budget" not in Message.lower()
+    Reason = {
+        "draft": "The PR is a draft",
+        "conflict": "has merge conflicts",
+        "unknown": "has not confirmed mergeability",
+        "withdrawal": "could not confirm withdrawal",
+        "partial": "did not finish assessing",
+        "scope": "do not match the stated scope",
+        "scoped-four": "lacked the full required change to Evidence.md",
+        "scoped-blocking": "P2 — Introduced error",
+        "scoped-incomplete": "did not finish assessing",
+        "scoped-failed": "failed before returning an assessment",
+        "unsupported": "below the 4/5 approval threshold",
+    }.get(CaseName, "The reviewed changes have no blocking findings")
+    assert Reason in Message.partition("<details>")[0]
+    if CaseName in ("scoped-failed", "unsupported"):
+        assert Checks[0]["output"]["title"] == "Unscored"
+        assert "3/5" not in Message and "No findings reported" not in Message
+    if CaseName == "scoped-failed":
+        assert "Selected 16 of 1832 changed files" in Message
+        assert "not assessed" in Message

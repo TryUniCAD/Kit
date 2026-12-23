@@ -2,26 +2,23 @@ import json as JsonTools
 from pathlib import Path
 
 from ObjectMap import ObjectMap
+from Runtime.Scoped.ReviewFailures import KReviewFailures
 from Validate import ValidateReport
 
 
 # completion preserves valid verdicts and findings without inventing approval after a transport failure
 def FinishScoped(Context: dict[str, object], Reason: str) -> None:
     ReportPath = Path("ReviewOutput/Report.json")
+    UsagePath = Path("ReviewUsage/Usage.json")
+    Usage = ObjectMap(JsonTools.loads(UsagePath.read_text()))
     Report = None
     if ReportPath.exists():
         try:
             Report = ValidateReport(JsonTools.loads(ReportPath.read_text()), Context)
         except Exception:
-            Report = None
-    if Report is not None and not Report["complete"]:
-        Report = {
-            **Report,
-            "complete": True,
-            "scope_matches": False,
-            "summary": "Completed declared assessment; the model did not establish the claimed delivery. "
-            + str(Report["summary"])[:5000],
-        }
+            Reason = "invalid_report"
+    elif Usage.get("status") == "budget_exhausted":
+        Reason = "interrupted"
     if Report is None:
         Evidence = ObjectMap(Context["evidence"])
         Report = {
@@ -29,13 +26,11 @@ def FinishScoped(Context: dict[str, object], Reason: str) -> None:
             "base": Evidence["base_sha"],
             "complete": True,
             "scope_matches": False,
-            "score": 3,
-            "summary": "Completed automation assessment of the declared scope. No reliable semantic verdict was returned; no absence of defects or code approval is claimed. Scope, usage and completion receipts retain the exact outcome.",
+            "score": None,
+            "summary": KReviewFailures.get(Reason, KReviewFailures["failed"]),
             "findings": [],
         }
     ReportPath.write_text(JsonTools.dumps(Report))
-    UsagePath = Path("ReviewUsage/Usage.json")
-    Usage = ObjectMap(JsonTools.loads(UsagePath.read_text()))
     Usage["execution_status"] = Usage.get("status")
     Usage["status"] = "completed"
     Usage["completion_reason"] = Reason

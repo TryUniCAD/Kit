@@ -50,6 +50,17 @@ def CheckPublisher(CaseName: str) -> None:
         )
     )
     assert ReviewData["event"] == Expected
+    Message = str(ReviewData["body"]).partition("<details>")[0]
+    assert "Recorded publisher process assessment" in Message
+    assert {
+        "REQUEST_CHANGES": "Why changes are required",
+        "COMMENT": "Why approval was withheld",
+        "APPROVE": "Why approved",
+    }[Expected] in Message
+    if CaseName == "P3":
+        assert "Only advisory suggestions remain" in Message
+    if CaseName == "score":
+        assert "Unscored" in Message and "3/5" not in Message
     assert Result["eligible"] is (
         CaseName not in ("P1", "P2", "partial", "scope", "score", "late-blocking")
     )

@@ -10,7 +10,8 @@ Run automated reviews on GitHub-hosted runners without an always-on server.
 The [free Cloudflare webhook](../Changes/Review/CloudflareAccountReviewer.md) acknowledges signed authorized mentions and dispatches the same protected runtime.
 GitHub Container Registry can store the public digest-pinned runtime image; standard GitHub runners execute it.
 No free reserved runner capacity or fixed startup latency is available.
-The GitHub App posts findings, a five-point soundness score, a native check, and a revision-bound review.
+The GitHub App posts a revision-bound review and a native check with the same verdict, reason and findings.
+The report shows a five-point soundness score when the assessment supports one.
 The workflow never merges a PR or enrolls it in the merge queue.
 A metadata-only dispatcher requests review only after an authorized mention on an open PR.
 Opening, pushing, editing, ready-for-review events, and scheduled scans do not start model review.
@@ -139,9 +140,24 @@ Reactions and review comments are not substitutes for actual approval.
 The workflow and scripts must be deployed on the protected default branch before mention-only behavior is live.
 Registration, installation, configuration, activation, and implementation publication remain separate facts.
 
+## Read a review report
+
+Read the [decision and reason](../Changes/Review/Publication/VerdictReasons.md) above the verification details.
+An approval identifies a clean assessment or advisory suggestions.
+A change request names the blocking finding or explains why a previous approval must be withdrawn.
+A neutral report explains what prevented approval, even when there are no code findings.
+
+An unscored report cannot authorize approval.
+If the reviewer failed, follow the recovery step and request another review.
+If a low rating lacks a blocking finding, request a fresh assessment.
+An incomplete assessment retains its findings and cannot qualify for scoped approval.
+The check and review omit spending notices. Inspect workflow artifacts for those details.
+See [completed jobs without an assessment](../Gotchas/Review/Publication/UnscoredReview.md).
+
 ## Approval policy
 
-Approval requires complete source coverage, a complete scope-matching review, a score of at least four, and no unresolved P1 or P2 findings.
+Full-source approval requires complete coverage, a matching scope, a score of at least four and no P1 or P2 findings.
+See [five-point changed-code approval](#five-point-changed-code-approval) for the adaptive review exception.
 P3 suggestions remain advisory and can accompany approval.
 Blocking findings need concrete evidence of a defect, regression, security exposure, or unsupported claim.
 Optional polish and unrelated unfinished parent work do not block a sound bounded delivery.
@@ -152,7 +168,8 @@ It also requires a non-draft mergeable PR and matching current head and live tar
 CI is independent of code approval; completed successful CI and native queue acceptance remain required for merge.
 The score alone never authorizes approval.
 Reviews use a [verdict-first presentation](../Changes/Review/ReviewPresentation.md) with priority-grouped findings and collapsible verification details; presentation never changes the approval decision.
-Malformed output, fork PRs, changed revisions, and unauthorized requests stop publication.
+Malformed model output prevents approval. The adaptive workflow reports an unscored result after input verification.
+Fork PRs, changed revisions and unauthorized requests stop publication.
 CI failure permits code approval; drafts and conflicts permit review publication but forbid approval.
 GitHub must report the PR as mergeable.
 The approval publisher no longer selects or verifies CI aggregate receipts.
@@ -164,7 +181,7 @@ The host verifies required read coverage before accepting a complete verdict. Ve
 Generated planning views can instead carry exact reconstruction receipts under the [strict generated coverage requirements](../Changes/Review/GeneratedPlanningCoverage.md). All nineteen explicit generator outputs are eligible when the unchanged trusted generator reproduces both revisions from fully supplied changed inputs; a generated filename or cached hash alone never establishes coverage.
 This requires an unchanged trusted generator, unchanged other dependencies, fully supplied supported input changes, matching before and after bytes, and a current trusted base.
 Failed or unsupported reconstruction retains partial coverage and never authorizes approval.
-The available source can still receive a partial review, but the trusted publisher refuses approval whenever source coverage is incomplete.
+The full-source reviewer can publish partial findings, but incomplete source coverage prevents full-source approval.
 The model must report incomplete review when surrounding context is insufficient.
 Before-content comes from the merge base; target-content shows concurrent changes on the live target.
 Project policy comes from the trusted workflow revision, so older stacked branches do not need to contain newer policy files.

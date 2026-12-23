@@ -72,14 +72,25 @@ def CheckBudgetNote(TmpPath: Path, CaseName: str) -> None:
         assert Result.returncode == 0, Result.stderr
     State = JsonTools.loads((TmpPath / "Forge.json").read_text())
     assert len(State["comments"]) == 1
-    assert (
-        "input snapshot could be recovered"
-        if CaseName == "missing"
-        else (
-            "did not complete successfully"
-            if CaseName == "runtime"
-            else "$100.00" if CaseName == "daily" else "$1.20"
-        )
-    ) in State["comments"][0]["body"]
-    assert "no code approval" in State["comments"][0]["body"].lower()
+    Message = State["comments"][0]["body"]
+    assert Message.startswith("## Not approved\n\n**Unscored**")
+    assert "**Why approval was withheld**" in Message
+    assert {
+        "missing": "could not recover the requested revision",
+        "runtime": "timed out",
+        "daily": "No review capacity was available",
+        "review": "stopped before the assessment was ready",
+    }[CaseName] in Message
+    assert "[Workflow log]" in Message
+    assert not any(
+        Word in Message.lower() for Word in ("budget", "spending", "$", "/5")
+    )
+    if CaseName != "missing":
+        assert len(State["checks"]) == 2
+        for Check in State["checks"]:
+            assert Check["conclusion"] == (
+                "failure" if CaseName == "runtime" else "neutral"
+            )
+            assert Message.startswith(Check["output"]["summary"])
+            assert "budget" not in Check["output"]["title"].lower()
     assert not any(Route.endswith("/reviews") for Route in State["routes"])
