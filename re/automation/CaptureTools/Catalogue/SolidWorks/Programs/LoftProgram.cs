@@ -339,6 +339,16 @@ public sealed partial class SolidWorksCapture
         }
         return Result;
     }
+    static BoundaryFeatureObservation[] RefreshedBoundaryTree(IModelDoc2 Document,List<string> Attempts)
+    {
+        try { Document.FeatureManager.UpdateFeatureTree(); }
+        catch(COMException Error) { Attempts.Add("UpdateFeatureTree: "+Error.Message+" (HRESULT="+Error.ErrorCode+")"); }
+        catch(InvalidComObjectException Error) { Attempts.Add("UpdateFeatureTree: "+Error.Message); }
+        var Observations=new List<BoundaryFeatureObservation>();
+        CollectBoundaryFeatureObservations(Document,Observations,Attempts,"Refreshed FeatureManager tree",()=>
+            BoundaryTreeFeatureHandles(Document,Attempts));
+        return Observations.ToArray();
+    }
     static bool CollectBoundaryFeatureObservations(IModelDoc2 Document,List<BoundaryFeatureObservation> Result,List<string> Attempts,string Source,Func<IEnumerable<IFeature>> Read,bool CaptureReference=false)
     {
         try {
@@ -1059,6 +1069,8 @@ public sealed partial class SolidWorksCapture
         bool BeforeTopLevelComplete=CollectTopLevelBoundaryInventory(Document,BeforeTopLevel,InventoryAttempts);
         var BeforeInventory=BoundaryFeatureSnapshot(Document,InventoryAttempts,out BeforeComplete,
             RequireInventory:!BeforeTopLevelComplete,Profiles:RequestedProfiles);
+        if(!BeforeComplete)
+            BeforeInventory=BeforeInventory.Concat(RefreshedBoundaryTree(Document,InventoryAttempts)).ToArray();
         var Before=new HashSet<int>(BeforeInventory.Select(Item=>Item.ID));
         BeforeComplete=BeforeComplete && BeforeTopLevel.All(Item=>Before.Contains(Item.ID));
         Before.UnionWith(BeforeTopLevel.Select(Item=>Item.ID));
@@ -1161,6 +1173,14 @@ public sealed partial class SolidWorksCapture
                     catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
                 }
                 if(ReturnObservation==null) {
+                    var TreeBoundaries=RefreshedBoundaryTree(Document,InventoryAttempts)
+                        .Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+                    if(TreeBoundaries.Any(Item=>!ImmediateEnumeration.Any(Existing=>Existing.ID==Item.ID && Existing.Type==Item.Type))) {
+                        ImmediateInventoryComplete=false;
+                        EnumeratedImmediately=false;
+                        InventoryAttempts.Add("Refreshed feature tree exposed native boundary identities absent from GetFeatures");
+                    }
+                    ImmediateEnumeration.InsertRange(0,TreeBoundaries);
                     var InitialCandidates=ImmediateEnumeration.Concat(ImmediateLast).Concat(ImmediateSelected).Concat(SetupBoundaries)
                         .Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
                     RetainBoundarySelectionSpecifications(Selection,CapturedSelections,InitialCandidates,ImmediateSelected,ResolvedSelections,SelectionAttempts);
@@ -1522,6 +1542,13 @@ public sealed partial class SolidWorksCapture
                         && RetainsExistingBoundaries(PreviousBoundaries,RebuiltInventory);
                 } catch(COMException Error) { InventoryAttempts.Add("Rebuilt inventory count: "+Error.Message); }
                 catch(InvalidComObjectException Error) { InventoryAttempts.Add("Rebuilt inventory count: "+Error.Message); }
+            }
+            if(ReturnObservation==null) {
+                var TreeBoundaries=RefreshedBoundaryTree(Document,InventoryAttempts)
+                    .Where(Item=>IsBoundaryType(Item.Type)).ToArray();
+                if(TreeBoundaries.Any(Item=>!RebuiltInventory.Any(Existing=>Existing.ID==Item.ID && Existing.Type==Item.Type)))
+                    RebuiltInventoryComplete=false;
+                RebuiltInventory.InsertRange(0,TreeBoundaries);
             }
             if(BeforeTopLevelComplete && !RebuiltInventoryComplete) {
                 var RebuiltTopLevel=new List<BoundaryFeatureObservation>();
