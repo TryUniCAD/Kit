@@ -70,7 +70,7 @@ Tests preserve every failed and unavailable check.
 Execution continues after a finished failed comparison only when both batch controls remain healthy.
 
 Native-built polygon controls reproduced saved-edit reader failures.
-See [the saved polygon projection gap](../../../Gotchas/Conversion/Solidworks/SavedPolygonEditLosesTypedProjection.md).
+See [the saved polygon projection gap](../../../Gotchas/Conversion/Solidworks/Inspection/SavedPolygonEditLosesTypedProjection.md).
 Deterministic inference recovered an exact scalar but produced no verified public-reader patch.
 That research result does not repair the failing qualification.
 

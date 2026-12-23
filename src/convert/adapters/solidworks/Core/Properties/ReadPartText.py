@@ -1,3 +1,4 @@
+from convert.adapters.solidworks.Archive.Config.ConfigGraph import ConfigGraph
 from convert.adapters.solidworks.Archive.Config.ReadPartConfig import ReadPartConfig
 from convert.adapters.solidworks.Archive.Properties.ReadPropManager import (
     ReadPropManager,
@@ -16,7 +17,12 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 
 # all optional property scopes must qualify together before any dictionary reaches the public document
-def ReadPartText(Document: CadDocument, Archive: SldprtArchive) -> PartTextData | None:
+def ReadPartText(
+    Document: CadDocument,
+    Archive: SldprtArchive,
+    *,
+    LinkedConfig: ConfigGraph | None = None,
+) -> PartTextData | None:
     VersionValue = ContainerMo(Archive.streams)
     if VersionValue == 18000:
         ReadLegacyProps(Archive)
@@ -35,7 +41,7 @@ def ReadPartText(Document: CadDocument, Archive: SldprtArchive) -> PartTextData 
     ConfigFields = ReadConfigProps(Document, Archive, VersionValue)
     if SummaryFields is None and DocumentFields is None and not ConfigFields:
         return None
-    GraphValue = ReadPartConfig(Archive)
+    GraphValue = LinkedConfig if LinkedConfig is not None else ReadPartConfig(Archive)
     if ConfigFields:
         CheckPropConfig(Document, GraphValue)
     return PartTextData(SummaryFields, DocumentFields, ConfigFields)

@@ -14,3 +14,5 @@ literal part property validation and the scoped native part composer.
 Public transfer, assembly profiles and fresh native acceptance each use
 separate evidence.
 [Scope, source hashes and reproduction](../../../../../re/solidworks/records/OrdinaryPartConfigGraph2026.md)
+
+[Direct master optional text guard](SolidworksConfigMasterOptionalTextAdmission.md)

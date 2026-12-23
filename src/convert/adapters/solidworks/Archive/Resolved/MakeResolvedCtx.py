@@ -7,7 +7,8 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedLayouts
     KResolvedLayouts,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedSchemas import (
-    KResolvedSchemas,
+    KAssemblyResolvedSchemas,
+    KPartResolvedSchemas,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedVirtuals import (
     KResolvedVirtuals,
@@ -42,29 +43,27 @@ def MakeResolvedCtx(
             "ordinary resolved graph requires its exact typed model and manager context"
         )
     OwnerValue = FindModelRoot(SeedValue)
-    if (
-        LinkContext["model_compressed_stream"] != 1
-        or LinkContext["model_is_part"] != 1
-        or OwnerValue.ClassValue.NameValue != "moPart_c"
-    ):
+    IsPart = OwnerValue.ClassValue.NameValue == "moPart_c"
+    if LinkContext["model_compressed_stream"] != 1 or LinkContext[
+        "model_is_part"
+    ] != int(IsPart):
         raise BodyUnsupported(
             "resolved context does not match the inherited ordinary model"
         )
-    SuffixValue = LinkContext["cmgr_f658"]
-    if SuffixValue not in (0, 1) or (SuffixValue and not ReadSource):
+    if LinkContext["cmgr_f658"] not in (0, 1):
         raise BodyUnsupported(
             "ordinary resolved graph has an unsupported manager suffix"
         )
+    SchemaValue = KPartResolvedSchemas if IsPart else KAssemblyResolvedSchemas
+    FlagsValue = dict(LinkContext)
+    if ReadSource:
+        FlagsValue["resolved_saved_layout"] = 1
     return BodyContext(
         VersionValue,
         KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts,
         KResolvedVirtuals | KSavedVirtuals if ReadSource else KResolvedVirtuals,
-        (
-            KResolvedSchemas | KSavedSchemas | KSavedAuxTypes
-            if ReadSource
-            else KResolvedSchemas
-        ),
+        (SchemaValue | KSavedSchemas | KSavedAuxTypes if ReadSource else SchemaValue),
         UsageValue,
-        FlagsValue={**LinkContext, "resolved_saved_layout": int(ReadSource)},
-        PartRootValue=OwnerValue,
+        FlagsValue=FlagsValue,
+        PartRootValue=OwnerValue if IsPart else None,
     )

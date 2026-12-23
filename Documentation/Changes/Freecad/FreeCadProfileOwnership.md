@@ -8,7 +8,7 @@ The check also applies when the call disables document validation or permits car
 Use Kit interchange JSON to retain and inspect the original operand.
 The command-line converter also applies its existing feature-history requirement.
 This check concerns membership. Contour geometry and native application acceptance require separate evidence.
-See the [FreeCAD adapter reference](../../Reference/Adapters/Freecad.md) and [ownership gotcha](../../Gotchas/Conversion/Freecad/ForeignProfileMembers.md).
+See the [FreeCAD adapter reference](../../Reference/Adapters/Freecad.md) and [ownership gotcha](../../Gotchas/Conversion/Freecad/References/ForeignProfileMembers.md).
 
 ## Verification
 

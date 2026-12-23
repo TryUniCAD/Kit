@@ -5,7 +5,7 @@ from convert.adapters.solidworks.Archive.CmgrHeader.WriteMgrHeader import WriteM
 from convert.adapters.solidworks.Archive.Definition.ReadModelDef import ReadModelDef
 from convert.adapters.solidworks.Archive.Definition.WriteModelDef import WriteModelDef
 from convert.adapters.solidworks.Archive.Header.HeaderFields import KHeaderVersion
-from convert.adapters.solidworks.Archive.History.ReadHistGraph import ReadHistGraph
+from convert.adapters.solidworks.Archive.History.ReadHistMut import ReadHistMut
 from convert.adapters.solidworks.Archive.History.WriteHistGraph import WriteHistGraph
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.TypedResolved.NativeLink import NativeLink
@@ -39,7 +39,7 @@ def BuildStores(Archive: SldprtArchive) -> dict[str, bytes]:
         DefinitionName: WriteModelDef(Definition.GraphValue).OutputValue,
     }
     for StoreName in KHistoryNames:
-        OwnerValue = ReadHistGraph(Archive.require(StoreName), KHeaderVersion).RootValue
+        OwnerValue = ReadHistMut(Archive.require(StoreName), KHeaderVersion).RootValue
         Members[StoreName] = WriteHistGraph(OwnerValue, KHeaderVersion)[0]
     return Members
 

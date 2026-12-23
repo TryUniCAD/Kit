@@ -35,7 +35,7 @@ Suffix-free body association still requires complete typed graphs, exact boss-ou
 A present `BODY_MATCH` remains mandatory to match its archive words.
 An empty keyword Sheet-Metal Master is configuration metadata only after proving its direct typed owner and zero body count, retaining its exact configuration span.
 Authored folders and unproven sheet-metal rows remain observable failures.
-See [the saved-layout gotcha](../../../Gotchas/Conversion/Solidworks/SavedResolvedLayoutDiffersFromManagerSuffix.md) and its recorded evidence.
+See [the saved-layout gotcha](../../../Gotchas/Conversion/Solidworks/Inspection/SavedResolvedLayoutDiffersFromManagerSuffix.md) and its recorded evidence.
 
 ## Verification
 

@@ -22,4 +22,4 @@ separate evidence requirements.
 
 [Existing archive and loader evidence](../../../../../re/solidworks/WriterResearch/ConfigGhostRelation.md) · [Physical configuration integration](../../../../../tests/Convert/Solidworks/Configuration/Complete/GhostConfigTests.py)
 
-[Populated configuration writer gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/PopulatedGhostWriteGuard.md)
+[Populated configuration writer gotcha](../../../../Gotchas/Conversion/Solidworks/Archive/Construction/PopulatedGhostWriteGuard.md)

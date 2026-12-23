@@ -10,4 +10,4 @@ positive zeros on the other two axes. Keep the basis from the typed datum.
 For the saved line boss discovery file this preserved all four regenerated
 visual and database sidecars byte for byte.
 
-[Saved line boss codec](../../../../../Changes/Solidworks/Construction/SolidworksSavedLineBossReencode.md)
+[Saved line boss codec](../../../../../Changes/Solidworks/Construction/Part/SolidworksSavedLineBossReencode.md)

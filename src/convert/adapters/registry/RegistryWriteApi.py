@@ -118,7 +118,7 @@ class WriteApi(WriteLookup):
             if FormatId
             else self.PickWriter(DocumentData, TargetData)
         )
-        CheckWriteInput(DocumentData, AdapterData)
+        BoxProofValue = CheckWriteInput(DocumentData, AdapterData, TargetData)
         SelectedOpts = OptionsData or WriteOptions()
         if FormatId is not None:
             SelectedOpts = ReplaceValue(SelectedOpts, destination_format=FormatId)
@@ -131,9 +131,20 @@ class WriteApi(WriteLookup):
         CheckProfLinks(DocumentData, AdapterData.info.FormatId)
         if SelectedOpts.Validate:
             DocumentData.AssertValid()
-        UnsupportedCaps = GetDocumentCaps(DocumentData) - AdapterData.info.Capabilities
+        InputCaps = (
+            GetDocumentCaps(DocumentData)
+            if BoxProofValue is None
+            else BoxProofValue.NativeCaps
+        )
+        UnsupportedCaps = InputCaps - AdapterData.info.Capabilities
         if UnsupportedCaps:
             raise CapLossError(AdapterData.info.FormatId, UnsupportedCaps)
+        if BoxProofValue is not None:
+            from convert.adapters.solidworks.Core.Writing.AttachedBox.PrepareBoxOut import (
+                PrepareBoxOut,
+            )
+
+            _ = PrepareBoxOut(BoxProofValue, TargetData, SelectedOpts)
         if isinstance(TargetData, (str, FilePath)):
             return WritePathStaged(
                 DocumentData,

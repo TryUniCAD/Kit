@@ -194,6 +194,17 @@ It can also write to the `/auth` mount, which persists the rotated login, and th
 The `/sources` bundle and schema mounts remain read only.
 The complete suite builds this image and runs it with the production isolation flags.
 
+## Probe hosted connectivity
+
+Use the `Account review` workflow on a reviewed ref containing the probe.
+Set only the `connectivity_probe` input to `true`.
+The job builds the review image from the pinned trusted source on the same runner type.
+It reports DNS and TLS reachability and the HTTP status from a credential-free HEAD request to each fixed service host.
+A response such as `401` or `405` still establishes HTTP reachability for this request.
+The job does not use the protected environment or run account review.
+It does not exercise the Rust Codex client, authenticate an account, run a model, or establish review approval.
+See the [reviewer connectivity change entry](../Changes/Review/Runtime/ReviewerConnectivityProbe.md).
+
 ## If the task fails
 
 If token refresh fails, reseed the environment secret using a new dedicated login.

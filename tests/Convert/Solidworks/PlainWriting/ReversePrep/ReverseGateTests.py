@@ -5,6 +5,12 @@ from typing import cast as CastValue
 
 from pytest import mark as MarkTests, raises as RaisesError
 
+from convert.adapters.solidworks.Archive.Construction.Part.Neutral.BlindPlan import (
+    BlindPlan,
+)
+from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import (
+    PartCandidate,
+)
 from convert import write_document as WriteDocument
 from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.solidworks.Core.Preparation.PrepareNative import PrepareNative
@@ -40,6 +46,8 @@ def CheckMeasGuard(RoleName: str, IsDirect: bool) -> None:
     Candidate = PrepareNative(
         Reverse, BytesIO(), 1794973072, WriteOptions(values=Settings)
     )
+    assert isinstance(Candidate, PartCandidate)
+    assert isinstance(Candidate.PlanValue, BlindPlan)
     assert (
         Candidate.PlanValue.IsReversed
         and HashBytes(Candidate.BytesValue).hexdigest() != Digest

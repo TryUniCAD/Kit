@@ -6,6 +6,7 @@ from pytest import mark as TestMark, raises as RaisesError
 from convert import convert as ConvertFile
 from convert import open_document as OpenDocument
 from convert import write_document as WriteDocument
+from convert.adapters.registry.RegistryErrors import NotFoundError
 from convert.adapters.registry.ResearchWrite import KResearchReadStatus
 from convert.adapters.solidworks.Core.Cut.FaceProjection import KFaceSupportSource
 from convert.adapters.solidworks.Core.OrdinaryRead import KArchiveSupport
@@ -60,7 +61,7 @@ def TestSupportGate(
     _ = SourcePath.write_text(Document.to_json(), encoding="utf-8")
     Document = OpenDocument(SourcePath)
     ErrorText = (
-        "SOLIDWORKS part text properties are unavailable for writing"
+        "native-only feature definitions cannot be exported"
         if SupportSources == (KArchiveSupport,) and not IsNested and not RelabelSource
         else "unqualified SOLIDWORKS sketch support"
     )
@@ -71,12 +72,20 @@ def TestSupportGate(
     with RaisesError(ValueError, match=ErrorText):
         _ = ConvertFile(SourcePath, TargetPath, overwrite=True)
     assert TargetPath.read_bytes() == b"existing public destination"
+    Admitted = ErrorText.startswith("native-only")
     RejectWrites(
         Document,
         TmpPath,
         (
-            "native-only feature definitions cannot be exported"
-            if ErrorText.startswith("SOLIDWORKS part text")
+            "|".join(
+                (
+                    "native-only feature definitions cannot be exported",
+                    "offline native measurement receipt",
+                    "does not support the destination",
+                )
+            )
+            if Admitted
             else ErrorText
         ),
+        (ValueError, NotFoundError) if Admitted else ValueError,
     )

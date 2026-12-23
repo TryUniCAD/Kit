@@ -11,6 +11,9 @@ from convert.adapters.solidworks.Core.TypedResolved.BindExtrude import (
     BindDepth,
     BindExtrude,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Equations.TryWidthDepth import (
+    TryWidthDepth,
+)
 from convert.adapters.solidworks.Core.TypedResolved.ExtrudeOwner import ExtrudeOwner
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.CheckSavedPrism import (
     CheckSavedPrism,
@@ -28,6 +31,7 @@ from convert.adapters.solidworks.Core.TypedResolved.Lines.BindLineLoop import (
 )
 from convert.adapters.solidworks.Core.TypedResolved.NativeLink import NativeLink
 from convert.adapters.solidworks.Core.TypedResolved.NativeRecord import NativeRecord
+from convert.adapters.solidworks.Core.TypedResolved.ProjectTyped import ProjectTyped
 from convert.adapters.solidworks.Core.TypedResolved.ReadExtrude import ReadExtrude
 from convert.adapters.solidworks.Core.TypedResolved.ReadNativeLink import ReadNativeLink
 from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
@@ -39,32 +43,94 @@ from convert.adapters.solidworks.Core.TypedResolved.SavedBody.ReadSavedBlindBody
 
 # unsupported typed modes must stay explicit while established public readers retain their prior behavior
 def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
+    SingleBoss = (
+        ContainerMo(Archive.streams) == 19000
+        and len(Model.sketches) == 1
+        and len(Model.operations) == 1
+    )
+    try:
+        LinkValue = ReadNativeLink(Archive, Model.active_configuration_id)
+        Projected = WithPrismFrame(ProjectTyped(Model, LinkValue), LinkValue, Archive)
+    except (ValueError, TypeError, KeyError) as ErrorInfo:
+        SavedValue = TrySavedNative(Model, Archive) if SingleBoss else None
+        if SavedValue is not None:
+            return SavedValue
+        Related = TryWidthDepth(Model, Archive)
+        if Related is not None:
+            return Related
+        return ReplaceValue(
+            Model,
+            diagnostics=(
+                *Model.diagnostics,
+                f"typed resolved semantics unavailable: {ErrorInfo}",
+            ),
+            TypedGraph={
+                "status": "unsupported",
+                "archive_version": ContainerMo(Archive.streams),
+                "configuration_id": Model.active_configuration_id,
+                "diagnostic": str(ErrorInfo),
+                "full_linked_graph": False,
+                "typed_geometry_projection": False,
+                "typed_assembly_mates": False,
+                "public_writer_qualified": False,
+            },
+        )
+    SavedValue = TrySavedNative(Projected, Archive) if SingleBoss else None
+    return Projected if SavedValue is None else SavedValue
+
+
+# a cold single boss also keeps the typed loop frame so its analytic prism can be derived
+def WithPrismFrame(
+    Model: NativeModel, LinkValue: NativeLink, Archive: SldprtArchive
+) -> NativeModel:
     if (
-        ContainerMo(Archive.streams) != 19000
-        or len(Model.sketches) != 1
+        len(Model.sketches) != 1
         or len(Model.operations) != 1
+        or Model.sketches[0].TypedFrame is not None
+        or any(KCacheStation.fullmatch(Record.name) for Record in Archive.records)
     ):
         return Model
+    try:
+        Typed, _ = BindPrismIntent(Model, LinkValue)
+    except (KeyError, TypeError, ValueError):
+        return Model
+    (SketchValue,), (Bound,) = Model.sketches, Typed.sketches
+    return ReplaceValue(
+        Model,
+        sketches=(
+            ReplaceValue(
+                SketchValue,
+                TypedLines=SketchValue.TypedLines or Bound.TypedLines,
+                TypedFrame=Bound.TypedFrame,
+            ),
+        ),
+    )
+
+
+# saved source parts keep the strict single blind boss lane only for dimension free loops while every other archive uses the general projection
+def TrySavedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel | None:
     HasActive = KPartitionStream in Archive.streams
-    if not HasActive and any(
-        KCacheStation.fullmatch(Record.name) for Record in Archive.records
-    ):
-        return Model
     try:
         LinkValue = ReadNativeLink(
             Archive,
             Model.active_configuration_id,
             ReadSource=True if HasActive else None,
         )
-        Typed, Owner = BindPrismIntent(Model, LinkValue)
     except (KeyError, TypeError, ValueError):
-        return Model
+        return None
     if not LinkValue.SavedSource:
-        return Typed
+        return None
+    if not HasActive and any(
+        KCacheStation.fullmatch(Record.name) for Record in Archive.records
+    ):
+        return None
     try:
+        Typed, Owner = BindPrismIntent(Model, LinkValue)
+        if any(Sketch.dimensions for Sketch in Typed.sketches):
+            return None
         return BindSavedPrism(Typed, Owner, LinkValue, Archive, HasActive=HasActive)
     except (KeyError, TypeError, ValueError, OverflowError):
-        return Model
+        return None
 
 
 # source geometry requires agreement between the typed sketch and the existing public owners
@@ -72,7 +138,7 @@ def BindPrismIntent(
     Model: NativeModel, LinkValue: NativeLink
 ) -> tuple[NativeModel, ExtrudeOwner]:
     (SketchValue,), (Operation,) = Model.sketches, Model.operations
-    if LinkValue.SavedSource and (
+    if (
         Operation.kind != "join"
         or len(Model.configurations) != 1
         or Operation.profile_id != SketchValue.object_id

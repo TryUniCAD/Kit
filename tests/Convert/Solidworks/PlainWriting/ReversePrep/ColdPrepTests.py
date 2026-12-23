@@ -3,6 +3,12 @@ from pathlib import Path as FilePath
 
 from pytest import mark as MarkTests
 
+from convert.adapters.solidworks.Archive.Construction.Part.Neutral.BlindPlan import (
+    BlindPlan,
+)
+from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import (
+    PartCandidate,
+)
 from convert import open_document as OpenDocument
 from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.solidworks.Core.Preparation.PrepareNative import PrepareNative
@@ -34,4 +40,6 @@ def CheckColdPrep(CaseValue: PrepCase) -> None:
         ),
     )
     assert Candidate.BytesValue == Source.read_bytes()
+    assert isinstance(Candidate, PartCandidate)
+    assert isinstance(Candidate.PlanValue, BlindPlan)
     assert Candidate.PlanValue.IsReversed is CaseValue.IsReversed

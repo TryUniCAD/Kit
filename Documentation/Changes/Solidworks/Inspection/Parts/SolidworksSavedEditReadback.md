@@ -31,7 +31,7 @@ The suite adds two saved-file CLI comparisons and two stale-partition SDK regres
 The supported family remains a single complete planar line-loop blind prism.
 No writer, runtime dependency, measurement tolerance, comparator or publication flag changes.
 Broader conversion and feature qualification remain separate requirements.
-See [manager metadata and saved body identity](../../../../Gotchas/Conversion/Solidworks/SavedPrismMatchMetadata.md).
+See [manager metadata and saved body identity](../../../../Gotchas/Conversion/Solidworks/Geometry/SavedPrismMatchMetadata.md).
 
 ## Conflict repair on 4 December 2026
 

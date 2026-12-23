@@ -11,7 +11,14 @@ from tests.Convert.Integration.Solidworks.Reverse.MakeBadReverse import MakeBadR
 @TestMark.parametrize("ModeName", ("direction", "owner", "support"))
 def CheckBadReverse(ModeName: str) -> None:
     DataValue = MakeBadReverse(ModeName)
-    with RaisesError(SldprtFormat, match="no readable Parasolid payload"):
+    with RaisesError(
+        SldprtFormat,
+        match=(
+            "principal plane reference frame disagrees"
+            if ModeName == "support"
+            else "no readable Parasolid payload"
+        ),
+    ):
         _ = OpenDocument(
             BytesIO(DataValue), source_format="solidworks.sldprt", strict=True
         )

@@ -27,7 +27,7 @@ def IsPlaneMatch(
 def ProveSupports(
     Document: CadDocument, Candidates: tuple[Sketch, ...]
 ) -> frozenset[str]:
-    from convert.adapters.solidworks.Core.Adapter import (
+    from convert.adapters.solidworks.Core.Reading.ReadAdapter import (
         FeatureSpan,
         PlaneId,
         Planes,

@@ -1656,7 +1656,7 @@ SOLIDWORKS reverse candidates and genuine saved controls retain their explicit t
 The subsequent offline phase adds bounded reversed cold-part reading and carries neutral reversal through the existing generative preparation pipeline.
 Fifty-nine combined SOLIDWORKS archive/process integration cases pass, including forward compatibility and atomic refusal of missing or mismatched measurements.
 Six neutral candidates regenerate the committed hashes after cold SDK reading and JSON restoration.
-The [reader entry](../../Changes/Solidworks/Inspection/Parts/SolidworksReverseColdBoss.md) and [preparation entry](../../Changes/Solidworks/Construction/SolidworksReverseBossPreparation.md) state the exact boundary.
+The [reader entry](../../Changes/Solidworks/Inspection/Parts/SolidworksReverseColdBoss.md) and [preparation entry](../../Changes/Solidworks/Construction/Part/SolidworksReverseBossPreparation.md) state the exact boundary.
 The Fusion child adds a generic independent-side BRep builder and compares actual committed journals with recorded API observations.
 Its 80 archive integration cases include 748 complete mass-cache comparisons and eleven serialized mass counterexamples.
 At that geometry-only checkpoint, persistent tags/progenitors, full snapshots and material/scene/graphics admission remained unfinished; the later bounded XY and principal-XZ reader phases above implement their recorded strict source boundary.

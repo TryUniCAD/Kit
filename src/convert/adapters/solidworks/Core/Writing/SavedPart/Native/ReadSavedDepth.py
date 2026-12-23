@@ -97,7 +97,7 @@ def ReadSavedPrism(LinkValue: NativeLink) -> tuple[ExtrudeOwner, LineLoop]:
 # the emitted distance must come from the actual typed driving parameter in native units
 def ReadSavedDepth(LinkValue: NativeLink) -> float:
     Extrusion, _ = ReadSavedPrism(LinkValue)
-    DepthValue = Extrusion.DepthValue.Parameter.FieldsValue["f58"]
+    DepthValue = Extrusion.RequireDepth().Parameter.FieldsValue["f58"]
     if type(DepthValue) is not float or RequireScalar(DepthValue) <= 0.0:
         raise ValueError("the saved blind Boss requires a finite driving depth")
     return DepthValue

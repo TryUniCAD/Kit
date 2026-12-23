@@ -119,6 +119,8 @@ flowchart LR
   AgentDispatch["AgentDispatch: Direct local and Hoplite agent dispatch"]
   A03 --> AgentDispatch
   UiPlanning --> AgentDispatch
+  PrReaderWriterReadiness["PrReaderWriterReadiness: SOLIDWORKS PR121 current-main readiness repair"]
+  AccountReviewer --> PrReaderWriterReadiness
   AutomationRegisterFreshness["AutomationRegisterFreshness: Regenerate planning views after the PR288 register correction"]
   PlanningViews --> AutomationRegisterFreshness
   ReviewerMateriality["ReviewerMateriality: Proportionate reviewer acceptance"]

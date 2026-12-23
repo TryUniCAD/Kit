@@ -32,13 +32,15 @@ def CheckColdGuards(
     Source, Envelope, _, NameValue = MakeColdSource(TmpPath, RoleName)
     Changed = MakeColdGuard(OpenDocument(Source), ModeName, RoleName)
     Changed.AssertValid()
-    assert IsColdRead(Changed)
+    assert IsColdRead(Changed) is (ModeName not in ("assembly", "embedded"))
     assert CadDocument.from_json(Changed.to_json()) == Changed
     InputPath = TmpPath / "ColdInput.json"
     Receipt = TmpPath / "Measurement.json"
     Target = TmpPath / NameValue
     _ = InputPath.write_text(Changed.to_json(), encoding="utf-8")
-    assert IsColdRead(OpenDocument(InputPath))
+    assert IsColdRead(OpenDocument(InputPath)) is (
+        ModeName not in ("assembly", "embedded")
+    )
     _ = Receipt.write_text(DumpJson(Envelope), encoding="utf-8")
     _ = Target.write_bytes(b"preserved output")
     BeforeSource, BeforeReceipt = Source.read_bytes(), Receipt.read_bytes()

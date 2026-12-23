@@ -129,3 +129,11 @@ python -I -B re/tooling/sw2026/CheckAtomEmission.py ladder
 [Variant and exact-source receipt](../measurements/2026/OrdinaryPartConfigGraphReview01.json)
 · [Queue variant](../../../tests/Convert/Solidworks/Configuration/Complete/ConfigVariantTests.py)
 · [Native prefix gotcha](../../../Documentation/Gotchas/Conversion/Solidworks/Archive/Configuration/EmptyFieldsRetainNativePrefixes.md)
+
+## Direct master optional text
+
+The direct master shares its guarded field layout across the active ordinary configuration registry and the separate split part registry. The shared `moFeature_c` serializer can carry optional CString `f1e8` under a nonzero `has_f1e8` byte. The supported master profile requires zero and an absent string. The scoped rule inspects the modeled fields before emission and the parsed fields before the directly owned node publishes. It keeps the existing transactional read and write actions and complete archive diagnostics.
+
+The #225 backport preserves the complete disclosed CircularProperties replay at 26,055 bytes, Config SHA-256 `5c78942508f55177db00ea7f394856a6d8c72683b19163b4e3d14e557fe045c7`, and map counter 122. The authored control remains 22,977 bytes, SHA-256 `705ecba1d36e54c0bc5200a09e3f0624a3aa70ea138b8f34e8f14b4a5e575944`, and final counter 95. The complete read and write reject present empty and nonempty text. The write also rejects a supplied value with a zero flag and an enabled flag with no value. The valid model retains its complete wire and map after those six failures.
+
+The guard and transaction evidence qualify this refusal boundary. The authored fields remain structural wire evidence pending an independent native witness for wider inherited variation. [Backport change](../../../Documentation/Changes/Solidworks/Archive/Configuration/SolidworksConfigMasterOptionalTextAdmission.md) · [Original scoped parity](https://github.com/TryUniCAD/Kit/pull/225)

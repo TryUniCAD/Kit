@@ -1,8 +1,12 @@
 from convert.api.ApiContext import GetRegistry
 from convert.api.ApiOpen import OpenDocument
 from convert.api.ApiWrite import WriteDocument
+from convert.adapters.solidworks.Container.Format import KPartSuffix
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 from convert.Commands.CheckPortable import CheckPortable
+from convert.adapters.solidworks.Core.Writing.AttachedBox.FindBoxProof import (
+    FindBoxProof,
+)
 from convert.Commands.CliOptions import CliOptions
 from convert.Commands.NativeMeasVals import NativeMeasVals
 from convert.Commands.WriteReport import WriteReport
@@ -41,8 +45,23 @@ def ConvertFile(Options: CliOptions) -> dict[str, object]:
         StrictMode=True,
     )
     Writer = Registry.GetWriter(DestFormat)
-    IsPartWriter = type(Writer) is SldprtWriter
-    CheckPortable(Document, WriterQualifiedPart=IsPartWriter)
+    IsPartWriter = (
+        type(Writer) is SldprtWriter
+        and Options.Destination.suffix.casefold() == KPartSuffix
+        and Document.assembly is None
+        and Document.DrawingValue is None
+    )
+    if (
+        Options.NativeMeasurePath is not None
+        and type(Writer) is SldprtWriter
+        and Options.Destination.suffix.casefold() != KPartSuffix
+    ):
+        raise ValueError("native measurement requires the SOLIDWORKS part writer")
+    ProofValue = FindBoxProof(Writer, Document) if IsPartWriter else None
+    Portable = (
+        Document if ProofValue is None else ProofValue.PlanValue.PartSource.ModelValue
+    )
+    CheckPortable(Portable, WriterQualifiedPart=IsPartWriter)
     Result = WriteDocument(
         Document,
         Options.Destination,
