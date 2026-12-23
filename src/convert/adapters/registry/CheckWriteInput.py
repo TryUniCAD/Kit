@@ -2,6 +2,7 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 from convert.adapters.base.AdapterProtocols import CadWriterAdapter
 from convert.adapters.base.Materials.CheckMatWrites import CheckMatWrites
+from convert.adapters.base.Materials.CheckPartLook import CheckPartLook
 from convert.adapters.registry.CheckCustody import CheckCustody
 from convert.adapters.registry.EquationWrite import CheckEquations
 from convert.adapters.registry.InchWrite import CheckInchWrite
@@ -23,6 +24,8 @@ def CheckWriteInput(
 
     CheckCustody(DocumentData, AdapterData)
     CheckMatWrites(DocumentData, AdapterData)
+    if AdapterData.info.format_id != "interchange.json":
+        CheckPartLook(DocumentData)
     CheckResearch(DocumentData)
     CheckInchWrite(DocumentData)
     CheckEquations(DocumentData)
