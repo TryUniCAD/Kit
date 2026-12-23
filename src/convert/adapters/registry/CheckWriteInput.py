@@ -16,6 +16,9 @@ def CheckWriteInput(
     DocumentData: CadDocument,
     AdapterData: CadWriterAdapter,
 ) -> None:
+    from convert.adapters.solidworks.Core.AssemblyPreparation.Readback.IsNestedRead import (
+        IsNestedRead,
+    )
     from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import (
         IsColdRead,
     )
@@ -28,5 +31,7 @@ def CheckWriteInput(
     CheckEquations(DocumentData)
     CheckSupports(DocumentData)
     CheckSourceText(DocumentData)
-    if type(AdapterData) is not SldprtWriter or not IsColdRead(DocumentData):
+    if type(AdapterData) is not SldprtWriter or not (
+        IsColdRead(DocumentData) or IsNestedRead(DocumentData)
+    ):
         CheckHistory(DocumentData)

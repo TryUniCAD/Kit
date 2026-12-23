@@ -18,3 +18,5 @@ class BlindPlan:
     WidthValue: float
     HeightValue: float
     IsReversed: bool = False
+    DepthName: str = "D1"
+    SketchDriverNames: tuple[str, str] = ("D1", "D2")

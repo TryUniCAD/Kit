@@ -3,6 +3,8 @@ from dataclasses import replace as ReplaceValue
 from convert.adapters.solidworks.Container.Archive import ContainerMo
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Container.Format import KPartitionStream
+from convert.adapters.solidworks.Container.SldprtFormat import SldprtFormat
+from convert.adapters.solidworks.Core.TypedResolved.ReadTypedPrism import ReadTypedPrism
 from convert.adapters.solidworks.Core.Native import NativeModel
 from convert.adapters.solidworks.Core.TypedResolved.BindEmptyMaster import (
     BindEmptyMaster,
@@ -38,7 +40,9 @@ from convert.adapters.solidworks.Core.TypedResolved.SavedBody.ReadSavedBlindBody
 
 
 # unsupported typed modes must stay explicit while established public readers retain their prior behavior
-def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
+def WithTypedNative(
+    Model: NativeModel, Archive: SldprtArchive, *, Strict: bool = True
+) -> NativeModel:
     if (
         ContainerMo(Archive.streams) != 19000
         or len(Model.sketches) != 1
@@ -50,6 +54,10 @@ def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         KCacheStation.fullmatch(Record.name) for Record in Archive.records
     ):
         return Model
+    if not HasActive:
+        DimValue = BindDimPrism(Model, Archive, Strict=Strict)
+        if DimValue is not Model:
+            return DimValue
     try:
         LinkValue = ReadNativeLink(
             Archive,
@@ -141,4 +149,37 @@ def BindSavedPrism(
         Typed,
         features=BindEmptyMaster(Typed.features, LinkValue),
         saved_blind_body=Record,
+    )
+
+
+# measured dimensioned leaves retain the ordered sketch drivers on their public owners
+def BindDimPrism(
+    Model: NativeModel, Archive: SldprtArchive, *, Strict: bool
+) -> NativeModel:
+    try:
+        TypedValue = ReadTypedPrism(Model, Archive)
+    except SldprtFormat as ErrorInfo:
+        if Strict:
+            raise
+        return ReplaceValue(Model, diagnostics=(*Model.diagnostics, str(ErrorInfo)))
+    if TypedValue is None or not TypedValue[0].dimensions:
+        return Model
+    Bound, Owner = TypedValue
+    (Operation,) = Model.operations
+    return ReplaceValue(
+        Model,
+        sketches=(Bound,),
+        features=tuple(
+            (
+                BindDepth(Feature, Owner)
+                if Feature.object_id == Operation.object_id
+                else (
+                    ReplaceValue(Feature, dimensions=Bound.dimensions)
+                    if Bound.dimensions and Feature.object_id == Bound.object_id
+                    else Feature
+                )
+            )
+            for Feature in Model.features
+        ),
+        operations=(BindExtrude(Operation, Owner),),
     )

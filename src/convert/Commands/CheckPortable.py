@@ -21,8 +21,13 @@ KInspectText = (
 )
 
 
-# cold parts require complete regenerated equality while other routes reject opaque retained records
-def CheckPortable(Document: CadDocument, *, WriterQualifiedPart: bool = False) -> None:
+# writer success must not qualify opaque records incomplete assemblies or retained source data
+def CheckPortable(
+    Document: CadDocument,
+    *,
+    WriterQualifiedPart: bool = False,
+    WriterQualifiedAssembly: bool = False,
+) -> None:
     if WriterQualifiedPart and IsColdRead(Document):
         return
     for PartValue in WalkDocuments(Document):
@@ -123,6 +128,9 @@ def CheckPortable(Document: CadDocument, *, WriterQualifiedPart: bool = False) -
         for PartValue in WalkDocuments(Document):
             CheckGeometry(PartValue)
     for PartValue in WalkDocuments(Document):
-        if PartValue.assembly is not None and PartValue.assembly.instances:
-            raise ValueError("UnqualifiedAssembly" + KInspectText)
+        if PartValue.assembly is not None:
+            if WriterQualifiedAssembly:
+                continue
+            if PartValue.assembly.instances:
+                raise ValueError("UnqualifiedAssembly" + KInspectText)
         CheckDocHistory(PartValue)

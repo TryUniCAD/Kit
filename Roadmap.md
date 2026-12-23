@@ -40,6 +40,7 @@ The document remains read-only; native writing and editable target acceptance re
 Registration, same-format reconstruction and retained native bytes do not establish cross-format editability.
 See [format selection](Documentation/Tasks/SelectFormat.md) and the [Fusion public contract](Documentation/Changes/Fusion/Adapter/FusionPublicAdapter.md).
 The [measured SOLIDWORKS part requirements](Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md) define the writer's supported geometry and measurement gate.
+The [rigid nested assembly publication profile](Documentation/Reference/Adapters/SolidworksAssemblyWriting.md) is tracked separately from that main snapshot.
 
 [PR #397](https://github.com/TryUniCAD/Kit/pull/397) adds bounded reversed cold-part reading and generative candidate preparation.
 Its exact native publication gate remains enforced; new reversed native acceptance is unavailable while the CAD API is down.

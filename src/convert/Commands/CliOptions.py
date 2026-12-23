@@ -22,6 +22,7 @@ class CliOptions(Namespace):
         self.JsonOutput = False
         self.Overwrite = False
         self.NativeMeasurePath: FilePath | None = None
+        self.NativeDestination: str | None = None
         self.CandidatePath: FilePath | None = None
         self.FinishMode: KSpanFinishMode = "shared"
         self.ReceiptPath: FilePath | None = None
