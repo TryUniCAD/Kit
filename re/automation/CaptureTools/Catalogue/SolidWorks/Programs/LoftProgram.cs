@@ -3861,6 +3861,21 @@ public sealed partial class SolidWorksCapture
             return Evidence.Item1.Select((Value,Target)=>Value && (!HasGeometry || Evidence.Item2[Target])).ToArray();
         }).ToArray();
         var Result=UniqueBoundaryAssignment(LiveEqualities);
+        if(Result==null && LiveEvidence.All(Evidence=>Evidence!=null)) {
+            var GeometryEqualities=LiveEvidence.Select((Evidence,Index)=>Evidence.Item1.Any(Value=>Value)
+                ?LiveEqualities[Index]:Evidence.Item2).ToArray();
+            var GeometryAssignment=UniqueBoundaryAssignment(GeometryEqualities);
+            if(GeometryAssignment!=null) {
+                try {
+                    var Selections=ResolveSelections();
+                    if(Selections.Length==Sources.Length && Selections.All(Item=>!Item.Item3 && Item.Item2.Count(Value=>Value)==1)
+                        && Selections.Select((Item,Index)=>Item.Item2.SequenceEqual(GeometryAssignment[Index])).All(Value=>Value))
+                        Result=GeometryAssignment;
+                } catch(COMException) { }
+                catch(InvalidComObjectException) { }
+                catch(InvalidOperationException) { }
+            }
+        }
         if(Result!=null)
             return Result.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
         for(int Index=0;Index<Sources.Length;Index++) {
