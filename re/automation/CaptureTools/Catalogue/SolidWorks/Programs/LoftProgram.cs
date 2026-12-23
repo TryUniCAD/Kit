@@ -1203,10 +1203,12 @@ public sealed partial class SolidWorksCapture
                         .Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
                     RetainBoundarySelectionSpecifications(Selection,CapturedSelections,InitialCandidates,ImmediateSelected,ResolvedSelections,SelectionAttempts);
                     if(InitialCandidates.Select(Item=>Item.ID).Distinct().Count()==1 && InitialCandidates.All(Item=>Item.Type==ExpectedType)) {
-                        var Candidate=InitialCandidates.FirstOrDefault(Item=>!String.IsNullOrEmpty(Item.Name)
-                            && (BeforeComplete || (ImmediateTopLevelProvesDelta
-                                && TopLevelNew.Any(Current=>Current.ID==Item.ID && Current.Type==Item.Type))
-                                || (NotifiedNames.Contains(Item.Name) && ImmediateLast.Any(Last=>Last.ID==Item.ID))));
+                        var Candidate=InitialCandidates.FirstOrDefault(Item=>{
+                            if(String.IsNullOrEmpty(Item.Name)) return false;
+                            if(BeforeComplete) return true;
+                            if(ImmediateTopLevelProvesDelta && TopLevelNew.Any(Current=>Current.ID==Item.ID && Current.Type==Item.Type)) return true;
+                            return NotifiedNames.Contains(Item.Name) && ImmediateLast.Any(Last=>Last.ID==Item.ID);
+                        });
                         if(Candidate!=null) {
                             var Retained=RefreshBoundaryReference(Document,Candidate,InventoryAttempts);
                             Recovered.Add(Retained);
@@ -3058,9 +3060,12 @@ public sealed partial class SolidWorksCapture
                     var Specification=Specifications[Index];
                     var Geometry=BoundaryLineProfileMatches(Source,CurveSketches,true);
                     bool HasIdentity=Identity.Any(Value=>Value), HasSpecification=Specification.Any(Value=>Value);
-                    return Identity.Select((Value,Target)=>(HasIdentity || HasSpecification)
-                        && (!HasIdentity || Value) && (!HasSpecification || Specification[Target])
-                        && (!Geometry.Any(Match=>Match) || Geometry[Target])).ToArray();
+                    return Identity.Select((Value,Target)=>{
+                        if(!HasIdentity && !HasSpecification) return false;
+                        if(HasIdentity && !Value) return false;
+                        if(HasSpecification && !Specification[Target]) return false;
+                        return !Geometry.Any(Match=>Match) || Geometry[Target];
+                    }).ToArray();
                 }).ToArray();
                 return;
             }
