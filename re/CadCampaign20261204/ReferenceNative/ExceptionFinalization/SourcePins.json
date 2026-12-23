@@ -1,0 +1,14 @@
+{
+  "base_revision": "0dce4f75109f047eb50c4eddee52dd38a12d2168",
+  "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/RunReference.ps1",
+  "base_sha256": "a36e310581bd44867895545d3faa39e29b5982384c2b030f82e5a846ac64e14e",
+  "candidate_sha256": "9268b463ca09f74525162a1aa53f3b44902560f9a2119c0a7c5f3cf6c430075f",
+  "candidate_size_bytes": 9095,
+  "native_calls": 0,
+  "native_acceptance": "pending root-directed committed-source recovery",
+  "first_parser_attempt": {
+    "status": "script execution disabled",
+    "native_calls": 0,
+    "resolution": "same process-local ExecutionPolicy Bypass option as canonical launcher; no system policy changed"
+  }
+}

@@ -66,7 +66,9 @@ def PrepareBoxAxes(
     Locator = RequirePartPath(PathValue, CreationTime)
     Recipe = MakePartRecipe(PlanValue, CreationTime)
     Settings = ReplaceValue(
-        BindPartIntent(Plain, PlanValue, Recipe, Locator), PropertiesValue=TextValue
+        BindPartIntent(Plain, PlanValue, Recipe, Locator),
+        PropertiesValue=TextValue,
+        BoxLayout=True,
     )
     CheckAxisInput(AxesValue, Settings)
     CheckPartInput(

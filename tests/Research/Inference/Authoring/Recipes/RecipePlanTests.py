@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -25,7 +25,17 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
     Samples = [Entry["case"] for Entry in PlanValue["samples"].values()]
     Expected = {
         "discovery": {"P01", "P03", "P04"},
-        "qualification": {"P02"},
+        "qualification": {
+            "P02",
+            "fillet-constant",
+            "chamfer-angle-distance",
+            "hole-simple",
+            "shell",
+            "move-body",
+            "scale-body",
+            "draft-neutral",
+            "mirror-body",
+        },
         "holdout": {"P05"},
     }[ModeValue]
     Prefix = {
@@ -39,6 +49,32 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
         if Entry["recipe"] in KLegacyCases:
             assert Entry["id"] == KLegacyCases[Entry["recipe"]]
     Features = PlanValue["features"]["solidworks"]
+    for RecipeKey, FeatureKey in KRecipeTargets.items():
+        if RecipeKey not in Expected:
+            assert Features[FeatureKey] == {
+                "status": "authoring_mode_unselected",
+                "available_capture_modes": [
+                    (
+                        "qualification"
+                        if RecipeKey
+                        in {
+                            "fillet-constant",
+                            "chamfer-angle-distance",
+                            "hole-simple",
+                            "shell",
+                            "move-body",
+                            "scale-body",
+                            "draft-neutral",
+                            "mirror-body",
+                        }
+                        else (
+                            "discovery"
+                            if RecipeKey.startswith("extrude-")
+                            else "holdout"
+                        )
+                    )
+                ],
+            }
     assert (
         Features["family:extrude:surface-extrude"]["status"]
         == "authoring_recipe_unavailable"
@@ -47,9 +83,8 @@ def CheckPlanModes(TmpPath: FilePath, ModeValue: str) -> None:
         Features["family:revolve:surface-revolve"]["status"]
         == "authoring_recipe_unavailable"
     )
-    assert (
-        Features["family:fillet:constant-radius-fillet"]["status"]
-        == "authoring_recipe_unavailable"
+    assert Features["family:fillet:constant-radius-fillet"]["status"] == (
+        "planned" if ModeValue == "qualification" else "authoring_mode_unselected"
     )
     Result = DecodeJson((TmpPath / "Run/CatalogueResult.json").read_bytes())
     assert Result["status"] == "prepared"
@@ -103,6 +138,12 @@ def CheckPlanCases(TmpPath: FilePath) -> None:
         ("family:extrude:surface-extrude", "discovery"),
         (KRecipeTargets["revolve-thin"], "discovery"),
         (KRecipeTargets["extrude-midplane"], "holdout"),
+        (KRecipeTargets["shell"], "discovery"),
+        (KRecipeTargets["shell"], "holdout"),
+        (KRecipeTargets["move-body"], "discovery"),
+        (KRecipeTargets["move-body"], "holdout"),
+        (KRecipeTargets["scale-body"], "discovery"),
+        (KRecipeTargets["scale-body"], "holdout"),
         ("family:extrude:invented", "discovery"),
     ),
 )

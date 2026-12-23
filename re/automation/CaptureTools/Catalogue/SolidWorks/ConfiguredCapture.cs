@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-// SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+// SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 //
 // This SPDX license identifier and copyright notice must not be
 // removed, altered, or obscured. Doing so is a material breach of
@@ -33,15 +33,75 @@ public sealed partial class SolidWorksCapture
             && value.ContainsKey("parameters") && value.ContainsKey("options"), "Invalid configured authoring fields");
         var parameters=value["parameters"] as Dictionary<string, object>;
         var options=value["options"] as Dictionary<string, object>;
-        if(options!=null && options.ContainsKey("program")) {
+        if(parameters==null) throw new ArgumentException("Configured parameters must be an object");
+        object programValue;
+        if(options!=null && options.TryGetValue("program",out programValue)) {
             string written=value["recipe"] as string;
             Check(new[]{"extrude-two-direction","extrude-midplane","extrude-offset-start","extrude-thin","extrude-up-to",
-                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut"}.Contains(written),"Unsupported written native recipe");
-            Check(parameters!=null && options.Count==4 && options.ContainsKey("basis") && options.ContainsKey("direction")
+                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","move-body","scale-body","fillet-constant","chamfer-angle-distance","hole-simple","shell","draft-neutral","mirror-body"}.Contains(written),"Unsupported written native recipe");
+            Check(options.Count==4 && options.ContainsKey("basis") && options.ContainsKey("direction")
                 && options.ContainsKey("variant"),"Invalid written native case options");
             Check(new[]{"XY","YZ","XZ"}.Contains(options["basis"] as string),"Invalid written native basis");
             Check(options["direction"] is int && ((int)options["direction"]==1 || (int)options["direction"]==-1),"Invalid written native direction");
-            CheckProgram(MapValue(options["program"]));
+            CheckProgram(MapValue(programValue));
+            if(written=="fillet-constant") {
+                Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Fillet seed requires XY positive orientation");
+                Check(new[]{"baseline","units-inch","tangent-chain-off"}.Contains(options["variant"] as string),"Unsupported fillet variation");
+                Check(parameters.Count==1 && parameters.ContainsKey("radius_mm"),"Unsupported fillet parameter roster");
+                Check(NumberValue(parameters,"radius_mm").Equals(NumberValue(MapValue(MapValue(programValue)["operation"]),"radius_mm")),"Fillet parameter binding differs");
+            }
+            if(written=="scale-body") {
+                var ScaleOperation=MapValue(MapValue(options["program"])["operation"]);
+                Check(TextValue(ScaleOperation,"kind")=="scale_body","Scale operation differs from its written recipe");
+                Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Scale seed requires XY positive orientation");
+                Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported scale variation");
+                Check(parameters.Count==1 && parameters.ContainsKey("factor"),"Unsupported scale parameter roster");
+                Check(NumberValue(parameters,"factor").Equals(NumberValue(ScaleOperation,"factor")),"Scale parameter binding differs");
+            }
+            if(written=="move-body") {
+                var MoveOperation=MapValue(MapValue(options["program"])["operation"]);
+                Check(TextValue(MoveOperation,"kind")=="move_body","Move operation differs from its written recipe");
+                Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Move seed requires XY positive orientation");
+                Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported move variation");
+                Check(parameters.Count==1 && parameters.ContainsKey("dx_mm"),"Unsupported move parameter roster");
+                Check(NumberValue(parameters,"dx_mm").Equals(NumberValue(MoveOperation,"dx_mm")),"Move parameter binding differs");
+            }
+            if(written=="shell") {
+                var ShellOperation=MapValue(MapValue(options["program"])["operation"]);
+                Check(TextValue(ShellOperation,"kind")=="shell","Shell operation differs from its written recipe");
+                Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Shell seed requires XY positive orientation");
+                Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported shell variation");
+                Check(parameters.Count==1 && parameters.ContainsKey("thickness_mm"),"Unsupported shell parameter roster");
+                Check(NumberValue(parameters,"thickness_mm").Equals(NumberValue(ShellOperation,"thickness_mm")),"Shell parameter binding differs");
+            }
+            if(written=="mirror-body") {
+                var MirrorSeed=MapValue(MapValue(options["program"])["seed"]);
+                Check((string)options["basis"]=="XY" && (int)options["direction"]==1 && new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported mirror seed orientation or variation");
+                Check(parameters.Count==1 && parameters.ContainsKey("seed_width_mm") && NumberValue(parameters,"seed_width_mm").Equals(NumberValue(MirrorSeed,"width_mm")),"Mirror seed driving width differs");
+            }
+            if(written=="draft-neutral") {
+                var DraftOperation=MapValue(MapValue(options["program"])["operation"]);
+                Check(TextValue(DraftOperation,"kind")=="draft_neutral","Neutral draft operation differs from its written recipe");
+                Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Draft seed requires XY positive orientation");
+                Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported neutral draft variation");
+                Check(parameters.Count==1 && parameters.ContainsKey("angle_deg") && NumberValue(parameters,"angle_deg").Equals(NumberValue(DraftOperation,"angle_deg")),"Draft parameter roster or binding differs");
+            }
+            if(written=="hole-simple") {
+                var HoleOperation=MapValue(MapValue(options["program"])["operation"]);
+                Check(TextValue(HoleOperation,"kind")=="simple_hole","Simple hole operation differs from its written recipe");
+                Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Hole seed requires XY positive orientation");
+                Check(new[]{"baseline","units-inch","through-all"}.Contains(options["variant"] as string),"Unsupported simple hole variation");
+                Check(parameters.Count==1 && parameters.ContainsKey("diameter_mm"),"Unsupported hole parameter roster");
+                Check(NumberValue(parameters,"diameter_mm").Equals(NumberValue(HoleOperation,"diameter_mm")),"Hole parameter binding differs");
+                Check((TextValue(MapValue(HoleOperation["end"]),"kind")=="through_all")==((string)options["variant"]=="through-all"),"Hole end differs from its selected variation");
+            }
+            if(written=="chamfer-angle-distance") {
+                Check(TextValue(MapValue(MapValue(programValue)["operation"]),"kind")=="chamfer","Chamfer operation differs from its written recipe");
+                Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Chamfer seed requires XY positive orientation");
+                Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported chamfer variation");
+                Check(parameters.Count==1 && parameters.ContainsKey("distance_mm"),"Unsupported chamfer parameter roster");
+                Check(NumberValue(parameters,"distance_mm").Equals(NumberValue(MapValue(MapValue(programValue)["operation"]),"distance_mm")),"Chamfer parameter binding differs");
+            }
             return value;
         }
         var names=new Dictionary<string, string[]> {
@@ -51,8 +111,9 @@ public sealed partial class SolidWorksCapture
             {"P05",new[]{"inner_radius_mm","outer_radius_mm","height_mm","angle_deg"}}
         };
         string recipe=value["recipe"] as string;
-        Check(recipe != null && names.ContainsKey(recipe) && parameters != null
-            && parameters.Keys.OrderBy(name=>name).SequenceEqual(names[recipe].OrderBy(name=>name)),
+        string[] parameterNames;
+        Check(recipe != null && names.TryGetValue(recipe,out parameterNames)
+            && parameters.Keys.OrderBy(name=>name).SequenceEqual(parameterNames.OrderBy(name=>name)),
             "Configured parameters differ from the reviewed recipe");
         foreach(var parameter in parameters.Values)
         {
@@ -108,11 +169,16 @@ public sealed partial class SolidWorksCapture
 
     public static void RunConfigured(object application, string repo, string output, string configuration, string phase)
     {
+        if(phase=="annular-restore" || phase=="annular-reopen") {
+            RunAnnularConfigured(application as ISldWorks,repo,output,configuration,phase);
+            return;
+        }
         Check(phase=="first" || phase=="second", "Configured authoring requires first or second phase");
         var configured=Configuration(configuration);
         var owned=application as ISldWorks;
-        Check(owned!=null && owned.GetDocumentCount()==0, "Configured authoring requires an empty owned application");
+        Check(owned!=null && (DesktopRetain ? owned.GetDocumentCount()==DesktopRetained.Count : owned.GetDocumentCount()==0), "Configured authoring requires an empty owned application");
         var run=new SolidWorksCapture(owned,repo,output);
+        run.StageProcessId=owned.GetProcessID();
         run.configuredCase=configured;
         run.configuredParams=(Dictionary<string,object>)configured["parameters"];
         run.configuredOptions=(Dictionary<string,object>)configured["options"];
@@ -126,6 +192,9 @@ public sealed partial class SolidWorksCapture
         }
         bool preference=owned.GetUserPreferenceToggle(10);
         owned.SetUserPreferenceToggle(10,false);
+        bool completed=false;
+        Exception failure=null;
+        run.MarkStage("preparation");
         try {
             var specification=run.IsProgram()?null:run.ConfiguredRecipe(recipe);
             if(phase=="first") {
@@ -140,6 +209,12 @@ public sealed partial class SolidWorksCapture
                 var report=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(measurements));
                 report["configuration_sha256"]=pin;
                 report["configured_case"]=configured;
+                if(RoutineReadback) {
+                    report["verification_mode"]="document_reopen";
+                    var observed=(Dictionary<string,object>)report["observations"];
+                    observed["document_reopen"]=observed["fresh_reopen"];
+                    observed.Remove("fresh_reopen");
+                }
                 report["authoring_origin"]=run.IsProgram()?"Independently authored through typed native operations from the source pinned written recipe"
                     :"Independently authored through the SOLIDWORKS API from the configured paired recipe";
                 Write(measurements,report);
@@ -149,6 +224,12 @@ public sealed partial class SolidWorksCapture
                 Write(receipt,received);
             }
             Check(Hash(configuration)==pin, "Configured authoring input changed during execution");
-        } finally { owned.SetUserPreferenceToggle(10,preference); }
+            completed=true;
+        } catch(Exception error) {
+            failure=error;
+            throw;
+        } finally {
+            run.FinishConfiguredStages(phase,completed,failure,()=>owned.SetUserPreferenceToggle(10,preference));
+        }
     }
 }

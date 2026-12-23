@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -9,8 +9,15 @@
 import time
 
 from FusionRestartPairs import excludes_claim, installed as fusion_reservations
-from FusionColdStartAdmission import excludes_claim as excludes_cold_claim, installed as cold_reservations
+from FusionColdStartAdmission import (
+    excludes_claim as excludes_cold_claim,
+    installed as cold_reservations,
+)
 from SolidWorksBatchAdmission import ClaimExclusion, IsAdmissionInstalled
+from SolidworksCatalogueChunk import claim_jobs
+from SharedQueue.Ranking import rank_order
+from SharedQueue.Dispatch import dispatch_query, install_dispatch
+from SharedQueue.State import installed as shared_installed
 
 
 # Version checks keep old controller stores on their original claim path.
@@ -29,7 +36,6 @@ def enabled(ledger):
 def runnable_jobs(ledger, pool, *, grouped=False):
     where = """
         WHERE j.state='queued' AND j.next_run<=:now
-        AND (:pool IS NULL OR j.kind IN (SELECT kind FROM pool_kinds WHERE pool=:pool))
         AND NOT EXISTS (
             SELECT 1 FROM job_resources r LEFT JOIN resources a ON a.name=r.resource
             WHERE r.job_id=j.id AND (COALESCE(a.available,0)=0 OR (
@@ -38,22 +44,43 @@ def runnable_jobs(ledger, pool, *, grouped=False):
             )>=a.capacity)
         )
     """
+    membership = (
+        ""
+        if pool is None
+        else " AND j.kind IN (SELECT kind FROM pool_kinds WHERE pool=:pool) "
+    )
     reservations = [
-        predicate for active, predicate in (
+        predicate
+        for active, predicate in (
             (fusion_reservations(ledger), excludes_claim),
             (cold_reservations(ledger), excludes_cold_claim),
             (IsAdmissionInstalled(ledger), ClaimExclusion),
-        ) if active
+        )
+        if active
     ]
     where += "".join(f" AND NOT {predicate('j')} " for predicate in reservations)
-    grid_reservation = "".join(f" AND NOT {predicate('grid')} " for predicate in reservations)
+    grid_reservation = "".join(
+        f" AND NOT {predicate('grid')} " for predicate in reservations
+    )
     params = {"now": time.time(), "pool": pool, "scope": pool or ""}
+    allowed = claim_jobs(ledger.objects.root)
+    if allowed is not None:
+        where += " AND j.id IN (SELECT value FROM json_each(:catalogue_chunk_jobs)) "
+        grid_reservation += " AND grid.id IN (SELECT value FROM json_each(:catalogue_chunk_jobs)) "
+        params["catalogue_chunk_jobs"] = allowed
     limit = "" if grouped else " LIMIT 1"
     if not enabled(ledger):
+        source, extra, order = "jobs j ", membership, "j.created,j.id"
+        if shared_installed(ledger):
+            install_dispatch(ledger)
+            source, extra, order = dispatch_query(pool)
         return ledger.db.execute(
-            "SELECT j.*, NULL AS schedule_lane, NULL AS schedule_family, NULL AS schedule_installation FROM jobs j "
+            "SELECT j.*, NULL AS schedule_lane, NULL AS schedule_family, NULL AS schedule_installation FROM "
+            + source
             + where
-            + "ORDER BY j.created,j.id"
+            + extra
+            + " ORDER BY "
+            + order
             + limit,
             params,
         )
@@ -67,6 +94,7 @@ def runnable_jobs(ledger, pool, *, grouped=False):
             AND turn.lane=COALESCE(p.lane,1) AND turn.family=COALESCE(p.family,'')
         """
         + where
+        + membership
         + f"""
         AND (p.installation IS NULL OR EXISTS (
             SELECT 1 FROM resources i WHERE i.name=p.installation AND i.capacity=1
@@ -89,6 +117,7 @@ def runnable_jobs(ledger, pool, *, grouped=False):
               )
         ))
         ORDER BY schedule_lane,COALESCE(turn.attempt,0),
+            {rank_order(ledger)}
             CASE WHEN p.job_id IS NOT NULL THEN (
                 SELECT COUNT(*) FROM dependencies d JOIN jobs child ON child.id=d.job_id
                 WHERE d.dependency=j.id AND child.state IN ('queued','waiting_evidence','waiting_ci','waiting_application')

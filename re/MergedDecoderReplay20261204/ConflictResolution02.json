@@ -1,0 +1,15 @@
+{
+  "task_head": "37784c344864ed27e7d958e370cbf4ea6dcb6b4d",
+  "integration_base": "2fa6359ee45503036edca9e45bc1b53b56ed593f",
+  "decoded_sdk_revision": "8c1b6e8c5aee5a0190730d8507cdb34f1739e17b",
+  "prior_resolution": "re/MergedDecoderReplay20261204/ConflictResolution.json",
+  "new_history": "re/MergedDecoderReplay20261204/PlanningConflictHistory02.json",
+  "union_records": 133,
+  "new_source_observation_pairs": 5,
+  "prior_history_unchanged": true,
+  "archive_sha256": "8ec00c0f4ffd08dec7d26118d6abd4ace2e1336c75abb9ad1801d7122f73e69b",
+  "archive_unchanged": true,
+  "trusted_generator_dependencies_unchanged": true,
+  "scope": "Planning merge after PR463; original replay not rerun or requalified",
+  "verification": "Combined generation and --check passed; full-tree path policy and whitespace passed; earlier histories and archive exact Git blobs unchanged; fresh current-head CI and configured review required after publication"
+}

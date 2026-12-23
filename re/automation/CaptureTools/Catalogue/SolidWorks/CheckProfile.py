@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 from math import isclose, pi
+from CaptureTools.Catalogue.SolidWorks.CheckFaceLoop import CheckFaceLoop
 
 
 # explicit basis transforms prevent world geometry from hiding incorrect support planes
@@ -33,14 +34,16 @@ def CheckProfile(CaseValue, Observed):
     Profile = Program["profile"]
     Basis = CaseValue["options"]["basis"]
     Sketches = Observed["sketches"]
-    if len(Sketches) != (2 if Program["seed"] is not None else 1) or any(
+    Applied = Program["operation"]["kind"] in ("fillet", "chamfer", "shell", "move_body", "scale_body", "draft_neutral", "mirror_body")
+    if len(Sketches) != (1 if Applied else 2 if Program["seed"] is not None else 1) or any(
         Sketch["fully_defined"] is not True or Sketch["constraint_status"] != 3
         for Sketch in Sketches
     ):
         raise ValueError(
             "SOLIDWORKS written recipe lacks fully defined native sketches"
         )
-    Sketch = next(Sketch for Sketch in Sketches if Sketch["name"] == "RecipeProfile")
+    ProfileName = "SeedProfile" if Applied else "RecipeProfile"
+    Sketch = next(Sketch for Sketch in Sketches if Sketch["name"] == ProfileName)
     PlaneName = {"XY": "Front Plane", "YZ": "Right Plane", "XZ": "Top Plane"}[Basis]
     if Profile["support"] == "plane":
         if Sketch["support_type"] != 4 or Sketch["support_name"] != PlaneName:
@@ -112,7 +115,12 @@ def CheckProfile(CaseValue, Observed):
             if len(Matches) != 1:
                 raise ValueError("SOLIDWORKS native profile edges differ")
             Remaining.remove(Matches[0])
-    if Sketch["region_count"] != (0 if Area is None else 1) or (
+    RegionCount = 0 if Area is None else 1
+    if Profile["support"] == "seed_top_face":
+        RegionCount = CheckFaceLoop(
+            Profile, Sketch, Entities, OperationKind=Program["operation"]["kind"]
+        )
+    if type(Sketch["region_count"]) is not int or Sketch["region_count"] != RegionCount or (
         Area is not None
         and not isclose(Sketch["section_area_mm2"], Area, rel_tol=1e-9, abs_tol=1e-6)
     ):

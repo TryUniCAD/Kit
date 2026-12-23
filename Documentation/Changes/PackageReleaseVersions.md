@@ -1,6 +1,6 @@
 <!--
 SPDX-License-Identifier: MIT
-SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin, Stephen Harcourt
+SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 -->
 
 # Package versions from commit history
@@ -14,6 +14,8 @@ The release workflow uses the installed wheel's version in the GitHub release ti
 The GitHub release notes contain the commit subject and body as Markdown. Git omits its author, committer, and date headers from the notes. The `commit-<sha>` tag identifies the source commit.
 
 The build sets the package version in its temporary checkout. The GitHub source archives contain the original files from the release commit. The PyPI wheel and source distribution contain the four-part version.
+
+The release smoke [installs declared wheel requirements and checks their consistency](Packaging/ReleaseWheelDependencies.md) before loading the public entry point from its empty environment.
 
 ## Change the base version
 

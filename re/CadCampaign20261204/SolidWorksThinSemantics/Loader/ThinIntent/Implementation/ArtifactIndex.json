@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "scope": "CadCampaign20261204SolidWorksBoundThinIntent",
+  "counts": {
+    "new_source": 20,
+    "shared_source": 3,
+    "normal_suite_modules": 2,
+    "total_source_and_test": 25
+  },
+  "files": {
+    "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksBoundThinIntent.md": {
+      "bytes": 3037,
+      "sha256": "92b88be08e86b447df4b52d2bc152ee617f372cd2a194f4bd7c1fbee47059726"
+    },
+    "Documentation/Gotchas/Conversion/Solidworks/Readers/ThinWallSideIsIndependentFromAxialReverse.md": {
+      "bytes": 1160,
+      "sha256": "aeb7ffd19e2957020d166bf95c20b8c8d53d92e997fef457ebb44c30bd0989d7"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/CheckContradictions.py": {
+      "bytes": 6488,
+      "sha256": "172898d0d4255e6e609a812972f21f96e64b5c903701210e581ea9266a02aff1"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/CompareOrdinary.py": {
+      "bytes": 3558,
+      "sha256": "3a30b7ea9e179181a7f8cdd5ff0d6765cf9681c3b10209c4f2279295a68186a4"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/Evidence/Checks.json": {
+      "bytes": 2275,
+      "sha256": "487712243b5e3ff3ff2c3bfe43a244c7f75a52f8d1212172e2d54bea9e0e43cd"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/Evidence/Contradictions.json": {
+      "bytes": 2510,
+      "sha256": "015e58591d4d3119761ecb45258b1545feed4ae54d7f1a368f5318c6840057d2"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/Evidence/DecodedIntent.json": {
+      "bytes": 254543,
+      "sha256": "5e6fb8e05547ec0431607348d32e6618f973e17c08540e5bd6de25017b79884e"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/Evidence/Intent.json": {
+      "bytes": 479273,
+      "sha256": "d316c3b4a68f0e5fe5237935da48fbeb5e6f282355ce8928294c91bc18c74cb3"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/Evidence/OrdinaryCurrent.json": {
+      "bytes": 149034,
+      "sha256": "5177d5042981a87f4da39d9138c44d1b142f412e9dfa7255f59f23e6c2b342c2"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/Evidence/OrdinaryPrior.json": {
+      "bytes": 148972,
+      "sha256": "9245768a959b1e1441bff23cbda7869239d0f890081e503ce10cf7b1ce05c8e7"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/Evidence/PacketChecks.json": {
+      "bytes": 430,
+      "sha256": "d593c875e59bad4b6ac36fc8423d344bb776a5edb75b87a07dc9592e206f04e5"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/ExportIntent.py": {
+      "bytes": 5983,
+      "sha256": "99f66bf2d1677c18850c2ff947ee3c9fda0b5cf7bb2d337fa0bec460f5f09a98"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/PriorReaderPins.json": {
+      "bytes": 670598,
+      "sha256": "35b99133b997916457f8214fd038f248ecce7a6f4a1217ed278898ff70fd209b"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/README.md": {
+      "bytes": 5616,
+      "sha256": "82d71369d0e8a4f34323e66e8cd13d92d387f8dcd6bbf69405165cab996db34f"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/ReaderPins.json": {
+      "bytes": 670248,
+      "sha256": "7af1512bd225e348478274dc753b69960c16fb4007ee9074592bf0de2afa5774"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/Register.json": {
+      "bytes": 1557,
+      "sha256": "e6d594f4caa2d713054fc732a26460cc023aee5b2795fbc64774f8073d7df1e9"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/StageManifest.json": {
+      "bytes": 3928,
+      "sha256": "7b6ce0e79837371020a7b3ff73a3f51527fa15e012dd256d20869b74fb06ad7b"
+    },
+    "re/CadCampaign20261204/SolidWorksThinSemantics/Loader/ThinIntent/Implementation/VerifyIntent.py": {
+      "bytes": 9268,
+      "sha256": "e0e4780d212eee84d64b661ca16fa7ad4ebdd1126bef3041b51b38281297703f"
+    },
+    "src/convert/adapters/solidworks/Core/Adapter.py": {
+      "bytes": 173767,
+      "sha256": "bb6571da8d03ad628af4c9b5752b47741894736c7fafe2e7373548265cae6ba3"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/BindThinBody.py": {
+      "bytes": 4481,
+      "sha256": "d3bf78f7a62d9de92935fe44c0d2c3bd21d7067f0526b496597391cc74d8ba1f"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/ProjectThinDoc.py": {
+      "bytes": 5963,
+      "sha256": "b394bab0420ed291e409860cd8471a5e1723e216de2afa0fe67fbbd4f9862ab4"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/ReadThinBody.py": {
+      "bytes": 3743,
+      "sha256": "64d04bc652416987203c1a455fea7a7439f32764e2d940a0462f4751808fd341"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/ReadThinLine.py": {
+      "bytes": 3492,
+      "sha256": "9edade21672b5a74b8b9a435f65819bca5e3c37a03cb4be3f923f1cb140205f7"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/ReadThinOrigin.py": {
+      "bytes": 2231,
+      "sha256": "b5092da444d59e702b266f3be6f0af0b49468d9003a51638e1520afe16ea97bb"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/ReadThinRules.py": {
+      "bytes": 3597,
+      "sha256": "b4c676d3c32f085598062657c6b05a4be5e460330e3d20b21ee1b5225d1fa9ed"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/ReadThinSource.py": {
+      "bytes": 5052,
+      "sha256": "e058db9cd7307b71a1b2436212ca4d186178b588d996c5824e8eb2b7001544c0"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/ReadWallOwner.py": {
+      "bytes": 2030,
+      "sha256": "ec24fcdaa531cd647bfe2855fc1066cc882b2490f6139b314b62b1ad04362244"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/RefuseThinDoc.py": {
+      "bytes": 1787,
+      "sha256": "121042ea80ee739e0f71ae1350ce8e83fc42fb8cafe09bb1ac943aa6a315e8a8"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/ThinBody.py": {
+      "bytes": 447,
+      "sha256": "c79772b3a2bc66a85d0d51aca8b6d514b46204f1bcfd81479fee8077fba90ded"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/ThinGeometry.py": {
+      "bytes": 2299,
+      "sha256": "ac37b84cb01132b0d1f7e4b3e2f44efaa57f4b801667d16847f9d16041bf2ae1"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/ThinLine.py": {
+      "bytes": 723,
+      "sha256": "5f9d98121b834972920b675a34f6657514f1c252b61974168e517945ad3ff44b"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/ThinParams.py": {
+      "bytes": 3744,
+      "sha256": "a8289e8529824ec024480a722b792161d000aa17c08a45f516422dd79b47214e"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/ThinSketch.py": {
+      "bytes": 5538,
+      "sha256": "dd57c7e25323af7565251482878b97f95dfcf699e598634c31bcccffba877466"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/ThinSource.py": {
+      "bytes": 978,
+      "sha256": "166c7af8423ea01c02874e93b16caad67bcc2e259c5e925c6373d79196c9a209"
+    },
+    "src/convert/adapters/solidworks/Core/Thin/WallOwner.py": {
+      "bytes": 468,
+      "sha256": "c9b0c8b6b00018f0f96ec5a250d707b9d4d58bc299a2134699af61203965e5b6"
+    },
+    "src/interchange/Features/FeatureThinExt.py": {
+      "bytes": 1393,
+      "sha256": "870b08f76a15df373bdfbdd0710e7fb65b9a2d6e199fefb9fc3140aa780088e7"
+    },
+    "src/interchange/Features/ThinParams.py": {
+      "bytes": 1597,
+      "sha256": "8c4f8ebffd1d9cb36b07e3c7391506a9c650170ed613e2183f4588ae5da295c9"
+    },
+    "src/interchange/Features/ThinValues.py": {
+      "bytes": 2333,
+      "sha256": "5163bca6b5715e11e60661c92b9ce567e87b0dacf49fea11dfd107b902006119"
+    },
+    "src/interchange/__init__.py": {
+      "bytes": 17544,
+      "sha256": "4b7f7f34154bb9d10f2effcae34573014f2300c485d4b0ba707e9bf08f913da0"
+    },
+    "src/interchange/document/Validation/DocumentDefValidate.py": {
+      "bytes": 4445,
+      "sha256": "f15131e1d36d547db06a4f18177fe3e659b3e94272e537957053b5e756ec92b4"
+    },
+    "src/interchange/document/Validation/ThinDefErrors.py": {
+      "bytes": 954,
+      "sha256": "677a70004f30ab7db375de52e115f104b9930833b23f1c62759ce461f47537b9"
+    },
+    "tests/Convert/Geometry/ThinExtrudeTests.py": {
+      "bytes": 5820,
+      "sha256": "7a2f0ab2bc490e6f2ffdd50e5e0e5105d6008483aa4cb260841e2b1aab141629"
+    },
+    "tests/Interchange/Document/ThinModelTests.py": {
+      "bytes": 4768,
+      "sha256": "707b9cb633b99d5ef125d90a159b5df4109d6a1df0516570d20c7194542756e2"
+    }
+  }
+}

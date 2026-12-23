@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -30,13 +30,14 @@ from Pilot.PilotFiles import WriteRecord
 from Records import bounded, read_record
 from Sessions import write_private
 from Supervisor import read_config
+from CatalogueReader.Service import CatalogueReader
 
 # the shared supervisor and ledger can admit at most this many workers
 KMaxBatchWorkers = 64
 
 
-# short groups reuse the sdk while leaving enough work for other workers
-KCatalogueGroupSize = 4
+# eight rescans amortize SDK startup while bounding time to member settlement
+KCatalogueGroupSize = 8
 
 
 # independent routes keep running when another route lacks local prerequisites
@@ -347,20 +348,20 @@ def RunSupervisor(
     try:
         LogPath = Directory / f"{Stage}Supervisor.log"
         with LogPath.open("ab" if Resume else "xb") as Log:
-            with ObserveCatalogue(Directory, LogPath, Log.tell()):
+            with ObserveCatalogue(Directory, LogPath, Log.tell()), CatalogueReader(Directory, SourceRoot, Config, reserve=Reserve) as Reader:
                 Command = [
                     sys.executable,
                     "-B",
                     str(SourceRoot / "re/automation/Supervisor.py"),
                     "--config",
-                    str(Config),
+                    str(Reader.config),
                     "run",
                     "--idle-seconds",
                     "8",
                     "--max-seconds",
                     str(MaxSeconds),
                     *AdviceArgs,
-                    *MemoryArgs,
+                    *(MemoryArgs if Reader.endpoint is None else []),
                     *HandoffArgs,
                     *PauseArgs,
                 ]

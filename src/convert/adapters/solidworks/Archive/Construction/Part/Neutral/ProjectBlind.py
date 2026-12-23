@@ -29,7 +29,7 @@ def ProjectBlind(
     DepthName: str = "D1",
     *,
     AxisValue: str = "z",
-    IsReversed: bool = False,
+    IsReversed: bool | None = None,
 ) -> BlindPlan:
     RequirePlainDoc(DocumentValue)
     Definition = RequireBossDef(
@@ -48,5 +48,5 @@ def ProjectBlind(
         ReadLength(Definition.length),
         DepthName,
         AxisValue=AxisValue,
-        IsReversed=IsReversed,
+        IsReversed=Definition.reversed,
     )

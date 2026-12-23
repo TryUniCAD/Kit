@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -68,12 +68,15 @@ def OwnDesignMut(Helper, Owned):
 
 
 # local development workers author and measure requested geometry outside production conversion paths
-def RunFusionPhase(PlanPath, PlanHash, Phase, Plan, Sources):
-    if Phase not in ("a", "b") or sys.platform != "darwin":
+def RunFusionPhase(PlanPath, PlanHash, Phase, Plan, Sources, ProcessReader=None):
+    Windows = sys.platform == "win32" and callable(ProcessReader)
+    if Phase not in ("a", "b") or not (sys.platform == "darwin" or Windows):
         raise RuntimeError(
-            "parameterized fusion native phases require an admitted macos fusion host"
+            "parameterized fusion native phases require an admitted native process identity"
         )
     Fresh = LoadFusionTool(KFusionInputs["fresh_process"], Sources["fresh_process"])
+    if Windows:
+        Fresh["process_info"] = ProcessReader
     Helper = LoadFusionTool(KFusionInputs["helper"], Sources["helper"])
     Bindings = LoadFusionTool(KFusionInputs["bindings"], Sources["bindings"])
     Helper["capture_sketch_bindings"] = Bindings["capture_sketch_bindings"]

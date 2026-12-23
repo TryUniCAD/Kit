@@ -1,20 +1,45 @@
 const { BuildExpected } = require("./ExpectedChecks.cjs");
 const { BuildReviews } = require("./ReviewReports.cjs");
 
-function BuildReports(CaseMode, Verdict, CheckName) {
+function BuildReports(CaseMode, Verdict, CheckName, NativeCount = 4) {
   const IsQueue = CaseMode.startsWith("queue");
   const HeadSha = "a".repeat(40);
-  const Built = BuildExpected(IsQueue, HeadSha);
+  const Built = BuildExpected(IsQueue, HeadSha, NativeCount);
   const Runs = Built.Runs;
   const Checks = Built.Checks;
   const Expected = Checks.map(({ name, html_url }) => ({ name, html_url }));
-  const Files =
-    CaseMode === "quality-docs"
-      ? [{ filename: "Documentation/Index.md", status: "modified" }]
-      : [{ filename: "src/Example.py", status: "modified" }];
+  const Files = CaseMode.startsWith("queue-research")
+    ? [
+        {
+          filename: "re/Decoding/Example.py",
+          status: "modified",
+          patch: "@@ -1 +1 @@\n-old\n+new",
+        },
+      ]
+    : CaseMode === "quality-docs"
+      ? [
+          {
+            filename: "Documentation/Index.md",
+            status: "modified",
+            patch: "@@ -1 +1 @@\n-old\n+new",
+          },
+        ]
+      : [
+          {
+            filename: "src/Example.py",
+            status: "modified",
+            patch: "@@ -1 +1 @@\n-old\n+new",
+          },
+        ];
   const Reviews = BuildReviews(Verdict);
   const Statuses = Reviews.Statuses;
 
+  if (CaseMode.startsWith("queue-research")) {
+    for (const Check of Checks)
+      if (Check.name.startsWith("Analyze ")) Check.conclusion = "skipped";
+    if (CheckName)
+      Checks.find((Check) => Check.name === CheckName).conclusion = Verdict;
+  }
   if (CaseMode === "check")
     Checks.find((Check) => Check.name === CheckName).conclusion = Verdict;
   if (CaseMode === "status")
@@ -61,6 +86,7 @@ function BuildReports(CaseMode, Verdict, CheckName) {
 
   if (CaseMode === "queue" || CaseMode === "queue-run") {
     const Check = Checks.find((Item) => Item.name === CheckName);
+    if (!Check) throw new Error(`Fixture workflow has no check: ${CheckName}`);
     const Run = Runs.find(
       (Item) => Item.check_suite_id === Check.check_suite.id,
     );

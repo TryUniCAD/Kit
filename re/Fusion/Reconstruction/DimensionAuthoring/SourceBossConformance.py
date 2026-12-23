@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -159,7 +159,7 @@ def compare_case(snapshot, variant, asset, observed, tolerances, layouts):
     raw = snapshot.blob(REVISION, asset["path"])
     require(sha256(raw) == asset["sha256"], "P03 source revision differs")
     case = map_case("P03", variant, asset, observed, snapshot, tolerances)
-    sizes, edges, body_name, _ = source_geometry(snapshot, case)
+    sizes, edges, body_name, _ = source_geometry(snapshot, case, tolerances)
     archive = SldprtArchive.from_bytes(raw, asset["path"])
     generation = ContainerMo(archive.streams)
     material = source_material(archive, generation, layouts)

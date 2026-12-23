@@ -1,0 +1,414 @@
+﻿{
+    "source_sha256":  "46064cd7d7c5f66ae732df7e55512069fc504e9f9dc643dd044e06e26e32d0eb",
+    "tool_revision":  "0f151e86505684667b610f03a4f25ca50dbb7fd9",
+    "probe_sha256":  "588c44005c536e21bbd4c43fa8a743385240ac89339e67a76b403f1db0c29c4b",
+    "portable_complete":  false,
+    "native_acceptance":  "not_established",
+    "normal_exit_requested":  false,
+    "termination_policy":  "retain_open_document_then_force_stop_owned_instance",
+    "typed_probe_sha256":  "d6269e9901f697c06bf069cf5371a8131728094a48159702c86735ec85bf3c60",
+    "pid":  9456,
+    "created":  134408853418254382,
+    "open_errors":  0,
+    "open_warnings":  0,
+    "document_retained_open":  true,
+    "features":  [
+                     {
+                         "index":  0,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Comments",
+                         "type":  "CommentsFolder"
+                     },
+                     {
+                         "index":  1,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Favorites",
+                         "type":  "FavoriteFolder"
+                     },
+                     {
+                         "index":  2,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "History",
+                         "type":  "HistoryFolder"
+                     },
+                     {
+                         "index":  3,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Selection Sets",
+                         "type":  "SelectionSetFolder"
+                     },
+                     {
+                         "index":  4,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Sensors",
+                         "type":  "SensorFolder"
+                     },
+                     {
+                         "index":  5,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Design Binder",
+                         "type":  "DocsFolder"
+                     },
+                     {
+                         "index":  6,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Annotations",
+                         "type":  "DetailCabinet"
+                     },
+                     {
+                         "index":  7,
+                         "parent":  6,
+                         "depth":  1,
+                         "name":  "Notes",
+                         "type":  "NotesAreaFtrFolder"
+                     },
+                     {
+                         "index":  8,
+                         "parent":  6,
+                         "depth":  1,
+                         "name":  "Notes1___EndTag___",
+                         "type":  "NotesAreaFtrFolder"
+                     },
+                     {
+                         "index":  9,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Surface Bodies",
+                         "type":  "SurfaceBodyFolder"
+                     },
+                     {
+                         "index":  10,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Solid Bodies",
+                         "type":  "SolidBodyFolder"
+                     },
+                     {
+                         "index":  11,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Lights and Cameras",
+                         "type":  "EnvFolder"
+                     },
+                     {
+                         "index":  12,
+                         "parent":  11,
+                         "depth":  1,
+                         "name":  "Ambient",
+                         "type":  "AmbientLight"
+                     },
+                     {
+                         "index":  13,
+                         "parent":  11,
+                         "depth":  1,
+                         "name":  "Directional1",
+                         "type":  "DirectionLight"
+                     },
+                     {
+                         "index":  14,
+                         "parent":  11,
+                         "depth":  1,
+                         "name":  "Directional2",
+                         "type":  "DirectionLight"
+                     },
+                     {
+                         "index":  15,
+                         "parent":  11,
+                         "depth":  1,
+                         "name":  "Directional3",
+                         "type":  "DirectionLight"
+                     },
+                     {
+                         "index":  16,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Markups",
+                         "type":  "InkMarkupFolder"
+                     },
+                     {
+                         "index":  17,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Equations",
+                         "type":  "EqnFolder"
+                     },
+                     {
+                         "index":  18,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Material \u003cnot specified\u003e",
+                         "type":  "MaterialFolder"
+                     },
+                     {
+                         "index":  19,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Front Plane",
+                         "type":  "RefPlane"
+                     },
+                     {
+                         "index":  20,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Top Plane",
+                         "type":  "RefPlane"
+                     },
+                     {
+                         "index":  21,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Right Plane",
+                         "type":  "RefPlane"
+                     },
+                     {
+                         "index":  22,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "Origin",
+                         "type":  "OriginProfileFeature"
+                     },
+                     {
+                         "index":  23,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "RecipeProfile",
+                         "type":  "ProfileFeature"
+                     },
+                     {
+                         "index":  24,
+                         "parent":  -1,
+                         "depth":  0,
+                         "name":  "RecipeFeature",
+                         "type":  "Extrusion"
+                     },
+                     {
+                         "index":  25,
+                         "parent":  24,
+                         "depth":  1,
+                         "name":  "RecipeProfile",
+                         "type":  "ProfileFeature"
+                     }
+                 ],
+    "feature_manager_panes":  {
+                                  "0":  {
+                                            "root_available":  true,
+                                            "nodes":  [
+                                                          {
+                                                              "index":  0,
+                                                              "parent":  -1,
+                                                              "depth":  0,
+                                                              "text":  "extrude-offset-start-solidworks-baseline-a",
+                                                              "object_type":  0
+                                                          },
+                                                          {
+                                                              "index":  1,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Solid Bodies(1)",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Solid Bodies",
+                                                              "feature_type":  "SolidBodyFolder"
+                                                          },
+                                                          {
+                                                              "index":  2,
+                                                              "parent":  1,
+                                                              "depth":  2,
+                                                              "text":  "RecipeFeature",
+                                                              "object_type":  0
+                                                          },
+                                                          {
+                                                              "index":  3,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Equations",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Equations",
+                                                              "feature_type":  "EqnFolder"
+                                                          },
+                                                          {
+                                                              "index":  4,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Material \u003cnot specified\u003e",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Material \u003cnot specified\u003e",
+                                                              "feature_type":  "MaterialFolder"
+                                                          },
+                                                          {
+                                                              "index":  5,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Front Plane",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Front Plane",
+                                                              "feature_type":  "RefPlane"
+                                                          },
+                                                          {
+                                                              "index":  6,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Top Plane",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Top Plane",
+                                                              "feature_type":  "RefPlane"
+                                                          },
+                                                          {
+                                                              "index":  7,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Right Plane",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Right Plane",
+                                                              "feature_type":  "RefPlane"
+                                                          },
+                                                          {
+                                                              "index":  8,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Origin",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Origin",
+                                                              "feature_type":  "OriginProfileFeature"
+                                                          },
+                                                          {
+                                                              "index":  9,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "RecipeFeature",
+                                                              "object_type":  1,
+                                                              "feature_name":  "RecipeFeature",
+                                                              "feature_type":  "Extrusion"
+                                                          },
+                                                          {
+                                                              "index":  10,
+                                                              "parent":  9,
+                                                              "depth":  2,
+                                                              "text":  "RecipeProfile",
+                                                              "object_type":  1,
+                                                              "feature_name":  "RecipeProfile",
+                                                              "feature_type":  "ProfileFeature"
+                                                          }
+                                                      ]
+                                        },
+                                  "1":  {
+                                            "root_available":  true,
+                                            "nodes":  [
+                                                          {
+                                                              "index":  0,
+                                                              "parent":  -1,
+                                                              "depth":  0,
+                                                              "text":  "extrude-offset-start-solidworks-baseline-a",
+                                                              "object_type":  0
+                                                          },
+                                                          {
+                                                              "index":  1,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Solid Bodies(1)",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Solid Bodies",
+                                                              "feature_type":  "SolidBodyFolder"
+                                                          },
+                                                          {
+                                                              "index":  2,
+                                                              "parent":  1,
+                                                              "depth":  2,
+                                                              "text":  "RecipeFeature",
+                                                              "object_type":  0
+                                                          },
+                                                          {
+                                                              "index":  3,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Equations",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Equations",
+                                                              "feature_type":  "EqnFolder"
+                                                          },
+                                                          {
+                                                              "index":  4,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Material \u003cnot specified\u003e",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Material \u003cnot specified\u003e",
+                                                              "feature_type":  "MaterialFolder"
+                                                          },
+                                                          {
+                                                              "index":  5,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Front Plane",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Front Plane",
+                                                              "feature_type":  "RefPlane"
+                                                          },
+                                                          {
+                                                              "index":  6,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Top Plane",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Top Plane",
+                                                              "feature_type":  "RefPlane"
+                                                          },
+                                                          {
+                                                              "index":  7,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Right Plane",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Right Plane",
+                                                              "feature_type":  "RefPlane"
+                                                          },
+                                                          {
+                                                              "index":  8,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "Origin",
+                                                              "object_type":  1,
+                                                              "feature_name":  "Origin",
+                                                              "feature_type":  "OriginProfileFeature"
+                                                          },
+                                                          {
+                                                              "index":  9,
+                                                              "parent":  0,
+                                                              "depth":  1,
+                                                              "text":  "RecipeFeature",
+                                                              "object_type":  1,
+                                                              "feature_name":  "RecipeFeature",
+                                                              "feature_type":  "Extrusion"
+                                                          },
+                                                          {
+                                                              "index":  10,
+                                                              "parent":  9,
+                                                              "depth":  2,
+                                                              "text":  "RecipeProfile",
+                                                              "object_type":  1,
+                                                              "feature_name":  "RecipeProfile",
+                                                              "feature_type":  "ProfileFeature"
+                                                          }
+                                                      ]
+                                        }
+                              },
+    "configurations":  [
+                           {
+                               "name":  "Default",
+                               "exploded_view_count":  0,
+                               "exploded_view_names":  [
+
+                                                       ]
+                           }
+                       ],
+    "forced_owned_cleanup":  true,
+    "forced_termination_requested":  true,
+    "owned_process_exit_observed":  true,
+    "source_unchanged":  true
+}

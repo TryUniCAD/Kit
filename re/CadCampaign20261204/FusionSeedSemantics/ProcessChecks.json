@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "working_tree_base_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "implementation_revision": null,
+  "revision_note": "Owned implementation is not committed; exact working-tree file hashes follow. Root must bind the accepted commit before claiming revision acceptance.",
+  "implementation_files": {
+    "src/convert/Formats/Fusion/Sketches/SketchPrimitive.py": "9da2827d79749322339c26ae109ad05e41dd8f50d04c21814fdf61704adf8c54",
+    "tests/Convert/Api/Fusion/Native/SeedSketchArchiveTests.py": "474e51112131e5f9e30a371d2a4e7d40349c891efd3537a83da674e096acfa74",
+    "tests/Convert/Api/Fusion/Native/SeedSketchRejectTests.py": "01a3adee9cb7d0f70bb7816d4b7de655f90f3f9e65fc2228a7030307dd75ede7"
+  },
+  "archive_integration": {
+    "passed": 40,
+    "failed": 0,
+    "seconds": 5.08,
+    "coverage": {
+      "native_seed_archives": 18,
+      "contradictory_real_archive_refusals": 2,
+      "existing_archive_compatibility_scenarios": 20
+    },
+    "paths": [
+      "tests/Convert/Api/Fusion/Native/SeedSketchArchiveTests.py",
+      "tests/Convert/Api/Fusion/Native/SeedSketchRejectTests.py",
+      "tests/Convert/Api/Fusion/Native/DimensionRoleTests.py",
+      "tests/Convert/Formats/FusionCodec/Documents/Rectangle/RectArchiveTests.py",
+      "tests/Convert/Formats/FusionCodec/Documents/Dimensions/DimensionArchiveTests.py"
+    ]
+  },
+  "research_inspection": {
+    "inputs": 18,
+    "native_typed_seed_checks": 334,
+    "sdk_seed_checks": 866,
+    "final_planar_geometry_matches": 11,
+    "curved_geometry_refusals": 7,
+    "report_sha256": "3da4496acf98cd088e906f91ca35d15e1384098de79cdbce11a7b10b7cd82d76",
+    "input_scope_sha256": "ebb6da6036088b398d527e538ac74cdc55f9e1981f17be060e30ad8d5e2e2d29"
+  },
+  "black": "passed for three owned Python files",
+  "steering_compliance": "passed for three owned Python files",
+  "mypy": "Success: no issues found in 3 source files",
+  "pyright": {
+    "errors": 0,
+    "warnings": 0,
+    "information": 0,
+    "configuration_notices": [
+      "reportImplicitAbstractClass unrecognized by installed tool",
+      "reportIncompleteStubValue unrecognized by installed tool",
+      "reportUnsafeMultipleInheritance unrecognized by installed tool"
+    ]
+  },
+  "prettier": "3.8.1 check passed for two maintained Markdown pages",
+  "native_jobs": 0,
+  "production_vocabulary_changes": 0,
+  "strict_native_gate_changes": 0,
+  "fully_decoded_features": 0
+}

@@ -48,6 +48,8 @@ def EmitPartArchive(
         "model_is_part": 1,
         "cmgr_f658": CastValue(int, SystemValue.ManagerValue.FieldsValue["f658"]),
     }
+    if InputValue.BoxLayout:
+        ContextValue["resolved_box_layout"] = 1
     ResolvedBytes, ResolvedValue = WriteResolMut(
         FeatureValues, None, 19000, ConfigValue.MapValue, ContextValue
     )

@@ -1,0 +1,139 @@
+{
+  "scope": "18 distinct CLI and process outcomes across actual retained runs",
+  "runs": [
+    {
+      "name": "ResidentProcess",
+      "revision": "beeaab013",
+      "report_sha256": "fe7c9d006ec0f3dd8c8ea4f32d3127be53ed7ab1a808e61d2bc1bf194e8eeb79",
+      "passed": 14,
+      "failed": 3
+    },
+    {
+      "name": "CompatibilityRetry",
+      "revision": "097325ba1",
+      "report_sha256": "c896765420b6eb6abaef9710b10a09cad145fb648af57ce93fefccef73c8f4c7",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "name": "FormatDataDrift",
+      "revision": "097325ba1",
+      "report_sha256": "359ac7dbf4a8a87019ab9ce36af4adeb8949a009a0974b1df5401a41dbd3c601",
+      "passed": 1,
+      "failed": 0
+    }
+  ],
+  "cases": [
+    {
+      "nodeid": "tests/CliResearch/ReaderSession/ClientTests.py::CheckClient[False]",
+      "outcome": "passed",
+      "duration_seconds": 31.154575799999293,
+      "run": "ResidentProcess"
+    },
+    {
+      "nodeid": "tests/CliResearch/ReaderSession/ClientTests.py::CheckClient[True]",
+      "outcome": "passed",
+      "duration_seconds": 4.389908299985109,
+      "run": "ResidentProcess"
+    },
+    {
+      "nodeid": "tests/CliResearch/ReaderSession/DriftTests.py::CheckDrift[sdk]",
+      "outcome": "passed",
+      "duration_seconds": 31.035206499975175,
+      "run": "ResidentProcess"
+    },
+    {
+      "nodeid": "tests/CliResearch/ReaderSession/DriftTests.py::CheckDrift[tool]",
+      "outcome": "passed",
+      "duration_seconds": 32.22314359998563,
+      "run": "ResidentProcess"
+    },
+    {
+      "nodeid": "tests/CliResearch/ReaderSession/DriftTests.py::CheckDrift[head]",
+      "outcome": "passed",
+      "duration_seconds": 33.1131065999798,
+      "run": "ResidentProcess"
+    },
+    {
+      "nodeid": "tests/CliResearch/ReaderSession/LineLimitTests.py::CheckLineLimit",
+      "outcome": "passed",
+      "duration_seconds": 9.100161800015485,
+      "run": "ResidentProcess"
+    },
+    {
+      "nodeid": "tests/CliResearch/ReaderSession/SessionTests.py::CheckSession",
+      "outcome": "passed",
+      "duration_seconds": 23.465079100016737,
+      "run": "ResidentProcess"
+    },
+    {
+      "nodeid": "tests/CliResearch/SwReaderTests.py::CheckSwReceipts",
+      "outcome": "passed",
+      "duration_seconds": 25.047186699986923,
+      "run": "CompatibilityRetry"
+    },
+    {
+      "nodeid": "tests/CliResearch/SwReaderTests.py::CheckSwBatch",
+      "outcome": "passed",
+      "duration_seconds": 27.369436400011182,
+      "run": "CompatibilityRetry"
+    },
+    {
+      "nodeid": "tests/CliResearch/SwReaderTests.py::CheckSwBatchPin",
+      "outcome": "passed",
+      "duration_seconds": 10.708407099999022,
+      "run": "CompatibilityRetry"
+    },
+    {
+      "nodeid": "tests/CliResearch/ReaderRejectTests.py::CheckPinFailure[sha256-0000000000000000000000000000000000000000000000000000000000000000]",
+      "outcome": "passed",
+      "duration_seconds": 5.822986599989235,
+      "run": "CompatibilityRetry"
+    },
+    {
+      "nodeid": "tests/CliResearch/ReaderRejectTests.py::CheckPinFailure[git_blob-0000000000000000000000000000000000000000]",
+      "outcome": "passed",
+      "duration_seconds": 5.230708200018853,
+      "run": "CompatibilityRetry"
+    },
+    {
+      "nodeid": "tests/CliResearch/ReaderRejectTests.py::CheckPinFailure[size_bytes-1]",
+      "outcome": "passed",
+      "duration_seconds": 5.863086099998327,
+      "run": "CompatibilityRetry"
+    },
+    {
+      "nodeid": "tests/CliResearch/ReaderRejectTests.py::CheckPinFailure[prefix_hex-00000000000000000000000000000000]",
+      "outcome": "passed",
+      "duration_seconds": 5.990656899986789,
+      "run": "CompatibilityRetry"
+    },
+    {
+      "nodeid": "tests/CliResearch/ReaderRejectTests.py::CheckBatchPins",
+      "outcome": "passed",
+      "duration_seconds": 10.672673300025053,
+      "run": "CompatibilityRetry"
+    },
+    {
+      "nodeid": "tests/CliResearch/EncodedReaderTests.py::CheckEncoded",
+      "outcome": "passed",
+      "duration_seconds": 13.277588700002525,
+      "run": "CompatibilityRetry"
+    },
+    {
+      "nodeid": "tests/CliResearch/LegacyReaderTests.py::CheckLegacyRoot",
+      "outcome": "passed",
+      "duration_seconds": 33.58487690001493,
+      "run": "CompatibilityRetry"
+    },
+    {
+      "nodeid": "tests/CliResearch/ReaderSession/DriftTests.py::CheckDrift[data]",
+      "outcome": "passed",
+      "duration_seconds": 38.47054159999243,
+      "run": "FormatDataDrift"
+    }
+  ],
+  "resolved_environment_mismatch": "Three existing compatibility cases require the native API to be unavailable. The first run found licensed SOLIDWORKS and returned failed native verification instead. All ten compatibility cases then passed in a separate runtime with pythoncom absent; assertions and acceptance gates unchanged.",
+  "latest_outcomes": "18 passed",
+  "final_client_guard": "same-client reentry rejection and final shutdown rerun recorded separately"
+}

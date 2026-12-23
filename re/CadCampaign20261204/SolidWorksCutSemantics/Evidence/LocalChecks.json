@@ -1,0 +1,48 @@
+{
+  "black": {
+    "production_and_test_files": 8,
+    "research_files": 2,
+    "status": "passed"
+  },
+  "files": {
+    "src/convert/adapters/solidworks/Core/Cut/CutBaseBoss.py": "bd7e19f4a086ffa780d43f845235963bf7a8b1cccb3a583b9240b14fed867c89",
+    "src/convert/adapters/solidworks/Core/Cut/CutOpProjection.py": "ed1c18ed9e2b7c974b4721efb9958dabb142fee36a22f5ad3b8aec8be69eaf71",
+    "src/convert/adapters/solidworks/Core/Cut/FaceProjection.py": "72c8f6cc6e2e1ac93f27b3a2e734ab18d6aa13a30556b13a24191361a5252b40",
+    "tests/Convert/Integration/Solidworks/CutHistory/CutHistoryDamage.py": "14e707ffa1c75d30f18a8d3e83eaccff8b731e908d4cfdfcc29e3e3ab9fb6d53",
+    "tests/Convert/Integration/Solidworks/CutHistory/CutHistoryGuardTests.py": "e6534f374de0e060c7b15c9d314bc77b5d26c5c93b0c324e70cc7a07511af628",
+    "tests/Convert/Integration/Solidworks/CutHistory/CutHistoryReadTests.py": "35311406560bd3b7697264824dd1fbe9df08cf3433a18ee7b14b13192c287980",
+    "tests/Convert/Solidworks/Core/CircleOnly/CircleRefuseTests.py": "7d6f3f16768858208125d1e7d98c8970d2e85ec43d5b982e184dd13d1beaa2b4",
+    "tests/Convert/Solidworks/Core/FirstBossOperation/FirstBossOperationTests.py": "fbba5208e2c24a46004904d667a2db5ad13753671931c52c7323d98a82588bfb"
+  },
+  "fully_decoded_features": 0,
+  "kind": "public archive component compatibility, source ownership refusals and static checks",
+  "mypy": {
+    "checked_files": 8,
+    "follow_imports": "silent",
+    "notes": "targeted declarations checked; imported dependency diagnostics excluded by follow-imports mode",
+    "status": "passed",
+    "strict": true
+  },
+  "native_calls": 0,
+  "public_pytest": {
+    "command": ".venv/bin/python -m pytest -q tests/Convert/Integration/Solidworks/CutHistory tests/Convert/Solidworks/Core/FirstBossOperation/FirstBossOperationTests.py tests/Convert/Solidworks/SketchDimensionRecords/SketchDimensionRecordTests.py tests/Convert/Solidworks/Core/SupportWriteTests.py tests/Convert/Solidworks/Core/EquationTargetTests.py tests/Convert/Solidworks/Core/CircleOnly/CircleRefuseTests.py",
+    "errors": 0,
+    "failures": 0,
+    "junit_sha256": "4d24de901b06ca25c9b17cc9fb061854bb12c46c7042cebbe5d33555872e1692",
+    "skipped": 0,
+    "tests": 52,
+    "time_seconds": "8.971"
+  },
+  "pyright": {
+    "checked_files": 8,
+    "configuration_notes": "three existing unrecognized upstream settings printed; zero diagnostics",
+    "errors": 0,
+    "explicit_pythonpath": "task .venv/bin/python",
+    "status": "passed"
+  },
+  "schema": 1,
+  "steering": {
+    "checked_files": 8,
+    "status": "passed"
+  }
+}

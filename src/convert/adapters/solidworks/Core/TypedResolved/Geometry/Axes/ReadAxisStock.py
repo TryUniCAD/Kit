@@ -30,7 +30,7 @@ from interchange.geometry.Models.VectorSpace import SpaceVector
 def ReadAxisStock(
     LinkValue: NativeLink, Features: Mapping[int, ArchiveNode], BossValue: ArchiveNode
 ) -> AxisStock:
-    OwnerValue = ReadExtrude(LinkValue, BossValue, Features, AllowReverse=True)
+    OwnerValue = ReadExtrude(LinkValue, BossValue, Features)
     CheckPrismAtom(BossValue, True)
     CheckBossState(BossValue)
     CheckBoxEnd(OwnerValue)

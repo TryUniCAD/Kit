@@ -25,7 +25,9 @@ def ReadBoxShape(
     if Settings.extract_raw_brep or not IsBoxAxisModel(Archive, ModelValue):
         return ModelValue, None
     try:
-        LinkValue = ReadNativeLink(Archive, ModelValue.active_configuration_id)
+        LinkValue = ReadNativeLink(
+            Archive, ModelValue.active_configuration_id, BoxLayout=True
+        )
         ManagerValue = ReadCmgrMut(Archive.require("Contents/CMgr"), 19000)
         return ReadAxisGeom(
             Archive,

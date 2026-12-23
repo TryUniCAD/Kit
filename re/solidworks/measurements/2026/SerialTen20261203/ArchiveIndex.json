@@ -1,0 +1,162 @@
+{
+  "artifacts": {
+    "AllSavedControlTraces.json": {
+      "bytes": 11722,
+      "sha256": "b9dca44ba5af3532069976c55c6b93eaf0317f9ab33613d13bf47d3bd23e9d15"
+    },
+    "Corpus.json": {
+      "bytes": 629,
+      "sha256": "659d9fe1b29e67824ec0abb75dedc8e3ea2de978ba5daec30964496af7622593"
+    },
+    "EarlierNativeAttempt.tar.xz": {
+      "bytes": 143404,
+      "sha256": "ec6095b9aca5d8e10fad402eace47e6838b0d2b2c01407ddd0de169d64e7b55b"
+    },
+    "EarlierNativeAttemptManifest.json": {
+      "bytes": 7303,
+      "sha256": "c4b56b0759ef9d6a482f639cc4524cbe0f2c5c200e0120c2d8c7274305eccdd7"
+    },
+    "Events.jsonl": {
+      "bytes": 3366,
+      "sha256": "2d8458f54061cf595ac7c0df203a0a6de70cd1650f4c9402ab21227a994b49cd"
+    },
+    "Preflight.json": {
+      "bytes": 20083,
+      "sha256": "33669faa9a6553f7a774d999888bbca0ea9c424650ccf69da5490fffcf9da452"
+    },
+    "PreparationFailure.tar.xz": {
+      "bytes": 920,
+      "sha256": "cb1eb5bcab6541caf2a2056feb6e72229f4824c36b20ea24653f047efe359590"
+    },
+    "PreparationFailureManifest.json": {
+      "bytes": 388,
+      "sha256": "699a3a8491a75cb390d824c422f6bf31a56f99859c44593ed67f3a97acc41795"
+    },
+    "ProjectHelperReadback.json": {
+      "bytes": 833,
+      "sha256": "ae83405b5af21d863887a82110ad56217de2287a0e0ec5cf99f06176d659d5b1"
+    },
+    "ProjectTaskSync.json": {
+      "bytes": 426,
+      "sha256": "97a5a81e352290271c55c1dae498d11f3b93ad525919afa3e26d81c83005b497"
+    },
+    "README.md": {
+      "bytes": 6105,
+      "sha256": "95b7be485b9ef1c406ea2e886ec17e1fabba974018096526a2f5d7629c6db5a7"
+    },
+    "RestrictedInferenceFailure.tar.xz": {
+      "bytes": 126880,
+      "sha256": "b0dc834bba5f3ca478b2c1d4030cf49d2f7a1549b1410dabc62b4ffaf98984f1"
+    },
+    "RestrictedInferenceFailureManifest.json": {
+      "bytes": 918,
+      "sha256": "d7b09675aaaf64e0dab049efd323efd502b5ed716679d64e6693c898127715cf"
+    },
+    "Run.py": {
+      "bytes": 12109,
+      "sha256": "6016c7b948224630314bd4b9bfcf9995d19b9da564422fa59e9ce196c1a1fdee"
+    },
+    "Run01.tar.xz": {
+      "bytes": 319944,
+      "sha256": "507d4e7cdca72463384d1625e62b1a326d41fffba1129b58f2bec44419b27b64"
+    },
+    "Run01Manifest.json": {
+      "bytes": 13489,
+      "sha256": "fa419e6db112b1be1cd1212ea5b743fc889459051e83fed35e6e7ef9ee98430b"
+    },
+    "Run02.tar.xz": {
+      "bytes": 322508,
+      "sha256": "ac095124697c31b12775aec547cca589d998ad4b5cfadf70ac656effcc45f1c4"
+    },
+    "Run02Manifest.json": {
+      "bytes": 13489,
+      "sha256": "bc083bd2c6b3bc2a4662a8213a9e1236336eefd3102d0afe7db02ce326b063a9"
+    },
+    "Run03.tar.xz": {
+      "bytes": 322084,
+      "sha256": "b08b182ba22b54181c84546104890d0e1704793ef29fdfcaf39d8f4e41aa4613"
+    },
+    "Run03Manifest.json": {
+      "bytes": 13489,
+      "sha256": "586164779b91ce3e42a35346fb0347ec2a20ab2373b4a33b0c7a608f5a4791bc"
+    },
+    "Run04.tar.xz": {
+      "bytes": 321724,
+      "sha256": "277f5077030f8a4bf6651ae4acbaa7dc059a91f1d8f77771a99f29ae2b17af5c"
+    },
+    "Run04Manifest.json": {
+      "bytes": 13489,
+      "sha256": "b1d4049d99d8bc408476f7013b4d6c0ce353e8dd35e8f8f27399efca7a0d19c3"
+    },
+    "Run05.tar.xz": {
+      "bytes": 323512,
+      "sha256": "e43517e743cf671391ffbaee8a00e55992bbc0048f4024966782b9053cd42216"
+    },
+    "Run05Manifest.json": {
+      "bytes": 13489,
+      "sha256": "202b66e458dbcb30244ccb0c51b95a9ae0cdcab0fff14e733a8f26633a9cb3cf"
+    },
+    "Run06.tar.xz": {
+      "bytes": 324492,
+      "sha256": "9f164fad2f676fba3f99ff5441e129d88749bcb6fee5379ff6a3c466cd439b85"
+    },
+    "Run06Manifest.json": {
+      "bytes": 13489,
+      "sha256": "70052be8818a8c0c2a26997ed25df799b5f63cdeae83d497637c88e4f19688bd"
+    },
+    "Run07.tar.xz": {
+      "bytes": 325248,
+      "sha256": "a3bbe86d5856f3293c44b9b1f61435928b901c1b3d7fe7462d6f973025174201"
+    },
+    "Run07Manifest.json": {
+      "bytes": 13489,
+      "sha256": "f4276f423aa3fe454ccdf0698b1a262149508d9e0d97fc83192e25c03095bfcf"
+    },
+    "Run08.tar.xz": {
+      "bytes": 325844,
+      "sha256": "eb0ed58bff9891d2acff9bdcfcce3c7d72ee25940f231278a58c5eb06478707a"
+    },
+    "Run08Manifest.json": {
+      "bytes": 13489,
+      "sha256": "12c35c176cccccf44c3f32f03a33067a7fcc7c133f6a7bdb253957980b7b6d31"
+    },
+    "Run09.tar.xz": {
+      "bytes": 325032,
+      "sha256": "e9a392a823f1b8ca93870c85fc729064e72e5f577ba40b7f740977c589cd9041"
+    },
+    "Run09Manifest.json": {
+      "bytes": 13489,
+      "sha256": "0d33a04e7c05927fd73046458d3808df882867d5b89d26530d21ca94d5fba369"
+    },
+    "Run10.tar.xz": {
+      "bytes": 325964,
+      "sha256": "77a8c0efc0a8b4c323277eb92bde2e50ddd9779abe0d5c914053ed3892c4ef73"
+    },
+    "Run10Manifest.json": {
+      "bytes": 13489,
+      "sha256": "68f3cedf2572ed52e9b8649c161188228a511caff8c3ef815d9211be92b8ed0f"
+    },
+    "SavedEditInference.tar.xz": {
+      "bytes": 196708,
+      "sha256": "fe292e24395d52d4705d27607de19aad70c0999ffdc9cc7e6e881e51abedb4e0"
+    },
+    "SavedEditInferenceManifest.json": {
+      "bytes": 1774,
+      "sha256": "1d259509dc14d4784f4caa3d38193a2e9039f767e131758855de322df8dec218"
+    },
+    "SourceAttestation.json": {
+      "bytes": 776,
+      "sha256": "3503edb3a783eb8d4fea4d9dfd56f068a13bf1435939797bda0e5010894b6b2c"
+    },
+    "Summary.json": {
+      "bytes": 11066,
+      "sha256": "18fc1c45486746706f1781115f43165f58db9cc9f3fff350a35e4564182c0d89"
+    },
+    "TypedProjectionTrace.json": {
+      "bytes": 581,
+      "sha256": "d08f5d00ed6d46eda5fd1537a162b5347b40e01615cde0eac2b0e005901f67cf"
+    }
+  },
+  "serial_order_verified": true,
+  "vendor_software_included": false
+}

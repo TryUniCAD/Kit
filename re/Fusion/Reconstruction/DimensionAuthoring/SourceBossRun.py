@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -183,7 +183,7 @@ def run_phase(plan_path, plan_hash, phase):
     contract = load_contract(plan_path, plan_hash)
     require = contract["require"]
     require(plan_path == plan_path.resolve(), "Prepared P03 plan path changed")
-    plan = contract["read_plan"](plan_path, plan_hash)
+    plan = contract["read_plan"](plan_path, plan_hash, execution=True)
     pins = plan["pins"]
     loads, paths = contract["load_helper"], contract["PINS"]
     fresh = loads(paths["fresh_process"], pins["fresh_process"])

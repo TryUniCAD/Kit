@@ -1,3 +1,5 @@
+from typing import cast as CastValue
+
 from convert.adapters.solidworks.Archive.Construction.Part.Neutral.RequireExtrusion import (
     RequireExtrude,
 )
@@ -10,12 +12,13 @@ from interchange.Features.FeatureStep import FeatureStep
 
 # a blind create operation must retain the expected reversal and actual support normal
 def RequireBossDef(
-    FeatureValue: FeatureStep, AxisValue: str = "z", IsReversed: bool = False
+    FeatureValue: FeatureStep, AxisValue: str = "z", IsReversed: bool | None = None
 ) -> ExtrudeFeature:
     Definition = RequireExtrude(FeatureValue)
     if (
         Definition.end_condition != ExtrudeEnd.KBlind
-        or Definition.reversed != IsReversed
+        or type(CastValue(object, Definition.reversed)) is not bool
+        or (IsReversed is not None and Definition.reversed != IsReversed)
         or Definition.symmetric
     ):
         raise ValueError("plain boss requires its admitted single blind direction")

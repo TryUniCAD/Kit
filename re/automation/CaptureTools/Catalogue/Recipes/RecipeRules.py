@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -58,8 +58,10 @@ def RecipeRules(CaseValue):
         raise ValueError("reusable recipe does not support the selected direction")
     if (
         not isinstance(Variant, str)
-        or Variant not in ("baseline", "units-inch", "midplane-wall")
+        or Variant not in ("baseline", "units-inch", "midplane-wall", "tangent-chain-off", "through-all")
         or (Variant == "midplane-wall" and RecipeKey != "extrude-thin")
+        or (Variant == "tangent-chain-off" and RecipeKey != "fillet-constant")
+        or (Variant == "through-all" and RecipeKey != "hole-simple")
     ):
         raise ValueError("reusable recipe does not implement the selected variant")
     if (

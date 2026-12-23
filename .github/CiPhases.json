@@ -8,7 +8,17 @@
     "SteeringSync.yml": ["Verify repository skill"],
     "WorkflowPins.yml": ["Verify immutable workflow dependencies"],
     "RationaleComments.yml": ["Verify rationale comments on changed sources"],
-    "WorkflowQuality.yml": ["Zizmor", "actionlint"]
+    "WorkflowQuality.yml": [
+      "Zizmor",
+      "actionlint",
+      "Reviewer process compatibility",
+      "Conversion contract compatibility",
+      "Bandit preflight",
+      "Verify CI policy and pytest compatibility",
+      "SBOM CLI compatibility",
+      "Test collection preflight",
+      "Python path security preflight"
+    ]
   },
   "MergeQueue": {
     "PythonQuality.yml": ["Pyright", "Mypy"],
@@ -20,8 +30,12 @@
     "RationaleComments.yml": [],
     "WorkflowQuality.yml": [
       "Verify CI policy and pytest compatibility",
+      "Native file compatibility",
+      "Native file compatibility / shard-1",
+      "Native file compatibility / shard-2",
+      "Native file compatibility / shard-3",
+      "Native file compatibility / shard-4",
       "Qualify reader and writer patches",
-      "Research CLI compatibility",
       "Research CLI Windows compatibility",
       "Research CLI Windows compatibility / shard-1",
       "Research CLI Windows compatibility / shard-2",

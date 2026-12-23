@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "archives": 3,
+  "unchanged_original_hashes_agree_across_reports": 3,
+  "native_live_offset_and_current_frame_observations": 3,
+  "source_control_owner_proofs_complete": 0,
+  "complete_config_graphs": 3,
+  "complete_resolved_graphs": 0,
+  "selected_roots_located_before_missing_class": 3,
+  "empty_selected_parent_lists": 3,
+  "typed_refusals_retained": 3,
+  "native_calls": 0,
+  "production_edits": 0,
+  "fully_decoded_features": 0,
+  "checks": "actual PC metadata report correlation; no parser grammar qualification or native output acceptance",
+  "evidence_hashes": {
+    "Evidence/OwnerChainRefusal.json": "4e463b5045f1cc37604424d71be041ff05ecdfbd6413ea9787e2c48e09ae2848",
+    "Evidence/PeInventory.json": "641924d69f2da3c13a9d9371817f0a8b31572209f1b0b741329a735971257ab6",
+    "Evidence/Pilot.json": "389eb0fb6778019dd4041c5fd42d9f12ecf80bbef90daabbb8febb03245bff20",
+    "Evidence/PartialOwnerGraph.json": "73e3cbbcba6336a0c0c3c39c1dc047f4dff8a2a5e9197526b3151389829aa2ce"
+  }
+}

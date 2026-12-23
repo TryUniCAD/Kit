@@ -12,6 +12,12 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedSchemas
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedVirtuals import (
     KResolvedVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayouts import (
+    KSavedAuxTypes,
+    KSavedLayouts,
+    KSavedSchemas,
+    KSavedVirtuals,
+)
 from convert.adapters.solidworks.Archive.Bodies.NewBodyUsage import NewBodyUsage
 from convert.adapters.solidworks.Archive.Maps.MapSnapshot import MapSnapshot
 from convert.adapters.solidworks.Archive.Resolved.FindModelRoot import FindModelRoot
@@ -23,9 +29,11 @@ def MakeResolvedCtx(
     SeedValue: MapSnapshot,
     LinkContext: Mapping[str, int],
     UsageValue: BodyUsage | None,
+    *,
+    ReadSource: bool = False,
 ) -> BodyContext:
     UsageValue = NewBodyUsage(VersionValue, UsageValue)
-    if set(LinkContext) != {
+    if set(LinkContext) - {"resolved_box_layout"} != {
         "model_compressed_stream",
         "model_is_part",
         "cmgr_f658",
@@ -42,16 +50,26 @@ def MakeResolvedCtx(
         raise BodyUnsupported(
             "resolved context does not match the inherited ordinary model"
         )
-    if LinkContext["cmgr_f658"] != 0:
+    SuffixValue = LinkContext["cmgr_f658"]
+    if SuffixValue not in (0, 1) or (SuffixValue and not ReadSource):
         raise BodyUnsupported(
             "ordinary resolved graph has an unsupported manager suffix"
         )
     return BodyContext(
         VersionValue,
-        KResolvedLayouts,
-        KResolvedVirtuals,
-        KResolvedSchemas,
+        KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts,
+        KResolvedVirtuals | KSavedVirtuals if ReadSource else KResolvedVirtuals,
+        (
+            KResolvedSchemas | KSavedSchemas | KSavedAuxTypes
+            if ReadSource
+            else KResolvedSchemas
+        ),
         UsageValue,
-        FlagsValue=dict(LinkContext),
+        FlagsValue={
+            **LinkContext,
+            "resolved_saved_layout": int(
+                ReadSource or LinkContext.get("resolved_box_layout") == 1
+            ),
+        },
         PartRootValue=OwnerValue,
     )

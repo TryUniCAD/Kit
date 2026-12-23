@@ -1,10 +1,10 @@
 from convert.api.ApiContext import GetRegistry
 from convert.api.ApiOpen import OpenDocument
 from convert.api.ApiWrite import WriteDocument
-from convert.adapters.solidworks.Container.Format import KPartFormatId
 from convert.adapters.solidworks.Core.Writing.AttachedBox.FindBoxProof import (
     FindBoxProof,
 )
+from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 from convert.Commands.CheckPortable import CheckPortable
 from convert.Commands.CliOptions import CliOptions
 from convert.Commands.NativeMeasVals import NativeMeasVals
@@ -44,7 +44,7 @@ def ConvertFile(Options: CliOptions) -> dict[str, object]:
         StrictMode=True,
     )
     Writer = Registry.GetWriter(DestFormat)
-    IsPartWriter = Writer.info.FormatId == KPartFormatId
+    IsPartWriter = type(Writer) is SldprtWriter
     ProofValue = FindBoxProof(Writer, Document) if IsPartWriter else None
     Portable = (
         Document if ProofValue is None else ProofValue.PlanValue.PartSource.ModelValue
@@ -59,7 +59,7 @@ def ConvertFile(Options: CliOptions) -> dict[str, object]:
         ValidateData=True,
         AllowCarrier=False,
         InputValues=NativeMeasVals(
-            Options.NativeMeasurePath, Options.Destination, IsPartWriter
+            Options.NativeMeasurePath, Options.Destination, Writer.info.FormatId
         ),
     )
     return {

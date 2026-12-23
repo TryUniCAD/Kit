@@ -1,0 +1,19 @@
+{
+  "files": {
+    "Documentation/Changes/Research/Readers/FusionActTypedOwnerBoundary.md": "14361cf3e938c89985f17a34524d131441c1bfa33bee5858a9a0806390dc1213",
+    "Documentation/Gotchas/Conversion/Fusion/Records/FinalActOwnerDoesNotDefineTailSemantics.md": "759f0454fd232275b45519b297ff3579c61cd28c035e8a2ef46707968ee56f5b",
+    "re/CadCampaign20261204/FusionActTail/OwnerBoundary/Evidence/Receipt.json": "829c03d3698d2fe6f2836203d3d3108738f158f86d5481aebb442f52b77a5520",
+    "re/CadCampaign20261204/FusionActTail/OwnerBoundary/Evidence/Report.json": "d45840ea2df871ea0c943982db13a8da90cc1e55f11a2fe4a2cc149ac8f1e58d",
+    "re/CadCampaign20261204/FusionActTail/OwnerBoundary/Evidence/ScaleProposalProbe.json": "8108ece42c9ebadf7cc1754f2119b5045eb58a8c6bd64b3d2d41122f643ab826",
+    "re/CadCampaign20261204/FusionActTail/OwnerBoundary/Evidence/SourcePins.json": "63046498cc97f55d606b9546ff9126b0f87473a09b49ca9e0ff225e49c01674a",
+    "re/CadCampaign20261204/FusionActTail/OwnerBoundary/Handoff.md": "8ffde9ed1633adad1c68fa01d5718097fbb064638f07f09aaef0f1b55aac67ab",
+    "re/CadCampaign20261204/FusionActTail/OwnerBoundary/InputScope.json": "202812906ee2bd8dddf3e981756866c479b858e32ff66302bf39199f6d09dbea",
+    "re/CadCampaign20261204/FusionActTail/OwnerBoundary/ProbeScale.py": "3f70c883a72c77a96ad35dd67ab0f33d1b7df2aa88c314cf0cff5940b9466848",
+    "re/CadCampaign20261204/FusionActTail/OwnerBoundary/README.md": "25e7e9980d19afd84a2ee7df4c05839bdfaa491ec7cf8503b2615257e1ecc4c3",
+    "re/CadCampaign20261204/FusionActTail/OwnerBoundary/StrictScaleProposal.md": "78163926456748df0c95007883cc33b85ae0c046acd9da4c88c38a834b3cf0d7",
+    "re/CadCampaign20261204/FusionActTail/OwnerBoundary/VerifyOwners.py": "f4864685c4e17ebddf91251a43b30ca15c5e6706d1f703a2cfa4674e5bfcd763"
+  },
+  "owned_file_count": 12,
+  "stage": "typed-record-owner-boundary-and-read-only-Scale-proposal",
+  "task_id": "CadCampaignFusionActTail"
+}

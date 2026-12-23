@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -15,7 +15,11 @@ def RecipeProgram(CaseValue, Descriptor):
         "support": "plane",
         "origin_mm": [0.0, 0.0, 0.0],
     }
-    if Profile["kind"] == "rectangle":
+    if Descriptor["operation"] == "mirror_body":
+        Profile.update(width_mm=Parameters["seed_width_mm"], height_mm=20.0)
+    elif Descriptor["operation"] in ("fillet", "chamfer", "shell", "move_body", "scale_body", "draft_neutral"):
+        Profile.update(width_mm=40.0, height_mm=20.0)
+    elif Profile["kind"] == "rectangle":
         Profile.update(
             width_mm=Parameters["width_mm"], height_mm=Parameters["height_mm"]
         )
@@ -25,6 +29,8 @@ def RecipeProgram(CaseValue, Descriptor):
             outer_radius_mm=Parameters["outer_radius_mm"],
             height_mm=Parameters["height_mm"],
         )
+    elif Descriptor["operation"] == "simple_hole":
+        Profile.update(support="seed_top_face", origin_mm=[10.0, 10.0, 10.0], diameter_mm=Parameters["diameter_mm"])
     elif Profile["kind"] == "circle":
         Profile.update(
             support="seed_top_face",
@@ -45,6 +51,8 @@ def RecipeProgram(CaseValue, Descriptor):
         Seed = {"kind": "block", "width_mm": 40.0, "depth_mm": 20.0, "height_mm": 10.0}
     elif Descriptor["seed"] == "cylinder":
         Seed = {"kind": "cylinder", "diameter_mm": 20.0, "height_mm": 10.0}
+    if Descriptor["operation"] == "mirror_body":
+        Seed["width_mm"] = Parameters["seed_width_mm"]
     Offset = Parameters.get("offset_mm", 0.0)
     Start = {
         "kind": "offset" if "offset_mm" in Parameters else "sketch_plane",
@@ -58,7 +66,7 @@ def RecipeProgram(CaseValue, Descriptor):
         "target_z_mm": Parameters.get("plane_z_mm", 0.0),
     }
     Thin = None
-    if "thickness_mm" in Parameters:
+    if "thickness_mm" in Parameters and Descriptor["operation"] in ("extrude", "revolve"):
         Side = (
             "outward"
             if Descriptor["operation"] == "revolve"
@@ -75,6 +83,56 @@ def RecipeProgram(CaseValue, Descriptor):
         "angle2_deg": Parameters.get("angle2_deg", 0.0),
         "thin": Thin,
     }
+    if Descriptor["operation"] == "mirror_body":
+        Operation.update(plane="YZ", merge=False, knit=False, mirror_features=False, scope_options=0,
+            selector={"kind":"single_seed_body", "seed_owner":"SeedFeature", "body_name":"SeedBody", "plane_owner":"Right Plane"})
+    if Descriptor["operation"] == "draft_neutral":
+        Operation.update(angle_deg=Parameters["angle_deg"], inward=True,
+            tangent_propagation=False, flip_direction=True, allow_reduced_angle=False,
+            selector={"kind": "seed_bottom_and_four_sides", "seed_owner": "SeedFeature"})
+    if Descriptor["operation"] == "scale_body":
+        Operation.update(
+            factor=Parameters["factor"],
+            uniform=True,
+            about="origin",
+            selector={"kind": "single_seed_body", "seed_owner": "SeedFeature", "body_name": "SeedBody"},
+        )
+    if Descriptor["operation"] == "move_body":
+        Operation.update(
+            dx_mm=Parameters["dx_mm"],
+            copy=False,
+            rotation_deg=[0.0, 0.0, 0.0],
+            selector={"kind": "single_seed_body", "seed_owner": "SeedFeature", "body_name": "SeedBody"},
+        )
+    if Descriptor["operation"] == "fillet":
+        Operation.update(
+            radius_mm=Parameters["radius_mm"],
+            profile="circular",
+            tangent_propagation=Options["variant"] != "tangent-chain-off",
+            selector={"kind": "seed_max_uv_vertical", "seed_owner": "SeedFeature"},
+        )
+    if Descriptor["operation"] == "chamfer":
+        Operation.update(
+            distance_mm=Parameters["distance_mm"],
+            angle_deg=45.0,
+            tangent_propagation=False,
+            flipped=False,
+            selector={"kind": "seed_max_uv_vertical", "seed_owner": "SeedFeature"},
+        )
+    if Descriptor["operation"] == "shell":
+        Operation.update(
+            thickness_mm=Parameters["thickness_mm"],
+            outward=False,
+            selector={"kind": "seed_top_plane", "seed_owner": "SeedFeature"},
+        )
+    if Descriptor["operation"] == "simple_hole":
+        Operation.update(
+            diameter_mm=Parameters["diameter_mm"],
+            bottom="flat",
+            center_mm=[10.0, 10.0, 10.0],
+            selector={"kind": "seed_top_plane", "seed_owner": "SeedFeature"},
+        )
+        End.update(kind="through_all" if Options["variant"] == "through-all" else "blind", depth1_mm=5.0)
     Bindings = {
         ParamName: {"owner": Owner, "field": Field}
         for ParamName, (Owner, Field) in Descriptor["native_fields"].items()

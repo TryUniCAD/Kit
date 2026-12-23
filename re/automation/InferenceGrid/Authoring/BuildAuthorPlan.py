@@ -1,13 +1,15 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from CaptureTools.Catalogue.SolidWorks.SolidBatchSize import KSolidBatchCases
 from InferenceGrid.Authoring.ReadCases import KRecipeModes, MakeCase, ReadOverrides
 from InferenceGrid.Authoring.RecipeGrid import ExpandCaseGrid
+from InferenceGrid.Authoring.RecipeState import RecipeState
 from Records import digest
 
 
@@ -29,9 +31,11 @@ def BuildAuthorPlan(
     Samples, Features = {}, {}
     for Application, Catalogue in sorted(Catalogues.items()):
         Features[Application] = {
-            FeatureKey: {
-                "status": "not_selected" if CasePath else "authoring_recipe_unavailable"
-            }
+            FeatureKey: (
+                {"status": "not_selected"}
+                if CasePath
+                else RecipeState(Application, FeatureKey, ModeValue)
+            )
             for FeatureKey in sorted(Catalogue["features"])
         }
     for Selection in Selected:
@@ -64,4 +68,8 @@ def BuildAuthorPlan(
     }
     if GridValue != "baseline":
         ResultValue["parameter_grid"] = GridValue
+    if "solidworks" in Catalogues:
+        ResultValue["solidworks_batch_version"] = 1
+        ResultValue["solidworks_batch_size"] = KSolidBatchCases
+        ResultValue["solidworks_capture_attempts"] = 3
     return ResultValue

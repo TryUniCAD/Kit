@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -53,6 +53,10 @@ def CheckVariants(TmpPath: FilePath, RecipeKey: str) -> None:
     assert Process.returncode == 0, Process.stderr
     Program = DecodeJson(Process.stdout)["options"]["program"]
     Expected = {"units-inch"}
+    if RecipeKey == "hole-simple":
+        Expected.add("through-all")
+    if RecipeKey == "fillet-constant":
+        Expected.add("tangent-chain-off")
     if RecipeKey.startswith("extrude-"):
         Expected |= {"basis-yz", "basis-xz"}
     if RecipeKey in {"extrude-two-direction", "extrude-offset-start", "extrude-thin"}:

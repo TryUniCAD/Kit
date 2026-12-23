@@ -1,0 +1,38 @@
+{
+  "Id": "CadCampaign20261204SolidWorksThinSemantics",
+  "Parent": "CadCampaign20261204",
+  "Status": "InProgress",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex /root/sw_profile_region on root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c",
+  "Runner": "OpenAI",
+  "Branch": "feat/cad-decoding-campaign-20261204-1144",
+  "Scope": [
+    "sw:family:extrude:extrude-thin"
+  ],
+  "Exit": "Qualify complete thin-wall intent and profile/body ownership from closed typed archive grammar against independent native controls, then verify heldouts and preserve broader CAD acceptance obligations",
+  "Dependencies": [
+    "CadCampaign20261204",
+    "exact-build thin serializer and relation-handle loader qualification"
+  ],
+  "NativeResource": "none; existing private native corpus and parent-authorized offline tool capability probe only",
+  "DeliveryPR": null,
+  "AcceptedReaderRevision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "FullyDecodedFeatures": 0,
+  "GeometryVerifiedArchives": 40,
+  "LiveDepthAndThicknessScalarAgreements": 80,
+  "NativeGeometryAgreements": 120,
+  "NativeProfileLengthAgreements": 40,
+  "SemanticQualification": false,
+  "NativeOutputAcceptance": "not_established",
+  "Evidence": [
+    "Evidence/Baseline.json",
+    "Evidence/ProfileOwners.json",
+    "Evidence/ToolAvailability.json"
+  ],
+  "Blockers": [
+    "Complete moExtruThin/moThinSpec loader field grammar unavailable; old binary addresses cannot qualify installed build",
+    "Existing inline relation binding assumes line native ID whereas all40 thin handles carry0 and line native ID is1",
+    "Neutral extrusion has no thin-wall intent fields and current body producer/direction remain unqualified"
+  ],
+  "Handoff": "Root owns central planning/project synchronization and delivery; no production files changed"
+}

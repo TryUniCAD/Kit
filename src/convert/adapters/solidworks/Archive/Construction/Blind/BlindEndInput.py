@@ -23,7 +23,7 @@ class BlindEndInput:
         ):
             raise ValueError("blind construction requires archive version 19000")
         if type(CastValue(object, self.IsReversed)) is not bool:
-            raise ValueError("blind construction needs an explicit direction")
+            raise ValueError("blind construction direction must be a boolean")
         _ = ReadDriverName(self.DepthName)
         if type(CastValue(object, self.DepthValue)) not in (int, float):
             raise TypeError("blind depth must be a real numeric input")

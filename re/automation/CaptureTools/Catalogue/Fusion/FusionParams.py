@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -9,6 +9,8 @@
 from math import isfinite
 
 from CaptureTools.Catalogue.Fusion.FusionCases import KFusionDefaults
+from CaptureTools.Catalogue.Fusion.CompileFusion import CompileFusion
+from CaptureTools.Catalogue.Fusion.FusionRecipes import KFusionRecipes
 
 
 # invalid native requests must fail before application or document ownership changes
@@ -18,6 +20,8 @@ def ValidateFusion(Case):
             "a fusion case requires recipe and optional parameters and options"
         )
     Recipe = Case.get("recipe")
+    if isinstance(Recipe, str) and Recipe in KFusionRecipes:
+        return CompileFusion(Case)
     if not isinstance(Recipe, str) or Recipe not in KFusionDefaults:
         raise ValueError("fusion authoring supports only explicit P01 to P05 recipes")
     Supplied = Case.get("parameters", {})
