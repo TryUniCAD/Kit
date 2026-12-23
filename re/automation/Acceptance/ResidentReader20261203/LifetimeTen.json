@@ -1,0 +1,223 @@
+{
+  "sdk_revision": "97ac8abf444376840db17083b740a534d757a829",
+  "pid": 39172,
+  "launcher_pid": 39568,
+  "reader_initializations": 1,
+  "init_seconds": 2.8624117000144906,
+  "startup_wall_seconds": 4.42821779998485,
+  "total_wall_seconds": 9.526384900003904,
+  "request_count": 2,
+  "chunks": [
+    {
+      "assets": [
+        "re/solidworks/v2026/corpus/curves-discovery/ControlRectangle.SLDPRT",
+        "re/solidworks/v2026/corpus/curves-discovery/ControlCircle.SLDPRT",
+        "re/solidworks/v2026/corpus/curves-discovery/D01CircleRadius.SLDPRT",
+        "re/solidworks/v2026/corpus/curves-discovery/D09Arc17Ccw.SLDPRT",
+        "re/solidworks/v2026/corpus/curves-discovery/D10Arc17Cw.SLDPRT",
+        "re/solidworks/v2026/corpus/curves-discovery/D17TopCircle.SLDPRT",
+        "re/solidworks/v2026/corpus/curves-discovery/D18RightCircle.SLDPRT",
+        "re/solidworks/v2026/corpus/curves-discovery/D19Annulus.SLDPRT"
+      ],
+      "elapsed_seconds": 2.878931500017643,
+      "result": {
+        "assets": [
+          {
+            "counts": {
+              "fields": 2024,
+              "records": 263,
+              "unresolved": 74
+            },
+            "directory": "952ba37c74973cf4239d02e1aee153545584240ef5e15adb1b4b78651dceebcb",
+            "fingerprint": "de0bc1b1099d5e293922c64927a456a3c60000d7f0dfe58f0ae16947a1b6f565",
+            "neutral_sha256": "7ccd170e84fc2e17f2c492d0c54f99f7b4aad0fc0660affaf905ab620d00500c",
+            "path": "re/solidworks/v2026/corpus/curves-discovery/ControlRectangle.SLDPRT"
+          },
+          {
+            "counts": {
+              "fields": 1359,
+              "records": 143,
+              "unresolved": 61
+            },
+            "directory": "86ee11b7f1ea0fa549408f3dd08fe2b05bbd7e9f4596a85b03fae3c878c73d60",
+            "fingerprint": "3c097a7749597521be8201b22cc39b80270b05ee4ba5b873d70796c9feac54bf",
+            "neutral_sha256": "f62fa6d6db148bb27a854c4f9bc36e646d3e8d0a4ac6bedd4d44d4b001e05bca",
+            "path": "re/solidworks/v2026/corpus/curves-discovery/ControlCircle.SLDPRT"
+          },
+          {
+            "counts": {
+              "fields": 1359,
+              "records": 143,
+              "unresolved": 61
+            },
+            "directory": "74f074adbfd5f35f67363aa1e582002242b6a436d66bf41396e3111a0a79a480",
+            "fingerprint": "8636e99b9b124a6d62d780f6d0193fc20d479794f7babe3760ab2aaba196decf",
+            "neutral_sha256": "a2b73227edc4bfe12e843e05df7d6597650d1b9ee2375554dabbf160b87780c1",
+            "path": "re/solidworks/v2026/corpus/curves-discovery/D01CircleRadius.SLDPRT"
+          },
+          {
+            "counts": {
+              "fields": 1609,
+              "records": 182,
+              "unresolved": 66
+            },
+            "directory": "6754c32bfaa2ceb3966fd384e50cc48f619fb0746dbc1e2ae294115dc1d60876",
+            "fingerprint": "b9b46ae6f4ad0388fe98a5a4da0d87bdf704d0cde82978a28d0a2997775b98cc",
+            "neutral_sha256": "622f32b57e506ee23a64aa84c9015f3867758409efd3620c0e870d855b0c31c3",
+            "path": "re/solidworks/v2026/corpus/curves-discovery/D09Arc17Ccw.SLDPRT"
+          },
+          {
+            "counts": {
+              "fields": 1609,
+              "records": 182,
+              "unresolved": 66
+            },
+            "directory": "0e0ec1ac72ec75e0aae5e0f11d2282d4d9f64038eff324aea733edffe5ccdec9",
+            "fingerprint": "f22b75aeb75100ccb851fdd28667ccb112c799ca5825c9115f61a3241ebf4260",
+            "neutral_sha256": "9b436f32681aa1d36a47b786a0270ffe0c036e1375f9e61d5ee39bc679c68b09",
+            "path": "re/solidworks/v2026/corpus/curves-discovery/D10Arc17Cw.SLDPRT"
+          },
+          {
+            "counts": {
+              "fields": 1359,
+              "records": 143,
+              "unresolved": 61
+            },
+            "directory": "9b24af1a07ef88ccdfe3d717e4f049e6387a415661d687081afc23247696b8dc",
+            "fingerprint": "a2b4946f23c6a9709073f5856c5405ac9c964d6bfbb533b02c5a6568e76a8ec7",
+            "neutral_sha256": "308891bbf22be960e7f5a0d20d7719f543939dc56625ed94eb608b25a3e5cad0",
+            "path": "re/solidworks/v2026/corpus/curves-discovery/D17TopCircle.SLDPRT"
+          },
+          {
+            "counts": {
+              "fields": 1359,
+              "records": 143,
+              "unresolved": 61
+            },
+            "directory": "1dcc4aa088378be6e31747062a1cb1e4963a296c5a3bcd7c334063079b749349",
+            "fingerprint": "7456a896fd1f21943b80a0a8bd7eccb4cb6eb505f95b47892ce0bd41a9db27b0",
+            "neutral_sha256": "d521390a670c64a55fd6f9e0562c6b109d763dbe253b962a4778dc12a992585b",
+            "path": "re/solidworks/v2026/corpus/curves-discovery/D18RightCircle.SLDPRT"
+          },
+          {
+            "counts": {
+              "fields": 1605,
+              "records": 182,
+              "unresolved": 65
+            },
+            "directory": "c550a607970f0d1d6308fe47156fb9a869d11ba86cbda3be5afc11c6e69794cc",
+            "fingerprint": "ec97a907418ead44fdc13e46526073a401fd8bd0e6b369f6df1dafb95b459e65",
+            "neutral_sha256": "d2400bf33f75ddccd1b5671d4ca8c2d78929a1c9649c3705379581b24d49081e",
+            "path": "re/solidworks/v2026/corpus/curves-discovery/D19Annulus.SLDPRT"
+          }
+        ],
+        "counts": {
+          "assets": 8
+        },
+        "output": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\SwPersistentReader20261203\\.rescratch\\LifetimeTen2\\Batch0",
+        "portable_complete": false
+      }
+    },
+    {
+      "assets": [
+        "re/solidworks/v2026/corpus/curves-discovery/D20TwoCircles.SLDPRT",
+        "re/solidworks/v2026/corpus/curves-discovery/D23TangentCapsule.SLDPRT"
+      ],
+      "elapsed_seconds": 2.1341030999901704,
+      "result": {
+        "assets": [
+          {
+            "counts": {
+              "fields": 1659,
+              "records": 195,
+              "unresolved": 66
+            },
+            "directory": "f439ce9743facc7701ecb047dbdcef1c30d76fd7a7c81730dfd3fc20e1aa6a40",
+            "fingerprint": "29e7d80d974ebdef68f7a36590694e8a9cc86f617020c0417b529515cbc15a07",
+            "neutral_sha256": "5e332ef1ddac184a866836abfd032091768469e2d2e3a65437f9126522b41df2",
+            "path": "re/solidworks/v2026/corpus/curves-discovery/D20TwoCircles.SLDPRT"
+          },
+          {
+            "counts": {
+              "fields": 2291,
+              "records": 304,
+              "unresolved": 74
+            },
+            "directory": "b54e5b9c8aa5e064cfc56c403ab8edbb721660734b23005103626caaa0556776",
+            "fingerprint": "86f83052cd04d5aa913f9829d75353d5e1d783f626990633b3443f6901ccd380",
+            "neutral_sha256": "20d5dac1a40ff9b39e6adbfae5f92d229ea5c92f87b169ac424f85cc1b58291a",
+            "path": "re/solidworks/v2026/corpus/curves-discovery/D23TangentCapsule.SLDPRT"
+          }
+        ],
+        "counts": {
+          "assets": 2
+        },
+        "output": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\SwPersistentReader20261203\\.rescratch\\LifetimeTen2\\Batch1",
+        "portable_complete": false
+      }
+    }
+  ],
+  "returncode": 0,
+  "scope": "One process across sequential 8+2 requests, no native application, ordinary output equivalence checked separately",
+  "reference_elapsed_seconds": 5.898151900008088,
+  "outputs": [
+    {
+      "path": "re/solidworks/v2026/corpus/curves-discovery/ControlRectangle.SLDPRT",
+      "neutral_sha256": "7ccd170e84fc2e17f2c492d0c54f99f7b4aad0fc0660affaf905ab620d00500c",
+      "sdk_sources_sha256": "85b684255618865f1007fc2371d19a1fc250a05fe83c57f05782510b67fb5ae3"
+    },
+    {
+      "path": "re/solidworks/v2026/corpus/curves-discovery/ControlCircle.SLDPRT",
+      "neutral_sha256": "f62fa6d6db148bb27a854c4f9bc36e646d3e8d0a4ac6bedd4d44d4b001e05bca",
+      "sdk_sources_sha256": "85b684255618865f1007fc2371d19a1fc250a05fe83c57f05782510b67fb5ae3"
+    },
+    {
+      "path": "re/solidworks/v2026/corpus/curves-discovery/D01CircleRadius.SLDPRT",
+      "neutral_sha256": "a2b73227edc4bfe12e843e05df7d6597650d1b9ee2375554dabbf160b87780c1",
+      "sdk_sources_sha256": "85b684255618865f1007fc2371d19a1fc250a05fe83c57f05782510b67fb5ae3"
+    },
+    {
+      "path": "re/solidworks/v2026/corpus/curves-discovery/D09Arc17Ccw.SLDPRT",
+      "neutral_sha256": "622f32b57e506ee23a64aa84c9015f3867758409efd3620c0e870d855b0c31c3",
+      "sdk_sources_sha256": "85b684255618865f1007fc2371d19a1fc250a05fe83c57f05782510b67fb5ae3"
+    },
+    {
+      "path": "re/solidworks/v2026/corpus/curves-discovery/D10Arc17Cw.SLDPRT",
+      "neutral_sha256": "9b436f32681aa1d36a47b786a0270ffe0c036e1375f9e61d5ee39bc679c68b09",
+      "sdk_sources_sha256": "85b684255618865f1007fc2371d19a1fc250a05fe83c57f05782510b67fb5ae3"
+    },
+    {
+      "path": "re/solidworks/v2026/corpus/curves-discovery/D17TopCircle.SLDPRT",
+      "neutral_sha256": "308891bbf22be960e7f5a0d20d7719f543939dc56625ed94eb608b25a3e5cad0",
+      "sdk_sources_sha256": "85b684255618865f1007fc2371d19a1fc250a05fe83c57f05782510b67fb5ae3"
+    },
+    {
+      "path": "re/solidworks/v2026/corpus/curves-discovery/D18RightCircle.SLDPRT",
+      "neutral_sha256": "d521390a670c64a55fd6f9e0562c6b109d763dbe253b962a4778dc12a992585b",
+      "sdk_sources_sha256": "85b684255618865f1007fc2371d19a1fc250a05fe83c57f05782510b67fb5ae3"
+    },
+    {
+      "path": "re/solidworks/v2026/corpus/curves-discovery/D19Annulus.SLDPRT",
+      "neutral_sha256": "d2400bf33f75ddccd1b5671d4ca8c2d78929a1c9649c3705379581b24d49081e",
+      "sdk_sources_sha256": "85b684255618865f1007fc2371d19a1fc250a05fe83c57f05782510b67fb5ae3"
+    },
+    {
+      "path": "re/solidworks/v2026/corpus/curves-discovery/D20TwoCircles.SLDPRT",
+      "neutral_sha256": "5e332ef1ddac184a866836abfd032091768469e2d2e3a65437f9126522b41df2",
+      "sdk_sources_sha256": "85b684255618865f1007fc2371d19a1fc250a05fe83c57f05782510b67fb5ae3"
+    },
+    {
+      "path": "re/solidworks/v2026/corpus/curves-discovery/D23TangentCapsule.SLDPRT",
+      "neutral_sha256": "20d5dac1a40ff9b39e6adbfae5f92d229ea5c92f87b169ac424f85cc1b58291a",
+      "sdk_sources_sha256": "85b684255618865f1007fc2371d19a1fc250a05fe83c57f05782510b67fb5ae3"
+    }
+  ],
+  "all_reference_hashes_equal": true,
+  "tool_sources_sha256": {
+    "SolidworksReader.py": "8c2830044de3d89541bd91336e572e5f239f87d21e4e86a0032ea35183eb2bb8",
+    "SolidworksReadSession.py": "971e2b82122f0e9f1d5b0acb5bcc6f157cd0ddd3057e243ac945f5ee574207b4",
+    "SolidworksReadClient.py": "5662f558d2a552974a48ce17410cbc09849702d015da010d21c2233a6c3623be",
+    "SolidworksWindowsReader.py": "50a4412b7e5fe37e592621dd58e5e9b9bfefcdc0ed028771e69b5015154a514c",
+    "FeatureDecodeSession.py": "aec8127a003156903aabc97506d6ba66efd2f5742ea00b5078acf9b3e6c64e8a"
+  }
+}

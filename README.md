@@ -53,6 +53,19 @@ kit --help
 For a published release that includes the CLI, use `uv tool install unicad-kit`.
 In a development environment, use `uv run --frozen kit` or `uv run --frozen python -m KitCli`.
 
+### Run and compare decoding workflows
+
+```sh
+kit run solidworks
+kit run fusion
+kit compare "/path/to/SolidWorksDecodes" "/path/to/FusionDecodes"
+```
+
+Run commands use the selected research checkout and its catalogue, or saved host presets.
+Compare arguments name two folders of decoded JSON documents with matching relative paths.
+Reports use fresh directories below `~/.kit`.
+See [workflow commands](Documentation/Changes/Commands/Automation/AutomaticWorkflow.md) for requirements, units, and acceptance limits.
+
 ### List formats, convert, and inspect files
 
 These commands use local input files. Replace the example filenames with your own paths.
@@ -71,6 +84,7 @@ Choose unused output paths and quote paths that contain spaces.
 Conversion uses strict reading and applies the output policy before writing.
 Use `--configuration NAME` for a named configuration or `--json` for a machine-readable conversion report.
 For the measured SOLIDWORKS write path, see the requirements for [`--native-measurement`](Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md).
+For measured Fusion output, see the [exact Fusion receipt](Documentation/Changes/Fusion/Adapter/NativeEvidence/FusionMeasuredPublication.md).
 
 `decode` wraps its neutral document in an inspection report. To create interchange JSON, use `kit convert` with a `.json` destination.
 Use `--partial` with the neutral view or `--stream NAME` with the container view.

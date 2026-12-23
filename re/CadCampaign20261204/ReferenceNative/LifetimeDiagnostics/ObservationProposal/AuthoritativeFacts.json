@@ -1,0 +1,64 @@
+{
+  "status": "documented_and_recorded_facts_only",
+  "sources": {
+    "startup": "https://help.solidworks.com/2025/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ISldWorks~StartupProcessCompleted.html",
+    "members": "https://help.solidworks.com/2022/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ISldWorks_members.html",
+    "exit": "https://help.solidworks.com/2018/english/api/sldworksapi/solidworks.interop.sldworks~solidworks.interop.sldworks.isldworks~exitapp.html",
+    "command": "https://help.solidworks.com/2016/english/api/sldworksapi/solidworks.interop.sldworks~solidworks.interop.sldworks.isldworks~commandinprogress.html",
+    "visibility": "https://help.solidworks.com/2020/english/api/sldworksapi/solidworks.interop.sldworks~solidworks.interop.sldworks.isldworks~visible.html",
+    "document_visibility": "https://help.solidworks.com/2025/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.ISldWorks~DocumentVisible.html"
+  },
+  "documented": [
+    {
+      "field": "StartupProcessCompleted",
+      "fact": "Read-only Boolean covers completion of application startup and startup add-ins; documentation advises checking readiness before out-of-process OpenDoc6 calls",
+      "source": "startup"
+    },
+    {
+      "field": "ExitApp",
+      "fact": "Documented as application shutdown; its invocation alone does not establish observed process exit in these campaign receipts",
+      "source": "exit"
+    },
+    {
+      "field": "CommandInProgress",
+      "fact": "Read/write Boolean describes an out-of-process API sequence and update suppression; no value was recorded in the failed runs",
+      "source": "command"
+    },
+    {
+      "field": "UserControl/Visible/UserControlBackground",
+      "fact": "Public application-state properties exist; visibility and user ownership have documented interaction, but the campaign has no full pre-exit state snapshot",
+      "source": "members"
+    }
+  ],
+  "recorded": [
+    {
+      "fact": "Both accepted a56 and immutable0153 passed first-phase measurement and before/after healthy controls, requested normal exit, and required forced owned cleanup",
+      "evidence": [
+        "../A56Positive.json",
+        "../Old0153Positive.json"
+      ]
+    },
+    {
+      "fact": "a56 explicit finalizer pairs completed without a recorded finalizer error, yet normal exit failed",
+      "evidence": [
+        "../A56Negative.json",
+        "../A56Positive.json"
+      ]
+    },
+    {
+      "fact": "The pinned owner code calls ExitApp only after owned PID equality and zero document count; normal_exit_requested records that branch, not a persisted full pre-exit state snapshot",
+      "source_file": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceOwner.cs"
+    },
+    {
+      "fact": "All three failed a56/old0153 diagnostic collectors used the same fixed30-second normal exit wait before forced cleanup; existing evidence does not distinguish delayed normal shutdown from a process that would remain alive indefinitely",
+      "source_file": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/RunReference.ps1"
+    }
+  ],
+  "unobserved": [
+    "startup/add-in completion at attachment and before ExitApp",
+    "UserControl, CommandInProgress, Visible and UserControlBackground immediately before ExitApp",
+    "owned window/dialog state during the exit wait",
+    "identity and lifetime of any other application clients or outstanding native references"
+  ],
+  "native_calls": 0
+}

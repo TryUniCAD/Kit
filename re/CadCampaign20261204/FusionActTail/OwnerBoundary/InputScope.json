@@ -1,0 +1,293 @@
+{
+  "admission_facts_sha256": "90ae8365361d826a4af6cbafa68e5f6df6d5a3126e1dc9f5c4c8f57696b83bda",
+  "completed_features": 0,
+  "files": [
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/00-empty.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/00-empty.f3d",
+      "location": "campaign",
+      "sha256": "ffca5d42506e8fbcb2c566c045ac92cebf0cac3e102af1f8b8649d80466c54dd"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/01-ascii.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/01-ascii.f3d",
+      "location": "campaign",
+      "sha256": "06976a54eddac3346a3478b959df64c7f990f46443aadfbaea370367488105f7"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/02-unicode.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/02-unicode.f3d",
+      "location": "campaign",
+      "sha256": "cbec1f7bec415b0fa21e8257e6561493f497b258e6ab725adcd047540a2f3a68"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/03-empty-value.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/03-empty-value.f3d",
+      "location": "campaign",
+      "sha256": "1bd1dbb18b9be42fbcbca3d144531fe0db9bfdaae8b6bc5fbd930cc7ea396b90"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/04-two-names.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/04-two-names.f3d",
+      "location": "campaign",
+      "sha256": "def77cc6a54bbe1c5a9131cace07a5991a3a2c266e35e7cf00e92a53d53efda3"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/05-two-groups.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/05-two-groups.f3d",
+      "location": "campaign",
+      "sha256": "ddc3e7420fc4203cc79e22e24b00cb7e12ef864c85adcb918c80ddfd83540e8d"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/06-delete.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/06-delete.f3d",
+      "location": "campaign",
+      "sha256": "9c9c1e7398953122c97ff6ee44554a488a977e10c9ea2a23c917c2f9999e4b11"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/07-component.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/07-component.f3d",
+      "location": "campaign",
+      "sha256": "3ee6908f9a99dc02bd03cac9ddaa89fbf955b10131b65455a67b1d856047bad4"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/08-body.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/08-body.f3d",
+      "location": "campaign",
+      "sha256": "db374973e9f50f8c91ce0af4f1ef5a6a7b706371e1a76e24ff8828fe59ec4d17"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/09-feature.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/09-feature.f3d",
+      "location": "campaign",
+      "sha256": "7d76fbaaa5d07bb587a9036016f36ade6ff02785d7079051870cc239c61b834d"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/10-mixed-owners.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/10-mixed-owners.f3d",
+      "location": "campaign",
+      "sha256": "ee5262263d3dda4177074c2e58c327976762db1669d341727760833eff13f14f"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/11-mixed-delete-all.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/11-mixed-delete-all.f3d",
+      "location": "campaign",
+      "sha256": "7343f47fe17ae05cdbd8352f802523811ecf623783da18fe401b41c3e0268c72"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/12-independent-unicode.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/12-independent-unicode.f3d",
+      "location": "campaign",
+      "sha256": "a3ec47196d2ab430aa53bea7ddc928f8dc173bed9fd3bb454ccfb214100982bf"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/13-independent-repeated-key.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/13-independent-repeated-key.f3d",
+      "location": "campaign",
+      "sha256": "10aa872219e230f812056081cb4d5ece80146d00c83644bed2fe75caa4400ec3"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionAttributes/Corpus/14-component-two-groups.f3d",
+      "label": "re/CadCampaign20261204/FusionAttributes/Corpus/14-component-two-groups.f3d",
+      "location": "campaign",
+      "sha256": "234b4026d68b33bcefa6213ffadb4e31472cb92e1528e50f9434bf5d0627374c"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/ChamferBaseline.f3d",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/ChamferBaseline.f3d",
+      "location": "campaign",
+      "sha256": "928a87a7f6c8fe9d5576d745cb5421194da76b3b35077347c1c175a050854b11"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+      "location": "campaign",
+      "sha256": "b930f38b8b70a3b9d87a133f4343c3a1aaaa05fd679e8406f7c8247236c46877"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceYMm.f3d",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceYMm.f3d",
+      "location": "campaign",
+      "sha256": "4ab716f36c4ecc2abf9549ad69dc6a377145358c30a52a26cc503bfd0acab7b1"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+      "location": "campaign",
+      "sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+      "location": "campaign",
+      "sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+      "location": "campaign",
+      "sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+      "location": "campaign",
+      "sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+      "location": "campaign",
+      "sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearBaseline.f3d",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearBaseline.f3d",
+      "location": "campaign",
+      "sha256": "fceb4d7d4c1ca62000746bd95adaaf551457ba656b78f22500b11bb69b86c149"
+    },
+    {
+      "file": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearEditCount.f3d",
+      "label": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearEditCount.f3d",
+      "location": "campaign",
+      "sha256": "c1160dd07cf81d2cbebc59171dc0cd6dcac6af50340ee7a8e4c2bd480bfb023a"
+    },
+    {
+      "file": "re/Fusion/LocalOracle/ActSlack/Saves/FreshFirst.f3d",
+      "label": "re/Fusion/LocalOracle/ActSlack/Saves/FreshFirst.f3d",
+      "location": "campaign",
+      "sha256": "a13f790b730c7db6d487ca361b391047db903329b4abe6317ec475571aa0bb58"
+    },
+    {
+      "file": "re/Fusion/LocalOracle/ActSlack/Saves/FreshSecond.f3d",
+      "label": "re/Fusion/LocalOracle/ActSlack/Saves/FreshSecond.f3d",
+      "location": "campaign",
+      "sha256": "753d02cb3340968041a35a7c5d1ed9cf357bd5c48d6026d56ae433dacf698b8e"
+    },
+    {
+      "file": "re/Fusion/LocalOracle/ActSlack/Saves/FreshReopened.f3d",
+      "label": "re/Fusion/LocalOracle/ActSlack/Saves/FreshReopened.f3d",
+      "location": "campaign",
+      "sha256": "e122fee14996b2559d352ac115372bdd6123cbe55ac9532f0dc5e6b26d6b6a60"
+    },
+    {
+      "file": "re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "label": "re/Fusion/LocalOracle/ActSlack/Saves/PlaneFirst.f3d",
+      "location": "campaign",
+      "sha256": "0933e4de12d010d80b359fc6b78a9528be24abdac3098ee95fa4562e7b197b72"
+    },
+    {
+      "file": "re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "label": "re/Fusion/LocalOracle/ActSlack/Saves/PlaneSecond.f3d",
+      "location": "campaign",
+      "sha256": "73112eb2fd4b93571e49f8516a7d84cabf4dde502b11f9656922994dff184873"
+    },
+    {
+      "file": "re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "label": "re/Fusion/LocalOracle/ActSlack/Saves/PlaneReopened.f3d",
+      "location": "campaign",
+      "sha256": "e199835505e2c41273f430698bc1c7075d84178885833a381708698bf79f4e45"
+    },
+    {
+      "file": "re/Fusion/LocalOracle/Authored/vendor_authored_parameter.f3d",
+      "label": "re/Fusion/LocalOracle/Authored/vendor_authored_parameter.f3d",
+      "location": "campaign",
+      "sha256": "98cd0b822e3ca4e23255ce5d2723eb3dfda3c8e63793b945ef1bd37e37c89949"
+    },
+    {
+      "file": "re/Fusion/LocalOracle/Authored/vendor_fresh_parameter.f3d",
+      "label": "re/Fusion/LocalOracle/Authored/vendor_fresh_parameter.f3d",
+      "location": "campaign",
+      "sha256": "40f99790a141f2b8538aa46f44f56f7ebe74c3b8e30ec850937d01fd401af506"
+    },
+    {
+      "file": "re/Fusion/LocalOracle/Authored/vendor_production_parameter.f3d",
+      "label": "re/Fusion/LocalOracle/Authored/vendor_production_parameter.f3d",
+      "location": "campaign",
+      "sha256": "50a0f9f58e6f0895c92ae84855f4b7234c5afff17c438d9128873da9a5cf5c17"
+    },
+    {
+      "file": "re/Fusion/LocalOracle/PublicAdapter/vendor_parameterEdited.f3d",
+      "label": "re/Fusion/LocalOracle/PublicAdapter/vendor_parameterEdited.f3d",
+      "location": "campaign",
+      "sha256": "42a5b2dd2f1fe47588b9a7e3296c6c90ed5a79028b159c2d8b4f23d0eab15697"
+    },
+    {
+      "file": "re/Fusion/Reconstruction/ContainerAuthoring/BrowserBindings/AuthoredParameter.f3d",
+      "label": "re/Fusion/Reconstruction/ContainerAuthoring/BrowserBindings/AuthoredParameter.f3d",
+      "location": "campaign",
+      "sha256": "f6e92a059e3e9db0c914f93b17191d6019fc34b5cd321e97ee83a3c75ab813c6"
+    },
+    {
+      "file": "re/Fusion/Reconstruction/ContainerAuthoring/FreshParameter/AuthoredParameter.f3d",
+      "label": "re/Fusion/Reconstruction/ContainerAuthoring/FreshParameter/AuthoredParameter.f3d",
+      "location": "campaign",
+      "sha256": "126dc166545a8c9156d6492d4b0913c675c7bf56aaa2fe33493dde03c05ae970"
+    },
+    {
+      "file": "re/Fusion/LocalOracle/Authored/ProductionParameter.f3d",
+      "label": "re/Fusion/LocalOracle/Authored/ProductionParameter.f3d",
+      "location": "campaign",
+      "sha256": "2ffcaf982519c106fa900192451b665828974f6192f4d84b879c123b3e80f997"
+    },
+    {
+      "file": "re/Fusion/LocalOracle/PublicAdapter/parameter.reemit.f3d",
+      "label": "re/Fusion/LocalOracle/PublicAdapter/parameter.reemit.f3d",
+      "location": "campaign",
+      "sha256": "11c175f89ad9677816cf4c21b0f8d7f1abb179444109d4bb120200a6bdecff07"
+    },
+    {
+      "file": "ActContrast-00-current.f3d",
+      "label": "00-current",
+      "location": "native-external",
+      "sha256": "f47f06f09e33e9e219fe6c0994d1ed3865b406ee00630e95aaa5dc1aac00ad15"
+    },
+    {
+      "file": "ActContrast-01-noop.f3d",
+      "label": "01-noop",
+      "location": "native-external",
+      "sha256": "dfd198e37c52d4cf47cd88fdd309961fb79c9baec14ad3a4dda09cbe90115c47"
+    },
+    {
+      "file": "ActContrast-02-value-edit.f3d",
+      "label": "02-value-edit",
+      "location": "native-external",
+      "sha256": "ff776af75f4223f17499742aaed3d6f0902f8a7e5065229800d386dcab2e5819"
+    },
+    {
+      "file": "ActContrast-03-restored.f3d",
+      "label": "03-restored",
+      "location": "native-external",
+      "sha256": "30ac62248f916f583572d6e8ea4d8221a1b0dd125caf28bc1d2398d0d90bd1b2"
+    },
+    {
+      "file": "ActContrast-04-restored-reopened.f3d",
+      "label": "04-restored-reopened",
+      "location": "native-external",
+      "sha256": "bca39bb21048e04b6480bb57aca5ff6278fb19aa91a692d9addad55a6c5632f7"
+    }
+  ],
+  "native_pairs": [
+    {
+      "after": "01-noop",
+      "before": "00-current"
+    },
+    {
+      "after": "02-value-edit",
+      "before": "01-noop"
+    },
+    {
+      "after": "03-restored",
+      "before": "02-value-edit"
+    },
+    {
+      "after": "04-restored-reopened",
+      "before": "03-restored"
+    }
+  ],
+  "reader_revision": "017d714975000a2602dd724942d94bc57c4489c2",
+  "schema": 1,
+  "stage": "final typed ACT record owner boundary; not tail byte semantics",
+  "status": "InProgress",
+  "task_id": "CadCampaignFusionActTail"
+}

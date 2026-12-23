@@ -1,0 +1,418 @@
+{
+  "tested_revision": "e3002004a26a7f18302f285f0cf81eade7b4c140",
+  "runtime": "macOS CPython3.14.6 pytest9.1.1",
+  "command": "uv sync --frozen --extra dev --python 3.14; uv run --no-sync --python 3.14 pytest tests/Policy/ReviewBundle/BundleTests.py tests/Policy/ReviewPublication/BudgetNoticeTests.py tests/Policy/GeneratedCoverage/GeneratedBudgetTests.py tests/Policy/Scheduling/SchedulerFlowTests.py tests/Policy/InlinePhaseTests.py",
+  "passed": 75,
+  "failed": 0,
+  "seconds": 147.64,
+  "junit_sha256": "cd3704e6b7faa658b0c12176fa99940aaaa17ebc5b6f44cbde53270131340554",
+  "cases": [
+    {
+      "module": "tests.Policy.ReviewBundle.BundleTests",
+      "name": "CheckBundle",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.ReviewBundle.BundleTests",
+      "name": "CheckScoped",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.ReviewPublication.BudgetNoticeTests",
+      "name": "CheckBudgetNote[daily]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.ReviewPublication.BudgetNoticeTests",
+      "name": "CheckBudgetNote[review]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.ReviewPublication.BudgetNoticeTests",
+      "name": "CheckBudgetNote[runtime]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.ReviewPublication.BudgetNoticeTests",
+      "name": "CheckBudgetNote[missing]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.GeneratedCoverage.GeneratedBudgetTests",
+      "name": "CheckPlanBudget",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-new]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-audit]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-previous]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-previous-minimum]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-live]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-team]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-single]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-team-macos]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-legacy]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-uncontrolled]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-five]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-minimum]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-wait]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-rules-error]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-invalid]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[budget-error]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[admit-empty]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[admit-busy]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[admit-stale]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[admit-timeout]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[admit-error]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[lanes-a]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[lanes-b]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[lanes-c]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[lanes-d]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[lanes-pull]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[lanes-missing]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.Scheduling.SchedulerFlowTests",
+      "name": "CheckScheduler[lanes-error]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[pull-PythonQuality]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[pull-PythonSteering]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[pull-PathPolicies]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[pull-RationaleComments]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[pull-ExplicitImports]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[pull-SteeringSync]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[pull-WorkflowPins]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[pull-WorkflowQuality]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[queue-PythonQuality]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[queue-PythonSteering]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[queue-PathPolicies]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[queue-RationaleComments]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[queue-ExplicitImports]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[queue-SteeringSync]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[queue-WorkflowPins]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[queue-WorkflowQuality]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[legacy-PythonQuality]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[legacy-PythonSteering]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[legacy-PathPolicies]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[legacy-RationaleComments]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[legacy-ExplicitImports]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[legacy-SteeringSync]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[legacy-WorkflowPins]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[legacy-WorkflowQuality]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[denied-PythonQuality]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[denied-PythonSteering]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[denied-PathPolicies]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[denied-RationaleComments]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[denied-ExplicitImports]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[denied-SteeringSync]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[denied-WorkflowPins]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[denied-WorkflowQuality]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[invalid-PythonQuality]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[invalid-PythonSteering]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[invalid-PathPolicies]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[invalid-RationaleComments]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[invalid-ExplicitImports]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[invalid-SteeringSync]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[invalid-WorkflowPins]",
+      "passed": true
+    },
+    {
+      "module": "tests.Policy.InlinePhaseTests",
+      "name": "CheckInlineFlow[invalid-WorkflowQuality]",
+      "passed": true
+    }
+  ],
+  "production_context": "AfterContext.json",
+  "production_input_complete": true,
+  "production_context_encoded_bytes": 877187,
+  "verified_generated_receipts": 2,
+  "final_links_bytes": 154132,
+  "formatting": {
+    "tool": "Prettier3.6.2 through temporary pnpm10.24.0",
+    "passed": [
+      "Documentation/Planning/Links.json",
+      "Documentation/Planning/README.md",
+      "Documentation/Changes/Planning/CanonicalTaskClaimInputs.md",
+      "Documentation/Gotchas/Research/Planning/DuplicatedTaskRegistersExceedSourceLimit.md",
+      "Documentation/Changes/Research/Capture/CaptureControllerCompileVerification.md",
+      "Documentation/Gotchas/Research/Workers/SolidWorks/Compile/InteropPreloadBeforeCaptureTypeLoad.md"
+    ]
+  },
+  "policy_checks": {
+    "git_diff_check": true,
+    "tracked_vendor_binary_guard": true,
+    "exact_task_value_restoration": true,
+    "all_scope_links_dependencies_schedules_unchanged": true,
+    "all24_compiled_or_parsed_source_hashes_unchanged": true
+  },
+  "native_actions": 0,
+  "native_compile_repeated": false,
+  "unit_tests_added": 0,
+  "reviewer_model_policy_budget_test_or_ci_configuration_changed": false,
+  "setup_history": [
+    "initial invocation lacked the pytest optional extra and did not launch tests",
+    "synchronized the unchanged frozen dev extra matching CI before successful execution"
+  ],
+  "remote_evidence": "current accepted-head PR checks and configured approval remain separate; no queue enrollment"
+}

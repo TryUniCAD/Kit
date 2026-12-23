@@ -30,10 +30,16 @@ def ReadResolvedMut(
     *,
     UsageValue: BodyUsage | None = None,
     PartRelations: bool = False,
+    ReadSource: bool = False,
     NodeMaker: Callable[[RuntimeClass | ExternalClass], ArchiveNode] | None = None,
 ) -> ResolvedGraph:
     ContextValue = MakeResolvedCtx(
-        VersionValue, SeedValue, LinkContext, UsageValue, PartRelations=PartRelations
+        VersionValue,
+        SeedValue,
+        LinkContext,
+        UsageValue,
+        PartRelations=PartRelations,
+        ReadSource=ReadSource,
     )
     Cursor = BinaryReader(BufferValue)
     BaseValue = Cursor.ReadUnsigned(4)

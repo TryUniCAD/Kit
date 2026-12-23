@@ -1,0 +1,757 @@
+{
+  "cases": [
+    {
+      "id": "00-empty",
+      "split": "discovery",
+      "owner": "document",
+      "owner_object_type": "adsk::fusion::FusionDocument",
+      "attributes_authored": [],
+      "archive": {
+        "file": "00-empty.f3d",
+        "sha256": "ffca5d42506e8fbcb2c566c045ac92cebf0cac3e102af1f8b8649d80466c54dd",
+        "size_bytes": 68997
+      },
+      "attributes_reopened": [],
+      "status": "completed"
+    },
+    {
+      "id": "01-ascii",
+      "split": "discovery",
+      "owner": "document",
+      "owner_object_type": "adsk::fusion::FusionDocument",
+      "attributes_authored": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "alpha-17",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "archive": {
+        "file": "01-ascii.f3d",
+        "sha256": "06976a54eddac3346a3478b959df64c7f990f46443aadfbaea370367488105f7",
+        "size_bytes": 69219
+      },
+      "attributes_reopened": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "alpha-17",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "02-unicode",
+      "split": "discovery",
+      "owner": "document",
+      "owner_object_type": "adsk::fusion::FusionDocument",
+      "attributes_authored": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "\u00e9\u6f22\u5b57\nline-two",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "archive": {
+        "file": "02-unicode.f3d",
+        "sha256": "cbec1f7bec415b0fa21e8257e6561493f497b258e6ab725adcd047540a2f3a68",
+        "size_bytes": 69270
+      },
+      "attributes_reopened": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "\u00e9\u6f22\u5b57\nline-two",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "03-empty-value",
+      "split": "discovery",
+      "owner": "document",
+      "owner_object_type": "adsk::fusion::FusionDocument",
+      "attributes_authored": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "archive": {
+        "file": "03-empty-value.f3d",
+        "sha256": "1bd1dbb18b9be42fbcbca3d144531fe0db9bfdaae8b6bc5fbd930cc7ea396b90",
+        "size_bytes": 69383
+      },
+      "attributes_reopened": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "04-two-names",
+      "split": "discovery",
+      "owner": "document",
+      "owner_object_type": "adsk::fusion::FusionDocument",
+      "attributes_authored": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "alpha-17",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        },
+        {
+          "group": "KitAttrProbe",
+          "name": "SecondLonger",
+          "value": "beta-29",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "archive": {
+        "file": "04-two-names.f3d",
+        "sha256": "def77cc6a54bbe1c5a9131cace07a5991a3a2c266e35e7cf00e92a53d53efda3",
+        "size_bytes": 69426
+      },
+      "attributes_reopened": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "alpha-17",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        },
+        {
+          "group": "KitAttrProbe",
+          "name": "SecondLonger",
+          "value": "beta-29",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "05-two-groups",
+      "split": "discovery",
+      "owner": "document",
+      "owner_object_type": "adsk::fusion::FusionDocument",
+      "attributes_authored": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "alpha-17",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        },
+        {
+          "group": "OtherProbe",
+          "name": "First",
+          "value": "beta-29",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "archive": {
+        "file": "05-two-groups.f3d",
+        "sha256": "ddc3e7420fc4203cc79e22e24b00cb7e12ef864c85adcb918c80ddfd83540e8d",
+        "size_bytes": 69329
+      },
+      "attributes_reopened": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "alpha-17",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        },
+        {
+          "group": "OtherProbe",
+          "name": "First",
+          "value": "beta-29",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "06-delete",
+      "split": "discovery",
+      "owner": "document",
+      "owner_object_type": "adsk::fusion::FusionDocument",
+      "attributes_authored": [
+        {
+          "group": "KitAttrProbe",
+          "name": "SecondLonger",
+          "value": "beta-29",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "archive": {
+        "file": "06-delete.f3d",
+        "sha256": "9c9c1e7398953122c97ff6ee44554a488a977e10c9ea2a23c917c2f9999e4b11",
+        "size_bytes": 69396
+      },
+      "attributes_reopened": [
+        {
+          "group": "KitAttrProbe",
+          "name": "SecondLonger",
+          "value": "beta-29",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "07-component",
+      "split": "discovery",
+      "owner": "component",
+      "owner_object_type": "adsk::fusion::Component",
+      "attributes_authored": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "alpha-17",
+          "parent_object_type": "adsk::fusion::Component"
+        }
+      ],
+      "archive": {
+        "file": "07-component.f3d",
+        "sha256": "3ee6908f9a99dc02bd03cac9ddaa89fbf955b10131b65455a67b1d856047bad4",
+        "size_bytes": 69201
+      },
+      "attributes_reopened": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "alpha-17",
+          "parent_object_type": "adsk::fusion::Component"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "08-body",
+      "split": "discovery",
+      "owner": "body",
+      "owner_object_type": "adsk::fusion::BRepBody",
+      "attributes_authored": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "alpha-17",
+          "parent_object_type": "adsk::fusion::BRepBody"
+        }
+      ],
+      "archive": {
+        "file": "08-body.f3d",
+        "sha256": "db374973e9f50f8c91ce0af4f1ef5a6a7b706371e1a76e24ff8828fe59ec4d17",
+        "size_bytes": 69408
+      },
+      "attributes_reopened": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "alpha-17",
+          "parent_object_type": "adsk::fusion::BRepBody"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "09-feature",
+      "split": "discovery",
+      "owner": "feature",
+      "owner_object_type": "adsk::fusion::ExtrudeFeature",
+      "attributes_authored": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "alpha-17",
+          "parent_object_type": "adsk::fusion::ExtrudeFeature"
+        }
+      ],
+      "archive": {
+        "file": "09-feature.f3d",
+        "sha256": "7d76fbaaa5d07bb587a9036016f36ade6ff02785d7079051870cc239c61b834d",
+        "size_bytes": 69196
+      },
+      "attributes_reopened": [
+        {
+          "group": "KitAttrProbe",
+          "name": "First",
+          "value": "alpha-17",
+          "parent_object_type": "adsk::fusion::ExtrudeFeature"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "10-mixed-owners",
+      "split": "discovery",
+      "owner": "document",
+      "owner_object_type": "adsk::fusion::FusionDocument",
+      "additional_owner_attributes_authored": {
+        "component": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "component-53",
+            "parent_object_type": "adsk::fusion::Component"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "component-31",
+            "parent_object_type": "adsk::fusion::Component"
+          }
+        ],
+        "body": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "body-53",
+            "parent_object_type": "adsk::fusion::BRepBody"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "body-31",
+            "parent_object_type": "adsk::fusion::BRepBody"
+          }
+        ],
+        "feature": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "feature-53",
+            "parent_object_type": "adsk::fusion::ExtrudeFeature"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "feature-31",
+            "parent_object_type": "adsk::fusion::ExtrudeFeature"
+          }
+        ]
+      },
+      "attributes_authored": [
+        {
+          "group": "SharedGroup",
+          "name": "Second",
+          "value": "document-29",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        },
+        {
+          "group": "SharedGroup",
+          "name": "Shared",
+          "value": "document-17",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "archive": {
+        "file": "10-mixed-owners.f3d",
+        "sha256": "ee5262263d3dda4177074c2e58c327976762db1669d341727760833eff13f14f",
+        "size_bytes": 70031
+      },
+      "attributes_reopened": [
+        {
+          "group": "SharedGroup",
+          "name": "Second",
+          "value": "document-29",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        },
+        {
+          "group": "SharedGroup",
+          "name": "Shared",
+          "value": "document-17",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "additional_owner_attributes_reopened": {
+        "component": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "component-53",
+            "parent_object_type": "adsk::fusion::Component"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "component-31",
+            "parent_object_type": "adsk::fusion::Component"
+          }
+        ],
+        "body": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "body-53",
+            "parent_object_type": "adsk::fusion::BRepBody"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "body-31",
+            "parent_object_type": "adsk::fusion::BRepBody"
+          }
+        ],
+        "feature": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "feature-53",
+            "parent_object_type": "adsk::fusion::ExtrudeFeature"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "feature-31",
+            "parent_object_type": "adsk::fusion::ExtrudeFeature"
+          }
+        ]
+      },
+      "status": "completed"
+    },
+    {
+      "id": "11-mixed-delete-all",
+      "split": "discovery",
+      "owner": "document",
+      "owner_object_type": "adsk::fusion::FusionDocument",
+      "additional_owner_attributes_authored": {
+        "component": [],
+        "body": [],
+        "feature": []
+      },
+      "attributes_authored": [],
+      "archive": {
+        "file": "11-mixed-delete-all.f3d",
+        "sha256": "7343f47fe17ae05cdbd8352f802523811ecf623783da18fe401b41c3e0268c72",
+        "size_bytes": 69038
+      },
+      "attributes_reopened": [],
+      "additional_owner_attributes_reopened": {
+        "component": [],
+        "body": [],
+        "feature": []
+      },
+      "status": "completed"
+    },
+    {
+      "id": "12-independent-unicode",
+      "split": "holdout",
+      "owner": "document",
+      "owner_object_type": "adsk::fusion::FusionDocument",
+      "additional_owner_attributes_authored": {
+        "component": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "component-53",
+            "parent_object_type": "adsk::fusion::Component"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "component-31",
+            "parent_object_type": "adsk::fusion::Component"
+          }
+        ],
+        "body": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "body-53",
+            "parent_object_type": "adsk::fusion::BRepBody"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "body-31",
+            "parent_object_type": "adsk::fusion::BRepBody"
+          }
+        ],
+        "feature": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "feature-53",
+            "parent_object_type": "adsk::fusion::ExtrudeFeature"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "feature-31",
+            "parent_object_type": "adsk::fusion::ExtrudeFeature"
+          }
+        ]
+      },
+      "attributes_authored": [
+        {
+          "group": "OtherReserve",
+          "name": "LongName-2039",
+          "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        },
+        {
+          "group": "R\u00e9serve\u6f22",
+          "name": "LongName-2039",
+          "value": "reserved-\ud801\udc37\n\u03bb",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "archive": {
+        "file": "12-independent-unicode.f3d",
+        "sha256": "a3ec47196d2ab430aa53bea7ddc928f8dc173bed9fd3bb454ccfb214100982bf",
+        "size_bytes": 192119
+      },
+      "attributes_reopened": [
+        {
+          "group": "OtherReserve",
+          "name": "LongName-2039",
+          "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        },
+        {
+          "group": "R\u00e9serve\u6f22",
+          "name": "LongName-2039",
+          "value": "reserved-\ud801\udc37\n\u03bb",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "additional_owner_attributes_reopened": {
+        "component": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "component-53",
+            "parent_object_type": "adsk::fusion::Component"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "component-31",
+            "parent_object_type": "adsk::fusion::Component"
+          }
+        ],
+        "body": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "body-53",
+            "parent_object_type": "adsk::fusion::BRepBody"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "body-31",
+            "parent_object_type": "adsk::fusion::BRepBody"
+          }
+        ],
+        "feature": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "feature-53",
+            "parent_object_type": "adsk::fusion::ExtrudeFeature"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "feature-31",
+            "parent_object_type": "adsk::fusion::ExtrudeFeature"
+          }
+        ]
+      },
+      "status": "completed"
+    },
+    {
+      "id": "13-independent-repeated-key",
+      "split": "holdout",
+      "owner": "document",
+      "owner_object_type": "adsk::fusion::FusionDocument",
+      "additional_owner_attributes_authored": {
+        "component": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "component-53",
+            "parent_object_type": "adsk::fusion::Component"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "component-31",
+            "parent_object_type": "adsk::fusion::Component"
+          }
+        ],
+        "body": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "body-53",
+            "parent_object_type": "adsk::fusion::BRepBody"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "body-31",
+            "parent_object_type": "adsk::fusion::BRepBody"
+          }
+        ],
+        "feature": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "feature-53",
+            "parent_object_type": "adsk::fusion::ExtrudeFeature"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "feature-31",
+            "parent_object_type": "adsk::fusion::ExtrudeFeature"
+          }
+        ]
+      },
+      "attributes_authored": [
+        {
+          "group": "SharedGroup",
+          "name": "Distinct",
+          "value": "independent-document-71",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        },
+        {
+          "group": "SharedGroup",
+          "name": "Shared",
+          "value": "independent-document-43",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "archive": {
+        "file": "13-independent-repeated-key.f3d",
+        "sha256": "10aa872219e230f812056081cb4d5ece80146d00c83644bed2fe75caa4400ec3",
+        "size_bytes": 192151
+      },
+      "attributes_reopened": [
+        {
+          "group": "SharedGroup",
+          "name": "Distinct",
+          "value": "independent-document-71",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        },
+        {
+          "group": "SharedGroup",
+          "name": "Shared",
+          "value": "independent-document-43",
+          "parent_object_type": "adsk::fusion::FusionDocument"
+        }
+      ],
+      "additional_owner_attributes_reopened": {
+        "component": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "component-53",
+            "parent_object_type": "adsk::fusion::Component"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "component-31",
+            "parent_object_type": "adsk::fusion::Component"
+          }
+        ],
+        "body": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "body-53",
+            "parent_object_type": "adsk::fusion::BRepBody"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "body-31",
+            "parent_object_type": "adsk::fusion::BRepBody"
+          }
+        ],
+        "feature": [
+          {
+            "group": "SharedGroup",
+            "name": "Second",
+            "value": "feature-53",
+            "parent_object_type": "adsk::fusion::ExtrudeFeature"
+          },
+          {
+            "group": "SharedGroup",
+            "name": "Shared",
+            "value": "feature-31",
+            "parent_object_type": "adsk::fusion::ExtrudeFeature"
+          }
+        ]
+      },
+      "status": "completed"
+    },
+    {
+      "id": "14-component-two-groups",
+      "owner": "component",
+      "owner_object_type": "adsk::fusion::Component",
+      "attributes_authored": [
+        {
+          "group": "FirstGroup",
+          "name": "SecondName",
+          "value": "beta-47",
+          "parent_object_type": "adsk::fusion::Component"
+        },
+        {
+          "group": "FirstGroup",
+          "name": "Shared",
+          "value": "alpha-31",
+          "parent_object_type": "adsk::fusion::Component"
+        },
+        {
+          "group": "SecondGroup",
+          "name": "Shared",
+          "value": "gamma-71",
+          "parent_object_type": "adsk::fusion::Component"
+        }
+      ],
+      "attributes_reopened": [
+        {
+          "group": "FirstGroup",
+          "name": "SecondName",
+          "value": "beta-47",
+          "parent_object_type": "adsk::fusion::Component"
+        },
+        {
+          "group": "FirstGroup",
+          "name": "Shared",
+          "value": "alpha-31",
+          "parent_object_type": "adsk::fusion::Component"
+        },
+        {
+          "group": "SecondGroup",
+          "name": "Shared",
+          "value": "gamma-71",
+          "parent_object_type": "adsk::fusion::Component"
+        }
+      ],
+      "archive": {
+        "file": "14-component-two-groups.f3d",
+        "sha256": "234b4026d68b33bcefa6213ffadb4e31472cb92e1528e50f9434bf5d0627374c",
+        "size_bytes": 69391
+      },
+      "status": "completed",
+      "split": "qualification",
+      "original_native_split": "discovery",
+      "qualification_boundary": "additional two group contrast after original fourteen case freeze; not a new heldout"
+    }
+  ],
+  "publication": "exact public API attribute values and archive hashes; raw native reports remain independently hash-bound in EvidenceIndex.json"
+}

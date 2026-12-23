@@ -1,6 +1,7 @@
 from collections.abc import Mapping, MutableMapping
 
 from convert.adapters.solidworks.Archive.Bodies.BodyReport import GetBodyReport
+from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
 from convert.adapters.solidworks.Archive.Bodies.BodyUsage import BodyUsage
 from convert.adapters.solidworks.Archive.Bodies.BodyWriter import BodyWriter
 from convert.adapters.solidworks.Archive.Bodies.NormalizeCount import NormalizeCount
@@ -27,10 +28,20 @@ def WriteResolMut(
     *,
     UsageValue: BodyUsage | None = None,
     PartRelations: bool = False,
+    WriteSource: bool = False,
 ) -> tuple[bytes, ResolvedGraph]:
     ContextValue = MakeResolvedCtx(
-        VersionValue, SeedValue, LinkContext, UsageValue, PartRelations=PartRelations
+        VersionValue,
+        SeedValue,
+        LinkContext,
+        UsageValue,
+        PartRelations=PartRelations,
+        ReadSource=WriteSource,
     )
+    if ContextValue.FlagsValue["cmgr_f658"] != int(WriteSource):
+        raise BodyUnsupported(
+            "ordinary resolved graph has an unsupported manager suffix"
+        )
     _ = NormalizeCount(len(RootsValue), "")
     WriterValue = BodyWriter(
         ArchiveMaps(SeedValue.CounterValue, SeedValue), ContextValue, WriteBodyMut

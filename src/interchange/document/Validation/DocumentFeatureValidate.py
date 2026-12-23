@@ -1,11 +1,13 @@
 from interchange.document.Validation.Offsets.OffsetGraphErrs import OffsetGraphErrs
 from interchange.document.Validation.Cuts.GetCutHistErrs import GetCutHistErrs
+from interchange.document.Validation.Fillets.FilletGraphErrs import FilletGraphErrs
 from typing import Mapping as TypeMap
 
 from interchange.document.Models.DocumentModel import (  # lgtm[py/cyclic-import]
     CadDocument,
 )
 from interchange.document.Validation.DocumentDefValidate import GetDefErrors
+from interchange.document.Validation.OffsetPlaneGraph import GetOffsetGraph
 from interchange.document.Validation.StepLinkValidate import GetStepErrors
 from interchange.Features.Axes.AxisExtentConfig import MakeAxisView
 from interchange.Features.Axes.BoundPlaneAxis import BoundPlaneAxis
@@ -40,7 +42,15 @@ def GetFeatureErrs(
     )
     Features = {Value.id: Value for Value in DocumentValue.feature_timeline}
     for FeatureValue in DocumentValue.feature_timeline:
+        ErrorValues.extend(
+            GetOffsetGraph(FeatureValue, Features, DocumentValue.configurations)
+        )
         ErrorValues.extend(GetCutHistErrs(FeatureValue, Features))
+        ErrorValues.extend(
+            FilletGraphErrs(
+                FeatureValue, DocumentValue, Features, Parameters, Selections
+            )
+        )
         ErrorValues.extend(
             OffsetGraphErrs(
                 FeatureValue,

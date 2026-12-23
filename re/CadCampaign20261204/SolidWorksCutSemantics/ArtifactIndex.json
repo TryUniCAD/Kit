@@ -1,0 +1,126 @@
+{
+  "files": [
+    {
+      "bytes": 1830,
+      "path": "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksCutBaseCreator.md",
+      "sha256": "46a6f7457533b6a94608bc116935964ad429ec347f6f3fcf28048df81f0aab36"
+    },
+    {
+      "bytes": 1427,
+      "path": "Documentation/Gotchas/Conversion/Solidworks/Readers/CutFaceSupportCanFollowBodyCreation.md",
+      "sha256": "eb45f0075cf2ae006cf615b2897f2fba92069ed1a43e879a263fe037a18470d1"
+    },
+    {
+      "bytes": 1394,
+      "path": "Documentation/Gotchas/Conversion/Solidworks/Readers/CutReverseFlagUsesInwardSketchDirection.md",
+      "sha256": "e5998d4bb5486cce018561332ab86a774f38342107b2a48dcb5e2f644ad25923"
+    },
+    {
+      "bytes": 1377956,
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/Evidence/BaselineReport.json",
+      "sha256": "02f64a2847844cd837b2ed096d888f31ad84d8b9a096b4a20d0c6eecbcee5e23"
+    },
+    {
+      "bytes": 2572,
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/Evidence/LocalChecks.json",
+      "sha256": "2e943fc503b02a4cb7b7d26ed582bc5368b4e025d579971bd4e9199dccaf9bae"
+    },
+    {
+      "bytes": 1759,
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/Evidence/ProcessChecks.json",
+      "sha256": "47a50d0b45cb19455ebb1a5c67f9e8172b9f20ba057dffec5cc6c5ec0f7677d7"
+    },
+    {
+      "bytes": 291,
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/Evidence/Receipt.json",
+      "sha256": "f4509ae8c9aa8bff26ae4daa31eecd0ede71e9161c281a222dfaec1e65e8d9f2"
+    },
+    {
+      "bytes": 1378628,
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/Evidence/RepairedReport.json",
+      "sha256": "dd8b322263d86aa989c7c980022437ffd0a51a6f903966abb7aaf4b3dcd90b74"
+    },
+    {
+      "bytes": 517086,
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/Evidence/SourcePins.json",
+      "sha256": "c2d773c5ef71e6e33300231e693ecb3d0f8826a42d5c4dfe253c64c7e3815741"
+    },
+    {
+      "bytes": 4548,
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/Handoff.md",
+      "sha256": "2f6a0e06d24022cf81d6087f36119b369270de0981fdb23dd2bdcaddf234262f"
+    },
+    {
+      "bytes": 2583,
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/InputScope.json",
+      "sha256": "502fdf6ec24beb76fa49c45d55c7e428b44b8d28323087ee8be8900c238e4b85"
+    },
+    {
+      "bytes": 1496052,
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/NativeTruth.json",
+      "sha256": "2b4387e82e212d11af30666b10d6c0b3da9e8f759f041188428cdbcc5d22261c"
+    },
+    {
+      "bytes": 4832,
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/ProcessChecks.py",
+      "sha256": "4feab175b90c90dc7276922f3ef2cfe0963189d818c71e91d2b207402093e5df"
+    },
+    {
+      "bytes": 9790,
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/README.md",
+      "sha256": "feca3a3ee82e71f683ff2a234849e08e8e2088ae677e777783f9cbdb31ec718e"
+    },
+    {
+      "bytes": 26915,
+      "path": "re/CadCampaign20261204/SolidWorksCutSemantics/Verify.py",
+      "sha256": "fc1173d7722900099a87743fcba348de5d043f97202d9c3c3c0fb264ebe84ed5"
+    },
+    {
+      "bytes": 1919,
+      "path": "src/convert/adapters/solidworks/Core/Cut/CutBaseBoss.py",
+      "sha256": "bd7e19f4a086ffa780d43f845235963bf7a8b1cccb3a583b9240b14fed867c89"
+    },
+    {
+      "bytes": 4662,
+      "path": "src/convert/adapters/solidworks/Core/Cut/CutOpProjection.py",
+      "sha256": "ed1c18ed9e2b7c974b4721efb9958dabb142fee36a22f5ad3b8aec8be69eaf71"
+    },
+    {
+      "bytes": 8323,
+      "path": "src/convert/adapters/solidworks/Core/Cut/FaceProjection.py",
+      "sha256": "72c8f6cc6e2e1ac93f27b3a2e734ab18d6aa13a30556b13a24191361a5252b40"
+    },
+    {
+      "bytes": 1772,
+      "path": "tests/Convert/Integration/Solidworks/CutHistory/CutHistoryDamage.py",
+      "sha256": "14e707ffa1c75d30f18a8d3e83eaccff8b731e908d4cfdfcc29e3e3ab9fb6d53"
+    },
+    {
+      "bytes": 2294,
+      "path": "tests/Convert/Integration/Solidworks/CutHistory/CutHistoryGuardTests.py",
+      "sha256": "e6534f374de0e060c7b15c9d314bc77b5d26c5c93b0c324e70cc7a07511af628"
+    },
+    {
+      "bytes": 2974,
+      "path": "tests/Convert/Integration/Solidworks/CutHistory/CutHistoryReadTests.py",
+      "sha256": "35311406560bd3b7697264824dd1fbe9df08cf3433a18ee7b14b13192c287980"
+    },
+    {
+      "bytes": 2914,
+      "path": "tests/Convert/Solidworks/Core/CircleOnly/CircleRefuseTests.py",
+      "sha256": "7d6f3f16768858208125d1e7d98c8970d2e85ec43d5b982e184dd13d1beaa2b4"
+    },
+    {
+      "bytes": 7772,
+      "path": "tests/Convert/Solidworks/Core/FirstBossOperation/FirstBossOperationTests.py",
+      "sha256": "fbba5208e2c24a46004904d667a2db5ad13753671931c52c7323d98a82588bfb"
+    }
+  ],
+  "fully_decoded_features": 0,
+  "native_calls": 0,
+  "owner": "/root/sw_semantic_correlate",
+  "raw_private_cad_published": false,
+  "schema": 1,
+  "scope": "complete-proof first body creation in admitted two-operation P04 histories",
+  "vendor_software_published": false
+}

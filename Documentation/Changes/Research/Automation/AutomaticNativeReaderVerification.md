@@ -63,6 +63,9 @@ Changed source code, reused processes, and changed application builds also inval
 Missing decoded measurements cannot pass comparison.
 An unavailable API returns setup instructions and leaves verification incomplete.
 
+The SOLIDWORKS collector distinguishes methods from values returned by dynamic
+dispatch. See the [verification dispatch correction](../Workers/SolidWorks/Verification/SolidWorksVerificationDispatch.md).
+
 | Reader exit status | Meaning                                                  |
 | ------------------ | -------------------------------------------------------- |
 | `0`                | Decoding and requested native reader verification passed |
@@ -83,6 +86,10 @@ The installed developer CLI supplies that option automatically.
 Production conversion does not import or invoke these research oracles.
 
 ## Scope and limitations
+
+SOLIDWORKS uses an explicit [semantic projection](SolidWorksSemanticProjection.md) between archive labels and API inventories.
+It retains authored tree order and support bindings while representing shared sketch endpoints consistently.
+Unknown features, missing entities, changed operands and ambiguous identities remain failures.
 
 The report identifies its scope as `native_source_reader_verification`.
 It compares decoded source documents with their own application observations.

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "source_revision": "6b34384f5fca73e571fd0381d47686fc9f9676fe",
+  "sdk_source_roster_digest": "197f14e3908ca093e7a0c6fc048ae5f4a94c2132ed41e3275ef28110791228ed",
+  "report_sha256": "12e2405f42a8beaa30b5a25885c9d39a084d62ab945146625c3309daa9e335db",
+  "parallel_workers": 4,
+  "strict": {
+    "admitted": 2,
+    "rejected": 16,
+    "reader_errors": 0,
+    "admitted_inputs": [
+      "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+      "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d"
+    ],
+    "exit_code_each_shard": 3
+  },
+  "strict_first_fallback": {
+    "strict": 2,
+    "partial": 16,
+    "rejected": 0,
+    "reader_errors": 0,
+    "decoded_documents_with_receipts": 18
+  },
+  "original_inputs_preserved": true,
+  "native_calls": 0,
+  "portable_complete": false,
+  "completed_features": 0,
+  "decoded_output_custody": "external /private/tmp/KitFusionScaleAcceptedReplay20261204; receipts preserve qualification markers; full strict Move/Scale documents attached in dedicated stages"
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "base_revision": "32797e732f19658ae9aeb2e5c13068b8864ed8e6",
+  "source_state": "working tree hashes authoritative; root owns commit",
+  "command": ".venv/bin/python -m pytest tests/Convert/Api/ScaleNativeTests.py tests/Convert/Api/ApiFusionScaleTests.py -q --report-log=/private/tmp/KitFusionScaleStageProcess20261204.jsonl",
+  "exit_code": 0,
+  "passed": 14,
+  "duration_seconds": 2.49,
+  "checks": [
+    {
+      "nodeid": "tests/Convert/Api/ScaleNativeTests.py::CheckScaleLive[ScaleBodyBaseline.f3d-e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d-2.0-64000.0-11200.0]",
+      "outcome": "passed",
+      "duration_seconds": 0.08804295799927786
+    },
+    {
+      "nodeid": "tests/Convert/Api/ScaleNativeTests.py::CheckScaleLive[ScaleBodyEditScaleFactor.f3d-c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8-2.1-74088.0-12348.0]",
+      "outcome": "passed",
+      "duration_seconds": 0.06310370797291398
+    },
+    {
+      "nodeid": "tests/Convert/Api/ScaleNativeTests.py::CheckPickMarks[0-ScaleBodyBaseline.f3d-e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d-2.0-64000.0-11200.0]",
+      "outcome": "passed",
+      "duration_seconds": 0.03637037501903251
+    },
+    {
+      "nodeid": "tests/Convert/Api/ScaleNativeTests.py::CheckPickMarks[0-ScaleBodyEditScaleFactor.f3d-c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8-2.1-74088.0-12348.0]",
+      "outcome": "passed",
+      "duration_seconds": 0.03572162502678111
+    },
+    {
+      "nodeid": "tests/Convert/Api/ScaleNativeTests.py::CheckPickMarks[1-ScaleBodyBaseline.f3d-e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d-2.0-64000.0-11200.0]",
+      "outcome": "passed",
+      "duration_seconds": 0.03512320900335908
+    },
+    {
+      "nodeid": "tests/Convert/Api/ScaleNativeTests.py::CheckPickMarks[1-ScaleBodyEditScaleFactor.f3d-c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8-2.1-74088.0-12348.0]",
+      "outcome": "passed",
+      "duration_seconds": 0.0358040839782916
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleRead[tools-fda3948848f4/Scale.f3d-Factors0-Center0-46875-8125-1]",
+      "outcome": "passed",
+      "duration_seconds": 0.055521291971672326
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleRead[bodymodes-df9b7113539f/scale_uniform.f3d-Factors1-Center1-128625-15925-1]",
+      "outcome": "passed",
+      "duration_seconds": 0.05518891697283834
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleRead[bodymodes-df9b7113539f/scale_nonuniform.f3d-Factors2-Center2-36864-6912-1]",
+      "outcome": "passed",
+      "duration_seconds": 0.0558526249951683
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleRead[bodymodes-d696a14d5f0b/scale_holdout.f3d-Factors3-Center3-6591-2197-1]",
+      "outcome": "passed",
+      "duration_seconds": 0.05404608300887048
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleRead[bodyselections-62e42366c722/scale_two_bodies_point.f3d-Factors4-Center4-49392-8232-2]",
+      "outcome": "passed",
+      "duration_seconds": 0.07718874997226521
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleRead[scaleshellinputs-97ef1cfd19e4/scale_construction_point.f3d-Factors5-Center5-39546-7098-1]",
+      "outcome": "passed",
+      "duration_seconds": 0.05831062496872619
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleSwap",
+      "outcome": "passed",
+      "duration_seconds": 0.043953999993391335
+    },
+    {
+      "nodeid": "tests/Convert/Api/ApiFusionScaleTests.py::TestScaleVertex",
+      "outcome": "passed",
+      "duration_seconds": 0.027713666029740125
+    }
+  ],
+  "report_sha256": "543049ea105265271d9cfbe5d1a99c8317ab71a8a78827eb64d8a55b503cac99",
+  "source_pins": [
+    {
+      "path": "src/convert/Formats/Fusion/BodyInputs/ScaleInputs.py",
+      "sha256": "afebedc116fbdf5d9e541ae04ff39cc819a96edcd139ee5c9fd87038f9552411"
+    },
+    {
+      "path": "tests/Convert/Api/ScaleNativeTests.py",
+      "sha256": "5c94592a5ed61e043b5b0464d9cbe68e9854787a7fbf670178f77dc19036c57d"
+    },
+    {
+      "path": "tests/Convert/Api/ApiFusionScaleTests.py",
+      "sha256": "24ebdad6ec908f7d801d5785529cded18f4900ea05b7ebdde46665547dc6abbd"
+    },
+    {
+      "path": "tests/Convert/Api/ScaleCases.py",
+      "sha256": "67bec63a3fa74d3ce10652cc86deb71c061b6c10c025285368d20fc48a010cfe"
+    }
+  ],
+  "coverage": {
+    "new_native_archives": 2,
+    "malformed_or_mixed_marker_real_archives": 4,
+    "legacy_valid_scale_archives": 6,
+    "existing_refusal_archives": 2
+  },
+  "verification": {
+    "black": "passed2files",
+    "steering": "passed2files",
+    "mypy": "passed2files",
+    "pyright": "1.1.414 passed with explicit venv interpreter; three preexisting unrecognized configuration setting messages retained in handoff",
+    "prettier": "cachedformatter used after configured pnpm installation was unavailable"
+  },
+  "native_calls": 0,
+  "completed_features": 0,
+  "limits": [
+    "Windows/Fusion native application not used by replay",
+    "new same-family reserved holdouts remain pending",
+    "strict typed graph scale class remains rejected; no output created"
+  ]
+}

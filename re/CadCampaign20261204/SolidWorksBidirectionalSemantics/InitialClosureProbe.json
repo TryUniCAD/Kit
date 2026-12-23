@@ -1,0 +1,1028 @@
+{
+  "schema_version": 1,
+  "kind": "research strict swapped-cap hypothesis only; production cross-binding still pending",
+  "native_source": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "closed": 30,
+  "rows": [
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-baseline-a.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 13786,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 13856,
+        "end": 14360
+      },
+      "reverse_parameter": {
+        "offset": 15557,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.006500000000000001,
+        "value_offset": 15597,
+        "end": 16101
+      }
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-baseline-b.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.006500000000000001,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-edit-width_mm-42.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.006500000000000001,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-edit-height_mm-21.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.006500000000000001,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-edit-depth1_mm-10.5.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.0105,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.006500000000000001,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-edit-depth2_mm-6.825.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.006825,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-units-inch.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 13788,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 13858,
+        "end": 14362
+      },
+      "reverse_parameter": {
+        "offset": 15559,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.006500000000000001,
+        "value_offset": 15599,
+        "end": 16103
+      }
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-basis-yz.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 13860,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 13930,
+        "end": 14434
+      },
+      "reverse_parameter": {
+        "offset": 15631,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.006500000000000001,
+        "value_offset": 15671,
+        "end": 16175
+      }
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-basis-xz.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 1,
+      "forward_parameter": {
+        "offset": 13860,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 13930,
+        "end": 14434
+      },
+      "reverse_parameter": {
+        "offset": 15631,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.006500000000000001,
+        "value_offset": 15671,
+        "end": 16103
+      }
+    },
+    {
+      "configuration": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908",
+      "file": "extrude-two-direction-solidworks-direction-negative.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 1,
+      "forward_parameter": {
+        "offset": 13788,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 13858,
+        "end": 14362
+      },
+      "reverse_parameter": {
+        "offset": 15559,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.006500000000000001,
+        "value_offset": 15599,
+        "end": 16103
+      }
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-baseline-a.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 13786,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.013000000000000001,
+        "value_offset": 13856,
+        "end": 14360
+      },
+      "reverse_parameter": {
+        "offset": 15557,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 15597,
+        "end": 16101
+      }
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-baseline-b.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.013000000000000001,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-edit-width_mm-42.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.013000000000000001,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-edit-height_mm-21.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.013000000000000001,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-edit-depth1_mm-13.65.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01365,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-edit-depth2_mm-8.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.013000000000000001,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.008,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-units-inch.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 13788,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.013000000000000001,
+        "value_offset": 13858,
+        "end": 14362
+      },
+      "reverse_parameter": {
+        "offset": 15559,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 15599,
+        "end": 16103
+      }
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-basis-yz.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 13860,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.013000000000000001,
+        "value_offset": 13930,
+        "end": 14434
+      },
+      "reverse_parameter": {
+        "offset": 15631,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 15671,
+        "end": 16175
+      }
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-basis-xz.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 1,
+      "forward_parameter": {
+        "offset": 13860,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.013000000000000001,
+        "value_offset": 13930,
+        "end": 14434
+      },
+      "reverse_parameter": {
+        "offset": 15631,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 15671,
+        "end": 16103
+      }
+    },
+    {
+      "configuration": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35",
+      "file": "extrude-two-direction-solidworks-direction-negative.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 1,
+      "forward_parameter": {
+        "offset": 13788,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.013000000000000001,
+        "value_offset": 13858,
+        "end": 14362
+      },
+      "reverse_parameter": {
+        "offset": 15559,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 15599,
+        "end": 16103
+      }
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-baseline-a.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 13786,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 13856,
+        "end": 14360
+      },
+      "reverse_parameter": {
+        "offset": 15557,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 15597,
+        "end": 16101
+      }
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-baseline-b.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-edit-width_mm-42.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-edit-height_mm-21.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-edit-depth1_mm-10.5.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.0105,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-edit-depth2_mm-8.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 14210,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 14280,
+        "end": 14784
+      },
+      "reverse_parameter": {
+        "offset": 15981,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.008,
+        "value_offset": 16021,
+        "end": 16525
+      }
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-units-inch.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 13786,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 13856,
+        "end": 14360
+      },
+      "reverse_parameter": {
+        "offset": 15557,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 15597,
+        "end": 16101
+      }
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-basis-yz.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 0,
+      "forward_parameter": {
+        "offset": 13858,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 13928,
+        "end": 14432
+      },
+      "reverse_parameter": {
+        "offset": 15629,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 15669,
+        "end": 16173
+      }
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-basis-xz.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 1,
+      "forward_parameter": {
+        "offset": 13860,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 13930,
+        "end": 14434
+      },
+      "reverse_parameter": {
+        "offset": 15631,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 15671,
+        "end": 16103
+      }
+    },
+    {
+      "configuration": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665",
+      "file": "extrude-two-direction-solidworks-direction-negative.SLDPRT",
+      "caps": [
+        1,
+        0
+      ],
+      "single_end": 0,
+      "end_conditions": [
+        0,
+        0
+      ],
+      "direction": 1,
+      "forward_parameter": {
+        "offset": 13788,
+        "object_index": 300,
+        "native_dimension_id": 29,
+        "parameter_object": 301,
+        "parameter_name": "D1",
+        "metres": 0.01,
+        "value_offset": 13858,
+        "end": 14362
+      },
+      "reverse_parameter": {
+        "offset": 15559,
+        "object_index": 306,
+        "native_dimension_id": 30,
+        "parameter_object": 307,
+        "parameter_name": "D2",
+        "metres": 0.005,
+        "value_offset": 15599,
+        "end": 16103
+      }
+    }
+  ]
+}

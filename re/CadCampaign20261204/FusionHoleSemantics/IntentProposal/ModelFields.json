@@ -1,0 +1,114 @@
+{
+  "association_gate": "native getter proof required before emitting mandatory non_associative_point mode; until then proposal only",
+  "base": "FeatureDef",
+  "completed_features": 0,
+  "existing_HoleFeature_unchanged": true,
+  "fields": [
+    {
+      "default": "none; every field explicit",
+      "meaning": "existing owned length parameter; exact internal cm retained and GetDistParam computes mm",
+      "name": "DiameterParameterId",
+      "type": "str"
+    },
+    {
+      "default": "none; every field explicit",
+      "meaning": "existing owned positive blind-depth length parameter",
+      "name": "DepthParameterId",
+      "type": "str"
+    },
+    {
+      "default": "none; every field explicit",
+      "meaning": "existing owned angle model parameter; actual pi-radian/180deg binding retained",
+      "name": "TipAngleParameterId",
+      "type": "str"
+    },
+    {
+      "default": "none; every field explicit",
+      "meaning": "one exact historical predecessor body selection in this bounded branch",
+      "name": "BodySelectionIds",
+      "type": "tuple[str, ...]"
+    },
+    {
+      "default": "none; every field explicit",
+      "meaning": "one exact historical planar face selection with actual source/history/tag ownership",
+      "name": "SupportSelectionId",
+      "type": "str"
+    },
+    {
+      "default": "none; every field explicit",
+      "meaning": "one complete point-on-support selection with actual current point and support link",
+      "name": "PositionSelectionId",
+      "type": "str"
+    },
+    {
+      "default": "none; every field explicit",
+      "meaning": "physical drilling direction in design coordinates; source support axis retained separately",
+      "name": "Direction",
+      "type": "SpaceVector"
+    },
+    {
+      "default": "none; every field explicit",
+      "meaning": "required explicit blind termination; unsupported termination modes refuse",
+      "name": "EndCondition",
+      "type": "ExtrudeEnd | str"
+    },
+    {
+      "default": "none; every field explicit",
+      "meaning": "required explicit non_associative_point only after actual Point3D getter proof; no default from authoring ledger",
+      "name": "PositionMode",
+      "type": "str"
+    }
+  ],
+  "partial_projector_behavior": [
+    "match exact terminal typed Hole ObjectId to existing FeatureStep.provenance.native_id and claimed HistoryPart",
+    "replace empty native-kind step name/kind/definition only after complete intent guards",
+    "reuse exact existing cm/rad parameter records and owner/dependency IDs, no rounded replacement controls",
+    "add explicit source/body/support/point selections; retain exact source DRPoint/DRVector/control provenance",
+    "operation is measured subtractive hole/cut for this closed branch; never substitute extrude",
+    "retain all prior diagnostics, source native archive payload and unqualified/research/read-only boundaries",
+    "leave current bodies/BRep absent when unsupported, do not invent a current uncut source solid or output-body ID",
+    "do not call ProjectVendor or admit unknown strict graph/auxiliary domains",
+    "intent proof and body proof remain separate; unrelated body failure cannot erase verified intent",
+    "unsupported intent fields retain prior native feature and append a specific diagnostic, without marking success"
+  ],
+  "required_resolver": "GetHoleValues verifies KHole kind, three distinct linked/owned typed finite controls, positive diameter/depth, observed flat tip branch, unique body/support/position picks, finite point and unit physical direction, explicit measured placement mode and blind end",
+  "schema": 1,
+  "selections": {
+    "body": {
+      "identity": "actual component/DCBody/Body/serializer/pre-feature journal handle and source-feature ownership; no current neutral BRep required",
+      "kind": "historical_body"
+    },
+    "position": {
+      "association": "pending actual position-definition.point getter; do not infer false from builder call",
+      "kind": "point_on_historical_face",
+      "point": "current DRPoint point in mm, validated by complete native UV/support frame",
+      "support_selection_id": "required reciprocal link"
+    },
+    "support": {
+      "identity": "actual BoundFaceRecipe complete tags+four-edge adjacency in exact predecessor state; no coordinate search",
+      "kind": "historical_face"
+    }
+  },
+  "shared_unchanged_contracts": [
+    "FeatureDef",
+    "FeatureStep",
+    "Parameter/Expression/ParameterValue",
+    "Selection/SelectPathElem/Provenance",
+    "SpaceVector",
+    "GetDistParam (cm/mm length and rad angle resolution)",
+    "existing typed native graph/recipe/journal readers"
+  ],
+  "status": "proposal_only_no_type_implemented",
+  "type": "BoundHole",
+  "unqualified": [
+    "other flip/inside/reversal/frame branches",
+    "off-plane literal point behavior",
+    "vertex/sketch-point/offset/multiple-position modes",
+    "nonflat tips/taps/counterbore/countersink",
+    "nonblind termination",
+    "current body periodic vertex opcode2 generic projection",
+    "whole native graph/auxiliary admission and ACT tails",
+    "same-family holdouts",
+    "native writing/vendor conversion acceptance"
+  ]
+}

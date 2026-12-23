@@ -10,7 +10,7 @@ const PullData = {
   number: 42,
   state: "open",
   head: { sha: "a".repeat(40), repo: { id: Inputs.Forked ? 2 : 1 } },
-  base: { sha: "b".repeat(40) },
+  base: { sha: "b".repeat(40), ref: "main", repo: { id: 1 } },
   changed_files: Inputs.Files.length,
 };
 const Context = {
@@ -24,7 +24,11 @@ const Context = {
     action: "opened",
     pull_request: PullData,
     repository: { id: 1 },
-    merge_group: { base_ref: "refs/heads/main", head_sha: "a".repeat(40) },
+    merge_group: {
+      base_ref: "refs/heads/main",
+      base_sha: "b".repeat(40),
+      head_sha: "a".repeat(40),
+    },
   },
 };
 const Responses = {
@@ -40,13 +44,36 @@ const Github = {
     checks: { listForRef: "listForRef" },
     repos: {
       listCommitStatusesForRef: "listCommitStatusesForRef",
-      compareCommits: async () => ({ data: { status: "ahead" } }),
+      getContent: async () => {
+        if (!process.argv[2].startsWith("queue-research"))
+          throw Object.assign(new Error("No research policy"), { status: 404 });
+        return {
+          data: {
+            content: Buffer.from(
+              JSON.stringify({
+                Version: 1,
+                Prefixes: ["re/Decoding/"],
+                CompanionFiles: [],
+                Files: [],
+              }),
+            ).toString("base64"),
+          },
+        };
+      },
+      compareCommits: async () => ({
+        data: {
+          status: "ahead",
+          merge_base_commit: { sha: "b".repeat(40) },
+          files: Inputs.Files,
+        },
+      }),
     },
     pulls: {
       get: async () => ({ data: PullData }),
       listFiles: "listFiles",
     },
     git: {
+      getRef: async () => ({ data: { object: { sha: "b".repeat(40) } } }),
       getCommit: async () => ({ data: { tree: { sha: "c".repeat(40) } } }),
     },
   },
@@ -81,6 +108,7 @@ const Summary = {
   },
 };
 Aggregate({
+  codeqlResearch: process.argv[6] ?? null,
   github: Github,
   context: Context,
   core: {

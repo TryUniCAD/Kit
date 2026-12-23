@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "stage": "independent root acceptance before fresh-main delivery integration",
+  "hole_accepted_source_revision": "ccf371266543a1f7affaac94a381a3b0646a79a3",
+  "offset_accepted_source_revision": "b6ae99f727f6bf0bdb66f4f9d0f8e508a69c6d2c",
+  "hole": {
+    "report_sha256": "3fdc9d87d062f6181fd00f6db8f96b8775e6d9c5243b799de996b75cce219572",
+    "inspector_sha256": "9bc5029b6e69d2778fca942479905f55e7489f72cb1e29fac50b2c4e1472d1a4",
+    "native_truth_sha256": "852efd843cd4b8d5e189660fefafcec048fef6e4935c0602bebe2255c3463a66",
+    "source_files": 3767,
+    "reads": [
+      {
+        "file": "HoleBaseline.f3d",
+        "include_brep": false,
+        "diameter_mm": 6.000000000000001,
+        "depth_mm": 5.0,
+        "tip_angle_rad": 3.141592653589793,
+        "point_mm": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "physical_drilling_direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "definition_type": "BoundHole",
+        "position_mode": "non_associative_point",
+        "body_count": 0,
+        "current_brep_qualified": false,
+        "repeat_and_json_roundtrip": true,
+        "document_sha256": "f822aba041a575cb85777bb0351cb9f5d48a60f7527cbf930cdfcae92b7e883c",
+        "input_sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34"
+      },
+      {
+        "file": "HoleBaseline.f3d",
+        "include_brep": true,
+        "diameter_mm": 6.000000000000001,
+        "depth_mm": 5.0,
+        "tip_angle_rad": 3.141592653589793,
+        "point_mm": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "physical_drilling_direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "definition_type": "BoundHole",
+        "position_mode": "non_associative_point",
+        "body_count": 0,
+        "current_brep_qualified": false,
+        "repeat_and_json_roundtrip": true,
+        "document_sha256": "f822aba041a575cb85777bb0351cb9f5d48a60f7527cbf930cdfcae92b7e883c",
+        "input_sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34"
+      },
+      {
+        "file": "HoleSimpleEditDiameterMm.f3d",
+        "include_brep": false,
+        "diameter_mm": 8.0,
+        "depth_mm": 5.0,
+        "tip_angle_rad": 3.141592653589793,
+        "point_mm": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "physical_drilling_direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "definition_type": "BoundHole",
+        "position_mode": "non_associative_point",
+        "body_count": 0,
+        "current_brep_qualified": false,
+        "repeat_and_json_roundtrip": true,
+        "document_sha256": "7c857fdac7d0c87150fefddc9e0cf15209fdfcd673fb9b5d74ec197a38af72b1",
+        "input_sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53"
+      },
+      {
+        "file": "HoleSimpleEditDiameterMm.f3d",
+        "include_brep": true,
+        "diameter_mm": 8.0,
+        "depth_mm": 5.0,
+        "tip_angle_rad": 3.141592653589793,
+        "point_mm": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "physical_drilling_direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "definition_type": "BoundHole",
+        "position_mode": "non_associative_point",
+        "body_count": 0,
+        "current_brep_qualified": false,
+        "repeat_and_json_roundtrip": true,
+        "document_sha256": "7c857fdac7d0c87150fefddc9e0cf15209fdfcd673fb9b5d74ec197a38af72b1",
+        "input_sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53"
+      },
+      {
+        "file": "HoleSimpleEditHoleDepthMm.f3d",
+        "include_brep": false,
+        "diameter_mm": 6.000000000000001,
+        "depth_mm": 5.25,
+        "tip_angle_rad": 3.141592653589793,
+        "point_mm": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "physical_drilling_direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "definition_type": "BoundHole",
+        "position_mode": "non_associative_point",
+        "body_count": 0,
+        "current_brep_qualified": false,
+        "repeat_and_json_roundtrip": true,
+        "document_sha256": "5adfa288f80aa4a210547e5a7caf4d25ec0a9c798065906ab95c859407295d36",
+        "input_sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68"
+      },
+      {
+        "file": "HoleSimpleEditHoleDepthMm.f3d",
+        "include_brep": true,
+        "diameter_mm": 6.000000000000001,
+        "depth_mm": 5.25,
+        "tip_angle_rad": 3.141592653589793,
+        "point_mm": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "physical_drilling_direction": [
+          -0.0,
+          -0.0,
+          -1.0
+        ],
+        "definition_type": "BoundHole",
+        "position_mode": "non_associative_point",
+        "body_count": 0,
+        "current_brep_qualified": false,
+        "repeat_and_json_roundtrip": true,
+        "document_sha256": "5adfa288f80aa4a210547e5a7caf4d25ec0a9c798065906ab95c859407295d36",
+        "input_sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68"
+      }
+    ],
+    "full_verifier_report_sha256": "f472310b38ddad905a6411c62b973deda6d95aec49816f886970dfa07e6cf07c",
+    "full_verifier_pins_sha256": "9973e595a3ae6c9f5f8d84348a6c020ffe342f126b7e6c23c51a424713a938e4"
+  },
+  "offset": {
+    "all_six_bound": true,
+    "full_document_json_egress": false,
+    "fully_decoded_features": 0,
+    "inspector_sha256": "3a43769eeb290ec45c716f9773b7f316b94e1168a2e7914587dedc1e195676bc",
+    "native_calls": 0,
+    "private_report_sha256": "f15c76ab63036ac7f981d11e94f69513ec861c76ec598406ba6fb1312724866d",
+    "raw_cad_egress": false,
+    "results": [
+      {
+        "bound_count": 1,
+        "case": "A.SLDPRT",
+        "feature_id": "sldprt:feature:36",
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            15.0
+          ],
+          "x_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z_axis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "freecad_accounting_refused": true,
+        "include_brep": false,
+        "input_feature_ids": [
+          "sldprt:feature:2"
+        ],
+        "native_writer_refused": true,
+        "original_sha256": "74b6c008d945db24c6e299cc1412ccf16ac14774bc999d9f6735070d1d3efffe",
+        "parameter_id": "sldprt:parameter:36:offset_mm",
+        "parameter_mm": 15.0,
+        "parameter_owner_id": "sldprt:feature:36",
+        "parameter_role": "driving",
+        "parent_plane_id": "sldprt:plane:2",
+        "public_sha256": "a1e26950e157791a22475acafb24f53fc097516ea06e7da7e2f089e1daeeac4d",
+        "refusal_diagnostic_count": 0,
+        "refusal_sha256": [],
+        "repeat_and_roundtrip": true,
+        "research_status_unqualified": true,
+        "source_intent_verified": true,
+        "support_offset_parameter_id": "sldprt:parameter:36:offset_mm",
+        "support_plane_id": "sldprt:plane:36"
+      },
+      {
+        "bound_count": 1,
+        "case": "A.SLDPRT",
+        "feature_id": "sldprt:feature:36",
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            15.0
+          ],
+          "x_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z_axis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "freecad_accounting_refused": true,
+        "include_brep": true,
+        "input_feature_ids": [
+          "sldprt:feature:2"
+        ],
+        "native_writer_refused": true,
+        "original_sha256": "74b6c008d945db24c6e299cc1412ccf16ac14774bc999d9f6735070d1d3efffe",
+        "parameter_id": "sldprt:parameter:36:offset_mm",
+        "parameter_mm": 15.0,
+        "parameter_owner_id": "sldprt:feature:36",
+        "parameter_role": "driving",
+        "parent_plane_id": "sldprt:plane:2",
+        "public_sha256": "77a93b866d5cc1225f7e49e7894689237ce4b569477e794ab3872f5759a40b25",
+        "refusal_diagnostic_count": 0,
+        "refusal_sha256": [],
+        "repeat_and_roundtrip": true,
+        "research_status_unqualified": true,
+        "source_intent_verified": true,
+        "support_offset_parameter_id": "sldprt:parameter:36:offset_mm",
+        "support_plane_id": "sldprt:plane:36"
+      },
+      {
+        "bound_count": 1,
+        "case": "E.SLDPRT",
+        "feature_id": "sldprt:feature:36",
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            18.000000000000004
+          ],
+          "x_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z_axis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "freecad_accounting_refused": true,
+        "include_brep": false,
+        "input_feature_ids": [
+          "sldprt:feature:2"
+        ],
+        "native_writer_refused": true,
+        "original_sha256": "2847dd23847bdc22fb7f9c0a33e00f60bae5921ea81303dd0e0665f709733c66",
+        "parameter_id": "sldprt:parameter:36:offset_mm",
+        "parameter_mm": 18.000000000000004,
+        "parameter_owner_id": "sldprt:feature:36",
+        "parameter_role": "driving",
+        "parent_plane_id": "sldprt:plane:2",
+        "public_sha256": "2d1e1483ee35f07102f247876e2a255ff63714c45f69160751a4a50ace17f3c1",
+        "refusal_diagnostic_count": 0,
+        "refusal_sha256": [],
+        "repeat_and_roundtrip": true,
+        "research_status_unqualified": true,
+        "source_intent_verified": true,
+        "support_offset_parameter_id": "sldprt:parameter:36:offset_mm",
+        "support_plane_id": "sldprt:plane:36"
+      },
+      {
+        "bound_count": 1,
+        "case": "E.SLDPRT",
+        "feature_id": "sldprt:feature:36",
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            18.000000000000004
+          ],
+          "x_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z_axis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "freecad_accounting_refused": true,
+        "include_brep": true,
+        "input_feature_ids": [
+          "sldprt:feature:2"
+        ],
+        "native_writer_refused": true,
+        "original_sha256": "2847dd23847bdc22fb7f9c0a33e00f60bae5921ea81303dd0e0665f709733c66",
+        "parameter_id": "sldprt:parameter:36:offset_mm",
+        "parameter_mm": 18.000000000000004,
+        "parameter_owner_id": "sldprt:feature:36",
+        "parameter_role": "driving",
+        "parent_plane_id": "sldprt:plane:2",
+        "public_sha256": "46fcac2732bf798dc736fc263e84dc6086577014ab10e691bcec41daf8bc5cac",
+        "refusal_diagnostic_count": 0,
+        "refusal_sha256": [],
+        "repeat_and_roundtrip": true,
+        "research_status_unqualified": true,
+        "source_intent_verified": true,
+        "support_offset_parameter_id": "sldprt:parameter:36:offset_mm",
+        "support_plane_id": "sldprt:plane:36"
+      },
+      {
+        "bound_count": 1,
+        "case": "B.SLDPRT",
+        "feature_id": "sldprt:feature:36",
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            15.0
+          ],
+          "x_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z_axis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "freecad_accounting_refused": true,
+        "include_brep": false,
+        "input_feature_ids": [
+          "sldprt:feature:2"
+        ],
+        "native_writer_refused": true,
+        "original_sha256": "85f9c5e5559e6300705f028f0a926befac2671a5b8c0f715c5784e26ef57cf83",
+        "parameter_id": "sldprt:parameter:36:offset_mm",
+        "parameter_mm": 15.0,
+        "parameter_owner_id": "sldprt:feature:36",
+        "parameter_role": "driving",
+        "parent_plane_id": "sldprt:plane:2",
+        "public_sha256": "037faf20543017e44c03a392e6b2b81f3809fe046ad42a664ba1bbc022c6f420",
+        "refusal_diagnostic_count": 0,
+        "refusal_sha256": [],
+        "repeat_and_roundtrip": true,
+        "research_status_unqualified": true,
+        "source_intent_verified": true,
+        "support_offset_parameter_id": "sldprt:parameter:36:offset_mm",
+        "support_plane_id": "sldprt:plane:36"
+      },
+      {
+        "bound_count": 1,
+        "case": "B.SLDPRT",
+        "feature_id": "sldprt:feature:36",
+        "frame": {
+          "origin": [
+            0.0,
+            0.0,
+            15.0
+          ],
+          "x_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "y_axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "z_axis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "freecad_accounting_refused": true,
+        "include_brep": true,
+        "input_feature_ids": [
+          "sldprt:feature:2"
+        ],
+        "native_writer_refused": true,
+        "original_sha256": "85f9c5e5559e6300705f028f0a926befac2671a5b8c0f715c5784e26ef57cf83",
+        "parameter_id": "sldprt:parameter:36:offset_mm",
+        "parameter_mm": 15.0,
+        "parameter_owner_id": "sldprt:feature:36",
+        "parameter_role": "driving",
+        "parent_plane_id": "sldprt:plane:2",
+        "public_sha256": "22544d68e6d866463314fcd3c39657c58cb76fed31115355caffbb130ed648a3",
+        "refusal_diagnostic_count": 0,
+        "refusal_sha256": [],
+        "repeat_and_roundtrip": true,
+        "research_status_unqualified": true,
+        "source_intent_verified": true,
+        "support_offset_parameter_id": "sldprt:parameter:36:offset_mm",
+        "support_plane_id": "sldprt:plane:36"
+      }
+    ],
+    "schema_version": 1,
+    "source_files": 4843,
+    "source_pins_sha256": "c79a3ab3e7c42ee8c0b5f24c5eac87f27f2d3c11591e4026ccb27c2594a7ae36",
+    "source_unchanged": true
+  },
+  "combined_sdk_suite": {
+    "report_sha256": "f85ad147f183d03672503a023d9f34e0c584a40660f0228461478442a3cf52e8",
+    "results": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "54",
+        "tests": "575",
+        "time": "72.187",
+        "timestamp": "2026-12-04T21:51:20.005978+00:00",
+        "hostname": "Jamess-MacBook-Air-2.local"
+      }
+    ]
+  },
+  "fully_decoded_features": 0,
+  "native_calls": 0,
+  "acceptance_limits": "Bounded reader evidence only; partial Hole remains read-only, strict refusal and writer refusal retained; positive XY/+Z offset domain only; independent held-out/full-family qualification remains open",
+  "fresh_main_verification": "Separate current delivery receipts record integrated source revision and tests"
+}

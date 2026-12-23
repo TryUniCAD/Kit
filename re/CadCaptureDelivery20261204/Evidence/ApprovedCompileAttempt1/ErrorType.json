@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "native_calls": 0,
+  "stderr_sha256": "b1127e634748eec705efc101a4ea4474782e508969c487bfc715ba63c5acd81a",
+  "byte_count": 662,
+  "known_error_tokens": [
+    "Add-Type",
+    "AddType",
+    "Unable",
+    "Exception",
+    "CategoryInfo",
+    "FullyQualifiedErrorId",
+    "Path"
+  ],
+  "exception_type_identifiers": [
+    "ReflectionTypeLoadException"
+  ],
+  "fully_qualified_error_identifiers": [
+    "System.Reflection.ReflectionTypeLoadException,Microsoft.PowerShell.Commands.AddTypeComma"
+  ],
+  "no_error_text": true
+}

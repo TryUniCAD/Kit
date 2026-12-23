@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "accepted_source_revision": "2c7820a8a6d3dc89ecd857df374a6f514fd02fae",
+  "root_independent_report_sha256": "d316c3b4a68f0e5fe5237935da48fbeb5e6f282355ce8928294c91bc18c74cb3",
+  "matches_recorded_report": true,
+  "source_pins_sha256": "7af1512bd225e348478274dc753b69960c16fb4007ee9074592bf0de2afa5774",
+  "stage_manifest_sha256": "7b6ce0e79837371020a7b3ff73a3f51527fa15e012dd256d20869b74fb06ad7b",
+  "native_archives": 40,
+  "public_mode_reads": 80,
+  "native_comparisons": 920,
+  "mismatches": 0,
+  "ordinary_jsons_unchanged": 456,
+  "decoded_intent_sha256": "5e6fb8e05547ec0431607348d32e6618f973e17c08540e5bd6de25017b79884e",
+  "d6_activity_qualified": false,
+  "native_output_acceptance": "not_established",
+  "fully_decoded_features": 0
+}

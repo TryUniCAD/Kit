@@ -1,0 +1,171 @@
+{
+  "full_document_json_egress": false,
+  "inspector_sha256": "85d884da5b8ce7971cad1bae0e31a3e8f82604fd7d4417d7afce57615fea8cb0",
+  "native_calls": 0,
+  "raw_cad_egress": false,
+  "results": [
+    {
+      "baseline_file_sha256": "23eb5fa18900204b985f6ab18075a91b7675b565ffe1a0aee5c70958015daca8",
+      "candidate_file_sha256": "a1e26950e157791a22475acafb24f53fc097516ea06e7da7e2f089e1daeeac4d",
+      "case": "A.SLDPRT",
+      "different_known_metadata": [
+        {
+          "baseline_type": "str",
+          "baseline_value_sha256": "de39e53b9dee56c3d8cf979c27d5cd060bd4b2f98e6dcdd7ba4ebdf73abfc81c",
+          "candidate_type": "str",
+          "candidate_value_sha256": "006256f691a4d5a4d4a54b0a3d1f0d1e630cc82759c75191437ede502e2ad02b",
+          "field": "solidworks_source_semantic_sha256"
+        },
+        {
+          "baseline_type": "NoneType",
+          "baseline_value_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "candidate_type": "str",
+          "candidate_value_sha256": "e60f17816f639d5d7d3baee295f653bf38886ca57f3e618837c4d1cb0f7070e6",
+          "field": "kit.research_read_status"
+        }
+      ],
+      "different_top_field_enums": [
+        "metadata"
+      ],
+      "geometry_mode": "design",
+      "unknown_metadata_difference_count": 0,
+      "unknown_top_difference_count": 0
+    },
+    {
+      "baseline_file_sha256": "bf1b4c33d6e2e8dc21dc4fb04f8bccdbaeba52eb200c69049f1dc0c885292c89",
+      "candidate_file_sha256": "77a93b866d5cc1225f7e49e7894689237ce4b569477e794ab3872f5759a40b25",
+      "case": "A.SLDPRT",
+      "different_known_metadata": [
+        {
+          "baseline_type": "str",
+          "baseline_value_sha256": "eddcd93022c9a2ac9cc9868f8ac32112ddc4b4fc22c45e54b78a20e761803717",
+          "candidate_type": "str",
+          "candidate_value_sha256": "a4e5869b86a642e5e8ff7ca86764ec4d8de495664a881765f893103e1d63c630",
+          "field": "solidworks_source_semantic_sha256"
+        },
+        {
+          "baseline_type": "NoneType",
+          "baseline_value_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "candidate_type": "str",
+          "candidate_value_sha256": "e60f17816f639d5d7d3baee295f653bf38886ca57f3e618837c4d1cb0f7070e6",
+          "field": "kit.research_read_status"
+        }
+      ],
+      "different_top_field_enums": [
+        "metadata"
+      ],
+      "geometry_mode": "brep",
+      "unknown_metadata_difference_count": 0,
+      "unknown_top_difference_count": 0
+    },
+    {
+      "baseline_file_sha256": "62a5a521ec77cbfbb41ed461920b3d4a1c85464e434dc9c658660b8632b644b5",
+      "candidate_file_sha256": "2d1e1483ee35f07102f247876e2a255ff63714c45f69160751a4a50ace17f3c1",
+      "case": "E.SLDPRT",
+      "different_known_metadata": [
+        {
+          "baseline_type": "str",
+          "baseline_value_sha256": "ae984dc48dc0fad3f663c6fdca226df0015a1eac1d61da8c4b261c4ce518dc7e",
+          "candidate_type": "str",
+          "candidate_value_sha256": "f10f985aadd3b220e0bb3ca987b4897597d512305776e55eb9d50d6f3029c7dc",
+          "field": "solidworks_source_semantic_sha256"
+        },
+        {
+          "baseline_type": "NoneType",
+          "baseline_value_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "candidate_type": "str",
+          "candidate_value_sha256": "e60f17816f639d5d7d3baee295f653bf38886ca57f3e618837c4d1cb0f7070e6",
+          "field": "kit.research_read_status"
+        }
+      ],
+      "different_top_field_enums": [
+        "metadata"
+      ],
+      "geometry_mode": "design",
+      "unknown_metadata_difference_count": 0,
+      "unknown_top_difference_count": 0
+    },
+    {
+      "baseline_file_sha256": "2c84d54beb17413eb109cd25e62cb57bbea45a8c66f8ed9d43efc890bda139cf",
+      "candidate_file_sha256": "46fcac2732bf798dc736fc263e84dc6086577014ab10e691bcec41daf8bc5cac",
+      "case": "E.SLDPRT",
+      "different_known_metadata": [
+        {
+          "baseline_type": "str",
+          "baseline_value_sha256": "8a381c7f28784f0657e47b49b4b1d35b3bf2809a89561f983f118c40a5f9afb7",
+          "candidate_type": "str",
+          "candidate_value_sha256": "ba1b19ad4173304e33cdab58853c38cbf01548667c4356435e92fbee4481d54f",
+          "field": "solidworks_source_semantic_sha256"
+        },
+        {
+          "baseline_type": "NoneType",
+          "baseline_value_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "candidate_type": "str",
+          "candidate_value_sha256": "e60f17816f639d5d7d3baee295f653bf38886ca57f3e618837c4d1cb0f7070e6",
+          "field": "kit.research_read_status"
+        }
+      ],
+      "different_top_field_enums": [
+        "metadata"
+      ],
+      "geometry_mode": "brep",
+      "unknown_metadata_difference_count": 0,
+      "unknown_top_difference_count": 0
+    },
+    {
+      "baseline_file_sha256": "924152de1d132acb7df2bea95aa59b84ee4c05a7f76512241d9ef3d41217e6c5",
+      "candidate_file_sha256": "037faf20543017e44c03a392e6b2b81f3809fe046ad42a664ba1bbc022c6f420",
+      "case": "B.SLDPRT",
+      "different_known_metadata": [
+        {
+          "baseline_type": "str",
+          "baseline_value_sha256": "36bbd62f4cc4606a05a9fdea5e1e942f182496e1c9172583497e83a72bdbac06",
+          "candidate_type": "str",
+          "candidate_value_sha256": "d1d9e55ec67461c83010467d72e3e39fc4b3b7bb98b58e6ca1768749c69dee1e",
+          "field": "solidworks_source_semantic_sha256"
+        },
+        {
+          "baseline_type": "NoneType",
+          "baseline_value_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "candidate_type": "str",
+          "candidate_value_sha256": "e60f17816f639d5d7d3baee295f653bf38886ca57f3e618837c4d1cb0f7070e6",
+          "field": "kit.research_read_status"
+        }
+      ],
+      "different_top_field_enums": [
+        "metadata"
+      ],
+      "geometry_mode": "design",
+      "unknown_metadata_difference_count": 0,
+      "unknown_top_difference_count": 0
+    },
+    {
+      "baseline_file_sha256": "28da65688187298c5615fbb6888333289ab02d8904246b8d4d82fe9d35631ca6",
+      "candidate_file_sha256": "22544d68e6d866463314fcd3c39657c58cb76fed31115355caffbb130ed648a3",
+      "case": "B.SLDPRT",
+      "different_known_metadata": [
+        {
+          "baseline_type": "str",
+          "baseline_value_sha256": "b139f68419e75badd4c6eed49fb94dd3fa039691acb8b8dd44f647ca17a6f04a",
+          "candidate_type": "str",
+          "candidate_value_sha256": "fdf1e2fc64fd3455daeb8fe97fe5dee3aa41c14eaf7679b72f0be095c28a1561",
+          "field": "solidworks_source_semantic_sha256"
+        },
+        {
+          "baseline_type": "NoneType",
+          "baseline_value_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "candidate_type": "str",
+          "candidate_value_sha256": "e60f17816f639d5d7d3baee295f653bf38886ca57f3e618837c4d1cb0f7070e6",
+          "field": "kit.research_read_status"
+        }
+      ],
+      "different_top_field_enums": [
+        "metadata"
+      ],
+      "geometry_mode": "brep",
+      "unknown_metadata_difference_count": 0,
+      "unknown_top_difference_count": 0
+    }
+  ],
+  "schema_version": 1
+}

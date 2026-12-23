@@ -1,0 +1,64 @@
+{
+  "source_revision": "9fe5a9f61dfa5d8bb2ec20c702316d8aa9799b9c",
+  "suite": {
+    "command": "python -m pytest -q tests/CliResearch/ReaderSession",
+    "passed": 13,
+    "elapsed_seconds": 303.64,
+    "stdout": ".............                                                            [100%]\n13 passed in 303.64s (0:05:03)",
+    "scope": [
+      "installed CLI controller rescan and ordinary SDK output parity",
+      "worker claim and active pause cancellation, dead queued claims, fresh resume",
+      "startup memory enforcement, reserve override and overflow refusal",
+      "source drift, protocol scope fence, malformed requests, occupied outputs, blocked writes, EOF cleanup"
+    ]
+  },
+  "rescan_reader": {
+    "cancelled": null,
+    "directory": "C:\\Users\\jdhar\\AppData\\Local\\Temp\\pytest-of-jdhar\\pytest-159\\CheckCatalogue0\\Run\\ReaderSessions\\52815ce2b3e24d5c84cb653f049185f7",
+    "failures": [],
+    "init_seconds": 2.749337100016419,
+    "memory_failure": null,
+    "memory_limits_mib": {
+      "inference.rescan": 768
+    },
+    "pid": 5812,
+    "protocol": 1,
+    "reader_initializations": 1,
+    "reader_peak_memory_bytes": 109568000,
+    "requests": 8,
+    "resident_reserved_memory_mib": 768,
+    "returncode": 0,
+    "sdk_revision": "9fe5a9f61dfa5d8bb2ec20c702316d8aa9799b9c",
+    "sdk_sources_sha256": "107d39822f11c5d9a120e891a81dac8802bc84b51f9293cc5a618bcb77471f24",
+    "status": "ready"
+  },
+  "native_repeat": {
+    "status": "blocked_by_occupied_oracle",
+    "attempts": 3,
+    "message": "The shared SOLIDWORKS oracle is owned by another operation.",
+    "native_verified_samples": 0,
+    "reader_shutdown": {
+      "cancelled": null,
+      "directory": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\SwCatalogueAcceptance20261203\\FinalNative\\ReaderSessions\\420322a3da98402098ff29c58199088f",
+      "failures": [],
+      "init_seconds": 2.7707323999493383,
+      "memory_failure": null,
+      "memory_limits_mib": {
+        "catalogue.decode": 1024,
+        "inference.rescan": 768
+      },
+      "pid": 42892,
+      "protocol": 1,
+      "reader_initializations": 1,
+      "reader_peak_memory_bytes": 69763072,
+      "requests": 0,
+      "resident_reserved_memory_mib": 1024,
+      "returncode": 0,
+      "sdk_revision": "9fe5a9f61dfa5d8bb2ec20c702316d8aa9799b9c",
+      "sdk_sources_sha256": "107d39822f11c5d9a120e891a81dac8802bc84b51f9293cc5a618bcb77471f24",
+      "status": "ready"
+    }
+  },
+  "prior_native_campaign": "681691cbeb88232819caaa7998301c188a0bfce1:8cases70archives; see NativeAcceptance.json",
+  "portable_complete": false
+}

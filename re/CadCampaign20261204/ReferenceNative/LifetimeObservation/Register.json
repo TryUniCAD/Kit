@@ -1,0 +1,32 @@
+{
+  "task_id": "CadCampaignReferenceLifetimeObservation",
+  "parent_task_id": "CadCampaignReferenceNativeWindow",
+  "status": "InProgress",
+  "stage": "checking_committed_source_and_native_observation_pending",
+  "owner": "/root/sw_busy_repair",
+  "runner": "OpenAI",
+  "branch": "feat/cad-decoding-campaign-20261204-1144",
+  "scope": "two-source-file observational instrumentation only; no native dispatch or feature qualification",
+  "base_revision": "a6fee3484edae0aacdd5a0ed75246e3f8596d8cf",
+  "predecessor_evidence": "../LifetimeDiagnostics/Handoff.md",
+  "historical_indices": "immutable; superseded by this new stage only after root accepts source/evidence",
+  "project_sync": "root owns central synchronization; pending",
+  "delivery_pr": null,
+  "exit": "source-pinned primitive/owned-window observations, default30/diagnostic180 behavior, process-boundary verification and root handoff; actual native qualification remains blocked",
+  "native_dispatch_authorized": false,
+  "feature_done": false,
+  "contract_approved": true,
+  "ordinary_child_process_test_authorized": true,
+  "implementation_ready_for_root_review": true,
+  "verification": {
+    "windows_compile_and_parser": "passed",
+    "ordinary_owned_processes": 2,
+    "additional_children_after_binder_fix": 0,
+    "explicit_public_entry_binding": "passed",
+    "frozen_settings_valid_and_contradiction_guards": "passed",
+    "canonical_preparation": "source_guard_correctly_refuses_uncommitted_candidate; rerun_after_root_commit",
+    "live_vendor_getters": "unverified_native_stopped",
+    "gui_captions": "unverified_no_gui_created",
+    "native_lifecycle_recovery": "unverified_native_stopped"
+  }
+}

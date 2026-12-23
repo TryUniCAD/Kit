@@ -1,0 +1,445 @@
+.F.......FFF....F.F........F.F......................                     [100%]
+=================================== FAILURES ===================================
+________________________________ CheckScaleEdit ________________________________
+
+    @KRequiresCodec
+    def CheckScaleEdit() -> None:
+        Source = KNativeRoot / KNativeCases[1][0]
+        Payload = Source.read_bytes()
+        assert ShaDigest(Payload).hexdigest() == KNativeCases[1][1]
+        Native = ReadDocument(Payload)
+        Before = tuple(Value.BulkSlack for Value in Native.Segments)
+        assert sum(map(len, Before)) == 2
+        with Pytest.raises(
+            ValueError,
+            match="Native Scale strict projection retains unqualified bulk stream slack",
+        ):
+            _ = OpenResearch(Source)
+        Partial = OpenResearch(Source, StrictMode=False)
+        assert isinstance(Partial.feature_timeline[-1].definition, BoundScale)
+>       assert Partial.metadata["kit.research_read_status"] == "unqualified"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'kit.research_read_status'
+
+tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py:109: KeyError
+_______________ CheckScaleFault[305-expression-scale_factor + 0] _______________
+
+ObjectId = 305, FieldName = 'expression', Value = 'scale_factor + 0'
+
+    @KRequiresCodec
+    @Pytest.mark.parametrize("ObjectId,FieldName,Value", KScaleFaults)
+    def CheckScaleFault(ObjectId: int, FieldName: str, Value: KEntityValue) -> None:
+>       Stream = ChangeField(KNativeRoot / KNativeCases[0][0], ObjectId, FieldName, Value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Source = PosixPath('/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d')
+ObjectId = 305, FieldName = 'expression', Value = 'scale_factor + 0'
+
+    def ChangeField(
+        Source: FilePath, ObjectId: int, FieldName: str, Value: KEntityValue
+    ) -> ByteStream:
+        Native = ReadDocument(Source.read_bytes())
+        Segment = next(
+            Entry for Entry in Native.Segments if Entry.Metadata.Header.SegmentId == 0
+        )
+        Count = sum(
+            Field.FieldName == FieldName
+            for Record in Segment.Records
+            if Record.ObjectId == ObjectId
+            for Group in Record.Groups
+            for Field in Group.Fields
+        )
+        assert Count == 1
+        Records = tuple(
+            (
+                Replace(
+                    Record,
+                    Groups=tuple(
+                        Replace(
+                            Group,
+                            Fields=tuple(
+                                (
+                                    Replace(Field, Value=Value)
+                                    if Field.FieldName == FieldName
+                                    else Field
+                                )
+                                for Field in Group.Fields
+                            ),
+                        )
+                        for Group in Record.Groups
+                    ),
+                )
+                if Record.ObjectId == ObjectId
+                else Record
+            )
+            for Record in Segment.Records
+        )
+        Emitted = EmitDocSegment(Replace(Segment, Records=Records))
+        with ZipFile(Source) as Archive:
+>           assert Emitted.Metadata == Archive.read(KDesignPrefix + "MetaStream.dat")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+tests/Convert/Api/Fusion/MoveNative/MoveArchive.py:94: AssertionError
+_____________________ CheckScaleFault[303-expression-2.1] ______________________
+
+ObjectId = 303, FieldName = 'expression', Value = '2.1'
+
+    @KRequiresCodec
+    @Pytest.mark.parametrize("ObjectId,FieldName,Value", KScaleFaults)
+    def CheckScaleFault(ObjectId: int, FieldName: str, Value: KEntityValue) -> None:
+>       Stream = ChangeField(KNativeRoot / KNativeCases[0][0], ObjectId, FieldName, Value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Source = PosixPath('/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d')
+ObjectId = 303, FieldName = 'expression', Value = '2.1'
+
+    def ChangeField(
+        Source: FilePath, ObjectId: int, FieldName: str, Value: KEntityValue
+    ) -> ByteStream:
+        Native = ReadDocument(Source.read_bytes())
+        Segment = next(
+            Entry for Entry in Native.Segments if Entry.Metadata.Header.SegmentId == 0
+        )
+        Count = sum(
+            Field.FieldName == FieldName
+            for Record in Segment.Records
+            if Record.ObjectId == ObjectId
+            for Group in Record.Groups
+            for Field in Group.Fields
+        )
+        assert Count == 1
+        Records = tuple(
+            (
+                Replace(
+                    Record,
+                    Groups=tuple(
+                        Replace(
+                            Group,
+                            Fields=tuple(
+                                (
+                                    Replace(Field, Value=Value)
+                                    if Field.FieldName == FieldName
+                                    else Field
+                                )
+                                for Field in Group.Fields
+                            ),
+                        )
+                        for Group in Record.Groups
+                    ),
+                )
+                if Record.ObjectId == ObjectId
+                else Record
+            )
+            for Record in Segment.Records
+        )
+        Emitted = EmitDocSegment(Replace(Segment, Records=Records))
+        with ZipFile(Source) as Archive:
+>           assert Emitted.Metadata == Archive.read(KDesignPrefix + "MetaStream.dat")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+tests/Convert/Api/Fusion/MoveNative/MoveArchive.py:94: AssertionError
+_________________________ CheckScaleFault[303-unit-mm] _________________________
+
+ObjectId = 303, FieldName = 'unit', Value = 'mm'
+
+    @KRequiresCodec
+    @Pytest.mark.parametrize("ObjectId,FieldName,Value", KScaleFaults)
+    def CheckScaleFault(ObjectId: int, FieldName: str, Value: KEntityValue) -> None:
+>       Stream = ChangeField(KNativeRoot / KNativeCases[0][0], ObjectId, FieldName, Value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Source = PosixPath('/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d')
+ObjectId = 303, FieldName = 'unit', Value = 'mm'
+
+    def ChangeField(
+        Source: FilePath, ObjectId: int, FieldName: str, Value: KEntityValue
+    ) -> ByteStream:
+        Native = ReadDocument(Source.read_bytes())
+        Segment = next(
+            Entry for Entry in Native.Segments if Entry.Metadata.Header.SegmentId == 0
+        )
+        Count = sum(
+            Field.FieldName == FieldName
+            for Record in Segment.Records
+            if Record.ObjectId == ObjectId
+            for Group in Record.Groups
+            for Field in Group.Fields
+        )
+        assert Count == 1
+        Records = tuple(
+            (
+                Replace(
+                    Record,
+                    Groups=tuple(
+                        Replace(
+                            Group,
+                            Fields=tuple(
+                                (
+                                    Replace(Field, Value=Value)
+                                    if Field.FieldName == FieldName
+                                    else Field
+                                )
+                                for Field in Group.Fields
+                            ),
+                        )
+                        for Group in Record.Groups
+                    ),
+                )
+                if Record.ObjectId == ObjectId
+                else Record
+            )
+            for Record in Segment.Records
+        )
+        Emitted = EmitDocSegment(Replace(Segment, Records=Records))
+        with ZipFile(Source) as Archive:
+>           assert Emitted.Metadata == Archive.read(KDesignPrefix + "MetaStream.dat")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+tests/Convert/Api/Fusion/MoveNative/MoveArchive.py:94: AssertionError
+____________________ CheckScaleFault[311-refBodies-Value14] ____________________
+
+ObjectId = 311, FieldName = 'refBodies', Value = ValueSeries(Items=())
+
+    @KRequiresCodec
+    @Pytest.mark.parametrize("ObjectId,FieldName,Value", KScaleFaults)
+    def CheckScaleFault(ObjectId: int, FieldName: str, Value: KEntityValue) -> None:
+>       Stream = ChangeField(KNativeRoot / KNativeCases[0][0], ObjectId, FieldName, Value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Source = PosixPath('/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d')
+ObjectId = 311, FieldName = 'refBodies', Value = ValueSeries(Items=())
+
+    def ChangeField(
+        Source: FilePath, ObjectId: int, FieldName: str, Value: KEntityValue
+    ) -> ByteStream:
+        Native = ReadDocument(Source.read_bytes())
+        Segment = next(
+            Entry for Entry in Native.Segments if Entry.Metadata.Header.SegmentId == 0
+        )
+        Count = sum(
+            Field.FieldName == FieldName
+            for Record in Segment.Records
+            if Record.ObjectId == ObjectId
+            for Group in Record.Groups
+            for Field in Group.Fields
+        )
+        assert Count == 1
+        Records = tuple(
+            (
+                Replace(
+                    Record,
+                    Groups=tuple(
+                        Replace(
+                            Group,
+                            Fields=tuple(
+                                (
+                                    Replace(Field, Value=Value)
+                                    if Field.FieldName == FieldName
+                                    else Field
+                                )
+                                for Field in Group.Fields
+                            ),
+                        )
+                        for Group in Record.Groups
+                    ),
+                )
+                if Record.ObjectId == ObjectId
+                else Record
+            )
+            for Record in Segment.Records
+        )
+        Emitted = EmitDocSegment(Replace(Segment, Records=Records))
+        with ZipFile(Source) as Archive:
+>           assert Emitted.Metadata == Archive.read(KDesignPrefix + "MetaStream.dat")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+tests/Convert/Api/Fusion/MoveNative/MoveArchive.py:94: AssertionError
+_____________________ CheckScaleFault[312-bodies-Value16] ______________________
+
+ObjectId = 312, FieldName = 'bodies'
+Value = ValueMap(Entries=(ValuePair(First='wrong body', Second=0),))
+
+    @KRequiresCodec
+    @Pytest.mark.parametrize("ObjectId,FieldName,Value", KScaleFaults)
+    def CheckScaleFault(ObjectId: int, FieldName: str, Value: KEntityValue) -> None:
+>       Stream = ChangeField(KNativeRoot / KNativeCases[0][0], ObjectId, FieldName, Value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Source = PosixPath('/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d')
+ObjectId = 312, FieldName = 'bodies'
+Value = ValueMap(Entries=(ValuePair(First='wrong body', Second=0),))
+
+    def ChangeField(
+        Source: FilePath, ObjectId: int, FieldName: str, Value: KEntityValue
+    ) -> ByteStream:
+        Native = ReadDocument(Source.read_bytes())
+        Segment = next(
+            Entry for Entry in Native.Segments if Entry.Metadata.Header.SegmentId == 0
+        )
+        Count = sum(
+            Field.FieldName == FieldName
+            for Record in Segment.Records
+            if Record.ObjectId == ObjectId
+            for Group in Record.Groups
+            for Field in Group.Fields
+        )
+        assert Count == 1
+        Records = tuple(
+            (
+                Replace(
+                    Record,
+                    Groups=tuple(
+                        Replace(
+                            Group,
+                            Fields=tuple(
+                                (
+                                    Replace(Field, Value=Value)
+                                    if Field.FieldName == FieldName
+                                    else Field
+                                )
+                                for Field in Group.Fields
+                            ),
+                        )
+                        for Group in Record.Groups
+                    ),
+                )
+                if Record.ObjectId == ObjectId
+                else Record
+            )
+            for Record in Segment.Records
+        )
+        Emitted = EmitDocSegment(Replace(Segment, Records=Records))
+        with ZipFile(Source) as Archive:
+>           assert Emitted.Metadata == Archive.read(KDesignPrefix + "MetaStream.dat")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+tests/Convert/Api/Fusion/MoveNative/MoveArchive.py:94: AssertionError
+___________________ CheckScaleFault[387-progenitor-Value25] ____________________
+
+ObjectId = 387, FieldName = 'progenitor', Value = LocalRef(ObjectId=389)
+
+    @KRequiresCodec
+    @Pytest.mark.parametrize("ObjectId,FieldName,Value", KScaleFaults)
+    def CheckScaleFault(ObjectId: int, FieldName: str, Value: KEntityValue) -> None:
+>       Stream = ChangeField(KNativeRoot / KNativeCases[0][0], ObjectId, FieldName, Value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Source = PosixPath('/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d')
+ObjectId = 387, FieldName = 'progenitor', Value = LocalRef(ObjectId=389)
+
+    def ChangeField(
+        Source: FilePath, ObjectId: int, FieldName: str, Value: KEntityValue
+    ) -> ByteStream:
+        Native = ReadDocument(Source.read_bytes())
+        Segment = next(
+            Entry for Entry in Native.Segments if Entry.Metadata.Header.SegmentId == 0
+        )
+        Count = sum(
+            Field.FieldName == FieldName
+            for Record in Segment.Records
+            if Record.ObjectId == ObjectId
+            for Group in Record.Groups
+            for Field in Group.Fields
+        )
+        assert Count == 1
+        Records = tuple(
+            (
+                Replace(
+                    Record,
+                    Groups=tuple(
+                        Replace(
+                            Group,
+                            Fields=tuple(
+                                (
+                                    Replace(Field, Value=Value)
+                                    if Field.FieldName == FieldName
+                                    else Field
+                                )
+                                for Field in Group.Fields
+                            ),
+                        )
+                        for Group in Record.Groups
+                    ),
+                )
+                if Record.ObjectId == ObjectId
+                else Record
+            )
+            for Record in Segment.Records
+        )
+        Emitted = EmitDocSegment(Replace(Segment, Records=Records))
+        with ZipFile(Source) as Archive:
+>           assert Emitted.Metadata == Archive.read(KDesignPrefix + "MetaStream.dat")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+tests/Convert/Api/Fusion/MoveNative/MoveArchive.py:94: AssertionError
+________ CheckScaleFault[345-owningRootEntityName-XXXXXXXXXXXXXXXXXXX] _________
+
+ObjectId = 345, FieldName = 'owningRootEntityName'
+Value = 'XXXXXXXXXXXXXXXXXXX'
+
+    @KRequiresCodec
+    @Pytest.mark.parametrize("ObjectId,FieldName,Value", KScaleFaults)
+    def CheckScaleFault(ObjectId: int, FieldName: str, Value: KEntityValue) -> None:
+>       Stream = ChangeField(KNativeRoot / KNativeCases[0][0], ObjectId, FieldName, Value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+Source = PosixPath('/private/tmp/KitCadCampaign20261204-1144/re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d')
+ObjectId = 345, FieldName = 'owningRootEntityName'
+Value = 'XXXXXXXXXXXXXXXXXXX'
+
+    def ChangeField(
+        Source: FilePath, ObjectId: int, FieldName: str, Value: KEntityValue
+    ) -> ByteStream:
+        Native = ReadDocument(Source.read_bytes())
+        Segment = next(
+            Entry for Entry in Native.Segments if Entry.Metadata.Header.SegmentId == 0
+        )
+        Count = sum(
+            Field.FieldName == FieldName
+            for Record in Segment.Records
+            if Record.ObjectId == ObjectId
+            for Group in Record.Groups
+            for Field in Group.Fields
+        )
+>       assert Count == 1
+               ^^^^^^^^^^
+E       AssertionError
+
+tests/Convert/Api/Fusion/MoveNative/MoveArchive.py:67: AssertionError
+=========================== short test summary info ============================
+FAILED tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py::CheckScaleEdit
+FAILED tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py::CheckScaleFault[305-expression-scale_factor + 0]
+FAILED tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py::CheckScaleFault[303-expression-2.1]
+FAILED tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py::CheckScaleFault[303-unit-mm]
+FAILED tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py::CheckScaleFault[311-refBodies-Value14]
+FAILED tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py::CheckScaleFault[312-bodies-Value16]
+FAILED tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py::CheckScaleFault[387-progenitor-Value25]
+FAILED tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py::CheckScaleFault[345-owningRootEntityName-XXXXXXXXXXXXXXXXXXX]
+8 failed, 44 passed in 10.47s

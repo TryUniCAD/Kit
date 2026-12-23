@@ -1,6 +1,7 @@
 from dataclasses import replace as Replace
 from typing import Mapping as TypeMap
 
+from convert.adapters.solidworks.Core.Dimensions.BindBossDims import BindBossDims
 from convert.adapters.solidworks.Core.Native import (
     NativeModel,
     NativeOperation,
@@ -44,15 +45,24 @@ def AttachRectBoss(Model: NativeModel, Parsed: RectanglePart) -> NativeModel:
         return Model
     FeatureKey = BossValue["native_feature_id"], BossValue["name"]
     Owners = tuple(
-        ItemValue for ItemValue in Model.operations if (ItemValue.object_id, ItemValue.name) == FeatureKey
+        ItemValue
+        for ItemValue in Model.operations
+        if (ItemValue.object_id, ItemValue.name) == FeatureKey
     )
     Features = tuple(
-        ItemValue for ItemValue in Model.features if (ItemValue.object_id, ItemValue.name) == FeatureKey
+        ItemValue
+        for ItemValue in Model.features
+        if (ItemValue.object_id, ItemValue.name) == FeatureKey
     )
     Sketch = Parsed.Profile
-    if len(Owners) != 1 or len(Features) != 1 or not any(
-        (ItemValue.object_id, ItemValue.name) == (Sketch.FeatureId, Sketch.NameValue)
-        for ItemValue in Model.sketches
+    if (
+        len(Owners) != 1
+        or len(Features) != 1
+        or not any(
+            (ItemValue.object_id, ItemValue.name)
+            == (Sketch.FeatureId, Sketch.NameValue)
+            for ItemValue in Model.sketches
+        )
     ):
         return Model
     (Owner,), (Feature,) = Owners, Features
@@ -61,10 +71,18 @@ def AttachRectBoss(Model: NativeModel, Parsed: RectanglePart) -> NativeModel:
     Depth = BossValue["depth_display"]["dimension"]
     EndData = BossValue["end_specification"]
     DepthMm = Depth["metres"] * 1000
-    Lengths = tuple(ItemValue for ItemValue in Feature.dimensions if ItemValue.kind == "length")
-    if len(Lengths) != 1:
+    Projected = BindBossDims(Feature, BossValue)
+    if Projected is None:
         return Model
-    (Length,) = Lengths
+    SecondValue = BossValue["second_depth_display"]
+    StartValue = BossValue["start_display"]
+    StartMm = (
+        StartValue["dimension"]["metres"]
+        * 1000
+        * (-1 if BossValue["start_reversed"] else 1)
+        if StartValue is not None
+        else None
+    )
     ProfileRef = BossValue["profile_ref_offset"]
     EndStart = EndData["offset"]
     Operation = Replace(
@@ -74,29 +92,53 @@ def AttachRectBoss(Model: NativeModel, Parsed: RectanglePart) -> NativeModel:
         native_offset=BossValue["offset"],
         native_end=BossValue["end"],
         length_mm=DepthMm,
+        second_length_mm=(
+            SecondValue["dimension"]["metres"] * 1000
+            if SecondValue is not None
+            else None
+        ),
+        second_termination_code=(
+            EndData["conditions"][1] if SecondValue is not None else None
+        ),
+        start_offset_mm=StartMm,
         direction_code=EndData["direction"],
         termination_code=EndData["conditions"][0],
         end_spec_offset=EndStart,
+        creates_base_body=(
+            Parsed.IsTerminalBaseBoss
+            and len(Model.operations) == 1
+            and any(ItemValue.rectangle is Parsed for ItemValue in Model.sketches)
+        ),
         archive_spans=(
             (ProfileRef, 2, "operation-profile-reference"),
-            (EndStart, EndData["depth_dimension_offset"] - EndStart, "extrusion-end-spec"),
+            (
+                EndStart,
+                EndData["depth_dimension_offset"] - EndStart,
+                "extrusion-end-spec",
+            ),
             (Depth["value_offset"], 8, "extrusion-depth-scalar"),
+            *(
+                (
+                    (
+                        SecondValue["dimension"]["value_offset"],
+                        8,
+                        "extrusion-second-depth-scalar",
+                    ),
+                )
+                if SecondValue is not None
+                else ()
+            ),
         ),
     )
-    Authored = Replace(
-        Length, value_mm=DepthMm, native_value=Depth["metres"],
-        native_offset=Depth["value_offset"],
-    )
-    Projected = Replace(
-        Feature,
-        native_offset=BossValue["offset"],
-        native_end=BossValue["end"],
-        dimensions=tuple(
-            Authored if ItemValue is Length else ItemValue for ItemValue in Feature.dimensions
-        ),
-    )
+
     return Replace(
         Model,
-        operations=tuple(Operation if ItemValue is Owner else ItemValue for ItemValue in Model.operations),
-        features=tuple(Projected if ItemValue is Feature else ItemValue for ItemValue in Model.features),
+        operations=tuple(
+            Operation if ItemValue is Owner else ItemValue
+            for ItemValue in Model.operations
+        ),
+        features=tuple(
+            Projected if ItemValue is Feature else ItemValue
+            for ItemValue in Model.features
+        ),
     )

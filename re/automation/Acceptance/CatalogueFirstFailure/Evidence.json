@@ -1,0 +1,164 @@
+{
+  "task": "A08c-FirstFailure",
+  "public_base": "cb9fbb1f0187613dedd60ed4a569aa5dec497854",
+  "native_producer": "6afe4b3a2eb8e57e4dd6a139bae857b14f544b9f",
+  "native_command": {
+    "sha256": "e8306b2a5a4a0973977e9c6e0b663cd760ed1b1e0a4c251855b230709a895c75",
+    "exit_status": 1,
+    "seconds": 245.64304660000198,
+    "qualified_output": false
+  },
+  "masked_example": {
+    "producer": "78debba7ed5520123770861894cbaf7440940c93",
+    "sha256": "1df9008d2bab3b0660b7c189df245ab740afdc791a496b6af8054cf68fe504c0",
+    "pid": 4896,
+    "primary_unavailable": true,
+    "reported_failure": "Retained native document must have a saved identity",
+    "document_cleanup_failures": null
+  },
+  "preserved_attempts": [
+    {
+      "relative_path": "Case9abc77824a4cd33b/first-timings.json",
+      "sha256": "773eada8515e53aafac3e29bc721288755676061863fb856a6f71210788c0534",
+      "pid": 29632,
+      "completed": false,
+      "primary_hresult": "0x80010105",
+      "primary_method": "IMassProperty2.set_SelectedItems",
+      "cleanup_failures": 1,
+      "cleanup_reason": "Retained native document must have a saved identity"
+    },
+    {
+      "relative_path": "f-15caf3f9/0/first-timings.json",
+      "sha256": "ce2405f4660bd6ba38c2c340c78fa1aa1ac12e3bea80c13a606571f4a4544619",
+      "pid": 6608,
+      "completed": false,
+      "primary_hresult": "0x80010105",
+      "primary_method": "IMassProperty2.set_SelectedItems",
+      "cleanup_failures": 1,
+      "cleanup_reason": "Retained native document must have a saved identity"
+    },
+    {
+      "relative_path": "f-c96a5e1d/0/first-timings.json",
+      "sha256": "d8a1a22fef0c0112383012c156ce700cfb7a35e4d30b9e70ca126350fb0174df",
+      "pid": 23576,
+      "completed": false,
+      "primary_hresult": "0x80010105",
+      "primary_method": "IMassProperty2.set_SelectedItems",
+      "cleanup_failures": 1,
+      "cleanup_reason": "Retained native document must have a saved identity"
+    }
+  ],
+  "owned_lifetimes": [
+    {
+      "relative_path": "first-iers764b/Lifetime.json",
+      "sha256": "7ff5536e411e9661120aaebabd8b725948df5186a7108e6fb50483fc1d6bec04",
+      "pid": 23576,
+      "exit_observed": true,
+      "forced_stop": true,
+      "unexpected_native_exit": false
+    },
+    {
+      "relative_path": "first-jmklgpao/Lifetime.json",
+      "sha256": "a736f944131ede8fca4ce7ef4bf9ba8e460f449596f4f1458bfa1f0c0ac0535e",
+      "pid": 6608,
+      "exit_observed": true,
+      "forced_stop": true,
+      "unexpected_native_exit": false
+    },
+    {
+      "relative_path": "first-r78w4ufv/Lifetime.json",
+      "sha256": "7ea77a313fa5802178f1d28a9d8554c91deb3db278b11a2b3ea7ff9c08628d03",
+      "pid": 29632,
+      "exit_observed": true,
+      "forced_stop": true,
+      "unexpected_native_exit": false
+    }
+  ],
+  "compiler": {
+    "producer": "6afe4b3a2eb8e57e4dd6a139bae857b14f544b9f",
+    "receipt_sha256": "1b0c8f5f861697acd5309ab965f15bd4d25c679ca71d7ed6fd00132116d4553d",
+    "source_binding_sha256": "6e2878e01b751579d7d15528607d310fbef21ec70d8e23ba63bf123f82be8071",
+    "reports": [
+      {
+        "width_mm": 40,
+        "variant": "baseline",
+        "returncode": 0,
+        "seconds": 3.3226606999960495
+      },
+      {
+        "width_mm": 43.5,
+        "variant": "units-inch",
+        "returncode": 0,
+        "seconds": 2.7094255999982124
+      }
+    ]
+  },
+  "source_equivalence": {
+    "helper_delivery_pr": 489,
+    "helper_delivery_revision": "f43f11ee1ddd4867e04b01082e27226b92e1f832",
+    "helper_sha256": "ceefb6aaa96198255293b865d2f96375dc0eb8f867f4f3ca3b37b5894639abb8",
+    "helper_byte_equal_to_native": true,
+    "program_first_body_before_final_document_count_guard_equal_to_native": true,
+    "native_and_public_final_document_count_guards_differ": true,
+    "public_timing_serializes_cleanup": false,
+    "public_compiler_check": "passed actual Windows PowerShell5.1 STA installed-interop compile-only process",
+    "other_phase_callers_changed": false
+  },
+  "ci_rollout": {
+    "accepted_revision": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
+    "accepted_pr": 467,
+    "workflow_blob": "b93a1bb8f213cb967b52ce32153b53d3971c82e5",
+    "only_new_workflow_registration_added": true,
+    "old_jobs_retained": true
+  },
+  "limitations": [
+    "Preserves first-phase primary exception and records cleanup details in Exception.Data and stderr only",
+    "Native evidence belongs to composed6afe, not this public delivery",
+    "Public PhaseTiming has no cleanup-field serialization; no identical telemetry claim",
+    "Other phase cleanup sites and underlying mass API fault are outside scope",
+    "No native crash prevention or portable qualification claim"
+  ],
+  "standalone_public_compiler": {
+    "receipt_sha256": "8c6b7a40384fa1b140ea3effa2ff0aafa6173a43747641bfb4a9cc497b7d5d32",
+    "exit_code": 0,
+    "seconds": 2.9730087,
+    "native_started": false,
+    "case": "P03 rectangle block 40x20x10mm XY positive blind",
+    "interop_sha256": "423c0fd109006a13700a7b4703b56200ccde38552c96c327af371921408d7477",
+    "script_sha256": "fec230a393265a942624a83d848799a41f01d7a593c3674dd15dcfe6614b7383",
+    "compiled_source_files": {
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ChamferProgram.cs": "a32f1f59b61b6e2ee0fb4e0c33d1594550bc421a239bec700a0f87f0484d9212",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs": "fa5e44ea53c3b08af326caf50130083558bb0cea5428a128e779aa45634db1d3",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramFrame.cs": "ad593d7514b58c6d2dd63cf86afc85570db72ee670934141accac3c8736b8f4d",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs": "931a8f762448c9b1507e4fc3c982840117a348c4906d5d3c5f4f43595ca1104f",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs": "fff192ec745253f0472d6380b4083d5f01316a282bf460c41c652e6162c8cfb2",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramPhases.cs": "60daf8bb7de81e70477c0b1e7249931ea43f496f32f1e2e6dfce20aaffb9cf91",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs": "9c8d4126d3c315166144199e9433c2737ccc9e2565cc4396a6ed5ab171d36a6d",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/PhaseTiming.cs": "00ad82882e96f2d74376ea6e1513fa8a8070f0d533df59529ae88ac3ff7b8463",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs": "f14d2b73ee9060e788022273b30bcf8d067a0b9303feb3bab13919cc1635c0b0",
+      "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs": "510ece702b657e5757130b76af882c39ae2dd20705e0fe9cd70238fb120492aa",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramBatch.cs": "9956686b2de77a7766cfe58e6f03cf046426a42ea5ce3421fb270ff275c28f28",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs": "c5397083fae41029876dcdd4774a6ed6e9a91c7d7f2b62a1cbf5698632a5167a",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramProfile.cs": "847566dd62f10a56c917d7db973f238d0b53dbd2128685b7b726844a6c756c1d",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileContours.cs": "53a33ff503e0f37cd31f09c9af14483999d71b5c020ae704f05fe7d98d81edcc",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DocumentFailure.cs": "ceefb6aaa96198255293b865d2f96375dc0eb8f867f4f3ca3b37b5894639abb8",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/FilletProgram.cs": "80ce8b57a8ada2a11a2fdc94be22c65278ea07697649a8ba2164fc317b4897b7",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/OpenSketchRead.cs": "52b6d8b49d74238caeab52a89d6fa8089a44ecd6f9eb60e9bede1fc9dcc23951",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs": "756d34b5ab2813d2493f581f8ca288556868fb589647bfcedf405c3818f40f2e",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs": "c163173ffd1d87ed8ce669f4cad67b28205e52b7f975a1f41916473235d537c3",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RoutineServer.cs": "ce41d1227ccdc6b5404ca5487a89b6d8bda4efcb13670f631f9b34c171d01aad",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs": "09cd4c9dee255ad3a56643be6b2e342f6130331fc8baa08c82403543057bcba9",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RevolveProgram.cs": "9251645bb71d9c42403746a2f979b823b015e40ff37176d34da41f4c8445e72a",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/AnnularLifecycle.cs": "1fea1e97db6288a70ba17651a894e122f02e1cc414bd2c8ad321094a9ebe8b90",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleSource.cs": "4d3453a6eed8c3ef6b0e153246ad3fc1b27f103d517308b61716174f9b3afe20",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs": "31bb6c6e6e31deb2d1110b52deff2825c46bbd8d16d28b4ace9da0ba7039417b",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/SolidOwner.cs": "c3e83a5cf6a0d7b7dcca7f90f57a5fc3b3b5f2af665a77bcf632fd1f61b81c17",
+      "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs": "e74346e47913ce06aff5772ff6d7935bf98f0e6f4b79bc97ab5802b7b6032158"
+    },
+    "stdout": "Compiled configured SOLIDWORKS authoring without starting an application",
+    "stderr_empty": true,
+    "runtime_revision": "5d544a3fd48895c7bba311601727a0562bd747ef",
+    "commit_binding_sha256": "de7b7a8809ae3d7d33fb0a6e58ed494133ff523c1a08ee64aedc31dcf33c7e63",
+    "compiled_files_lf_equivalent_to_commit": 27
+  }
+}

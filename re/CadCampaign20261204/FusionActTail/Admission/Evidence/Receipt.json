@@ -1,0 +1,10 @@
+{
+  "completed_features": 0,
+  "facts_sha256": "90ae8365361d826a4af6cbafa68e5f6df6d5a3126e1dc9f5c4c8f57696b83bda",
+  "native_research_files_admitted": 5,
+  "privacy_passed": true,
+  "raw_failures_preserved": true,
+  "source_pins_sha256": "8776fedf5609308e194678697f10d6a77ed8e3ce13e2368aba6a1a74437a6e74",
+  "strict_move_edit_qualified": false,
+  "tail_grammar_qualified": false
+}

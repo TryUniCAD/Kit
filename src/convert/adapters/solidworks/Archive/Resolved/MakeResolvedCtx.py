@@ -19,6 +19,12 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.WidthDimLayouts
     KWidthDimLayouts,
     KWidthDimSchemas,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayouts import (
+    KSavedAuxTypes,
+    KSavedLayouts,
+    KSavedSchemas,
+    KSavedVirtuals,
+)
 from convert.adapters.solidworks.Archive.Bodies.NewBodyUsage import NewBodyUsage
 from convert.adapters.solidworks.Archive.Maps.MapSnapshot import MapSnapshot
 from convert.adapters.solidworks.Archive.Resolved.FindModelRoot import FindModelRoot
@@ -32,6 +38,7 @@ def MakeResolvedCtx(
     UsageValue: BodyUsage | None,
     *,
     PartRelations: bool = False,
+    ReadSource: bool = False,
 ) -> BodyContext:
     UsageValue = NewBodyUsage(VersionValue, UsageValue)
     if set(LinkContext) != {
@@ -51,22 +58,30 @@ def MakeResolvedCtx(
         raise BodyUnsupported(
             "resolved context does not match the inherited ordinary model"
         )
-    if LinkContext["cmgr_f658"] != 0:
+    SuffixValue = LinkContext["cmgr_f658"]
+    if SuffixValue not in (0, 1) or (SuffixValue and not ReadSource):
         raise BodyUnsupported(
             "ordinary resolved graph has an unsupported manager suffix"
         )
+    LayoutValues = KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts
+    SchemaValues = (
+        KResolvedSchemas | KSavedSchemas | KSavedAuxTypes
+        if ReadSource
+        else KResolvedSchemas
+    )
+    if PartRelations:
+        LayoutValues = {**LayoutValues, **KAnchorFields, **KWidthDimLayouts}
+        SchemaValues = {**SchemaValues, **KWidthDimSchemas}
     return BodyContext(
         VersionValue,
-        (
-            {**KResolvedLayouts, **KAnchorFields, **KWidthDimLayouts}
-            if PartRelations
-            else KResolvedLayouts
-        ),
-        KResolvedVirtuals,
-        {**KResolvedSchemas, **KWidthDimSchemas} if PartRelations else KResolvedSchemas,
+        LayoutValues,
+        KResolvedVirtuals | KSavedVirtuals if ReadSource else KResolvedVirtuals,
+        SchemaValues,
         UsageValue,
-        FlagsValue=(
-            {**LinkContext, "part_relations": 1} if PartRelations else dict(LinkContext)
-        ),
+        FlagsValue={
+            **LinkContext,
+            "resolved_saved_layout": int(ReadSource),
+            "part_relations": int(PartRelations),
+        },
         PartRootValue=OwnerValue,
     )

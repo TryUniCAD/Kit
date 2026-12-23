@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "boundary": "unchanged repository CheckPathPolicy on complete tracked path roster with exact five proposed renames; real Git index unchanged until root stages",
+  "failed_revision": "2286dbe784134f455e1b0d2cd05ef032d06e1d44",
+  "proposed_tracked_path_count": 22616,
+  "findings": [],
+  "native_calls": 0,
+  "unresolved_document_targets": [],
+  "historical_indices_unchanged": true,
+  "cross_delivery_evidence": "root verified all3 targets in companion PR476; absolute immutable revision links applied"
+}

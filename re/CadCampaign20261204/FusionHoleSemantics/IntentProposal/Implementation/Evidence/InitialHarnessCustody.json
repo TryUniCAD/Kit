@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "original_text_sha256": "92e7beba5aef17e5a8cabfe514390174d54eacee732164cd93a5cb4f64bcce40",
+  "original_text_bytes": 8686,
+  "published_gzip_sha256": "0900a1fe5a99be303681fa37df4fc479ee33da1179400f4cee9bf7310be4b9ee",
+  "published_gzip_path": "re/CadCampaign20261204/FusionHoleSemantics/IntentProposal/Implementation/Evidence/InitialHarness.txt.gz",
+  "reconstructs_exact_original": true,
+  "reason": "The captured pytest failure log contains intentional trailing whitespace; lossless deterministic gzip preserves the raw evidence without rewriting it as source text. The original task-owned working log remains preserved.",
+  "original_index_sha256": "ce2b7365f793bc1de4db19017b66a4833a15b649c0395a76b698a5514fefba15"
+}

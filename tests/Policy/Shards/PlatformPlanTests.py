@@ -12,7 +12,7 @@ from tests.Policy.Shards.RunNativeShard import RunNativeShard
 
 # scheduling changes must retain actual pytest outcomes through the complete native reporting boundary
 @TestMark.parametrize("HasHistory", (False, True))
-@TestMark.parametrize("ShardCount", (4, 5))
+@TestMark.parametrize("ShardCount", (4, 5, 8))
 def CheckNativeFlow(TmpPath: FilePath, HasHistory: bool, ShardCount: int) -> None:
     _, CollectedIds = PlanSample(TmpPath)
     TestIds = sorted(CollectedIds)
@@ -66,3 +66,17 @@ def CheckNativeFlow(TmpPath: FilePath, HasHistory: bool, ShardCount: int) -> Non
     Durations = JsonLib.loads(DurationPath.read_text())["Durations"]
     assert sorted(Durations) == sorted(TestIds)
     assert all(Seconds >= 0 for Seconds in Durations.values())
+
+    (TmpPath / f"Platform-shard-{ShardCount}-1" / "Selected.txt").unlink()
+    MissingReport = RunProcess(
+        Reported.args,
+        env={
+            **KEnvironment,
+            "GITHUB_STEP_SUMMARY": (TmpPath / "MissingSummary.md").as_posix(),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=30,
+    )
+    assert MissingReport.returncode != 0

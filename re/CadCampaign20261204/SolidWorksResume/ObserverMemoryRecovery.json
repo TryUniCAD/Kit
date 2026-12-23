@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-04 16:32:15 UTC",
+  "status": "owned observer processes removed; native and offline scheduler resumed",
+  "native_calls": 0,
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "affected_processes": [
+    {
+      "pid": 22076,
+      "creation_unix_milliseconds": 1796401237224,
+      "command_sha256": "7a8e8fafc6d5cb5df6bb5f54abbff74fb9684c4d25a0449a476de09a2a400566",
+      "working_set_bytes": 10751152128,
+      "termination": "exact command hash matched before COM termination; absence verified"
+    },
+    {
+      "pid": 41324,
+      "created": "20261204162101.794652+000",
+      "command_sha256": "7a8e8fafc6d5cb5df6bb5f54abbff74fb9684c4d25a0449a476de09a2a400566",
+      "working_set_bytes": 10532413440,
+      "termination_return": 0,
+      "absence_verified": true
+    }
+  ],
+  "free_physical_memory_kib_before": 167460,
+  "free_physical_memory_kib_after": 19969784,
+  "unchanged_controls": [
+    "source and runtime pins",
+    "4096 MiB scheduler reserve",
+    "one native worker capacity",
+    "all controller and CAD processes",
+    "all unrelated processes"
+  ],
+  "finding": "Two broad read-only PowerShell inventory commands outlived their SSH timeouts and consumed memory; the internal growth mechanism was not established",
+  "workaround": "Use bounded Python JSON primitives for subsequent file inventories; bind cleanup to exact process command identity and verify exit",
+  "scheduler_readback": {
+    "running_native_batches": 1,
+    "running_decoders": 1,
+    "completed_decoders": 10,
+    "queued_native_batches": 1
+  },
+  "limitations": "This observer failure does not invalidate healthy controls by itself; individual native and decoder acceptance requirements remain unchanged"
+}

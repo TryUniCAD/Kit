@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "capture_source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "native_truth_sha256": "237fbc4e1e10b0912c81e8546eb4a8f438efa61c0d1af1e18542fcdd21049bde",
+  "batches": [
+    {
+      "batch": 1,
+      "report": "NativeReport-18ee1928.json",
+      "report_sha256": "9964d544d5d7355e156025774adcefc735b83676a74d241d361e4677854b60d8",
+      "verification": "re/CadCampaign20261204/SolidWorksResume/Batch1Verification.json",
+      "verification_sha256": "2b4f6b84349662f3c2c674cc973fb5afda5d7f96d4fa586c4fbe5b0ae66ff2f3",
+      "bundles": [
+        {
+          "sha256": "0b6c7c97f409dc8cad4826e0a70f46996c8faf1484a9fa7932807c36cebc9bd4",
+          "size_bytes": 545232,
+          "archives": 10,
+          "recipe": "extrude-offset-start",
+          "configuration_sha256": "e408fc783bae118d46be49e7cf35ef0f91bb409687354896564172683e8e0556"
+        },
+        {
+          "sha256": "1497790c55bcec6d314f149a09805fb02c06670a03b675f91ac080bb9b841c71",
+          "size_bytes": 524785,
+          "archives": 10,
+          "recipe": "extrude-thin",
+          "configuration_sha256": "02e90f9166c4713b4ccd6c91842dffc1f9c3a2c85befb397ac4112e64f1c7eb6"
+        },
+        {
+          "sha256": "3410162bc71b915e10d223c4314b5b4abb43427e770c210d58e6737e8fdaa49b",
+          "size_bytes": 269342,
+          "archives": 6,
+          "recipe": "P01",
+          "configuration_sha256": "15d201796285169974047c830b48396332ce8ca9acd84051886d52bc1c964ce7"
+        },
+        {
+          "sha256": "392a2ed01eac5be24eb723c8f4a685f4faeb517980ae7f67e20b9650b24c7d8e",
+          "size_bytes": 427115,
+          "archives": 8,
+          "recipe": "extrude-midplane",
+          "configuration_sha256": "817a7a268bd4fea0749c09a6dc088d82cb6e71b262d40cace549d7c7f0d9a4db"
+        },
+        {
+          "sha256": "5c662c4b8db2f20dded657d9f9bd298cdb16378aeb56fe0ea1ff9460275cee26",
+          "size_bytes": 538861,
+          "archives": 10,
+          "recipe": "extrude-offset-start",
+          "configuration_sha256": "5447638bd0e2ba1c1c18745d834ade0d2279c71cc10fc306723e4b2e22bd33d8"
+        },
+        {
+          "sha256": "7ee99d7dd1634defd033410f3cfb53f57c7c045401443cad1f2c05f069b55abd",
+          "size_bytes": 548746,
+          "archives": 10,
+          "recipe": "extrude-two-direction",
+          "configuration_sha256": "0814733c70bcb83ea4d20b58f912af530058f9541e9b00616ed8198d13aaf908"
+        },
+        {
+          "sha256": "8f4281dbe24ed663015979ac10337f690cace95286f43526fb14ccaba38506be",
+          "size_bytes": 542642,
+          "archives": 10,
+          "recipe": "extrude-offset-start",
+          "configuration_sha256": "e542ddffcf09ab2e050e2bd01fe2b345cdb829e562405cd7e8aa2da4bedfc948"
+        },
+        {
+          "sha256": "91670c7fd1b351d72872120c60b5dca6c8fb94b78a4982f9cbc6ded0b407806e",
+          "size_bytes": 535324,
+          "archives": 10,
+          "recipe": "extrude-offset-start",
+          "configuration_sha256": "3790065a5a31b49afcb975d161a0914d432dcf1b3386afa63d72ea564a6a702e"
+        },
+        {
+          "sha256": "a10f98213ddaa759258503abb4c1371cfcd749f1685b27d2e637f7b08ce03046",
+          "size_bytes": 432301,
+          "archives": 8,
+          "recipe": "extrude-midplane",
+          "configuration_sha256": "21f4a83016045dc1ce4aaf5dfdfbe03ac2fe3ba91e71f781ff33fe5eeb7a6d22"
+        },
+        {
+          "sha256": "a4fe8c8e42d848774bcf50d9febe49ed86d6c0772723d4b2a371c5b14e78bdd2",
+          "size_bytes": 535177,
+          "archives": 10,
+          "recipe": "extrude-offset-start",
+          "configuration_sha256": "36b0f09551b19d91e851f16319bb65216a8b420af5ebb242266a7639e17b2639"
+        },
+        {
+          "sha256": "d9a4890fa56e720d4f65b7517c43d5a2be80b627827e5934a95328a4d196cea3",
+          "size_bytes": 544866,
+          "archives": 10,
+          "recipe": "extrude-offset-start",
+          "configuration_sha256": "6fb089bbd8bb18cba190575ca7111c6b9a97f3102449314dc6a5649ff826b056"
+        }
+      ],
+      "decode_results": [
+        {
+          "name": "03c962fa35916c046377164cbf95de094f62aa5b5f4b64d7c02b77d1eee105fa",
+          "sha256": "03c962fa35916c046377164cbf95de094f62aa5b5f4b64d7c02b77d1eee105fa",
+          "size_bytes": 62794
+        },
+        {
+          "name": "4634cda035992ce31d4891f2318364f713b8ef64e8811048350ca9263ea0a614",
+          "sha256": "4634cda035992ce31d4891f2318364f713b8ef64e8811048350ca9263ea0a614",
+          "size_bytes": 60960
+        },
+        {
+          "name": "4f6481323d503b80012e4e4462ca9325dd43a4a6255870547a1c2bf0b5abbb21",
+          "sha256": "4f6481323d503b80012e4e4462ca9325dd43a4a6255870547a1c2bf0b5abbb21",
+          "size_bytes": 60956
+        },
+        {
+          "name": "5d6146e068ff499cefea276e2a6fa9c117000bdf70c7de54ec4ca0ffe93eacd5",
+          "sha256": "5d6146e068ff499cefea276e2a6fa9c117000bdf70c7de54ec4ca0ffe93eacd5",
+          "size_bytes": 60959
+        },
+        {
+          "name": "6145d2c345570ebf485e331d64faabbc9ae827f7108c144f51a2d7c37023d9e6",
+          "sha256": "6145d2c345570ebf485e331d64faabbc9ae827f7108c144f51a2d7c37023d9e6",
+          "size_bytes": 60958
+        },
+        {
+          "name": "7c6d3ae1e8b7efe91d0f22cc2cc943f6ef16093070fb9b27805667b8b17e064f",
+          "sha256": "7c6d3ae1e8b7efe91d0f22cc2cc943f6ef16093070fb9b27805667b8b17e064f",
+          "size_bytes": 62991
+        },
+        {
+          "name": "88479bfee357972b839c9e1023932d5f4948899fa48dbfc7094c0435fcda2de4",
+          "sha256": "88479bfee357972b839c9e1023932d5f4948899fa48dbfc7094c0435fcda2de4",
+          "size_bytes": 60960
+        },
+        {
+          "name": "bbbe61fdb10a3ffe9b086c8babfb28ea0be5199d93d15017607691a1081f71e3",
+          "sha256": "bbbe61fdb10a3ffe9b086c8babfb28ea0be5199d93d15017607691a1081f71e3",
+          "size_bytes": 50683
+        },
+        {
+          "name": "c8756b9191fc55d4aa2f62d544725a1828e1a8546c3d031ca40cc084c96674fc",
+          "sha256": "c8756b9191fc55d4aa2f62d544725a1828e1a8546c3d031ca40cc084c96674fc",
+          "size_bytes": 60961
+        },
+        {
+          "name": "d991535887cd8ecfe7b041a9521c5967917e1a735a7bbdb0f3f020f40b0cd52c",
+          "sha256": "d991535887cd8ecfe7b041a9521c5967917e1a735a7bbdb0f3f020f40b0cd52c",
+          "size_bytes": 50682
+        },
+        {
+          "name": "e4b64535ce61cd98aa58af301535fd3237fa1c666641ed3f09025bdff0965160",
+          "sha256": "e4b64535ce61cd98aa58af301535fd3237fa1c666641ed3f09025bdff0965160",
+          "size_bytes": 36239
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "report": "NativeReport-Batch2.json",
+      "report_sha256": "bbb3059224d988e79d5530c6482e1f70c1f7d6de51b45a41ce93cca87a9e150f",
+      "verification": "re/CadCampaign20261204/SolidWorksResume/Batch2Verification.json",
+      "verification_sha256": "9ef952eec00f79ada23c352117b6c29587b9a5b92fa9e3dc56a521135a2fb648",
+      "bundles": [
+        {
+          "sha256": "0cd9f4d4b4c5e1e101f03926b03f67a809c84dd3205d3533b13fe2011c70436b",
+          "size_bytes": 722382,
+          "archives": 11,
+          "recipe": "P04",
+          "configuration_sha256": "6d35e423d8e3b05d494e11987613e6608fd3fe6ade89851ff858e8ceb252689e"
+        },
+        {
+          "sha256": "1d0ad557902f7e0f4317ea928f9ff0f4541a6ee4afa0e9797d25fb8ed13c5b18",
+          "size_bytes": 528305,
+          "archives": 10,
+          "recipe": "extrude-thin",
+          "configuration_sha256": "52710f1db2ed5ef55c8d865383cdcf928ccfbc125866f648e6dfaa19e6bf1754"
+        },
+        {
+          "sha256": "49c44152041c3723dd5cc32a5903dd1e87eb82729abe03a11a5a2ed95d27c520",
+          "size_bytes": 708623,
+          "archives": 11,
+          "recipe": "P04",
+          "configuration_sha256": "9a17f20c4a6d8afe602184ce894bbd55bc556f5815bf9bbea60de0c9e2e7fd02"
+        },
+        {
+          "sha256": "5054662c1801f0496aa3ee3ec45494406aac7d5b65e571b71a05dc053b3444d9",
+          "size_bytes": 709837,
+          "archives": 11,
+          "recipe": "P04",
+          "configuration_sha256": "24b418e8c2d0709b718c319d55954f7d3db3e2a69e5ba53a8f41e50a70bb3300"
+        },
+        {
+          "sha256": "573dd462486e2b53e03a338c4c2691d7d0dc2bbe859f15a1613d8d22c1f6eda2",
+          "size_bytes": 705783,
+          "archives": 11,
+          "recipe": "P04",
+          "configuration_sha256": "35924f5aeb102e4908865c477124a20e4e67c21d809464feec3e357992ec2c93"
+        },
+        {
+          "sha256": "5fd482b11083f06f3a7015c39c21a30f26b5742cbac4a631659427ecc010b10b",
+          "size_bytes": 540481,
+          "archives": 10,
+          "recipe": "extrude-offset-start",
+          "configuration_sha256": "67c630589b2fcf41673e374b0d8c4c61cf1ba52bed3b37828e5b6af5411edb8e"
+        },
+        {
+          "sha256": "8de34aac9fa1dd883fff1449667a4733124ab3e2a7671b66774bfc653e6ef9cb",
+          "size_bytes": 715330,
+          "archives": 11,
+          "recipe": "P04",
+          "configuration_sha256": "aff7b78c3e8e5f2901d0c657de09c48f56d8c5796924c43a0f2e71c2d5dfea4d"
+        },
+        {
+          "sha256": "9179da872801dd2f6a8ed511f6b6050b9c0a7f7deff961c67486daac68c6e90e",
+          "size_bytes": 710369,
+          "archives": 11,
+          "recipe": "P04",
+          "configuration_sha256": "a6cc779b24b4f1ca500c6058f83fcf83d284fff8c8b6fbe311df9e566cb64ef0"
+        },
+        {
+          "sha256": "99e04eb6285c5e123d18b0dedb39d172509e2b7c88095db9b8f7794d54763e11",
+          "size_bytes": 526559,
+          "archives": 10,
+          "recipe": "extrude-thin",
+          "configuration_sha256": "39368b3ffebef18e4f9fea250f4baac2dca9bc38aa9c6483ca60aada36e73724"
+        },
+        {
+          "sha256": "ac8f767527c855b196bb9331befeace2b188d10a4cac6ab6fe81d2fd7bb6c1f8",
+          "size_bytes": 548121,
+          "archives": 10,
+          "recipe": "extrude-two-direction",
+          "configuration_sha256": "a3668109c9e92509b0409270f9bd0fb0b4bcabfbc5e6225efb5fff6f57828a35"
+        },
+        {
+          "sha256": "d9748afdd932f06b4cde4bf7e315765c6185a79b67d11d03d3ee97ae97fe6fcc",
+          "size_bytes": 542182,
+          "archives": 10,
+          "recipe": "extrude-offset-start",
+          "configuration_sha256": "19ecab882e2ae118a3fc8dcc009d6bf84a479e2a7edf18f7245735e9479bb3e3"
+        }
+      ],
+      "decode_results": [
+        {
+          "name": "03dc5b7179210083f739d33670591c1b85548e3a1c70101314ac608d13b99282",
+          "sha256": "03dc5b7179210083f739d33670591c1b85548e3a1c70101314ac608d13b99282",
+          "size_bytes": 70064
+        },
+        {
+          "name": "093d919a450512618ffede50fcec436f672220a79357a72b950de5ae8f979d2d",
+          "sha256": "093d919a450512618ffede50fcec436f672220a79357a72b950de5ae8f979d2d",
+          "size_bytes": 62796
+        },
+        {
+          "name": "0c3e2dfca629ce28c4bf529bc1ba7ec457999c49a3bf67adfe913f0bd20f96ee",
+          "sha256": "0c3e2dfca629ce28c4bf529bc1ba7ec457999c49a3bf67adfe913f0bd20f96ee",
+          "size_bytes": 60960
+        },
+        {
+          "name": "248b2d4d1c67411e781537f5d966d674c198dacd442778af8dcd8d592a7f5784",
+          "sha256": "248b2d4d1c67411e781537f5d966d674c198dacd442778af8dcd8d592a7f5784",
+          "size_bytes": 70063
+        },
+        {
+          "name": "381abef15ed74eedafc6eb31d714edc6e88bbf28619a92120b78778d9448a525",
+          "sha256": "381abef15ed74eedafc6eb31d714edc6e88bbf28619a92120b78778d9448a525",
+          "size_bytes": 60961
+        },
+        {
+          "name": "3b7cd9ef9a6edccac7a8bcf8a69e9b7a985e8a2b41caf7b6abf00babd4d27ab7",
+          "sha256": "3b7cd9ef9a6edccac7a8bcf8a69e9b7a985e8a2b41caf7b6abf00babd4d27ab7",
+          "size_bytes": 70063
+        },
+        {
+          "name": "3c65096bbeabd08cfcf243fa364975a5574d51dff7dc14e0f7004cfda74020c5",
+          "sha256": "3c65096bbeabd08cfcf243fa364975a5574d51dff7dc14e0f7004cfda74020c5",
+          "size_bytes": 70062
+        },
+        {
+          "name": "4455d107728014189b03cf761a05636416f6dbf65a5b947af1c05af06a56317a",
+          "sha256": "4455d107728014189b03cf761a05636416f6dbf65a5b947af1c05af06a56317a",
+          "size_bytes": 62988
+        },
+        {
+          "name": "4baf8e3a189e0eaa5da7e172e4ed9c9c70af43e56fc4059cd349ddb4b5a611a5",
+          "sha256": "4baf8e3a189e0eaa5da7e172e4ed9c9c70af43e56fc4059cd349ddb4b5a611a5",
+          "size_bytes": 62794
+        },
+        {
+          "name": "64c3c1384b9e1d8fd091bc467c4764a2e155773ad700dbc376f34f110fa41308",
+          "sha256": "64c3c1384b9e1d8fd091bc467c4764a2e155773ad700dbc376f34f110fa41308",
+          "size_bytes": 70061
+        },
+        {
+          "name": "9c9279e45a4fda7697669a8b06645c5574835cebe6d5e3a2ff7e412e95f642f9",
+          "sha256": "9c9279e45a4fda7697669a8b06645c5574835cebe6d5e3a2ff7e412e95f642f9",
+          "size_bytes": 70063
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "report": "NativeReport-Batch3.json",
+      "report_sha256": "48115500181fbc9e1b67b4d0cafe36aea217d122fd3b37f19797ab2686a18bf4",
+      "verification": "re/CadCampaign20261204/SolidWorksResume/Batch3Verification.json",
+      "verification_sha256": "96e03dbdc2069741f9c72cb32973a4c649fd9e54a1afeb16c10740c38a8d9642",
+      "bundles": [
+        {
+          "sha256": "063ffde6b02976559fe90581c7362e8164448df05206094366d106e9953ee476",
+          "size_bytes": 268501,
+          "archives": 6,
+          "recipe": "P01",
+          "configuration_sha256": "f7f266c562fe693935f001d8677ef1b39965158bd1f7c9f51c15d81b533550d3"
+        },
+        {
+          "sha256": "8057d771ed44a65a8aca1f24549ab8c114c42583292ad6313424fdc22c82f144",
+          "size_bytes": 432752,
+          "archives": 8,
+          "recipe": "extrude-midplane",
+          "configuration_sha256": "c6eb1d1a4f44f6919a99d03da42ec04a41f194f2d43d96ad890356ec4c26ecf7"
+        },
+        {
+          "sha256": "d19ec013f86aa3cefa6af338dd9caff0fd6f2cc78b8ae912016b142a536b0e71",
+          "size_bytes": 433136,
+          "archives": 8,
+          "recipe": "extrude-midplane",
+          "configuration_sha256": "ae62fefdf12a6429ec893727059c923f3cf662d82ad77773df65f59da84fa764"
+        },
+        {
+          "sha256": "d83b6b22dc9b4ae3bfbe4382f4bfc2e60200e9574ecd68bdd7b2ca4663c47650",
+          "size_bytes": 549099,
+          "archives": 10,
+          "recipe": "extrude-two-direction",
+          "configuration_sha256": "597b67b19654e3a071d063284a64f30e423a99e72c02c234703b80cc964e0665"
+        },
+        {
+          "sha256": "f2d5842305b261278554e0c8dab0a7ac2806273818972927609d9c8fc72e7b20",
+          "size_bytes": 432750,
+          "archives": 8,
+          "recipe": "extrude-midplane",
+          "configuration_sha256": "8932ddb2e51a117fe77fa573209bce4677a5973a4041fd1987ee4383fc85af41"
+        },
+        {
+          "sha256": "fdfc3da686d69fbe8ad43e0c39bce9e0b2533e1f05d9dc8de745bdce4fb5dec8",
+          "size_bytes": 531082,
+          "archives": 10,
+          "recipe": "extrude-thin",
+          "configuration_sha256": "d4346556e51329878f0904d368b54934af2b749f16a91c8b670c78abe8b00adf"
+        }
+      ],
+      "decode_results": [
+        {
+          "name": "1b8d51e04ede62badcb07617ddc6d433e4323885f2e264c714654d17ab8745cc",
+          "sha256": "1b8d51e04ede62badcb07617ddc6d433e4323885f2e264c714654d17ab8745cc",
+          "size_bytes": 50683
+        },
+        {
+          "name": "5992ebcb7456662f5441a9e647aa22235dd1dfdb55531e01df6614762b5a679a",
+          "sha256": "5992ebcb7456662f5441a9e647aa22235dd1dfdb55531e01df6614762b5a679a",
+          "size_bytes": 36237
+        },
+        {
+          "name": "6f9220e96378611a14ac3582020d7bef2f50b68b4ad8bf00c5e4dc66d5844fba",
+          "sha256": "6f9220e96378611a14ac3582020d7bef2f50b68b4ad8bf00c5e4dc66d5844fba",
+          "size_bytes": 62795
+        },
+        {
+          "name": "843abb538ebd3def4863e55d8d03b4baf998677ea0b58414c20772a57be469f2",
+          "sha256": "843abb538ebd3def4863e55d8d03b4baf998677ea0b58414c20772a57be469f2",
+          "size_bytes": 50684
+        },
+        {
+          "name": "9b7e79be920ec63b830c9fd74567736dbb602a1d7344df17376da0e4e487e3b1",
+          "sha256": "9b7e79be920ec63b830c9fd74567736dbb602a1d7344df17376da0e4e487e3b1",
+          "size_bytes": 62988
+        },
+        {
+          "name": "b2acaa14f9b55e2570768e13deb200ea98a1326aebde5dfc49c74deb5c1afd5f",
+          "sha256": "b2acaa14f9b55e2570768e13deb200ea98a1326aebde5dfc49c74deb5c1afd5f",
+          "size_bytes": 50685
+        }
+      ]
+    }
+  ],
+  "expected_cases": 28,
+  "expected_archives": 268,
+  "production_acceptance": "not_established"
+}

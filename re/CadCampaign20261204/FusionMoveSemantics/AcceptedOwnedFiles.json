@@ -1,0 +1,208 @@
+{
+  "completed_features": 0,
+  "files": {
+    "Documentation/Changes/Conversion/Fusion/History/FeatureKindDeclarationSplit.md": {
+      "sha256": "08e5bd2e37060605307c7933583dc26b3fec81ba727b7eb8da6cf209accbeedc",
+      "size_bytes": 1483
+    },
+    "Documentation/Changes/Conversion/Fusion/History/FusionBoundMoveProjection.md": {
+      "sha256": "38794380ecd293261bca13b06ea362a6c71f6ee72b8f98539f87c8af4af58c44",
+      "size_bytes": 2477
+    },
+    "Documentation/Gotchas/Conversion/Fusion/History/MoveHistoryUsesFourByteIntegers.md": {
+      "sha256": "db97cbab9609e3c6b0fc1b61901561d691c4c39f0e5c6e7c78974812cfe030f3",
+      "size_bytes": 1222
+    },
+    "Documentation/Gotchas/Conversion/Fusion/History/MoveNestedGenericNameAttributes.md": {
+      "sha256": "065714a7c6fc624655cdc6d166f8d2044f2539106f1971e81ee0d194db86a957",
+      "size_bytes": 1532
+    },
+    "Documentation/Gotchas/Interchange/FeatureAliasAnnotationsNeedSelf.md": {
+      "sha256": "3af897d158a3b5d6fe576c7579f54f0cab89d424416173d3f3adafb90be3540b",
+      "size_bytes": 923
+    },
+    "Documentation/Gotchas/Interchange/FeatureKindNeedsCanonicalAndAlias.md": {
+      "sha256": "50b87978fbd899bbd20a2f7a5764bec6be3af8cb3591cacc0b6525697e1d5bf8",
+      "size_bytes": 997
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/EnumRepair/DocumentByteIdentity.json": {
+      "sha256": "aea112477de09e9065a8a88d0219a4069006a7b0d2c4bfcaa479239700d9dd31",
+      "size_bytes": 552
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/EnumRepair/ExistingOutputRefusal.json": {
+      "sha256": "ec6d41fba065753194229eca3969fb03a08a2584297a55d6920ac640e486f5a6",
+      "size_bytes": 302
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/EnumRepair/ProcessChecks.json": {
+      "sha256": "5eb651ada9947d3275de5df6a75c9ec23a8281f5d85d24fe8295ab5e8efb9eba",
+      "size_bytes": 14016
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/EnumRepair/README.md": {
+      "sha256": "fba3ea145ea00899da58b7222dc374cd09964ce5fec2e3bccd2ed1d60af14bdf",
+      "size_bytes": 2673
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/EnumRepair/ReceiptReplacement.json": {
+      "sha256": "f3c34d2396dfff638b63a04246acc6cb82e2339f697cacc1c7fe075dd62049fe",
+      "size_bytes": 839
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/EnumRepair/ReproProcessChecks.json": {
+      "sha256": "d5310f19ba11efe3e2bdada937b6cde2820237d3e741d49ac50612166c5a11d7",
+      "size_bytes": 14180
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/EnumRepair/RootProcessChecks.json": {
+      "sha256": "5eb651ada9947d3275de5df6a75c9ec23a8281f5d85d24fe8295ab5e8efb9eba",
+      "size_bytes": 14016
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/EnumRepair/RunEnumChecks.py": {
+      "sha256": "61eeca79db08e66e30bba1b7c734697ce5144cf163dd27381826f709aeaecf44",
+      "size_bytes": 4343
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/EnumRepair/SemanticReport.json": {
+      "sha256": "0fab282467420ab9e5d6a2e6fb08814d8409068a296b8a802a95322266347991",
+      "size_bytes": 19685
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/EnumRepair/SourcePins.json": {
+      "sha256": "28667960c21039a04446776229bab39c8fcd2e211e027f184db59578d7f29ff7",
+      "size_bytes": 513686
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/Evidence/CliChecks.json": {
+      "sha256": "94fece29445b71087e212147110d4e1ed118919715c272b5670a67121aa41eb6",
+      "size_bytes": 3168
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/Evidence/MoveBodyBaseline.Document.json": {
+      "sha256": "37a7aa33410f6d5638385106ac116d6f2021cf2d13d0b10912736c845d0d623e",
+      "size_bytes": 213066
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/Evidence/MoveBodyEditDxMm.Document.json": {
+      "sha256": "0bcbc7b571f29054418596d7914be94afc97ea70c839aa14ab535fb3148224a8",
+      "size_bytes": 213567
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/Evidence/NativeTruth.json": {
+      "sha256": "682c1f8d074f2451e5aaceb0376582d5ef8f5bbbc904963d37600f3fe5f27778",
+      "size_bytes": 62311
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/Evidence/ProcessChecks.json": {
+      "sha256": "ac43cebef3a2a3563a080383c80e347af2afc49e0e76fc96672df63d534f335f",
+      "size_bytes": 10734
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/Evidence/SemanticReport.json": {
+      "sha256": "0fab282467420ab9e5d6a2e6fb08814d8409068a296b8a802a95322266347991",
+      "size_bytes": 19685
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/Evidence/SourcePins.json": {
+      "sha256": "d55cd32b8a735487d2f1c93b2e92a96f3e214ecc22ff291fca04a3174560ea9f",
+      "size_bytes": 513443
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/Handoff.md": {
+      "sha256": "50ac708a4367b6c9d21bf1308d1dc79a09cbab38add3ffb37abd2287a11e63f8",
+      "size_bytes": 3987
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/README.md": {
+      "sha256": "1d0b21e22986200e5b5768532b3512c12c18e185b2db3d2adadf9fe39c70f0ed",
+      "size_bytes": 4539
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/RunChecks.py": {
+      "sha256": "4a526c188bdf3d42c28315aa46d0f59b071b307285eef30f73a48367c95e93da",
+      "size_bytes": 3752
+    },
+    "re/CadCampaign20261204/FusionMoveSemantics/VerifyMove.py": {
+      "sha256": "a2b02a4e74ab0ba4497d459af5e000e21abac2b60d6bd1b995e6c031eef99c02",
+      "size_bytes": 7770
+    },
+    "src/convert/Formats/Fusion/DocumentRead.py": {
+      "sha256": "e1d6c45c1a4275e6910344c1e00e641d296e1d093b6fcc9f9b839c634a4d7dc1",
+      "size_bytes": 10677
+    },
+    "src/convert/Formats/Fusion/Moves/MoveAsmHistory.py": {
+      "sha256": "aa5e4b25c9faee4b1e3b3b1acea9869dacb576dd0741ef64a5098b5a519d3123",
+      "size_bytes": 6624
+    },
+    "src/convert/Formats/Fusion/Moves/MoveAsmNames.py": {
+      "sha256": "14f24db98f65a724564ae6305b806fd1afedf56dd8dca3951d3d6684a3a03213",
+      "size_bytes": 2275
+    },
+    "src/convert/Formats/Fusion/Moves/MoveBodies.py": {
+      "sha256": "b1184d9b01c7343799b52dbf0f11a4d0418d966a253e676975ff03728fe815eb",
+      "size_bytes": 5531
+    },
+    "src/convert/Formats/Fusion/Moves/MoveControls.py": {
+      "sha256": "8720a7daf1063182cfa3c20b0ad5fd52979c362b14bc5d53cd3b4db8594f1868",
+      "size_bytes": 2462
+    },
+    "src/convert/Formats/Fusion/Moves/MoveParams.py": {
+      "sha256": "f6ec737b09f97b91679ddc5b0de22e3d4d1781198505d0014ce27909c84b4d58",
+      "size_bytes": 2587
+    },
+    "src/convert/Formats/Fusion/Moves/MoveProject.py": {
+      "sha256": "ecf15ad666b82e03fe3f65c601c2f47c055494fd1247db06875862e55d922689",
+      "size_bytes": 1546
+    },
+    "src/convert/Formats/Fusion/Moves/MoveRecords.py": {
+      "sha256": "9b98b751a780b3845262778f2c5036be451b6f0b81f99423459db9af6c0c4b8d",
+      "size_bytes": 5904
+    },
+    "src/convert/Formats/Fusion/Moves/MoveSnapshot.py": {
+      "sha256": "cf32c214a0683efcf360ad67d70df4c94633b064b14836dc64a221a76d4e21ba",
+      "size_bytes": 5290
+    },
+    "src/convert/Formats/Fusion/Moves/MoveSource.py": {
+      "sha256": "62d178e258d21ce4ba7d47f8af459ce39714b5b1ee387a0f658f2a20d06a6304",
+      "size_bytes": 4993
+    },
+    "src/convert/adapters/freecad/Protocol.py": {
+      "sha256": "f70c2638a33f06cf6d72a8dab53c2e1088bc1649a10577fbe4e6f18b48855808",
+      "size_bytes": 45142
+    },
+    "src/interchange/Enums/EnumFeatures.py": {
+      "sha256": "acc60c1c715eadaf2cd81f8cc1833f84467a9d7ce99035a62235d521b2648fd3",
+      "size_bytes": 1102
+    },
+    "src/interchange/Enums/FeatAliases.py": {
+      "sha256": "9d9f16468cb2e641060537270de210704baf3f6ce2e3e7f53503f805935cdd17",
+      "size_bytes": 1163
+    },
+    "src/interchange/Features/FeatureBoundMove.py": {
+      "sha256": "917aac0c4737759257425dc670cfc9042c53021d6bd10854c819762d23254325",
+      "size_bytes": 1396
+    },
+    "src/interchange/Features/MoveValues.py": {
+      "sha256": "2da5b6df611ffaa72257b35d6bf3ee8134eb0b98c9ba7f58a9c93562186962a1",
+      "size_bytes": 1528
+    },
+    "src/interchange/__init__.py": {
+      "sha256": "7877ee9e3921919ec301a9e1d301057f77ec9a898ad7e7a0d312ddae4b7cbf99",
+      "size_bytes": 17467
+    },
+    "src/interchange/document/Validation/DocumentDefValidate.py": {
+      "sha256": "f30ed186e6906e57ebe3b8b31712afc70c486c50a001dd1be0bbbe8392d41763",
+      "size_bytes": 4191
+    },
+    "tests/Convert/Api/Fusion/MoveNative/MoveArchive.py": {
+      "sha256": "dcb26bc4069b44d68f0155331409530a259e7dbeadc6adbc2940fbc3b6185a7b",
+      "size_bytes": 6127
+    },
+    "tests/Convert/Api/MoveNativeTests.py": {
+      "sha256": "b2eef5fff8cc9dc562dcfe4666c462d0b11fca240129f3dcfb03b6cc82f96f57",
+      "size_bytes": 8673
+    }
+  },
+  "historical_manifest": "re/CadCampaign20261204/FusionMoveSemantics/OwnedFiles.json",
+  "historical_manifest_sha256": "ce81a0b6d7de069ccc62464b5e28d677bd1d6dc0d403d5b3bc6ff68f96017e84",
+  "original_other32_paths_unchanged": true,
+  "owner": "/root/sw_busy_repair",
+  "schema": 1,
+  "scope": "FusionMoveSemantics including feature enum repair",
+  "stages": {
+    "enum_external_reproduction": "EnumRepair/ReproProcessChecks.json",
+    "enum_receipt_replacement_history": "EnumRepair/ReceiptReplacement.json",
+    "enum_repair_document_identity": "EnumRepair/DocumentByteIdentity.json",
+    "enum_root_replacement": "EnumRepair/RootProcessChecks.json",
+    "original_move": "Evidence/ProcessChecks.json"
+  },
+  "unclaimed": [
+    "strict projection",
+    "writing",
+    "held-out generalization",
+    "vendor conversion acceptance"
+  ]
+}

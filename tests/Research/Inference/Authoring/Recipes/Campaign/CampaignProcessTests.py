@@ -10,6 +10,7 @@ from json import loads as DecodeJson
 from pathlib import Path as FilePath
 
 from tests.Research.SupervisorClient import KRepoRoot
+from tests.Research.Inference.Authoring.Recipes.RecipeTargets import KRecipeTargets
 from tests.Research.Inference.Authoring.Recipes.Campaign.RunCampaign import RunCampaign
 
 
@@ -33,7 +34,17 @@ def CheckWritten(TmpPath: FilePath) -> None:
         for Entry in Written
         if set(Entry["entries"].get("solidworks", [])) & Features
     }
-    assert len(Expected) == len(State["entries"]) == 17
+    ExpectedIds = set(KRecipeTargets) | {
+        "pair-corner-rectangle",
+        "pair-circle",
+        "pair-blind-boss",
+        "pair-through-cut",
+        "pair-revolution",
+        "extrude-surface",
+        "revolve-surface",
+    }
+    assert Expected == ExpectedIds
+    assert len(State["entries"]) == len(ExpectedIds)
     assert {Entry["recipe_id"] for Entry in State["entries"].values()} == Expected
     assert any(
         Entry["recipe_id"] == "extrude-surface" and Entry["needs_assistant"]

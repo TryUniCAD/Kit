@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-04 16:42:24 UTC",
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "attempt": "18ee19e6eb65df90-9c15dd44",
+  "decode_jobs": 11,
+  "source_archives": 116,
+  "all_repeat_decodes_deterministic": true,
+  "portable_complete_files": 0,
+  "fully_decoded_features": 0,
+  "status": "decode_unresolved",
+  "jobs": [
+    {
+      "job": "catalogue-decode:047faa21e4adf272ebb45995c4541adb1d167c2d2d84e42299af35b7edb3e155",
+      "result_sha256": "9c9279e45a4fda7697669a8b06645c5574835cebe6d5e3a2ff7e412e95f642f9",
+      "status": "decode_unresolved",
+      "files": 11,
+      "statuses": {
+        "unresolved": 11
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:06e7e0d8f8b8ca1809f514141740617f1895f2cb40747fbdcc63f2101e039fb6",
+      "result_sha256": "093d919a450512618ffede50fcec436f672220a79357a72b950de5ae8f979d2d",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:2d454623747770c59e7853672e31628f413d44416ff1b82cdcc9dba59c06738c",
+      "result_sha256": "3c65096bbeabd08cfcf243fa364975a5574d51dff7dc14e0f7004cfda74020c5",
+      "status": "decode_unresolved",
+      "files": 11,
+      "statuses": {
+        "unresolved": 11
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:3b3e6d474857d53764b4c79c4600bbbea27f21f49ee8f490428ab2d757be222e",
+      "result_sha256": "381abef15ed74eedafc6eb31d714edc6e88bbf28619a92120b78778d9448a525",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:3f728be80593e7fb13c1e4bf613152f3768c92265a3dc1bc51649c3854c5e471",
+      "result_sha256": "64c3c1384b9e1d8fd091bc467c4764a2e155773ad700dbc376f34f110fa41308",
+      "status": "decode_unresolved",
+      "files": 11,
+      "statuses": {
+        "unresolved": 11
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:54af818fea6acf359aa0b5a207d5c5329b176c7921eb549975e8992b9588e987",
+      "result_sha256": "3b7cd9ef9a6edccac7a8bcf8a69e9b7a985e8a2b41caf7b6abf00babd4d27ab7",
+      "status": "decode_unresolved",
+      "files": 11,
+      "statuses": {
+        "unresolved": 11
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:5876e6d3ebfd4941fac57aa7399df9d1ce7471fd8ac69ced2b32480baf800b2c",
+      "result_sha256": "4baf8e3a189e0eaa5da7e172e4ed9c9c70af43e56fc4059cd349ddb4b5a611a5",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:934fc8ccb97ca2095c3abd85905002fa3ae75e024e6f5c84beda39d991e80b6f",
+      "result_sha256": "4455d107728014189b03cf761a05636416f6dbf65a5b947af1c05af06a56317a",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics",
+        "uninterpreted_native_code"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:a537daa9a2d196362aef1bf7bc65a7139345dd74732c0e58bf0da1e419235512",
+      "result_sha256": "0c3e2dfca629ce28c4bf529bc1ba7ec457999c49a3bf67adfe913f0bd20f96ee",
+      "status": "decode_unresolved",
+      "files": 10,
+      "statuses": {
+        "unresolved": 10
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:c2314f3a54e95c96683243dfa55b4d601bb096bb4d89f28db3484c3580f7800d",
+      "result_sha256": "248b2d4d1c67411e781537f5d966d674c198dacd442778af8dcd8d592a7f5784",
+      "status": "decode_unresolved",
+      "files": 11,
+      "statuses": {
+        "unresolved": 11
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    },
+    {
+      "job": "catalogue-decode:c70e35d4ceea5d49f1130307ed6cc5ba6317855776eed08ff91d636c56547b46",
+      "result_sha256": "03dc5b7179210083f739d33670591c1b85548e3a1c70101314ac608d13b99282",
+      "status": "decode_unresolved",
+      "files": 11,
+      "statuses": {
+        "unresolved": 11
+      },
+      "all_deterministic": true,
+      "portable_files": 0,
+      "reasons": [
+        "direction_frame_operation_require_independent_evidence",
+        "independent_source_inventory_and_native_acceptance_unavailable",
+        "native_only_record",
+        "reader_diagnostic",
+        "retained_bytes_are_not_portable_semantics"
+      ],
+      "refusals": []
+    }
+  ],
+  "remaining": "Resolve recorded portable semantics and independent acceptance evidence before promotion; raw native records and uninterpreted codes remain explicit"
+}
