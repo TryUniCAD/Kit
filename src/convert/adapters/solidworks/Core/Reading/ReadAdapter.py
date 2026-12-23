@@ -369,6 +369,11 @@ from convert.adapters.solidworks.Core.Partition.ActivePartition import (
     ActivePartition,
     ReadActivePart,
 )
+from convert.adapters.solidworks.Core.TypedResolved.SavedBody.ReadSavedBlindBody import (
+    SavedBlindBody,
+)
+from interchange.Features.FeatureBody import DesignBody
+from interchange.Records.RecordTopology import TopologyCounts
 from convert.adapters.solidworks.Core.Partition.BindBodyFolder import BindBodyFolder
 from convert.adapters.solidworks.Core.Partition.BuildPartBody import (
     BuildPartBody,
@@ -602,6 +607,65 @@ def BindSpecialPart(
     return BindEllipDoc(DocValue, ShapeValue)
 
 
+# saved blind body provenance applies only when the active partition owns the sole final part body
+def SavedBodyProof(
+    Model: NativeModel,
+    ActivePart: ActivePartition | None,
+    FinalFeature: str | None,
+) -> SavedBlindBody | None:
+    MassBody = ActivePart.ModelValue if ActivePart is not None else None
+    SavedBody = Model.saved_blind_body
+    return (
+        SavedBody
+        if SavedBody is not None
+        and MassBody is not None
+        and len(MassBody.bodies) == 1
+        and MassBody.bodies[0].design_body_id == KPartBodyId
+        and FinalFeature == FeatureId(SavedBody.FeatureId)
+        and ActivePart is not None
+        and ActivePart.PayloadId is not None
+        else None
+    )
+
+
+# the single part body carries saved partition provenance only when that proof holds
+def PartBodyValue(
+    Model: NativeModel,
+    ActivePart: ActivePartition | None,
+    FinalFeature: str,
+    LocalOwner: NativeFeature | None,
+    TopologyValue: TopologyCounts,
+    Payloads: tuple[BrepPayload, ...],
+) -> DesignBody:
+    BodyFeature = LocalOwner or SolidBody(Model.features)
+    SavedProof = SavedBodyProof(Model, ActivePart, FinalFeature)
+    BodyValue = BuildPartBody(
+        KPartBodyId,
+        BodyFeature,
+        FinalFeature,
+        TopologyValue,
+        ActivePart,
+        Payloads,
+        (
+            Provenance(
+                KFormatId,
+                f"partition:body:{SavedProof.KernelId}",
+                spans=SavedProof.Spans,
+            )
+            if SavedProof is not None
+            else FeatureA(BodyFeature) if BodyFeature is not None else None
+        ),
+    )
+    if SavedProof is None:
+        return BodyValue
+    return Replace(
+        BodyValue,
+        attributes=FrozenMapping(
+            {**BodyValue.attributes, "native_body_atom_id": SavedProof.AtomId}
+        ),
+    )
+
+
 # native part reconstruction stays separate because assembly and embedded documents bypass this model path
 def ReadNativePart(
     Instance: SldprtReader,
@@ -661,7 +725,6 @@ def ReadNativePart(
             if LocalOwner is not None
             else FinalBodyId(TimeValues, SolidOpIds)
         )
-        BodyFeature = LocalOwner or SolidBody(Model.features)
         TopologyValue = (
             DerivedValue.TopologyValue
             if DerivedValue is not None
@@ -673,44 +736,11 @@ def ReadNativePart(
             BrepValue, TopologyValue = LinkLocalBody(
                 BrepValue, KPartBodyId, TopologyValue
             )
-        MassBody = ActivePart.ModelValue if ActivePart is not None else None
-        SavedBody = Model.saved_blind_body
-        SavedProof = (
-            SavedBody
-            if SavedBody is not None
-            and MassBody is not None
-            and len(MassBody.bodies) == 1
-            and MassBody.bodies[0].design_body_id == KPartBodyId
-            and FinalFeature == FeatureId(SavedBody.FeatureId)
-            and ActivePart is not None
-            and ActivePart.PayloadId is not None
-            else None
-        )
-        BodyValue = BuildPartBody(
-            KPartBodyId,
-            BodyFeature,
-            FinalFeature,
-            TopologyValue,
-            ActivePart,
-            Payloads,
-            (
-                Provenance(
-                    KFormatId,
-                    f"partition:body:{SavedProof.KernelId}",
-                    spans=SavedProof.Spans,
-                )
-                if SavedProof is not None
-                else FeatureA(BodyFeature) if BodyFeature is not None else None
+        Bodies = (
+            PartBodyValue(
+                Model, ActivePart, FinalFeature, LocalOwner, TopologyValue, Payloads
             ),
         )
-        if SavedProof is not None:
-            BodyValue = Replace(
-                BodyValue,
-                attributes=FrozenMapping(
-                    {**BodyValue.attributes, "native_body_atom_id": SavedProof.AtomId}
-                ),
-            )
-        Bodies = (BodyValue,)
     Diagnostics = (
         tuple(
             (
@@ -4580,7 +4610,11 @@ def ReadPartSolid(
         return (
             Payloads,
             PayloadDiags,
-            ColdPart.ModelValue if ColdPart.ModelValue is not None else ColdBrep,
+            (
+                ColdPart.ModelValue
+                if ColdPart is not None and ColdPart.ModelValue is not None
+                else ColdBrep
+            ),
             None,
             ColdPart,
         )
