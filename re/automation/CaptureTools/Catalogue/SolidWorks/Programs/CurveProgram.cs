@@ -148,7 +148,7 @@ public sealed partial class SolidWorksCapture
         if(Status!=1) throw new InvalidOperationException("ICurve.Evaluate2 failed: packed status "+Status);
         for(int Index=0;Index<Count;Index++)
             if(!CurveFinite(Values[Index])) throw new InvalidOperationException("Nonfinite ICurve.Evaluate2 component "+Index);
-        return Values;
+        return Values.Take(Count).ToArray();
     }
     static double[] CurvePoint(object Value)
     {

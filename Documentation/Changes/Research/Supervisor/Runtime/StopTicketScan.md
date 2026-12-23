@@ -14,4 +14,4 @@ seven entries. A separate retained linear-pattern replay reported partial
 in both stopped and drained runs. Only the drained run published the
 scalar runner. Live handoff with this revision remains unverified.
 
-See [handoff delays](../../../../Gotchas/Research/Supervisor/Runtime/StopDuringTicketScan.md).
+See [handoff delays](../../../../Gotchas/Research/Supervisor/Runtime/RegistryLifecycle/StopDuringTicketScan.md).

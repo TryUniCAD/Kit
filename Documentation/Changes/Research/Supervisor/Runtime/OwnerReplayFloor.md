@@ -20,4 +20,4 @@ integration comparisons. A simulated new pass for an unrelated loft also
 failed to satisfy the gate when the baseline had no passes. No worker or
 native application was launched.
 
-See [empty replay diagnosis](../../../../Gotchas/Research/Supervisor/Runtime/EmptyOwnerReplay.md).
+See [empty replay diagnosis](../../../../Gotchas/Research/Supervisor/Runtime/RegistryLifecycle/EmptyOwnerReplay.md).

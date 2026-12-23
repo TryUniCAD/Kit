@@ -139,9 +139,18 @@ public sealed partial class SolidWorksCapture
             finally {
                 try {
                     if(app.FrameState!=FrameState) app.FrameState=FrameState;
-                    if(app.UserControl!=UserControl) app.UserControl=UserControl;
-                    if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
-                    if(app.Visible!=ApplicationVisible) app.Visible=ApplicationVisible;
+                    if(!ApplicationVisible && app.Visible) {
+                        if(app.UserControl) app.UserControl=false;
+                        app.Visible=false;
+                    }
+                    if(Background && !ApplicationVisible) {
+                        app.UserControlBackground=true;
+                        if(!UserControl && app.UserControl) app.UserControl=false;
+                    } else {
+                        if(app.UserControl!=UserControl) app.UserControl=UserControl;
+                        if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
+                    }
+                    if(ApplicationVisible && !app.Visible) app.Visible=true;
                 } finally { Frame.KeepInvisible=KeepInvisible; }
             }
         }

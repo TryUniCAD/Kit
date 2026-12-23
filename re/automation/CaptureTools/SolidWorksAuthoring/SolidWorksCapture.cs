@@ -462,6 +462,8 @@ public sealed partial class SolidWorksCapture
         string path=doc.GetPathName();
         if(DesktopRetain && (DesktopAuthorPhase || doc.IsOpenedReadOnly() || StageName=="saved_file_verification")) {
             Check(!String.IsNullOrEmpty(path),"Retained native document must have a saved identity");
+            if(doc.Visible) doc.Visible=false;
+            Check(!doc.Visible,"Retained native document must be hidden "+path);
             DesktopRetained.Add(Path.GetFullPath(path));
             return;
         }

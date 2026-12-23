@@ -12,11 +12,11 @@ def CheckLinkHash(TargetPath: FilePath) -> None:
     for Linked in Receipt["linked_sources"]:
         Current: object = Document
         for Segment in Linked["path"].split("/")[1:]:
-            Current = (
-                CastValue(list[object], Current)[int(Segment)]
-                if isinstance(Current, list)
-                else CastValue(dict[str, object], Current)[Segment]
-            )
+            if isinstance(Current, list):
+                Current = CastValue(list[object], Current)[int(Segment)]
+            else:
+                assert isinstance(Current, dict)
+                Current = CastValue(dict[str, object], Current)[Segment]
         Payload = EncodeJson(
             Current, separators=(",", ":"), sort_keys=True, allow_nan=False
         ).encode()
