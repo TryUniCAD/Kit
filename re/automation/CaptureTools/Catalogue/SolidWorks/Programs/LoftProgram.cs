@@ -3019,6 +3019,7 @@ public sealed partial class SolidWorksCapture
         }
         Tuple<bool[],bool[]>[] AlignedEvidence=null;
         bool[][] RetainedGroupedAssignment=null;
+        bool[][] RetainedPartitionAssignment=null;
         int[][] Groups=new int[0][];
         object[][] SelectedGroups=new object[0][];
         Action<Tuple<IFeature,ISketch>[]> RetainCurveEvidence=Resolved=> {
@@ -3029,8 +3030,19 @@ public sealed partial class SolidWorksCapture
                 AlignedEvidence=BoundaryLiveCurveEvidence(Document,Sources,CurveProfiles,CurveSketches);
                 return;
             }
-            if(Count==0 || SelectedGroups.Length!=Count || Sources.Any(Source=>Source is System.Array)
-                || SelectedGroups.Sum(Group=>Group.Length)!=Sources.Length) return;
+            if(Count==0) return;
+            if(SelectedGroups.Length!=Count || Sources.Any(Source=>Source is System.Array)
+                || SelectedGroups.Sum(Group=>Group.Length)!=Sources.Length) {
+                var Partitions=new List<int[]>();
+                BoundaryProfilePartitions(Document,Sources,0,Count,CurveProfiles,CurveSketches,new Tuple<object,bool[],bool>[0],
+                    new List<int>(),new HashSet<int>(),Partitions,LiveOnly:true);
+                if(Partitions.Count==0 && Sources.Any(Source=>Source is System.Array))
+                    BoundaryProfilePartitions(Document,Sources.SelectMany(BoundarySourceMembers).ToArray(),0,Count,CurveProfiles,CurveSketches,
+                        new Tuple<object,bool[],bool>[0],new List<int>(),new HashSet<int>(),Partitions,LiveOnly:true);
+                if(Partitions.Count==1)
+                    RetainedPartitionAssignment=Partitions[0].Select(Target=>Enumerable.Range(0,CurveProfiles.Length).Select(Index=>Index==Target).ToArray()).ToArray();
+                return;
+            }
             int GroupOffset=0;
             var GroupedSources=SelectedGroups.Select(Group=> {
                 var GroupMembers=Sources.Skip(GroupOffset).Take(Group.Length).ToArray();
@@ -3062,12 +3074,15 @@ public sealed partial class SolidWorksCapture
             CapturedSelections=CaptureBoundaryDirectionSelections(Document,Direction,Count,()=>ResolvedProfiles.Value,true,RetainCurveEvidence);
         } catch(COMException Error) {
             RetainedGroupedAssignment=null;
+            RetainedPartitionAssignment=null;
             CapturedSelections=()=> { throw new InvalidOperationException("Cannot capture native boundary direction selections: direction="+Direction,Error); };
         } catch(InvalidComObjectException Error) {
             RetainedGroupedAssignment=null;
+            RetainedPartitionAssignment=null;
             CapturedSelections=()=> { throw new InvalidOperationException("Cannot capture native boundary direction selections: direction="+Direction,Error); };
         } catch(InvalidOperationException Error) {
             RetainedGroupedAssignment=null;
+            RetainedPartitionAssignment=null;
             CapturedSelections=()=> { throw new InvalidOperationException("Conflicting native boundary direction selections: direction="+Direction,Error); };
         }
         var Profiles=ResolvedProfiles.Value.Select(Item=>Item.Item1).ToArray();
@@ -3091,6 +3106,13 @@ public sealed partial class SolidWorksCapture
         }
         if(RetainedGroupedAssignment!=null)
             return RetainedGroupedAssignment.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
+        if(RetainedPartitionAssignment!=null) {
+            var Selections=ResolveSelections();
+            Check(Selections.Length==0 || (Selections.Length==Count && Selections.Select((Item,Index)=>
+                !Item.Item2.Any(Value=>Value) || Item.Item2[System.Array.IndexOf(RetainedPartitionAssignment[Index],true)]).All(Value=>Value)),
+                "Boundary live curve partition conflicts with native direction selections: direction="+Direction);
+            return RetainedPartitionAssignment.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
+        }
         var Members=Sources.SelectMany(BoundarySourceMembers).ToArray();
         if(Members.Any(Member=>Member==null))
             return BoundaryPartitionSources(Document,Sources,Count,Profiles,Sketches,Direction,
@@ -3212,7 +3234,7 @@ public sealed partial class SolidWorksCapture
         return Partitions[0].Select(Target=>Enumerable.Range(0,Profiles.Length).Select(Index=>Index==Target
             ?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
     }
-    void BoundaryProfilePartitions(IModelDoc2 Document,object[] Members,int Offset,int Remaining,IFeature[] Profiles,ISketch[] Sketches,Tuple<object,bool[],bool>[] Selections,List<int> Current,HashSet<int> UsedProfiles,List<int[]> Results,bool AllowMissing=false)
+    void BoundaryProfilePartitions(IModelDoc2 Document,object[] Members,int Offset,int Remaining,IFeature[] Profiles,ISketch[] Sketches,Tuple<object,bool[],bool>[] Selections,List<int> Current,HashSet<int> UsedProfiles,List<int[]> Results,bool AllowMissing=false,bool LiveOnly=false)
     {
         if(Remaining==0) {
             if(Offset==Members.Length) Results.Add(Current.ToArray());
@@ -3224,7 +3246,12 @@ public sealed partial class SolidWorksCapture
             if(Remaining==1 && Offset+Length!=Members.Length) continue;
             object Source=Length==0?null:Length==1?Members[Offset]:Members.Skip(Offset).Take(Length).ToArray();
             bool[] Matches;
-            if(BoundarySourceMembers(Source).Any(Member=>Member==null)) {
+            if(LiveOnly) {
+                if(BoundarySourceMembers(Source).Any(Member=>Member==null)) continue;
+                var Evidence=BoundaryLiveSourceEvidence(Document,Source,Profiles,Sketches);
+                bool HasGeometry=Evidence.Item2.Any(Value=>Value);
+                Matches=Evidence.Item1.Select((Value,Target)=>Value && (!HasGeometry || Evidence.Item2[Target])).ToArray();
+            } else if(BoundarySourceMembers(Source).Any(Member=>Member==null)) {
                 var Selected=Current.Count<Selections.Length?Selections[Current.Count]:null;
                 Matches=BoundaryIncompleteProfileMatches(Document,Source,Profiles,Sketches,Selected);
             } else {
@@ -3239,7 +3266,7 @@ public sealed partial class SolidWorksCapture
             for(int Target=0;Target<Matches.Length && Results.Count<2;Target++) {
                 if(!Matches[Target] || !UsedProfiles.Add(Target)) continue;
                 Current.Add(Target);
-                BoundaryProfilePartitions(Document,Members,Offset+Length,Remaining-1,Profiles,Sketches,Selections,Current,UsedProfiles,Results,AllowMissing);
+                BoundaryProfilePartitions(Document,Members,Offset+Length,Remaining-1,Profiles,Sketches,Selections,Current,UsedProfiles,Results,AllowMissing,LiveOnly);
                 Current.RemoveAt(Current.Count-1);
                 UsedProfiles.Remove(Target);
             }
@@ -3257,7 +3284,10 @@ public sealed partial class SolidWorksCapture
             var Slots=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1))
                 .Select(Index=>new {Index,Mark=Selection.GetSelectedObjectMark(Index)})
                 .Where(Slot=>Slot.Mark>0 && (Slot.Mark&DirectionMask)==Direction+1).ToArray();
-            if(Slots.Length<Count) return ()=>new Tuple<object,bool[],bool>[0];
+            if(Slots.Length<Count) {
+                RetainCurveEvidence(ResolveProfiles());
+                return ()=>new Tuple<object,bool[],bool>[0];
+            }
             RecoveryIndices=Slots.Select(Slot=>Slot.Mark>>CurveIndexShift).ToArray();
             Groups=Slots.Select(Slot=>new[]{Slot.Index}).ToArray();
         }
