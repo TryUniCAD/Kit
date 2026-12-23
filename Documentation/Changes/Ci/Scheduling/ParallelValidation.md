@@ -61,5 +61,14 @@ These intervals start when the jobs become eligible after scope selection and in
 The repair inlines two single-use values and preserves every assertion.
 Offline workflow analysis and JavaScript syntax checks passed for the changes.
 Remote process checks cover scheduler decisions, missing reports and failed or skipped shards.
+
+On `ef4256d88aa0782bf2507ab24bffc4333c69b78e`, all 54 GitHub Actions jobs that ran on the PR passed in less than ten minutes each.
+These times include runner pickup, from job creation through completion.
+[CI Agg](https://github.com/TryUniCAD/Kit/actions/runs/51455806190/job/159008427858) finished in 7 minutes 8 seconds.
+[Python CodeQL](https://github.com/TryUniCAD/Kit/actions/runs/51455814413/job/159009043714) was the longest analysis at 5 minutes 36 seconds.
+[Python steering](https://github.com/TryUniCAD/Kit/actions/runs/51455814428/job/159008455448) passed in 47 seconds.
+The [four policy shards and their combined report](https://github.com/TryUniCAD/Kit/actions/runs/51455814336) finished in 56 seconds from the first shard's creation.
+The [separate review](https://github.com/TryUniCAD/Kit/pull/759#pullrequestreview-6488054067) could not issue a verdict after a [failed model turn](../../../Gotchas/Review/Runtime/ScopedTurnFailure.md).
+
 A new merge group must establish scanner timings and acceptance.
 Parallel jobs consume additional runner slots. A busy pool, large file history or single long test can still exceed the target.
