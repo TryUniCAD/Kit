@@ -279,6 +279,7 @@ Unfinished source assessment resumes in the exact session using [trusted unread 
 The trusted registry selects `ReviewMode: adaptive-diff` with a $1.20 per-run allowance and a $100 shared daily pool. Reviews vary depth within a risk-prioritized, budget-sized immutable diff packet. They can approve a sound completed scoped assessment without reading every whole file. Published coverage states selected-file counts and excerpt limitations; it does not certify excluded code or replace CI and native acceptance.
 
 The scoped path uses [one HTTPS attempt](../Changes/Review/Publication/VerdictReasons.md#one-attempt) without a WebSocket upgrade, transport retries or source exploration.
+Keep [connection recovery](../Gotchas/Review/Runtime/Diagnostics/ConnectionRetries.md) disabled as well as request and stream retries.
 An interruption preserves a valid report and blocking findings.
 If no valid assessment exists, the host publishes an unscored report with a recovery step.
 The reviewer uses only fixed error categories. Unknown failures do not expose private service messages.

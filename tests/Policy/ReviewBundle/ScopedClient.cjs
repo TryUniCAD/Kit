@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
 const http = require("node:http");
+const https = require("node:https");
 
 const args = JSON.parse(fs.readFileSync(0, "utf8"));
 const output = args[args.indexOf("--output-last-message") + 1];
@@ -24,8 +25,12 @@ const report = {
 };
 
 async function checkResponse(status) {
+  const handshake = status === "handshake";
+  let connections = 0;
   let requests = 0;
-  const server = http.createServer((request, response) => {
+  const server = handshake ? https.createServer() : http.createServer();
+  server.on("connection", () => connections++);
+  server.on("request", (request, response) => {
     requests++;
     assert.equal(request.method, "POST");
     assert.equal(request.url, "/v1/responses");
@@ -79,7 +84,7 @@ async function checkResponse(status) {
     const command = [...args];
     command[provider] = command[provider].replace(
       "={",
-      `={base_url="http://127.0.0.1:${server.address().port}/v1",`,
+      `={base_url="${handshake ? "https" : "http"}://127.0.0.1:${server.address().port}/v1",`,
     );
     const child = spawn("codex", command, { timeout: 30000 });
     let stdout = "";
@@ -92,14 +97,15 @@ async function checkResponse(status) {
       child.once("error", reject);
       child.once("close", resolve);
     });
-    assert.equal(requests, 1);
+    assert.equal(connections, 1);
+    assert.equal(requests, handshake ? 0 : 1);
     assert.notEqual(exit, null);
     const events = stdout.trim().split("\n").map(JSON.parse);
     assert.equal(
       events.filter((event) => event.type === "turn.started").length,
       1,
     );
-    if (status === 503) {
+    if (status !== 200) {
       assert.notEqual(exit, 0);
       assert.ok(events.some((event) => event.type === "turn.failed"));
       assert.ok(!fs.existsSync(output) || fs.statSync(output).size === 0);
@@ -114,7 +120,8 @@ async function checkResponse(status) {
   }
 }
 
-checkResponse(503)
+checkResponse("handshake")
+  .then(() => checkResponse(503))
   .then(() => checkResponse(200))
   .catch((error) => {
     console.error(error);

@@ -2679,7 +2679,7 @@
       "ExternalResource": "None",
       "Branch": "fix/review-reasons-20261223-2231",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/760",
-      "Verification": "Reviewer process compatibility passed on 041ef020adae43de2377ecfe1971293708416102 in run 51456777485. Protected run 51456826362 returned no assessment on that head. Single HTTPS attempt and error reporting await remote verification.",
+      "Verification": "Process checks passed on 5db90d953bfbbd2029d0877310476d727407d40b in run 51459087309. Protected run 51459172199 returned no assessment. The pinned local client repeated failed handshakes on that revision. With scoped arguments blob 29d4f299644fdfd6e26ca2342a82af6ce91d1b46 it stopped after one connection and the host rendered an unscored fixture report. Container and protected verification remain open.",
       "Source": "Documentation/Changes/Review/Publication/VerdictReasons.md",
       "Exit": "Verify real process outcomes, private error classification, approvals, unscored failures and retained findings without public spending notices. Confirm live assessment after protected rollout.",
       "Blocker": "Protected review failed before a verdict on PRs 600, 759 and 760. Project sync and assignment lack GitHub permissions."

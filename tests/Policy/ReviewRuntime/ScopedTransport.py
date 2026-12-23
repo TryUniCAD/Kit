@@ -55,8 +55,12 @@ def CheckTransport() -> None:
     assert "supports_websockets=false" in Provider
     assert "base_url" not in Provider
     assert "model_context_window=872000" in SysTools.argv
-    assert "context_management" in SysTools.argv
-    assert "token_budget" in SysTools.argv
+    for Feature in (
+        "unbounded_connection_retries",
+        "context_management",
+        "token_budget",
+    ):
+        assert SysTools.argv[SysTools.argv.index(Feature) - 1] == "--disable"
 
 
 # an empty output file and private error events reproduce a failed client turn before any reviewer message

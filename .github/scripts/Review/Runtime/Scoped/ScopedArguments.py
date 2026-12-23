@@ -27,6 +27,8 @@ def ScopedArguments(Runtime: dict[str, object], RunUnits: int) -> list[str]:
         "-c",
         "model_context_window=872000",
         "--disable",
+        "unbounded_connection_retries",
+        "--disable",
         "context_management",
         "--disable",
         "token_budget",
