@@ -288,6 +288,7 @@ flowchart LR
   A08c-SketchIdentityInventory --> A08c-SketchCreationOrder
   A08c-SketchIdentityInventory["A08c-SketchIdentityInventory: Retained discovery native sketch identity inventory"]
   A08 --> A08c-SketchIdentityInventory
+  ReviewerVerdictReasons["ReviewerVerdictReasons: Harden review execution and explain every verdict"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
