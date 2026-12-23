@@ -22,6 +22,9 @@ def CountFailureMut(Event: dict[str, object], Counts: dict[str, int]) -> None:
         else "unknown"
     )
     Counts["failure_event_" + Category] += 1
+    Failure = Event.get("error") if Event.get("type") == "turn.failed" else Event
+    if isinstance(Failure, dict) and isinstance(Failure.get("message"), str):
+        Counts["failure." + FailureKind(Failure["message"])] = 1
 
 
 # unknown names and arbitrary strings must never become diagnostic keys or values
@@ -50,9 +53,6 @@ def CountEventMut(Payload: bytes, Counts: dict[str, int]) -> None:
     Counts[EventType] += 1
     if EventType in ("error", "turn.failed"):
         CountFailureMut(Event, Counts)
-        Failure = Event.get("error") if EventType == "turn.failed" else Event
-        if isinstance(Failure, dict) and isinstance(Failure.get("message"), str):
-            Counts["failure." + FailureKind(Failure["message"])] = 1
     elif EventType == "turn.completed" and isinstance(Event.get("usage"), dict):
         for Field in (
             "input_tokens",
