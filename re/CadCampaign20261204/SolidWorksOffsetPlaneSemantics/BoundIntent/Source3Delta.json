@@ -1,0 +1,13 @@
+{
+  "changed_source_paths": [
+    "src/convert/adapters/solidworks/Core/Planes/ProjectOffsetPlane.py"
+  ],
+  "current_pins_sha256": "4cd409b103313d680e3b673266cf055a1773ef44d9a49b3bd8063aea22111d85",
+  "current_source_files": 4842,
+  "fully_decoded_features": 0,
+  "native_calls": 0,
+  "previous_pins_sha256": "6ecd17f6d89bf586a382dadc58745fe8e7a31675df056d0c1b9f1048aa17e267",
+  "previous_source_files": 4842,
+  "reason": "actual original six reads produced zero binding with no refusal; select complete typed source roots before mapping identities to legacy model",
+  "schema_version": 1
+}

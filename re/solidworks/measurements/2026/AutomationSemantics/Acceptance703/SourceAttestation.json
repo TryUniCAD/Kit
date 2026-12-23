@@ -1,0 +1,21 @@
+{
+  "tested_code_revision": "7032f9d7d5766b4a5d86235fcab8a06cd585e325",
+  "attested_at_revision": "f9f9cd73f721305596240c3938c581a0b39fe992",
+  "tracked_code_diff_since_native_run": [],
+  "actual_python_source_count": 4760,
+  "native_report_source_inventory_sha256": "e95d32db8a30412a9b47bfa9d4fc6c2499aa836b783710ca02472eed353261a5",
+  "native_application": "SOLIDWORKS",
+  "api_build": "34.4.1",
+  "executable_build": "34.4.1.1011",
+  "scope": "Bounded feature tree and sketch semantics plus ordinary planar blind-boss part generation and native-saved readback",
+  "native_cases": 3,
+  "edit_save_fresh_reopen_cycles": 5,
+  "semantic_gaps": 0,
+  "controls_healthy": true,
+  "cad_runtime_in_production": false,
+  "donor_data_in_writer": false,
+  "conversion_qualified": false,
+  "portable_complete": false,
+  "sdk_publication": "unperformed; attached generic measurement receipts remain qualification pending",
+  "merge_group_acceptance": "unrun; no administrator merge request"
+}

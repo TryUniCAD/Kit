@@ -1,0 +1,3446 @@
+[
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/simplifiable-boolean-expression",
+      "rule": {
+        "id": "cs/simplifiable-boolean-expression",
+        "index": 88,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "The expression 'A ? false : B' can be simplified to '!A && B'."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 21
+            },
+            "region": {
+              "startLine": 86,
+              "startColumn": 114,
+              "endColumn": 310
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "5929a3c935c868cb:1",
+        "primaryLocationStartColumnFingerprint": "101"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 9
+            },
+            "region": {
+              "startLine": 36,
+              "startColumn": 27,
+              "endColumn": 45
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "306aa8226566ef06:1",
+        "primaryLocationStartColumnFingerprint": "18"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 9
+            },
+            "region": {
+              "startLine": 43,
+              "startColumn": 28,
+              "endColumn": 68
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "d1a9fce09ca98caf:1",
+        "primaryLocationStartColumnFingerprint": "15"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 9
+            },
+            "region": {
+              "startLine": 44,
+              "startColumn": 20,
+              "endColumn": 41
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "950b9fe4d27e5fef:1",
+        "primaryLocationStartColumnFingerprint": "7"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 9
+            },
+            "region": {
+              "startLine": 47,
+              "startColumn": 21,
+              "endColumn": 109
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "4fd5d8e3442f912:1",
+        "primaryLocationStartColumnFingerprint": "12"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 9
+            },
+            "region": {
+              "startLine": 49,
+              "startColumn": 48,
+              "endColumn": 91
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "bb778c66addd80aa:1",
+        "primaryLocationStartColumnFingerprint": "39"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 9
+            },
+            "region": {
+              "startLine": 62,
+              "startColumn": 94,
+              "endColumn": 122
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "3145c54e67d51d73:1",
+        "primaryLocationStartColumnFingerprint": "81"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 8
+            },
+            "region": {
+              "startLine": 41,
+              "startColumn": 21,
+              "endColumn": 50
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "f35efad0201119e9:1",
+        "primaryLocationStartColumnFingerprint": "12"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 8
+            },
+            "region": {
+              "startLine": 49,
+              "startColumn": 18,
+              "endColumn": 42
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "85b8ac4415ad19:1",
+        "primaryLocationStartColumnFingerprint": "9"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 8
+            },
+            "region": {
+              "startLine": 49,
+              "startColumn": 53,
+              "endColumn": 82
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "85b8ac4415ad19:1",
+        "primaryLocationStartColumnFingerprint": "44"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 8
+            },
+            "region": {
+              "startLine": 58,
+              "startColumn": 27,
+              "endColumn": 45
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "1388b2abd57f1ef5:1",
+        "primaryLocationStartColumnFingerprint": "18"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 11
+            },
+            "region": {
+              "startLine": 65,
+              "startColumn": 27,
+              "endColumn": 45
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "1388b2abd57f1ef5:1",
+        "primaryLocationStartColumnFingerprint": "18"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 11
+            },
+            "region": {
+              "startLine": 75,
+              "startColumn": 24,
+              "endColumn": 64
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "4d2a16ba7e3a456b:1",
+        "primaryLocationStartColumnFingerprint": "15"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 11
+            },
+            "region": {
+              "startLine": 78,
+              "startColumn": 16,
+              "endColumn": 29
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "7062827957f8556d:1",
+        "primaryLocationStartColumnFingerprint": "7"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 11
+            },
+            "region": {
+              "startLine": 93,
+              "startColumn": 18,
+              "endColumn": 68
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "472e977bc877ec1:1",
+        "primaryLocationStartColumnFingerprint": "9"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 11
+            },
+            "region": {
+              "startLine": 97,
+              "startColumn": 31,
+              "endColumn": 49
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "1388b2abd57f1ef5:2",
+        "primaryLocationStartColumnFingerprint": "18"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 11
+            },
+            "region": {
+              "startLine": 114,
+              "startColumn": 20,
+              "endColumn": 64
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "45cdf3bb7821539c:1",
+        "primaryLocationStartColumnFingerprint": "11"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 11
+            },
+            "region": {
+              "startLine": 118,
+              "startColumn": 21,
+              "endColumn": 44
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "bff61f14f40cb40f:1",
+        "primaryLocationStartColumnFingerprint": "12"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorBodies.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 12
+            },
+            "region": {
+              "startLine": 35,
+              "startColumn": 112,
+              "endColumn": 139
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "f94ea777eeec3119:1",
+        "primaryLocationStartColumnFingerprint": "99"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 13
+            },
+            "region": {
+              "startLine": 29,
+              "startColumn": 27,
+              "endColumn": 45
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "306aa8226566ef06:1",
+        "primaryLocationStartColumnFingerprint": "18"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 13
+            },
+            "region": {
+              "startLine": 36,
+              "startColumn": 24,
+              "endColumn": 64
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "d19ea41fe025614b:1",
+        "primaryLocationStartColumnFingerprint": "15"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 13
+            },
+            "region": {
+              "startLine": 37,
+              "startColumn": 21,
+              "endColumn": 103
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "e25d58085d79c082:1",
+        "primaryLocationStartColumnFingerprint": "12"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 13
+            },
+            "region": {
+              "startLine": 40,
+              "startColumn": 28,
+              "endColumn": 46
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "f6ac87a8ba6847e5:1",
+        "primaryLocationStartColumnFingerprint": "19"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 14
+            },
+            "region": {
+              "startLine": 50,
+              "startColumn": 27,
+              "endColumn": 45
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "1388b2abd57f1ef5:1",
+        "primaryLocationStartColumnFingerprint": "18"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 14
+            },
+            "region": {
+              "startLine": 59,
+              "startColumn": 24,
+              "endColumn": 64
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "4d2a19c02a6b67da:1",
+        "primaryLocationStartColumnFingerprint": "15"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 14
+            },
+            "region": {
+              "startLine": 63,
+              "startColumn": 21,
+              "endColumn": 155
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "8790b0013710f949:1",
+        "primaryLocationStartColumnFingerprint": "12"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 14
+            },
+            "region": {
+              "startLine": 73,
+              "startColumn": 37,
+              "endColumn": 56
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "b28b37212d6784e:1",
+        "primaryLocationStartColumnFingerprint": "28"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 19
+            },
+            "region": {
+              "startLine": 91,
+              "startColumn": 42,
+              "endColumn": 61
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "6774c3de0896b45e:1",
+        "primaryLocationStartColumnFingerprint": "29"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 19
+            },
+            "region": {
+              "startLine": 103,
+              "startColumn": 41,
+              "endColumn": 60
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "fc6b88b4c579d90:1",
+        "primaryLocationStartColumnFingerprint": "28"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 26
+            },
+            "region": {
+              "startLine": 48,
+              "startColumn": 27,
+              "endColumn": 45
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "1388b2abd57f1ef5:1",
+        "primaryLocationStartColumnFingerprint": "18"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 26
+            },
+            "region": {
+              "startLine": 59,
+              "startColumn": 21,
+              "endColumn": 112
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "6706ec22a1b79e9f:1",
+        "primaryLocationStartColumnFingerprint": "12"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 26
+            },
+            "region": {
+              "startLine": 63,
+              "startColumn": 19,
+              "endColumn": 61
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "73c4dab6d08eae5b:1",
+        "primaryLocationStartColumnFingerprint": "10"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 26
+            },
+            "region": {
+              "startLine": 64,
+              "startColumn": 38,
+              "endColumn": 57
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "a0bf6f0961ea8368:1",
+        "primaryLocationStartColumnFingerprint": "29"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 26
+            },
+            "region": {
+              "startLine": 67,
+              "startColumn": 37,
+              "endColumn": 55
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "51e7b1ea19b06a0c:1",
+        "primaryLocationStartColumnFingerprint": "24"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 26
+            },
+            "region": {
+              "startLine": 83,
+              "startColumn": 38,
+              "endColumn": 57
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "19529acec1cfa843:1",
+        "primaryLocationStartColumnFingerprint": "29"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleSource.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 27
+            },
+            "region": {
+              "startLine": 18,
+              "startColumn": 27,
+              "endColumn": 45
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "4530dd079b97dcf8:1",
+        "primaryLocationStartColumnFingerprint": "18"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 28
+            },
+            "region": {
+              "startLine": 37,
+              "startColumn": 27,
+              "endColumn": 45
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "1388b2abd57f1ef5:1",
+        "primaryLocationStartColumnFingerprint": "18"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleSource.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 27
+            },
+            "region": {
+              "startLine": 32,
+              "startColumn": 41,
+              "endColumn": 59
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "4e36a90c3efa43a0:1",
+        "primaryLocationStartColumnFingerprint": "28"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 28
+            },
+            "region": {
+              "startLine": 47,
+              "startColumn": 24,
+              "endColumn": 64
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "4d2a19c02a6b67da:1",
+        "primaryLocationStartColumnFingerprint": "15"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 28
+            },
+            "region": {
+              "startLine": 50,
+              "startColumn": 16,
+              "endColumn": 29
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "f5eea0bc216059b7:1",
+        "primaryLocationStartColumnFingerprint": "7"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 28
+            },
+            "region": {
+              "startLine": 67,
+              "startColumn": 26,
+              "endColumn": 50
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "d37bc9bb4673b7b9:1",
+        "primaryLocationStartColumnFingerprint": "9"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleSource.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 27
+            },
+            "region": {
+              "startLine": 36,
+              "startColumn": 47,
+              "endColumn": 74
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "511038f9267912d2:1",
+        "primaryLocationStartColumnFingerprint": "34"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/useless-cast-to-self",
+      "rule": {
+        "id": "cs/useless-cast-to-self",
+        "index": 98,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "This cast is redundant because the expression already has type <unknown type>."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleSource.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 27
+            },
+            "region": {
+              "startLine": 37,
+              "startColumn": 52,
+              "endColumn": 79
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "e99eab910160c1f3:1",
+        "primaryLocationStartColumnFingerprint": "39"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/catch-of-all-exceptions",
+      "rule": {
+        "id": "cs/catch-of-all-exceptions",
+        "index": 99,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Generic catch clause."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DocumentFailure.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 7
+            },
+            "region": {
+              "startLine": 11,
+              "startColumn": 9,
+              "endLine": 20,
+              "endColumn": 10
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "78b4b3baf9d3c082:1",
+        "primaryLocationStartColumnFingerprint": "0"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/catch-of-all-exceptions",
+      "rule": {
+        "id": "cs/catch-of-all-exceptions",
+        "index": 99,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Generic catch clause."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DocumentFailure.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 7
+            },
+            "region": {
+              "startLine": 19,
+              "startColumn": 13,
+              "endColumn": 103
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "a982c4de8b3222af:1",
+        "primaryLocationStartColumnFingerprint": "0"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 3
+            },
+            "region": {
+              "startLine": 59,
+              "startColumn": 23,
+              "endColumn": 93
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "de98d631a60c8d0f:1",
+        "primaryLocationStartColumnFingerprint": "6"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 3
+            },
+            "region": {
+              "startLine": 67,
+              "startColumn": 23,
+              "endColumn": 90
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "ea53ead17ba53af7:1",
+        "primaryLocationStartColumnFingerprint": "6"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 3
+            },
+            "region": {
+              "startLine": 75,
+              "startColumn": 23,
+              "endColumn": 105
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "9b09f848f4f84534:1",
+        "primaryLocationStartColumnFingerprint": "6"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 3
+            },
+            "region": {
+              "startLine": 95,
+              "startColumn": 23,
+              "endColumn": 102
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "baa4d102807dbd22:1",
+        "primaryLocationStartColumnFingerprint": "6"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 3
+            },
+            "region": {
+              "startLine": 80,
+              "startColumn": 89,
+              "endColumn": 164
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "1d519609e2da8b74:1",
+        "primaryLocationStartColumnFingerprint": "72"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 3
+            },
+            "region": {
+              "startLine": 87,
+              "startColumn": 85,
+              "endColumn": 161
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "a8699ccac8670e6b:1",
+        "primaryLocationStartColumnFingerprint": "68"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 8
+            },
+            "region": {
+              "startLine": 24,
+              "startColumn": 46,
+              "endColumn": 67
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "69640ee2115d26f5:1",
+        "primaryLocationStartColumnFingerprint": "29"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 9
+            },
+            "region": {
+              "startLine": 21,
+              "startColumn": 122,
+              "endColumn": 155
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "ffe5e996e5fd79d9:1",
+        "primaryLocationStartColumnFingerprint": "113"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 9
+            },
+            "region": {
+              "startLine": 22,
+              "startColumn": 86,
+              "endColumn": 124
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "a7430a1922a085b8:1",
+        "primaryLocationStartColumnFingerprint": "77"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 9
+            },
+            "region": {
+              "startLine": 21,
+              "startColumn": 86,
+              "endColumn": 118
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "ffe5e996e5fd79d9:1",
+        "primaryLocationStartColumnFingerprint": "77"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 9
+            },
+            "region": {
+              "startLine": 22,
+              "startColumn": 40,
+              "endColumn": 82
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "a7430a1922a085b8:1",
+        "primaryLocationStartColumnFingerprint": "31"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 9
+            },
+            "region": {
+              "startLine": 27,
+              "startColumn": 137,
+              "endColumn": 173
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "3553f8668894578d:1",
+        "primaryLocationStartColumnFingerprint": "128"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 9
+            },
+            "region": {
+              "startLine": 21,
+              "startColumn": 50,
+              "endColumn": 82
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "ffe5e996e5fd79d9:1",
+        "primaryLocationStartColumnFingerprint": "41"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 9
+            },
+            "region": {
+              "startLine": 27,
+              "startColumn": 98,
+              "endColumn": 133
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "3553f8668894578d:1",
+        "primaryLocationStartColumnFingerprint": "89"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 11
+            },
+            "region": {
+              "startLine": 27,
+              "startColumn": 52,
+              "endColumn": 85
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "50a5d89b777b23b4:1",
+        "primaryLocationStartColumnFingerprint": "39"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 11
+            },
+            "region": {
+              "startLine": 31,
+              "startColumn": 16,
+              "endColumn": 60
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "880ce1b1cd103892:1",
+        "primaryLocationStartColumnFingerprint": "3"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 11
+            },
+            "region": {
+              "startLine": 34,
+              "startColumn": 79,
+              "endColumn": 110
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "559aca6ee9795650:1",
+        "primaryLocationStartColumnFingerprint": "70"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 11
+            },
+            "region": {
+              "startLine": 27,
+              "startColumn": 16,
+              "endColumn": 48
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "50a5d89b777b23b4:1",
+        "primaryLocationStartColumnFingerprint": "3"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/HoleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 11
+            },
+            "region": {
+              "startLine": 26,
+              "startColumn": 50,
+              "endColumn": 82
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "2bfb9d12ad34c405:1",
+        "primaryLocationStartColumnFingerprint": "41"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 13
+            },
+            "region": {
+              "startLine": 20,
+              "startColumn": 112,
+              "endColumn": 145
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "ed5edab45a846a4b:1",
+        "primaryLocationStartColumnFingerprint": "103"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 13
+            },
+            "region": {
+              "startLine": 20,
+              "startColumn": 76,
+              "endColumn": 108
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "ed5edab45a846a4b:1",
+        "primaryLocationStartColumnFingerprint": "67"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 13
+            },
+            "region": {
+              "startLine": 21,
+              "startColumn": 289,
+              "endColumn": 330
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "fa14e80157d25a4c:1",
+        "primaryLocationStartColumnFingerprint": "280"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 13
+            },
+            "region": {
+              "startLine": 22,
+              "startColumn": 140,
+              "endColumn": 176
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "3553f8668894578d:1",
+        "primaryLocationStartColumnFingerprint": "131"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 14
+            },
+            "region": {
+              "startLine": 26,
+              "startColumn": 52,
+              "endColumn": 85
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "f0055d0999a4ef43:1",
+        "primaryLocationStartColumnFingerprint": "39"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 14
+            },
+            "region": {
+              "startLine": 32,
+              "startColumn": 16,
+              "endColumn": 54
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "171c18125d1cc45a:1",
+        "primaryLocationStartColumnFingerprint": "3"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 13
+            },
+            "region": {
+              "startLine": 22,
+              "startColumn": 98,
+              "endColumn": 136
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "3553f8668894578d:1",
+        "primaryLocationStartColumnFingerprint": "89"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 14
+            },
+            "region": {
+              "startLine": 26,
+              "startColumn": 16,
+              "endColumn": 48
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "f0055d0999a4ef43:1",
+        "primaryLocationStartColumnFingerprint": "3"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 14
+            },
+            "region": {
+              "startLine": 31,
+              "startColumn": 47,
+              "endColumn": 85
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "fa6e5765dbd66985:1",
+        "primaryLocationStartColumnFingerprint": "34"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 14
+            },
+            "region": {
+              "startLine": 34,
+              "startColumn": 55,
+              "endColumn": 91
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "8330d4424361cb8b:1",
+        "primaryLocationStartColumnFingerprint": "42"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 14
+            },
+            "region": {
+              "startLine": 25,
+              "startColumn": 50,
+              "endColumn": 82
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "2bfb9d12ad34c405:1",
+        "primaryLocationStartColumnFingerprint": "41"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 14
+            },
+            "region": {
+              "startLine": 34,
+              "startColumn": 16,
+              "endColumn": 51
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "8330d4424361cb8b:1",
+        "primaryLocationStartColumnFingerprint": "3"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 14
+            },
+            "region": {
+              "startLine": 31,
+              "startColumn": 16,
+              "endColumn": 42
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "fa6e5765dbd66985:1",
+        "primaryLocationStartColumnFingerprint": "3"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 26
+            },
+            "region": {
+              "startLine": 26,
+              "startColumn": 52,
+              "endColumn": 85
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "ea26fa4e99eaee97:1",
+        "primaryLocationStartColumnFingerprint": "39"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 26
+            },
+            "region": {
+              "startLine": 30,
+              "startColumn": 16,
+              "endColumn": 54
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "dd8370b33669b105:1",
+        "primaryLocationStartColumnFingerprint": "3"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 28
+            },
+            "region": {
+              "startLine": 24,
+              "startColumn": 52,
+              "endColumn": 85
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "9a40970b207b86d3:1",
+        "primaryLocationStartColumnFingerprint": "39"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 26
+            },
+            "region": {
+              "startLine": 26,
+              "startColumn": 16,
+              "endColumn": 48
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "ea26fa4e99eaee97:1",
+        "primaryLocationStartColumnFingerprint": "3"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 26
+            },
+            "region": {
+              "startLine": 29,
+              "startColumn": 43,
+              "endColumn": 81
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "a61a1aadf248d792:1",
+        "primaryLocationStartColumnFingerprint": "30"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 26
+            },
+            "region": {
+              "startLine": 32,
+              "startColumn": 55,
+              "endColumn": 91
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "8330d4424361cb8b:1",
+        "primaryLocationStartColumnFingerprint": "42"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 28
+            },
+            "region": {
+              "startLine": 24,
+              "startColumn": 16,
+              "endColumn": 48
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "9a40970b207b86d3:1",
+        "primaryLocationStartColumnFingerprint": "3"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 28
+            },
+            "region": {
+              "startLine": 28,
+              "startColumn": 55,
+              "endColumn": 91
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "8330d4424361cb8b:1",
+        "primaryLocationStartColumnFingerprint": "42"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 26
+            },
+            "region": {
+              "startLine": 25,
+              "startColumn": 50,
+              "endColumn": 82
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "2bfb9d12ad34c405:1",
+        "primaryLocationStartColumnFingerprint": "41"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ScaleProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 26
+            },
+            "region": {
+              "startLine": 32,
+              "startColumn": 16,
+              "endColumn": 51
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "8330d4424361cb8b:1",
+        "primaryLocationStartColumnFingerprint": "3"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 28
+            },
+            "region": {
+              "startLine": 23,
+              "startColumn": 50,
+              "endColumn": 82
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "2bfb9d12ad34c405:1",
+        "primaryLocationStartColumnFingerprint": "41"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/equality-on-floats",
+      "rule": {
+        "id": "cs/equality-on-floats",
+        "index": 120,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Equality checks on floating point values can yield unexpected results."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ShellProgram.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 28
+            },
+            "region": {
+              "startLine": 28,
+              "startColumn": 16,
+              "endColumn": 51
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "8330d4424361cb8b:1",
+        "primaryLocationStartColumnFingerprint": "3"
+      }
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/dereferenced-value-may-be-null",
+      "rule": {
+        "id": "cs/dereferenced-value-may-be-null",
+        "index": 140,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Variable [Points](1) may be null at this access as suggested by [this](2) null check."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 8
+            },
+            "region": {
+              "startLine": 53,
+              "startColumn": 41,
+              "endColumn": 47
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "ef11767e35e6ce37:1",
+        "primaryLocationStartColumnFingerprint": "28"
+      },
+      "relatedLocations": [
+        {
+          "id": 1,
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 8
+            },
+            "region": {
+              "startLine": 50,
+              "startColumn": 13,
+              "endColumn": 19
+            }
+          },
+          "message": {
+            "text": "Points"
+          }
+        },
+        {
+          "id": 2,
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 8
+            },
+            "region": {
+              "startLine": 51,
+              "startColumn": 44,
+              "endColumn": 56
+            }
+          },
+          "message": {
+            "text": "this"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "classification": "blocking",
+    "dependency": null,
+    "result": {
+      "ruleId": "cs/dereferenced-value-may-be-null",
+      "rule": {
+        "id": "cs/dereferenced-value-may-be-null",
+        "index": 140,
+        "toolComponent": {
+          "index": 2
+        }
+      },
+      "message": {
+        "text": "Variable [Candidates](1) may be null at this access as suggested by [this](2) null check."
+      },
+      "locations": [
+        {
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 8
+            },
+            "region": {
+              "startLine": 26,
+              "startColumn": 35,
+              "endColumn": 45
+            }
+          }
+        }
+      ],
+      "partialFingerprints": {
+        "primaryLocationLineHash": "7374df779e2caf78:1",
+        "primaryLocationStartColumnFingerprint": "22"
+      },
+      "relatedLocations": [
+        {
+          "id": 1,
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 8
+            },
+            "region": {
+              "startLine": 16,
+              "startColumn": 48,
+              "endColumn": 58
+            }
+          },
+          "message": {
+            "text": "Candidates"
+          }
+        },
+        {
+          "id": 2,
+          "physicalLocation": {
+            "artifactLocation": {
+              "uri": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/DraftFaces.cs",
+              "uriBaseId": "%SRCROOT%",
+              "index": 8
+            },
+            "region": {
+              "startLine": 18,
+              "startColumn": 15,
+              "endColumn": 31
+            }
+          },
+          "message": {
+            "text": "this"
+          }
+        }
+      ]
+    }
+  }
+]

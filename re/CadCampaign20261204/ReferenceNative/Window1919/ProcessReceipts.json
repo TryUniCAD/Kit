@@ -1,0 +1,71 @@
+{
+  "first": {
+    "owner": {
+      "phase": "first",
+      "pid": 37704,
+      "created": 134408855358433606,
+      "owned_process_exit_observed": true,
+      "forced_owned_cleanup": false,
+      "source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+      "source_receipt_sha256": "9643eccf72599db9e73dc606fbe8b4335a7bb27d59e7920c7ce0dd62f961d78c",
+      "manifest_sha256": "4caca00b434b987d8060cb15334a14583d621a83647d0bfeb290dcaef3bab964",
+      "unrelated_processes_before": [],
+      "unrelated_processes_after": [],
+      "unrelated_processes_unchanged": true
+    },
+    "native": {
+      "pid": 37704,
+      "phase": "first",
+      "initial_documents": 0,
+      "background_control": true,
+      "normal_exit_requested": true,
+      "cleanup_errors": []
+    }
+  },
+  "second": {
+    "owner": {
+      "phase": "second",
+      "pid": 32904,
+      "created": 134408855720949847,
+      "owned_process_exit_observed": true,
+      "forced_owned_cleanup": false,
+      "source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+      "source_receipt_sha256": "9643eccf72599db9e73dc606fbe8b4335a7bb27d59e7920c7ce0dd62f961d78c",
+      "manifest_sha256": "4caca00b434b987d8060cb15334a14583d621a83647d0bfeb290dcaef3bab964",
+      "unrelated_processes_before": [],
+      "unrelated_processes_after": [],
+      "unrelated_processes_unchanged": true
+    },
+    "native": {
+      "pid": 32904,
+      "phase": "second",
+      "initial_documents": 0,
+      "background_control": true,
+      "normal_exit_requested": true,
+      "cleanup_errors": []
+    }
+  },
+  "third": {
+    "owner": {
+      "phase": "third",
+      "pid": 28720,
+      "created": 134408856154228851,
+      "owned_process_exit_observed": true,
+      "forced_owned_cleanup": false,
+      "source_revision": "0153f4d4cf9bdbab4be3dd10ef8d44d6348d3f2f",
+      "source_receipt_sha256": "9643eccf72599db9e73dc606fbe8b4335a7bb27d59e7920c7ce0dd62f961d78c",
+      "manifest_sha256": "4caca00b434b987d8060cb15334a14583d621a83647d0bfeb290dcaef3bab964",
+      "unrelated_processes_before": [],
+      "unrelated_processes_after": [],
+      "unrelated_processes_unchanged": true
+    },
+    "native": {
+      "pid": 28720,
+      "phase": "third",
+      "initial_documents": 0,
+      "background_control": true,
+      "normal_exit_requested": true,
+      "cleanup_errors": []
+    }
+  }
+}

@@ -1,0 +1,5656 @@
+{
+  "schema_version": 1,
+  "capture_source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "cases": [
+    {
+      "batch": 1,
+      "configuration_sha256": "15d201796285169974047c830b48396332ce8ca9acd84051886d52bc1c964ce7",
+      "recipe": "P01",
+      "parameters": {
+        "height_mm": 14.0,
+        "width_mm": 40
+      },
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "termination": "blind"
+      },
+      "bundle_sha256": "3410162bc71b915e10d223c4314b5b4abb43427e770c210d58e6737e8fdaa49b",
+      "archives": [
+        {
+          "file": "P01-solidworks-baseline-a.SLDPRT",
+          "sha256": "412de70888c1b386e0954996ee9377197f00f020942f2b3b3dcab6e7e71167c5",
+          "size_bytes": 45041
+        },
+        {
+          "file": "P01-solidworks-baseline-b.SLDPRT",
+          "sha256": "21632dd7414d1e84f24ca3084e8e0fdd36ff9e92ab374add120d8e3d168d75a9",
+          "size_bytes": 46146
+        },
+        {
+          "file": "P01-solidworks-edit-height_mm-15.4.SLDPRT",
+          "sha256": "efacb8fc791820c0d0bd9362cb53997061856ef1bf0ef3d6231a99ff3bb8eb22",
+          "size_bytes": 45572
+        },
+        {
+          "file": "P01-solidworks-edit-width_mm-44.SLDPRT",
+          "sha256": "a5a257f7f4a9e86b0b13622780e140f0a3560aa2c7835e363a521dae3705adae",
+          "size_bytes": 45558
+        },
+        {
+          "file": "P01-solidworks-units-inch.SLDPRT",
+          "sha256": "7f97a5bcdce037f1b459700162159fadff2df66b96f5254033dfdf7ca175973d",
+          "size_bytes": 45480
+        },
+        {
+          "file": "P01-solidworks-plane-yz.SLDPRT",
+          "sha256": "b3569de61a1a5ae933f63f2f97ed0b83e29542616194a59a31528167ee2f1eff",
+          "size_bytes": 40657
+        }
+      ],
+      "native": {
+        "P01-solidworks-baseline-a.SLDPRT": {
+          "body_count": 0,
+          "center_of_mass_mm": null,
+          "volume_mm3": null,
+          "units_code": 5,
+          "configuration": "Default",
+          "sketches": [
+            {
+              "constraint_status": 3,
+              "entities": [
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "id": [
+                    1,
+                    1
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    14,
+                    0
+                  ],
+                  "id": [
+                    2,
+                    2
+                  ],
+                  "length_mm": 14,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    14,
+                    0
+                  ],
+                  "id": [
+                    3,
+                    3
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    14,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    14,
+                    0
+                  ],
+                  "id": [
+                    4,
+                    4
+                  ],
+                  "length_mm": 14,
+                  "start_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                }
+              ],
+              "fully_defined": true,
+              "model_to_sketch_transform": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "name": "RectangleSketch",
+              "region_count": 1,
+              "relations": [
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        5
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 9
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        2,
+                        2
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        1,
+                        1
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        4
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        3,
+                        3
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        3,
+                        4
+                      ],
+                      "point_local_mm": [
+                        40,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        2,
+                        3
+                      ],
+                      "point_local_mm": [
+                        0,
+                        14,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                }
+              ],
+              "section_area_mm2": 560.0000000000001,
+              "section_center_world_mm": [
+                20,
+                7,
+                0
+              ],
+              "support_name": "Front Plane",
+              "support_type": 4
+            }
+          ],
+          "feature_tree": [
+            {
+              "name": "Comments",
+              "type": "CommentsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Favorites",
+              "type": "FavoriteFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "History",
+              "type": "HistoryFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Selection Sets",
+              "type": "SelectionSetFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Sensors",
+              "type": "SensorFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Design Binder",
+              "type": "DocsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Annotations",
+              "type": "DetailCabinet",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes1___EndTag___",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Surface Bodies",
+              "type": "SurfaceBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Solid Bodies",
+              "type": "SolidBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Lights and Cameras",
+              "type": "EnvFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Ambient",
+              "type": "AmbientLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional1",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional2",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional3",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Markups",
+              "type": "InkMarkupFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Equations",
+              "type": "EqnFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Material <not specified>",
+              "type": "MaterialFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "RectangleSketch",
+              "type": "ProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": [
+                {
+                  "name": "width_mm",
+                  "system_value": 0.04,
+                  "driven_state": 2
+                },
+                {
+                  "name": "height_mm",
+                  "system_value": 0.014,
+                  "driven_state": 2
+                }
+              ]
+            }
+          ]
+        },
+        "P01-solidworks-baseline-b.SLDPRT": {
+          "body_count": 0,
+          "center_of_mass_mm": null,
+          "volume_mm3": null,
+          "units_code": 5,
+          "configuration": "Default",
+          "sketches": [
+            {
+              "constraint_status": 3,
+              "entities": [
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "id": [
+                    1,
+                    1
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    14,
+                    0
+                  ],
+                  "id": [
+                    2,
+                    2
+                  ],
+                  "length_mm": 14,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    14,
+                    0
+                  ],
+                  "id": [
+                    3,
+                    3
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    14,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    14,
+                    0
+                  ],
+                  "id": [
+                    4,
+                    4
+                  ],
+                  "length_mm": 14,
+                  "start_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                }
+              ],
+              "fully_defined": true,
+              "model_to_sketch_transform": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "name": "RectangleSketch",
+              "region_count": 1,
+              "relations": [
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        5
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 9
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        2,
+                        2
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        1,
+                        1
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        4
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        3,
+                        3
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        3,
+                        4
+                      ],
+                      "point_local_mm": [
+                        40,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        2,
+                        3
+                      ],
+                      "point_local_mm": [
+                        0,
+                        14,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                }
+              ],
+              "section_area_mm2": 560.0000000000001,
+              "section_center_world_mm": [
+                20,
+                7,
+                0
+              ],
+              "support_name": "Front Plane",
+              "support_type": 4
+            }
+          ],
+          "feature_tree": [
+            {
+              "name": "Comments",
+              "type": "CommentsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Favorites",
+              "type": "FavoriteFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "History",
+              "type": "HistoryFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Selection Sets",
+              "type": "SelectionSetFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Sensors",
+              "type": "SensorFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Design Binder",
+              "type": "DocsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Annotations",
+              "type": "DetailCabinet",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes1___EndTag___",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Surface Bodies",
+              "type": "SurfaceBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Solid Bodies",
+              "type": "SolidBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Lights and Cameras",
+              "type": "EnvFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Ambient",
+              "type": "AmbientLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional1",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional2",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional3",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Markups",
+              "type": "InkMarkupFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Equations",
+              "type": "EqnFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Material <not specified>",
+              "type": "MaterialFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "RectangleSketch",
+              "type": "ProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": [
+                {
+                  "name": "width_mm",
+                  "system_value": 0.04,
+                  "driven_state": 2
+                },
+                {
+                  "name": "height_mm",
+                  "system_value": 0.014,
+                  "driven_state": 2
+                }
+              ]
+            }
+          ]
+        },
+        "P01-solidworks-edit-height_mm-15.4.SLDPRT": {
+          "body_count": 0,
+          "center_of_mass_mm": null,
+          "volume_mm3": null,
+          "units_code": 5,
+          "configuration": "Default",
+          "sketches": [
+            {
+              "constraint_status": 3,
+              "entities": [
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "id": [
+                    1,
+                    1
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    15.400000000000002,
+                    0
+                  ],
+                  "id": [
+                    2,
+                    2
+                  ],
+                  "length_mm": 15.400000000000002,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    15.400000000000002,
+                    0
+                  ],
+                  "id": [
+                    3,
+                    3
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    15.400000000000002,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    15.400000000000002,
+                    0
+                  ],
+                  "id": [
+                    4,
+                    4
+                  ],
+                  "length_mm": 15.400000000000002,
+                  "start_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                }
+              ],
+              "fully_defined": true,
+              "model_to_sketch_transform": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "name": "RectangleSketch",
+              "region_count": 1,
+              "relations": [
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        5
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 9
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        2,
+                        2
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        1,
+                        1
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        4
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        3,
+                        3
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        3,
+                        4
+                      ],
+                      "point_local_mm": [
+                        40,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        2,
+                        3
+                      ],
+                      "point_local_mm": [
+                        0,
+                        15.400000000000002,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                }
+              ],
+              "section_area_mm2": 616.0000000000001,
+              "section_center_world_mm": [
+                19.999999999999996,
+                7.700000000000001,
+                0
+              ],
+              "support_name": "Front Plane",
+              "support_type": 4
+            }
+          ],
+          "feature_tree": [
+            {
+              "name": "Comments",
+              "type": "CommentsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Favorites",
+              "type": "FavoriteFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "History",
+              "type": "HistoryFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Selection Sets",
+              "type": "SelectionSetFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Sensors",
+              "type": "SensorFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Design Binder",
+              "type": "DocsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Annotations",
+              "type": "DetailCabinet",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes1___EndTag___",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Surface Bodies",
+              "type": "SurfaceBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Solid Bodies",
+              "type": "SolidBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Lights and Cameras",
+              "type": "EnvFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Ambient",
+              "type": "AmbientLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional1",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional2",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional3",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Markups",
+              "type": "InkMarkupFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Equations",
+              "type": "EqnFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Material <not specified>",
+              "type": "MaterialFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "RectangleSketch",
+              "type": "ProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": [
+                {
+                  "name": "width_mm",
+                  "system_value": 0.04,
+                  "driven_state": 2
+                },
+                {
+                  "name": "height_mm",
+                  "system_value": 0.015400000000000002,
+                  "driven_state": 2
+                }
+              ]
+            }
+          ]
+        },
+        "P01-solidworks-edit-width_mm-44.SLDPRT": {
+          "body_count": 0,
+          "center_of_mass_mm": null,
+          "volume_mm3": null,
+          "units_code": 5,
+          "configuration": "Default",
+          "sketches": [
+            {
+              "constraint_status": 3,
+              "entities": [
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    44,
+                    0,
+                    0
+                  ],
+                  "id": [
+                    1,
+                    1
+                  ],
+                  "length_mm": 44,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    14,
+                    0
+                  ],
+                  "id": [
+                    2,
+                    2
+                  ],
+                  "length_mm": 14,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    44,
+                    14,
+                    0
+                  ],
+                  "id": [
+                    3,
+                    3
+                  ],
+                  "length_mm": 44,
+                  "start_world_mm": [
+                    0,
+                    14,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    44,
+                    14,
+                    0
+                  ],
+                  "id": [
+                    4,
+                    4
+                  ],
+                  "length_mm": 14,
+                  "start_world_mm": [
+                    44,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                }
+              ],
+              "fully_defined": true,
+              "model_to_sketch_transform": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "name": "RectangleSketch",
+              "region_count": 1,
+              "relations": [
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        5
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 9
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        2,
+                        2
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        1,
+                        1
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        4
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        3,
+                        3
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        3,
+                        4
+                      ],
+                      "point_local_mm": [
+                        44,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        2,
+                        3
+                      ],
+                      "point_local_mm": [
+                        0,
+                        14,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                }
+              ],
+              "section_area_mm2": 616,
+              "section_center_world_mm": [
+                22.000000000000007,
+                7,
+                0
+              ],
+              "support_name": "Front Plane",
+              "support_type": 4
+            }
+          ],
+          "feature_tree": [
+            {
+              "name": "Comments",
+              "type": "CommentsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Favorites",
+              "type": "FavoriteFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "History",
+              "type": "HistoryFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Selection Sets",
+              "type": "SelectionSetFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Sensors",
+              "type": "SensorFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Design Binder",
+              "type": "DocsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Annotations",
+              "type": "DetailCabinet",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes1___EndTag___",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Surface Bodies",
+              "type": "SurfaceBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Solid Bodies",
+              "type": "SolidBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Lights and Cameras",
+              "type": "EnvFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Ambient",
+              "type": "AmbientLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional1",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional2",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional3",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Markups",
+              "type": "InkMarkupFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Equations",
+              "type": "EqnFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Material <not specified>",
+              "type": "MaterialFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "RectangleSketch",
+              "type": "ProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": [
+                {
+                  "name": "width_mm",
+                  "system_value": 0.044,
+                  "driven_state": 2
+                },
+                {
+                  "name": "height_mm",
+                  "system_value": 0.014,
+                  "driven_state": 2
+                }
+              ]
+            }
+          ]
+        },
+        "P01-solidworks-plane-yz.SLDPRT": {
+          "body_count": 0,
+          "center_of_mass_mm": null,
+          "volume_mm3": null,
+          "units_code": 5,
+          "configuration": "Default",
+          "sketches": [
+            {
+              "constraint_status": 3,
+              "entities": [
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    0,
+                    14
+                  ],
+                  "id": [
+                    1,
+                    1
+                  ],
+                  "length_mm": 14,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    40,
+                    0
+                  ],
+                  "id": [
+                    2,
+                    2
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    40,
+                    14
+                  ],
+                  "id": [
+                    3,
+                    3
+                  ],
+                  "length_mm": 14,
+                  "start_world_mm": [
+                    0,
+                    40,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    40,
+                    14
+                  ],
+                  "id": [
+                    4,
+                    4
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    14
+                  ],
+                  "type": 0
+                }
+              ],
+              "fully_defined": true,
+              "model_to_sketch_transform": [
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "name": "RectangleSketch",
+              "region_count": 1,
+              "relations": [
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        5
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 9
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        2,
+                        2
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        1,
+                        1
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        4
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        3,
+                        3
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        2,
+                        3
+                      ],
+                      "point_local_mm": [
+                        0,
+                        40,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        3,
+                        4
+                      ],
+                      "point_local_mm": [
+                        -14,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                }
+              ],
+              "section_area_mm2": 560.0000000000001,
+              "section_center_world_mm": [
+                0,
+                20,
+                7
+              ],
+              "support_name": "Right Plane",
+              "support_type": 4
+            }
+          ],
+          "feature_tree": [
+            {
+              "name": "Comments",
+              "type": "CommentsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Favorites",
+              "type": "FavoriteFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "History",
+              "type": "HistoryFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Selection Sets",
+              "type": "SelectionSetFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Sensors",
+              "type": "SensorFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Design Binder",
+              "type": "DocsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Annotations",
+              "type": "DetailCabinet",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes1___EndTag___",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Surface Bodies",
+              "type": "SurfaceBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Solid Bodies",
+              "type": "SolidBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Lights and Cameras",
+              "type": "EnvFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Ambient",
+              "type": "AmbientLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional1",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional2",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional3",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Markups",
+              "type": "InkMarkupFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Equations",
+              "type": "EqnFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Material <not specified>",
+              "type": "MaterialFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "RectangleSketch",
+              "type": "ProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": [
+                {
+                  "name": "width_mm",
+                  "system_value": 0.04,
+                  "driven_state": 2
+                },
+                {
+                  "name": "height_mm",
+                  "system_value": 0.014,
+                  "driven_state": 2
+                }
+              ]
+            }
+          ]
+        },
+        "P01-solidworks-units-inch.SLDPRT": {
+          "body_count": 0,
+          "center_of_mass_mm": null,
+          "volume_mm3": null,
+          "units_code": 3,
+          "configuration": "Default",
+          "sketches": [
+            {
+              "constraint_status": 3,
+              "entities": [
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "id": [
+                    1,
+                    1
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    14,
+                    0
+                  ],
+                  "id": [
+                    2,
+                    2
+                  ],
+                  "length_mm": 14,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    14,
+                    0
+                  ],
+                  "id": [
+                    3,
+                    3
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    14,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    14,
+                    0
+                  ],
+                  "id": [
+                    4,
+                    4
+                  ],
+                  "length_mm": 14,
+                  "start_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                }
+              ],
+              "fully_defined": true,
+              "model_to_sketch_transform": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "name": "RectangleSketch",
+              "region_count": 1,
+              "relations": [
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        5
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 9
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        2,
+                        2
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        1,
+                        1
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        4
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        3,
+                        3
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        3,
+                        4
+                      ],
+                      "point_local_mm": [
+                        40,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        2,
+                        3
+                      ],
+                      "point_local_mm": [
+                        0,
+                        14,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                }
+              ],
+              "section_area_mm2": 560.0000000000001,
+              "section_center_world_mm": [
+                20,
+                7,
+                0
+              ],
+              "support_name": "Front Plane",
+              "support_type": 4
+            }
+          ],
+          "feature_tree": [
+            {
+              "name": "Comments",
+              "type": "CommentsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Favorites",
+              "type": "FavoriteFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "History",
+              "type": "HistoryFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Selection Sets",
+              "type": "SelectionSetFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Sensors",
+              "type": "SensorFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Design Binder",
+              "type": "DocsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Annotations",
+              "type": "DetailCabinet",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes1___EndTag___",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Surface Bodies",
+              "type": "SurfaceBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Solid Bodies",
+              "type": "SolidBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Lights and Cameras",
+              "type": "EnvFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Ambient",
+              "type": "AmbientLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional1",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional2",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional3",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Markups",
+              "type": "InkMarkupFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Equations",
+              "type": "EqnFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Material <not specified>",
+              "type": "MaterialFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "RectangleSketch",
+              "type": "ProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": [
+                {
+                  "name": "width_mm",
+                  "system_value": 0.04,
+                  "driven_state": 2
+                },
+                {
+                  "name": "height_mm",
+                  "system_value": 0.014,
+                  "driven_state": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "driving_edits": [
+        {
+          "parameter": "height_mm",
+          "saved_file": "P01-solidworks-edit-height_mm-15.4.SLDPRT"
+        },
+        {
+          "parameter": "width_mm",
+          "saved_file": "P01-solidworks-edit-width_mm-44.SLDPRT"
+        }
+      ],
+      "controls": {
+        "healthy_control_before": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.03422585755621039,
+            -0.01787822757779265,
+            9.88216068003808
+          ],
+          "configuration": "Default",
+          "label": "before",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        },
+        "healthy_control_after": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.03422585755620943,
+            -0.017878227577793594,
+            9.882160680038078
+          ],
+          "configuration": "Default",
+          "label": "after",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        }
+      }
+    },
+    {
+      "batch": 3,
+      "configuration_sha256": "f7f266c562fe693935f001d8677ef1b39965158bd1f7c9f51c15d81b533550d3",
+      "recipe": "P01",
+      "parameters": {
+        "height_mm": 20,
+        "width_mm": 40
+      },
+      "options": {
+        "basis": "XY",
+        "direction": 1,
+        "termination": "blind"
+      },
+      "bundle_sha256": "063ffde6b02976559fe90581c7362e8164448df05206094366d106e9953ee476",
+      "archives": [
+        {
+          "file": "P01-solidworks-baseline-a.SLDPRT",
+          "sha256": "56f7a506e845c635b3349c06d581934f1395ac97eb81acea7f886429f8d231cf",
+          "size_bytes": 44774
+        },
+        {
+          "file": "P01-solidworks-baseline-b.SLDPRT",
+          "sha256": "dcb2207886518e06151f707928d52e9471f8b459427659c35ff3fb7f684f0bad",
+          "size_bytes": 45144
+        },
+        {
+          "file": "P01-solidworks-edit-height_mm-22.SLDPRT",
+          "sha256": "a89117cb98c944a1970872f7a120dc3b492dde7195dc3437e6f0952fae92b9da",
+          "size_bytes": 44822
+        },
+        {
+          "file": "P01-solidworks-edit-width_mm-44.SLDPRT",
+          "sha256": "d53633a1d845f9012dd51564ac6190837c2d111167f5c85fefd49180e821f8d8",
+          "size_bytes": 45734
+        },
+        {
+          "file": "P01-solidworks-units-inch.SLDPRT",
+          "sha256": "760f7642adc5eb69bc515f4c228938a3d927eba688645c3d8d8904bc6e0d927b",
+          "size_bytes": 45963
+        },
+        {
+          "file": "P01-solidworks-plane-yz.SLDPRT",
+          "sha256": "21762348d738eac62e7b675d7d7a6ab7dc765f8f18c506c3fe1a634e4b679ca6",
+          "size_bytes": 41180
+        }
+      ],
+      "native": {
+        "P01-solidworks-baseline-a.SLDPRT": {
+          "body_count": 0,
+          "center_of_mass_mm": null,
+          "volume_mm3": null,
+          "units_code": 5,
+          "configuration": "Default",
+          "sketches": [
+            {
+              "constraint_status": 3,
+              "entities": [
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "id": [
+                    1,
+                    1
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    20,
+                    0
+                  ],
+                  "id": [
+                    2,
+                    2
+                  ],
+                  "length_mm": 20,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    20,
+                    0
+                  ],
+                  "id": [
+                    3,
+                    3
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    20,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    20,
+                    0
+                  ],
+                  "id": [
+                    4,
+                    4
+                  ],
+                  "length_mm": 20,
+                  "start_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                }
+              ],
+              "fully_defined": true,
+              "model_to_sketch_transform": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "name": "RectangleSketch",
+              "region_count": 1,
+              "relations": [
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        5
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 9
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        2,
+                        2
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        1,
+                        1
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        4
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        3,
+                        3
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        3,
+                        4
+                      ],
+                      "point_local_mm": [
+                        40,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        2,
+                        3
+                      ],
+                      "point_local_mm": [
+                        0,
+                        20,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                }
+              ],
+              "section_area_mm2": 800,
+              "section_center_world_mm": [
+                20.000000000000004,
+                10.000000000000002,
+                0
+              ],
+              "support_name": "Front Plane",
+              "support_type": 4
+            }
+          ],
+          "feature_tree": [
+            {
+              "name": "Comments",
+              "type": "CommentsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Favorites",
+              "type": "FavoriteFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "History",
+              "type": "HistoryFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Selection Sets",
+              "type": "SelectionSetFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Sensors",
+              "type": "SensorFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Design Binder",
+              "type": "DocsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Annotations",
+              "type": "DetailCabinet",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes1___EndTag___",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Surface Bodies",
+              "type": "SurfaceBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Solid Bodies",
+              "type": "SolidBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Lights and Cameras",
+              "type": "EnvFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Ambient",
+              "type": "AmbientLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional1",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional2",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional3",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Markups",
+              "type": "InkMarkupFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Equations",
+              "type": "EqnFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Material <not specified>",
+              "type": "MaterialFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "RectangleSketch",
+              "type": "ProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": [
+                {
+                  "name": "width_mm",
+                  "system_value": 0.04,
+                  "driven_state": 2
+                },
+                {
+                  "name": "height_mm",
+                  "system_value": 0.02,
+                  "driven_state": 2
+                }
+              ]
+            }
+          ]
+        },
+        "P01-solidworks-baseline-b.SLDPRT": {
+          "body_count": 0,
+          "center_of_mass_mm": null,
+          "volume_mm3": null,
+          "units_code": 5,
+          "configuration": "Default",
+          "sketches": [
+            {
+              "constraint_status": 3,
+              "entities": [
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "id": [
+                    1,
+                    1
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    20,
+                    0
+                  ],
+                  "id": [
+                    2,
+                    2
+                  ],
+                  "length_mm": 20,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    20,
+                    0
+                  ],
+                  "id": [
+                    3,
+                    3
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    20,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    20,
+                    0
+                  ],
+                  "id": [
+                    4,
+                    4
+                  ],
+                  "length_mm": 20,
+                  "start_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                }
+              ],
+              "fully_defined": true,
+              "model_to_sketch_transform": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "name": "RectangleSketch",
+              "region_count": 1,
+              "relations": [
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        5
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 9
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        2,
+                        2
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        1,
+                        1
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        4
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        3,
+                        3
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        3,
+                        4
+                      ],
+                      "point_local_mm": [
+                        40,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        2,
+                        3
+                      ],
+                      "point_local_mm": [
+                        0,
+                        20,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                }
+              ],
+              "section_area_mm2": 800,
+              "section_center_world_mm": [
+                20.000000000000004,
+                10.000000000000002,
+                0
+              ],
+              "support_name": "Front Plane",
+              "support_type": 4
+            }
+          ],
+          "feature_tree": [
+            {
+              "name": "Comments",
+              "type": "CommentsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Favorites",
+              "type": "FavoriteFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "History",
+              "type": "HistoryFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Selection Sets",
+              "type": "SelectionSetFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Sensors",
+              "type": "SensorFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Design Binder",
+              "type": "DocsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Annotations",
+              "type": "DetailCabinet",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes1___EndTag___",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Surface Bodies",
+              "type": "SurfaceBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Solid Bodies",
+              "type": "SolidBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Lights and Cameras",
+              "type": "EnvFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Ambient",
+              "type": "AmbientLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional1",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional2",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional3",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Markups",
+              "type": "InkMarkupFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Equations",
+              "type": "EqnFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Material <not specified>",
+              "type": "MaterialFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "RectangleSketch",
+              "type": "ProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": [
+                {
+                  "name": "width_mm",
+                  "system_value": 0.04,
+                  "driven_state": 2
+                },
+                {
+                  "name": "height_mm",
+                  "system_value": 0.02,
+                  "driven_state": 2
+                }
+              ]
+            }
+          ]
+        },
+        "P01-solidworks-edit-height_mm-22.SLDPRT": {
+          "body_count": 0,
+          "center_of_mass_mm": null,
+          "volume_mm3": null,
+          "units_code": 5,
+          "configuration": "Default",
+          "sketches": [
+            {
+              "constraint_status": 3,
+              "entities": [
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "id": [
+                    1,
+                    1
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    22,
+                    0
+                  ],
+                  "id": [
+                    2,
+                    2
+                  ],
+                  "length_mm": 22,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    22,
+                    0
+                  ],
+                  "id": [
+                    3,
+                    3
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    22,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    22,
+                    0
+                  ],
+                  "id": [
+                    4,
+                    4
+                  ],
+                  "length_mm": 22,
+                  "start_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                }
+              ],
+              "fully_defined": true,
+              "model_to_sketch_transform": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "name": "RectangleSketch",
+              "region_count": 1,
+              "relations": [
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        5
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 9
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        2,
+                        2
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        1,
+                        1
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        4
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        3,
+                        3
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        3,
+                        4
+                      ],
+                      "point_local_mm": [
+                        40,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        2,
+                        3
+                      ],
+                      "point_local_mm": [
+                        0,
+                        22,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                }
+              ],
+              "section_area_mm2": 879.9999999999999,
+              "section_center_world_mm": [
+                19.999999999999993,
+                11.000000000000002,
+                0
+              ],
+              "support_name": "Front Plane",
+              "support_type": 4
+            }
+          ],
+          "feature_tree": [
+            {
+              "name": "Comments",
+              "type": "CommentsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Favorites",
+              "type": "FavoriteFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "History",
+              "type": "HistoryFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Selection Sets",
+              "type": "SelectionSetFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Sensors",
+              "type": "SensorFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Design Binder",
+              "type": "DocsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Annotations",
+              "type": "DetailCabinet",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes1___EndTag___",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Surface Bodies",
+              "type": "SurfaceBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Solid Bodies",
+              "type": "SolidBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Lights and Cameras",
+              "type": "EnvFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Ambient",
+              "type": "AmbientLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional1",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional2",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional3",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Markups",
+              "type": "InkMarkupFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Equations",
+              "type": "EqnFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Material <not specified>",
+              "type": "MaterialFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "RectangleSketch",
+              "type": "ProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": [
+                {
+                  "name": "width_mm",
+                  "system_value": 0.04,
+                  "driven_state": 2
+                },
+                {
+                  "name": "height_mm",
+                  "system_value": 0.022,
+                  "driven_state": 2
+                }
+              ]
+            }
+          ]
+        },
+        "P01-solidworks-edit-width_mm-44.SLDPRT": {
+          "body_count": 0,
+          "center_of_mass_mm": null,
+          "volume_mm3": null,
+          "units_code": 5,
+          "configuration": "Default",
+          "sketches": [
+            {
+              "constraint_status": 3,
+              "entities": [
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    44,
+                    0,
+                    0
+                  ],
+                  "id": [
+                    1,
+                    1
+                  ],
+                  "length_mm": 44,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    20,
+                    0
+                  ],
+                  "id": [
+                    2,
+                    2
+                  ],
+                  "length_mm": 20,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    44,
+                    20,
+                    0
+                  ],
+                  "id": [
+                    3,
+                    3
+                  ],
+                  "length_mm": 44,
+                  "start_world_mm": [
+                    0,
+                    20,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    44,
+                    20,
+                    0
+                  ],
+                  "id": [
+                    4,
+                    4
+                  ],
+                  "length_mm": 20,
+                  "start_world_mm": [
+                    44,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                }
+              ],
+              "fully_defined": true,
+              "model_to_sketch_transform": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "name": "RectangleSketch",
+              "region_count": 1,
+              "relations": [
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        5
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 9
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        2,
+                        2
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        1,
+                        1
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        4
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        3,
+                        3
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        3,
+                        4
+                      ],
+                      "point_local_mm": [
+                        44,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        2,
+                        3
+                      ],
+                      "point_local_mm": [
+                        0,
+                        20,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                }
+              ],
+              "section_area_mm2": 879.9999999999999,
+              "section_center_world_mm": [
+                22,
+                10.000000000000002,
+                0
+              ],
+              "support_name": "Front Plane",
+              "support_type": 4
+            }
+          ],
+          "feature_tree": [
+            {
+              "name": "Comments",
+              "type": "CommentsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Favorites",
+              "type": "FavoriteFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "History",
+              "type": "HistoryFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Selection Sets",
+              "type": "SelectionSetFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Sensors",
+              "type": "SensorFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Design Binder",
+              "type": "DocsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Annotations",
+              "type": "DetailCabinet",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes1___EndTag___",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Surface Bodies",
+              "type": "SurfaceBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Solid Bodies",
+              "type": "SolidBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Lights and Cameras",
+              "type": "EnvFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Ambient",
+              "type": "AmbientLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional1",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional2",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional3",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Markups",
+              "type": "InkMarkupFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Equations",
+              "type": "EqnFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Material <not specified>",
+              "type": "MaterialFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "RectangleSketch",
+              "type": "ProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": [
+                {
+                  "name": "width_mm",
+                  "system_value": 0.044,
+                  "driven_state": 2
+                },
+                {
+                  "name": "height_mm",
+                  "system_value": 0.02,
+                  "driven_state": 2
+                }
+              ]
+            }
+          ]
+        },
+        "P01-solidworks-plane-yz.SLDPRT": {
+          "body_count": 0,
+          "center_of_mass_mm": null,
+          "volume_mm3": null,
+          "units_code": 5,
+          "configuration": "Default",
+          "sketches": [
+            {
+              "constraint_status": 3,
+              "entities": [
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    0,
+                    20
+                  ],
+                  "id": [
+                    1,
+                    1
+                  ],
+                  "length_mm": 20,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    40,
+                    0
+                  ],
+                  "id": [
+                    2,
+                    2
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    40,
+                    20
+                  ],
+                  "id": [
+                    3,
+                    3
+                  ],
+                  "length_mm": 20,
+                  "start_world_mm": [
+                    0,
+                    40,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    40,
+                    20
+                  ],
+                  "id": [
+                    4,
+                    4
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    20
+                  ],
+                  "type": 0
+                }
+              ],
+              "fully_defined": true,
+              "model_to_sketch_transform": [
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "name": "RectangleSketch",
+              "region_count": 1,
+              "relations": [
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        5
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 9
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        2,
+                        2
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        1,
+                        1
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        4
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        3,
+                        3
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        2,
+                        3
+                      ],
+                      "point_local_mm": [
+                        0,
+                        40,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        3,
+                        4
+                      ],
+                      "point_local_mm": [
+                        -20,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                }
+              ],
+              "section_area_mm2": 800,
+              "section_center_world_mm": [
+                0,
+                20.000000000000004,
+                10.000000000000002
+              ],
+              "support_name": "Right Plane",
+              "support_type": 4
+            }
+          ],
+          "feature_tree": [
+            {
+              "name": "Comments",
+              "type": "CommentsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Favorites",
+              "type": "FavoriteFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "History",
+              "type": "HistoryFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Selection Sets",
+              "type": "SelectionSetFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Sensors",
+              "type": "SensorFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Design Binder",
+              "type": "DocsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Annotations",
+              "type": "DetailCabinet",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes1___EndTag___",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Surface Bodies",
+              "type": "SurfaceBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Solid Bodies",
+              "type": "SolidBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Lights and Cameras",
+              "type": "EnvFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Ambient",
+              "type": "AmbientLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional1",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional2",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional3",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Markups",
+              "type": "InkMarkupFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Equations",
+              "type": "EqnFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Material <not specified>",
+              "type": "MaterialFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "RectangleSketch",
+              "type": "ProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": [
+                {
+                  "name": "width_mm",
+                  "system_value": 0.04,
+                  "driven_state": 2
+                },
+                {
+                  "name": "height_mm",
+                  "system_value": 0.02,
+                  "driven_state": 2
+                }
+              ]
+            }
+          ]
+        },
+        "P01-solidworks-units-inch.SLDPRT": {
+          "body_count": 0,
+          "center_of_mass_mm": null,
+          "volume_mm3": null,
+          "units_code": 3,
+          "configuration": "Default",
+          "sketches": [
+            {
+              "constraint_status": 3,
+              "entities": [
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "id": [
+                    1,
+                    1
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    0,
+                    20,
+                    0
+                  ],
+                  "id": [
+                    2,
+                    2
+                  ],
+                  "length_mm": 20,
+                  "start_world_mm": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    20,
+                    0
+                  ],
+                  "id": [
+                    3,
+                    3
+                  ],
+                  "length_mm": 40,
+                  "start_world_mm": [
+                    0,
+                    20,
+                    0
+                  ],
+                  "type": 0
+                },
+                {
+                  "construction": false,
+                  "end_world_mm": [
+                    40,
+                    20,
+                    0
+                  ],
+                  "id": [
+                    4,
+                    4
+                  ],
+                  "length_mm": 20,
+                  "start_world_mm": [
+                    40,
+                    0,
+                    0
+                  ],
+                  "type": 0
+                }
+              ],
+              "fully_defined": true,
+              "model_to_sketch_transform": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "name": "RectangleSketch",
+              "region_count": 1,
+              "relations": [
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        5
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 9
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        2,
+                        2
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        1,
+                        1
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        4,
+                        4
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 5
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        3,
+                        3
+                      ],
+                      "segment_type": 0
+                    }
+                  ],
+                  "entity_types": [
+                    3
+                  ],
+                  "type": 4
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        3,
+                        4
+                      ],
+                      "point_local_mm": [
+                        40,
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                },
+                {
+                  "entities": [
+                    {
+                      "id": [
+                        0,
+                        1
+                      ],
+                      "point_local_mm": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "id": [
+                        2,
+                        3
+                      ],
+                      "point_local_mm": [
+                        0,
+                        20,
+                        0
+                      ]
+                    }
+                  ],
+                  "entity_types": [
+                    2,
+                    2
+                  ],
+                  "type": 1
+                }
+              ],
+              "section_area_mm2": 800,
+              "section_center_world_mm": [
+                20.000000000000004,
+                10.000000000000002,
+                0
+              ],
+              "support_name": "Front Plane",
+              "support_type": 4
+            }
+          ],
+          "feature_tree": [
+            {
+              "name": "Comments",
+              "type": "CommentsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Favorites",
+              "type": "FavoriteFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "History",
+              "type": "HistoryFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Selection Sets",
+              "type": "SelectionSetFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Sensors",
+              "type": "SensorFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Design Binder",
+              "type": "DocsFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Annotations",
+              "type": "DetailCabinet",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Notes1___EndTag___",
+              "type": "NotesAreaFtrFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Surface Bodies",
+              "type": "SurfaceBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Solid Bodies",
+              "type": "SolidBodyFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Lights and Cameras",
+              "type": "EnvFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Ambient",
+              "type": "AmbientLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional1",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional2",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Directional3",
+              "type": "DirectionLight",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Markups",
+              "type": "InkMarkupFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Equations",
+              "type": "EqnFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Material <not specified>",
+              "type": "MaterialFolder",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Front Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Top Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Right Plane",
+              "type": "RefPlane",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "Origin",
+              "type": "OriginProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": []
+            },
+            {
+              "name": "RectangleSketch",
+              "type": "ProfileFeature",
+              "suppressed": false,
+              "operation": null,
+              "dimensions": [
+                {
+                  "name": "width_mm",
+                  "system_value": 0.04,
+                  "driven_state": 2
+                },
+                {
+                  "name": "height_mm",
+                  "system_value": 0.02,
+                  "driven_state": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "driving_edits": [
+        {
+          "parameter": "height_mm",
+          "saved_file": "P01-solidworks-edit-height_mm-22.SLDPRT"
+        },
+        {
+          "parameter": "width_mm",
+          "saved_file": "P01-solidworks-edit-width_mm-44.SLDPRT"
+        }
+      ],
+      "controls": {
+        "healthy_control_before": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.03422585755620691,
+            -0.017878227577793608,
+            9.88216068003808
+          ],
+          "configuration": "Default",
+          "label": "before",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        },
+        "healthy_control_after": {
+          "body_count": 1,
+          "center_of_mass_mm": [
+            0.03422585755620997,
+            -0.017878227577792664,
+            9.88216068003808
+          ],
+          "configuration": "Default",
+          "label": "after",
+          "native_sha256": "d1bbca099ccac1330024619390df3c6b76320a6a6c281a5009578b2fb63e7408",
+          "open_status": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "units_code": 5,
+          "volume_mm3": 881814.3482038013
+        }
+      }
+    }
+  ]
+}

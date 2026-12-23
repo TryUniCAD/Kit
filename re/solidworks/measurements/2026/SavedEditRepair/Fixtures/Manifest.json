@@ -1,0 +1,21 @@
+{
+  "provenance": "exact copies of native-authored saved controls and their measured fresh reopen snapshots from PR #463 at 1cd7f0652fea414fa89b043e4b876033121c130c",
+  "files": {
+    "Run01.json": {
+      "bytes": 33331,
+      "sha256": "df70c4e37d688c96f5a02655d0f7d95e3157a2191b820b0313b938f04faf2407"
+    },
+    "Run01.SLDPRT": {
+      "bytes": 50101,
+      "sha256": "0a586ffa0954d8fbf01d820246e9f17957c35752beea8543fed547da72165846"
+    },
+    "Run10.json": {
+      "bytes": 32475,
+      "sha256": "05068a9e76f1c4a00e84aedcb5c92bcb8bb8244f50ad192613e7255e438b6d4e"
+    },
+    "Run10.SLDPRT": {
+      "bytes": 50179,
+      "sha256": "4af18dca9b95bc973682f6fe425715c3ab3752cb71e86e012c03c8cb203d6da8"
+    }
+  }
+}

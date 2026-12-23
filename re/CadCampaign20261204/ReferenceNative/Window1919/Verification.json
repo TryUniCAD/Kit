@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "decode_qualified": false,
+      "id": "plane-offset-discovery-0",
+      "measurements_sha256": "af7dc0e31f7a2b7c94040204a3e20fe3a48062a3f2070480a17483f3cc890ab0",
+      "native_capture_verified": true,
+      "scope_id": "sw:family:planes:offset-plane",
+      "split": "discovery",
+      "writer_qualified": false
+    }
+  ],
+  "decode_qualified": false,
+  "manifest_sha256": "4caca00b434b987d8060cb15334a14583d621a83647d0bfeb290dcaef3bab964",
+  "native_capture_verified": true,
+  "schema_version": 1,
+  "writer_qualified": false
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "base_revision": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "source_state": "uncommitted candidate on verified main",
+  "native_calls": 0,
+  "source_count": 22,
+  "sources": [
+    {
+      "path": "re/automation/CaptureTools/SolidWorksAuthoring/SolidWorksCapture.cs",
+      "sha256": "510ece702b657e5757130b76af882c39ae2dd20705e0fe9cd70238fb120492aa",
+      "size_bytes": 34942
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "sha256": "315d13eaadd6346c6bdc8e889cb2acf9f05be6a2972187b2eb4819d44bb6b004",
+      "size_bytes": 10302
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/SolidOwner.cs",
+      "sha256": "a6e69b189748a7aa52f6bb21e27f1e5b675f053fd212502dea19acce11b44a26",
+      "size_bytes": 12059
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/AnnularLifecycle.cs",
+      "sha256": "1fea1e97db6288a70ba17651a894e122f02e1cc414bd2c8ad321094a9ebe8b90",
+      "size_bytes": 10936
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "sha256": "80bec27f2c811493175a8cfa858dd6813e254d5173f7181b92a4aa904b54c745",
+      "size_bytes": 5151
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/OpenSketchRead.cs",
+      "sha256": "52b6d8b49d74238caeab52a89d6fa8089a44ecd6f9eb60e9bede1fc9dcc23951",
+      "size_bytes": 2011
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/PhaseTiming.cs",
+      "sha256": "00ad82882e96f2d74376ea6e1513fa8a8070f0d533df59529ae88ac3ff7b8463",
+      "size_bytes": 865
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileContours.cs",
+      "sha256": "53a33ff503e0f37cd31f09c9af14483999d71b5c020ae704f05fe7d98d81edcc",
+      "size_bytes": 531
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileRegionRead.cs",
+      "sha256": "eac09eab8d2cbc26c05bae70003399d7efc2e8feef577a81d7ccfaaeb24e7fe9",
+      "size_bytes": 5543
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramBatch.cs",
+      "sha256": "9956686b2de77a7766cfe58e6f03cf046426a42ea5ce3421fb270ff275c28f28",
+      "size_bytes": 2703
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "sha256": "56e17b502a7c7c2ee2afbbed1c7caa73990a920b107d51b4a5cedc245634b9d9",
+      "size_bytes": 3797
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "sha256": "b59574ac4b13e0fa91534e2b87a044e53f7a02a98212d793df2c7433e9db83ea",
+      "size_bytes": 4588
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramFrame.cs",
+      "sha256": "ad593d7514b58c6d2dd63cf86afc85570db72ee670934141accac3c8736b8f4d",
+      "size_bytes": 2344
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "ac97ceb806de61da52753d35f092124b364183984a35b6b7fbaa50fd2ca2bf1f",
+      "size_bytes": 5674
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramPhases.cs",
+      "sha256": "60159a9f76e54f3c27f5d2f5ee92ecfa6491be8b32fd2cbfc2f4d5ded0857843",
+      "size_bytes": 7211
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramProfile.cs",
+      "sha256": "847566dd62f10a56c917d7db973f238d0b53dbd2128685b7b726844a6c756c1d",
+      "size_bytes": 6066
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RevolveProgram.cs",
+      "sha256": "9251645bb71d9c42403746a2f979b823b015e40ff37176d34da41f4c8445e72a",
+      "size_bytes": 1520
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/RoutineServer.cs",
+      "sha256": "ce41d1227ccdc6b5404ca5487a89b6d8bda4efcb13670f631f9b34c171d01aad",
+      "size_bytes": 7196
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceBuild.cs",
+      "sha256": "88575e3a1daa905c8acd929dc00bf78e6c8e09c750dd47888aea8faa828356d6",
+      "size_bytes": 13986
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceOwner.cs",
+      "sha256": "6feecdfc5c56aabac0b3f4b32a650ad1a66ca473f7273f5a02c37cef0e52c071",
+      "size_bytes": 21740
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferencePhases.cs",
+      "sha256": "9288fcbdfb0659bff0fbac1b06d04ecdd3750882b0c5791bf77145d6db419497",
+      "size_bytes": 13047
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Reference/ReferenceRead.cs",
+      "sha256": "8119d7577ad17864290f16173b6c8cc9949df9ce50b0ebf5ba3b643e39fb873e",
+      "size_bytes": 10653
+    }
+  ],
+  "roster_discovery": {
+    "RunReference.py": "Programs recursive Python/CSharp/PowerShell source pin enumeration",
+    "RunReference.ps1": "Programs recursive CSharp compilation",
+    "RunSolidWorks.ps1": "Programs recursive CSharp compilation",
+    "NativeSources.py": "tracked and disk recursive SourceFolders inventory"
+  },
+  "required_new_dependency": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProfileContours.cs",
+  "explicit_roster_additions_required": false
+}

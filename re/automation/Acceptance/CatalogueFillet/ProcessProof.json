@@ -1,0 +1,89 @@
+{
+  "exit_code": 0,
+  "passed": 80,
+  "elapsed_seconds": 121.77,
+  "command": "uv run --locked --no-sync --project C:/Users/jdhar/Desktop/Kit-main python -m pytest tests/Research/Inference/Authoring/Recipes/CompileProcessTests.py tests/Research/Inference/Authoring/Recipes/RegistryProcessTests.py tests/Research/Inference/Authoring/Recipes/ProgramRosterTests.py tests/Research/Inference/Authoring/Recipes/RecipePlanTests.py tests/Research/Inference/Authoring/Recipes/Fillet/SelectorTests.py -q --basetemp C:/Users/jdhar/Desktop/Kit-main/.rescratch/CatalogueFillet20261205/Integration",
+  "native_launched": false,
+  "decoder_executed": false,
+  "sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedFillet.py",
+      "sha256": "e50b582c20926333c60758d83c3b7a59fac90e10cbf2130c1e867ff0791792bb"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "sha256": "8e27f49200721d276e2d4deee34bbba520cbdfe50f7091477c5bf70ff7ba1ad1"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "sha256": "c6807d901daf8d868dafbf89b61561f78160dcd206ccd59846491ab6b40f38dc"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "sha256": "61220c1c485f4b465102ff9e98cdcf40b681bb08b51f0d6ef56534688e9298cc"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRules.py",
+      "sha256": "b14240b009f33a8efad14245137458c8c9efa649a109780a95922938fce722f8"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckFillet.py",
+      "sha256": "26fbe8d449af665b61734ff88b0cf9ee3fa879c62a06051e2dbdf125ff3f6c64"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py",
+      "sha256": "9bcce7a62ed3008136b3f6aa7a7d3033d6f91e5ac3d9d4603d5aa47b38b947b1"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramOps.py",
+      "sha256": "3c764587d4db7427a7f0b3b131718b0d1d270d3d583653ceed1636dd072a7c9f"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "sha256": "065bb88381c4b85233da4f17497bfb97a7cb0a0f663bd99f98a86b6f18a0e234"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "sha256": "282a412b59866c67b08aac69c91f8faf3aea5c5cd85dd84814e239cf453c5904"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/FilletSelectorProbe.ps1",
+      "sha256": "754d3bc027b673aed61da9b5af8939c574f7e43442d8adec9e19ea0344230c03"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "sha256": "2ff761f67b35021f4b42fe95b002519f93e548e5b9a7f46753c382d1aeae9129"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/FilletProgram.cs",
+      "sha256": "7e5f69f4ea33540c44ec7257925ff81c5f501ac4f7120ffd6525682fac357f1e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "sha256": "6714a60d7d5a8c62b167b31cbba10893822f9ff998f43d8473e8ad3b5993f9de"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "sha256": "cb6261e58b2096fc9a6d6f351001b29e629b3406492b2f2bf30fa4098f1dafd0"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "3f53cb3d5e1154965ff165b1a271031e4ac5ab583166da347c6eb674fc6c8a83"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1",
+      "sha256": "e59b204bc94ad5803b58631c2c46ca91246f1a78fa93db070f819baf7a425b06"
+    }
+  ],
+  "first_selector_proof": {
+    "exit_code": 0,
+    "passed": 1,
+    "elapsed_seconds": 3.49,
+    "exec_wall_seconds": 4.2682387
+  },
+  "initial_selector_setup_error": {
+    "exit_code": 1,
+    "elapsed_seconds": 0.18,
+    "cause": "pytest basetemp parent absent; created task-owned parent before retry; native compiler/application was not reached"
+  }
+}

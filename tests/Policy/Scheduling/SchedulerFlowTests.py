@@ -12,6 +12,8 @@ import pytest as Pytest
         "budget-new",
         "budget-audit",
         "budget-previous",
+        "budget-previous-minimum",
+        "budget-live",
         "budget-team",
         "budget-single",
         "budget-team-macos",
@@ -73,9 +75,13 @@ def CheckScheduler(CaseName: str) -> None:
         Shards = LoadJson(Evidence["Outputs"]["native"])
         assert len(Shards) == (
             5
-            if CaseName
-            in {"budget-new", "budget-previous", "budget-team", "budget-five"}
-            else 4
+            if CaseName in {"budget-previous", "budget-team"}
+            else (
+                4
+                if CaseName
+                in {"budget-legacy", "budget-previous-minimum", "budget-audit"}
+                else 8
+            )
         )
         assert [Shard["index"] for Shard in Shards] == list(range(len(Shards)))
         assert Evidence["Outputs"]["runtime-target"] == (
@@ -83,24 +89,18 @@ def CheckScheduler(CaseName: str) -> None:
             if CaseName
             in {
                 "budget-legacy",
-                "budget-uncontrolled",
-                "budget-minimum",
-                "budget-wait",
-                "budget-rules-error",
+                "budget-previous-minimum",
             }
-            else "1200"
+            else "600"
         )
         assert Evidence["Outputs"]["max-tests"] == (
             "1200"
             if CaseName
             in {
                 "budget-legacy",
-                "budget-uncontrolled",
-                "budget-minimum",
-                "budget-wait",
-                "budget-rules-error",
+                "budget-previous-minimum",
             }
-            else "1000"
+            else "500"
         )
         return
     assert Evidence["Pauses"] == int(CaseName in {"admit-busy", "admit-stale"})

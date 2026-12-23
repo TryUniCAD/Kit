@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "task_id": "CadCampaignSolidWorksOffsetPlaneSemantics",
+  "parent_task_id": "CadCampaign20261204",
+  "scope_ids": [
+    "sw:family:planes:offset-plane"
+  ],
+  "owner": "/root/sw_profile_region",
+  "runner": "OpenAI",
+  "branch": "feat/cad-decoding-campaign-20261204-1144",
+  "status": "InProgress",
+  "stage": "checking_root_accepted_revision",
+  "delivery_pr": null,
+  "production_edits_authorized": true,
+  "native_owner": "/root/sw_busy_repair",
+  "native_calls": 0,
+  "raw_cad_egress": false,
+  "full_document_json_egress": false,
+  "accepted_source_revision": "d38d36090b265ea81e23c3f978336241485cecbd",
+  "observations": {
+    "pilot_archives": 3,
+    "native_live_offset_mm": [
+      15,
+      18,
+      15
+    ],
+    "parameter_link_missing": 3,
+    "typed_source_graph_refusals": 3,
+    "encountered_missing_class": "moFaceRefPlnData_c",
+    "encountered_class_is_selected_feature_kind": false,
+    "partial_selected_root_ids": [
+      {
+        "file": "A.SLDPRT",
+        "root_object_id": 36,
+        "root_map_index": 293,
+        "incomplete_child_map_index": 296
+      },
+      {
+        "file": "E.SLDPRT",
+        "root_object_id": 36,
+        "root_map_index": 306,
+        "incomplete_child_map_index": 309
+      },
+      {
+        "file": "B.SLDPRT",
+        "root_object_id": 36,
+        "root_map_index": 306,
+        "incomplete_child_map_index": 309
+      }
+    ],
+    "selected_root_parent_concept_list_count": 0,
+    "parent_plane_alias_proven": false,
+    "named_loader_members": {
+      "offset_display": "f98",
+      "plane_reference_wrapper": "f90",
+      "DimFlip": "fa0",
+      "plane_reference_index": "fb4",
+      "unclassified_scalar": "fa4"
+    },
+    "dim_flip_is_public_reverse_direction_proven": false,
+    "source_owner_chains_proven": 3,
+    "complete_research_resolved_graphs": 3,
+    "native_internal_dimension_id": 35,
+    "feature_persistent_identity": 36
+  },
+  "dependencies": [
+    "complete source-context typed grammar and actual selected owner chain",
+    "parent review of exact production paths and dedicated neutral model",
+    "sole PC worker metadata-only offline execution"
+  ],
+  "exit_condition": "source-only five-file stage verified against three original PC inputs, byte-identical ordinary public documents and explicit guard refusals; root independent accepted revision remains pending",
+  "open": [
+    "root accepted revision replay",
+    "dedicated neutral live support-plane binding",
+    "reversal/alternate construction domain",
+    "same-family holdouts",
+    "writer and native converted-output acceptance"
+  ],
+  "qualification": "unqualified",
+  "fully_decoded_features": 0,
+  "loader_method": "matching PE exports/RTTI and bounded isolated Capstone; prior REA6.7.0 discovery found no configured local analysis engine",
+  "source_policy": "five focused source paths frozen and verified with identical descriptors; source3/first verifier failures preserved",
+  "production_stage_manifest": "Production/StageManifest.json",
+  "production_stage_manifest_sha256": "c4f25748356b72527cbed17f3a7a7977cb9c079d326f6a69e652d11a7cd1cb61"
+}

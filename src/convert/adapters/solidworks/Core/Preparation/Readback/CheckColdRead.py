@@ -32,7 +32,7 @@ def CheckColdRead(
             configuration_stream=KConfigStream,
         )
     )
-    IncludeBrep = not IsEllipse or Document.brep is not None
+    IncludeBrep = Document.brep is not None
     Expected = ReadNativePart(
         SldprtAdapter(),
         Archive,

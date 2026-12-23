@@ -1,0 +1,84 @@
+{
+  "area_authored_script_sha256": "1960ca2df1cdbf5f56311df01aecb7369cada26f50d0de2f48d11010ff47182e",
+  "canonical_control_verifier_sha256": "39965c05a906f111fcceb8b32d281a146827ebf6195077e938faa057b78886be",
+  "completed_features": 0,
+  "evidence": {
+    "area_report": {
+      "file": "AreaPoseReport.json",
+      "sha256": "42dadf8203b5c990e1042317dc56abe333f971db560d5e98256afc0509761ce8"
+    },
+    "capture_receipt": {
+      "file": "ActContrast-Receipt.json",
+      "sha256": "3d359128011f8420e2618404ef196d26f9f40baa2a725ce08495aada25e8583a"
+    },
+    "capture_report": {
+      "file": "ActContrast-Report.json",
+      "sha256": "d76cee709831fd24c98a20570ad0d529b0c0dad7765afbf94f8aa05efe395956"
+    },
+    "initial_assessment": {
+      "file": "ActContrastAssessment.json",
+      "sha256": "74cd17bc2eaf3846d0e9052b305ec9ca16a3f3aea307b8adf1472eba582f7386"
+    },
+    "remote_preservation": {
+      "file": "KitActAreaRemotePreservation20261204.json",
+      "sha256": "62a3f2b7ec56137b3a317de67c40ef6ce0656a9456f979bbe57d1a5b3f96918e"
+    },
+    "root_driver": {
+      "file": "VerifyActAreaIndependent20261204.py",
+      "sha256": "91311ba75c47b0bbc633a227e9c762b1d50334bec77c1841c1bfe725181c5fdd"
+    },
+    "root_revalidation": {
+      "file": "KitActAreaIndependentRevalidation20261204.json",
+      "sha256": "f1ecb0ef9467f8b61a8420c82b22dc3dce6f6f18b65499f2d58240dbe70e085e"
+    }
+  },
+  "executed_area_wrapper_sha256": "ce625cff3d2fb03e8ef9d33d35ec0a836b6a566e5aefd7f239d50b9f7b38c0b6",
+  "exports": [
+    {
+      "file": "ActContrast-00-current.f3d",
+      "id": "00-current",
+      "location": "native-external",
+      "native_archive_file": "00-current.f3d",
+      "sha256": "f47f06f09e33e9e219fe6c0994d1ed3865b406ee00630e95aaa5dc1aac00ad15",
+      "size_bytes": 72065
+    },
+    {
+      "file": "ActContrast-01-noop.f3d",
+      "id": "01-noop",
+      "location": "native-external",
+      "native_archive_file": "01-noop.f3d",
+      "sha256": "dfd198e37c52d4cf47cd88fdd309961fb79c9baec14ad3a4dda09cbe90115c47",
+      "size_bytes": 72629
+    },
+    {
+      "file": "ActContrast-02-value-edit.f3d",
+      "id": "02-value-edit",
+      "location": "native-external",
+      "native_archive_file": "02-value-edit.f3d",
+      "sha256": "ff776af75f4223f17499742aaed3d6f0902f8a7e5065229800d386dcab2e5819",
+      "size_bytes": 72866
+    },
+    {
+      "file": "ActContrast-03-restored.f3d",
+      "id": "03-restored",
+      "location": "native-external",
+      "native_archive_file": "03-restored.f3d",
+      "sha256": "30ac62248f916f583572d6e8ea4d8221a1b0dd125caf28bc1d2398d0d90bd1b2",
+      "size_bytes": 72593
+    },
+    {
+      "file": "ActContrast-04-restored-reopened.f3d",
+      "id": "04-restored-reopened",
+      "location": "native-external",
+      "native_archive_file": "04-restored-reopened.f3d",
+      "sha256": "bca39bb21048e04b6480bb57aca5ff6278fb19aa91a692d9addad55a6c5632f7",
+      "size_bytes": 72776
+    }
+  ],
+  "native_research_files_admitted": 5,
+  "schema": 1,
+  "source_revision": "57e6d88bf245d9a201e895fd7aea25e36fca307a",
+  "stage": "independent-area-pose-research-admission; raw failures remain immutable",
+  "tail_grammar_qualified": false,
+  "task_id": "CadCampaignFusionActTail"
+}

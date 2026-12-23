@@ -12,6 +12,6 @@ def HasColdSource(Document: CadDocument) -> bool:
     )
 
 
-# the ordinary line part readback requires its complete linked boundary
+# native source identity requires exact regeneration even for a design only projection
 def IsColdRead(Document: CadDocument) -> bool:
-    return HasColdSource(Document) and Document.brep is not None
+    return HasColdSource(Document)

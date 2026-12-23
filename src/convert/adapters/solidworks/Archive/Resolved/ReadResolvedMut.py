@@ -31,11 +31,17 @@ def ReadResolvedMut(
     LinkContext: Mapping[str, int],
     *,
     UsageValue: BodyUsage | None = None,
+    ReadSource: bool = False,
     NodeMaker: Callable[[RuntimeClass | ExternalClass], ArchiveNode] | None = None,
     ReadEllipses: bool = False,
 ) -> ResolvedGraph:
     ContextValue = MakeResolvedCtx(
-        VersionValue, SeedValue, LinkContext, UsageValue, EllipseScope=ReadEllipses
+        VersionValue,
+        SeedValue,
+        LinkContext,
+        UsageValue,
+        EllipseScope=ReadEllipses,
+        ReadSource=ReadSource,
     )
     if ReadEllipses:
         UseEllipCtxMut(ContextValue)

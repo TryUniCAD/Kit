@@ -1,0 +1,880 @@
+{
+  "schema": 1,
+  "scope": "A08c-NeutralDraft",
+  "producer_revision": "0bcffa883fa56e3f01ef48b04733392a78e88ce2",
+  "verifier_revision": "e0b920986d97ba585cdf80f030a1086c53142e77",
+  "original_programme_status": "failed",
+  "original_result_sha256": "94c0a11830f22273568bb16fcc7c1803a735bd1ef0b5eb6964f7c3fe687320f9",
+  "native_recapture": false,
+  "originals_unchanged": true,
+  "raw_parting_count_preserved": 4,
+  "getter_authority_sha256": "6856d282bea92967c68ae1e56664275ba4431596220e2bb55f9e0382a0215790",
+  "guard_change": {
+    "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckDraft.py",
+    "before_sha256": "b68e3b99f5ab4e17e9594aa9a4d786db21f1121bc8d21f8250eac40e7e20f220",
+    "after_sha256": "5ed5eb4d6f333c6f8f291626c85064a1f926d08b914546ce6e2f49ff0b526e8b"
+  },
+  "reverified_cases": 4,
+  "native_archives": 15,
+  "tamper_refusals": [
+    {
+      "case": "wrong-type",
+      "error": "SOLIDWORKS neutral draft type or options differ"
+    },
+    {
+      "case": "zero-faces",
+      "error": "SOLIDWORKS neutral draft face roster differs"
+    },
+    {
+      "case": "zero-parting",
+      "error": "SOLIDWORKS neutral draft face roster differs"
+    },
+    {
+      "case": "mismatch-parting",
+      "error": "SOLIDWORKS neutral draft face roster differs"
+    },
+    {
+      "case": "false-direction",
+      "error": "SOLIDWORKS neutral draft type or options differ"
+    },
+    {
+      "case": "missing-faces",
+      "error": "SOLIDWORKS neutral draft face roster differs"
+    },
+    {
+      "case": "face-owner",
+      "error": "SOLIDWORKS draft source face ownership differs"
+    },
+    {
+      "case": "face-normal",
+      "error": "SOLIDWORKS draft source face normal differs"
+    },
+    {
+      "case": "face-corners",
+      "error": "SOLIDWORKS draft side references are missing or ambiguous"
+    },
+    {
+      "case": "archive",
+      "error": "desktop catalogue retained document hash differs"
+    }
+  ],
+  "bundles": [
+    {
+      "path": "D:\\KitRuns\\NeutralDraftRosterRecovery01\\Samples0.zip",
+      "sha256": "f51796ba1325a76f267adae62817187dbea1e7396950d980445d0219dfefbad1",
+      "archives": {
+        "draft-neutral-solidworks-baseline-a.SLDPRT": {
+          "sha256": "c52c6213fd3d2de85321077661481fe5b7e2dfc5160cc3d4b2c68262772dae49",
+          "size_bytes": 47665
+        },
+        "draft-neutral-solidworks-baseline-b.SLDPRT": {
+          "sha256": "fe424b4b61d077568ca4cbe26a7055a487327f2bcfe962e4fafe2d706dc98f2b",
+          "size_bytes": 58610
+        },
+        "draft-neutral-solidworks-edit-angle_deg-9.5.SLDPRT": {
+          "sha256": "0cca47772344d92be26781cc1db64d7d9f4b193578f1398bad927c77970ee968",
+          "size_bytes": 58099
+        },
+        "draft-neutral-solidworks-units-inch.SLDPRT": {
+          "sha256": "377538fd450a59a90d2b6e8a30acedae55373ce7f375352b736647d73d42f52d",
+          "size_bytes": 56447
+        }
+      }
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftRosterRecovery01\\Samples1.zip",
+      "sha256": "cf8f78e48c2ac672cc6906016b9f0cb7b6d6b964dbe3f0ff347d0902d7cc0e34",
+      "archives": {
+        "draft-neutral-solidworks-baseline-a.SLDPRT": {
+          "sha256": "2b1548ec12444dc38fcc12263dbca814057386cfc1a456537e22050e6a41f48d",
+          "size_bytes": 48706
+        },
+        "draft-neutral-solidworks-baseline-b.SLDPRT": {
+          "sha256": "fbc3064058b4ca3f4a591484000dcd954c8c97bdb19c4c8a19cdab65a0516ae3",
+          "size_bytes": 49610
+        },
+        "draft-neutral-solidworks-edit-angle_deg-1.05.SLDPRT": {
+          "sha256": "9401c717d4bb84c2758e4c20ff61a85f93380a1be522643d1be2587c98cdd704",
+          "size_bytes": 48889
+        },
+        "draft-neutral-solidworks-units-inch.SLDPRT": {
+          "sha256": "1a7f4baf168334ffad83492844e382cd3a6cfdfb8cf3c508319ec21cb86c14d0",
+          "size_bytes": 48057
+        }
+      }
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftRosterRecovery01\\Samples2.zip",
+      "sha256": "4c019db3b60e658d2eedcbf3e066473848d58d6a8092b1bb2cf4ddf96cd2a1af",
+      "archives": {
+        "draft-neutral-solidworks-baseline-a.SLDPRT": {
+          "sha256": "9ce159e73dcb1407bfdc170fc60d23e6a7fbb9a0efef15666dc60c263dc3a9ad",
+          "size_bytes": 47836
+        },
+        "draft-neutral-solidworks-baseline-b.SLDPRT": {
+          "sha256": "9ada88ca725745db0056e222e649d6da29f70cf7528b5e26412a74ba9b7cf390",
+          "size_bytes": 48943
+        },
+        "draft-neutral-solidworks-edit-angle_deg-7.6125.SLDPRT": {
+          "sha256": "539988ef3c1a5fd48ab546fd8000da0561985240e06adca3010148cfc9e9f003",
+          "size_bytes": 48923
+        }
+      }
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftRosterRecovery01\\Samples3.zip",
+      "sha256": "33079b8b809e310f80016271ec5a74a4981ab7933128a3c1e64d5adad1e45ad8",
+      "archives": {
+        "draft-neutral-solidworks-baseline-a.SLDPRT": {
+          "sha256": "dec9b50c017d248541e64e775cc21e05d464460e1d6495254f9a07d7c67aa153",
+          "size_bytes": 56518
+        },
+        "draft-neutral-solidworks-baseline-b.SLDPRT": {
+          "sha256": "402436f0313db5c617e7f27068b7c5652c54f91029292ef2a155ecd4cc9d213a",
+          "size_bytes": 58246
+        },
+        "draft-neutral-solidworks-edit-angle_deg-5.25.SLDPRT": {
+          "sha256": "20c76192fa21ea958cb6ddd018837410b157f3b0d1151ef8fe864900ba8a7382",
+          "size_bytes": 57725
+        },
+        "draft-neutral-solidworks-units-inch.SLDPRT": {
+          "sha256": "ac4ce5d8dda7cb48a703f16de68a4ac859f51a688087eaf426450d2906e54128",
+          "size_bytes": 57306
+        }
+      }
+    }
+  ],
+  "original_capture_files": [
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\CatalogueChunk000001.log",
+      "sha256": "d2537c0ec540beaecf3e8ff332b4f87da04048dd02fc761457f98e4001ec5ad7"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\CatalogueChunk000001Cases.json",
+      "sha256": "3834dc0e33f548f290a350f9ad2ffa9f8600c28fe8a962a93ac51da89dc1281f"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\CatalogueChunk000001Receipt.json",
+      "sha256": "15d25d0f77f22c0d637bb799af41302b4e6bd2abbad20f2a3c610a9bc253fbe8"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\ProgrammeCatalogue.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\ProgrammeCataloguePlan.json",
+      "sha256": "f25c2327277f4ecdf1077883b18bed78b49b3de73c134dd55889c48f25e254ac"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\ProgrammeCatalogueResult.json",
+      "sha256": "0e0cb93b27e2e81ad84f5d16b8768e86f38052abda1e4e8c7e7b7a146829c660"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\AuthoringPlan.json",
+      "sha256": "8204a6240fa1c34607b66a5c871dc660f11263c2fc59c2880ab2fed7bc00c850"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\AuthoringRun.json",
+      "sha256": "136b949d2faef0722d11a43a2111ff742adf368ec4dd69859ae150778118261d"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\AuthoringSubmissions.json",
+      "sha256": "098bce0618695cfb69f8947302ff020425988c4a51cd8b6abf46538bbaf18f60"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\AuthoringSupervisor.log",
+      "sha256": "c3cea4691f47482bf9c174742a1f6b3311ead145c1a8f46c0f63381b7064b5bb"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\AuthorResultSchema.json",
+      "sha256": "9091a8164f97eaca182b3d06d0e5a59e923c880ebc0148056c453c651f5b46cb"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Catalogue.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\CatalogueResult.json",
+      "sha256": "94c0a11830f22273568bb16fcc7c1803a735bd1ef0b5eb6964f7c3fe687320f9"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\InferenceResult.json",
+      "sha256": "cb82cc3ca6828835089fc5b557c63e5608adc0c4b108b48b3dbd75b73ed42d42"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Registry.json",
+      "sha256": "8744e736f9f891c2a825a51dbc53fcc064a0b43b219c1b7a535039ece3994f77"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\SolidWorksHost.json",
+      "sha256": "b46e2777cd7fd28ca33d696686d2384fbdb44a240765d2b2b70c8fe286247a4a"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\SolidworksReaderSession.json",
+      "sha256": "a6ded516c00d4ddc5034ab72885f2b3df956a16a5a651ab86dfda002b8ae5ae8"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Supervisor.json",
+      "sha256": "06ce5add59ef88ebda4e3468b807fb70e9827fa5d86a51bf038ea2dbbe80ceba"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\State\\memory-history.json",
+      "sha256": "202acd92836a9b874d2d0a25077a8e7e3d8d2f7f2af0b454dcaada1c9d26a869"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\State\\supervisor.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Store\\ledger.sqlite3",
+      "sha256": "6d4568aa6515499badd0f50ebc1c298b727b7c5d51ec2ec2c2a7fa20a16c04b4"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Store\\supervisor.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Store\\objects\\04\\048dc1ec73a443ecf3a937d01564235f7dad557c33d872dbaf78022f4c4fa747",
+      "sha256": "048dc1ec73a443ecf3a937d01564235f7dad557c33d872dbaf78022f4c4fa747"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Store\\objects\\41\\41e06b0fdf3d5194da5728fe0608e0db9df3824034587a4230ec3bb17a8a955c",
+      "sha256": "41e06b0fdf3d5194da5728fe0608e0db9df3824034587a4230ec3bb17a8a955c"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Store\\objects\\42\\4245c475a190aaed75bb7215f0e46832ee48e50c8b4fb1e289ac5ce6231eba7e",
+      "sha256": "4245c475a190aaed75bb7215f0e46832ee48e50c8b4fb1e289ac5ce6231eba7e"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Store\\objects\\4c\\4c8b099f57a9bb68695e80b0d48db169ff57d47ca2d66417ecdabcff7f8fe30d",
+      "sha256": "4c8b099f57a9bb68695e80b0d48db169ff57d47ca2d66417ecdabcff7f8fe30d"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Store\\objects\\59\\5915dae6d76b70a7b56d29d339036e652b7d85211f7258f454b87a69c41f677e",
+      "sha256": "5915dae6d76b70a7b56d29d339036e652b7d85211f7258f454b87a69c41f677e"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Store\\objects\\69\\699138b3990a2ad402d2295e7ec23b3f8ec047c462b5ff072277676c6524e93a",
+      "sha256": "699138b3990a2ad402d2295e7ec23b3f8ec047c462b5ff072277676c6524e93a"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Store\\objects\\87\\8743f2cd345d2c157067431a8e1428bbd5ce8e1ddcc232d9417523f08f2db0ae",
+      "sha256": "8743f2cd345d2c157067431a8e1428bbd5ce8e1ddcc232d9417523f08f2db0ae"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Store\\objects\\b1\\b16c587af1a549961f63cf64837acc4543236bea84216d17352f82ebcc671c03",
+      "sha256": "b16c587af1a549961f63cf64837acc4543236bea84216d17352f82ebcc671c03"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Store\\objects\\de\\decc643f3cb67bfcbf3c631930db62d3f89b4ace1cfcec2f7d61b15e8cb5a24c",
+      "sha256": "decc643f3cb67bfcbf3c631930db62d3f89b4ace1cfcec2f7d61b15e8cb5a24c"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\Store\\objects\\f2\\f2aba74b63ad1e50fd0d1bdec3d58c80f8e63525dd6da953de2a997de655e1aa",
+      "sha256": "f2aba74b63ad1e50fd0d1bdec3d58c80f8e63525dd6da953de2a997de655e1aa"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\ReaderSessions\\ff540635ada240669f168a3a4356e728\\Endpoint.json",
+      "sha256": "45cd03bda0e0cb49e6b06dd2fac1218fce1d1e7680d41d5f0ba56f08a80f2c05"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\ReaderSessions\\ff540635ada240669f168a3a4356e728\\Registry.json",
+      "sha256": "8ad168dcf01ca0211f5ca82ff67baa42b8c4e7f5c763b4bae7b9daf27e792bcd"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\ReaderSessions\\ff540635ada240669f168a3a4356e728\\Stopped.json",
+      "sha256": "a6ded516c00d4ddc5034ab72885f2b3df956a16a5a651ab86dfda002b8ae5ae8"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\ReaderSessions\\ff540635ada240669f168a3a4356e728\\Supervisor.json",
+      "sha256": "10a3f08e69f34f94fedf3ce6a4906fa2f1d7d6f209fc75677ec5309c6af35376"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeCheckpoints\\b06ca862c96b173c9a38a1357fe02514bb52544b5d8db6c0d4d0f59e56f7d18d\\0d45ca833fd407cb5f497ed34b5dc6ee45f491762e4f7425b133709a371badca.json",
+      "sha256": "3b33fb05578c9ebf657202deaa5b07a7ded5f435ca3f85d1119fefd362cb35ca"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeCheckpoints\\b06ca862c96b173c9a38a1357fe02514bb52544b5d8db6c0d4d0f59e56f7d18d\\69b307755cf0c9761b955d0c365cd4e725c9cc5ef10c889eae6381847a72ab09.json",
+      "sha256": "d220ea6dfdf11c33a6be1751a446f70d654fcda7fc183bf702de226a1d38770e"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeCheckpoints\\b06ca862c96b173c9a38a1357fe02514bb52544b5d8db6c0d4d0f59e56f7d18d\\8313664be6181d2d5ebead66c7bf404cc57f1a19776b1978d732cb3f86db3185.json",
+      "sha256": "18f79212ceeab7701d3427fad5a87169d515d1b25d020d0ad21445558ae045de"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeCheckpoints\\b06ca862c96b173c9a38a1357fe02514bb52544b5d8db6c0d4d0f59e56f7d18d\\8bdaf7c3e0f8ca58c3f0624affeef2f5a7e24da70896e010ec5c45ea14d55218.json",
+      "sha256": "a330b0b30221cebae67e942d4d23ae7514f3bd2e760a004c252b86d4c9e9c3ef"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\BatchManifest.json",
+      "sha256": "1f5b26821c568a4d972b2a3035efd3c38f72d1f14e80a609a30de0a391a4b9fb"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\CommitExperiment.json",
+      "sha256": "6cd35e978dba626f18d1d81011a6182db9d355c2d9a082d8cf1d3f07afefd2c1"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\DesktopGroup0.json",
+      "sha256": "b36ed235df82d3cfea50e65a73832f54a12b8cda3ddcddef8b6e844775cd967d"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\DesktopGroup0.Recovery.json",
+      "sha256": "c1c25ec05d14dfeb6a203490b32f106481ce93204e70b21c48edd7b910c57e69"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\DesktopGroup1.json",
+      "sha256": "e6f032d1ca80fd2aa61467c00e078bd1f3312d8443163f2b31cd5c93e1c34233"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\DesktopGroup1.Recovery.json",
+      "sha256": "11b9980d0a542e835cf16524bb5ce739459d25b4957dff76ed7f1d62767f5711"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\DesktopGroup2.json",
+      "sha256": "fb711bcd0b4983c12a9071cc4894038b050b7ec9a98cf1b3ac96cbe5b6e66d53"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\DesktopGroup2.Recovery.json",
+      "sha256": "65a2f2a88234a937b99e66238bad8b45a948e8a8ce676af411c271d0bb96648a"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\DesktopGroup3.json",
+      "sha256": "89b30beede119df94ab0dd0eeb1c18e17b2662e4c313b6858c37a82c9b623253"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\DesktopGroup3.Recovery.json",
+      "sha256": "df96b3eca03bff5dbc717fc4a23642cfa0cffc99235e98a7c2d120c0b3c39d63"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\DesktopGroupPlan.json",
+      "sha256": "81ede72e5d11157c866dd248c60b7ea66772ee19d95ec229c34f03db97eabaef"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\DesktopSchedule.json",
+      "sha256": "4682862c16c3eeeca8ac7724a5e984762f589d6afe57abff7607d6f0c2afff54"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\DesktopUtilization.json",
+      "sha256": "44b08e16c36ea3ac04acb3a4dbccf896c771214349d2a5126c0a89ad6cb7f3c3"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\DesktopUtilization.jsonl",
+      "sha256": "90503f8e5fe1670c088ad275cf29f451ea74a188916f6427df5e89e14426ff4e"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\open-attempts.jsonl",
+      "sha256": "d3e39247a0c44546414571b80414bd6fdd06e602a2bc23748bd3e6adeb69ca44"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\PhaseScheduling.json",
+      "sha256": "0311bb5aec5b0c59f6a3999b9efd38519717130cd15d886ea0d85480334f09d7"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\PhaseScheduling.jsonl",
+      "sha256": "a8ea4a3853bd54879e4c6aef76094d75b5ec3ae4ae2634cd19d62f944c9f0a28"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\ConfiguredCase.json",
+      "sha256": "2e20101c5d6131cf6bb0e645f2edbd25f1ecc2b8c7601b98ed12eac7ca3e8b6e"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\first-native.json",
+      "sha256": "703c317a68b078ce7b4411aa50452cf19db1215f457a933ab10e52389faf5077"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\first-owner.json",
+      "sha256": "05fabe631a72a3cc3cb81f7956b8fc679c7f7c396acc552090215cdd05951976"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\first-timings.json",
+      "sha256": "778e7995581576a414545cf191ef8372892c27f16c7eab8c4cdadc51cd6763bc"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\open-attempts.jsonl",
+      "sha256": "2856390ec01a06ea250d03f7e47991299edfa449da1011e7b8d9732936725fa2"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\second-native.json",
+      "sha256": "c165e63ef4c574afa081021d588b83f96b08095630df76b6c7ace766175f5985"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\second-owner.json",
+      "sha256": "9521f1e6d99cb6a139ee53a6622b2cf078c1caade0010bbc84150953cbf977c0"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\second-timings.json",
+      "sha256": "620254af9b179685bcce0dc47ee4c0369e535f3ae6854667983371d60c44106f"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\ConfiguredCase.json",
+      "sha256": "60ff29e6195e20a11b1d303bfb9205759d17bfb7eefd7687d96742d073b2ec09"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\first-native.json",
+      "sha256": "670ce735892e678bf66a39f73e80a11187bed41521a57b48902982060e6eb650"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\first-owner.json",
+      "sha256": "f8e15e12443ffc2e85b365612d0048966d007193357a5aeb865581f11815132a"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\first-timings.json",
+      "sha256": "c185af9a74117bd327951c74e012de986f7b7b3f641942d285ba20c7d0e92155"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\open-attempts.jsonl",
+      "sha256": "9a129b474bcc114079fba2567dc5008d3fe16be799826d313ae591f146217da0"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\second-native.json",
+      "sha256": "0f99747752d39b65b568788bc66d866f2465b71e02ebd56f6d2414e03d823551"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\second-owner.json",
+      "sha256": "c69a91f0208c91ab12fe07bfac215f2540a22440c13d0658b13045c98f54a5bc"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\second-timings.json",
+      "sha256": "362cf3903c987640c7c83b63eb55f2bf2dd681637a5751f62ba21e64f1d200dc"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\ConfiguredCase.json",
+      "sha256": "76a3c747128f0bade5d985ab46a648f2dd5044a159ab3f1fad750fe997fc7ffd"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\first-native.json",
+      "sha256": "f7f2c7368a85a987568c71a9f106146357e74ed1df15abc4b49622dbd13a2097"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\first-owner.json",
+      "sha256": "a411cbf514c5397235cb50e32ccdf980eee2eff3f28f6598159a3f6037c12287"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\first-timings.json",
+      "sha256": "c4a342562eee32b3455c125178ce3783c382a968ba80f3bb5fe2b7474ce96df6"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\open-attempts.jsonl",
+      "sha256": "2f5ba5940f61bd3a23866f9997a53ef45decb01b37a303dadcb107fe94d831d0"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\second-native.json",
+      "sha256": "074d386366ee8c599c67fdd324554e21dceeaf52cb1307e2ebc16c98438ab2c6"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\second-owner.json",
+      "sha256": "213c49e510a3d31737a55fae635ec99a680349253beeb330425f8241ec126044"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\second-timings.json",
+      "sha256": "a88f6bf1b67f11ce66e79ba53a1b7e325059229d1635ca808781f6f6ef24a54c"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\ConfiguredCase.json",
+      "sha256": "996d5e77d732df60e454ca4bd38f7c670ae2d7dd7e49e52cbee9b8752617a4b3"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\first-native.json",
+      "sha256": "2c9e62d322bdd2f6c6dc82652141f99840d5c6fa4944485eb6049d2bc3af85a7"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\first-owner.json",
+      "sha256": "946f5632cd4cd689db16471c2a79c07db65f3fdc831dd7929efc26c73b17a4df"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\first-timings.json",
+      "sha256": "592e0d4b63ee8eebbf922a9f554e5631b68f00a2ebc2dc742b951d551181f9c6"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\open-attempts.jsonl",
+      "sha256": "5d42547908a771c812cfbe024e5182103f3030a57254ae7437e0aecf92d0f901"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\second-native.json",
+      "sha256": "6172a2810bb1df45004443d4cd10b5858b4541bdebce6ce9b963ca722e401971"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\second-owner.json",
+      "sha256": "098882fce4d1ad9e211933893c7aa1ac999d11691e9eb7a988811bf0271f1ec5"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\second-timings.json",
+      "sha256": "70381011d88f5e8c81c0cae8eedc48c27cc6ed563c9d5f2f2aa8140ba003e5ed"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\f-4d36572c\\Recovery.json",
+      "sha256": "27b0f74e50f00179ef9bd7ca78270d667ce93bdefec123cc7996199d4b14d5c5"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-4fi4jw80\\Attached.json",
+      "sha256": "3d93be14a5a6102cf711eab90a4abf634673307be3c1b20d9bc7920ffc1ea0ef"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-4fi4jw80\\first-native.json",
+      "sha256": "2c9e62d322bdd2f6c6dc82652141f99840d5c6fa4944485eb6049d2bc3af85a7"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-4fi4jw80\\first-owner.json",
+      "sha256": "946f5632cd4cd689db16471c2a79c07db65f3fdc831dd7929efc26c73b17a4df"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-4fi4jw80\\Lifetime.json",
+      "sha256": "d6b6bd734c22f105b70db3106f9ceb74b48751b7cf288480da1b1f52b7af63fd"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-4fi4jw80\\Native.json",
+      "sha256": "1e5b08a4de274d6c66c7d70213a0d7e551870ff7439d7daa741bff80018752ca"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-4fi4jw80\\Worker.log",
+      "sha256": "9562d61d905c010da8d6572c052e30e8df4bb56b0739322c3a57a955d90d8a2d"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-di71mvkd\\Attached.json",
+      "sha256": "05350baad6a8691f9a760115572a5a2d571dcca401dbecacfbf49d2465d4eb2b"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-di71mvkd\\first-native.json",
+      "sha256": "703c317a68b078ce7b4411aa50452cf19db1215f457a933ab10e52389faf5077"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-di71mvkd\\first-owner.json",
+      "sha256": "05fabe631a72a3cc3cb81f7956b8fc679c7f7c396acc552090215cdd05951976"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-di71mvkd\\Lifetime.json",
+      "sha256": "d8347dfb2f930959d6785bff627b081c764e06e5988dfc1b988b332136028700"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-di71mvkd\\Native.json",
+      "sha256": "d6d2c3e64e5c58c818dc51b1cf5a8c1273f9064dafe0e9cb409c99d99ec6a367"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-di71mvkd\\Worker.log",
+      "sha256": "5708c264d4afbac330fed5e55ab7cb2f9d733e531b16e91150f2a35da0bb5fb1"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-o5c6fkwi\\Attached.json",
+      "sha256": "12e0a1c0cead3cce74974d6d5e1d4a377403feba59e2d2467cba0f0634a73fe2"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-o5c6fkwi\\first-native.json",
+      "sha256": "670ce735892e678bf66a39f73e80a11187bed41521a57b48902982060e6eb650"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-o5c6fkwi\\first-owner.json",
+      "sha256": "f8e15e12443ffc2e85b365612d0048966d007193357a5aeb865581f11815132a"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-o5c6fkwi\\Lifetime.json",
+      "sha256": "2b70ded79f90e47b0743c0e7f4221d1ff2419c5c9124aafd8f56da9ae7957fe2"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-o5c6fkwi\\Native.json",
+      "sha256": "5cf7ea7ff58e65df31514ae2c90c6f35e412738db25148cedfcdac19e2c04ea7"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-o5c6fkwi\\Worker.log",
+      "sha256": "bc4db75614a5aeaee50e6a6745615086b9b668ab1fed00050444e3e574c3eed4"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-sv7vlil8\\Attached.json",
+      "sha256": "35269e13f5bdd3faf98f3326532a0baa4fc0d09ef733b0c349646ac29e349399"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-sv7vlil8\\first-native.json",
+      "sha256": "f7f2c7368a85a987568c71a9f106146357e74ed1df15abc4b49622dbd13a2097"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-sv7vlil8\\first-owner.json",
+      "sha256": "a411cbf514c5397235cb50e32ccdf980eee2eff3f28f6598159a3f6037c12287"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-sv7vlil8\\Lifetime.json",
+      "sha256": "675308554397e88b0fde3b7b735957c6c4634dbc446e4453db1c8ef40146fe51"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-sv7vlil8\\Native.json",
+      "sha256": "f0fcb2ff0719f242fb8cfc47b6e3caae642579626e5f17ec2c6903ddf621ea10"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-sv7vlil8\\Worker.log",
+      "sha256": "a39e039615e5ac8c240e7e5b9dc2c7665ea7ab2432369e00d481aac34e6a2ff3"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-_ww42ua1\\Lifetime.json",
+      "sha256": "9b9ea86936fe625ee4df9f8bd3dc02df9b123528da734cc9e2b39637378fc7e3"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\first-_ww42ua1\\Worker.log",
+      "sha256": "18540b72e9f61c3262f06e33b70e09800f7d4cd00b76377fa5189a3396854bcf"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-07nij_fw\\Attached.json",
+      "sha256": "3a83973d03ca246d9453e3a96bbe2aed5ff79b755364665c16e5fca3b7869f69"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-07nij_fw\\Lifetime.json",
+      "sha256": "7192118a06e74331867d9e58a497db6524b6a37a6f7be52c61040c149850a058"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-07nij_fw\\Native.json",
+      "sha256": "6ecc6e9d6f102c0c32d18c295f121edcd2fe6e00e0adf73e5f96a334214fdfb9"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-07nij_fw\\second-native.json",
+      "sha256": "074d386366ee8c599c67fdd324554e21dceeaf52cb1307e2ebc16c98438ab2c6"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-07nij_fw\\second-owner.json",
+      "sha256": "213c49e510a3d31737a55fae635ec99a680349253beeb330425f8241ec126044"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-07nij_fw\\Worker.log",
+      "sha256": "c048e3949054db1df5158adec6ca96d9df81482997d2418fa9d0ca2af2e3ec81"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-vgvvx94j\\Attached.json",
+      "sha256": "0ca51def0fe3ca558edd02b700ebc822b9422bf3929d9eedccd19b54ecea270a"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-vgvvx94j\\Lifetime.json",
+      "sha256": "37f43b1e0f51474b52f2f6eaddc55ae2195a0c8e50f2fa9d03e55e9c440dfc40"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-vgvvx94j\\Native.json",
+      "sha256": "f4a8ea63c191273eee543168310692fdf3b913d4c4641182fc7ceaa0a0bd4fcd"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-vgvvx94j\\second-native.json",
+      "sha256": "0f99747752d39b65b568788bc66d866f2465b71e02ebd56f6d2414e03d823551"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-vgvvx94j\\second-owner.json",
+      "sha256": "c69a91f0208c91ab12fe07bfac215f2540a22440c13d0658b13045c98f54a5bc"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-vgvvx94j\\Worker.log",
+      "sha256": "3a8c0d82f069bf087438b5026b4c9364d3514da68498c7d4718d6154f50bc5de"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-x08lylb1\\Attached.json",
+      "sha256": "ba109f36448e91cb1f83ace40ebc50ec114488d9f17239a80c87f557a92163b3"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-x08lylb1\\Lifetime.json",
+      "sha256": "b03453700c30b5ee1f5a7c9824acdf336eabe6c93b177193d308d2e495974da1"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-x08lylb1\\Native.json",
+      "sha256": "606cbea147a3892e51ecf355655261e9ccab2b119f80a72e76645c0d502f730d"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-x08lylb1\\second-native.json",
+      "sha256": "c165e63ef4c574afa081021d588b83f96b08095630df76b6c7ace766175f5985"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-x08lylb1\\second-owner.json",
+      "sha256": "9521f1e6d99cb6a139ee53a6622b2cf078c1caade0010bbc84150953cbf977c0"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-x08lylb1\\Worker.log",
+      "sha256": "d5cad073f0f4310a1e0da6369a9d73a10e352938568d2833a9b3661577b4cc49"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-z7ag7dsn\\Attached.json",
+      "sha256": "068cb8bdfe386fd2a8849148352a129d2133e956c217307a689ff24e7acbb82e"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-z7ag7dsn\\Lifetime.json",
+      "sha256": "79bf6f3caeb0fd9cdffd5bc55eb95c6b083af8c9bee7c236dd54b20422181ca3"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-z7ag7dsn\\Native.json",
+      "sha256": "67910cfe1fc593fb1abb59d01dc58ed4f35297ecd37ac0800a809e41e2978e8c"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-z7ag7dsn\\second-native.json",
+      "sha256": "6172a2810bb1df45004443d4cd10b5858b4541bdebce6ce9b963ca722e401971"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-z7ag7dsn\\second-owner.json",
+      "sha256": "098882fce4d1ad9e211933893c7aa1ac999d11691e9eb7a988811bf0271f1ec5"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\second-z7ag7dsn\\Worker.log",
+      "sha256": "0e14ac37fddaaa4c9afd8ddba7d22d7ae74658bddb25f87110b8ea3249b5abc3"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\draft-neutral\\draft-neutral-solidworks-baseline-a.SLDPRT",
+      "sha256": "dec9b50c017d248541e64e775cc21e05d464460e1d6495254f9a07d7c67aa153"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\draft-neutral\\draft-neutral-solidworks-baseline-b.SLDPRT",
+      "sha256": "402436f0313db5c617e7f27068b7c5652c54f91029292ef2a155ecd4cc9d213a"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\draft-neutral\\draft-neutral-solidworks-edit-angle_deg-5.25.SLDPRT",
+      "sha256": "20c76192fa21ea958cb6ddd018837410b157f3b0d1151ef8fe864900ba8a7382"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\draft-neutral\\draft-neutral-solidworks-units-inch.SLDPRT",
+      "sha256": "ac4ce5d8dda7cb48a703f16de68a4ac859f51a688087eaf426450d2906e54128"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\draft-neutral\\first.json",
+      "sha256": "2e8c12a86642baba6ae87d34817b767e6fdb2d809a9c74cca390689f8b35a320"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\draft-neutral\\measurements.json",
+      "sha256": "8bb5058b4faec466fdf13304b449dcf3b2dbd2f157c3f684a0a54d0d632d1fc4"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\draft-neutral\\receipt.json",
+      "sha256": "26c094dd560bb2d0f26a914884741fbf007639a7db8eafab465734a000f909aa"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\draft-neutral\\~$draft-neutral-solidworks-baseline-a.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\draft-neutral\\~$draft-neutral-solidworks-baseline-b.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\draft-neutral\\~$draft-neutral-solidworks-edit-angle_deg-5.25.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case996d5e77d732df60\\draft-neutral\\~$draft-neutral-solidworks-units-inch.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\draft-neutral\\draft-neutral-solidworks-baseline-a.SLDPRT",
+      "sha256": "9ce159e73dcb1407bfdc170fc60d23e6a7fbb9a0efef15666dc60c263dc3a9ad"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\draft-neutral\\draft-neutral-solidworks-baseline-b.SLDPRT",
+      "sha256": "9ada88ca725745db0056e222e649d6da29f70cf7528b5e26412a74ba9b7cf390"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\draft-neutral\\draft-neutral-solidworks-edit-angle_deg-7.6125.SLDPRT",
+      "sha256": "539988ef3c1a5fd48ab546fd8000da0561985240e06adca3010148cfc9e9f003"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\draft-neutral\\first.json",
+      "sha256": "6b51e7a6352ce0ebaa1de8c1f79d6e8f950c1dca174a39c939bfb7b215377257"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\draft-neutral\\measurements.json",
+      "sha256": "b4b366a68d112c5dc43b67467048266e9a2798554805255da8b9d7c834965b1c"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\draft-neutral\\receipt.json",
+      "sha256": "e71f7dcd4ccaf9f4eb2eb62d02983267ee7d87364a2d8082ed730d245d2a6904"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\draft-neutral\\~$draft-neutral-solidworks-baseline-a.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\draft-neutral\\~$draft-neutral-solidworks-baseline-b.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case76a3c747128f0bad\\draft-neutral\\~$draft-neutral-solidworks-edit-angle_deg-7.6125.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\draft-neutral\\draft-neutral-solidworks-baseline-a.SLDPRT",
+      "sha256": "2b1548ec12444dc38fcc12263dbca814057386cfc1a456537e22050e6a41f48d"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\draft-neutral\\draft-neutral-solidworks-baseline-b.SLDPRT",
+      "sha256": "fbc3064058b4ca3f4a591484000dcd954c8c97bdb19c4c8a19cdab65a0516ae3"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\draft-neutral\\draft-neutral-solidworks-edit-angle_deg-1.05.SLDPRT",
+      "sha256": "9401c717d4bb84c2758e4c20ff61a85f93380a1be522643d1be2587c98cdd704"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\draft-neutral\\draft-neutral-solidworks-units-inch.SLDPRT",
+      "sha256": "1a7f4baf168334ffad83492844e382cd3a6cfdfb8cf3c508319ec21cb86c14d0"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\draft-neutral\\first.json",
+      "sha256": "7edcf14478a062549838c15cb460d9f6ece5120897874074ae7ff519c879e630"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\draft-neutral\\measurements.json",
+      "sha256": "a9e31175fd643f2f54ccfb9de208c8b19436b719945df3ee9d4c63f024a153ad"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\draft-neutral\\receipt.json",
+      "sha256": "838a77e22674dcf6af6b4953451cf494d418a431ca9e1c3a6ff43062de6ead68"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\draft-neutral\\~$draft-neutral-solidworks-baseline-a.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\draft-neutral\\~$draft-neutral-solidworks-baseline-b.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\draft-neutral\\~$draft-neutral-solidworks-edit-angle_deg-1.05.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case60ff29e6195e20a1\\draft-neutral\\~$draft-neutral-solidworks-units-inch.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\draft-neutral\\draft-neutral-solidworks-baseline-a.SLDPRT",
+      "sha256": "c52c6213fd3d2de85321077661481fe5b7e2dfc5160cc3d4b2c68262772dae49"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\draft-neutral\\draft-neutral-solidworks-baseline-b.SLDPRT",
+      "sha256": "fe424b4b61d077568ca4cbe26a7055a487327f2bcfe962e4fafe2d706dc98f2b"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\draft-neutral\\draft-neutral-solidworks-edit-angle_deg-9.5.SLDPRT",
+      "sha256": "0cca47772344d92be26781cc1db64d7d9f4b193578f1398bad927c77970ee968"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\draft-neutral\\draft-neutral-solidworks-units-inch.SLDPRT",
+      "sha256": "377538fd450a59a90d2b6e8a30acedae55373ce7f375352b736647d73d42f52d"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\draft-neutral\\first.json",
+      "sha256": "800e583e73618b24dd7256b7c36beb257e6cdba613819b6c2c02789e96a31db1"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\draft-neutral\\measurements.json",
+      "sha256": "59fd78d2af11e06e54f256a2b0c38501ebd7ffd489d81ffe539378d43df90087"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\draft-neutral\\receipt.json",
+      "sha256": "3e2bfeee88fa42bd18d3c41b8f0a14cbafc7ff94063df48f17863a269fed6f4d"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\draft-neutral\\~$draft-neutral-solidworks-baseline-a.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\draft-neutral\\~$draft-neutral-solidworks-baseline-b.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\draft-neutral\\~$draft-neutral-solidworks-edit-angle_deg-9.5.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    },
+    {
+      "path": "D:\\KitRuns\\NeutralDraftDirectionRun01\\Catalogue\\NativeAttempts\\18ee5f1c378dc1ec-c6906de2\\Capture\\Case2e20101c5d6131cf\\draft-neutral\\~$draft-neutral-solidworks-units-inch.SLDPRT",
+      "sha256": "d9ed2612d67aa3156316d7074bea2792a1749eaf5ff4a56356df1a644545ed25"
+    }
+  ],
+  "seconds": 4.078479299998435,
+  "portable_complete": false,
+  "controller_imported": false
+}

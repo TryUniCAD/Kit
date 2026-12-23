@@ -1,0 +1,109 @@
+{
+  "files": {
+    "src/convert/adapters/freecad/Adapter.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "f67aa5de66dd4a5391029bc71669256a0be896b4b481a8c2a84c6c921d31e8c8",
+      "working_sha256": "f67aa5de66dd4a5391029bc71669256a0be896b4b481a8c2a84c6c921d31e8c8"
+    },
+    "src/convert/adapters/solidworks/Core/Adapter.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "08a2ef961df27b3a814220bafdddab0a1adc023533db9bfa4ba7a8ed921075ce",
+      "working_sha256": "08a2ef961df27b3a814220bafdddab0a1adc023533db9bfa4ba7a8ed921075ce"
+    },
+    "src/convert/adapters/solidworks/Core/Planes/BindOffsetPlane.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "572860f07a504ee9f1a1bdbba5e0d8519616fe0f39c0f8e96f60baf091655f94",
+      "working_sha256": "572860f07a504ee9f1a1bdbba5e0d8519616fe0f39c0f8e96f60baf091655f94"
+    },
+    "src/convert/adapters/solidworks/Core/Planes/CheckOffsetPublic.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "3530d38ce67aa18eee7d3325dc76f70b89a60bed2ba32b759abef2dab7076558",
+      "working_sha256": "3530d38ce67aa18eee7d3325dc76f70b89a60bed2ba32b759abef2dab7076558"
+    },
+    "src/convert/adapters/solidworks/Core/Planes/OffsetPlaneParams.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "260daac5292c1b035cdae16cef51f1d23d9e599b13e2ecaa75e2120281b40c19",
+      "working_sha256": "260daac5292c1b035cdae16cef51f1d23d9e599b13e2ecaa75e2120281b40c19"
+    },
+    "src/convert/adapters/solidworks/Core/Planes/OffsetPlaneSource.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "c6a9dae0891f2d8762bfcadd5b8c167d0a824c96d08c0a4f6f8dac1ff097be0b",
+      "working_sha256": "c6a9dae0891f2d8762bfcadd5b8c167d0a824c96d08c0a4f6f8dac1ff097be0b"
+    },
+    "src/convert/adapters/solidworks/Core/Planes/OffsetSourceError.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "0bc48547844614ad70339adf4e952fd15bf35ce05393190e201d09bcf8a4171e",
+      "working_sha256": "0bc48547844614ad70339adf4e952fd15bf35ce05393190e201d09bcf8a4171e"
+    },
+    "src/convert/adapters/solidworks/Core/Planes/ProjectOffsetPlane.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "579d90824f0f36dcec0267a96095b1b950d18053fa51660ec37d6662c272617b",
+      "working_sha256": "579d90824f0f36dcec0267a96095b1b950d18053fa51660ec37d6662c272617b"
+    },
+    "src/convert/adapters/solidworks/Core/Planes/ReadOffsetControl.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "9f6f987165e40093bfcbb01537b1217c21596b06e658a367e3335ad5ee6e35b6",
+      "working_sha256": "9f6f987165e40093bfcbb01537b1217c21596b06e658a367e3335ad5ee6e35b6"
+    },
+    "src/convert/adapters/solidworks/Core/Planes/ReadOffsetFrame.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "6fea9d992033ff3400a01c88e15c282f5a6707faa87b637fde8a15586fcd8c50",
+      "working_sha256": "6fea9d992033ff3400a01c88e15c282f5a6707faa87b637fde8a15586fcd8c50"
+    },
+    "src/convert/adapters/solidworks/Core/Planes/ReadOffsetOwner.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "e752ba44f046fda97642615b6fe1df1106bc34d0a05f2181377f15a0192e4a12",
+      "working_sha256": "e752ba44f046fda97642615b6fe1df1106bc34d0a05f2181377f15a0192e4a12"
+    },
+    "src/convert/adapters/solidworks/Core/Planes/ReadOffsetSource.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "71d7f83d882ea19bf5b586f663b60abae7c4b26d7e17b8e7c50c01379ce96943",
+      "working_sha256": "71d7f83d882ea19bf5b586f663b60abae7c4b26d7e17b8e7c50c01379ce96943"
+    },
+    "src/convert/adapters/solidworks/Core/Planes/RefuseOffsetPlane.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "aa57c929507507ec9175de11ea9ccab132f2726b094d9bcb3f9d1b675a87f9cc",
+      "working_sha256": "aa57c929507507ec9175de11ea9ccab132f2726b094d9bcb3f9d1b675a87f9cc"
+    },
+    "src/interchange/Features/FeatureOffsetPlane.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "09304a805590d6345c7aa5c1532f840b55eb384c4252698dcc2caeb05c34fefd",
+      "working_sha256": "09304a805590d6345c7aa5c1532f840b55eb384c4252698dcc2caeb05c34fefd"
+    },
+    "src/interchange/Features/OffsetPlaneValues.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "b8a5f0d55d4f92cb62a28f5efae926c74a64100277d1826a2c320ddf16d6c88f",
+      "working_sha256": "b8a5f0d55d4f92cb62a28f5efae926c74a64100277d1826a2c320ddf16d6c88f"
+    },
+    "src/interchange/__init__.py": {
+      "stage_equals_working": false,
+      "stage_sha256": "aca3883b4b9d56aa4852df2ae4593eb1ee468d76cdf51f9f786b8a800f59bc31",
+      "working_sha256": "0b5ebfd2a43dc6e4231085b2927f89948a4c65a282d1b636d208e4cd92d0aa1a"
+    },
+    "src/interchange/document/Validation/DocumentDefValidate.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "284c07d831f34c2bf001b03f500d81e18ea0f21d98a70c93c99b6346ec6836c5",
+      "working_sha256": "284c07d831f34c2bf001b03f500d81e18ea0f21d98a70c93c99b6346ec6836c5"
+    },
+    "src/interchange/document/Validation/DocumentFeatureValidate.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "5350ce54ef4c7cfefd2c08827e3d7435b47f53a333d586fe58f2acbe9960b6c4",
+      "working_sha256": "5350ce54ef4c7cfefd2c08827e3d7435b47f53a333d586fe58f2acbe9960b6c4"
+    },
+    "src/interchange/document/Validation/OffsetPlaneGraph.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "b95f2ef881cc971a310ac3c31a843daf512e384005f3c7d0a71174712da058f7",
+      "working_sha256": "b95f2ef881cc971a310ac3c31a843daf512e384005f3c7d0a71174712da058f7"
+    },
+    "src/interchange/document/Validation/OffsetPlaneValidate.py": {
+      "stage_equals_working": true,
+      "stage_sha256": "bb8ab0642a5ca429d2d2a5d48b39b0265de3cacd0b19a92627dfb9f37a717b70",
+      "working_sha256": "bb8ab0642a5ca429d2d2a5d48b39b0265de3cacd0b19a92627dfb9f37a717b70"
+    }
+  },
+  "owned_source_files": 20,
+  "registry_difference": "live combined registry contains peer BoundHole; stage registry contains only OffsetPlane on accepted base",
+  "schema_version": 1,
+  "stage_pin_sha256": "c79a3ab3e7c42ee8c0b5f24c5eac87f27f2d3c11591e4026ccb27c2594a7ae36",
+  "stage_source_files": 4843
+}

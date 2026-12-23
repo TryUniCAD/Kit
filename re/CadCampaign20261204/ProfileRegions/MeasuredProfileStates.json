@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "measurements_sha256": "bc22dd420fe642602bc717825be70ed880e202e122bffad2811eaf4d07f657a6",
+  "application": "SOLIDWORKS 2026",
+  "exact_application_build": "34.4.1",
+  "recipe_id": "extrude-up-to",
+  "observations": [
+    {
+      "observation": "observations/baseline",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/fresh_reopen/measurements",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/unchanged_rebuild",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/edits/0/edited",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.25,
+      "circle_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "section_area_mm2": 86.59014751456868,
+      "circle_area_from_measured_radius_mm2": 86.59014751456867,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/edits/0/restored",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/edits/1/edited",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/edits/1/restored",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/variants/0/reading",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/variants/1/reading",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        10,
+        20,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        10,
+        20,
+        9.999999999999998
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/variants/2/reading",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        20,
+        -10,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        -10,
+        9.999999999999998
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/reopened_files/extrude-up-to-solidworks-baseline-a.SLDPRT",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/reopened_files/extrude-up-to-solidworks-baseline-b.SLDPRT",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/reopened_files/extrude-up-to-solidworks-edit-diameter_mm-10.5.SLDPRT",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.25,
+      "circle_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "section_area_mm2": 86.59014751456868,
+      "circle_area_from_measured_radius_mm2": 86.59014751456867,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/reopened_files/extrude-up-to-solidworks-edit-plane_z_mm-40.95.SLDPRT",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/reopened_files/extrude-up-to-solidworks-units-inch.SLDPRT",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        10,
+        10
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/reopened_files/extrude-up-to-solidworks-basis-yz.SLDPRT",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        10,
+        20,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        10,
+        20,
+        9.999999999999998
+      ],
+      "region_boundary_evidence_present": false
+    },
+    {
+      "observation": "observations/reopened_files/extrude-up-to-solidworks-basis-xz.SLDPRT",
+      "support_type": 2,
+      "fully_defined": true,
+      "constraint_status": 3,
+      "region_count": 2,
+      "circle_radius_mm": 5.000000000000001,
+      "circle_center_world_mm": [
+        20,
+        -10,
+        10
+      ],
+      "section_area_mm2": 78.53981633974486,
+      "circle_area_from_measured_radius_mm2": 78.53981633974486,
+      "area_agrees_with_measured_circle": true,
+      "section_center_world_mm": [
+        20,
+        -10,
+        9.999999999999998
+      ],
+      "region_boundary_evidence_present": false
+    }
+  ],
+  "observed_readings": 17,
+  "status": "withheld; scalar evidence extraction completed, not native acceptance",
+  "region_mechanism": "not found; support-face complementary region is an unproven candidate",
+  "remaining": "Measure each region boundary and selected feature contour; qualify coordinate frames and every native gate before any verifier repair"
+}

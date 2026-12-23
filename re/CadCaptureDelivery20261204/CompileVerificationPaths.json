@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "base_source_revision": "b55d6e33d509a5d1f933c0d74632b52c36182629",
+  "stage": "approved compile-only verification",
+  "paths": [
+    {
+      "path": "Documentation/Changes/Research/Capture/CaptureControllerCompileVerification.md",
+      "sha256": "235be928e84be5d28c5221f4f977caa2b3aa2266c1dcf45fb70685ad28f39169",
+      "size_bytes": 1540
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/SolidWorks/InteropPreloadBeforeCaptureTypeLoad.md",
+      "sha256": "9988c22383a47d5ecf0fb3a3db4d8cdbd3846855a7cd9a2143b266a13fa79f39",
+      "size_bytes": 1214
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt1/CompilerTokens.json",
+      "sha256": "ebfaa90e716f323bb9dae01ad6595be41ea2c90d79542d328b7d3480940a516b",
+      "size_bytes": 404
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt1/ErrorType.json",
+      "sha256": "6677d1784e48531f631c8d76e48f6fbe9bd20cf7c57989db5c4fd07971577896",
+      "size_bytes": 547
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt1/GuardClassification.json",
+      "sha256": "0dac455c8bb58c712d7dc501be86fa1a330c19b2a7c22a44329d97d9e0ba044f",
+      "size_bytes": 344
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt1/Invocation.json",
+      "sha256": "baa8c4bd49dc56cd1eeea0cc79b5a1a5ff2c714d5f54c259fb0d6e8636e82751",
+      "size_bytes": 615
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt1/Receipt.json",
+      "sha256": "43346eb9c699f0db913b65d9b00d04dadcc8e8ea3a8049718c72829598ab75fb",
+      "size_bytes": 2729
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt1/ReferenceFiles.json",
+      "sha256": "eb7f36d31e97b6e6f6bbaea33e6ac06aa277209eb0352bbb128a6bf5178ca954",
+      "size_bytes": 1002
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt2/FilteredCompile.json",
+      "sha256": "80913f3ef0d0445a3d2dc256adc527220a1fede2d634ae59297a226f0efc99a2",
+      "size_bytes": 5915
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/ApprovedCompileAttempt2/Receipt.json",
+      "sha256": "e6987e3a465edd774ddeb1a7d0d5910998da91a10e7aeb74046f94216248cc51",
+      "size_bytes": 2087
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Evidence/CommittedReferenceB55d.json",
+      "sha256": "ac689baafa92bf86cc5d594a5e055b7c34a672d7be959814308ee771709e9f9b",
+      "size_bytes": 2252
+    },
+    {
+      "path": "re/CadCaptureDelivery20261204/Tools/CompileOnly.ps1",
+      "sha256": "a1024e7a755172d1cab13b28d3be7a6b944d255070aecbb761193096b0af0ad7",
+      "size_bytes": 3184
+    }
+  ],
+  "native_calls": 0,
+  "historical_indices_unchanged": true
+}

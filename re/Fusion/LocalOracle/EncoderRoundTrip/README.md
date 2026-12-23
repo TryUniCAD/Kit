@@ -42,7 +42,12 @@ node re/Fusion/LocalOracle/RunLocked.mjs PATH/baseline-edited/ControlBefore/Cont
 ```
 
 Each stage writes a JSON receipt with its process ID, Fusion build, batch
-and candidate digests, observations, and any stage failure. The harness checks
+and candidate digests, observations, and any stage failure. It measures body
+material, density and mass, and retains those values in the normalized receipt.
+An independently authored control inherits the native body's default material.
+Compare that assignment to the candidate before using the receipt for product
+qualification. A clean stage can still yield an ineligible receipt.
+The harness checks
 one solid, the two healthy timeline nodes, the constrained rectangle and
 its dimension bindings, the origin, the cuboid's exact topology, analytic
 volume and area, bounds, and center of mass. Fusion measures lengths in
@@ -50,6 +55,25 @@ centimetres, area in square centimetres, and volume in cubic centimetres.
 Geometry comparisons use absolute and relative tolerances of `1e-8` in
 those units. A failed control invalidates the batch. Keep the four receipts
 with the exact source and candidate identities when recording evidence.
+
+Supply the expected physical material from the authored model when measuring
+for strict publication. Add both options when preparing the batch.
+
+```text
+--material-name "Kit Generic Material" --material-density-kg-m3 1000
+```
+
+With these options, the oracle copies a stock Fusion material into the new
+control document. It sets the density on that document-local copy.
+It checks the name, density, and mass in each control and candidate state.
+A batch without these options retains the native control's default material.
+A clean stage in that mode can still yield an ineligible receipt.
+
+See [the material-matched baseline evidence](MaterialMatchedBaseline/RunRecord.json)
+for one measured candidate and its strict CLI publication.
+The [raw stages](MaterialMatchedBaseline/RawStages.tar.xz) preserve the byte
+digests recorded in the [normalized receipt](MaterialMatchedBaseline/Receipt.json).
+Use the normalizer from the recorded strict CLI revision to reproduce that receipt.
 
 When the oracle batch measured an exact shared runner artifact, create an
 attachment from the saved stage receipts and the runner's manifest:

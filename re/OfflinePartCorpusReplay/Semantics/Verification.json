@@ -1,0 +1,19 @@
+{
+  "status": "semantic_pointer_and_reference_checks_passed",
+  "sdk_revision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+  "source_files": 57,
+  "solidworks_receipt_findings_checked": 21244,
+  "unresolved_reasons": {
+    "direction_frame_operation_require_independent_evidence": 431,
+    "independent_source_inventory_and_native_acceptance_unavailable": 57,
+    "native_only_record": 6458,
+    "reader_diagnostic": 109,
+    "retained_bytes_are_not_portable_semantics": 12010,
+    "uninterpreted_native_code": 2175,
+    "unresolved_inch_dimension": 4
+  },
+  "fusion_reference_files_checked": 20,
+  "native_api_calls": 0,
+  "new_rules_inferred": 0,
+  "seconds": 9.893929124984425
+}
