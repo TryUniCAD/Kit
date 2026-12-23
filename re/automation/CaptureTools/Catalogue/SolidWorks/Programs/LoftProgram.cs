@@ -956,16 +956,16 @@ public sealed partial class SolidWorksCapture
         int ID=Identities[0];
         var Part=NativeCast<IPartDoc>(Document);
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
-        var Lookups=Candidates.Where(Item=>Item.Reference!=null)
-            .Select(Item=>new KeyValuePair<string,Func<object>>("Retained insertion reference",()=>ResolveBoundaryPersistentReference(Document,Item.Reference)))
-            .Concat(Candidates.Select(Item=>Item.Handle).Distinct()
-                .Select(Handle=>new KeyValuePair<string,Func<object>>("Observed insertion handle",()=>Handle)))
-            .Concat(BoundaryFeatureLookups(Part,ID,Candidates.Select(Item=>Item.Name))).ToList();
+        var Lookups=Candidates.Select(Item=>Item.Handle).Distinct()
+            .Select(Handle=>new KeyValuePair<string,Func<object>>("Observed insertion handle",()=>Handle))
+            .Concat(BoundaryFeatureLookups(Part,ID,Candidates.Select(Item=>Item.Name)))
+            .Concat(Candidates.Where(Item=>Item.Reference!=null)
+                .Select(Item=>new KeyValuePair<string,Func<object>>("Retained insertion reference",()=>ResolveBoundaryPersistentReference(Document,Item.Reference)))).ToList();
+        int ImmediateLookupCount=Lookups.Count;
         Lookups.AddRange(Candidates.Where(Item=>!String.IsNullOrEmpty(Item.Name))
             .GroupBy(Item=>Item.Name).Select(Group=>Group.First())
             .Select(Candidate=>new KeyValuePair<string,Func<object>>("BODYFEATURE insertion reselection",()=>
                 ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,ID,ClearAfter:false))));
-        int ImmediateLookupCount=Lookups.Count;
         foreach(var Candidate in Candidates.GroupBy(Item=>Item.Handle).Select(Group=>Group.First())) {
             Lookups.Add(new KeyValuePair<string,Func<object>>("Silent insertion reselection",()=>
                 ReselectBoundaryFeatureSilently(Document,Selection,Candidate.Handle,ID,ExpectedType)));
@@ -1086,6 +1086,30 @@ public sealed partial class SolidWorksCapture
                     NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
                 RecordingNotifications=false;
                 ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
+                if(ReturnObservation==null)
+                    ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray();
+                EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
+                    Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature));
+                if(BeforeComplete && EnumeratedImmediately) {
+                    try {
+                        ImmediateInventoryComplete=CompleteBoundaryInventory(ImmediateEnumeration,null,Manager.GetFeatureCount(false))
+                            && RetainsExistingBoundaries(PreviousBoundaries,ImmediateEnumeration);
+                    } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+                    catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
+                }
+                var InitialBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+                foreach(var Observation in InitialBoundaries) {
+                    var Referenced=RefreshBoundaryReference(Document,Observation,InventoryAttempts);
+                    if(!ReferenceEquals(Referenced,Observation)) ImmediateEnumeration.Add(Referenced);
+                }
+                ImmediateLast=ImmediateLast.Select(Item=>RefreshBoundaryReference(Document,Item,InventoryAttempts)).ToArray();
+                if(ReturnObservation==null && ImmediateInventoryComplete && InitialBoundaries.Select(Item=>Item.ID).Distinct().Count()==1
+                    && InitialBoundaries.All(Item=>Item.Type==ExpectedType)
+                    && SetupBoundaries.Concat(ImmediateLast.Where(Item=>IsBoundaryType(Item.Type)))
+                        .All(Item=>InitialBoundaries.Any(Candidate=>Candidate.ID==Item.ID && Candidate.Type==Item.Type))) {
+                    Named=NameInsertedBoundary(Document,ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray(),
+                        ExpectedType,FeatureName,RequestedProfiles,true,InventoryAttempts,Recovered,ImmediateOnly:true);
+                }
                 int SelectedCount=0;
                 try { if(ReturnObservation==null) SelectedCount=Selection.GetSelectedObjectCount2(-1); }
                 catch(COMException Error) { SelectionAttempts.Add("Selection count: "+Error.Message); }
@@ -1106,23 +1130,6 @@ public sealed partial class SolidWorksCapture
                     SelectionState.Add(Metadata);
                     CapturedSelections[Index]=Tuple.Create(Selected,Specification);
                 }
-                EnumeratedImmediately=CollectBoundaryFeatureObservations(Document,ImmediateEnumeration,InventoryAttempts,"Immediate GetFeatures",()=>
-                    Array(Manager.GetFeatures(false)).Select(Item=>Item as IFeature));
-                if(BeforeComplete && EnumeratedImmediately) {
-                    try {
-                        ImmediateInventoryComplete=CompleteBoundaryInventory(ImmediateEnumeration,null,Manager.GetFeatureCount(false))
-                            && RetainsExistingBoundaries(PreviousBoundaries,ImmediateEnumeration);
-                    } catch(COMException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
-                    catch(InvalidComObjectException Error) { InventoryAttempts.Add("Immediate inventory count: "+Error.Message); }
-                }
-                if(ReturnObservation==null)
-                    ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,false).Where(Item=>!Before.Contains(Item.ID)).ToArray();
-                var InitialBoundaries=ImmediateEnumeration.Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
-                foreach(var Observation in InitialBoundaries) {
-                    var Referenced=RefreshBoundaryReference(Document,Observation,InventoryAttempts);
-                    if(!ReferenceEquals(Referenced,Observation)) ImmediateEnumeration.Add(Referenced);
-                }
-                ImmediateLast=ImmediateLast.Select(Item=>RefreshBoundaryReference(Document,Item,InventoryAttempts)).ToArray();
                 foreach(var Captured in CapturedSelections) {
                     int Index=Captured.Key;
                     object Selected=Captured.Value.Item1;
@@ -1163,7 +1170,7 @@ public sealed partial class SolidWorksCapture
                         && (BeforeComplete || NotifiedNames.Contains(Last.Name) || SelectedInsertion)) {
                         InventoryAttempts.Add("Null insertion return: last-added feature changed during insertion from "+PreviousLast.ID+" to "+Last.ID);
                         EarlyLast=Last;
-                        Named=NameInsertedBoundary(Document,ImmediateSelected.Concat(new[]{Last}).Concat(NewBoundaries).ToArray(),ExpectedType,FeatureName,RequestedProfiles,true,
+                        if(Named==null) Named=NameInsertedBoundary(Document,ImmediateSelected.Concat(new[]{Last}).Concat(NewBoundaries).ToArray(),ExpectedType,FeatureName,RequestedProfiles,true,
                             InventoryAttempts,Recovered,ImmediateOnly:true);
                     }
                 }
