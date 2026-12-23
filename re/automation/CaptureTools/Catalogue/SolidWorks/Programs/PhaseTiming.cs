@@ -29,7 +29,7 @@ public sealed partial class SolidWorksCapture
             "revolution_probe",failure==null?null:failure.Data["revolution_probe"]);
         if(failure!=null && failure.Data.Contains("curve_geometry_failure"))
             Receipt["curve_geometry_failure"]=failure.Data["curve_geometry_failure"];
-        Write(Path.Combine(output,phase+"-timings.json"),Receipt);
+        Write(DocumentChild(output,phase+"-timings.json"),Receipt);
     }
 
     void FinishConfiguredStages(string phase,bool completed,Exception failure,Action restore)
