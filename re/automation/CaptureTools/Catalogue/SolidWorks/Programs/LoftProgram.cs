@@ -18,7 +18,6 @@ public sealed partial class SolidWorksCapture
     const short NetBlendGlobalInfluence=(short)swBoundaryBossCurveInfluenceType_e.swBoundaryBossCurve_GlobalInfluence;
     const double NetBlendInactiveLength=-1;
     const double NetBlendTessellationFactor=0.0001;
-    const short NetBlendThinWallType=(short)swThinWallType_e.swThinWallOneDirection;
     static bool IsLoftPairProgram(Dictionary<string,object> Program)
     {
         object Value; return Program.TryGetValue("operation",out Value) && (TextValue(MapValue(Value),"kind")=="loft_pair" || TextValue(MapValue(Value),"kind")=="boundary_pair");
@@ -1072,7 +1071,7 @@ public sealed partial class SolidWorksCapture
             var SetupBoundaries=SelectNetBlendProfiles(Document,Directions,!Solid,InventoryAttempts)
                 .Where(Item=>Item!=null && IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
             var Arguments=new object[]{Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,Solid,Solid,FeatureScope,AutoSelect,false,
-                NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true};
+                NetBlendInactiveLength,NetBlendInactiveLength,false,(short)-1,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true};
             Context=ProgramCall("IFeatureManager.InsertNetBlend",Context,Arguments);
             var NotifiedNames=new List<string>();
             DPartDocEvents_Event Events=null;
@@ -1112,7 +1111,7 @@ public sealed partial class SolidWorksCapture
                 var PreviousLast=BoundaryLastFeature(Document,InventoryAttempts,false).SingleOrDefault();
                 RecordingNotifications=true;
                 Returned=Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,Solid,Solid,FeatureScope,AutoSelect,false,
-                    NetBlendInactiveLength,NetBlendInactiveLength,false,NetBlendThinWallType,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
+                    NetBlendInactiveLength,NetBlendInactiveLength,false,-1,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
                 RecordingNotifications=false;
                 ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
                 int SelectedCount=0;
