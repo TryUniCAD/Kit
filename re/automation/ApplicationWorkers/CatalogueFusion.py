@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -147,7 +147,18 @@ def CaptureCatalogue(
             ProcessInfo,
         )
     MarkEntry(HostValue, WorkPath, RequestValue)
-    ToolValue["run_phase"](WorkPath / "plan.json", BodyValue["plan_sha256"], PhaseName)
+
+    # process observations must come from the admitted host's pinned native identity reader
+    def ReadProcess(Pid):
+        Identity = Protocol["identity"](Pid)
+        return None if Identity is None else ProcessInfo(Identity)
+
+    ToolValue["run_phase"](
+        WorkPath / "plan.json",
+        BodyValue["plan_sha256"],
+        PhaseName,
+        ProcessReader=ReadProcess,
+    )
     ReportValue, FilesValue = ReadOutputs(
         Protocol, WorkPath, PlanValue, BodyValue["plan_sha256"], PhaseName, ToolValue
     )

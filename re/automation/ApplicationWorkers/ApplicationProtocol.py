@@ -16,6 +16,8 @@ MAX_BYTES = 256 * 1024 * 1024
 MAX_SPOOL_BYTES = 520 * 1024 * 1024
 MAX_SPOOL_FILES = 32
 ACKNOWLEDGEMENT = "acceptance-journal.json"
+# workers stop dispatch this long before stop_at so fsynced timeout records finish before the supervisor break
+STOP_MARGIN_SECONDS = 3
 CANCEL_REASON = "requesting worker stopped before application completion"
 FUSION_PROVIDER = "autodesk.fusion.addin"
 PROTOCOL = "re/automation/ApplicationWorkers/ApplicationProtocol.py"
@@ -49,6 +51,19 @@ CATALOGUE_BRIDGE = "re/automation/ApplicationWorkers/CatalogueFusion.py"
 
 # only these reviewed helpers may participate in parameterized native authoring
 CATALOGUE_INPUTS = {
+    "re/automation/FeatureRecipeSpecs.json",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionRecipes.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/CompileFusion.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionCalls.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionSeed.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionHole.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionPatterns.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionTransforms.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/FusionChamfer.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/BuildRecipe.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/ExpectRecipe.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/ReadRecipe.py",
+    "re/automation/CaptureTools/Catalogue/Fusion/CheckRecipe.py",
     "re/automation/CaptureTools/Catalogue/Fusion/FusionBatch.py",
     "re/automation/CaptureTools/Catalogue/Fusion/FusionCases.py",
     "re/automation/CaptureTools/Catalogue/Fusion/FusionParams.py",
@@ -836,7 +851,13 @@ class QueueClient:
         response_path = self.directory / f"{operation}.done"
         while time.time() < deadline:
             if response_path.exists():
-                response = record(response_path)
+                try:
+                    response = record(response_path)
+                except BlockingIOError as error:
+                    if getattr(error, "winerror", None) != 32:
+                        raise
+                    time.sleep(0.05)
+                    continue
                 require(
                     response.get("version") == 1
                     and response.get("request_sha256") == request_hash

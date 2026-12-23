@@ -14,14 +14,26 @@ def CheckImportPath(ProfileName: str, ExpectedSize: int) -> None:
     ScriptPath = (
         KRootPath / "re/tooling/sw2026/imported_body_source/VerifyMeasuredBoxPaths.py"
     )
-    RuntimePath = Environment.get("KIT_MEASURED_PART_PYTHON")
-    if Environment.get("GITHUB_ACTIONS") == "true":
-        assert RuntimePath, "the selected windows shard requires its measured runtime"
-    elif not RuntimePath and "zlib-ng" in DeflateRuntime:
+    UseMeasuredRuntime = Environment.get("GITHUB_ACTIONS") == "true"
+    if not UseMeasuredRuntime and "zlib-ng" in DeflateRuntime:
         SkipCase("measured Windows publication requires the matching runtime")
+    RuntimeCommand = (
+        (
+            "uv",
+            "run",
+            "--no-project",
+            "--no-managed-python",
+            "--no-python-downloads",
+            "--python",
+            "3.12.7",
+            "python",
+        )
+        if UseMeasuredRuntime
+        else (PythonExec,)
+    )
     Outcome = RunProcess(
         (
-            RuntimePath or PythonExec,
+            *RuntimeCommand,
             "-I",
             "-B",
             str(ScriptPath),

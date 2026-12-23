@@ -42,7 +42,7 @@ ATTRIBUTE_ROLES = (
 
 
 def owners(document, archive):
-    linked = ReadNativeLink(archive, 0)
+    linked = ReadNativeLink(archive, 0, ReadLocalImport=True)
     feature, = (row for row in linked.ResolvedValue.RootsValue
                 if row is not None and row.ClassValue.NameValue == "moBaseBody_c")
     root = linked.ConfigValue.RootValue.FieldsValue

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -11,6 +11,7 @@ from json import dumps
 
 from CaptureTools.Catalogue.Fusion.FusionCases import KFusionModes
 from CaptureTools.Catalogue.Fusion.FusionParams import ValidateFusion
+from CaptureTools.Catalogue.Fusion.FusionRecipes import KFusionRecipes
 
 
 # generated capture identities must be reproducible without consuming held out lineages
@@ -28,7 +29,11 @@ def NormalizeCases(Cases, Mode):
         Normal = ValidateFusion(
             {Key: Value for Key, Value in Case.items() if Key != "id"}
         )
-        if Normal["recipe"] not in KFusionModes[Mode]:
+        if (
+            KFusionRecipes[Normal["recipe"]]["mode"] != Mode
+            if Normal["recipe"] in KFusionRecipes
+            else Normal["recipe"] not in KFusionModes[Mode]
+        ):
             raise ValueError("fusion recipe is reserved for another evidence mode")
         Canonical = dumps(
             Normal,

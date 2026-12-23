@@ -1,0 +1,1985 @@
+{
+  "accepted_source_revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5",
+  "candidate_manifest_sha256": "dd7c419731029d68a3b0fda42097067ad5ff684e4fc09b4d5551ed46e012d40a",
+  "completed_features": 0,
+  "documents_and_receipts": [
+    {
+      "counts": {
+        "fields": 591,
+        "records": 83,
+        "unresolved": 7
+      },
+      "directory": "4191ef8c53a1a21549f0184d3ebfeeff0903533eda5c44658c8bd2c3e397d112",
+      "document_bytes": 136112,
+      "document_sha256": "3b8059860f14cde9fb4578892004cd771cf0bd47b12145d0a23e7bfbb246e239",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        null
+      ],
+      "fingerprint": "92445621aad3da87ad6ed3b6e69c76032f3a898259173ec1a3ff28e9217b3cd1",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferBaseline.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 443579,
+      "receipt_sha256": "acb481d0397178a73338be8eca01127891d18949d790cf48ac45a67698808b4c",
+      "source_sha256": "928a87a7f6c8fe9d5576d745cb5421194da76b3b35077347c1c175a050854b11",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 591,
+        "records": 83,
+        "unresolved": 7
+      },
+      "directory": "72ed7f1e53453a2e9a57cd3b567115ac4f30b8f6604e01fb01c3a3dda290e4ba",
+      "document_bytes": 135777,
+      "document_sha256": "dcd7a83d9d088d712008a83bbca576bd84e0f3d6f4e5cab4942bd1e121da31ec",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        null
+      ],
+      "fingerprint": "7d7094059141ec0648be48bdf1836be031b86249e0c3b984b771a6c8396d8cfb",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 443602,
+      "receipt_sha256": "ac6d73cb1ca39a8180db6c66e4a87f75528abc8cdc866aeca5b65227b60a01ce",
+      "source_sha256": "b930f38b8b70a3b9d87a133f4343c3a1aaaa05fd679e8406f7c8247236c46877",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 591,
+        "records": 83,
+        "unresolved": 7
+      },
+      "directory": "8bc3be057fa91bd523eaf3a3b78dec45409f44294b2c0fae2627a88725e3d043",
+      "document_bytes": 137201,
+      "document_sha256": "775670ea07afcef188aa4c2f9f04c7067ef573f68ce8ec14973ef7e89a0c2cb4",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        null
+      ],
+      "fingerprint": "5ea3fef6b9c7127c9049685774fa47c4140b9f95cc26988bef06bf33dc2fda1c",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceYMm.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 443602,
+      "receipt_sha256": "c3b68f95bc05477bb846085633ff71c2187e62f5a4258936ebea8bd1264231be",
+      "source_sha256": "4ab716f36c4ecc2abf9549ad69dc6a377145358c30a52a26cc503bfd0acab7b1",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 711,
+        "records": 98,
+        "unresolved": 6
+      },
+      "directory": "0c9d00a649191e875565c39463dc4557566ce550b203d7ee803406640f983d0e",
+      "document_bytes": 152168,
+      "document_sha256": "1a1575acec7f353b95e8901db891c40770c2ebc59251d1e831b9d8f8392dcf00",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        "BoundHole"
+      ],
+      "fingerprint": "39fa9ff4a998eba78b05309496b6ade3f66876f4f165d56a6f119b6447628b4b",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 480864,
+      "receipt_sha256": "f18e85ddadc095974c56838f7d278958746a256290d207c28ed8f364c66583df",
+      "source_sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 711,
+        "records": 98,
+        "unresolved": 6
+      },
+      "directory": "d819f0f676172821c4e2d3340f9c72bb0b9abfdf0b7b07f67e013cf3dc38d186",
+      "document_bytes": 159050,
+      "document_sha256": "58c7e7deeb1ab81568857e863a8e0adcb686019438f4a21a5f8ba0aa0423d222",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        "BoundHole"
+      ],
+      "fingerprint": "0c3f862e625ebc22cfd02142addfb36b4a8fedcf4a393148d8e72e2b899ad1d2",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 480876,
+      "receipt_sha256": "cfb4e143fb089ca73dfbe776d36ae97e93c4af5fc0693ed809825d943c119647",
+      "source_sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 711,
+        "records": 98,
+        "unresolved": 6
+      },
+      "directory": "376fc7a321599e0d2594538cd0918971b6482064886969903e8077106cc2f373",
+      "document_bytes": 153747,
+      "document_sha256": "36fb712c036fc0c7ca74392394ea21aa3740467798e1c464bc0d92f2ad56f539",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        "BoundHole"
+      ],
+      "fingerprint": "1b06dbd349107a3985767e0cff8bbc475d4bf87c172bd7574684d00865a62b53",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 480877,
+      "receipt_sha256": "bf4a4110fd3770b2fe52e5b99f9ac37c6dd0de694a9dd55f43c427a20318cd9b",
+      "source_sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 558,
+        "records": 78,
+        "unresolved": 8
+      },
+      "directory": "98a2cb50f466f10611427090e9011179bf31f7db85726c607f613b563b84ee3a",
+      "document_bytes": 132761,
+      "document_sha256": "da51b4ab182f1f6f41e7f0518d495972e883c798f71d51f3090c6682266888c8",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        null
+      ],
+      "fingerprint": "1c6f7ee1101bc7b0af325df108d08bbe5125e79d47d391175756304fcced8c4a",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyBaseline.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 425944,
+      "receipt_sha256": "3f97c1ae5b8e2f53e254af3b545418f710c276f609e91e565bc9c0aba97fadad",
+      "source_sha256": "63866b3ba016bb612483fc0dfe801d08e06fb1bdaaed732b0f8f9f43de2c339c",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.body_inputs.unsupported",
+            "entity_id": "fusion-feature-35-303",
+            "message": "Unsupported Fusion plane selection trailer",
+            "provenance": {
+              "$type": "Provenance",
+              "adapter": "fusion.f3d",
+              "attributes": {},
+              "confidence": 1.0,
+              "native_id": "303",
+              "spans": {
+                "$tuple": [
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 358,
+                    "offset": 36547,
+                    "record_kind": "D1728651-3640-4CCF-8083-AF7703013978",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  }
+                ]
+              }
+            },
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/3",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 558,
+        "records": 78,
+        "unresolved": 8
+      },
+      "directory": "3320351ea344bb589aa7c58c2de8a77211a227f91431e3a3d5e5ed476701f007",
+      "document_bytes": 134454,
+      "document_sha256": "45b031ec3e56cd1001bea7b0abaed586a9825804be668ee975514e6de0b9eb7c",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        null
+      ],
+      "fingerprint": "f1fc0739325ddb81ab6acd08493add9943f860a58c876cd77cab1f1096b08547",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyEditSeedWidthMm.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 425951,
+      "receipt_sha256": "0b31ba7356815d7a67267e070822f118d2a04ae0adb371532d0401ed11337b84",
+      "source_sha256": "39e7cf71addbc593a9b2bd0df8672d82fb5ca019de86e9ff12e5cebc396ad768",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.body_inputs.unsupported",
+            "entity_id": "fusion-feature-35-303",
+            "message": "Unsupported Fusion plane selection trailer",
+            "provenance": {
+              "$type": "Provenance",
+              "adapter": "fusion.f3d",
+              "attributes": {},
+              "confidence": 1.0,
+              "native_id": "303",
+              "spans": {
+                "$tuple": [
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 358,
+                    "offset": 36693,
+                    "record_kind": "D1728651-3640-4CCF-8083-AF7703013978",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  }
+                ]
+              }
+            },
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/3",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 73665,
+        "records": 227,
+        "unresolved": 1
+      },
+      "directory": "5327c93dcc261adb477b0958496ff77905266c249e90014ec78121e43ef6ddfd",
+      "document_bytes": 3591034,
+      "document_sha256": "1b53fec42bbf1e10775b3f6f9e6834b2f7938b1d1cad8ebdbc2676be97768227",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        "BoundMove"
+      ],
+      "fingerprint": "e843b4b732ea117906398cae56392d6d1518383a65dd560e947df967100fce62",
+      "has_brep": true,
+      "neutral_bodies": 1,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+      "reader_mode": "strict",
+      "receipt_bytes": 15658994,
+      "receipt_sha256": "5c257fe9506808e6670c880bdb0ca5b04303e01970e280a79ae7a5c09fa6ba16",
+      "source_sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd",
+      "strict_rejection": null,
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 1502,
+        "records": 229,
+        "unresolved": 5
+      },
+      "directory": "b085db7bf6349864f5a41a495b595d17ddb045fdfb62ab882d8490fa7e1e538b",
+      "document_bytes": 159737,
+      "document_sha256": "8bac2e5b011ba7c5318e1cc787e6cd296ff853485663564f51a74635197f4e71",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        "BoundMove"
+      ],
+      "fingerprint": "02aef2a836060697f7cbfb7e7c089fbc7cdec7d382e122ec33d6f72dd53bf9ca",
+      "has_brep": true,
+      "neutral_bodies": 1,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 769985,
+      "receipt_sha256": "bedb2feab57f72415446036b09c487bb006d1c6f81dbf771956a8638975f13d8",
+      "source_sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8",
+      "strict_rejection": "Native Move strict projection retains unqualified bulk stream slack",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Move strict projection retains unqualified bulk stream slack"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 545,
+        "records": 77,
+        "unresolved": 7
+      },
+      "directory": "f84f19a93c5c29f26cff3dcf50e3b83a66ff9b316598640f8e50d4db538c997a",
+      "document_bytes": 126693,
+      "document_sha256": "ccd138e055eb12df14108e56607500794bb5d96e59a12f883213051c9a443231",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        null
+      ],
+      "fingerprint": "9dc53e00d0901e4c4dfc4cc97edc33bfca112da9f97f9befa3b0686705d5ed35",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceBaseline.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 416003,
+      "receipt_sha256": "4fd5e718a4353609d31a9eede195fc89e4c76b89df494b2ee2d972a12d4ff98a",
+      "source_sha256": "c2adc8db664923703019ea2bdaa7fc927607d6f18c80071fd00c00f7c2394a86",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 545,
+        "records": 77,
+        "unresolved": 7
+      },
+      "directory": "c6d469be596b87d3f7a6f4096631417069132002f66d3151f98af0ba0477a72b",
+      "document_bytes": 127633,
+      "document_sha256": "241b60fecc5636fa755edd31e102ba6550d407f05a951af913bb2ea4cda02ae3",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        null
+      ],
+      "fingerprint": "09626ed6e478df8ae3b05a649e24dcb4ee2cdda97d4b2ffb91a7b1c928620c78",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceEditDistanceMm.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 416009,
+      "receipt_sha256": "d14e2f78bb004559d1b26f2f9fd86b38839a8648089820b2389f3485dc1738a4",
+      "source_sha256": "fa14408aa3ba1279ca2b5730e5b470f4b51cc17f41d2326316c00bcaee9d0ace",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 438,
+        "records": 55,
+        "unresolved": 8
+      },
+      "directory": "d81c9f77e7391fa9caf6dee6bb9e6a6b6e51ac4cfaf3ecc682da871356282dc6",
+      "document_bytes": 276230,
+      "document_sha256": "a0675cdefa029dbdd40505860d8a2998a999084112af4ffbd11cf1fb6491a999",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        null,
+        null
+      ],
+      "fingerprint": "5167881e98bab6678936ec6dc08dc71cc335779504729aae1368e386cefc5c3c",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularBaseline.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 336750,
+      "receipt_sha256": "1a39101939ccf6722c1d3cf23d25c791c06e5f0cb14b16e2ba7d1855f9dc2182",
+      "source_sha256": "878cb7bda5c81ec213d58975e20d4b9064d0282207a3a88467de21214f480de5",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "/feature_timeline/$tuple/3/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 438,
+        "records": 55,
+        "unresolved": 8
+      },
+      "directory": "381855773e7e9918d7911e211bc39c9184ca8a1dfca461fcde87e56394a264ee",
+      "document_bytes": 256366,
+      "document_sha256": "d65f9b1f4421a499e01a1c49bee06dece3abb89641f56460d162b19804b04dd3",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        null,
+        null
+      ],
+      "fingerprint": "204920017681b44d5ab9eae89d70497eea7b6691e5d6f05f4e828989f75717b2",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularEditCount.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 336751,
+      "receipt_sha256": "10004f962ae60504d009f09937849b2f5a80bd60c92b211b78ca16387ccb0f5d",
+      "source_sha256": "f3415115c06b3e85417739b4af4286ce4bb7d81081835c41a342bc19c1423c8f",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "/feature_timeline/$tuple/3/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 913,
+        "records": 132,
+        "unresolved": 14
+      },
+      "directory": "d2ea8c708e462b91ea784b2c0a989d46495f5d7854c9a61a11baa79fd48a069a",
+      "document_bytes": 206475,
+      "document_sha256": "36d4e01f3f741e316d16ea8e26429082e3b52eb38393b48ae3db7b0887476c9c",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        null,
+        null,
+        null
+      ],
+      "fingerprint": "b7c2f51062078bec320e45f145c95f05b7c52eed2402b3c773bcd855551d82f3",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearBaseline.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 658252,
+      "receipt_sha256": "3382fa155c76782eaccc9ea7c16e35dd2b8240401d2b285b07ade9e4df42ee08",
+      "source_sha256": "fceb4d7d4c1ca62000746bd95adaaf551457ba656b78f22500b11bb69b86c149",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.sketch.primitive",
+            "entity_id": "",
+            "message": "Unsupported Fusion sketch curve state",
+            "provenance": {
+              "$type": "Provenance",
+              "adapter": "fusion.f3d",
+              "attributes": {},
+              "confidence": 1.0,
+              "native_id": "355",
+              "spans": {
+                "$tuple": [
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 356,
+                    "offset": 44841,
+                    "record_kind": "DCA267ED-D615-4934-B64F-AD805E8003E2",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  }
+                ]
+              }
+            },
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.sketch.primitive",
+            "entity_id": "",
+            "message": "Unsupported Fusion sketch curve state",
+            "provenance": {
+              "$type": "Provenance",
+              "adapter": "fusion.f3d",
+              "attributes": {},
+              "confidence": 1.0,
+              "native_id": "358",
+              "spans": {
+                "$tuple": [
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 356,
+                    "offset": 45477,
+                    "record_kind": "DCA267ED-D615-4934-B64F-AD805E8003E2",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  }
+                ]
+              }
+            },
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.sketch.primitive",
+            "entity_id": "",
+            "message": "Unsupported Fusion sketch curve state",
+            "provenance": {
+              "$type": "Provenance",
+              "adapter": "fusion.f3d",
+              "attributes": {},
+              "confidence": 1.0,
+              "native_id": "361",
+              "spans": {
+                "$tuple": [
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 356,
+                    "offset": 46113,
+                    "record_kind": "DCA267ED-D615-4934-B64F-AD805E8003E2",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  }
+                ]
+              }
+            },
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.sketch.primitive",
+            "entity_id": "",
+            "message": "Unsupported Fusion sketch curve state",
+            "provenance": {
+              "$type": "Provenance",
+              "adapter": "fusion.f3d",
+              "attributes": {},
+              "confidence": 1.0,
+              "native_id": "362",
+              "spans": {
+                "$tuple": [
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 356,
+                    "offset": 46469,
+                    "record_kind": "DCA267ED-D615-4934-B64F-AD805E8003E2",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  }
+                ]
+              }
+            },
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/3",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.unsupported",
+            "entity_id": "fusion-feature-35-370",
+            "message": "Fusion distance Extrude requires the NewBody operation",
+            "provenance": {
+              "$type": "Provenance",
+              "adapter": "fusion.f3d",
+              "attributes": {},
+              "confidence": 1.0,
+              "native_id": "370",
+              "spans": {
+                "$tuple": [
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 471,
+                    "offset": 48327,
+                    "record_kind": "DD405BC2-D673-44F0-8833-5CB2A1C186C7",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  },
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 216,
+                    "offset": 49966,
+                    "record_kind": "4BD53E5A-0B3E-45E5-AE8B-02044306485A",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  },
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 89,
+                    "offset": 50322,
+                    "record_kind": "0D57BD2F-D09B-43FC-AD57-1E89A118C453",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  }
+                ]
+              }
+            },
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/4",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/5",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/6",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/7",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "/feature_timeline/$tuple/3/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "/feature_timeline/$tuple/4/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 913,
+        "records": 132,
+        "unresolved": 14
+      },
+      "directory": "8bc2612f53d7572737c5204ff4bb92bdfb17876291b9d3bed910a70231ad3028",
+      "document_bytes": 232231,
+      "document_sha256": "5a64273050e62c83dd5dba70c2517c17bf855c2dcb868f8a349608ee1cfbc9d1",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        null,
+        null,
+        null
+      ],
+      "fingerprint": "dfb9bc625aecbfc6457d37725920b5cf1794fb8593d630ee0709bff2b1964b2c",
+      "has_brep": false,
+      "neutral_bodies": 0,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearEditCount.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 658253,
+      "receipt_sha256": "17245a4dec097a31aec3d08f621130320eefca3cbe20a1e5cc96c8f2d268d5e1",
+      "source_sha256": "c1160dd07cf81d2cbebc59171dc0cd6dcac6af50340ee7a8e4c2bd480bfb023a",
+      "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.sketch.primitive",
+            "entity_id": "",
+            "message": "Unsupported Fusion sketch curve state",
+            "provenance": {
+              "$type": "Provenance",
+              "adapter": "fusion.f3d",
+              "attributes": {},
+              "confidence": 1.0,
+              "native_id": "355",
+              "spans": {
+                "$tuple": [
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 356,
+                    "offset": 45071,
+                    "record_kind": "DCA267ED-D615-4934-B64F-AD805E8003E2",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  }
+                ]
+              }
+            },
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.sketch.primitive",
+            "entity_id": "",
+            "message": "Unsupported Fusion sketch curve state",
+            "provenance": {
+              "$type": "Provenance",
+              "adapter": "fusion.f3d",
+              "attributes": {},
+              "confidence": 1.0,
+              "native_id": "358",
+              "spans": {
+                "$tuple": [
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 356,
+                    "offset": 45707,
+                    "record_kind": "DCA267ED-D615-4934-B64F-AD805E8003E2",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  }
+                ]
+              }
+            },
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.sketch.primitive",
+            "entity_id": "",
+            "message": "Unsupported Fusion sketch curve state",
+            "provenance": {
+              "$type": "Provenance",
+              "adapter": "fusion.f3d",
+              "attributes": {},
+              "confidence": 1.0,
+              "native_id": "361",
+              "spans": {
+                "$tuple": [
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 356,
+                    "offset": 46343,
+                    "record_kind": "DCA267ED-D615-4934-B64F-AD805E8003E2",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  }
+                ]
+              }
+            },
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/2",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.sketch.primitive",
+            "entity_id": "",
+            "message": "Unsupported Fusion sketch curve state",
+            "provenance": {
+              "$type": "Provenance",
+              "adapter": "fusion.f3d",
+              "attributes": {},
+              "confidence": 1.0,
+              "native_id": "362",
+              "spans": {
+                "$tuple": [
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 356,
+                    "offset": 46699,
+                    "record_kind": "DCA267ED-D615-4934-B64F-AD805E8003E2",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  }
+                ]
+              }
+            },
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/3",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.unsupported",
+            "entity_id": "fusion-feature-35-370",
+            "message": "Fusion distance Extrude requires the NewBody operation",
+            "provenance": {
+              "$type": "Provenance",
+              "adapter": "fusion.f3d",
+              "attributes": {},
+              "confidence": 1.0,
+              "native_id": "370",
+              "spans": {
+                "$tuple": [
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 471,
+                    "offset": 48557,
+                    "record_kind": "DD405BC2-D673-44F0-8833-5CB2A1C186C7",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  },
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 216,
+                    "offset": 50196,
+                    "record_kind": "4BD53E5A-0B3E-45E5-AE8B-02044306485A",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  },
+                  {
+                    "$type": "ProvenanceSpan",
+                    "length": 89,
+                    "offset": 50552,
+                    "record_kind": "0D57BD2F-D09B-43FC-AD57-1E89A118C453",
+                    "stream": "FusionAssetName[Active]/FusionDesignSegmentType1/BulkStream.dat"
+                  }
+                ]
+              }
+            },
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/4",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/5",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/6",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.extrude.body_unsupported",
+            "entity_id": "",
+            "message": "Fusion history contains active modeling outside independent solid Extrudes and Revolves",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/7",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "/feature_timeline/$tuple/2/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "/feature_timeline/$tuple/3/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "/feature_timeline/$tuple/4/definition",
+          "reason": "missing_feature_definition"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 73323,
+        "records": 223,
+        "unresolved": 1
+      },
+      "directory": "95cbed9d46a5ba7daf290fa2b9366cf884cb793d849aa639e898e96bc4b3b94b",
+      "document_bytes": 3591055,
+      "document_sha256": "44b9a295798693169f0d076aea57ddc7afe99398618bc873d0df377154c5fa94",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        "BoundScale"
+      ],
+      "fingerprint": "bb143c0b4ed1fc2305d75dfdc53f1a97a25d6d45acac72f904d9a9da6338dbe2",
+      "has_brep": true,
+      "neutral_bodies": 1,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d",
+      "reader_mode": "strict",
+      "receipt_bytes": 15601324,
+      "receipt_sha256": "e29e51bf49a272e3ae81b0ca5c3ed908beb257a5968eba64326f0edd923bb931",
+      "source_sha256": "e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d",
+      "strict_rejection": null,
+      "unresolved": [
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fields": 1242,
+        "records": 225,
+        "unresolved": 5
+      },
+      "directory": "2122bb33238b9e4e87c655723cad4b18c72bf871544e261a7b13565841398305",
+      "document_bytes": 164279,
+      "document_sha256": "2d94bc4c494047d8d15556f791b2aacd88bcd21265488b94d9aa7b3d6bbb7336",
+      "feature_definitions": [
+        null,
+        "DistanceExtrude",
+        "BoundScale"
+      ],
+      "fingerprint": "19a6a0e28bf5cb4e2b47efd0c7f8c39f6f5397666eac7132b5bba129acc340a0",
+      "has_brep": true,
+      "neutral_bodies": 1,
+      "outcome": "decoded",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d",
+      "reader_mode": "partial",
+      "receipt_bytes": 549957,
+      "receipt_sha256": "fcd26b9ac39ee823cd843a4ea56c83cfe3392e5b6655fd2a2b4b9334d1e1de42",
+      "source_sha256": "c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8",
+      "strict_rejection": "Native Scale strict projection retains unqualified bulk stream slack",
+      "unresolved": [
+        {
+          "path": "/brep_payloads/$tuple/0/data",
+          "reason": "retained_bytes_are_not_portable_semantics"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.assembly.unsupported",
+            "entity_id": "",
+            "message": "Fusion MetaStream count exceeds limit",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/0",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "diagnostic": {
+            "$type": "Diagnostic",
+            "attributes": {},
+            "code": "fusion.history.partial",
+            "entity_id": "",
+            "message": "Fusion history projection covers ordering, numeric parameters, supported plane frames, a subset of sketch geometry and constraints, and supported Extrude and Revolve definitions and solids. Additional feature definitions, bodies, and assemblies require further decoding.",
+            "provenance": null,
+            "severity": {
+              "$enum": "Severity",
+              "value": "warning"
+            }
+          },
+          "path": "/diagnostics/$tuple/1",
+          "reason": "reader_diagnostic"
+        },
+        {
+          "path": "",
+          "reason": "independent_source_inventory_and_native_acceptance_unavailable"
+        },
+        {
+          "path": "",
+          "reason": "strict_reader_rejected_partial_reader_used",
+          "strict_rejection": "Native Scale strict projection retains unqualified bulk stream slack"
+        }
+      ]
+    }
+  ],
+  "full18_counts": {
+    "assets": 18,
+    "decoded": 18,
+    "partial": 16,
+    "reader_error": 0,
+    "rejected": 0,
+    "strict": 2
+  },
+  "hole_cli_checks": {
+    "checks": "strict refusal, fresh committed-candidate manifest, existing-output preservation, explicit offline partial receipt/body/status boundary",
+    "command": [
+      "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/Convert/Integration/Fusion/Hole/HoleIntentCliTests.py"
+    ],
+    "cwd": "/private/tmp/KitCadSemanticDelivery20261204",
+    "evidence_origin": "unified exec transcript: three passed in19.28s",
+    "exit_code": 0,
+    "passed": 3,
+    "seconds": 19.28
+  },
+  "independent_evidence_checks": {
+    "all16partial_markers_retained": true,
+    "all18document_hashes_match_summary_and_receipt": true,
+    "all18receipt_source_manifest_sdk_hashes_match": true,
+    "all18typed_documents_validate": true
+  },
+  "native_acceptance": "not_established",
+  "new_native_calls": 0,
+  "pipeline_summary_sha256": "784567449703aefe8310015e91ea1c7c258cbec7c6466c70441b9f23129c9b82",
+  "portable_complete": false,
+  "raw_output_kept_external": true,
+  "raw_output_root": "/private/tmp/KitSemanticFull18B6ee20261204",
+  "remaining": "16 partial inputs and whole-family/heldout/native converted-output acceptance remain open; current source evidence changes require fresh checks after relocation",
+  "schema": 1,
+  "sdk_sources_sha256": "92630d29f07fda4dc3b48349b45b4704a5cf5ad07c1bd0a5e9eef0c4e6a41b6b",
+  "strict_inputs": [
+    "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+    "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d"
+  ]
+}

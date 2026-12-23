@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "scope_id": "A08c-MoveBody",
+  "owner": "/root/fix_sqlite_lock",
+  "base_revision": "f9b1a3c795501ab696c28af4475b58f89a80da97",
+  "source_state": "task-owned working tree; runtime hashes below are the freeze contract; commit follows",
+  "native_launched": false,
+  "decoder_executed": false,
+  "initial_failure": {
+    "passed": 0,
+    "failed": 3,
+    "pytest_seconds": 7.37,
+    "reason": "Move AccessSelections requires ModelDoc2 rather than IModelDoc2; explicit cast repaired"
+  },
+  "process_proofs": [
+    {
+      "report_name": "MoveBodyFirstProof20261205Repair.xml",
+      "sha256": "31bc348d65f3c0ffce08b8b43a8ef2613e96da365dcaab933250c9de926a62e0",
+      "passed": 3,
+      "pytest_seconds": 9.14
+    },
+    {
+      "report_name": "MoveBodyCompatibility20261205.xml",
+      "sha256": "a1ef9335cffacc5c771882297237d76d56eef33e3c8525ccf75c31af3c7f57aa",
+      "passed": 158,
+      "pytest_seconds": 214.56
+    },
+    {
+      "report_name": "MoveBodyFinalCompile20261205.xml",
+      "sha256": "89ab1ab1e8a184e1427acfb4eb765651edfe595986901b7588cd00b7e7eb7d57",
+      "passed": 3,
+      "pytest_seconds": 8.72
+    }
+  ],
+  "compatibility_final_delta": {
+    "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+    "before_sha256": "0d1d82cec0138ec3eac75ce93207ce502ad6cac97edf8f68e3b9e77c16146026",
+    "after_sha256": "2c82c7549ad2d2c4a427a1567825d2e3f3c800b4e85356ebbc4db3562d828bfc",
+    "change": "strict move-only basis/direction/variant/parameter/native-binding guard added after compatibility; final three compiler-selector process checks passed afterward",
+    "freeze_after_sha256": "9f723903ef8e7a09395c70da8c7f793235bc67b65531c510413165debdfd787c"
+  },
+  "runtime_sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "sha256": "2e9f249f54e31f5e85dde9124f2b9c789c979d2584cdc5d3a70834c8f50a96f5"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedMove.py",
+      "sha256": "ce87359f5a8349de698b7139fcb85426ad6623c8a841ec7f8ac869a542978c48"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "sha256": "28ebb26f9a7eb00aafddf0c342d47b2185e267d8d60da5fc45b625fed01d5b26"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "sha256": "6148c5438ad0642c2af626c7002c49127890da35640681d7284fa79975f5d06c"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py",
+      "sha256": "62249adc64cb4e0e36a9839df33456fa804e51e1840f1fa7aa19a63d308b6a79"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramOps.py",
+      "sha256": "d0bfd3f4129f6d486179c5e5f6c691a71a2adaadc568c15c512774552971f1fe"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "sha256": "310656751ca2eef9d542f502a4b8f2b1a24d7a5a6c1aaeed24380b7d1443fa1a"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckMove.py",
+      "sha256": "f9222e5e2e8ec649a7ee8870be886321395aef65c820debba24912f4ea97b93b"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "sha256": "9f723903ef8e7a09395c70da8c7f793235bc67b65531c510413165debdfd787c"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/MoveSelectorProbe.ps1",
+      "sha256": "3bb676799ff68fa65e26d902adeb92c3b6da862a2f2e9668a119d7b2ba2d1e39"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "sha256": "663194b3c6e2d714050124239ebfbd93bebee0f80fcdb204b085aa80fb485509"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "sha256": "6e29361014c7f9f5bee2567aaef19a69ec65e6f551bf3dc5328c1eea07f8e92e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "sha256": "697c36ad4ced812afacdc5c5fdda5311fa38016e29a572b84859ff3fad3ba6e3"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "8515ea3a0e0dc2c02af02fd4ce8af01da1ad0961ee826ffbc1f416510cc982dd"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+      "sha256": "e74346e47913ce06aff5772ff6d7935bf98f0e6f4b79bc97ab5802b7b6032158"
+    }
+  ],
+  "compiler": {
+    "wrapper": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1",
+    "wrapper_sha256": "fec230a393265a942624a83d848799a41f01d7a593c3674dd15dcfe6614b7383",
+    "interop_sha256": "423c0fd109006a13700a7b4703b56200ccde38552c96c327af371921408d7477",
+    "executable_sha256": "200ac2597814daaead89c1de698a45341850fa2fe0d8c094debb316009e7ea7f",
+    "vendor_files_copied": false,
+    "references": [
+      "SolidWorks.Interop.sldworks.dll",
+      "System.Core.dll",
+      "System.Web.Extensions.dll"
+    ]
+  },
+  "cases_sha256": "a509829611394f8c1518a3598998bcbba8dc5800264dc192cd7790863cad7212",
+  "written_recipe_sha256": "e12a6a225be01c86f8872db32ff1c1bf2f584215c6aaae9123290f1f9d80eda6",
+  "unfinished": [
+    "native creation/edit/restore/fresh-reopen/healthy controls",
+    "rotation/copy/other axes/arbitrary seeds",
+    "portable semantics and product CAD acceptance",
+    "current-head remote CI/configured review",
+    "merge-group acceptance"
+  ],
+  "runtime_sources_at_execution": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "sha256": "a9255770bd4d37a860e1ba03edc2bea3e5cebea33f82d6746587c4cf5ad0b974"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedMove.py",
+      "sha256": "65386b42431cf4b9f9dfeaa2d9d9ffc906c95f5428e815492dd27a5b5d7d36b8"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "sha256": "61fe0dc71feb1b293683d214462cc08b17abd63f59b10248f910e0aa3ed1f2bb"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "sha256": "3c22a8776779d1d89a3693c98216a8367aece9b8e99a3d3e063e323bba18f632"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py",
+      "sha256": "1e02a3b9a838c182cbb52162bca1c7e64e937c44b08ede3c2210c52197f37229"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramOps.py",
+      "sha256": "c80f56ba3d6ef7ec4f64527d1cffcda1fc37181947a9f8c9a73d901dd7032058"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "sha256": "f54853777415374cb2b418c9acc8fc09f8ad3c7f44cf9228c8e49c9b8d9c21d0"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckMove.py",
+      "sha256": "2f42bf42900d3a47536d26f11540045d986bcc14782cd0d2e2ed26836037979e"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "sha256": "2c82c7549ad2d2c4a427a1567825d2e3f3c800b4e85356ebbc4db3562d828bfc"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/MoveSelectorProbe.ps1",
+      "sha256": "fda46bbb69f400a175e14ae015021985c0c686cb4a4500e2361019171b6def4a"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "sha256": "ea4a7ac19ae233c6b69bd62a1401178acadafca77e30d54e71b3de341f83c35d"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "sha256": "9b8694aa54e2711009178303f5b6d2ba0fefab241716bd64e7d2bd1ad6fa97fd"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "sha256": "ba2dfa659c8913afdca79b0b9f704b9954e15ad1ce088cf9abbde31d63342008"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "sha256": "4471b127ff04ee96eb4c49ede11fb86271109f963ac0bd1416399acd3b869185"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MoveProgram.cs",
+      "sha256": "ff55c5f9d03750cfa514215195b868e06c45832122f0290b6fbda1721a073ae0"
+    }
+  ],
+  "source_normalization": "After all process checks, task-owned text was canonicalized from CRLF to LF for exact Git/source-pin agreement. Execution and freeze hashes are retained separately; source semantics were unchanged.",
+  "runtime_commit": "314d3dcc2d55f4cac18235c05dd894b9046417af",
+  "freeze_validation": "Every runtime source byte matches the committed Git blob and its freeze hash; pre-existing planning inputs are semantically unchanged after removing the single task/link addition."
+}

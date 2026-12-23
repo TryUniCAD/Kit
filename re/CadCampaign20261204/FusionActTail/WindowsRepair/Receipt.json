@@ -1,0 +1,28 @@
+{
+  "cause": "str(relative Windows Path) yielded backslash keys while accepted PINS uses canonical slash keys",
+  "change": "as_posix at the initial relative source census key and imported_helper_sources key/lookup; no hash, guard or accepted source change",
+  "checks": {
+    "AST_parse": true,
+    "Black": true,
+    "Windows_and_POSIX_relative_key_example_equal": true,
+    "exact_expected_AST_difference_only": true,
+    "original39_archive_audit_report_identical_after_new_stage": true,
+    "original_manifest_paths_and_direct_tool_roster_unchanged": true
+  },
+  "corrected_script_sha256": "75a1a2d106835897e0a6569b1544afbe7c7e22b141f580b81eca2e09b742672c",
+  "failed_native_attempt": {
+    "failure": "native helper source pins differ",
+    "job_id": "87da6e6836e6099360636061739d064c",
+    "process_id": 39528,
+    "source": "root handoff; root independently verified native git57 and four source pins/control hash",
+    "stage": "before healthy controls, documents or exports"
+  },
+  "native_execution_by_child": false,
+  "native_retry_status": "root-owned pending",
+  "original_audit_report_sha256": "4cd43696a43c923b51b4a86c01024426f8df80868cf6a7c2ab3d81341b7f3a8e",
+  "original_script_sha256": "377f535f6cfdf50063e1ea4f069e9d0fdcfa09800ba3887b0dffe2bc3ef94dd1",
+  "schema": 1,
+  "stage": "windows-key-normalization-repair",
+  "strict_move_edit_qualified": false,
+  "task_id": "CadCampaignFusionActTail"
+}

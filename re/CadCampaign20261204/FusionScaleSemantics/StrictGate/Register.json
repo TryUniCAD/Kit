@@ -1,0 +1,80 @@
+{
+  "assignee": "jdharcourt",
+  "bounded_local_verification_complete": true,
+  "branch": "feat/cad-decoding-campaign-20261204-1144",
+  "central_planning_sync": "root owns",
+  "completed_features": 0,
+  "delivery_pr": null,
+  "dependencies": [
+    "accepted saved Scale schema and target-style selection at7a1b24503279f8e6308775fd384f4e2b61ce03e6",
+    "unchanged actual seed and asset annotation contracts",
+    "complete baseline schema/per-entity/auxiliary guards",
+    "edited ACT2 tail remains an explicit refusal"
+  ],
+  "documentation_paths": [
+    "Documentation/Changes/Conversion/Fusion/History/FusionStrictScaleBaseline.md",
+    "Documentation/Gotchas/Conversion/Fusion/History/ScaleOriginCacheDoesNotIdentifySelection.md",
+    "Documentation/Reference/Research/FusionResearchReader.md"
+  ],
+  "exit_condition": "strict baseline public SDK/CLI result only after complete per-entity graph+auxiliary proof; exact edited ACT-tail refusal; real archive/process negative and compatibility/policy evidence; writer/native conversion stays unclaimed",
+  "feature_scope": "fusion:api:adsk.fusion.ScaleFeature",
+  "integration_cases_passed": 91,
+  "integration_paths": [
+    "tests/Convert/Formats/FusionCodec/Entities/ScaleSchemaTests.py",
+    "tests/Convert/Integration/Fusion/Scale/AlterScaleField.py",
+    "tests/Convert/Integration/Fusion/Scale/ScaleArchiveTests.py",
+    "tests/Convert/Integration/Fusion/Scale/ScaleCliTests.py",
+    "tests/Convert/Integration/Fusion/Scale/ScaleContradictionCases.py"
+  ],
+  "legacy_partial_comparisons": 114,
+  "native_calls": 0,
+  "native_resource": "none; root owns oracle",
+  "owner": "/root/sw_semantic_correlate",
+  "parent": "CadCampaign20261204",
+  "parent_live_claim": "root recorded ActiveWork under already claimed ScaleFeature; native project remains root-owned InProgress",
+  "pending_path_proposals": [],
+  "phase": "handoff_root_review",
+  "policy_checks_passed": [
+    "Black",
+    "Pyright",
+    "strict targeted Mypy",
+    "steering"
+  ],
+  "production_paths": [
+    "src/convert/adapters/Fusion/Native/Scales/CheckScaleAux.py",
+    "src/convert/adapters/Fusion/Native/Scales/CheckScaleCache.py",
+    "src/convert/adapters/Fusion/Native/Scales/CheckScaleDeps.py",
+    "src/convert/adapters/Fusion/Native/Scales/CheckScaleMass.py",
+    "src/convert/adapters/Fusion/Native/Scales/CheckScaleNodes.py",
+    "src/convert/adapters/Fusion/Native/Scales/CheckScalePlane.py",
+    "src/convert/adapters/Fusion/Native/Scales/CheckScaleSchema.py",
+    "src/convert/adapters/Fusion/Native/Scales/ProjectScale.py",
+    "src/convert/adapters/Fusion/Native/Scales/ReadScaleCenter.py",
+    "src/convert/adapters/Fusion/Native/Scales/ReadScaleGraph.py",
+    "src/convert/adapters/Fusion/Native/Scales/ReadScaleOrigin.py",
+    "src/convert/adapters/Fusion/Native/Scales/ReadScaleParams.py",
+    "src/convert/adapters/Fusion/Native/Scales/ReadScaleScalar.py",
+    "src/convert/adapters/Fusion/Native/Scales/ReadScaleTarget.py",
+    "src/convert/adapters/Fusion/Native/Scales/ScaleGraphProof.py",
+    "src/convert/adapters/Fusion/Native/Scales/SelectScale.py",
+    "src/convert/adapters/Fusion/Native/Projection/ProjectVendor.py"
+  ],
+  "remaining": [
+    "root independent reproduction and commit acceptance",
+    "ACT tail semantics",
+    "same-family holdouts",
+    "wider scale/center/input/history profiles",
+    "native writer and target-application conversion acceptance"
+  ],
+  "report_sha256": "fd8f66b425301e5367c95b55c003885ea3fdee02f75f9bdab9c95e36d21707f6",
+  "runner": "OpenAI",
+  "source_window": "no stable SDK batch window active per root; preserve source if announced",
+  "status": "InProgress",
+  "strict_baseline_archives": 1,
+  "strict_edit_archives": 0,
+  "strict_native_comparisons": 53,
+  "task_id": "CadCampaignFusionStrictScale",
+  "tested_accepted_base_revision": "28eefad08d7b0c36e7791fa49651c379169820c0",
+  "tested_candidate": "17 exact production overlays and five exact test overlays; SourcePins + FrozenSourceCustody are authoritative",
+  "worktree": "/private/tmp/KitCadCampaign20261204-1144"
+}

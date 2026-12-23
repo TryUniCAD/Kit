@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "capture_source_revision": "c002199a9bd492c77eb3392940468f92bf7cc7a4",
+  "reader_source_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "files": [
+    {
+      "path": "Documentation/Changes/Research/Campaigns/SolidWorksFullGeometryInspection.md",
+      "sha256": "af86c2b80dbcd8ef82ed7ad3cf5a2608ce566c6f8ebac94b51eb220da63dc984",
+      "size_bytes": 1591
+    },
+    {
+      "path": "Documentation/Gotchas/Research/Workers/Verification/DesignOnlySolidWorksReadDoesNotRequestMass.md",
+      "sha256": "a7538beb966a9c9c37a9efb55cb05c29a03129992063520ec0d9bdea74b5de59",
+      "size_bytes": 1401
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksBossGeometry/Evidence/Report.json",
+      "sha256": "fcc28aac53531cfbcce946c3d9297e17e073d807e4d9547bbfdfbe56acf8f698",
+      "size_bytes": 606745
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksBossGeometry/Evidence/Summary.json",
+      "sha256": "5477437b50926ea95c560d9f7725d5d00e850e61c9f19fa8e31384c445e19c49",
+      "size_bytes": 1484
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksBossGeometry/InputScope.json",
+      "sha256": "29db51f4cc4287edeb2be8c56051348c5fb856edf6d13f5f245470bbaae0eae9",
+      "size_bytes": 29349
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksBossGeometry/README.md",
+      "sha256": "fefd856ebdacb74a9685db17797e898c73a14cae8706ee1d537d9a4dc834cc34",
+      "size_bytes": 4464
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksBossGeometry/ReaderPins.json",
+      "sha256": "afd4b4c4479d3ffee7d99d5d79cafc1541b1b11726d4db3a51c7be0d7884f755",
+      "size_bytes": 664803
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksBossGeometry/Register.json",
+      "sha256": "d1837f50042fa01023440dd019d30796e32ad1c1730d28299cf5929b23a0dfc2",
+      "size_bytes": 1558
+    },
+    {
+      "path": "re/CadCampaign20261204/SolidWorksBossGeometry/VerifyGeometry.py",
+      "sha256": "a656c6edc954da7f057faea6cf97ebea6441387d843f2e49fefd2435754b0116",
+      "size_bytes": 14147
+    }
+  ],
+  "raw_native_cad_files_published": false,
+  "native_jobs": 0,
+  "fully_decoded_features": 0
+}

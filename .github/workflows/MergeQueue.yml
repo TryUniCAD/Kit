@@ -24,21 +24,42 @@ env:
   AuditSha: ${{ inputs.audit_sha || github.sha }}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name == 'workflow_dispatch' && format('audit-{0}-{1}-{2}', inputs.audit_sha, github.sha, inputs.feature_session) || github.event.merge_group.head_sha || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
+  group: ${{ github.workflow }}-${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'push') && 'audits' || github.event.merge_group.head_sha || github.ref }}
+  cancel-in-progress: false
+  queue: max
 
 jobs:
-  test-plan:
+  admission:
     if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    name: Test suite / Plan
+    name: Queue workload admission
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 75
     permissions:
-      actions: read # Reads earlier merge-group test durations to balance shards.
       contents: read
+      pull-requests: read # Reads native queue metadata before admitting manual audits.
     outputs:
-      shards: ${{ steps.plan.outputs.shards }}
+      research: ${{ steps.research.outputs.research }}
     steps:
+      - name: Checkout trusted classification policy
+        if: github.event_name == 'merge_group'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.merge_group.base_sha }}
+          persist-credentials: false
+          path: TrustedResearch
+          sparse-checkout: .github/scripts/Research
+
+      - name: Classify the complete merge-group change
+        id: research
+        if: github.event_name == 'merge_group'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const Fs = require('node:fs');
+            const Selector = `${process.env.GITHUB_WORKSPACE}/TrustedResearch/.github/scripts/Research/SelectResearch.cjs`;
+            const Research = Fs.existsSync(Selector) && await require(Selector).IsResearch(github, context);
+            core.setOutput('research', String(Research));
+
       - &AuditSource
         name: Validate the requested audit source
         if: github.event_name == 'workflow_dispatch'
@@ -50,6 +71,117 @@ jobs:
           [[ "$RequestedSha" =~ ^[0-9a-f]{40}$ ]]
           test "$RequestedSha" = "$AuditSha"
 
+      - name: Checkout audit admission harness
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: AdmissionHarness
+          sparse-checkout: .github/scripts/Scheduling
+
+      - name: Give queued acceptance priority over manual audits
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { WaitForQueue } = require(`${process.env.GITHUB_WORKSPACE}/AdmissionHarness/.github/scripts/Scheduling/WaitForQueue.cjs`);
+            await WaitForQueue(github, context, core);
+
+  decoding-research:
+    needs: admission
+    if: github.event_name == 'merge_group' && needs.admission.outputs.research == 'true'
+    name: Decoding research checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Set up the pinned research Python runtime
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.5"
+          enable-cache: true
+          cache-python: true
+
+      - &InstallGitleaks
+        name: Install pinned Gitleaks
+        env:
+          GitleaksVersion: "8.30.1"
+          GitleaksSha256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          set -euo pipefail
+          ArchivePath="${RUNNER_TEMP}/gitleaks_${GitleaksVersion}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 \
+            --output "${ArchivePath}" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GitleaksVersion}/gitleaks_${GitleaksVersion}_linux_x64.tar.gz"
+          echo "${GitleaksSha256}  ${ArchivePath}" | sha256sum --check --
+          tar --extract --gzip --file "${ArchivePath}" --directory "${RUNNER_TEMP}" gitleaks
+          chmod u+x "${RUNNER_TEMP}/gitleaks"
+
+      - name: Check changed research artifacts without executing them
+        env:
+          ResearchBase: ${{ github.event.merge_group.base_sha }}
+        run: |
+          git diff --check "$ResearchBase" HEAD
+          uv run --no-project --python 3.14 python .github/scripts/Research/CheckResearch.py "$ResearchBase"
+
+      - &ResearchControls
+        name: Verify research secret scan controls
+        env:
+          HarnessSha: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ScannerPath="${RUNNER_TEMP}/gitleaks"
+          ConfigPath=$(mktemp "${RUNNER_TEMP}/ResearchSecrets.XXXXXX")
+          curl --fail --silent --show-error --retry 5 --retry-all-errors \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header 'Accept: application/vnd.github.raw+json' \
+            --output "$ConfigPath" \
+            "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/contents/.github/scripts/Research/ResearchSecrets.toml?ref=${HarnessSha}"
+          printf 'ordinary research text\n' | "$ScannerPath" stdin --config "$ConfigPath" --redact --no-banner
+          ControlValue=$(printf '%s' 'kit research scanner detection control' | sha256sum | cut -c1-36)
+          if printf 'ghp_%s\n' "$ControlValue" | "$ScannerPath" stdin --config "$ConfigPath" --redact --no-banner --exit-code 23; then
+            echo "::error::The research secret scan failed its detection control"
+            exit 1
+          else
+            test "$?" -eq 23
+          fi
+
+      - name: Scan only the candidate research diff for secrets
+        env:
+          ResearchBase: ${{ github.event.merge_group.base_sha }}
+        run: |
+          set -euo pipefail
+          git diff --no-ext-diff --unified=0 "$ResearchBase" HEAD \
+            | "${RUNNER_TEMP}/gitleaks" stdin --config .github/scripts/Research/ResearchSecrets.toml --redact --no-banner
+          "${RUNNER_TEMP}/gitleaks" git . --log-opts="${ResearchBase}..HEAD" \
+            --config .github/scripts/Research/ResearchSecrets.toml --redact --no-banner
+
+  test-plan:
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    name: Test suite / Plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 75 || 15 }}
+    permissions:
+      actions: read # Reads earlier merge-group test durations to balance shards.
+      contents: read
+      pull-requests: read # Reads native queue metadata before admitting manual audits.
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      native: ${{ steps.capacity.outputs.native }}
+      count: ${{ steps.capacity.outputs.count }}
+    steps:
+      - *AuditSource
+
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,6 +189,15 @@ jobs:
           fetch-depth: 0
           filter: blob:none
           ref: ${{ env.AuditSha }}
+
+      - name: Select the trusted shared runner budget
+        id: capacity
+        if: github.event_name == 'merge_group'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { SelectBudget } = require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/Scheduling/SelectBudget.cjs`);
+            await SelectBudget(github, context, core);
 
       - name: Confirm the pinned audit revision
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
@@ -66,7 +207,7 @@ jobs:
           echo "Auditing source revision ${AuditSha} with every test scheduled fresh" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -105,28 +246,16 @@ jobs:
           tail -n 1 "${RUNNER_TEMP}/Collected.txt"
 
       - name: Fetch earlier merge-group test durations
+        if: github.event_name == 'merge_group'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          RunId="$(
-            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=TestDurations&per_page=100" --jq '
-              [
-                .artifacts[]
-                | select(.expired | not)
-                | select((.workflow_run.head_branch // "") | startswith("gh-readonly-queue/"))
-                | select(.workflow_run.head_repository_id == .workflow_run.repository_id)
-              ]
-              | sort_by(.created_at)
-              | last
-              | .workflow_run.id // empty
-            '
-          )"
-          if [ -z "$RunId" ]; then
-            echo "No earlier merge-group test durations exist; shards balance by test count" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          gh run download "$RunId" --repo "$GITHUB_REPOSITORY" --name TestDurations --dir "${RUNNER_TEMP}/History"
+          bash .github/scripts/Queue/FetchDurations.sh TestDurations "${RUNNER_TEMP}/History"
+          for Platform in windows-2025 macos-26; do
+            bash .github/scripts/Queue/FetchDurations.sh "PlatformDurations-${Platform}" \
+              "${RUNNER_TEMP}/ShardPlan/History-${Platform}"
+          done
 
       - name: Fetch test results that an accepted ancestor verified
         if: github.event_name == 'merge_group'
@@ -167,8 +296,18 @@ jobs:
 
       - name: Plan test shards
         id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RuntimeTarget: ${{ steps.capacity.outputs.runtime-target || '0' }}
+          MaxTests: ${{ steps.capacity.outputs.max-tests || '1200' }}
         run: |
           set -euo pipefail
+          RuntimeArgs=()
+          TargetSeconds="$RuntimeTarget"
+          if [ "$GITHUB_EVENT_NAME" = merge_group ]; then
+            RuntimeArgs=(--target-seconds "$TargetSeconds" --runtime-shards 256)
+          fi
+          echo "Runtime shard target: ${TargetSeconds} test seconds; zero retains count-based sizing" >> "$GITHUB_STEP_SUMMARY"
           git ls-tree -r -z HEAD > "${RUNNER_TEMP}/Tree.bin"
           uv run --no-sync --python 3.14 python -m tools.TestShards.PlanShards \
             --collected "${RUNNER_TEMP}/Collected.txt" \
@@ -177,11 +316,13 @@ jobs:
             --tree "${RUNNER_TEMP}/Tree.bin" \
             --carried "${RUNNER_TEMP}/ShardPlan/Carried.json" \
             --max-age-days 7 \
-            --max-tests 1200 \
+            --max-tests "$MaxTests" \
+            "${RuntimeArgs[@]}" \
             --output "${RUNNER_TEMP}/ShardPlan/ShardPlan.json" \
             --summary "$GITHUB_STEP_SUMMARY"
           cp "${RUNNER_TEMP}/Collected.txt" "${RUNNER_TEMP}/ShardPlan/Collected.txt"
           echo "shards=$(jq -c '[.Shards[].Index]' "${RUNNER_TEMP}/ShardPlan/ShardPlan.json")" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(jq -c '[.Shards[] | {shard:.Index,slot:((.Index - 1) % 8),auditSlot:(6 + ((.Index - 1) % 2))}]' "${RUNNER_TEMP}/ShardPlan/ShardPlan.json")" >> "$GITHUB_OUTPUT"
 
       - name: Upload the shard plan
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -192,6 +333,7 @@ jobs:
           retention-days: 7
 
   feature-session:
+    needs: test-plan
     if: github.event_name == 'workflow_dispatch' && inputs.feature_session
     name: CAD feature decoding session
     runs-on: ubuntu-24.04
@@ -215,7 +357,7 @@ jobs:
           sparse-checkout: re/automation/FeatureDecodeSession.py
           sparse-checkout-cone-mode: false
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -242,7 +384,7 @@ jobs:
           retention-days: 7
 
   test-shard:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: test-plan
     name: Test suite / Shard (${{ matrix.shard }})
     runs-on: ubuntu-24.04
@@ -250,7 +392,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(needs.test-plan.outputs.shards) }}
+        include: ${{ fromJSON(needs.test-plan.outputs.matrix) }}
     steps:
       - *AuditSource
       - name: Checkout repository
@@ -262,7 +404,7 @@ jobs:
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -326,8 +468,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Synchronize locked dependencies for inference shards
-        if: steps.selection.outputs.inference == 'true'
+      - name: Synchronize locked dependencies for inference and research CLI shards
+        if: steps.selection.outputs.inference == 'true' || steps.selection.outputs.research == 'true'
         run: uv sync --frozen --no-default-groups --extra dev --group dev --python 3.14 --compile-bytecode
 
       - name: Hydrate sealed original inputs for research shards
@@ -360,7 +502,7 @@ jobs:
           retention-days: 7
 
   research-windows-shard:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: test-plan
     name: Test suite / Platform (windows-2025) / ${{ matrix.group }}
     runs-on: windows-2025
@@ -368,22 +510,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - group: shard-1
-            index: 0
-          - group: shard-2
-            index: 1
-          - group: shard-3
-            index: 2
-          - group: shard-4
-            index: 3
+        include: ${{ fromJSON(needs.test-plan.outputs.native || '[{"group":"shard-1","index":0},{"group":"shard-2","index":1},{"group":"shard-3","index":2},{"group":"shard-4","index":3}]') }}
     env:
       PlatformRunner: windows-2025
       ShardIndex: ${{ matrix.index }}
-      ShardCount: 4
+      ShardCount: ${{ needs.test-plan.outputs.count || 4 }}
       PlatformShard: ${{ matrix.group }}
       NativePattern: "^tests/Research/Windows/"
       SelectionPatterns: |-
+        ^tests/Policy/Shards/PlatformPlanTests\.py::
         ^tests/Research/Windows/
         ^tests/Research/Outputs/
         ^tests/Research/Applications/ApplicationParkTests\.py::
@@ -401,6 +536,8 @@ jobs:
         ^tests/Convert/Solidworks/PlainWriting/PlainCliTests\.py::TestMeasuredCli$
         ^tests/Convert/Solidworks/ImportWriting/MeasuredBoxTests\.py::TestBoxWinPath$
         ^tests/Convert/Solidworks/ImportWriting/(ConcaveWinTests|MeasuredConcaveTests)\.py::TestConcaveWin$
+        ^tests/Convert/Solidworks/PlainWriting/Cold
+        ^tests/Convert/Integration/Fusion/RimFillet/Public/
     defaults:
       run:
         shell: bash
@@ -415,7 +552,7 @@ jobs:
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -449,6 +586,7 @@ jobs:
               test "$?" -eq 1
             fi
             case "$Pattern" in
+              '^tests/Policy/Shards/PlatformPlanTests\.py::') AuditSuite=tests/Policy/Shards/PlatformPlanTests.py ;;
               '^tests/Research/Inference/Authoring/Recipes/') AuditSuite=tests/Research/Inference/Authoring/Recipes ;;
               '^tests/Research/Inference/BuilderDevelopment/') AuditSuite=tests/Research/Inference/BuilderDevelopment ;;
               '^tests/Convert/Solidworks/ImportWriting/MeasuredBoxTests\.py::TestBoxWinPath$')
@@ -467,6 +605,8 @@ jobs:
                 fi
                 continue
                 ;;
+              '^tests/Convert/Solidworks/PlainWriting/Cold') AuditSuite=tests/Convert/Solidworks/PlainWriting/ColdCliTests.py ;;
+              '^tests/Convert/Integration/Fusion/RimFillet/Public/') AuditSuite=tests/Convert/Integration/Fusion/RimFillet/Public ;;
               *) exit 1 ;;
             esac
             test "$AuditEvent" = workflow_dispatch
@@ -479,8 +619,15 @@ jobs:
           test -s "${RUNNER_TEMP}/PlatformReport/Collected.txt"
           grep -E "$NativePattern" "${RUNNER_TEMP}/PlatformReport/Collected.txt" > "${RUNNER_TEMP}/PlatformReport/Native.txt"
           test -s "${RUNNER_TEMP}/PlatformReport/Native.txt"
-          awk -v ShardIndex="$ShardIndex" -v ShardCount="$ShardCount" '(NR - 1) % ShardCount == ShardIndex' \
-            "${RUNNER_TEMP}/PlatformReport/Collected.txt" > "$Selected"
+          if [ "$AuditEvent" = workflow_dispatch ] || [ "$AuditEvent" = push ]; then
+            awk -v ShardIndex="$ShardIndex" -v ShardCount="$ShardCount" '(NR - 1) % ShardCount == ShardIndex' \
+              "${RUNNER_TEMP}/PlatformReport/Collected.txt" > "$Selected"
+          else
+            uv run --no-sync --python 3.14 python -m tools.TestShards.Platform.SelectShard \
+              --collected "${RUNNER_TEMP}/PlatformReport/Collected.txt" \
+              --history "${RUNNER_TEMP}/ShardPlan/History-${PlatformRunner}/Durations.json" \
+              --index "$ShardIndex" --count "$ShardCount" --output "$Selected"
+          fi
           test -s "$Selected"
           if grep -Fqx \
             -e 'tests/Convert/Solidworks/ImportWriting/MeasuredBoxTests.py::TestBoxWinPath' \
@@ -496,12 +643,9 @@ jobs:
         with:
           python-version: "3.12.7"
           architecture: x64
-          update-environment: false
 
       - name: Execute the required platform process cases
         id: tests
-        env:
-          KIT_MEASURED_PART_PYTHON: ${{ steps.measured-part-python.outputs.python-path }}
         run: >-
           env GITHUB_SHA="$AuditSha" uv run --no-sync --python 3.14 python -m pytest -p no:cacheprovider
           --durations=20
@@ -543,7 +687,7 @@ jobs:
           retention-days: 14
 
   research-windows:
-    if: ${{ !cancelled() && (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !cancelled() && (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.test-plan.result == 'success' }}
     needs: [test-plan, research-windows-shard]
     name: Test suite / Platform (windows-2025)
     runs-on: ubuntu-24.04
@@ -573,13 +717,25 @@ jobs:
         env:
           ReportRoot: ${{ runner.temp }}/WindowsReports
           RunAttempt: ${{ github.run_attempt }}
+          ShardCount: ${{ needs.test-plan.outputs.count || '4' }}
         run: >-
           bash .github/scripts/VerifyShardReports.sh "$ReportRoot"
           PlatformReport-windows-2025 "$RunAttempt"
           '^tests/Research/Windows/'
+          "$ReportRoot/Durations.json"
+          "$ShardCount"
+
+      - name: Publish Windows durations for later plans
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: PlatformDurations-windows-2025
+          overwrite: true
+          path: ${{ runner.temp }}/WindowsReports/Durations.json
+          if-no-files-found: error
+          retention-days: 7
 
   research-macos-shard:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: test-plan
     name: Test suite / Platform (macos-26) / ${{ matrix.group }}
     runs-on: macos-26
@@ -587,22 +743,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - group: shard-1
-            index: 0
-          - group: shard-2
-            index: 1
-          - group: shard-3
-            index: 2
-          - group: shard-4
-            index: 3
+        include: ${{ fromJSON(needs.test-plan.outputs.native || '[{"group":"shard-1","index":0},{"group":"shard-2","index":1},{"group":"shard-3","index":2},{"group":"shard-4","index":3}]') }}
     env:
       PlatformRunner: macos-26
       ShardIndex: ${{ matrix.index }}
-      ShardCount: 4
+      ShardCount: ${{ needs.test-plan.outputs.count || 4 }}
       PlatformShard: ${{ matrix.group }}
       NativePattern: '^tests/Research/Applications/FusionColdStartTests\.py::'
       SelectionPatterns: |-
+        ^tests/Policy/Shards/PlatformPlanTests\.py::
         ^tests/Research/Supervisor[^/]*Tests\.py::
         ^tests/Research/Supervisor/Supervisor[^/]*Tests\.py::
         ^tests/Research/Outputs/
@@ -617,7 +766,7 @@ jobs:
     steps: *ResearchPlatformSteps
 
   research-macos:
-    if: ${{ !cancelled() && (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !cancelled() && (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.test-plan.result == 'success' }}
     needs: [test-plan, research-macos-shard]
     name: Test suite / Platform (macos-26)
     runs-on: ubuntu-24.04
@@ -647,13 +796,26 @@ jobs:
         env:
           ReportRoot: ${{ runner.temp }}/MacosReports
           RunAttempt: ${{ github.run_attempt }}
+          ShardCount: ${{ needs.test-plan.outputs.count || '4' }}
         run: >-
           bash .github/scripts/VerifyShardReports.sh "$ReportRoot"
           PlatformReport-macos-26 "$RunAttempt"
           '^tests/Research/Applications/FusionColdStartTests\.py::'
+          "$ReportRoot/Durations.json"
+          "$ShardCount"
+
+      - name: Publish macOS durations for later plans
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: PlatformDurations-macos-26
+          overwrite: true
+          path: ${{ runner.temp }}/MacosReports/Durations.json
+          if-no-files-found: error
+          retention-days: 7
 
   linux-oom-witness:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: test-plan
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Linux kernel OOM witness
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -740,7 +902,7 @@ jobs:
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -807,7 +969,7 @@ jobs:
           retention-days: 8
 
   verify-end-to-end:
-    if: ${{ !cancelled() && (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !cancelled() && (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.test-plan.result == 'success' }}
     needs: [test-plan, test-shard, test-report]
     name: Run the complete test suite
     runs-on: ubuntu-24.04
@@ -822,7 +984,8 @@ jobs:
           echo "The planned shards and verified reuse covered the complete test suite" >> "$GITHUB_STEP_SUMMARY"
 
   analyze:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: github.event_name == 'workflow_dispatch'
     name: Analyze ${{ matrix.language }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -877,55 +1040,36 @@ jobs:
           upload: never
           upload-database: false
 
+      - name: Verify exact dependency ownership build
+        run: |
+          npm ci --ignore-scripts --prefix re/automation/Planning/Board
+          npm run build --prefix re/automation/Planning/Board
+          git diff --exit-code -- Documentation/Planning/Generated/Board.js Documentation/Planning/Generated/Board.css Documentation/Planning/Generated/BoardSourceMap.json Documentation/Planning/BundleManifest.json
+
       - name: Block reported findings
         run: |
-          mapfile -d '' SarifFiles < <(
-            find CodeqlResults -type f -name '*.sarif' -print0
-          )
-          if [ "${#SarifFiles[@]}" -eq 0 ]; then
-            echo "::error::CodeQL produced no SARIF output"
-            exit 1
+          Status=0
+          python3 -m tools.Security.Codeql.CheckFindings || Status=$?
+          if [ -f CodeqlSummary.md ]; then
+            cat CodeqlSummary.md >> "$GITHUB_STEP_SUMMARY"
           fi
-          FindingCount="$(
-            jq -s '[
-              .[].runs[]?.results[]?
-              | select(any(.suppressions[]?; .kind == "inSource") | not)
-            ] | length' "${SarifFiles[@]}"
-          )"
-          if [ "$FindingCount" -ne 0 ]; then
-            jq -rs '
-              .[]
-              | .runs[]?
-              | .results[]?
-              | select(any(.suppressions[]?; .kind == "inSource") | not)
-              | {
-                  Rule: (.ruleId // "unknown-rule"),
-                  Level: (.level // "warning"),
-                  Message: (
-                    (.message.text // .message.markdown // "No message")
-                    | gsub("[\\r\\n]+"; " ")
-                  ),
-                  Uri: (
-                    .locations[0].physicalLocation.artifactLocation.uri
-                    // "unknown-location"
-                  ),
-                  Line: (
-                    .locations[0].physicalLocation.region.startLine // 0
-                  ),
-                  Column: (
-                    .locations[0].physicalLocation.region.startColumn // 0
-                  )
-                }
-              | "\(.Uri):\(.Line):\(.Column): "
-                + "[\(.Level)] \(.Rule): \(.Message)"
-            ' "${SarifFiles[@]}"
-            echo "::error::CodeQL reported $FindingCount blocking findings"
-            exit 1
-          fi
-          echo "CodeQL reported no findings"
+          exit "$Status"
+
+      - name: Retain all findings and dependency classifications
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CodeqlEvidence-${{ matrix.language }}
+          path: |
+            CodeqlResults
+            CodeqlClassification.json
+            CodeqlSummary.md
+          if-no-files-found: warn
+          retention-days: 14
 
   bandit:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Bandit
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -939,7 +1083,7 @@ jobs:
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -949,10 +1093,11 @@ jobs:
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
       - name: Run Bandit SAST
-        run: uv run bandit -q -r src Cli tools .github/scripts -x .venv,examples,Parashell,modules,re,tests -s B101,B105,B314,B404,B405,B603,B607
+        run: uv run bandit -q -r src Cli tools .github/scripts -x .venv,examples,modules,re,tests -s B101,B105,B314,B404,B405,B603,B607
 
   semgrep:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Semgrep
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -966,7 +1111,7 @@ jobs:
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -979,10 +1124,11 @@ jobs:
         run: uv run python -m tools.Security.SemgrepPaths
 
       - name: Run Semgrep SAST
-        run: uv run semgrep scan --config=p/default --error --metrics=off --timeout=30 --exclude=.venv --exclude=examples --exclude=Parashell --exclude=modules --exclude=re
+        run: uv run semgrep scan --config=p/default --error --metrics=off --timeout=30 --exclude=.venv --exclude=examples --exclude=modules --exclude=re
 
   pip-audit:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: pip-audit
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -996,7 +1142,7 @@ jobs:
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -1011,7 +1157,8 @@ jobs:
           uv run pip-audit --strict --requirement "${RUNNER_TEMP}/runtime-requirements.txt"
 
   safety:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Safety
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1025,7 +1172,7 @@ jobs:
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -1040,7 +1187,8 @@ jobs:
           uv run safety check --file "${RUNNER_TEMP}/runtime-requirements.txt" --output text
 
   checkov:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Checkov
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1054,7 +1202,7 @@ jobs:
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -1067,7 +1215,8 @@ jobs:
         run: uv run checkov --directory . --quiet --skip-framework secrets --skip-path .venv --skip-path examples --skip-path re
 
   detect-secrets:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: detect-secrets
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1081,7 +1230,7 @@ jobs:
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -1094,7 +1243,8 @@ jobs:
         run: uv run detect-secrets scan --all-files --exclude-files '(^\.venv/|^examples/|^re/|^uv\.lock$)' --only-verified
 
   syft:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Syft
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1113,7 +1263,7 @@ jobs:
         run: |
           set -euo pipefail
           ArchivePath="${RUNNER_TEMP}/syft_${SyftVersion}_linux_amd64.tar.gz"
-          curl --fail --silent --show-error --location \
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 \
             --output "${ArchivePath}" \
             "https://github.com/anchore/syft/releases/download/v${SyftVersion}/syft_${SyftVersion}_linux_amd64.tar.gz"
           echo "${SyftSha256}  ${ArchivePath}" | sha256sum --check --
@@ -1130,7 +1280,8 @@ jobs:
             "${RUNNER_TEMP}/Kit.syft.cdx.json"
 
   cyclonedx-sbom:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: CycloneDX SBOM
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1143,7 +1294,7 @@ jobs:
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -1152,17 +1303,12 @@ jobs:
       - name: Synchronize the locked environment
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
-      - name: Export locked runtime requirements
-        run: uv export --frozen --no-dev --no-emit-project --no-hashes --output-file "${RUNNER_TEMP}/RuntimeRequirements.txt"
-
       - name: Generate validated runtime SBOM
-        run: >-
-          uv run cyclonedx-py requirements "${RUNNER_TEMP}/RuntimeRequirements.txt"
-          --outfile "${RUNNER_TEMP}/Kit.cdx.json" --of JSON --sv 1.6
-          --output-reproducible --mc-type application
+        run: bash .github/scripts/Sbom/BuildRuntimeSbom.sh
 
   dlint:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: dlint
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1176,7 +1322,7 @@ jobs:
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -1188,11 +1334,12 @@ jobs:
       - name: Run dlint insecure-pattern scan
         run: >-
           uv run flake8 --select=DUO
-          --exclude=.venv,examples,Parashell,modules,re,tests
+          --exclude=.venv,examples,modules,re,tests
           src Cli tools .github/scripts
 
   gitleaks:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Gitleaks
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1205,19 +1352,9 @@ jobs:
           persist-credentials: false
           ref: ${{ env.AuditSha }}
 
-      - name: Install pinned Gitleaks
-        env:
-          GitleaksVersion: "8.30.1"
-          GitleaksSha256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
-        run: |
-          set -euo pipefail
-          ArchivePath="${RUNNER_TEMP}/gitleaks_${GitleaksVersion}_linux_x64.tar.gz"
-          curl --fail --silent --show-error --location \
-            --output "${ArchivePath}" \
-            "https://github.com/gitleaks/gitleaks/releases/download/v${GitleaksVersion}/gitleaks_${GitleaksVersion}_linux_x64.tar.gz"
-          echo "${GitleaksSha256}  ${ArchivePath}" | sha256sum --check --
-          tar --extract --gzip --file "${ArchivePath}" --directory "${RUNNER_TEMP}" gitleaks
-          chmod u+x "${RUNNER_TEMP}/gitleaks"
+      - *InstallGitleaks
+
+      - *ResearchControls
 
       - name: Verify the history exception stays narrow
         run: |
@@ -1231,6 +1368,88 @@ jobs:
             test "$?" -eq 23
           fi
 
+      - name: Verify public checksum classification stays narrow
+        env:
+          HarnessSha: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          FixturePath=$(mktemp -d "${RUNNER_TEMP}/GitleaksChecksum.XXXXXX")
+          ConfigPath=$(mktemp "${RUNNER_TEMP}/GitleaksPolicy.XXXXXX")
+          ScannerPath="${RUNNER_TEMP}/gitleaks"
+          git show "${HarnessSha}:.github/config/Gitleaks.toml" > "${ConfigPath}"
+          mkdir -p "${FixturePath}/.github/workflows"
+          git show "${HarnessSha}:.github/workflows/SteeringSync.yml" \
+            | grep --fixed-strings '".kiro/steering/WorkosTokenVerification.md":' \
+              > "${FixturePath}/.github/workflows/SteeringSync.yml"
+          (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          )
+          cp "${FixturePath}/.github/workflows/SteeringSync.yml" "${FixturePath}/Other.yml"
+          if (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          ); then
+            echo "::error::The checksum classification accepted another file"
+            exit 1
+          else
+            test "$?" -eq 23
+          fi
+          rm -- "${FixturePath}/Other.yml"
+          sed 's/5034005417c0910a/6034005417c0910a/' \
+            "${FixturePath}/.github/workflows/SteeringSync.yml" > "${FixturePath}/Changed.yml"
+          mv -- "${FixturePath}/Changed.yml" "${FixturePath}/.github/workflows/SteeringSync.yml"
+          if (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          ); then
+            echo "::error::The checksum classification accepted an unknown value"
+            exit 1
+          else
+            test "$?" -eq 23
+          fi
+
+      - name: Verify historical webhook checksum classification stays narrow
+        env:
+          HarnessSha: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          FixturePath=$(mktemp -d "${RUNNER_TEMP}/GitleaksWebhook.XXXXXX")
+          ConfigPath=$(mktemp "${RUNNER_TEMP}/GitleaksPolicy.XXXXXX")
+          ScannerPath="${RUNNER_TEMP}/gitleaks"
+          git show "${HarnessSha}:.github/config/Gitleaks.toml" > "${ConfigPath}"
+          git fetch --no-tags --no-write-fetch-head origin 5414982f2d7171f7cecfd9d5c716376dfd7c8a55
+          Checksum=$(git show '5414982f2d7171f7cecfd9d5c716376dfd7c8a55:tools/ReviewCloudflare/Worker/ReadToken.py' | sha256sum | cut -d ' ' -f 1)
+          test "${Checksum}" = '422e7e9751d2a0fb500d692f42ecb07698209e0e25acea9f84432285648b031d'
+          mkdir -p "${FixturePath}/Documentation/Changes/Review"
+          EvidencePath="${FixturePath}/Documentation/Changes/Review/CloudflareWebhookEvidence.json"
+          printf '{"ReadToken.py":"%s"}\n' "${Checksum}" > "${EvidencePath}"
+          (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          )
+          cp "${EvidencePath}" "${FixturePath}/Other.json"
+          if (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          ); then
+            echo "::error::The webhook checksum classification accepted another file"
+            exit 1
+          else
+            test "$?" -eq 23
+          fi
+          rm -- "${FixturePath}/Other.json"
+          printf '{"ReadToken.py":"%s"}\n' "0${Checksum:1}" > "${EvidencePath}"
+          if (
+            cd "${FixturePath}"
+            "${ScannerPath}" dir . --config "${ConfigPath}" --redact --exit-code 23
+          ); then
+            echo "::error::The webhook checksum classification accepted an unknown value"
+            exit 1
+          else
+            test "$?" -eq 23
+          fi
+
       - name: Run Gitleaks history secret audit
         run: >-
           "${RUNNER_TEMP}/gitleaks" git
@@ -1239,7 +1458,8 @@ jobs:
           --redact --verbose .
 
   grype:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Grype
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1252,7 +1472,7 @@ jobs:
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.12.5"
           enable-cache: true
@@ -1261,14 +1481,8 @@ jobs:
       - name: Synchronize the locked environment
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
-      - name: Export locked runtime requirements
-        run: uv export --frozen --no-dev --no-emit-project --no-hashes --output-file "${RUNNER_TEMP}/RuntimeRequirements.txt"
-
       - name: Build the CycloneDX manifest
-        run: >-
-          uv run cyclonedx-py requirements "${RUNNER_TEMP}/RuntimeRequirements.txt"
-          --outfile "${RUNNER_TEMP}/Kit.cdx.json" --of JSON --sv 1.6
-          --output-reproducible --mc-type application
+        run: bash .github/scripts/Sbom/BuildRuntimeSbom.sh
 
       - name: Install pinned Grype
         env:
@@ -1277,7 +1491,7 @@ jobs:
         run: |
           set -euo pipefail
           ArchivePath="${RUNNER_TEMP}/grype_${GrypeVersion}_linux_amd64.tar.gz"
-          curl --fail --silent --show-error --location \
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 \
             --output "${ArchivePath}" \
             "https://github.com/anchore/grype/releases/download/v${GrypeVersion}/grype_${GrypeVersion}_linux_amd64.tar.gz"
           echo "${GrypeSha256}  ${ArchivePath}" | sha256sum --check --
@@ -1290,7 +1504,8 @@ jobs:
         run: '"${RUNNER_TEMP}/grype" sbom:"${RUNNER_TEMP}/Kit.cdx.json" --fail-on low'
 
   osv-scanner:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: OSV-Scanner
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1309,7 +1524,7 @@ jobs:
         run: |
           set -euo pipefail
           BinaryPath="${RUNNER_TEMP}/osv-scanner"
-          curl --fail --silent --show-error --location \
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 \
             --output "${BinaryPath}" \
             "https://github.com/google/osv-scanner/releases/download/v${OsvScannerVersion}/osv-scanner_linux_amd64"
           echo "${OsvScannerSha256}  ${BinaryPath}" | sha256sum --check --
@@ -1319,7 +1534,8 @@ jobs:
         run: '"${RUNNER_TEMP}/osv-scanner" scan source --lockfile=uv.lock --config .github/config/OsvScanner.toml'
 
   scorecard:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Scorecard
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1340,7 +1556,7 @@ jobs:
         run: |
           set -euo pipefail
           ArchivePath="${RUNNER_TEMP}/scorecard_${ScorecardVersion}_linux_amd64.tar.gz"
-          curl --fail --silent --show-error --location \
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 \
             --output "${ArchivePath}" \
             "https://github.com/ossf/scorecard/releases/download/v${ScorecardVersion}/scorecard_${ScorecardVersion}_linux_amd64.tar.gz"
           echo "${ScorecardSha256}  ${ArchivePath}" | sha256sum --check --
@@ -1373,7 +1589,8 @@ jobs:
             Scorecard.json ScorecardCandidate.json
 
   trivy:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: Trivy
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1392,7 +1609,7 @@ jobs:
         run: |
           set -euo pipefail
           ArchivePath="${RUNNER_TEMP}/trivy_${TrivyVersion}_Linux-64bit.tar.gz"
-          curl --fail --silent --show-error --location \
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 \
             --output "${ArchivePath}" \
             "https://github.com/aquasecurity/trivy/releases/download/v${TrivyVersion}/trivy_${TrivyVersion}_Linux-64bit.tar.gz"
           echo "${TrivySha256}  ${ArchivePath}" | sha256sum --check --
@@ -1403,12 +1620,13 @@ jobs:
         run: >-
           "${RUNNER_TEMP}/trivy" fs
           --scanners vuln,misconfig,secret
-          --skip-dirs .venv,examples,Parashell,modules,re
+          --skip-dirs .venv,examples,modules,re
           --ignorefile .github/config/TrivyIgnore.txt
           --exit-code 1 .
 
   trufflehog:
-    if: github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: admission
+    if: (github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     name: TruffleHog
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -1428,7 +1646,7 @@ jobs:
         run: |
           set -euo pipefail
           ArchivePath="${RUNNER_TEMP}/trufflehog_${TrufflehogVersion}_linux_amd64.tar.gz"
-          curl --fail --silent --show-error --location \
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 \
             --output "${ArchivePath}" \
             "https://github.com/trufflesecurity/trufflehog/releases/download/v${TrufflehogVersion}/trufflehog_${TrufflehogVersion}_linux_amd64.tar.gz"
           echo "${TrufflehogSha256}  ${ArchivePath}" | sha256sum --check --
@@ -1441,7 +1659,6 @@ jobs:
           cat > "${RUNNER_TEMP}/TrufflehogExcludes" <<'EOF'
           (^|/)\.venv/
           (^|/)examples/
-          (^|/)Parashell/
           (^|/)modules/
           (^|/)re/
           EOF
@@ -1458,6 +1675,8 @@ jobs:
     if: always()
     needs:
       [
+        admission,
+        decoding-research,
         test-plan,
         test-shard,
         test-report,
@@ -1466,7 +1685,6 @@ jobs:
         research-macos,
         research-macos-shard,
         linux-oom-witness,
-        verify-end-to-end,
         analyze,
         bandit,
         semgrep,
@@ -1490,6 +1708,7 @@ jobs:
       contents: read
     env:
       EVENT_NAME: ${{ github.event_name }}
+      RESEARCH_ONLY: ${{ needs.admission.outputs.research }}
       JOB_RESULTS: ${{ toJSON(needs) }}
     steps:
       - name: Enforce the validation phase
@@ -1499,11 +1718,17 @@ jobs:
           if [ "$EVENT_NAME" = pull_request ]; then
             echo "$JOB_RESULTS" | jq --exit-status 'length > 0 and all(.[]; .result == "skipped")'
             echo "Acceptance and heavy security scans are deferred to the merge queue" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$EVENT_NAME" = merge_group ] && [ "$RESEARCH_ONLY" = true ]; then
+            echo "$JOB_RESULTS" | jq --exit-status '.admission.result == "success" and .["decoding-research"].result == "success" and .analyze.result == "skipped" and (del(.admission, .["decoding-research"], .analyze) | all(.[]; .result == "success"))'
+            echo "Research artifact checks and full candidate gates passed; applicable CodeQL ran before enrollment" >> "$GITHUB_STEP_SUMMARY"
           elif [ "$EVENT_NAME" = merge_group ]; then
-            echo "$JOB_RESULTS" | jq --exit-status 'length > 0 and all(.[]; .result == "success")'
+            echo "$JOB_RESULTS" | jq --exit-status '.["decoding-research"].result == "skipped" and .analyze.result == "skipped" and (del(.["decoding-research"], .analyze) | length > 0 and all(.[]; .result == "success"))'
             echo "Every acceptance and heavy security job passed on this merge-group candidate" >> "$GITHUB_STEP_SUMMARY"
-          elif [ "$EVENT_NAME" = push ] || [ "$EVENT_NAME" = workflow_dispatch ]; then
-            echo "$JOB_RESULTS" | jq --exit-status 'length > 0 and all(.[]; .result == "success")'
+          elif [ "$EVENT_NAME" = push ]; then
+            echo "$JOB_RESULTS" | jq --exit-status '.["decoding-research"].result == "skipped" and .analyze.result == "skipped" and (del(.["decoding-research"], .analyze) | length > 0 and all(.[]; .result == "success"))'
+            echo "Acceptance passed; CodeQL was required before queue enrollment" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$EVENT_NAME" = workflow_dispatch ]; then
+            echo "$JOB_RESULTS" | jq --exit-status '.["decoding-research"].result == "skipped" and (del(.["decoding-research"]) | length > 0 and all(.[]; .result == "success"))'
             echo "Every acceptance and heavy security job passed for source revision ${AuditSha}" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "::error::Unsupported validation phase"

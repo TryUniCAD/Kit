@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -9,6 +9,14 @@
 from math import isclose, radians
 
 from CaptureTools.Catalogue.SolidWorks.CheckProfile import ProfileWorld
+from CaptureTools.Catalogue.SolidWorks.CheckFillet import CheckFillet
+from CaptureTools.Catalogue.SolidWorks.CheckChamfer import CheckChamfer
+from CaptureTools.Catalogue.SolidWorks.CheckHole import CheckHole
+from CaptureTools.Catalogue.SolidWorks.CheckShell import CheckShell
+from CaptureTools.Catalogue.SolidWorks.CheckMove import CheckMove
+from CaptureTools.Catalogue.SolidWorks.CheckScale import CheckScale
+from CaptureTools.Catalogue.SolidWorks.CheckDraft import CheckDraft
+from CaptureTools.Catalogue.SolidWorks.CheckMirror import CheckMirror
 
 
 # operation identity must survive native saving rather than merely produce equivalent geometry
@@ -21,6 +29,30 @@ def CheckProgramOps(CaseValue, Observed):
         if Feature["name"] == "RecipeFeature"
     )
     Reading = Feature["operation"]
+    if Operation["kind"] == "mirror_body":
+        CheckMirror(Program, Feature, Observed)
+        return
+    if Operation["kind"] == "draft_neutral":
+        CheckDraft(Program, Feature)
+        return
+    if Operation["kind"] == "scale_body":
+        CheckScale(Program, Feature)
+        return
+    if Operation["kind"] == "move_body":
+        CheckMove(Program, Feature)
+        return
+    if Operation["kind"] == "shell":
+        CheckShell(Program, Feature)
+        return
+    if Operation["kind"] == "simple_hole":
+        CheckHole(Program, Feature, Observed)
+        return
+    if Operation["kind"] == "chamfer":
+        CheckChamfer(Program, Feature)
+        return
+    if Operation["kind"] == "fillet":
+        CheckFillet(Program, Feature)
+        return
     if (
         not isinstance(Reading, dict)
         or Reading["kind"] != Operation["kind"]
@@ -83,7 +115,10 @@ def CheckProgramOps(CaseValue, Observed):
             Numbers["angle2_rad"] = radians(Operation["angle2_deg"])
     if Operation["thin"] is not None:
         Thin = Operation["thin"]
-        Expected["thin_type"] = 2 if Thin["side"] == "midplane" else 0
+        ThinType = int(Operation["kind"] == "extrude" and not FrameFlip)
+        if Thin["side"] == "midplane":
+            ThinType = 2
+        Expected["thin_type"] = ThinType
         Numbers["thickness1_m"] = Thin["thickness_mm"] / 1000
     if any(Reading[Name] != Value for Name, Value in Expected.items()) or any(
         not isclose(Reading[Name], Value, rel_tol=1e-9, abs_tol=1e-9)

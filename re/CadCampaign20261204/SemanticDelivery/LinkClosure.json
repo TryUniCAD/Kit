@@ -1,0 +1,32 @@
+{
+  "approved_proof_and_document_paths": {
+    "Documentation/Gotchas/Research/Workers/SolidWorks/FaceSupportedSketchRegionCount.md": {
+      "sha256": "c86918a690e817341da54b660fe3a11228232841b720e0acf48fc32c344941d6",
+      "source_commit": "ccf371266543a1f7affaac94a381a3b0646a79a3"
+    },
+    "Documentation/Gotchas/Research/Workers/Verification/FusionAttributeNulTruncation.md": {
+      "sha256": "4bc32acce6bcc6132f7d7cd46dff63cd1c0b732ea1e61707fbc6858905eef8c9",
+      "source": "root-reviewed working document; native failure/success corroborated by committed attribute evidence"
+    },
+    "Documentation/Gotchas/Research/Workers/Verification/FusionPinKeysUsePortableSeparators.md": {
+      "sha256": "c862072b148500252ed97a0ccd41ec981c678ee984065e1addbc11662be82f57",
+      "source_commit": "ccf371266543a1f7affaac94a381a3b0646a79a3"
+    },
+    "re/CadCampaign20261204/ReferenceNative/LifetimeObservation/CommittedCustody.json": {
+      "sha256": "6b5602dae79cab043bc3c365a27a7469494ce74c6a2ce9894c7db7ca2dfa7564",
+      "source_commit": "ccf371266543a1f7affaac94a381a3b0646a79a3"
+    },
+    "re/CadCampaign20261204/ReferenceNative/Window1919/CoordinateSystemRefusal.json": {
+      "sha256": "4b65f6107d9a8d4f189f175a9b8f867534eac4456fb98014ffbaf05d5b05c0ea",
+      "source_commit": "ccf371266543a1f7affaac94a381a3b0646a79a3"
+    }
+  },
+  "current_guide_retarget": {
+    "new_target": "../../../re/CadCampaign20261204/SemanticDelivery/Register.json",
+    "old_target": "../../../re/CadCampaign20261204/README.md",
+    "path": "Documentation/Reference/Research/SolidworksResearchReader.md"
+  },
+  "historical_packets_modified": false,
+  "native_calls": 0,
+  "schema": 1
+}

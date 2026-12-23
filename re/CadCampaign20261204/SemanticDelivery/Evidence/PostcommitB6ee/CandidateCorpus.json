@@ -1,0 +1,211 @@
+{
+  "assets": [
+    {
+      "format": "f3d",
+      "git_blob": "c6f4ea522229a0a334105ff77f8d7632dbb9e5a0",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferBaseline.f3d",
+      "prefix_hex": "504b03040a0000000000a765845d0000",
+      "sha256": "928a87a7f6c8fe9d5576d745cb5421194da76b3b35077347c1c175a050854b11",
+      "size_bytes": 77949,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "2e00dd69c1e91bc19b4aacecc7043f2c48d019ab",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceXMm.f3d",
+      "prefix_hex": "504b03040a00000000009766845d0000",
+      "sha256": "b930f38b8b70a3b9d87a133f4343c3a1aaaa05fd679e8406f7c8247236c46877",
+      "size_bytes": 77661,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "55788bfe84a4150c75cb91f05653ccb68be95232",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ChamferDistanceDistanceEditDistanceYMm.f3d",
+      "prefix_hex": "504b03040a00000000009766845d0000",
+      "sha256": "4ab716f36c4ecc2abf9549ad69dc6a377145358c30a52a26cc503bfd0acab7b1",
+      "size_bytes": 78774,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "5d598dcb02eeb23db147a8810bb5cb26b418fad1",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleBaseline.f3d",
+      "prefix_hex": "504b03040a0000000000a665845d0000",
+      "sha256": "d091f4ef8ba41ab4627997944644107745c3f41f74dddb1e369a4b45983e9b34",
+      "size_bytes": 86617,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "717e8839cc892158dbc0fb2f075c61653a00dd4d",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditDiameterMm.f3d",
+      "prefix_hex": "504b03040a00000000009566845d0000",
+      "sha256": "1f97a8c87bca91bd48a3c03958d70567fbe0dc815fcb1f8f91dfe43844318a53",
+      "size_bytes": 91798,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "aab05ac1f63f5d74c39a4a3b340f2e2871523185",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/HoleSimpleEditHoleDepthMm.f3d",
+      "prefix_hex": "504b03040a00000000009666845d0000",
+      "sha256": "a71ce30083400210cb7530fc92c8e54a25cb877008a1e9bf45c93a8182487b68",
+      "size_bytes": 87794,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "a215993719249755d7224985c192bc03f77172c9",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyBaseline.f3d",
+      "prefix_hex": "504b03040a0000000000e579845d0000",
+      "sha256": "63866b3ba016bb612483fc0dfe801d08e06fb1bdaaed732b0f8f9f43de2c339c",
+      "size_bytes": 76430,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "f7f7c65c0642ef8430f9a9f4507cfe81c1c2c721",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyEditSeedWidthMm.f3d",
+      "prefix_hex": "504b03040a0000000000f379845d0000",
+      "sha256": "39e7cf71addbc593a9b2bd0df8672d82fb5ca019de86e9ff12e5cebc396ad768",
+      "size_bytes": 77691,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "c66d27d6934accd8c5201497f699f45f8cd8d645",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyBaseline.f3d",
+      "prefix_hex": "504b03040a0000000000ca78845d0000",
+      "sha256": "652b84e01ce5a467a3bd865f47de1b731d0231b5a59d484c23beb7320a7c2bbd",
+      "size_bytes": 71880,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "b125155004fdf44a1eeb9eff616a41e9f263b292",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/MoveBodyEditDxMm.f3d",
+      "prefix_hex": "504b03040a0000000000e178845d0000",
+      "sha256": "fb8a71fce113f44bdc8e8a8f32e362d834ec24001ac3909bf1423478108f68e8",
+      "size_bytes": 72253,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "d91b4de3d165357844c42bbc328bc236c29b45e8",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceBaseline.f3d",
+      "prefix_hex": "504b03040a0000000000c779845d0000",
+      "sha256": "c2adc8db664923703019ea2bdaa7fc927607d6f18c80071fd00c00f7c2394a86",
+      "size_bytes": 72623,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "723e51df5fb375b4a73a2f92857a83b92814e444",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/OffsetFaceEditDistanceMm.f3d",
+      "prefix_hex": "504b03040a0000000000d479845d0000",
+      "sha256": "fa14408aa3ba1279ca2b5730e5b470f4b51cc17f41d2326316c00bcaee9d0ace",
+      "size_bytes": 73305,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "97ddf0ecf4e8e77030dc7649c04ecfefb4e29eda",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularBaseline.f3d",
+      "prefix_hex": "504b03040a0000000000397a845d0000",
+      "sha256": "878cb7bda5c81ec213d58975e20d4b9064d0282207a3a88467de21214f480de5",
+      "size_bytes": 188214,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "8235dd7130a86248498fc20c5d6c4142f5f4e753",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternCircularEditCount.f3d",
+      "prefix_hex": "504b03040a0000000000507a845d0000",
+      "sha256": "f3415115c06b3e85417739b4af4286ce4bb7d81081835c41a342bc19c1423c8f",
+      "size_bytes": 173314,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "8d43278bd2a85087ce6f11d2841593473c6f10fa",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearBaseline.f3d",
+      "prefix_hex": "504b03040a0000000000c978845d0000",
+      "sha256": "fceb4d7d4c1ca62000746bd95adaaf551457ba656b78f22500b11bb69b86c149",
+      "size_bytes": 116099,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "64a51c8f403c3ed1ea80e550b97e9d01c05ef09c",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/PatternLinearEditCount.f3d",
+      "prefix_hex": "504b03040a0000000000e078845d0000",
+      "sha256": "c1160dd07cf81d2cbebc59171dc0cd6dcac6af50340ee7a8e4c2bd480bfb023a",
+      "size_bytes": 135415,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "70a1d7ad1935facc012e0256f3f6f2776fa22233",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyBaseline.f3d",
+      "prefix_hex": "504b03040a0000000000397a845d0000",
+      "sha256": "e3bc3302e11939165efdcb725ac9f78ce9ef930a399d874e1f66a02871a7e72d",
+      "size_bytes": 77704,
+      "split": "discovery"
+    },
+    {
+      "format": "f3d",
+      "git_blob": "d36453031c43c5a84147f22e5487f9e63ff71873",
+      "kind": "native",
+      "lineage": "CadCampaign20261204 native verified baseline or driving edit",
+      "path": "re/CadCampaign20261204/FusionNative/Inputs/ScaleBodyEditScaleFactor.f3d",
+      "prefix_hex": "504b03040a0000000000517a845d0000",
+      "sha256": "c7a96d3a1d182656042e3bec314c9dc2e2373dbe7823dd288f28f1b964872ae8",
+      "size_bytes": 79054,
+      "split": "discovery"
+    }
+  ],
+  "historical_manifest": {
+    "path": "re/CadCampaign20261204/FusionNative/CurrentResearch/Corpus.json",
+    "sha256": "e2c0c26980acccd160067ad2a82a5eb0c5eee512a36adef3d9cf5c76a60a63ae",
+    "source_revision": "017d714975000a2602dd724942d94bc57c4489c2",
+    "status": "unchanged historical evidence; not the source of the current Git tree"
+  },
+  "manifest_version": 1,
+  "scope": "eighteen unchanged native controls bound to the committed current candidate; no new native capture or acceptance",
+  "source_revision": "b6ee827a1c9b204afb4300c572c1e2ee977bf4a5"
+}

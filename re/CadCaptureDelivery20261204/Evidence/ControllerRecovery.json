@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "original_private_receipt_sha256": "edb586ce711317916e2a96bf7c611ee786ace384f8c2d40b35b279ddf7c6ad47",
+  "tests": 3,
+  "failures": 0,
+  "seconds": 27.951,
+  "cases": [
+    {
+      "class": "tests.Research.CaptureResilience.BusyOracleTests",
+      "name": "CheckBusyBudget",
+      "seconds": 12.778,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.CaptureResilience.BusyOracleTests",
+      "name": "CheckOtherKind",
+      "seconds": 3.945,
+      "passed": true,
+      "failure_message_sha256": null
+    },
+    {
+      "class": "tests.Research.CaptureResilience.CaptureRecoveryTests",
+      "name": "CheckRecovery",
+      "seconds": 11.216,
+      "passed": true,
+      "failure_message_sha256": null
+    }
+  ],
+  "privacy": "host name and raw traceback omitted; original XML remains in external private tmp"
+}

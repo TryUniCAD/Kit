@@ -1,0 +1,8 @@
+{
+  "accepted_base_revision": "de83a5cbcc75cc50dd616277f75a8352d0ae7c5b",
+  "overlay_reader_pins_sha256": "f22ab2bfa62390e6cf1518bdb273a0f25dfbbfc2f090a236ede3c35a347d675c",
+  "files": {
+    "src/convert/adapters/solidworks/Sketch/Geometry.py": "f4add6fd839fc7893489e1f6bfec25413b7cf7aed0e867a456ee7182bccf6e37",
+    "tests/Convert/Solidworks/SketchDimensionRecords/LineRosterGuardTests.py": "6f907abf3640146337b3088dafe580974c4285b8ca2b947d0925886b0ded42ef"
+  }
+}

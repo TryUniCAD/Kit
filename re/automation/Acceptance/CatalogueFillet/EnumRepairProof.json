@@ -1,0 +1,49 @@
+{
+  "exit_code": 0,
+  "passed": 1,
+  "elapsed_seconds": 2.82,
+  "exec_wall_seconds": 3.5926845,
+  "command": "uv run --locked --no-sync --project C:/Users/jdhar/Desktop/Kit-main python -m pytest tests/Research/Inference/Authoring/Recipes/Fillet/SelectorTests.py -q --basetemp C:/Users/jdhar/Desktop/Kit-main/.rescratch/CatalogueFillet20261205/EnumRepairFinal",
+  "original_receipt": "C:\\Users\\jdhar\\Desktop\\Kit-main\\.rescratch\\CatalogueFillet20261205\\EnumRepairFinal\\CheckSelector0\\EnumMetadata.json",
+  "original_receipt_sha256": "4f0482f31f90bb1ff64c904f571556478f99670c49a7fbc1601dd015b424f764",
+  "canonical_receipt_sha256": "51783f4a23ee86bd3704c0b85729a07f6d321240ad53b319005f86d458c2b7d5",
+  "native_launched": false,
+  "swconst_runtime_reference": false,
+  "runner_refs_match_prefillet_base": "734bdc6c3236733cab1feb4538a53979e1f9902f",
+  "sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/FilletProgram.cs",
+      "sha256": "953c7c2aece9e315e6497a0b1b090e6a0eb0c82b257b93e0735699cb7abc9dd1"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/RunSolidWorks.ps1",
+      "sha256": "fec230a393265a942624a83d848799a41f01d7a593c3674dd15dcfe6614b7383"
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/FilletSelectorProbe.ps1",
+      "sha256": "754d3bc027b673aed61da9b5af8939c574f7e43442d8adec9e19ea0344230c03"
+    },
+    {
+      "path": "re/automation/Acceptance/CatalogueFillet/EnumMetadata.ps1",
+      "sha256": "4c913f719de13c06c974bd0c700e1351a329d967637065eda4932ccddfd2ee2b"
+    },
+    {
+      "path": "tests/Research/Inference/Authoring/Recipes/Fillet/SelectorTests.py",
+      "sha256": "1442717d68c4063a75ee7ddd7af43323991a1ee0317a26e1bebe760544d3c7bb"
+    }
+  ],
+  "failed_receipt_attempts": [
+    {
+      "exit_code": 1,
+      "elapsed_seconds": 3.45,
+      "directory": "EnumRepair",
+      "cause": "Get-FileHash unavailable in isolated compiler environment; compiler/selector had already passed; replaced hashing with disposed .NET SHA256 streams"
+    },
+    {
+      "exit_code": 1,
+      "elapsed_seconds": 2.93,
+      "directory": "EnumRepairRetry",
+      "cause": "JavaScriptSerializer could not serialize PowerShell wrapper properties; restored ConvertTo-Json for receipt serialization"
+    }
+  ]
+}

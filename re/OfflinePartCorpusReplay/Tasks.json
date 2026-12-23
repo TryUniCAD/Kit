@@ -1,0 +1,70 @@
+{
+  "purpose": "Complete bounded task ownership, delivery and revision evidence; concise generated planning records link here",
+  "tasks": [
+    {
+      "Id": "OfflinePartCorpusReplay",
+      "Name": "Offline part replay delivery",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Codex 100c3313-e3dd-4430-aa6b-c231dfa6a502 gpt-6.1-sol/high",
+      "Runner": "OpenAI",
+      "Dependencies": [
+        "A03"
+      ],
+      "Source": "Documentation/Changes/Research/Decoding/OfflinePartCorpusReplay.md",
+      "Branch": "feat/cad-decoding-campaign-20261203",
+      "Exit": "79 strict outcomes and bound receipts; published data; current-head CI and approval",
+      "Evidence": "re/OfflinePartCorpusReplay/Result.json",
+      "VerificationRevision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+      "Boundary": "Offline replay and gap inventory; no format rule or support claim",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/460",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOQUMY",
+      "ReviewRepairEvidence": "re/OfflinePartCorpusReplay/SourceCoverageChecks.json",
+      "AcceptedRevision": "25972b2c9ab65b51aff3784bdfec09b5d621bcca",
+      "DeliveryAcceptance": "re/OfflinePartCorpusReplay/DeliveryAcceptance.json",
+      "RemainingRequirements": "Full semantic qualification and native acceptance remain open; no merge or queue enrollment authorized"
+    },
+    {
+      "Id": "OfflinePartReplayDecode",
+      "Name": "79-file strict offline replay",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Codex 100c3313-e3dd-4430-aa6b-c231dfa6a502 gpt-6.1-sol/high",
+      "Runner": "OpenAI",
+      "Parent": "OfflinePartCorpusReplay",
+      "Dependencies": [
+        "A03"
+      ],
+      "Source": "Documentation/Changes/Research/Decoding/OfflinePartCorpusReplay.md",
+      "Branch": "feat/cad-decoding-campaign-20261203",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/460",
+      "Evidence": "re/OfflinePartCorpusReplay/Result.json",
+      "AcceptedRevision": "049a276feff9997c496b858f8ff504604bdbe725",
+      "VerificationRevision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+      "Exit": "79 strict documents; verified source pins, receipts, reconstruction, evidence and archive",
+      "Boundary": "Replay only; full qualification remains open",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOQUb8"
+    },
+    {
+      "Id": "OfflineSemanticInventory",
+      "Name": "Source-bound semantic gap inventory",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Codex 100c3313-e3dd-4430-aa6b-c231dfa6a502 gpt-6.1-sol/high",
+      "Runner": "OpenAI",
+      "Parent": "OfflinePartCorpusReplay",
+      "Dependencies": [
+        "OfflinePartReplayDecode"
+      ],
+      "Source": "Documentation/Reference/Research/OfflinePartSemanticBacklog.md",
+      "Branch": "feat/cad-decoding-campaign-20261203",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/460",
+      "Evidence": "re/OfflinePartCorpusReplay/Semantics/SolidworksGaps.json",
+      "VerificationRevision": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+      "Exit": "Publish verified gap ledger, evidence boundaries and ownership",
+      "Boundary": "Inventory only; decoder follow-ups unclaimed",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOQUso",
+      "AcceptedRevision": "0b2670eb9a1fa7fa629811f3b21fbf34b8412167"
+    }
+  ]
+}

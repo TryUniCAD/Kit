@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -8,6 +8,14 @@
 
 # independent catalogue identities prevent registry expansion from silently broadening executable coverage
 KRecipeTargets = {
+    "mirror-body": "family:bodytransform:mirror-body",
+    "draft-neutral": "family:prismatic:neutral-plane-draft",
+    "scale-body": "family:bodytransform:scale",
+    "move-body": "family:bodytransform:move-bodies",
+    "shell": "family:prismatic:shell",
+    "hole-simple": "family:holes:simple-hole",
+    "chamfer-angle-distance": "family:chamfer:angle-distance-chamfer",
+    "fillet-constant": "family:fillet:constant-radius-fillet",
     "extrude-two-direction": "family:extrude:two-direction-extrude",
     "extrude-midplane": "family:extrude:midplane-extrude",
     "extrude-offset-start": "family:extrude:offset-start-extrude",
@@ -30,5 +38,4 @@ KExtraFeatures = (
     "family:revolve:boss-base-revolve",
     "family:extrude:surface-extrude",
     "family:revolve:surface-revolve",
-    "family:fillet:constant-radius-fillet",
 )

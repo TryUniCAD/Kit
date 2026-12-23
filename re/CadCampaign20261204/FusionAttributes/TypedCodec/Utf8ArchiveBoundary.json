@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "native_input_sha256": "06976a54eddac3346a3478b959df64c7f990f46443aadfbaea370367488105f7",
+  "scope": "actual native archive record graph UTF8 component compatibility only; mutated values have no vendor acceptance claim",
+  "results": [
+    {
+      "scenario": "native record typed value roundtrip",
+      "utf8_byte_count": 0,
+      "value_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exact": true,
+      "vendor_legality_proven": false
+    },
+    {
+      "scenario": "native record typed value roundtrip",
+      "utf8_byte_count": 17,
+      "value_sha256": "518cf4e4fcf5e937db4881c2a32e78137d1fafc977bf53c50b62b8227b71e3ca",
+      "exact": true,
+      "vendor_legality_proven": false
+    },
+    {
+      "scenario": "native record typed value roundtrip",
+      "utf8_byte_count": 11,
+      "value_sha256": "2f1722ff673aa5b0dd0fa01532c6c40897fd49e66003ff63f49a604a9931a6a2",
+      "exact": true,
+      "vendor_legality_proven": false
+    },
+    {
+      "scenario": "native record typed value roundtrip",
+      "utf8_byte_count": 12,
+      "value_sha256": "588f7d5cabbdc57015f2ffeea06d352b73407c38e4049f7aa9bf151cb864e5e6",
+      "exact": true,
+      "vendor_legality_proven": false
+    },
+    {
+      "scenario": "native record typed value roundtrip",
+      "utf8_byte_count": 65536,
+      "value_sha256": "1f8745f0d2d1387ec1af2211a3cf417b2e9e885e853472649c1d979d0e9370e3",
+      "exact": true,
+      "vendor_legality_proven": false
+    },
+    {
+      "scenario": "InvalidUtf8",
+      "refused": true,
+      "diagnostic": "Invalid Fusion entity utf8 text"
+    },
+    {
+      "scenario": "TruncatedUtf8",
+      "refused": true,
+      "diagnostic": "Truncated Fusion MetaStream"
+    },
+    {
+      "scenario": "ByteLimit",
+      "refused": true,
+      "diagnostic": "Oversized Fusion entity utf8 text"
+    },
+    {
+      "scenario": "CharacterLimit",
+      "refused": true,
+      "diagnostic": "Invalid Fusion entity utf8 text"
+    },
+    {
+      "scenario": "UnpairedSurrogate",
+      "refused": true,
+      "diagnostic": "Invalid Fusion entity utf8 text"
+    }
+  ],
+  "strict_decode_qualified": false
+}

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -10,6 +10,14 @@ from itertools import product
 
 from CaptureTools.Catalogue.Recipes.CompileRecipe import CompileRecipe
 from CaptureTools.Catalogue.Recipes.ExpectedExtrude import ExpectedExtrude
+from CaptureTools.Catalogue.Recipes.ExpectedFillet import ExpectedFillet
+from CaptureTools.Catalogue.Recipes.ExpectedChamfer import ExpectedChamfer
+from CaptureTools.Catalogue.Recipes.ExpectedHole import ExpectedHole
+from CaptureTools.Catalogue.Recipes.ExpectedShell import ExpectedShell
+from CaptureTools.Catalogue.Recipes.ExpectedMove import ExpectedMove
+from CaptureTools.Catalogue.Recipes.ExpectedScale import ExpectedScale
+from CaptureTools.Catalogue.Recipes.ExpectedDraft import ExpectedDraft
+from CaptureTools.Catalogue.Recipes.ExpectedMirror import ExpectedMirror
 from CaptureTools.Catalogue.Recipes.ExpectedRevolve import ExpectedRevolve
 
 # an explicit right handed basis separates source sketch coordinates from vendor plane names
@@ -26,7 +34,23 @@ def ExpectedRecipe(CaseValue):
     Options = Normal["options"]
     Program = Options["program"]
     Operation = Program["operation"]
-    if Operation["kind"] == "revolve":
+    if Operation["kind"] == "mirror_body":
+        Expected = ExpectedMirror(Program)
+    elif Operation["kind"] == "draft_neutral":
+        Expected = ExpectedDraft(Program)
+    elif Operation["kind"] == "scale_body":
+        Expected = ExpectedScale(Program)
+    elif Operation["kind"] == "move_body":
+        Expected = ExpectedMove(Program)
+    elif Operation["kind"] == "shell":
+        Expected = ExpectedShell(Program)
+    elif Operation["kind"] == "simple_hole":
+        Expected = ExpectedHole(Program)
+    elif Operation["kind"] == "chamfer":
+        Expected = ExpectedChamfer(Program)
+    elif Operation["kind"] == "fillet":
+        Expected = ExpectedFillet(Program)
+    elif Operation["kind"] == "revolve":
         Expected = ExpectedRevolve(Program)
     else:
         Expected = ExpectedExtrude(Program, Options["direction"])
@@ -67,4 +91,6 @@ def ExpectedRecipe(CaseValue):
         ),
         "angles_deg": [Operation["angle1_deg"], Operation["angle2_deg"]],
     }
+    if Operation["kind"] == "chamfer":
+        Expected["semantic"]["chamfer_angle_deg"] = Operation["angle_deg"]
     return Expected

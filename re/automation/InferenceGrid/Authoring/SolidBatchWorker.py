@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -10,11 +10,16 @@ from argparse import ArgumentParser
 from hashlib import sha256
 from json import dumps
 from pathlib import Path
-from sys import path
+from sys import path, stderr
 
 path[:0] = [str(Path(__file__).resolve().parents[2])]
 
+from CaptureTools.Catalogue.SolidWorks.DesktopCheckpoints import CatalogueCheckpoints
 from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
+from CaptureTools.Catalogue.SolidWorks.CatalogueOracle import OracleWaitEnd
+from InferenceGrid.Authoring.OracleSession import OracleSession
+from CaptureTools.Catalogue.SolidWorks.SolidBatchSize import KSolidBatchCases
+from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery
 from InferenceGrid.Authoring.PackNative import PackNative
 from InferenceGrid.Authoring.NativeAttempt import MakeNativePath
 from InferenceGrid.Authoring.SolidSources import ReadSolidPins
@@ -41,7 +46,7 @@ def RunBatchJob(SessionPath, HostPath):
         or type(CaseRecord["schema_version"]) is not int
         or CaseRecord["schema_version"] != 1
         or not isinstance(CaseRecord["samples"], list)
-        or not 1 <= len(CaseRecord["samples"]) <= 3
+        or not 1 <= len(CaseRecord["samples"]) <= KSolidBatchCases
         or digest(CaseRecord) != JobValue["options"]["cases_sha256"]
     ):
         raise ValueError("native batch differs from its scheduled input")
@@ -58,17 +63,43 @@ def RunBatchJob(SessionPath, HostPath):
         Identities.add(Sample["sample"])
     SourcePins = ReadSolidPins(JobValue["tool_version"])
     WorkPath = SessionPath / "work"
-    Reports = RunSolidBatch(
-        [Sample["case"] for Sample in Samples],
-        MakeNativePath(SessionPath, HostPath),
-        read_record(HostPath),
+    HostValue = read_record(HostPath)
+    OutputPath = MakeNativePath(SessionPath, HostPath)
+    Checkpoints = (
+        CatalogueCheckpoints(HostPath.parent, Execution, HostValue, SourcePins)
+        if "desktop_workers" in HostValue
+        else None
     )
+    WaitCheck = OracleSession(SessionPath, HostPath, PacketValue, HostValue) if HostValue.get("desktop_oracle_wait_seconds", 0) else None
+    try:
+        Reports = RunSolidBatch(
+            [Sample["case"] for Sample in Samples],
+            OutputPath,
+            HostValue,
+            Revision=JobValue["tool_version"],
+            WaitCheck=WaitCheck,
+            Checkpoints=Checkpoints,
+        )
+    except OracleWaitEnd as Fault:
+        write_private(SessionPath / "result.json", {
+            "outcome": "waiting_application", "reason": str(Fault),
+            "records": {"application": "solidworks", "native_admitted": False,
+                "portable_complete": False, "native_acceptance": "not_established"},
+        })
+        return
     if not isinstance(Reports, list) or len(Reports) != len(Samples):
-        raise ValueError("native batch lacks a verified report for every case")
+        raise ValueError("native batch lacks a result for every case")
     Bundles, Cases, Artifacts = {}, {}, {}
     for IndexValue, (Sample, Report) in enumerate(zip(Samples, Reports, strict=True)):
         if Report["case"] != Sample["case"]:
             raise ValueError("native batch report belongs to another case")
+        if "native_rejection" in Report:
+            Cases[Sample["sample"]] = {
+                "case": Sample["case"],
+                "native_verified": False,
+                "native_rejection": Report["native_rejection"],
+            }
+            continue
         BundlePath, Manifest = PackNative(WorkPath, Report, f"Samples{IndexValue}.zip")
         RoleValue = f"bundle.{IndexValue}"
         Bundles[RoleValue] = Manifest
@@ -76,7 +107,8 @@ def RunBatchJob(SessionPath, HostPath):
             "case": Sample["case"],
             "bundle_artifact": RoleValue,
             "archives": Manifest,
-            "native_verified": True,
+            "native_verified": Report.get("verification_mode") != "document_reopen",
+            "verification_mode": Report.get("verification_mode", "fresh_process"),
         }
         Content = BundlePath.read_bytes()
         Artifacts[RoleValue] = {
@@ -96,7 +128,11 @@ def RunBatchJob(SessionPath, HostPath):
         SessionPath / "result.json",
         {
             "outcome": "completed",
-            "reason": "verified every native case in two independently owned processes",
+            "reason": (
+                "captured and measured every native case using the recorded verification mode"
+                if len(Bundles) == len(Samples)
+                else "recorded native acceptance and rejection by case using the recorded verification mode"
+            ),
             "records": {
                 "application": "solidworks",
                 "bundles": Bundles,
@@ -115,7 +151,11 @@ def MainBatchJob():
     Parser.add_argument("--host", required=True, type=Path)
     Parser.add_argument("session", type=Path)
     Args = Parser.parse_args()
-    RunBatchJob(Args.session.resolve(), Args.host.resolve())
+    try:
+        RunBatchJob(Args.session.resolve(), Args.host.resolve())
+    except SolidRecovery as Fault:
+        print(Fault, file=stderr)
+        raise SystemExit(Fault.status) from None
 
 
 if __name__ == "__main__":

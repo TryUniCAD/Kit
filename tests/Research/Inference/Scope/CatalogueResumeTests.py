@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -103,7 +103,7 @@ def CheckColdResume(TmpPath: FilePath) -> None:
     assert ReadReceipts(After).keys() == ControlReceipts(TmpPath).keys()
 
 
-# a deliberately high reserve exposes a capacity refusal through terminal progress
+# a valid shared reader reserve must preserve capacity progress without consuming queued attempts
 def CheckProgress(TmpPath: FilePath) -> None:
     RunPath = TmpPath / "BlockedCatalogue"
     Progress = RunAutomation(
@@ -113,13 +113,17 @@ def CheckProgress(TmpPath: FilePath) -> None:
         "--solidworks-catalogue",
         KCatalogue,
         "--reserved-memory-mib",
-        "1048576",
+        "1047808",
         "--max-seconds",
         "1",
         Expected=2,
     )
     assert "0 workers active" in Progress
     assert "RAM below reserve" in Progress
+    ReaderConfigs = list((RunPath / "ReaderSessions").glob("*/Supervisor.json"))
+    assert len(ReaderConfigs) == 1
+    ReaderConfig = DecodeJson(ReaderConfigs[0].read_bytes())
+    assert ReaderConfig["reserved_memory_mib"] == 1048576
     Report = DecodeJson((RunPath / "CatalogueResult.json").read_bytes())
     PlanValue = DecodeJson((RunPath / "CataloguePlan.json").read_bytes())
     ScopeOrder = PlanValue["scope_order"]

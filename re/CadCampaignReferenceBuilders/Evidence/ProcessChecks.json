@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "task": "CadCampaignReferenceBuilders",
+  "tested_revision": "04d850fc1",
+  "runtime": "CPython 3.14.6",
+  "pytest": "9.1.1",
+  "command": "uv run --locked --no-sync pytest -q tests/Research/Inference/Authoring/Reference",
+  "stdout": ".... [100%]\n4 passed in 1.86s",
+  "native_executed": false,
+  "black_version": "26.10.1",
+  "black_result": "3 files would be left unchanged"
+}

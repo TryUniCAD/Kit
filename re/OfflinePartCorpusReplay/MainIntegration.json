@@ -1,0 +1,7 @@
+{
+  "integration_base": "c1dc7a0f593939302bd40912c0a3aedcaec06d4e",
+  "original_decode_sdk": "092fd3152f41aeaf806a19f6470edc0dbfcee6b2",
+  "changed_decoder_model_or_pinned_reader_files": [],
+  "original_results_retained": true,
+  "scope": "Main updates CLI/native-host dispatch, CI and planning; original source-bound decoding and inventory results are retained without relabeling their tested revision"
+}

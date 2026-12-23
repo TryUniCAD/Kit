@@ -1,6 +1,6 @@
 <!--
 SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 
 This SPDX license identifier and copyright notice must not be
 removed, altered, or obscured. Doing so is a material breach of
@@ -32,6 +32,8 @@ PYTHONPATH=src:re/automation uv run --frozen --python 3.14 python -B \
   re/Fusion/Reconstruction/DimensionAuthoring/SourceBossProbe.py \
   --output /private/P03Candidates
 ```
+
+The [prepared request replay](FusionBossRequestReplay.md) runs the baseline with pinned identifiers and time from separate request and witness files.
 
 A locked Python 3.14 Windows replay at `90bdd0e8` generated and checked all four candidates. Its sealed output manifest SHA-256 is `b030dc8cf99425abd3b523058c2c58ab767ff9096e56d6718966b7504656d5f8`.
 

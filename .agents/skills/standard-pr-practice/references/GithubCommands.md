@@ -79,14 +79,16 @@ GitHub review submissions carry `commit_id`, comments can link their original/cu
 
 ## Trigger, answer, and resolve
 
+Review is mention only. When a PR is nearly ready, needs approval, or is being prepared for merge, post one whole configured mention as a new PR comment. Check for an existing request on the same head first. The commenter needs current write, maintain, or admin permission. Verify the resulting workflow and reviewed revision. Opening or updating the PR does not request review. A manual dispatch retry accepts only input `comment` naming an authorized unhandled mention.
+
 ```sh
-jq -je --argjson Index 0 '.Reviewers[$Index].Comment | select(type == "string" and length > 0)' .agents/skills/standard-pr-practice/ReviewBot.json > /tmp/kit-review-comment.txt
+jq -je '.AccountReview.MentionCommands[0] | select(type == "string" and length > 0)' .agents/skills/standard-pr-practice/ReviewBot.json > /tmp/kit-review-comment.txt
 gh pr comment 123 --repo owner/repo --body-file /tmp/kit-review-comment.txt
 gh api --method POST repos/owner/repo/pulls/123/comments/456789/replies -f body='Addressed in the accepted commit; the referenced path now enforces the documented contract'
 gh api graphql -f query='mutation($threadId:ID!){resolveReviewThread(input:{threadId:$threadId}){thread{id isResolved}}}' -F threadId=PRRT_exampleNodeId
 ```
 
-Run the example commands separately from the repository root. Repeat for every entry, replacing the example index with its actual array index. The first command loads that entry’s `Comment` from [ReviewBot.json](../ReviewBot.json); proceed only if it succeeds, and use a task-owned temporary file. Submit that loaded string as the entire top-level comment to request review after opening the PR and after each new head. Check for an existing request or result first. Use [ReviewFindings.md](ReviewFindings.md) for revision attribution and completion rules. Finding replies must contain observed evidence rather than blindly copying the example. For a top-level report without review threads, post one concise finding-by-finding response linking the report, accepted fix SHA, and verification evidence; do not pretend an issue comment has a thread-resolution API. Resolve only threads from each configured reviewer with genuinely addressed findings; do not dismiss a blocking review or use resolution to hide a defect.
+Run example commands separately from the repository root. The first command loads one exact mention command from [ReviewBot.json](../ReviewBot.json); proceed only if it succeeds, using a task-owned temporary file. Submit that text as the whole new PR comment only for an explicit request. Check for an existing request or result first. A comment-triggered registry entry instead uses its exact `Comment`; never invoke removed reviewer commands. Use [ReviewFindings.md](ReviewFindings.md) for revision attribution and completion rules. Finding replies must contain observed evidence rather than blindly copying the example. For a top-level report without review threads, post one concise finding-by-finding response linked to the report, accepted fix SHA, and verification evidence. Resolve only genuinely addressed threads; resolution does not clear a blocking defect.
 
 ## Conflict mechanics and read-only merge state
 

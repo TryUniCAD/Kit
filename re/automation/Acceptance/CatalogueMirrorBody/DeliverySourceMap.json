@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "delivery_base": "cb9fbb1f0187613dedd60ed4a569aa5dec497854",
+  "measured_source": "53b2f41042de46662080b7af2e3e580a0ee4ca6e",
+  "remaining_source": "2f1c525d02faf9866f929c021c88190813274bf5",
+  "runtime_sources": [
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedMirror.py",
+      "delivery_sha256": "3e42b17986ca007f8a8ba5d4dffe09c51c6805cb9fbec4e170a5b2664438e095",
+      "measured_sha256": "3e42b17986ca007f8a8ba5d4dffe09c51c6805cb9fbec4e170a5b2664438e095",
+      "byte_identical": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/ExpectedRecipe.py",
+      "delivery_sha256": "7cefa2880ab4e1fe498a5b3471895d7c5faf031ad6804c0c4ac47bda803ff355",
+      "measured_sha256": "7cefa2880ab4e1fe498a5b3471895d7c5faf031ad6804c0c4ac47bda803ff355",
+      "byte_identical": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeProgram.py",
+      "delivery_sha256": "d177f865fb0320d50070f500bcefcb7e26d57e6cc4c77a9d047a47f223e53e27",
+      "measured_sha256": "d177f865fb0320d50070f500bcefcb7e26d57e6cc4c77a9d047a47f223e53e27",
+      "byte_identical": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/Recipes/RecipeRegistry.py",
+      "delivery_sha256": "33975eca476e29ba31ab2da69e8ab1382c4d9b041c7a3749f4e1166678b47e09",
+      "measured_sha256": "33975eca476e29ba31ab2da69e8ab1382c4d9b041c7a3749f4e1166678b47e09",
+      "byte_identical": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckMirror.py",
+      "delivery_sha256": "bab496ab4929411692f2adf1014e6542e7f59e91980e62c2741bb4bdc411205f",
+      "measured_sha256": "bab496ab4929411692f2adf1014e6542e7f59e91980e62c2741bb4bdc411205f",
+      "byte_identical": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckFillet.py",
+      "delivery_sha256": "cc4e3e966825a139a9aa81cd015f101da87fabe2f8386dfd8f89b91fc1d96994",
+      "measured_sha256": "cc4e3e966825a139a9aa81cd015f101da87fabe2f8386dfd8f89b91fc1d96994",
+      "byte_identical": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProfile.py",
+      "delivery_sha256": "763e906cf9470d1c1c7fadbaa4c1cc5cd2a3bb8533d1448eb07694400d150e11",
+      "measured_sha256": "763e906cf9470d1c1c7fadbaa4c1cc5cd2a3bb8533d1448eb07694400d150e11",
+      "byte_identical": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramOps.py",
+      "delivery_sha256": "d1a84079bee588fe6ed35b4660136f9ee686b8a66388031b72361a1dd47c6445",
+      "measured_sha256": "d1a84079bee588fe6ed35b4660136f9ee686b8a66388031b72361a1dd47c6445",
+      "byte_identical": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/CheckProgramShape.py",
+      "delivery_sha256": "70c60ca311a84f0c44a5ae1e05b3671d3bb351c20ec2fc36c4bde13b73e39e10",
+      "measured_sha256": "70c60ca311a84f0c44a5ae1e05b3671d3bb351c20ec2fc36c4bde13b73e39e10",
+      "byte_identical": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/ConfiguredCapture.cs",
+      "delivery_sha256": "8c30d5c7993ab6c4165bafe311b4e1193ba5afbd485a885c8194cd8e62f7f87e",
+      "measured_sha256": "b70469ddee513bed1090eed38f1aa66d57da80392f9a475602eaef5ba4e6da96",
+      "byte_identical": false
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorProgram.cs",
+      "delivery_sha256": "29083af06481345cfbb42257be30130268628db5a56c907bc450233936715539",
+      "measured_sha256": "29083af06481345cfbb42257be30130268628db5a56c907bc450233936715539",
+      "byte_identical": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/MirrorBodies.cs",
+      "delivery_sha256": "ddeb3ec9c04c891ec48e1a3a639fcd54dac5788d30982f6b1b885e442010b74b",
+      "measured_sha256": "ddeb3ec9c04c891ec48e1a3a639fcd54dac5788d30982f6b1b885e442010b74b",
+      "byte_identical": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/BuildProgram.cs",
+      "delivery_sha256": "f230b6bfb2993ff292d48e3c7a90aa928d0bff762cdb4aac3c50902c698fce83",
+      "measured_sha256": "e5ece9e68ee0ac0ca53832ac1a2a5dbf35a7dad0f1551346347d3b386d9ea57a",
+      "byte_identical": false
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramData.cs",
+      "delivery_sha256": "7bdb1c609073561e4efac64cf93f1a5a70bbcf14f94526c91564b8d93af4540f",
+      "measured_sha256": "7bdb1c609073561e4efac64cf93f1a5a70bbcf14f94526c91564b8d93af4540f",
+      "byte_identical": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramEdit.cs",
+      "delivery_sha256": "112bf916629e6090a27088b983f5516e29bbeba96ff44e6ca50ab747d65c5433",
+      "measured_sha256": "112bf916629e6090a27088b983f5516e29bbeba96ff44e6ca50ab747d65c5433",
+      "byte_identical": true
+    },
+    {
+      "path": "re/automation/CaptureTools/Catalogue/SolidWorks/Programs/ProgramMeasure.cs",
+      "delivery_sha256": "44ec9bbc0e51aa0bd2960f3fe05f87c83267d3300c35a6098adbc01209ebd780",
+      "measured_sha256": "44ec9bbc0e51aa0bd2960f3fe05f87c83267d3300c35a6098adbc01209ebd780",
+      "byte_identical": true
+    }
+  ],
+  "qualification": "native qualification is bound to the measured sources; two public shared protocol files preserve their separate delivery base; no full public-delivery native recapture or production acceptance claimed"
+}

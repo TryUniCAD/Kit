@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
-# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
 #
 # This SPDX license identifier and copyright notice must not be
 # removed, altered, or obscured. Doing so is a material breach of
@@ -36,7 +36,7 @@ from convert.adapters.Fusion.Native.Rectangle.RectGeometry import RectGeometry
 
 
 # Expose actual ordered geometry without dropping the separately verified dimension records.
-def rectangle_shape(graph, context, rules):
+def rectangle_shape(graph, context, rules, *, line_normal=(0.0, 0.0, -1.0)):
     lines = OrderLines(graph, graph.ByClass("Line3D"))
     points = graph.ByClass("Point3D")
     dimensions = LinkedNodes(graph, context.Sketch, "dimensions")
@@ -52,7 +52,7 @@ def rectangle_shape(graph, context, rules):
         == {row["id"] for row in rules["dimensions"]},
         "The emitted P03 sketch has an unexpected child or geometry owner",
     )
-    geometry = tuple(ReadLine(graph, row) for row in lines)
+    geometry = tuple(ReadLine(graph, row, line_normal) for row in lines)
     xs = {row.start.x for row in geometry}
     ys = {row.start.y for row in geometry}
     require(
@@ -62,7 +62,7 @@ def rectangle_shape(graph, context, rules):
         > 0,
         "The emitted P03 profile is outside the anchored positive XY winding",
     )
-    return RectGeometry((), geometry, lines, max(xs), max(ys), (0.0, 0.0, 0.0))
+    return RectGeometry((), geometry, lines, max(xs), max(ys), (0.0, 0.0, 0.0), tuple(PointCoords(ResolveField(graph, node, field, "Point3D").Fields["point"]) for node in lines for field in ("rStartPoint", "rEndPoint")))
 
 
 # The saved Boss must own the exact typed region selecting the measured sketch edges.

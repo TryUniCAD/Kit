@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "application": "solidworks",
+      "feature": "family:bodytransform:scale",
+      "parameters": {
+        "factor": 1.25
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:bodytransform:scale",
+      "parameters": {
+        "factor": 2
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:bodytransform:scale",
+      "parameters": {
+        "factor": 2.375
+      },
+      "options": {
+        "variant": "units-inch"
+      }
+    },
+    {
+      "application": "solidworks",
+      "feature": "family:bodytransform:scale",
+      "parameters": {
+        "factor": 3
+      }
+    }
+  ]
+}

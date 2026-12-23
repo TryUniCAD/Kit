@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "candidate_verified_ready_for_root_review",
+  "task_id": "CadCampaignSolidWorksOffsetPlaneSemantics",
+  "scope_ids": [
+    "sw:family:planes:offset-plane"
+  ],
+  "owner": "/root/sw_profile_region",
+  "runner": "OpenAI",
+  "branch": "feat/cad-decoding-campaign-20261204-1144",
+  "delivery_pr": null,
+  "accepted_base_revision": "28eefad08d7b0c36e7791fa49651c379169820c0",
+  "candidate_snapshot": "/private/tmp/KitOffsetGrammarSource5_20261204",
+  "candidate_archive_sha256": "91eba60e2bb9a42751b5aabf810b6a305f4e64d21f29c8bda3e6c6e18ed8bf53",
+  "source_pins": "Candidate5/ReaderPins.json",
+  "source_pins_sha256": "cc05c1ea1f0c910304f3a635804428804d8a615a113a89e9f9e6ce552325338f",
+  "owned_source_paths": {
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PlaneSourceFields.py": "9adedcea7c49bc656a21d8462f90ee71c995ea3c61f8b84a6903da76fb23badb",
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PlaneSourceSchemas.py": "3ee3d189418c624b53cb3ebac80d6e444482cd038f2dceccc59d03a1650150fd",
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PlaneRefHead.py": "39ee6eb0960d03d11e3c61c655764bfab46b876ab0fba5c47c5c4bded4591bf0",
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/PlaneRefFields.py": "8035149254f1327c62b213acd9ab6bcd904a4c66e6e57ef7433f9399383f5531",
+    "src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Saved/SavedLayouts.py": "062a1722c6898907f007274173d77196586e45c3ef22ed6abf148ef99286f534"
+  },
+  "new_runtime_schema": {
+    "class": "moFaceRefPlnData_c",
+    "schemas": [
+      1
+    ],
+    "archive_generation": 19000,
+    "context": "saved source only"
+  },
+  "cold_or_writer_admission_changed": false,
+  "neutral_model_changed": false,
+  "raw_flag_interpretation_changed": false,
+  "superseded_candidate": {
+    "source_files": 4810,
+    "pins": "ReaderPins.json",
+    "pins_sha256": "812cae32d5e2615b75db00ca47d71be66e5a71a539c5185585e51658c7b377bb",
+    "reason": "combined declaration67lines fails SPL001; split descriptors byte-identical"
+  },
+  "remaining": [
+    "root independent verification and commit",
+    "accepted revision PC replay",
+    "dedicated live neutral binding",
+    "signed/alternate domains and heldouts",
+    "native converted-output acceptance"
+  ],
+  "fully_decoded_features": 0,
+  "native_calls": 0,
+  "changed_maintained_docs": [
+    "Documentation/Changes/Research/Readers/SolidWorksOffsetPlaneOwnershipInspection.md",
+    "Documentation/Gotchas/Conversion/Solidworks/Readers/OffsetPlaneParameterNamesDoNotProveOwners.md",
+    "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksOffsetPlaneSourceGraph.md",
+    "Documentation/Gotchas/Conversion/Solidworks/Archive/NativeNodeTypeDoesNotEnforceClass.md",
+    "Documentation/Gotchas/Conversion/Solidworks/Archive/NativeFieldFailHasUnsupportedPathPrefix.md",
+    "Documentation/Reference/Research/SolidworksResearchReader.md"
+  ],
+  "candidate_process_report": "Candidate5/ProcessReport.json",
+  "candidate_process_report_sha256": "2ce12b7928274b80f5df9c009096f01b0d5e1e84005f249afd55d4437155b3e3",
+  "inspector": "VerifyCandidateFixed.py",
+  "inspector_sha256": "1f3e86fafb6a874fde3150f2f63b642dc06288c71e8f7ed1873ba7fd62ab6072",
+  "verification": {
+    "original_archives": 3,
+    "fresh_processes": 18,
+    "public_mode_comparisons": 6,
+    "public_json_byte_identical": true,
+    "native_scalar_agreements": 3,
+    "guard_version_cold_refusals": 9,
+    "normal_suite_passes": 391,
+    "existing_optional_corpus_skips": 54,
+    "native_calls": 0,
+    "writer_target_outputs": 0,
+    "semantic_opaque_counter_available": false
+  },
+  "maintained_doc_hashes": {
+    "Documentation/Changes/Research/Readers/SolidWorksOffsetPlaneOwnershipInspection.md": "5aa1563525d59e8b5fe393c2d357b2006dfba9e44f3b2a76ddec1e173256730e",
+    "Documentation/Gotchas/Conversion/Solidworks/Readers/OffsetPlaneParameterNamesDoNotProveOwners.md": "24ace5ac6d816457fbedd00a4881470473f843a3cbda9d665831a0785095c868",
+    "Documentation/Changes/Solidworks/Inspection/Parts/SolidworksOffsetPlaneSourceGraph.md": "a9d783ace32ca7818189d1e9fae1255f0a7092cdf1c752a140775ff81e7b64b0",
+    "Documentation/Gotchas/Conversion/Solidworks/Archive/NativeNodeTypeDoesNotEnforceClass.md": "f083936c79fdca2b96cf4b23cd08d759be5017c5762502057c9544d2dd3c9e97",
+    "Documentation/Gotchas/Conversion/Solidworks/Archive/NativeFieldFailHasUnsupportedPathPrefix.md": "1bae70c92bc908a48064b23c5b9cc380d0492d7826198548bd2b4b2b87b199ec",
+    "Documentation/Reference/Research/SolidworksResearchReader.md": "f29b88d7b22f3058df62c61904734bbab538118952b2016f937647dea9ce1f8f"
+  }
+}

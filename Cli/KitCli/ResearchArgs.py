@@ -19,16 +19,26 @@ def ResearchArgs(
             for Value in Arguments
         ):
             raise ValueError("--offline cannot request native verification")
-    if Options.Command == "run":
+    if Options.Command == "run" and ScriptPath.name != "Programme.py":
         Arguments = [*Arguments, "--batch-format", Options.ResearchTool]
-    elif Options.ResearchTool in ("solidworks", "fusion", "corpus"):
+    elif Options.ResearchTool == "compare":
+        Arguments = ["--unified", *Arguments]
+    elif Options.ResearchTool in (
+        "solidworks",
+        "fusion",
+        "corpus",
+        "encoder-round-trip",
+    ):
         if any(
             Value.split("=", 1)[0] in ("--r", "--ro", "--roo", "--root")
             for Value in Arguments
         ):
             raise ValueError("Set research --root once, before the tool name")
         Arguments = ["--root", str(RootPath), *Arguments]
-        if Options.ResearchTool in ("solidworks", "fusion"):
+        if Options.Command != "run" and Options.ResearchTool in (
+            "solidworks",
+            "fusion",
+        ):
             if (
                 not Options.Offline
                 and "--help" not in Arguments
