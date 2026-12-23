@@ -1078,11 +1078,11 @@ public sealed partial class SolidWorksCapture
         IFeature Returned;
         BoundaryFeatureObservation[] Added;
         try {
-            var SetupBoundaries=SelectNetBlendProfiles(Document,Directions,!Solid,InventoryAttempts)
+            var SetupBoundaries=SelectNetBlendProfiles(Document,Directions,InventoryAttempts)
                 .Where(Item=>Item!=null && IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
             var Arguments=new object[]{Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,Solid,Solid,FeatureScope,AutoSelect,false,
-                NetBlendInactiveLength,NetBlendInactiveLength,false,(short)-1,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true};
-            Context=ProgramCall("IFeatureManager.InsertNetBlend",Context,Arguments);
+                NetBlendInactiveLength,NetBlendInactiveLength,false,(short)-1,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true,false};
+            Context=ProgramCall("IFeatureManager.InsertNetBlend2",Context,Arguments);
             var NotifiedNames=new List<string>();
             DPartDocEvents_Event Events=null;
             bool RecordingNotifications=false;
@@ -1122,8 +1122,8 @@ public sealed partial class SolidWorksCapture
             try {
                 var PreviousLast=BoundaryLastFeature(Document,InventoryAttempts,false).SingleOrDefault();
                 RecordingNotifications=true;
-                Returned=Manager.InsertNetBlend(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,Solid,Solid,FeatureScope,AutoSelect,false,
-                    NetBlendInactiveLength,NetBlendInactiveLength,false,-1,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true);
+                Returned=Manager.InsertNetBlend2(Type,PrimaryCount,SecondaryCount,false,NetBlendTessellationFactor,Solid,Solid,FeatureScope,AutoSelect,false,
+                    NetBlendInactiveLength,NetBlendInactiveLength,false,-1,false,false,NetBlendInactiveLength,false,NetBlendInactiveLength,true,false);
                 RecordingNotifications=false;
                 ReturnObservation=ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true);
                 int SelectedCount=0;
@@ -1804,9 +1804,9 @@ public sealed partial class SolidWorksCapture
     {
         return Type=="NetBlend" || Type=="NetBlendCut";
     }
-    static int NetBlendMark(int Direction,int Curve,bool Surface)
+    static int NetBlendMark(int Direction,int Curve)
     {
-        return (Surface?0:8192*(Curve+1))+Direction+1;
+        return 8192*(Curve+1)+Direction+1;
     }
     static bool NetBlendProfileMarkMatches(int Actual,int Expected)
     {
@@ -2021,12 +2021,12 @@ public sealed partial class SolidWorksCapture
             if(!NetBlendProfileSlotsMatch(Document,Selection,Profiles[Index],Marks[Index],Groups[Index],PickPoints[Index],Attempts)) return false;
         return true;
     }
-    BoundaryFeatureObservation[] SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,bool Surface,List<string> Attempts)
+    BoundaryFeatureObservation[] SelectNetBlendProfiles(IModelDoc2 Document,IFeature[][] Directions,List<string> Attempts)
     {
         Check(Directions.Length==2,"Boundary requires two direction sets");
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Profiles=Directions.SelectMany(Items=>Items).ToArray();
-        var Marks=Directions.SelectMany((Items,Direction)=>Items.Select((Profile,Curve)=>NetBlendMark(Direction,Curve,Surface))).ToArray();
+        var Marks=Directions.SelectMany((Items,Direction)=>Items.Select((Profile,Curve)=>NetBlendMark(Direction,Curve))).ToArray();
         int[] Types=null;
         object[] Sources=null;
         Tuple<string,string,int>[] Specifications=null;
