@@ -45,6 +45,18 @@ public sealed partial class SolidWorksCapture
         return new[]{Centre.X+Arc.GetRadius()*Math.Cos(Angle),Centre.Y+Arc.GetRadius()*Math.Sin(Angle),Centre.Z};
     }
 
+    void SplineFitPointReading(Dictionary<string,object> Entity,ISketch Sketch,ISketchSpline Spline,ICurve Curve)
+    {
+        var Points=Array(Spline.GetPoints2()).Cast<ISketchPoint>().ToArray();
+        Check(Points.Length>0 && Points.Length==Spline.GetPointCount(),"Spline point count differs");
+        Entity["fit_points_mm"]=Points.Select(Point=>RelationPosition(Sketch,V(Point))).ToArray();
+        Entity["closest_points_mm"]=Points.Select(Point=> {
+            var P=V(Point); var Closest=(double[])Curve.GetClosestPointOn(P[0],P[1],P[2]);
+            Check(Closest!=null && Closest.Length>=3,"Spline closest-point evaluation failed");
+            return RelationPosition(Sketch,Closest.Take(3).ToArray());
+        }).ToArray();
+    }
+
     sealed class UnsupportedParabolaEvaluationLayout : Exception
     {
         public UnsupportedParabolaEvaluationLayout(string Detail):base(Detail) { }
@@ -191,15 +203,8 @@ public sealed partial class SolidWorksCapture
                     Entity["end_mm"]=Scale(Transform(End,Inverse),1000);
                     Entity["length_diagnostic"]=ParabolaLengthEvidence(SketchInterface<ICurve>(Segment.GetCurve()),Start,End);
                 } else if(Spline!=null) {
-                    var Points=Array(Spline.GetPoints2()).Cast<ISketchPoint>().ToArray();
-                    Check(Points.Length==Spline.GetPointCount(),"Spline point count differs");
                     var Curve=SketchInterface<ICurve>(Segment.GetCurve());
-                    Entity["fit_points_mm"]=Points.Select(Point=>RelationPosition(Sketch,V(Point))).ToArray();
-                    Entity["closest_points_mm"]=Points.Select(Point=> {
-                        var P=V(Point); var Closest=(double[])Curve.GetClosestPointOn(P[0],P[1],P[2]);
-                        Check(Closest!=null && Closest.Length>=3,"Spline closest-point evaluation failed");
-                        return RelationPosition(Sketch,Closest.Take(3).ToArray());
-                    }).ToArray();
+                    SplineFitPointReading(Entity,Sketch,Spline,Curve);
                 } else {
                     Entity["center_mm"]=Scale(Transform(V(Arc.IGetCenterPoint2()),Inverse),1000);
                     Entity["radius_mm"]=Arc.GetRadius()*1000;

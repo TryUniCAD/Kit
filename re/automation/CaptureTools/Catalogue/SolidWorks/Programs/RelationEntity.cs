@@ -35,10 +35,13 @@ public sealed partial class SolidWorksCapture
             Entity["center_mm"]=RelationPosition(Owner,V(Arc.IGetCenterPoint2())); Entity["radius_mm"]=Arc.GetRadius()*1000;
             if(Arc.IsCircle()==0) {
                 Entity["start_mm"]=RelationPosition(Owner,V(Arc.IGetStartPoint2())); Entity["end_mm"]=RelationPosition(Owner,V(Arc.IGetEndPoint2()));
+                if(!Owner.Is3D()) Entity["midpoint_mm"]=RelationPosition(Owner,SketchArcMidpoint(Segment,Arc));
             }
         } else {
-            Check(Segment is ISketchSpline,"Unexpected relation curve type");
+            var Spline=NativeAs<ISketchSpline>(Segment);
+            Check(Spline!=null,"Unexpected relation curve type");
             var Curve=NativeCast<ICurve>(Segment.GetCurve()); double Start,End; bool Closed,Periodic;
+            SplineFitPointReading(Entity,Owner,Spline,Curve);
             Check(Curve.GetEndParams(out Start,out End,out Closed,out Periodic) && !Closed && !Periodic,"Curvature spline must be open");
             Entity["ends"]=new[]{Start,End}.Select(Parameter=> {
                 var Values=CheckedCurveEvaluation(Curve.Evaluate2(Parameter,2),2);
