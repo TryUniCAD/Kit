@@ -1700,7 +1700,6 @@ public sealed partial class SolidWorksCapture
         var Data=Selection.CreateSelectData(); Data.Mark=Mark;
         var Sketch=Profile.GetSpecificFeature2() as ISketch;
         double[] SketchPoint=null, ModelPoint=null;
-        bool CompleteContour=false;
         if(Sketch!=null) {
             var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
                 .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
@@ -1725,7 +1724,6 @@ public sealed partial class SolidWorksCapture
                     var Contours=Array(Sketch.GetSketchContours()).Select(Item=>Item as ISketchContour).ToArray();
                     if(Contours.Length==1 && Contours[0]!=null
                         && BoundaryMembersMatch(Document,Contours[0].Sketch,Contours[0].GetSketchSegments(),Profile,Sketch,Segments)) {
-                        CompleteContour=true;
                         Curve=Contours[0];
                         Attempts.Add(()=> {
                             Selection.EnableContourSelection=true;
@@ -1742,9 +1740,7 @@ public sealed partial class SolidWorksCapture
             string SelectionName=Profile.GetNameForSelection(out SelectionType);
             if(!String.IsNullOrEmpty(SelectionName) && !String.IsNullOrEmpty(SelectionType)) {
                 var NamedPoint=SketchPoint??new double[3];
-                Func<bool> SelectNamed=()=>Document.Extension.SelectByID2(SelectionName,SelectionType,NamedPoint[0],NamedPoint[1],NamedPoint[2],Append,Mark,null,0);
-                if(CompleteContour) Attempts.Insert(0,SelectNamed);
-                else Attempts.Add(SelectNamed);
+                Attempts.Add(()=>Document.Extension.SelectByID2(SelectionName,SelectionType,NamedPoint[0],NamedPoint[1],NamedPoint[2],Append,Mark,null,0));
             }
         } catch(COMException) { }
         Attempts.Add(()=>Profile.Select2(Append,Mark));
