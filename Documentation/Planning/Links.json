@@ -2534,7 +2534,7 @@
       "Blocker": "Current revision CI, review and queue acceptance pending. Project sync lacks project scope.",
       "Resource": "No native host or scheduled window",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/759",
-      "Verification": "Data routing head 637926830dcac11b0cf0ffc81301eb0d1b9153dc passed PR CI against main 218701b09e38ac8832d59273a0183dc17b3a5c55. Sharding changes await hosted verification."
+      "Verification": "Data routing head 637926830dcac11b0cf0ffc81301eb0d1b9153dc passed PR CI against main 218701b09e38ac8832d59273a0183dc17b3a5c55. 75f91bca6f7a2023fcd33b5d3b3bc7f407826c37 passed all four policy shards and exact coverage. Steering rejected the scheduler check length. Repair awaits PR CI."
     },
     {
       "Id": "DecodingResearchCi",

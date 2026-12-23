@@ -54,7 +54,11 @@ The longest Linux test shard ran for 5 minutes 11 seconds.
 [Windows CLI compatibility](https://github.com/TryUniCAD/Kit/actions/runs/47719487069/attempts/1) took up to 7 minutes 37 seconds per shard.
 These are baseline start-to-finish durations. Add any runner wait when evaluating the target.
 
-The [PR workflow](https://github.com/TryUniCAD/Kit/actions/runs/51450827226) took 93 seconds for conversion contracts and 85 seconds for CI policy on `637926830dcac11b0cf0ffc81301eb0d1b9153dc`.
+From [the baseline PR run](https://github.com/TryUniCAD/Kit/actions/runs/51450827226) at `637926830dcac11b0cf0ffc81301eb0d1b9153dc` to [the sharded run](https://github.com/TryUniCAD/Kit/actions/runs/51455291211) at `75f91bca6f7a2023fcd33b5d3b3bc7f407826c37`, conversion checks took 96 and 49 seconds respectively.
+CI policy took 88 and 58 seconds, including the final report for all four shards.
+These intervals start when the jobs become eligible after scope selection and include runner pickup.
+[Python steering](https://github.com/TryUniCAD/Kit/actions/runs/51455291087/job/159006686658) rejected a 31-line scheduler check on the latter revision.
+The repair inlines two single-use values and preserves every assertion.
 Offline workflow analysis and JavaScript syntax checks passed for the changes.
 Remote process checks cover scheduler decisions, missing reports and failed or skipped shards.
 A new merge group must establish scanner timings and acceptance.

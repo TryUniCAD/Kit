@@ -40,9 +40,8 @@ import pytest as Pytest
     ),
 )
 def CheckScheduler(CaseName: str) -> None:
-    ScriptPath = FilePath(__file__).with_name("RunScheduling.cjs")
     Outcome = RunProcess(
-        ["node", str(ScriptPath), CaseName],
+        ["node", str(FilePath(__file__).with_name("RunScheduling.cjs")), CaseName],
         capture_output=True,
         text=True,
         check=False,
@@ -72,7 +71,6 @@ def CheckScheduler(CaseName: str) -> None:
         assert Evidence["Requests"] == int(CaseName != "lanes-pull")
         return
     if CaseName.startswith("budget-"):
-        Shards = LoadJson(Evidence["Outputs"]["native"])
         if CaseName in {"budget-legacy", "budget-previous-minimum"}:
             Count, Target, Limit = 4, "0", "1200"
         elif CaseName in {"budget-previous", "budget-team", "budget-audit"}:
@@ -82,7 +80,7 @@ def CheckScheduler(CaseName: str) -> None:
         else:
             Count, Target, Limit = 12, "300", "250"
             assert Evidence["Requests"] == 0
-        assert Shards == [
+        assert LoadJson(Evidence["Outputs"]["native"]) == [
             {"group": f"shard-{Index + 1}", "index": Index} for Index in range(Count)
         ]
         assert Evidence["Outputs"]["count"] == str(Count)
