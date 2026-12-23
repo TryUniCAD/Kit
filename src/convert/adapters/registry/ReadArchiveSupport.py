@@ -17,10 +17,10 @@ def ReadSupport(Document: CadDocument) -> NativeModel | None:
         KComponentTreeStream,
         KitDocStream,
     )
+    from convert.adapters.solidworks.Core.NativeSourceKey import KSourceFormatKey
     from convert.adapters.solidworks.Core.Reading.ReadAdapter import (
         Configurations,
         KSourceBytesKey,
-        KSourceFormatKey,
         KSourceShaTwoFiveSixKey,
         NativePartModel,
     )

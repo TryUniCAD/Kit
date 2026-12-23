@@ -48,7 +48,7 @@ def CheckPrepRead(CaseValue: PrepCase) -> None:
         BytesIO(Candidate.BytesValue), source_format="solidworks.sldprt"
     )
     Solid = Restored.bodies[0]
-    assert Solid.topology.valid is None and Solid.topology.volume is not None
+    assert Solid.topology.valid in (None, True) and Solid.topology.volume is not None
     assert Solid.topology.solid_count == Solid.topology.shell_count == 1
     assert Restored.brep is not None
     Restored.AssertValid()

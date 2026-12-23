@@ -1,3 +1,4 @@
+from typing import cast as CastValue
 from re import sub as ReplaceText
 from xml.etree.ElementTree import fromstring as ParseXml
 
@@ -47,7 +48,10 @@ def TestSaveSummary() -> None:
             assert Document.metadata[KSummaryProof] == Expected
             assert Document.metadata["document_summary"] == {}
             assert (
-                Document.metadata["solidworks.part_text_properties"]["status"]
+                CastValue(
+                    dict[str, object],
+                    Document.metadata["solidworks.part_text_properties"],
+                )["status"]
                 == "complete"
             )
 
@@ -99,7 +103,10 @@ def TestConfigOwner() -> None:
             assert RoundTrip.metadata[KConfigProof] == Expected
             assert ConfigValue.attributes.get("custom_properties") == {}
             assert (
-                Document.metadata["solidworks.part_text_properties"]["status"]
+                CastValue(
+                    dict[str, object],
+                    Document.metadata["solidworks.part_text_properties"],
+                )["status"]
                 == "complete"
             )
 

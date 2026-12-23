@@ -374,7 +374,10 @@ from convert.adapters.solidworks.Core.TypedResolved.SavedBody.ReadSavedBlindBody
 )
 from interchange.Features.FeatureBody import DesignBody
 from interchange.Records.RecordTopology import TopologyCounts
-from convert.adapters.solidworks.Core.Partition.PartTopology import ActivePartMass
+from convert.adapters.solidworks.Core.Partition.PartTopology import (
+    ActivePartMass,
+    PartTopology,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
 from convert.adapters.solidworks.Core.Partition.BindBodyFolder import BindBodyFolder
 from convert.adapters.solidworks.Core.Partition.BuildPartBody import (
@@ -660,7 +663,15 @@ def PartBodyValue(
         ),
     )
     if ActivePart is None and DerivedBrep is not None:
-        Summary, Measures = ActivePartMass(DerivedBrep, BodyValue.topology, KPartBodyId)
+        Summary, Measures = ActivePartMass(
+            DerivedBrep,
+            (
+                BodyValue.topology
+                if BodyValue.topology.shell_count
+                else PartTopology(DerivedBrep, KPartBodyId, BodyValue.topology)
+            ),
+            KPartBodyId,
+        )
         if Measures is not None:
             BodyValue = Replace(
                 BodyValue,
