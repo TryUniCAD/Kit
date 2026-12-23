@@ -1,6 +1,8 @@
 from dataclasses import replace as ReplaceValue
 
-from convert.adapters.solidworks.Core.AssemblyPreparation.Readback.ReadColdMembers import ReadColdMembers
+from convert.adapters.solidworks.Core.AssemblyPreparation.Readback.ReadColdMembers import (
+    ReadColdMembers,
+)
 from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument, ComponentDoc
 from interchange.geometry.Models.SupportPlane import SupportPlane
@@ -9,7 +11,8 @@ from interchange.geometry.Models.SupportPlane import SupportPlane
 # the neutral inverse retains each actual principal plane used by the generated component
 def PlainPlanes(Planes: tuple[SupportPlane, ...]) -> tuple[SupportPlane, ...]:
     return tuple(
-        ReplaceValue(Value, provenance=None, attributes=FreezeMapping()) for Value in Planes
+        ReplaceValue(Value, provenance=None, attributes=FreezeMapping())
+        for Value in Planes
     )
 
 
@@ -18,7 +21,8 @@ def PlanarLeaf(PartValue: ComponentDoc, Original: ComponentDoc) -> ComponentDoc:
     return ReplaceValue(
         PartValue,
         document=ReplaceValue(
-            PartValue.document, support_planes=PlainPlanes(Original.document.support_planes)
+            PartValue.document,
+            support_planes=PlainPlanes(Original.document.support_planes),
         ),
     )
 
@@ -34,8 +38,10 @@ def PlanarReadIn(Document: CadDocument) -> CadDocument:
     RootName = next(Value.name for Value in Definitions if Value.id == RootId)
     Instances = tuple(
         ReplaceValue(
-            Value, configuration_id=Configs[Value.definition_id].id,
-            provenance=None, attributes=FreezeMapping(),
+            Value,
+            configuration_id=Configs[Value.definition_id].id,
+            provenance=None,
+            attributes=FreezeMapping(),
         )
         for Value in GraphValue.instances
     )
@@ -56,7 +62,9 @@ def PlanarReadIn(Document: CadDocument) -> CadDocument:
         assembly=ReplaceValue(
             GraphValue,
             definitions=Definitions,
-            documents=tuple(PlanarLeaf(Value, OriginalParts[Value.id]) for Value in ProjectedParts),
+            documents=tuple(
+                PlanarLeaf(Value, OriginalParts[Value.id]) for Value in ProjectedParts
+            ),
             instances=Instances,
             mate_entities=tuple(
                 ReplaceValue(Value, provenance=None, attributes=FreezeMapping())

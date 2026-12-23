@@ -341,13 +341,12 @@ class SldprtAdapter(PairProtocol):
         options: WriteOptions | None = None,
     ) -> WriteResult:
         from convert.adapters.registry import AdapterRegistry
-        from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 
         FormatId = options.destination_format if options is not None else None
         if FormatId is None:
             FormatId = KAsmFormatId if document.assembly is not None else KFormatId
         RegistryValue = AdapterRegistry()
-        RegistryValue.RegisterWriter(SldprtWriter())
+        _ = RegistryValue.Introspect("convert.adapters.solidworks")
         return RegistryValue.WriteDocument(
             document, destination, FormatId=FormatId, OptionsData=options
         )

@@ -1,7 +1,9 @@
 from convert.adapters.solidworks.Core.AssemblyPreparation.Model.AsmRootData import (
     AsmRootData,
 )
-from convert.adapters.solidworks.Core.AssemblyPreparation.AsmWriteCaps import KAsmWriteCaps
+from convert.adapters.solidworks.Core.AssemblyPreparation.AsmWriteCaps import (
+    KAsmWriteCaps,
+)
 from convert.adapters.solidworks.Core.AssemblyPreparation.Model.CheckAsmRoot import (
     CheckAsmRoot,
 )

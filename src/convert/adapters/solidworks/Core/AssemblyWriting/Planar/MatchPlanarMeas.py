@@ -8,7 +8,6 @@ from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
 from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasRows import ReadMeasRows
 from interchange.Core.Common import FreezeMapping
 
-
 # planar and rigid nested publications need distinguishable measured bundle contracts
 KPlanarMeasSchema = "kit.sw2026.planar-assembly-measurement.v1"
 

@@ -31,7 +31,9 @@ def CanWritePlanar(Document: CadDocument, TargetValue: KTargetType) -> bool:
             Value.kind for Value in sorted(GraphValue.mates, key=ReadAsmOrder)
         ) != (MateKind.COINCIDENT, MateKind.DISTANCE):
             return False
-        RootValue = ReadAsmModel(PlanarReadIn(Document) if IsPlanarRead(Document) else Document)
+        RootValue = ReadAsmModel(
+            PlanarReadIn(Document) if IsPlanarRead(Document) else Document
+        )
     except (KeyError, TypeError, ValueError):
         return False
     return OutputPath.stem == RootValue.RootValue.name

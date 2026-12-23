@@ -12,7 +12,9 @@ from convert.adapters.solidworks.Core.TypedResolved.RequireNative import Require
 def IndexFeatures(
     LinkValue: NativeLink, *, AssemblyValue: bool = False
 ) -> dict[int, ArchiveNode]:
-    Dispatch = {**KResolvedVirtuals, **KAsmResVirtuals} if AssemblyValue else KResolvedVirtuals
+    Dispatch = (
+        {**KResolvedVirtuals, **KAsmResVirtuals} if AssemblyValue else KResolvedVirtuals
+    )
     ResultValue: dict[int, ArchiveNode] = {}
     for RootValue in LinkValue.ResolvedValue.RootsValue:
         NodeValue = RequireNative(RootValue)

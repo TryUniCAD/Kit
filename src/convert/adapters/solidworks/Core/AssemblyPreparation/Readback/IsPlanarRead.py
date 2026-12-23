@@ -1,7 +1,9 @@
 from collections.abc import Mapping
 from typing import cast as CastValue
 
-from convert.adapters.solidworks.Core.AssemblyPreparation.Readback.IsNestedRead import IsNestedRead
+from convert.adapters.solidworks.Core.AssemblyPreparation.Readback.IsNestedRead import (
+    IsNestedRead,
+)
 from interchange.document.Models.DocumentModel import CadDocument
 
 

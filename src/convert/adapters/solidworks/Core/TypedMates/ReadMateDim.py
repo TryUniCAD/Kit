@@ -1,5 +1,8 @@
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
-from convert.adapters.solidworks.Assembly.PlanarMates.GraphValue import ReadRows, RequireNode
+from convert.adapters.solidworks.Assembly.PlanarMates.GraphValue import (
+    ReadRows,
+    RequireNode,
+)
 from convert.adapters.solidworks.Core.TypedMates.CheckMateParam import CheckMateParam
 
 
