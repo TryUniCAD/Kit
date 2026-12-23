@@ -199,7 +199,7 @@ public sealed partial class SolidWorksCapture
         run.configuredParams=(Dictionary<string,object>)configured["parameters"];
         run.configuredOptions=(Dictionary<string,object>)configured["options"];
         string recipe=(string)configured["recipe"], pin=Hash(configuration);
-        string directory=Path.Combine(output,recipe), firstPath=Path.Combine(directory,"first.json");
+        string directory=DocumentChild(output,recipe), firstPath=DocumentChild(directory,"first.json");
         if(phase=="first") Check(!Directory.Exists(directory), "Select a fresh configured recipe directory");
         else {
             var first=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(firstPath));
@@ -221,7 +221,7 @@ public sealed partial class SolidWorksCapture
                 Write(firstPath,first);
             } else {
                 if(document) run.DocumentSecond(); else if(run.IsProgram()) run.ProgramSecond(); else run.Second(specification);
-                string measurements=Path.Combine(directory,"measurements.json"), receipt=Path.Combine(directory,"receipt.json");
+                string measurements=DocumentChild(directory,"measurements.json"), receipt=DocumentChild(directory,"receipt.json");
                 var report=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(measurements));
                 report["configuration_sha256"]=pin;
                 report["configured_case"]=configured;
