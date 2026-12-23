@@ -23,17 +23,20 @@ def FailReview() -> None:
     Context = ObjectMap(JsonTools.loads(Path("ReviewInput/Context.json").read_text()))
     Evidence = ObjectMap(Context["evidence"])
     UsagePath = Path("ReviewUsage/Usage.json")
-    IsBudget = (
-        UsagePath.exists()
-        and ObjectMap(JsonTools.loads(UsagePath.read_text())).get("status")
-        == "budget_exhausted"
+    Status = (
+        ObjectMap(JsonTools.loads(UsagePath.read_text())).get("status")
+        if UsagePath.exists()
+        else None
     )
+    Reason = {
+        "timeout": "The review timed out before it could finish.",
+        "budget_exhausted": "The review stopped before the assessment was ready.",
+    }.get(str(Status), "The review workflow failed before it could confirm a result.")
     Summary = (
-        "The review workflow did not complete successfully; no code approval has been issued. This failed report must be resolved before readiness.\n\n"
+        "## Not approved\n\n**Unscored**\n\n"
+        f"**Why approval was withheld** — {Reason} Check the workflow run and request another review.\n\n"
         f"[Workflow log](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
     )
-    if IsBudget:
-        Summary = f"The requested review reached its ${int(str(Settings['ReviewBudgetCents'])) / 100:.2f} API-equivalent hard spending limit before completing. Source data has not been omitted; no code approval has been issued. Reduce review cost or scope before another attempt.\n\n[Usage report](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
     if Context.get("mention_comment") is not None:
         Summary += f"\n\nMention comment: {Context['mention_comment']}"
     Summary += f"\n\nReview snapshot: {Evidence['review_id']}"
@@ -45,13 +48,9 @@ def FailReview() -> None:
                 "head_sha": Evidence["head_sha"],
                 "external_id": str(Evidence["review_id"]),
                 "status": "completed",
-                "conclusion": "neutral" if IsBudget else "failure",
+                "conclusion": "neutral" if Status == "budget_exhausted" else "failure",
                 "output": {
-                    "title": (
-                        "Review spending limit reached"
-                        if IsBudget
-                        else "Review workflow failed"
-                    ),
+                    "title": "Review incomplete",
                     "summary": Summary,
                 },
             },
@@ -76,7 +75,8 @@ def ReportLostInput(Config: dict[str, object]) -> None:
     PostBudget(
         RepoName,
         int(str(ObjectMap(Request["issue"])["number"])),
-        "The requested review failed before its input snapshot could be recovered; no code approval has been issued.\n\n"
+        "## Not approved\n\n**Unscored**\n\n"
+        "**Why approval was withheld** — The workflow could not recover the requested revision. Request a new review.\n\n"
         f"[Workflow log](https://github.com/{RepoName}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})\n\n"
         f"Mention comment: {ObjectMap(Request['comment'])['id']}",
         int(str(ObjectMap(CastValue(list[object], Config["Reviewers"])[0])["UserId"])),

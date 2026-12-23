@@ -96,7 +96,12 @@ try {
   ]);
   git(["commit", "-qm", "after"]);
   const head = git(["rev-parse", "HEAD"]);
-  const evidence = { head_sha: head, base_sha: before, merge_base_sha: before };
+  const evidence = {
+    head_sha: head,
+    base_sha: before,
+    merge_base_sha: before,
+    review_id: "review:process-fixture",
+  };
   write(
     "Request.json",
     JSON.stringify({
@@ -139,6 +144,11 @@ try {
     evidence,
     title: "bounded change",
     body: "fixture\n".repeat(400) + "required acceptance at the end",
+    policy_sha: before,
+    mention_comment: 123,
+    repository_name: "example/repository",
+    approval_gate: { passed: true, reason: "Ready for review" },
+    settings: { BlockingPriorities: ["P1", "P2"], MinimumScore: 4 },
     review_scope: scope,
     review_runtime: { budget_cents: 120, target_cents: 20 },
     bundle: summary,
@@ -182,6 +192,7 @@ try {
   context.review_scope = scope;
   context.review_runtime = {
     ...context.review_runtime,
+    review_mode: "adaptive-diff",
     model: "gpt-6.1-terra",
     reasoning_effort: "medium",
     service_tier: "default",
@@ -199,6 +210,7 @@ try {
     );
     fs.chmodSync(path.join(root, "docker"), 0o700);
     fs.mkdirSync(path.join(root, "ReviewOutput"));
+    write("Files.json", "[]");
     const initialUsage = fs.readFileSync(
       path.join(root, "ReviewUsage/Usage.json"),
     );
@@ -210,6 +222,18 @@ try {
       "approved",
       "partial",
       "provider",
+      "authentication",
+      "connection",
+      "limited",
+      "model",
+      "context",
+      "service",
+      "configuration",
+      "certificate",
+      "denied",
+      "invalid",
+      "missing",
+      "unsupported",
       "timeout",
     ]) {
       fs.rmSync(path.join(root, "ReviewOutput/Report.json"), { force: true });
@@ -255,24 +279,148 @@ try {
       const report = JSON.parse(
         fs.readFileSync(path.join(root, "ReviewOutput/Report.json")),
       );
-      assert.equal(report.complete, true);
+      assert.equal(report.complete, scenario !== "partial");
+      const publication = JSON.parse(
+        execFileSync(
+          python,
+          [
+            "-P",
+            "-m",
+            "Publication.BuildReview",
+            "ReviewInput/Context.json",
+            "ReviewOutput/Report.json",
+            "Files.json",
+          ],
+          {
+            cwd: root,
+            encoding: "utf8",
+            env: {
+              ...process.env,
+              PYTHONPATH: path.dirname(scripts),
+              GITHUB_RUN_ID: "12345",
+            },
+            stdio: "pipe",
+            timeout: 30000,
+          },
+        ),
+      );
+      const { body, event } = publication.review;
+      assert.match(body, /\*\*Why [^*]+\*\* — [^\n]+/);
+      assert.ok(body.indexOf("**Why ") < body.indexOf("<details>"));
+      assert.ok(
+        body.includes(
+          `Selected ${scope.selected_files} of ${scope.changed_files} changed files`,
+        ),
+      );
+      assert.ok(
+        body.endsWith(
+          "\n\nMention comment: 123\n\nReview snapshot: review:process-fixture",
+        ),
+      );
+      assert.doesNotMatch(
+        body,
+        /budget|spending|private service details|No findings reported/i,
+      );
       const usage = JSON.parse(
         fs.readFileSync(path.join(root, "ReviewUsage/Usage.json")),
       );
       assert.equal(usage.status, "completed");
       assert.equal(usage.attempts.length, 1);
+      const diagnostics = JSON.parse(
+        fs.readFileSync(path.join(root, "ReviewOutput/Diagnostics.json")),
+      );
+      assert.equal(diagnostics.report_available, true);
+      assert.equal(diagnostics.assessment_available, report.score !== null);
+      assert.equal(
+        diagnostics.process,
+        report.score !== null
+          ? "success"
+          : scenario === "timeout"
+            ? "timeout"
+            : "failure",
+      );
+      assert.doesNotMatch(
+        JSON.stringify({ diagnostics, usage, report, publication }),
+        /private service details/,
+      );
       if (scenario === "success" || scenario === "approved") {
         assert.equal(report.score, 5);
         assert.equal(report.scope_matches, true);
+        assert.equal(event, "APPROVE");
+        assert.match(body, /Why approved/);
+        assert.match(body, /The permission check rejects unauthorized writes/);
+        assert.match(body, /Soundness: 5\/5/);
+        continue;
       }
-      if (
-        ["budget", "token", "partial", "provider", "timeout"].includes(scenario)
-      ) {
-        assert.equal(report.score, 3);
-        assert.equal(report.scope_matches, false);
-      }
-      if (scenario === "blocking")
+      if (scenario === "blocking") {
         assert.equal(report.findings[0].priority, "P2");
+        assert.equal(report.score, 3);
+        assert.equal(event, "REQUEST_CHANGES");
+        assert.match(
+          body,
+          /Why changes are required\*\* — P2 — Retained fixture defect/,
+        );
+        assert.match(body, /Soundness: 3\/5/);
+        continue;
+      }
+      assert.equal(event, "COMMENT");
+      assert.equal(publication.eligible, false);
+      assert.equal(publication.rating, "Unscored");
+      assert.doesNotMatch(body, /Soundness|3\/5|### Findings/);
+      assert.match(body, /Why approval was withheld/);
+      if (scenario === "partial") {
+        assert.match(body, /did not finish assessing/);
+        assert.match(body, /Could not verify the permission check/);
+        continue;
+      }
+      if (scenario === "unsupported") {
+        assert.match(body, /below the 4\/5 approval threshold/);
+        assert.match(body, /The write path needs verification/);
+        continue;
+      }
+      assert.equal(report.score, null);
+      assert.equal(report.scope_matches, false);
+      assert.deepEqual(report.findings, []);
+      assert.match(body, /Coverage: \*\*not assessed\*\*/);
+      assert.ok(
+        body.includes(
+          "[Workflow log](https://github.com/example/repository/actions/runs/12345)",
+        ),
+      );
+      if (diagnostics.events["turn.failed"]) {
+        assert.equal(diagnostics.events["turn.started"], 1);
+        assert.equal(diagnostics.events["turn.failed"], 1);
+        assert.equal(diagnostics.events["turn.completed"], 0);
+        assert.equal(diagnostics.events.agent_messages, 0);
+        assert.equal(usage.execution_status, "failed");
+        assert.equal(usage.usage_complete, false);
+        assert.equal(
+          usage.completion_reason,
+          { provider: "failed", service: "unavailable", denied: "access" }[
+            scenario
+          ] || scenario,
+        );
+      }
+      assert.match(
+        body,
+        {
+          budget: /stopped before the assessment/,
+          token: /stopped before the assessment/,
+          provider: /failed before returning an assessment/,
+          authentication: /could not sign in/,
+          connection: /connection to the service/,
+          limited: /temporarily limited/,
+          model: /model is unavailable/,
+          context: /size of the input/,
+          service: /service was unavailable/,
+          configuration: /rejected the request settings/,
+          certificate: /verify the service certificate/,
+          denied: /denied access/,
+          invalid: /assessment failed validation/,
+          missing: /finished without returning an assessment/,
+          timeout: /timed out/,
+        }[scenario],
+      );
     }
   }
   require("./PlanningInputProcess.cjs").CheckPlanning(scripts);
