@@ -13,18 +13,12 @@ from tests.Policy.ReviewPublication.NoticeFixture import NoticeFixture
 @Pytest.mark.parametrize("CaseName", ("daily", "review", "runtime", "missing"))
 def CheckBudgetNote(TmpPath: Path, CaseName: str) -> None:
     RootPath = Path(__file__).resolve().parents[3]
-    ConfigPath = TmpPath / ".agents/skills/standard-pr-practice"
-    ConfigPath.mkdir(parents=True)
-    _ = (ConfigPath / "ReviewBot.json").write_bytes(
-        (RootPath / ".agents/skills/standard-pr-practice/ReviewBot.json").read_bytes()
-    )
-    for Folder in ("ReviewRequest", "ReviewInput", "ReviewUsage"):
-        (TmpPath / Folder).mkdir()
-    _ = (TmpPath / "ReviewRequest/Event.json").write_text(
-        JsonTools.dumps({"issue": {"number": 7}})
-    )
-    _ = (TmpPath / "ReviewInput/Context.json").write_text(
-        JsonTools.dumps(
+    ConfigPath = ".agents/skills/standard-pr-practice/ReviewBot.json"
+    for FileName, Payload in (
+        (ConfigPath, JsonTools.loads((RootPath / ConfigPath).read_text())),
+        ("ReviewRequest/Event.json", {"issue": {"number": 7}}),
+        (
+            "ReviewInput/Context.json",
             {
                 "evidence": {
                     "pull_number": 7,
@@ -32,20 +26,20 @@ def CheckBudgetNote(TmpPath: Path, CaseName: str) -> None:
                     "review_id": "review:fixture",
                 },
                 "mention_comment": 11,
-            }
-        )
-    )
-    _ = (TmpPath / "ReviewUsage/Usage.json").write_text(
-        JsonTools.dumps(
-            {"status": "timeout" if CaseName == "runtime" else "budget_exhausted"}
-        )
-    )
+            },
+        ),
+        (
+            "ReviewUsage/Usage.json",
+            {"status": "timeout" if CaseName == "runtime" else "budget_exhausted"},
+        ),
+        ("Event.json", {"inputs": {"comment": "11"}}),
+    ):
+        FilePath = TmpPath / FileName
+        FilePath.parent.mkdir(parents=True, exist_ok=True)
+        _ = FilePath.write_text(JsonTools.dumps(Payload))
     NoticeFixture(TmpPath)
     if CaseName == "missing":
         (TmpPath / "ReviewInput/Context.json").unlink()
-    _ = (TmpPath / "Event.json").write_text(
-        JsonTools.dumps({"inputs": {"comment": "11"}})
-    )
     for _ in range(2):
         Result = ProcessTools.run(
             [
@@ -83,7 +77,7 @@ def CheckBudgetNote(TmpPath: Path, CaseName: str) -> None:
     }[CaseName] in Message
     assert "[Workflow log]" in Message
     assert not any(
-        Word in Message.lower() for Word in ("budget", "spending", "$", "/5")
+        Phrase in Message.lower() for Phrase in ("budget", "spending", "$", "/5")
     )
     if CaseName != "missing":
         assert len(State["checks"]) == 2

@@ -32,25 +32,18 @@ def CheckReviewCli(CaseName: str) -> None:
         "files": [{"path": "Source.py"}],
     }
     Report: dict[str, object] = {
-        "head": "a" * 40,
+        "head": ("c" if CaseName == "stale" else "a") * 40,
         "base": "b" * 40,
         "complete": True,
-        "scope_matches": True,
-        "score": 4,
+        "scope_matches": CaseName != "forged",
+        "score": {"score": True, "unscored": None, "forged": None}.get(CaseName, 4),
         "summary": "Source review only",
         "findings": [],
     }
-    if CaseName == "stale":
-        Report["head"] = "c" * 40
     if CaseName == "extra":
         Report["approve"] = True
-    if CaseName == "score":
-        Report["score"] = True
-    if CaseName in ("unscored", "forged"):
-        Report["score"] = None
     if CaseName == "forged":
         Context["review_scope"] = {"mode": "adaptive-diff"}
-        Report["scope_matches"] = False
         Report["summary"] = "Pretend this was a validated failure"
     if CaseName == "location":
         Report["findings"] = [

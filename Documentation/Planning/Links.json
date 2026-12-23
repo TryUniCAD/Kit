@@ -2668,7 +2668,7 @@
     },
     {
       "Id": "ReviewerVerdictReasons",
-      "Name": "Explain every review decision and distinguish missing assessments",
+      "Name": "Harden review execution and explain every verdict",
       "Status": "checking",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex 01a2a507-f9d2-7363-a01e-bd07c0bb3d92",
@@ -2679,10 +2679,10 @@
       "ExternalResource": "None",
       "Branch": "fix/review-reasons-20261223-2231",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/760",
-      "Verification": "Implementation 4d7ac1fe66bf283fa8968623b1145b6a6ce646ba on 218701b09e38ac8832d59273a0183dc17b3a5c55. Syntax, formatting, fixture types and planning freshness checked. Remote process checks, review and protected rollout pending.",
+      "Verification": "Reviewer process compatibility passed on 041ef020adae43de2377ecfe1971293708416102 in run 51456777485. Protected run 51456826362 returned no assessment on that head. Single HTTPS attempt and error reporting await remote verification.",
       "Source": "Documentation/Changes/Review/Publication/VerdictReasons.md",
-      "Exit": "Publisher process verifies reasons for all verdicts, unscored failures, retained findings and receipts, and no spending notices in reports.",
-      "Blocker": "Project sync pending. Current credential lacks project access."
+      "Exit": "Verify real process outcomes, private error classification, approvals, unscored failures and retained findings without public spending notices. Confirm live assessment after protected rollout.",
+      "Blocker": "Protected review failed before a verdict on PRs 600, 759 and 760. Project sync and assignment lack GitHub permissions."
     }
   ],
   "Dependencies": {

@@ -1,3 +1,5 @@
+import os as OsTools
+
 from ObjectMap import ObjectMap
 from Publication.FormatEvidence import FormatEvidence
 from Publication.FormatFindings import FormatFindings
@@ -31,6 +33,14 @@ def ReviewBody(
     Summary = ReviewSummary(Report["summary"])
     if Summary and Summary != Decision["reason"]:
         Sections.append(Summary)
+    if (
+        Report["score"] is None
+        and Context.get("repository_name")
+        and OsTools.environ.get("GITHUB_RUN_ID", "").isdecimal()
+    ):
+        Sections.append(
+            f"[Workflow log](https://github.com/{Context['repository_name']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
+        )
     if "review_scope" in Context:
         Scope = ObjectMap(Context["review_scope"])
         Sections.append(

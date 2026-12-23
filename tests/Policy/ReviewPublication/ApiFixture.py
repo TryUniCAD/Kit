@@ -31,7 +31,7 @@ def ServeRecorded() -> None:
             )
         )
         return
-    if "/reviews?" in Route and Fixture.get("withdrawal"):
+    if "/reviews?" in Route or "/comments?" in Route:
         print(
             JsonTools.dumps(
                 [
@@ -42,14 +42,13 @@ def ServeRecorded() -> None:
                         "commit_id": "a" * 40,
                     }
                 ]
+                if "/reviews?" in Route and Fixture.get("withdrawal")
+                else []
             )
         )
         return
     if Route.endswith("/reviews/321/dismissals"):
         raise SystemExit(1)
-    if "/reviews?" in Route or "/comments?" in Route:
-        print("[]")
-        return
     if Route.endswith("/reviews") and Payload is not None:
         print(
             JsonTools.dumps(

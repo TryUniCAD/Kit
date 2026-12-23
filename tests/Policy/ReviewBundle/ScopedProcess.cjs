@@ -223,6 +223,14 @@ try {
       "partial",
       "provider",
       "authentication",
+      "connection",
+      "limited",
+      "model",
+      "context",
+      "service",
+      "configuration",
+      "certificate",
+      "denied",
       "invalid",
       "missing",
       "unsupported",
@@ -286,7 +294,11 @@ try {
           {
             cwd: root,
             encoding: "utf8",
-            env: { ...process.env, PYTHONPATH: path.dirname(scripts) },
+            env: {
+              ...process.env,
+              PYTHONPATH: path.dirname(scripts),
+              GITHUB_RUN_ID: "12345",
+            },
             stdio: "pipe",
             timeout: 30000,
           },
@@ -314,6 +326,23 @@ try {
       );
       assert.equal(usage.status, "completed");
       assert.equal(usage.attempts.length, 1);
+      const diagnostics = JSON.parse(
+        fs.readFileSync(path.join(root, "ReviewOutput/Diagnostics.json")),
+      );
+      assert.equal(diagnostics.report_available, true);
+      assert.equal(diagnostics.assessment_available, report.score !== null);
+      assert.equal(
+        diagnostics.process,
+        report.score !== null
+          ? "success"
+          : scenario === "timeout"
+            ? "timeout"
+            : "failure",
+      );
+      assert.doesNotMatch(
+        JSON.stringify({ diagnostics, usage, report, publication }),
+        /private service details/,
+      );
       if (scenario === "success" || scenario === "approved") {
         assert.equal(report.score, 5);
         assert.equal(report.scope_matches, true);
@@ -353,6 +382,25 @@ try {
       assert.equal(report.scope_matches, false);
       assert.deepEqual(report.findings, []);
       assert.match(body, /Coverage: \*\*not assessed\*\*/);
+      assert.ok(
+        body.includes(
+          "[Workflow log](https://github.com/example/repository/actions/runs/12345)",
+        ),
+      );
+      if (diagnostics.events["turn.failed"]) {
+        assert.equal(diagnostics.events["turn.started"], 1);
+        assert.equal(diagnostics.events["turn.failed"], 1);
+        assert.equal(diagnostics.events["turn.completed"], 0);
+        assert.equal(diagnostics.events.agent_messages, 0);
+        assert.equal(usage.execution_status, "failed");
+        assert.equal(usage.usage_complete, false);
+        assert.equal(
+          usage.completion_reason,
+          { provider: "failed", service: "unavailable", denied: "access" }[
+            scenario
+          ] || scenario,
+        );
+      }
       assert.match(
         body,
         {
@@ -360,6 +408,14 @@ try {
           token: /stopped before the assessment/,
           provider: /failed before returning an assessment/,
           authentication: /could not sign in/,
+          connection: /connection to the service/,
+          limited: /temporarily limited/,
+          model: /model is unavailable/,
+          context: /size of the input/,
+          service: /service was unavailable/,
+          configuration: /rejected the request settings/,
+          certificate: /verify the service certificate/,
+          denied: /denied access/,
           invalid: /assessment failed validation/,
           missing: /finished without returning an assessment/,
           timeout: /timed out/,

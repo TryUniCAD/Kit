@@ -7,19 +7,24 @@ from Validate import ValidateReport
 
 
 # completion preserves valid verdicts and findings without inventing approval after a transport failure
-def FinishScoped(Context: dict[str, object], Reason: str) -> None:
+def FinishScoped(Context: dict[str, object], Reason: str) -> str:
     ReportPath = Path("ReviewOutput/Report.json")
     UsagePath = Path("ReviewUsage/Usage.json")
     Usage = ObjectMap(JsonTools.loads(UsagePath.read_text()))
     Report = None
-    if ReportPath.exists():
+    if ReportPath.is_file() and ReportPath.stat().st_size:
         try:
-            Report = ValidateReport(JsonTools.loads(ReportPath.read_text()), Context)
+            Validated = ValidateReport(JsonTools.loads(ReportPath.read_text()), Context)
+            if Validated["score"] is None:
+                raise ValueError("Only the host can issue an unscored report")
+            Report = Validated
         except Exception:
             Reason = "invalid_report"
     elif Usage.get("status") == "budget_exhausted":
         Reason = "interrupted"
+    Outcome = "success"
     if Report is None:
+        Outcome = "timeout" if Reason == "timeout" else "failure"
         Evidence = ObjectMap(Context["evidence"])
         Report = {
             "head": Evidence["head_sha"],
@@ -45,3 +50,4 @@ def FinishScoped(Context: dict[str, object], Reason: str) -> None:
             usage_source="no_model",
         )
     UsagePath.write_text(JsonTools.dumps(Usage, indent=2) + "\n")
+    return Outcome

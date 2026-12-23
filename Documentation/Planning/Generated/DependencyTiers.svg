@@ -375,7 +375,7 @@
 <text x="16" y="4312">A08c-MoveBody · Move</text>
 <text x="16" y="4326" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="610.0" y="4301" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: See source</title></rect>
-<text x="16" y="4348">ReviewerVerdictReasons · Explain every review decision and distinguish miss…</text>
+<text x="16" y="4348">ReviewerVerdictReasons · Harden review execution and explain every verdict</text>
 <text x="16" y="4362" fill="#66615b" font-size="10">checking · jdharcourt</text>
-<rect x="610.0" y="4337" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerVerdictReasons: Publisher process verifies reasons for all verdicts, unscored failures, retained findings and receipts, and no spending notices in reports.</title></rect>
+<rect x="610.0" y="4337" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerVerdictReasons: Verify real process outcomes, private error classification, approvals, unscored failures and retained findings without public spending notices. Confirm live assessment after protected rollout.</title></rect>
 </g></svg>

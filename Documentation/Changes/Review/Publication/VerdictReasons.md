@@ -20,12 +20,31 @@ Use the workflow artifacts for execution and spending information.
 This change preserves the admission limits, approval threshold, reviewer identity checks and mention receipts.
 It does not deploy the protected workflow or change past reviews.
 
+## One attempt
+
+The scoped client sends one Responses request over HTTPS without a WebSocket upgrade.
+The [pinned client](https://github.com/openai/codex/blob/ccf9be8cc458bd6b8336fe84d68d8893f2691a5e/codex-rs/core/src/client.rs#L2728-L2761) selects this transport when the provider disables WebSockets.
+The provider, account, model, input and execution limits stay the same.
+Request retries and stream retries remain disabled.
+
+The host recognizes safe failure categories in client events and standard error.
+An [empty output file](../../../Gotchas/Review/Security/EmptyAuthFailureOutput.md) preserves the failure reason.
+The report links to the workflow run. Raw event messages stay private.
+Use `assessment_available` in `Diagnostics.json` to distinguish a returned assessment from a failure notice.
+Approval still requires validation against the reviewed revision.
+
 ## Evidence
 
 The [review of PR 600](https://github.com/TryUniCAD/Kit/pull/600#pullrequestreview-6487693715) gave revision `9dc17af587c915882d811988bd52c4b86008df4d` a score of 3/5.
 [Run 51449427380](https://github.com/TryUniCAD/Kit/actions/runs/51449427380) recorded one failed turn, zero completed turns and zero reviewer messages.
 The [published score came from the fallback](../../../Gotchas/Review/Publication/UnscoredReview.md).
 
-The process cases exercise assessment, validation, native review publication and failure notices.
-Remote results and protected deployment are separate evidence.
+The [earlier](https://github.com/TryUniCAD/Kit/actions/runs/51450893211) and [later](https://github.com/TryUniCAD/Kit/actions/runs/51455858903) runs on PR 759 recorded the same absence of a completed turn.
+The [protected review of this change](https://github.com/TryUniCAD/Kit/actions/runs/51456826362) used the old publisher and had the same outcome.
+The records establish an early failure. They do not identify the provider error or establish a transport cause.
+
+[Reviewer process compatibility](https://github.com/TryUniCAD/Kit/actions/runs/51456777485/job/159011829372) passed on `041ef020adae43de2377ecfe1971293708416102` before the transport change.
+The extended process cases exercise private error handling, report validation and publication.
+The container case uses the pinned client and a controlled service with no external network.
+Protected execution needs separate verification after deployment.
 The [planning register](../../../Planning/Links.json) tracks `ReviewerVerdictReasons` under `ReviewerPresentation`.

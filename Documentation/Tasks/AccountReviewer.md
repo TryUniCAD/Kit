@@ -262,7 +262,11 @@ Final coverage metadata and generated receipts count toward the same encoded bud
 ## Execution diagnostics
 
 Download `Diagnostics.json` from the one-day `ReviewCoverage` artifact for model runs, including failed executions.
-Inspect aggregate event counters across resumed attempts, usage, completed tool calls, process outcome, final-report availability and recorded source-delivery counts.
+Inspect aggregate event counters across attempts, usage, completed tool calls, process outcome, final-report availability and recorded source-delivery counts.
+For scoped reviews, `report_available` can include a failure notice.
+Check `assessment_available` before treating a report as a code assessment.
+If the attempt failed, compare `failure.*` event flags with `completion_reason` in `Usage.json`.
+Use the workflow link in an unscored report to locate those artifacts.
 Unknown events and all payload text are excluded. No account credentials or raw execution streams are published.
 A completed turn with a successful process distinguishes a normal final response from an observable turn failure or timeout.
 It does not explain every model or service stopping decision.
@@ -274,7 +278,11 @@ Unfinished source assessment resumes in the exact session using [trusted unread 
 
 The trusted registry selects `ReviewMode: adaptive-diff` with a $1.20 per-run allowance and a $100 shared daily pool. Reviews vary depth within a risk-prioritized, budget-sized immutable diff packet. They can approve a sound completed scoped assessment without reading every whole file. Published coverage states selected-file counts and excerpt limitations; it does not certify excluded code or replace CI and native acceptance.
 
-The scoped path uses one model assessment with source exploration disabled. Budget interruptions preserve a valid report and blocking findings. If no reliable semantic verdict exists, a completed nonapproving outcome is published instead of inventing approval. Authentication, provider, timeout and integrity errors remain explicit. [Behavior and verification](../Changes/Review/Runtime/BudgetSizedReview.md).
+The scoped path uses [one HTTPS attempt](../Changes/Review/Publication/VerdictReasons.md#one-attempt) without a WebSocket upgrade, transport retries or source exploration.
+An interruption preserves a valid report and blocking findings.
+If no valid assessment exists, the host publishes an unscored report with a recovery step.
+The reviewer uses only fixed error categories. Unknown failures do not expose private service messages.
+See the [scope and execution limits](../Changes/Review/Runtime/BudgetSizedReview.md).
 
 Adaptive review reserves separate spaces for diff excerpts, complete reconstructed planning inputs and referenced evidence. The $1.20 allowance includes a 30-cent final-answer reserve and client overhead. The complete prompt fits the remaining allowance and at most 830,000 encoded bytes; low-priority excerpts are removed first. Full planning snapshots retain their 512,000-byte allocation and references their 64,000-byte allocation, subject to the combined fit. Missing mandatory evidence is disclosed; it does not alone block a completed 5/5 changed-code approval. Context that cannot support an affordable semantic assessment finishes without a paid request. External links alone do not establish acceptance.
 
