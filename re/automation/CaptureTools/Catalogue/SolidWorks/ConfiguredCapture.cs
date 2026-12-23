@@ -20,9 +20,10 @@ public sealed partial class SolidWorksCapture
 
     double ConfiguredValue(string recipe, string parameter, double fallback)
     {
+        object ConfiguredParameterValue;
         if (configuredCase == null || (string)configuredCase["recipe"] != recipe
-            || !configuredParams.ContainsKey(parameter)) return fallback;
-        double value=Convert.ToDouble(configuredParams[parameter]);
+            || !configuredParams.TryGetValue(parameter,out ConfiguredParameterValue)) return fallback;
+        double value=Convert.ToDouble(ConfiguredParameterValue);
         return parameter == "angle_deg" ? value*Math.PI/180 : value*.001;
     }
 
@@ -173,7 +174,8 @@ public sealed partial class SolidWorksCapture
             Check(!double.IsNaN(number) && !double.IsInfinity(number) && number>0,
                 "Driving parameters must be finite and positive");
         }
-        Check(options != null && (options.Count==3 || (options.Count==4 && recipe=="P03" && options.ContainsKey("native_depth_name") && options["native_depth_name"] is bool && (bool)options["native_depth_name"])) && options.ContainsKey("basis")
+        object NativeDepthOption;
+        Check(options != null && (options.Count==3 || (options.Count==4 && recipe=="P03" && options.TryGetValue("native_depth_name",out NativeDepthOption) && NativeDepthOption is bool && (bool)NativeDepthOption)) && options.ContainsKey("basis")
             && options.ContainsKey("direction") && options.ContainsKey("termination"), "Invalid configured options");
         string basis=options["basis"] as string, termination=options["termination"] as string;
         Check(basis=="XY" || basis=="YZ" || basis=="XZ", "Unsupported configured support basis");

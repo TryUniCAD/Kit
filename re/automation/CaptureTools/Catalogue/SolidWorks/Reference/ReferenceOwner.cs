@@ -125,8 +125,10 @@ public static class ReferenceOwner
         if(Samples==null || Samples.Length!=Expected.Length) throw new InvalidOperationException("Lifetime observation schedule changed");
         for(int Index=0;Index<Expected.Length;Index++) if(!Object.Equals(Samples[Index],Expected[Index])) throw new InvalidOperationException("Lifetime observation timing changed");
         var Receipt=Json.DeserializeObject(Encoding.UTF8.GetString(ReadBounded(Path.Combine(Output,"SourceReceipt.json"),4*1024*1024))) as Dictionary<string,object>;
-        if(Receipt==null || !Receipt.ContainsKey("source_revision") || !Receipt.ContainsKey("manifest_sha256") ||
-            !Object.Equals(Settings["source_revision"],Receipt["source_revision"]) || !Object.Equals(Settings["manifest_sha256"],Receipt["manifest_sha256"]) ||
+        object BoundRevisionValue;
+        object BoundManifestValue;
+        if(Receipt==null || !Receipt.TryGetValue("source_revision",out BoundRevisionValue) || !Receipt.TryGetValue("manifest_sha256",out BoundManifestValue) ||
+            !Object.Equals(Settings["source_revision"],BoundRevisionValue) || !Object.Equals(Settings["manifest_sha256"],BoundManifestValue) ||
             !Object.Equals(Settings["source_receipt_sha256"],Hash(ReadBounded(Path.Combine(Output,"SourceReceipt.json"),4*1024*1024))) ||
             !Object.Equals(Settings["manifest_sha256"],Hash(ReadBounded(Manifest,4*1024*1024))))
             throw new InvalidOperationException("Lifetime settings do not bind this exact source and manifest");

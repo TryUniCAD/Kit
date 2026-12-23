@@ -51,8 +51,10 @@ public sealed partial class SolidWorksCapture
                 var Edge=FilletSelection(Array(Bodies[0].GetEdges()).Cast<IEdge>(),Row("width_mm",40,"depth_mm",20,"height_mm",10));
                 Check(NativeCast<IEntity>(Edge).Select4(false,Selection),"Select exact seed edge");
                 var Op=MapValue(Program["operation"]);
-                var Pair=Op.ContainsKey("study_distances_mm")?Array(Op["study_distances_mm"]):new object[]{3.0,2.0};
-                Feature=InsertDirectChamfer(Document,swChamferType_e.swChamferDistanceDistance,Convert.ToDouble(Pair[0])*.001,Convert.ToDouble(Pair[1])*.001,0,Op.ContainsKey("study_distances_mm"));
+                object StudyDistancesValue;
+                bool HasStudyDistances=Op.TryGetValue("study_distances_mm",out StudyDistancesValue);
+                var Pair=HasStudyDistances?Array(StudyDistancesValue):new object[]{3.0,2.0};
+                Feature=InsertDirectChamfer(Document,swChamferType_e.swChamferDistanceDistance,Convert.ToDouble(Pair[0])*.001,Convert.ToDouble(Pair[1])*.001,0,HasStudyDistances);
             }
         } else {
             Check(Method=="offset-face" || Method=="face-face","Unsupported fixed chamfer method");

@@ -121,8 +121,9 @@ public sealed partial class SolidWorksCapture
             }
         } catch(Exception failure) {
             var CurveFailure=failure.Data["curve_geometry_failure"] as Dictionary<string,object>;
-            if(CurveFailure!=null && TextValue(CurveFailure,"label")=="unchanged rebuild" && Observed.ContainsKey("fresh_reopen"))
-                CurveFailure["fresh_reopen"]=Observed["fresh_reopen"];
+            object FreshReopenValue;
+            if(CurveFailure!=null && TextValue(CurveFailure,"label")=="unchanged rebuild" && Observed.TryGetValue("fresh_reopen",out FreshReopenValue))
+                CurveFailure["fresh_reopen"]=FreshReopenValue;
             throw;
         } finally { CloseSaved(Document,Baseline,Opened,BaselinePin); }
         MarkStage("variant_generation");

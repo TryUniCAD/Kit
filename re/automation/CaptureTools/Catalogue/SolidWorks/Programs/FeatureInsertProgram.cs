@@ -356,8 +356,9 @@ public sealed partial class SolidWorksCapture
             Base.Name="InsertSheetSeed";
         }
         else if(Seed!=null) ProgramSeed(Document,Seed,"XY");
-        if(Op.ContainsKey("setup"))
-            foreach(var Step in Array(Op["setup"]).Select(MapValue)) InsertSetup(Document,Step);
+        object SetupSequenceValue;
+        if(Op.TryGetValue("setup",out SetupSequenceValue))
+            foreach(var Step in Array(SetupSequenceValue).Select(MapValue)) InsertSetup(Document,Step);
         if(Program["profile"]!=null)
             ProgramProfile(Document,MapValue(Program["profile"]),"XY","InsertProfile",false);
         var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));

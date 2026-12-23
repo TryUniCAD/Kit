@@ -1261,8 +1261,9 @@ public sealed partial class SolidWorksCapture
                 }
                 if(ReturnObservation==null && PreviousLast!=null && ImmediateLast.Length==1) {
                     var Last=ImmediateLast[0];
+                    object InitialMarkValue;
                     bool UnmarkedSelection=SelectedCount==1 && SelectionState.Count==1
-                        && SelectionState[0].ContainsKey("mark") && (int)SelectionState[0]["mark"]==0;
+                        && SelectionState[0].TryGetValue("mark",out InitialMarkValue) && (int)InitialMarkValue==0;
                     if(UnmarkedSelection && Last.Type==ExpectedType && ImmediateSelected.Count==0) {
                         try {
                             var Face=CapturedSelections[1].Item1 as IFace2;
@@ -1321,8 +1322,10 @@ public sealed partial class SolidWorksCapture
                 }
                 if(ReturnObservation==null && !InventoryProvesInsertion && Named==null) {
                     var InsertionInventory=ImmediateLast.Concat(NewBoundaries).ToArray();
-                    var SelectedNames=CapturedSelections.Where(Item=>SelectionState[Item.Key-1].ContainsKey("mark")
-                        && (int)SelectionState[Item.Key-1]["mark"]==0).Select(Item=>Item.Value.Item2)
+                    var SelectedNames=CapturedSelections.Where(Item=>{
+                        object SelectionMarkValue;
+                        return SelectionState[Item.Key-1].TryGetValue("mark",out SelectionMarkValue) && (int)SelectionMarkValue==0;
+                    }).Select(Item=>Item.Value.Item2)
                         .Where(Item=>Item!=null && Item.Item3==(int)swSelectType_e.swSelBODYFEATURES && Item.Item2=="BODYFEATURE")
                         .Select(Item=>Item.Item1);
                     var InsertionNames=SelectedNames.Concat(NotifiedNames).Concat(InsertionInventory.Where(Item=>Item.Type==ExpectedType).Select(Item=>Item.Name))
