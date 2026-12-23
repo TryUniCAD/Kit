@@ -3,13 +3,13 @@
 The frozen retained-extrusion rule did **not** make a geometry prediction for any of the 213 qualified SOLIDWORKS files in the three additional campaigns. Each strict neutral sketch contains four lines, one point and one additional non-construction `NativeGeometry` entity. The unchanged rule refuses that entity as outside its four-line rectangular profile scope. These are applicability counterexamples, not numerical counterexamples: volume, surface area and centroid were not predicted, so no geometric match, mismatch or successful held-out qualification is established. The rule remains a candidate, not validated.
 
 | Native plane | Direction flag | Qualified files held |
-| --- | --- | ---: |
-| Front | Forward | 36 |
-| Front | Reverse | 36 |
-| Top | Forward | 36 |
-| Top | Reverse | 36 |
-| Right | Forward | 36 |
-| Right | Reverse | 33 |
+| ------------ | -------------- | -------------------: |
+| Front        | Forward        |                   36 |
+| Front        | Reverse        |                   36 |
+| Top          | Forward        |                   36 |
+| Top          | Reverse        |                   36 |
+| Right        | Forward        |                   36 |
+| Right        | Reverse        |                   33 |
 
 The frozen predictor hash was `4cc069e5eee118ca113f0cde7507e24e690513e257a84f7547f33ab245d063fd` before the first evaluation and remained unchanged. Every reversal, wrong-plane and ignored-depth hypothesis was attempted; none was separated because the frozen prediction was held. The evaluation records use `matched: null`, not rejection, for those cases. Two recovery and two decimal-placement salvage files lack a healthy after-control and ground-truth batch; they are explicitly excluded with reasons.
 

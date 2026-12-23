@@ -40,8 +40,8 @@ reader outputs under `/tmp/full/Output`. Use new output paths.
   --output /tmp/p04-extrusion.json
 ```
 
-[Recorded P03](../../../../re/automation/Acceptance/RetainedExtrusion/P03.json)
-contains 8 controls and 64 matching checks; [P04](../../../../re/automation/Acceptance/RetainedExtrusion/P04.json)
+[Recorded P03](../../../../../re/automation/Acceptance/RetainedExtrusion/P03.json)
+contains 8 controls and 64 matching checks; [P04](../../../../../re/automation/Acceptance/RetainedExtrusion/P04.json)
 contains 11 controls and 142 matching checks. The measured baseline volumes
 are 8000 and 7680 mm³ respectively. For P03, reversed direction, a different
 support plane, and swapping create for cut are rejected by 8/8 controls; using
@@ -55,7 +55,7 @@ Through-all uses the actual decoded end mode, not a substituted blind depth.
 The disclosed controls contributed to this rule; these results are not blind
 validation. Correlation alone does not promote the decoder rule to confirmed.
 
-[Refusal evidence](../../../../re/automation/Acceptance/RetainedExtrusion/Refusals.json)
+[Refusal evidence](../../../../../re/automation/Acceptance/RetainedExtrusion/Refusals.json)
 records separate process runs: changing the measurements without changing the
 receipt and deleting a native control each exited 1 and created no output.
 
@@ -69,7 +69,7 @@ the fixture manifests do not contain the full native geometry measurements.
 saved-reopen observations. Its Case01 was not used while writing this rule.
 After freezing the comparator, one evaluation on that independent saved edit
 was **held** because its seven-line profile is not a rectangle; no measured
-geometry prediction was made. [The separate result](../../../../re/automation/Acceptance/RetainedExtrusion/Independent.json)
+geometry prediction was made. [The separate result](../../../../../re/automation/Acceptance/RetainedExtrusion/Independent.json)
 records the source, measurement, neutral and frozen-rule hashes. Its neutral
 hash is over sorted, compact JSON. This is not a successful held-out
 qualification. The measurements have previously been exposed for other research,

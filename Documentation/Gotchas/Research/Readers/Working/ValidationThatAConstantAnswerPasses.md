@@ -12,4 +12,4 @@ shown +Z. The gate reported `validated`.
 set of a field that varies elsewhere. It does not detect smarter shortcuts, such
 as a lookup by authoring script, so lineage still needs a review.
 
-Evidence: [Principal plane boss direction](../../Changes/Research/Working/PrincipalPlaneBossDirection.md).
+Evidence: [Principal plane boss direction](../../../../Changes/Research/Working/PrincipalPlaneBossDirection.md).
