@@ -3974,6 +3974,33 @@ public sealed partial class SolidWorksCapture
     bool[] BoundaryLiveSketchProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative)
     {
         var Members=BoundarySourceMembers(Source);
+        if(Members.Any(Member=>Member is ICurve || Member is IEdge)
+            && Members.All(Member=>Member is ICurve || Member is IEdge || Member is ISketchSegment)) {
+            return Sketches.Select((Sketch,Index)=> {
+                try {
+                    var Segments=Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
+                        .Where(Segment=>!Segment.ConstructionGeometry).ToArray();
+                    if(Segments.Length==0 || Members.OfType<ISketchSegment>().Any(Member=>
+                        !Segments.Any(Segment=>BoundarySegmentMatches(Document,Member,Segment,Profiles[Index],Sketch)))) return false;
+                    if(!Members.Any(Member=>Member is IEdge) && Members.Length<=Segments.Length
+                        && (AllowRepresentative || Members.Length==Segments.Length)) {
+                        var Curves=Segments.Select(Segment=>Segment.GetCurve()).ToArray();
+                        if(UniqueBoundaryAssignment(Members.Select(Member=>Segments.Select((Segment,Target)=>
+                            Member is ISketchSegment
+                                ?BoundarySegmentMatches(Document,(ISketchSegment)Member,Segment,Profiles[Index],Sketch)
+                                :BoundaryObjectMatches(Document,Member,Curves[Target])).ToArray()).ToArray())!=null) return true;
+                    }
+                    var Contours=Array(Sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
+                    return BoundaryProfileEdgeSets(Document,Profiles[Index],Sketch,Segments,Contours).Any(Edges=>
+                        Members.Length<=Edges.Length && (AllowRepresentative || Members.Length==Edges.Length)
+                        && UniqueBoundaryAssignment(Members.Select(Member=>Edges.Select(Edge=>
+                            Member is ISketchSegment
+                                ?BoundaryObjectMatches(Document,((ISketchSegment)Member).GetCurve(),Edge.GetCurve())
+                                :BoundaryEdgeSourceMatches(Document,Member,Edge)).ToArray()).ToArray())!=null);
+                } catch(COMException) { return false; }
+                catch(InvalidComObjectException) { return false; }
+            }).ToArray();
+        }
         try {
             if(Members.Length==1) {
                 var Feature=Members[0] as IFeature;
