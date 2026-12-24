@@ -155,6 +155,35 @@ Observed 2026-12-23; contacts are PR authors, not inferred owners. Refresh live 
 | [#513](https://github.com/TryUniCAD/Kit/pull/513) | Decode checked blind-hole semantics and retained sketch snapshots | jdharcourt | feat/fusion-hole-strict-20261205 → feat/fusion-offset-face-strict-20261205 (stack parent #510) |
 | [#515](https://github.com/TryUniCAD/Kit/pull/515) | Decode checked Fusion body mirror semantics | jdharcourt | feat/fusion-mirror-strict-20261205 → feat/fusion-hole-strict-20261205 (stack parent #513) |
 | [#516](https://github.com/TryUniCAD/Kit/pull/516) | fix(review): require complete source assessment within existing limits | jdharcourt | fix/reviewer-source-completeness-20261205 → main |
+| [#525](https://github.com/TryUniCAD/Kit/pull/525) | docs: accept explicit merges from users with merge permission | Stephen316 | codex/merge-permission-guidance → main |
+| [#531](https://github.com/TryUniCAD/Kit/pull/531) | docs: clarify normal pull request handoffs | Stephen316 | codex/normal-pr-handoffs → main |
+| [#536](https://github.com/TryUniCAD/Kit/pull/536) | feat(research): consolidate remaining SOLIDWORKS research deliveries | Stephen316 | codex/remaining-research-consolidation → main |
+| [#537](https://github.com/TryUniCAD/Kit/pull/537) | feat: optimise decoding research and reuse Fusion indexes | Stephen316 | codex/decoding-optimisations → main |
+| [#538](https://github.com/TryUniCAD/Kit/pull/538) | feat(research): keep SOLIDWORKS capture ahead of AI repairs | Stephen316 | codex/solidworks-capture-priority → codex/remaining-research-consolidation (stack parent #536) |
+| [#539](https://github.com/TryUniCAD/Kit/pull/539) | fix(research): recover native batch reports and isolate tooling repairs | Stephen316 | codex/solidworks-reader-recovery → codex/solidworks-capture-priority (stack parent #538) |
+| [#540](https://github.com/TryUniCAD/Kit/pull/540) | fix(research): wait for shared repair ownership | Stephen316 | codex/shared-repair-wait → codex/solidworks-reader-recovery (stack parent #539) |
+| [#541](https://github.com/TryUniCAD/Kit/pull/541) | feat(research): add a persistent typed tool investigator | Stephen316 | codex/research-investigator → codex/shared-repair-wait (stack parent #540) |
+| [#542](https://github.com/TryUniCAD/Kit/pull/542) | feat(research): expose authenticated local loader queries | Stephen316 | codex/local-loader-evidence → main |
+| [#543](https://github.com/TryUniCAD/Kit/pull/543) | feat(research): authenticate investigator loader queries | Stephen316 | codex/investigator-loader-integration → codex/research-investigator (stack parent #541) |
+| [#544](https://github.com/TryUniCAD/Kit/pull/544) | feat(research): trace authenticated serializer owners | Stephen316 | codex/serializer-owner-chain → main |
+| [#545](https://github.com/TryUniCAD/Kit/pull/545) | feat(research): expose authenticated retained owner evidence | Stephen316 | codex/investigator-operator-boundary → codex/investigator-loader-integration (stack parent #543) |
+| [#546](https://github.com/TryUniCAD/Kit/pull/546) | feat(research): diagnose constrained sketch promotion boundary | Stephen316 | codex/sketch-state-contract → main |
+| [#547](https://github.com/TryUniCAD/Kit/pull/547) | feat(research): register retained sketch identity readback | Stephen316 | codex/sketch-identity-executable → codex/sketch-state-contract (stack parent #546) |
+| [#548](https://github.com/TryUniCAD/Kit/pull/548) | fix(research): retain investigator progress across upgrades | Stephen316 | codex/investigator-lifecycle-context → codex/investigator-operator-boundary (stack parent #545) |
+| [#549](https://github.com/TryUniCAD/Kit/pull/549) | feat(research): register independent sketch creation order controls | Stephen316 | codex/sketch-creation-order-controls → codex/sketch-identity-executable (stack parent #547) |
+| [#550](https://github.com/TryUniCAD/Kit/pull/550) | feat(research): correlate measured sketch identity observations | Stephen316 | codex/sketch-identity-correlation → codex/sketch-identity-executable (stack parent #547) |
+| [#551](https://github.com/TryUniCAD/Kit/pull/551) | feat(research): capture explicit native sketch owner scope | Stephen316 | codex/native-sketch-owner-scope → codex/sketch-creation-order-controls (stack parent #549) |
+| [#552](https://github.com/TryUniCAD/Kit/pull/552) | fix: default research workers to maximum capacity | Stephen316 | fix/max-default-workers → main |
+| [#553](https://github.com/TryUniCAD/Kit/pull/553) | feat: run catalogue decoders in parallel by default | Stephen316 | feat/parallel-default-decoder → main |
+| [#554](https://github.com/TryUniCAD/Kit/pull/554) | fix(research): acquire evidence before retrying saved repairs | Stephen316 | codex/automatic-evidence-retry → codex/investigator-lifecycle-context (stack parent #548) |
+| [#555](https://github.com/TryUniCAD/Kit/pull/555) | feat: add live progress and streamline README | Stephen316 | codex/readme-live-progress → main |
+| [#556](https://github.com/TryUniCAD/Kit/pull/556) | feat: synchronize decoder workflow categories in projects | Stephen316 | feat/project-decoder-statuses → main |
+| [#557](https://github.com/TryUniCAD/Kit/pull/557) | fix: reject incomplete decoder runtimes before dispatch | Stephen316 | fix/runtime-metadata-preflight → codex/automatic-evidence-retry (stack parent #554) |
+| [#558](https://github.com/TryUniCAD/Kit/pull/558) | Docs - Add UniCAD repository banner | Stephen316 | docs/unicad-repository-banner → main |
+| [#559](https://github.com/TryUniCAD/Kit/pull/559) | feat(research): retain solidworks startup diagnostics | Stephen316 | codex/solidworks-startup-observability → main |
+| [#560](https://github.com/TryUniCAD/Kit/pull/560) | fix(solidworks): admit structurally empty property owners | Stephen316 | codex/solidworks-empty-property-owner → main |
+| [#605](https://github.com/TryUniCAD/Kit/pull/605) | docs(re): map the default timeline records behind the unresolved decode gap | Stephen316 | codex/default-timeline-records → main |
+| [#612](https://github.com/TryUniCAD/Kit/pull/612) | feat: consolidate reader and research deliveries | Stephen316 | codex/consolidate-reader-research → main |
 | [#589](https://github.com/TryUniCAD/Kit/pull/589) | fix(deps): bump astral-sh/setup-uv from 10.4.0 to 10.4.2 | dependabot[bot] | dependabot/github_actions/astral-sh/setup-uv-10.4.2 → main |
 | [#590](https://github.com/TryUniCAD/Kit/pull/590) | fix(deps): bump github/codeql-action/upload-sarif from faaa5d804fc648d0fdb28822a8e36cf7d0a6132c to ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd | dependabot[bot] | dependabot/github_actions/github/codeql-action/upload-sarif-ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd → main |
 | [#591](https://github.com/TryUniCAD/Kit/pull/591) | fix(deps-dev): bump checkov from 3.4.11 to 3.4.14 | dependabot[bot] | dependabot/uv/checkov-3.4.14 → main |
@@ -164,7 +193,6 @@ Observed 2026-12-23; contacts are PR authors, not inferred owners. Refresh live 
 | [#595](https://github.com/TryUniCAD/Kit/pull/595) | fix(deps-dev): bump semgrep from 1.187.0 to 1.188.0 | dependabot[bot] | dependabot/uv/semgrep-1.188.0 → main |
 | [#600](https://github.com/TryUniCAD/Kit/pull/600) | consolidate research automation and evidence deliveries | Stephen316 | t3/research-stack-union → main |
 | [#611](https://github.com/TryUniCAD/Kit/pull/611) | feat: consolidate repository operations and decoder delivery | Stephen316 | t3/repository-operations-union → main |
-| [#612](https://github.com/TryUniCAD/Kit/pull/612) | feat: consolidate reader and research deliveries | Stephen316 | codex/consolidate-reader-research → main |
 | [#749](https://github.com/TryUniCAD/Kit/pull/749) | Discover independent SOLIDWORKS radius evidence from capture claims | Stephen316 | codex/sw-owner-evidence → t3/research-stack-union (stack parent #600) |
 | [#750](https://github.com/TryUniCAD/Kit/pull/750) | feat(research): select retained extrusion counterexamples | Stephen316 | codex/sw-extrusion-counterexamples → codex/sw-owner-evidence (stack parent #749) |
 | [#751](https://github.com/TryUniCAD/Kit/pull/751) | fix(reader): bind exact sketch radii and arc lengths behind rounded labels | Stephen316 | codex/sketch-radius-scalars → codex/consolidate-reader-research (stack parent #612) |

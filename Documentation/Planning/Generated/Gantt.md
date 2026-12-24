@@ -43,9 +43,9 @@ flowchart LR
   A01 --> A02
   A03["A03: Durable evidence store and job controller"]
   A01 --> A03
-  A04["A04: SOLIDWORKS → neutral reader integration"]
+  A04["A04: SOLIDWORKS ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ neutral reader integration"]
   A01 --> A04
-  A05["A05: Fusion → neutral reader integration"]
+  A05["A05: Fusion ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ neutral reader integration"]
   A01 --> A05
   A06["A06: Semantic graph comparison"]
   A04 --> A06
@@ -60,11 +60,11 @@ flowchart LR
   A07 --> A10
   A08 --> A10
   A09 --> A10
-  A11["A11: Portable neutral → Fusion writer"]
+  A11["A11: Portable neutral ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ Fusion writer"]
   A01 --> A11
   A06 --> A11
   A09 --> A11
-  A12["A12: Portable neutral → SOLIDWORKS writer"]
+  A12["A12: Portable neutral ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ SOLIDWORKS writer"]
   A01 --> A12
   A06 --> A12
   A09 --> A12
@@ -85,6 +85,11 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  A08c-CutEmptyProps["A08c-CutEmptyProps: Check empty property owners on centered cuts"]
+  B04-SW2026-SKETCH-PROPS --> A08c-CutEmptyProps
+  B04-SW2026-SKETCH-PROPS["B04-SW2026-SKETCH-PROPS: Qualify absent cut list property ownership"]
+  B04 --> B04-SW2026-SKETCH-PROPS
+  A08c-CircleDiameterPrecision["A08c-CircleDiameterPrecision: Restore standalone circle diameter precision"]
   CliAutomaticWorkflow["CliAutomaticWorkflow: Automatic catalogue workflow and cross platform native verification hosts"]
   B10 --> CliAutomaticWorkflow
   ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]
@@ -227,6 +232,11 @@ flowchart LR
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   A08c-MoveBody["A08c-MoveBody: Move"]
+  DecoderOptimisations["DecoderOptimisations: Offline decoding optimisations and shared Fusion indexes"]
+  B04-SW2026-PARTPROPS-EMPTY["B04-SW2026-PARTPROPS-EMPTY: Qualify empty advanced part property owners"]
+  B04 --> B04-SW2026-PARTPROPS-EMPTY
+  A08c-FinishExtentOwnership["A08c-FinishExtentOwnership: Decode owned SOLIDWORKS finish dimensions"]
+  A08 --> A08c-FinishExtentOwnership
   ReviewerVerdictReasons["ReviewerVerdictReasons: Harden review execution and explain every verdict"]
 ```
 

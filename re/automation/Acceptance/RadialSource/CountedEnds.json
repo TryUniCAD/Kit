@@ -1,0 +1,19 @@
+{
+  "implementation": "a3553a6352dfd01e2d380a68006902479f01ae21",
+  "supervisor": "00975af0503833d031d0c862b0c08e8961f0d222",
+  "baseline": "30be98786f18258ca923ec205d17c6acd8aa9b14",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOMBRERETE DE BIELA.SLDPRT",
+  "paired_hashes": {
+    "document.json": "a7dd469a768a2265fcc1db5fc048ed7601f4ff1965c8d24711566eeb53f5ddd8",
+    "receipt.json": "282eb7a42593ef0a87ff79be849dd567b55ffabad875f008f45d38e42e423bec"
+  },
+  "unresolved": 104,
+  "exit": 3,
+  "parts_compared": 58,
+  "changed_sketches": 5,
+  "removed_inferred_constraints": 40,
+  "additional_angles": 8,
+  "mutation_refusals": 6,
+  "native_acceptance": "not_established"
+}

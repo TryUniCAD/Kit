@@ -1,0 +1,5 @@
+# Canonical paths and the path security preflight
+
+The structure command originally used `Path.resolve()` and `Path.is_relative_to()` to reject paths outside its workspace. The hosted Python path preflight still reported the normalization and subsequent file operations on [PR #612](https://github.com/TryUniCAD/Kit/pull/612) at `d68345b6eee5ab17fb29a2104ec9f868cfcf85ea`.
+
+The command now applies `os.path.realpath` and checks the canonical string against the canonical root plus a path separator before opening a file. This retains sibling-prefix and symlink escape refusal and follows the [CodeQL path guidance](https://codeql.github.com/codeql-query-help/python/py-path-injection/). Protect the workspace against concurrent untrusted path changes; this check does not eliminate filesystem races or sandbox trusted programs. An isolated older CodeQL 2.26.4 probe reproduced six baseline findings and returned zero on the two recorded replacement files. Hosted current-head analysis remains required.

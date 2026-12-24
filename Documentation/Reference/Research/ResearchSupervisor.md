@@ -52,14 +52,14 @@ This example uses example paths:
 | `state`               | Yes      | Private state directory with the lock, sessions, claims and pause file               |
 | `controller`          | Yes      | `{"adapter": "a03", "store": ...}`, or `module`, `class` and `options`               |
 | `registry`            | Yes      | Runner registry file                                                                 |
-| `pools`               | Yes      | Each pool's `max_sessions`, 1–64; must match the pools in the registry               |
+| `pools`               | Yes      | Each pool's `max_sessions`, 1Ã¢â‚¬â€œ64; must match the pools in the registry               |
 | `worker`              | No       | Worker label recorded on each claim; default `supervisor:local`                      |
-| `resources`           | No       | Counted controller resources and their capacity, 1–64, set at each start             |
-| `stop_grace_seconds`  | No       | Time between `SIGTERM` and `SIGKILL`, 0.1–60 seconds; default 10                     |
-| `poll_seconds`        | No       | Time between supervision passes, 0.05–5 seconds; default 0.2                         |
-| `reserved_cpus`       | No       | Logical CPUs kept outside the session budget, 0–65,536; default 2                    |
-| `reserved_memory_mib` | No       | Available memory kept outside the session budget, 0–1,048,576 MiB; default 4,096 MiB |
-| `max_log_bytes`       | No       | Retained bytes per output stream, 1 KiB–64 MiB; default 1 MiB                        |
+| `resources`           | No       | Counted controller resources and their capacity, 1Ã¢â‚¬â€œ64, set at each start             |
+| `stop_grace_seconds`  | No       | Time between `SIGTERM` and `SIGKILL`, 0.1Ã¢â‚¬â€œ60 seconds; default 10                     |
+| `poll_seconds`        | No       | Time between supervision passes, 0.05Ã¢â‚¬â€œ5 seconds; default 0.2                         |
+| `reserved_cpus`       | No       | Logical CPUs kept outside the session budget, 0Ã¢â‚¬â€œ65,536; default 2                    |
+| `reserved_memory_mib` | No       | Available memory kept outside the session budget, 0Ã¢â‚¬â€œ1,048,576 MiB; default 4,096 MiB |
+| `max_log_bytes`       | No       | Retained bytes per output stream, 1 KiBÃ¢â‚¬â€œ64 MiB; default 1 MiB                        |
 
 The supervisor sets only the capacity of a configured resource.
 Mark a resource available with the controller command after you verify it.
@@ -101,11 +101,11 @@ The repository does not ship a registry, because no production runner exists yet
 | Field                      | Required | Meaning                                                                                                                                                                                                                                                          |
 | -------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pool`                     | Yes      | Pool that runs this job kind                                                                                                                                                                                                                                     |
-| `argv`                     | Yes      | 1–64 arguments; a whole `{session}` argument is the only substitution                                                                                                                                                                                            |
+| `argv`                     | Yes      | 1Ã¢â‚¬â€œ64 arguments; a whole `{session}` argument is the only substitution                                                                                                                                                                                            |
 | `result_schema`            | Yes      | JSON Schema for the `records` value; relative paths resolve from the root                                                                                                                                                                                        |
-| `threads`                  | No       | Threads per session, 1–256; recorded for A08b capacity limits                                                                                                                                                                                                    |
-| `max_memory_mib`           | No       | Sampled group-memory stop threshold, 1–1,048,576 MiB; default twice the initial estimate, capped at the maximum                                                                                                                                                  |
-| `initial_peak_memory_mib`  | No       | First memory estimate, 1–1,048,576 MiB; recorded for A08b capacity limits                                                                                                                                                                                        |
+| `threads`                  | No       | Threads per session, 1Ã¢â‚¬â€œ256; recorded for A08b capacity limits                                                                                                                                                                                                    |
+| `max_memory_mib`           | No       | Sampled group-memory stop threshold, 1Ã¢â‚¬â€œ1,048,576 MiB; default twice the initial estimate, capped at the maximum                                                                                                                                                  |
+| `initial_peak_memory_mib`  | No       | First memory estimate, 1Ã¢â‚¬â€œ1,048,576 MiB; recorded for A08b capacity limits                                                                                                                                                                                        |
 | `application_installation` | No       | Owner-controlled application installation for [acknowledging accepted output](../../Changes/Research/Workers/SupervisedApplicationAcceptance.md). Relative paths resolve from the registry directory. Requires the built-in A03 adapter and a single-job runner. |
 
 The schema checker accepts `type`, `properties`, `required`, `additionalProperties`, `items`, `enum`, `const`, `minLength`, `maxLength`, `minimum`, `maximum`, `minItems` and `maxItems`.
@@ -120,7 +120,7 @@ Preserve the supervisor state directory and original installation bytes for [ack
 
 A runner may opt into [group protocol 1](../../Changes/Research/Supervisor/GroupedSmallFileSessions.md) with `group_protocol: 1` and an explicit `group_peak_memory_mib` floor.
 It must also support the existing single-job contract.
-Groups contain 2–20 members with the same kind, tool version and rule version.
+Groups contain 2Ã¢â‚¬â€œ20 members with the same kind, tool version and rule version.
 The combined input footprint must be below `group_limit_bytes`, which defaults to 1 MiB.
 Set `group_max_members` from 2 to 20 to lower the member ceiling. The default is 20.
 Fresh catalogue runs use groups of up to eight rescans and a strict 16 MiB combined footprint limit.
@@ -346,6 +346,28 @@ These limits are intentional for A08a:
 
 ## Related information
 
+- [Alternate axis layouts](../../Changes/Solidworks/Inspection/Parts/AxisLayouts.md)
+- [Axis source features](../../Changes/Solidworks/Inspection/Parts/AxisSources.md)
+- [Temporary axis geometry](../../Changes/Solidworks/Inspection/Parts/ProxyAxes.md)
+- [Alternate point references](../../Changes/Solidworks/Inspection/Parts/ProxyClasses.md)
+- [Temporary axis source logs](../../Changes/Solidworks/Inspection/Parts/References/AxisHeaderSources.md)
+- [External point owners](../../Changes/Solidworks/Inspection/Parts/PointOwners.md)
+- [Legacy configuration point owners](../../Changes/Solidworks/Inspection/Parts/References/LegacyConfigurationPointOwners.md)
+- [External point coordinates](../../Changes/Solidworks/Inspection/Parts/ProxyPoints.md)
+- [Supplementary angles and line declarations](../../Changes/Solidworks/Inspection/Parts/AngleModes.md)
+- [Counted angular endpoints](../../Changes/Solidworks/Inspection/Parts/CountedEnds.md)
+- [Directed line angles](../../Changes/Solidworks/Inspection/Parts/LineAngles.md)
+- [Parallel line distances](../../Changes/Solidworks/Inspection/Parts/ParallelDistances.md)
+- [Closed profile distance references](../../Changes/Solidworks/Inspection/Parts/References/ClosedProfileDistances.md)
+- [Circle center to line distances](../../Changes/Solidworks/Inspection/Parts/CenterDistances.md)
+- [Resolve planar sketch references across legacy and axis records](../../Changes/Solidworks/Inspection/Parts/References/UnifiedPoints.md)
+- [Keep rejected sketch origins out of generic dimension references](../../Changes/Solidworks/Inspection/Parts/References/ReaderSteering.md)
+- [Decode planar external vertex points from counted sketch members](../../Changes/Solidworks/Inspection/Parts/References/VertexPoints.md)
+- [Counted sketch diameter ownership](../../Changes/Solidworks/Inspection/Parts/DiameterSlots.md)
 - [Parallel research sessions](ParallelSessions.md)
 - [Durable research controller](ResearchController.md)
 - [Step register](AutomationSteps.md)
+
+See the [combined sketch and plane replay](../../Changes/Solidworks/Inspection/Parts/References/CombinedRead.md) for the pinned part comparison and remaining limits.
+
+Use the [legacy part prefix probe](../../Changes/Research/Readers/SolidWorks/FeatureOwnership/LegacyPartPrefix.md) to check generation-14000 configuration names separately from the supervised document output.

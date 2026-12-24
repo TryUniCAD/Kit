@@ -1,0 +1,302 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+# SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+#
+# This SPDX license identifier and copyright notice must not be
+# removed, altered, or obscured. Doing so is a material breach of
+# the PolyForm Strict License 1.0.0 and voids all licenses granted
+# to you under it immediately and permanently.
+
+from contextlib import closing
+from hashlib import sha256
+from html import escape
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+import time
+
+from CycleContext import Load
+from OperationFields import Require
+from RetainedCycle import Clean, Publish, ReadBytes, ROOT
+from Records import digest
+
+
+def Busy(path):
+    if not path.exists():
+        return False
+    try:
+        with closing(sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, timeout=0)) as db:
+            db.execute("BEGIN EXCLUSIVE")
+            return False
+    except sqlite3.OperationalError as error:
+        if error.sqlite_errorcode in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+            return True
+        raise
+
+
+def Start(name, spec, guard, output):
+    root = Path(spec["root"]).resolve(strict=True)
+    config = guard / spec["config"]
+    Require(sha256(ReadBytes(config)).hexdigest() == spec["config_sha256"], "settings changed")
+    Clean(root, spec["revision"])
+    script = root / "re/automation/InferenceGrid/Authoring" / spec["script"]
+    args = [sys.executable, "-B", script, config]
+    if name in ("repair", "draft"):
+        args.append(spec["revision"])
+        if name == "draft":
+            args.append("draft")
+    with (output / (name + ".log")).open("ab") as log:
+        return subprocess.Popen(args, cwd=root, stdout=log, stderr=subprocess.STDOUT,
+                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+
+
+def Dashboard(output, state):
+    rows = []
+    for name, info in state["workers"].items():
+        rows.append("<tr>" + "".join("<td>" + escape(str(text)) + "</td>" for text in
+                    (name, info["state"], info["summary"], info.get("detail", ""))) + "</tr>")
+    page = """<!doctype html><meta charset=utf-8><meta http-equiv=refresh content=30>
+<title>SOLIDWORKS research</title><style>
+body{max-width:1060px;margin:6vh auto;padding:16px;background:#f4f7f8;color:#142633;font:16px/1.5 system-ui}
+table{width:100%;border-collapse:collapse;background:white}td,th{text-align:left;padding:14px;border-bottom:1px solid #dae5e8}
+th{background:#123851;color:white}td:first-child{font-weight:bold}p{color:#37556b}
+</style><main><h1>SOLIDWORKS research</h1><p>""" + escape(time.strftime("%Y-%m-%d %H:%M:%S %Z")) + """
+</p><table><thead><tr><th>Worker</th><th>State</th><th>Evidence</th><th>Current scope</th></tr></thead>
+<tbody>""" + "".join(rows) + """</tbody></table>
+<p>File counts overlap between workers. A measured field does not qualify an entire feature.</p></main>"""
+    tmp = output / "Dashboard.tmp"
+    tmp.write_text(page, encoding="utf-8")
+    try:
+        tmp.replace(output / "Dashboard.html")
+    except PermissionError:
+        pass
+
+
+def Summary(name, report):
+    if name == "replay":
+        return f"{report.get('files',0)} files replayed, {report.get('verified_cases',0)} measured cases"
+    if name == "operations":
+        return f"{len(report.get('rules',{}))} recipes, {report.get('deployed_files',0)} subsequent files"
+    if name == "resolved":
+        solved = report.get("active",{})
+        return f"{len(solved)} recovered groups, {sum(x['projected'] for x in solved.values())} depth reads, {len(report.get('held',{}))} held"
+    if name == "collision":
+        active=report.get("active",{})
+        return f"{sum(x['files'] for x in active.values())} recovered saves, {sum(x['controls'] for x in active.values())} control saves, {len(report.get('held',{}))} held"
+    if name == "switches":
+        return f"{len(report.get('active',{}))} switch groups, {len(report.get('held',{}))} gaps"
+    if name == "experiments":
+        results=report.get("outcomes",{}).values()
+        verified=sum(r["files"] for r in results if r["status"]=="verified")
+        held=sum(r["status"]=="held" for r in results)
+        return f"{report.get('planned',0)} assessments, {verified} verified saves, {held} held"
+    if name == "dimensions":
+        return f"{report.get('files',0)} files, {report.get('measurements',0)} driving lengths, {len(report.get('held',{}))} held"
+    if name == "precision":
+        return f"{report.get('compared',0)} checked, {report.get('recovered',0)} missing lengths recovered"
+    if name in ("learning", "diameter"):
+        active = report.get("active", {})
+        return f"{len(active)} learned rules, {sum(r['verified_files'] for r in active.values())} files checked"
+    if name in ("native", "arcs"):
+        results = report.get("challenges", {}).values()
+        return f"{sum(x['status']=='verified' for x in results)} verified challenges, {sum(x['files'] for x in results)} saves"
+    kind = "draft" if name == "draft" else "fillet"
+    return f"{report.get('matched',0)} repaired {kind} reads"
+
+
+def Work(name, spec, guard, directory, children, attempts, token, observed):
+    path = Path(spec["progress"])
+    report = Load(path) if path.exists() else {}
+    result = dict(summary=Summary(name, report), detail=report.get("current") or "")
+    if report.get("held") and name in ("precision", "diameter"):
+        result["detail"] = str(report["held"])[:160]
+    if (name=="experiments" and os.name=="nt" and Busy(Path(spec["lock"]))
+            and Busy(guard/"ProgressCapture/Owner.sqlite3")):
+        import pywintypes
+        from FatalNotice import Acknowledge
+        for admission in Path(spec["receipts"]).glob("*/Admission.json"):
+            if not (admission.parent/"Outcome.json").exists():
+                try:
+                    Acknowledge(admission.parent,guard)
+                except (OSError,ValueError,KeyError,RuntimeError,TypeError,pywintypes.error) as error:
+                    result["detail"]=str(error)[:160]
+    if spec.get("predecessor") and Busy(Path(spec["predecessor"])):
+        return dict(result, state=report.get("status") if report.get("status") in ("drained", "active", "held") else "running")
+    child = children.get(name)
+    if child is not None and child.poll() is None:
+        return dict(result, state="running", pid=child.pid)
+    if Busy(Path(spec["lock"])):
+        observed.add(name)
+        return dict(result, state="running")
+    trigger = None
+    if name=="collision":
+        parent=Load(Path(spec["parent"]))
+        if parent["status"]!="drained":
+            return dict(result,state="awaiting experiment")
+        trigger=digest(parent["outcomes"])
+    if name == "resolved":
+        parent = Load(Path(spec["parent"]))
+        if parent["status"]!="drained" and not parent["held"] and report.get("active"):
+            return dict(result,state="awaiting parent replay")
+        trigger = digest(parent["held"])
+    if name == "experiments":
+        from DispatchEvidence import Trigger
+        trigger = Trigger(Load(guard / spec["config"]))
+    terminal = (report.get("status") in ("drained", "active", "held")
+                and (trigger is None or report.get("trigger")==trigger))
+    if terminal and (name in observed or report.get("snapshot") == token or spec.get("snapshot") == token):
+        return dict(result, state=report["status"])
+    if name in ("native", "arcs", "experiments") and Busy(guard / "ProgressCapture/Owner.sqlite3"):
+        return dict(result, state="waiting for native owner")
+    if name in ("repair", "draft") and not report:
+        parent = Path(Load(guard / "FieldCycle.json")["output"]) / "Progress.json"
+        key = "draft-neutral" if name == "draft" else "fillet-constant"
+        if not parent.exists() or key not in Load(parent).get("held", {}):
+            return dict(result, state="awaiting withdrawal")
+    count = sum(1 for p in Path(spec["receipts"]).glob("*.json") if len(p.stem) == 64)
+    if name in ("native", "arcs") and any(p.parent.joinpath("Admission.json").exists() and
+                                not p.parent.joinpath("Report.json").exists()
+                                for p in Path(spec["receipts"]).glob("*/ProgressCaptureRequest.json")):
+        return dict(result, state="held", detail="inspect outstanding native admission")
+    marker = dict(snapshot=token, revision=spec["revision"], count=count)
+    if trigger is not None:
+        marker["trigger"] = trigger
+    if attempts.get(name) == marker:
+        return dict(result, state="held", detail="no progress after recovery")
+    attempts[name] = marker
+    Publish(directory / "Attempts.json", attempts)
+    children[name] = Start(name, spec, guard, directory)
+    observed.add(name)
+    return dict(result, state="starting", pid=children[name].pid)
+
+
+def Readback(config, settings, output, children, attempts):
+    child = children.get("readback")
+    if child is not None and child.poll() is None:
+        return dict(state="running", summary="projecting challenge archives")
+    directory = Path(settings["challenge_reports"]).resolve(strict=True)
+    reports = sorted(directory.glob("*/Report.json"))
+    if not reports:
+        return dict(state="held", summary="no challenge reports")
+    registry = Load(output / "Rules.json")
+    Require(registry.get("config") == digest(settings), "unavailable registry")
+    evidence = []
+    for path in reports:
+        Require(path.resolve().is_relative_to(directory), "external report")
+        report = Load(path)
+        sources = []
+        for archive in report["archives"]:
+            source = Path(archive["path"]).resolve()
+            Require(source.is_relative_to(path.parent.resolve()), "external archive")
+            sources.append(sha256(ReadBytes(source)).hexdigest() if source.is_file() else None)
+        evidence.append((str(path), digest(report), sources))
+    token = digest(dict(registry=registry, reports=evidence))
+    destination = output / ("Readback-" + token)
+    receipt = destination / "Readback.json"
+    if receipt.exists():
+        batch = Load(receipt)
+        Require(batch["registry"] == digest(registry) and batch["revision"] == settings["revision"],
+                "stale readback")
+        rows = batch["results"]
+        Require(rows, "empty readback")
+        count = sum(row["status"] == "projected" for row in rows)
+        return dict(state="research" if count == len(rows) else "held",
+                    summary=f"{count} projections, {len(rows)-count} held")
+    if attempts.get("readback") == token:
+        return dict(state="held", summary="no progress after readback")
+    attempts["readback"] = token
+    Publish(output / "Attempts.json", attempts)
+    with (output / "Readback.log").open("ab") as log:
+        children["readback"] = subprocess.Popen(
+            [sys.executable, "-B", Path(__file__).with_name("ReadChallenges.py"),
+             config, directory, destination, ROOT], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return dict(state="starting", summary="projecting challenge archives")
+
+
+def Supervise(config):
+    settings = Load(config)
+    Clean(ROOT, settings["revision"])
+    guard = config.parent
+    output = Path(settings["output"]).resolve(strict=True)
+    raw = ReadBytes(guard / "Status.json")
+    snapshot = sha256(raw).hexdigest()
+    prior = json.loads(raw)
+    Require(settings["snapshot"] == snapshot, "unreviewed guard snapshot")
+    if (prior.get("status") not in ("settled","failed") or prior.get("pending_capture_batches") != 0
+            or prior.get("reason") != "no eligible progress-qualified successor cohort"):
+        return
+    if Busy(output/"Supervisor.sqlite3"):
+        live=Load(output/"Supervisor.json")
+        Require(live["config"]==digest(settings) and live["snapshot"]==snapshot, "different active supervisor")
+        return
+    with closing(sqlite3.connect(output / "Supervisor.sqlite3", timeout=0)) as owner:
+        owner.execute("BEGIN EXCLUSIVE")
+        saved = output / "Attempts.json"
+        attempts = Load(saved) if saved.exists() else {}
+        children = {}
+        observed = set()
+        prior_run = output / "Supervisor.json"
+        if prior_run.exists():
+            last = Load(prior_run)
+            if last["snapshot"] == snapshot and last["config"] == digest(settings):
+                observed.update(key for key, info in last["workers"].items()
+                                if info["state"] in ("drained", "active", "held"))
+        state = dict(pid=os.getpid(), config=digest(settings), snapshot=snapshot,
+                     workers={}, status="running", native_acceptance="not_established")
+        while True:
+            if ((guard / "Stop.json").exists() or ReadBytes(guard / "Status.json") != raw
+                    or Load(config) != settings):
+                state["status"] = "stopped"
+                Publish(prior_run, state)
+                return
+            for name, spec in settings["workers"].items():
+                try:
+                    state["workers"][name] = Work(name, spec, guard, output, children, attempts, snapshot, observed)
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, sqlite3.Error, subprocess.CalledProcessError) as error:
+                    state["workers"][name] = dict(state="held", summary="inspect evidence", detail=str(error)[:160])
+            if settings.get("registry"):
+                from ResearchRules import Index
+                try:
+                    rules = Index(settings, guard)
+                    Publish(output / "Rules.json", rules)
+                    if "experiments" in state["workers"] and "collision" in settings["workers"]:
+                        recovered=[k for k,v in rules["rules"].items() if v["worker"]=="collision"]
+                        if recovered:
+                            state["workers"]["experiments"]["summary"] += f" at capture, {len(recovered)} subsequently resolved"
+                    state["workers"]["projections"] = dict(state="research", summary=", ".join(sorted(rules["rules"])))
+                except (KeyError, ValueError, TypeError, OSError) as exc:
+                    Publish(output / "Rules.json", {})
+                    state["workers"]["projections"] = dict(state="held", summary=str(exc)[:160])
+            if settings.get("catalogue"):
+                try:
+                    from ScopePipeline import Refresh
+                    Refresh(settings,Load(output/"Rules.json"),output,state)
+                except (KeyError,ValueError,TypeError,OSError) as exc:
+                    state["workers"]["catalogue"]=dict(state="held",summary=str(exc)[:160])
+            if settings.get("challenge_reports"):
+                try:
+                    state["workers"]["readback"] = Readback(config, settings, output, children, attempts)
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError) as exc:
+                    state["workers"]["readback"] = dict(state="held", summary=str(exc)[:160])
+            advice = guard / "ResearchAdvice.sqlite3"
+            calls = 0
+            if advice.exists():
+                with closing(sqlite3.connect(advice.as_uri() + "?mode=ro", uri=True)) as db:
+                    calls = db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
+            state["workers"]["advice"] = dict(state="gated", summary=f"{calls} runtime requests")
+            state["updated"] = time.time()
+            if not any(w["state"] in ("starting", "running", "waiting for native owner")
+                       for w in state["workers"].values()):
+                state["status"] = "settled"
+            Publish(prior_run, state)
+            Dashboard(output, state)
+            if state["status"] == "settled":
+                return
+            time.sleep(20)
+
+
+if __name__ == "__main__":
+    Supervise(Path(sys.argv[1]).resolve(strict=True))
