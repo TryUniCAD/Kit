@@ -42,3 +42,23 @@ def TestRectGuard(Scenario: str, IncludeBrep: bool) -> None:
     assert Document.source.sha256 == HashBytes(Candidate).hexdigest()
     assert Document.metadata["solidworks_source_bytes"] == Candidate
     assert KSketchFile.read_bytes() == Original
+
+
+# an empty design history alone cannot qualify incomplete partition state
+@TestMark.parametrize("Scenario", ("unowned_tail", "missing_history"))
+@TestMark.parametrize("IncludeBrep", (False, True))
+def TestUnknownPart(Scenario: str, IncludeBrep: bool) -> None:
+    Candidate = DamageRectangle(KSketchFile.read_bytes(), KBossFile, Scenario)
+    Document = OpenDocument(
+        Candidate,
+        source_format="solidworks.sldprt",
+        strict=False,
+        include_brep=IncludeBrep,
+        include_tessellation=False,
+    )
+    assert not Document.bodies and Document.brep is None
+    assert any(
+        Value.code == "sldprt.rectangle_partition_unqualified"
+        for Value in Document.diagnostics
+    )
+    assert Document.metadata["solidworks_source_bytes"] == Candidate

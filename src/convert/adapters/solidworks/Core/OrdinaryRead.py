@@ -5,6 +5,9 @@ from convert.adapters.solidworks.Config.RootLayout import KConfigGen
 from convert.adapters.solidworks.Container.Archive import ArchiveError
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.BossProjection import AttachRectBoss
+from convert.adapters.solidworks.Core.Dimensions.BindRectDims import (
+    BindRectDims,
+)
 from convert.adapters.solidworks.Core.Native import (
     KPlaneSupportKind,
     DecodeNotices,
@@ -66,8 +69,20 @@ def AttachRectPlane(
         *Parsed.Directions,
         Reference.BasisOffset,
     )
+    Features = tuple(
+        Feature
+        for Feature in Model.features
+        if Feature.kind.casefold() == "sketch"
+        and (Feature.object_id, Feature.name) == (Profile.FeatureId, Profile.NameValue)
+    )
+    Dimensions = Owner.dimensions
+    if len(Features) == 1 and Features[0].dimensions == Dimensions:
+        Dimensions = BindRectDims(
+            Dimensions, Profile, GeometryStream or Owner.native_stream
+        )
     Update = Replace(
         Owner,
+        dimensions=Dimensions,
         support_plane_id=Datum.FeatureId,
         support_kind=KPlaneSupportKind,
         support_plane=TypedSupport,
@@ -91,6 +106,18 @@ def AttachRectPlane(
     )
     return Replace(
         Model,
+        features=(
+            tuple(
+                (
+                    Replace(Feature, dimensions=Dimensions)
+                    if Feature is Features[0]
+                    else Feature
+                )
+                for Feature in Model.features
+            )
+            if Dimensions is not Owner.dimensions
+            else Model.features
+        ),
         planes=Planes,
         sketches=Result,
         diagnostics=DecodeNotices(Model.features, Unframed, Result),

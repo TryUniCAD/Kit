@@ -45,7 +45,7 @@ def ProjectSoloDoc(
             True,
             "standalone circular history conflicts with decoded body geometry",
         )
-        return BuildSoloDoc(Document, Saved, Stream)
+        return BuildSoloDoc(Document, Saved, Stream, Model.linear_display)
     except (KeyError, IndexError, ValueError, StructError) as ErrorInfo:
         return Replace(
             Document,

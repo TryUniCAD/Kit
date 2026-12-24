@@ -4,6 +4,11 @@ from convert.adapters.solidworks.Core.Native import NativeOperation
 # owned extent metadata must keep primary secondary and start lengths distinct from unrelated feature radii
 def LengthAttrs(Operation: NativeOperation, IsReversed: bool) -> dict[str, object]:
     Result: dict[str, object] = {}
+    if Operation.kind in {"chamfer", "shell"}:
+        if Operation.length_mm is None:
+            return {}
+        FieldName = "distance_mm" if Operation.kind == "chamfer" else "thickness_mm"
+        return {FieldName: Operation.length_mm}
     if Operation.length_mm is not None:
         Result.update(
             {
