@@ -106,7 +106,9 @@ Admission, source collection and progress reactions can run while another accoun
 4. Set repository variable `ACCOUNT_REVIEW_ENABLED` to `true` only after the configuration is accepted.
 5. Post a configured authorized mention on an open same-repository PR.
 6. Verify dispatch starts without waiting for CI; CI is enforced independently before merge.
-7. Verify the app's review identity, reviewed head and base, findings, score, and native report.
+7. Verify the app identity and the reviewed head and base revisions.
+8. Compare the review with the native check. Both must show the same verdict, reason, coverage and findings.
+9. Check the score when available. If coverage is `not assessed`, follow the [execution diagnostics](#execution-diagnostics) before requesting another review.
 
 Post one complete `AccountReview.MentionCommands` entry from the registry as a new PR comment.
 The commenter must have current write, maintain, or admin permission.
