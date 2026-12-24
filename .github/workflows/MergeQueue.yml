@@ -1056,6 +1056,7 @@ jobs:
             Cli
             tools
             .github/scripts
+            modules/PolicySentry
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1126,6 +1127,7 @@ jobs:
           sparse-checkout: |
             src
             Cli
+            modules/PolicySentry
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1158,6 +1160,7 @@ jobs:
           sparse-checkout: |
             src
             Cli
+            modules/PolicySentry
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1287,6 +1290,7 @@ jobs:
             src
             Cli
             .github/scripts
+            modules/PolicySentry
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1319,6 +1323,7 @@ jobs:
             Cli
             tools
             .github/scripts
+            modules/PolicySentry
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv

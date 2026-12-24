@@ -44,11 +44,18 @@ const github = {
               sha: ref === (f.defaultSha || f.base) ? f.accepted : f.candidate,
             },
           };
-        if (path === ".github/CodeqlDecoding.json") {
+        if (
+          path === ".github/CodeqlDecoding.json" ||
+          path === ".github/DecodingResearch.json"
+        ) {
           if (f.forbidScope) throw Error("transition must not select a skip");
+          const policy =
+            path === ".github/CodeqlDecoding.json"
+              ? f.policy
+              : require("../../../.github/DecodingResearch.json");
           return {
             data: {
-              content: Buffer.from(JSON.stringify(f.policy)).toString("base64"),
+              content: Buffer.from(JSON.stringify(policy)).toString("base64"),
             },
           };
         }
