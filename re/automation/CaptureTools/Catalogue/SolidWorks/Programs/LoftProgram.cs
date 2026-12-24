@@ -47,9 +47,9 @@ public sealed partial class SolidWorksCapture
         Document.SketchManager.InsertSketch(true); var Sketch=Document.SketchManager.ActiveSketch as ISketch; Check(Sketch!=null,"Enter loft profile sketch");
         var A=Transform(new[]{X0*.001,Y0*.001,Z*.001},Sketch.ModelToSketchTransform); var B=Transform(new[]{X1*.001,Y1*.001,Z*.001},Sketch.ModelToSketchTransform);
         Check(Math.Abs(A[2])<1e-8 && Math.Abs(B[2])<1e-8,"Loft profile is not on selected plane");
-        ISketchSegment[] Segments;
-        if(Line) Segments=new[]{ExactLine(Document,A[0],A[1],B[0],B[1])};
-        else Segments=Array(Document.SketchManager.CreateCornerRectangle(A[0],A[1],0,B[0],B[1],0)).Cast<ISketchSegment>().ToArray();
+        ISketchSegment[] Segments=Line
+            ? new[]{ExactLine(Document,A[0],A[1],B[0],B[1])}
+            : Array(Document.SketchManager.CreateCornerRectangle(A[0],A[1],0,B[0],B[1],0)).Cast<ISketchSegment>().ToArray();
         Check(Segments.Length==(Line?1:4) && Segments.All(Item=>Item!=null),"Create loft profile geometry");
         foreach(var Segment in Segments) { if(Line) FixSegment(Document,Segment); else SketchRelation(Document,"sgFIXED",Segment); }
         return EndSketch(Document,Sketch,Name);
@@ -1392,10 +1392,9 @@ public sealed partial class SolidWorksCapture
                 InventoryAttempts.Add("Null insertion return: retained changed last-added boundary identity without conflicting observed boundary identities");
             bool RecoverImmediateSelection=!ImmediateUniqueDelta && !CorroboratedIdentity && !TopLevelProvesInsertion && !LastAddedProvesInsertion;
             if(RecoverImmediateSelection) {
-                if(ImmediateLast.Length==0)
-                    ImmediateLast=BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray();
-                else
-                    ImmediateLast=ImmediateLast.Concat(ImmediateLast.Where(Item=>Item.Reference==null)
+                ImmediateLast=ImmediateLast.Length==0
+                    ? BoundaryLastFeature(Document,InventoryAttempts,true).Where(Item=>!Before.Contains(Item.ID)).ToArray()
+                    : ImmediateLast.Concat(ImmediateLast.Where(Item=>Item.Reference==null)
                         .Select(Item=>RefreshBoundaryReference(Document,Item,InventoryAttempts))).Distinct().ToArray();
                 ReturnObservation=ReturnObservation==null
                     ?ObserveBoundaryFeature(Document,Returned,InventoryAttempts,true)
@@ -3489,7 +3488,7 @@ public sealed partial class SolidWorksCapture
             ?BoundaryProfileSpecificationMatches(Document,Selection,Specifications,Profiles,Sketches,true):new bool[Profiles.Length];
         var Handles=Group.Select(Item=>Item.Item1).ToArray();
         object Source=Handles.Length==1?Handles[0]:Handles;
-        object Resolved=Source;
+        object Resolved;
         var Matches=BoundarySourceMatches(Document,Source,Profiles,Sketches,out Resolved,LiveEvidence);
         if(!Matches.Any(Value=>Value) && !Specification.Any(Value=>Value)) {
             var Recovered=Group.Select(Item=>Item.Item1==null || BoundaryOpaqueSource(Item.Item1)
@@ -3533,8 +3532,9 @@ public sealed partial class SolidWorksCapture
                 }
             }
             if(RepresentativeSpecification.Any(Value=>Value)) {
-                if(!Matches.Any(Value=>Value)) Matches=RepresentativeSpecification;
-                else Matches=Matches.Select((Value,Index)=>Value && RepresentativeSpecification[Index]).ToArray();
+                Matches=Matches.Any(Value=>Value)
+                    ? Matches.Select((Value,Index)=>Value && RepresentativeSpecification[Index]).ToArray()
+                    : RepresentativeSpecification;
             }
             if(Matches.Any(Value=>Value)) return Tuple.Create(Resolved,Matches,true);
         }
@@ -4185,8 +4185,9 @@ public sealed partial class SolidWorksCapture
         if(!Matches.Any(Value=>Value)) {
             Matches=ReferenceEquals(Resolved,Source)?OriginalGeometry:BoundaryLineProfileMatches(Resolved,Sketches,false);
             if(OriginalGeometry.Any(Value=>Value)) {
-                if(!Matches.Any(Value=>Value)) Matches=OriginalGeometry;
-                else Matches=Matches.Select((Value,Index)=>Value && OriginalGeometry[Index]).ToArray();
+                Matches=Matches.Any(Value=>Value)
+                    ? Matches.Select((Value,Index)=>Value && OriginalGeometry[Index]).ToArray()
+                    : OriginalGeometry;
             }
         }
         if(Matches.Any(Value=>Value)) {

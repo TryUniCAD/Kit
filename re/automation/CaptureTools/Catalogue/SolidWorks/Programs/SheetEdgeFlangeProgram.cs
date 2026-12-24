@@ -48,14 +48,13 @@ public sealed partial class SolidWorksCapture
                 (FilletPoint(Ends[1],new[]{0.0,.020,.001}) && FilletPoint(Ends[0],new[]{.040,.020,.001})));
         }).ToArray();
         Check(Edges.Length==1,"Select unique full seed edge");
-        string Stage="create_definition";
+        string Stage="edge_references";
         string Call=ProgramCall("IFeatureManager.CreateFeature","edge flange definition",
             "CreateDefinition",EdgeFlangeDefinition,"edges",Edges.Length,"edge_endpoints_m",FilletEndpoints(Edges[0]),"bend_angle_rad",Math.PI/2,
             "use_default_bend_radius",true,"offset_type",BlindFlangeOffset,"offset_distance_m",.010,"offset_dim_type",FlangeLengthOrigin,"position_type",FlangePosition,
             "use_position_offset",false,"use_default_bend_allowance",true,"use_default_bend_relief",true);
         IFeature Result=null;
         try {
-            Stage="edge_references";
             var EdgeReferences=Edges.Select(Edge=>Document.Extension.GetPersistReference3(Edge) as byte[]).ToArray();
             Check(EdgeReferences.All(Reference=>Reference!=null && Reference.Length>0),"Missing persistent flange edge reference");
             Stage="flange_sketch";
