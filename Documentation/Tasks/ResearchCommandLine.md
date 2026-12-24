@@ -1,6 +1,45 @@
 # Run deterministic research with Kit
 
+## Resume repairs that need evidence
+
+Saved repair results publish a pinned evidence request handoff when a proposal needs more evidence. Admit its private descriptor into the persistent investigator, acquire source and non-source tool receipts, then use `retry_repair`. The same ledger retains prior reservations and charges new retries. See [configuration, process verification and limits](../Changes/Research/Investigator/AutomaticEvidenceRepairLoop.md).
+
+## Bind local loader queries to an investigator
+
+Prepare the separate local loader capability and keep its binding, key and raw artifacts outside Git checkouts.
+Choose the module from the intended capture application's registered release and verify its signing identity and digest.
+Add the private `loader` descriptor to the investigator profile: `root`, `revision`, `binding`, and `binding_sha256`.
+Use the prepared research environment with its locked numerical dependency group and Windows supervision extra.
+Catalogue-backed startup rejects missing numerical support before changing campaign state or reserving an AI call.
+
+For initial loader admission on an existing campaign, use a checked controller upgrade with `--upgrade-from` and `--admit-loader`.
+The admission value is the canonical SHA-256 digest of the complete descriptor, using `Investigator.Storage.digest`.
+Preserve the campaign directory, native executor, evidence descriptors, objective, authorization and shared model ledger.
+The CLI rejects invalid or unapproved admission while preserving the previous manifest, status and charges.
+Checked upgrades carry recent sanitized research history; current runtime facts override obsolete availability statements.
+
+The model's `loader_query` argument is a fixed query enum.
+The trusted host independently authenticates the result and hashes retained raw and snapshot artifacts before returning a public payload.
+The current query surface supplies static inventory facts. Field tracing, decoder qualification and native acceptance remain separate.
+See [configuration and measured evidence](../Changes/Research/Investigator/AuthenticatedLoaderQueries.md).
+
+For native reader failures during capture-priority operation, opt in to `--tooling-repair`.
+See [native report recovery](../Changes/Research/Readers/Catalogue/NativeReportRecovery.md) for source sharing, isolated verification, retained replay and cumulative call limits.
+
+When capture-priority runs share `--repair-state`, the background queue waits for its existing owner without holding native capture.
+See [shared repair ownership](../Changes/Research/Supervisor/Catalogue/Scheduling/SharedRepairLockWaiting.md) for waiting status, pause/resume and source-pin checks.
+For typed SOLIDWORKS revolution authoring, see [explicit axis selection](../Changes/Research/Operations/RevolveAxisSelection.md).
+The correction requires native acceptance before an incident can be reported as repaired.
+For capture guard host records, see [the five-to-three fallback policy](../Changes/Research/Operations/CaptureHostFallbackLadder.md).
+For the scoped shutdown and circle-fix deployment, see the [combined capture pin](../Changes/Research/Workers/SolidWorks/Operations/CombinedCapturePin.md).
+Its receipts keep the active cohort on its original revision and select the combined revision only for fresh cohorts and refills.
+
 ## Purpose
+
+For retained sketch qualification diagnostics, use the
+[offline sketch procedure](../../re/automation/Acceptance/SketchPromotion/README.md).
+It executes a trusted pinned decoder on declared discovery inputs and records
+repeatable refusal facts. It does not qualify portable semantics or native acceptance.
 
 Run PR #94's pinned readers, corpus, durable controller, and configured supervisor through the installed `kit` command.
 The CLI delegates to existing implementations and preserves their evidence contracts.
@@ -19,6 +58,14 @@ See [unqualified candidate generation](../Changes/Research/Encoder/Generation/Fu
 Receipt attachment writes a separate bound receipt; the format's measured SDK publication gate remains a separate step.
 
 ## Before you start
+
+For bounded standalone SOLIDWORKS sketches, use the
+[sketch capture builders](../Changes/Research/Builders/SolidWorksSketchCapture.md)
+through the existing feature catalogue planner in qualification mode.
+These builders require native authoring and reopen measurements before qualification.
+SOLIDWORKS written-edit captures require a source pin containing the [lossless numeric JSON correction](../Changes/Research/Capture/WrittenEditRoundTrip.md).
+The correction applies only to future cohorts on that new pin.
+Preserve existing capture configurations, checkpoints and receipts; offline numeric replay does not qualify their native geometry.
 
 Install a CLI revision from its source checkout with `uv tool install .`.
 Use `uv tool install --python 3.14 .` when Fusion research is required.
@@ -45,12 +92,45 @@ Preserve the original CAD files.
 
 The SOLIDWORKS `kit run --root CHECKOUT solidworks` entry point selects continuous catalogue execution when the checkout supplies the programme controller. Use `--directory OUTPUT` to select its saved run directory. The programme advances pending catalogue cases in hour-sized chunks and retains the catalogue ledger across pause and resume. See [continuous SOLIDWORKS programme controls](../Changes/Research/Encoder/Desktop/ContinuousSolidworksProgramme.md) for automatic continuation, native setup and the separate source/depth batch form.
 
+Modern programme startup selects the private desktop SOLIDWORKS host and fresh-process native authoring by default.
+Use `--offline` when you start a catalogue programme without automatic native authoring.
+Use `--resume` to continue a saved programme in its original mode.
+The programme rejects `--offline --resume`.
+Explicit-root commands retain their saved-preset bypass.
+See [native programme defaults](../Changes/Research/Encoder/Desktop/SolidworksProgrammeNativeDefaults.md) for host setup, explicit overrides and installation requirements.
+
 From a trusted research checkout, run `kit run solidworks` or `kit run fusion`.
 Saved presets retain precedence; an unconfigured command uses the selected checkout catalogue.
 Results go to fresh directories below `~/.kit/Runs`.
 Native host configuration and feature qualification retain their existing requirements.
 Configure [native verification hosts](../Changes/Commands/Automation/AutomaticNativeHosts.md) for Windows, Linux, and macOS clients.
 See [automatic workflow commands](../Changes/Commands/Automation/AutomaticWorkflow.md) for checkout selection and limits.
+
+## Compare retained SOLIDWORKS reopens
+
+Run the offline comparison from a clean research checkout with its locked
+Python environment. Supply a trusted completed desktop run and the SHA-256
+stem of its original single-case checkpoint. Repeat the checkpoint option
+for additional distinct cases from that run. Use a clean committed SDK
+checkout and an unused report path.
+
+```sh
+python -B re/automation/NativeAcceptance/CheckCatalogueReadback.py RUN --checkpoint SHA256 --reader-root SDK_CHECKOUT --output REPORT.json
+```
+
+Exit 0 records agreement on all selected fields. Exit 3 publishes a report
+with differences or unavailable fields. Invalid evidence refuses comparison.
+Keep the original absolute run layout, controller objects and native attempts
+together. The command only reads saved measurements and does not launch CAD.
+[Supported fields](../Changes/Research/Offline/Readback/CatalogueNativeReadback.md)
+cover P02 circles, P03 blind bosses, [P01 rectangles](../Changes/Research/Offline/Readback/RectangleDrivingPairs.md)
+and [midplane, offset-start and two-direction extrusions](../Changes/Research/Offline/Readback/CatalogueExtrusionReadback.md).
+Unresolved evidence stays visible. The [circle timeline inventory](../Changes/Research/Offline/Readback/CircleTimelineInventory.md)
+reports folder and display rows in addition to the modeling features.
+Add `--require-inventory` to require the complete ordered tree for circles and
+blind bosses. Read [measured feature progress](../Changes/Research/Offline/Readback/MeasuredFeatureProgress.md)
+for the remaining work by scope. A match does not change board status or
+grant native or portable acceptance.
 
 ## Compare decoded JSON exports
 
@@ -73,6 +153,10 @@ The command reads existing decoded JSON and reports every pair.
 It copies the first folder's original JSON to `NewComparison/unified/` for each pair that compares equal at zero tolerance with no unresolved issues.
 See the [comparison procedure](CompareDecodedDocuments.md) for pairing rules, reports and exit codes.
 
+The [SOLIDWORKS radial operand check](../Changes/Research/Readers/SolidWorks/Readback/RadialOperandEvidence.md)
+uses the typed circle binding to distinguish an interpreted operand from
+its retained raw token in offline reader evidence.
+
 ## Keep a reader alive across requests
 
 The SOLIDWORKS reader supports a resident offline session. The feature inventory session uses it automatically, keeping the same reader process across its sequential chunks. Use `kit research --offline --root CHECKOUT solidworks --session` for a controlled JSON-lines request stream. It initializes once, preserves per-request source checks and exits when input closes. See [the resident reader contract and verification](../Changes/Research/Readers/Sessions/SolidworksResidentReader.md).
@@ -80,6 +164,7 @@ The SOLIDWORKS reader supports a resident offline session. The feature inventory
 `kit run solidworks` also shares one reader across its scheduled SOLIDWORKS rescans and native-authoring decode jobs.
 Inspect `SolidworksReaderSession.json` in the run directory for process reuse and shutdown evidence.
 Pause closes the reader, and resume starts a new invocation at the same required source revision.
+An explicit supervisor pool pause or lost active worker stops that claim's reader. The same mailbox owner replaces it before executing another live claim; the lifetime report retains cancelled process identities. See [claim cancellation recovery](../Changes/Research/Readers/Sessions/ResidentClaimRecovery.md).
 See [catalogue reader reuse](../Changes/Research/Readers/Sessions/SolidworksCatalogueResident.md) for its receipt, deadline and coverage boundaries.
 
 ## Decode committed inputs
@@ -98,6 +183,13 @@ Research documents carry `kit.research_read_status: unqualified` in their existi
 The CLI refuses conversion of those marked documents, including marked nested components, before staging output.
 Keep the marker and receipt; the CLI does not promote research results into qualified conversion inputs.
 The separate receipt binds source, SDK, tools, options, hashes, and unresolved evidence.
+
+For a pinned assembly, use the same single-asset command with an
+`.SLDASM` path and add `--offline` immediately after `research`. The reader
+uses verified part and assembly siblings for component links and nested mates.
+`assembly_sources` records staged identities; `linked_sources` records loaded documents.
+Missing-source flags and deferred nested links remain explicit.
+See [pinned component links](../Changes/Research/Readers/Assembly/PinnedComponentLinks.md).
 
 For several SOLIDWORKS parts, use a checkout with batch support.
 Add `--batch` and repeat `--asset` for up to 1000 distinct pinned parts.
@@ -211,6 +303,10 @@ kit research --root /path/to/KitPr94 supervisor --config Supervisor.json pause d
 kit research --root /path/to/KitPr94 supervisor --config Supervisor.json resume decode
 ```
 
+Retain supervisor standard error together with its event output.
+The controller records recovered SQLite contention and terminal SQLite error text there.
+See [contention recovery](../Changes/Research/Controller/SqliteContentionRecovery.md) for transaction boundaries and retry limits.
+
 The supervisor owns pools, claims, leases, retries, restart fencing, and configured worker dispatch.
 On Linux and macOS the CLI starts a separate research session and owns signal handling before spawning it.
 Interrupt, termination, hangup, quit, and user signals are forwarded; terminal suspension stops both launcher and child, and continuation resumes the child.
@@ -309,6 +405,23 @@ kit run --root . fusion --directory /tmp/KitFusion --resume
 Resume from the same source revision. Kit reuses the original catalogue and worker settings.
 To retry a parked native job after its owner restores the application, add `--native-ready` to `--resume`.
 
+## Verify fractional circle authoring
+
+Use the [circle regression cases](../../re/automation/CaptureTools/Catalogue/SolidWorks/Regressions/CircleCases.json) with `--authoring-cases` and `--author-samples`.
+Select a fresh checkout pinned to the reviewed repair commit.
+Choose an unused directory outside the checkout.
+Pass the trusted SOLIDWORKS catalogue and host configuration.
+Add `--prepare-only` to write the plan without launching an application.
+The plan contains only the two selected cases and retains their edits, unit variant, principal-plane variants, and reopen checks.
+
+When SOLIDWORKS is free, run the same command without `--prepare-only` into another unused directory.
+An existing prepared-only directory cannot be resumed because it has no controller configuration.
+Keep one desktop batch per machine under `Local\KitResearchControllerOracle`.
+Preserve any existing SOLIDWORKS process and live capture directory.
+Inspect the requested and created diameter diagnostics, strict dimension checks, saved-file measurements, and both healthy controls.
+Process and compiler checks do not establish native geometry acceptance.
+See [fractional circle driving](../Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md) for the defect and evidence limits.
+
 ## Read recipe availability
 
 `AuthoringPlan.json` reports `authoring_mode_unselected` when a registered recipe belongs to another capture mode.
@@ -330,6 +443,8 @@ Document close and reopen checks release completed bundles to the separate decod
 Set `verification_mode` to `fresh_process` in the private host configuration for independent-process evidence.
 For optional CPU/RAM-admitted catalogue groups and overlapping fresh verification, see [catalogue desktop batching](../Changes/Research/Supervisor/Catalogue/CatalogueDesktopBatching.md).
 A resumed desktop capture can reuse already verified groups from an earlier worker attempt. Keep `NativeCheckpoints` and the referenced `NativeAttempts` folders together. See [catalogue group checkpoints](../Changes/Research/Supervisor/Catalogue/Checkpoints/CatalogueGroupCheckpoints.md).
+
+Fresh desktop catalogue batches qualify a repeated builder cohort's canary before admitting its other cases. Inspect the cohort circuit and retained phase lifetime when a canary fails. See [desktop trial failure prevention](../Changes/Research/Encoder/Desktop/DesktopTrialFailurePrevention.md).
 See [continuous SOLIDWORKS capture](../Changes/Research/Supervisor/Catalogue/ContinuousSolidWorksSession.md) for lifecycle and evidence limits.
 Startup and part opens retry up to three times.
 Inspect the startup receipts, open-attempt log and separate [capture stage timings](../Changes/Research/Supervisor/Catalogue/SolidWorksOpenRetriesAndTiming.md) when a run is slow or cannot open.
@@ -350,6 +465,9 @@ plans keep their recorded grouping. See
 [larger SOLIDWORKS batches](../Changes/Research/Supervisor/Catalogue/LargeSolidWorksVerificationBatches.md).
 Native execution requires a Windows desktop context outside AppContainer.
 Native outputs persist under the run's `NativeAttempts` directory.
+Routine shutdown records document closure and owned-process exit separately.
+Proved forced cleanup selects bounded fresh-process recovery without accepting the forced exit as normal.
+See [routine shutdown recovery](../Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md).
 New SOLIDWORKS authoring plans automatically share application startup across batches of up to three P01â€“P05 or written-recipe cases.
 Each batch uses one authoring process and a separate fresh verification process.
 Per-case decoder jobs start after native acceptance.
@@ -391,6 +509,124 @@ The CLI forwards reader output and exit codes without reconstructing fingerprint
 It executes no shell and imports no research modules into production conversion.
 The packaged `KitCli` developer composition lives in `Cli/`, separately from the two SDK packages in `src/`.
 Conversion and inspection do not import its process launcher dependencies.
+
+## Replay retained SOLIDWORKS catalogue archives
+
+Use this offline procedure when the reader changes after native authoring and verification.
+Keep `CatalogueResult.json` and the content-addressed `Store` from the authored catalogue output.
+For a programme, use the result under its `Catalogue` directory.
+Obtain the result's SHA-256 from the expected catalogue receipt.
+Select a new output directory outside the original catalogue directory.
+
+```sh
+kit research --root CHECKOUT catalogue-replay \
+  --catalogue-result OLD/CatalogueResult.json \
+  --catalogue-sha256 RESULT_SHA256 --output NEW_REPLAY --workers 2
+```
+
+This command reuses independently verified archives and their original native observations.
+Add `--sample solidworks:SAMPLE_ID` to replay a specific recorded sample.
+Repeat `--sample` to replay multiple samples.
+
+Read `Replay.json` for summary counts and `Decoder.json` for the decoder identity and options.
+The summary links to case reports with current and previous findings.
+Each research evidence file contains the exact neutral JSON in its `document_json` field.
+Exit code `2` means the output records unresolved or unsupported archives.
+Exit code `1` means an input or replay error prevented publication.
+Check the recorded report digest and restore missing or changed store objects before retrying.
+Use a fresh native run for changed writer bytes or when there are no corresponding native observations.
+
+See the [offline replay change](../Changes/Research/Readers/Catalogue/CatalogueOfflineReplay.md).
+
+## Request Codex repairs for saved SOLIDWORKS cases
+
+### Keep native capture ahead of repairs
+
+Add `--capture-priority` to overlap independently ready native catalogue chunks with repairs from sealed snapshots.
+This mode also removes the historical saved-catalogue startup gate.
+It preserves the configured cumulative provider allowance and leaves proposed changes unapplied.
+
+```sh
+kit run --root CHECKOUT solidworks --capture-priority --directory NEW_RUN --codex-repair PROFILE.json
+```
+
+For an existing run, pause its controller and wait for native work to drain.
+Keep its original source checkout unchanged.
+Use a newer trusted controller checkout explicitly:
+
+```sh
+kit run --root CONTROLLER solidworks --capture-priority --native-root ORIGINAL_CHECKOUT --directory EXISTING_RUN --resume
+```
+
+Inspect `CapturePriorityController.json`, `CapturePriorityResult.json` and `RepairQueue/Status.json`.
+Use `--repair-source OLD/CatalogueResult.json` to queue a retained catalogue alongside capture.
+Use `--repair-state EXISTING_REPAIR_DIRECTORY` to retain its proposals and cumulative call reservations.
+Stop the previous repair owner before sharing its state.
+Keep the source report beside its original `Store`.
+Missing provider access or an exhausted model allowance stops repair dispatch while independent native work can continue.
+Native controls, application ownership, memory admission and finite recipe coverage remain required.
+The runner does not select work from the live GitHub Project or import historical native captures automatically.
+See [behavior and verification](../Changes/Research/Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md).
+
+### Use serial repairs
+
+New native catalogue programmes select capture priority by default. To use the serial repair path without native authoring, start an offline programme with `--offline`; `--repair-saved` also uses the separate offline saved-result path. Existing programmes retain their saved mode on resume. See the [serial repair routing gotcha](../Gotchas/Research/Supervisor/Investigator/SerialRepairDefault.md).
+
+Enable the optional repair step when running the SOLIDWORKS catalogue research programme.
+Use a trusted checkout, an authenticated Codex CLI and a Linux Docker engine. Use an immutable local qualification image ID or set `image` to `auto`. Automatic preparation uses uv, the checkout's locked Linux wheels and the digest-pinned base image on the first eligible gap. Package downloads need network access. The candidate itself runs offline. See [qualification image requirements](../Gotchas/Ci/Dependencies/CodecQualificationRuntime.md).
+
+Create a JSON profile with four required fields.
+Use `image` for the immutable image ID and `modules` for the tracked SOLIDWORKS adapter files Codex can change.
+Use `guidance` for approved format evidence and `max_calls` for the permitted number of Codex requests.
+Include only guidance and source modules that you can send to the provider.
+To give Codex the expected and actual measurements for the saved failures, add `"share_failure_evidence": true`. The request receives up to eight distinct examples per gap with units, comparison scope, status and tolerance where available. Archive names, design names, raw bytes and local paths stay on the host. Existing profiles keep measurements local.
+To reuse the profile for new catalogue runs, set the SOLIDWORKS preset option
+`--codex-repair` to its absolute path. The programme saves the profile with its run plan.
+
+For unattended native runs, save the profile once as `~/.kit/desktop/SolidWorksRepair.json`. A scheduler can instead set `KIT_SOLIDWORKS_REPAIR_PROFILE` to its absolute path. An explicit `--codex-repair` overrides both. An unconfigured host retains the existing catalogue behavior.
+
+To pick up a parked run before allocating another native batch, add `"saved_catalogue": "/absolute/path/to/Catalogue/CatalogueResult.json"` to the standing profile. Keep the report beside its original `Store`. The normal `kit run solidworks` command pins the report at startup and processes the saved cases first. Runs under the same output parent share the saved report's repair evidence and cumulative budget for an identical revision and profile. Each programme has its own `CodexRepair/Result.json` pointing to the shared evidence. A plain `--resume` uses that programme's saved authorization. To increase a parked programme's budget, pass the explicit four-field profile with the increased limit and `--resume`.
+
+Choose a new output directory outside the research checkout.
+Start a catalogue programme with the profile.
+
+```sh
+kit run --root CHECKOUT solidworks --offline --directory NEW_RUN --codex-repair PROFILE.json
+```
+
+For retained cases, keep `CatalogueResult.json` alongside its original `Store` directory.
+Choose an unused output path outside the original catalogue directory and research checkout.
+Run the same repair step without starting SOLIDWORKS.
+
+```sh
+kit run --root CHECKOUT solidworks --codex-repair PROFILE.json \
+  --repair-saved OLD/Catalogue/CatalogueResult.json --directory NEW_REPAIR
+```
+
+Review the group records, proposed patches, and saved-file replay results.
+The `failure_report` path in the result points to a JSON Lines file with one observation per saved file and field. Each row includes the case, archive, source digest, JSON pointer, reason, expected result and actual reader output. A measured expectation identifies its bound native evidence. A structural criterion and an unmeasured value have separate labels. The blocked programme result includes the first observation.
+
+Each `Request.json` records the finding actually sent and the model choice. Routine groups use Terra with low reasoning. A whole-reader refusal or distinct measured fields failing within the same saved file use Sol with medium reasoning. Repeated examples of one field share a request. Candidate replay records before and after at the original pointer in `Offline-*.json`, together with the control outcome. The programme waits for replay before starting another native chunk.
+For a programme, find these under `CodexRepair` in the output directory.
+For a retained run, find these in the selected output directory.
+Use the replay result to decide whether to pursue a candidate or collect an independent measurement.
+Keep the original catalogue result and the proposal records for investigation.
+
+Resume a programme with its existing directory and `--resume`.
+For a retained run, repeat its command with the same profile, result and output directory, and add `--resume`.
+The repair step reuses recorded proposals. Two workers can propose and test independent groups concurrently. Request reservations share the original cumulative budget. Grouping and replay reuse the same baseline cache. Each proposal uses one isolated container with a fresh reader process for each file. Controls and representative affected files run first. A refutation stops further files and records incomplete coverage.
+A failed request, an interrupted request without a response, or an exhausted call budget blocks further native batches.
+To extend the cumulative call budget, increase only `max_calls` and supply the profile again with `--resume`.
+An increased budget also permits a fresh attempt for a group with a recorded provider failure. A reservation with no recorded response stays blocked to prevent a duplicate charge.
+When the Docker runtime or pinned image is unavailable, the repair report records the blocker before any provider request.
+A recorded refutation or a request for more evidence allows unrelated pending batches to continue.
+The programme remains blocked when all queued work finishes and coverage remains unresolved.
+
+Apply a candidate only through the normal codec review and qualification workflow.
+This procedure applies to captured catalogue cases.
+The source-depth desktop benchmark uses its own execution path.
+
+See the [grouped repair change](../Changes/Research/Readers/Catalogue/CatalogueCodexGapReplay.md).
 
 ## If the command fails
 
@@ -546,6 +782,27 @@ Paused runs do not start a native batch.
 Later scopes remain dependent on every predecessor job; a memory reserve can therefore leave the first scope queued and later scopes waiting for evidence.
 See [native verification queue repairs](../Changes/Research/Automation/NativeVerificationQueueRepairs.md) for file-boundary behavior and verification evidence.
 
+## Replay clustered catalogue failures
+
+Use the existing research controller store to inspect unresolved groups with `failure-status`.
+After a decoder or comparison change, use `failure-replay --cluster CLUSTER_SHA256` to schedule affected retained bundles.
+Run the existing supervisor to execute those reader jobs.
+Unchanged requests deduplicate, and replay does not request another native capture.
+
+The original canonical capture, source pins and saved-file evidence must remain available and unchanged.
+Partial neutral exports remain research envelopes with unresolved qualification flags.
+No model repair provider is configured.
+See [cache usage and verified limits](../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueFailureCache.md) for commands, layout requirements and process evidence.
+## Investigate decoder deadlines
+
+Separate input preparation, source pinning, public reader execution, cache persistence and result publication when profiling a deadline stop.
+Record wall time, CPU time, input hashes and the exact source revision for each stage.
+A small working set does not establish that the reader used the execution budget.
+Use copied sealed captures and a separate output directory; keep active stores and settled receipts unchanged.
+On Windows, repeated verified artifact intake avoids synchronizing disposable duplicate data, while new artifacts retain normal durability.
+The [artifact reuse change](../Changes/Research/Controller/VerifiedArtifactReuse.md) records measured boundaries and the remaining historical-attribution limit.
+Do not resize a deadline from an input-size or memory correlation alone.
+
 ## Related information
 
 - [Queue Fusion diagnostic repairs](../Changes/Research/Inference/Validation/QueueFusionDiagnosticRepairs.md)
@@ -655,6 +912,17 @@ For explicitly authorized memory experiments only, a desktop host may set `"desk
 
 For desktop SOLIDWORKS catalogue runs, the host JSON can set `desktop_oracle_wait_seconds` to an integer from zero to 1800. Omission or zero preserves immediate refusal. Waiting requires `desktop_workers` and fresh-process verification. Pause and deadline cancellation preserve controller records; resume a cancelled run with its existing command and `--native-ready` after the oracle owner releases the application. See [oracle admission behavior and evidence limits](../Changes/Research/Supervisor/Catalogue/Admission/CatalogueOracleWait.md).
 
+For `fresh_process` verification with `desktop_workers`, set `desktop_standby` to an integer from zero to four. Zero is the default and starts every process on demand. A positive value requests that many unused processes within the existing worker, startup, memory and commit limits. With one worker, the pool can refill after the phase process exits. Review standby events in `PhaseScheduling.jsonl` and the assignment fields in each phase's `Lifetime.json`. The verifier opens unique copies in the phase session directory and preserves the original archive hashes in its receipts. [Standby behavior and evidence](../Changes/Research/Supervisor/Catalogue/Scheduling/SolidWorksDesktopStandby.md)
+### Group retained catalogue decode findings
+
+From the checkout, run the offline report against one or more existing authoring runs:
+
+```sh
+python -B re/automation/CatalogueDecodeFindings.py --since 2026-12-14T00:00:00Z RUN_A RUN_B > Findings.json
+```
+
+Choose an output path outside the runs. Use `--until` with an exclusive timestamp to fix a comparison window. The report groups recurring reader findings by application, feature, exact path and reason. Each group links back to a checked receipt and result at each observed decoder revision. Use the exemplars to select cases for deterministic repair and held-out verification. See [retained decode findings](../Changes/Research/Automation/CatalogueDecodeFindings.md) for what the report measures and what evidence is still required.
+
 ### Inspect catalogue native retries
 
 Read failed phase `Lifetime.json` together with each `DesktopGroup*.Recovery.json` before interpreting resource summaries.
@@ -664,3 +932,62 @@ A completed retry does not remove the failed attempt or qualify unresolved decod
 Parallel native workers share `open-attempts.jsonl` within their capture.
 The [serialized telemetry writer](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueOpenAttemptTelemetry.md) retains complete records and rejects unresolved file failures.
 Keep failed logs and their checkpoint receipts. Never edit a log to qualify a capture.
+
+Staggered catalogue groups use [bounded ready-phase coordination](../Changes/Research/Supervisor/Catalogue/StackUnion/CatalogueReadyPhaseCoordination.md) to offer a finished author's fresh verifier an admission opportunity. Resource limits remain authoritative; inspect its separate phase scheduling events beside the native utilization timeline.
+
+## Correct failed reader and writer runs
+
+Pass `--codec-repair-plan` to the round-trip command, or configure `~/.kit/desktop/ReaderWriterRepair.json`.
+The plan authorizes reader and writer modules through existing independent promotion contracts.
+See [reader and writer failure correction](../Changes/Research/Encoder/Correction/ReaderWriterFailureCorrection.md) for its fields and acceptance limits.
+A qualified offline patch requires native acceptance and PR review before deployment.
+
+For an authorized isolated native trial, add the change record's `deployment` object to the correction plan.
+Set `native_ready` only after coordinating the exclusive native oracle.
+Use `ActiveCandidate.json` only when the correction result records completed native acceptance for the exact checkout revision.
+
+Use the existing research CLI route to execute saved failure inference:
+
+```sh
+kit research --root CHECKOUT encoder-round-trip infer-failure --failure FAILED_RESULT --feature family:extrude:boss-base-extrude --scope p03-blind-boss.solidworks --output NEW_DIRECTORY
+kit research --root CHECKOUT encoder-round-trip repair-failure --result FAILED_RESULT --plan APPROVED_PLAN --output NEW_DIRECTORY
+```
+
+The inference route runs deterministic workers against its reviewed pinned corpus.
+Its receipt does not establish a new writer rule or replace independent held-out measurements.
+
+The reader-writer inference feature `solidworks:saved-carrier-dispatch` selects scope `solidworks-saved-carrier-dispatch` and the existing loader-traced current-partition carriers. It uses a separate `inference.native-layout` receipt, starts no CAD process, and refuses already mapped/no-op dispatch. See [the assessment contract](../Changes/Research/Encoder/Correction/NativeCarrierFailureAssessment.md).
+
+For repeated source/template reader-writer batches, use the [durable desktop controller](../Changes/Research/Encoder/Desktop/ContinuousReaderWriterBatches.md). It retains separate finite batch results, draining controls and sealed resume evidence. Catalogue continuation remains a separate command.
+
+## Run the iterative investigator
+
+Checked upgrades retain a durable progress index and bounded `progress_history` pages across archived scopes.
+Use `--admit-objective DIGEST` with `--upgrade-from OLD_REVISION` only for an operator-prepared objective update.
+The digest binds the previous configuration, checked new revision and exact objective.
+Native pins, ledger, evidence and authorization remain immutable.
+See [objective admission and checkout verification](../Changes/Research/Investigator/DurableInvestigatorProgress.md).
+
+Use `kit research --root CHECKOUT investigator --config PROFILE run` for explicitly authorized iterative research.
+Use the same command with `status` or `pause` for durable process inspection and draining.
+The private profile pins controller source, native executor, evidence, shared charges and model authorization.
+See [configuration, host tools and acceptance limits](../Changes/Research/Investigator/TypedResearchInvestigator.md).
+
+Use `resume`, then `run --upgrade-from OLD_REVISION`, for an explicitly checked controller-only upgrade in the same private run.
+Change only `controller_revision`; keep decoder source, native pins, evidence, ledger and authorization unchanged.
+The controller retains earlier source proposals and the existing native owner.
+
+Progressive execution now has separate, source-pinned checkpoint publication and investigator admissions. `EncoderRoundTrip/ProgressiveEvidence.py` publishes verified discovery groups to the existing decoder pool before a whole native batch finishes. `EncoderRoundTrip/InvestigationFeed.py` preflights the bounded caught-property guard and admits only a new semantic question to `InvestigationPool`; it preserves the original repair proposal, consent and cumulative ledger. `replay_rejection` exposes allowlisted guard facts only after unchanged neutral replay and independently verified discovery capture. Equivalent custody snapshots reuse one retry reservation. See [checkpoint publication](../Changes/Research/Investigator/ProgressiveCheckpointEvidence.md), [guard acquisition](../Changes/Research/Investigator/FirstGuardDiagnostics.md), and [independent pool](../Changes/Research/Investigator/IndependentInvestigationPool.md). These are research workflow contracts, not CAD format acceptance.
+## Inspect retained mirror-body source fields
+
+Use the [retained mirror decoder](../Changes/Research/Readers/SolidWorks/Mirror/RetainedMirrorBodyDecoder.md) for the bounded offline body-mirror recipe.
+Its research callable follows the source body's atom ownership and the actual datum reference.
+The separate verifier compares all 18 retained cases through the existing receipt and bundle checks.
+Native conversion acceptance remains unestablished.
+
+## Qualification-only sketch relations
+
+Select the [16 written relation cases](../../re/automation/Acceptance/RelationCapture/Cases.json) through `--authoring-cases` with `--capture-mode qualification --authoring-grid baseline`.
+Use `--prepare-only` for offline planning. Native execution requires the existing owner's authorized host.
+The [relation capture entry](../Changes/Research/Builders/SolidWorksRelationCapture.md) describes native operand and solved-geometry verification.
+These fixtures have no exposed driving parameters. Native authoring and reopened observations remain unqualified until controlled capture completes.

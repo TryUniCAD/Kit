@@ -119,6 +119,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:bodytransform:move-bodies",
+      "TaskId": "A08c-MoveBodyDecode",
+      "Boundary": "Existing owned scalar framing and saved metric precision recover only the exact coordinate; other native records and product acceptance remain unresolved",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "re/automation/Acceptance/MoveBodyDecode/EvidenceGroups.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
       "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
@@ -1158,6 +1170,106 @@
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "A08-Retry",
       "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:extrude:midplane-extrude",
+      "TaskId": "A04-MidplaneTermination",
+      "Boundary": "Code 6 and symmetry only; broader ownership unchanged",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a04-midplanetermination-established-midplane-projection",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A08-OwnedAttachRecovery",
+      "Boundary": "Owned catalogue infrastructure recovery only; no native or conversion acceptance",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "A08c-OwnerTrace",
+      "Boundary": "Bounded static owner-chain evidence only; retained replay, runtime semantics and CAD acceptance remain unqualified",
+      "Stages": {
+        "semantics": {
+          "Status": "checking",
+          "Evidence": "re/automation/OwnerTrace/Acceptance.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:up-to-geometry-extrude",
+      "TaskId": "B13-SW-COMBINED-PIN-20261210",
+      "Boundary": "Combined shutdown and circle research pin; preserve active Run04 and replace only unstarted successors",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/566",
+          "Revision": "3d6f8f40a9668cae963b901f21a0d6f6f3556509"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:up-to-geometry-extrude",
+      "TaskId": "A08c-CircleDriving",
+      "Boundary": "Fractional circle authoring guard and explicit driver; fresh native replay pending",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/565",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "CaptureQueue20261209",
+      "Stages": {
+        "capture": {
+          "Status": "active",
+          "Evidence": "Documentation/Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
+      "TaskId": "A08c-NativeSketchOwnerScope",
+      "Boundary": "Direct owner-feature collection only; native qualification and archive binding remain open",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/551",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
+      "TaskId": "A08c-SketchCreationOrder",
+      "Boundary": "Independent API creation-order authoring pair only; native qualification and archive bijection pending",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/549",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
+      "TaskId": "A08c-SketchIdentityInventory",
+      "Boundary": "Retained discovery native identity inventory only; no archive bijection or decoder promotion",
+      "Stages": {
+        "semantics": {
+          "Status": "active",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/547",
+          "Revision": ""
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

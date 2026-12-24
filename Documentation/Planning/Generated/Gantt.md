@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  A08b-DisjointValidation["A08b-DisjointValidation: Frozen exposure gate for independent registered decoder validation"]
+  A08 --> A08b-DisjointValidation
   CliAutomaticWorkflow["CliAutomaticWorkflow: Automatic catalogue workflow and cross platform native verification hosts"]
   B10 --> CliAutomaticWorkflow
   ReviewerCompleteInputs20261129["ReviewerCompleteInputs20261129: Complete immutable source access and verified input caching"]
@@ -220,13 +222,74 @@ flowchart LR
   A14 --> CadCampaignFusionBuilders
   CadCampaignReferenceBuilders["CadCampaignReferenceBuilders: Sixteen selected SOLIDWORKS reference and plane capture builders"]
   A14 --> CadCampaignReferenceBuilders
+  A08-NativePendingContention["A08-NativePendingContention: Retain pending native work during sqlite contention"]
   PR491ConflictRepair["PR491ConflictRepair: Integrate reserved recipe status planning with main"]
   A08 --> PR491ConflictRepair
+  PR472ConflictRepair["PR472ConflictRepair: Integrate selected extrusion dimension with current main"]
+  A04 --> PR472ConflictRepair
   SolidWorksDesktopReaderWriterBatch["SolidWorksDesktopReaderWriterBatch: Batch native builds and fresh reopens"]
   SolidWorksResidentReader --> SolidWorksDesktopReaderWriterBatch
   DecodingPrCodeql["DecodingPrCodeql: Selective CodeQL scanning for decoding pull requests"]
   DecodingResearchCi --> DecodingPrCodeql
   A08c-MoveBody["A08c-MoveBody: Move"]
+  A10-CatalogueGapReplay["A10-CatalogueGapReplay: Group SOLIDWORKS reader gaps for Codex and offline replay"]
+  A10 --> A10-CatalogueGapReplay
+  A08-FinalProgrammeCandidate --> A10-CatalogueGapReplay
+  A04-MidplaneTermination["A04-MidplaneTermination: Preserve midplane reader intent"]
+  A04 --> A04-MidplaneTermination
+  A08-ProgrammeRecoveryComposition["A08-ProgrammeRecoveryComposition: Integrate checkpoint-safe programme recovery"]
+  A03 --> A08-ProgrammeRecoveryComposition
+  A08-FinalProgrammeCandidate["A08-FinalProgrammeCandidate: Compose final explicitly rooted programme runtime"]
+  A03 --> A08-FinalProgrammeCandidate
+  A08-ProgrammeRecoveryComposition --> A08-FinalProgrammeCandidate
+  A08-CATALOGUE-FAILURE-CACHE["A08-CATALOGUE-FAILURE-CACHE: Cache unresolved catalogue stages and batch sealed decode replay"]
+  A03 --> A08-CATALOGUE-FAILURE-CACHE
+  A08-DecoderRootCauses["A08-DecoderRootCauses: Repair fabricated chamfer termination metadata"]
+  A08-FinalProgrammeCandidate --> A08-DecoderRootCauses
+  A08-SimpleHoleDecoder["A08-SimpleHoleDecoder: Investigate preserved simple-hole decoder findings"]
+  A08-DecoderRootCauses --> A08-SimpleHoleDecoder
+  A08c-MoveBodyDecode["A08c-MoveBodyDecode: Recover exact rounded metric move coordinate binding"]
+  A08-RemainingResearch["A08-RemainingResearch: Consolidate remaining SOLIDWORKS research deliveries"]
+  A08 --> A08-RemainingResearch
+  A08-CapturePriority["A08-CapturePriority: Keep native evidence capture ahead of AI repairs"]
+  A08-RemainingResearch --> A08-CapturePriority
+  A08-ReaderRecovery["A08-ReaderRecovery: Recover bounded native reports and route reader tooling failures"]
+  A08-CapturePriority --> A08-ReaderRecovery
+  A08-SharedRepairWait["A08-SharedRepairWait: Wait for shared repair state instead of failing independent capture"]
+  A08-ReaderRecovery --> A08-SharedRepairWait
+  A08-ResearchInvestigator["A08-ResearchInvestigator: Persistent typed tool research investigator"]
+  A08-SharedRepairWait --> A08-ResearchInvestigator
+  A08-LocalLoaderEvidence["A08-LocalLoaderEvidence: Local authenticated loader capability"]
+  A08-InvestigatorLoader["A08-InvestigatorLoader: Authenticated investigator loader query integration"]
+  A08-ResearchInvestigator --> A08-InvestigatorLoader
+  A08-LocalLoaderEvidence --> A08-InvestigatorLoader
+  A08-RetainedOwnerOperator["A08-RetainedOwnerOperator: Read only retained investigator owner evidence"]
+  A08-InvestigatorLoader --> A08-RetainedOwnerOperator
+  A08-InvestigatorLifecycle["A08-InvestigatorLifecycle: Durable investigator progress and checked objective admission"]
+  A08-RetainedOwnerOperator --> A08-InvestigatorLifecycle
+  A08-OwnedAttachRecovery["A08-OwnedAttachRecovery: Owned attachment recovery"]
+  A08 --> A08-OwnedAttachRecovery
+  A08-StartupRetryProfile["A08-StartupRetryProfile: Startup retry policy and profile"]
+  A08 --> A08-StartupRetryProfile
+  A08c-OwnerTrace["A08c-OwnerTrace: Bounded local serializer owner tracing"]
+  A08c-CircleDriving["A08c-CircleDriving: Exact fractional circle authoring"]
+  A08 --> A08c-CircleDriving
+  B13-SW-COMBINED-PIN-20261210["B13-SW-COMBINED-PIN-20261210: Combined shutdown and circle capture deployment"]
+  A03 --> B13-SW-COMBINED-PIN-20261210
+  A08 --> B13-SW-COMBINED-PIN-20261210
+  CaptureQueue20261209["CaptureQueue20261209: Sustain SOLIDWORKS capture with owned shutdown recovery"]
+  A03 --> CaptureQueue20261209
+  A08 --> CaptureQueue20261209
+  B13-SW-GUARD-RESTORE-20261210["B13-SW-GUARD-RESTORE-20261210: Restore combined capture guard around live Run07"]
+  B13 --> B13-SW-GUARD-RESTORE-20261210
+  A08c-SketchIdentityCorrelation["A08c-SketchIdentityCorrelation: Offline sketch correlation"]
+  A08c-SketchIdentityInventory --> A08c-SketchIdentityCorrelation
+  A08c-NativeSketchOwnerScope["A08c-NativeSketchOwnerScope: Direct native sketch owner-feature metadata"]
+  A08c-SketchCreationOrder --> A08c-NativeSketchOwnerScope
+  A08c-SketchCreationOrder["A08c-SketchCreationOrder: Independent sketch creation-order authoring controls"]
+  A08c-SketchIdentityInventory --> A08c-SketchCreationOrder
+  A08c-SketchIdentityInventory["A08c-SketchIdentityInventory: Retained discovery native sketch identity inventory"]
+  A08 --> A08c-SketchIdentityInventory
   ReviewerVerdictReasons["ReviewerVerdictReasons: Harden review execution and explain every verdict"]
 ```
 

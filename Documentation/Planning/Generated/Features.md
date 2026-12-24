@@ -4,14 +4,14 @@ Inventory declarations are research obligations, not qualified support. No autom
 
 | Format | Family / wave | Scope ID | Feature | Linked tasks |
 | --- | --- | --- | --- | --- |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | OfflinePartCorpusReplay, Replay20261204, A08-Retry |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | OfflinePartCorpusReplay, Replay20261204, A08-Retry, A08-OwnedAttachRecovery |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:assembly-document | Assembly document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:origin-and-primary-planes | Origin and primary planes | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-tolerances | Document tolerances | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:persistent-identity | Persistent identity | Unmapped — check current claims |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:document-properties | Document properties | Unmapped — check current claims |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:document-properties | Document properties | CaptureQueue20261209 |
 | SOLIDWORKS | Selection and topology / foundation | sw:family:selection:vertex-references | Vertex references | Unmapped — check current claims |
 | SOLIDWORKS | Selection and topology / foundation | sw:family:selection:edge-references | Edge references | Unmapped — check current claims |
 | SOLIDWORKS | Selection and topology / foundation | sw:family:selection:face-references | Face references | Unmapped — check current claims |
@@ -98,7 +98,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch constraints / alpha | sw:family:sketchrelations:normal-relation | Normal relation | Unmapped — check current claims |
 | SOLIDWORKS | Sketch constraints / alpha | sw:family:sketchrelations:equal-curvature-relation | Equal curvature relation | Unmapped — check current claims |
 | SOLIDWORKS | Sketch constraints / alpha | sw:family:sketchrelations:along-axis-relation | Along axis relation | Unmapped — check current claims |
-| SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:linear-dimension | Linear dimension | PR380 |
+| SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:linear-dimension | Linear dimension | PR380, A08c-NativeSketchOwnerScope, A08c-SketchCreationOrder, A08c-SketchIdentityInventory |
 | SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:angular-dimension | Angular dimension | Unmapped — check current claims |
 | SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:diameter-dimension | Diameter dimension | CadCampaign20261204 |
 | SOLIDWORKS | Sketch dimensions / alpha | sw:family:sketchdimensions:radius-dimension | Radius dimension | Unmapped — check current claims |
@@ -135,14 +135,14 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-block-instance | Sketch block instance | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-text | Sketch text | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-picture | Sketch picture | Unmapped — check current claims |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | PR366, PR314, SwarmSolidworksClosure, A12-ReverseBlindBoss20261127, A12-ColdCliParity20261127 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | PR366, PR314, SwarmSolidworksClosure, A12-ReverseBlindBoss20261127, A12-ColdCliParity20261127, A08c-OwnerTrace |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:cut-extrude | Cut extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:thin-extrude | Thin extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:surface-extrude | Surface extrude | Unmapped — check current claims |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:two-direction-extrude | Two direction extrude | CadCampaign20261204 |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:midplane-extrude | Midplane extrude | CadCampaign20261204 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:midplane-extrude | Midplane extrude | CadCampaign20261204, A04-MidplaneTermination |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:offset-start-extrude | Offset start extrude | CadCampaign20261204 |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:up-to-geometry-extrude | Up to geometry extrude | CadCampaign20261204 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:up-to-geometry-extrude | Up to geometry extrude | CadCampaign20261204, B13-SW-COMBINED-PIN-20261210, A08c-CircleDriving |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:boss-base-revolve | Boss base revolve | PR244 |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:cut-revolve | Cut revolve | CadCampaign20261204 |
 | SOLIDWORKS | Revolution family / solid | sw:family:revolve:thin-revolve | Thin revolve | PR247 |
@@ -199,7 +199,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:keep-body | Keep body | Unmapped — check current claims |
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:save-bodies | Save bodies | Unmapped — check current claims |
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:join | Join | Unmapped — check current claims |
-| SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:move-bodies | Move bodies | A08c-MoveBody |
+| SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:move-bodies | Move bodies | A08c-MoveBodyDecode, A08c-MoveBody |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:copy-bodies | Copy bodies | Unmapped — check current claims |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:scale | Scale | A08c-ScaleBody |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:mirror-body | Mirror body | Unmapped — check current claims |

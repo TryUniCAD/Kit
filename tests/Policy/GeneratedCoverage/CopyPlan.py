@@ -4,6 +4,7 @@ import sys as SysTools
 from pathlib import Path
 from shutil import copyfile
 
+from tests.Policy.GeneratedCoverage.AlterLinksMut import AlterLinksMut
 from tests.Policy.GeneratedCoverage.AlterPlanMut import AlterPlanMut
 
 
@@ -25,16 +26,7 @@ def CopyPlan(
         TargetPath.parent.mkdir(parents=True, exist_ok=True)
         CopiedPath = copyfile(RootPath / FileName, TargetPath)
         assert Path(CopiedPath).is_file()
-    LinkPath = TempPath / "Documentation/Planning/Links.json"
-    LinkData = JsonTools.loads(LinkPath.read_text())
-    LinkData["ExtraTasks"][0]["Blocker"] += " Coverage process boundary verification"
-    if CaseName == "budget":
-        LinkData["ExtraTasks"][0]["Exit"] += " Coverage process budget boundary"
-    if CaseName.startswith("view"):
-        TaskData = LinkData["ExtraTasks"][0]
-        TaskData["Status"] = "active" if TaskData["Status"] == "blocked" else "blocked"
-    WriteCount = LinkPath.write_text(JsonTools.dumps(LinkData) + "\n")
-    assert WriteCount > 0
+    AlterLinksMut(TempPath, CaseName)
     ProcessInfo = ProcessTools.run(
         [
             SysTools.executable,
