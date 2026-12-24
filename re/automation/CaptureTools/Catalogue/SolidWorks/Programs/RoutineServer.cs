@@ -23,13 +23,13 @@ public sealed partial class SolidWorksCapture
         finally {
             if(app!=null) {
                 try {
-                    if(app.GetProcessID()==process.Id && app.GetDocumentCount()==0) app.ExitApp();
+                    SolidOwner.StopRoutine(app,process,repository,queue);
                 } catch(Exception error) { if(failure==null) failure=error; }
                 System.Runtime.InteropServices.Marshal.FinalReleaseComObject(app);
             }
         }
         if(failure!=null) {
-            PublishRoutine(Path.Combine(queue,"failure.json"),Row("error",failure.ToString()));
+            PublishRoutine(DocumentChild(queue,"failure.json"),Row("error",failure.ToString()));
             throw new InvalidOperationException("Routine owner failed",failure);
         }
     }
@@ -39,7 +39,7 @@ public sealed partial class SolidWorksCapture
     {
         Check(!String.IsNullOrEmpty(name) && !Path.IsPathRooted(name) && name.IndexOfAny(new[] {'/','\\',':'})<0
             && name!="." && name!="..","Routine case path segment is invalid: "+name);
-        return Path.GetFullPath(Path.Combine(parent,name));
+        return DocumentChild(parent,name);
     }
 
     static void PublishRoutine(string path, object value)
@@ -54,8 +54,8 @@ public sealed partial class SolidWorksCapture
 
     public static void ServeRoutine(ISldWorks app, Process process, string repository, string queue, string revision)
     {
-        string attempts=Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(queue)),"NativeAttempts")+Path.DirectorySeparatorChar;
-        string completed=Path.Combine(queue,"completed");
+        string attempts=DocumentChild(Path.GetDirectoryName(Path.GetDirectoryName(queue)),"NativeAttempts")+Path.DirectorySeparatorChar;
+        string completed=DocumentChild(queue,"completed");
         Directory.CreateDirectory(completed);
         long created=process.StartTime.ToUniversalTime().ToFileTimeUtc();
         Check(app.GetProcessID()==process.Id && app.GetDocumentCount()==0,"Routine owner requires an empty owned application");
@@ -63,14 +63,14 @@ public sealed partial class SolidWorksCapture
         Check(app.UserControlBackground,"Routine owner could not retain its application lifetime");
         app.Visible=false;
         var listener=Process.GetCurrentProcess();
-        PublishRoutine(Path.Combine(queue,"ready.json"),Row("pid",process.Id,"created",created,"revision",revision,
+        PublishRoutine(DocumentChild(queue,"ready.json"),Row("pid",process.Id,"created",created,"revision",revision,
             "listener",listener.Id,"listener_created","windows:"+listener.StartTime.ToUniversalTime().ToFileTimeUtc()));
         RoutineReadback=true;
         try {
-            while(!File.Exists(Path.Combine(queue,"stop"))) {
+            while(!File.Exists(DocumentChild(queue,"stop"))) {
                 Check(!process.HasExited && app.GetProcessID()==process.Id,"Routine owner lost its native process");
                 foreach(string request in Directory.GetFiles(queue,"*.request.json").OrderBy(path=>path)) {
-                    string response=Path.Combine(completed,Path.GetFileName(request).Replace(".request.json",".response.json"));
+                    string response=DocumentChild(completed,Path.GetFileName(request).Replace(".request.json",".response.json"));
                     if(File.Exists(response)) continue;
                     var packet=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(request));
                     string manifest=Path.GetFullPath((string)packet["manifest"]);
@@ -82,7 +82,7 @@ public sealed partial class SolidWorksCapture
                     CheckBatch(manifest,output);
                     var root=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(manifest));
                     foreach(var item in Array(root["cases"]).Cast<Dictionary<string,object>>()) {
-                        Check(!File.Exists(Path.Combine(queue,"stop")) && Convert.ToDouble(packet["deadline"])>DateTimeOffset.UtcNow.ToUnixTimeSeconds(),"Routine request cancelled or expired");
+                        Check(!File.Exists(DocumentChild(queue,"stop")) && Convert.ToDouble(packet["deadline"])>DateTimeOffset.UtcNow.ToUnixTimeSeconds(),"Routine request cancelled or expired");
                         string destination=TextValue(item,"output"), configuration=TextValue(item,"configuration");
                         Check(app.GetDocumentCount()==0,"Routine capture retained an earlier document");
                         RunConfigured(app,repository,destination,configuration,"first");
@@ -94,13 +94,13 @@ public sealed partial class SolidWorksCapture
                         Check(app.GetOpenDocumentByName(baseline)==null && Hash(baseline)==(string)save["sha256"],"Routine baseline is still loaded or changed before reopen");
                         RunConfigured(app,repository,destination,configuration,"second");
                         Check(app.GetDocumentCount()==0 && Hash(baseline)==(string)save["sha256"],"Routine verification retained a document or changed baseline bytes");
-                        PublishRoutine(Path.Combine(destination,"Routine.json"),Row("schema",1,"mode","document_reopen",
+                        PublishRoutine(DocumentChild(destination,"Routine.json"),Row("schema",1,"mode","document_reopen",
                             "pid",process.Id,"created",created,"revision",revision,"manifest_sha256",packet["sha256"],
                             "configuration_sha256",Hash(configuration),"documents_before_reopen",0,"documents_after",0,
                             "baseline_unloaded",true,"baseline_sha256",Hash(baseline),"build",app.RevisionNumber()));
                     }
                     Check(Hash(manifest)==(string)packet["sha256"],"Routine manifest changed during capture");
-                    File.Move(request,Path.Combine(completed,Path.GetFileName(request)));
+                    File.Move(request,DocumentChild(completed,Path.GetFileName(request)));
                     PublishRoutine(response,Row("status","completed","revision",revision,"sha256",packet["sha256"],"pid",process.Id,"created",created));
                 }
                 Thread.Sleep(50);

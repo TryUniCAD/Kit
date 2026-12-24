@@ -23,6 +23,7 @@ from ApplicationRearmIntent import (
     rearm_timeout,
 )
 from GroupSessions import GroupSession, release_group
+from LeaseServicing import service_call
 from OutputManifest import InvalidOutput
 from Processes import KILL_SIGNAL, process_start, signal_group, stop_orphan
 from Records import bounded, canonical, digest, label, read_record, reason_text
@@ -31,6 +32,7 @@ from ResourceBudget import ResourceBudget
 from ResourceOccupancy import claim_occupancy
 from Runners import Registry
 from Sessions import Session, read_bounded, write_private
+from LeaseWatch import LeaseWatch
 from SingleClaim import clear_claim_stages
 
 # installed launchers must recognize graceful console cancellation before admitting windows supervisor commands
@@ -856,7 +858,14 @@ class Supervisor:
         controller_capacity = self.config["controller"].get("adapter") == "a03"
         if controller_capacity:
             self.capacity.sample_controller(self.adapter, self.running)
-        for pool, settings in sorted(self.config["pools"].items()):
+        queues = self.adapter.ReadPoolQueues() if controller_capacity else {}
+        for pool, settings in self.budget.ordered_pools(self.config["pools"], self.running, queues):
+            if pool == 'authoring-solidworks' and self.catalogue_pause_path is not None:
+                from Operations.CaptureGuard.CaptureAdmission import Admission
+
+                if Admission(self.catalogue_pause_path.parent) not in ('unmanaged', 'capture'):
+                    self.capacity.block(pool, 'capture_boundary')
+                    continue
             if pool in paused:
                 self.controller_refusals.discard(pool)
                 self.capacity.block(pool, "paused")
@@ -869,6 +878,8 @@ class Supervisor:
                 sum(1 for session in self.running.values() if session.pool == pool)
                 < settings["max_sessions"]
             ):
+                if not self.admission_allowed(pool):
+                    return claimed
                 admission = self.budget.admission(pool, settings, self.running)
                 previous = self.admission.get(pool)
                 self.admission[pool] = admission
@@ -900,18 +911,16 @@ class Supervisor:
                 )
                 if candidates:
                     group_path = self.claims / f"{name}.group"
-                    group = self.adapter.ClaimGroup(
-                        pool, self.config["worker"], group_path, candidates
-                    )
+                    group = service_call(self, self.adapter.ClaimGroup,
+                        pool, self.config["worker"], group_path, candidates)
                     if group:
                         claim_path = group_path
                 try:
                     claim = (
                         group[0]
                         if group
-                        else self.adapter.ClaimJob(
-                            pool, self.config["worker"], claim_path
-                        )
+                        else service_call(self, self.adapter.ClaimJob,
+                            pool, self.config["worker"], claim_path)
                     )
                 except ClaimExchangeLost as error:
                     self.claim_error = error
@@ -931,6 +940,8 @@ class Supervisor:
                 claimed = True
                 session = None
                 try:
+                    if not self.admission_allowed(pool):
+                        raise ValueError("supervisor stopped during admission before runner publication")
                     if (
                         claim["job"]["kind"] not in self.registry.runners
                         or self.registry.runners[claim["job"]["kind"]]["pool"] != pool
@@ -1017,10 +1028,13 @@ class Supervisor:
                             "error": detail,
                         },
                     )
+                    if not self.admission_allowed(pool):
+                        return claimed
                     continue
                 self.running[name] = session
                 launch_monotonic_ns = time.monotonic_ns()
                 self.budget.adaptive.started(pool)
+                self.budget.admitted(pool)
                 self.counts["started"] += 1
                 self.report(
                     "started",
@@ -1031,10 +1045,18 @@ class Supervisor:
                         "launch_monotonic_ns": launch_monotonic_ns,
                     },
                 )
+                self.capacity.publish()
+                return claimed
             else:
                 self.capacity.block(pool, "pool_full")
         self.capacity.publish()
         return claimed
+
+    def admission_allowed(self, pool):
+        if self.admission_run_end is not None and time.monotonic() >= self.admission_run_end:
+            self.stopping = True
+        return (not self.stopping and pool not in self.pauses()
+                and not (self.catalogue_pause_path is not None and self.catalogue_pause_path.is_file()))
 
     def shutdown(self, number, frame):
         self.stopping = True
@@ -1059,12 +1081,18 @@ class Supervisor:
         self.report("decoder_advice", None, {"job": packet["job"], **result})
 
     def run(self, idle_seconds, max_seconds):
+        self.admission_run_end = None if max_seconds is None else time.monotonic() + max_seconds
         self.acknowledger = ThreadPoolExecutor(max_workers=1)
         if self.windows_claims:
             self.adapter.warm_claims = True
         try:
             return self.run_sessions(idle_seconds, max_seconds)
         finally:
+            watch = getattr(self, "lease_watch", None)
+            if watch is not None:
+                watch.close()
+                if watch.error is not None:
+                    self.report("lease_watch_unavailable", None, {"error_type": watch.error})
             if self.capacity is not None:
                 self.capacity.retire()
             try:
@@ -1084,6 +1112,8 @@ class Supervisor:
         if sys.platform == "win32" and KWindowsCliProtocol == 1:
             signal.signal(signal.SIGBREAK, self.shutdown)
         self.acquire()
+        self.lease_watch = LeaseWatch(self.state / "lease-watch.jsonl")
+        self.lease_watch.start()
         self.capacity = CapacitySnapshot(
             self.config, self.registry.configuration_sha256
         )
@@ -1099,11 +1129,12 @@ class Supervisor:
         catalogue_paused = False
         handoffs_started = False
         while True:
+            self.lease_watch.progress()
             now = time.time()
             self.capacity.begin_pass()
             paused = self.pauses()
             try:
-                self.budget.refresh(self.running)
+                service_call(self, self.budget.refresh, dict(self.running))
             except (OSError, ValueError) as error:
                 self.measurement_error = str(error)[:2048]
                 self.report(
@@ -1143,8 +1174,10 @@ class Supervisor:
             )
             if self.catalogue_authoring and not catalogue_paused:
                 from InferenceGrid.Authoring.NativePending import HasNativeWork
+                from Operations.CaptureGuard.CaptureAdmission import Admission
 
-                native_pending = native_pending or HasNativeWork(self.adapter.store)
+                capture_admission = Admission(self.catalogue_pause_path.parent) if self.catalogue_pause_path is not None else 'unmanaged'
+                native_pending = native_pending or (capture_admission != 'superseded' and HasNativeWork(self.adapter.store))
             if (
                 (not catalogue_paused and self.fill(paused))
                 or self.running
