@@ -68,20 +68,20 @@ public sealed partial class SolidWorksCapture
         var Candidates=new List<IDimension>(); var Named=new List<IDimension>(); var Seen=new List<string>(); var Linked=new List<IDimension>();
         for(object Item=Owner.GetFirstDisplayDimension();Item!=null;Item=Owner.GetNextDisplayDimension(Item)) {
             var Display=(IDisplayDimension)Item; string Text=Display.IsLinked?Display.GetLinkedText():null;
-            Seen.Add(((IDimension)Display.GetDimension2(0)).Name+"/"+Display.IsLinked+"/"+Text);
+            Seen.Add(NativeCast<IDimension>(Display.GetDimension2(0)).Name+"/"+Display.IsLinked+"/"+Text);
             // linked values can come back qualified, so the shared name is matched as a prefix
             if(!Display.IsLinked || Text==null || !Text.StartsWith("SharedSketchLength")) continue;
-            Linked.Add((IDimension)Display.GetDimension2(0));
-            if(((IDimension)Display.GetDimension2(0)).Name==Parameter) Named.Add((IDimension)Display.GetDimension2(0));
-            var Annotation=Display.GetAnnotation() as IAnnotation;
+            Linked.Add(NativeCast<IDimension>(Display.GetDimension2(0)));
+            if(NativeCast<IDimension>(Display.GetDimension2(0)).Name==Parameter) Named.Add(NativeCast<IDimension>(Display.GetDimension2(0)));
+            var Annotation=NativeAs<IAnnotation>(Display.GetAnnotation());
             if(Annotation==null) continue;
             var Segments=Array(Annotation.GetAttachedEntities3()).Select(Value=>Value as ISketchSegment).Where(Value=>Value!=null).ToArray();
             if(Segments.Length!=1) continue;
-            var Line=Segments[0] as ISketchLine;
+            var Line=NativeAs<ISketchLine>(Segments[0]);
             if(Line==null) continue;
             var Start=Line.IGetStartPoint2(); var End=Line.IGetEndPoint2();
             if((Math.Abs(Start.X)<1e-8 && Math.Abs(Start.Y)<1e-8) || (Math.Abs(End.X)<1e-8 && Math.Abs(End.Y)<1e-8))
-                Candidates.Add((IDimension)Display.GetDimension2(0));
+                Candidates.Add(NativeCast<IDimension>(Display.GetDimension2(0)));
         }
         if(Candidates.Count!=1 && Named.Count==1) return Named[0];
         // SOLIDWORKS renames linked dimensions to their shared name and either one drives the one shared value

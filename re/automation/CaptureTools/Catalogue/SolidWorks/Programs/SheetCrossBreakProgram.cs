@@ -45,9 +45,9 @@ public sealed partial class SolidWorksCapture
     {
         var Reading=SheetBaseMeasure(Document,Label); var Tree=Features(Document);
         var Owner=Tree.Single(Feature=>Feature.Name=="CrossBreakFeature"); var Seed=Tree.Single(Feature=>Feature.Name=="RecipeFeature");
-        var Data=Owner.GetDefinition() as ICrossBreakFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access cross-break source");
+        var Data=NativeAs<ICrossBreakFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access cross-break source");
         try {
-            var Face=Data.Face as IFace2; Check(Face!=null,"Cross-break source face missing");
+            var Face=NativeAs<IFace2>(Data.Face); Check(Face!=null,"Cross-break source face missing");
             var Children=new List<IFeature>(); Collect(Owner,Children,new HashSet<string>());
             var Sketches=Children.Where(Feature=>Feature.GetTypeName2()=="ProfileFeature").Select(Feature=>NativeCast<ISketch>(Feature.GetSpecificFeature2())).ToArray();
             Reading["cross_break"]=Row("angle_rad",Data.BreakAngle,"radius_m",Data.BreakRadius,"reverse",Data.ReverseDirection,

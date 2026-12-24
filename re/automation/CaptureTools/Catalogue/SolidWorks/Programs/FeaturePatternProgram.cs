@@ -37,7 +37,7 @@ public sealed partial class SolidWorksCapture
         Check(Bodies.Length==1,"Pattern requires one original seed body"); Bodies[0].Name="SeedBody";
         var Profile=Row("kind","circle","support","seed_top_face","origin_mm",Linear?new[]{5.0,10.0,10.0}:new[]{6.0,0.0,10.0},"diameter_mm",Linear?6.0:4.0);
         var Sketch=ProgramProfile(Document,Profile,"XY","PatternProfile",false);
-        bool Reverse=IsFrameFlip((ISketch)Sketch.GetSpecificFeature2(),"XY");
+        bool Reverse=IsFrameFlip(NativeCast<ISketch>(Sketch.GetSpecificFeature2()),"XY");
         Extrusion(Document,Sketch,"PatternSeedFeature",Reverse,Linear?.005:0,!Linear,!Linear);
         Rebuild(Document);
         var Source=Features(Document).Single(Feature=>Feature.Name=="PatternSeedFeature");
@@ -61,7 +61,7 @@ public sealed partial class SolidWorksCapture
             MirrorFeature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document); return;
         }
         var Axis=FeaturePatternAxis(Document,Linear);
-        var AxisRef=Axis.GetSpecificFeature2() as IRefAxis; var Endpoints=AxisRef.GetRefAxisParams() as double[];
+        var AxisRef=NativeAs<IRefAxis>(Axis.GetSpecificFeature2()); var Endpoints=AxisRef.GetRefAxisParams() as double[];
         if(Endpoints==null) throw new InvalidOperationException("Pattern axis has no native endpoints");
         Check(Endpoints.Length==6,"Pattern axis has no native endpoints");
         Document.ClearSelection2(true); Check(Source.Select2(false,4) && Axis.Select2(true,1),"Select native pattern seed and axis");
@@ -102,8 +102,8 @@ public sealed partial class SolidWorksCapture
         Check(Bodies.Length==1 && Array(((IPartDoc)Document).GetBodies2(1,false)).Length==0,"Pattern must yield one solid");
         Reading["result_body"]=MirrorBodyWitness(Bodies[0],MirrorMass(Bodies[0])); Reading["surface_body_count"]=0;
         var Cylinders=new List<object>();
-        foreach(var Face in Array(Bodies[0].GetFaces()).Cast<IFace2>()) {
-            var Surface=Face.GetSurface() as ISurface; if(Surface==null || !Surface.IsCylinder()) continue;
+        var Surfaces=Array(Bodies[0].GetFaces()).Cast<IFace2>().Select(Face=>NativeAs<ISurface>(Face.GetSurface()));
+        foreach(var Surface in Surfaces.Where(Item=>Item!=null && Item.IsCylinder())) {
             var Params=Surface.CylinderParams as double[];
             if(Params==null) throw new InvalidOperationException("Incomplete native cylindrical surface");
             Check(Params.Length>=7,"Incomplete native cylindrical surface");
@@ -120,7 +120,7 @@ public sealed partial class SolidWorksCapture
         string Method=TextValue(MapValue(Program["operation"]),"method");
         if(Method=="mirror") {
             var Plane=Tree.Single(Feature=>Feature.Name=="PatternPlane");
-            var Data=Owner.GetDefinition() as IMirrorPatternFeatureData;
+            var Data=NativeAs<IMirrorPatternFeatureData>(Owner.GetDefinition());
             Check(Data!=null && Data.AccessSelections(Document,null),"Access mirror pattern references");
             try {
                 var Sources=Array(Data.PatternFeatureArray).Cast<IFeature>().ToArray();
@@ -132,10 +132,10 @@ public sealed partial class SolidWorksCapture
             } finally { Data.ReleaseSelectionAccess(); }
             return FeaturePatternBindings(Reading,Program,Owner);
         }
-        var Axis=Tree.Single(Feature=>Feature.Name=="PatternAxis"); var AxisObject=Axis.GetSpecificFeature2() as IRefAxis;
+        var Axis=Tree.Single(Feature=>Feature.Name=="PatternAxis"); var AxisObject=NativeAs<IRefAxis>(Axis.GetSpecificFeature2());
         Check(AxisObject!=null,"Pattern axis is not a native reference axis");
         if(Method=="linear") {
-            var Data=Owner.GetDefinition() as ILinearPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access linear pattern references");
+            var Data=NativeAs<ILinearPatternFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access linear pattern references");
             try {
                 var Sources=Array(Data.PatternFeatureArray).Cast<IFeature>().ToArray();
                 Reading["pattern"]=Row("kind","linear","count",Data.D1TotalInstances,"spacing_m",Data.D1Spacing,
@@ -145,7 +145,7 @@ public sealed partial class SolidWorksCapture
                     "axis_equality",app.IsSame(Data.D1Axis,AxisObject),"axis_witness",Row("endpoints_m",AxisObject.GetRefAxisParams()));
             } finally { Data.ReleaseSelectionAccess(); }
         } else {
-            var Data=Owner.GetDefinition() as ICircularPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access circular pattern references");
+            var Data=NativeAs<ICircularPatternFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access circular pattern references");
             try {
                 var Sources=Array(Data.PatternFeatureArray).Cast<IFeature>().ToArray();
                 Reading["pattern"]=Row("kind","circular","count",Data.TotalInstances,"equal_spacing",Data.EqualSpacing,

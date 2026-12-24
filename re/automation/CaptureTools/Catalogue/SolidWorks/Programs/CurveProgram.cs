@@ -21,6 +21,10 @@ public sealed partial class SolidWorksCapture
     {
         object Value; return Program.TryGetValue("operation",out Value) && TextValue(MapValue(Value),"kind")=="reference_curve";
     }
+    static void CheckCurveSeed(Dictionary<string,object> Seed,string Kind,string Pin)
+    {
+        Check(Seed!=null && Seed.Count==2 && TextValue(Seed,"kind")==Kind && TextValue(Seed,"source_sha256")==Pin,"Invalid reference curve contract");
+    }
     static void CheckCurveCase(Dictionary<string,object> Case)
     {
         var Options=MapValue(Case["options"]); var Program=MapValue(Options["program"]); var Profile=MapValue(Program["profile"]); var Op=MapValue(Program["operation"]);
@@ -31,11 +35,14 @@ public sealed partial class SolidWorksCapture
             && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline"
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")==Pin
-            && (Method=="helix" ? Seed!=null && Seed.Count==2 && TextValue(Seed,"kind")=="cylinder" && TextValue(Seed,"source_sha256")=="cedfbf9eabcac564ec8966a1c9cde50bb31b30e44eaa442e9c95ce7dbcebbcc1" : Method=="composite" || Method=="ref-points" ? Seed!=null && Seed.Count==2 && TextValue(Seed,"kind")=="block" && TextValue(Seed,"source_sha256")=="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd" : Program["seed"]==null)
             && Profile.Count==2 && TextValue(Profile,"kind")=="curve_source" && TextValue(Profile,"recipe")==Recipe
             && Op.Count==4 && TextValue(Op,"kind")=="reference_curve" && TextValue(Op,"method")==Method
-            && TextValue(Op,"effect")==(Method=="helix" || Method=="composite" || Method=="ref-points"?"keeps":"none") && TextValue(Op,"feature_name")=="CurveFeature"
+            && TextValue(Op,"effect")==(Method=="xyz" || Method=="spiral"?"none":"keeps") && TextValue(Op,"feature_name")=="CurveFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid reference curve contract");
+        bool OnBody=Method=="composite" || Method=="ref-points";
+        if(Method=="helix") CheckCurveSeed(Seed,"cylinder","cedfbf9eabcac564ec8966a1c9cde50bb31b30e44eaa442e9c95ce7dbcebbcc1");
+        else if(OnBody) CheckCurveSeed(Seed,"block","f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd");
+        else Check(Program["seed"]==null,"Invalid reference curve contract");
     }
     void CurveBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
@@ -367,7 +374,7 @@ public sealed partial class SolidWorksCapture
         var Owner=Tree.Single(Feature=>Feature.Name=="CurveFeature");
         ReadReferenceSegments(Document,Owner,Reading,Label,Method);
         if(Method=="composite") {
-            var Expected=CurveSourceEdges(Document); var Data=Owner.GetDefinition() as ICompositeCurveFeatureData;
+            var Expected=CurveSourceEdges(Document); var Data=NativeAs<ICompositeCurveFeatureData>(Owner.GetDefinition());
             Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access composite curve sources");
             try {
                 object Types; var Sources=Array(Data.GetEntitiesToJoin(out Types));
@@ -375,7 +382,7 @@ public sealed partial class SolidWorksCapture
                     "source_equalities",Sources.Select(Item=>Expected.Select(Target=>app.IsSame(Item,Target)).ToArray()).ToArray());
             } finally { Data.ReleaseSelectionAccess(); }
         } else if(Method=="ref-points") {
-            var Expected=CurveSourcePoints(Document); var Data=Owner.GetDefinition() as IReferencePointCurveFeatureData;
+            var Expected=CurveSourcePoints(Document); var Data=NativeAs<IReferencePointCurveFeatureData>(Owner.GetDefinition());
             Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access reference point curve sources");
             try {
                 object Types; var Sources=Array(Data.GetThroughPoints(out Types));
@@ -383,10 +390,10 @@ public sealed partial class SolidWorksCapture
                     "source_equalities",Sources.Select(Item=>Expected.Select(Target=>app.IsSame(Item,Target)).ToArray()).ToArray());
             } finally { Data.ReleaseSelectionAccess(); }
         } else if(Method=="xyz") {
-            var Data=Owner.GetDefinition() as IFreePointCurveFeatureData; Check(Data!=null,"XYZ point definition missing");
+            var Data=NativeAs<IFreePointCurveFeatureData>(Owner.GetDefinition()); Check(Data!=null,"XYZ point definition missing");
             Reading["curve_controls"]=Row("point_count",Data.GetPointCount(),"points_m",Data.PointArray);
         } else {
-            var Data=Owner.GetDefinition() as IHelixFeatureData; Check(Data!=null,"Helix definition missing");
+            var Data=NativeAs<IHelixFeatureData>(Owner.GetDefinition()); Check(Data!=null,"Helix definition missing");
             Reading["curve_controls"]=Row("defined_by",Data.DefinedBy,"height_m",Data.Height,"pitch_m",Data.Pitch,"revolutions",Data.Revolution,
                 "start_angle",Data.StartingAngle,"reverse",Data.ReverseDirection,"clockwise",Data.Clockwise,"taper",Data.Taper,"variable_pitch",Data.VariablePitch);
             var Profile=Tree.Single(Feature=>Feature.Name=="CurveProfile"); var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());

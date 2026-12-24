@@ -18,7 +18,7 @@ public sealed partial class SolidWorksCapture
             int Type=0;
             var Reference=Sketch.GetReferenceEntity(ref Type);
             if(Type!=2) return Row("status","not_face","support_type",Type);
-            var Face=Reference as IFace2;
+            var Face=NativeAs<IFace2>(Reference);
             if(Face==null) return Row("status","held","reason","missing face interface","support_type",Type);
             var Owner=Face.GetFeature() as IFeature;
             if(Owner==null || String.IsNullOrEmpty(Owner.Name) || String.IsNullOrEmpty(Owner.GetTypeName2()))

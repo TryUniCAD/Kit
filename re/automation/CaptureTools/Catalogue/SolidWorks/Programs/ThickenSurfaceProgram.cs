@@ -81,9 +81,9 @@ public sealed partial class SolidWorksCapture
         var Seed=Tree.Single(Feature=>Feature.Name=="SeedSurface"); var Owner=Tree.Single(Feature=>Feature.Name=="ThickenFeature");
         var Profile=Tree.Single(Feature=>Feature.Name=="SeedProfile"); var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
         Reading["seed_profile"]=Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray());
-        var Data=Owner.GetDefinition() as IThickenFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access thicken source");
+        var Data=NativeAs<IThickenFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access thicken source");
         try {
-            var Source=Data.Surface as IBody2; Check(Source!=null,"Thicken source sheet body missing"); var Faces=Array(Source.GetFaces()).Cast<IFace2>().ToArray();
+            var Source=NativeAs<IBody2>(Data.Surface); Check(Source!=null,"Thicken source sheet body missing"); var Faces=Array(Source.GetFaces()).Cast<IFace2>().ToArray();
             Check(Faces.Length==1,"Thicken source must have one face"); var Face=Faces[0]; var Plane=NativeCast<ISurface>(Face.GetSurface()); Check(Plane.IsPlane(),"Thicken source must be planar");
             Reading["thicken_surface"]=Row("thickness_m",Data.Thickness,"side",Data.ThicknessSide,"boss",Data.IsBossFeature(),"fill_volume",Data.FillVolume,
                 "source",Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,"bounds_mm",MirrorBounds(Source),"plane_params_m",Plane.PlaneParams,

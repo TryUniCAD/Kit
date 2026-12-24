@@ -23,7 +23,7 @@ public sealed partial class SolidWorksCapture
         finally { Manager.AddToDB=Prior; }
         foreach(var EdgeValue in Edges) SketchRelation(Document,"sgFIXED",EdgeValue);
         var Profile=EndSketch(Document,Sketch,"SeedProfile"+Suffix);
-        var Frame=(ISketch)Profile.GetSpecificFeature2(); bool Reverse=IsFrameFlip(Frame,"XY");
+        var Frame=NativeCast<ISketch>(Profile.GetSpecificFeature2()); bool Reverse=IsFrameFlip(Frame,"XY");
         Document.ClearSelection2(true); Check(Profile.Select2(false,0),"Select separate block profile");
         var Feature=Document.FeatureManager.FeatureExtrusion3(true,false,Reverse,0,0,.010,0,
             false,false,false,false,0,0,false,false,false,false,false,true,true,0,0,false);
@@ -79,14 +79,14 @@ public sealed partial class SolidWorksCapture
             && Manager.GetSelectedObjectMark(2)==2,"Combine selection marks differ: "+Call);
         var Feature=Document.FeatureManager.InsertCombineFeature(Code,null,null) as IFeature;
         if(Feature==null) throw new InvalidOperationException("Combine type or operation differs (returned null): "+Call);
-        var Data=Feature.GetDefinition() as ICombineBodiesFeatureData;
+        var Data=NativeAs<ICombineBodiesFeatureData>(Feature.GetDefinition());
         if(Data==null) throw new InvalidOperationException("Combine type or operation differs (returned "+Feature.GetTypeName2()+"): "+Call);
         Check(Feature.GetTypeName2()=="CombineBodies" && Data.OperationType==Stored,
             "Combine type or operation differs (returned "+Feature.GetTypeName2()+"): "+Call);
         Check(Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access created combine operands: "+Call);
         try {
             var Tools=Array(Data.BodiesToCombine).Cast<IBody2>().Select(Body=>Body.Name).OrderBy(Name=>Name);
-            var Main=Data.MainBody as IBody2;
+            var Main=NativeAs<IBody2>(Data.MainBody);
             Check(Data.GetBodiesToCombineCount()==(Subtract?1:2)
                 && Tools.SequenceEqual(Subtract?new[]{"BodyB"}:new[]{"BodyA","BodyB"})
                 && (Subtract?Main!=null && Main.Name=="BodyA":Main==null),"Combine decoded operands differ: "+Call);
@@ -108,12 +108,12 @@ public sealed partial class SolidWorksCapture
                 "error_code",Error,"warning",Warning,"parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray());
         }).ToArray();
         var Owner=FeaturesValue.Single(Feature=>Feature.Name=="RecipeFeature");
-        var Data=Owner.GetDefinition() as ICombineBodiesFeatureData;
+        var Data=NativeAs<ICombineBodiesFeatureData>(Owner.GetDefinition());
         Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access native combine body references");
         try {
             var Tools=Array(Data.BodiesToCombine).Cast<IBody2>().ToArray();
             Check(Tools.Length==Data.GetBodiesToCombineCount(),"Combine tool reference count differs");
-            var Main=Data.MainBody as IBody2;
+            var Main=NativeAs<IBody2>(Data.MainBody);
             Reading["combine"]=Row("operation_type",Data.OperationType,
                 "main",Main==null?null:MirrorBodyWitness(Main,MirrorMass(Main)),
                 "tools",Tools.Select(Body=>MirrorBodyWitness(Body,MirrorMass(Body))).ToArray());
