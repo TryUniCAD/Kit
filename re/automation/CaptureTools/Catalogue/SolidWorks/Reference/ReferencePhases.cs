@@ -34,7 +34,7 @@ public sealed partial class SolidWorksCapture
                     Check((Name=="offset_mm"?Math.Abs(Number):Number)>=Lower && (Name=="offset_mm"?Math.Abs(Number):Number)<=Upper,"Reference input outside bounded domain");
                 }
             }
-            Check(NumberValue(Params,Edited)!=NumberValue(Edit,"value"),"Reference edit did not change input");
+            Check(!NumberValue(Params,Edited).Equals(NumberValue(Edit,"value")),"Reference edit did not change input");
             if(Edited=="offset_mm") Check(NumberValue(Params,Edited)*NumberValue(Edit,"value")>0,"Reference offset sign edit is unsupported");
         }
     }

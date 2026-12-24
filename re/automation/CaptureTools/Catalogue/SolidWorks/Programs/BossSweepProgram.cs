@@ -24,13 +24,13 @@ public sealed partial class SolidWorksCapture
         var Profile=MapValue(Program["profile"]); var Op=MapValue(Program["operation"]); var Bindings=MapValue(Program["bindings"]); var Binding=MapValue(Bindings["diameter_mm"]);
         Check(Diameter>=4 && Diameter<=6 && Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null
             && TextValue(Program,"recipe_sha256")=="becffd3a316eafaa330c0886a98d9dcf2c9c0e356ecaaf2c8903e154bf74dc67"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="sweep_circle" && NumberValue(Profile,"diameter_mm")==Diameter && NumberValue(Profile,"path_length_mm")==30
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sweep_circle" && NumberValue(Profile,"diameter_mm").Equals(Diameter) && NumberValue(Profile,"path_length_mm").Equals(30)
             && Op.Count==3 && TextValue(Op,"kind")=="boss_sweep" && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="SweepFeature"
             && Bindings.Count==1 && Binding.Count==2 && TextValue(Binding,"owner")=="SweepProfile" && TextValue(Binding,"field")=="profile.diameter_mm","Invalid boss sweep contract");
         if(!Complete) return;
         var Edits=Array(Program["edits"]); Check(Edits.Length==1 && Array(Program["variants"]).Length==0,"Invalid boss sweep edit roster");
         var Edit=MapValue(Edits[0]); double Other=NumberValue(Edit,"value"); var Params=MapValue(Edit["parameters"]);
-        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="diameter_mm" && Params.Count==1 && NumberValue(Params,"diameter_mm")==Other && Other>=4 && Other<=6 && Other!=Diameter,"Invalid boss sweep diameter edit");
+        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="diameter_mm" && Params.Count==1 && NumberValue(Params,"diameter_mm").Equals(Other) && Other>=4 && Other<=6 && !Other.Equals(Diameter),"Invalid boss sweep diameter edit");
         CheckBossSweepProgram(MapValue(Edit["program"]),Other,false);
     }
     static void CheckBossSweepCase(Dictionary<string,object> Case)

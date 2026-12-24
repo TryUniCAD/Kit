@@ -81,18 +81,18 @@ public sealed partial class SolidWorksCapture
 
     void FeaturePatternEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
-        Check(Parameter=="count" && Value==Math.Floor(Value),"Only discrete pattern counts are editable");
+        Check(Parameter=="count","Only discrete pattern counts are editable");
         string Method=TextValue(MapValue(Program["operation"]),"method");
-        Check(Method=="linear"?(Value==2 || Value==3):(Value==3 || Value==4),"Pattern count edit is outside the pinned cohort");
+        int Instances=PatternInstanceCount(Value,Method=="linear","Pattern count edit is outside the pinned cohort");
         var Owner=Features(Document).Single(Feature=>Feature.Name=="RecipeFeature");
         if(Method=="linear")
             EditDefinition<ILinearPatternFeatureData>(Document,Owner,"Apply linear instance count edit",
             (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
-            Data=>Data.D1TotalInstances=(int)Value,Data=>new object[]{Data.D1TotalInstances},new object[]{(int)Value});
+            Data=>Data.D1TotalInstances=Instances,Data=>new object[]{Data.D1TotalInstances},new object[]{Instances});
         else
             EditDefinition<ICircularPatternFeatureData>(Document,Owner,"Apply circular instance count edit",
             (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
-            Data=>Data.TotalInstances=(int)Value,Data=>new object[]{Data.TotalInstances},new object[]{(int)Value});
+            Data=>Data.TotalInstances=Instances,Data=>new object[]{Data.TotalInstances},new object[]{Instances});
     }
 
     Dictionary<string,object> FeaturePatternMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)

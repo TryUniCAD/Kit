@@ -26,8 +26,8 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")=="bdcb6ed021934c7f193d2193867f4ee7c248ce9bd41624c79af96a7d7b53a2fb"
             && Seed.Count==2 && TextValue(Seed,"kind")=="sheet" && TextValue(Seed,"source_sha256")=="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==5 && TextValue(Op,"kind")=="sheet_jog" && NumberValue(Op,"angle_deg")==90 && NumberValue(Op,"offset_mm")==5
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
+            && Op.Count==5 && TextValue(Op,"kind")=="sheet_jog" && NumberValue(Op,"angle_deg").Equals(90) && NumberValue(Op,"offset_mm").Equals(5)
             && TextValue(Op,"effect")=="adds" && TextValue(Op,"feature_name")=="JogFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid jog contract");
     }

@@ -25,7 +25,7 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null
             && TextValue(Program,"recipe_sha256")=="6dfe2b39da9e43ce1a7056812e12919a2c2a0497febf9c4300e7fcf5750f90b9"
-            && Profile.Count==4 && TextValue(Profile,"kind")=="plate_rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20 && NumberValue(Profile,"depth_mm")==1
+            && Profile.Count==4 && TextValue(Profile,"kind")=="plate_rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20) && NumberValue(Profile,"depth_mm").Equals(1)
             && Op.Count==3 && TextValue(Op,"kind")=="sheet_convert" && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="RecipeFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid sheet conversion contract");
     }

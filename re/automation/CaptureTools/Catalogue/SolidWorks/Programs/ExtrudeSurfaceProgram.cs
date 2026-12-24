@@ -25,8 +25,8 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null
             && TextValue(Program,"recipe_sha256")=="9cd7fbe98369ebd0a8635b226509a0d11fdb386eee11ed1628b7493d0962d020"
-            && Profile.Count==2 && TextValue(Profile,"kind")=="open_line" && NumberValue(Profile,"length_mm")==40
-            && Op.Count==4 && TextValue(Op,"kind")=="extrude_surface" && NumberValue(Op,"depth_mm")==10
+            && Profile.Count==2 && TextValue(Profile,"kind")=="open_line" && NumberValue(Profile,"length_mm").Equals(40)
+            && Op.Count==4 && TextValue(Op,"kind")=="extrude_surface" && NumberValue(Op,"depth_mm").Equals(10)
             && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="ExtrudedSurfaceFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid extruded surface contract");
     }

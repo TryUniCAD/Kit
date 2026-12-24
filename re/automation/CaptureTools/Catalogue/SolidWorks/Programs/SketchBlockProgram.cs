@@ -26,7 +26,7 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null
             && TextValue(Program,"recipe_sha256")== (Instances?"5d5e13e0f2fd9bc9f010989ded7473b9c1fe6ef5dc7bf1b368ddf5d21b73791e":"6d18b17862b1aead39a0a4a8e7b32663aeb9c31c116baba8264d59e377a360af")
-            && Profile.Count==3 && TextValue(Profile,"kind")=="block_rectangle" && NumberValue(Profile,"width_mm")==10 && NumberValue(Profile,"height_mm")==5
+            && Profile.Count==3 && TextValue(Profile,"kind")=="block_rectangle" && NumberValue(Profile,"width_mm").Equals(10) && NumberValue(Profile,"height_mm").Equals(5)
             && Op.Count==4 && TextValue(Op,"kind")=="sketch_block" && TextValue(Op,"mode")== (Instances?"instances":"definition")
             && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="Tab" && MapValue(Program["bindings"]).Count==0
             && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid sketch block contract");
