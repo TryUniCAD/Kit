@@ -18,8 +18,8 @@ public sealed partial class SolidWorksCapture
         Check(Document.IGetActiveConfiguration().Name=="FlatDerived","Flat configuration must be active");
         var Reading=SheetFlatPatternMeasure(Document,Label);
         var Names=Array(Document.GetConfigurationNames()).Cast<string>().OrderBy(Name=>Name).ToArray();
-        var Parent=Document.GetConfigurationByName("BentBase") as IConfiguration;
-        var Derived=Document.GetConfigurationByName("FlatDerived") as IConfiguration;
+        var Parent=NativeAs<IConfiguration>(Document.GetConfigurationByName("BentBase"));
+        var Derived=NativeAs<IConfiguration>(Document.GetConfigurationByName("FlatDerived"));
         Check(Parent!=null && Derived!=null && !Parent.IsDerived() && Derived.IsDerived() && Derived.GetParent()!=null,"Read configuration ancestry");
         string ParentName=Derived.GetParent().Name;
         bool FlatSuppressed=Features(Document).Single(Feature=>Feature.Name=="FlatPatternFeature").IsSuppressed();

@@ -57,7 +57,7 @@ public sealed partial class SolidWorksCapture
                 "axis_point_mm",P.Take(3).Select(Value=>Value*1000).ToArray(),"axis",P.Skip(3).Take(3).ToArray(),"radius_mm",P[6]*1000);
         }).ToArray();
         Reading["sweep"]=SweepDefinitionReading(Document,Owner,Profile,Path,true,false,Sweep=> {
-            int RefType=0; var Face=PathSketch.GetReferenceEntity(ref RefType) as IFace2; Check(Face!=null,"Sweep cut path support missing"); var Plane=NativeCast<ISurface>(Face.GetSurface()); Check(Plane.IsPlane(),"Sweep cut support must be planar");
+            int RefType=0; var Face=NativeAs<IFace2>(PathSketch.GetReferenceEntity(ref RefType)); Check(Face!=null,"Sweep cut path support missing"); var Plane=NativeCast<ISurface>(Face.GetSurface()); Check(Plane.IsPlane(),"Sweep cut support must be planar");
             Sweep["path_support"]=Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,
                 "plane_params_m",Plane.PlaneParams,"owner_equality",app.IsSame(Face.GetFeature(),Seed));
         });

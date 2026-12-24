@@ -12,7 +12,7 @@ public sealed partial class SolidWorksCapture
     {
         try {
             if(Endpoint==null) return Row("index",Index,"status","held","reason","missing mate entity");
-            var Component=Endpoint.ReferenceComponent as IComponent2;
+            var Component=NativeAs<IComponent2>(Endpoint.ReferenceComponent);
             var Reference=Endpoint.Reference;
             if(Component==null || Reference==null)
                 return Row("index",Index,"status","held","reference_type",Endpoint.ReferenceType2,"reason","missing component or reference");
@@ -21,7 +21,7 @@ public sealed partial class SolidWorksCapture
             string PathFull=Path.GetFullPath(PathValue);
             if(Inputs.Count(Input=>String.Equals(Input,PathFull,StringComparison.OrdinalIgnoreCase))!=1)
                 return Row("index",Index,"status","held","reason","component outside pinned prerequisites");
-            var Face=Reference as IFace2;
+            var Face=NativeAs<IFace2>(Reference);
             var Owner=Face==null?null:Face.GetFeature() as IFeature;
             if(Face==null || Owner==null)
                 return Row("index",Index,"status","held","reference_type",Endpoint.ReferenceType2,"reason","reference is not an owned face");
@@ -30,7 +30,7 @@ public sealed partial class SolidWorksCapture
             bool Cylindrical=TextValue(configuredCase,"recipe")=="assembly-concentric-face-qualification";
             if(Cylindrical && app.IsSame(Face,AssemblyUniqueCylinder(Component))!=1)
                 return Row("index",Index,"status","held","reason","selected face differs from fixture cylinder");
-            var Surface=Face.GetSurface() as ISurface;
+            var Surface=NativeAs<ISurface>(Face.GetSurface());
             object Cylinder=Cylindrical && Surface!=null && Surface.IsCylinder()?Surface.CylinderParams:null;
             bool First=Perpendicular && String.Equals(PathFull,Inputs[0],StringComparison.OrdinalIgnoreCase);
             if(Perpendicular && app.IsSame(Face,AssemblyPositiveFace(Component,First?2:1))!=1)
@@ -82,10 +82,10 @@ public sealed partial class SolidWorksCapture
                 }
                 string Type=Feature.GetTypeName2();
                 if(Type==null || !Type.StartsWith("Mate",StringComparison.Ordinal) || Type=="MateGroup") continue;
-                var Mate=Feature.GetSpecificFeature2() as IMate2;
+                var Mate=NativeAs<IMate2>(Feature.GetSpecificFeature2());
                 if(Mate==null) { Mates.Add(Row("status","held","feature_name",Feature.Name,"feature_type",Type,"reason","mate interface unavailable")); continue; }
                 int Count=Mate.GetMateEntityCount(); Check(Count>=0 && Count<=256,"mate endpoint count outside bound");
-                var Endpoints=Enumerable.Range(0,Count).Select(Index=>AssemblyMateEndpoint(Document,Mate.MateEntity(Index) as IMateEntity2,Index,Inputs)).ToArray();
+                var Endpoints=Enumerable.Range(0,Count).Select(Index=>AssemblyMateEndpoint(Document,NativeAs<IMateEntity2>(Mate.MateEntity(Index)),Index,Inputs)).ToArray();
                 bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
                 Mates.Add(Row("status","observed","feature_name",Feature.Name,"feature_type",Type,
                     "error_code",Error,"warning",Warning,"suppressed",Feature.IsSuppressed(),

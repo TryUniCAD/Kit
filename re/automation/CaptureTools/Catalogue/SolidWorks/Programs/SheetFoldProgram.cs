@@ -55,9 +55,9 @@ public sealed partial class SolidWorksCapture
     object SheetFoldReading(IModelDoc2 Document,string OwnerName)
     {
         var Tree=Features(Document); var Owner=Tree.Single(Feature=>Feature.Name==OwnerName); var Bend=Tree.Single(Feature=>Feature.Name=="SeedBend");
-        var Data=Owner.GetDefinition() as IFoldsFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access fold references");
+        var Data=NativeAs<IFoldsFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access fold references");
         try {
-            var Face=Data.FixedFace as IFace2; var Bends=Array(Data.Bends).Cast<IFeature>().ToArray();
+            var Face=NativeAs<IFace2>(Data.FixedFace); var Bends=Array(Data.Bends).Cast<IFeature>().ToArray();
             Check(Face!=null && Bends.Length==Data.IGetBendsCount(),"Read fold fixed face and bend roster");
             var Parent=Face.GetFeature() as IFeature;
             return Row("fixed_face",Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,

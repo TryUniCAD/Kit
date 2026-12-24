@@ -36,7 +36,7 @@ public sealed partial class SolidWorksCapture
         Document.ClearSelection2(true);
         if(Plane==null) Check(Document.Extension.SelectByID2("Front Plane","PLANE",0,0,0,false,0,null,0),"Select circle base plane");
         else Check(Plane.Select2(false,0),"Select circle offset plane");
-        Document.SketchManager.InsertSketch(true); var Sketch=Document.SketchManager.ActiveSketch as ISketch; Check(Sketch!=null,"Enter circular loft sketch");
+        Document.SketchManager.InsertSketch(true); var Sketch=NativeAs<ISketch>(Document.SketchManager.ActiveSketch); Check(Sketch!=null,"Enter circular loft sketch");
         var Center=Transform(new[]{0.0,0.0,Z*.001},Sketch.ModelToSketchTransform); Check(Math.Abs(Center[2])<1e-8,"Circle plane differs");
         var Segment=Document.SketchManager.CreateCircleByRadius(Center[0],Center[1],0,Radius*.001); Check(Segment!=null,"Create loft source circle");
         SketchRelation(Document,"sgFIXED",Segment); return EndSketch(Document,Sketch,Name);
@@ -64,7 +64,7 @@ public sealed partial class SolidWorksCapture
     // the loft wall accessor can read zero for a built thin loft, so the feature's only dimension, its wall, is read when it does
     static double LoftWallThickness(ILoftFeatureData Data,IFeature Owner)
     {
-        double Forward=Data.GetWallThickness(true), Reverse=Data.GetWallThickness(false); if(Forward!=0 || Reverse!=0) return Forward!=0?Forward:Reverse;
+        double Forward=Data.GetWallThickness(true), Reverse=Data.GetWallThickness(false); if(Math.Abs(Forward)>0) return Forward; if(Math.Abs(Reverse)>0) return Reverse;
         var Walls=Dimensions(Owner).ToArray(); Check(Walls.Length==1,"Circular loft wall has "+Walls.Length+" dimensions");
         return Walls[0].SystemValue;
     }
@@ -87,7 +87,7 @@ public sealed partial class SolidWorksCapture
                 if(P==null) throw new InvalidOperationException("Circular loft edge parameters missing");
                 Check(P.Length>=7,"Circular loft edge parameters missing");
                 return Row("center_mm",P.Take(3).Select(Value=>Value*1000).ToArray(),"axis",P.Skip(3).Take(3).ToArray(),"radius_mm",P[6]*1000); }).ToArray());
-        var Data=Owner.GetDefinition() as ILoftFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access circular loft controls");
+        var Data=NativeAs<ILoftFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access circular loft controls");
         try {
             var Sources=Array(Data.Profiles); var Controls=Row("profile_count",Data.GetProfileCount(),"source_equalities",Sources.Select(Item=>Profiles.Select(Profile=>app.IsSame(Item,Profile)).ToArray()).ToArray(),
                 "guide_count",Data.GetGuideCurvesCount(),"closed",Data.Close,"thin",Data.IsThinFeature(),"thin_type",Thin?(object)Data.ThinWallType:null,"thickness_m",Thin?(object)LoftWallThickness(Data,Owner):null,"wall_api_m",Thin?(object)new[]{Data.GetWallThickness(true),Data.GetWallThickness(false)}:null,

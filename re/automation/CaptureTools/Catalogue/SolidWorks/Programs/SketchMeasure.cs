@@ -37,6 +37,12 @@ public sealed partial class SolidWorksCapture
             "minimum_status",MinStatus,"maximum_status",MaxStatus,"symmetric_magnitude_m",double.IsNaN(Magnitude)?null:(object)Magnitude);
     }
 
+    static bool SketchArcSpans(ISketchArc Arc,double[] First,double[] Last)
+    {
+        var Start=V(Arc.IGetStartPoint2()); var End=V(Arc.IGetEndPoint2());
+        return (ReferenceNear(Start,First) && ReferenceNear(End,Last)) || (ReferenceNear(Start,Last) && ReferenceNear(End,First));
+    }
+
     static double[] SketchArcMidpoint(ISketchSegment Segment,ISketchArc Arc)
     {
         var Centre=Arc.IGetCenterPoint2(); var Start=Arc.IGetStartPoint2();
@@ -119,8 +125,7 @@ public sealed partial class SolidWorksCapture
             double Half=(End-Start)/(2.0*Panels),Length=0;
             for(int Panel=0;Panel<Panels;Panel++)
                 for(int I=0;I<Nodes.Length;I++)
-                    foreach(int Sign in new[]{-1,1}) {
-                        double T=Start+Half*(2.0*Panel+1+Sign*Nodes[I]);
+                    foreach(double T in new[]{Start+Half*(2.0*Panel+1-Nodes[I]),Start+Half*(2.0*Panel+1+Nodes[I])}) {
                         if(!(T>Start && T<End)) return Row("status","unavailable","reason","collapsed parameter interval");
                         var Value=ParabolaEvaluation(Curve,T);
                         var Derivative=Value.Skip(3).Take(3).ToArray();
@@ -142,9 +147,9 @@ public sealed partial class SolidWorksCapture
     {
         var Rows=new List<object>();
         for(object Item=Feature.GetFirstDisplayDimension();Item!=null;Item=Feature.GetNextDisplayDimension(Item)) {
-            var Display=(IDisplayDimension)Item; var Dimension=Display.GetDimension2(0) as IDimension;
+            var Display=NativeCast<IDisplayDimension>(Item); var Dimension=NativeAs<IDimension>(Display.GetDimension2(0));
             if(Dimension==null || Dimension.FullName.Split('@').Skip(1).FirstOrDefault()!=Feature.Name) continue;
-            var Annotation=Display.GetAnnotation() as IAnnotation;
+            var Annotation=NativeAs<IAnnotation>(Display.GetAnnotation());
             Check(Annotation!=null && !Annotation.IsDangling(),"Sketch dimension annotation missing or dangling");
             var Attached=Array(Annotation.GetAttachedEntities3());
             Check(Annotation.GetAttachedEntityCount3()==Attached.Length,"Sketch dimension attachment count differs");

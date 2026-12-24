@@ -36,19 +36,18 @@ public sealed partial class SolidWorksCapture
 
     object IdentityOperands(IModelDoc2 Document,Func<object> Read,string Stage)
     {
-        object Value;
-        try { Value=Read(); }
-        catch(Exception Error) { return Row("status","api_error","stage",Stage,"error_class",Error.GetType().Name,"hresult",Marshal.GetHRForException(Error),"items",new object[0]); }
+        object Value=null;
+        var Error=NativeAttempt(()=>Value=Read());
+        if(Error!=null) return Row("status","api_error","stage",Stage,"error_class",Error.GetType().Name,"hresult",Marshal.GetHRForException(Error),"items",new object[0]);
         if(Value==null) return Row("status","null_result","stage",Stage,"items",new object[0]);
-        object[] Values;
-        try {
-            if(!(Value is System.Array)) return Row("status","unexpected_result","stage",Stage,"items",new object[0]);
-            Values=Array(Value);
-        } catch(Exception Error) { return Row("status","api_error","stage",Stage+".enumerate","error_class",Error.GetType().Name,"hresult",Marshal.GetHRForException(Error),"items",new object[0]); }
+        if(!(Value is System.Array)) return Row("status","unexpected_result","stage",Stage,"items",new object[0]);
+        object[] Values=null;
+        Error=NativeAttempt(()=>Values=Array(Value));
+        if(Error!=null) return Row("status","api_error","stage",Stage+".enumerate","error_class",Error.GetType().Name,"hresult",Marshal.GetHRForException(Error),"items",new object[0]);
         var Items=new List<object>();
         foreach(var Entity in Values) {
-            try { Items.Add(IdentityEntity(Document,Entity)); }
-            catch(Exception Error) { Items.Add(Row("domain","observation_gap","stage",Stage+".entity","error_class",Error.GetType().Name,"hresult",Marshal.GetHRForException(Error))); }
+            Error=NativeAttempt(()=>Items.Add(IdentityEntity(Document,Entity)));
+            if(Error!=null) Items.Add(Row("domain","observation_gap","stage",Stage+".entity","error_class",Error.GetType().Name,"hresult",Marshal.GetHRForException(Error)));
         }
         return Row("status","observed","stage",Stage,"items",Items);
     }

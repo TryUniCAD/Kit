@@ -90,7 +90,7 @@ public sealed partial class SolidWorksCapture
         }).ToArray();
         var Profile=Tree.Single(Feature=>Feature.Name=="SeedProfile"); var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
         Reading["seed_profile"]=Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray());
-        var Data=Owner.GetDefinition() as ISurfaceOffsetFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access offset surface source");
+        var Data=NativeAs<ISurfaceOffsetFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access offset surface source");
         try {
             var Faces=Array(Data.Faces).Cast<IFace2>().ToArray(); Check(Faces.Length==Data.GetFacesCount(),"Offset source face count differs");
             Reading["offset_surface"]=Row("distance_m",Data.Distance,"flip",Data.Flip,"sources",Faces.Select(Face=>Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,

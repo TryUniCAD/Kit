@@ -45,7 +45,7 @@ public sealed partial class SolidWorksCapture
     {
         var Evidence=new Dictionary<string,object>();
         if(Selected==null) return Evidence;
-        try {
+        var Error=NativeAttempt(()=> {
             Evidence["self"]=app.IsSame(Selected,Selected);
             Evidence["expected_self"]=app.IsSame(Expected,Expected);
             Evidence["other"]=app.IsSame(Selected,Other);
@@ -55,7 +55,7 @@ public sealed partial class SolidWorksCapture
             var Control=Extension.GetPersistReference3(Other) as byte[];
             if(Pick==null || Pick.Length==0 || Target==null || Target.Length==0 || Control==null || Control.Length==0) {
                 Evidence["missing_reference"]=true;
-                return Evidence;
+                return;
             }
             Evidence["persistent_expected"]=Extension.IsSamePersistentID(Pick,Target);
             Evidence["persistent_other"]=Extension.IsSamePersistentID(Pick,Control);
@@ -66,7 +66,8 @@ public sealed partial class SolidWorksCapture
                 Evidence[Pair.Key]=Row("status",Status,"type",Resolved==null?null:Resolved.GetType().FullName,
                     "feature_id",Feature==null?(int?)null:Feature.GetID());
             }
-        } catch(Exception Error) {
+        });
+        if(Error!=null) {
             Evidence["error"]=Error.GetType().Name;
             Evidence["hresult"]=Error.HResult;
         }
@@ -134,7 +135,7 @@ public sealed partial class SolidWorksCapture
     {
         Document.ClearSelection2(true);
         Check(Profile.GetID()!=Path.GetID(),"Sweep profile and path share an owner");
-        var Data=Owner.GetDefinition() as ISweepFeatureData;
+        var Data=NativeAs<ISweepFeatureData>(Owner.GetDefinition());
         Check(Data!=null && Data.AccessSelections(Document,null),"Access sweep source selections");
         try {
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
@@ -172,7 +173,7 @@ public sealed partial class SolidWorksCapture
             DefinitionId,Thin,Thickness,Follow,OneDirection,Merge,Profile.Name,1,Path.Name,4);
         var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
         SelectSweepSources(Document,Profile,Path,Call);
-        var Definition=Manager.CreateDefinition(DefinitionId) as ISweepFeatureData;
+        var Definition=NativeAs<ISweepFeatureData>(Manager.CreateDefinition(DefinitionId));
         Check(Definition!=null,"Create sweep definition: "+Call);
         Definition.CircularProfile=false;
         Definition.TangentPropagation=false;
@@ -196,7 +197,7 @@ public sealed partial class SolidWorksCapture
         var NewTypes=Features(Document).Where(Feature=>!Before.Contains(Feature.Name)).Select(Feature=>Feature.GetTypeName2()).ToArray();
         string AddedStep="Sweep insert returned null, new types "+string.Join(",",NewTypes)+": "+Call;
         if(Added==null) throw new InvalidOperationException(AddedStep);
-        LastStep=AddedStep;
+        CompleteStep(AddedStep);
         Check(Added.GetTypeName2()==(Cut?"SweepCut":"Sweep"),
             "Sweep returned type "+Added.GetTypeName2()+", new types "+string.Join(",",NewTypes)+": "+Call);
         Added.Name=Name;
@@ -207,8 +208,9 @@ public sealed partial class SolidWorksCapture
         Check(!(bool)Read["circular_profile"] && (bool)Read["thin"]==Thin && (int)Read["twist_type"]==Follow
             && Math.Abs((double)Read["twist_angle"])<1e-8 && ((int[])Read["profile_equalities"]).Contains(1)
             && PathMatches.Length==1 && PathMatches.All(Matches=>Matches.Contains(1))
-            && (!Cut || (int)Read["cut_option"]==(int)swCutSweepOption_e.swProfileSweep)
-            && (!Thin || (int)Read["thin_type"]==OneDirection && Math.Abs((double)Read["thickness_m"]-Thickness)<1e-8),
+            && (!Cut || (int)Read["cut_option"]==(int)swCutSweepOption_e.swProfileSweep),
+            "Sweep native sources or mode differ "+Json.Serialize(Read)+": "+Call);
+        if(Thin) Check((int)Read["thin_type"]==OneDirection && Math.Abs((double)Read["thickness_m"]-Thickness)<1e-8,
             "Sweep native sources or mode differ "+Json.Serialize(Read)+": "+Call);
     }
 }

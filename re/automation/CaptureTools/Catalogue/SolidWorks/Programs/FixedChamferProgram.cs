@@ -67,7 +67,7 @@ public sealed partial class SolidWorksCapture
                 var Second=NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData(); Second.Mark=4;
                 Check(NativeCast<IEntity>(FixedChamferFace(Bodies[0],1,.020)).Select4(true,Second),"Select seed side face");
             }
-            var Data=Document.FeatureManager.CreateDefinition(1) as ISimpleFilletFeatureData2;
+            var Data=NativeAs<ISimpleFilletFeatureData2>(Document.FeatureManager.CreateDefinition(1));
             Check(Data!=null && Data.Initialize(Method=="offset-face"?0:2),"Initialize native face chamfer");
             Data.ConicTypeForCrossSectionProfile=3; Data.AsymmetricFillet=false; Data.DefaultRadius=Millimetres(MapValue(Program["operation"]),"distance_mm");
             Data.PropagateToTangentFaces=false; Data.OverflowType=0;
@@ -105,18 +105,18 @@ public sealed partial class SolidWorksCapture
         }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="RecipeFeature"); string Method=TextValue(MapValue(Program["operation"]),"method");
         if(Method=="distance-distance") {
-            var Data=Owner.GetDefinition() as IChamferFeatureData2; Check(Data!=null,"Missing distance chamfer data");
+            var Data=NativeAs<IChamferFeatureData2>(Owner.GetDefinition()); Check(Data!=null,"Missing distance chamfer data");
             Reading["chamfer"]=ChamferReading(Document,Data);
         } else if(Method=="vertex") {
-            var Data=Owner.GetDefinition() as IChamferFeatureData2;
+            var Data=NativeAs<IChamferFeatureData2>(Owner.GetDefinition());
             Check(Data!=null && Data.AccessSelections(Document,null),"Access vertex chamfer source");
             try {
-                var Vertex=Data.Vertex as IVertex; Check(Vertex!=null,"Missing vertex chamfer source");
+                var Vertex=NativeAs<IVertex>(Data.Vertex); Check(Vertex!=null,"Missing vertex chamfer source");
                 Reading["chamfer"]=Row("kind","vertex","type",Data.Type,"vertex_mm",((double[])Vertex.GetPoint()).Select(Value=>Value*1000).ToArray(),
                     "distance1_m",Data.GetVertexChamferDistance(0),"distance2_m",Data.GetVertexChamferDistance(1),"equal_distance",Data.EqualDistance);
             } finally { Data.ReleaseSelectionAccess(); }
         } else {
-            var Data=Owner.GetDefinition() as ISimpleFilletFeatureData2;
+            var Data=NativeAs<ISimpleFilletFeatureData2>(Owner.GetDefinition());
             Check(Data!=null && Data.AccessSelections(Document,null),"Access face chamfer sources");
             try {
                 var Seed=Tree.Single(Feature=>Feature.Name=="SeedFeature");

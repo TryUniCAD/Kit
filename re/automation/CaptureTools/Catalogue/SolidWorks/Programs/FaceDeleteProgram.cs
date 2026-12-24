@@ -75,14 +75,14 @@ public sealed partial class SolidWorksCapture
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="RecipeFeature"); var Seed=Tree.Single(Feature=>Feature.Name==(TextValue(MapValue(Program["operation"]),"mode")=="patch"?"PatchChamfer":"SeedFeature"));
-        var Data=Owner.GetDefinition() as IDeleteFaceFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access delete face source");
+        var Data=NativeAs<IDeleteFaceFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access delete face source");
         try {
             var Sources=Array(Data.GetDeletedFaces()).Cast<IFace2>().ToArray(); Check(Sources.Length==Data.GetDeletedFacesCount(),"Delete face source count differs");
             Reading["face_delete"]=Row("options",Data.Options,"sources",Sources.Select(Face=>Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,
                 "plane_params_m",NativeCast<ISurface>(Face.GetSurface()).PlaneParams,"owner_equality",app.IsSame(Face.GetFeature(),Seed))).ToArray());
         } finally { Data.ReleaseSelectionAccess(); }
         if(TextValue(MapValue(Program["operation"]),"mode")=="patch") {
-            var Chamfer=Seed.GetDefinition() as IChamferFeatureData2;
+            var Chamfer=NativeAs<IChamferFeatureData2>(Seed.GetDefinition());
             Check(Chamfer!=null,"Read written chamfer feature"); Reading["patch_chamfer"]=ChamferReading(Document,Chamfer);
         }
         return Reading;

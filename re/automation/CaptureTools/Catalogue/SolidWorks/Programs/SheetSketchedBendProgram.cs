@@ -53,9 +53,9 @@ public sealed partial class SolidWorksCapture
         var Owner=Tree.Single(Item=>Item.Name=="SketchedBendFeature"); var Profile=Tree.Single(Item=>Item.Name=="BendProfile");
         var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
         Reading["bend_profile"]=Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray());
-        var Data=Owner.GetDefinition() as ISketchedBendFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access sketched bend references");
+        var Data=NativeAs<ISketchedBendFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access sketched bend references");
         try {
-            double X=0,Y=0,Z=0; var Face=Data.GetFixedFace(out X,out Y,out Z) as IFace2;
+            double X=0,Y=0,Z=0; var Face=NativeAs<IFace2>(Data.GetFixedFace(out X,out Y,out Z));
             Check(Face!=null,"Sketched bend fixed face missing"); var Surface=NativeCast<ISurface>(Face.GetSurface()); Check(Surface.IsPlane(),"Fixed face must be planar");
             var Parent=Face.GetFeature() as IFeature;
             Reading["sketched_bend"]=Row("angle_rad",Data.BendAngle,"position_type",Data.PositionType,"reverse",Data.ReverseDirection,

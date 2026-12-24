@@ -46,7 +46,7 @@ public sealed partial class SolidWorksCapture
                 Check(NativeCast<IEntity>(FixedChamferFace(Bodies[0],2,.010)).Select4(true,Second),"Select second full-round side face");
             }
         }
-        var Data=Document.FeatureManager.CreateDefinition(1) as ISimpleFilletFeatureData2;
+        var Data=NativeAs<ISimpleFilletFeatureData2>(Document.FeatureManager.CreateDefinition(1));
         int Type=Method=="asymmetric"?0:Method=="face"?2:3;
         Check(Data!=null && Data.Initialize(Type),"Initialize native fixed fillet");
         Data.ConicTypeForCrossSectionProfile=0; Data.AsymmetricFillet=Method=="asymmetric";
@@ -72,7 +72,7 @@ public sealed partial class SolidWorksCapture
                 "error_code",Error,"warning",Warning,"parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray());
         }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="RecipeFeature"); string Method=TextValue(MapValue(Program["operation"]),"method");
-        var Data=Owner.GetDefinition() as ISimpleFilletFeatureData2;
+        var Data=NativeAs<ISimpleFilletFeatureData2>(Owner.GetDefinition());
         Check(Data!=null && Data.AccessSelections(Document,null),"Access fixed fillet sources");
         try {
             var Seed=Tree.Single(Feature=>Feature.Name=="SeedFeature");
