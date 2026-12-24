@@ -2703,7 +2703,7 @@
     {
       "Id": "ReviewerOpening",
       "Name": "Review new pull requests independently of merge authority",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex 01a2a507-f9d2-7363-a01e-bd07c0bb3d92",
       "Runner": "OpenAI",
@@ -2712,11 +2712,11 @@
       "Dependencies": [],
       "ExternalResource": "None",
       "Branch": "fix/review-eligibility-20261224-2115",
-      "DeliveryPR": "",
-      "Verification": "PR 611 head 848c116b3878a89f0454720916f97c1fe476a6de received a blocking merge policy finding in review 6500901522.",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/765",
+      "Verification": "PR 611 head 848c116b3878a89f0454720916f97c1fe476a6de received merge policy finding 6500901522. On a6c1fed88cbf791cf2afefef5a9a988853d9ae40, 191 isolated checks and nine simulated webhook scenarios passed. The protected workflow and live reassessment still require rollout.",
       "Source": "Documentation/Changes/Review/Admission/OpeningReview.md",
       "Exit": "Verify one review per opening, explicit reassessment, immutable fork input and approval independent of merge authority. Confirm on the protected default branch.",
-      "Blocker": "GitHub Project status and assignment await project access. Live verification requires protected rollout."
+      "Blocker": "Project access is unavailable and GitHub denied native PR assignment. Live verification requires default branch rollout and deployment of the signed webhook."
     }
   ],
   "Dependencies": {

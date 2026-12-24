@@ -3275,13 +3275,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/612",
       "author": "Stephen316",
       "headBranch": "codex/consolidate-reader-research",
-      "headSha": "c5409970f19a7e1c4943cb0d9beaef8bb055e874",
-      "baseBranch": "main",
-      "baseSha": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
+      "headSha": "a4705c30ba5a857b84e9f431e0953f8b1d0aa1c0",
+      "baseBranch": "codex/reader-research-code",
+      "baseSha": "96a4e2e57a15f24200f59938763ee3045056f101",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T17:47:37Z"
+      "updatedAt": "2026-12-24T21:36:54Z"
     },
     {
       "number": 749,
@@ -3471,21 +3471,49 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/763",
       "author": "Stephen316",
       "headBranch": "codex/gap-tools-upstream",
-      "headSha": "4b9e1dfa5b08993bb8b9933d14718092f2fc5f8d",
+      "headSha": "ca835881b101162629661b5874f89badab42fa66",
       "baseBranch": "codex/fork-gap-integration",
       "baseSha": "99f43feb2fe1bd7cc08ddc8e72787504e12c28f6",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T21:27:24Z"
+      "updatedAt": "2026-12-24T21:37:11Z"
+    },
+    {
+      "number": 764,
+      "title": "feat(solidworks): deliver reader and decoding code",
+      "url": "https://github.com/TryUniCAD/Kit/pull/764",
+      "author": "Stephen316",
+      "headBranch": "codex/reader-research-code",
+      "headSha": "96a4e2e57a15f24200f59938763ee3045056f101",
+      "baseBranch": "main",
+      "baseSha": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-24",
+      "updatedAt": "2026-12-24T21:36:53Z"
+    },
+    {
+      "number": 765,
+      "title": "fix(review): review new pull requests independently of merge authority",
+      "url": "https://github.com/TryUniCAD/Kit/pull/765",
+      "author": "jdharcourt",
+      "headBranch": "fix/review-eligibility-20261224-2115",
+      "headSha": "a6c1fed88cbf791cf2afefef5a9a988853d9ae40",
+      "baseBranch": "main",
+      "baseSha": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-24",
+      "updatedAt": "2026-12-24T21:37:33Z"
     }
   ],
-  "ObservedAt": "2026-12-24T21:35:46Z",
+  "ObservedAt": "2026-12-24T21:37:49Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 508, 510, 513, 515,
     516, 589, 590, 591, 592, 593, 594, 595, 600, 611, 612, 749, 751, 755, 756,
-    757, 758, 762, 763
+    757, 758, 762, 763, 764, 765
   ],
   "CurrentMainRevision": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
   "IntegrationBase": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
