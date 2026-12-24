@@ -23,6 +23,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout: .github/scripts/CiPhase.cjs
+          sparse-checkout-cone-mode: false
 
       - &ReadPhase
         name: Read the trusted base validation phase
@@ -43,6 +45,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/re/**
 
       - *ReadPhase
 
@@ -72,6 +78,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/re/**
 
       - *ReadPhase
 
@@ -101,6 +111,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/re/**
+            /re/**/*.py
+            /re/**/*.pyi
+            /re/**/py.typed
 
       - *ReadPhase
 
@@ -118,7 +135,7 @@ jobs:
 
       - name: Run strict Pyright
         if: steps.phase.outputs.phase != ''
-        run: uv run pyright
+        run: uv run pyright --threads 4
 
   mypy:
     if: ${{ !cancelled() }}
@@ -130,6 +147,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/re/**
+            /re/**/*.py
+            /re/**/*.pyi
+            /re/**/py.typed
 
       - *ReadPhase
 

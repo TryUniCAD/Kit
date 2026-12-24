@@ -11,6 +11,15 @@ import pytest as Pytest
     "CheckName",
     (
         "Scorecard",
+        "Gitleaks",
+        "Gitleaks / shard-8",
+        "TruffleHog",
+        "TruffleHog / board-script",
+        "TruffleHog / board-json",
+        "TruffleHog / documentation",
+        "TruffleHog / source",
+        "TruffleHog / remaining",
+        "CI policy / shard-4",
         "dlint",
         "Analyze python",
         "Run the complete test suite",
@@ -18,37 +27,26 @@ import pytest as Pytest
         "Test suite / Shard (2)",
         "Test suite / Report",
         "Test suite / Platform (windows-2025)",
-        "Test suite / Platform (windows-2025) / shard-1",
-        "Test suite / Platform (windows-2025) / shard-2",
-        "Test suite / Platform (windows-2025) / shard-3",
-        "Test suite / Platform (windows-2025) / shard-4",
-        "Test suite / Platform (windows-2025) / shard-5",
-        "Test suite / Platform (windows-2025) / shard-6",
-        "Test suite / Platform (windows-2025) / shard-7",
-        "Test suite / Platform (windows-2025) / shard-8",
+        *(
+            f"Test suite / Platform (windows-2025) / shard-{Index}"
+            for Index in range(1, 13)
+        ),
         "Test suite / Platform (macos-26)",
-        "Test suite / Platform (macos-26) / shard-1",
-        "Test suite / Platform (macos-26) / shard-2",
-        "Test suite / Platform (macos-26) / shard-3",
-        "Test suite / Platform (macos-26) / shard-4",
-        "Test suite / Platform (macos-26) / shard-5",
-        "Test suite / Platform (macos-26) / shard-6",
-        "Test suite / Platform (macos-26) / shard-7",
-        "Test suite / Platform (macos-26) / shard-8",
+        *(
+            f"Test suite / Platform (macos-26) / shard-{Index}"
+            for Index in range(1, 13)
+        ),
         "Pyright",
         "Mypy",
         "Python steering",
         "Research CLI Windows compatibility",
-        "Research CLI Windows compatibility / shard-1",
-        "Research CLI Windows compatibility / shard-2",
-        "Research CLI Windows compatibility / shard-3",
-        "Research CLI Windows compatibility / shard-4",
+        *(
+            f"Research CLI Windows compatibility / shard-{Index}"
+            for Index in range(1, 9)
+        ),
         "Verify CI policy and pytest compatibility",
         "Native file compatibility",
-        "Native file compatibility / shard-1",
-        "Native file compatibility / shard-2",
-        "Native file compatibility / shard-3",
-        "Native file compatibility / shard-4",
+        *(f"Native file compatibility / shard-{Index}" for Index in range(1, 9)),
         "Analyze javascript-typescript",
         "Analyze java-kotlin",
     ),
@@ -60,9 +58,9 @@ import pytest as Pytest
 def TestQueueGate(CheckName: str, Verdict: str, CaseMode: str) -> None:
     RootPath = FilePath(__file__).resolve().parents[2]
     ScriptPath = RootPath / "tests/Policy/CiAggregation/RunAggregate.cjs"
-    OptionalShard = CheckName.endswith(
-        tuple(f" / shard-{Index}" for Index in (5, 6, 7, 8))
-    )
+    OptionalShard = CheckName.startswith(
+        "Test suite / Platform"
+    ) and CheckName.endswith(tuple(f" / shard-{Index}" for Index in range(5, 13)))
     Passed = Verdict == "success" or (
         (OptionalShard or CheckName.startswith("Analyze "))
         and CaseMode == "queue"
@@ -76,7 +74,7 @@ def TestQueueGate(CheckName: str, Verdict: str, CaseMode: str) -> None:
                 CaseMode,
                 Verdict,
                 CheckName,
-                "8" if OptionalShard else "4",
+                "12" if OptionalShard else "4",
             ],
             cwd=TempPath,
             env={**SystemEnv.environ, "RUNNER_TEMP": TempPath},
