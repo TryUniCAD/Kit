@@ -12,7 +12,7 @@ param(
     [Parameter(Mandatory)] [string]$OutputDirectory,
     [Parameter(Mandatory)] [string]$InteropAssembly,
     [Parameter(Mandatory)] [string]$ExecutablePath,
-    [Parameter(Mandatory)] [ValidateSet('first', 'second', 'annular-restore', 'annular-reopen')] [string]$Phase,
+    [Parameter(Mandatory)] [ValidateSet('first', 'second', 'annular-restore', 'annular-reopen', 'sketch-identity')] [string]$Phase,
     [switch]$CompileOnly,
     [switch]$Batch,
     [string]$QueueDirectory,
@@ -47,12 +47,16 @@ Add-Type -Path $Interop.FullName
 $ProgramSources = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Programs') -Filter '*.cs' -File -Recurse | Sort-Object FullName | ForEach-Object FullName)
 Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring/SolidWorksCapture.cs'),
     (Join-Path $PSScriptRoot 'ConfiguredCapture.cs'),
-    (Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources) -ReferencedAssemblies @($Interop.FullName, 'System.Core.dll', $WebExtensions)
+    (Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources + @((Join-Path $PSScriptRoot 'Reference/ReferenceBuild.cs'), (Join-Path $PSScriptRoot 'Reference/ReferenceRead.cs'))) -ReferencedAssemblies @($Interop.FullName, 'System.Core.dll','System.Numerics.dll', $WebExtensions)
 $Annular = $Phase -in @('annular-restore', 'annular-reopen')
 if ($Annular -and ($Batch -or $QueueDirectory)) {
     throw 'The annular continuation requires its own single-case native phases.'
 }
-if ($Annular) { [SolidWorksCapture]::CheckAnnularConfiguration($CaseFile) }
+if ($Phase -eq 'sketch-identity') {
+    if ($Batch -or $QueueDirectory) { throw 'Sketch identity requires its own fresh process.' }
+    [SolidWorksCapture]::CheckSketchIdentity($CaseFile)
+}
+elseif ($Annular) { [SolidWorksCapture]::CheckAnnularConfiguration($CaseFile) }
 elseif ($QueueDirectory) {
     if ($SourceRevision -cnotmatch '^[0-9a-f]{40}$' -or
         (Resolve-Path -LiteralPath $QueueDirectory).Path -cne $Destination) { throw 'Invalid routine queue identity.' }
@@ -68,6 +72,7 @@ $Mutex = [Threading.Mutex]::new($false, 'Local\KitResearchControllerOracle')
 $Acquired = $false
 $Native = $null
 $ExitObserved = $false
+$NativeExitCode = $null
 $ForcedCleanup = $false
 $Failure = $null
 $RpcLost = $false
@@ -84,6 +89,10 @@ try {
     }
     $ExistingProcesses = @(Get-Process -Name SLDWORKS -ErrorAction SilentlyContinue |
         Sort-Object Id | ForEach-Object { '{0}:{1}' -f $_.Id, $_.StartTime.ToUniversalTime().ToFileTimeUtc() })
+    if ($QueueDirectory -and $ExistingProcesses.Count -gt 0) {
+        $OracleBusy = $true
+        throw 'Routine capture requires an idle SOLIDWORKS desktop.'
+    }
     $Native = Start-OwnedSolid -Executable $Executable -Destination $Destination -Phase $Phase
     $Created = $Native.StartTime.ToUniversalTime().ToFileTimeUtc()
     if ($Native.HasExited -or
@@ -93,6 +102,11 @@ try {
     if ($QueueDirectory) {
         # the routine owner requests its own exit and publishes no per-phase native receipt
         [SolidWorksCapture]::ServeRoutineOwned($Native, $Executable.FullName, $Repository, $Destination, $SourceRevision)
+        $Receipt = Get-Content -LiteralPath (Join-Path $Destination 'routine-shutdown.json') -Raw | ConvertFrom-Json
+        if ($Receipt.pid -ne $Native.Id -or $Receipt.created -ne $Created -or $Receipt.normal_exit_requested -ne $true) {
+            throw 'The routine exit request receipt does not identify the owned application.'
+        }
+        $FrameHandle = [long]$Receipt.frame_handle
     }
     else {
         if ($Batch) {
@@ -132,10 +146,11 @@ try {
             Where-Object { $_.Id -ne $ProcessId } | Sort-Object Id |
             ForEach-Object { '{0}:{1}' -f $_.Id, $_.StartTime.ToUniversalTime().ToFileTimeUtc() })
         $UnrelatedUnchanged = ($ExistingProcesses -join ',') -ceq ($RemainingProcesses -join ',')
+        if ($Native.HasExited) { $NativeExitCode = $Native.ExitCode }
         $Native.Dispose()
         if (-not (Test-Path -LiteralPath $Destination)) { [IO.Directory]::CreateDirectory($Destination) | Out-Null }
         $OwnerPath = Join-Path $Destination ($Phase + '-owner.json')
-        $Owner = [ordered]@{ phase = $Phase; pid = $ProcessId; created = $Created; owned_process_exit_observed = $ExitObserved; forced_owned_cleanup = $ForcedCleanup }
+        $Owner = [ordered]@{ phase = $Phase; pid = $ProcessId; created = $Created; owned_process_exit_observed = $ExitObserved; forced_owned_cleanup = $ForcedCleanup; native_exit_code = $NativeExitCode }
         $Owner.existing_processes_before = $ExistingProcesses
         $Owner.existing_processes_after = $RemainingProcesses
         $Owner.unrelated_processes_preserved = $UnrelatedUnchanged
@@ -160,9 +175,13 @@ if ($RpcLost -and ($ExitObserved -or $ForcedCleanup) -and -not $QueueDirectory) 
 }
 if ($null -ne $Failure) { throw $Failure }
 if (-not $ExitObserved) {
-    if ($ForcedCleanup -and -not $QueueDirectory) {
+    if ($ForcedCleanup) {
         [Console]::Error.WriteLine('SOLIDWORKS shutdown grace expired; terminated owned application.')
         exit 72
     }
     throw 'The owned SOLIDWORKS process did not exit normally.'
+}
+
+if ($Phase -eq 'sketch-identity' -and ($null -eq $NativeExitCode -or $NativeExitCode -ne 0)) {
+    throw 'Sketch identity requires an observed zero native exit code.'
 }

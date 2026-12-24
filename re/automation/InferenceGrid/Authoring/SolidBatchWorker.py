@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 from argparse import ArgumentParser
+from contextlib import nullcontext
 from hashlib import sha256
 from json import dumps
 from pathlib import Path
@@ -19,8 +20,9 @@ from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
 from CaptureTools.Catalogue.SolidWorks.CatalogueOracle import OracleWaitEnd
 from InferenceGrid.Authoring.OracleSession import OracleSession
 from CaptureTools.Catalogue.SolidWorks.SolidBatchSize import KSolidBatchCases
-from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery
+from CaptureTools.Catalogue.SolidWorks.SolidRecovery import CAPTURE_CONTRACT_FAILURE, SolidRecovery
 from InferenceGrid.Authoring.PackNative import PackNative
+from InferenceGrid.Authoring.DocumentJobs import RestoreParents
 from InferenceGrid.Authoring.NativeAttempt import MakeNativePath
 from InferenceGrid.Authoring.SolidSources import ReadSolidPins
 from InferenceInputs import read_json_input
@@ -35,16 +37,16 @@ def RunBatchJob(SessionPath, HostPath):
     JobValue = PacketValue["job"]
     if (
         JobValue["kind"] != "capture.catalogue.solidworks.batch"
-        or set(PacketValue["inputs"]) != {"cases"}
+        or "cases" not in PacketValue["inputs"]
         or set(JobValue["options"]) != {"cases_sha256"}
     ):
         raise ValueError("invalid catalogue SOLIDWORKS batch capture job")
     CaseRecord = read_json_input(SessionPath, PacketValue["inputs"]["cases"])
     if (
         not isinstance(CaseRecord, dict)
-        or set(CaseRecord) != {"schema_version", "samples"}
+        or set(CaseRecord) != ({"schema_version", "samples", "host_sha256"} if CaseRecord.get("schema_version") == 2 else {"schema_version", "samples"})
         or type(CaseRecord["schema_version"]) is not int
-        or CaseRecord["schema_version"] != 1
+        or CaseRecord["schema_version"] not in (1, 2)
         or not isinstance(CaseRecord["samples"], list)
         or not 1 <= len(CaseRecord["samples"]) <= KSolidBatchCases
         or digest(CaseRecord) != JobValue["options"]["cases_sha256"]
@@ -64,6 +66,13 @@ def RunBatchJob(SessionPath, HostPath):
     SourcePins = ReadSolidPins(JobValue["tool_version"])
     WorkPath = SessionPath / "work"
     HostValue = read_record(HostPath)
+    if CaseRecord["schema_version"] == 2:
+        if (digest(HostValue) != CaseRecord["host_sha256"] or "desktop_workers" in HostValue
+                or HostValue.get("verification_mode") != "fresh_process"):
+            raise ValueError("scheduled document host differs or is not fresh-process")
+    elif any(s["case"].get("document_kind", "part") != "part" for s in Samples):
+        raise ValueError("document capture requires a host pin")
+    Sources = RestoreParents(SessionPath, PacketValue, Samples, SourcePins)
     OutputPath = MakeNativePath(SessionPath, HostPath)
     Checkpoints = (
         CatalogueCheckpoints(HostPath.parent, Execution, HostValue, SourcePins)
@@ -72,14 +81,23 @@ def RunBatchJob(SessionPath, HostPath):
     )
     WaitCheck = OracleSession(SessionPath, HostPath, PacketValue, HostValue) if HostValue.get("desktop_oracle_wait_seconds", 0) else None
     try:
-        Reports = RunSolidBatch(
-            [Sample["case"] for Sample in Samples],
-            OutputPath,
-            HostValue,
-            Revision=JobValue["tool_version"],
-            WaitCheck=WaitCheck,
-            Checkpoints=Checkpoints,
-        )
+        life = nullcontext()
+        if HostValue.get("routine_owner") == "batch":
+            from InferenceGrid.Authoring.SolidRoutine import OwnSolidRoutine
+
+            OracleSession(SessionPath, HostPath, PacketValue, HostValue)()
+            life = OwnSolidRoutine(HostPath.parent, Path(__file__).resolve().parents[4],
+                                   HostPath, JobValue["tool_version"])
+        with life:
+            Reports = RunSolidBatch(
+                [Sample["case"] for Sample in Samples],
+                OutputPath,
+                HostValue,
+                Revision=JobValue["tool_version"],
+                WaitCheck=WaitCheck,
+                Checkpoints=Checkpoints,
+                PrerequisiteFiles=Sources,
+            )
     except OracleWaitEnd as Fault:
         write_private(SessionPath / "result.json", {
             "outcome": "waiting_application", "reason": str(Fault),
@@ -156,6 +174,9 @@ def MainBatchJob():
     except SolidRecovery as Fault:
         print(Fault, file=stderr)
         raise SystemExit(Fault.status) from None
+    except (ValueError, KeyError, TypeError) as Fault:
+        print(f"SOLIDWORKS capture contract: {type(Fault).__name__}: {Fault}", file=stderr)
+        raise SystemExit(CAPTURE_CONTRACT_FAILURE) from None
 
 
 if __name__ == "__main__":

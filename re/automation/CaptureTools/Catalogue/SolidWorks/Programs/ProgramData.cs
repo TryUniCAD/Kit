@@ -8,6 +8,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 public sealed partial class SolidWorksCapture
@@ -22,13 +23,17 @@ public sealed partial class SolidWorksCapture
     }
     static string TextValue(Dictionary<string,object> Value,string Name)
     {
-        Check(Value.ContainsKey(Name) && Value[Name] is string,"Missing recipe text "+Name);
-        return (string)Value[Name];
+        object Field;
+        Check(Value.TryGetValue(Name,out Field) && Field is string,"Missing recipe text "+Name);
+        return (string)Field;
     }
     static double NumberValue(Dictionary<string,object> Value,string Name)
     {
-        Check(Value.ContainsKey(Name) && (Value[Name] is int || Value[Name] is long || Value[Name] is double || Value[Name] is decimal),"Missing recipe number "+Name);
-        double Number=Convert.ToDouble(Value[Name]);
+        object Field;
+        Check(Value.TryGetValue(Name,out Field) && (Field is int || Field is long || Field is double || Field is decimal),"Missing recipe number "+Name);
+        double Number=Field is decimal
+            ? double.Parse(((decimal)Field).ToString(CultureInfo.InvariantCulture),CultureInfo.InvariantCulture)
+            : Convert.ToDouble(Field);
         Check(!double.IsNaN(Number) && !double.IsInfinity(Number),"Nonfinite recipe number "+Name);
         return Number;
     }
@@ -41,6 +46,9 @@ public sealed partial class SolidWorksCapture
     }
     static void CheckProgram(Dictionary<string,object> Program)
     {
+        if(IsReferenceProgram(Program)) { CheckReferenceProgram(Program); return; }
+        if(IsRelationProgram(Program)) { CheckRelationProgram(Program); return; }
+        if(IsSketchProgram(Program)) { CheckSketchProgram(Program); return; }
         Check(Convert.ToInt32(Program["schema"])==1,"Unsupported recipe program schema");
         string Pin=TextValue(Program,"recipe_sha256");
         Check(Pin.Length==64 && Pin.All(Symbol=>"0123456789abcdef".Contains(Symbol)),"Invalid written recipe pin");
