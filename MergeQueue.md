@@ -288,12 +288,12 @@ checks as completed acceptance.
    Never use an override to merge directly while queue acceptance is deferred,
    pending, or failing.
 
-Only repository administrators can authorize agents to enroll PRs, enable
-auto-merge, or merge. Verify the requesting user's identity and current `admin`
-permission with the collaborator-permission endpoint; the tool account's
+Users with verified repository merge permission can authorize agents to enroll
+PRs, enable auto-merge, or merge. Verify the requesting user's identity and current
+`write`, `maintain`, or `admin` permission with the collaborator-permission endpoint; the tool account's
 permission alone does not identify the person requesting the merge. A coding
 request, PR creation, skill invocation, or green CI grants no merge authority.
-Absent an explicit administrator merge request, finish the PR's available CI
+Absent an explicit merge request from such a user, finish the PR's available CI
 and configured reviewer follow-up and leave it open with acceptance clearly deferred.
 
 GitHub runs repository settings and queue management outside the PR, so report
