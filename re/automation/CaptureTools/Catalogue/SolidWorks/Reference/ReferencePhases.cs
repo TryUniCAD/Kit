@@ -110,7 +110,7 @@ public sealed partial class SolidWorksCapture
         ReferenceRehash(DirectoryName,Saves);
         string Binary;
         using(var Owner=System.Diagnostics.Process.GetProcessById(app.GetProcessID()))
-            Binary=System.Diagnostics.FileVersionInfo.GetVersionInfo(SolidOwner.ReadImage(Owner)).FileVersion;
+            Binary=Owner.MainModule.FileVersionInfo.FileVersion;
         Write(SketchOutputPaths.Child(DirectoryName,"measurements.json"),Row("case",Case,"manifest_sha256",ManifestPin,"observations",Observations,"saves",Saves,
             "api_calls",First["api_calls"],"authoring_process_id",First["authoring_process_id"],"reopen_process_id",app.GetProcessID(),"application_build",app.RevisionNumber(),
             "executable_file_version",Binary));

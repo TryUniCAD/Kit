@@ -74,7 +74,7 @@ public sealed partial class SolidWorksCapture
             "normal",Face.Normal,"plane_params_m",Surface.PlaneParams,"face_owner_equality",app.IsSame(Face.GetFeature(),Owner),
             "edges",Edges.Select(Edge=>Row("endpoints_mm",FilletEndpoints(Edge).Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray(),"coedge_count",Array(Edge.GetCoEdges()).Length)).ToArray(),
             "profile",Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray(),"width_mm",Driver.SystemValue*1000,"width_driven_state",Driver.DrivenState));
-        var Data=Owner.GetDefinition() as ISurfacePlanarFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access planar surface boundaries");
+        var Data=NativeAs<ISurfacePlanarFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access planar surface boundaries");
         try {
             var Boundaries=Array(Data.BoundingEntities); Check(Boundaries.Length==Data.GetBoundingEntitiesCount(),"Planar boundary count differs");
             Reading["planar_boundaries"]=Boundaries.Select(Item=>Row("description",DescribeEntity(Item),"profile_equality",app.IsSame(Item,Profile),"sketch_equality",app.IsSame(Item,Sketch))).ToArray();

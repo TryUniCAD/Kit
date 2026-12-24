@@ -121,7 +121,7 @@ public sealed partial class SolidWorksCapture
         bool PartVisible=app.GetDocumentVisible(Part);
         bool Background=app.UserControlBackground;
         bool UserControl=app.UserControl;
-        var Frame=app.Frame() as IFrame;
+        var Frame=NativeAs<IFrame>(app.Frame());
         Check(Frame!=null,"Visible part operation requires a main application frame");
         bool KeepInvisible=Frame.KeepInvisible;
         int FrameState=app.FrameState;

@@ -61,7 +61,7 @@ public sealed partial class SolidWorksCapture
         Check(Feature!=null && Feature.GetTypeName2()=="SMBaseFlange","Create typed sheet base flange");
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
 
-        var Data=Feature.GetDefinition() as IBaseFlangeFeatureData;
+        var Data=NativeAs<IBaseFlangeFeatureData>(Feature.GetDefinition());
         Check(Data!=null,"Read typed sheet base flange definition");
         var Bounds=SheetBaseBounds(Document);
         bool InitialThickness=Data.ReverseThickness, InitialDirection=Data.ReverseDirection;
@@ -71,7 +71,7 @@ public sealed partial class SolidWorksCapture
             new { Thickness=!InitialThickness, Direction=!InitialDirection },
             new { Thickness=InitialThickness, Direction=!InitialDirection }
         }) {
-            if(!(Bounds[2]<-Tolerance)) break;
+            if(Bounds[2]>=-Tolerance) break;
             EditDefinition<IBaseFlangeFeatureData>(Document,Feature,"Set sheet base flange side",
                 (DataToEdit,Doc,Component)=>DataToEdit.AccessSelections(Doc,Component),DataToEdit=>DataToEdit.ReleaseSelectionAccess(),
                 DataToEdit=>{ DataToEdit.ReverseThickness=Flags.Thickness; DataToEdit.ReverseDirection=Flags.Direction; },
@@ -160,7 +160,7 @@ public sealed partial class SolidWorksCapture
         Reading["profile"]=Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray());
         var Sheet=Tree.Where(Feature=>Feature.GetTypeName2()=="SheetMetal").ToArray();
         Check(Sheet.Length==1,"Sheet parameter owner must be unique");
-        var Base=Owner.GetDefinition() as IBaseFlangeFeatureData; var Params=Sheet[0].GetDefinition() as ISheetMetalFeatureData;
+        var Base=NativeAs<IBaseFlangeFeatureData>(Owner.GetDefinition()); var Params=NativeAs<ISheetMetalFeatureData>(Sheet[0].GetDefinition());
         Check(Base!=null && Params!=null,"Read typed base and sheet parameters");
         var Allowance=Params.GetCustomBendAllowance(); Check(Allowance!=null,"Read sheet bend allowance");
         var Faces=Array(Bodies[0].GetFaces()).Cast<IFace2>().ToArray();

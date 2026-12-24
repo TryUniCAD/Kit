@@ -43,10 +43,7 @@ public sealed partial class SolidWorksCapture
         var Sheet=Features(Document).Single(Feature=>Feature.GetTypeName2()=="SheetMetal");
         SetRectangularSheetRelief(Document,Sheet);
         var Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single();
-        var Edges=Array(Body.GetEdges()).Cast<IEdge>().Where(Edge=> {
-            var Ends=FilletEndpoints(Edge); return Ends!=null && ((FilletPoint(Ends[0],new[]{0.0,.020,.001}) && FilletPoint(Ends[1],new[]{.040,.020,.001})) ||
-                (FilletPoint(Ends[1],new[]{0.0,.020,.001}) && FilletPoint(Ends[0],new[]{.040,.020,.001})));
-        }).ToArray();
+        var Edges=Array(Body.GetEdges()).Cast<IEdge>().Where(Edge=>FilletEdgeSpans(Edge,new[]{0.0,.020,.001},new[]{.040,.020,.001})).ToArray();
         Check(Edges.Length==1,"Select unique full seed edge");
         string Stage="edge_references";
         string Call=ProgramCall("IFeatureManager.CreateFeature","edge flange definition",
@@ -54,7 +51,7 @@ public sealed partial class SolidWorksCapture
             "use_default_bend_radius",true,"offset_type",BlindFlangeOffset,"offset_distance_m",.010,"offset_dim_type",FlangeLengthOrigin,"position_type",FlangePosition,
             "use_position_offset",false,"use_default_bend_allowance",true,"use_default_bend_relief",true);
         IFeature Result=null;
-        try {
+        var Failure=NativeAttempt(()=> {
             var EdgeReferences=Edges.Select(Edge=>Document.Extension.GetPersistReference3(Edge) as byte[]).ToArray();
             Check(EdgeReferences.All(Reference=>Reference!=null && Reference.Length>0),"Missing persistent flange edge reference");
             Stage="flange_sketch";
@@ -90,7 +87,7 @@ public sealed partial class SolidWorksCapture
             var RawDefinition=Document.FeatureManager.CreateDefinition(EdgeFlangeDefinition);
             Check(RawDefinition!=null,"CreateDefinition(swFmEdgeFlange) returned null");
             Stage="definition_interface";
-            var Definition=RawDefinition as IEdgeFlangeFeatureData;
+            var Definition=NativeAs<IEdgeFlangeFeatureData>(RawDefinition);
             Check(Definition!=null,"CreateDefinition(swFmEdgeFlange) returned "+RawDefinition.GetType().FullName+" without IEdgeFlangeFeatureData");
             Stage="add_edges";
             int EdgeError=Definition.AddEdges(FlangeEdges,Sketches);
@@ -102,7 +99,7 @@ public sealed partial class SolidWorksCapture
             Definition.UsePositionOffset=false; Definition.UseDefaultBendAllowance=true; Definition.UseDefaultBendRelief=true;
             Stage="create_feature";
             object RawResult=Document.FeatureManager.CreateFeature(Definition);
-            Check(RawResult!=null,"CreateFeature returned null");
+            if(RawResult==null) throw new InvalidOperationException("CreateFeature returned null");
             Stage="feature_interface";
             Result=RawResult as IFeature;
             Check(Result!=null,"CreateFeature returned "+RawResult.GetType().FullName+" without IFeature");
@@ -117,17 +114,18 @@ public sealed partial class SolidWorksCapture
             Stage="rebuild";
             Rebuild(Document);
             Stage="error_readback";
-            try {
+            var Diagnostic=NativeAttempt(()=> {
                 bool Warning=false; int Error=Result.GetErrorCode2(out Warning);
                 ProgramCall("IFeature.GetErrorCode2","edge flange after rebuild",Error,Warning);
-            } catch(Exception Diagnostic) {
+            });
+            if(Diagnostic!=null)
                 ProgramCall("IFeature.GetErrorCode2","edge flange diagnostic unavailable",Diagnostic.GetType().FullName,Diagnostic.Message);
-            }
-        } catch(Exception Failure) {
+        });
+        if(Failure!=null) {
             string State="unavailable";
             if(Result!=null) {
-                try { bool Warning=false; int Error=Result.GetErrorCode2(out Warning); State=Json.Serialize(Row("error_code",Error,"warning",Warning)); }
-                catch(Exception Diagnostic) { State=Diagnostic.GetType().FullName+": "+Diagnostic.Message; }
+                var Diagnostic=NativeAttempt(()=> { bool Warning=false; int Error=Result.GetErrorCode2(out Warning); State=Json.Serialize(Row("error_code",Error,"warning",Warning)); });
+                if(Diagnostic!=null) State=Diagnostic.GetType().FullName+": "+Diagnostic.Message;
             }
             throw new InvalidOperationException("Edge flange phase="+Stage+" call="+Call+" feature_error="+State,Failure);
         }
@@ -135,7 +133,7 @@ public sealed partial class SolidWorksCapture
     static IEdge ResolveFlangeEdge(IModelDoc2 Document,byte[] Reference)
     {
         int Status;
-        var Edge=Document.Extension.GetObjectByPersistReference3(Reference,out Status) as IEdge;
+        var Edge=NativeAs<IEdge>(Document.Extension.GetObjectByPersistReference3(Reference,out Status));
         Check(Status==(int)swPersistReferencedObjectStates_e.swPersistReferencedObject_Ok && Edge!=null,
             "Resolve flange edge failed with swPersistReferencedObjectStates_e="+Status);
         return Edge;
@@ -145,14 +143,14 @@ public sealed partial class SolidWorksCapture
         var Reading=SheetBaseMeasure(Document,Label); var Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single();
         var Cylinders=new List<object>();
         foreach(var Face in Array(Body.GetFaces()).Cast<IFace2>()) {
-            var Surface=Face.GetSurface() as ISurface; if(Surface==null || !Surface.IsCylinder()) continue;
+            var Surface=NativeAs<ISurface>(Face.GetSurface()); if(Surface==null || !Surface.IsCylinder()) continue;
             var Params=Surface.CylinderParams as double[];
             if(Params==null) throw new InvalidOperationException("Incomplete bend cylinder");
             Check(Params.Length>=7,"Incomplete bend cylinder");
             Cylinders.Add(Row("axis_point_mm",Params.Take(3).Select(Value=>Value*1000).ToArray(),"axis_direction",Params.Skip(3).Take(3).ToArray(),"radius_mm",Params[6]*1000,"area_mm2",Face.GetArea()*1e6));
         }
         var Tree=Features(Document); var Owner=Tree.Single(Feature=>Feature.Name=="EdgeFlangeFeature");
-        var Data=Owner.GetDefinition() as IEdgeFlangeFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access edge flange source");
+        var Data=NativeAs<IEdgeFlangeFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access edge flange source");
         try {
             var Edges=Array(Data.Edges).Cast<IEdge>().ToArray(); var SeedBody=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single();
             int OffsetType=Data.OffsetType;

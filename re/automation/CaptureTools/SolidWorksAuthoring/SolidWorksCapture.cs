@@ -62,7 +62,21 @@ public sealed partial class SolidWorksCapture
     // SOLIDWORKS object arrays take IDispatch operands; typed interface pointers in a plain array can fault the server
     // the last passed step names where a native server fault struck, for every builder at once
     static string LastStep = "";
-    static void Check(bool ok, string failure) { if (!ok) throw new InvalidOperationException(failure); LastStep = failure; }
+    static void Check(bool ok, string failure) { if (!ok) throw new InvalidOperationException(failure); CompleteStep(failure); }
+    static void CompleteStep(string step) { LastStep = step; }
+
+    static Exception NativeAttempt(Action action)
+    {
+        try { action(); return null; }
+        catch(ExternalException error) { return error; }
+        catch(InvalidComObjectException error) { return error; }
+        catch(InvalidCastException error) { return error; }
+        catch(NotImplementedException error) { return error; }
+        catch(InvalidOperationException error) { return error; }
+        catch(ArgumentException error) { return error; }
+        catch(IOException error) { return error; }
+        catch(UnauthorizedAccessException error) { return error; }
+    }
 
     static double[] CheckedSection(double[] section, string name)
     {
@@ -167,18 +181,19 @@ public sealed partial class SolidWorksCapture
     }
     const string FinalizerDimensionPrefix = "KitFinalize_";
 
-    static string SketchConstraintFailure(ISketch sketch, string name, swConstrainedStatus_e status)
+    static string SketchConstraintFailure(ISketch sketch, string name, int status)
     {
         var segments = Array(sketch.GetSketchSegments()).Cast<ISketchSegment>()
             .Where(item => item.Status != (int)swConstrainedStatus_e.swFullyConstrained)
-            .Select(item => (swSketchSegments_e)item.GetType() + Json.Serialize(item.GetID()) + "=" + (swConstrainedStatus_e)item.Status);
+            .Select(item => Enum.ToObject(typeof(swSketchSegments_e), item.GetType()) + Json.Serialize(item.GetID()) + "=" +
+                Enum.ToObject(typeof(swConstrainedStatus_e), item.Status));
         var points = Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>()
             .Where(item => item.Status != (int)swConstrainedStatus_e.swFullyConstrained)
-            .Select(item => "point" + Json.Serialize(item.GetID()) + "=" + (swConstrainedStatus_e)item.Status);
+            .Select(item => "point" + Json.Serialize(item.GetID()) + "=" + Enum.ToObject(typeof(swConstrainedStatus_e), item.Status));
         var blocks = Array(sketch.GetSketchBlockInstances()).Cast<ISketchBlockInstance>()
             .Select(item => "block[" + item.Name + "]");
         var remaining = segments.Concat(points).Concat(blocks).ToArray();
-        return name + " sketch constraint status " + (int)status + " (" + status + "); remaining entities: " +
+        return name + " sketch constraint status " + status + " (" + Enum.ToObject(typeof(swConstrainedStatus_e), status) + "); remaining entities: " +
             (remaining.Length == 0 ? "none reported by the entity solver" : string.Join(", ", remaining));
     }
 
@@ -249,7 +264,7 @@ public sealed partial class SolidWorksCapture
         catch (COMException error)
         {
             throw new InvalidOperationException(SketchConstraintFailure(sketch, name,
-                (swConstrainedStatus_e)sketch.GetConstrainedStatus()), error);
+                sketch.GetConstrainedStatus()), error);
         }
         finally { doc.ClearSelection2(true); }
 
@@ -272,13 +287,13 @@ public sealed partial class SolidWorksCapture
     static IFeature EndSketch(IModelDoc2 doc, ISketch sketch, string name)
     {
         var feature = (IFeature)sketch;
-        var status = (swConstrainedStatus_e)sketch.GetConstrainedStatus();
-        if (status == swConstrainedStatus_e.swUnderConstrained)
+        int status = sketch.GetConstrainedStatus();
+        if (status == (int)swConstrainedStatus_e.swUnderConstrained)
         {
             DefineFreeSketchEntities(doc, sketch, feature, name);
-            status = (swConstrainedStatus_e)sketch.GetConstrainedStatus();
+            status = sketch.GetConstrainedStatus();
         }
-        if (status != swConstrainedStatus_e.swFullyConstrained)
+        if (status != (int)swConstrainedStatus_e.swFullyConstrained)
             throw new InvalidOperationException(SketchConstraintFailure(sketch, name, status));
         doc.ClearSelection2(true);
         if (sketch.Is3D()) doc.SketchManager.Insert3DSketch(true);
@@ -554,10 +569,9 @@ public sealed partial class SolidWorksCapture
                         throw combined;
                     });
                 }
-                try {
-                    Check(Hash(path)==pin && app.GetDocumentCount()==initialDocuments,
-                        "Cannot safely retry open after document or saved bytes changed "+path);
-                } catch(Exception verification) {
+                var verification=NativeAttempt(()=>Check(Hash(path)==pin && app.GetDocumentCount()==initialDocuments,
+                    "Cannot safely retry open after document or saved bytes changed "+path));
+                if(verification!=null) {
                     operationFailure=new AggregateException("Open attempt and retry verification both failed",failure,verification);
                     throw operationFailure;
                 }
@@ -721,7 +735,7 @@ public sealed partial class SolidWorksCapture
             Check(status==0 && mass.Length==12
                 && mass.All(value=>!double.IsNaN(value) && !double.IsInfinity(value))
                 && mass[3]>0,"Measure complete model mass properties at maximum accuracy: status="+status
-                    +", values="+mass.Length.ToString()+", bodies="+bodies);
+                    +", values="+mass.Length+", bodies="+bodies);
             row["volume_mm3"]=mass[3]*1e9;
             row["center_of_mass_mm"]=Scale(mass.Take(3).ToArray(),1000);
         }

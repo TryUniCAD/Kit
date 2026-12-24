@@ -53,9 +53,9 @@ public sealed partial class SolidWorksCapture
         var Reading=SheetBaseMeasure(Document,Label); var Tree=Features(Document);
         var Owner=Tree.Single(Feature=>Feature.Name=="RecipeFeature"); var Seed=Tree.Single(Feature=>Feature.Name=="SeedSheet");
         var Profile=Tree.Single(Feature=>Feature.Name=="RecipeProfile"); var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
-        var Data=Owner.GetDefinition() as IBaseFlangeFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access tab profile support");
+        var Data=NativeAs<IBaseFlangeFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access tab profile support");
         try {
-            int Type=0; var Face=Sketch.GetReferenceEntity(ref Type) as IFace2;
+            int Type=0; var Face=NativeAs<IFace2>(Sketch.GetReferenceEntity(ref Type));
             Check(Face!=null,"Tab support must be a face");
             Reading["tab_support"]=Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,
                 "plane_params_m",NativeCast<ISurface>(Face.GetSurface()).PlaneParams,"owner_equality",app.IsSame(Face.GetFeature(),Seed));

@@ -12,7 +12,7 @@ public sealed partial class SolidWorksCapture
         var Bodies=Array(Component.GetBodies3(0,out Info)).Cast<IBody2>().ToArray();
         Check(Bodies.Length==1,"concentric fixture requires one solid body");
         var Faces=Array(Bodies[0].GetFaces()).Cast<IFace2>().Where(Face=>{
-            var Surface=Face.GetSurface() as ISurface;
+            var Surface=NativeAs<ISurface>(Face.GetSurface());
             return Surface!=null && Surface.IsCylinder();
         }).ToArray();
         Check(Faces.Length==1,"concentric fixture requires one cylindrical face");
@@ -28,11 +28,11 @@ public sealed partial class SolidWorksCapture
         Check(Selection!=null,"concentric fixture selection data unavailable"); Selection.Mark=1;
         Document.ClearSelection2(true);
         try {
-            Check(((IEntity)Faces[0]).Select4(false,Selection) && ((IEntity)Faces[1]).Select4(true,Selection),"select concentric fixture faces");
+            Check(NativeCast<IEntity>(Faces[0]).Select4(false,Selection) && NativeCast<IEntity>(Faces[1]).Select4(true,Selection),"select concentric fixture faces");
             int Error=0;
             var Mate=NativeCast<IAssemblyDoc>(Document).AddMate5(1,0,false,0,0,0,0,0,0,0,0,false,false,0,out Error);
             Check(Mate!=null && Error==0 && Mate.Type==1 && Mate.GetMateEntityCount()==2,"create concentric face mate");
-            var Entities=Enumerable.Range(0,2).Select(Index=>Mate.MateEntity(Index) as IMateEntity2).ToArray();
+            var Entities=Enumerable.Range(0,2).Select(Index=>NativeAs<IMateEntity2>(Mate.MateEntity(Index))).ToArray();
             Check(Entities.All(Entity=>Entity!=null),"concentric fixture entity unavailable");
             foreach(int Index in Enumerable.Range(0,2))
                 Check(Entities.Count(Entity=>app.IsSame(Entity.Reference,Faces[Index])==1 &&

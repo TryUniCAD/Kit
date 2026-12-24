@@ -75,12 +75,12 @@ public sealed partial class SolidWorksCapture
         var Profile=Tree.Single(Feature=>Feature.Name=="SeedProfile"); var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
         Reading["profile"]=Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray());
         var Sheets=Tree.Where(Feature=>Feature.GetTypeName2()=="SheetMetal").ToArray(); Check(Sheets.Length==1,"Sheet parameter owner must be unique");
-        var Sheet=Sheets[0].GetDefinition() as ISheetMetalFeatureData; Check(Sheet!=null,"Read sheet parameter owner");
+        var Sheet=NativeAs<ISheetMetalFeatureData>(Sheets[0].GetDefinition()); Check(Sheet!=null,"Read sheet parameter owner");
         var Allowance=Sheet.GetCustomBendAllowance(); Check(Allowance!=null,"Read sheet bend allowance");
         Reading["sheet"]=Row("sheet_thickness_m",Sheet.Thickness,"bend_radius_m",Sheet.BendRadius,"allowance_type",Allowance.Type,"k_factor",Allowance.KFactor,
             "is_sheet_metal",Bodies[0].IsSheetMetal(),"cylindrical_face_count",Array(Bodies[0].GetFaces()).Cast<IFace2>().Count(Face=>NativeCast<ISurface>(Face.GetSurface()).IsCylinder()));
         var Owner=Tree.Single(Feature=>Feature.Name=="RecipeFeature"); var Seed=Tree.Single(Feature=>Feature.Name=="SeedFeature");
-        var SeedData=Seed.GetDefinition() as IExtrudeFeatureData2; Check(SeedData!=null,"Read source extrusion definition");
+        var SeedData=NativeAs<IExtrudeFeatureData2>(Seed.GetDefinition()); Check(SeedData!=null,"Read source extrusion definition");
         Reading["seed_depth_m"]=SeedData.GetDepth(true);
         var Contract=SheetConvertInterface(); var Data=Owner.GetDefinition();
         Check(Data!=null && Contract.IsInstanceOfType(Data) && (bool)SheetConvertCall(Contract,Data,"AccessSelections",Document,null),"Access sheet conversion references");

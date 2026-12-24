@@ -102,7 +102,7 @@ public sealed partial class SolidWorksCapture
             candidates.AddRange(Dimensions(owner));
             if (parameterName != null)
             {
-                var parameter = owner.Parameter(parameterName) as IDimension;
+                var parameter = NativeAs<IDimension>(owner.Parameter(parameterName));
                 if (parameter != null) candidates.Add(parameter);
             }
         }

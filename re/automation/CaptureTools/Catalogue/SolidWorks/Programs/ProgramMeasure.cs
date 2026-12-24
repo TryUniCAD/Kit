@@ -23,7 +23,7 @@ public sealed partial class SolidWorksCapture
                 Check(Object.ReferenceEquals(Activated,Document) && (Error==0 || Error==(int)swActivateDocError_e.swDocNeedsRebuildWarning),
                     "Activate boundary measurement document without rebuilding: error="+Error);
             }
-            var Frame=app.Frame() as IFrame;
+            var Frame=NativeAs<IFrame>(app.Frame());
             Check(Frame!=null && app.Visible && Document.Visible,"Boundary measurement requires a visible model document");
             ActivateVisiblePartModelWindow(Frame,Document);
         }

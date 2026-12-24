@@ -43,18 +43,23 @@ public sealed partial class SolidWorksCapture
         FixSegment(Document,Line);
         return EndSketch(Document,Sketch,Name);
     }
-    IFeature FilledPatchProfile(IModelDoc2 Document)
+    ISketchSegment[] PatchLines(IModelDoc2 Document,double[][] Points)
     {
-        var Sketch=BeginSketch(Document,"XY",null); var Manager=Document.SketchManager;
-        var WorldPoints=new[]{World("XY",0,0,0),World("XY",.020,0,0),World("XY",.020,.020,0),World("XY",0,.020,0)};
-        var Points=WorldPoints.Select(Point=>Transform(Point,Sketch.ModelToSketchTransform)).ToArray();
-        Check(!Manager.AddToDB && Points.All(Point=>Math.Abs(Point[2])<1e-10),"Patch requires normal inference mode and an XY sketch");
         var Edges=new ISketchSegment[4];
         for(int Index=0;Index<4;Index++) {
             var Start=Points[Index]; var End=Points[(Index+1)%4];
             Edges[Index]=ExactLine(Document,Start[0],Start[1],End[0],End[1]);
             Check(Edges[Index]!=null,"Create independent patch line");
         }
+        return Edges;
+    }
+    IFeature FilledPatchProfile(IModelDoc2 Document)
+    {
+        var Sketch=BeginSketch(Document,"XY",null); var Manager=Document.SketchManager;
+        var WorldPoints=new[]{World("XY",0,0,0),World("XY",.020,0,0),World("XY",.020,.020,0),World("XY",0,.020,0)};
+        var Points=WorldPoints.Select(Point=>Transform(Point,Sketch.ModelToSketchTransform)).ToArray();
+        Check(!Manager.AddToDB && Points.All(Point=>Math.Abs(Point[2])<1e-10),"Patch requires normal inference mode and an XY sketch");
+        var Edges=PatchLines(Document,Points);
         var Lines=Edges.Select(Edge=>SketchInterface<ISketchLine>(Edge)).ToArray();
         var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         for(int Index=0;Index<4;Index++) {
@@ -79,7 +84,7 @@ public sealed partial class SolidWorksCapture
         var Height=EdgeDimension(Document,Edges[3],"height_mm",.020);
         Check(Width.DrivenState==(int)swDimensionDrivenState_e.swDimensionDriving && Height.DrivenState==(int)swDimensionDrivenState_e.swDimensionDriving
             && Math.Abs(Width.SystemValue-.020)<1e-8 && Math.Abs(Height.SystemValue-.020)<1e-8,"Patch dimensions must remain independent driving values");
-        Check((swConstrainedStatus_e)Sketch.GetConstrainedStatus()==swConstrainedStatus_e.swFullyConstrained,"Patch profile must be fully constrained before finalization");
+        Check(Sketch.GetConstrainedStatus()==(int)swConstrainedStatus_e.swFullyConstrained,"Patch profile must be fully constrained before finalization");
         var Inverse=Sketch.ModelToSketchTransform.IInverse();
         for(int Index=0;Index<4;Index++)
             Check(ReferenceNear(Transform(V(Lines[Index].IGetStartPoint2()),Inverse),WorldPoints[Index])
@@ -123,7 +128,7 @@ public sealed partial class SolidWorksCapture
         var Segments=Sketches.Select(Sketch=>Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>().ToArray()).ToArray();
         Reading["patch_profiles"]=Sketches.Select((Sketch,Index)=>Row("fully_defined",Sketch.GetConstrainedStatus()==3,"segments",Segments[Index].Select(RelationEntity).ToArray())).ToArray();
         if(Method=="filled") {
-            var Data=Owner.GetDefinition() as IFillSurfaceFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access fill boundary");
+            var Data=NativeAs<IFillSurfaceFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access fill boundary");
             try {
                 object Types; var Sources=Array(Data.GetPatchBoundary(out Types));
                 Reading["patch_controls"]=Row("kind","filled","source_count",Data.GetPatchBoundaryCount(),"source_equalities",Sources.Select(Item=>new[]{app.IsSame(Item,Profiles[0]),app.IsSame(Item,Sketches[0])}).ToArray(),
