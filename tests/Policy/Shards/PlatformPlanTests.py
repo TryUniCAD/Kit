@@ -12,9 +12,9 @@ from tests.Policy.Shards.RunNativeShard import RunNativeShard
 
 # scheduling changes must retain actual pytest outcomes through the complete native reporting boundary
 @TestMark.parametrize("HasHistory", (False, True))
-@TestMark.parametrize("ShardCount", (4, 5, 8))
+@TestMark.parametrize("ShardCount", (4, 5, 8, 12))
 def CheckNativeFlow(TmpPath: FilePath, HasHistory: bool, ShardCount: int) -> None:
-    _, CollectedIds = PlanSample(TmpPath)
+    _, CollectedIds = PlanSample(TmpPath, 9)
     TestIds = sorted(CollectedIds)
     HistoryPath = TmpPath / "History.json"
     if HasHistory:
