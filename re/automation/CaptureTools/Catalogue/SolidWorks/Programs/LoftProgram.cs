@@ -1188,14 +1188,6 @@ public sealed partial class SolidWorksCapture
                     var TopLevelNew=TopLevelBoundaries.Where(Item=>!Before.Contains(Item.ID)).ToArray();
                     TopLevelNew=TopLevelNew.Select(Item=>RefreshBoundaryReference(Document,Item,InventoryAttempts)).ToArray();
                     ImmediateEnumeration.InsertRange(0,TopLevelBoundaries.Concat(TopLevelNew));
-                    var TreeBoundaries=RefreshedBoundaryTree(Document,InventoryAttempts)
-                        .Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
-                    if(TreeBoundaries.Any(Item=>!ImmediateEnumeration.Any(Existing=>Existing.ID==Item.ID && Existing.Type==Item.Type))) {
-                        ImmediateInventoryComplete=false;
-                        EnumeratedImmediately=false;
-                        InventoryAttempts.Add("Refreshed feature tree exposed native boundary identities absent from GetFeatures");
-                    }
-                    ImmediateEnumeration.InsertRange(0,TreeBoundaries);
                     var InitialCandidates=TopLevelNew.Concat(ImmediateEnumeration).Concat(ImmediateLast).Concat(ImmediateSelected).Concat(SetupBoundaries)
                         .Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
                     RetainBoundarySelectionSpecifications(Selection,CapturedSelections,InitialCandidates,ImmediateSelected,ResolvedSelections,SelectionAttempts);
@@ -1209,26 +1201,26 @@ public sealed partial class SolidWorksCapture
                         if(Candidate!=null) {
                             var Retained=RefreshBoundaryReference(Document,Candidate,InventoryAttempts);
                             Recovered.Add(Retained);
-                            BoundaryFeatureObservation Selected=null;
-                            bool ContourSelection=Selection.EnableContourSelection;
-                            Selection.SuspendSelectionList();
-                            try {
-                                Selected=SelectInsertedBoundaryByName(Document,Candidate.Name,ExpectedType,Before,SelectionAttempts,InitialCandidates,ClearSelection:false);
-                            } finally {
-                                try {
-                                    if(Selection.EnableContourSelection!=ContourSelection)
-                                        Selection.EnableContourSelection=ContourSelection;
-                                } finally { Selection.ResumeSelectionList2(false); }
-                            }
+                            for(int Index=0;Index<ImmediateSelected.Count;Index++)
+                                ImmediateSelected[Index]=RefreshBoundaryReference(Document,ImmediateSelected[Index],SelectionAttempts);
+                            var Selected=SelectInsertedBoundaryByName(Document,Candidate.Name,ExpectedType,Before,SelectionAttempts,InitialCandidates);
                             if(Selected!=null) {
                                 Check(Selected.ID==Candidate.ID,"Immediate BODYFEATURE selection returned a conflicting boundary identity: "+Context);
                                 Recovered.Add(Selected);
                                 if(ImmediateEnumeration.Any(Item=>Item.ID==Selected.ID && Item.Type==Selected.Type))
                                     ImmediateEnumeration.Insert(0,Selected);
-                                InventoryAttempts.Add("Null insertion return: retained native BODYFEATURE selection before profile dependency queries: "+Selected.ID);
+                                InventoryAttempts.Add("Null insertion return: retained native BODYFEATURE selection before tree refresh and profile dependency queries: "+Selected.ID);
                             }
                         }
                     }
+                    var TreeBoundaries=RefreshedBoundaryTree(Document,InventoryAttempts)
+                        .Where(Item=>IsBoundaryType(Item.Type) && !Before.Contains(Item.ID)).ToArray();
+                    if(TreeBoundaries.Any(Item=>!ImmediateEnumeration.Any(Existing=>Existing.ID==Item.ID && Existing.Type==Item.Type))) {
+                        ImmediateInventoryComplete=false;
+                        EnumeratedImmediately=false;
+                        InventoryAttempts.Add("Refreshed feature tree exposed native boundary identities absent from GetFeatures");
+                    }
+                    ImmediateEnumeration.InsertRange(0,TreeBoundaries);
                     var ProfileHandles=RequestedProfiles.Select(Profile=>Profile.Value)
                         .Concat(ImmediateEnumeration.Where(Item=>RequestedProfiles.Any(Profile=>Profile.Key==Item.ID)).Select(Item=>Item.Handle));
                     ImmediateDependencies=BoundaryProfileDependencies(Document,ProfileHandles,InventoryAttempts,false)
