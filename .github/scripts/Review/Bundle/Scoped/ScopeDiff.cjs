@@ -5,7 +5,8 @@ const { SourcePath } = require("./ScopeMaterial.cjs");
 function RiskLevel(file) {
   for (const name of [file.filename, file.previous_filename || ""]) {
     if (
-      /^\.github\/(workflows|actions|scripts)\/|\/ReviewBot\.json$/i.test(name)
+      /^\.github\/(workflows|actions|scripts)\//i.test(name) ||
+      name === ".agents/skills/standard-pr-practice/ReviewBot.json"
     )
       return 5;
     if (/\.(md|rst|txt)$/i.test(name)) continue;

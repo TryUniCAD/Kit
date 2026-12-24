@@ -4,8 +4,12 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const { CheckEvidence } = require("./ScopedEvidence.cjs");
+const scripts = path.resolve(
+  __dirname,
+  "../../../.github/scripts/Review/Bundle",
+);
+assert.equal(path.resolve(process.argv[2]), scripts);
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "KitScopedReview-"));
-const scripts = path.resolve(process.argv[2]);
 const run = (args) =>
   execFileSync("node", [path.join(scripts, args[0]), ...args.slice(1)], {
     cwd: root,
@@ -133,8 +137,8 @@ try {
         ...JSON.parse(
           fs.readFileSync(
             path.resolve(
-              scripts,
-              "../../../../.agents/skills/standard-pr-practice/ReviewBot.json",
+              __dirname,
+              "../../../.agents/skills/standard-pr-practice/ReviewBot.json",
             ),
           ),
         ).AccountReview,
