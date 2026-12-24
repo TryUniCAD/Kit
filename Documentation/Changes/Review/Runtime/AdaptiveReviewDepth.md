@@ -1,13 +1,14 @@
 # Match review effort to risk
 
-The [trusted registry](../../../../.agents/skills/standard-practice/ReviewBot.json) keeps
+The [trusted registry](../../../../.agents/skills/standard-pr-practice/ReviewBot.json) keeps
 `gpt-6.1-terra` on the default service tier. Adaptive reviews use `ReasoningEffort`
 (`low`) for ordinary changes and `HighRiskReasoningEffort` (`medium`) for sensitive changes.
 The same rules apply to new PRs and explicit reassessments.
 
 The [collector](../../../../.github/scripts/Review/Bundle/Scoped/ScopeDiff.cjs) checks both names of a rename.
 Workflow, action, automation script, migration and access control paths can trigger medium reasoning.
-This includes the Markdown prompts that control the reviewer.
+This includes reviewer prompts, files under `.github/config/` and the root `pyproject.toml`.
+These files can change how a scanner runs or which dependency version it loads.
 Changes to authorization or credential handling in selected source lines can also trigger it.
 Ordinary prose and the PR description do not raise effort. These signals can miss unfamiliar
 names or code outside the selected excerpts. The verification table records the actual setting and truncation count.
@@ -18,6 +19,8 @@ for each subsequent source file while room remains. It uses leftover space to co
 earlier source excerpts before adding ordinary text. Large files can still be partial.
 Each excerpt names its file once. The collector removes repeated path headers before
 the first hunk, preserving mode information, hunk locations, content and rename headers.
+The [nested patch check](../../../Gotchas/Review/Context/NestedPatchLines.md) preserves
+added or removed lines whose content begins with another diff marker.
 The prompt shares unchanged planning text when that saves space. The manifest retains
 both original snapshots and preflight still counts their full size.
 

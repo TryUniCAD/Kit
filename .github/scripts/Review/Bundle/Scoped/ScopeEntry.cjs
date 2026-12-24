@@ -31,8 +31,7 @@ function ScopeEntry(file, patch, allowance, remaining) {
     if (!end || Buffer.byteLength(JSON.stringify(entry)) <= remaining) break;
     end = Math.max(0, patch.lastIndexOf(10, Math.floor(end * 0.75) - 1) + 1);
   }
-  if (!end || !/^@@[^\n]*\n[\s\S]*?(?:^\+(?!\+)|^-(?!--))/m.test(entry.patch))
-    return null;
+  if (!end || !/^@@[^\n]*\n[\s\S]*?^[+-]/m.test(entry.patch)) return null;
   return entry;
 }
 

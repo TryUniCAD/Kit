@@ -12,6 +12,8 @@ function CheckEvidence(root, scripts, request) {
     ["Boundary.py", "renamed authentication code", true],
     [".github/workflows/Build.yml", "build change", true],
     [".github/scripts/Review/Prompt.md", "review instructions", true],
+    [".github/config/Scanner.patch", "scanner input", true],
+    ["pyproject.toml", "dependency override", true],
     ["Security.py", "scope\n".repeat(500) + "required acceptance at end", true],
     ["Security.py", "scope".repeat(5000), false],
     ["Security.py", "minimum allowance preflight", false],
@@ -99,7 +101,7 @@ function CheckEvidence(root, scripts, request) {
   ]) {
     const result = PrepareEvidence(root, scripts, request, filename, body);
     assert.equal(result.eligible, true);
-    assert.equal(result.context.input_complete, complete);
+    assert.equal(result.context.input_complete, complete, filename);
     const sensitive = result.context.files.some((entry) =>
       [
         "Security.py",
@@ -107,6 +109,8 @@ function CheckEvidence(root, scripts, request) {
         "Boundary.py",
         ".github/workflows/Build.yml",
         ".github/scripts/Review/Prompt.md",
+        ".github/config/Scanner.patch",
+        "pyproject.toml",
       ].includes(entry.path),
     );
     assert.equal(result.context.review_scope.high_risk, sensitive);
@@ -196,6 +200,11 @@ function PrepareEvidence(root, scripts, request, filename, body) {
 
 function CheckPacket(root, scripts, context, complete) {
   const filename = context.files[0].path;
+  if (filename === ".github/config/Scanner.patch")
+    assert.match(
+      context.review_scope.files[0].patch,
+      /^\+\+change scanner input$/m,
+    );
   if (filename === "Boundary.py")
     assert.match(context.review_scope.files[0].patch, /Authentication\.py/);
   if (filename === "Adapter.py") {

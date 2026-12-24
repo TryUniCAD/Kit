@@ -13,3 +13,8 @@ cannot select both fixes. Inspect the inverse dependency tree and check the
 Checkov can return an unknown result if IAM analysis raises an exception.
 Verify both a bounded and an unrestricted policy through the installed scanner.
 Require the exact pass and finding in the report. An exit code alone is insufficient.
+
+On [the first integrated repair](https://github.com/TryUniCAD/Kit/commit/7f34e3114420651493e8c839a2707957a5049586),
+the adaptive selector included the workflow but omitted its scanner patch and the dependency manifest.
+Review the patch and manifest with the workflow. The [risk rules](../../../Changes/Review/Runtime/AdaptiveReviewDepth.md)
+prioritize both paths without raising the size limit.
