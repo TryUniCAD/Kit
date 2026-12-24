@@ -6,6 +6,12 @@
 
 This union includes retained capture, decoding, investigation, catalogue authoring, readback, static loader, and sketch research. The integration reconciles native startup evidence with standby process capture, safety-preserving cleanup, authenticated evidence binding, assembly inputs, edit comparisons, and generated planning sources. It does not establish CAD conversion or native acceptance.
 
+## Delivery parts
+
+GitHub returns at most 300 changed files for a comparison, and CodeQL reports findings from the whole repository above that limit. The delivery is therefore stacked in parts that each stay below it. They merge in this order: [#766](https://github.com/TryUniCAD/Kit/pull/766), [#767](https://github.com/TryUniCAD/Kit/pull/767), [#768](https://github.com/TryUniCAD/Kit/pull/768), [#769](https://github.com/TryUniCAD/Kit/pull/769), [#770](https://github.com/TryUniCAD/Kit/pull/770), [#771](https://github.com/TryUniCAD/Kit/pull/771), [#772](https://github.com/TryUniCAD/Kit/pull/772), then [#600](https://github.com/TryUniCAD/Kit/pull/600). [#772](https://github.com/TryUniCAD/Kit/pull/772) holds the changed C# files, and [#600](https://github.com/TryUniCAD/Kit/pull/600) holds the planning sources and generated views.
+
+The owner evidence delivery follows in the same way: [#773](https://github.com/TryUniCAD/Kit/pull/773), [#774](https://github.com/TryUniCAD/Kit/pull/774), [#775](https://github.com/TryUniCAD/Kit/pull/775), [#776](https://github.com/TryUniCAD/Kit/pull/776), then [#749](https://github.com/TryUniCAD/Kit/pull/749).
+
 ## Source inventory
 
 The following heads were observed through the GitHub REST API on 2026-12-17 and were all verified as ancestors of local commit `b21b170923c4e61ec4bb23e0e72e8906468a31ad`. This is a revision-bound local ancestry observation; publication and any subsequent source closure require a fresh remote readback. #747 and #748 were already merged to their source base.

@@ -787,7 +787,8 @@ public sealed partial class SolidWorksCapture
                 {
                     bool warning=false;
                     int error=feature.GetErrorCode2(out warning);
-                    var definition=feature.GetDefinition() as ISimpleFilletFeatureData2;
+                    object nativeDefinition=feature.GetDefinition();
+                    var definition=nativeDefinition as ISimpleFilletFeatureData2;
                     if(definition==null) continue;
                     var dimensions=Dimensions(feature).Select(d=>Row("name",d.Name,"system_value",d.SystemValue,
                         "driven_state",d.DrivenState)).ToArray();
