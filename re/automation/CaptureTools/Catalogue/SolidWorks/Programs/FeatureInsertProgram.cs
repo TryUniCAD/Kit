@@ -400,11 +400,16 @@ public sealed partial class SolidWorksCapture
         Result.Name="RecipeFeature";
         if(FillPattern) {
             var Readback=MapValue(Op["readback"]);
+            var Access=Definition.GetMethod("AccessSelections");
+            var Release=Definition.GetMethod("ReleaseSelectionAccess");
             foreach(var Control in MapValue(Op["controls"])) {
                 var Property=Definition.GetProperty((string)Control.Value);
                 var Expected=Readback[Property.Name];
                 double Requested=Convert.ToDouble(Expected is string?Arguments[(string)Expected]:Expected,CultureInfo.InvariantCulture);
-                if(!DefinitionValueMatches(Requested,Property.GetValue(Result.GetDefinition(),null)))
+                var Actual=ReadDefinition<object>(Result,Document,null,"Read inserted feature "+Property.Name,
+                    (Data,Model,Component)=>(bool)Access.Invoke(Data,new object[]{Model,Component}),
+                    Data=>Release.Invoke(Data,null),Data=>new[]{Property.GetValue(Data,null)});
+                if(!DefinitionValueMatches(Requested,Actual[0]))
                     FeatureInsertEdit(Document,Program,Control.Key,Requested*1000);
             }
         }
@@ -435,8 +440,10 @@ public sealed partial class SolidWorksCapture
             Data=>Release.Invoke(Data,null), Data=>Property.SetValue(Data,Requested,null),
             Data=>new[]{Property.GetValue(Data,null)},new object[]{Requested},
             editDriver:()=>EditDefinitionDimension(Document,new[]{Owner},"Edit inserted feature "+Property.Name,
-                ()=>Convert.ToDouble(Property.GetValue(Owner.GetDefinition(),null),CultureInfo.InvariantCulture),
-                Requested,Property.Name),readScalarWithoutSelections:true);
+                ()=>Convert.ToDouble(ReadDefinition<object>(Owner,Document,null,"Read inserted feature "+Property.Name,
+                    (Data,Model,Component)=>(bool)Access.Invoke(Data,new object[]{Model,Component}),
+                    Data=>Release.Invoke(Data,null),Data=>new[]{Property.GetValue(Data,null)})[0],CultureInfo.InvariantCulture),
+                Requested,Property.Name));
     }
 
     Dictionary<string,object> ProjectionOperands(IModelDoc2 doc,IProjectionCurveFeatureData data,
