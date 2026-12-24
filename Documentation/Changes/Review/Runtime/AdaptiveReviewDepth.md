@@ -14,7 +14,8 @@ names or code outside the selected excerpts. The verification table records the 
 
 At current settings, source and workflow changes can use up to 120,000 encoded diff bytes.
 Ordinary text uses at most 36,000 of those bytes. The collector reserves up to 2,048 bytes
-for each subsequent source file while room remains. Large files can still be partial.
+for each subsequent source file while room remains. It uses leftover space to complete
+earlier source excerpts before adding ordinary text. Large files can still be partial.
 Each excerpt names its file once. The collector removes repeated path headers before
 the first hunk, preserving mode information, hunk locations, content and rename headers.
 The prompt shares unchanged planning text when that saves space. The manifest retains

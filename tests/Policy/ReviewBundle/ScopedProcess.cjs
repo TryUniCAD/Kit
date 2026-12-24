@@ -72,6 +72,20 @@ try {
   write("Authors.md", "Project contributors\n");
   write("SourceTwo.py", "second\n".repeat(20000));
   write("ZCoverage.py", "assert valid_output\n");
+  const balanced = [
+    "ModelA.py",
+    "ModelB.py",
+    "TestA.py",
+    "TestB.py",
+    "TestC.py",
+  ];
+  for (const name of balanced)
+    write(
+      name,
+      name.startsWith("Model")
+        ? "sample = 1\n".repeat(4400)
+        : "assert sample\n",
+    );
   write(
     "LegacyTail.txt",
     Buffer.concat([
@@ -154,6 +168,19 @@ try {
     JSON.parse(fs.readFileSync(path.join(root, "Request.json"))),
   );
   const crowded = JSON.parse(fs.readFileSync(path.join(root, "Request.json")));
+  write(
+    "Balanced.json",
+    JSON.stringify({
+      ...crowded,
+      FileList: balanced.map((filename) => ({ filename, status: "added" })),
+    }),
+  );
+  const reclaimed = JSON.parse(
+    run(["Collect.cjs", "Balanced.json", "BalancedBundle"]),
+  ).review_scope;
+  assert.equal(reclaimed.selected_files, balanced.length);
+  assert.ok(reclaimed.selected_bytes <= reclaimed.limit_bytes);
+  assert.ok(reclaimed.files.every((entry) => !entry.truncated));
   crowded.FileList.push(
     { filename: "SourceTwo.py", status: "added" },
     { filename: "ZCoverage.py", status: "added" },

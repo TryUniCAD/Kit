@@ -12,4 +12,4 @@ conclusions from model duration or total input tokens. Queue time measures a sep
 Replaying the archived input and manifest through the [revised collector](../../../Changes/Review/Runtime/AdaptiveReviewDepth.md)
 and prompt builder selected 55 files, including all 39 complete diffs under `.github`, `tests` and `tools`.
 Two documents were truncated. Both versions of the supplied planning register reconstructed byte for byte.
-The prompt occupied 490,192 bytes. This replay made no model request and establishes no billing or verdict change.
+The prompt occupied 490,549 bytes. This replay made no model request and establishes no billing or verdict change.

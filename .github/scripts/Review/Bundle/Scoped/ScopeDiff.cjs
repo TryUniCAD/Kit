@@ -4,7 +4,10 @@ const { SourcePath } = require("./ScopeMaterial.cjs");
 
 function RiskLevel(file) {
   for (const name of [file.filename, file.previous_filename || ""]) {
-    if (/^\.github\/(workflows|actions|scripts)\//i.test(name)) return 5;
+    if (
+      /^\.github\/(workflows|actions|scripts)\/|\/ReviewBot\.json$/i.test(name)
+    )
+      return 5;
     if (/\.(md|rst|txt)$/i.test(name)) continue;
     if (
       /auth(?!or(?:s|ship)?(?:[./_-]|$))|credential|secret|password|token(?!iz)|security|permission|privilege|migration|workflow|sign[-_]?in|login/i.test(
@@ -43,44 +46,22 @@ function ScopeDiff(request, inputs) {
       !Object.hasOwn(request.GeneratedProof?.files || {}, file.filename) &&
       !supplied.has(file.filename),
   );
-  const selected = [];
   const unavailable = [];
-  let used = 0;
-  let textUsed = 0;
-  const sources = candidates.filter((file) => file.risk >= 4).length;
-  const limit = sources
+  const sources = candidates.filter((file) => file.risk >= 4);
+  const limit = sources.length
     ? Math.min(
         120000,
         Math.max(textLimit, request.Settings.ReviewBudgetCents * 1000),
       )
     : textLimit;
-  for (const [index, file] of candidates.entries()) {
-    const source = file.risk >= 4;
-    const remaining = source
-      ? limit - used
-      : Math.min(limit - used, textLimit - textUsed);
-    if (remaining < 128) break;
-    const reserve = source
-      ? Math.min(Math.max(0, remaining - 1024), (sources - index - 1) * 2048)
-      : 0;
-    const patch = ReadPatch(request, file);
-    if (patch === null) {
-      unavailable.push(file.filename);
-      continue;
-    }
-    const entry = ScopeEntry(
-      file,
-      patch,
-      Math.max(8000, Math.floor((source ? limit : textLimit) / 2)),
-      remaining - reserve,
-    );
-    if (entry) {
-      selected.push(entry);
-      const size = Buffer.byteLength(JSON.stringify(entry));
-      used += size;
-      if (!source) textUsed += size;
-    }
-  }
+  const code = SelectFiles(request, sources, limit, unavailable);
+  const text = SelectFiles(
+    request,
+    candidates.slice(sources.length),
+    Math.min(limit - code.used, textLimit),
+    unavailable,
+  );
+  const selected = [...code.files, ...text.files];
   return {
     mode: "adaptive-diff",
     high_risk:
@@ -93,13 +74,56 @@ function ScopeDiff(request, inputs) {
           ),
       ),
     limit_bytes: limit,
-    selected_bytes: used,
+    selected_bytes: code.used + text.used,
     changed_files: request.FileList.length,
     selected_files: selected.length,
     outside_scope_files: request.FileList.length - selected.length,
     unavailable_diffs: unavailable,
     files: selected,
   };
+}
+
+function SelectFiles(request, candidates, limit, unavailable) {
+  const files = [];
+  const deferred = [];
+  const allowance = Math.max(8000, Math.floor(limit / 2));
+  let used = 0;
+  for (const [index, file] of candidates.entries()) {
+    const remaining = limit - used;
+    if (remaining < 128) break;
+    const reserve =
+      file.risk >= 4
+        ? Math.min(
+            Math.max(0, remaining - 1024),
+            (candidates.length - index - 1) * 2048,
+          )
+        : 0;
+    const patch = ReadPatch(request, file);
+    if (patch === null) {
+      unavailable.push(file.filename);
+      continue;
+    }
+    const entry = ScopeEntry(file, patch, allowance, remaining - reserve);
+    if (!entry) continue;
+    const size = Buffer.byteLength(JSON.stringify(entry));
+    if (reserve && entry.truncated && patch.length <= allowance) {
+      const full = ScopeEntry(file, patch, allowance, remaining);
+      if (full && !full.truncated)
+        deferred.push({
+          index: files.length,
+          full,
+          extra: Buffer.byteLength(JSON.stringify(full)) - size,
+        });
+    }
+    files.push(entry);
+    used += size;
+  }
+  for (const { index, full, extra } of deferred) {
+    if (used + extra > limit) continue;
+    files[index] = full;
+    used += extra;
+  }
+  return { files, used };
 }
 
 function ReadPatch(request, file) {
