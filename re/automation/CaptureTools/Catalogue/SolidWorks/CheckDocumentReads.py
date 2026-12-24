@@ -70,6 +70,7 @@ def Expected(kind, pins, parameters, program):
                     "parameter": component["parameter"],
                     "sha256": Reference(pins, parameters[component["parameter"]]),
                     "position_mm": component["position_mm"],
+                    **({"fixed": True if component["parameter"]=="first_component" else parameters["fixed"]["value"]} if "fixed" in parameters else {}),
                 }
                 for component in program["components"]
             ],
@@ -151,4 +152,7 @@ def CheckRoster(case, observed):
         reading = dict(observed["reopened_files"][file])
         Compare(reading.pop("open_status"), clean, file + " diagnostics")
         CheckReading(reading, target, file)
+    if case["recipe"] in ("assembly-parallel-face-qualification", "assembly-coincident-face-qualification", "assembly-concentric-face-qualification", "assembly-perpendicular-face-qualification"):
+        from CaptureTools.Catalogue.SolidWorks.CheckAssemblyMateIdentity import CheckAssemblyMateIdentity
+        CheckAssemblyMateIdentity(case, observed, Reference)
     return set(files)

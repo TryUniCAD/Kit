@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 from hashlib import file_digest
 from pathlib import Path
+from traceback import format_exc
 
 from ApplicationWorkers.ApplicationProtocol import write_record
 from CaptureTools.Catalogue.SolidWorks.VerifySolid import VerifySolid
@@ -26,8 +27,9 @@ def owned_path(root, relative):
 def verify_case(case, output):
     try:
         return VerifySolid(case, output)
-    except ValueError as error:
-        return {"case": case, "native_rejection": str(error)}
+    except Exception as error:
+        return {"case": case, "native_rejection": str(error) if isinstance(error, ValueError) else f"{type(error).__name__}: {error}",
+                "rejection_stage": "verification", "traceback": format_exc()}
 
 
 class CatalogueCheckpoints:
@@ -124,7 +126,14 @@ class CatalogueCheckpoints:
                 for path in paths:
                     if path not in pins:
                         pins[path] = file_pin(path)
-                reports[digest(case)] = verify_case(case, output)
+                report = verify_case(case, output)
+                for witness in report.get("curve_geometry_witnesses", []):
+                    path = owned_path(capture, Path(witness["path"]).relative_to(capture))
+                    pin = file_pin(path)
+                    if pin != witness["sha256"]:
+                        raise ValueError("catalogue checkpoint curve witness differs")
+                    pins[path] = pin
+                reports[digest(case)] = report
         record = {
             "schema": 1,
             "binding_sha256": digest(self.binding),

@@ -181,16 +181,23 @@ def CheckRelationGeo(Recipe, Operands):
         Require(
             VectorNear(Arc["center_mm"], [0, 10, 0])
             and Near(Arc["radius_mm"], 10)
-            and any(VectorNear(Arc[End], [0, 0, 0]) for End in ("start_mm", "end_mm")),
+            and any(VectorNear(Arc[End], [10, 10, 0]) for End in ("start_mm", "end_mm")),
             "curvature reference arc differs",
         )
         Joint = [
-            End for End in Spline["ends"] if VectorNear(End["position_mm"], [0, 0, 0])
+            End for End in Spline["ends"]
+            if any(VectorNear(End["position_mm"], Arc[Name]) for Name in ("start_mm", "end_mm"))
         ]
+        Require(len(Joint) == 1, "spline and arc joint differs")
+        Radius = [Point - Center for Point, Center in zip(Joint[0]["position_mm"], Arc["center_mm"], strict=True)]
+        Tangent = Joint[0]["tangent_local"]
         Require(
-            len(Joint) == 1
-            and Near(Joint[0]["curvature_per_mm"], 0.1)
-            and Parallel(Joint[0]["tangent_local"], [1, 0, 0]),
+            len(Radius) == len(Tangent) == 3
+            and Near(hypot(*Radius), Arc["radius_mm"])
+            and hypot(*Tangent) > 0
+            and abs(sum(A * B for A, B in zip(Radius, Tangent, strict=True)))
+                <= 1e-8 * hypot(*Radius) * hypot(*Tangent)
+            and Near(abs(Joint[0]["curvature_per_mm"]), 1 / Arc["radius_mm"]),
             "spline joint curvature or tangent differs",
         )
     else:

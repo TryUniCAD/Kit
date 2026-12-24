@@ -15,6 +15,10 @@ from CaptureTools.Catalogue.SolidWorks.CheckProgramShape import CheckProgramShap
 # every declared edit variant and native archive needs its own verified reopen witness
 def CheckProgramReads(CaseValue, Observed):
     Program = CaseValue["options"]["program"]
+    operation = Program.get("operation")
+    if isinstance(operation, dict) and operation.get("member") == "InsertProjectedSketch2":
+        from CaptureTools.Catalogue.SolidWorks.CheckFeatureInsert import CheckProjectionLifecycle
+        CheckProjectionLifecycle(operation, Observed, required=False)
     Prefix = CaseValue["recipe"] + "-solidworks-"
     Expected = {
         Prefix + "baseline-a.SLDPRT": CaseValue,
@@ -22,12 +26,13 @@ def CheckProgramReads(CaseValue, Observed):
     }
     if Observed["fresh_reopen"]["open_status"] != {"errors": 0, "warnings": 0}:
         raise ValueError("SOLIDWORKS written baseline reopened with diagnostics")
-    for Reading in (
-        Observed["baseline"],
-        Observed["fresh_reopen"]["measurements"],
-        Observed["unchanged_rebuild"],
-    ):
-        CheckProgramShape(CaseValue, Reading)
+    Archives = Observed["reopened_files"]
+    CheckProgramShape(CaseValue, Observed["baseline"], as_built=True,
+                      rebuilt_archive=Archives.get(Prefix + "baseline-a.SLDPRT"))
+    CheckProgramShape(CaseValue, Observed["fresh_reopen"]["measurements"],
+                      rebuilt_archive=Archives.get(Prefix + "baseline-a.SLDPRT"))
+    CheckProgramShape(CaseValue, Observed["unchanged_rebuild"],
+                      rebuilt_archive=Archives.get(Prefix + "baseline-b.SLDPRT"))
     Edits = {Edit["parameter"]: Edit for Edit in Program["edits"]}
     Seen = set()
     for Reading in Observed["edits"]:
@@ -43,13 +48,14 @@ def CheckProgramReads(CaseValue, Observed):
             raise ValueError(
                 "SOLIDWORKS written edit differs from the compiled challenge"
             )
-        CheckProgramShape(Changed, Reading["edited"])
-        CheckProgramShape(CaseValue, Reading["restored"])
         FileName = Reading["saved_file"]
         if FileName in Expected or not FileName.startswith(
             Prefix + "edit-" + Parameter + "-"
         ):
             raise ValueError("SOLIDWORKS written edit has an invalid archive identity")
+        CheckProgramShape(Changed, Reading["edited"], rebuilt_archive=Archives.get(FileName))
+        CheckProgramShape(CaseValue, Reading["restored"],
+                          rebuilt_archive=Archives.get(Prefix + "baseline-b.SLDPRT"))
         Expected[FileName] = Changed
     if Seen != set(CaseValue["parameters"]) or Seen != set(Edits):
         raise ValueError("SOLIDWORKS written recipe lacks independent driving edits")
@@ -64,10 +70,10 @@ def CheckProgramReads(CaseValue, Observed):
         Seen.add(Name)
         Variant = Variants[Name]
         Changed = ProgramCase(CaseValue, Variant["parameters"], Variant["options"])
-        CheckProgramShape(Changed, Reading["reading"])
         FileName = Prefix + Name + ".SLDPRT"
         if FileName in Expected:
             raise ValueError("SOLIDWORKS written variant repeats an archive")
+        CheckProgramShape(Changed, Reading["reading"], rebuilt_archive=Archives.get(FileName))
         Expected[FileName] = Changed
     if Seen != set(Variants) or set(Observed["reopened_files"]) != set(Expected):
         raise ValueError(
@@ -77,4 +83,7 @@ def CheckProgramReads(CaseValue, Observed):
         if Reading["open_status"] != {"errors": 0, "warnings": 0}:
             raise ValueError("SOLIDWORKS written archive reopened with diagnostics")
         CheckProgramShape(Expected[FileName], Reading)
+    if Program["operation"]["kind"] == "sheet_cross_break":
+        from CaptureTools.Catalogue.SolidWorks.CheckSheetCrossBreak import CheckCrossBreakContinuity
+        CheckCrossBreakContinuity(Observed)
     return set(Expected)

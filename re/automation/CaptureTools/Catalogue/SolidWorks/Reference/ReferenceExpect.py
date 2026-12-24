@@ -44,8 +44,8 @@ def ReferenceExpect(case, edited=False):
         point = [0, 0, height]
         normal = [0, 0, 1]
         constraints = {'ref-plane-three-points': [4, 4, 4], 'plane-coincident': [4], 'plane-offset': [8],
-            'plane-mid': [128, 128], 'plane-angle': [16, 4], 'plane-parallel': [1, 4],
-            'plane-perpendicular': [2, 4], 'plane-tangent': [32, 1], 'plane-projected': [64 | 1028, 32], 'plane-view': [4096 | 4]}[recipe]
+            'plane-mid': [128, 128], 'plane-angle': [16 | 256, 4], 'plane-parallel': [1, 4],
+            'plane-perpendicular': [2, 4], 'plane-tangent': [32 | 256, 1], 'plane-projected': [64 | 1024, 32], 'plane-view': [4096]}[recipe]
         if recipe == 'plane-offset':
             point = [0, 0, params['offset_mm']]
             if params['offset_mm'] < 0:
