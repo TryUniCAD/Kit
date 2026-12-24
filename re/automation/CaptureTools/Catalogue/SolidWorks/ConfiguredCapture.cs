@@ -160,10 +160,9 @@ public sealed partial class SolidWorksCapture
         var result=Json.Deserialize<Dictionary<string, object>>(Json.Serialize(original));
         result["driving_parameters"]=configuredParams;
         var edits=new List<object>();
-        foreach(var parameter in configuredParams)
+        foreach(var parameter in configuredParams.Where(item=>!(recipe=="P04" && item.Key=="cut_depth_mm"
+            && (string)configuredOptions["termination"]=="through_all")))
         {
-            if(recipe=="P04" && parameter.Key=="cut_depth_mm"
-                && (string)configuredOptions["termination"]=="through_all") continue;
             double current=Convert.ToDouble(parameter.Value), changed=current*1.1;
             if(parameter.Key=="angle_deg") changed=current/2;
             if(parameter.Key=="inner_radius_mm") changed=(current+Convert.ToDouble(configuredParams["outer_radius_mm"]))/2;

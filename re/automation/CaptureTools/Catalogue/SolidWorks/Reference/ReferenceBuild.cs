@@ -42,8 +42,11 @@ public sealed partial class SolidWorksCapture
     {
         return Array(ReferenceBody(Document).GetEdges()).Cast<IEdge>().Single(Edge=> {
             var A=(IVertex)Edge.GetStartVertex(); var B=(IVertex)Edge.GetEndVertex();
-            return A!=null && B!=null && ((ReferenceNear((double[])A.GetPoint(),Start) && ReferenceNear((double[])B.GetPoint(),End))
-                || (ReferenceNear((double[])B.GetPoint(),Start) && ReferenceNear((double[])A.GetPoint(),End)));
+            if(A==null || B==null) return false;
+            var First=(double[])A.GetPoint();
+            var Last=(double[])B.GetPoint();
+            return (ReferenceNear(First,Start) && ReferenceNear(Last,End))
+                || (ReferenceNear(Last,Start) && ReferenceNear(First,End));
         });
     }
 

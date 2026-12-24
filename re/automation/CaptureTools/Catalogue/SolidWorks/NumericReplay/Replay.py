@@ -56,7 +56,7 @@ def Replay():
     with TemporaryDirectory(prefix='KitNumericReplay') as temp:
         temp = Path(temp)
         executable = temp / 'Replay.exe'
-        sources = [folder / 'Replay.cs']
+        sources = [folder / 'Replay.cs', folder.parent / 'Programs' / 'SketchOutputPaths.cs']
         if not args.legacy:
             sources += [folder.parent / 'Programs' / 'CaptureJson.cs',
                         folder.parent / 'Programs' / 'BinaryNumber.cs']

@@ -613,9 +613,8 @@ public sealed partial class SolidWorksCapture
             if(configuredCase!=null && configuredCase.TryGetValue("recipe",out recipe) && (string)recipe=="fillet-constant")
             {
                 var readings=new List<object>();
-                foreach(var feature in Features(doc))
+                foreach(var feature in Features(doc).Where(item=>item.GetTypeName2()=="Fillet" && !item.IsSuppressed()))
                 {
-                    if(feature.GetTypeName2()!="Fillet" || feature.IsSuppressed()) continue;
                     bool warning=false;
                     int error=feature.GetErrorCode2(out warning);
                     var definition=feature.GetDefinition() as ISimpleFilletFeatureData2;
