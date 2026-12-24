@@ -154,6 +154,7 @@ The original native checkout and repair reservations are preserved by the live c
 At source publication, GitHub rejected the remote audit because Actions was disabled; replacement current-head CI and configured approval remain required.
 See the [revision-bound process reports](../../../re/automation/Acceptance/CapturePriority/Evidence.json).
 See [behavior, usage and verification](../../Changes/Research/Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md).
+
 ## Capture recovery consolidation delivery
 
 [PR #603](https://github.com/TryUniCAD/Kit/pull/603) consolidates the deliveries linked below while retaining their historical PRs and acceptance evidence. It is a partial delivery for `A08-CombinedCandidate`; the other owners and their separate work remain in place. The affected verified project items are `A08-CohortSelection`, `A08-CeilingRecovery`, `A08-KnownSignatureRecovery`, `A08-CombinedCandidate`, `A08-CATALOGUE-DESKTOP-STANDBY`, `A08-OwnedAttachRecovery`, `A08-RotAttachDiagnostics`, `A08-WrittenEditRoundTrip`, `A08-CustodyHandshake`, `A08c-ReopenModeComparison`, `B13-SW-PARALLEL-SEVEN-20261210`, `B13-CAPTURE-AUTOGATE-20261210`, `B13-REVOLVE-TRANSPORT-20261210`, `B13-REVOLVE-AXIS-20261210` and the bounded diagnostic contribution to `sw:family:revolve:cut-revolve`. Their existing statuses, dependencies and unfinished exits remain unchanged. The later known-recovery policy reclassifies non-exit registration observations instead of lowering the ceiling on them. The consolidation does not establish native acceptance or authorize deployment.
@@ -300,6 +301,7 @@ Scope: prevent one cancelled resident-reader claim from failing healthy queued d
 Delivery is [PR #575](https://github.com/TryUniCAD/Kit/pull/575). Implementation `d402efa03d24f8f2fb7fa426dbdb6fff30febfb7` passed the failing-before process reproduction and native Windows claim/client/budget gates recorded below. Current-head configured review remains required; lease-expiry diagnosis and CAD semantic qualification remain separate.
 The project owner set canonical card `PVTI_lADOFJcHKs4BtfoKzhQPjzk` to In Progress; live readback hit the GraphQL rate limit and remains pending. Duplicate draft `PVTI_lADOFJcHKs4BtfoKzhQPhz8` was created concurrently; no deletion or ownership override was performed.
 The [change entry](../../Changes/Research/Readers/Sessions/ResidentClaimRecovery.md) records the local process evidence. No live campaign, pinned checkout or settled ledger record is modified.
+
 ## Status and ownership
 
 Task `A08c-CircleDriving` is active, owned by the circle repair implementation agent on `fix/recipe-circle-driving-20261210`.
@@ -2592,6 +2594,7 @@ and [gotcha](../../Gotchas/Research/Supervisor/Investigator/SparseRuntimeFingerp
 ## ResearchStackUnion
 
 Owner: Codex. Status: In Progress. Scope: integrate pinned PRs #536, #538, #539, #540, #541, #543, #545, #548, #554, #557 and #561 without changing their individual feature owners or acceptance exits. Dependencies: source histories and current main. Delivery: [PR #600](https://github.com/TryUniCAD/Kit/pull/600). Exit: verified inclusive replacement, source supersession with traceability, current-head CI and configured review; native qualification remains separate. After source-head and ancestry readback, all eleven source PRs were closed unmerged as superseded by PR #600; their branches and original task evidence remain intact. Seven identified project records retain the replacement and closure readback without changing native status. Project relationships for #536, #543, #554 and #561 remain unverified; their original PR bodies and these owning records retain the exact replacement and unfinished exits. [Integration record](../../Changes/Research/Integration/ResearchStackUnion.md).
+
 ## A08b-EvidenceRefill
 
 Status is checking. Stephen316 / Codex owns the bounded SOLIDWORKS refill selector on
@@ -2805,6 +2808,7 @@ In Progress under the pipeline owner on codex/sw-part-discovery above
 covers all 58 pinned parts and 65 references from five assemblies.
 Exit still requires complete feature semantics, independent native
 qualification, missing dependencies and whole-document acceptance.
+
 ## A08b-DisjointValidation
 
 ### A08b-IndependentRefill
@@ -2847,6 +2851,7 @@ SW-AUTO-PIPELINE ? codex/sw-component-parity above #744 ? Assembly readback requ
 SW-AUTO-PIPELINE - codex/sw-unattended-fields above #745 - Prioritize one-command
 SOLIDWORKS automation first. The pinned corpus launcher and supervised field
 expansion keep partial results separate from completion. Eight rules remain held.
+
 ## A08c-IndependentReadback
 
 Status is active. Stephen316 / Codex owns the independent native readback
@@ -2875,6 +2880,7 @@ is In Progress. Delivery [#632](https://github.com/TryUniCAD/Kit/pull/632) depen
 Exit requires independently checking the complete circle and blind boss
 timelines and rejecting measured-only matches with extra rows. See
 [measured feature progress](../../Changes/Research/Offline/Readback/MeasuredFeatureProgress.md).
+
 ## A08c-RectangleReadback
 
 Status is checking. Stephen316 / Codex owns P01 native distance and
@@ -2885,6 +2891,7 @@ Depends on [PR #620](https://github.com/TryUniCAD/Kit/pull/620) and
 [matching native regions and distance operands](../../Changes/Research/Offline/Readback/RectangleDrivingPairs.md),
 a swapped-owner refusal, CI and configured review. Retained partition
 semantics and complete native qualification remain open.
+
 ## A08c-BossDirectionReadback
 
 Status is active. Stephen316 / Codex owns `codex/boss-direction-readback`.
@@ -2893,6 +2900,7 @@ The task depends on [PR #620](https://github.com/TryUniCAD/Kit/pull/620) and sea
 Exit requires exact archive and decoded output identities with a bound feature,
 profile, measured depth, reversal and frame on original, edited and variant
 archives. Full operation and document acceptance remain separate obligations.
+
 ## Catalogue cut-revolve authoring
 
 Task `family:revolve:cut-revolve` is active, owned by Codex on
@@ -2904,6 +2912,7 @@ requires controlled native capture, a driving-angle edit, fresh reopen and
 revision-bound measurements. Compile-only checks passed for all four
 revolve recipes. The failed cohorts remain sealed and no new capture has run
 on this revision.
+
 ## A08-CohortSelection
 
 Task `A08-CohortSelection` is In Progress. Owner: Stephen316 / implementation agent on `t3/guard-cohort-selection-fix`.
@@ -2994,10 +3003,12 @@ Merge-queue acceptance, native startup root-cause analysis, and later-cohort dep
 The operator retains the native oracle and prohibits a canary.
 No live process or file under the capture and runner roots is changed.
 See the [change and evidence record](../../Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md).
+
 ### A08-CatalogueDecodeFindings
 
 Status: active. Owner: Codex. Project item: `PVTI_lADOFJcHKs4BtfoKzhSB1dE`, In Progress. Scope: deterministic grouping of unresolved reader findings from retained catalogue attempts, with one traced exemplar per finding and decoder revision. Dependencies: a retained authoring plan, submission roster, SQLite ledger and content-addressed receipt and result objects. Delivery: [PR #614](https://github.com/TryUniCAD/Kit/pull/614).
 Exit: show exact-path groups and qualification blockers on retained runs, verify content mismatches fail at the command boundary, and pass the normal PR and queue gates. Follow the [command and verification record](../../Changes/Research/Automation/CatalogueDecodeFindings.md). Decoder-rule repair, independent native acceptance and portable qualification remain separate open work.
+
 ## A08-LocalLoaderEvidence
 
 Owner: Codex implementation child on `codex/local-loader-evidence`.
@@ -3039,6 +3050,7 @@ Pending project updates are the child claim, native In Progress status, agent/ru
 Remote readback at source commit `ec5a33bcbae015770f3434f0bf08c3cb705567cc` found a mergeable PR but no qualifying CI or configured approval.
 The external code-owner report failed; its accompanying review was skipped because the integration had no remaining credits.
 This child is not formally merge-ready, and no merge, queue enrollment or watch was requested.
+
 ## B13-SW-GuardRecoveryParallel
 
 Task `B13-SW-GUARD-RECOVERY-PARALLEL-20261210` is owned by the guard recovery implementation agent. It depends on PR #568 and the pinned capture deployment. The active scope fixes counts initialization before generated entries reach the same-loop status summary and retains stopped-guard custody evidence. The [change entry](../../Changes/Research/Operations/GuardGeneratedCountsRecovery.md) records local regression and resumed capture evidence. Original progress baselines, sealed Run09 and source/configuration pins are preserved. Run08 drained before sealing, so no surviving owner required adoption. Exit still requires current delivery review and five-process native concurrency/memory evidence; conversion qualification remains separate.
@@ -3047,7 +3059,173 @@ Project synchronization was attempted after the recovery. PR #568 has no directl
 
 Original delivery [PR #569](https://github.com/TryUniCAD/Kit/pull/569), stacked on #568, closed unmerged as superseded by [PR #601](https://github.com/TryUniCAD/Kit/pull/601); the local focused gate passed and live capture resumed. Configured review was requested, remote checks are not yet reported, and no merge or five-process acceptance is claimed.
 
-
 ### Research delivery consolidation follow-up
 
 Owner: Codex research integration worker. Scope: retain the source heads listed in the [research delivery consolidation](../../Changes/Research/Integration/ResearchDeliveryConsolidation.md) in [PR #600](https://github.com/TryUniCAD/Kit/pull/600), including capture, readback, recipe, loader and sketch research. Dependencies: the original source histories and separately owned reader and operations deliveries. Exit: verified current source-head ancestry and traceable supersession, followed by current-revision CI, configured review, and each original task's independent evidence. The research union does not complete native or production acceptance. Project GraphQL synchronization was rate limited; updating and reading back affected cards and delivery links remains pending.
+
+Working-file research can retain [held case bindings](../../Changes/Research/Inference/Capture/WorkingHeldCaseBindings.md) in run-local receipts after its challenge is saved. These predictions do not release supervisor holds or authorize capture.
+
+For working mirror-body sources, the [source-specific mirror comparison](../../Changes/Research/Inference/Working/WorkingMirrorNativeComparison.md) can distinguish a raw decode from a match to that exact archive's retained training receipt. Neither result establishes independent qualification or native conversion acceptance.
+
+The offline [missing-component challenge](../../Changes/Research/Inference/Assemblies/MissingAssemblyComponentChallenge.md) compares working assembly reads with and without explicitly pinned candidate files. A linked candidate remains unqualified until its native component identity is independently established.
+
+Working assembly research can use [explicit library discovery](../../Changes/Research/Inference/Assemblies/ExplicitAssemblyLibraryDiscovery.md) to identify pinned candidates outside its original search root. Native component identity remains unverified until separately established.
+
+The [assembly dependency metadata cross-check](../../Changes/Research/Inference/Assemblies/AssemblyDependencyMetadataCrossCheck.md) can reject candidates whose saved creation or configuration fields conflict. Matching fields do not prove native component revision identity.
+
+The [assembly source placement and mate audit](../../Changes/Research/Inference/Assemblies/AssemblySourcePlacementAudit.md) reports saved transform and selector coverage, with an optional comparison against a pinned serialized document. It does not qualify binary placement or mate topology.
+
+The opt-in [working assembly placement receipt](../../Changes/Research/Inference/Assemblies/WorkingAssemblyPlacementReceipt.md) binds that audit to a strict working read without changing holds or acceptance.
+
+The [centre rectangle and hexagon catalogue builders](../../Changes/Research/Inference/Bosses/CenterRectanglePolygonCatalogue.md) compile standalone sketch controls with independent edit and reopen checks; their native behavior remains unverified until captured.
+
+The four [standalone sketch slot catalogue builders](../../Changes/Research/Inference/Sketches/StandaloneSketchSlotCatalogue.md) include source-pinned recipes and independent arc-midpoint checks; native slot behavior still needs capture.
+
+The [SOLIDWORKS sketch finalizer](../../Changes/Research/Inference/Sketches/SolidWorksSketchFinalization.md) uses solver-reported point and segment status to dimension the remaining freedom. Measurements retain finalizer dimensions under the `KitFinalize_` prefix for inspection during capture and reopen.
+
+The [ellipse and parabola sketch builders](../../Changes/Research/Inference/Sketches/EllipseParabolaSketchCatalogue.md) include source-pinned conic geometry and edit checks; the rho-based conic remains held.
+
+The [angular and radial sketch dimension catalogue](../../Changes/Research/Inference/Sketches/AngularRadialSketchDimensions.md) binds native dimension type and attachment checks; other dimension recipes retain their existing holds.
+
+The [driven, linked and tolerance dimension builders](../../Changes/Research/Inference/Sketches/DrivenLinkedToleranceSketchDimensions.md) verify their native controls and attachments on reopen; capture remains required.
+
+The [arc-length and ordinate sketch dimension builders](../../Changes/Research/Inference/Sketches/ArcLengthOrdinateSketchDimensions.md) include native dimension and attachment checks; their native capture is still pending.
+
+The [seedless sketch edit catalogue](../../Changes/Research/Inference/Sketches/SeedlessSketchEditCatalogue.md) covers seven written operations with reopened geometry checks; native capture remains pending.
+
+The [two-block combine catalogue](../../Changes/Research/Inference/Authoring/TwoBlockCombineCatalogue.md) binds add, subtract and common to separately pinned seed and recipe rows with native source and result checks; native capture remains pending.
+
+The [delete and copy body catalogue](../../Changes/Research/Inference/Authoring/DeleteCopyBodyCatalogue.md) binds native feature, source and individual result checks; the cut-dialog keep-body recipe remains held.
+
+The [fixed solid chamfer catalogue](../../Changes/Research/Inference/Authoring/FixedSolidChamferCatalogue.md) covers four written chamfer definitions with source topology and result checks; native capture remains pending.
+
+The [fixed solid fillet catalogue](../../Changes/Research/Inference/Offsets/FixedSolidFilletCatalogue.md) binds three written fillets to source topology and analytic result checks; native capture remains pending.
+
+The [linear and circular feature pattern catalogue](../../Changes/Research/Inference/Authoring/LinearCircularFeaturePatterns.md) binds discrete count edits, source axes and independently measured instances; native capture remains pending.
+
+Qualification-only sketch corner and path builders and their current evidence are described in [Sketch corner and path catalogue](../../Changes/Research/Inference/Sketches/SketchCornerAndPathCatalogue.md).
+
+Qualification-only sketch mirror builders and their current evidence are described in [Sketch mirror catalogue](../../Changes/Research/Inference/Sketches/SketchMirrorCatalogue.md).
+
+Qualification-only triangle, segmentation and circular sketch pattern builders are described in [Planar sketch and pattern qualification](../../Changes/Research/Inference/Sketches/PlanarSegmentCircularSketchCatalogue.md).
+
+The editable qualification-only linear sketch pattern is described in [Editable linear sketch pattern qualification](../../Changes/Research/Inference/Sketches/EditableLinearSketchPatternCatalogue.md).
+
+Qualification-only 3d polyline and spline builders are described in [3d polyline and spline qualification](../../Changes/Research/Inference/Sketches/ThreeDimensionalAndSplineSketchCatalogue.md).
+
+The qualification-only editable split-body builder is described in [Editable split-body qualification](../../Changes/Research/Inference/Authoring/EditableSplitBodyCatalogue.md).
+
+The qualification-only feature-mirror builder is described in [Feature mirror pattern qualification](../../Changes/Research/Inference/Authoring/FeatureMirrorPatternCatalogue.md).
+
+Qualification-only move and offset face builders are described in [Move and offset face qualification](../../Changes/Research/Inference/Offsets/MoveAndOffsetFaceCatalogue.md).
+
+Qualification-only delete and fill face builders are described in [Delete and fill face qualification](../../Changes/Research/Inference/Authoring/DeleteAndFillFaceCatalogue.md).
+
+The qualification-only delete and patch face builder is described in [Delete and patch face qualification](../../Changes/Research/Inference/Authoring/DeletePatchFaceCatalogue.md).
+
+The qualification-only rotate-face builder is described in [Rotate face qualification](../../Changes/Research/Inference/Authoring/RotateFaceCatalogue.md).
+
+The qualification-only sheet base flange builder is described in [Sheet metal base flange qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalBaseFlangeCatalogue.md).
+
+The qualification-only sheet parameter builder is described in [Sheet metal parameter qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalParametersCatalogue.md).
+
+The qualification-only sheet tab builder is described in [Sheet metal tab qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalTabCatalogue.md).
+
+The qualification-only solid-to-sheet builder is described in [Solid-to-sheet qualification](../../Changes/Research/Inference/SheetMetal/SolidToSheetCatalogue.md).
+
+The qualification-only sheet cross-break builder is described in [Sheet metal cross-break qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalCrossBreakCatalogue.md).
+
+The qualification-only sheet edge-flange builder is described in [Sheet metal edge flange qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalEdgeFlangeCatalogue.md).
+
+The qualification-only sheet flat-pattern builder is described in [Sheet metal flat pattern qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalFlatPatternCatalogue.md).
+
+Qualification-only flattened state and visible bend-line cases are described in [Flattened state and bend-line qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalFlattenAndBendLinesCatalogue.md).
+
+The qualification-only sheet flat-configuration builder is described in [Sheet metal flat configuration qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalFlatConfigurationCatalogue.md).
+
+Qualification-only sheet unfold and fold builders are described in [Sheet metal unfold and fold qualification](../../Changes/Research/Inference/SheetMetal/SheetMetalUnfoldFoldCatalogue.md).
+
+The `sm-break-corner` qualification route records the pinned sheet seed, typed source face, chamfer distance and independently checked corner planes and mass after reopening. Its written 5 mm baseline and 4 mm edit have offline compiler and synthetic-receipt checks only; native execution remains unverified. See [the change entry](../../Changes/Research/Inference/SheetMetal/SheetBreakCornerQualification.md).
+
+The `sm-sketched-bend` qualification route records the pinned sheet, its bend line and fixed-side reference, the typed bend settings, and formed geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Sketches/SheetSketchedBendQualification.md).
+
+The `sm-jog` qualification route records its pinned sheet, bend line, fixed-side reference, typed jog settings and predicted two-bend geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/SheetMetal/SheetJogQualification.md).
+
+The `sketch-on-face` qualification route records a pinned block, the circle and its typed top-face support and transform. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Sketches/FaceSupportedSketchQualification.md).
+
+The `ref-com` qualification route records a center-of-mass reference and its updated point after a driving block-width edit. Only interop compilation and synthetic receipt checks have run; native creation, point access and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Authoring/CenterOfMassReferenceQualification.md).
+
+The `sk-convert` qualification route records converted top-face lines and their defining source-edge relations on a pinned block. Only interop compilation and synthetic receipt checks have run; native relation resolution and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Authoring/ConvertFaceEdgesQualification.md).
+
+The `surface-planar` qualification route records a sketch-bounded planar sheet and its updated boundary and area after a driving width edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/PlanarSurfaceQualification.md).
+
+The `surface-offset` qualification route records a pinned seed sheet, its typed offset source, and both sheet boundaries after a driving distance edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/OffsetSurfaceQualification.md).
+
+The `surface-extend` qualification route records a pinned seed sheet, the selected edge and typed extension, and the resulting sheet after a driving distance edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ExtendSurfaceQualification.md).
+
+The `thicken` qualification route records a pinned seed sheet, typed source and one-sided solid after a driving thickness edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ThickenSurfaceQualification.md).
+
+The `extrude-surface` qualification route records a single-ended open-line surface extrusion and its typed settings and boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ExtrudedSurfaceQualification.md).
+
+The `revolve-surface` qualification route records a full cylindrical surface revolution, its source axis and circular boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Sketches/RevolvedSurfaceQualification.md).
+
+The `sweep-boss` qualification route records its native profile and path, resulting cylinder and diameter edit. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Bosses/BossSweepQualification.md).
+
+The `sweep-surface` qualification route records its native profile and path and the resulting sheet boundaries. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/SurfaceSweepQualification.md).
+
+The `sweep-thin` qualification route records its native profile and path, thin-wall settings and resulting one-sided solid. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ThinSweepQualification.md).
+
+The `sweep-cut` qualification route records its pinned block, face-supported path, native profile and semicylindrical cut. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/CutSweepQualification.md).
+
+The `sk-block-definition` and `sk-block-instance` qualification routes record a shared native block definition and, where requested, instance transforms and ownership. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Sketches/SketchBlockQualification.md).
+
+The `pattern-curve`, `pattern-sketch` and `pattern-table` qualification routes record their native seed and direction or placement controls alongside independently checked instance geometry. Only interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Authoring/GuidedFeaturePatternQualification.md).
+
+The `curve-helix`, `curve-spiral` and `curve-xyz` qualification routes compare reopened native controls and trimmed curve geometry against their written cases. Interop compilation and synthetic receipt checks have run; native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ReferenceCurveQualification.md).
+
+The `curve-composite` and `curve-ref-points` qualification routes also bind their reopened source entities and analytic path geometry. Their native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/ReferencedCurveQualification.md).
+
+Sheet conversion requires its native definition interface in the selected interop; older assemblies hold that case while allowing the rest of the capture source to compile. See [the capability note](../../Changes/Research/Inference/SheetMetal/SheetConversionInteropCapability.md).
+
+The `loft-boss`, `loft-cut` and `loft-surface` qualification routes compare their source profiles and resulting geometry with independent predictions. The surface loft uses parent sketches because no feature data interface is documented for that type. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/LoftPairQualification.md).
+
+The `surface-filled` and `boundary-surface` qualification routes bind their square source sketches and contact or direction controls, then independently check the reopened planar patch. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/SquarePatchQualification.md).
+
+The `boundary-boss` and `boundary-cut` qualification routes bind direction one to the reviewed paired profiles and check the resulting solid against independent mass and vertex predictions. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/BoundarySolidQualification.md).
+
+The `loft-thin` and `loft-centerline` qualification routes bind circular source profiles and native wall or centerline controls to independent solid geometry checks. Native creation and reopening remain unverified. See [the change entry](../../Changes/Research/Inference/Surfaces/CircularLoftQualification.md).
+
+## SOLIDWORKS registry repair dispatch
+
+The registry repair handoff belongs to the SOLIDWORKS qualification owner.
+Task `SW-RegistryRepairDispatch` delivers on `fix/repair-dispatch` above owner
+revision `bcbea16ac40c7b398786ba14d45a70d0976a7365`.
+It uses the retained registry measurements, Windows capture compilation and
+a writable owner remote. Its exit condition is a failing recipe ticket that
+passes isolated agent dispatch, compilation, checker replay, integration and
+one-time retry selection. Native feature acceptance remains in the owner loop.
+
+See [Registry repair dispatch](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RegistryRepairDispatch.md)
+for operation and the verification boundary.
+If the dispatcher waits during shutdown, check the
+[early failure record](../../Changes/Research/Supervisor/Runtime/DispatchFailureEvidence.md)
+and [lock behavior](../../Gotchas/Research/Supervisor/Runtime/RegistryLifecycle/DispatcherShutdownWait.md).
+
+The follow-up `SW-RegistryReaderRepairRoute` delivers on
+`fix/repair-reader-route` above `codex/sw-owner-evidence`. The registry
+qualification owner retains native capture custody. The route depends on the
+configured reader pin, the owner's retained captures and an authorized
+fast-forward reader remote. Its exit condition is a scoped reader repair
+that passes offline replay and parameter comparison, produces a fresh pin,
+and selects its covered recipes for one retry after handoff.
+GitHub Projects synchronization was attempted through the CLI and GraphQL.
+The CLI returned an unknown owner type and GraphQL was rate-limited.
+
+See [Registry reader repair route](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RegistryReaderRepairRoute.md)
+for operation, limitations and verification.
+
+Guided-pattern owner selection reports same-name typed candidates on ambiguity; see [the change entry](../../Changes/Research/Capture/GuidedPatternOwnerDiagnostics.md). Live capture remains necessary to identify and resolve historical anonymous lookup failures.
+
+## SW-AUTO-PIPELINE capture readback
+
+The pipeline owner continues [PR #749](https://github.com/TryUniCAD/Kit/pull/749) under the existing registry guard and pinned reader. [Capture readback](../../Changes/Research/Capture/SolidWorks/NativeCaptureReadback.md) covers boundary cuts, sweep cuts, reference curves and partial ellipses. Exit requires fresh controlled captures and independent verification on unseen inputs. The project remains In Progress.
