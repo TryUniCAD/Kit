@@ -3971,6 +3971,8 @@ public sealed partial class SolidWorksCapture
     bool[] BoundaryLiveSketchProfileMatches(IModelDoc2 Document,object Source,IFeature[] Profiles,ISketch[] Sketches,bool AllowRepresentative)
     {
         var Members=BoundarySourceMembers(Source);
+        if(Members.Length==1 && (Members[0] is IFace2 || Members[0] is ISketchRegion))
+            return BoundaryNativeProfileMatches(Document,Members[0],Profiles,Sketches);
         if(Members.Any(Member=>Member is ICurve || Member is IEdge)
             && Members.All(Member=>Member is ICurve || Member is IEdge || Member is ISketchSegment)) {
             return Sketches.Select((Sketch,Index)=> {
