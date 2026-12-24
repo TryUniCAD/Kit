@@ -1,0 +1,61 @@
+{
+  "case_id": "acbbb4621e4c8da0",
+  "centre_of_mass_mm": [
+    21.824621119,
+    -17.53,
+    -18.887784917
+  ],
+  "native_body_count": 1,
+  "open_status": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "parameters": {
+    "depth_mm": 35.06,
+    "profile_mm": [
+      [
+        29.18,
+        18.19
+      ],
+      [
+        28.42,
+        24.5
+      ],
+      [
+        20.89,
+        26.3
+      ],
+      [
+        12.85,
+        24.19
+      ],
+      [
+        15.1,
+        17.44
+      ],
+      [
+        18.29,
+        11.53
+      ],
+      [
+        27.92,
+        11.25
+      ]
+    ],
+    "reverse_direction": true,
+    "sketch_plane": "Top Plane"
+  },
+  "save": "Dacbbb4621eEditedControl",
+  "save_status": {
+    "errors": 0,
+    "saved": true,
+    "warnings": 0
+  },
+  "schema_version": 1,
+  "solidworks_revision": "34.4.1",
+  "source_file": "Dacbbb4621eEditedControl.SLDPRT",
+  "source_sha256": "d16e6b6a1f8349d8dc6035ddc79fdfb4c9a4d5c2cc22907f260ed0c225b3dc55",
+  "surface_body_count": 0,
+  "synthetic": false,
+  "volume_mm3": 6632.657812
+}
