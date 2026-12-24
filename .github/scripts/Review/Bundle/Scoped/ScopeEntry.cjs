@@ -2,7 +2,7 @@ const { isUtf8 } = require("node:buffer");
 
 function ScopeEntry(file, patch, allowance, remaining) {
   if (!isUtf8(patch)) return null;
-  let end = Math.min(patch.length, allowance);
+  let end = Math.min(patch.length, allowance, remaining);
   while (end && end < patch.length && (patch[end] & 0xc0) === 0x80) end--;
   if (end < patch.length) end = Math.max(0, patch.lastIndexOf(10, end - 1) + 1);
   const entry = {

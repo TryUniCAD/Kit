@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { WriteScope } = require("./WriteScope.cjs");
+const { SharePlanning } = require("./SharePlanning.cjs");
 
 function BuildScoped(context, manifest, digest) {
   const scope = manifest.review_scope;
@@ -43,7 +44,10 @@ function BuildScoped(context, manifest, digest) {
       context.evidence.base_sha === context.evidence.merge_base_sha,
     generated_unverified: manifest.generated_unverified,
     required_unavailable: context.bundle.required_unavailable,
-    planning_inputs: manifest.scoped_inputs,
+    planning_inputs: {
+      ...manifest.scoped_inputs,
+      files: manifest.scoped_inputs.files.map(SharePlanning),
+    },
     referenced_evidence: manifest.scoped_references,
     review_scope: scope,
   };

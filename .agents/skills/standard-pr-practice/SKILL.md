@@ -47,7 +47,8 @@ a nonapproving completed outcome; budget exhaustion alone must not discard a val
 completed verdict or blocking findings. The per-run allowance is 120 cents and the
 shared daily allowance is 10000 cents, with parallel live reservations retained.
 Fit scope before model execution, reserving final-answer and client overhead
-capacity. Use one low-effort pass at the default service tier, with no source
+capacity. Use medium reasoning for high-risk changes and low reasoning otherwise.
+Use one pass at the default service tier, with no source
 browsing, continuation or automatic transport retry. Finalize every scoped run
 with an explicit completed outcome while preserving qualified verdicts and real
 findings. The daily pool may still refuse admission. Integrity, semantic evidence

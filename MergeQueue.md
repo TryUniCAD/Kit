@@ -64,9 +64,10 @@ catches removed CLI options before enrollment; candidate security scans remain r
 
 Load every entry in `Reviewers` from
 [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json).
-Review is mention only. When a PR is nearly ready, needs approval, or is being prepared for merge,
-post one complete `AccountReview.MentionCommands` entry as a new PR comment.
-Opening or updating the PR does not request review; never invoke removed reviewer slash commands.
+Opening a PR starts a review of its opening revision. Check the current head for an existing request.
+For reassessment, post one complete `AccountReview.MentionCommands` entry as a new PR comment.
+Pushing, editing, reopening and marking ready do not request another review.
+Merge privileges have no bearing on the review decision.
 Every configured reviewer must pass its
 native reports and submit an actual `APPROVED` review on the current head.
 Fix or answer blocking P1 and P2 findings with evidence; P3 suggestions remain advisory.

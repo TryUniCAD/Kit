@@ -279,7 +279,8 @@ code. Preserve actual findings, minimum score, reviewer identity, exact revision
 CI, native acceptance and merge-queue gates. Full-source review mode retains its
 existing coverage requirements. The run cap is $1.20; the shared daily cap is $100.
 Fit the scope before execution and reserve final-answer capacity. Adaptive runs
-use low reasoning effort, the default service tier and one pass without source
+use medium reasoning for high-risk changes and low reasoning otherwise.
+Use the default service tier and one pass without source
 browsing or transport retries. Finalize scoped runs with a completed outcome;
 retain valid verdicts and findings and never fabricate approval after an error.
 The daily pool may still refuse admission. On 2026-12-01 the owner further

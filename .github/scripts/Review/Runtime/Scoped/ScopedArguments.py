@@ -3,11 +3,12 @@ from Runtime.ModelArguments import ModelArguments
 
 # one immutable review packet needs no websocket upgrade or session continuation
 def ScopedArguments(Runtime: dict[str, object], RunUnits: int) -> list[str]:
+    if Runtime["reasoning_effort"] not in ("low", "medium"):
+        raise ValueError("Invalid scoped reasoning effort")
     Current = ModelArguments(
         {
             **Runtime,
             "budget_units": RunUnits,
-            "reasoning_effort": "low",
             "service_tier": "default",
         }
     )

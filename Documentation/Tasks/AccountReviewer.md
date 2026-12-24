@@ -199,13 +199,15 @@ No model score guarantees that a change cannot introduce a defect.
 
 ## Review runtime
 
-`AccountReview.Model`, `AccountReview.ReasoningEffort`, and `AccountReview.ServiceTier` in the reviewer registry define the runtime for every review trigger.
-The runner passes all three values explicitly to Codex instead of using CLI defaults.
-The requested default is `gpt-6.1-terra` with `low` reasoning and Standard (`default`) service.
+The trusted reviewer registry supplies `AccountReview.Model`, `ReasoningEffort`, `HighRiskReasoningEffort` and `ServiceTier` for opening and mention requests.
+The runner passes `gpt-6.1-terra`, the selected reasoning level and Standard (`default`) service explicitly to Codex.
+Adaptive reviews use `low` reasoning for ordinary changes and `medium` for [high-risk changes](../Changes/Review/Runtime/AdaptiveReviewDepth.md).
+The collector checks new and previous paths as well as added and removed lines in selected source excerpts.
+The PR description and the author's role cannot set the reasoning level.
 The registry's 300-second target starts at the opening or mention timestamp and measures desired response time; exceeding it does not block execution or approval.
 Queue and completion delays can exceed that target; free hosting cannot guarantee a successful review within five minutes.
 Preparation and model execution share one protected runner job to avoid an additional runner allocation.
-The model uses the trusted `AccountReview.ExecutionSeconds` safety limit, currently ten minutes, independently of queue time. Full-source mode permits at most one continuation. Adaptive mode uses one pre-sized, low-effort pass at the default service tier, with no source-browsing history or transport retries. The 120-cent hard spending limit remains separate. The combined job retains its fifty-minute platform limit.
+The model uses the trusted `AccountReview.ExecutionSeconds` safety limit, currently ten minutes, independently of queue time. Full-source mode permits at most one continuation. Adaptive mode makes one attempt at the selected reasoning level without source browsing or transport retries. The 120-cent hard spending limit remains separate. The combined job retains its fifty-minute platform limit.
 The [context and usage limits](../Changes/Review/Runtime/BoundedReviewContext.md) retain immutable source evidence and the shared daily ledger. Current hard allowances are $1.20 per run and $100 per UTC day; the $0.20 target remains a goal. Adaptive execution fits its scope before spending, reserves final-answer capacity and publishes a completed outcome. A valid semantic verdict can approve; a spending interruption never invents one. Only the daily pool blocks admission for spending, with its existing deduplicated notification. [Current behavior](../Changes/Review/Runtime/BudgetSizedReview.md).
 Unsupported model or reasoning settings fail the job without selecting another model.
 The published review records the selected model and reasoning alongside its revision evidence.
@@ -309,7 +311,8 @@ See [changed-code approval](../Changes/Review/Runtime/ChangedCodeApproval.md).
 ## Review scope priority
 
 [Adaptive review priority](../Changes/Review/Runtime/AdaptiveReviewPriority.md) ranks security and executable source before ordinary documentation.
-Small source changes retain complete diffs; large changes receive larger excerpts within the existing allowance.
-Complete planning snapshots replace duplicate excerpts when available.
+At current settings the collector allows 120,000 encoded bytes for mixed diffs, including up to 36,000 for ordinary text.
+It reserves space for later source files as it selects excerpts. The verification table reports the number of truncated diffs.
+Complete planning snapshots replace duplicate excerpts when available. The prompt can share unchanged lines across both versions.
 The model prioritizes changed contracts and failure paths and keeps its output concise.
 Scope selection reduces avoidable budget consumption but cannot guarantee provider completion or approval.
