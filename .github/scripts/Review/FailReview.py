@@ -28,12 +28,21 @@ def FailReview() -> None:
         if UsagePath.exists()
         else None
     )
+    if OsTools.environ.get("REVIEW_IMAGE_STATUS") == "failure":
+        Status = "image_failed"
     Reason = {
+        "image_failed": "The reviewer could not prepare its runtime image. The assessment never started.",
+        "model_not_started": "The workflow stopped before the assessment started.",
         "timeout": "The review timed out before it could finish.",
         "budget_exhausted": "The review stopped before the assessment was ready.",
     }.get(str(Status), "The review workflow failed before it could confirm a result.")
+    Coverage = (
+        " · Coverage: **not assessed**"
+        if Status in ("image_failed", "model_not_started")
+        else ""
+    )
     Summary = (
-        "## Not approved\n\n**Unscored**\n\n"
+        f"## Not approved\n\n**Unscored**{Coverage}\n\n"
         f"**Why approval was withheld** — {Reason} Check the workflow run and request another review.\n\n"
         f"[Workflow log](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
     )

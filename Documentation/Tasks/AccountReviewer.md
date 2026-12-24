@@ -201,7 +201,7 @@ No model score guarantees that a change cannot introduce a defect.
 
 `AccountReview.Model`, `AccountReview.ReasoningEffort`, and `AccountReview.ServiceTier` in the reviewer registry define the runtime for every review trigger.
 The runner passes all three values explicitly to Codex instead of using CLI defaults.
-The requested default is `gpt-6.1-terra` with `medium` reasoning and Standard (`default`) service.
+The requested default is `gpt-6.1-terra` with `low` reasoning and Standard (`default`) service.
 The registry's 300-second target starts at the opening or mention timestamp and measures desired response time; exceeding it does not block execution or approval.
 Queue and completion delays can exceed that target; free hosting cannot guarantee a successful review within five minutes.
 Preparation and model execution share one protected runner job to avoid an additional runner allocation.
@@ -209,6 +209,8 @@ The model uses the trusted `AccountReview.ExecutionSeconds` safety limit, curren
 The [context and usage limits](../Changes/Review/Runtime/BoundedReviewContext.md) retain immutable source evidence and the shared daily ledger. Current hard allowances are $1.20 per run and $100 per UTC day; the $0.20 target remains a goal. Adaptive execution fits its scope before spending, reserves final-answer capacity and publishes a completed outcome. A valid semantic verdict can approve; a spending interruption never invents one. Only the daily pool blocks admission for spending, with its existing deduplicated notification. [Current behavior](../Changes/Review/Runtime/BudgetSizedReview.md).
 Unsupported model or reasoning settings fail the job without selecting another model.
 The published review records the selected model and reasoning alongside its revision evidence.
+The build extracts the [offline model catalog](../Changes/Review/Runtime/OfflineReviewCatalog.md) from the pinned client with networking disabled.
+Every file copied into the runtime must be covered by both the image receipt and the default-branch publication workflow.
 The pinned image exports its Node binary's public certificate authorities to a PEM file and supplies it through `CODEX_CA_CERTIFICATE` and `SSL_CERT_FILE`.
 This restores native-client TLS trust without disabling certificate verification or downloading another authority bundle.
 The image runs as the non-root `node` user, and the workflow overrides it with the runner's own UID and GID.
@@ -219,6 +221,9 @@ The complete suite builds this image and runs it with the production isolation f
 
 ## If the task fails
 
+If the reviewer could not prepare its runtime image, inspect the image step and the latest [image publication](../../.github/workflows/ReviewImage.yml).
+The [catalog incident](../Gotchas/Review/Runtime/Diagnostics/RuntimeCatalogUnavailable.md) shows how a build can fail before sign-in.
+After repairing the build, request a new review with a configured mention.
 If token refresh fails, reseed the environment secret using a new dedicated login.
 If persistence fails, stop subsequent runs and reseed before retrying.
 If the PR changed, request review for the new snapshot.

@@ -46,9 +46,30 @@ def CheckQueueFlow() -> None:
     assert "secrets.CODEX_AUTH_JSON_15" in JobMaps["review"]
     assert "secrets[" not in JobMaps["review"]
     assert "REVIEW_AUTH_SECRET: ${{ needs.admit.outputs.secret }}" in JobMaps["review"]
+    assert "image: ${{ steps.image.outcome }}" in JobMaps["review"]
+    assert "REVIEW_IMAGE_STATUS: ${{ needs.review.outputs.image }}" in JobMaps["react"]
+    assert "if: always() && steps.image.outcome == 'success'" in JobMaps["review"]
     assert (
         JobMaps["review"].index("run: python .github/scripts/Review/PollMentions.py")
         < JobMaps["review"].index("run: python .github/scripts/Review/Prepare.py")
         < JobMaps["review"].index("run: python .github/scripts/Review/RunModel.py")
     )
     assert "name: ReviewRequest" not in Workflow
+
+
+# stale image receipts force every review to rebuild when a copied source misses the publisher trigger
+def CheckImagePaths() -> None:
+    RootPath = Path(__file__).resolve().parents[3]
+    ImageRoot = Path(".github/scripts/Review")
+    Recipe = (RootPath / ImageRoot / "Dockerfile").read_text()
+    Inputs = {ImageRoot / "Dockerfile"} | {
+        ImageRoot / Entry.split()[1]
+        for Entry in Recipe.splitlines()
+        if Entry.startswith("COPY ")
+    }
+    Workflow = (RootPath / ".github/workflows/ReviewImage.yml").read_text()
+    Receipt = (RootPath / ImageRoot / "Runtime/ImageHashes.py").read_text()
+    for Source in Inputs:
+        assert f"      - {Source.as_posix()}\n" in Workflow
+        assert f'"{Source.as_posix()}"' in Receipt
+    assert "RUN --network=none node /opt/kit-review/InstallCatalog.cjs" in Recipe

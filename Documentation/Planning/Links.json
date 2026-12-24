@@ -2682,7 +2682,7 @@
       "ExternalResource": "None",
       "Branch": "fix/review-eligibility-20261224-2115",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/765",
-      "Verification": "PR 611 head 848c116b3878a89f0454720916f97c1fe476a6de received merge policy finding 6500901522. On a6c1fed88cbf791cf2afefef5a9a988853d9ae40, 191 isolated checks and nine simulated webhook scenarios passed. The protected workflow and live reassessment still require rollout.",
+      "Verification": "PR 611 head 848c116b3878a89f0454720916f97c1fe476a6de received merge policy finding 6500901522. On a6c1fed88cbf791cf2afefef5a9a988853d9ae40, 191 isolated checks and nine simulated webhook scenarios passed. On 46bac1d528e37c988b7e7daff6f69e60e7064238, both required checks passed but protected run 51672552377 stopped at catalog HTTP 503 before assessment. See Documentation/Changes/Review/Runtime/OfflineReviewCatalog.md for the isolated startup checks.",
       "Source": "Documentation/Changes/Review/Admission/OpeningReview.md",
       "Exit": "Verify one review per opening, explicit reassessment, immutable fork input and approval independent of merge authority. Confirm on the protected default branch.",
       "Blocker": "Project access is unavailable and GitHub denied native PR assignment. Live verification requires default branch rollout and deployment of the signed webhook."
