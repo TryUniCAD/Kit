@@ -527,6 +527,8 @@ jobs:
       SelectionPatterns: |-
         ^tests/Policy/Shards/PlatformPlanTests\.py::
         ^tests/Research/Windows/
+        ^tests/Research/Controller/ControllerContentionTests\.py::
+        ^tests/Research/Supervisor/SupervisorLeaseWatchTests\.py::
         ^tests/Research/Outputs/
         ^tests/Research/Applications/ApplicationParkTests\.py::
         ^tests/Research/Applications/Acceptance/AcceptanceSupervisorTests\.py::
@@ -720,6 +722,7 @@ jobs:
       SelectionPatterns: |-
         ^tests/Policy/Shards/PlatformPlanTests\.py::
         ^tests/Research/Supervisor[^/]*Tests\.py::
+        ^tests/Research/Controller/ControllerContentionTests\.py::
         ^tests/Research/Supervisor/Supervisor[^/]*Tests\.py::
         ^tests/Research/Outputs/
         ^tests/Research/Applications/
