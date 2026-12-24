@@ -15,8 +15,15 @@ from CaptureTools.Catalogue.Recipes.RecipeRules import RecipeRules
 # dynamic edits stay legal for overridden radii angles and signed offsets rather than copying baseline values
 def EditValue(ParamName, Parameters, Descriptor):
     Current = Parameters[ParamName]
+    if ParamName=="count" and Descriptor["operation"]=="feature_pattern":
+        Lower,Upper=Descriptor["domains"][ParamName]
+        return float(Lower if Current==Upper else Upper)
     Lower, Upper = Descriptor["domains"][ParamName]
-    if ParamName == "inner_radius_mm":
+    if ParamName == "minor_mm":
+        Upper = min(Upper, nextafter(Parameters["major_mm"], Lower))
+    elif ParamName == "major_mm":
+        Lower = max(Lower, nextafter(Parameters["minor_mm"], Upper))
+    elif ParamName == "inner_radius_mm":
         Upper = min(Upper, nextafter(Parameters["outer_radius_mm"], Lower))
     elif ParamName == "outer_radius_mm":
         Lower = max(Lower, nextafter(Parameters["inner_radius_mm"], Upper))
@@ -70,7 +77,11 @@ def DocumentEdits(CaseValue, Descriptor):
     for Name, Spec in Descriptor["parameters"].items():
         if "edit" not in Spec:
             continue
-        Inputs = {"recipe": CaseValue["recipe"], "parameters": {**CaseValue["parameters"], Name: Spec["edit"]}}
+        Target = not CaseValue["parameters"][Name]["value"] if Name=="fixed" and CaseValue["recipe"]=="assembly-component-state" else Spec["edit"]
+        if CaseValue["recipe"] in ("assembly-parallel-face-qualification", "assembly-coincident-face-qualification", "assembly-concentric-face-qualification", "assembly-perpendicular-face-qualification") and Name == "offset_mm":
+            Current = CaseValue["parameters"][Name]
+            Target = 60 if Current <= 50 else 80 if Current < 80 else 70
+        Inputs = {"recipe": CaseValue["recipe"], "parameters": {**CaseValue["parameters"], Name: Target}}
         Changed, _ = RecipeRules(Inputs)
         if Changed["parameters"][Name] == CaseValue["parameters"][Name]:
             continue
