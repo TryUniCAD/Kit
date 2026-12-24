@@ -52,7 +52,8 @@ public sealed partial class SolidWorksCapture
         Entity["fit_points_mm"]=Points.Select(Point=>RelationPosition(Sketch,V(Point))).ToArray();
         Entity["closest_points_mm"]=Points.Select(Point=> {
             var P=V(Point); var Closest=(double[])Curve.GetClosestPointOn(P[0],P[1],P[2]);
-            Check(Closest!=null && Closest.Length>=3,"Spline closest-point evaluation failed");
+            if(Closest==null) throw new InvalidOperationException("Spline closest-point evaluation failed");
+            Check(Closest.Length>=3,"Spline closest-point evaluation failed");
             return RelationPosition(Sketch,Closest.Take(3).ToArray());
         }).ToArray();
     }
@@ -115,11 +116,11 @@ public sealed partial class SolidWorksCapture
         var Samples=new List<object>();
         var Lengths=new List<double>();
         foreach(int Panels in new[]{2,4}) {
-            double Half=(End-Start)/(2*Panels),Length=0;
+            double Half=(End-Start)/(2.0*Panels),Length=0;
             for(int Panel=0;Panel<Panels;Panel++)
                 for(int I=0;I<Nodes.Length;I++)
                     foreach(int Sign in new[]{-1,1}) {
-                        double T=Start+Half*(2*Panel+1+Sign*Nodes[I]);
+                        double T=Start+Half*(2.0*Panel+1+Sign*Nodes[I]);
                         if(!(T>Start && T<End)) return Row("status","unavailable","reason","collapsed parameter interval");
                         var Value=ParabolaEvaluation(Curve,T);
                         var Derivative=Value.Skip(3).Take(3).ToArray();

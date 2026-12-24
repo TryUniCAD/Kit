@@ -48,14 +48,13 @@ public sealed partial class SolidWorksCapture
                 (FilletPoint(Ends[1],new[]{0.0,.020,.001}) && FilletPoint(Ends[0],new[]{.040,.020,.001})));
         }).ToArray();
         Check(Edges.Length==1,"Select unique full seed edge");
-        string Stage="create_definition";
+        string Stage="edge_references";
         string Call=ProgramCall("IFeatureManager.CreateFeature","edge flange definition",
             "CreateDefinition",EdgeFlangeDefinition,"edges",Edges.Length,"edge_endpoints_m",FilletEndpoints(Edges[0]),"bend_angle_rad",Math.PI/2,
             "use_default_bend_radius",true,"offset_type",BlindFlangeOffset,"offset_distance_m",.010,"offset_dim_type",FlangeLengthOrigin,"position_type",FlangePosition,
             "use_position_offset",false,"use_default_bend_allowance",true,"use_default_bend_relief",true);
         IFeature Result=null;
         try {
-            Stage="edge_references";
             var EdgeReferences=Edges.Select(Edge=>Document.Extension.GetPersistReference3(Edge) as byte[]).ToArray();
             Check(EdgeReferences.All(Reference=>Reference!=null && Reference.Length>0),"Missing persistent flange edge reference");
             Stage="flange_sketch";
@@ -147,7 +146,9 @@ public sealed partial class SolidWorksCapture
         var Cylinders=new List<object>();
         foreach(var Face in Array(Body.GetFaces()).Cast<IFace2>()) {
             var Surface=Face.GetSurface() as ISurface; if(Surface==null || !Surface.IsCylinder()) continue;
-            var Params=Surface.CylinderParams as double[]; Check(Params!=null && Params.Length>=7,"Incomplete bend cylinder");
+            var Params=Surface.CylinderParams as double[];
+            if(Params==null) throw new InvalidOperationException("Incomplete bend cylinder");
+            Check(Params.Length>=7,"Incomplete bend cylinder");
             Cylinders.Add(Row("axis_point_mm",Params.Take(3).Select(Value=>Value*1000).ToArray(),"axis_direction",Params.Skip(3).Take(3).ToArray(),"radius_mm",Params[6]*1000,"area_mm2",Face.GetArea()*1e6));
         }
         var Tree=Features(Document); var Owner=Tree.Single(Feature=>Feature.Name=="EdgeFlangeFeature");

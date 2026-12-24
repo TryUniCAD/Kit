@@ -41,7 +41,8 @@ public sealed partial class SolidWorksCapture
             && TextValue(Op,"effect")=="removes" && TextValue(Op,"feature_name")=="RecipeFeature","Invalid fixed chamfer operation");
         if(Study) {
             var Pair=Array(Op["study_distances_mm"]);
-            Check(Op.ContainsKey("capture_only") && Op["capture_only"] is bool && (bool)Op["capture_only"] && Pair.Length==2,"Invalid study marker");
+            object CaptureOnlyMarker;
+            Check(Op.TryGetValue("capture_only",out CaptureOnlyMarker) && CaptureOnlyMarker is bool && (bool)CaptureOnlyMarker && Pair.Length==2,"Invalid study marker");
             double A=Convert.ToDouble(Pair[0]), B=Convert.ToDouble(Pair[1]);
             Check((Recipe=="chamfer-distance-study-first" && A==4 && B==2) || (Recipe=="chamfer-distance-study-second" && A==3 && B==1),"Unapproved chamfer study pair");
         }

@@ -23,15 +23,17 @@ public sealed partial class SolidWorksCapture
     }
     static string TextValue(Dictionary<string,object> Value,string Name)
     {
-        Check(Value.ContainsKey(Name) && Value[Name] is string,"Missing recipe text "+Name);
-        return (string)Value[Name];
+        object Field;
+        Check(Value.TryGetValue(Name,out Field) && Field is string,"Missing recipe text "+Name);
+        return (string)Field;
     }
     static double NumberValue(Dictionary<string,object> Value,string Name)
     {
-        Check(Value.ContainsKey(Name) && (Value[Name] is int || Value[Name] is long || Value[Name] is double || Value[Name] is decimal),"Missing recipe number "+Name);
-        double Number=Value[Name] is decimal
-            ? double.Parse(((decimal)Value[Name]).ToString(CultureInfo.InvariantCulture),CultureInfo.InvariantCulture)
-            : Convert.ToDouble(Value[Name]);
+        object Field;
+        Check(Value.TryGetValue(Name,out Field) && (Field is int || Field is long || Field is double || Field is decimal),"Missing recipe number "+Name);
+        double Number=Field is decimal
+            ? double.Parse(((decimal)Field).ToString(CultureInfo.InvariantCulture),CultureInfo.InvariantCulture)
+            : Convert.ToDouble(Field);
         Check(!double.IsNaN(Number) && !double.IsInfinity(Number),"Nonfinite recipe number "+Name);
         return Number;
     }

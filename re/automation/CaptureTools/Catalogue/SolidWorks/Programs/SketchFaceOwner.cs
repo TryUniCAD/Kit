@@ -7,6 +7,7 @@
 // to you under it immediately and permanently.
 
 using System;
+using System.Runtime.InteropServices;
 using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
@@ -23,7 +24,11 @@ public sealed partial class SolidWorksCapture
             if(Owner==null || String.IsNullOrEmpty(Owner.Name) || String.IsNullOrEmpty(Owner.GetTypeName2()))
                 return Row("status","held","reason","missing face owner","support_type",Type);
             return Row("status","measured","support_type",Type,"feature_name",Owner.Name,"feature_type",Owner.GetTypeName2());
-        } catch(Exception) {
+        } catch(COMException) {
+            return Row("status","held","reason","face owner query failed");
+        } catch(InvalidComObjectException) {
+            return Row("status","held","reason","face owner query failed");
+        } catch(InvalidCastException) {
             return Row("status","held","reason","face owner query failed");
         }
     }

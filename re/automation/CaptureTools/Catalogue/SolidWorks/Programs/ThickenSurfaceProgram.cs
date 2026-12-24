@@ -50,7 +50,8 @@ public sealed partial class SolidWorksCapture
         var Profile=Features(Document).Single(Item=>Item.Name=="SurfaceProfile"); Profile.Name="SeedProfile";
         var Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(1,false)).Cast<IBody2>().Single();
         var Face=Array(Body.GetFaces()).Cast<IFace2>().Single(); var Normal=Face.Normal as double[];
-        Check(Normal!=null && Normal.Length==3 && Math.Abs(Normal[0])<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Math.Abs(Normal[2])-1)<1e-8,"Seed surface normal differs");
+        if(Normal==null) throw new InvalidOperationException("Seed surface normal differs");
+        Check(Normal.Length==3 && Math.Abs(Normal[0])<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Math.Abs(Normal[2])-1)<1e-8,"Seed surface normal differs");
         Document.ClearSelection2(true); Check(Body.Select(false,1),"Select exact seed surface body with mark one");
         var Added=Document.FeatureManager.FeatureBossThicken(NumberValue(MapValue(Program["operation"]),"thickness_mm")*.001,Normal[2]>0?0:1,0,false,false,false,true);
         Check(Added!=null && Added.GetTypeName2()=="Thicken" && Added.GetDefinition() is IThickenFeatureData,"Create typed thicken boss");

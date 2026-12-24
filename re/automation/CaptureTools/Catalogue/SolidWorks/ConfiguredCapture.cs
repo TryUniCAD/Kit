@@ -20,9 +20,10 @@ public sealed partial class SolidWorksCapture
 
     double ConfiguredValue(string recipe, string parameter, double fallback)
     {
+        object ConfiguredParameterValue;
         if (configuredCase == null || (string)configuredCase["recipe"] != recipe
-            || !configuredParams.ContainsKey(parameter)) return fallback;
-        double value=Convert.ToDouble(configuredParams[parameter]);
+            || !configuredParams.TryGetValue(parameter,out ConfiguredParameterValue)) return fallback;
+        double value=Convert.ToDouble(ConfiguredParameterValue);
         return parameter == "angle_deg" ? value*Math.PI/180 : value*.001;
     }
 
@@ -173,7 +174,9 @@ public sealed partial class SolidWorksCapture
             Check(!double.IsNaN(number) && !double.IsInfinity(number) && number>0,
                 "Driving parameters must be finite and positive");
         }
-        Check(options != null && (options.Count==3 || (options.Count==4 && recipe=="P03" && options.ContainsKey("native_depth_name") && options["native_depth_name"] is bool && (bool)options["native_depth_name"])) && options.ContainsKey("basis")
+        if(options==null) throw new InvalidOperationException("Invalid configured options");
+        object NativeDepthOption;
+        Check((options.Count==3 || (options.Count==4 && recipe=="P03" && options.TryGetValue("native_depth_name",out NativeDepthOption) && NativeDepthOption is bool && (bool)NativeDepthOption)) && options.ContainsKey("basis")
             && options.ContainsKey("direction") && options.ContainsKey("termination"), "Invalid configured options");
         string basis=options["basis"] as string, termination=options["termination"] as string;
         Check(basis=="XY" || basis=="YZ" || basis=="XZ", "Unsupported configured support basis");
@@ -200,10 +203,9 @@ public sealed partial class SolidWorksCapture
         var result=Json.Deserialize<Dictionary<string, object>>(Json.Serialize(original));
         result["driving_parameters"]=configuredParams;
         var edits=new List<object>();
-        foreach(var parameter in configuredParams)
+        foreach(var parameter in configuredParams.Where(item=>!(recipe=="P04" && item.Key=="cut_depth_mm"
+            && (string)configuredOptions["termination"]=="through_all")))
         {
-            if(recipe=="P04" && parameter.Key=="cut_depth_mm"
-                && (string)configuredOptions["termination"]=="through_all") continue;
             double current=Convert.ToDouble(parameter.Value), changed=current*1.1;
             if(parameter.Key=="angle_deg") changed=current/2;
             if(parameter.Key=="inner_radius_mm") changed=(current+Convert.ToDouble(configuredParams["outer_radius_mm"]))/2;
@@ -240,7 +242,7 @@ public sealed partial class SolidWorksCapture
         run.configuredParams=(Dictionary<string,object>)configured["parameters"];
         run.configuredOptions=(Dictionary<string,object>)configured["options"];
         string recipe=(string)configured["recipe"], pin=Hash(configuration);
-        string directory=Path.Combine(output,recipe), firstPath=Path.Combine(directory,"first.json");
+        string directory=DocumentChild(output,recipe), firstPath=DocumentChild(directory,"first.json");
         if(phase=="first") Check(!Directory.Exists(directory), "Select a fresh configured recipe directory");
         else {
             var first=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(firstPath));
@@ -262,7 +264,7 @@ public sealed partial class SolidWorksCapture
                 Write(firstPath,first);
             } else {
                 if(document) run.DocumentSecond(); else if(run.IsProgram()) run.ProgramSecond(); else run.Second(specification);
-                string measurements=Path.Combine(directory,"measurements.json"), receipt=Path.Combine(directory,"receipt.json");
+                string measurements=DocumentChild(directory,"measurements.json"), receipt=DocumentChild(directory,"receipt.json");
                 var report=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(measurements));
                 report["configuration_sha256"]=pin;
                 report["configured_case"]=configured;

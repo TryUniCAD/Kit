@@ -73,7 +73,8 @@ public sealed partial class SolidWorksCapture
         }
         var Feature=Document.FeatureManager.InsertMoveFace3(Rotate?2:Move?1:0,false,0,Move || Rotate?0:Value,Move?new[]{Value,0.0,0.0}:null,
             Rotate?new[]{.040,0.0,0.0,0.0,Math.PI/36,0.0}:null,0,0) as IFeature;
-        Check(Feature!=null && Feature.GetTypeName2()=="MoveFace" && Feature.GetDefinition() is IMoveFaceFeatureData,"Create typed native face edit");
+        if(Feature==null) throw new InvalidOperationException("Create typed native face edit");
+        Check(Feature.GetTypeName2()=="MoveFace" && Feature.GetDefinition() is IMoveFaceFeatureData,"Create typed native face edit");
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
     void FaceEditEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)

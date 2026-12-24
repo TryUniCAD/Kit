@@ -8,6 +8,8 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
 using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
@@ -20,12 +22,18 @@ public sealed partial class SolidWorksCapture
             Accessed=Definition.AccessSelections(Document,null);
             Result=Accessed ? RevolveAxisSelection(Document,Definition)
                 : Row("status","held","reason","selection access unavailable");
-        } catch(Exception) {
+        } catch(COMException) {
+            Result=Row("status","held","reason","axis identity query failed");
+        } catch(InvalidComObjectException) {
+            Result=Row("status","held","reason","axis identity query failed");
+        } catch(InvalidCastException) {
             Result=Row("status","held","reason","axis identity query failed");
         } finally {
             if(Accessed) {
                 try { Definition.ReleaseSelectionAccess(); }
-                catch(Exception) { ReleaseFailed=true; }
+                catch(COMException) { ReleaseFailed=true; }
+                catch(InvalidComObjectException) { ReleaseFailed=true; }
+                catch(InvalidCastException) { ReleaseFailed=true; }
             }
         }
         return ReleaseFailed ? Row("status","held","reason","selection release failed") : Result;
@@ -37,8 +45,7 @@ public sealed partial class SolidWorksCapture
         if(Axis==null || !Axis.ConstructionGeometry || Axis.GetType()!=0)
             return Row("status","held","reason","axis is not a construction line");
         var Matches=new List<IFeature>();
-        foreach(var Feature in Features(Document)) {
-            if(Feature.GetTypeName2()!="ProfileFeature") continue;
+        foreach(var Feature in Features(Document).Where(Item=>Item.GetTypeName2()=="ProfileFeature")) {
             var Sketch=Feature.GetSpecificFeature2() as ISketch;
             if(Sketch==null) continue;
             foreach(var Item in Array(Sketch.GetSketchSegments())) {

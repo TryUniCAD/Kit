@@ -15,8 +15,8 @@ public sealed partial class SolidWorksCapture
         Check(Root.Count==2 && Root.ContainsKey("cases") && Root.ContainsKey("schema_version") && Convert.ToInt32(Root["schema_version"])==1,"Invalid reference manifest");
         var Cases=Array(Root["cases"]); Check(Cases.Length>0 && Cases.Length<=128,"Reference batch size outside bounded domain");
         var Seen=new HashSet<string>();
-        foreach(var Value in Cases) {
-            var Case=MapValue(Value); string Id=TextValue(Case,"id"), Recipe=TextValue(Case,"recipe");
+        foreach(var Case in Cases.Select(Value=>MapValue(Value))) {
+            string Id=TextValue(Case,"id"), Recipe=TextValue(Case,"recipe");
             Check(Case.Count==5 && Case.ContainsKey("parameters") && Case.ContainsKey("edit") && Case.ContainsKey("split"),"Invalid reference case fields");
             Check(System.Text.RegularExpressions.Regex.IsMatch(Id,"^[A-Za-z0-9_-]{1,48}$") && Seen.Add(Id),"Invalid reference case identity");
             Check(ReferenceRecipes.Contains(Recipe) && new[]{"discovery","holdout"}.Contains(TextValue(Case,"split")),"Unbound reference recipe or split");

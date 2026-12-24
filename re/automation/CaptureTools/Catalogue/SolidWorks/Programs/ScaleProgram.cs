@@ -57,8 +57,8 @@ public sealed partial class SolidWorksCapture
         double Factor=NumberValue(MapValue(Program["operation"]),"factor");
         Document.ClearSelection2(true);
         var Feature=NativeAs<IFeature>(Document.FeatureManager.InsertScale(ScaleAboutOrigin,true,Factor,Factor,Factor));
-        Check(Feature!=null && Feature.GetTypeName2()=="Scale" && Feature.GetDefinition() is IScaleFeatureData,
-            "Create the typed uniform origin scale feature");
+        if(Feature==null) throw new InvalidOperationException("Create the typed uniform origin scale feature");
+        Check(Feature.GetTypeName2()=="Scale" && Feature.GetDefinition() is IScaleFeatureData,"Create the typed uniform origin scale feature");
         Feature.Name=TextValue(MapValue(Program["operation"]),"feature_name");
         object[] Requested={ScaleAboutOrigin,true,Factor,null};
         EditDefinition<IScaleFeatureData>(Document,Feature,"Bind typed origin scale to the unique seed body",

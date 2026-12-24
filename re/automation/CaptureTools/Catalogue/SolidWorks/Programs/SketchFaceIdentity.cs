@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
@@ -17,7 +18,7 @@ public sealed partial class SolidWorksCapture
             if(Owner==null || String.IsNullOrEmpty(Owner.Name) || String.IsNullOrEmpty(Owner.GetTypeName2()))
                 return Row("status","held","reason","missing current face owner");
             var Faces=Array(Owner.GetFaces()).Cast<IFace2>().ToArray();
-            if(Faces.Length==0 || Faces.Length>256)
+            if(Faces.Length==0 || Faces.Length>256 || Faces.Any(Item=>Item==null))
                 return Row("status","held","reason","owner face enumeration unavailable or too large");
             var Same=Faces.Select(Item=>app.IsSame(Face,Item)==1).ToArray();
             if(Same.Count(Item=>Item)!=1)
@@ -34,7 +35,11 @@ public sealed partial class SolidWorksCapture
                 "selected_reference",IdentityRef(Document,Face),"selected_numeric_identity",FaceNumericIdentity(Face),"selected_face_index",Selected,"faces",Rows,
                 "identity_scope","same_document_same_capture","archive_occurrence",null,
                 "native_to_archive_correspondence","not_established");
-        } catch(Exception) {
+        } catch(COMException) {
+            return Row("status","held","reason","native face identity query failed");
+        } catch(InvalidComObjectException) {
+            return Row("status","held","reason","native face identity query failed");
+        } catch(InvalidCastException) {
             return Row("status","held","reason","native face identity query failed");
         }
     }
