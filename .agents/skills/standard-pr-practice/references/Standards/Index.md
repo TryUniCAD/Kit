@@ -39,9 +39,9 @@ requirements retain their original force and scope. In particular:
 - [ReviewBot.json](../../ReviewBot.json) defines automated reviewer identities,
   native reports and triggers. The main skill defines all-CI follow-up, large-PR review
   timing, and readiness evidence.
-- An explicit request from a user with verified repository merge permission
-  authorizes queue enrollment, auto-merge and merge under the main skill's gates.
-  It does not authorize an admin override. Ordinary coding requests do not grant merge authority.
+- Only verified repository administrators can explicitly authorize agent merges,
+  queue enrollment, auto-merge, or supported overrides under the main skill's
+  gates. Ordinary coding requests do not grant merge authority.
 - Open normal PRs for this workflow. Preserve worktree isolation and user-owned
   state. The [normal PR state rule](../../SKILL.md#normal-pull-request-state)
   overrides draft-handoff steps in the portable and Kiro worktree standards.

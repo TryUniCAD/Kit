@@ -1,15 +1,17 @@
 # Repository operations consolidation
 
-This delivery combines merge authorization, normal pull request handoffs,
-project decoder status synchronization, calibration refusal diagnostics and
-the removal of a vendor decompilation listing. Source pull requests #525,
-#531, #556 and #563 retain their individual histories and outstanding evidence.
+This delivery combines normal pull request handoffs, project decoder status
+synchronization, calibration refusal diagnostics and the removal of a vendor
+decompilation listing. Source pull requests #525, #531, #556 and #563 retain
+their individual histories and outstanding evidence.
 
-An explicit merge request from a user with verified repository merge permission
-permits the requested queue operation under the existing checks and protections.
-It does not permit an administrative override. Project decoder observations
-remain retryable when GitHub is unavailable; decoding does not qualify a feature.
-The deleted vendor listing remains in historical Git objects and is not restored.
+The merge authorization change from #525 is not delivered here. As on main, only
+a verified repository administrator can authorize an agent to merge. Changing that
+rule needs its own pull request and an administrator's decision.
+
+Project decoder observations remain retryable when GitHub is unavailable; decoding
+does not qualify a feature. The deleted vendor listing remains in historical Git
+objects and is not restored.
 
 An independently reviewed subset of historical research records from #120 is
 also imported with [source hashes and limitations](../../../re/solidworks/measurements/VerifiedDecodeEvidence/ImportProvenance.md).
