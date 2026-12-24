@@ -1529,7 +1529,10 @@ public sealed partial class SolidWorksCapture
             State+="; named_insertion_id="+(NamedID.HasValue?NamedID.Value.ToString():(ReturnedID.HasValue || EstablishedInsertion || UniqueDelta)?"deferred until rebuild":"unresolved")
                 +"; recovered_insertion_features="+Json.Serialize(BoundaryFeatureInventory(Recovered.ToArray()))
                 +"; insertion_name_attempts="+Json.Serialize(InventoryAttempts);
-            if(NamedID.HasValue) Candidates=new[]{Named}.Concat(Candidates.Where(Item=>Item.ID==NamedID.Value && Item.Type==ExpectedType)).ToArray();
+            if(NamedID.HasValue) {
+                int NamedFeatureID=NamedID.Value;
+                Candidates=new[]{Named}.Concat(Candidates.Where(Item=>Item.ID==NamedFeatureID && Item.Type==ExpectedType)).ToArray();
+            }
             var Observed=Candidates.GroupBy(Item=>Item.Handle).SelectMany(Group=> {
                 var References=Group.Select(Item=>Item.Reference).Where(Value=>Value!=null)
                     .GroupBy(Value=>Convert.ToBase64String(Value)).Select(Values=>Values.First()).ToArray();
@@ -1575,30 +1578,32 @@ public sealed partial class SolidWorksCapture
                 RebuiltInventory.AddRange(RebuiltTopLevel);
             }
             if(RecoveryID.HasValue) {
-                RebuiltIdentities.AddRange(RebuiltInventory.Where(Item=>Item.ID==RecoveryID.Value && Item.Type==ExpectedType));
+                int RecoveredFeatureID=RecoveryID.Value;
+                RebuiltIdentities.AddRange(RebuiltInventory.Where(Item=>Item.ID==RecoveredFeatureID && Item.Type==ExpectedType));
             }
             if(RecoveryID.HasValue && RebuiltIdentities.Count==0) {
-                var RecoveryNames=Observed.Where(Item=>Item.ID==RecoveryID.Value).Select(Item=>Item.Name);
+                int RecoveredFeatureID=RecoveryID.Value;
+                var RecoveryNames=Observed.Where(Item=>Item.ID==RecoveredFeatureID).Select(Item=>Item.Name);
                 if(NamedID==RecoveryID) RecoveryNames=new[]{FeatureName}.Concat(RecoveryNames);
-                var RebuildLookups=Observed.Where(Item=>Item.ID==RecoveryID.Value && Item.Reference!=null)
+                var RebuildLookups=Observed.Where(Item=>Item.ID==RecoveredFeatureID && Item.Reference!=null)
                     .Select(Item=>Item.Reference).Distinct()
                     .Select(Reference=>new KeyValuePair<string,Func<object>>("Persistent rebuilt boundary reference",()=>ResolveBoundaryPersistentReference(Document,Reference)))
-                    .Concat(BoundaryFeatureLookups(Part,RecoveryID.Value,RecoveryNames)).ToList();
-                foreach(var Candidate in Candidates.Where(Item=>Item.ID==RecoveryID.Value && Item.Type==ExpectedType)
+                    .Concat(BoundaryFeatureLookups(Part,RecoveredFeatureID,RecoveryNames)).ToList();
+                foreach(var Candidate in Candidates.Where(Item=>Item.ID==RecoveredFeatureID && Item.Type==ExpectedType)
                     .GroupBy(Item=>new { Item.SelectionName, Item.SelectionType, Item.Name }).Select(Group=>Group.First())) {
                     if(!String.IsNullOrEmpty(Candidate.SelectionName) && !String.IsNullOrEmpty(Candidate.SelectionType))
                         RebuildLookups.Add(new KeyValuePair<string,Func<object>>("Qualified rebuilt boundary reselection",()=>
-                            ReselectBoundaryFeature(Document,Selection,Candidate.SelectionName,Candidate.SelectionType,Candidate.Handle,RecoveryID.Value)));
+                            ReselectBoundaryFeature(Document,Selection,Candidate.SelectionName,Candidate.SelectionType,Candidate.Handle,RecoveredFeatureID)));
                     if(!String.IsNullOrEmpty(Candidate.Name))
                         RebuildLookups.Add(new KeyValuePair<string,Func<object>>("BODYFEATURE rebuilt boundary reselection",()=>
-                            ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,RecoveryID.Value)));
+                            ReselectBoundaryFeature(Document,Selection,Candidate.Name,"BODYFEATURE",Candidate.Handle,RecoveredFeatureID)));
                 }
-                foreach(var Lookup in RebuildLookups.Concat(BoundaryDependencyLookups(Document,RequestedProfiles,RecoveryID.Value,ExpectedType,InventoryAttempts))
-                    .Concat(BoundaryLiveFeatureLookups(Document,RecoveryID.Value,InventoryAttempts))) {
+                foreach(var Lookup in RebuildLookups.Concat(BoundaryDependencyLookups(Document,RequestedProfiles,RecoveredFeatureID,ExpectedType,InventoryAttempts))
+                    .Concat(BoundaryLiveFeatureLookups(Document,RecoveredFeatureID,InventoryAttempts))) {
                     try {
                         var Feature=Lookup.Value() as IFeature;
                         var Observation=ObserveBoundaryFeature(Document,Feature,InventoryAttempts,false);
-                        if(Observation==null || Observation.ID!=RecoveryID.Value || Observation.Type!=ExpectedType) {
+                        if(Observation==null || Observation.ID!=RecoveredFeatureID || Observation.Type!=ExpectedType) {
                             InventoryAttempts.Add(Lookup.Key+": no matching rebuilt boundary identity");
                             continue;
                         }
@@ -4341,7 +4346,9 @@ public sealed partial class SolidWorksCapture
         var First=LoftSketch(Document,null,Face,"LoftProfileA",Cut?10:0,Cut?15:0,Cut?5:0,Cut?25:20,Cut?15:Surface?0:20,Surface);
         Document.ClearSelection2(true); Check(Document.Extension.SelectByID2("Front Plane","PLANE",0,0,0,false,0,null,0),"Select loft offset origin plane");
         var Plane=Document.FeatureManager.InsertRefPlane(8,Cut?.004:.010,0,0,0,0) as IFeature;
-        Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create loft offset plane"); Plane.Name="LoftPlane";
+        if(Plane==null) throw new InvalidOperationException("Create loft offset plane");
+        Check(Plane.GetTypeName2()=="RefPlane","Create loft offset plane");
+        Plane.Name="LoftPlane";
         var Second=LoftSketch(Document,Plane,null,"LoftProfileB",Cut?4:10,Cut?18:Surface?0:5,Cut?8:Surface?10:5,Cut?22:Surface?20:15,Cut?12:Surface?10:15,Surface);
         Document.ClearSelection2(true);
         IFeature Created=null;

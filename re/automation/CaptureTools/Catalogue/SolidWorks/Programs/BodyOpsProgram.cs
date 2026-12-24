@@ -23,7 +23,9 @@ public sealed partial class SolidWorksCapture
             Document.ClearSelection2(true);
             Check(Document.Extension.SelectByID2("Right Plane","PLANE",0,0,0,false,0,null,0),"Select split reference plane");
             var Plane=Document.FeatureManager.InsertRefPlane(8,NumberValue(MapValue(Program["profile"]),"split_x_mm")*.001,0,0,0,0) as IFeature;
-            Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create split plane"); Plane.Name="SplitPlane";
+            if(Plane==null) throw new InvalidOperationException("Create split plane");
+            Check(Plane.GetTypeName2()=="RefPlane","Create split plane");
+            Plane.Name="SplitPlane";
             FeatureDimension(Plane,"split_x_mm",NumberValue(MapValue(Program["profile"]),"split_x_mm")*.001);
             Document.ClearSelection2(true); Check(Plane.Select2(false,0),"Select split tool");
             var Pieces=Array(Document.FeatureManager.PreSplitBody2()); Check(Pieces.Length==2,"Split preview must produce two bodies");

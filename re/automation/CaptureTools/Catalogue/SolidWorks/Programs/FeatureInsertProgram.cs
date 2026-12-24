@@ -152,7 +152,8 @@ public sealed partial class SolidWorksCapture
             int Constraint=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_Distance;
             if(Offset<0) Constraint|=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_OptionFlip;
             var Plane=Document.FeatureManager.InsertRefPlane(Constraint,Math.Abs(Offset)*.001,0,0,0,0) as IFeature;
-            Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create feature insert offset plane");
+            if(Plane==null) throw new InvalidOperationException("Create feature insert offset plane");
+            Check(Plane.GetTypeName2()=="RefPlane","Create feature insert offset plane");
             Plane.Name=Name;
         } else if(Kind=="rectangle_sketch") {
             var Plane=Features(Document).Single(Feature=>Feature.Name==TextValue(Step,"plane"));

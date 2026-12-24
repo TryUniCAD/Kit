@@ -45,7 +45,9 @@ public sealed partial class SolidWorksCapture
             Document.ClearSelection2(true);
             Check(Document.Extension.SelectByID2("Right Plane","PLANE",0,0,0,false,0,null,0),"Select mirror base plane");
             var Plane=Document.FeatureManager.InsertRefPlane(8,.020,0,0,0,0) as IFeature;
-            Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create mirror feature plane"); Plane.Name="PatternPlane";
+            if(Plane==null) throw new InvalidOperationException("Create mirror feature plane");
+            Check(Plane.GetTypeName2()=="RefPlane","Create mirror feature plane");
+            Plane.Name="PatternPlane";
             Document.ClearSelection2(true);
             Check(Plane.Select2(false,2) && Source.Select2(true,1),"Select exact mirror plane and source feature");
             var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name)); int Marked=NativeCast<ISelectionMgr>(Document.SelectionManager).GetSelectedObjectCount2(-1);
@@ -97,7 +99,9 @@ public sealed partial class SolidWorksCapture
         var Cylinders=new List<object>();
         foreach(var Face in Array(Bodies[0].GetFaces()).Cast<IFace2>()) {
             var Surface=Face.GetSurface() as ISurface; if(Surface==null || !Surface.IsCylinder()) continue;
-            var Params=Surface.CylinderParams as double[]; Check(Params!=null && Params.Length>=7,"Incomplete native cylindrical surface");
+            var Params=Surface.CylinderParams as double[];
+            if(Params==null) throw new InvalidOperationException("Incomplete native cylindrical surface");
+            Check(Params.Length>=7,"Incomplete native cylindrical surface");
             Cylinders.Add(Row("axis_point_mm",Params.Take(3).Select(Value=>Value*1000).ToArray(),"axis_direction",Params.Skip(3).Take(3).ToArray(),"radius_mm",Params[6]*1000));
         }
         Reading["cylinders"]=Cylinders.ToArray();

@@ -146,7 +146,9 @@ public sealed partial class SolidWorksCapture
         var Cylinders=new List<object>();
         foreach(var Face in Array(Body.GetFaces()).Cast<IFace2>()) {
             var Surface=Face.GetSurface() as ISurface; if(Surface==null || !Surface.IsCylinder()) continue;
-            var Params=Surface.CylinderParams as double[]; Check(Params!=null && Params.Length>=7,"Incomplete bend cylinder");
+            var Params=Surface.CylinderParams as double[];
+            if(Params==null) throw new InvalidOperationException("Incomplete bend cylinder");
+            Check(Params.Length>=7,"Incomplete bend cylinder");
             Cylinders.Add(Row("axis_point_mm",Params.Take(3).Select(Value=>Value*1000).ToArray(),"axis_direction",Params.Skip(3).Take(3).ToArray(),"radius_mm",Params[6]*1000,"area_mm2",Face.GetArea()*1e6));
         }
         var Tree=Features(Document); var Owner=Tree.Single(Feature=>Feature.Name=="EdgeFlangeFeature");

@@ -51,7 +51,9 @@ public sealed partial class SolidWorksCapture
         Check(Solids.Length==0 && Surfaces.Length==1,"Surface revolution requires one sheet body"); Reading["surface_body_count"]=1;
         var Body=Surfaces[0]; var Faces=Array(Body.GetFaces()).Cast<IFace2>().ToArray(); var Edges=Array(Body.GetEdges()).Cast<IEdge>().ToArray();
         Check(Faces.Length==1,"Revolved surface face count differs"); var Face=Faces[0]; var Cylinder=NativeCast<ISurface>(Face.GetSurface());
-        Check(Cylinder.IsCylinder(),"Revolved surface face must be cylindrical"); var Params=(double[])Cylinder.CylinderParams; Check(Params!=null && Params.Length>=7,"Cylinder parameters missing");
+        Check(Cylinder.IsCylinder(),"Revolved surface face must be cylindrical"); var Params=(double[])Cylinder.CylinderParams;
+        if(Params==null) throw new InvalidOperationException("Cylinder parameters missing");
+        Check(Params.Length>=7,"Cylinder parameters missing");
         var Tree=Features(Document); Reading["feature_tree"]=Tree.Select(Feature=> { bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
