@@ -15,7 +15,7 @@ KSampleSuite = """
 import pytest
 
 
-@pytest.mark.parametrize("value", range(5))
+@pytest.mark.parametrize("value", range({ValueCount}))
 def test_value(value):
     assert value >= 0
 
@@ -88,9 +88,11 @@ def RunCommand(
 
 
 # shared plan sample setup keeps fixtures consistent so repository automation failures identify the intended compatibility boundary
-def PlanSample(SuitePath: FilePath) -> tuple[FilePath, list[str]]:
+def PlanSample(SuitePath: FilePath, ValueCount: int = 5) -> tuple[FilePath, list[str]]:
     _ = (SuitePath / "pytest.ini").write_text("[pytest]\n", encoding="utf-8")
-    _ = (SuitePath / "test_sample.py").write_text(KSampleSuite, encoding="utf-8")
+    _ = (SuitePath / "test_sample.py").write_text(
+        KSampleSuite.format(ValueCount=ValueCount), encoding="utf-8"
+    )
     CollectArgs = ["-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider"]
     Collected = RunCommand(CollectArgs, SuitePath)
     assert Collected.returncode == 0, Collected.stdout + Collected.stderr

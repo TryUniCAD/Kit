@@ -2597,6 +2597,23 @@
       "History": "re/solidworks/measurements/2026/SavedEditRepair/ConflictRepairs.json"
     },
     {
+      "Id": "DecodingDataCi",
+      "Name": "Streamline decoding data checks and shard PR and queue CI",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex 01a2a4f0-93bb-7d11-a54e-97b0bf6bf0f3",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": ["DecodingResearchCi"],
+      "Source": "Documentation/Changes/Ci/DecodingDataCi.md",
+      "Branch": "feat/decoding-data-ci-218701b-1223",
+      "Exit": "Trusted data-only checks, parallel PR and queue validation, complete test and scanner coverage for full candidates.",
+      "Blocker": "CI, approval and queue timings pending. Project sync lacks project scope.",
+      "Resource": "No native host or scheduled window",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/759",
+      "Verification": "See source."
+    },
+    {
       "Id": "DecodingResearchCi",
       "Name": "Research artifact checks with full candidate acceptance",
       "Status": "active",
@@ -2607,12 +2624,11 @@
       "Dependencies": [],
       "Source": "Documentation/Changes/Ci/DecodingResearchQueue.md",
       "Branch": "feat/decoding-research-ci-20261204",
-      "Exit": "Trusted complete candidate classification adds artifact and diff plus history secret checks for research; all product platform security and SBOM gates remain required apart from the explicit conditional PR CodeQL policy; real process coverage and current-head CI and configured review",
-      "Blocker": "Lightweight product/deep-scan skips superseded; full candidate gates restored, with only administrator-authorized CodeQL exemption retained. Current-head CI and configured review pending; native project sync lacks read:project; queue acceptance remains deferred",
+      "Exit": "Trusted research classification, artifact checks, secret scans and full candidate gates.",
+      "Blocker": "PR CI, review, queue acceptance and project access were pending.",
       "Resource": "No native CAD host claimed",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/467",
-      "Verification": "At 09871c003cd6f628e6aa73815d4408c4866d8599 the remote CI policy job passed 633 of 634 cases and reviewer compatibility passed 74 of 75; repair retains all assertions and snapshot limits",
-      "ConflictRepair": "T3 Code Codex /root gpt-6.1-sol medium fix/pr467-conflicts-20261205 integrates main 67b81dd9fd19eef4486f3d67e381efb38a5b3d75 into head 53ef47faaf03f8743b466e21c4cb6ac77117a109; dated source snapshots reconciled without claiming current acceptance; native project sync unavailable without read:project"
+      "Verification": "See source for evidence and integration history."
     },
     {
       "Id": "CadCampaign20261204",

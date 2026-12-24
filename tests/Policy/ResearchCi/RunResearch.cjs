@@ -1,7 +1,7 @@
 const FileStore = require("node:fs");
 const FilePaths = require("node:path");
 const {
-  IsResearch,
+  SelectResearch,
 } = require("../../../.github/scripts/Research/SelectResearch.cjs");
 const { SetPhase } = require("../../../.github/scripts/CiPhase.cjs");
 const { CiWorkflows } = require("../../../.github/scripts/CiAllowlist.cjs");
@@ -30,6 +30,32 @@ const Files = [
     patch: "@@ -1 +1 @@\n-old\n+new",
   },
 ];
+if (CaseMode === "runtime-data")
+  Files[0].filename = "re/data/Layouts/Tags.json";
+if (CaseMode === "manifest") Files[0].filename = "re/automation/Corpus.json";
+if (CaseMode === "corpus")
+  Files[0].filename = "re/solidworks/v2026/corpus/Body.SLDPRT";
+if (CaseMode === "data-rename") {
+  Files[0].filename = "re/Decoding/After.json";
+  Files[0].previous_filename = "re/Decoding/Before.json";
+  Files[0].status = "renamed";
+}
+if (CaseMode === "source-rename") {
+  Files[0].filename = "re/Decoding/After.json";
+  Files[0].previous_filename = "src/Before.py";
+  Files[0].status = "renamed";
+}
+if (CaseMode === "unknown-rename") {
+  Files[0].filename = "re/Decoding/After.json";
+  Files[0].status = "renamed";
+}
+if (CaseMode === "hidden") Files[0].filename = "re/data/.config.json";
+if (CaseMode === "mixed-data")
+  Files.push({
+    filename: "re/Decoding/After.json",
+    status: "added",
+    patch: "{}",
+  });
 if (CaseMode === "planning-tool")
   Files[0].filename = "re/automation/Planning/Build.py";
 if (CaseMode === "planning-board")
@@ -91,7 +117,7 @@ if (CaseMode === "companions")
     status: "modified",
     patch: "@@ -1 +1 @@\n-old\n+new",
   });
-if (["binary", "missing-patch", "binary-rename"].includes(CaseMode))
+if (["binary", "corpus", "missing-patch", "binary-rename"].includes(CaseMode))
   delete Files[0].patch;
 if (CaseMode === "binary") Files[0].filename = "re/Decoding/Example.f3d";
 if (CaseMode === "binary-rename")
@@ -124,7 +150,13 @@ const Github = {
         return {
           data: {
             content: Buffer.from(
-              JSON.stringify(CaseMode === "invalid" ? { Version: 2 } : Policy),
+              JSON.stringify(
+                CaseMode === "invalid"
+                  ? { Version: 2 }
+                  : Request.path === ".github/DecodingResearch.json"
+                    ? require("../../../.github/DecodingResearch.json")
+                    : Policy,
+              ),
             ).toString("base64"),
           },
         };
@@ -146,7 +178,11 @@ const Github = {
   },
 };
 (async () => {
-  const Research = await (PrMode ? IsResearchPr : IsResearch)(Github, Context);
+  const Scope = await SelectResearch(Github, Context);
+  const Research = PrMode
+    ? await IsResearchPr(Github, Context)
+    : Scope !== "full";
+  process.stdout.write(`scope=${Scope}\n`);
   process.stdout.write(`research=${Research}\n`);
   await SetPhase({
     github: Github,
@@ -158,7 +194,7 @@ const Github = {
       },
     },
   });
-  const Workflows = CiWorkflows(false, false, false, Research);
+  const Workflows = CiWorkflows(false, false, false, Scope);
   const Queue = Workflows.get(".github/workflows/MergeQueue.yml");
   const PullWorkflows = CiWorkflows(true);
   const PullCodeql = PullWorkflows.get(
@@ -172,11 +208,12 @@ const Github = {
   )
     throw new Error("CodeQL must gate PRs and skip duplicate queue analysis");
   if (
-    Research &&
+    Scope !== "full" &&
     (!Queue.required.includes("Decoding research checks") ||
       Queue.skip.includes("Merge queue acceptance") ||
-      !Queue.required.includes("Bandit") ||
-      !Queue.required.includes("Run the complete test suite") ||
+      Queue.required.includes("Bandit") !== (Scope === "research") ||
+      Queue.required.includes("Run the complete test suite") !==
+        (Scope === "research") ||
       !Workflows.get(".github/workflows/PythonQuality.yml").required.includes(
         "Pyright",
       ) ||
@@ -189,7 +226,7 @@ const Github = {
   )
     throw new Error("Invalid research requirements");
   if (
-    !Research &&
+    Scope === "full" &&
     (!Queue.required.includes("Bandit") ||
       !Queue.skip.includes("Decoding research checks"))
   )
