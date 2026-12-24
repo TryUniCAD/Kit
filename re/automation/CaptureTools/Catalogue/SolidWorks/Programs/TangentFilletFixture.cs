@@ -17,35 +17,52 @@ public sealed partial class SolidWorksCapture
     {
         public readonly double Width, Height, Depth, Corner, Radius, ExitAngle, ExitDrop;
         public readonly string Schema;
-        public bool IsBoundary { get { return Schema == TangentBoundarySchema; } }
+        public readonly bool IsBoundary;
         public readonly double[][] Profile;
-        public TangentFixturePlan(Dictionary<string,object> Request)
+
+        public TangentFixturePlan(string schema,bool isBoundary,double width,double height,double depth,
+                                  double corner,double radius,double exitAngle,double exitDrop)
         {
-            Schema=TextValue(Request,"schema");
-            Check(Request.Count == (IsBoundary ? 8 : 7) && (Schema == TangentFixtureSchema || IsBoundary)
-                && TextValue(Request,"role") == "native-switch-challenge", "Unexpected tangent fixture request");
-            Width = Millimetres(Request,"width_mm");
-            Height = Millimetres(Request,"height_mm");
-            Depth = Millimetres(Request,"depth_mm");
-            Corner = Millimetres(Request,"corner_radius_mm");
-            Radius = Millimetres(Request,"fillet_radius_mm");
-            Check(Width>=.025 && Width<=.100 && Height>=.020 && Height<=.100 && Depth>=.008 && Depth<=.050
-                && Corner>=.004 && Corner<=Math.Min(Width,Height)/3
-                && Radius>=.0005 && Radius<=Math.Min(Corner/3,Depth/4),"Tangent fixture dimensions are outside the bounded domain");
-            ExitAngle=TangentBoundaryAngle(Request,Schema);
-            ExitDrop=(Width-Corner)*Math.Tan(ExitAngle*Math.PI/180);
-            Check(Height-ExitDrop>=Math.Max(Corner,3*Radius),"Tangent boundary continuation has insufficient clearance");
-            Profile = new[]{Vector(0,0,0), Vector(Width,0,0), Vector(Width,Height-Corner,0),
-                            Vector(Width-Corner,Height,0), Vector(0,Height-ExitDrop,0)};
+            Schema=schema;
+            IsBoundary=isBoundary;
+            Width=width;
+            Height=height;
+            Depth=depth;
+            Corner=corner;
+            Radius=radius;
+            ExitAngle=exitAngle;
+            ExitDrop=exitDrop;
+            Profile = new[]{new[]{0d,0d,0d}, new[]{Width,0d,0d}, new[]{Width,Height-Corner,0d},
+                            new[]{Width-Corner,Height,0d}, new[]{0d,Height-ExitDrop,0d}};
         }
-        public double[] ArcCenter(double Z) { return Vector(Width-Corner,Height-Corner,Z); }
+        public double[] ArcCenter(double Z) { return new[]{Width-Corner,Height-Corner,Z}; }
         public double[] ArcMidpoint()
         {
             double Shift = Corner / Math.Sqrt(2);
-            return Vector(Width-Corner+Shift,Height-Corner+Shift,0);
+            return new[]{Width-Corner+Shift,Height-Corner+Shift,0d};
         }
-        public double[] Top(int Index) { return Vector(Profile[Index][0],Profile[Index][1],Depth); }
+        public double[] Top(int Index) { return new[]{Profile[Index][0],Profile[Index][1],Depth}; }
         public double SeedVolume() { return (Width*Height - Corner*Corner*(1-Math.PI/4) - (Width-Corner)*ExitDrop/2)*Depth*1e9; }
+    }
+
+    static TangentFixturePlan ParseTangentFixture(Dictionary<string,object> Request)
+    {
+        var Schema=TextValue(Request,"schema");
+        bool IsBoundary=Schema==TangentBoundarySchema;
+        Check(Request.Count == (IsBoundary ? 8 : 7) && (Schema == TangentFixtureSchema || IsBoundary)
+            && TextValue(Request,"role") == "native-switch-challenge", "Unexpected tangent fixture request");
+        var Width = Millimetres(Request,"width_mm");
+        var Height = Millimetres(Request,"height_mm");
+        var Depth = Millimetres(Request,"depth_mm");
+        var Corner = Millimetres(Request,"corner_radius_mm");
+        var Radius = Millimetres(Request,"fillet_radius_mm");
+        Check(Width>=.025 && Width<=.100 && Height>=.020 && Height<=.100 && Depth>=.008 && Depth<=.050
+            && Corner>=.004 && Corner<=Math.Min(Width,Height)/3
+            && Radius>=.0005 && Radius<=Math.Min(Corner/3,Depth/4),"Tangent fixture dimensions are outside the bounded domain");
+        var ExitAngle=TangentBoundaryAngle(Request,Schema);
+        var ExitDrop=(Width-Corner)*Math.Tan(ExitAngle*Math.PI/180);
+        Check(Height-ExitDrop>=Math.Max(Corner,3*Radius),"Tangent boundary continuation has insufficient clearance");
+        return new TangentFixturePlan(Schema,IsBoundary,Width,Height,Depth,Corner,Radius,ExitAngle,ExitDrop);
     }
 
     public static string PrepareTangentFilletFixture(string RequestPath)
@@ -66,7 +83,7 @@ public sealed partial class SolidWorksCapture
         Check(Path.IsPathRooted(RequestPath) && File.Exists(RequestPath),"Tangent fixture requires an absolute request file");
         var Canonical=SketchOutputPaths.Child(Path.GetDirectoryName(RequestPath),Path.GetFileName(RequestPath));
         Pin=Hash(Canonical);
-        var Plan=new TangentFixturePlan(Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(Canonical)));
+        var Plan=ParseTangentFixture(Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(Canonical)));
         Check(Hash(Canonical)==Pin,"Tangent fixture request changed while reading");
         return Plan;
     }
