@@ -16,7 +16,7 @@ public sealed partial class SolidWorksCapture
 
     static ISketchPoint OrderPoint(ISketchSegment Segment,bool End,bool Reverse)
     {
-        var Line=(ISketchLine)Segment;
+        var Line=NativeCast<ISketchLine>(Segment);
         return End!=Reverse?Line.IGetEndPoint2():Line.IGetStartPoint2();
     }
 
@@ -44,8 +44,8 @@ public sealed partial class SolidWorksCapture
                     Edges[Index]=Edge;
                     Calls.Add(Row("logical_edge",Index,"call","ISketchManager.CreateLine","arguments_m",Start.Concat(End).ToArray()));
                     Identities.Add(Row("logical_edge",Index,"returned_entity",IdentityEntity(Document,Edge),
-                        "returned_start",IdentityEntity(Document,((ISketchLine)Edge).IGetStartPoint2()),
-                        "returned_end",IdentityEntity(Document,((ISketchLine)Edge).IGetEndPoint2())));
+                        "returned_start",IdentityEntity(Document,NativeCast<ISketchLine>(Edge).IGetStartPoint2()),
+                        "returned_end",IdentityEntity(Document,NativeCast<ISketchLine>(Edge).IGetEndPoint2())));
                 }
             } finally { Manager.AddToDB=Prior; }
             Check(!Manager.AddToDB,"Constraint authoring requires normal inference mode");
