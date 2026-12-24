@@ -35,3 +35,4 @@ const github = {
     },
   },
 };
+module.exports = { context, github };

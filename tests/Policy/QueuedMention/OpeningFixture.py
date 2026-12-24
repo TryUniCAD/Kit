@@ -1,8 +1,9 @@
 import json as JsonTools
 import os as OsTools
-import subprocess as ProcessTools
 import sys as SysTools
 from pathlib import Path
+
+from tests.Policy.QueuedMention.StageOpening import StageOpening
 
 
 # the real collector must read the opening diff without checking out proposed policy or using network access
@@ -38,42 +39,7 @@ def OpeningFixture(WorkPath: Path) -> dict[str, str]:
         "GITHUB_TOKEN": "",
     }
 
-    # local origins exercise immutable fetches without giving proposed files access to a hosted runner
-    def RunGit(*Arguments: str) -> str:
-        return ProcessTools.run(
-            ["git", *Arguments],
-            cwd=WorkPath,
-            env=Settings,
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=15,
-        ).stdout.strip()
-
-    _ = RunGit("init", "-q", "--initial-branch=fix/opening-review-fixture")
-    _ = RunGit("config", "user.name", "Review fixture")
-    _ = RunGit("config", "user.email", "review@example.invalid")
-    _ = RunGit("remote", "add", "origin", ".")
-    for FileName in (
-        "AGENTS.md",
-        "Roadmap.md",
-        ".agents/skills/standard-pr-practice/SKILL.md",
-        "Documentation/Planning/Generated/Tasks.md",
-        "Documentation/Planning/Generated/Deliveries.md",
-        "Documentation/Reference/Operations/CadSuccessCriteria.md",
-    ):
-        FilePath = WorkPath / FileName
-        FilePath.parent.mkdir(parents=True, exist_ok=True)
-        _ = FilePath.write_text("Only administrators may authorize merges.\n")
-    _ = RunGit("add", "AGENTS.md", "Roadmap.md", ".agents", "Documentation")
-    _ = RunGit("commit", "-qm", "base")
-    BaseSha = RunGit("rev-parse", "HEAD")
-    _ = (WorkPath / "AGENTS.md").write_text(
-        "Merge authorization has a separate owner.\n"
-    )
-    _ = RunGit("commit", "-qam", "proposal")
-    HeadSha = RunGit("rev-parse", "HEAD")
-    _ = RunGit("checkout", "--detach", BaseSha)
+    BaseSha, HeadSha = StageOpening(WorkPath, Settings)
     Settings["GITHUB_SHA"] = BaseSha
     Repository = {"full_name": "example/repository", "id": 1, "default_branch": "main"}
     PullData = {

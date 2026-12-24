@@ -26,9 +26,13 @@ The [observed finding on PR 611](../../../Gotchas/Review/Admission/MergeAuthorit
 The opening workflow requires deployment on the default branch. The signed mention service requires a separate Worker deployment.
 Existing PRs receive no retroactive opening event.
 
-The local process suite passed 191 checks with recorded GitHub responses and no live account.
+The local process suite passed 193 checks with recorded GitHub responses and no live account.
 The [opening scenario](../../../../tests/Policy/QueuedMention/OpeningProcessTests.py) ran the actual dispatch script,
 admission, queue reload, immutable Git collection and receipt selection against a fork fixture.
 The [publisher scenarios](../../../../tests/Policy/ReviewPublication/ApprovalProcessTests.py) covered approval without a mention, rejection of a changed source, and blocking findings.
 Nine isolated webhook scenarios also exercised signed deliveries, live comment checks and dispatch with a simulated GitHub transport.
 Hosted dispatch and a live verdict on the new policy remain unverified until rollout.
+
+The [planning register limit](../../../Gotchas/Review/Context/PlanningRegisterSize.md) surfaced during compatibility checks.
+Earlier repair and verification records now live in [reviewer history](../../../Planning/Evidence/ReviewerHistory.json).
+Restoring those fields under their original task IDs reproduced every value in the previous register.

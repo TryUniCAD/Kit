@@ -2,8 +2,8 @@ from pathlib import Path
 from re import DOTALL, MULTILINE, finditer
 
 
-# normal workflow sections expose policy edges while actionlint and zizmor validate full yaml semantics
-def CheckQueueFlow() -> None:
+# both entry points must stay limited to metadata before privileged jobs can start
+def CheckTriggers() -> None:
     RootPath = Path(__file__).resolve().parents[3]
     Workflow = (RootPath / ".github/workflows/AccountReview.yml").read_text()
     Dispatcher = (RootPath / ".github/workflows/ReviewRequest.yml").read_text()
@@ -20,6 +20,12 @@ def CheckQueueFlow() -> None:
     assert "inputs.comment == '' && inputs.opening != ''" in Workflow
     assert "github.run_attempt == 1" in Workflow
     assert "github.event.pull_request.head" not in Workflow
+
+
+# normal workflow sections expose policy edges while actionlint and zizmor validate full yaml semantics
+def CheckQueueFlow() -> None:
+    RootPath = Path(__file__).resolve().parents[3]
+    Workflow = (RootPath / ".github/workflows/AccountReview.yml").read_text()
     JobMaps = {
         MatchData[1]: MatchData[2]
         for MatchData in finditer(

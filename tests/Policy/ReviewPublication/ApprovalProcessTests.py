@@ -69,6 +69,11 @@ def CheckApproval(CaseName: str) -> None:
     )
     Message = str(Reviews[0]["body"])
     Output = cast(dict[str, str], Checks[0]["output"])
+    VerifyMessage(CaseName, Message, Output)
+
+
+# matching explanations and native receipts must survive both opening and mention publication
+def VerifyMessage(CaseName: str, Message: str, Output: dict[str, str]) -> None:
     assert Output["summary"] == Message
     assert Output["title"] in Message
     assert Message.endswith("\n\nReview snapshot: review:process-fixture")
