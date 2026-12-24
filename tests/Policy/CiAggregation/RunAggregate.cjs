@@ -45,7 +45,7 @@ const Github = {
     repos: {
       listCommitStatusesForRef: "listCommitStatusesForRef",
       getContent: async () => {
-        if (!process.argv[2].startsWith("queue-research"))
+        if (!process.argv[2].includes("research"))
           throw Object.assign(new Error("No research policy"), { status: 404 });
         return {
           data: {

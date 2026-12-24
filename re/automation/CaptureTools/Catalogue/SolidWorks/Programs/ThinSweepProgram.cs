@@ -25,8 +25,8 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null
             && TextValue(Program,"recipe_sha256")=="c9165b5edc9467422c578af1af3d3de21587fadeb4dff13a8d7e45400c712d18"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="sweep_lines" && NumberValue(Profile,"profile_length_mm")==10 && NumberValue(Profile,"path_length_mm")==30
-            && Op.Count==4 && NumberValue(Op,"thickness_mm")==1 && TextValue(Op,"kind")=="thin_sweep" && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="ThinSweepFeature"
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sweep_lines" && NumberValue(Profile,"profile_length_mm").Equals(10) && NumberValue(Profile,"path_length_mm").Equals(30)
+            && Op.Count==4 && NumberValue(Op,"thickness_mm").Equals(1) && TextValue(Op,"kind")=="thin_sweep" && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="ThinSweepFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid thin sweep contract");
     }
     void ThinSweepBuild(IModelDoc2 Document)

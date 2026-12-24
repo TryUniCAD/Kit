@@ -20,7 +20,9 @@ public sealed partial class SolidWorksCapture
         Func<int> Count=()=>Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Count(Relation=>Relation.GetRelationType()==Kind);
         var Before=Count();
         var Document=app.IActiveDoc2; var Name=Enum.GetName(typeof(SolidWorks.Interop.swconst.swConstraintType_e),Kind);
-        Check(Name!=null,"Name native relation "+Kind);
+        string NameStep="Name native relation "+Kind;
+        if(Name==null) throw new InvalidOperationException(NameStep);
+        LastStep=NameStep;
         Document.ClearSelection2(true);
         foreach(var Entity in Entities) Check(Entity is IEntity?((IEntity)Entity).Select4(true,null):Entity is ISketchSegment?((ISketchSegment)Entity).Select4(true,null):((ISketchPoint)Entity).Select4(true,null),"Select native relation operand");
         Document.SketchAddConstraints(Name.Replace("swConstraintType_","sg"));

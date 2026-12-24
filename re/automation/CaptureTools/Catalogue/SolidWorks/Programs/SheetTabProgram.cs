@@ -26,7 +26,7 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")=="4b241c0f592d81645068daf3119db9ef19ad3536d2bb2e948392455dd3aee7d1"
             && Seed.Count==2 && TextValue(Seed,"kind")=="sheet" && TextValue(Seed,"source_sha256")=="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad"
-            && Profile.Count==4 && TextValue(Profile,"kind")=="sheet_tab_rectangle" && NumberValue(Profile,"width_mm")==10 && NumberValue(Profile,"height_mm")==10
+            && Profile.Count==4 && TextValue(Profile,"kind")=="sheet_tab_rectangle" && NumberValue(Profile,"width_mm").Equals(10) && NumberValue(Profile,"height_mm").Equals(10)
             && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{40.0,5.0,1.0})
             && Op.Count==3 && TextValue(Op,"kind")=="sheet_tab" && TextValue(Op,"effect")=="adds" && TextValue(Op,"feature_name")=="RecipeFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid sheet tab contract");

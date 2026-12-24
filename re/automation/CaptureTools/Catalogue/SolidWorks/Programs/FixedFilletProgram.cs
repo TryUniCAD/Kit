@@ -54,7 +54,8 @@ public sealed partial class SolidWorksCapture
         if(Method=="asymmetric") Data.DefaultDistance=.004;
         Data.PropagateToTangentFaces=false; Data.OverflowType=0;
         var Feature=Document.FeatureManager.CreateFeature(Data) as IFeature;
-        Check(Feature!=null && Feature.GetTypeName2()=="Fillet" && Feature.GetDefinition() is ISimpleFilletFeatureData2,"Create typed fixed fillet feature");
+        if(Feature==null) throw new InvalidOperationException("Create typed fixed fillet feature");
+        Check(Feature.GetTypeName2()=="Fillet" && Feature.GetDefinition() is ISimpleFilletFeatureData2,"Create typed fixed fillet feature");
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
 

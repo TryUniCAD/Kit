@@ -25,7 +25,7 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")=="e6907e69d421713f78b3e9069dfd3868c31c4748b5f13d0c70b1bacbcdc49a89"
             && Seed.Count==2 && TextValue(Seed,"kind")=="block" && TextValue(Seed,"source_sha256")=="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="sweep_cut_circle" && NumberValue(Profile,"diameter_mm")==4 && NumberValue(Profile,"path_length_mm")==40
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sweep_cut_circle" && NumberValue(Profile,"diameter_mm").Equals(4) && NumberValue(Profile,"path_length_mm").Equals(40)
             && Op.Count==3 && TextValue(Op,"kind")=="cut_sweep" && TextValue(Op,"effect")=="removes" && TextValue(Op,"feature_name")=="CutSweepFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid cut sweep contract");
     }

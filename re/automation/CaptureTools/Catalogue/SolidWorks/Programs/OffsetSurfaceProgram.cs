@@ -26,14 +26,14 @@ public sealed partial class SolidWorksCapture
         Check(Distance>=5 && Distance<=8 && Program["schema"] is int && (int)Program["schema"]==1
             && TextValue(Program,"recipe_sha256")=="435940b3922c4fd6e924241d39cf7c3146229f317834fca32e4448cfbc2fbbc6"
             && Seed.Count==2 && TextValue(Seed,"kind")=="surface" && TextValue(Seed,"source_sha256")=="f9c04e866725bb469511ba3d2648f66933e3c07590ee8d0a96124d2d32f2a164"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==4 && TextValue(Op,"kind")=="offset_surface" && NumberValue(Op,"distance_mm")==Distance
+            && Profile.Count==3 && TextValue(Profile,"kind")=="rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
+            && Op.Count==4 && TextValue(Op,"kind")=="offset_surface" && NumberValue(Op,"distance_mm").Equals(Distance)
             && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="OffsetSurfaceFeature"
             && Bindings.Count==1 && Binding.Count==2 && TextValue(Binding,"owner")=="OffsetSurfaceFeature" && TextValue(Binding,"field")=="surface.distance","Invalid offset surface contract");
         if(!Complete) return;
         var Edits=Array(Program["edits"]); Check(Edits.Length==1 && Array(Program["variants"]).Length==0,"Invalid offset surface edit roster");
         var Edit=MapValue(Edits[0]); double Other=NumberValue(Edit,"value"); var Params=MapValue(Edit["parameters"]);
-        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="distance_mm" && Params.Count==1 && NumberValue(Params,"distance_mm")==Other && Other>=5 && Other<=8 && Other!=Distance,"Invalid offset surface distance edit");
+        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="distance_mm" && Params.Count==1 && NumberValue(Params,"distance_mm").Equals(Other) && Other>=5 && Other<=8 && !Other.Equals(Distance),"Invalid offset surface distance edit");
         CheckOffsetSurfaceProgram(MapValue(Edit["program"]),Other,false);
     }
     static void CheckOffsetSurfaceCase(Dictionary<string,object> Case)
@@ -50,7 +50,8 @@ public sealed partial class SolidWorksCapture
         var Profile=Features(Document).Single(Item=>Item.Name=="SurfaceProfile"); Profile.Name="SeedProfile";
         var Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(1,false)).Cast<IBody2>().Single();
         var Face=Array(Body.GetFaces()).Cast<IFace2>().Single(); var Normal=Face.Normal as double[];
-        Check(Normal!=null && Normal.Length==3 && Math.Abs(Normal[0])<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Math.Abs(Normal[2])-1)<1e-8,"Seed surface normal differs");
+        if(Normal==null) throw new InvalidOperationException("Seed surface normal differs");
+        Check(Normal.Length==3 && Math.Abs(Normal[0])<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Math.Abs(Normal[2])-1)<1e-8,"Seed surface normal differs");
         var Before=new HashSet<string>(Features(Document).Select(Item=>Item.Name)); Document.ClearSelection2(true);
         Check(NativeCast<IEntity>(Face).Select4(false,null),"Select exact seed surface face");
         Document.InsertOffsetSurface(NumberValue(MapValue(Program["operation"]),"distance_mm")*.001,Normal[2]<0); Rebuild(Document);

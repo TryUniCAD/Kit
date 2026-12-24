@@ -26,8 +26,8 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")=="62cbdd7a39bedda7ea2d516304d8228f213a7b2d637707528d853fe0721f95ce"
             && Seed.Count==2 && TextValue(Seed,"kind")=="sheet" && TextValue(Seed,"source_sha256")=="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==4 && TextValue(Op,"kind")=="sheet_cross_break" && NumberValue(Op,"angle_deg")==1 && TextValue(Op,"effect")=="keeps" && TextValue(Op,"feature_name")=="CrossBreakFeature"
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
+            && Op.Count==4 && TextValue(Op,"kind")=="sheet_cross_break" && NumberValue(Op,"angle_deg").Equals(1) && TextValue(Op,"effect")=="keeps" && TextValue(Op,"feature_name")=="CrossBreakFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid cross-break contract");
     }
     void SheetCrossBreakBuild(IModelDoc2 Document)

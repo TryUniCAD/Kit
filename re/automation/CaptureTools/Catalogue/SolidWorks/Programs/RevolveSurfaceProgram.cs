@@ -25,8 +25,8 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null
             && TextValue(Program,"recipe_sha256")=="60fcafbc291baaf34831b1e5985ebdbf4ea3406f36e8fec228182c382c0edbb5"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="radial_line" && NumberValue(Profile,"radius_mm")==10 && NumberValue(Profile,"height_mm")==10
-            && Op.Count==4 && TextValue(Op,"kind")=="revolve_surface" && NumberValue(Op,"angle_deg")==360
+            && Profile.Count==3 && TextValue(Profile,"kind")=="radial_line" && NumberValue(Profile,"radius_mm").Equals(10) && NumberValue(Profile,"height_mm").Equals(10)
+            && Op.Count==4 && TextValue(Op,"kind")=="revolve_surface" && NumberValue(Op,"angle_deg").Equals(360)
             && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="RevolvedSurfaceFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid revolved surface contract");
     }

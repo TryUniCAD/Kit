@@ -194,7 +194,9 @@ public sealed partial class SolidWorksCapture
         if(!Cut) Definition.Merge=Merge;
         IFeature Added=Manager.CreateFeature(Definition);
         var NewTypes=Features(Document).Where(Feature=>!Before.Contains(Feature.Name)).Select(Feature=>Feature.GetTypeName2()).ToArray();
-        Check(Added!=null,"Sweep insert returned null, new types "+string.Join(",",NewTypes)+": "+Call);
+        string AddedStep="Sweep insert returned null, new types "+string.Join(",",NewTypes)+": "+Call;
+        if(Added==null) throw new InvalidOperationException(AddedStep);
+        LastStep=AddedStep;
         Check(Added.GetTypeName2()==(Cut?"SweepCut":"Sweep"),
             "Sweep returned type "+Added.GetTypeName2()+", new types "+string.Join(",",NewTypes)+": "+Call);
         Added.Name=Name;

@@ -27,7 +27,7 @@ public sealed partial class SolidWorksCapture
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")== (Fold?"ff656fd708afdfba43f06cc3f54e5e5c66efb956de05baf3a9b94a8862818c4b":"0728b7815baeb00c6765d2988942cccef94e0a670cb1aa4861402166eb282c3c")
             && Seed.Count==3 && TextValue(Seed,"kind")=="edge_flange" && TextValue(Seed,"source_sha256")=="ef589b8dc8116088f7d9ee10466555a0e8249669aa22b5e45802d30b3918e893"
             && TextValue(Seed,"sheet_sha256")=="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
             && Op.Count==4 && TextValue(Op,"kind")=="sheet_fold_operation" && TextValue(Op,"mode")== (Fold?"fold":"unfold") && TextValue(Op,"effect")=="none"
             && TextValue(Op,"feature_name")== (Fold?"FoldFeature":"UnfoldFeature") && MapValue(Program["bindings"]).Count==0
             && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid sheet fold contract");
@@ -70,7 +70,9 @@ public sealed partial class SolidWorksCapture
         var Reading=SheetEdgeFlangeMeasure(Document,Label);
         var Top=ReferenceFace(Document,new[]{0.0,0,1});
         Reading["unfold_outline"]=Row("area_mm2",Top.GetArea()*1e6,"edges",Array(Top.GetEdges()).Cast<IEdge>().Select(Edge=> {
-            var Ends=FilletEndpoints(Edge); Check(Ends!=null,"Unfold outline must have linear edges");
+            var Ends=FilletEndpoints(Edge); string EndsStep="Unfold outline must have linear edges";
+            if(Ends==null) throw new InvalidOperationException(EndsStep);
+            LastStep=EndsStep;
             return Ends.Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray();
         }).ToArray());
         Reading["unfold"]=SheetFoldReading(Document,"UnfoldFeature"); return Reading;

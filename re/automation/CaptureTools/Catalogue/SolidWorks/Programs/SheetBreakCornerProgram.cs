@@ -26,14 +26,14 @@ public sealed partial class SolidWorksCapture
         Check(Distance>=4 && Distance<=5 && Program["schema"] is int && (int)Program["schema"]==1
             && TextValue(Program,"recipe_sha256")=="c2fbc3d64adb09c2f8e426923fe0d96f5b478554cf458288cd14fc21855fd2d5"
             && Seed.Count==2 && TextValue(Seed,"kind")=="sheet" && TextValue(Seed,"source_sha256")=="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==4 && TextValue(Op,"kind")=="sheet_break_corner" && NumberValue(Op,"distance_mm")==Distance
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
+            && Op.Count==4 && TextValue(Op,"kind")=="sheet_break_corner" && NumberValue(Op,"distance_mm").Equals(Distance)
             && TextValue(Op,"effect")=="removes" && TextValue(Op,"feature_name")=="BreakCornerFeature"
             && Bindings.Count==1 && Binding.Count==2 && TextValue(Binding,"owner")=="BreakCornerFeature" && TextValue(Binding,"field")=="corner.distance","Invalid break corner contract");
         if(!Complete) return;
         var Edits=Array(Program["edits"]); Check(Edits.Length==1 && Array(Program["variants"]).Length==0,"Invalid break corner edit roster");
         var Edit=MapValue(Edits[0]); double Other=NumberValue(Edit,"value"); var Params=MapValue(Edit["parameters"]);
-        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="distance_mm" && Params.Count==1 && NumberValue(Params,"distance_mm")==Other && Other>=4 && Other<=5 && Other!=Distance,"Invalid break corner edit");
+        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="distance_mm" && Params.Count==1 && NumberValue(Params,"distance_mm").Equals(Other) && Other>=4 && Other<=5 && !Other.Equals(Distance),"Invalid break corner edit");
         CheckSheetBreakCornerProgram(MapValue(Edit["program"]),Other,false);
     }
     static void CheckSheetBreakCornerCase(Dictionary<string,object> Case)
