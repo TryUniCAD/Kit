@@ -124,7 +124,7 @@ gh pr merge 123 --repo base-owner/base-repo --squash --match-head-commit verifie
 gh api repos/base-owner/base-repo/pulls/123
 ```
 
-The REST merge endpoint accepts `sha` as the expected PR head; never omit this guard when using that endpoint. Refresh head/base and gate evidence before the action and reverify on any mismatch. On a branch requiring a merge queue, `gh pr merge` enrolls a ready PR without requiring a merge strategy; verify the queue's supported path and follow merge-group checks until GitHub reports the PR merged. Queue enrollment and merging require an explicit request from a verified repository administrator. An admin override must never bypass pending or failing merge-group acceptance; follow the administrator-requested merge exception only for independently established remaining protections. Read back `merged`, `merge_commit_sha`, and `base.ref`; an accepted request or queue entry is not completion.
+The REST merge endpoint accepts `sha` as the expected PR head; never omit this guard when using that endpoint. Refresh head/base and gate evidence before the action and reverify on any mismatch. On a branch requiring a merge queue, `gh pr merge` enrolls a ready PR without requiring a merge strategy; verify the queue's supported path and follow merge-group checks until GitHub reports the PR merged. Queue enrollment and merging require an explicit request from a user with verified repository merge permission. Never use an admin override or bypass pending or failing merge-group acceptance. Read back `merged`, `merge_commit_sha`, and `base.ref`; an accepted request or queue entry is not completion.
 
 ## Official references
 

@@ -20,7 +20,7 @@ Never invoke removed reviewers or slash commands.
 Every configured reviewer must pass its native
 reports and submit an actual current-head `APPROVED` review before the PR is
 ready. Only an explicit
-request from a verified repository administrator authorizes agent queue
+request from a user with verified repository merge permission authorizes agent queue
 enrollment, auto-merge, or merging.
 
 See [merge queue operations](../MergeQueue.md) for CI phases and activation.

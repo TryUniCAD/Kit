@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-24",
-  "MainRevision": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
+  "MainRevision": "33792c40b295b96203aa8bff2c460995d7cc0b28",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2682,7 +2682,7 @@
       "ExternalResource": "None",
       "Branch": "fix/review-eligibility-20261224-2115",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/765",
-      "Verification": "PR 611 head 848c116b3878a89f0454720916f97c1fe476a6de received merge policy finding 6500901522. On a6c1fed88cbf791cf2afefef5a9a988853d9ae40, 191 isolated checks and nine simulated webhook scenarios passed. On 46bac1d528e37c988b7e7daff6f69e60e7064238, both required checks passed but protected run 51672552377 stopped at catalog HTTP 503 before assessment. See Documentation/Changes/Review/Runtime/OfflineReviewCatalog.md for the isolated startup checks. Protected run 51675866974 approved 366c63b533c78a32cc6b18b189bb20f844e8f22e after selecting 18 of 68 diffs. The isolated replay supplied all 39 code, workflow and test diffs. See Documentation/Changes/Review/Runtime/AdaptiveReviewDepth.md for effort and transport checks. Approved head 5c650bcb3e92cf5d1ebca2b2d710ff3107e5c8b5 failed queue security on d8995735906ef2ea357c61368df271844a8f360d. See Documentation/Changes/Ci/Security/ReviewerQueueDependencies.md.",
+      "Verification": "PR 611 head 848c116b3878a89f0454720916f97c1fe476a6de received merge policy finding 6500901522. On a6c1fed88cbf791cf2afefef5a9a988853d9ae40, 191 isolated checks and nine simulated webhook scenarios passed. On 46bac1d528e37c988b7e7daff6f69e60e7064238, both required checks passed but protected run 51672552377 stopped at catalog HTTP 503 before assessment. See Documentation/Changes/Review/Runtime/OfflineReviewCatalog.md for the isolated startup checks. Protected run 51675866974 approved 366c63b533c78a32cc6b18b189bb20f844e8f22e after selecting 18 of 68 diffs. The isolated replay supplied all 39 code, workflow and test diffs. See Documentation/Changes/Review/Runtime/AdaptiveReviewDepth.md for effort and transport checks. Approved head 5c650bcb3e92cf5d1ebca2b2d710ff3107e5c8b5 failed queue security on d8995735906ef2ea357c61368df271844a8f360d. Isolated scanners passed on the code in 65037de62450a592dfb6492787793de1bc759705. See Documentation/Changes/Ci/Security/ReviewerQueueDependencies.md.",
       "Source": "Documentation/Changes/Review/Admission/OpeningReview.md",
       "Exit": "Verify opening and mention reviews, immutable fork input, approval independent of merge authority and one bounded pass with medium reasoning for high-risk changes and low otherwise. Confirm on the protected default branch.",
       "Blocker": "OSV and Scorecard require new queue evidence. Project access is unavailable and GitHub denied native PR assignment. Live verification requires default branch rollout and deployment of the signed webhook."
