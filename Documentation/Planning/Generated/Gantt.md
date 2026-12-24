@@ -218,6 +218,8 @@ flowchart LR
   SolidWorksNativeSemanticRepair --> SolidWorksCatalogueResident
   SavedEditReaderRepair["SavedEditReaderRepair: Repair native saved blind prism reader"]
   A14 --> SavedEditReaderRepair
+  DecodingDataCi["DecodingDataCi: Streamline decoding data checks and shard PR and queue CI"]
+  DecodingResearchCi --> DecodingDataCi
   DecodingResearchCi["DecodingResearchCi: Research artifact checks with full candidate acceptance"]
   CadCampaign20261204["CadCampaign20261204: Multi-family SOLIDWORKS and Fusion deterministic decoding campaign"]
   A14 --> CadCampaign20261204

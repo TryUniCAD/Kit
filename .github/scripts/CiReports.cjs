@@ -1,5 +1,5 @@
 const Fs = require("node:fs");
-const { IsResearch } = require("./Research/SelectResearch.cjs");
+const { SelectResearch } = require("./Research/SelectResearch.cjs");
 const { CiWorkflows } = require("./CiAllowlist.cjs");
 
 async function ReadReports(Github, Context, Refs, Workflows, Gate) {
@@ -335,6 +335,7 @@ async function Aggregate({
   const IsPull = ["pull_request", "pull_request_target"].includes(
     Context.eventName,
   );
+  const Scope = await SelectResearch(Github, Context);
   const ReportMerge = IsPull ? await PullMergeRef(Github, Context) : null;
   const Refs = IsPull
     ? [
@@ -346,7 +347,7 @@ async function Aggregate({
     IsPull,
     false,
     Context.payload.action === "opened",
-    await IsResearch(Github, Context),
+    Scope,
   );
   if (IsPull && CodeqlResearch !== null) {
     if (!["true", "false"].includes(CodeqlResearch))
