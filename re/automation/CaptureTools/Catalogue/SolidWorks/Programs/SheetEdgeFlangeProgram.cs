@@ -32,8 +32,8 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")=="ef589b8dc8116088f7d9ee10466555a0e8249669aa22b5e45802d30b3918e893"
             && Seed.Count==2 && TextValue(Seed,"kind")=="sheet" && TextValue(Seed,"source_sha256")=="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==5 && TextValue(Op,"kind")=="sheet_edge_flange" && NumberValue(Op,"angle_deg")==90 && NumberValue(Op,"length_mm")==10
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
+            && Op.Count==5 && TextValue(Op,"kind")=="sheet_edge_flange" && NumberValue(Op,"angle_deg").Equals(90) && NumberValue(Op,"length_mm").Equals(10)
             && TextValue(Op,"effect")=="adds" && TextValue(Op,"feature_name")=="EdgeFlangeFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid edge flange contract");
     }
@@ -48,14 +48,13 @@ public sealed partial class SolidWorksCapture
                 (FilletPoint(Ends[1],new[]{0.0,.020,.001}) && FilletPoint(Ends[0],new[]{.040,.020,.001})));
         }).ToArray();
         Check(Edges.Length==1,"Select unique full seed edge");
-        string Stage="create_definition";
+        string Stage="edge_references";
         string Call=ProgramCall("IFeatureManager.CreateFeature","edge flange definition",
             "CreateDefinition",EdgeFlangeDefinition,"edges",Edges.Length,"edge_endpoints_m",FilletEndpoints(Edges[0]),"bend_angle_rad",Math.PI/2,
             "use_default_bend_radius",true,"offset_type",BlindFlangeOffset,"offset_distance_m",.010,"offset_dim_type",FlangeLengthOrigin,"position_type",FlangePosition,
             "use_position_offset",false,"use_default_bend_allowance",true,"use_default_bend_relief",true);
         IFeature Result=null;
         try {
-            Stage="edge_references";
             var EdgeReferences=Edges.Select(Edge=>Document.Extension.GetPersistReference3(Edge) as byte[]).ToArray();
             Check(EdgeReferences.All(Reference=>Reference!=null && Reference.Length>0),"Missing persistent flange edge reference");
             Stage="flange_sketch";
@@ -147,7 +146,9 @@ public sealed partial class SolidWorksCapture
         var Cylinders=new List<object>();
         foreach(var Face in Array(Body.GetFaces()).Cast<IFace2>()) {
             var Surface=Face.GetSurface() as ISurface; if(Surface==null || !Surface.IsCylinder()) continue;
-            var Params=Surface.CylinderParams as double[]; Check(Params!=null && Params.Length>=7,"Incomplete bend cylinder");
+            var Params=Surface.CylinderParams as double[];
+            if(Params==null) throw new InvalidOperationException("Incomplete bend cylinder");
+            Check(Params.Length>=7,"Incomplete bend cylinder");
             Cylinders.Add(Row("axis_point_mm",Params.Take(3).Select(Value=>Value*1000).ToArray(),"axis_direction",Params.Skip(3).Take(3).ToArray(),"radius_mm",Params[6]*1000,"area_mm2",Face.GetArea()*1e6));
         }
         var Tree=Features(Document); var Owner=Tree.Single(Feature=>Feature.Name=="EdgeFlangeFeature");

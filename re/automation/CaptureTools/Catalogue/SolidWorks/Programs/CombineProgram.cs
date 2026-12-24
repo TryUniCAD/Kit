@@ -78,9 +78,11 @@ public sealed partial class SolidWorksCapture
         Check(Manager.GetSelectedObjectCount2(-1)==2 && Manager.GetSelectedObjectMark(1)==FirstMark
             && Manager.GetSelectedObjectMark(2)==2,"Combine selection marks differ: "+Call);
         var Feature=Document.FeatureManager.InsertCombineFeature(Code,null,null) as IFeature;
-        var Data=Feature==null?null:Feature.GetDefinition() as ICombineBodiesFeatureData;
-        Check(Feature!=null && Feature.GetTypeName2()=="CombineBodies" && Data!=null && Data.OperationType==Stored,
-            "Combine type or operation differs (returned "+(Feature==null?"null":Feature.GetTypeName2())+"): "+Call);
+        if(Feature==null) throw new InvalidOperationException("Combine type or operation differs (returned null): "+Call);
+        var Data=Feature.GetDefinition() as ICombineBodiesFeatureData;
+        if(Data==null) throw new InvalidOperationException("Combine type or operation differs (returned "+Feature.GetTypeName2()+"): "+Call);
+        Check(Feature.GetTypeName2()=="CombineBodies" && Data.OperationType==Stored,
+            "Combine type or operation differs (returned "+Feature.GetTypeName2()+"): "+Call);
         Check(Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access created combine operands: "+Call);
         try {
             var Tools=Array(Data.BodiesToCombine).Cast<IBody2>().Select(Body=>Body.Name).OrderBy(Name=>Name);

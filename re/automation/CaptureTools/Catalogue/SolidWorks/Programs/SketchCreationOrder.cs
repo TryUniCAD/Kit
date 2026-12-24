@@ -23,7 +23,7 @@ public sealed partial class SolidWorksCapture
     IModelDoc2 BuildCreationOrder(bool Second,bool Reverse,out object Plan,out object Returned)
     {
         IModelDoc2 Document=app.INewDocument2(template,0,0,0);
-        Check(Document!=null,"New independent creation-order part");
+        if(Document==null) throw new InvalidOperationException("New independent creation-order part");
         try {
             Units(Document,5);
             var Sketch=BeginSketch(Document,"XY",null);

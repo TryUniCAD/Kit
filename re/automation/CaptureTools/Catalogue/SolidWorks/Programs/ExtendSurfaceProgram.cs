@@ -26,14 +26,14 @@ public sealed partial class SolidWorksCapture
         Check(Distance>=10 && Distance<=20 && Program["schema"] is int && (int)Program["schema"]==1
             && TextValue(Program,"recipe_sha256")=="eb7c7e67af2e4e8d1e014c944698721496f0faf0965a9256699320d20048cd42"
             && Seed.Count==2 && TextValue(Seed,"kind")=="surface" && TextValue(Seed,"source_sha256")=="f9c04e866725bb469511ba3d2648f66933e3c07590ee8d0a96124d2d32f2a164"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==4 && TextValue(Op,"kind")=="extend_surface" && NumberValue(Op,"distance_mm")==Distance
+            && Profile.Count==3 && TextValue(Profile,"kind")=="rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
+            && Op.Count==4 && TextValue(Op,"kind")=="extend_surface" && NumberValue(Op,"distance_mm").Equals(Distance)
             && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="ExtendSurfaceFeature"
             && Bindings.Count==1 && Binding.Count==2 && TextValue(Binding,"owner")=="ExtendSurfaceFeature" && TextValue(Binding,"field")=="surface.distance","Invalid surface extension contract");
         if(!Complete) return;
         var Edits=Array(Program["edits"]); Check(Edits.Length==1 && Array(Program["variants"]).Length==0,"Invalid surface extension edit roster");
         var Edit=MapValue(Edits[0]); double Other=NumberValue(Edit,"value"); var Params=MapValue(Edit["parameters"]);
-        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="distance_mm" && Params.Count==1 && NumberValue(Params,"distance_mm")==Other && Other>=10 && Other<=20 && Other!=Distance,"Invalid surface extension distance edit");
+        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="distance_mm" && Params.Count==1 && NumberValue(Params,"distance_mm").Equals(Other) && Other>=10 && Other<=20 && !Other.Equals(Distance),"Invalid surface extension distance edit");
         CheckExtendSurfaceProgram(MapValue(Edit["program"]),Other,false);
     }
     static void CheckExtendSurfaceCase(Dictionary<string,object> Case)

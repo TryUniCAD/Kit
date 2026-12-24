@@ -25,8 +25,8 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null
             && TextValue(Program,"recipe_sha256")=="60fcafbc291baaf34831b1e5985ebdbf4ea3406f36e8fec228182c382c0edbb5"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="radial_line" && NumberValue(Profile,"radius_mm")==10 && NumberValue(Profile,"height_mm")==10
-            && Op.Count==4 && TextValue(Op,"kind")=="revolve_surface" && NumberValue(Op,"angle_deg")==360
+            && Profile.Count==3 && TextValue(Profile,"kind")=="radial_line" && NumberValue(Profile,"radius_mm").Equals(10) && NumberValue(Profile,"height_mm").Equals(10)
+            && Op.Count==4 && TextValue(Op,"kind")=="revolve_surface" && NumberValue(Op,"angle_deg").Equals(360)
             && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="RevolvedSurfaceFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid revolved surface contract");
     }
@@ -51,7 +51,9 @@ public sealed partial class SolidWorksCapture
         Check(Solids.Length==0 && Surfaces.Length==1,"Surface revolution requires one sheet body"); Reading["surface_body_count"]=1;
         var Body=Surfaces[0]; var Faces=Array(Body.GetFaces()).Cast<IFace2>().ToArray(); var Edges=Array(Body.GetEdges()).Cast<IEdge>().ToArray();
         Check(Faces.Length==1,"Revolved surface face count differs"); var Face=Faces[0]; var Cylinder=NativeCast<ISurface>(Face.GetSurface());
-        Check(Cylinder.IsCylinder(),"Revolved surface face must be cylindrical"); var Params=(double[])Cylinder.CylinderParams; Check(Params!=null && Params.Length>=7,"Cylinder parameters missing");
+        Check(Cylinder.IsCylinder(),"Revolved surface face must be cylindrical"); var Params=(double[])Cylinder.CylinderParams;
+        if(Params==null) throw new InvalidOperationException("Cylinder parameters missing");
+        Check(Params.Length>=7,"Cylinder parameters missing");
         var Tree=Features(Document); Reading["feature_tree"]=Tree.Select(Feature=> { bool Warning=false; int Error=Feature.GetErrorCode2(out Warning);
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
@@ -61,7 +63,8 @@ public sealed partial class SolidWorksCapture
             "axis_point_mm",Params.Take(3).Select(Value=>Value*1000).ToArray(),"axis_direction",Params.Skip(3).Take(3).ToArray(),"radius_mm",Params[6]*1000,
             "face_owner_equality",app.IsSame(Face.GetFeature(),Owner),
             "circles",Edges.Select(Edge=>new { Edge,Curve=NativeCast<ICurve>(Edge.GetCurve()) }).Where(Item=>Item.Curve.IsCircle()).Select(Item=> {
-                var Circle=(double[])Item.Curve.CircleParams; Check(Circle!=null && Circle.Length>=7,"Circle parameters missing");
+                var Circle=(double[])Item.Curve.CircleParams; if(Circle==null) throw new InvalidOperationException("Circle parameters missing");
+                Check(Circle.Length>=7,"Circle parameters missing");
                 return Row("center_mm",Circle.Take(3).Select(Value=>Value*1000).ToArray(),"axis",Circle.Skip(3).Take(3).ToArray(),"radius_mm",Circle[6]*1000,"coedge_count",Array(Item.Edge.GetCoEdges()).Length);
             }).ToArray(),
             "profile",Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray()));

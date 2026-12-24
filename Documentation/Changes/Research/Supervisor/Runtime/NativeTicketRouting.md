@@ -16,4 +16,4 @@ After verification the dispatcher grouped both held measurements under
 Eight additional routing controls passed. No repair worker or native
 application was launched by the replay.
 
-See [the stack signature collision](../../../../Gotchas/Research/Supervisor/Runtime/FeatureOwnerStack.md).
+See [the stack signature collision](../../../../Gotchas/Research/Supervisor/Runtime/NativeControlReadback/FeatureOwnerStack.md).

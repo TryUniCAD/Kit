@@ -11,8 +11,8 @@ public static class NumericReplay
     public static void Main(string[] Args)
     {
         string Directory = AppDomain.CurrentDomain.BaseDirectory;
-        string InputPath = Path.Combine(Directory, "Input.json");
-        string OutputPath = Path.Combine(Directory, "Output.json");
+        string InputPath = SketchOutputPaths.Child(Directory, "Input.json");
+        string OutputPath = SketchOutputPaths.Child(Directory, "Output.json");
         if (Args.Length != 3 || !String.Equals(Path.GetFullPath(Args[0]), InputPath, StringComparison.OrdinalIgnoreCase)
             || !String.Equals(Path.GetFullPath(Args[1]), OutputPath, StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("Replay input and output must be the fixed files beside the executable");

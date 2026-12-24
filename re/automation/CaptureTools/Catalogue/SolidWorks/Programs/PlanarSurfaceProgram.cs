@@ -24,13 +24,13 @@ public sealed partial class SolidWorksCapture
         var Profile=MapValue(Program["profile"]); var Op=MapValue(Program["operation"]); var Bindings=MapValue(Program["bindings"]); var Binding=MapValue(Bindings["width_mm"]);
         Check(Width>=40 && Width<=50 && Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null
             && TextValue(Program,"recipe_sha256")=="ec269ff47bb0db2f6e41b4b7005aaa0a7a3900ca3c28d8e56b75ecfd7ad3fe3e"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="rectangle" && NumberValue(Profile,"width_mm")==Width && NumberValue(Profile,"height_mm")==20
+            && Profile.Count==3 && TextValue(Profile,"kind")=="rectangle" && NumberValue(Profile,"width_mm").Equals(Width) && NumberValue(Profile,"height_mm").Equals(20)
             && Op.Count==3 && TextValue(Op,"kind")=="planar_surface" && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="PlanarSurfaceFeature"
             && Bindings.Count==1 && Binding.Count==2 && TextValue(Binding,"owner")=="SurfaceProfile" && TextValue(Binding,"field")=="profile.width_mm","Invalid planar surface contract");
         if(!Complete) return;
         var Edits=Array(Program["edits"]); Check(Edits.Length==1 && Array(Program["variants"]).Length==0,"Invalid planar surface edit roster");
         var Edit=MapValue(Edits[0]); double Other=NumberValue(Edit,"value"); var Params=MapValue(Edit["parameters"]);
-        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="width_mm" && Params.Count==1 && NumberValue(Params,"width_mm")==Other && Other>=40 && Other<=50 && Other!=Width,"Invalid planar surface width edit");
+        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="width_mm" && Params.Count==1 && NumberValue(Params,"width_mm").Equals(Other) && Other>=40 && Other<=50 && !Other.Equals(Width),"Invalid planar surface width edit");
         CheckPlanarSurfaceProgram(MapValue(Edit["program"]),Other,false);
     }
     static void CheckPlanarSurfaceCase(Dictionary<string,object> Case)

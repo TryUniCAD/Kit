@@ -139,9 +139,18 @@ public sealed partial class SolidWorksCapture
             finally {
                 try {
                     if(app.FrameState!=FrameState) app.FrameState=FrameState;
-                    if(app.UserControl!=UserControl) app.UserControl=UserControl;
-                    if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
-                    if(app.Visible!=ApplicationVisible) app.Visible=ApplicationVisible;
+                    if(!ApplicationVisible && app.Visible) {
+                        if(app.UserControl) app.UserControl=false;
+                        app.Visible=false;
+                    }
+                    if(Background && !ApplicationVisible) {
+                        app.UserControlBackground=true;
+                        if(!UserControl && app.UserControl) app.UserControl=false;
+                    } else {
+                        if(app.UserControl!=UserControl) app.UserControl=UserControl;
+                        if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
+                    }
+                    if(ApplicationVisible && !app.Visible) app.Visible=true;
                 } finally { Frame.KeepInvisible=KeepInvisible; }
             }
         }
@@ -249,7 +258,7 @@ public sealed partial class SolidWorksCapture
             Check(Document.Extension.SelectByID2(PlaneName,"PLANE",0,0,0,false,0,null,0),"Select end plane support");
             var SeedSketch=(ISketch)Features(Document).Single(Found=>Found.Name=="SeedProfile").GetSpecificFeature2();
             EndPlane=Document.FeatureManager.InsertRefPlane(8|(IsFrameFlip(SeedSketch,BasisName)?256:0),Millimetres(End,"target_z_mm"),0,0,0,0) as IFeature;
-            Check(EndPlane!=null,"Create live extrusion end plane");
+            if(EndPlane==null) throw new InvalidOperationException("Create live extrusion end plane");
             EndPlane.Name="EndPlane";
             FeatureDimension(EndPlane,"target_z_mm",Millimetres(End,"target_z_mm"));
         }

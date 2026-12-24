@@ -45,6 +45,7 @@ public static class SolidOwner
             Marshal.ThrowExceptionForHR(CreateItemMoniker(null,
                 "SolidWorks_PID_"+pid.ToString(CultureInfo.InvariantCulture),out moniker));
             object found;
+            if(table==null || moniker==null) throw new InvalidOperationException("Running object table or process moniker is unavailable");
             Marshal.ThrowExceptionForHR(table.GetObject(moniker,out found));
             return found;
         } finally {
@@ -261,7 +262,7 @@ public static class SolidOwner
             record["failure"]=error.ToString();
             throw;
         } finally {
-            string path=Path.Combine(output,"routine-shutdown.json");
+            string path=SketchOutputPaths.Child(output,"routine-shutdown.json");
             using(var stream=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
                 byte[] bytes=new UTF8Encoding(false).GetBytes(new JavaScriptSerializer().Serialize(record)+"\n");
                 stream.Write(bytes,0,bytes.Length);
@@ -325,7 +326,7 @@ public static class SolidOwner
                 catch(Exception error) { cleanup.Add(error.ToString()); }
             }
             Directory.CreateDirectory(output);
-            string diagnostic=Path.Combine(output,phase+"-native.json");
+            string diagnostic=SketchOutputPaths.Child(output,phase+"-native.json");
             using(var stream=new FileStream(diagnostic,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
                 byte[] bytes=new UTF8Encoding(false).GetBytes(new JavaScriptSerializer().Serialize(record)+"\n");
                 stream.Write(bytes,0,bytes.Length);

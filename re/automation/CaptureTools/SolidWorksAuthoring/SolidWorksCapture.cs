@@ -66,7 +66,7 @@ public sealed partial class SolidWorksCapture
 
     static double[] CheckedSection(double[] section, string name)
     {
-        if (section == null || section.Length <= 4 || section[0] != 0)
+        if (section == null || section.Length <= 4 || !section[0].Equals(0d))
             throw new InvalidOperationException("Section properties for " + name + ": " +
                 (section == null ? "null" : section.Length == 0 ? "empty" : section[0].ToString()));
         for (int index = 1; index <= 4; index++)
@@ -218,27 +218,22 @@ public sealed partial class SolidWorksCapture
             Action<string> residual = label =>
             {
                 if (sketch.GetConstrainedStatus() != (int)swConstrainedStatus_e.swUnderConstrained) return;
-                foreach (var point in Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>())
-                    if (sketch.GetConstrainedStatus() == under && point.Status == under)
-                        fix(() => point.Select4(false, null), "Fix " + label + " sketch point " + Json.Serialize(point.GetID()));
-                foreach (var segment in Array(sketch.GetSketchSegments()).Cast<ISketchSegment>())
-                    if (sketch.GetConstrainedStatus() == under && segment.Status == under)
-                        fix(() => segment.Select4(false, null), "Fix " + label + " sketch segment " + Json.Serialize(segment.GetID()));
+                foreach (var point in Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>().Where(item => sketch.GetConstrainedStatus() == under && item.Status == under))
+                    fix(() => point.Select4(false, null), "Fix " + label + " sketch point " + Json.Serialize(point.GetID()));
+                foreach (var segment in Array(sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(item => sketch.GetConstrainedStatus() == under && item.Status == under))
+                    fix(() => segment.Select4(false, null), "Fix " + label + " sketch segment " + Json.Serialize(segment.GetID()));
             };
             if (sketch.Is3D())
                 residual("free 3D");
             else if (segments.Length + points.Length != 0)
             {
-                foreach (var point in points)
-                    if (sketch.GetConstrainedStatus() == under && point.Status == under)
-                        fix(() => point.Select4(false, null), "Fix free sketch point " + Json.Serialize(point.GetID()));
+                foreach (var point in points.Where(item => sketch.GetConstrainedStatus() == under && item.Status == under))
+                    fix(() => point.Select4(false, null), "Fix free sketch point " + Json.Serialize(point.GetID()));
                 if (sketch.GetConstrainedStatus() == under)
                 {
-                foreach (var segment in segments)
-                    if (segment.Status == under)
+                    foreach (var segment in segments.Where(item => item.Status == under))
                         Check(segment.Select4(true, null), "Select free sketch segment " + Json.Serialize(segment.GetID()));
-                foreach (var point in points)
-                    if (point.Status == under)
+                    foreach (var point in points.Where(item => item.Status == under))
                         Check(point.Select4(true, null), "Select free sketch point " + Json.Serialize(point.GetID()));
                 // Both axes use the same origin. SOLIDWORKS requires their selection marks combined.
                 Check(doc.Extension.SelectByID2("Point1@Origin", "EXTSKETCHPOINT", 0, 0, 0, true, 6, null, 0),
@@ -339,7 +334,7 @@ public sealed partial class SolidWorksCapture
     IModelDoc2 Build(string id, string basis, bool reverse, bool through)
     {
         var doc = (IModelDoc2)app.INewDocument2(template,0,0,0);
-        Check(doc != null,"New SOLIDWORKS part");
+        if(doc==null) throw new InvalidOperationException("New SOLIDWORKS part");
         try
         {
             Units(doc,5);
@@ -462,6 +457,8 @@ public sealed partial class SolidWorksCapture
         string path=doc.GetPathName();
         if(DesktopRetain && (DesktopAuthorPhase || doc.IsOpenedReadOnly() || StageName=="saved_file_verification")) {
             Check(!String.IsNullOrEmpty(path),"Retained native document must have a saved identity");
+            if(doc.Visible) doc.Visible=false;
+            Check(!doc.Visible,"Retained native document must be hidden "+path);
             DesktopRetained.Add(Path.GetFullPath(path));
             return;
         }
@@ -591,7 +588,7 @@ public sealed partial class SolidWorksCapture
         opened=path;
         if(DesktopReopenDirectory!=null) {
             CheckFreshOpen(path);
-            opened=Path.Combine(DesktopReopenDirectory,"r-"+Guid.NewGuid().ToString("N")+Path.GetExtension(path));
+            opened=DocumentChild(DesktopReopenDirectory,"r-"+Guid.NewGuid().ToString("N")+Path.GetExtension(path));
             File.Copy(path,opened);
             Check(Hash(opened)==pin,"Verification copy differs from saved bytes "+path);
         }
@@ -720,10 +717,11 @@ public sealed partial class SolidWorksCapture
                 mass = extension.GetMassProperties2(2,out status,true) as double[];
             }
             finally { doc.ClearSelection2(true); }
-            Check(status==0 && mass!=null && mass.Length==12
+            if(mass==null) throw new InvalidOperationException("Measure complete model mass properties at maximum accuracy: status="+status+", values=null, bodies="+bodies);
+            Check(status==0 && mass.Length==12
                 && mass.All(value=>!double.IsNaN(value) && !double.IsInfinity(value))
                 && mass[3]>0,"Measure complete model mass properties at maximum accuracy: status="+status
-                    +", values="+(mass==null?"null":mass.Length.ToString())+", bodies="+bodies);
+                    +", values="+mass.Length.ToString()+", bodies="+bodies);
             row["volume_mm3"]=mass[3]*1e9;
             row["center_of_mass_mm"]=Scale(mass.Take(3).ToArray(),1000);
         }
@@ -785,9 +783,8 @@ public sealed partial class SolidWorksCapture
             if(configuredCase!=null && configuredCase.TryGetValue("recipe",out recipe) && (string)recipe=="fillet-constant")
             {
                 var readings=new List<object>();
-                foreach(var feature in Features(doc))
+                foreach(var feature in Features(doc).Where(item=>item.GetTypeName2()=="Fillet" && !item.IsSuppressed()))
                 {
-                    if(feature.GetTypeName2()!="Fillet" || feature.IsSuppressed()) continue;
                     bool warning=false;
                     int error=feature.GetErrorCode2(out warning);
                     var definition=feature.GetDefinition() as ISimpleFilletFeatureData2;
@@ -870,7 +867,7 @@ public sealed partial class SolidWorksCapture
     void First(Dictionary<string,object> recipe)
     {
         var id=(string)recipe["id"];
-        var dir=Path.Combine(output,id);
+        var dir=DocumentChild(output,id);
         Directory.CreateDirectory(dir);
         MarkStage("healthy_control_before");
         var observations=Row("healthy_control_before",Control("before"));
@@ -880,23 +877,23 @@ public sealed partial class SolidWorksCapture
         try
         {
             observations["baseline"]=Measure(doc,"as built",true);
-            var save=Save(doc,Path.Combine(dir,Filename(id,"baseline-a")),false);
-            Write(Path.Combine(dir,"first.json"),Row("observations",observations,"first_save",save,"authoring_process_id",app.GetProcessID()));
+            var save=Save(doc,DocumentChild(dir,Filename(id,"baseline-a")),false);
+            Write(DocumentChild(dir,"first.json"),Row("observations",observations,"first_save",save,"authoring_process_id",app.GetProcessID()));
         }
         finally { Close(doc); }
     }
     void Second(Dictionary<string,object> recipe)
     {
         var id=(string)recipe["id"];
-        var dir=Path.Combine(output,id);
-        var first=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(Path.Combine(dir,"first.json")));
+        var dir=DocumentChild(output,id);
+        var first=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(DocumentChild(dir,"first.json")));
         var observations=(Dictionary<string,object>)first["observations"];
         var saves=new List<Dictionary<string,object>> { (Dictionary<string,object>)first["first_save"] };
         var initial=(Dictionary<string,object>)recipe["driving_parameters"];
         var edits=new List<object>();
         var variants=new List<object>();
         string basis=Basis(id);
-        Func<string,string> path=suffix=>Path.Combine(dir,Filename(id,suffix));
+        Func<string,string> path=suffix=>DocumentChild(dir,Filename(id,suffix));
         object status;
         Check(RoutineReadback || Convert.ToInt32(first["authoring_process_id"])!=app.GetProcessID(),"Baseline repeat requires a fresh SOLIDWORKS process");
         string baseline=path("baseline-a"), baselinePin=(string)saves[0]["sha256"], opened;
@@ -936,20 +933,20 @@ public sealed partial class SolidWorksCapture
         foreach(var save in saves)
         {
             var file=(string)save["file"];
-            var saved=Path.Combine(dir,file);
+            var saved=DocumentChild(dir,file);
             reopened[file]=Reopen(saved,(string)save["sha256"]);
         }
         observations["reopened_files"]=reopened;
         MarkStage("healthy_control_after");
         observations["healthy_control_after"]=Control("after");
         MarkStage("receipt_publication");
-        var measurements=Path.Combine(dir,"measurements.json");
+        var measurements=DocumentChild(dir,"measurements.json");
         var binary=System.Diagnostics.Process.GetProcessById(app.GetProcessID()).MainModule.FileVersionInfo.FileVersion;
         Write(measurements,Row("recipe_id",id,"application","SOLIDWORKS 2026","exact_application_build",app.RevisionNumber(),"executable_file_version",binary,
             "specifications_sha256",Hash(spec),"authoring_origin","Independently authored in SOLIDWORKS from PairSpecs.json through the SOLIDWORKS API.",
             "world_basis",basis,"authoring_process_id",first["authoring_process_id"],"reopen_process_id",app.GetProcessID(),
             "observations",observations,"saves",saves,"errors",new object[0]));
-        Write(Path.Combine(dir,"receipt.json"),Row("recipe_id",id,"measurements","measurements.json","measurement_receipt_sha256",Hash(measurements),"native_files",saves,"errors",0));
+        Write(DocumentChild(dir,"receipt.json"),Row("recipe_id",id,"measurements","measurements.json","measurement_receipt_sha256",Hash(measurements),"native_files",saves,"errors",0));
     }
     void CaptureVariant(string id, string dir, string suffix, string basis, bool reverse, bool through,
         List<Dictionary<string,object>> saves, List<object> variants)
@@ -958,7 +955,7 @@ public sealed partial class SolidWorksCapture
         try
         {
             variants.Add(Row("variant",suffix,"reading",Measure(built,suffix,true)));
-            saves.Add(Save(built,Path.Combine(dir,Filename(id,suffix)),false));
+            saves.Add(Save(built,DocumentChild(dir,Filename(id,suffix)),false));
         }
         finally { Close(built); }
     }

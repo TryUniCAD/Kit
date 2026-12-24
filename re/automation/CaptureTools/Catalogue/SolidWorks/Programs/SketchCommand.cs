@@ -336,6 +336,7 @@ public sealed partial class SolidWorksCapture
             Check(!String.IsNullOrEmpty(Name),"Command sketch segment has no selection name");
             var Point=Identities[Index].PickPoint;
             var ModelPoint=ModelPoints[Index];
+            if(ModelPoint!=null && ModelPoint.Length<3) throw new InvalidOperationException("Incomplete model-space pick point: "+Name);
             if(!GraphicsPicked) {
                 var Data=Selection.CreateSelectData();
                 Check(Data!=null,"Create command segment selection data: "+Name);
@@ -350,6 +351,7 @@ public sealed partial class SolidWorksCapture
             if(Point!=null) {
                 var ActualPoint=SketchCommandPickPoint(Selection,Current,Index+1);
                 if(!SketchCommandPointMatches(ActualPoint,Point)) {
+                    if(ModelPoint==null) throw new InvalidOperationException("Missing model-space pick point: "+Name);
                     Check(Selection.SetSelectionPoint2(Index+1,-1,ModelPoint[0],ModelPoint[1],ModelPoint[2]),
                         "Set command sketch segment model-space pick point: "+Name);
                     ActualPoint=SketchCommandPickPoint(Selection,Current,Index+1);

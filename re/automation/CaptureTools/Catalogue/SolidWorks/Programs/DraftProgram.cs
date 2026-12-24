@@ -45,7 +45,8 @@ public sealed partial class SolidWorksCapture
         }
         double Angle=Radians(MapValue(Program["operation"]),"angle_deg");
         var Feature=NativeAs<IFeature>(Document.FeatureManager.InsertMultiFaceDraft(Angle,true,false,0,false,false));
-        Check(Feature!=null && Feature.GetTypeName2()=="Draft" && Feature.GetDefinition() is IDraftFeatureData2,"Create typed neutral plane draft");
+        if(Feature==null) throw new InvalidOperationException("Create typed neutral plane draft");
+        Check(Feature.GetTypeName2()=="Draft" && Feature.GetDefinition() is IDraftFeatureData2,"Create typed neutral plane draft");
         Feature.Name="RecipeFeature";
         EditDefinition<IDraftFeatureData2>(Document,Feature,"Bind typed neutral draft source faces",
             (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),

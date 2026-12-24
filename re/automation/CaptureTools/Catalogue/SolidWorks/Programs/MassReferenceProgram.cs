@@ -27,13 +27,13 @@ public sealed partial class SolidWorksCapture
             && TextValue(Program,"recipe_sha256")=="97589acc23cb0027c081b9d6741f59c2f72d0afcf8abe2c5e8b3d73c24bbdbe7"
             && Seed.Count==2 && TextValue(Seed,"kind")=="block" && TextValue(Seed,"source_sha256")=="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd"
             && Profile.Count==2 && TextValue(Profile,"kind")=="face_seed" && TextValue(Profile,"recipe")=="ref-com"
-            && Op.Count==4 && TextValue(Op,"kind")=="center_of_mass_reference" && NumberValue(Op,"width_mm")==Width
+            && Op.Count==4 && TextValue(Op,"kind")=="center_of_mass_reference" && NumberValue(Op,"width_mm").Equals(Width)
             && TextValue(Op,"effect")=="keeps" && TextValue(Op,"feature_name")=="MassReference"
             && Bindings.Count==1 && Binding.Count==2 && TextValue(Binding,"owner")=="SeedProfile" && TextValue(Binding,"field")=="profile.width_mm","Invalid mass reference contract");
         if(!Complete) return;
         var Edits=Array(Program["edits"]); Check(Edits.Length==1 && Array(Program["variants"]).Length==0,"Invalid mass reference edit roster");
         var Edit=MapValue(Edits[0]); double Other=NumberValue(Edit,"value"); var Params=MapValue(Edit["parameters"]);
-        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="seed_width_mm" && Params.Count==1 && NumberValue(Params,"seed_width_mm")==Other && Other>=40 && Other<=60 && Other!=Width,"Invalid mass reference width edit");
+        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="seed_width_mm" && Params.Count==1 && NumberValue(Params,"seed_width_mm").Equals(Other) && Other>=40 && Other<=60 && !Other.Equals(Width),"Invalid mass reference width edit");
         CheckMassReferenceProgram(MapValue(Edit["program"]),Other,false);
     }
     static void CheckMassReferenceCase(Dictionary<string,object> Case)

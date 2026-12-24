@@ -397,8 +397,9 @@ public sealed partial class SolidWorksCapture
                     double Minor=Recipe=="ellipse"?Millimetres(Params,"minor_mm"):.010;
                     Check(Minor<Major,"Ellipse axes must remain strictly ordered");
                     double StartX=Major, StartY=0, EndX=0, EndY=Minor;
-                    if(Profile.ContainsKey("fixed_ellipse_angles_deg")) {
-                        var Angles=Array(Profile["fixed_ellipse_angles_deg"]).Select(Convert.ToDouble).ToArray();
+                    object FixedAnglesValue;
+                    if(Profile.TryGetValue("fixed_ellipse_angles_deg",out FixedAnglesValue)) {
+                        var Angles=Array(FixedAnglesValue).Select(Convert.ToDouble).ToArray();
                         double Start=Angles[0]*Math.PI/180, End=Angles[1]*Math.PI/180;
                         StartX=Major*Math.Cos(Start); StartY=Minor*Math.Sin(Start);
                         EndX=Major*Math.Cos(End); EndY=Minor*Math.Sin(End);

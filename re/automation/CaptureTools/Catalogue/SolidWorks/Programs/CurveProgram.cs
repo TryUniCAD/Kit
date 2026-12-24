@@ -148,12 +148,13 @@ public sealed partial class SolidWorksCapture
         if(Status!=1) throw new InvalidOperationException("ICurve.Evaluate2 failed: packed status "+Status);
         for(int Index=0;Index<Count;Index++)
             if(!CurveFinite(Values[Index])) throw new InvalidOperationException("Nonfinite ICurve.Evaluate2 component "+Index);
-        return Values;
+        return Values.Take(Count).ToArray();
     }
     static double[] CurvePoint(object Value)
     {
         var Data=Value as double[];
-        Check(Data!=null && Data.Length>=3 && Data.Take(3).All(CurveFinite),"Invalid curve point: "+CurveValueKind(Value));
+        if(Data==null) throw new InvalidOperationException("Invalid curve point: "+CurveValueKind(Value));
+        Check(Data.Length>=3 && Data.Take(3).All(CurveFinite),"Invalid curve point: "+CurveValueKind(Value));
         return Data.Take(3).Select(Coordinate=>Coordinate*1000).ToArray();
     }
     static object CurveEdgeEndpoint(ICurve Curve,object Raw)
@@ -276,9 +277,9 @@ public sealed partial class SolidWorksCapture
         string Configuration=Document.ConfigurationManager.ActiveConfiguration.Name;
         var Active=app.IActiveDoc2;
         int Documents=app.GetDocumentCount();
-        var DirectoryName=Path.Combine(output,TextValue(configuredCase,"recipe"),"curve-witnesses");
+        var DirectoryName=DocumentChild(DocumentChild(output,TextValue(configuredCase,"recipe")),"curve-witnesses");
         Directory.CreateDirectory(DirectoryName);
-        string PathName=Path.Combine(DirectoryName,Guid.NewGuid().ToString("N").Substring(0,16)+".SLDPRT");
+        string PathName=DocumentChild(DirectoryName,Guid.NewGuid().ToString("N").Substring(0,16)+".SLDPRT");
         Document.ClearSelection2(true);
         var Saved=Save(Document,PathName,true);
         string Pin=TextValue(Saved,"sha256");

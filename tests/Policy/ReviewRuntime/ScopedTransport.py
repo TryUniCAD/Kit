@@ -12,13 +12,26 @@ def ScopedReplay() -> None:
     CheckTransport()
     Context = JsonTools.loads(Path("ReviewInput/Context.json").read_text())
     CaseName = OsTools.environ["KIT_SCOPED_CASE"]
+    if CaseName in (
+        "provider",
+        "authentication",
+        "connection",
+        "limited",
+        "model",
+        "context",
+        "service",
+        "configuration",
+        "certificate",
+        "denied",
+    ):
+        FailAttempt(CaseName)
     Report: dict[str, object] = {
         "head": Context["evidence"]["head_sha"],
         "base": Context["evidence"]["base_sha"],
         "complete": True,
         "scope_matches": True,
-        "score": 5 if CaseName in ("success", "approved") else 3,
-        "summary": "Fixture assessed declared diff excerpts only",
+        "score": 5 if CaseName in ("success", "approved", "partial") else 3,
+        "summary": "The permission check rejects unauthorized writes. This is a budget-sized diff review.",
         "findings": [],
     }
     EmitScopedMut(Report, CaseName)
@@ -39,31 +52,93 @@ def CheckTransport() -> None:
     assert "requires_openai_auth=true" in Provider
     assert "request_max_retries=0" in Provider
     assert "stream_max_retries=0" in Provider
+    assert "supports_websockets=false" in Provider
+    assert "base_url" not in Provider
     assert "model_context_window=872000" in SysTools.argv
-    assert "context_management" in SysTools.argv
-    assert "token_budget" in SysTools.argv
+    for Feature in (
+        "unbounded_connection_retries",
+        "context_management",
+        "token_budget",
+    ):
+        assert SysTools.argv[SysTools.argv.index(Feature) - 1] == "--disable"
+
+
+# an empty output file and private error events reproduce a failed client turn before any reviewer message
+def FailAttempt(CaseName: str) -> None:
+    Message = {
+        "provider": "private service details",
+        "authentication": "401 Unauthorized private service details",
+        "connection": "error sending request private service details",
+        "limited": "429 Too Many Requests private service details",
+        "model": "model_not_found private service details",
+        "context": "context_length_exceeded private service details",
+        "service": "503 Service Unavailable private service details",
+        "configuration": "invalid_request_error private service details",
+        "certificate": "invalid peer certificate private service details",
+        "denied": "403 Forbidden private service details",
+    }[CaseName]
+    Path("ReviewOutput/Report.json").touch()
+    print(
+        JsonTools.dumps(
+            {
+                "type": "thread.started",
+                "thread_id": "11111111-1111-1111-1111-111111111111",
+            }
+        )
+    )
+    print(JsonTools.dumps({"type": "turn.started"}))
+    print(
+        JsonTools.dumps(
+            {
+                "type": "item.completed",
+                "item": {"type": "error", "message": "private service details"},
+            }
+        )
+    )
+    if CaseName == "authentication":
+        print(Message, file=SysTools.stderr)
+    elif CaseName != "connection":
+        print(JsonTools.dumps({"type": "error", "message": Message}))
+    print(
+        JsonTools.dumps(
+            {
+                "type": "turn.failed",
+                "error": {
+                    "message": (
+                        Message
+                        if CaseName != "authentication"
+                        else "private service details"
+                    )
+                },
+            }
+        )
+    )
+    raise SystemExit(1)
 
 
 # fixture report files and process exits exercise finalization without exposing a live account
 def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
     if CaseName == "blocking":
+        Report["summary"] = "The write path bypasses the permission check."
         Report["findings"] = [
             {
                 "priority": "P2",
                 "path": "Security.py",
                 "line": 1,
                 "title": "Retained fixture defect",
-                "body": "Blocking fixture finding survives a spending interruption",
+                "body": "An unauthorized caller can replace an existing record.",
             }
         ]
     if CaseName == "timeout":
         TimeTools.sleep(2)
-    if CaseName == "provider":
-        print("fixture provider unavailable", file=SysTools.stderr, flush=True)
-        raise SystemExit(1)
     if CaseName == "partial":
         Report["complete"] = False
-    if CaseName not in ("budget", "token", "timeout"):
+        Report["summary"] = "Could not verify the permission check in the caller."
+    if CaseName == "invalid":
+        Report["head"] = "0" * 40
+    if CaseName == "unsupported":
+        Report["summary"] = "The write path needs verification in the caller."
+    if CaseName not in ("budget", "token", "timeout", "missing"):
         _ = Path("ReviewOutput/Report.json").write_text(JsonTools.dumps(Report))
     print(
         JsonTools.dumps(
@@ -74,7 +149,7 @@ def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
         ),
         flush=True,
     )
-    if CaseName != "success":
+    if CaseName not in ("success", "missing", "invalid", "unsupported"):
         print(
             (
                 "token budget exhausted"

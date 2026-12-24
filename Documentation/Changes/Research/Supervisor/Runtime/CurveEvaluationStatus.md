@@ -16,4 +16,4 @@ nonfinite coordinates and conversion to millimetres. Native qualification
 remains open. The layout follows the installed SOLIDWORKS 2026 API help.
 Compatibility with earlier runtimes has not been measured.
 
-See [the packed return layout](../../../../Gotchas/Research/Supervisor/Runtime/PackedCurveStatus.md).
+See [the packed return layout](../../../../Gotchas/Research/Supervisor/Runtime/NativeControlReadback/PackedCurveStatus.md).

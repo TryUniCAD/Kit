@@ -93,8 +93,11 @@ public sealed partial class SolidWorksCapture
     {
         return Array(ReferenceBody(Document).GetEdges()).Cast<IEdge>().Single(Edge=> {
             var A=(IVertex)Edge.GetStartVertex(); var B=(IVertex)Edge.GetEndVertex();
-            return A!=null && B!=null && ((ReferenceNear((double[])A.GetPoint(),Start) && ReferenceNear((double[])B.GetPoint(),End))
-                || (ReferenceNear((double[])B.GetPoint(),Start) && ReferenceNear((double[])A.GetPoint(),End)));
+            if(A==null || B==null) return false;
+            var First=(double[])A.GetPoint();
+            var Last=(double[])B.GetPoint();
+            return (ReferenceNear(First,Start) && ReferenceNear(Last,End))
+                || (ReferenceNear(Last,Start) && ReferenceNear(First,End));
         });
     }
 
@@ -115,7 +118,7 @@ public sealed partial class SolidWorksCapture
     IModelDoc2 BuildReference(Dictionary<string,object> Case)
     {
         var Document=(IModelDoc2)app.INewDocument2(template,0,0,0);
-        Check(Document!=null,"Create reference corpus part");
+        if(Document==null) throw new InvalidOperationException("Create reference corpus part");
         try {
             referenceCalls=new List<Dictionary<string,object>>();
             Units(Document,5);

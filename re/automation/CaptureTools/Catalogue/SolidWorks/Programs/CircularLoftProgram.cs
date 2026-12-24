@@ -46,7 +46,10 @@ public sealed partial class SolidWorksCapture
         bool Thin=TextValue(MapValue(Program["operation"]),"method")=="thin";
         var First=CircularLoftCircle(Document,null,"CircularProfileA",0,10);
         Document.ClearSelection2(true); Check(Document.Extension.SelectByID2("Front Plane","PLANE",0,0,0,false,0,null,0),"Select circle plane origin");
-        var Plane=Document.FeatureManager.InsertRefPlane(8,.010,0,0,0,0) as IFeature; Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create circle offset plane"); Plane.Name="CircularLoftPlane";
+        var Plane=Document.FeatureManager.InsertRefPlane(8,.010,0,0,0,0) as IFeature;
+        if(Plane==null) throw new InvalidOperationException("Create circle offset plane");
+        Check(Plane.GetTypeName2()=="RefPlane","Create circle offset plane");
+        Plane.Name="CircularLoftPlane";
         var Second=CircularLoftCircle(Document,Plane,"CircularProfileB",10,Thin?10:5); IFeature Centerline=null;
         if(!Thin) {
             var Sketch=BeginRelation3D(Document); var Segment=Document.SketchManager.CreateLine(0,0,0,0,0,.010); Check(Segment!=null,"Create loft centerline");
@@ -80,7 +83,9 @@ public sealed partial class SolidWorksCapture
         Reading["circular_geometry"]=Row("face_kinds",Faces.Select(Face=> { var Surface=NativeCast<ISurface>(Face.GetSurface()); return Surface.IsPlane()?"plane":Surface.IsCylinder()?"cylinder":Surface.IsCone()?"cone":"other"; }).ToArray(),
             "face_owner_equalities",Faces.Select(Face=>app.IsSame(Face.GetFeature(),Owner)).ToArray(),
             "circles",Array(Body.GetEdges()).Cast<IEdge>().Select(Edge=>NativeCast<ICurve>(Edge.GetCurve())).Where(Curve=>Curve.IsCircle()).Select(Curve=> {
-                var P=(double[])Curve.CircleParams; Check(P!=null && P.Length>=7,"Circular loft edge parameters missing");
+                var P=(double[])Curve.CircleParams;
+                if(P==null) throw new InvalidOperationException("Circular loft edge parameters missing");
+                Check(P.Length>=7,"Circular loft edge parameters missing");
                 return Row("center_mm",P.Take(3).Select(Value=>Value*1000).ToArray(),"axis",P.Skip(3).Take(3).ToArray(),"radius_mm",P[6]*1000); }).ToArray());
         var Data=Owner.GetDefinition() as ILoftFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access circular loft controls");
         try {

@@ -146,8 +146,9 @@ public sealed partial class SolidWorksCapture
         Check(Profile.Count==(Profile.ContainsKey("fixed_focus_mm") || Profile.ContainsKey("fixed_ellipse_angles_deg")?6:5) && TextValue(Profile,"kind")=="sketch_geometry" && TextValue(Profile,"support")== (Recipe=="sketch-3d"?"space":"plane")
             && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Invalid standalone sketch support");
         Check(SketchParameters.TryGetValue(Recipe,out Names) && TextValue(Program,"recipe_sha256")==SketchPins[Recipe],"Unbound standalone sketch recipe source");
-        if(Profile.ContainsKey("fixed_ellipse_angles_deg")) {
-            var Angles=Array(Profile["fixed_ellipse_angles_deg"]);
+        object FixedAnglesValue;
+        if(Profile.TryGetValue("fixed_ellipse_angles_deg",out FixedAnglesValue)) {
+            var Angles=Array(FixedAnglesValue);
             var Expected=Recipe=="partial-ellipse-major"?new[]{0.0,270.0}:Recipe=="partial-ellipse-seam"?new[]{315.0,45.0}:new double[0];
             Check(Expected.Length==2 && Names.Length==0 && Angles.Length==Expected.Length
                 && Angles.All(Angle=>Angle is int || Angle is double)
@@ -156,7 +157,7 @@ public sealed partial class SolidWorksCapture
         double? ExpectedFocus=Recipe=="parabola-focus-3"?3.0:Recipe=="parabola-focus-7"?7.0:(double?)null;
         Check(Profile.ContainsKey("fixed_focus_mm")==ExpectedFocus.HasValue,"Unexpected or missing fixed parabola focus");
         if(ExpectedFocus.HasValue)
-            Check(NumberValue(Profile,"fixed_focus_mm")==ExpectedFocus.Value,"Invalid fixed parabola focus");
+            Check(NumberValue(Profile,"fixed_focus_mm").Equals(ExpectedFocus.Value),"Invalid fixed parabola focus");
         Check(Operation.Count==3 && TextValue(Operation,"kind")=="sketch" && TextValue(Operation,"effect")=="none"
             && TextValue(Operation,"feature_name")=="RecipeProfile","Invalid standalone sketch operation");
         var Params=MapValue(Profile["parameters"]); var Bindings=MapValue(Program["bindings"]);

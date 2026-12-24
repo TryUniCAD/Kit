@@ -26,14 +26,14 @@ public sealed partial class SolidWorksCapture
         Check(Distance>=2 && Distance<=3 && Program["schema"] is int && (int)Program["schema"]==1
             && TextValue(Program,"recipe_sha256")=="c161cbde6f9d65d0174863b9fde679ecc3d15f945ca7b450c31299b1ddceca5c"
             && Seed.Count==2 && TextValue(Seed,"kind")=="surface" && TextValue(Seed,"source_sha256")=="f9c04e866725bb469511ba3d2648f66933e3c07590ee8d0a96124d2d32f2a164"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==4 && TextValue(Op,"kind")=="thicken_surface" && NumberValue(Op,"thickness_mm")==Distance
+            && Profile.Count==3 && TextValue(Profile,"kind")=="rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
+            && Op.Count==4 && TextValue(Op,"kind")=="thicken_surface" && NumberValue(Op,"thickness_mm").Equals(Distance)
             && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="ThickenFeature"
             && Bindings.Count==1 && Binding.Count==2 && TextValue(Binding,"owner")=="ThickenFeature" && TextValue(Binding,"field")=="surface.thickness","Invalid thicken surface contract");
         if(!Complete) return;
         var Edits=Array(Program["edits"]); Check(Edits.Length==1 && Array(Program["variants"]).Length==0,"Invalid thicken surface edit roster");
         var Edit=MapValue(Edits[0]); double Other=NumberValue(Edit,"value"); var Params=MapValue(Edit["parameters"]);
-        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="thickness_mm" && Params.Count==1 && NumberValue(Params,"thickness_mm")==Other && Other>=2 && Other<=3 && Other!=Distance,"Invalid thicken surface distance edit");
+        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="thickness_mm" && Params.Count==1 && NumberValue(Params,"thickness_mm").Equals(Other) && Other>=2 && Other<=3 && !Other.Equals(Distance),"Invalid thicken surface distance edit");
         CheckThickenSurfaceProgram(MapValue(Edit["program"]),Other,false);
     }
     static void CheckThickenSurfaceCase(Dictionary<string,object> Case)
@@ -50,7 +50,8 @@ public sealed partial class SolidWorksCapture
         var Profile=Features(Document).Single(Item=>Item.Name=="SurfaceProfile"); Profile.Name="SeedProfile";
         var Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(1,false)).Cast<IBody2>().Single();
         var Face=Array(Body.GetFaces()).Cast<IFace2>().Single(); var Normal=Face.Normal as double[];
-        Check(Normal!=null && Normal.Length==3 && Math.Abs(Normal[0])<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Math.Abs(Normal[2])-1)<1e-8,"Seed surface normal differs");
+        if(Normal==null) throw new InvalidOperationException("Seed surface normal differs");
+        Check(Normal.Length==3 && Math.Abs(Normal[0])<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Math.Abs(Normal[2])-1)<1e-8,"Seed surface normal differs");
         Document.ClearSelection2(true); Check(Body.Select(false,1),"Select exact seed surface body with mark one");
         var Added=Document.FeatureManager.FeatureBossThicken(NumberValue(MapValue(Program["operation"]),"thickness_mm")*.001,Normal[2]>0?0:1,0,false,false,false,true);
         Check(Added!=null && Added.GetTypeName2()=="Thicken" && Added.GetDefinition() is IThickenFeatureData,"Create typed thicken boss");

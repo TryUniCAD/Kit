@@ -45,47 +45,54 @@ public sealed partial class SolidWorksCapture
             Document.ClearSelection2(true);
             Check(Document.Extension.SelectByID2("Right Plane","PLANE",0,0,0,false,0,null,0),"Select mirror base plane");
             var Plane=Document.FeatureManager.InsertRefPlane(8,.020,0,0,0,0) as IFeature;
-            Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create mirror feature plane"); Plane.Name="PatternPlane";
+            if(Plane==null) throw new InvalidOperationException("Create mirror feature plane");
+            Check(Plane.GetTypeName2()=="RefPlane","Create mirror feature plane");
+            Plane.Name="PatternPlane";
             Document.ClearSelection2(true);
             Check(Plane.Select2(false,2) && Source.Select2(true,1),"Select exact mirror plane and source feature");
             var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name)); int Marked=NativeCast<ISelectionMgr>(Document.SelectionManager).GetSelectedObjectCount2(-1);
             var MirrorFeature=Document.FeatureManager.InsertMirrorFeature2(false,false,false,false,0) as IFeature;
             var Added=Features(Document).Where(Feature=>!Before.Contains(Feature.Name)).ToArray();
             if(MirrorFeature==null && Added.Count(Feature=>Feature.GetTypeName2()=="MirrorPattern")==1) MirrorFeature=Added.Single(Feature=>Feature.GetTypeName2()=="MirrorPattern");
-            Check(MirrorFeature!=null && MirrorFeature.GetTypeName2()=="MirrorPattern" && MirrorFeature.GetDefinition() is IMirrorPatternFeatureData,"Create typed mirror feature pattern from "+Marked+" selections added "
-                +string.Join(",",Added.Select(Feature=>Feature.Name+":"+Feature.GetTypeName2())));
+            var MirrorFailure="Create typed mirror feature pattern from "+Marked+" selections added "
+                +string.Join(",",Added.Select(Feature=>Feature.Name+":"+Feature.GetTypeName2()));
+            if(MirrorFeature==null) throw new InvalidOperationException(MirrorFailure);
+            Check(MirrorFeature.GetTypeName2()=="MirrorPattern" && MirrorFeature.GetDefinition() is IMirrorPatternFeatureData,MirrorFailure);
             MirrorFeature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document); return;
         }
         var Axis=FeaturePatternAxis(Document,Linear);
         var AxisRef=Axis.GetSpecificFeature2() as IRefAxis; var Endpoints=AxisRef.GetRefAxisParams() as double[];
-        Check(Endpoints!=null && Endpoints.Length==6,"Pattern axis has no native endpoints");
+        if(Endpoints==null) throw new InvalidOperationException("Pattern axis has no native endpoints");
+        Check(Endpoints.Length==6,"Pattern axis has no native endpoints");
         Document.ClearSelection2(true); Check(Source.Select2(false,4) && Axis.Select2(true,1),"Select native pattern seed and axis");
         // every typed pattern definition setter has faulted SOLIDWORKS over RPC, so the preselected seed and axis feed the direct pattern inserts
         IFeature Pattern;
         if(Linear) {
             Pattern=Document.FeatureManager.FeatureLinearPattern5(Count,.015,1,0,Endpoints[3]<Endpoints[0],false,"NULL","NULL",false,false,false,false,false,false,false,false,false,false,0,0,false,false);
-            Check(Pattern!=null && Pattern.GetTypeName2()=="LPattern" && Pattern.GetDefinition() is ILinearPatternFeatureData,"Create typed linear feature pattern");
+            if(Pattern==null) throw new InvalidOperationException("Create typed linear feature pattern");
+            Check(Pattern.GetTypeName2()=="LPattern" && Pattern.GetDefinition() is ILinearPatternFeatureData,"Create typed linear feature pattern");
         } else {
             Pattern=Document.FeatureManager.FeatureCircularPattern5(Count,2*Math.PI,false,"NULL",false,true,false,false,false,false,1,0,"NULL",false);
-            Check(Pattern!=null && Pattern.GetTypeName2()=="CirPattern" && Pattern.GetDefinition() is ICircularPatternFeatureData,"Create typed circular feature pattern");
+            if(Pattern==null) throw new InvalidOperationException("Create typed circular feature pattern");
+            Check(Pattern.GetTypeName2()=="CirPattern" && Pattern.GetDefinition() is ICircularPatternFeatureData,"Create typed circular feature pattern");
         }
         Pattern.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
 
     void FeaturePatternEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
-        Check(Parameter=="count" && Value==Math.Floor(Value),"Only discrete pattern counts are editable");
+        Check(Parameter=="count","Only discrete pattern counts are editable");
         string Method=TextValue(MapValue(Program["operation"]),"method");
-        Check(Method=="linear"?(Value==2 || Value==3):(Value==3 || Value==4),"Pattern count edit is outside the pinned cohort");
+        int Instances=PatternInstanceCount(Value,Method=="linear","Pattern count edit is outside the pinned cohort");
         var Owner=Features(Document).Single(Feature=>Feature.Name=="RecipeFeature");
         if(Method=="linear")
             EditDefinition<ILinearPatternFeatureData>(Document,Owner,"Apply linear instance count edit",
             (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
-            Data=>Data.D1TotalInstances=(int)Value,Data=>new object[]{Data.D1TotalInstances},new object[]{(int)Value});
+            Data=>Data.D1TotalInstances=Instances,Data=>new object[]{Data.D1TotalInstances},new object[]{Instances});
         else
             EditDefinition<ICircularPatternFeatureData>(Document,Owner,"Apply circular instance count edit",
             (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
-            Data=>Data.TotalInstances=(int)Value,Data=>new object[]{Data.TotalInstances},new object[]{(int)Value});
+            Data=>Data.TotalInstances=Instances,Data=>new object[]{Data.TotalInstances},new object[]{Instances});
     }
 
     Dictionary<string,object> FeaturePatternMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
@@ -97,7 +104,9 @@ public sealed partial class SolidWorksCapture
         var Cylinders=new List<object>();
         foreach(var Face in Array(Bodies[0].GetFaces()).Cast<IFace2>()) {
             var Surface=Face.GetSurface() as ISurface; if(Surface==null || !Surface.IsCylinder()) continue;
-            var Params=Surface.CylinderParams as double[]; Check(Params!=null && Params.Length>=7,"Incomplete native cylindrical surface");
+            var Params=Surface.CylinderParams as double[];
+            if(Params==null) throw new InvalidOperationException("Incomplete native cylindrical surface");
+            Check(Params.Length>=7,"Incomplete native cylindrical surface");
             Cylinders.Add(Row("axis_point_mm",Params.Take(3).Select(Value=>Value*1000).ToArray(),"axis_direction",Params.Skip(3).Take(3).ToArray(),"radius_mm",Params[6]*1000));
         }
         Reading["cylinders"]=Cylinders.ToArray();

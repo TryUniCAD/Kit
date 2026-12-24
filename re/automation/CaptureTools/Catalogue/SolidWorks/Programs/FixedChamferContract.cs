@@ -41,13 +41,14 @@ public sealed partial class SolidWorksCapture
             && TextValue(Op,"effect")=="removes" && TextValue(Op,"feature_name")=="RecipeFeature","Invalid fixed chamfer operation");
         if(Study) {
             var Pair=Array(Op["study_distances_mm"]);
-            Check(Op.ContainsKey("capture_only") && Op["capture_only"] is bool && (bool)Op["capture_only"] && Pair.Length==2,"Invalid study marker");
+            object CaptureOnlyMarker;
+            Check(Op.TryGetValue("capture_only",out CaptureOnlyMarker) && CaptureOnlyMarker is bool && (bool)CaptureOnlyMarker && Pair.Length==2,"Invalid study marker");
             double A=Convert.ToDouble(Pair[0]), B=Convert.ToDouble(Pair[1]);
-            Check((Recipe=="chamfer-distance-study-first" && A==4 && B==2) || (Recipe=="chamfer-distance-study-second" && A==3 && B==1),"Unapproved chamfer study pair");
+            Check((Recipe=="chamfer-distance-study-first" && A.Equals(4) && B.Equals(2)) || (Recipe=="chamfer-distance-study-second" && A.Equals(3) && B.Equals(1)),"Unapproved chamfer study pair");
         }
         var Bindings=MapValue(Program["bindings"]);
         if(Face) {
-            Check(Distance>=.5 && Distance<=4 && NumberValue(Op,"distance_mm")==Distance && Bindings.Count==1,"Invalid face chamfer distance");
+            Check(Distance>=.5 && Distance<=4 && NumberValue(Op,"distance_mm").Equals(Distance) && Bindings.Count==1,"Invalid face chamfer distance");
             var Binding=MapValue(Bindings["distance_mm"]);
             Check(Binding.Count==2 && TextValue(Binding,"owner")=="RecipeFeature" && TextValue(Binding,"field")=="face_chamfer.distance","Invalid face chamfer binding");
         } else Check(Bindings.Count==0,"Invalid fixed chamfer bindings");
@@ -55,7 +56,7 @@ public sealed partial class SolidWorksCapture
         var Edits=Array(Program["edits"]); Check(Array(Program["variants"]).Length==0 && Edits.Length==(Face?1:0),"Invalid fixed chamfer edits");
         if(Face) {
             var Edit=MapValue(Edits[0]); var Params=MapValue(Edit["parameters"]); double Other=NumberValue(Edit,"value");
-            Check(Edit.Count==4 && TextValue(Edit,"parameter")=="distance_mm" && Params.Count==1 && NumberValue(Params,"distance_mm")==Other && Other>=.5 && Other<=4 && Other!=Distance,"Invalid face chamfer edit");
+            Check(Edit.Count==4 && TextValue(Edit,"parameter")=="distance_mm" && Params.Count==1 && NumberValue(Params,"distance_mm").Equals(Other) && Other>=.5 && Other<=4 && !Other.Equals(Distance),"Invalid face chamfer edit");
             CheckFixedChamferProgram(MapValue(Edit["program"]),Recipe,Other,false);
         }
     }

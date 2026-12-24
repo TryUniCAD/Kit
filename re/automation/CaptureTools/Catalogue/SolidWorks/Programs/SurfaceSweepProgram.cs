@@ -25,7 +25,7 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null
             && TextValue(Program,"recipe_sha256")=="817cf952d9b4382e266928e9d3be6a4a435bea58bcdada565306fb5f33fba799"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="sweep_lines" && NumberValue(Profile,"profile_length_mm")==10 && NumberValue(Profile,"path_length_mm")==30
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sweep_lines" && NumberValue(Profile,"profile_length_mm").Equals(10) && NumberValue(Profile,"path_length_mm").Equals(30)
             && Op.Count==3 && TextValue(Op,"kind")=="surface_sweep" && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="SurfaceSweepFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid surface sweep contract");
     }

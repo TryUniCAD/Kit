@@ -606,6 +606,14 @@ def check_call(path, code, i, name, spans, candidates, enums, typed, emit):
         for (method, ordered), parameter in zip(positional, params):
             key = (method["owner"], member, parameter["name"])
             domain = LITERAL_DOMAINS.get(key)
+            if (key in (("IFeatureManager", "InsertNetBlend", "ThinSolidType"),
+                        ("IFeatureManager", "InsertNetBlend2", "ThinSolidType"))):
+                thin_slot = next(slot for slot, p in enumerate(method["params"]) if p["name"] == "Thin")
+                wall_slot = next(slot for slot, p in enumerate(method["params"]) if p["name"] == "ThinSolidType")
+                if ordered[thin_slot] == "false" and any(
+                        len(sample) == len(method["params"]) and sample[thin_slot] == "false"
+                        and integer(sample[wall_slot]) == -1 for _, sample in method["examples"]):
+                    domain = domain | {-1}
             if key in REFLECTED_DOMAINS:
                 domain = set(enums[REFLECTED_DOMAINS[key]]["members"].values())
             literal_domains.append(domain)

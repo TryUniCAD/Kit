@@ -38,13 +38,13 @@ public sealed partial class SolidWorksCapture
             && Seed.Count==2 && TextValue(Seed,"kind")=="block" && TextValue(Seed,"source_sha256")=="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd"
             && Profile.Count==2 && TextValue(Profile,"kind")=="face_seed" && TextValue(Profile,"recipe")==Recipe
             && Op.Count==5 && TextValue(Op,"kind")=="face_edit" && TextValue(Op,"method")== (Move?"translate":"offset")
-            && NumberValue(Op,"value_mm")==Value && TextValue(Op,"effect")=="adds" && TextValue(Op,"feature_name")=="RecipeFeature", "Invalid face edit identity");
+            && NumberValue(Op,"value_mm").Equals(Value) && TextValue(Op,"effect")=="adds" && TextValue(Op,"feature_name")=="RecipeFeature", "Invalid face edit identity");
         var Binding=MapValue(Bindings[Name]);
         Check(Bindings.Count==1 && Binding.Count==2 && TextValue(Binding,"owner")=="RecipeFeature" && TextValue(Binding,"field")=="face.distance","Invalid face edit binding");
         if(!Complete) return;
         var Edits=Array(Program["edits"]); Check(Edits.Length==1 && Array(Program["variants"]).Length==0,"Invalid face edits");
         var Edit=MapValue(Edits[0]); double Other=NumberValue(Edit,"value"); var Params=MapValue(Edit["parameters"]);
-        Check(Edit.Count==4 && TextValue(Edit,"parameter")==Name && Params.Count==1 && NumberValue(Params,Name)==Other && Other>=1 && Other<=10 && Other!=Value,"Invalid face edit challenge");
+        Check(Edit.Count==4 && TextValue(Edit,"parameter")==Name && Params.Count==1 && NumberValue(Params,Name).Equals(Other) && Other>=1 && Other<=10 && !Other.Equals(Value),"Invalid face edit challenge");
         CheckFaceEditProgram(MapValue(Edit["program"]),Recipe,Other,false);
     }
     static void CheckFaceEditCase(Dictionary<string,object> Case)
@@ -73,7 +73,8 @@ public sealed partial class SolidWorksCapture
         }
         var Feature=Document.FeatureManager.InsertMoveFace3(Rotate?2:Move?1:0,false,0,Move || Rotate?0:Value,Move?new[]{Value,0.0,0.0}:null,
             Rotate?new[]{.040,0.0,0.0,0.0,Math.PI/36,0.0}:null,0,0) as IFeature;
-        Check(Feature!=null && Feature.GetTypeName2()=="MoveFace" && Feature.GetDefinition() is IMoveFaceFeatureData,"Create typed native face edit");
+        if(Feature==null) throw new InvalidOperationException("Create typed native face edit");
+        Check(Feature.GetTypeName2()=="MoveFace" && Feature.GetDefinition() is IMoveFaceFeatureData,"Create typed native face edit");
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
     void FaceEditEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)

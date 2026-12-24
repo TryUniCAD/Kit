@@ -93,13 +93,15 @@ public sealed partial class SolidWorksCapture
             var Profile=FilledPatchProfile(Document);
             Document.ClearSelection2(true); Check(Profile.Select2(false,1),"Select exact fill boundary sketch");
             Created=Document.FeatureManager.InsertFillSurface2(2,0,new object[]{Profile},new[]{0},null,null);
-            Check(Created!=null && Created.GetTypeName2()=="FillRefSurface" && Created.GetDefinition() is IFillSurfaceFeatureData,"Create typed filled surface");
+            if(Created==null) throw new InvalidOperationException("Create typed filled surface");
+            Check(Created.GetTypeName2()=="FillRefSurface" && Created.GetDefinition() is IFillSurfaceFeatureData,"Create typed filled surface");
         } else {
             var P=new[]{new[]{0.0,0,0},new[]{.020,0,0},new[]{.020,.020,0},new[]{0.0,.020,0}};
             var Profiles=Enumerable.Range(0,4).Select(Index=>PatchLine(Document,"PatchLine"+(Index+1),Index<2?P[Index]:P[(Index+1)%4],Index<2?P[(Index+1)%4]:P[Index])).ToArray();
             var Directions=new[]{new[]{Profiles[0],Profiles[2]},new[]{Profiles[1],Profiles[3]}};
             Created=InsertBoundary(Document,2,Directions,TextValue(MapValue(Program["operation"]),"feature_name"),"Create typed boundary surface");
         }
+        if(Created==null) throw new InvalidOperationException("Missing native PatchFeature");
         Created.Name="PatchFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
     Dictionary<string,object> SquarePatchMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)

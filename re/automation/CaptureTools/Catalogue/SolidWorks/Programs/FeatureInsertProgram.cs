@@ -82,7 +82,8 @@ public sealed partial class SolidWorksCapture
         }
         foreach(var Read in Readback) {
             var Property=Definition.GetProperty(Read.Key);
-            Check(Property!=null && Property.CanRead,"Unknown feature insert readback");
+            if(Property==null) throw new InvalidOperationException("Unknown feature insert readback");
+            Check(Property.CanRead,"Unknown feature insert readback");
             InsertArgument(Read.Value is string?Arguments[(string)Read.Value]:Read.Value,Property.PropertyType);
         }
         var Controls=MapValue(Op["controls"]); var Bindings=MapValue(Program["bindings"]);
@@ -99,8 +100,8 @@ public sealed partial class SolidWorksCapture
     static void CheckFeatureInsertCase(Dictionary<string,object> Case)
     {
         var Options=MapValue(Case["options"]); var Program=MapValue(Options["program"]);
-        Check(Options.Count==4 && TextValue(Options,"basis")=="XY" && NumberValue(Options,"direction")==1
-            && TextValue(Options,"variant")=="baseline" && NumberValue(Program,"schema")==1
+        Check(Options.Count==4 && TextValue(Options,"basis")=="XY" && NumberValue(Options,"direction").Equals(1)
+            && TextValue(Options,"variant")=="baseline" && NumberValue(Program,"schema").Equals(1)
             && Array(Program["variants"]).Length==0,"Invalid feature insert envelope");
         CheckFeatureInsertProgram(Program);
         var Parameters=MapValue(Case["parameters"]); var Controls=MapValue(MapValue(Program["operation"])["controls"]);
@@ -152,7 +153,8 @@ public sealed partial class SolidWorksCapture
             int Constraint=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_Distance;
             if(Offset<0) Constraint|=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_OptionFlip;
             var Plane=Document.FeatureManager.InsertRefPlane(Constraint,Math.Abs(Offset)*.001,0,0,0,0) as IFeature;
-            Check(Plane!=null && Plane.GetTypeName2()=="RefPlane","Create feature insert offset plane");
+            if(Plane==null) throw new InvalidOperationException("Create feature insert offset plane");
+            Check(Plane.GetTypeName2()=="RefPlane","Create feature insert offset plane");
             Plane.Name=Name;
         } else if(Kind=="rectangle_sketch") {
             var Plane=Features(Document).Single(Feature=>Feature.Name==TextValue(Step,"plane"));
@@ -233,7 +235,8 @@ public sealed partial class SolidWorksCapture
         var Point=(double[])Face.GetClosestPointOn((Box[0]+Box[3])/2,(Box[1]+Box[4])/2,(Box[2]+Box[5])/2);
         var Selection=(ISelectionMgr)Document.SelectionManager;
         int Index=Selection.GetSelectedObjectCount2(Mark);
-        Check(Point!=null && Point.Length>=3 && Selection.SetSelectionPoint2(Index,Mark,Point[0],Point[1],Point[2]),
+        if(Point==null) throw new InvalidOperationException("Set fill pattern face selection point");
+        Check(Point.Length>=3 && Selection.SetSelectionPoint2(Index,Mark,Point[0],Point[1],Point[2]),
             "Set fill pattern face selection point");
         programCalls.Add(Row("method","ISelectionMgr.SetSelectionPoint2","arguments",new object[]{Index,Mark,Point[0],Point[1],Point[2]}));
     }
@@ -356,8 +359,9 @@ public sealed partial class SolidWorksCapture
             Base.Name="InsertSheetSeed";
         }
         else if(Seed!=null) ProgramSeed(Document,Seed,"XY");
-        if(Op.ContainsKey("setup"))
-            foreach(var Step in Array(Op["setup"]).Select(MapValue)) InsertSetup(Document,Step);
+        object SetupSequenceValue;
+        if(Op.TryGetValue("setup",out SetupSequenceValue))
+            foreach(var Step in Array(SetupSequenceValue).Select(MapValue)) InsertSetup(Document,Step);
         if(Program["profile"]!=null)
             ProgramProfile(Document,MapValue(Program["profile"]),"XY","InsertProfile",false);
         var Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
@@ -399,11 +403,16 @@ public sealed partial class SolidWorksCapture
         Result.Name="RecipeFeature";
         if(FillPattern) {
             var Readback=MapValue(Op["readback"]);
+            var Access=Definition.GetMethod("AccessSelections");
+            var Release=Definition.GetMethod("ReleaseSelectionAccess");
             foreach(var Control in MapValue(Op["controls"])) {
                 var Property=Definition.GetProperty((string)Control.Value);
                 var Expected=Readback[Property.Name];
                 double Requested=Convert.ToDouble(Expected is string?Arguments[(string)Expected]:Expected,CultureInfo.InvariantCulture);
-                if(!DefinitionValueMatches(Requested,Property.GetValue(Result.GetDefinition(),null)))
+                var Actual=ReadDefinition<object>(Result,Document,null,"Read inserted feature "+Property.Name,
+                    (Data,Model,Component)=>(bool)Access.Invoke(Data,new object[]{Model,Component}),
+                    Data=>Release.Invoke(Data,null),Data=>new[]{Property.GetValue(Data,null)});
+                if(!DefinitionValueMatches(Requested,Actual[0]))
                     FeatureInsertEdit(Document,Program,Control.Key,Requested*1000);
             }
         }
@@ -434,8 +443,10 @@ public sealed partial class SolidWorksCapture
             Data=>Release.Invoke(Data,null), Data=>Property.SetValue(Data,Requested,null),
             Data=>new[]{Property.GetValue(Data,null)},new object[]{Requested},
             editDriver:()=>EditDefinitionDimension(Document,new[]{Owner},"Edit inserted feature "+Property.Name,
-                ()=>Convert.ToDouble(Property.GetValue(Owner.GetDefinition(),null),CultureInfo.InvariantCulture),
-                Requested,Property.Name),readScalarWithoutSelections:true);
+                ()=>Convert.ToDouble(ReadDefinition<object>(Owner,Document,null,"Read inserted feature "+Property.Name,
+                    (Data,Model,Component)=>(bool)Access.Invoke(Data,new object[]{Model,Component}),
+                    Data=>Release.Invoke(Data,null),Data=>new[]{Property.GetValue(Data,null)})[0],CultureInfo.InvariantCulture),
+                Requested,Property.Name));
     }
 
     Dictionary<string,object> ProjectionOperands(IModelDoc2 doc,IProjectionCurveFeatureData data,
@@ -452,7 +463,9 @@ public sealed partial class SolidWorksCapture
         Check(count==1 && faces.Length==count && faces[0] is IFace2,"Expected one projected target face");
         var face=(IFace2)faces[0];
         var owner=face.GetFeature() as IFeature;
-        Check(owner!=null,"Missing projected target owner");
+        string ownerStep="Missing projected target owner";
+        if(owner==null) throw new InvalidOperationException(ownerStep);
+        LastStep=ownerStep;
         var extension=doc.Extension;
         Func<IFace2,byte[]> reference=item=>{
             var bytes=extension.GetPersistReference3(item) as byte[];

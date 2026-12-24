@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 5166" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 5234" role="img" aria-labelledby="title desc">
 <title id="title">Kit scope and status</title>
 <desc id="desc">Calendar Gantt of explicitly supplied windows; undated work has no duration assumption. Current open deliveries and detailed scopes are available in the scheduling board.</desc>
-<rect width="1200" height="5166" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
+<rect width="1200" height="5234" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
 <text x="16" y="26" font-size="18">Repository scope and status</text>
 <text x="16" y="48">Only explicit windows are dated · source prerequisites still bind · no assumed duration or delivery commitment</text>
 <text x="16" y="104">B01 · Supported version, feature and route matrix</text>
@@ -226,80 +226,84 @@
 <text x="610" y="3810" fill="#615c54">active · no date asserted</text>
 <text x="16" y="3844">SavedEditReaderRepair · Repair native saved blind prism reader</text>
 <text x="610" y="3844" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="3878">DecodingResearchCi · Research artifact checks with full candidate acceptance</text>
+<text x="16" y="3878">DecodingDataCi · Streamline decoding data checks and shard PR and queue CI</text>
 <text x="610" y="3878" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3912">CadCampaign20261204 · Multi-family SOLIDWORKS and Fusion deterministic decoding</text>
+<text x="16" y="3912">DecodingResearchCi · Research artifact checks with full candidate acceptance</text>
 <text x="610" y="3912" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3946">CadCampaignFusionBuilders · Eight selected Fusion capture builders and verifier</text>
+<text x="16" y="3946">CadCampaign20261204 · Multi-family SOLIDWORKS and Fusion deterministic decoding</text>
 <text x="610" y="3946" fill="#615c54">active · no date asserted</text>
-<text x="16" y="3980">CadCampaignReferenceBuilders · Sixteen selected SOLIDWORKS reference and plane </text>
+<text x="16" y="3980">CadCampaignFusionBuilders · Eight selected Fusion capture builders and verifier</text>
 <text x="610" y="3980" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4014">A08-NativePendingContention · Retain pending native work during sqlite contenti</text>
-<text x="610" y="4014" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4048">PR491ConflictRepair · Integrate reserved recipe status planning with main</text>
-<text x="610" y="4048" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4082">PR472ConflictRepair · Integrate selected extrusion dimension with current main</text>
+<text x="16" y="4014">CadCampaignReferenceBuilders · Sixteen selected SOLIDWORKS reference and plane </text>
+<text x="610" y="4014" fill="#615c54">active · no date asserted</text>
+<text x="16" y="4048">A08-NativePendingContention · Retain pending native work during sqlite contenti</text>
+<text x="610" y="4048" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4082">PR491ConflictRepair · Integrate reserved recipe status planning with main</text>
 <text x="610" y="4082" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4116">SolidWorksDesktopReaderWriterBatch · Batch native builds and fresh reopens</text>
+<text x="16" y="4116">PR472ConflictRepair · Integrate selected extrusion dimension with current main</text>
 <text x="610" y="4116" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4150">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
+<text x="16" y="4150">SolidWorksDesktopReaderWriterBatch · Batch native builds and fresh reopens</text>
 <text x="610" y="4150" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4184">A08c-MoveBody · Move</text>
-<text x="610" y="4184" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4218">A10-CatalogueGapReplay · Group SOLIDWORKS reader gaps for Codex and offline rep</text>
-<text x="610" y="4218" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4252">A04-MidplaneTermination · Preserve midplane reader intent</text>
-<text x="610" y="4252" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4286">A08-ProgrammeRecoveryComposition · Integrate checkpoint-safe programme recovery</text>
-<text x="610" y="4286" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4320">A08-FinalProgrammeCandidate · Compose final explicitly rooted programme runtime</text>
+<text x="16" y="4184">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
+<text x="610" y="4184" fill="#615c54">active · no date asserted</text>
+<text x="16" y="4218">A08c-MoveBody · Move</text>
+<text x="610" y="4218" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4252">A10-CatalogueGapReplay · Group SOLIDWORKS reader gaps for Codex and offline rep</text>
+<text x="610" y="4252" fill="#615c54">active · no date asserted</text>
+<text x="16" y="4286">A04-MidplaneTermination · Preserve midplane reader intent</text>
+<text x="610" y="4286" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4320">A08-ProgrammeRecoveryComposition · Integrate checkpoint-safe programme recovery</text>
 <text x="610" y="4320" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4354">A08-CATALOGUE-FAILURE-CACHE · Cache unresolved catalogue stages and batch seale</text>
+<text x="16" y="4354">A08-FinalProgrammeCandidate · Compose final explicitly rooted programme runtime</text>
 <text x="610" y="4354" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4388">A08-DecoderRootCauses · Repair fabricated chamfer termination metadata</text>
+<text x="16" y="4388">A08-CATALOGUE-FAILURE-CACHE · Cache unresolved catalogue stages and batch seale</text>
 <text x="610" y="4388" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4422">A08-SimpleHoleDecoder · Investigate preserved simple-hole decoder findings</text>
+<text x="16" y="4422">A08-DecoderRootCauses · Repair fabricated chamfer termination metadata</text>
 <text x="610" y="4422" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4456">A08c-MoveBodyDecode · Recover exact rounded metric move coordinate binding</text>
-<text x="610" y="4456" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4490">A08-RemainingResearch · Consolidate remaining SOLIDWORKS research deliveries</text>
+<text x="16" y="4456">A08-SimpleHoleDecoder · Investigate preserved simple-hole decoder findings</text>
+<text x="610" y="4456" fill="#615c54">active · no date asserted</text>
+<text x="16" y="4490">A08c-MoveBodyDecode · Recover exact rounded metric move coordinate binding</text>
 <text x="610" y="4490" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4524">A08-CapturePriority · Keep native evidence capture ahead of AI repairs</text>
+<text x="16" y="4524">A08-RemainingResearch · Consolidate remaining SOLIDWORKS research deliveries</text>
 <text x="610" y="4524" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4558">A08-ReaderRecovery · Recover bounded native reports and route reader tooling fa</text>
+<text x="16" y="4558">A08-CapturePriority · Keep native evidence capture ahead of AI repairs</text>
 <text x="610" y="4558" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4592">A08-SharedRepairWait · Wait for shared repair state instead of failing independ</text>
+<text x="16" y="4592">A08-ReaderRecovery · Recover bounded native reports and route reader tooling fa</text>
 <text x="610" y="4592" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4626">A08-ResearchInvestigator · Persistent typed tool research investigator</text>
+<text x="16" y="4626">A08-SharedRepairWait · Wait for shared repair state instead of failing independ</text>
 <text x="610" y="4626" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4660">A08-LocalLoaderEvidence · Local authenticated loader capability</text>
+<text x="16" y="4660">A08-ResearchInvestigator · Persistent typed tool research investigator</text>
 <text x="610" y="4660" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4694">A08-InvestigatorLoader · Authenticated investigator loader query integration</text>
+<text x="16" y="4694">A08-LocalLoaderEvidence · Local authenticated loader capability</text>
 <text x="610" y="4694" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4728">A08-RetainedOwnerOperator · Read only retained investigator owner evidence</text>
+<text x="16" y="4728">A08-InvestigatorLoader · Authenticated investigator loader query integration</text>
 <text x="610" y="4728" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4762">A08-InvestigatorLifecycle · Durable investigator progress and checked objective</text>
+<text x="16" y="4762">A08-RetainedOwnerOperator · Read only retained investigator owner evidence</text>
 <text x="610" y="4762" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4796">A08-OwnedAttachRecovery · Owned attachment recovery</text>
+<text x="16" y="4796">A08-InvestigatorLifecycle · Durable investigator progress and checked objective</text>
 <text x="610" y="4796" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4830">A08-StartupRetryProfile · Startup retry policy and profile</text>
+<text x="16" y="4830">A08-OwnedAttachRecovery · Owned attachment recovery</text>
 <text x="610" y="4830" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4864">A08c-OwnerTrace · Bounded local serializer owner tracing</text>
+<text x="16" y="4864">A08-StartupRetryProfile · Startup retry policy and profile</text>
 <text x="610" y="4864" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4898">A08c-CircleDriving · Exact fractional circle authoring</text>
+<text x="16" y="4898">A08c-OwnerTrace · Bounded local serializer owner tracing</text>
 <text x="610" y="4898" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4932">B13-SW-COMBINED-PIN-20261210 · Combined shutdown and circle capture deployment</text>
+<text x="16" y="4932">A08c-CircleDriving · Exact fractional circle authoring</text>
 <text x="610" y="4932" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="4966">CaptureQueue20261209 · Sustain SOLIDWORKS capture with owned shutdown recovery</text>
+<text x="16" y="4966">B13-SW-COMBINED-PIN-20261210 · Combined shutdown and circle capture deployment</text>
 <text x="610" y="4966" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="5000">B13-SW-GUARD-RESTORE-20261210 · Restore combined capture guard around live Run0</text>
+<text x="16" y="5000">CaptureQueue20261209 · Sustain SOLIDWORKS capture with owned shutdown recovery</text>
 <text x="610" y="5000" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="5034">A08c-SketchIdentityCorrelation · Offline sketch correlation</text>
-<text x="610" y="5034" fill="#615c54">active · no date asserted</text>
-<text x="16" y="5068">A08c-NativeSketchOwnerScope · Direct native sketch owner-feature metadata</text>
-<text x="610" y="5068" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="5102">A08c-SketchCreationOrder · Independent sketch creation-order authoring controls</text>
-<text x="610" y="5102" fill="#615c54">active · no date asserted</text>
-<text x="16" y="5136">A08c-SketchIdentityInventory · Retained discovery native sketch identity invent</text>
+<text x="16" y="5034">B13-SW-GUARD-RESTORE-20261210 · Restore combined capture guard around live Run0</text>
+<text x="610" y="5034" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="5068">A08c-SketchIdentityCorrelation · Offline sketch correlation</text>
+<text x="610" y="5068" fill="#615c54">active · no date asserted</text>
+<text x="16" y="5102">A08c-NativeSketchOwnerScope · Direct native sketch owner-feature metadata</text>
+<text x="610" y="5102" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="5136">A08c-SketchCreationOrder · Independent sketch creation-order authoring controls</text>
 <text x="610" y="5136" fill="#615c54">active · no date asserted</text>
+<text x="16" y="5170">A08c-SketchIdentityInventory · Retained discovery native sketch identity invent</text>
+<text x="610" y="5170" fill="#615c54">active · no date asserted</text>
+<text x="16" y="5204">ReviewerVerdictReasons · Harden review execution and explain every verdict</text>
+<text x="610" y="5204" fill="#615c54">checking · no date asserted</text>
 </g></svg>
