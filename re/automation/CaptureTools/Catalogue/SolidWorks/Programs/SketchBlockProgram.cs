@@ -40,7 +40,7 @@ public sealed partial class SolidWorksCapture
         var AtOrigin=new[]{0.0,0.0,0.0};
         var Origin=NativeCast<MathPoint>(math.CreatePoint(AtOrigin));
         var Definition=RunSketchCommand(Document,Edges,"MakeSketchBlockFromSelected",()=>Manager.MakeSketchBlockFromSelected(Origin),
-            Result=>Result!=null,(object)AtOrigin);
+            Result=>Result!=null,new object[]{AtOrigin});
         var Definitions=Array(Manager.GetSketchBlockDefinitions());
         Check(Definitions.Length==1 && Manager.GetSketchBlockDefinitionCount()==1 && app.IsSame(Definitions[0],Definition)==1
             && Definition.GetFeature()!=null,"Expected one native block definition before insertion");
@@ -81,7 +81,7 @@ public sealed partial class SolidWorksCapture
         Check(Instances.Length==Definition.GetInstanceCount() && Instances.Length==HostSketch.GetSketchBlockInstanceCount(),"Block instance roster differs");
         Reading["block"]=Row("name",Definition.GetFeature().Name,"type",Definition.GetFeature().GetTypeName2(),"linked",Definition.LinkToFile,
             "insertion_point_mm",Scale((double[])Definition.InsertionPoint.ArrayData,1000),"line_count",Definition.GetLineCount(),
-            "segments",Segments.Select(Segment=> { var Line=Segment as ISketchLine; Check(Line!=null,"Block definition must contain only lines");
+            "segments",Segments.Select(Segment=> { var Line=NativeAs<ISketchLine>(Segment); Check(Line!=null,"Block definition must contain only lines");
                 return Row("construction",Segment.ConstructionGeometry,"start_mm",RelationPosition(HostSketch,V(Line.IGetStartPoint2())),"end_mm",RelationPosition(HostSketch,V(Line.IGetEndPoint2()))); }).ToArray(),
             "instances",Instances.Select(Instance=> { var Position=(double[])Instance.InstancePosition.ArrayData; var TransformValue=Instance.BlockToSketchTransform;
                 Check(TransformValue!=null,"Block instance transform missing");

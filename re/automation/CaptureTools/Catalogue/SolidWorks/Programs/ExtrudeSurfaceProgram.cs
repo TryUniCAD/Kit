@@ -62,7 +62,7 @@ public sealed partial class SolidWorksCapture
             "normal",Face.Normal,"plane_params_m",Plane.PlaneParams,"face_owner_equality",app.IsSame(Face.GetFeature(),Owner),
             "edges",Edges.Select(Edge=>Row("endpoints_mm",FilletEndpoints(Edge).Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray(),"coedge_count",Array(Edge.GetCoEdges()).Length)).ToArray(),
             "profile",Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray(),"frame_flip",IsFrameFlip(Sketch,"XY")));
-        var Data=Owner.GetDefinition() as ISurfExtrudeFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access surface extrusion definition");
+        var Data=NativeAs<ISurfExtrudeFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access surface extrusion definition");
         try { Reading["surface_extrusion"]=Row("depth_m",Data.GetDepth(true),"end_condition",Data.GetEndCondition(true),"reverse",Data.ReverseDirection,
             "both_directions",Data.BothDirections,"draft1",Data.D1DraftOn,"draft2",Data.D2DraftOn,"cap1",Data.D1CapEnd,"cap2",Data.D2CapEnd); }
         finally { Data.ReleaseSelectionAccess(); }

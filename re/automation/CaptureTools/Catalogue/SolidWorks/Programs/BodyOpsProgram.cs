@@ -83,7 +83,7 @@ public sealed partial class SolidWorksCapture
         }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="RecipeFeature");
         if(Method=="split") {
-            var Data=Owner.GetDefinition() as ISplitBodyFeatureData;
+            var Data=NativeAs<ISplitBodyFeatureData>(Owner.GetDefinition());
             var Plane=Tree.Single(Feature=>Feature.Name=="SplitPlane");
             Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access split tool references");
             try {
@@ -94,7 +94,7 @@ public sealed partial class SolidWorksCapture
             var Driver=Dimensions(Plane).Single(Dimension=>Dimension.Name=="split_x_mm");
             Reading["parameter_bindings"]=Row("split_x_mm",Row("owner","SplitPlane","field","split_x_mm","value",Driver.SystemValue*1000,"driven_state",Driver.DrivenState));
         } else if(Method=="delete") {
-            var Data=Owner.GetDefinition() as IDeleteBodyFeatureData;
+            var Data=NativeAs<IDeleteBodyFeatureData>(Owner.GetDefinition());
             Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access delete-body source references");
             try {
                 var Sources=Array(Data.Bodies).Cast<IBody2>().ToArray();
@@ -103,7 +103,7 @@ public sealed partial class SolidWorksCapture
                     "sources",Sources.Select(Body=>MirrorBodyWitness(Body,MirrorMass(Body))).ToArray());
             } finally { Data.ReleaseSelectionAccess(); }
         } else {
-            var Data=Owner.GetDefinition() as IMoveCopyBodyFeatureData;
+            var Data=NativeAs<IMoveCopyBodyFeatureData>(Owner.GetDefinition());
             Check(Data!=null,"Copy feature data is unavailable");
             Reading["body_operation"]=MoveReading(Document,Data);
         }

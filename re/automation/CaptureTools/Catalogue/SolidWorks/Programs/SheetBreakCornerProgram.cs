@@ -76,7 +76,7 @@ public sealed partial class SolidWorksCapture
     {
         var Reading=SheetBaseMeasure(Document,Label); var Tree=Features(Document);
         var Owner=Tree.Single(Item=>Item.Name=="BreakCornerFeature"); var Seed=Tree.Single(Item=>Item.Name=="RecipeFeature");
-        var Data=Owner.GetDefinition() as IBreakCornerFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access break corner selection");
+        var Data=NativeAs<IBreakCornerFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access break corner selection");
         try {
             var Entities=Array(Data.Entities); Check(Entities.Length==1 && Entities[0] is IFace2,"Break corner requires one source face");
             var Face=(IFace2)Entities[0]; var Surface=NativeCast<ISurface>(Face.GetSurface()); Check(Surface.IsPlane(),"Break corner source must be planar");

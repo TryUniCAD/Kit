@@ -77,7 +77,7 @@ public sealed partial class SolidWorksCapture
                 Document.ClearSelection2(true);
                 if(!Document.Extension.SelectByID2(Owner.Name,Kind,0,0,0,false,0,null,0)) { Attempts.Add(Kind+" none"); continue; }
                 SelectedType=Manager.GetSelectedObjectType3(1,-1); var Picked=Manager.GetSelectedObject6(1,-1); Attempts.Add(Kind+" "+SelectedType);
-                Point=Picked as IRefPoint; if(Point!=null) { Source=Kind.ToLowerInvariant()+"_selection"; break; }
+                Point=NativeAs<IRefPoint>(Picked); if(Point!=null) { Source=Kind.ToLowerInvariant()+"_selection"; break; }
             }
             Document.ClearSelection2(true); }
         double[] Coordinates=null;
@@ -86,7 +86,7 @@ public sealed partial class SolidWorksCapture
         // SOLIDWORKS exposes no point accessor for a center of mass reference point, so its defining value, the healthy part mass center, is recorded with that source
         if(Coordinates==null && Owner.GetTypeName2()=="CenterOfMassRefPoint") {
             bool Warning; int Error=Owner.GetErrorCode2(out Warning); Check(Error==0 && !Warning,"Center of mass reference point is unhealthy "+Error);
-            var Mass=Document.Extension.CreateMassProperty() as IMassProperty; Check(Mass!=null,"Create part mass property");
+            var Mass=NativeAs<IMassProperty>(Document.Extension.CreateMassProperty()); Check(Mass!=null,"Create part mass property");
             Coordinates=(double[])Mass.CenterOfMass; Source="defining_mass_center";
         }
         Check(Coordinates!=null,"Read typed mass reference point: specific "+(Specific==null?"null":"untyped")+" type "+Owner.GetTypeName2()+" tried "+string.Join("; ",Attempts));

@@ -66,7 +66,7 @@ public sealed partial class SolidWorksCapture
         string Call=ProgramCall("IFeatureManager.InsertFeatureChamfer",Vertex?"vertex distances":Angle?"width and angle":"edge width and other distance (measured)",
             Options,(int)Type,Width,Radians,OtherDistance,Vertex1,Vertex2,Third);
         var Feature=Document.FeatureManager.InsertFeatureChamfer(Options,(int)Type,Width,Radians,OtherDistance,Vertex1,Vertex2,Third);
-        var Data=Feature==null?null:Feature.GetDefinition() as IChamferFeatureData2;
+        var Data=Feature==null?null:NativeAs<IChamferFeatureData2>(Feature.GetDefinition());
         Check(Feature!=null && Feature.GetTypeName2()=="Chamfer" && Data!=null && Data.Type==(int)Type,
             "Chamfer returned "+(Feature==null?"null":Feature.GetTypeName2())+": "+Call);
         Check(Data.AccessSelections(Document,null),"Access created chamfer: "+Call);

@@ -85,9 +85,9 @@ public sealed partial class SolidWorksCapture
                 Line["sketch_visibility"]=Feature.Visible; Lines.Add(Line);
             }
         }
-        var Data=Flat.GetDefinition() as IFlatPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access flat fixed face");
+        var Data=NativeAs<IFlatPatternFeatureData>(Flat.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access flat fixed face");
         try {
-            var Face=Data.FixedFace2 as IFace2; Check(Face!=null,"Flat pattern fixed face missing");
+            var Face=NativeAs<IFace2>(Data.FixedFace2); Check(Face!=null,"Flat pattern fixed face missing");
             Reading["flat_pattern"]=Row("fixed_face",Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,
                 "plane_params_m",NativeCast<ISurface>(Face.GetSurface()).PlaneParams,"owner_equality",app.IsSame(Face.GetFeature(),Seed)),
                 "bend_lines",Lines.ToArray());

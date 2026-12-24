@@ -54,9 +54,9 @@ public sealed partial class SolidWorksCapture
         var Owner=Tree.Single(Item=>Item.Name=="JogFeature"); var Profile=Tree.Single(Item=>Item.Name=="BendProfile");
         var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
         Reading["bend_profile"]=Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray());
-        var Data=Owner.GetDefinition() as IJogFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access jog references");
+        var Data=NativeAs<IJogFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access jog references");
         try {
-            var Face=Data.FixedFace as IFace2; Check(Face!=null,"Jog fixed face missing"); var Surface=NativeCast<ISurface>(Face.GetSurface()); Check(Surface.IsPlane(),"Fixed face must be planar");
+            var Face=NativeAs<IFace2>(Data.FixedFace); Check(Face!=null,"Jog fixed face missing"); var Surface=NativeCast<ISurface>(Face.GetSurface()); Check(Surface.IsPlane(),"Fixed face must be planar");
             var Parent=Face.GetFeature() as IFeature; var Point=Data.FixedPoint as double[]; Check(Point!=null && Point.Length==3,"Jog fixed point missing");
             Reading["jog"]=Row("angle_rad",Data.JogAngle,"position_type",Data.JogPositionType,"reverse",Data.ReverseDirection,
                 "default_radius",Data.UseDefaultBendRadius,"radius_m",Data.BendRadius,"default_allowance",Data.UseDefaultBendAllowance,

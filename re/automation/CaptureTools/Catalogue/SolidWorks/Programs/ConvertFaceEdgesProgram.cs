@@ -49,7 +49,7 @@ public sealed partial class SolidWorksCapture
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="ConvertedSketch"); var Seed=Tree.Single(Feature=>Feature.Name=="SeedFeature");
-        var Sketch=NativeCast<ISketch>(Owner.GetSpecificFeature2()); int RefType=0; var Face=Sketch.GetReferenceEntity(ref RefType) as IFace2;
+        var Sketch=NativeCast<ISketch>(Owner.GetSpecificFeature2()); int RefType=0; var Face=NativeAs<IFace2>(Sketch.GetReferenceEntity(ref RefType));
         Check(Face!=null,"Converted sketch support face missing"); var Surface=NativeCast<ISurface>(Face.GetSurface()); Check(Surface.IsPlane(),"Converted sketch support must be planar");
         var Edges=Array(Face.GetEdges()).Cast<IEdge>().ToArray(); Check(Edges.Length==4,"Seed face edge roster differs");
         var Relations=Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().ToArray();

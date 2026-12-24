@@ -129,7 +129,7 @@ public sealed partial class SolidWorksCapture
         var Bodies=Array(((IPartDoc)Document).GetBodies2(BodyType=="solid"?0:1,false)).Cast<IBody2>();
         if(Spec.ContainsKey("feature")) {
             var Feature=Features(Document).Single(Item=>Item.Name==TextValue(Spec,"feature"));
-            return Array(Feature.GetFaces()).Cast<IFace2>().Select(Face=>(IBody2)Face.GetBody()).Distinct().Single();
+            return Array(Feature.GetFaces()).Cast<IFace2>().Select(Face=>NativeCast<IBody2>(Face.GetBody())).Distinct().Single();
         }
         var Body=Bodies.Single();
         switch(Kind) {
@@ -148,7 +148,7 @@ public sealed partial class SolidWorksCapture
         Document.ClearSelection2(true);
         if(Kind=="plane") {
             double Offset=NumberValue(Step,"offset_mm");
-            Check(Offset!=0 && Features(Document).Single(Feature=>Feature.Name==TextValue(Step,"from")).Select2(false,0),
+            Check(Math.Abs(Offset)>0 && Features(Document).Single(Feature=>Feature.Name==TextValue(Step,"from")).Select2(false,0),
                 "Select feature insert offset plane reference");
             int Constraint=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_Distance;
             if(Offset<0) Constraint|=(int)swRefPlaneReferenceConstraints_e.swRefPlaneReferenceConstraint_OptionFlip;
@@ -159,13 +159,13 @@ public sealed partial class SolidWorksCapture
         } else if(Kind=="rectangle_sketch") {
             var Plane=Features(Document).Single(Feature=>Feature.Name==TextValue(Step,"plane"));
             var Start=InsertVector(Step,"start_mm"); var End=InsertVector(Step,"end_mm");
-            Check(Start.Length==3 && End.Length==3 && Start[2]==End[2],"Insert sketch must lie on its XY plane");
+            Check(Start.Length==3 && End.Length==3 && Start[2].Equals(End[2]),"Insert sketch must lie on its XY plane");
             LoftSketch(Document,Plane,null,Name,Start[2],Start[0],Start[1],End[0],End[1],false);
         } else if(Kind=="polyline_sketch") {
             var Plane=Features(Document).Single(Feature=>Feature.Name==TextValue(Step,"plane"));
             Check(Plane.Select2(false,0),"Select insert polyline plane");
             Document.SketchManager.InsertSketch(true);
-            var Sketch=Document.SketchManager.ActiveSketch as ISketch;
+            var Sketch=NativeAs<ISketch>(Document.SketchManager.ActiveSketch);
             Check(Sketch!=null,"Enter insert polyline sketch");
             var Points=Array(Step["points_mm"]).Select(Point=>Transform(Array(Point).Select(Value=>Convert.ToDouble(Value)*.001).ToArray(),
                 Sketch.ModelToSketchTransform)).ToArray();
@@ -233,7 +233,7 @@ public sealed partial class SolidWorksCapture
         if(Face==null) return;
         var Box=(double[])Face.GetBox();
         var Point=(double[])Face.GetClosestPointOn((Box[0]+Box[3])/2,(Box[1]+Box[4])/2,(Box[2]+Box[5])/2);
-        var Selection=(ISelectionMgr)Document.SelectionManager;
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         int Index=Selection.GetSelectedObjectCount2(Mark);
         if(Point==null) throw new InvalidOperationException("Set fill pattern face selection point");
         Check(Point.Length>=3 && Selection.SetSelectionPoint2(Index,Mark,Point[0],Point[1],Point[2]),
@@ -249,7 +249,7 @@ public sealed partial class SolidWorksCapture
         var Spacing=(swPatternLayoutSpacingType_e)(int)Arguments["LayoutSpacingType"];
         var Pattern=(swFeaturesToPatternType_e)(int)Arguments["FeaturesToPatternType"];
         var Cut=(swCreateSeedCutType_e)(int)Arguments["CreateSeedCutType"];
-        var Selection=(ISelectionMgr)Document.SelectionManager;
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Boundary=FillPatternSelections(Selection,16384);
         var Direction=FillPatternSelections(Selection,1);
         var Center=FillPatternSelections(Selection,3);
@@ -277,7 +277,7 @@ public sealed partial class SolidWorksCapture
                 programCalls.Add(Row("method","IEntity.Select4","mark",1,"boundary_direction_m",FilletEndpoints(Edge)));
             }
         }
-        var Data=Manager.CreateDefinition((int)swFeatureNameID_e.swFmFillPattern) as IFillPatternFeatureData;
+        var Data=NativeAs<IFillPatternFeatureData>(Manager.CreateDefinition((int)swFeatureNameID_e.swFmFillPattern));
         Check(Data!=null,"Create fill pattern definition");
         programCalls.Add(Row("method","IFeatureManager.CreateDefinition","arguments",new[]{(int)swFeatureNameID_e.swFmFillPattern}));
         var Readback=MapValue(Op["readback"]);
@@ -285,7 +285,7 @@ public sealed partial class SolidWorksCapture
             string PropertyName=Name=="FlipShapeDirection"?"SeedCutFlipShapeDirection":Name;
             var Property=typeof(IFillPatternFeatureData).GetProperty(PropertyName);
             object Value=InsertArgument(Arguments[Name],Property.PropertyType);
-            if(Name=="StaggerAngle" && (double)Value==0 && !Readback.ContainsKey(Name) && !Readback.Values.Contains(Name)) {
+            if(Name=="StaggerAngle" && ((double)Value).Equals(0.0) && !Readback.ContainsKey(Name) && !Readback.Values.Contains(Name)) {
                 double Default=Data.StaggerAngle;
                 Value=Default>0?Default:Math.PI/3;
             }
@@ -453,10 +453,10 @@ public sealed partial class SolidWorksCapture
         IFeature source,IFace2 target,IFace2 opposite)
     {
         var selected=data.Sketch;
-        var sketch=selected as ISketch;
+        var sketch=NativeAs<ISketch>(selected);
         if(sketch==null && selected is IFeature)
-            sketch=((IFeature)selected).GetSpecificFeature2() as ISketch;
-        var expected=source.GetSpecificFeature2() as ISketch;
+            sketch=NativeAs<ISketch>(NativeCast<IFeature>(selected).GetSpecificFeature2());
+        var expected=NativeAs<ISketch>(source.GetSpecificFeature2());
         Check(sketch!=null && expected!=null,"Missing projected source sketch");
         int count=data.GetFaceArrayCount();
         var faces=Array(data.FaceArray);
@@ -465,7 +465,7 @@ public sealed partial class SolidWorksCapture
         var owner=face.GetFeature() as IFeature;
         string ownerStep="Missing projected target owner";
         if(owner==null) throw new InvalidOperationException(ownerStep);
-        LastStep=ownerStep;
+        CompleteStep(ownerStep);
         var extension=doc.Extension;
         Func<IFace2,byte[]> reference=item=>{
             var bytes=extension.GetPersistReference3(item) as byte[];
@@ -476,7 +476,7 @@ public sealed partial class SolidWorksCapture
         var cap=reference(target);
         var control=reference(opposite);
         int status;
-        var resolved=extension.GetObjectByPersistReference3(pick,out status) as IFace2;
+        var resolved=NativeAs<IFace2>(extension.GetObjectByPersistReference3(pick,out status));
         Check(resolved!=null && status==0,"Unresolved projected face reference: "+status);
         return Row("source",source.Name,"sketch_self",app.IsSame(expected,expected),
             "sketch_match",app.IsSame(sketch,expected),"face_count",count,"face_owner",owner.Name,

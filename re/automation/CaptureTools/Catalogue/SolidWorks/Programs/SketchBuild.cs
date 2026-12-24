@@ -41,8 +41,7 @@ public sealed partial class SolidWorksCapture
             var Start=new[]{Three?-.020:.020,0,0}; var End=new[]{Three?.020:0,Three?0:.020,0};
             Check(Arc!=null && ReferenceNear(V(Arc.IGetCenterPoint2()),new[]{0.0,0,0})
                 && Math.Abs(Arc.GetRadius()-.020)<1e-8
-                && ((ReferenceNear(V(Arc.IGetStartPoint2()),Start) && ReferenceNear(V(Arc.IGetEndPoint2()),End))
-                    || (ReferenceNear(V(Arc.IGetStartPoint2()),End) && ReferenceNear(V(Arc.IGetEndPoint2()),Start)))
+                && SketchArcSpans(Arc,Start,End)
                 && ReferenceNear(SketchArcMidpoint(Spine[0],Arc),Three?new[]{0.0,.020,0}:new[]{Diagonal,Diagonal,0}),
                 "Slot spine center, endpoints or through-point differs: "+Call);
         }
@@ -178,10 +177,10 @@ public sealed partial class SolidWorksCapture
                 SketchRelation(Document,"sgCOINCIDENT",A.IGetEndPoint2(),B.IGetStartPoint2());
                 SketchRelation(Document,"sgCOINCIDENT",B.IGetEndPoint2(),C.IGetStartPoint2());
                 SketchRelation(Document,"sgCOINCIDENT",C.IGetEndPoint2(),A.IGetStartPoint2());
-                SketchRelation(Document,"sgHORIZONTAL",(ISketchSegment)A);
-                SketchRelation(Document,"sgVERTICAL",(ISketchSegment)C);
-                EdgeDimension(Document,(ISketchSegment)A,"base_mm",Base);
-                EdgeDimension(Document,(ISketchSegment)C,"height_mm",Height);
+                SketchRelation(Document,"sgHORIZONTAL",NativeCast<ISketchSegment>(A));
+                SketchRelation(Document,"sgVERTICAL",NativeCast<ISketchSegment>(C));
+                EdgeDimension(Document,NativeCast<ISketchSegment>(A),"base_mm",Base);
+                EdgeDimension(Document,NativeCast<ISketchSegment>(C),"height_mm",Height);
             } else if(Recipe=="sk-segment") {
                 var Source=SketchLine(Document,0,0,30,0);
                 Manager.AddToDB=false;
@@ -216,7 +215,7 @@ public sealed partial class SolidWorksCapture
                     try { Source=SketchLine(Document,5,0,15,10); }
                     catch {
                         try { SetSketchDynamicMirror(Document,null,false); }
-                        catch(InvalidOperationException) {}
+                        catch(InvalidOperationException Error) { Console.Error.WriteLine("Dynamic mirror reset failed: "+Error.Message); }
                         throw;
                     }
                     SetSketchDynamicMirror(Document,null,false);
@@ -546,10 +545,10 @@ public sealed partial class SolidWorksCapture
                 SketchRelation(Document,"sgCOINCIDENT",B.IGetEndPoint2(),C.IGetStartPoint2());
                 SketchRelation(Document,"sgCOINCIDENT",C.IGetEndPoint2(),D.IGetStartPoint2());
                 SketchRelation(Document,"sgCOINCIDENT",D.IGetEndPoint2(),A.IGetStartPoint2());
-                SketchRelation(Document,"sgHORIZONTAL",(ISketchSegment)A);
-                SketchRelation(Document,"sgHORIZONTAL",(ISketchSegment)C);
-                SketchRelation(Document,"sgPARALLEL",(ISketchSegment)B,(ISketchSegment)D);
-                EdgeDimension(Document,(ISketchSegment)A,"width_mm",Width);
+                SketchRelation(Document,"sgHORIZONTAL",NativeCast<ISketchSegment>(A));
+                SketchRelation(Document,"sgHORIZONTAL",NativeCast<ISketchSegment>(C));
+                SketchRelation(Document,"sgPARALLEL",NativeCast<ISketchSegment>(B),NativeCast<ISketchSegment>(D));
+                EdgeDimension(Document,NativeCast<ISketchSegment>(A),"width_mm",Width);
             } else {
                 Check(Recipe=="parallelogram","Unbound native sketch recipe");
                 SketchChain(Document,new[]{new[]{0.0,0.0},new[]{30.0,0.0},new[]{40.0,20.0},new[]{10.0,20.0}},true);
