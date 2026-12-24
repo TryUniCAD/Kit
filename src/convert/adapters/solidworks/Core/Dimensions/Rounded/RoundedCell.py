@@ -22,7 +22,8 @@ def CellValues(
     RawData: bytes, Start: int, EndOffset: int
 ) -> tuple[tuple[int, float], ...]:
     Found: list[tuple[int, float]] = []
-    Index = RawData.find(KCellTail, Start + 12, EndOffset)
+    TailEnd = max(min(EndOffset, len(RawData)) - 8, 0)
+    Index = RawData.find(KCellTail, Start + 12, TailEnd)
     while Index >= 0:
         Offset = Index - 8
         Value, CopiedValue = (
@@ -33,7 +34,7 @@ def CellValues(
             Value, CopiedValue, rel_tol=1e-12, abs_tol=0.0
         ):
             Found.append((Offset, Value))
-        Index = RawData.find(KCellTail, Index + 1, EndOffset)
+        Index = RawData.find(KCellTail, Index + 1, TailEnd)
     return tuple(Found)
 
 
