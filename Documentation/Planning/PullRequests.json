@@ -3499,13 +3499,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/765",
       "author": "jdharcourt",
       "headBranch": "fix/review-eligibility-20261224-2115",
-      "headSha": "a6c1fed88cbf791cf2afefef5a9a988853d9ae40",
+      "headSha": "5c650bcb3e92cf5d1ebca2b2d710ff3107e5c8b5",
       "baseBranch": "main",
       "baseSha": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T21:37:33Z"
+      "updatedAt": "2026-12-24T23:18:26Z"
     }
   ],
   "ObservedAt": "2026-12-24T21:37:49Z",

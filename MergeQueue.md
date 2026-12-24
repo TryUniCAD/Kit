@@ -155,8 +155,10 @@ GitHub removes the failing entry. See [queue job failure detection](Documentatio
 The expensive jobs run on `merge_group.checks_requested` and the existing
 explicit audit branch or a manual source audit. PR success establishes eligibility for queue enrollment.
 
-The `Scorecard` job uses the checksum-pinned OpenSSF Scorecard CLI instead of
-`ossf/scorecard-action`, which rejects `merge_group` events. It runs the complete
+The `Scorecard` job builds the OpenSSF CLI from a pinned commit with a
+[checksum-verified compatibility patch](Documentation/Changes/Ci/Security/ReviewerQueueDependencies.md).
+The job reads repository check suites through REST when a third-party app's IP restriction
+interrupts the GraphQL query. It rejects incomplete responses. It runs the full
 default repository scan and then the commit-compatible checks against the exact
 `merge_group.head_sha`. The second scan supplements the repository scan because
 commit-specific mode omits checks that cannot evaluate arbitrary commits. Both
