@@ -10,6 +10,8 @@ from tests.Policy.ReviewPublication.RunApproval import RunApproval
     "CaseName",
     (
         "pending",
+        "opening",
+        "moved",
         "failed",
         "draft",
         "conflict",
@@ -34,7 +36,8 @@ def CheckApproval(CaseName: str) -> None:
         for Entry in Requests
         if str(Entry["route"]).endswith("/reviews") and Entry["payload"] is not None
     ]
-    if CaseName == "stale":
+    assert not any("/collaborators/" in str(Entry["route"]) for Entry in Requests)
+    if CaseName in ("stale", "moved"):
         assert Result.returncode != 0
         assert not Reviews
         return
@@ -45,7 +48,7 @@ def CheckApproval(CaseName: str) -> None:
         if CaseName in ("scoped-blocking", "withdrawal")
         else (
             "APPROVE"
-            if CaseName in ("pending", "failed", "late", "scoped-five")
+            if CaseName in ("pending", "failed", "late", "scoped-five", "opening")
             else "COMMENT"
         )
     )
@@ -60,7 +63,7 @@ def CheckApproval(CaseName: str) -> None:
         if CaseName in ("scoped-blocking", "withdrawal")
         else (
             "success"
-            if CaseName in ("pending", "failed", "late", "scoped-five")
+            if CaseName in ("pending", "failed", "late", "scoped-five", "opening")
             else "neutral"
         )
     )
@@ -68,9 +71,13 @@ def CheckApproval(CaseName: str) -> None:
     Output = cast(dict[str, str], Checks[0]["output"])
     assert Output["summary"] == Message
     assert Output["title"] in Message
-    assert Message.endswith(
-        "\n\nMention comment: 123\n\nReview snapshot: review:process-fixture"
-    )
+    assert Message.endswith("\n\nReview snapshot: review:process-fixture")
+    if CaseName == "opening":
+        assert "Mention comment:" not in Message
+    else:
+        assert Message.endswith(
+            "\n\nMention comment: 123\n\nReview snapshot: review:process-fixture"
+        )
     assert "budget" not in Message.lower()
     Reason = {
         "draft": "The PR is a draft",

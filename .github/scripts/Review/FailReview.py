@@ -6,7 +6,7 @@ from typing import cast as CastValue
 from ApiCall import ApiCall
 from ObjectMap import ObjectMap
 from Usage.PostBudget import PostBudget
-from Input.SelectMention import SelectMention
+from Input.SelectRequest import SelectRequest
 
 
 # failed runtime jobs need a native result instead of leaving contributors waiting for an absent review
@@ -69,7 +69,7 @@ def FailReview() -> None:
 # cancelled jobs can lose output metadata even after admitting a valid request
 def ReportLostInput(Config: dict[str, object]) -> None:
     RepoName = OsTools.environ["GITHUB_REPOSITORY"]
-    Request = SelectMention(RepoName, ObjectMap(Config["AccountReview"]), True)
+    Request = SelectRequest(RepoName, ObjectMap(Config["AccountReview"]), True)
     if Request is None:
         return
     PostBudget(
@@ -77,8 +77,12 @@ def ReportLostInput(Config: dict[str, object]) -> None:
         int(str(ObjectMap(Request["issue"])["number"])),
         "## Not approved\n\n**Unscored**\n\n"
         "**Why approval was withheld** — The workflow could not recover the requested revision. Request a new review.\n\n"
-        f"[Workflow log](https://github.com/{RepoName}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})\n\n"
-        f"Mention comment: {ObjectMap(Request['comment'])['id']}",
+        f"[Workflow log](https://github.com/{RepoName}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
+        + (
+            f"\n\nMention comment: {ObjectMap(Request['comment'])['id']}"
+            if "comment" in Request
+            else ""
+        ),
         int(str(ObjectMap(CastValue(list[object], Config["Reviewers"])[0])["UserId"])),
     )
 

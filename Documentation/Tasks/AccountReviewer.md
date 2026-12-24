@@ -13,12 +13,14 @@ No free reserved runner capacity or fixed startup latency is available.
 The GitHub App posts a revision-bound review and a native check with the same verdict, reason and findings.
 The report shows a five-point soundness score when the assessment supports one.
 The workflow never merges a PR or enrolls it in the merge queue.
-A metadata-only dispatcher requests review only after an authorized mention on an open PR.
-Opening, pushing, editing, ready-for-review events, and scheduled scans do not start model review.
-The legacy Actions dispatcher retains its owner-approved comment-trigger exception and never checks out PR code or reads private credentials.
+Each new PR requests [one opening review](../Changes/Review/Admission/OpeningReview.md), including draft and fork PRs.
+The opening dispatcher sends the PR identity, source repository ID, head commit and target to the protected default branch.
+Read-only admission checks the GitHub Actions actor ID, first run attempt and current PR before a protected job can start.
+The dispatcher never checks out proposed code or reads private credentials.
+Reopening, pushing, editing and marking ready do not start more reviews.
 The Cloudflare dispatcher uses encrypted app credentials after signature validation and never receives account authentication.
 Review runs even when CI fails, the PR is a draft, or its branches conflict.
-Agents post the configured mention when work is nearly ready, needs approval, or is being prepared for merge.
+Use a configured mention to request reassessment after a change.
 Approval remains a separate, stricter decision.
 
 ## Before you start
@@ -102,16 +104,18 @@ Admission, source collection and progress reactions can run while another accoun
 
 1. Resolve the app's actual app ID, bot account ID, and login from GitHub.
 2. Replace the previous reviewer in `ReviewBot.json` with those verified identities and the app's native check name.
-3. Configure mention-only review and agent requests near readiness, approval, or merge.
+3. Verify that the registry enables opening reviews and mentions.
 4. Set repository variable `ACCOUNT_REVIEW_ENABLED` to `true` only after the configuration is accepted.
-5. Post a configured authorized mention on an open same-repository PR.
+5. Open a PR and check for one automatic review before requesting reassessment.
 6. Verify dispatch starts without waiting for CI; CI is enforced independently before merge.
 7. Verify the app's review identity, reviewed head and base, findings, score, and native report.
 
 Post one complete `AccountReview.MentionCommands` entry from the registry as a new PR comment.
-The commenter must have current write, maintain, or admin permission.
-Agents request review when bounded work is nearly ready, needs approval, or is being prepared for merge.
-Opening, pushing, editing, reopening, and ready-for-review transitions alone do not request it.
+The PR author or a repository collaborator can request reassessment.
+Check for an existing opening run or an outstanding mention first.
+Merge privileges never affect review admission, score, findings or approval.
+The bot excludes policy decisions about who may authorize merges, including changes to those roles.
+It still reports concrete errors such as code that bypasses an enforced check.
 No scheduled scans or unsolicited PR discovery run.
 After material repairs are ready, post a new mention to review the current head.
 Code approval does not wait for CI. A pending or failed CI result still prevents merge readiness.
@@ -121,7 +125,7 @@ Bare PR numbers, `force`, and legacy CI run IDs no longer authorize execution.
 Mentions inspect the live proposed head and target branch, including failed CI, drafts, and merge conflicts.
 Quotes, longer comments, edited comments, bot comments, and ordinary issue comments are ignored.
 The legacy Actions admission step runs without app or account credentials.
-Cloudflare verifies the signature before minting a repository-scoped app token for live permission checks.
+Cloudflare verifies the signature before obtaining a repository token for requester checks.
 The app adds eyes after authorization and before source collection.
 With the Cloudflare dispatcher enabled, acknowledgement precedes hosted-runner admission.
 The legacy Actions fallback can delay acknowledgement until its runner starts.
@@ -137,7 +141,9 @@ App-attributed, revision-bound receipts prevent duplicate execution for the same
 A new commit invalidates stale approval but does not request another model review.
 Post a fresh mention when that revision is ready.
 Reactions and review comments are not substitutes for actual approval.
-The workflow and scripts must be deployed on the protected default branch before mention-only behavior is live.
+Deploy the workflow and scripts on the protected default branch to enable automatic review.
+When `REVIEW_WEBHOOK_ENABLED` is true, deploy the updated Worker for author and fork mentions.
+Opening reviews work independently of the mention dispatcher.
 Registration, installation, configuration, activation, and implementation publication remain separate facts.
 
 ## Read a review report
@@ -169,7 +175,7 @@ CI is independent of code approval; completed successful CI and native queue acc
 The score alone never authorizes approval.
 Reviews use a [verdict-first presentation](../Changes/Review/ReviewPresentation.md) with priority-grouped findings and collapsible verification details; presentation never changes the approval decision.
 Malformed model output prevents approval. The adaptive workflow reports an unscored result after input verification.
-Fork PRs, changed revisions and unauthorized requests stop publication.
+The reviewer binds the source repository ID and commit to the target PR. A changed identity or revision stops publication.
 CI failure permits code approval; drafts and conflicts permit review publication but forbid approval.
 GitHub must report the PR as mergeable.
 The approval publisher no longer selects or verifies CI aggregate receipts.
@@ -196,7 +202,7 @@ No model score guarantees that a change cannot introduce a defect.
 `AccountReview.Model`, `AccountReview.ReasoningEffort`, and `AccountReview.ServiceTier` in the reviewer registry define the runtime for every review trigger.
 The runner passes all three values explicitly to Codex instead of using CLI defaults.
 The requested default is `gpt-6.1-terra` with `medium` reasoning and Standard (`default`) service.
-The registry's 300-second target starts at the live mention timestamp and measures desired response time; exceeding it does not block execution or approval.
+The registry's 300-second target starts at the opening or mention timestamp and measures desired response time; exceeding it does not block execution or approval.
 Queue and completion delays can exceed that target; free hosting cannot guarantee a successful review within five minutes.
 Preparation and model execution share one protected runner job to avoid an additional runner allocation.
 The model uses the trusted `AccountReview.ExecutionSeconds` safety limit, currently ten minutes, independently of queue time. Full-source mode permits at most one continuation. Adaptive mode uses one pre-sized, low-effort pass at the default service tier, with no source-browsing history or transport retries. The 120-cent hard spending limit remains separate. The combined job retains its fifty-minute platform limit.

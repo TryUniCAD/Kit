@@ -6,6 +6,20 @@ from re import DOTALL, MULTILINE, finditer
 def CheckQueueFlow() -> None:
     RootPath = Path(__file__).resolve().parents[3]
     Workflow = (RootPath / ".github/workflows/AccountReview.yml").read_text()
+    Dispatcher = (RootPath / ".github/workflows/ReviewRequest.yml").read_text()
+    Opening = Dispatcher.split("  pull_request_target:", 1)[1].split(
+        "  issue_comment:", 1
+    )[0]
+    assert "types: [opened]" in Opening
+    assert "github.event.action == 'opened'" in Dispatcher
+    assert "github.run_attempt == 1" in Dispatcher
+    assert "github.rest.actions.createWorkflowDispatch" in Dispatcher
+    assert "secrets:" not in Dispatcher and "actions/checkout" not in Dispatcher
+    assert "workflow_dispatch:" in Workflow
+    assert "github.event.sender.type == 'Bot'" in Workflow
+    assert "inputs.comment == '' && inputs.opening != ''" in Workflow
+    assert "github.run_attempt == 1" in Workflow
+    assert "github.event.pull_request.head" not in Workflow
     JobMaps = {
         MatchData[1]: MatchData[2]
         for MatchData in finditer(
@@ -13,6 +27,7 @@ def CheckQueueFlow() -> None:
         )
     }
     assert "needs: admit" in JobMaps["acknowledge"]
+    assert "needs.admit.outputs.mention == 'true'" in JobMaps["acknowledge"]
     assert "concurrency:" not in JobMaps["acknowledge"]
     assert "CODEX_AUTH_JSON" not in JobMaps["acknowledge"]
     assert "secrets." not in JobMaps["admit"]

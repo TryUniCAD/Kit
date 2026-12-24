@@ -1,7 +1,7 @@
 {
   "Reviewers": [
     {
-      "Trigger": "comment",
+      "Trigger": "opened+comment",
       "Comment": "@unifiedcad review",
       "Workflow": ".github/workflows/AccountReview.yml",
       "AppId": 5966452,

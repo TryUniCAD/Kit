@@ -228,6 +228,7 @@ flowchart LR
   DecodingResearchCi --> DecodingPrCodeql
   A08c-MoveBody["A08c-MoveBody: Move"]
   ReviewerVerdictReasons["ReviewerVerdictReasons: Harden review execution and explain every verdict"]
+  ReviewerOpening["ReviewerOpening: Review new pull requests independently of merge authority"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

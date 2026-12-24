@@ -16,11 +16,10 @@ def ReadRequest(RepoName: str) -> tuple[dict[str, object], dict[str, object]] | 
     if not RequestPath.exists():
         return None
     EventData = ObjectMap(JsonTools.loads(RequestPath.read_text()))
-    RequestId = (
-        int(str(ObjectMap(EventData["comment"])["id"]))
-        if "comment" in EventData
-        else None
-    )
+    if ("comment" in EventData) == ("opening" in EventData):
+        raise ValueError("Review needs exactly one request source")
+    RequestData = ObjectMap(EventData.get("comment", EventData.get("opening")))
+    RequestId = int(str(RequestData["id"])) if "comment" in EventData else None
     Config = ObjectMap(
         JsonTools.loads(
             Path(".agents/skills/standard-pr-practice/ReviewBot.json").read_text()
@@ -31,9 +30,9 @@ def ReadRequest(RepoName: str) -> tuple[dict[str, object], dict[str, object]] | 
         **ObjectMap(Config["AccountReview"]),
         "UserId": Reviewer["UserId"],
         "PolicyRevision": OsTools.environ["GITHUB_SHA"],
-        "TrustedRequest": "comment" in EventData,
+        "TrustedRequest": True,
         "ReviewTarget": datetime.fromisoformat(
-            str(ObjectMap(EventData["comment"])["created_at"]).replace("Z", "+00:00")
+            str(RequestData["created_at"]).replace("Z", "+00:00")
         ).timestamp()
         + int(str(ObjectMap(Config["AccountReview"])["TargetSeconds"])),
     }

@@ -220,6 +220,10 @@ function CheckPacket(root, scripts, context, complete) {
   );
   assert.ok(Buffer.byteLength(prompt) <= 1000000);
   if (context.review_scope.budget.can_run) {
+    assert.match(
+      prompt.split("Trusted repository policy snapshots follow:")[0],
+      /Merge authority is outside code review/,
+    );
     assert.equal(
       packet.referenced_evidence.complete,
       context.body.includes("[") ? complete : true,

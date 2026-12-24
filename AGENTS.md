@@ -160,13 +160,16 @@ read its complete standards index and every applicable rule before coding.
 - Read every entry in `Reviewers` from
   [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json), the sole
   source of reviewer identities, report names, and trigger configuration.
-  Review is mention only. Opening reopening pushing editing or marking a PR
-  ready does not itself start a model review. When the bounded work is nearly
-  ready needs approval or is being prepared for merge post one whole configured
-  `AccountReview.MentionCommands` entry as a new PR comment. Inspect an existing
-  current head request before posting to avoid duplicates. After repairs request
-  review again when the revision is ready. Code approval does not wait for CI;
-  all CI gates remain required before queue enrollment or merge.
+  Every new PR receives one opening review, including forks and drafts.
+  Reopening, pushing, editing and marking ready do not start another review.
+  The author or a repository collaborator can request reassessment by posting one
+  complete `AccountReview.MentionCommands` entry as a new PR comment.
+  Check the opening run and current requests first to avoid duplicates.
+  After repairs, request reassessment when the revision is ready.
+  Merge privileges and changes to who can authorize merging are outside review.
+  Never use them for findings, scoring, scope or code approval. Report concrete
+  implementation defects, including bypasses of enforced checks. All CI and
+  merge controls apply independently.
   A workflow dispatch retry must name an authorized unhandled comment with input
   `comment`; bare PR numbers or legacy CI run inputs do not authorize review.
   Never invoke removed reviewers or their slash commands.
