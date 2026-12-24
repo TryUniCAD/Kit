@@ -132,7 +132,8 @@ public sealed partial class SolidWorksCapture
             Check(!double.IsNaN(number) && !double.IsInfinity(number) && number>0,
                 "Driving parameters must be finite and positive");
         }
-        Check(options != null && options.Count==3 && options.ContainsKey("basis")
+        if(options==null) throw new InvalidOperationException("Invalid configured options");
+        Check(options.Count==3 && options.ContainsKey("basis")
             && options.ContainsKey("direction") && options.ContainsKey("termination"), "Invalid configured options");
         string basis=options["basis"] as string, termination=options["termination"] as string;
         Check(basis=="XY" || basis=="YZ" || basis=="XZ", "Unsupported configured support basis");
