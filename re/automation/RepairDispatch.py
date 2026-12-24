@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 import time
+from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from pathlib import Path
@@ -19,6 +20,7 @@ from RepairVerification import (API_DOCS, CAPTURE, COAUTHOR, ROOT, WORKTREES, Ca
 CODEX = Path(r"C:\Users\jdhar\AppData\Local\Programs\OpenAI\Codex\bin\codex.exe")
 MODELS = ("gpt-6.1-terra", "gpt-6.1-sol")
 REBASES = 2
+STAGES = ("charge", "capture", "read", "structure", "learn")
 BRIEF = """Repair the shared failure mechanism described in the ticket below. Read AGENTS.md,
 especially the per-class repair rule in CAD success criteria and reverse engineering.
 Use the retained evidence and fix the shared builder, API member, or checker.
@@ -169,6 +171,39 @@ def Pending(repairs, accepted):
         if ticket and ticket["id"] == identity:
             tickets.append({**ticket, "recipes": {recipe: identity}})
     return tickets
+
+
+def RecipeRuns(repairs):
+    path = repairs / "RecipeRuns.json"
+    runs = Read(path)
+    if runs is None:
+        counts = Counter()
+        log = repairs / "Dispatch.log"
+        if log.exists():
+            for match in re.finditer(r" attempt \d+ gpt-\S+ recipes=(\S+)", log.read_text(encoding="utf-8", errors="replace")):
+                counts.update(match.group(1).split(","))
+        runs = {recipe: dict(stage=None, runs=count) for recipe, count in counts.items()}
+        Publish(path, runs)
+    return runs
+
+
+def Exhausted(runs, ticket, limit):
+    members = ticket.get("tickets", [ticket])
+    for member in members:
+        stage = STAGES.index(member["stage"]) if member["stage"] in STAGES else 0
+        row = runs.setdefault(member["recipe"], dict(stage=stage, runs=0))
+        if row["stage"] is None:
+            row["stage"] = stage
+        elif stage > row["stage"]:
+            row.update(stage=stage, runs=0)
+    return all(runs[member["recipe"]]["runs"] >= limit for member in members)
+
+
+def Charge(repairs, runs, recipes, amount):
+    for recipe in recipes:
+        if recipe in runs:
+            runs[recipe]["runs"] = max(0, runs[recipe]["runs"] + amount)
+    Publish(repairs / "RecipeRuns.json", runs)
 
 
 class ProviderDeferred(Exception):
@@ -419,6 +454,7 @@ def Dispatch(args):
         accepted = Read(repairs / "Accepted.json", {})
         census_task, census_owner, coverage, census_retry = None, None, [], 0
         retry_path = repairs / "ProviderRetry.json"
+        held = set()
         while True:
             if (args.output / "PauseRepairs.json").exists() or Read(retry_path, {}).get("after", 0) > time.time():
                 if args.once:
@@ -451,11 +487,19 @@ def Dispatch(args):
                 except (OSError, ValueError, KeyError):
                     pass
             reader_waiting = any(row.get("reader_sha") and row["base"] == reader_pin for row in accepted.values())
+            runs = RecipeRuns(repairs)
+            exhausted = {ticket["id"] for ticket in pending if Exhausted(runs, ticket, args.recipe_runs)}
+            Publish(repairs / "RecipeRuns.json", runs)
+            holding = {recipe for ticket in pending if ticket["id"] in exhausted for recipe in ticket["recipes"]}
+            for recipe in sorted(holding - held):
+                Log(repairs, f"{recipe} held after {runs[recipe]['runs']} repair runs without reaching a later stage")
+            held = holding
             for ticket in pending:
                 identity = ticket["id"]
                 if len(running) >= args.agents:
                     break
-                if ticket["recipes"].keys() & active or attempts.get(identity, 0) >= args.attempts:
+                if (identity in exhausted or ticket["recipes"].keys() & active
+                        or attempts.get(identity, 0) >= args.attempts):
                     continue
                 reader = ticket["class"] == RepairReader.READER_CLASS
                 if reader and (reader_running or reader_waiting or reader_pin is not None
@@ -466,6 +510,7 @@ def Dispatch(args):
                 number = attempts.get(identity, 0) + 1
                 attempts[identity] = number
                 Publish(repairs / "DispatchState.json", attempts)
+                Charge(repairs, runs, ticket["recipes"], 1)
                 task = pool.submit(Attempt, args, repairs, ticket, number)
                 running[task] = ticket
                 active.update(ticket["recipes"])
@@ -513,6 +558,7 @@ def Dispatch(args):
                     identity = running[task]["id"]
                     attempts[identity] -= 1
                     Publish(repairs / "DispatchState.json", attempts)
+                    Charge(repairs, RecipeRuns(repairs), running[task]["recipes"], -1)
                 del running[task]
 
 
@@ -526,13 +572,14 @@ def Main():
     parser.add_argument("--api-docs", type=Path, default=API_DOCS)
     parser.add_argument("--agents", type=int, default=3)
     parser.add_argument("--attempts", type=int, default=2)
+    parser.add_argument("--recipe-runs", type=int, default=16)
     parser.add_argument("--timeout", type=int, default=1800)
     parser.add_argument("--poll-seconds", type=float, default=5)
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--agent-command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
-    if min(args.agents, args.attempts, args.timeout, args.poll_seconds) <= 0:
-        parser.error("agents, attempts, timeout and poll interval must be positive")
+    if min(args.agents, args.attempts, args.recipe_runs, args.timeout, args.poll_seconds) <= 0:
+        parser.error("agents, attempts, recipe runs, timeout and poll interval must be positive")
     args.output = args.output.resolve(strict=True)
     args.repo = args.repo.resolve(strict=True)
     args.worktrees = args.worktrees.resolve()
