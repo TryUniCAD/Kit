@@ -27,6 +27,9 @@ def BuildAuthorPlan(
                 CaseValue = MakeCase(Application, FeatureKey, {}, ModeValue)
                 if CaseValue is not None:
                     Selected.append(CaseValue)
+    documents = any("feature" not in item for item in Selected)
+    if documents and GridValue != "baseline":
+        raise ValueError("document demonstrators require the baseline grid")
     Selected = ExpandCaseGrid(Selected, ModeValue, GridValue)
     Samples, Features = {}, {}
     for Application, Catalogue in sorted(Catalogues.items()):
@@ -45,6 +48,8 @@ def BuildAuthorPlan(
         Existing = Samples.setdefault(Identity, Selection)
         if Existing["case"] != CaseValue:
             raise ValueError("catalogue authoring case identities collide")
+        if documents:
+            continue
         Entry = Features[Application][Selection["feature"]]
         if Entry["status"] != "planned":
             Entry.update(status="planned", samples=[])
@@ -66,10 +71,13 @@ def BuildAuthorPlan(
         "samples": dict(sorted(Samples.items())),
         "inputs_sha256": digest([Revision, ModeValue, Selected]),
     }
+    if documents:
+        ResultValue["document_demonstrators"] = True
     if GridValue != "baseline":
         ResultValue["parameter_grid"] = GridValue
     if "solidworks" in Catalogues:
         ResultValue["solidworks_batch_version"] = 1
         ResultValue["solidworks_batch_size"] = KSolidBatchCases
         ResultValue["solidworks_capture_attempts"] = 3
+        ResultValue["solidworks_native_evidence_version"] = 1
     return ResultValue
