@@ -334,7 +334,7 @@ public sealed partial class SolidWorksCapture
     IModelDoc2 Build(string id, string basis, bool reverse, bool through)
     {
         var doc = (IModelDoc2)app.INewDocument2(template,0,0,0);
-        Check(doc != null,"New SOLIDWORKS part");
+        if(doc==null) throw new InvalidOperationException("New SOLIDWORKS part");
         try
         {
             Units(doc,5);

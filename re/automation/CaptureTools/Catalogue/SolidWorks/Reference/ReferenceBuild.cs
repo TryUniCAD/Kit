@@ -115,7 +115,7 @@ public sealed partial class SolidWorksCapture
     IModelDoc2 BuildReference(Dictionary<string,object> Case)
     {
         var Document=(IModelDoc2)app.INewDocument2(template,0,0,0);
-        Check(Document!=null,"Create reference corpus part");
+        if(Document==null) throw new InvalidOperationException("Create reference corpus part");
         try {
             referenceCalls=new List<Dictionary<string,object>>();
             Units(Document,5);
