@@ -28,15 +28,27 @@ python -B re/automation/InferenceGrid/Authoring/Independent/ReaderStopWorker.py 
 
 Pass `--exposure-store DB` when a reservation store is in use.
 
+Pass `--intake STATE` when the queue ranks a watched folder. Those parts are not in
+the repository, so without this option the worker refuses every one of them. `STATE`
+is the `intake.state` folder in the gap configuration. The worker then reads only the
+copies in `STATE/Parts` that `Current.json` lists. It refuses a part when:
+
+- any name it arrived under, or its hash, is reserved
+- the exposure store reserves it
+- its bytes differ from its hash or equal a reserved part in the repository
+
 ## Verification
 
-`CheckReaderStops.py` passed 12 of 12 on Linux and on macOS with reader
-`1a79a30326a9d241f4a913b9d3ac23ccf77114a8`. It kills a worker and a supervisor,
-refuses reserved parts before they are opened, and compares repeated reports byte
-by byte. The macOS run used the four gaps the check selects, taken from the
-recorded ranking.
+`CheckReaderStops.py` passed 15 of 15 on Windows with reader
+`1a79a30326a9d241f4a913b9d3ac23ccf77114a8`, on gaps ranked from 27 tracked parts. It
+kills a worker and a supervisor, refuses reserved parts before they are opened,
+compares repeated reports byte by byte and covers the intake rules. Before the intake
+rules were added, 12 of 12 passed on Linux and macOS.
+
+On a copy of a real Windows queue of 32 intake parts, the worker refused all 28 reader
+gaps without `--intake`.
 
 ## Limitations
 
-It has not run on Windows or on unseen parts. A cause is a hypothesis, and
+It has not run on unseen parts. A cause is a hypothesis, and
 nothing here establishes native acceptance.
