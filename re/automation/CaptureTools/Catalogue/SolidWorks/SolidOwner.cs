@@ -82,11 +82,20 @@ public static class SolidOwner
         return AttachOwned(process,executable,timeoutSeconds,null);
     }
 
+    static void ReportObserver(Exception error)
+    {
+        Console.Error.WriteLine("Attachment observer failed: "+error.GetType().Name);
+    }
+
     static void Observe(Action<string,int,int,double> observer,string state,int missing,int rejected,double elapsed)
     {
         if(observer==null) return;
         try { observer(state,missing,rejected,elapsed); }
-        catch(Exception error) { Console.Error.WriteLine("Attachment observer failed: "+error.GetType().Name); }
+        catch(IOException error) { ReportObserver(error); }
+        catch(UnauthorizedAccessException error) { ReportObserver(error); }
+        catch(ExternalException error) { ReportObserver(error); }
+        catch(InvalidOperationException error) { ReportObserver(error); }
+        catch(ArgumentException error) { ReportObserver(error); }
     }
 
     public static ISldWorks AttachOwned(Process process, string executable, int timeoutSeconds,
