@@ -954,6 +954,34 @@
       "variations": []
     },
     {
+      "id": "parallelogram-width",
+      "name": "Parallelogram with driving width",
+      "entries": {
+        "solidworks": [
+          "family:sketchlines:parallelogram"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw a parallelogram through (0, 0), (width_mm, 0), (width_mm + 10, 20) and (10, 20). Anchor the origin and upper-left vertex and dimension the horizontal edge."
+      ],
+      "parameters": {
+        "width_mm": 30
+      },
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Measure all reopened edges, vertex locations, area, and the driving width dimension."
+      },
+      "variations": [],
+      "edit": {
+        "parameter": "width_mm",
+        "value": 40,
+        "volume_mm3": null
+      }
+    },
+    {
       "id": "polygon",
       "name": "Inscribed hexagon",
       "entries": {
@@ -981,6 +1009,34 @@
       "edit": {
         "parameter": "diameter_mm",
         "value": 30,
+        "volume_mm3": null
+      }
+    },
+    {
+      "id": "perimeter-circle-radius",
+      "name": "Three-point circle with driving radius",
+      "entries": {
+        "solidworks": [
+          "family:sketchconics:perimeter-circle"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw a circle through (radius_mm, 0), (0, radius_mm) and (-radius_mm, 0); anchor its center and add a driving radial dimension."
+      ],
+      "parameters": {
+        "radius_mm": 10
+      },
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Measure the reopened circle center, radius, circumference, region area, and the driving dimension."
+      },
+      "variations": [],
+      "edit": {
+        "parameter": "radius_mm",
+        "value": 15,
         "volume_mm3": null
       }
     },
@@ -1126,6 +1182,90 @@
       "variations": []
     },
     {
+      "id": "partial-ellipse-major",
+      "name": "Partial ellipse major",
+      "entries": {
+        "solidworks": [
+          "family:sketchconics:partial-ellipse"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw the 20 by 10 mm partial ellipse counterclockwise from 0 to 270 degrees."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Reopen and measure the ellipse axes, endpoints, arc length, constraints, and zero regions."
+      },
+      "variations": []
+    },
+    {
+      "id": "partial-ellipse-seam",
+      "name": "Partial ellipse seam crossing",
+      "entries": {
+        "solidworks": [
+          "family:sketchconics:partial-ellipse"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw the 20 by 10 mm partial ellipse counterclockwise from 315 to 45 degrees."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Reopen and measure the ellipse axes, endpoints, arc length, constraints, and zero regions."
+      },
+      "variations": []
+    },
+    {
+      "id": "parabola-focus-3",
+      "name": "Parabola focus 3 mm",
+      "entries": {
+        "solidworks": [
+          "family:sketchconics:parabola"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw a parabola with vertex (0, 0), focus (0, 3), trimmed from x = -10 to x = 10."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Record every sketch entity, constraint and dimension; compare positions with stated values. End points (?10, 8.33333333333333)."
+      },
+      "variations": []
+    },
+    {
+      "id": "parabola-focus-7",
+      "name": "Parabola focus 7 mm",
+      "entries": {
+        "solidworks": [
+          "family:sketchconics:parabola"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw a parabola with vertex (0, 0), focus (0, 7), trimmed from x = -10 to x = 10."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Record every sketch entity, constraint and dimension; compare positions with stated values. End points (?10, 3.57142857142857)."
+      },
+      "variations": []
+    },
+    {
       "id": "parabola",
       "name": "Parabola",
       "entries": {
@@ -1190,6 +1330,34 @@
         "volume_mm3": null,
         "effect": "none",
         "check": "Record every sketch entity, constraint and dimension; compare positions with the stated values. Area 300 + 25*pi mm²."
+      },
+      "variations": [],
+      "edit": {
+        "parameter": "width_mm",
+        "value": 6,
+        "volume_mm3": null
+      }
+    },
+    {
+      "id": "centerpoint-straight-slot-width",
+      "name": "Centerpoint straight slot with driving width",
+      "entries": {
+        "solidworks": [
+          "family:sketchslots:centerpoint-straight-slot"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY, draw a horizontal centerpoint straight slot centered at the origin with 30 mm cap-center separation and width_mm = 10. Fix the construction spine and dimension a cap diameter."
+      ],
+      "parameters": {
+        "width_mm": 10
+      },
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Measure both reopened cap radii, boundary lines, region area, and the driving width dimension."
       },
       "variations": [],
       "edit": {
@@ -3584,6 +3752,52 @@
         "Equal distance 2.",
         "Distance 2 and angle 30."
       ]
+    },
+    {
+      "id": "chamfer-distance-study-first",
+      "name": "Capture-only chamfer distance intervention first",
+      "entries": {
+        "solidworks": [
+          "family:chamfer:distance-distance-chamfer"
+        ],
+        "fusion": [
+          "api:adsk.fusion.ChamferFeature"
+        ]
+      },
+      "seed": "block",
+      "build": [
+        "Capture native indexed distances and geometry for insertion pair [4, 2]; do not infer direction ownership."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 1,
+        "effect": "removes",
+        "check": "Record indexed readback and vertices for both saves; no qualification."
+      },
+      "variations": []
+    },
+    {
+      "id": "chamfer-distance-study-second",
+      "name": "Capture-only chamfer distance intervention second",
+      "entries": {
+        "solidworks": [
+          "family:chamfer:distance-distance-chamfer"
+        ],
+        "fusion": [
+          "api:adsk.fusion.ChamferFeature"
+        ]
+      },
+      "seed": "block",
+      "build": [
+        "Capture native indexed distances and geometry for insertion pair [3, 1]; do not infer direction ownership."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 1,
+        "effect": "removes",
+        "check": "Record indexed readback and vertices for both saves; no qualification."
+      },
+      "variations": []
     },
     {
       "id": "chamfer-vertex",
@@ -6832,6 +7046,48 @@
         "volume_mm3": null,
         "effect": "none",
         "check": "Record body count, volume, centre of mass and the feature tree. Also record thickness, bend radius, K-factor and every bend."
+      },
+      "variations": []
+    },
+    {
+      "id": "sk-rectangle-circles-independent",
+      "name": "Independent circles at rectangle corners",
+      "entries": {
+        "solidworks": [
+          "family:sketchpattern:circular-sketch-pattern"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY create four independent nonconstruction circles of radius 2 mm at (0,0), (30,0), (30,20), (0,20); fix each circle individually. Create no lines."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Record and compare every entity, construction flag, geometry and native fixed relation; distinguish four independently authored circles from a sketch pattern."
+      },
+      "variations": []
+    },
+    {
+      "id": "sk-rectangle-circles-lines",
+      "name": "Rectangle corners with independent circles and lines",
+      "entries": {
+        "solidworks": [
+          "family:sketchpattern:circular-sketch-pattern"
+        ]
+      },
+      "seed": "none",
+      "build": [
+        "On XY create four independent nonconstruction circles of radius 2 mm at (0,0), (30,0), (30,20), (0,20); fix each circle individually. Create four nonconstruction lines between successive centres, including the closing edge; fix each line individually."
+      ],
+      "parameters": {},
+      "expect": {
+        "bodies": 0,
+        "volume_mm3": null,
+        "effect": "none",
+        "check": "Record and compare every entity, construction flag, geometry and native fixed relation; distinguish four independently authored circles from a sketch pattern."
       },
       "variations": []
     }

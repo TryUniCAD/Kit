@@ -10,22 +10,59 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
     IModelDoc2 BuildProgram(Dictionary<string,object> Program,string BasisName,bool Reverse)
     {
         if(IsReferenceProgram(Program)) return BuildReference(ReferenceProgramCase(Program));
+        if(IsSketchProgram(Program)) return BuildVisiblePart(SketchPart=>SketchBuild(SketchPart,Program));
+        if(IsSketchBlockProgram(Program)) return BuildVisiblePart(SketchPart=>SketchBlockBuild(SketchPart,Program));
+        if(IsSquarePatchProgram(Program)) return BuildVisiblePart(Part=>SquarePatchBuild(Part,Program));
+        if(IsLoftPairProgram(Program)) return BuildVisiblePart(Part=>LoftPairBuild(Part,Program));
+        if(IsFeatureInsertProgram(Program) && UsesBoundarySelections(Program))
+            return BuildVisiblePart(Part=>FeatureInsertBuild(Part,Program));
         var Document=(IModelDoc2)app.INewDocument2(template,0,0,0);
         Check(Document!=null,"Create typed recipe part");
         try {
             Units(Document,5);
+            if(IsFeatureInsertProgram(Program)) { FeatureInsertBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsSheetFoldProgram(Program)) { SheetFoldBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsSheetFlatPatternProgram(Program)) { SheetFlatPatternBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsSheetEdgeFlangeProgram(Program)) { SheetEdgeFlangeBuild(Document); Rebuild(Document); return Document; }
+            if(IsCircularLoftProgram(Program)) { CircularLoftBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsCurveProgram(Program)) { CurveBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsGuidedPatternProgram(Program)) { GuidedPatternBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsCutSweepProgram(Program)) { CutSweepBuild(Document); Rebuild(Document); return Document; }
+            if(IsThinSweepProgram(Program)) { ThinSweepBuild(Document); Rebuild(Document); return Document; }
+            if(IsSurfaceSweepProgram(Program)) { SurfaceSweepBuild(Document); Rebuild(Document); return Document; }
+            if(IsBossSweepProgram(Program)) { BossSweepBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsRevolveSurfaceProgram(Program)) { RevolveSurfaceBuild(Document); Rebuild(Document); return Document; }
+            if(IsExtrudeSurfaceProgram(Program)) { ExtrudeSurfaceBuild(Document); Rebuild(Document); return Document; }
+            if(IsThickenSurfaceProgram(Program)) { ThickenSurfaceBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsExtendSurfaceProgram(Program)) { ExtendSurfaceBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsOffsetSurfaceProgram(Program)) { OffsetSurfaceBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsPlanarSurfaceProgram(Program)) { PlanarSurfaceBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsConvertFaceEdgesProgram(Program)) { ConvertFaceEdgesBuild(Document); Rebuild(Document); return Document; }
+            if(IsMassReferenceProgram(Program)) { MassReferenceBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsFaceSketchProgram(Program)) { FaceSketchBuild(Document); Rebuild(Document); return Document; }
+            if(IsSheetJogProgram(Program)) { SheetJogBuild(Document); Rebuild(Document); return Document; }
+            if(IsSheetSketchedBendProgram(Program)) { SheetSketchedBendBuild(Document); Rebuild(Document); return Document; }
+            if(IsSheetBreakCornerProgram(Program)) { SheetBreakCornerBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsSheetCrossBreakProgram(Program)) { SheetCrossBreakBuild(Document); Rebuild(Document); return Document; }
+            if(IsSheetConvertProgram(Program)) { SheetConvertBuild(Document); Rebuild(Document); return Document; }
+            if(IsSheetTabProgram(Program)) { SheetTabBuild(Document); Rebuild(Document); return Document; }
+            if(IsSheetParametersProgram(Program)) { SheetParametersBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsSheetBaseProgram(Program)) { SheetBaseBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsFaceDeleteProgram(Program)) { FaceDeleteBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsFaceEditProgram(Program)) { FaceEditBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsFeaturePatternProgram(Program)) { FeaturePatternBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsFixedFilletProgram(Program)) { FixedFilletBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsFixedChamferProgram(Program)) { FixedChamferBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsBodyOpsProgram(Program)) { BodyOpsBuild(Document,Program); Rebuild(Document); return Document; }
+            if(IsCombineProgram(Program)) { CombineBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsRelationProgram(Program)) { RelationBuild(Document,Program); Rebuild(Document); return Document; }
-            if(IsSketchProgram(Program)) {
-                SketchBuild(Document,Program);
-                Rebuild(Document);
-                return Document;
-            }
             var Operation=MapValue(Program["operation"]);
             bool Revolving=TextValue(Operation,"kind")=="revolve";
             if(Program["seed"]!=null) ProgramSeed(Document,MapValue(Program["seed"]),Revolving?"XY":BasisName);
@@ -75,6 +112,117 @@ public sealed partial class SolidWorksCapture
             Rebuild(Document);
             return Document;
         } catch(Exception failure) { CloseAfterFailure(Document,failure); throw; }
+    }
+
+    void WithVisiblePartContext(Action<IFrame> Action)
+    {
+        const int Part=(int)swDocumentTypes_e.swDocPART;
+        bool ApplicationVisible=app.Visible;
+        bool PartVisible=app.GetDocumentVisible(Part);
+        bool Background=app.UserControlBackground;
+        bool UserControl=app.UserControl;
+        var Frame=NativeAs<IFrame>(app.Frame());
+        Check(Frame!=null,"Visible part operation requires a main application frame");
+        bool KeepInvisible=Frame.KeepInvisible;
+        int FrameState=app.FrameState;
+        try {
+            Frame.KeepInvisible=false;
+            app.UserControlBackground=false;
+            app.UserControl=true;
+            app.Visible=true;
+            if(app.FrameState==(int)swWindowState_e.swWindowMinimized)
+                app.FrameState=(int)swWindowState_e.swWindowNormal;
+            app.DocumentVisible(true,Part);
+            Action(Frame);
+        } finally {
+            try { app.DocumentVisible(PartVisible,Part); }
+            finally {
+                try {
+                    if(app.FrameState!=FrameState) app.FrameState=FrameState;
+                    if(!ApplicationVisible && app.Visible) {
+                        if(app.UserControl) app.UserControl=false;
+                        app.Visible=false;
+                    }
+                    if(Background && !ApplicationVisible) {
+                        app.UserControlBackground=true;
+                        if(!UserControl && app.UserControl) app.UserControl=false;
+                    } else {
+                        if(app.UserControl!=UserControl) app.UserControl=UserControl;
+                        if(app.UserControlBackground!=Background) app.UserControlBackground=Background;
+                    }
+                    if(ApplicationVisible && !app.Visible) app.Visible=true;
+                } finally { Frame.KeepInvisible=KeepInvisible; }
+            }
+        }
+        bool RestoredVisible=app.Visible;
+        bool RestoredPartVisible=app.GetDocumentVisible(Part);
+        bool RestoredBackground=app.UserControlBackground;
+        bool RestoredUserControl=app.UserControl;
+        bool RestoredKeepInvisible=Frame.KeepInvisible;
+        Check(RestoredVisible==ApplicationVisible && RestoredPartVisible==PartVisible
+            && RestoredBackground==Background && RestoredUserControl==UserControl
+            && RestoredKeepInvisible==KeepInvisible,
+            "Restore part operation visibility and background lifetime: visible="+RestoredVisible+" expected="+ApplicationVisible
+            +" part_visible="+RestoredPartVisible+" expected="+PartVisible
+            +" background="+RestoredBackground+" expected="+Background
+            +" user_control="+RestoredUserControl+" expected="+UserControl
+            +" keep_invisible="+RestoredKeepInvisible+" expected="+KeepInvisible);
+    }
+
+    IModelDoc2 BuildVisiblePart(Action<IModelDoc2> Build)
+    {
+        bool HideAfterBuild=!app.Visible || !app.GetDocumentVisible((int)swDocumentTypes_e.swDocPART);
+        IModelDoc2 Document=null;
+        try {
+            WithVisiblePartContext(Frame=> {
+                try {
+                    Document=app.INewDocument2(template,0,0,0);
+                    Check(Document!=null,"Create typed visible part");
+                    ActivateVisiblePartModelWindow(Frame,Document);
+                    Check(app.UserControl && !Frame.KeepInvisible && app.Visible && Document.Visible
+                        && Object.ReferenceEquals(app.IActiveDoc2,Document),
+                        "Selection-driven authoring requires a foreground active part created with a graphics window");
+                    Units(Document,5);
+                    Build(Document);
+                    Rebuild(Document);
+                } finally {
+                    if(Document!=null && HideAfterBuild) {
+                        Document.Visible=false;
+                        Check(!Document.Visible,"Restore hidden part document after authoring");
+                    }
+                }
+            });
+            return Document;
+        } catch(Exception failure) {
+            if(Document!=null) CloseAfterFailure(Document,failure);
+            throw;
+        }
+    }
+
+    void ActivateVisiblePartModelWindow(IFrame Frame,IModelDoc2 Document)
+    {
+        Check(Object.ReferenceEquals(app.IActiveDoc2,Document),"Part model window requires the active document");
+        var Windows=Array(Frame.ModelWindows).OfType<ModelWindow>()
+            .Where(Window=>Object.ReferenceEquals(Window.ModelDoc,Document)).ToArray();
+        if(Windows.Length==0) {
+            app.CreateNewWindow();
+            Windows=Array(Frame.ModelWindows).OfType<ModelWindow>()
+                .Where(Window=>Object.ReferenceEquals(Window.ModelDoc,Document)).ToArray();
+        }
+        Check(Windows.Length!=0,"No client model window for the active part document");
+        Frame.ShowModelWindow(Windows[0]);
+        Windows[0].Activate();
+        var View=Document.IActiveView;
+        Check(View!=null,"Activated part model window has no view");
+        if(View.FrameState==(int)swWindowState_e.swWindowMinimized)
+            View.FrameState=(int)swWindowState_e.swWindowNormal;
+        View.Activate();
+        View.GraphicsRedraw(null);
+        Check(Object.ReferenceEquals(app.IActiveDoc2,Document) && View.GetViewHWndx64()!=0
+            && app.FrameState!=(int)swWindowState_e.swWindowMinimized
+            && View.FrameState!=(int)swWindowState_e.swWindowMinimized,
+            "Part client window is not active and drawable: frame_state="+app.FrameState
+            +" view_frame_state="+View.FrameState+" view_handle="+View.GetViewHWndx64());
     }
 
     void ProgramSeed(IModelDoc2 Document,Dictionary<string,object> Seed,string BasisName)

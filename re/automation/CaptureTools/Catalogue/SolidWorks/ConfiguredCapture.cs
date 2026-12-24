@@ -40,16 +40,55 @@ public sealed partial class SolidWorksCapture
         object programValue;
         if(options!=null && options.TryGetValue("program",out programValue)) {
             string written=value["recipe"] as string;
+            if(IsFeatureInsertProgram(MapValue(programValue))) { CheckFeatureInsertCase(value); return value; }
             if(IsReferenceProgram(MapValue(programValue))) { CheckReferenceCase(value); return value; }
+            if(IsSheetFoldProgram(MapValue(programValue))) { CheckSheetFoldCase(value); return value; }
+            if(IsSheetFlatPatternProgram(MapValue(programValue))) { CheckSheetFlatPatternCase(value); return value; }
+            if(IsSheetEdgeFlangeProgram(MapValue(programValue))) { CheckSheetEdgeFlangeCase(value); return value; }
+            if(IsCircularLoftProgram(MapValue(programValue))) { CheckCircularLoftCase(value); return value; }
+            if(IsSquarePatchProgram(MapValue(programValue))) { CheckSquarePatchCase(value); return value; }
+            if(IsLoftPairProgram(MapValue(programValue))) { CheckLoftPairCase(value); return value; }
+            if(IsCurveProgram(MapValue(programValue))) { CheckCurveCase(value); return value; }
+            if(IsGuidedPatternProgram(MapValue(programValue))) { CheckGuidedPatternCase(value); return value; }
+            if(IsSketchBlockProgram(MapValue(programValue))) { CheckSketchBlockCase(value); return value; }
+            if(IsCutSweepProgram(MapValue(programValue))) { CheckCutSweepCase(value); return value; }
+            if(IsThinSweepProgram(MapValue(programValue))) { CheckThinSweepCase(value); return value; }
+            if(IsSurfaceSweepProgram(MapValue(programValue))) { CheckSurfaceSweepCase(value); return value; }
+            if(IsBossSweepProgram(MapValue(programValue))) { CheckBossSweepCase(value); return value; }
+            if(IsRevolveSurfaceProgram(MapValue(programValue))) { CheckRevolveSurfaceCase(value); return value; }
+            if(IsExtrudeSurfaceProgram(MapValue(programValue))) { CheckExtrudeSurfaceCase(value); return value; }
+            if(IsThickenSurfaceProgram(MapValue(programValue))) { CheckThickenSurfaceCase(value); return value; }
+            if(IsExtendSurfaceProgram(MapValue(programValue))) { CheckExtendSurfaceCase(value); return value; }
+            if(IsOffsetSurfaceProgram(MapValue(programValue))) { CheckOffsetSurfaceCase(value); return value; }
+            if(IsPlanarSurfaceProgram(MapValue(programValue))) { CheckPlanarSurfaceCase(value); return value; }
+            if(IsConvertFaceEdgesProgram(MapValue(programValue))) { CheckConvertFaceEdgesCase(value); return value; }
+            if(IsMassReferenceProgram(MapValue(programValue))) { CheckMassReferenceCase(value); return value; }
+            if(IsFaceSketchProgram(MapValue(programValue))) { CheckFaceSketchCase(value); return value; }
+            if(IsSheetJogProgram(MapValue(programValue))) { CheckSheetJogCase(value); return value; }
+            if(IsSheetSketchedBendProgram(MapValue(programValue))) { CheckSheetSketchedBendCase(value); return value; }
+            if(IsSheetBreakCornerProgram(MapValue(programValue))) { CheckSheetBreakCornerCase(value); return value; }
+            if(IsSheetCrossBreakProgram(MapValue(programValue))) { CheckSheetCrossBreakCase(value); return value; }
+            if(IsSheetConvertProgram(MapValue(programValue))) { CheckSheetConvertCase(value); return value; }
+            if(IsSheetTabProgram(MapValue(programValue))) { CheckSheetTabCase(value); return value; }
+            if(IsSheetParametersProgram(MapValue(programValue))) { CheckSheetParametersCase(value); return value; }
+            if(IsSheetBaseProgram(MapValue(programValue))) { CheckSheetBaseCase(value); return value; }
+            if(IsFaceDeleteProgram(MapValue(programValue))) { CheckFaceDeleteCase(value); return value; }
+            if(IsFaceEditProgram(MapValue(programValue))) { CheckFaceEditCase(value); return value; }
+            if(IsFeaturePatternProgram(MapValue(programValue))) { CheckFeaturePatternCase(value); return value; }
+            if(IsFixedFilletProgram(MapValue(programValue))) { CheckFixedFilletCase(value); return value; }
+            if(IsFixedChamferProgram(MapValue(programValue))) { CheckFixedChamferCase(value); return value; }
+            if(IsBodyOpsProgram(MapValue(programValue))) { CheckBodyOpsCase(value); return value; }
+            if(IsCombineProgram(MapValue(programValue))) { CheckCombineCase(value); return value; }
             if(IsRelationProgram(MapValue(programValue))) { CheckRelationCase(value); return value; }
             if(IsSketchProgram(MapValue(programValue))) {
                 CheckSketchCase(value);
                 return value;
             }
             Check(new[]{"extrude-two-direction","extrude-midplane","extrude-offset-start","extrude-thin","extrude-up-to",
-                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","move-body","scale-body","fillet-constant","chamfer-angle-distance","hole-simple","shell","draft-neutral","mirror-body"}.Contains(written),"Unsupported written native recipe");
-            Check(options.Count==4 && options.ContainsKey("basis") && options.ContainsKey("direction")
-                && options.ContainsKey("variant"),"Invalid written native case options");
+                "revolve-two-direction","revolve-midplane","revolve-thin","revolve-cut","move-body","scale-body","fillet-constant","chamfer-angle-distance","hole-simple","shell","draft-neutral","mirror-body","hole-depth-qualification","hole-support-qualification"}.Contains(written),"Unsupported written native recipe");
+            string HoleControl=written=="hole-depth-qualification"?"hole_depth_mm":written=="hole-support-qualification"?"seed_height_mm":null;
+            Check(options.Count==(HoleControl==null?4:5) && options.ContainsKey("basis") && options.ContainsKey("direction")
+                && options.ContainsKey("variant") && (HoleControl==null || options.ContainsKey(HoleControl)),"Invalid written native case options");
             Check(new[]{"XY","YZ","XZ"}.Contains(options["basis"] as string),"Invalid written native basis");
             Check(options["direction"] is int && ((int)options["direction"]==1 || (int)options["direction"]==-1),"Invalid written native direction");
             CheckProgram(MapValue(programValue));
@@ -95,7 +134,7 @@ public sealed partial class SolidWorksCapture
                 Check(new[]{"baseline","units-inch"}.Contains(options["variant"] as string),"Unsupported neutral draft variation");
                 Check(parameters.Count==1 && parameters.ContainsKey("angle_deg") && NumberValue(parameters,"angle_deg").Equals(NumberValue(DraftOperation,"angle_deg")),"Draft parameter roster or binding differs");
             }
-            if(written=="hole-simple") {
+            if(written=="hole-simple" || HoleControl!=null) {
                 var HoleOperation=MapValue(MapValue(options["program"])["operation"]);
                 Check(TextValue(HoleOperation,"kind")=="simple_hole","Simple hole operation differs from its written recipe");
                 Check((string)options["basis"]=="XY" && (int)options["direction"]==1,"Hole seed requires XY positive orientation");
@@ -103,6 +142,9 @@ public sealed partial class SolidWorksCapture
                 Check(parameters.Count==1 && parameters.ContainsKey("diameter_mm"),"Unsupported hole parameter roster");
                 Check(NumberValue(parameters,"diameter_mm").Equals(NumberValue(HoleOperation,"diameter_mm")),"Hole parameter binding differs");
                 Check((TextValue(MapValue(HoleOperation["end"]),"kind")=="through_all")==((string)options["variant"]=="through-all"),"Hole end differs from its selected variation");
+                if(HoleControl=="hole_depth_mm") Check((string)options["variant"]=="baseline" && TextValue(MapValue(HoleOperation["end"]),"kind")=="blind"
+                    && NumberValue(options,HoleControl).Equals(NumberValue(MapValue(HoleOperation["end"]),"depth1_mm")),"Hole depth control differs from its blind end");
+                if(HoleControl=="seed_height_mm") Check(NumberValue(options,HoleControl).Equals(NumberValue(MapValue(MapValue(options["program"])["seed"]),"height_mm")),"Hole support control differs from its seed");
             }
             if(written=="chamfer-angle-distance") {
                 Check(TextValue(MapValue(MapValue(programValue)["operation"]),"kind")=="chamfer","Chamfer operation differs from its written recipe");
@@ -133,7 +175,8 @@ public sealed partial class SolidWorksCapture
                 "Driving parameters must be finite and positive");
         }
         if(options==null) throw new InvalidOperationException("Invalid configured options");
-        Check(options.Count==3 && options.ContainsKey("basis")
+        object NativeDepthOption;
+        Check((options.Count==3 || (options.Count==4 && recipe=="P03" && options.TryGetValue("native_depth_name",out NativeDepthOption) && NativeDepthOption is bool && (bool)NativeDepthOption)) && options.ContainsKey("basis")
             && options.ContainsKey("direction") && options.ContainsKey("termination"), "Invalid configured options");
         string basis=options["basis"] as string, termination=options["termination"] as string;
         Check(basis=="XY" || basis=="YZ" || basis=="XZ", "Unsupported configured support basis");
@@ -194,7 +237,6 @@ public sealed partial class SolidWorksCapture
         var owned=application as ISldWorks;
         Check(owned!=null && (DesktopRetain ? owned.GetDocumentCount()==DesktopRetained.Count : owned.GetDocumentCount()==0), "Configured authoring requires an empty owned application");
         var run=new SolidWorksCapture(owned,repo,output);
-        run.StageProcessId=owned.GetProcessID();
         run.configuredCase=configured;
         run.documentConfigurationPath=configuration;
         run.configuredParams=(Dictionary<string,object>)configured["parameters"];

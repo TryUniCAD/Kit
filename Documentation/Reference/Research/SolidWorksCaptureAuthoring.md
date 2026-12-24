@@ -90,12 +90,51 @@ describe the limits. No selection promotes a decoder rule.
 
 ## Existing operation projections
 
+[Sketch support and edit commands](../../Changes/Research/Inference/Capture/SketchSupportAndEditCommands.md)
+describes the offline sketch checks and the command diagnostics to inspect after a rejected capture.
+
+[Guided pattern preselection](../../Changes/Research/Workers/SolidWorks/NativeControlCapture/GuidedPatternPreselection.md)
+describes seed selection for curve-, sketch-, and table-driven catalogue captures.
+
+[Fillet tangent propagation](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/FilletTangentPropagation.md) reads the loader-owned switch and prepares guarded contrast controls.
+
+[Adjacent-tangent fillet fixture](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/AdjacentTangentFilletFixture.md) describes the generated witness for a rebuild that traverses a line?arc?line tangent chain.
+
+The [owned tangent fixture capture procedure](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/OwnedTangentFilletCapture.md) covers admission, the fixed allowance, and the separately owned author and reopen phases.
+
+The [working tangent fixture bridge](../../Changes/Research/Inference/Offsets/WorkingTangentFixture.md) connects a pinned working-file challenge to that fixture and records the request when capture is held.
+
+The [sharp-exit tangent counterexample](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/TangentSharpExitChallenge.md) checks whether an established tangent chain stops at a subsequent sharp junction.
+
+The [working tangent switch comparison](../../Changes/Research/Inference/Offsets/WorkingTangentComparison.md) ranks frozen bit candidates against sealed ordinary fillet controls.
+
+The [ordinary tangent dispatch cycle](../../Changes/Research/Inference/Offsets/WorkingTangentDispatch.md) can submit and consume those three requests through the configured capture owner and its fixed allowance.
+
+The [independent tangent qualification handoff](../../Changes/Research/Inference/Offsets/WorkingTangentQualification.md) prepares and checks three fresh saved-switch controls after sealed ordinary discovery.
+
+The [tangent holdout capture cycle](../../Changes/Research/Inference/Offsets/WorkingTangentValidationDispatch.md) can resume those requests through their fixed native owner allowance.
+
+The [qualified working tangent projection](../../Changes/Research/Inference/Offsets/WorkingQualifiedTangent.md) binds the saved switch qualification to each strict single-edge fillet source.
+
+[Boss direction state](../../Changes/Research/Workers/SolidWorks/Extrusions/BossDirectionState.md) reads the native two-direction switch on a typed source owner and preserves the single-direction midplane mode.
+
+[Working start-offset reversal](../../Changes/Research/Inference/Offsets/WorkingOffsetSwitch.md) records the typed start switch alongside the independently saved extrusion direction in a strict working read.
+
+The [crossed-offset dispatch cycle](../../Changes/Research/Inference/Offsets/WorkingOffsetDispatch.md) can submit and consume one admitted reversed-start, forward-extrusion control through the existing capture owner.
+
+The [independent offset qualification handoff](../../Changes/Research/Inference/Offsets/WorkingOffsetQualification.md) prepares and checks three new cases after sealed crossed-offset discovery.
+
+The [offset holdout capture cycle](../../Changes/Research/Inference/Offsets/WorkingOffsetValidationDispatch.md) can submit that frozen roster through a fixed native owner allowance.
+
+The [qualified working offset projection](../../Changes/Research/Inference/Offsets/WorkingQualifiedOffset.md) binds the sealed qualification to each strict source and its typed XY rectangle Boss.
+
 For tied draft angles the discovery worker consults the retained operation
 reader. Inspect operation_field and reader_location alongside remaining
 candidates in edit_contrasts. [Projection evidence](../../Changes/Research/Workers/SolidWorks/Documents/RetainedEditProjection.md)
 covers the already exposed controls only.
 For on-demand fresh-process checks of retained document-reopen captures, see
 [verify one retained SOLIDWORKS capture edit](../../Changes/Research/Workers/SolidWorks/Verification/DeferredCaptureEdit.md).
+
 ## Restore the combined capture guard
 
 The combined operational guard can adopt an existing catalogue launcher through an identity-bound `adopt_process` receipt.
@@ -114,3 +153,178 @@ The 2026-12-10 [restoration entry](../../Changes/Research/Workers/SolidWorks/Ope
 Its incident script refuses changed identities and must not serve as a later general restart command.
 The deployed procedure lives in `D:/Cg27A/RuntimeGuard/README.Combined.txt`.
 The [status-reader gotcha](../../Gotchas/Research/Supervisor/CaptureGuard/StatusReadersCanStopCaptureGuard.md) explains publication contention and recovery.
+
+## Offline API preflight
+
+Run the static scan against the extracted SOLIDWORKS API help and installed
+`SolidWorks.Interop.swconst.dll` before assigning native capture:
+
+```powershell
+python -B re/automation/CaptureTools/Preflight.py --api-docs C:/KitPrivate/SolidWorksApiHelp --output C:/Temp/Preflight.json
+```
+
+Set `KIT_SOLIDWORKS_API_DOCS` to reuse the help directory. Use `--swconst` or
+`KIT_SOLIDWORKS_SWCONST` to select the matching installed assembly when more than
+one version is present. The scan reflects enum metadata without opening the
+application. Exit codes are 0 for no errors, 1 for reported errors, and 2 for
+unavailable inputs or a failed scan.
+
+For existing features, use the shared definition editor so the harness checks
+the committed values after rebuilding. Preflight recognizes edits through this
+helper and verifies that a new definition is passed to `CreateFeature`. Selection
+marks and coordinates belong to selection data and require no definition
+writeback. See the [writeback change entry](../../Changes/Research/Automation/SolidWorksDefinitionWriteback.md).
+
+Pass `--preflight` to
+[RegistryQualification.py](../../../re/automation/InferenceGrid/Authoring/Independent/RegistryQualification.py)
+to log the report at owner startup. Pass `--preflight hold` to hold recipes
+mapped to builder errors before their next batch charge. The report goes in the
+owner output directory. Review example differences as suggestions because API
+examples often use different geometry and options.
+
+The scan rejects literal values outside selected documented domains for arc
+direction, segment count, thin extrusion, boundary and loft types, and sketch
+dimension schemes and placements. It does not evaluate variable expressions.
+Valid body-selection and dimension-index alternatives and arbitrary line and
+arc coordinates do not produce example-difference warnings. See the
+[domain rules and limits](../../Changes/Research/Automation/SolidWorksPreflightLiteralDomains.md).
+The [warning triage inventory](SolidWorksPreflightWarningTriage.md) records the
+baseline groups and the remaining unreviewed calls.
+
+Registry capture records checker exceptions and capture infrastructure failures as
+per-case rejections with diagnostic tracebacks. A failure with unconfirmed owned
+cleanup still stops the owner. See [checker isolation](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RegistryCheckerIsolation.md).
+
+Registry qualification caches results by reader, learning sources, receipts, and
+referenced archive bytes; see [result input caching](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RegistryResultInputs.md).
+
+### Registry coverage census
+
+Run `python re/automation/CaptureTools/FeatureCoverage.py --api-docs PATH`
+to refresh the [part coverage report](../../../re/automation/CaptureTools/FeatureCoverage.md)
+from extracted SOLIDWORKS help and interop enum metadata. Use the uncovered
+families and API links to identify the next recipe targets. The census counts
+configured recipe targets. Native qualification requires separate capture evidence.
+
+Add reviewed scalar insert contracts to
+[FeatureInsertRecipes.json](../../../re/automation/CaptureTools/Catalogue/Recipes/FeatureInsertRecipes.json)
+when the available seed and selection kinds cover the feature's prerequisites.
+A control ties a documented insert argument in metres to a writable definition
+property. Run API preflight before authoring to check signatures, enum arguments
+and readback properties.
+
+Use the ordered `setup` list for named offset planes, profiles on those planes,
+planar or lofted seed surfaces, and shelled block seeds. A marked selection can
+target a vertex by model coordinates or a surface body by its creating feature.
+Declare the expected solid and surface body counts, with `solid_bodies` defaulting
+to one. The owner uses two training and two held-out validation roles for
+continuous controls. See the [shared insert family change](../../Changes/Research/Automation/SolidWorksSharedInsertFamilies.md).
+
+For structural replay, retain the native feature tree with each reopened
+sketch. See [sketch dimensions](../../Changes/Research/Capture/SolidWorks/SketchDimensions.md)
+and the [projection failure](../../Gotchas/Research/Recipes/Readback/SketchProjection.md).
+For circular arcs, keep the measured midpoint and length for the
+[arc sweep check](../../Changes/Research/Capture/SolidWorks/ArcSweep.md).
+See [complementary arcs](../../Gotchas/Research/Recipes/Readback/ComplementaryArcs.md).
+
+## Independent sketch controls
+
+Use [explicit sketch controls](../../Changes/Research/Capture/SolidWorks/SketchControlRouting.md)
+for qualification cases that share a feature with a primary recipe.
+See [shared feature keys](../../Gotchas/Research/Recipes/Readback/SharedFeatureKeys.md)
+before resuming an older campaign.
+
+For assembly and drawing requests, follow the
+[document planning procedure](../../Changes/Research/Capture/SolidWorks/DocumentDispatch.md)
+and check [document prerequisites](../../Gotchas/Research/Recipes/Readback/DocumentPrerequisites.md).
+
+See [pattern evidence](../../Changes/Research/Capture/SolidWorks/PatternEvidence.md)
+for control counts and [pattern credit](../../Gotchas/Research/Recipes/Readback/PatternCredit.md)
+for the current relation limitation.
+
+Compare [edit commands and measured bindings](../../Gotchas/Research/Recipes/Readback/MillimetreEditReadback.md)
+separately when checking saved edits and restores.
+
+On investigator resume, check [pattern decision reuse](../../Changes/Research/Investigator/PatternDecisionReuse.md)
+before relying on retained capability results.
+
+For failed reference curves, inspect [the rebuild evidence](../../Changes/Research/Capture/SolidWorks/CurveRebuildEvidence.md)
+before attributing the failure to opening the file.
+
+During handoff, follow [registry stop behavior](../../Changes/Research/Supervisor/Runtime/StopTicketScan.md)
+when a historical ticket scan is still running.
+
+Check [pattern circle operands](../../Changes/Research/Capture/SolidWorks/PatternCircleOperands.md)
+before interpreting local IDs or comparing owner observations.
+
+For rejected measurements, check [native ticket routing](../../Changes/Research/Supervisor/Runtime/NativeTicketRouting.md)
+against the active repair index.
+For recurring rejections, check the [request retry limit](../../Changes/Research/Supervisor/Runtime/RepeatedRequestHold.md)
+before expecting a new deployment to schedule another capture.
+Check the [owner replay requirements](../../Changes/Research/Supervisor/Runtime/OwnerReplayFloor.md)
+when the repair queue contains only failure records.
+For curve samples and spline derivatives, inspect the
+[evaluation status](../../Changes/Research/Supervisor/Runtime/CurveEvaluationStatus.md)
+before interpreting geometric values.
+For parabola length discrepancies, compare the [native speed samples](../../Changes/Research/Supervisor/Runtime/ParabolaLengthEvidence.md)
+with the retained segment measurement before attributing the difference.
+For a sweep source mismatch, inspect the [separate segment and curve comparisons](../../Changes/Research/Supervisor/Runtime/SweepIdentityEvidence.md).
+For filled squares, relation operand ownership and section failures, see the
+[sketch capture checks](../../Changes/Research/Supervisor/Runtime/FilledPatchCapture.md)
+and [driven height observation](../../Gotchas/Research/Supervisor/Runtime/NativeControlReadback/DrivenPatchHeight.md).
+For the shared sheet-metal builder, check the [blind flange length](../../Changes/Research/Supervisor/Runtime/BlindFlangeLength.md)
+and [flange end condition](../../Gotchas/Research/Supervisor/Runtime/NativeControlReadback/FlangeEndCondition.md).
+For an edge association error, inspect [typed flange inputs](../../Changes/Research/Supervisor/Runtime/TypedFlangeArrays.md)
+and [array marshaling](../../Gotchas/Research/Supervisor/Runtime/NativeControlReadback/FlangeArrayMarshalling.md).
+For cross-break evidence, distinguish the [parent roster](../../Changes/Research/Supervisor/Runtime/CrossBreakParentRoster.md)
+from [source face identity](../../Gotchas/Research/Supervisor/Runtime/NativeControlReadback/CrossBreakFaceIdentity.md).
+For sweep receipts, verify [source agreement](../../Changes/Research/Supervisor/Runtime/SweepSourceAgreement.md)
+and check for [selection fallback](../../Gotchas/Research/Supervisor/Runtime/NativeControlReadback/SweepSelectionFallback.md).
+Check [parabola intervals](../../Changes/Research/Supervisor/Runtime/ParabolaSegmentInterval.md) against the [underlying domain](../../Gotchas/Research/Supervisor/Runtime/NativeControlReadback/UntrimmedParabolaDomain.md).
+For [refreshed tickets](../../Gotchas/Research/Supervisor/Runtime/RegistryLifecycle/RefreshedCaptureTickets.md), inspect [pending capture groups](../../Changes/Research/Supervisor/Runtime/PendingCaptureGroups.md).
+Verify [pierce definition operands](../../Changes/Research/Supervisor/Runtime/PierceDefinitionOperands.md) alongside the [current points](../../Gotchas/Research/Supervisor/Runtime/NativeControlReadback/PierceCurrentPoints.md).
+Check [sketch and sweep evidence](../../Changes/Research/Supervisor/Runtime/SketchAndSweepEvidence.md) for a [shared tangent point](../../Gotchas/Research/Supervisor/Runtime/NativeControlReadback/SharedTangentPoint.md).
+Review [recovery evidence](../../Changes/Research/ProjectionRecovery/RecoveryEvidence.md) for [missing witnesses and sweep picks](../../Gotchas/Research/ProjectionRecovery/RecoveryEvidence.md).
+Use [parent contrasts](../../Changes/Research/FeatureAncestry/ParentContrasts.md) to plan creation-order controls from exposed structural captures.
+Check the [curve source candidate](../../Changes/Research/CurveEvidence/CurveSource.md) separately from the remaining parent differences.
+[Check origin sketch ownership](../../Changes/Research/FeatureAncestry/OriginBinding.md) before relying on profile ancestry.
+Inspect [origin dependencies](../../Changes/Research/FeatureAncestry/SketchOriginDependencies.md) separately from inherited extrusion parents.
+Use [relationship discovery](../../Changes/Research/Relationships/RelationshipDiscovery.md) to prioritize unresolved comparisons by distinct working-file hash.
+Inspect [embedded face candidates](../../Changes/Research/FeatureAncestry/FaceSupportProbe.md) within deferred support evidence.
+Check the [extrusion face binding](../../Changes/Research/FeatureAncestry/FaceCapBinding.md) before interpreting a face occurrence.
+For a [nested simple hole](../../Changes/Research/FeatureAncestry/NestedHoleSupport.md), compare the cut prefix and the sketch child separately.
+For terminal offset starts, check [the profile object join](../../Changes/Research/FeatureAncestry/OffsetAncestry.md).
+For [thin extrusions](../../Changes/Research/FeatureAncestry/ThinOrigin.md), check the typed object extent and thin specification.
+For differing principal planes, inspect [the two datum frames](../../Changes/Research/FeatureAncestry/DatumFrames.md).
+Check [deferred sketch supports](../../Changes/Research/FeatureAncestry/OriginPrefix.md) before interpreting partial working-file evidence.
+Use the [inventory review](../../Changes/Research/Projection/ProjectionInventory.md) to separate empty manager records from unexplained graph differences.
+Check the [projection parent regressions](../../Changes/Research/Projection/ProjectionRegression.md) on both selection pairs.
+Inspect [reader candidates and version scope](../../Changes/Research/Projection/ProjectionRuleScope.md) before reserving validation cases.
+Check [unresolved curve operations and face contrasts](../../Changes/Research/CurveEvidence/CurveGapDiscovery.md) even when document copies validate.
+Require [sketch and target face measurements](../../Changes/Research/Projection/ProjectionOperands.md) when scoring reserved projections.
+Compare [curve face array candidates](../../Changes/Research/CurveEvidence/CurveFaceProbe.md) separately from the provisional source-sketch prefix.
+Examine [curve wire identity](../../Changes/Research/CurveEvidence/CurveWireProbe.md) before attributing additional dependencies.
+Check [projected wire geometry](../../Changes/Research/CurveEvidence/CurveWireFrames.md) for conditional cap comparisons.
+Inspect the [inter-frame face alias](../../Changes/Research/CurveEvidence/CurveFaceAlias.md) separately from the cap match.
+[Compare opposite block caps](../../Changes/Research/Projection/ProjectionCapContrast.md) when the selected face changes under the same seed.
+[Plan a matched line variant](../../Changes/Research/Projection/ProjectionSlopePair.md) if a legacy upper cap lacks operand measurements.
+[Check prior training reports](../../Changes/Research/Projection/ProjectionTrainingHistory.md) before repeating either side.
+Inspect [document replay](../../Changes/Research/Projection/ProjectionDocumentReplay.md) for each save before attributing a recovered link.
+Compare the [working curve replay](../../Changes/Research/CurveEvidence/WorkingCurveReplay.md) separately from the original strict document.
+[Freeze the projection training history](../../Changes/Research/Projection/ProjectionHistory.md) before reserving independent designs. Keep the [training checkpoint](../../Changes/Research/Projection/ProjectionCheckpoint.md) unchanged through scoring.
+Use the [private score publication procedure](../../Changes/Research/Projection/ProjectionScorePublication.md) when resuming an interrupted comparison.
+Freeze the [capture dependency roster](../../Changes/Research/Projection/ProjectionDependencies.md) before private staging.
+Use the [single private attempt procedure](../../Changes/Research/Projection/ProjectionLaunch.md) for a four-case projection cohort.
+Check the [reserved source gate](../../Changes/Research/Projection/ProjectionSourceGate.md) before private scoring.
+[Compare original inputs after scoring](../../Changes/Research/Projection/ProjectionOriginals.md) before reporting a regression result.
+[Retain failed cohort exclusions](../../Changes/Research/Projection/ProjectionRejections.md) when a completed batch contains a native rejection.
+[Check unbundled saves](../../Changes/Research/Projection/ProjectionAttemptFiles.md) after a private verification rejection.
+[Rescan interrupted private saves](../../Changes/Research/Projection/InterruptedProjection.md) after the owner confirms the writer has exited.
+[Check the registered build and private batch](../../Changes/Research/Projection/ProjectionHost.md) before enabling any resource.
+[Exclude completed controls](../../Changes/Research/ProjectionAdvice/ProjectionAdviceReuse.md) before requesting a model recommendation. Use [supervised projection advice](../../Changes/Research/ProjectionAdvice/SupervisedProjectionAdvice.md) for an approved Windows decision.
+[Recheck advice on restart](../../Changes/Research/ProjectionAdvice/AdviceRestart.md) before relying on a saved recommendation.
+
+Check the [Windows executable path and tool isolation](../../Gotchas/Research/ProjectionAdvice/AdviceExecutable.md) before enabling advice.
+[Bind working gaps](../../Changes/Research/Relationships/WorkingAdvice.md) to limit advice to matching exposed controls.
+[Inspect typed relationship candidates](../../Changes/Research/Relationships/WorkingRelationships.md) when reprocessing working parts. Check [nested plane inputs](../../Changes/Research/FeatureAncestry/NestedPlaneInputs.md) before crediting a support switch.
+Check the [direct origin replay](../../Changes/Research/FeatureAncestry/OriginReplay.md) separately before interpreting extrusion ancestry.

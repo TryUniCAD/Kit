@@ -2,10 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Web.Script.Serialization;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -13,6 +15,7 @@ public sealed partial class SolidWorksCapture
     static readonly CaptureJson Json = new CaptureJson();
     static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
     readonly ISldWorks app;
+    readonly int processId;
     readonly IMathUtility math;
     readonly string repo, output, template;
     readonly Dictionary<string, object>[] recipes;
@@ -31,7 +34,8 @@ public sealed partial class SolidWorksCapture
         spec = Path.Combine(repo, "re", "automation", "PairSpecs.json");
         var root = Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(spec));
         recipes = Array((object)root["recipes"]).Cast<Dictionary<string, object>>().ToArray();
-        Console.WriteLine("SOLIDWORKS " + app.RevisionNumber() + " PID " + app.GetProcessID());
+        processId = app.GetProcessID();
+        Console.WriteLine("SOLIDWORKS " + app.RevisionNumber() + " PID " + processId);
     }
 
     static Dictionary<string, object> Row(params object[] values)
@@ -55,7 +59,24 @@ public sealed partial class SolidWorksCapture
         if (basis == "XZ") return Vector(u,-n,v);
         return Vector(u,v,n);
     }
-    static void Check(bool ok, string failure) { if (!ok) throw new InvalidOperationException(failure); }
+    // SOLIDWORKS object arrays take IDispatch operands; typed interface pointers in a plain array can fault the server
+    // the last passed step names where a native server fault struck, for every builder at once
+    static string LastStep = "";
+    static void Check(bool ok, string failure) { if (!ok) throw new InvalidOperationException(failure); CompleteStep(failure); }
+    static void CompleteStep(string step) { LastStep = step; }
+
+    static Exception NativeAttempt(Action action)
+    {
+        try { action(); return null; }
+        catch(ExternalException error) { return error; }
+        catch(InvalidComObjectException error) { return error; }
+        catch(InvalidCastException error) { return error; }
+        catch(NotImplementedException error) { return error; }
+        catch(InvalidOperationException error) { return error; }
+        catch(ArgumentException error) { return error; }
+        catch(IOException error) { return error; }
+        catch(UnauthorizedAccessException error) { return error; }
+    }
 
     static double[] CheckedSection(double[] section, string name)
     {
@@ -95,13 +116,15 @@ public sealed partial class SolidWorksCapture
         Check(doc.Extension.SetUserPreferenceInteger(263,0,mode), "Set document units");
         Check(doc.Extension.GetUserPreferenceInteger(263,0) == mode, "Verify document units");
     }
-    static IDimension SetName(IDisplayDimension display, string name, double value)
+    static IDimension SetName(IDisplayDimension display, string name, double value, bool driving = true)
     {
         Check(display != null, "Create dimension " + name);
         var dimension = (IDimension)display.GetDimension2(0);
+        Check(dimension != null, "Missing native dimension " + name);
         dimension.Name = name;
         Check(dimension.Name == name, "Rename dimension " + name + ": " + dimension.Name);
-        Check(Math.Abs(dimension.SystemValue - value) < 1e-8, "Dimension " + name + " measured " + dimension.SystemValue + " expected " + value);
+        Check((!driving || dimension.DrivenState == (int)swDimensionDrivenState_e.swDimensionDriving) && Math.Abs(dimension.SystemValue - value) < 1e-8,
+            "Dimension " + name + " state " + dimension.DrivenState + " read back " + dimension.SystemValue + " requested " + value);
         return dimension;
     }
     static IDimension EdgeDimension(IModelDoc2 doc, ISketchSegment edge, string name, double value)
@@ -119,7 +142,15 @@ public sealed partial class SolidWorksCapture
         var transform = sketch.ModelToSketchTransform;
         var localOrigin = Transform(Vector(0,0,0),transform);
         var localUnit = Transform(worldDir,transform);
-        var display = Math.Abs(localUnit[0] - localOrigin[0]) > .5
+        bool horizontal = Math.Abs(localUnit[0] - localOrigin[0]) > .5;
+        // SOLIDWORKS cannot hold a zero length dimension, so a point on the origin axis is aligned with the origin instead
+        if (Math.Abs(value) < 1e-12)
+        {
+            doc.SketchAddConstraints(horizontal ? "sgVERTPOINTS" : "sgHORIZPOINTS");
+            doc.ClearSelection2(true);
+            return null;
+        }
+        var display = horizontal
             ? doc.IAddHorizontalDimension2(.072,.073,.074)
             : doc.IAddVerticalDimension2(.071,.073,.075);
         return SetName(display,name,value);
@@ -148,14 +179,127 @@ public sealed partial class SolidWorksCapture
         Check(sketch != null, "Enter sketch");
         return sketch;
     }
+    const string FinalizerDimensionPrefix = "KitFinalize_";
+
+    static string SketchConstraintFailure(ISketch sketch, string name, int status)
+    {
+        var segments = Array(sketch.GetSketchSegments()).Cast<ISketchSegment>()
+            .Where(item => item.Status != (int)swConstrainedStatus_e.swFullyConstrained)
+            .Select(item => Enum.ToObject(typeof(swSketchSegments_e), item.GetType()) + Json.Serialize(item.GetID()) + "=" +
+                Enum.ToObject(typeof(swConstrainedStatus_e), item.Status));
+        var points = Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>()
+            .Where(item => item.Status != (int)swConstrainedStatus_e.swFullyConstrained)
+            .Select(item => "point" + Json.Serialize(item.GetID()) + "=" + Enum.ToObject(typeof(swConstrainedStatus_e), item.Status));
+        var blocks = Array(sketch.GetSketchBlockInstances()).Cast<ISketchBlockInstance>()
+            .Select(item => "block[" + item.Name + "]");
+        var remaining = segments.Concat(points).Concat(blocks).ToArray();
+        return name + " sketch constraint status " + status + " (" + Enum.ToObject(typeof(swConstrainedStatus_e), status) + "); remaining entities: " +
+            (remaining.Length == 0 ? "none reported by the entity solver" : string.Join(", ", remaining));
+    }
+
+    static void DefineFreeSketchEntities(IModelDoc2 doc, ISketch sketch, IFeature feature, string name)
+    {
+        const int under = (int)swConstrainedStatus_e.swUnderConstrained;
+        var segments = Array(sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(item => item.Status == under).ToArray();
+        var points = Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>().Where(item => item.Status == under).ToArray();
+        var blocks = Array(sketch.GetSketchBlockInstances()).Cast<ISketchBlockInstance>().ToArray();
+        if (segments.Length + points.Length + blocks.Length == 0) return;
+
+        var before = Dimensions(feature).ToDictionary(d => d.Name, d => new { d.DrivenState, d.SystemValue });
+        doc.ClearSelection2(true);
+        try
+        {
+            foreach (var block in blocks)
+            {
+                block.LockAngle = true;
+                Check(block.LockAngle, "Lock sketch block angle " + block.Name);
+                var fixedBlocks = Array(sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>()
+                    .Where(relation => relation.GetRelationType() == (int)swConstraintType_e.swConstraintType_FIXED)
+                    .SelectMany(relation => Array(relation.GetEntities())).OfType<ISketchBlockInstance>();
+                if (fixedBlocks.Any(item => item.Name == block.Name)) continue;
+                doc.ClearSelection2(true);
+                Check(block.Select(false, null), "Select free sketch block " + block.Name);
+                doc.SketchAddConstraints("sgFIXED");
+                doc.ClearSelection2(true);
+            }
+            // IRelationManager.AddRelation disconnects SOLIDWORKS; the selection route is the stable way to add a fix.
+            Action<Func<bool>, string> fix = (select, label) =>
+            {
+                doc.ClearSelection2(true);
+                Check(select(), label);
+                doc.SketchAddConstraints("sgFIXED");
+                doc.ClearSelection2(true);
+            };
+            Action<string> residual = label =>
+            {
+                if (sketch.GetConstrainedStatus() != (int)swConstrainedStatus_e.swUnderConstrained) return;
+                foreach (var point in Array(sketch.GetSketchPoints2()).Cast<ISketchPoint>().Where(item => sketch.GetConstrainedStatus() == under && item.Status == under))
+                    fix(() => point.Select4(false, null), "Fix " + label + " sketch point " + Json.Serialize(point.GetID()));
+                foreach (var segment in Array(sketch.GetSketchSegments()).Cast<ISketchSegment>().Where(item => sketch.GetConstrainedStatus() == under && item.Status == under))
+                    fix(() => segment.Select4(false, null), "Fix " + label + " sketch segment " + Json.Serialize(segment.GetID()));
+            };
+            if (sketch.Is3D())
+                residual("free 3D");
+            else if (segments.Length + points.Length != 0)
+            {
+                foreach (var point in points.Where(item => sketch.GetConstrainedStatus() == under && item.Status == under))
+                    fix(() => point.Select4(false, null), "Fix free sketch point " + Json.Serialize(point.GetID()));
+                if (sketch.GetConstrainedStatus() == under)
+                {
+                    foreach (var segment in segments.Where(item => item.Status == under))
+                        Check(segment.Select4(true, null), "Select free sketch segment " + Json.Serialize(segment.GetID()));
+                    foreach (var point in points.Where(item => item.Status == under))
+                        Check(point.Select4(true, null), "Select free sketch point " + Json.Serialize(point.GetID()));
+                // Both axes use the same origin. SOLIDWORKS requires their selection marks combined.
+                Check(doc.Extension.SelectByID2("Point1@Origin", "EXTSKETCHPOINT", 0, 0, 0, true, 6, null, 0),
+                    "Select finalizer origin datum");
+                doc.SketchManager.FullyDefineSketch(EntitiesToFullyDefine: false, UseRelations: false, RelationsToApply: 0,
+                    UseDimensions: true, HorizontalDimScheme: 1, HorizontalDatumDisp: null, VerticalDimScheme: 1,
+                    VerticalDatumDisp: null, HorizontalDimPlacement: 1, VerticalDimPlacement: 1);
+                doc.ClearSelection2(true);
+                residual("residual");
+                }
+            }
+        }
+        catch (COMException error)
+        {
+            throw new InvalidOperationException(SketchConstraintFailure(sketch, name,
+                sketch.GetConstrainedStatus()), error);
+        }
+        finally { doc.ClearSelection2(true); }
+
+        var after = Dimensions(feature).ToDictionary(d => d.Name);
+        foreach (var entry in before)
+        {
+            IDimension dimension;
+            Check(after.TryGetValue(entry.Key, out dimension) && dimension.DrivenState == entry.Value.DrivenState &&
+                Math.Abs(dimension.SystemValue - entry.Value.SystemValue) < 1e-8,
+                name + " finalization changed authored dimension " + entry.Key);
+        }
+        foreach (var entry in after.Where(entry => !before.ContainsKey(entry.Key)))
+        {
+            string tag = FinalizerDimensionPrefix + entry.Key;
+            entry.Value.Name = tag;
+            Check(entry.Value.Name == tag, "Tag finalizer dimension " + tag);
+        }
+    }
+
     static IFeature EndSketch(IModelDoc2 doc, ISketch sketch, string name)
     {
-        int status = sketch.GetConstrainedStatus();
-        Check(status == 3, name + " sketch constraint status " + status);
-        doc.ClearSelection2(true);
-        doc.SketchManager.InsertSketch(true);
         var feature = (IFeature)sketch;
+        int status = sketch.GetConstrainedStatus();
+        if (status == (int)swConstrainedStatus_e.swUnderConstrained)
+        {
+            DefineFreeSketchEntities(doc, sketch, feature, name);
+            status = sketch.GetConstrainedStatus();
+        }
+        if (status != (int)swConstrainedStatus_e.swFullyConstrained)
+            throw new InvalidOperationException(SketchConstraintFailure(sketch, name, status));
+        doc.ClearSelection2(true);
+        if (sketch.Is3D()) doc.SketchManager.Insert3DSketch(true);
+        else doc.SketchManager.InsertSketch(true);
         feature.Name = name;
+        Check(feature.Name == name && doc.GetActiveSketch2() == null, "Close finalized sketch " + name);
         return feature;
     }
     ISketchSegment[] Rectangle(IModelDoc2 doc, ISketch sketch, string basis, double a, double b, double c, double d, double n)
@@ -183,17 +327,22 @@ public sealed partial class SolidWorksCapture
                 && Math.Abs(Transform(V(line.IGetEndPoint2()),inverse)[axis]-value) < 1e-8;
         });
     }
-    static IFeature Extrusion(IModelDoc2 doc, IFeature sketch, string name, bool reverse, double depth, bool cut, bool through)
+    static IFeature Extrusion(IModelDoc2 doc, IFeature sketch, string name, bool reverse, double depth, bool cut, bool through, bool nativeDepthName=false)
     {
         doc.ClearSelection2(true);
         Check(sketch.Select2(false,0), "Select " + sketch.Name);
         var manager = doc.FeatureManager;
         var feature = cut
             ? manager.FeatureCut4(true,false,reverse,through?1:0,0,depth,0,false,false,false,false,0,0,false,false,false,false,false,true,true,false,false,false,0,0,false,false)
-            : manager.FeatureExtrusion2(true,false,reverse,0,0,depth,0,false,false,false,false,0,0,false,false,false,false,false,true,true,0,0,false);
+            // a boss on an existing solid merges into it, as the interactive default does; a first boss has nothing to merge
+            : manager.FeatureExtrusion2(true,false,reverse,0,0,depth,0,false,false,false,false,0,0,false,false,false,false,true,true,true,0,0,false);
         Check(feature != null, "Create " + name);
         feature.Name = name;
-        if (!through) FeatureDimension(feature,cut?"cut_depth_mm":"depth_mm",depth);
+        if (!through && !nativeDepthName) FeatureDimension(feature,cut?"cut_depth_mm":"depth_mm",depth);
+        if (!through && nativeDepthName) {
+            var dimension=Dimensions(feature).Single();
+            Check(Math.Abs(dimension.SystemValue-depth)<1e-8, "Native depth dimension differs");
+        }
         return feature;
     }
 
@@ -265,7 +414,8 @@ public sealed partial class SolidWorksCapture
                 var profile = EndSketch(doc,sketch,"RectangleSketch");
                 if (id != "P01")
                 {
-                    Extrusion(doc,profile,"BlindBoss",reverse,depth,false,false);
+                    Extrusion(doc,profile,"BlindBoss",reverse,depth,false,false,
+                        id=="P03" && configuredOptions != null && configuredOptions.ContainsKey("native_depth_name"));
                     if (id == "P04")
                     {
                         Check(doc.ForceRebuild3(false),"Rebuild parent boss");
@@ -305,11 +455,25 @@ public sealed partial class SolidWorksCapture
         var equation = "\"" + dimension.Name + "@CutSketch\" = (\"" + parent + "\" - \"" + width + "\") / 2";
         Check(manager.Add2(-1,equation,true) >= 0,"Add " + equation);
     }
-    static void Rebuild(IModelDoc2 doc) { Check(doc.ForceRebuild3(false),"Rebuild " + doc.GetTitle()); }
+    static void Rebuild(IModelDoc2 doc)
+    {
+        bool ok = doc.GetType() == (int)swDocumentTypes_e.swDocPART
+            ? doc.ForceRebuild3(false)
+            : doc.Extension.Rebuild((int)swRebuildOptions_e.swRebuildAll);
+        if (ok) return;
+        object features, codes, warnings;
+        bool reported = doc.Extension.GetWhatsWrong(out features, out codes, out warnings);
+        var names = Array(features).Select(item => item is IFeature ? ((IFeature)item).Name : Convert.ToString(item)).ToArray();
+        throw new InvalidOperationException("Rebuild " + doc.GetTitle() + " failed; GetWhatsWrong=" + reported +
+            ", features=" + Json.Serialize(names) + ", codes=" + Json.Serialize(Array(codes)) +
+            ", warnings=" + Json.Serialize(Array(warnings)));
+    }
     void Close(IModelDoc2 doc) {
         string path=doc.GetPathName();
         if(DesktopRetain && (DesktopAuthorPhase || doc.IsOpenedReadOnly() || StageName=="saved_file_verification")) {
             Check(!String.IsNullOrEmpty(path),"Retained native document must have a saved identity");
+            if(doc.Visible) doc.Visible=false;
+            Check(!doc.Visible,"Retained native document must be hidden "+path);
             DesktopRetained.Add(Path.GetFullPath(path));
             return;
         }
@@ -366,7 +530,7 @@ public sealed partial class SolidWorksCapture
             throw;
         }
     }
-    IModelDoc2 Open(string path, out object status, bool readOnly = false)
+    IModelDoc2 Open(string path, out object status, bool readOnly = false, bool nestedWitness = false)
     {
         int documentType=DocumentType(path);
         string pin=Hash(path);
@@ -380,13 +544,16 @@ public sealed partial class SolidWorksCapture
             var clock=System.Diagnostics.Stopwatch.StartNew();
             Exception operationFailure=null;
             try {
-                if(DesktopReopenDirectory!=null) CheckFreshOpen(path);
+                if(nestedWitness) {
+                    Check(app.GetDocumentCount()==initialDocuments && app.GetOpenDocumentByName(path)==null,
+                        "Witness document already open or document count changed "+path);
+                } else if(DesktopReopenDirectory!=null) CheckFreshOpen(path);
                 doc=app.OpenDoc6(path,documentType,readOnly ? 3 : 1,"",ref errors,ref warnings);
                 Check(doc!=null && errors==0 && (warnings==0 || (readOnly && warnings==2)),
                     "Open "+path+": errors "+errors+", warnings "+warnings);
                 Check(String.Equals(Path.GetFullPath(doc.GetPathName()),Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),
                     "Open returned a different document "+path);
-                if(DesktopReopenDirectory!=null)
+                if(DesktopReopenDirectory!=null || nestedWitness)
                     Check(app.GetDocumentCount()==initialDocuments+1,"Open did not add exactly one document "+path);
                 Check(Hash(path)==pin,"Open changed saved bytes "+path);
                 status=Row("errors",errors,"warnings",warnings);
@@ -395,7 +562,6 @@ public sealed partial class SolidWorksCapture
             } catch(Exception failure) {
                 operationFailure=failure;
                 record["opened"]=false;
-                record["failure"]=failure.ToString();
                 if(doc!=null) {
                     RunDocumentCleanup(()=>CloseFailedOpen(doc,path,initialDocuments),cleanup=> {
                         var combined=new AggregateException("Open attempt and document cleanup both failed",failure,cleanup);
@@ -403,16 +569,21 @@ public sealed partial class SolidWorksCapture
                         throw combined;
                     });
                 }
-                Check(Hash(path)==pin && app.GetDocumentCount()==initialDocuments,
-                    "Cannot safely retry open after document or saved bytes changed "+path);
+                var verification=NativeAttempt(()=>Check(Hash(path)==pin && app.GetDocumentCount()==initialDocuments,
+                    "Cannot safely retry open after document or saved bytes changed "+path));
+                if(verification!=null) {
+                    operationFailure=new AggregateException("Open attempt and retry verification both failed",failure,verification);
+                    throw operationFailure;
+                }
                 if(attempt==3) throw;
             } finally {
+                if(operationFailure!=null) record["failure"]=operationFailure.ToString();
                 record["errors"]=errors;
                 record["warnings"]=warnings;
                 record["seconds"]=clock.Elapsed.TotalSeconds;
                 record["total_seconds"]=elapsed.Elapsed.TotalSeconds;
                 EmitOpenRecord(output,
-                    ()=>Json.Serialize(Row("file",Path.GetFullPath(path),"pid",app.GetProcessID(),"attempt",record))+"\n",operationFailure,()=>{
+                    ()=>Json.Serialize(Row("file",Path.GetFullPath(path),"pid",processId,"attempt",record))+"\n",operationFailure,()=>{
                         if(doc!=null) CloseFailedOpen(doc,path,initialDocuments);
                     });
             }
@@ -451,10 +622,11 @@ public sealed partial class SolidWorksCapture
         using(var mutex=new System.Threading.Mutex(false,"Local\\KitDesktopAuthorSave-"+DesktopSaveCampaign)) {
             bool held=false;
             try {
-                try { held=mutex.WaitOne(45000); }
+                Console.WriteLine("Waiting for desktop catalogue save mutex: " + Path.GetFileName(path));
+                try { mutex.WaitOne(); held=true; }
                 catch(System.Threading.AbandonedMutexException) { held=true; }
-                Check(held,"Desktop catalogue save mutex timed out");
                 double seconds=elapsed.Elapsed.TotalSeconds;
+                Console.WriteLine("Acquired desktop catalogue save mutex after " + seconds + " seconds");
                 var saved=SaveUnlocked(doc,path,copy);
                 saved["save_mutex_wait_seconds"]=seconds;
                 return saved;
@@ -542,18 +714,30 @@ public sealed partial class SolidWorksCapture
     }
     Dictionary<string,object> Measure(IModelDoc2 doc, string label, bool scanSketches)
     {
-        int bodies=Array(((IPartDoc)doc).GetBodies2(0,false)).Length;
+        var solidBodies=Array(((IPartDoc)doc).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+        int bodies=solidBodies.Length;
         var extension = doc.Extension;
         var row=Row("label",label,"units_code",extension.GetUserPreferenceInteger(263,0),
             "configuration",doc.IGetActiveConfiguration().Name,"body_count",bodies,"volume_mm3",null,"center_of_mass_mm",null);
         if (bodies > 0)
         {
-            var mass = (IMassProperty2)extension.CreateMassProperty2();
-            Check(mass != null,"Create mass properties");
-            mass.UseSystemUnits=true;
-            Check(mass.Recalculate(),"Recalculate mass properties");
-            row["volume_mm3"]=mass.Volume*1e9;
-            row["center_of_mass_mm"]=Scale((double[])mass.CenterOfMass,1000);
+            int status;
+            double[] mass;
+            doc.ClearSelection2(true);
+            try
+            {
+                foreach (var body in solidBodies)
+                    Check(body.Select2(true,null),"Select every solid body for model mass properties");
+                mass = extension.GetMassProperties2(2,out status,true) as double[];
+            }
+            finally { doc.ClearSelection2(true); }
+            if(mass==null) throw new InvalidOperationException("Measure complete model mass properties at maximum accuracy: status="+status+", values=null, bodies="+bodies);
+            Check(status==0 && mass.Length==12
+                && mass.All(value=>!double.IsNaN(value) && !double.IsInfinity(value))
+                && mass[3]>0,"Measure complete model mass properties at maximum accuracy: status="+status
+                    +", values="+mass.Length+", bodies="+bodies);
+            row["volume_mm3"]=mass[3]*1e9;
+            row["center_of_mass_mm"]=Scale(mass.Take(3).ToArray(),1000);
         }
         if (!scanSketches) return row;
         var tree=new List<object>();
@@ -654,6 +838,16 @@ public sealed partial class SolidWorksCapture
         Check(status==0 && Math.Abs(d.SystemValue-value)<1e-8,"Set " + name + ": " + status+" value "+d.SystemValue);
         Rebuild(doc);
     }
+    void SetConfigured(IModelDoc2 doc, string recipe, string name, double value)
+    {
+        if (recipe != "P03" || name != "depth_mm" || configuredOptions == null
+            || !configuredOptions.ContainsKey("native_depth_name")) { Set(doc,name,value); return; }
+        var owner=Features(doc).Single(feature=>feature.Name=="BlindBoss");
+        var dimension=Dimensions(owner).Single();
+        int status=dimension.SetSystemValue3(value,1,null);
+        Check(status==0 && Math.Abs(dimension.SystemValue-value)<1e-8,"Set native boss depth: " + status);
+        Rebuild(doc);
+    }
     Dictionary<string,object> Reopen(string path, string pin)
     {
         object status;
@@ -732,10 +926,10 @@ public sealed partial class SolidWorksCapture
                 string name=(string)edit["parameter"];
                 double multiplier=name=="angle_deg"?Math.PI/180:.001;
                 var suffix="edit-"+name+"-"+edit["value"];
-                Set(doc,name,Convert.ToDouble(edit["value"])*multiplier);
+                SetConfigured(doc,id,name,Convert.ToDouble(edit["value"])*multiplier);
                 var changed=Measure(doc,suffix,true);
                 saves.Add(Save(doc,path(suffix),true));
-                Set(doc,name,Convert.ToDouble(initial[name])*multiplier);
+                SetConfigured(doc,id,name,Convert.ToDouble(initial[name])*multiplier);
                 edits.Add(Row("parameter",name,"edited",changed,"restored",Measure(doc,"restored "+name,true),"saved_file",Filename(id,suffix)));
             }
             Units(doc,3);

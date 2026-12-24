@@ -72,7 +72,9 @@ def Replay():
                        folder.parent / 'ConfiguredCapture.cs', folder.parent / 'SolidOwner.cs']
             sources += sorted((folder.parent / 'Programs').rglob('*.cs'))
             sources += [folder.parent / 'Reference' / name for name in ('ReferenceBuild.cs', 'ReferenceRead.cs')]
-            command += ['/define:CAPTURE', '/r:' + str(args.interop)]
+            constants = args.interop.with_name('SolidWorks.Interop.swconst.dll')
+            command += ['/define:CAPTURE', '/r:' + str(args.interop), '/r:' + str(constants)]
+            (temp / constants.name).write_bytes(constants.read_bytes())
             (temp / args.interop.name).write_bytes(args.interop.read_bytes())
         compiled = run(command + list(map(str, sources)), capture_output=True)
         if compiled.returncode:

@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+// SPDX-FileCopyrightText: Copyright (c) 2026 Odin Glynn-Martin, Stephen Harcourt, James Harcourt
+//
+// This SPDX license identifier and copyright notice must not be
+// removed, altered, or obscured. Doing so is a material breach of
+// the PolyForm Strict License 1.0.0 and voids all licenses granted
+// to you under it immediately and permanently.
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using SolidWorks.Interop.sldworks;
+
+public sealed partial class SolidWorksCapture
+{
+    object RevolveAxisIdentity(IModelDoc2 Document,IRevolveFeatureData2 Definition)
+    {
+        bool Accessed=false, ReleaseFailed=false;
+        object Result;
+        try {
+            Accessed=Definition.AccessSelections(Document,null);
+            Result=Accessed ? RevolveAxisSelection(Document,Definition)
+                : Row("status","held","reason","selection access unavailable");
+        } catch(COMException) {
+            Result=Row("status","held","reason","axis identity query failed");
+        } catch(InvalidComObjectException) {
+            Result=Row("status","held","reason","axis identity query failed");
+        } catch(InvalidCastException) {
+            Result=Row("status","held","reason","axis identity query failed");
+        } finally {
+            if(Accessed) {
+                try { Definition.ReleaseSelectionAccess(); }
+                catch(COMException) { ReleaseFailed=true; }
+                catch(InvalidComObjectException) { ReleaseFailed=true; }
+                catch(InvalidCastException) { ReleaseFailed=true; }
+            }
+        }
+        return ReleaseFailed ? Row("status","held","reason","selection release failed") : Result;
+    }
+
+    object RevolveAxisSelection(IModelDoc2 Document,IRevolveFeatureData2 Definition)
+    {
+        var Axis=NativeAs<ISketchSegment>(Definition.Axis);
+        if(Axis==null || !Axis.ConstructionGeometry || Axis.GetType()!=0)
+            return Row("status","held","reason","axis is not a construction line");
+        var Matches=new List<IFeature>();
+        foreach(var Feature in Features(Document).Where(Item=>Item.GetTypeName2()=="ProfileFeature")) {
+            var Sketch=NativeAs<ISketch>(Feature.GetSpecificFeature2());
+            if(Sketch==null) continue;
+            Matches.AddRange(Array(Sketch.GetSketchSegments()).OfType<ISketchSegment>()
+                .Where(Segment=>app.IsSame(Axis,Segment)==1).Select(Segment=>Feature));
+        }
+        if(Matches.Count!=1 || String.IsNullOrEmpty(Matches[0].Name))
+            return Row("status","held","reason","axis sketch identity is ambiguous");
+        return Row("status","measured","sketch_name",Matches[0].Name,"segment_id",Axis.GetID(),
+                   "segment_type",Axis.GetType(),"construction",Axis.ConstructionGeometry,
+                   "selection_type",Definition.GetAxisType());
+    }
+}

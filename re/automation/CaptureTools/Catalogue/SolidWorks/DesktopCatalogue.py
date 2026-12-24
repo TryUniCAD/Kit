@@ -8,6 +8,7 @@ from secrets import token_hex
 from tempfile import mkdtemp
 from threading import Lock
 from time import monotonic, sleep, time
+from traceback import format_exc
 
 from CaptureTools.Catalogue.SolidWorks.NativeSolidEnv import NativeSolidEnv
 from CaptureTools.Catalogue.SolidWorks.DesktopRecovery import DesktopGroup, DesktopPhaseFailure, DesktopGroupFailure
@@ -343,13 +344,21 @@ class CatalogueDesktop:
                 raise failure
             primary = life.get("primary_case_failure")
             log = ""
+            worker_detail = ""
             if (folder/"Worker.log").is_file():
                 with (folder/"Worker.log").open("rb") as stream:
                     log = stream.read(1024 * 1024).decode("utf-8", errors="replace")
+            detail = folder/"WorkerFailure.txt"
+            if detail.is_file() and not detail.is_symlink() and not detail.is_junction():
+                try:
+                    with detail.open("rb") as stream:
+                        worker_detail = stream.read(1024 * 1024).decode("utf-8", errors="replace")
+                except OSError as diagnostic:
+                    life["worker_failure_read_error"] = str(diagnostic)[:2048]
             if "primary_timing_error" in life:
                 raise SolidRecovery(CAPTURE_CONTRACT_FAILURE,
                     f"invalid catalogue primary failure evidence; inspect {folder}") from failure
-            retry_evidence = primary["primary"] if primary is not None else log
+            retry_evidence = primary["primary"] if primary is not None else log + "\n" + worker_detail
             kind=(life['resource_stop']['reason'] if life.get('resource_stop') is not None and life.get('exit_observed') is True
                 else DesktopRetryKind(life,retry_evidence))
             if kind is not None:
@@ -365,8 +374,9 @@ class CatalogueDesktop:
             write_private(folder/"Lifetime.json",life)
             if primary is not None and life.get("exit_observed") is True:
                 raise DesktopCaseFailure(folder, primary) from failure
+            diagnostic = (worker_detail or log).strip()[:4096]
             raise SolidRecovery(CAPTURE_CONTRACT_FAILURE,
-                f"unclassified catalogue native failure; inspect {folder}") from failure
+                f"unclassified catalogue native failure; inspect {folder}\n{diagnostic}") from failure
         if not life.get("forced_stop") or life.get("exit_observed") is not True:
             raise ValueError("retained catalogue phase lacks confirmed owned force-stop")
         for item in result["retained_documents"]:
@@ -383,26 +393,30 @@ class CatalogueDesktop:
         return folder
 
 
+def ReopenCount(case):
+    program=case["options"].get("program")
+    return 2+len(program["edits"])+len(program["variants"]) if program else 6+len(case["parameters"])
+
+
 def RetainedCount(rows,phase):
     if phase=="first":
         return 1+len(rows)
-    count=1
-    for row in rows:
-        case=read_record(Path(row["configuration"]))
-        program=case["options"].get("program")
-        count+=2+len(program["edits"])+len(program["variants"]) if program else 6+len(case["parameters"])
-    return count
+    return 1+sum(ReopenCount(read_record(Path(row["configuration"]))) for row in rows)
+
+
+def InitialRequirements(author_count,reopen_count):
+    from EncoderRoundTrip.DesktopCapacity import MEMORY_RESERVE,startup_estimates,workload_key
+    estimates=[startup_estimates(workload_key(operation,count))
+               for operation,count in (("author",author_count),("reopen",reopen_count))]
+    return tuple(MEMORY_RESERVE+max(values) for values in zip(*estimates))
 
 
 def PlanDesktopGroups(root,manifest,size,canaries=()):
-    from EncoderRoundTrip.DesktopCapacity import MEMORY_RESERVE,memory_status,startup_estimates,workload_key
+    from EncoderRoundTrip.DesktopCapacity import MEMORY_RESERVE,memory_status
     memory=memory_status()
     def fits(rows):
-        for phase,operation in (("first","author"),("second","reopen")):
-            rss,commit=startup_estimates(workload_key(operation,RetainedCount(rows,phase)))
-            if memory["available_physical_bytes"]<MEMORY_RESERVE+rss or memory["available_commit_bytes"]<MEMORY_RESERVE+commit:
-                return False
-        return True
+        rss,commit=InitialRequirements(RetainedCount(rows,"first"),RetainedCount(rows,"second"))
+        return memory["available_physical_bytes"]>=rss and memory["available_commit_bytes"]>=commit
     partitions=[]
     isolated = {row["configuration"] for row in canaries}
     for row in [*canaries, *(row for row in manifest["cases"] if row["configuration"] not in isolated)]:
@@ -543,7 +557,12 @@ def RunDesktopPhases(prepared,host,WaitCheck=None,*,checkpoints=None):
                                 rejected[row["configuration"]] = str(error)
                         except Exception as error:
                             capacity.phase_cancel(group.path)
-                            errors.append(error)
+                            if isinstance(error, SolidRecovery) and error.status == CAPTURE_CONTRACT_FAILURE:
+                                failure = f"desktop native capture: {type(error).__name__}: {error}\n{format_exc()}"
+                                for row in group.rows:
+                                    rejected[row["configuration"]] = failure
+                            else:
+                                errors.append(error)
                         else:
                             finished.append(group)
                     if errors:

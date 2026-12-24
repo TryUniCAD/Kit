@@ -10,11 +10,77 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
     Dictionary<string,object> ProgramMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
+        if(UsesBoundarySelections(Program)) {
+            if(!Object.ReferenceEquals(app.IActiveDoc2,Document)) {
+                int Error=0;
+                var Activated=app.ActivateDoc3(Document.GetTitle(),false,(int)swRebuildOnActivation_e.swDontRebuildActiveDoc,ref Error);
+                Check(Object.ReferenceEquals(Activated,Document) && (Error==0 || Error==(int)swActivateDocError_e.swDocNeedsRebuildWarning),
+                    "Activate boundary measurement document without rebuilding: error="+Error);
+            }
+            var Frame=NativeAs<IFrame>(app.Frame());
+            Check(Frame!=null && app.Visible && Document.Visible,"Boundary measurement requires a visible model document");
+            ActivateVisiblePartModelWindow(Frame,Document);
+        }
+        var Reading=ProgramMeasureCore(Document,Label,Program);
+        if(!Reading.ContainsKey("parameter_bindings")) {
+            var Bindings=new Dictionary<string,object>();
+            foreach(var Binding in MapValue(Program["bindings"])) {
+                var Contract=MapValue(Binding.Value);
+                string OwnerName=TextValue(Contract,"owner"), FieldName=TextValue(Contract,"field");
+                var Feature=Features(Document).Single(Found=>Found.Name==OwnerName);
+                Bindings[Binding.Key]=Row("owner",OwnerName,"field",FieldName,"value",BindingValue(Feature,FieldName));
+            }
+            Reading["parameter_bindings"]=Bindings;
+        }
+        return Reading;
+    }
+
+    Dictionary<string,object> ProgramMeasureCore(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
+    {
+        if(IsFeatureInsertProgram(Program)) return FeatureInsertMeasure(Document,Label,Program);
+        if(IsSheetFoldProgram(Program)) return TextValue(MapValue(Program["operation"]),"mode")=="fold"?SheetFoldMeasure(Document,Label):SheetUnfoldMeasure(Document,Label);
+        if(IsSheetFlatPatternProgram(Program)) return TextValue(MapValue(Program["operation"]),"kind")=="sheet_flat_config"?SheetFlatConfigMeasure(Document,Label):SheetFlatPatternMeasure(Document,Label);
+        if(IsSheetEdgeFlangeProgram(Program)) return SheetEdgeFlangeMeasure(Document,Label);
+        if(IsCircularLoftProgram(Program)) return CircularLoftMeasure(Document,Label,Program);
+        if(IsSquarePatchProgram(Program)) return SquarePatchMeasure(Document,Label,Program);
+        if(IsLoftPairProgram(Program)) return LoftPairMeasure(Document,Label,Program);
+        if(IsCurveProgram(Program)) return CurveMeasure(Document,Label,Program);
+        if(IsGuidedPatternProgram(Program)) return GuidedPatternMeasure(Document,Label,Program);
+        if(IsSketchBlockProgram(Program)) return SketchBlockMeasure(Document,Label);
+        if(IsCutSweepProgram(Program)) return CutSweepMeasure(Document,Label);
+        if(IsThinSweepProgram(Program)) return ThinSweepMeasure(Document,Label);
+        if(IsSurfaceSweepProgram(Program)) return SurfaceSweepMeasure(Document,Label);
+        if(IsBossSweepProgram(Program)) return BossSweepMeasure(Document,Label);
+        if(IsRevolveSurfaceProgram(Program)) return RevolveSurfaceMeasure(Document,Label);
+        if(IsExtrudeSurfaceProgram(Program)) return ExtrudeSurfaceMeasure(Document,Label);
+        if(IsThickenSurfaceProgram(Program)) return ThickenSurfaceMeasure(Document,Label);
+        if(IsExtendSurfaceProgram(Program)) return ExtendSurfaceMeasure(Document,Label);
+        if(IsOffsetSurfaceProgram(Program)) return OffsetSurfaceMeasure(Document,Label);
+        if(IsPlanarSurfaceProgram(Program)) return PlanarSurfaceMeasure(Document,Label);
+        if(IsConvertFaceEdgesProgram(Program)) return ConvertFaceEdgesMeasure(Document,Label);
+        if(IsMassReferenceProgram(Program)) return MassReferenceMeasure(Document,Label);
+        if(IsFaceSketchProgram(Program)) return FaceSketchMeasure(Document,Label);
+        if(IsSheetJogProgram(Program)) return SheetJogMeasure(Document,Label);
+        if(IsSheetSketchedBendProgram(Program)) return SheetSketchedBendMeasure(Document,Label);
+        if(IsSheetBreakCornerProgram(Program)) return SheetBreakCornerMeasure(Document,Label);
+        if(IsSheetCrossBreakProgram(Program)) return SheetCrossBreakMeasure(Document,Label);
+        if(IsSheetConvertProgram(Program)) return SheetConvertMeasure(Document,Label);
+        if(IsSheetTabProgram(Program)) return SheetTabMeasure(Document,Label);
+        if(IsSheetParametersProgram(Program)) return SheetBaseMeasure(Document,Label);
+        if(IsSheetBaseProgram(Program)) return SheetBaseMeasure(Document,Label);
+        if(IsFaceDeleteProgram(Program)) return FaceDeleteMeasure(Document,Label,Program);
+        if(IsFaceEditProgram(Program)) return FaceEditMeasure(Document,Label,Program);
+        if(IsFeaturePatternProgram(Program)) return FeaturePatternMeasure(Document,Label,Program);
+        if(IsFixedFilletProgram(Program)) return FixedFilletMeasure(Document,Label,Program);
+        if(IsFixedChamferProgram(Program)) return FixedChamferMeasure(Document,Label,Program);
+        if(IsBodyOpsProgram(Program)) return BodyOpsMeasure(Document,Label,Program);
+        if(IsCombineProgram(Program)) return CombineMeasure(Document,Label,Program);
         if(IsReferenceProgram(Program)) return ReferenceProgramRead(Document,Label,Program);
         if(IsRelationProgram(Program)) return RelationMeasure(Document,Label);
         if(IsSketchProgram(Program)) return SketchMeasure(Document,Label,Program);
@@ -60,10 +126,12 @@ public sealed partial class SolidWorksCapture
             else if(Definition is IExtrudeFeatureData2) Operation=ExtrudeReading(Document,(IExtrudeFeatureData2)Definition);
             if(Definition is IRevolveFeatureData2) {
                 var Revolve=(IRevolveFeatureData2)Definition;
-                Operation=Row("kind","revolve","type",Revolve.Type,"angle1_rad",Revolve.GetRevolutionAngle(true),
+                var RevolutionReading=Row("kind","revolve","type",Revolve.Type,"angle1_rad",Revolve.GetRevolutionAngle(true),
                     "angle2_rad",Revolve.GetRevolutionAngle(false),"reverse_direction",Revolve.ReverseDirection,
                     "axis_type",Revolve.GetAxisType(),"thin",Revolve.IsThinFeature(),"thin_type",Revolve.ThinWallType,
                     "thickness1_m",Revolve.GetWallThickness(true),"thickness2_m",Revolve.GetWallThickness(false),"merge",Revolve.Merge);
+                RevolutionReading["selected_axis"]=RevolveAxisIdentity(Document,Revolve);
+                Operation=RevolutionReading;
             }
             var DimensionsRead=Dimensions(Feature).Select(Dimension=>Row("name",Dimension.Name,"full_name",Dimension.FullName,
                 "driven_state",Dimension.DrivenState,"system_value",Dimension.SystemValue)).ToArray();
@@ -73,6 +141,8 @@ public sealed partial class SolidWorksCapture
             if(Feature.GetTypeName2()=="ProfileFeature") {
                 var Sketch=(ISketch)Feature.GetSpecificFeature2();
                 var SketchRow=MapValue(Sketch.GetSketchRegionCount()>0?DescribeSketch(Document,Feature,Sketch):OpenSketchRead(Feature,Sketch));
+                SketchRow["support_face_owner"]=SketchFaceOwner(Sketch);
+                SketchRow["support_face_identity"]=SketchFaceIdentity(Document,Sketch);
                 SketchRow["contours"]=ProfileContours(Sketch);
                 SketchRow["normal_world"]=ProgramNormal(Sketch);
                 if(Sketch.GetSketchRegionCount()>0) SketchRow["profile_topology"]=ProfileTopologyRead(Sketch);

@@ -14,14 +14,50 @@ using SolidWorks.Interop.sldworks;
 
 public sealed partial class SolidWorksCapture
 {
+    readonly List<Dictionary<string,object>> programCalls=new List<Dictionary<string,object>>();
+
+    string ProgramCall(string Method,string Variant,params object[] Arguments)
+    {
+        var Call=Row("method",Method,"variant",Variant,"arguments",Arguments);
+        programCalls.Add(Call);
+        return Json.Serialize(Call);
+    }
+
     IModelDoc2 BuildCase(Dictionary<string,object> Program,Dictionary<string,object> Options)
     {
+        programCalls.Clear();
         var Document=BuildProgram(Program,TextValue(Options,"basis"),Convert.ToInt32(Options["direction"])==-1);
         try { Units(Document,TextValue(Options,"variant")=="units-inch"?3:5); return Document; }
         catch(Exception failure) { CloseAfterFailure(Document,failure); throw; }
     }
 
     void ProgramFirst()
+    {
+        RunProgramPhase(ProgramFirstCore);
+    }
+
+    void ProgramSecond()
+    {
+        RunProgramPhase(ProgramSecondCore);
+    }
+
+    static bool UsesBoundarySelections(Dictionary<string,object> Program)
+    {
+        object Value;
+        if(!Program.TryGetValue("operation",out Value)) return false;
+        var Operation=MapValue(Value);
+        string Kind=TextValue(Operation,"kind");
+        return Kind=="boundary_pair" || (Kind=="square_patch" && TextValue(Operation,"method")=="boundary")
+            || (Kind=="feature_insert" && TextValue(Operation,"member")=="FeatureFillPattern");
+    }
+
+    void RunProgramPhase(Action Phase)
+    {
+        if(UsesBoundarySelections(ProgramData())) WithVisiblePartContext(Frame=>Phase());
+        else Phase();
+    }
+
+    void ProgramFirstCore()
     {
         string Recipe=TextValue(configuredCase,"recipe"), DirectoryName=DocumentChild(output,Recipe);
         Directory.CreateDirectory(DirectoryName);
@@ -31,7 +67,9 @@ public sealed partial class SolidWorksCapture
         var Program=ProgramData();
         var Document=BuildCase(Program,configuredOptions);
         try {
-            Observed["baseline"]=ProgramMeasure(Document,"as built",Program);
+            var Baseline=ProgramMeasure(Document,"as built",Program);
+            if(programCalls.Count!=0) Baseline["authoring_api_calls"]=programCalls.ToArray();
+            Observed["baseline"]=Baseline;
             var Saved=Save(Document,DocumentChild(DirectoryName,Filename(Recipe,"baseline-a")),false);
             Write(DocumentChild(DirectoryName,"first.json"),Row("observations",Observed,"first_save",Saved,"authoring_process_id",app.GetProcessID()));
         } catch(Exception failure) {
@@ -43,7 +81,7 @@ public sealed partial class SolidWorksCapture
         Check((DesktopRetain ? app.GetDocumentCount()==DesktopRetained.Count : app.GetDocumentCount()==0),"Recipe first phase retained a document");
     }
 
-    void ProgramSecond()
+    void ProgramSecondCore()
     {
         string Recipe=TextValue(configuredCase,"recipe"), DirectoryName=DocumentChild(output,Recipe);
         var First=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(DocumentChild(DirectoryName,"first.json")));
@@ -73,13 +111,20 @@ public sealed partial class SolidWorksCapture
                 string Suffix="edit-"+Parameter+"-"+Value.ToString("R",System.Globalization.CultureInfo.InvariantCulture);
                 string FileName=Filename(Recipe,Suffix);
                 var EditedProgram=MapValue(Edit["program"]);
-                ProgramEdit(Document,Program,Parameter,Value);
+                // features that consume other features' results can regenerate one rebuild behind a driver edit, so edits settle with a second rebuild
+                ProgramEdit(Document,Program,Parameter,Value); Rebuild(Document);
                 var Changed=ProgramMeasure(Document,Suffix,EditedProgram);
                 Saves.Add(Save(Document,DocumentChild(DirectoryName,FileName),true));
                 Programs[FileName]=EditedProgram;
-                ProgramEdit(Document,Program,Parameter,NumberValue(configuredParams,Parameter));
+                ProgramEdit(Document,Program,Parameter,NumberValue(configuredParams,Parameter)); Rebuild(Document);
                 Edits.Add(Row("parameter",Parameter,"value",Value,"edited",Changed,"restored",ProgramMeasure(Document,"restored "+Parameter,Program),"saved_file",FileName));
             }
+        } catch(Exception failure) {
+            var CurveFailure=failure.Data["curve_geometry_failure"] as Dictionary<string,object>;
+            object FreshReopenValue;
+            if(CurveFailure!=null && TextValue(CurveFailure,"label")=="unchanged rebuild" && Observed.TryGetValue("fresh_reopen",out FreshReopenValue))
+                CurveFailure["fresh_reopen"]=FreshReopenValue;
+            throw;
         } finally { CloseSaved(Document,Baseline,Opened,BaselinePin); }
         MarkStage("variant_generation");
         foreach(var Variant in Array(Program["variants"]).Cast<Dictionary<string,object>>()) {
@@ -87,7 +132,9 @@ public sealed partial class SolidWorksCapture
             var VariantProgram=MapValue(Variant["program"]);
             Document=BuildCase(VariantProgram,MapValue(Variant["options"]));
             try {
-                Variants.Add(Row("variant",Name,"reading",ProgramMeasure(Document,Name,VariantProgram)));
+                var Reading=ProgramMeasure(Document,Name,VariantProgram);
+                if(programCalls.Count!=0) Reading["authoring_api_calls"]=programCalls.ToArray();
+                Variants.Add(Row("variant",Name,"reading",Reading));
                 Saves.Add(Save(Document,DocumentChild(DirectoryName,FileName),false));
                 Programs[FileName]=VariantProgram;
             } finally { Close(Document); }
