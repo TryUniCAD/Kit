@@ -73,8 +73,9 @@ public sealed partial class SolidWorksCapture
 
     static bool TangentSameEdge(double[][] Edge,double[] First,double[] Last)
     {
-        return Edge!=null && Edge.Length==2 && ((FilletPoint(Edge[0],First) && FilletPoint(Edge[1],Last))
-             || (FilletPoint(Edge[1],First) && FilletPoint(Edge[0],Last)));
+        if(Edge==null || Edge.Length!=2) return false;
+        if(FilletPoint(Edge[0],First) && FilletPoint(Edge[1],Last)) return true;
+        return FilletPoint(Edge[1],First) && FilletPoint(Edge[0],Last);
     }
 
     // Public to exercise the exact compiled native selector at an offline process boundary.
@@ -149,7 +150,7 @@ public sealed partial class SolidWorksCapture
     IModelDoc2 BuildTangentFixture(TangentFixturePlan Plan,bool? Propagate)
     {
         var Document=(IModelDoc2)app.INewDocument2(template,0,0,0);
-        Check(Document!=null,"Create tangent fillet fixture part");
+        if(Document==null) throw new InvalidOperationException("Create tangent fillet fixture part");
         try {
             Units(Document,5);
             var Profile=BuildTangentFixtureProfile(Document,Plan);
@@ -191,7 +192,7 @@ public sealed partial class SolidWorksCapture
         if(Surface.IsTorus()) return Plan.IsBoundary && TangentBoundaryCorner(Face.GetBox() as double[],Plan) ? "corner-torus" : "torus";
         if(!Surface.IsCylinder()) return Surface.IsPlane()?"plane":"other";
         var Cylinder=Surface.CylinderParams as double[];
-        Check(Cylinder!=null && Cylinder.Length>=7,"Incomplete native fillet cylinder");
+        if(Cylinder==null || Cylinder.Length<7) throw new InvalidOperationException("Incomplete native fillet cylinder");
         if(Math.Abs(Cylinder[6]-Plan.Radius)>1e-8 || Math.Abs(Cylinder[2]-(Plan.Depth-Plan.Radius))>1e-8)
             return "other-cylinder";
         if(Math.Abs(Math.Abs(Cylinder[4])-1)<1e-9 && Math.Abs(Cylinder[0]-(Plan.Width-Plan.Radius))<1e-8)
@@ -268,7 +269,7 @@ public sealed partial class SolidWorksCapture
         var Last=Array(After["center_of_mass_mm"]).Select(Value=>Convert.ToDouble(Value)).ToArray();
         var Volume=NumberValue(Before,"volume_mm3");
         Check(TextValue(Before,"native_sha256")==TextValue(After,"native_sha256")
-            && NumberValue(Before,"body_count")==1 && NumberValue(After,"body_count")==1
+            && Object.Equals(Before["body_count"],1) && Object.Equals(After["body_count"],1)
             && Volume>0 && Math.Abs(Volume-NumberValue(After,"volume_mm3"))<=Math.Max(1e-7,Volume*1e-10)
             && First.Length==3 && Last.Length==3 && First.Zip(Last,(A,B)=>Math.Abs(A-B)).All(X=>X<=1e-7),
             "Tangent fixture stock controls differ");
