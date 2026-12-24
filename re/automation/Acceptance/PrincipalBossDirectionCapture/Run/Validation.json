@@ -1,0 +1,428 @@
+{
+  "family": "extrusion-direction",
+  "harness_and_dependencies": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/GapRanking.py",
+      "sha256": "feb1c63973506f0075dfde36c7bb959d326ceb9d797fed187fe7751c2f4ce9dd"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/RuleContract.py",
+      "sha256": "e2c6f9eea55902a1edbf485057ff1bec0a56a32a137580cf842dd1c02b2a540b"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/RuleGate.py",
+      "sha256": "437571b97cc659d91bcf3f8c2ebbcddc6df2fae4a5efb912a827b83fbb0b9336"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/RunBossDirectionCaptures.py",
+      "sha256": "5945b2064bfb40434a932952918306bc99841317f044b84e5cde2f26e9b2325f"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/SourceConditions.py",
+      "sha256": "3199c790b5c54c32a3606a28bb06fda8ed67448ffd4c6d75124445fd4737a2cf"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/CompareDocument.py",
+      "sha256": "47434b45b10012dfc2438409a6ff84b251fe2556954d8b2d537fad79cd262b2e"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/NeutralBrep.py",
+      "sha256": "404b1eaf729793167075ff0847ab046f5ab4e8015d81d291c8928204bb5e573c"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/NeutralSemantics.py",
+      "sha256": "2290dc1963da38f1b5b0022e77951485baebd171533a67d119643af2a855c4db"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/SolidWorksProjection.py",
+      "sha256": "4099016899aef599cbe24db0c390aefab3286e6578838172e1174dec6dc0bfee"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/RunPrincipalBossDirection.py",
+      "sha256": "e1f4108afbcc168be0ba625a5774896ec74793ebaebe409dd52f1844b31fcb78"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirection/Split.json",
+      "sha256": "2bd1c97090720f8fc7b80338672ac91dc11f78c746675cad6a48d220b1aef0d4"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Split.json",
+      "sha256": "086dfb54534d557d85c2f5f0cc498b70a8ad3bf72c216c97721aff420fd953a7"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Binding.json",
+      "sha256": "471fd0247311213f5281b9b0fd6a08d10993ce770bd37d89ced016dc52f5341e"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D0e4329eb60EditedControl.json",
+      "sha256": "057308403d78752015d3005647134a5db3c4e98221275c8b7af042598c450541"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D0e4329eb60Source.json",
+      "sha256": "e462a8a9c6c911a76a6caf8d191db8d00f96137d0ef4d1ac35276c1618cbd9e3"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D46b6f02acfEditedControl.json",
+      "sha256": "879fc361672761970f5d474554962b805d4db3a56bfb1f609a4830cdbe959501"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D46b6f02acfSource.json",
+      "sha256": "efcc68514c076987218d3e0134b8b79700954fe047ab38e62e21a5e41cbecc99"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D8b16399064EditedControl.json",
+      "sha256": "aa497f97a5b28e18998e7415f90944313bc7ea241877c42f8706049fe5b799af"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D8b16399064Source.json",
+      "sha256": "b769663cbe0446bdd972af6f791ee16ed4e9c33c05191b97c4961370002a151b"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dacbbb4621eEditedControl.json",
+      "sha256": "c2bf2c97265f71e134f4918b2e4d33ae1b38b85a36007d46672e1115da946b43"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dacbbb4621eSource.json",
+      "sha256": "314037cb8893423cdf452c4e4ba57c07f43ba435474bb93e70b24ba6c171027d"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dde71b79f9aEditedControl.json",
+      "sha256": "68583e2eed9d971d2730cddd1ec7e4b545a33230798a9900bdd083862bd9bd0f"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dde71b79f9aSource.json",
+      "sha256": "4c9a36e55a68c6f71ed57b8d53b82c3763ca1203027a3d352336dba13be537ea"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dea446ba24fEditedControl.json",
+      "sha256": "f1715bdb936160e7eddc32049d306bae915b606658855e6bbd01ac6baa3c94cb"
+    },
+    {
+      "path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dea446ba24fSource.json",
+      "sha256": "af615ffc9f9f675733d7810af6becff359cea3585974c1a39b6b361028efbaac"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "re/automation/InferenceGrid/Authoring/DecodeCapture.py",
+      "sha256": "ebbd322c0128a78c579d31d2c9e570f7c9ba044bc84e7ae13c1f5919ba0dd4c9"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossDirectionState.py",
+      "sha256": "a26c27b099fd44d0fcf68b713d39dd2887a5f6b6ff09cdcdf5e07920327c5844"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/BossMergeResult.py",
+      "sha256": "dc48c3cfeab43bd02267916ed30ece9a62c2777cdda05f688f120a16bd26a469"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/PrincipalBossDirection.py",
+      "sha256": "c6d46cfe13ecb83fb87b51a1ca6ed55a5085677d9509ad8aeb034e62d7cbfa9a"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/SketchExternalRef.py",
+      "sha256": "4a06c6c6bee6be0ef79833612b4288b4647954c8968fc1a3bdbe2ef04ce460dc"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Independent/UpToPlaneEnd.py",
+      "sha256": "aaab324d1cfb42095c7b6c3c514ddf8ed2532431b769e1f34888a11e09fb4029"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Decode.py",
+      "sha256": "a7c3857b9d93b67a24b4289890b4257b6eaeb1d85ca7e9715138f9ba5e299c0d"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/Grammar.py",
+      "sha256": "499c91bf34a2fbaddd99d321d3bf271eca5315bf62f17ae02f3d31fd712ef7ef"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/Mirror/ReadGraph.py",
+      "sha256": "f70ff7265079bbe176d2a3c168e4a2b7392256c4b15e49a8f3557b124b8b6bf6"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/OperationFields.py",
+      "sha256": "adf402277acacfd215ef74c1b5fa336d486b184f1d91bd16491c60d4dc74db17"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReadNative.py",
+      "sha256": "bc38b881372b94013752aa7600a2a90ecc0aaa016c2fa079610e39294dd7e399"
+    },
+    {
+      "path": "re/automation/InferenceGrid/Authoring/ReplayRetained.py",
+      "sha256": "4436bfaa5bbc2977778d63b55f1971b6c97fe005bd12a1cfbb8650fb233cbd34"
+    },
+    {
+      "path": "re/automation/InferenceInputs.py",
+      "sha256": "78ea399c05447547e8044cf59d4ef6d9ddeac68c779ccc32fb8e67a7b9224d8a"
+    },
+    {
+      "path": "re/automation/NativeAcceptance/Records.py",
+      "sha256": "3d2f815f8c4c4f89a15ae2e83ea56ce10291fe0a5879f05793186d7573ce3e0e"
+    },
+    {
+      "path": "re/automation/NativeSourceEvidence.py",
+      "sha256": "3ed2389dbffc8a57e5db3948ab8beb909fdbe2d871d094411934a601c332c245"
+    },
+    {
+      "path": "re/automation/ReaderEvidence.py",
+      "sha256": "2c879439ead123dbdec729ac7e1a56da0009705818005c9c6ae67024b8673c26"
+    },
+    {
+      "path": "re/automation/Records.py",
+      "sha256": "aceb91509339569db6a8bf06a688def338f2590ae87e30aaabb3cb407a03c311"
+    }
+  ],
+  "lineage": "SOLIDWORKS saves made for the frozen PrincipalBossDirectionCapture split",
+  "native_acceptance": "not_established",
+  "publication": false,
+  "reader_revision": "1a79a30326a9d241f4a913b9d3ac23ccf77114a8",
+  "role": "validation",
+  "roster": [
+    "5a0ec39ff6a2dee2a634caf3e3fc8e17e94d51006620004db79dc404bc25cc4d",
+    "e3680f5b0f2353ae26770150de9bbad324ca1fc2d8d3d7e6978c49500017a047",
+    "6e40e69b2f0624636ee52d54cf40e9f7ce8d46a0f7d1b74c79dd8f1376e06c84",
+    "f8c385aff09784d416ff9846d3918b1dee9ca238d634e1c4c11e739423b3a8eb",
+    "6275dc1d92ebaed0130d7509e6f596f160a186f5b2912bb94280bd7d0a0a0299",
+    "71214b1d086f5c4c02c5fbc0f0c34497aa0ea5abadc391b0ba318d8af10bbd88",
+    "6fe0b5c2bcb97f1ad7849fbd21e231eece3cc2b0cbf8cc410bd4ea2f53cf419b",
+    "d16e6b6a1f8349d8dc6035ddc79fdfb4c9a4d5c2cc22907f260ed0c225b3dc55",
+    "9885091211b1f3177903030c80876a6298a274cc472d7fc89b7dcf8e744399c6",
+    "0f7e3fa030c5f6a1dd6c54df10a1c7d84c9a3a5758825f5d0a943a4645232ae8",
+    "7c93170316ac59e817d8e89bafbe8c72dadda46b3c1c0e8dc511f23b36fcf923",
+    "890c9d0877427fe7c843b886e21c91846a6fe76c0864ce3b61835c0677724c7a"
+  ],
+  "rows": [
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "measurement_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D0e4329eb60Source.json",
+      "measurement_sha256": "e462a8a9c6c911a76a6caf8d191db8d00f96137d0ef4d1ac35276c1618cbd9e3",
+      "predicted": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D0e4329eb60Source.SLDPRT",
+      "source_sha256": "5a0ec39ff6a2dee2a634caf3e3fc8e17e94d51006620004db79dc404bc25cc4d"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "measurement_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D0e4329eb60EditedControl.json",
+      "measurement_sha256": "057308403d78752015d3005647134a5db3c4e98221275c8b7af042598c450541",
+      "predicted": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D0e4329eb60EditedControl.SLDPRT",
+      "source_sha256": "e3680f5b0f2353ae26770150de9bbad324ca1fc2d8d3d7e6978c49500017a047"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "measurement_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D46b6f02acfSource.json",
+      "measurement_sha256": "efcc68514c076987218d3e0134b8b79700954fe047ab38e62e21a5e41cbecc99",
+      "predicted": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D46b6f02acfSource.SLDPRT",
+      "source_sha256": "6e40e69b2f0624636ee52d54cf40e9f7ce8d46a0f7d1b74c79dd8f1376e06c84"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "measurement_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D46b6f02acfEditedControl.json",
+      "measurement_sha256": "879fc361672761970f5d474554962b805d4db3a56bfb1f609a4830cdbe959501",
+      "predicted": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D46b6f02acfEditedControl.SLDPRT",
+      "source_sha256": "f8c385aff09784d416ff9846d3918b1dee9ca238d634e1c4c11e739423b3a8eb"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "measurement_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D8b16399064Source.json",
+      "measurement_sha256": "b769663cbe0446bdd972af6f791ee16ed4e9c33c05191b97c4961370002a151b",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D8b16399064Source.SLDPRT",
+      "source_sha256": "6275dc1d92ebaed0130d7509e6f596f160a186f5b2912bb94280bd7d0a0a0299"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "measurement_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D8b16399064EditedControl.json",
+      "measurement_sha256": "aa497f97a5b28e18998e7415f90944313bc7ea241877c42f8706049fe5b799af",
+      "predicted": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/D8b16399064EditedControl.SLDPRT",
+      "source_sha256": "71214b1d086f5c4c02c5fbc0f0c34497aa0ea5abadc391b0ba318d8af10bbd88"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "measurement_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dacbbb4621eSource.json",
+      "measurement_sha256": "314037cb8893423cdf452c4e4ba57c07f43ba435474bb93e70b24ba6c171027d",
+      "predicted": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dacbbb4621eSource.SLDPRT",
+      "source_sha256": "6fe0b5c2bcb97f1ad7849fbd21e231eece3cc2b0cbf8cc410bd4ea2f53cf419b"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "measurement_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dacbbb4621eEditedControl.json",
+      "measurement_sha256": "c2bf2c97265f71e134f4918b2e4d33ae1b38b85a36007d46672e1115da946b43",
+      "predicted": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dacbbb4621eEditedControl.SLDPRT",
+      "source_sha256": "d16e6b6a1f8349d8dc6035ddc79fdfb4c9a4d5c2cc22907f260ed0c225b3dc55"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "measurement_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dde71b79f9aSource.json",
+      "measurement_sha256": "4c9a36e55a68c6f71ed57b8d53b82c3763ca1203027a3d352336dba13be537ea",
+      "predicted": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dde71b79f9aSource.SLDPRT",
+      "source_sha256": "9885091211b1f3177903030c80876a6298a274cc472d7fc89b7dcf8e744399c6"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "measurement_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dde71b79f9aEditedControl.json",
+      "measurement_sha256": "68583e2eed9d971d2730cddd1ec7e4b545a33230798a9900bdd083862bd9bd0f",
+      "predicted": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dde71b79f9aEditedControl.SLDPRT",
+      "source_sha256": "0f7e3fa030c5f6a1dd6c54df10a1c7d84c9a3a5758825f5d0a943a4645232ae8"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "measurement_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dea446ba24fSource.json",
+      "measurement_sha256": "af615ffc9f9f675733d7810af6becff359cea3585974c1a39b6b361028efbaac",
+      "predicted": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dea446ba24fSource.SLDPRT",
+      "source_sha256": "7c93170316ac59e817d8e89bafbe8c72dadda46b3c1c0e8dc511f23b36fcf923"
+    },
+    {
+      "field": "direction",
+      "matched": true,
+      "measured": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "measurement_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dea446ba24fEditedControl.json",
+      "measurement_sha256": "f1715bdb936160e7eddc32049d306bae915b606658855e6bbd01ac6baa3c94cb",
+      "predicted": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "reason": null,
+      "source_path": "re/automation/Acceptance/PrincipalBossDirectionCapture/Returned/Dea446ba24fEditedControl.SLDPRT",
+      "source_sha256": "890c9d0877427fe7c843b886e21c91846a6fe76c0864ce3b61835c0677724c7a"
+    }
+  ],
+  "rule_id": "principal-boss-direction-4",
+  "rule_sha256": "f28b550a36c23569520507a245e742271c44eb5d5db1beee9140304a407a509f",
+  "schema_version": 1,
+  "validation_evidence": "disclosed_disjoint"
+}
