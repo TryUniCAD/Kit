@@ -8,6 +8,7 @@ from tests.Policy.QueueTailTests import ExecuteGate
 
 
 # real shell execution retains full candidate prerequisites alongside research artifact checks
+@TestMark.parametrize("Scope", ("research", "data"))
 @TestMark.parametrize(
     "CheckName,Verdict,IsPassing",
     (
@@ -25,7 +26,7 @@ from tests.Policy.QueueTailTests import ExecuteGate
     ),
 )
 def CheckScopeGate(
-    CheckName: str, Verdict: str, IsPassing: bool, TmpPath: FilePath
+    CheckName: str, Verdict: str, IsPassing: bool, TmpPath: FilePath, Scope: str
 ) -> None:
     Workflow = (
         FilePath(__file__).resolve().parents[3] / ".github/workflows/MergeQueue.yml"
@@ -35,14 +36,16 @@ def CheckScopeGate(
     ScriptMatch = SearchText(r"        run: \|\n([\s\S]+)", GateText)
     assert NeedsMatch is not None and ScriptMatch is not None
     Outcomes = {
-        CheckNameValue.strip(): {"result": "success"}
+        CheckNameValue.strip(): {"result": "skipped" if Scope == "data" else "success"}
         for CheckNameValue in NeedsMatch[1].split(",")
         if CheckNameValue.strip()
     }
     Outcomes["analyze"]["result"] = "skipped"
     Outcomes["admission"]["result"] = "success"
     Outcomes["decoding-research"]["result"] = "success"
+    if Scope == "data" and CheckName == "test-plan":
+        IsPassing = Verdict == "skipped"
     Outcomes[CheckName]["result"] = Verdict
     ScriptPath = TmpPath / "ResearchGate.sh"
     _ = ScriptPath.write_text(DedentText(ScriptMatch[1]), encoding="utf-8")
-    ExecuteGate(ScriptPath, Outcomes, TmpPath, IsPassing, True)
+    ExecuteGate(ScriptPath, Outcomes, TmpPath, IsPassing, Scope)

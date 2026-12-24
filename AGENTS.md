@@ -131,7 +131,10 @@ read its complete standards index and every applicable rule before coding.
 - Unit tests are prohibited, including policy, security, and tooling unit
   tests. Validate through integration, end-to-end, smoke, compatibility, and
   repository policy checks at real component or process boundaries.
-- Decoding research artifact checks supplement full candidate acceptance and security scans. The administrator-authorized CodeQL exception is specific to CodeQL: skip decoding-only PR analysis and duplicate queue analysis, while retaining every other applicable candidate gate. The former lightweight research queue proposal is superseded; it does not waive the full product suite or other security scans.
+- Use the trusted [decoding data policy](Documentation/Changes/Ci/DecodingDataCi.md)
+  for eligible data and corpus changes. Require artifact and secret checks on
+  those candidates. Mixed changes and code retain full candidate validation.
+  Keep both required queue checks and the separate PR CodeQL policy.
 - Run heavy acceptance and security checks on the merge-group candidate through
   [the native merge queue](MergeQueue.md). Keep every applicable CI gate enabled.
   Distinguish green PR checks from successful queue acceptance.

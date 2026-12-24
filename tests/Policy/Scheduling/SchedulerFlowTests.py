@@ -40,9 +40,8 @@ import pytest as Pytest
     ),
 )
 def CheckScheduler(CaseName: str) -> None:
-    ScriptPath = FilePath(__file__).with_name("RunScheduling.cjs")
     Outcome = RunProcess(
-        ["node", str(ScriptPath), CaseName],
+        ["node", str(FilePath(__file__).with_name("RunScheduling.cjs")), CaseName],
         capture_output=True,
         text=True,
         check=False,
@@ -72,35 +71,20 @@ def CheckScheduler(CaseName: str) -> None:
         assert Evidence["Requests"] == int(CaseName != "lanes-pull")
         return
     if CaseName.startswith("budget-"):
-        Shards = LoadJson(Evidence["Outputs"]["native"])
-        assert len(Shards) == (
-            5
-            if CaseName in {"budget-previous", "budget-team"}
-            else (
-                4
-                if CaseName
-                in {"budget-legacy", "budget-previous-minimum", "budget-audit"}
-                else 8
-            )
-        )
-        assert [Shard["index"] for Shard in Shards] == list(range(len(Shards)))
-        assert Evidence["Outputs"]["runtime-target"] == (
-            "0"
-            if CaseName
-            in {
-                "budget-legacy",
-                "budget-previous-minimum",
-            }
-            else "600"
-        )
-        assert Evidence["Outputs"]["max-tests"] == (
-            "1200"
-            if CaseName
-            in {
-                "budget-legacy",
-                "budget-previous-minimum",
-            }
-            else "500"
-        )
+        if CaseName in {"budget-legacy", "budget-previous-minimum"}:
+            Count, Target, Limit = 4, "0", "1200"
+        elif CaseName in {"budget-previous", "budget-team", "budget-audit"}:
+            Count = 4 if CaseName == "budget-audit" else 5
+            Target, Limit = "600", "500"
+            assert Evidence["Requests"] > 0
+        else:
+            Count, Target, Limit = 12, "300", "250"
+            assert Evidence["Requests"] == 0
+        assert LoadJson(Evidence["Outputs"]["native"]) == [
+            {"group": f"shard-{Index + 1}", "index": Index} for Index in range(Count)
+        ]
+        assert Evidence["Outputs"]["count"] == str(Count)
+        assert Evidence["Outputs"]["runtime-target"] == Target
+        assert Evidence["Outputs"]["max-tests"] == Limit
         return
     assert Evidence["Pauses"] == int(CaseName in {"admit-busy", "admit-stale"})

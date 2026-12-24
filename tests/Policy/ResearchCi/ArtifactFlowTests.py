@@ -18,6 +18,8 @@ from tests.Policy.ResearchCi.SeedResearch import SeedResearch
         ("jsonl", "Receipt.jsonl", '{}\n{"ok":true}\n', True),
         ("bad-jsonl", "Receipt.jsonl", "{}\n{", False),
         ("executable", "Payload.bin", "MZbad", False),
+        ("bad-uppercase", "Receipt.JSON", "{", False),
+        ("disguised", "Sample.f3d", "#!/bin/sh", False),
         ("library", "Library.dll", "not licensed software", False),
     ),
 )

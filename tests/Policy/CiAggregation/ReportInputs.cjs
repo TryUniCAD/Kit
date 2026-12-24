@@ -8,10 +8,12 @@ function BuildReports(CaseMode, Verdict, CheckName, NativeCount = 4) {
   const Runs = Built.Runs;
   const Checks = Built.Checks;
   const Expected = Checks.map(({ name, html_url }) => ({ name, html_url }));
-  const Files = CaseMode.startsWith("queue-research")
+  const Files = CaseMode.includes("research")
     ? [
         {
-          filename: "re/Decoding/Example.py",
+          filename: CaseMode.endsWith("-data")
+            ? "re/Decoding/Receipt.json"
+            : "re/Decoding/Example.py",
           status: "modified",
           patch: "@@ -1 +1 @@\n-old\n+new",
         },
@@ -34,7 +36,7 @@ function BuildReports(CaseMode, Verdict, CheckName, NativeCount = 4) {
   const Reviews = BuildReviews(Verdict);
   const Statuses = Reviews.Statuses;
 
-  if (CaseMode.startsWith("queue-research")) {
+  if (CaseMode.includes("research")) {
     for (const Check of Checks)
       if (Check.name.startsWith("Analyze ")) Check.conclusion = "skipped";
     if (CheckName)

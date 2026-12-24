@@ -15,16 +15,22 @@ apply to PR readiness through the reviewer workflow below. Inspect the
 checked-in desired ruleset and live rules separately.
 
 PRs also run [early reviewer regression and Bandit checks](Documentation/Changes/Ci/Testing/EarlyQueueRegressions.md).
-Runtime-enabled Linux shards target 600 test-seconds and at most 500 cases; the full candidate suite remains required.
+[Parallel validation](Documentation/Changes/Ci/Scheduling/ParallelValidation.md) targets less than ten minutes per job.
+On full PRs and candidates, four CI policy shards report each collected case exactly once.
+PR reviewer and conversion checks each use four pytest workers.
+The full suite applies outside the decoding data exception.
 PRs also run [conversion contract compatibility](Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.md): complete document and Python compatibility modules, real rim SDK/JSON reads, installed-CLI conversion refusals, Fusion source-custody and publication-refusal modules, and cold SOLIDWORKS source guards. The owner explicitly authorized this permanent PR-phase check on 2026-12-02 even if its complete hosted duration exceeds the general 45-second split. The same cases remain in complete candidate acceptance; their PR outcomes do not replace candidate results.
 
 ## Decoding research checks
 
-[Decoding research candidate checks](Documentation/Changes/Ci/DecodingResearchQueue.md)
-supplement full candidate acceptance for eligible evidence changes. Classification
-does not skip tests, platform compatibility or other security/SBOM jobs. Only the
-administrator-authorized conditional CodeQL policy changes scan applicability;
-CodeQL runs once before enrollment on non-decoding PRs and skips decoding-only PRs.
+[Decoding data and corpus changes](Documentation/Changes/Ci/DecodingDataCi.md)
+use fewer PR checks and a shorter queue path. The trusted base selects the entire
+comparison. Data candidates require admission, artifact and secret checks,
+Pyright, Mypy, Python steering, CI Agg and merge queue acceptance.
+Mixed groups and executable changes retain full validation.
+[Research code checks](Documentation/Changes/Ci/DecodingResearchQueue.md)
+continue to supplement full acceptance for qualifying text changes.
+The following general phase rules apply outside the data exception.
 
 ## Validation phases
 
@@ -79,7 +85,12 @@ Queue aggregation [polls conditionally from startup](Documentation/Changes/Ci/Sc
 The startup inventory seeds its ETag; unchanged polls use the 30-second interval without primary API charges.
 The existing 100-candidate budget brake and rate-limit waits can extend detection latency.
 
-The Gitleaks job classifies one reviewed standards SHA-256 as public data only at its exact workflow path.
+Gitleaks distributes the selected commit and every ancestor across eight workers.
+TruffleHog assigns the two generated board files, other documentation, source and all remaining eligible paths to five workers.
+Each worker keeps the existing path exclusions and revision scope.
+[Disable self-updates](Documentation/Gotchas/Ci/Audits/TrufflehogUpdates.md) to use the verified scanner archive.
+The queue requires both scanner matrices and both named results.
+Gitleaks classifies one reviewed standards SHA-256 as public data only at its exact workflow path.
 Real scanner probes require detection for that value in another file and for an unknown value at the allowed path.
 The complete history scan and upstream detector rules remain enabled.
 See [attribution queue repairs](Documentation/Changes/Ci/AttributionQueueRepair.md).
@@ -152,7 +163,7 @@ JSON reports are summarized in the job log, command failures fail the job, and
 `Merge queue acceptance` still requires it. Results are not published to the
 Scorecard API. See [the repair and verification entry](Documentation/Changes/QueueScorecard.md).
 
-On `merge_group.checks_requested`, the same workflow runs the complete pytest
+For full acceptance on `merge_group.checks_requested`, the same workflow runs the complete pytest
 suite and the other heavy security/SBOM scanners as direct jobs in the queue workflow.
 CodeQL is required on non-decoding PRs and skipped on the merge-group candidate.
 Tests, assertions and the other scanner thresholds remain required. The stable acceptance gate depends explicitly on every heavy job, runs with `always()` and
@@ -161,11 +172,11 @@ timeouts, and unexpected skips fail the gate. CI policy and pytest compatibility
 Queue-only type, steering, and Windows research CLI jobs also gate the aggregate.
 The serial Linux `Research CLI compatibility` job is
 [retired](Documentation/Changes/Ci/ResearchCliRetirement.md); its `tests/CliResearch` cases run in the complete suite's shards.
-The Windows research CLI compatibility job partitions its existing collected roster
-across four Windows runners. Its stable report requires every shard and verifies
+Windows research CLI compatibility uses eight Windows runners. Native file compatibility uses eight Linux runners.
+Each stable report requires every shard and verifies
 that each collected case has exactly one outcome. Shard artifacts include the
 run attempt, roster, selected node IDs, report log, and slowest case durations.
-The Windows and macOS platform rosters each run across four runners from the same shared plan.
+The Enterprise plan assigns twelve runners to each Windows and macOS platform roster.
 The [obsolete-run cleanup](Documentation/Changes/Ci/ObsoleteQueueCleanup.md) releases runners only after confirming that a native candidate has no branch and is absent from the active queue.
 Each stable report checks complete combined outcomes and an actual native pass on its target platform.
 Platform cases stay serial within each runner to preserve process isolation.
@@ -181,10 +192,11 @@ The pytest suite runs as [runtime-planned shards](Documentation/Changes/ShardedT
 `Test suite / Plan` collects the candidate's tests and sizes the shard matrix.
 The plan [reuses verified results](Documentation/Changes/QueueTestReuse.md) of test modules whose recorded files and folders did not change since an accepted ancestor candidate.
 Every other collected test runs in a shard.
-Each shard holds at most 1,200 tests, which is 300 tests for each CPU of its 4-CPU runner.
+Manual audits and the original count-based plan allow up to 1,200 tests per Linux shard.
 Measured Linux durations can request additional shards with a 256-shard runtime budget.
-The trusted Enterprise marker enables a 600-test-second runtime target and a 500-test cap independently of live queue batching settings.
-Earlier markers retain their live-settings guard; native platform expansion keeps its separate settings and audit checks.
+The trusted Enterprise marker sets a target of 300 test-seconds and a limit of 250 tests per Linux shard.
+It skips the live settings and audit queries that only affect earlier resource markers.
+Those markers retain the existing checks and limits, including 600 test-seconds and 500 tests when expanded.
 See [Enterprise runtime activation](Documentation/Changes/Ci/Scheduling/EnterpriseRuntimeActivation.md).
 The count cap takes precedence if it requires more shards.
 Platform shards use platform-specific duration histories from the shared plan instead of count-based modulo selection.
@@ -303,7 +315,7 @@ The same active-head, missing-ref, repository, event, and PR-entry checks protec
 
 Independent scanners and test planning share workload admission, then execute concurrently. CI policy and pytest compatibility run on PRs, main cache warming, and candidates to expose workflow regressions before enrollment. This intentional duplicate validation follows the CI-speed request; see [concurrent queue scans](Documentation/Changes/Ci/Scheduling/ConcurrentQueueScans.md).
 
-Trusted Enterprise candidates use eight native process shards per platform; older resource markers and manual audits retain their prior counts. See [native shard expansion](Documentation/Changes/Ci/Scheduling/NativeShardExpansion.md) for reporting guarantees, timing evidence and runner cost.
+Older resource markers and manual audits retain their prior counts. See [native shard expansion](Documentation/Changes/Ci/Scheduling/NativeShardExpansion.md) for the earlier eight-shard rollout.
 
 ## Conditional PR CodeQL rollout
 
