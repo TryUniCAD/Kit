@@ -70,7 +70,9 @@ public sealed partial class SolidWorksCapture
         var Flat=Tree.Single(Feature=>Feature.Name=="FlatPatternFeature"); var Seed=Tree.Single(Feature=>Feature.Name=="RecipeFeature");
         var Top=ReferenceFace(Document,new[]{0.0,0,1});
         Reading["flat_outline"]=Row("area_mm2",Top.GetArea()*1e6,"edges",Array(Top.GetEdges()).Cast<IEdge>().Select(Edge=> {
-            var Ends=FilletEndpoints(Edge); Check(Ends!=null,"Flat outline must have linear edges");
+            var Ends=FilletEndpoints(Edge); string EndsStep="Flat outline must have linear edges";
+            if(Ends==null) throw new InvalidOperationException(EndsStep);
+            LastStep=EndsStep;
             return Ends.Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray();
         }).ToArray());
         Check(Flat.GetTypeName2()=="FlatPattern" && !Flat.IsSuppressed(),"Flat pattern is not active");

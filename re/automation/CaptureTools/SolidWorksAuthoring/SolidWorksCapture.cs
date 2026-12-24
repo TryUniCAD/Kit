@@ -717,10 +717,11 @@ public sealed partial class SolidWorksCapture
                 mass = extension.GetMassProperties2(2,out status,true) as double[];
             }
             finally { doc.ClearSelection2(true); }
-            Check(status==0 && mass!=null && mass.Length==12
+            if(mass==null) throw new InvalidOperationException("Measure complete model mass properties at maximum accuracy: status="+status+", values=null, bodies="+bodies);
+            Check(status==0 && mass.Length==12
                 && mass.All(value=>!double.IsNaN(value) && !double.IsInfinity(value))
                 && mass[3]>0,"Measure complete model mass properties at maximum accuracy: status="+status
-                    +", values="+(mass==null?"null":mass.Length.ToString())+", bodies="+bodies);
+                    +", values="+mass.Length.ToString()+", bodies="+bodies);
             row["volume_mm3"]=mass[3]*1e9;
             row["center_of_mass_mm"]=Scale(mass.Take(3).ToArray(),1000);
         }

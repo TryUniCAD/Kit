@@ -57,7 +57,8 @@ public sealed partial class SolidWorksCapture
             Data.D1CurveMethod=0; Data.D1AlignmentMethod=1; Data.Dir2Specified=false; Data.D2InstanceCount=1;
             Data.GeometryPattern=false; Data.BodyPattern=false; Data.VarySketch=false;
             Created=Document.FeatureManager.CreateFeature(Data) as IFeature;
-            Check(Created!=null && Created.GetTypeName2()=="CurvePattern" && Created.GetDefinition() is ICurveDrivenPatternFeatureData,"Create typed curve pattern");
+            if(Created==null) throw new InvalidOperationException("Create typed curve pattern");
+            Check(Created.GetTypeName2()=="CurvePattern" && Created.GetDefinition() is ICurveDrivenPatternFeatureData,"Create typed curve pattern");
         } else if(Method=="sketch") {
             var Face=ReferenceFace(Document,new[]{0.0,0,1}); var Sketch=BeginSketch(Document,"XY",NativeCast<IEntity>(Face));
             foreach(var XCoord in new[]{.020,.030}) {
@@ -69,7 +70,8 @@ public sealed partial class SolidWorksCapture
             var Data=Document.FeatureManager.CreateDefinition(104) as ISketchPatternFeatureData; Check(Data!=null,"Create sketch pattern definition");
             Data.UseCentroid=true; Data.GeometryPattern=false; Data.BodyPattern=false;
             Created=Document.FeatureManager.CreateFeature(Data) as IFeature;
-            Check(Created!=null && Created.GetTypeName2()=="SketchPattern" && Created.GetDefinition() is ISketchPatternFeatureData,"Create typed sketch pattern");
+            if(Created==null) throw new InvalidOperationException("Create typed sketch pattern");
+            Check(Created.GetTypeName2()=="SketchPattern" && Created.GetDefinition() is ISketchPatternFeatureData,"Create typed sketch pattern");
         } else {
             var XEdge=ReferenceEdge(Document,new[]{0.0,0.0,0.0},new[]{.040,0.0,0.0}); var ZEdge=ReferenceEdge(Document,new[]{0.0,0.0,0.0},new[]{0.0,0.0,.010});
             bool XFlip=ReferenceNear((double[])NativeCast<IVertex>(XEdge.GetStartVertex()).GetPoint(),new[]{.040,0.0,0.0});
@@ -80,7 +82,8 @@ public sealed partial class SolidWorksCapture
             var Data=Document.FeatureManager.CreateDefinition(106) as ITablePatternFeatureData; Check(Data!=null,"Create table pattern definition");
             Data.UseCentroid=true; Data.PointArray=new[]{.015,.005,0.0,.025,.010,0.0}; Data.GeometryPattern=false;
             Created=Document.FeatureManager.CreateFeature(Data) as IFeature;
-            Check(Created!=null && Created.GetTypeName2()=="TablePattern" && Created.GetDefinition() is ITablePatternFeatureData,"Create typed table pattern");
+            if(Created==null) throw new InvalidOperationException("Create typed table pattern");
+            Check(Created.GetTypeName2()=="TablePattern" && Created.GetDefinition() is ITablePatternFeatureData,"Create typed table pattern");
         }
         Created.Name="GuidedPatternFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }

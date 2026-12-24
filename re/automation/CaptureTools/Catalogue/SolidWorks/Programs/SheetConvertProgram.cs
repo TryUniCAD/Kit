@@ -37,12 +37,16 @@ public sealed partial class SolidWorksCapture
     }
     static object SheetConvertCall(Type Contract,object Data,string Name,params object[] Arguments)
     {
-        var Method=Contract.GetMethod(Name); Check(Method!=null,"Sheet conversion method is unavailable: "+Name);
+        var Method=Contract.GetMethod(Name); string MethodStep="Sheet conversion method is unavailable: "+Name;
+        if(Method==null) throw new InvalidOperationException(MethodStep);
+        LastStep=MethodStep;
         return Method.Invoke(Data,Arguments);
     }
     static object SheetConvertProperty(Type Contract,object Data,string Name)
     {
-        var Property=Contract.GetProperty(Name); Check(Property!=null,"Sheet conversion property is unavailable: "+Name);
+        var Property=Contract.GetProperty(Name); string PropertyStep="Sheet conversion property is unavailable: "+Name;
+        if(Property==null) throw new InvalidOperationException(PropertyStep);
+        LastStep=PropertyStep;
         return Property.GetValue(Data,null);
     }
     void SheetConvertBuild(IModelDoc2 Document)

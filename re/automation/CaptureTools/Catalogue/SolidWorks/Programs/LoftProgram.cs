@@ -3142,6 +3142,7 @@ public sealed partial class SolidWorksCapture
                 +" curves="+Count+" error="+CurveReadError.Message);
             return BoundaryProfileEqualities(Document,new object[Count],Profiles,Sketches,Direction,ResolveSelections);
         }
+        if(Sources==null) throw new InvalidOperationException("Boundary curve array missing for direction "+Direction);
         if(Sources.SelectMany(BoundarySourceMembers).All(Member=>Member==null))
             return BoundaryProfileEqualities(Document,new object[Count],Profiles,Sketches,Direction,ResolveSelections);
         if(Sources.Length==Count) {
@@ -4327,8 +4328,9 @@ public sealed partial class SolidWorksCapture
             }
         }
         Result=UniqueBoundaryAssignment(Equalities.ToArray());
-        Check(Result!=null,
-            "Boundary curves do not identify distinct profiles: direction="+Direction+" matches="+Json.Serialize(Equalities));
+        string AssignmentStep="Boundary curves do not identify distinct profiles: direction="+Direction+" matches="+Json.Serialize(Equalities);
+        if(Result==null) throw new InvalidOperationException(AssignmentStep);
+        LastStep=AssignmentStep;
         return Result.Select(Values=>Values.Select(Value=>Value?(int)swObjectEquality.swObjectSame:(int)swObjectEquality.swObjectNotSame).ToArray()).ToArray();
     }
     IFeature InsertSolidBoundary(IModelDoc2 Document,IFeature First,IFeature Second,bool Cut,string Name)

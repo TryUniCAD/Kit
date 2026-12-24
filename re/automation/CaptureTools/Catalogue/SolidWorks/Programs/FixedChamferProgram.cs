@@ -72,8 +72,10 @@ public sealed partial class SolidWorksCapture
             Data.ConicTypeForCrossSectionProfile=3; Data.AsymmetricFillet=false; Data.DefaultRadius=Millimetres(MapValue(Program["operation"]),"distance_mm");
             Data.PropagateToTangentFaces=false; Data.OverflowType=0;
             Feature=Document.FeatureManager.CreateFeature(Data) as IFeature;
-            Check(Feature!=null && Feature.GetDefinition() is ISimpleFilletFeatureData2,"Create typed face chamfer");
+            if(Feature==null) throw new InvalidOperationException("Create typed face chamfer");
+            Check(Feature.GetDefinition() is ISimpleFilletFeatureData2,"Create typed face chamfer");
         }
+        if(Feature==null) throw new InvalidOperationException("Missing native RecipeFeature");
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
 

@@ -50,7 +50,8 @@ public sealed partial class SolidWorksCapture
         var Profile=Features(Document).Single(Item=>Item.Name=="SurfaceProfile"); Profile.Name="SeedProfile";
         var Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(1,false)).Cast<IBody2>().Single();
         var Face=Array(Body.GetFaces()).Cast<IFace2>().Single(); var Normal=Face.Normal as double[];
-        Check(Normal!=null && Normal.Length==3 && Math.Abs(Normal[0])<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Math.Abs(Normal[2])-1)<1e-8,"Seed surface normal differs");
+        if(Normal==null) throw new InvalidOperationException("Seed surface normal differs");
+        Check(Normal.Length==3 && Math.Abs(Normal[0])<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Math.Abs(Normal[2])-1)<1e-8,"Seed surface normal differs");
         var Before=new HashSet<string>(Features(Document).Select(Item=>Item.Name)); Document.ClearSelection2(true);
         Check(NativeCast<IEntity>(Face).Select4(false,null),"Select exact seed surface face");
         Document.InsertOffsetSurface(NumberValue(MapValue(Program["operation"]),"distance_mm")*.001,Normal[2]<0); Rebuild(Document);

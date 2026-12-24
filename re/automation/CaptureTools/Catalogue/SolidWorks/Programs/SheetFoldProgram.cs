@@ -70,7 +70,9 @@ public sealed partial class SolidWorksCapture
         var Reading=SheetEdgeFlangeMeasure(Document,Label);
         var Top=ReferenceFace(Document,new[]{0.0,0,1});
         Reading["unfold_outline"]=Row("area_mm2",Top.GetArea()*1e6,"edges",Array(Top.GetEdges()).Cast<IEdge>().Select(Edge=> {
-            var Ends=FilletEndpoints(Edge); Check(Ends!=null,"Unfold outline must have linear edges");
+            var Ends=FilletEndpoints(Edge); string EndsStep="Unfold outline must have linear edges";
+            if(Ends==null) throw new InvalidOperationException(EndsStep);
+            LastStep=EndsStep;
             return Ends.Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray();
         }).ToArray());
         Reading["unfold"]=SheetFoldReading(Document,"UnfoldFeature"); return Reading;
