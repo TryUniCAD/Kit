@@ -38,7 +38,7 @@ public sealed partial class SolidWorksCapture
     {
         var Segments=new List<object>();
         foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()) {
-            var Line=Segment as ISketchLine;
+            var Line=NativeAs<ISketchLine>(Segment);
             Segments.Add(Row("entity",IdentityEntity(Document,Segment),
                 "start",Line==null?null:IdentityEntity(Document,Line.IGetStartPoint2()),
                 "end",Line==null?null:IdentityEntity(Document,Line.IGetEndPoint2()),
@@ -67,7 +67,7 @@ public sealed partial class SolidWorksCapture
 
     object IdentityRelationParameter(IModelDoc2 Document,ISketchRelation Relation)
     {
-        var Display=Relation.GetDisplayDimension() as IDisplayDimension;
+        var Display=NativeAs<IDisplayDimension>(Relation.GetDisplayDimension());
         return Display==null?Row("status","no_display_dimension"):
             IdentityParameter(Document,Display.GetDimension2(0));
     }
@@ -106,9 +106,9 @@ public sealed partial class SolidWorksCapture
         var Sketches=new List<object>();
         var FeaturesRead=new List<object>();
         foreach(var Feature in Features(Document)) {
-            var Sketch=Feature.GetSpecificFeature2() as ISketch;
+            var Sketch=NativeAs<ISketch>(Feature.GetSpecificFeature2());
             if(Sketch!=null) Sketches.Add(IdentitySketch(Document,Feature,Sketch));
-            var Extrude=Feature.GetDefinition() as IExtrudeFeatureData2;
+            var Extrude=NativeAs<IExtrudeFeatureData2>(Feature.GetDefinition());
             FeaturesRead.Add(Row("name",Feature.Name,"type",Feature.GetTypeName2(),"reference",IdentityRef(Document,Feature),
                 "parents",Array(Feature.GetParents()).Select(Parent=>IdentityRef(Document,Parent)).ToArray(),
                 "selected_profile",Extrude==null?null:IdentityProfile(Document,Extrude),
