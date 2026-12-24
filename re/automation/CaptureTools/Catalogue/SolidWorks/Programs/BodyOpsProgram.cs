@@ -34,13 +34,15 @@ public sealed partial class SolidWorksCapture
             var Origins=new[]{new DispatchWrapper(null),new DispatchWrapper(null)};
             // consuming the cut bodies removes both pieces from the part even when neither is saved, so the split keeps them
             Feature=Document.FeatureManager.PostSplitBody2(Bodies,false,Origins,new[]{"",""},"") as IFeature;
-            Check(Feature!=null && Feature.GetTypeName2()=="Split" && Feature.GetDefinition() is ISplitBodyFeatureData,"Create typed split feature");
+            if(Feature==null) throw new InvalidOperationException("Create typed split feature");
+            Check(Feature.GetTypeName2()=="Split" && Feature.GetDefinition() is ISplitBodyFeatureData,"Create typed split feature");
         } else if(Method=="delete") {
             var Bodies=TwoBlockSeed(Document);
             Document.ClearSelection2(true);
             Check(Bodies[1].Select2(false,null),"Select exact BodyB for deletion");
             Feature=Document.FeatureManager.InsertDeleteBody2(false) as IFeature;
-            Check(Feature!=null && Feature.GetTypeName2()=="DeleteBody" && Feature.GetDefinition() is IDeleteBodyFeatureData,"Create typed delete-body feature");
+            if(Feature==null) throw new InvalidOperationException("Create typed delete-body feature");
+            Check(Feature.GetTypeName2()=="DeleteBody" && Feature.GetDefinition() is IDeleteBodyFeatureData,"Create typed delete-body feature");
         } else {
             var Seed=Row("kind","block","width_mm",40,"depth_mm",20,"height_mm",10);
             ProgramSeed(Document,Seed,"XY");
@@ -58,7 +60,8 @@ public sealed partial class SolidWorksCapture
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData(); Selection.Mark=1;
             Document.ClearSelection2(true); Check(Bodies[0].Select2(false,Selection),"Select exact copy source body");
             Feature=Document.FeatureManager.InsertMoveCopyBody2(0,.030,0,0,0,0,0,0,0,0,true,1) as IFeature;
-            Check(Feature!=null && Feature.GetTypeName2()=="MoveCopyBody" && Feature.GetDefinition() is IMoveCopyBodyFeatureData,"Create typed copy-body feature");
+            if(Feature==null) throw new InvalidOperationException("Create typed copy-body feature");
+            Check(Feature.GetTypeName2()=="MoveCopyBody" && Feature.GetDefinition() is IMoveCopyBodyFeatureData,"Create typed copy-body feature");
         }
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }

@@ -52,7 +52,8 @@ public sealed partial class SolidWorksCapture
         Entity["fit_points_mm"]=Points.Select(Point=>RelationPosition(Sketch,V(Point))).ToArray();
         Entity["closest_points_mm"]=Points.Select(Point=> {
             var P=V(Point); var Closest=(double[])Curve.GetClosestPointOn(P[0],P[1],P[2]);
-            Check(Closest!=null && Closest.Length>=3,"Spline closest-point evaluation failed");
+            if(Closest==null) throw new InvalidOperationException("Spline closest-point evaluation failed");
+            Check(Closest.Length>=3,"Spline closest-point evaluation failed");
             return RelationPosition(Sketch,Closest.Take(3).ToArray());
         }).ToArray();
     }

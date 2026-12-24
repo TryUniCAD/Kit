@@ -63,7 +63,8 @@ public sealed partial class SolidWorksCapture
             "axis_point_mm",Params.Take(3).Select(Value=>Value*1000).ToArray(),"axis_direction",Params.Skip(3).Take(3).ToArray(),"radius_mm",Params[6]*1000,
             "face_owner_equality",app.IsSame(Face.GetFeature(),Owner),
             "circles",Edges.Select(Edge=>new { Edge,Curve=NativeCast<ICurve>(Edge.GetCurve()) }).Where(Item=>Item.Curve.IsCircle()).Select(Item=> {
-                var Circle=(double[])Item.Curve.CircleParams; Check(Circle!=null && Circle.Length>=7,"Circle parameters missing");
+                var Circle=(double[])Item.Curve.CircleParams; if(Circle==null) throw new InvalidOperationException("Circle parameters missing");
+                Check(Circle.Length>=7,"Circle parameters missing");
                 return Row("center_mm",Circle.Take(3).Select(Value=>Value*1000).ToArray(),"axis",Circle.Skip(3).Take(3).ToArray(),"radius_mm",Circle[6]*1000,"coedge_count",Array(Item.Edge.GetCoEdges()).Length);
             }).ToArray(),
             "profile",Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray()));

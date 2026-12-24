@@ -153,7 +153,8 @@ public sealed partial class SolidWorksCapture
     static double[] CurvePoint(object Value)
     {
         var Data=Value as double[];
-        Check(Data!=null && Data.Length>=3 && Data.Take(3).All(CurveFinite),"Invalid curve point: "+CurveValueKind(Value));
+        if(Data==null) throw new InvalidOperationException("Invalid curve point: "+CurveValueKind(Value));
+        Check(Data.Length>=3 && Data.Take(3).All(CurveFinite),"Invalid curve point: "+CurveValueKind(Value));
         return Data.Take(3).Select(Coordinate=>Coordinate*1000).ToArray();
     }
     static object CurveEdgeEndpoint(ICurve Curve,object Raw)
