@@ -200,10 +200,15 @@ read its complete standards index and every applicable rule before coding.
   identity. This designation does not grant GitHub platform permissions or bypass
   enforced protections. Other administrators require verified current GitHub
   `admin` permission.
-- Only an explicit merge request from a verified repository administrator
-  authorizes an agent to enroll a PR in the queue, enable auto-merge, or merge.
-  Verify the requester's identity and authority under the administrator rule above.
-  Implementation requests and PR creation alone do not authorize merging.
+- An explicit merge request from a user with verified repository merge permission
+  authorizes an agent to enroll the selected PRs in the queue, enable auto-merge,
+  or merge them. Verify the requester's GitHub identity and current base-repository
+  permission. The `write`, `maintain`, and `admin` roles qualify, subject to live
+  branch rules; verify effective merge capability for custom roles. Every applicable
+  check, configured review, and conflict check must pass before enrollment, and
+  merge-queue acceptance must pass before merging. The request remains valid through
+  scoped repairs. Implementation requests and PR creation alone do not authorize
+  merging.
 - Use Python for backend work, React for frontend work, and `uv` for Python
   dependencies outside `modules/`.
 - Add the mandatory rationale comment above every Python declaration, lambda,
@@ -261,11 +266,9 @@ instead. The no donor blocks standard states the current SOLIDWORKS state and th
 required direction, and this paragraph takes precedence over its preserved state
 section.
 
-An administrator's explicit merge request remains valid through repairs and
-authorizes a supported admin override when independently enforced protections
-otherwise block a fully green, conflict-free PR. It never authorizes bypassing
-pending or failed queue acceptance, changing protection settings, or bypassing
-enforced tool approvals. Follow the skill's administrator-requested merge rules.
+An explicit user merge request remains valid through repairs. It does not grant
+administrator permission or authorize an admin override. Preserve queue acceptance,
+branch protections and enforced tool approvals.
 
 The owner authorized budget-sized, diff-focused automated reviews on 2026-11-30.
 When trusted `ReviewBot.json` selects `ReviewMode: adaptive-diff`, a completed
