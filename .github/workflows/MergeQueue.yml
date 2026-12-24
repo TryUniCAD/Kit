@@ -1197,6 +1197,34 @@ jobs:
       - name: Synchronize the locked environment
         run: uv sync --frozen --all-groups --all-extras --python 3.11
 
+      - name: Verify Checkov can evaluate IAM policy documents
+        run: |
+          set -euo pipefail
+          Fixture="$(mktemp -d "${RUNNER_TEMP}/Checkov.XXXXXXXX")"
+          cat > "${Fixture}/Policies.tf" <<'HCL'
+          data "aws_iam_policy_document" "bounded" {
+            statement {
+              actions   = ["s3:PutObject"]
+              resources = ["arn:aws:s3:::example-bucket/object"]
+            }
+          }
+          data "aws_iam_policy_document" "unbounded" {
+            statement {
+              actions   = ["s3:PutObject"]
+              resources = ["*"]
+            }
+          }
+          HCL
+          Status=0
+          uv run --frozen checkov --skip-download --framework terraform --check CKV_AWS_111 \
+            --directory "${Fixture}" --output json > "${Fixture}/Report.json" || Status=$?
+          test "${Status}" -eq 1
+          jq --exit-status '
+            .summary.parsing_errors == 0 and
+            [.results.passed_checks[] | [.check_id, (.resource | split(".") | last)]] == [["CKV_AWS_111", "bounded"]] and
+            [.results.failed_checks[] | [.check_id, (.resource | split(".") | last)]] == [["CKV_AWS_111", "unbounded"]]
+          ' "${Fixture}/Report.json"
+
       - name: Run Checkov IaC
         run: uv run checkov --directory . --quiet --skip-framework secrets --skip-path .venv --skip-path examples --skip-path re
 
@@ -1575,27 +1603,39 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
+      checks: read # Reads repository check suites when app metadata is restricted.
     steps:
       - *AuditSource
-      - name: Checkout repository
+      - name: Checkout Scorecard compatibility patch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           ref: ${{ env.AuditSha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: .github/config/ScorecardCheckSuites.patch
 
-      - name: Install pinned Scorecard
+      - name: Checkout OpenSSF Scorecard 5.7.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ossf/scorecard
+          ref: d7552fb3cdc05e9f6426177d3328887304fce554
+          path: ScorecardSource
+          persist-credentials: false
+
+      - name: Build pinned Scorecard with repository check suite support
+        working-directory: ScorecardSource
         env:
-          ScorecardVersion: "5.4.0"
-          ScorecardSha256: e5183aeaa5aa548fbb7318a6deb3e1038be0ef9aca24e655422ae88dfbe67502
+          GOTOOLCHAIN: go1.27.4
+          GOWORK: "off"
+          CGO_ENABLED: "0"
+          PatchSha256: 9c50444d8d0f1fbf2cfda8a480395caf7b7217a00f8281abb519daa8359f7dde
         run: |
           set -euo pipefail
-          ArchivePath="${RUNNER_TEMP}/scorecard_${ScorecardVersion}_linux_amd64.tar.gz"
-          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 5 \
-            --output "${ArchivePath}" \
-            "https://github.com/ossf/scorecard/releases/download/v${ScorecardVersion}/scorecard_${ScorecardVersion}_linux_amd64.tar.gz"
-          echo "${ScorecardSha256}  ${ArchivePath}" | sha256sum --check --
-          tar --extract --gzip --file "${ArchivePath}" --directory "${RUNNER_TEMP}" scorecard
-          chmod u+x "${RUNNER_TEMP}/scorecard"
+          PatchPath="${GITHUB_WORKSPACE}/.github/config/ScorecardCheckSuites.patch"
+          echo "${PatchSha256}  ${PatchPath}" | sha256sum --check --
+          git apply --whitespace=error "${PatchPath}"
+          go build -mod=readonly -trimpath -tags netgo -ldflags "$(./scripts/version-ldflags)" \
+            -o "${RUNNER_TEMP}/scorecard" .
 
       - name: Run OSSF Scorecard supply-chain audit
         env:
@@ -1617,6 +1657,7 @@ jobs:
           for ReportPath in Scorecard.json ScorecardCandidate.json; do
             jq --slurp --exit-status 'length == 1 and all(.[]; (.checks | type == "array") and (.checks | length > 0))' "${ReportPath}"
           done
+          jq --exit-status '["CI-Tests", "SAST"] - [.checks[].name] == []' Scorecard.json
           jq --exit-status --arg CandidateSha "$CandidateSha" \
             '.repo.commit == $CandidateSha' ScorecardCandidate.json
           jq -r '.checks[] | [.name, .score, .reason, ((.details // []) | join("\n"))] | @tsv' \

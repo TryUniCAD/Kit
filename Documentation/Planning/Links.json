@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-23",
-  "MainRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
+  "ObservedOn": "2026-12-24",
+  "MainRevision": "33792c40b295b96203aa8bff2c460995d7cc0b28",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -1358,27 +1358,9 @@
       "Blocker": "App approval now satisfies GitHub after installation contents-write update; native queue failed Python CodeQL, TLS process check and Gitleaks fixture setup; PR413 repairs await exact-head remote verification, review and queue acceptance; native project sync unavailable",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/399",
       "VerificationRevision": "115109aa9a6b19d0592567dd8096c1b578e583cf",
-      "SteeringRepair": {
-        "Revision": "88449027bb947b4e94d35c6a2e1a17b8920e0850",
-        "Report": "https://github.com/TryUniCAD/Kit/actions/runs/46152804159/job/141002910376",
-        "Change": "Rename the scheduler run inventory to satisfy the mandatory identifier length rule"
-      },
-      "RepairEvidence": {
-        "Revision": "a06b12cf0f0144933abb17030d25b5a24dfad911",
-        "Failures": [
-          "https://github.com/TryUniCAD/Kit/actions/runs/46152077236/job/141000677751",
-          "https://github.com/TryUniCAD/Kit/actions/runs/46152077247/job/141000677843",
-          "https://github.com/TryUniCAD/Kit/actions/runs/46152077332/job/141000741402"
-        ],
-        "Change": "Move the change entry into a review topic and replace privileged completion events with scheduled verified CI selection without security suppressions"
-      },
       "FollowUpPR": "https://github.com/TryUniCAD/Kit/pull/400",
-      "Deployment": {
-        "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/399",
-        "AcceptedRevision": "5d9c6a5f5a41e03d07368a5ef11f90b60caff4c2",
-        "State": "Initial delivery and follow-ups through PR410 merged; active Cloudflare dispatch and GitHub hosted account execution verified at 8e6feaca7855b83d9b916168739249e0e69d2ff4"
-      },
-      "LiveEvidence": "Documentation/Changes/Review/CloudflareLiveDeployment.json"
+      "LiveEvidence": "Documentation/Changes/Review/CloudflareLiveDeployment.json",
+      "Details": "Documentation/Planning/Evidence/ReviewerHistory.json#AccountReviewer"
     },
     {
       "Id": "PlanningViews",
@@ -1547,20 +1529,7 @@
       "Branch": "codex/review-complete-source-budget",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/409",
       "IntegrationBase": "da6ff081ae54bd782ab47ff19588c6e883993b0c",
-      "RenameVerification": {
-        "Revision": "58b6577111ab7b436608a26da1e6cca0c86287d3",
-        "Process": "20 passed72.39s Python3.14.7;3newrenamecases fail oldcollector and pass repairedcollector",
-        "Source": "Documentation/Changes/Review/RetainedRenamePaths.md"
-      },
-      "InventoryExpansion": {
-        "Owner": "jdharcourt",
-        "Agent": "T3 Code Codex session 68b4931b-911d-41c6-beaa-9fa7a9348e6b",
-        "Scope": "Eighty changed candidates with unchanged 900000-byte context and 160000-byte snapshot limits",
-        "Source": "Documentation/Changes/Review/ExpandedSourceInventory.md",
-        "Verification": "All thirteen real Git/collector process scenarios passed locally in 43.84s, including all snapshots for 45 same-base paths, 48 complete paths and the 81-file inventory refusal",
-        "Status": "current-head remote CI and approval pending",
-        "Sharing": "When still over budget after patch removal, identical target and before text share the before bytes via an explicit host-verified reference; different targets remain full snapshots"
-      }
+      "Details": "Documentation/Planning/Evidence/ReviewerHistory.json#ReviewerPatchBudget"
     },
     {
       "Id": "ReviewerDiagnostics",
@@ -2699,6 +2668,24 @@
       "Source": "Documentation/Changes/Review/Publication/VerdictReasons.md",
       "Exit": "Verify real process outcomes, private error classification, approvals, unscored failures and retained findings without public spending notices. Confirm live assessment after protected rollout.",
       "Blocker": "Protected review failed before a verdict on PRs 600, 759 and 760. Project sync and assignment lack GitHub permissions."
+    },
+    {
+      "Id": "ReviewerOpening",
+      "Name": "Review new pull requests independently of merge authority",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex 01a2a507-f9d2-7363-a01e-bd07c0bb3d92",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Parent": "AccountReviewer",
+      "Dependencies": [],
+      "ExternalResource": "None",
+      "Branch": "fix/review-eligibility-20261224-2115",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/765",
+      "Verification": "PR 611 head 848c116b3878a89f0454720916f97c1fe476a6de received merge policy finding 6500901522. On a6c1fed88cbf791cf2afefef5a9a988853d9ae40, 191 isolated checks and nine simulated webhook scenarios passed. On 46bac1d528e37c988b7e7daff6f69e60e7064238, both required checks passed but protected run 51672552377 stopped at catalog HTTP 503 before assessment. See Documentation/Changes/Review/Runtime/OfflineReviewCatalog.md for the isolated startup checks. Protected run 51675866974 approved 366c63b533c78a32cc6b18b189bb20f844e8f22e after selecting 18 of 68 diffs. The isolated replay supplied all 39 code, workflow and test diffs. See Documentation/Changes/Review/Runtime/AdaptiveReviewDepth.md for effort and transport checks. Approved head 5c650bcb3e92cf5d1ebca2b2d710ff3107e5c8b5 failed queue security on d8995735906ef2ea357c61368df271844a8f360d. Isolated scanners passed on the code in 65037de62450a592dfb6492787793de1bc759705. See Documentation/Changes/Ci/Security/ReviewerQueueDependencies.md.",
+      "Source": "Documentation/Changes/Review/Admission/OpeningReview.md",
+      "Exit": "Verify opening and mention reviews, immutable fork input, approval independent of merge authority and one bounded pass with medium reasoning for high-risk changes and low otherwise. Confirm on the protected default branch.",
+      "Blocker": "OSV and Scorecard require new queue evidence. Project access is unavailable and GitHub denied native PR assignment. Live verification requires default branch rollout and deployment of the signed webhook."
     }
   ],
   "Dependencies": {

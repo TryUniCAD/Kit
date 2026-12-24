@@ -4,7 +4,7 @@ from ApiCall import ApiCall
 from ObjectMap import ObjectMap
 
 
-# review admission must bind trusted authors and live revisions without depending on approval readiness
+# fork changes are data bound to the exact live head and trusted target repository
 def CheckPull(RepoName: str, Evidence: dict[str, object]) -> dict[str, object]:
     PullNumber = Evidence["pull_number"]
     if type(PullNumber) is not int or PullNumber < 1:
@@ -18,8 +18,9 @@ def CheckPull(RepoName: str, Evidence: dict[str, object]) -> dict[str, object]:
         )
     )
     if (
-        PullData["state"] != "open"
-        or ObjectMap(HeadData["repo"])["full_name"] != RepoName
+        Evidence.get("authorized_request") is not True
+        or PullData["state"] != "open"
+        or ObjectMap(HeadData["repo"])["id"] != Evidence["head_repository_id"]
         or ObjectMap(BaseData["repo"])["full_name"] != RepoName
         or HeadData["sha"] != Evidence["head_sha"]
         or BaseData["ref"] != Evidence["base_ref"]
@@ -34,11 +35,4 @@ def CheckPull(RepoName: str, Evidence: dict[str, object]) -> dict[str, object]:
         raise ValueError(
             "PR is untrusted or its head or live base changed since selection"
         )
-    if Evidence.get("authorized_request") is not True:
-        AuthorName = str(ObjectMap(PullData["user"])["login"])
-        Permission = ObjectMap(
-            ApiCall(f"repos/{RepoName}/collaborators/{AuthorName}/permission")
-        )
-        if Permission["permission"] not in ("write", "admin", "maintain"):
-            raise ValueError("PR needs an authorized collaborator review request")
     return PullData

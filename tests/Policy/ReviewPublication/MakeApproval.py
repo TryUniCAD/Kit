@@ -25,6 +25,7 @@ def MakeApproval(
         {
             "pull_number": 123,
             "repository_id": 123,
+            "head_repository_id": 456 if CaseName in ("opening", "moved") else 123,
             "base_ref": "main",
             "authorized_request": True,
         }
@@ -71,6 +72,9 @@ def MakeApproval(
                 summary="The reviewer failed before returning an assessment. Check the workflow run and request another review.",
             )
     RepoData = {"full_name": "example/repository", "id": 123}
+    if CaseName == "opening":
+        Context["mention_comment"] = None
+        cast(dict[str, object], Context["evidence"])["opening"] = True
     Fixture: dict[str, object] = {
         "ci": "failed" if CaseName == "failed" else "pending",
         "withdrawal": CaseName == "withdrawal",
@@ -79,7 +83,11 @@ def MakeApproval(
             "state": "open",
             "head": {
                 "sha": "c" * 40 if CaseName == "stale" else "a" * 40,
-                "repo": RepoData,
+                "repo": (
+                    {"full_name": "contributor/repository", "id": 456}
+                    if CaseName == "opening"
+                    else RepoData
+                ),
             },
             "base": {"ref": "main", "repo": RepoData},
             "title": Context["title"],

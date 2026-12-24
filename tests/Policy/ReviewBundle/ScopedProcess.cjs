@@ -4,8 +4,12 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const { CheckEvidence } = require("./ScopedEvidence.cjs");
+const scripts = path.resolve(
+  __dirname,
+  "../../../.github/scripts/Review/Bundle",
+);
+assert.equal(path.resolve(process.argv[2]), scripts);
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "KitScopedReview-"));
-const scripts = path.resolve(process.argv[2]);
 const run = (args) =>
   execFileSync("node", [path.join(scripts, args[0]), ...args.slice(1)], {
     cwd: root,
@@ -39,6 +43,7 @@ try {
   write("Receipt.md", "immutable fixture acceptance receipt\n");
   write("LargeReceipt.md", "receipt content\n".repeat(8000));
   write("Source.py", "before\n");
+  write("Authentication.py", "unchanged = True\n");
   write(
     "Documentation/Planning/Generated/Manifest.json",
     '{"SourceHashes":{}}',
@@ -63,6 +68,30 @@ try {
   );
   write("re/automation/Planning/Build.py", "print('changed fixture')\n");
   git(["mv", "Evidence/Previous.json", "Notes.txt"]);
+  git(["mv", "Authentication.py", "Boundary.py"]);
+  write("Boundary.py", "unchanged = True\nchanged = True\n");
+  write(".github/workflows/Build.yml", "name: Build\n");
+  write(".github/scripts/Review/Prompt.md", "Assess the changed contract.\n");
+  write(".github/config/Scanner.patch", "+change scanner input\n");
+  write("pyproject.toml", '[project]\nname = "fixture"\n');
+  write("Request.py", "authorize(request)\n");
+  write("Authors.md", "Project contributors\n");
+  write("SourceTwo.py", "second\n".repeat(20000));
+  write("ZCoverage.py", "assert valid_output\n");
+  const balanced = [
+    "ModelA.py",
+    "ModelB.py",
+    "TestA.py",
+    "TestB.py",
+    "TestC.py",
+  ];
+  for (const name of balanced)
+    write(
+      name,
+      name.startsWith("Model")
+        ? "sample = 1\n".repeat(4400)
+        : "assert sample\n",
+    );
   write(
     "LegacyTail.txt",
     Buffer.concat([
@@ -107,9 +136,15 @@ try {
     JSON.stringify({
       Evidence: evidence,
       Settings: {
+        ...JSON.parse(
+          fs.readFileSync(
+            path.resolve(
+              __dirname,
+              "../../../.agents/skills/standard-pr-practice/ReviewBot.json",
+            ),
+          ),
+        ).AccountReview,
         PolicyRevision: before,
-        ReviewMode: "adaptive-diff",
-        ReviewBudgetCents: 120,
       },
       FileList: [
         { filename: "Source.py", status: "modified" },
@@ -119,10 +154,53 @@ try {
       ],
     }),
   );
+  if (process.platform !== "win32") {
+    write(
+      "docker",
+      "#!/usr/bin/env python3\n" +
+        fs.readFileSync(
+          path.resolve(__dirname, "../ReviewRuntime/ScopedTransport.py"),
+          "utf8",
+        ),
+    );
+    fs.chmodSync(path.join(root, "docker"), 0o700);
+    fs.cpSync(scripts, path.join(root, ".github/scripts/Review/Bundle"), {
+      recursive: true,
+    });
+  }
   CheckEvidence(
     root,
     scripts,
     JSON.parse(fs.readFileSync(path.join(root, "Request.json"))),
+  );
+  const crowded = JSON.parse(fs.readFileSync(path.join(root, "Request.json")));
+  write(
+    "Balanced.json",
+    JSON.stringify({
+      ...crowded,
+      FileList: balanced.map((filename) => ({ filename, status: "added" })),
+    }),
+  );
+  const reclaimed = JSON.parse(
+    run(["Collect.cjs", "Balanced.json", "BalancedBundle"]),
+  ).review_scope;
+  assert.equal(reclaimed.selected_files, balanced.length);
+  assert.ok(reclaimed.selected_bytes <= reclaimed.limit_bytes);
+  assert.ok(reclaimed.files.every((entry) => !entry.truncated));
+  crowded.FileList.push(
+    { filename: "SourceTwo.py", status: "added" },
+    { filename: "ZCoverage.py", status: "added" },
+  );
+  write("Crowded.json", JSON.stringify(crowded));
+  const expanded = JSON.parse(
+    run(["Collect.cjs", "Crowded.json", "CrowdedBundle"]),
+  ).review_scope;
+  assert.ok(expanded.selected_bytes > 36000);
+  assert.ok(expanded.selected_bytes <= expanded.limit_bytes);
+  assert.ok(
+    expanded.files.some(
+      (entry) => entry.path === "ZCoverage.py" && !entry.truncated,
+    ),
   );
   fs.mkdirSync(path.join(root, "ReviewInput"));
   const summary = JSON.parse(
@@ -131,7 +209,14 @@ try {
   const scope = summary.review_scope;
   assert.equal(scope.mode, "adaptive-diff");
   assert.equal(scope.files[0].path, "Security.py");
-  assert.ok(scope.selected_bytes <= 36000);
+  assert.equal(scope.high_risk, true);
+  assert.equal(scope.limit_bytes, 120000);
+  assert.ok(scope.selected_bytes <= scope.limit_bytes);
+  assert.ok(
+    Buffer.byteLength(
+      JSON.stringify(scope.files.find((entry) => entry.path === "Notes.md")),
+    ) <= 36000,
+  );
   assert.equal(scope.files[1].path, "Adapter.py");
   assert.equal(scope.files[1].truncated, false);
   assert.ok(
@@ -199,16 +284,7 @@ try {
   };
   write("ReviewInput/Context.json", JSON.stringify(context));
   if (process.platform !== "win32") {
-    const python = process.platform === "win32" ? "python.exe" : "python3";
-    write(
-      "docker",
-      "#!/usr/bin/env python3\n" +
-        fs.readFileSync(
-          path.resolve(__dirname, "../ReviewRuntime/ScopedTransport.py"),
-          "utf8",
-        ),
-    );
-    fs.chmodSync(path.join(root, "docker"), 0o700);
+    const python = "python3";
     fs.mkdirSync(path.join(root, "ReviewOutput"));
     write("Files.json", "[]");
     const initialUsage = fs.readFileSync(
@@ -248,14 +324,13 @@ try {
         [
           "-P",
           "-c",
-          "import json,os,sys;from Runtime.RunProcess import RunProcess;RunProcess(json.loads(sys.argv[1]),sys.stdin.read(),0.1 if os.environ['KIT_SCOPED_CASE']=='timeout' else 30)",
+          "import json,os,sys;from pathlib import Path;from Runtime.RunProcess import RunProcess;RunProcess(json.loads(sys.argv[1]),Path('ReviewInput/Prompt.txt').read_text(),0.1 if os.environ['KIT_SCOPED_CASE']=='timeout' else 30)",
           JSON.stringify(runtime),
         ],
         {
           cwd: root,
           stdio: "pipe",
           timeout: 60000,
-          input: prompt,
           env: {
             ...process.env,
             PATH: root + path.delimiter + process.env.PATH,
@@ -305,6 +380,12 @@ try {
         ),
       );
       const { body, event } = publication.review;
+      assert.ok(body.includes("| Model | gpt-6.1-terra / medium reasoning |"));
+      assert.ok(
+        body.includes(
+          `| Truncated diffs | ${scope.files.filter((entry) => entry.truncated).length} |`,
+        ),
+      );
       assert.match(body, /\*\*Why [^*]+\*\* — [^\n]+/);
       assert.ok(body.indexOf("**Why ") < body.indexOf("<details>"));
       assert.ok(
@@ -423,7 +504,8 @@ try {
       );
     }
   }
-  require("./PlanningInputProcess.cjs").CheckPlanning(scripts);
+  for (const shared of [false, true])
+    require("./PlanningInputProcess.cjs").CheckPlanning(scripts, shared);
   process.stdout.write(
     "scoped collector prompt delivery and tamper process checks passed\n",
   );

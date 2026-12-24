@@ -6,7 +6,7 @@ from typing import cast as CastValue
 from ApiCall import ApiCall
 from ObjectMap import ObjectMap
 from Usage.PostBudget import PostBudget
-from Input.SelectMention import SelectMention
+from Input.SelectRequest import SelectRequest
 
 
 # failed runtime jobs need a native result instead of leaving contributors waiting for an absent review
@@ -28,12 +28,21 @@ def FailReview() -> None:
         if UsagePath.exists()
         else None
     )
+    if OsTools.environ.get("REVIEW_IMAGE_STATUS") == "failure":
+        Status = "image_failed"
     Reason = {
+        "image_failed": "The reviewer could not prepare its runtime image. The assessment never started.",
+        "model_not_started": "The workflow stopped before the assessment started.",
         "timeout": "The review timed out before it could finish.",
         "budget_exhausted": "The review stopped before the assessment was ready.",
     }.get(str(Status), "The review workflow failed before it could confirm a result.")
+    Coverage = (
+        " · Coverage: **not assessed**"
+        if Status in ("image_failed", "model_not_started")
+        else ""
+    )
     Summary = (
-        "## Not approved\n\n**Unscored**\n\n"
+        f"## Not approved\n\n**Unscored**{Coverage}\n\n"
         f"**Why approval was withheld** — {Reason} Check the workflow run and request another review.\n\n"
         f"[Workflow log](https://github.com/{OsTools.environ['GITHUB_REPOSITORY']}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
     )
@@ -69,7 +78,7 @@ def FailReview() -> None:
 # cancelled jobs can lose output metadata even after admitting a valid request
 def ReportLostInput(Config: dict[str, object]) -> None:
     RepoName = OsTools.environ["GITHUB_REPOSITORY"]
-    Request = SelectMention(RepoName, ObjectMap(Config["AccountReview"]), True)
+    Request = SelectRequest(RepoName, ObjectMap(Config["AccountReview"]), True)
     if Request is None:
         return
     PostBudget(
@@ -77,8 +86,12 @@ def ReportLostInput(Config: dict[str, object]) -> None:
         int(str(ObjectMap(Request["issue"])["number"])),
         "## Not approved\n\n**Unscored**\n\n"
         "**Why approval was withheld** — The workflow could not recover the requested revision. Request a new review.\n\n"
-        f"[Workflow log](https://github.com/{RepoName}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})\n\n"
-        f"Mention comment: {ObjectMap(Request['comment'])['id']}",
+        f"[Workflow log](https://github.com/{RepoName}/actions/runs/{OsTools.environ['GITHUB_RUN_ID']})"
+        + (
+            f"\n\nMention comment: {ObjectMap(Request['comment'])['id']}"
+            if "comment" in Request
+            else ""
+        ),
         int(str(ObjectMap(CastValue(list[object], Config["Reviewers"])[0])["UserId"])),
     )
 

@@ -1,11 +1,12 @@
 import re as RegexTools
+from subprocess import CalledProcessError
 
 from ApiCall import ApiCall
 from IsMention import IsMention
 from ObjectMap import ObjectMap
 
 
-# command authors need current write access independently of the pull request author
+# authors can request their own review and unrelated public commenters cannot spend the shared allowance
 def CanComment(
     RepoName: str, EventData: dict[str, object], Settings: dict[str, object]
 ) -> bool:
@@ -15,9 +16,18 @@ def CanComment(
     LoginName = str(Commenter["login"])
     if not RegexTools.fullmatch(r"[A-Za-z0-9-]{1,39}", LoginName):
         raise ValueError("Invalid commenter identity")
-    if ObjectMap(EventData["sender"])["id"] != Commenter["id"]:
+    UserIdent = Commenter["id"]
+    if (
+        type(UserIdent) is not int
+        or UserIdent < 1
+        or ObjectMap(EventData["sender"])["id"] != UserIdent
+    ):
         raise ValueError("Comment sender identity mismatch")
-    Permission = ObjectMap(
-        ApiCall(f"repos/{RepoName}/collaborators/{LoginName}/permission")
-    )
-    return Permission["permission"] in ("write", "maintain", "admin")
+    if ObjectMap(ObjectMap(EventData["issue"])["user"])["id"] == UserIdent:
+        return True
+    try:
+        return ApiCall(f"repos/{RepoName}/collaborators/{LoginName}") is None
+    except CalledProcessError as Error:
+        if "HTTP 404" in str(Error.stderr):
+            return False
+        raise

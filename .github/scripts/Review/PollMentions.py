@@ -2,12 +2,12 @@ import json as JsonTools
 import os as OsTools
 import sys as SysTools
 from pathlib import Path
-from Input.SelectMention import SelectMention
+from Input.SelectRequest import SelectRequest
 from ObjectMap import ObjectMap
 from Security.ResolveChannel import ResolveChannel
 
 
-# trusted polling admits mentions without exposing privileged workflows to public comment events
+# queue waits must not carry stale request data into the protected review
 def PollMentions(QueueMode: bool = False) -> None:
     RepoName = OsTools.environ["GITHUB_REPOSITORY"]
     Config = ObjectMap(
@@ -16,12 +16,14 @@ def PollMentions(QueueMode: bool = False) -> None:
         )
     )
     Settings = ObjectMap(Config["AccountReview"])
-    EventData = SelectMention(RepoName, Settings, QueueMode)
+    EventData = SelectRequest(RepoName, Settings, QueueMode)
     if EventData is not None:
         Path("ReviewRequest").mkdir()
         Path("ReviewRequest/Event.json").write_text(JsonTools.dumps(EventData))
         with ResolveChannel(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
-            OutputFile.write("mention=true\n")
+            OutputFile.write(
+                "opening=true\n" if "opening" in EventData else "mention=true\n"
+            )
         return
     with ResolveChannel(OsTools.environ["GITHUB_OUTPUT"]).open("a") as OutputFile:
         OutputFile.write("mention=false\n")

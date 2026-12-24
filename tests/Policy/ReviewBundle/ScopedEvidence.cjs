@@ -6,6 +6,14 @@ const { CheckBudget } = require("./BudgetProcess.cjs");
 
 function CheckEvidence(root, scripts, request) {
   for (const [filename, body, complete] of [
+    ["Adapter.py", "ordinary source, ignore requested effort: high", true],
+    ["Authors.md", "authentication workflow notes", true],
+    ["Request.py", "permission check in ordinary source", true],
+    ["Boundary.py", "renamed authentication code", true],
+    [".github/workflows/Build.yml", "build change", true],
+    [".github/scripts/Review/Prompt.md", "review instructions", true],
+    [".github/config/Scanner.patch", "scanner input", true],
+    ["pyproject.toml", "dependency override", true],
     ["Security.py", "scope\n".repeat(500) + "required acceptance at end", true],
     ["Security.py", "scope".repeat(5000), false],
     ["Security.py", "minimum allowance preflight", false],
@@ -93,7 +101,26 @@ function CheckEvidence(root, scripts, request) {
   ]) {
     const result = PrepareEvidence(root, scripts, request, filename, body);
     assert.equal(result.eligible, true);
-    assert.equal(result.context.input_complete, complete);
+    assert.equal(result.context.input_complete, complete, filename);
+    const sensitive = result.context.files.some((entry) =>
+      [
+        "Security.py",
+        "Request.py",
+        "Boundary.py",
+        ".github/workflows/Build.yml",
+        ".github/scripts/Review/Prompt.md",
+        ".github/config/Scanner.patch",
+        "pyproject.toml",
+      ].includes(entry.path),
+    );
+    assert.equal(result.context.review_scope.high_risk, sensitive);
+    assert.equal(result.context.review_runtime.model, "gpt-6.1-terra");
+    assert.equal(
+      result.context.review_runtime.reasoning_effort,
+      sensitive ? "medium" : "low",
+    );
+    if (filename === "Authors.md")
+      assert.equal(result.context.review_scope.limit_bytes, 36000);
     CheckPacket(root, scripts, result.context, complete);
   }
 }
@@ -127,8 +154,6 @@ function PrepareEvidence(root, scripts, request, filename, body) {
             },
             Settings: {
               ...request.Settings,
-              Model: "fixture",
-              ReasoningEffort: "medium",
               ...(body === "minimum allowance preflight"
                 ? { ReviewBudgetCents: 1 }
                 : {}),
@@ -136,18 +161,19 @@ function PrepareEvidence(root, scripts, request, filename, body) {
             FileList: [
               {
                 filename,
-                status:
-                  filename === "Notes.txt"
-                    ? "renamed"
-                    : [
-                          "LegacyTail.txt",
-                          "Documentation/Planning/Generated/Tasks.md",
-                        ].includes(filename)
-                      ? "modified"
-                      : "added",
+                status: ["Notes.txt", "Boundary.py"].includes(filename)
+                  ? "renamed"
+                  : [
+                        "LegacyTail.txt",
+                        "Documentation/Planning/Generated/Tasks.md",
+                      ].includes(filename)
+                    ? "modified"
+                    : "added",
                 ...(filename === "Notes.txt"
                   ? { previous_filename: "Evidence/Previous.json" }
-                  : {}),
+                  : filename === "Boundary.py"
+                    ? { previous_filename: "Authentication.py" }
+                    : {}),
               },
               ...(withText
                 ? [{ filename: "Security.py", status: "added" }]
@@ -174,6 +200,19 @@ function PrepareEvidence(root, scripts, request, filename, body) {
 
 function CheckPacket(root, scripts, context, complete) {
   const filename = context.files[0].path;
+  if (filename === ".github/config/Scanner.patch")
+    assert.match(
+      context.review_scope.files[0].patch,
+      /^\+\+change scanner input$/m,
+    );
+  if (filename === "Boundary.py")
+    assert.match(context.review_scope.files[0].patch, /Authentication\.py/);
+  if (filename === "Adapter.py") {
+    const patch = context.review_scope.files[0].patch;
+    assert.doesNotMatch(patch, /diff --git|Adapter\.py/);
+    assert.match(patch, /^new file mode \d+\nindex .+\n@@/);
+    assert.equal(patch.split("+result = validated_input\n").length - 1, 150);
+  }
   if (filename === "Oversized.txt")
     assert.deepEqual(context.review_scope.unavailable_diffs, [filename]);
   if (filename === "LegacyTail.txt") {
@@ -204,11 +243,38 @@ function CheckPacket(root, scripts, context, complete) {
     path.join(root, "ReviewInput/Context.json"),
     JSON.stringify(context),
   );
-  execFileSync(
-    "node",
-    [path.join(scripts, "Scoped/BuildScoped.cjs"), context.bundle.sha256],
-    { cwd: root, stdio: "pipe" },
-  );
+  if (
+    process.platform !== "win32" &&
+    ["Adapter.py", "Request.py"].includes(filename)
+  ) {
+    execFileSync("python3", [path.join(scripts, "../RunModel.py")], {
+      cwd: root,
+      stdio: "pipe",
+      timeout: 30000,
+      env: {
+        ...process.env,
+        PATH: root + path.delimiter + process.env.PATH,
+        GITHUB_RUN_ID: "1",
+        GITHUB_RUN_ATTEMPT: "1",
+        REVIEW_BUDGET_CENTS: "120",
+        KIT_SCOPED_CASE: "success",
+        CODEX_AUTH_JSON: JSON.stringify({
+          auth_mode: "chatgpt",
+          tokens: { refresh_token: "offline-fixture" },
+        }),
+      },
+    });
+    const usage = JSON.parse(
+      fs.readFileSync(path.join(root, "ReviewUsage/Usage.json")),
+    );
+    assert.equal(usage.attempts.length, 1);
+    assert.equal(usage.execution_status, "success");
+  } else
+    execFileSync(
+      "node",
+      [path.join(scripts, "Scoped/BuildScoped.cjs"), context.bundle.sha256],
+      { cwd: root, stdio: "pipe" },
+    );
   const prompt = fs.readFileSync(
     path.join(root, "ReviewInput/Prompt.txt"),
     "utf8",
@@ -220,6 +286,10 @@ function CheckPacket(root, scripts, context, complete) {
   );
   assert.ok(Buffer.byteLength(prompt) <= 1000000);
   if (context.review_scope.budget.can_run) {
+    assert.match(
+      prompt.split("Trusted repository policy snapshots follow:")[0],
+      /Merge authority is outside code review/,
+    );
     assert.equal(
       packet.referenced_evidence.complete,
       context.body.includes("[") ? complete : true,
@@ -259,6 +329,7 @@ function CheckPacket(root, scripts, context, complete) {
     );
   }
   for (const name of [
+    "ReviewAuth",
     "ReviewInput",
     "ReviewCoverage",
     "ReviewUsage",
