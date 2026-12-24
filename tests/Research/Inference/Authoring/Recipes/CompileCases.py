@@ -41,10 +41,19 @@ KCompileCases: tuple[tuple[str, dict[str, float]], ...] = (
     ("extrude-offset-start", {"offset_mm": -7, "depth_mm": 12}),
     ("extrude-thin", {"length_mm": 37, "thickness_mm": 3}),
     ("extrude-up-to", {"plane_z_mm": 40, "diameter_mm": 8}),
+    ("extrude-up-to", {"plane_z_mm": 30, "diameter_mm": 19.124}),
+    ("extrude-up-to", {"plane_z_mm": 30, "diameter_mm": 19.261}),
+    ("extrude-up-to", {"plane_z_mm": 30, "diameter_mm": 19.672}),
     ("revolve-two-direction", {"angle1_deg": 135, "angle2_deg": 60}),
     ("revolve-midplane", {"angle_deg": 120}),
     ("revolve-thin", {"radius_mm": 13, "thickness_mm": 3}),
     ("revolve-cut", {"inner_radius_mm": 7, "height_mm": 3}),
+    ("revolve-cut", {"height_mm": 2.7535}),
+    ("revolve-cut", {"height_mm": 2.0959}),
+    ("revolve-cut", {"height_mm": 2.4795}),
+    ("revolve-cut", {"height_mm": 2.9727}),
+    ("revolve-cut", {"height_mm": 0.0001}),
+    ("revolve-cut", {"height_mm": 9.9999}),
 )
 
 # malformed inputs must fail at compilation rather than becoming native application requests
