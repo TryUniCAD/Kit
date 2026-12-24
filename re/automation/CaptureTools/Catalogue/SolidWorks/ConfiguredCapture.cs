@@ -20,9 +20,10 @@ public sealed partial class SolidWorksCapture
 
     double ConfiguredValue(string recipe, string parameter, double fallback)
     {
+        object ConfiguredParameterValue;
         if (configuredCase == null || (string)configuredCase["recipe"] != recipe
-            || !configuredParams.ContainsKey(parameter)) return fallback;
-        double value=Convert.ToDouble(configuredParams[parameter]);
+            || !configuredParams.TryGetValue(parameter,out ConfiguredParameterValue)) return fallback;
+        double value=Convert.ToDouble(ConfiguredParameterValue);
         return parameter == "angle_deg" ? value*Math.PI/180 : value*.001;
     }
 
