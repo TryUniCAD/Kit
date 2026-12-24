@@ -7,7 +7,10 @@ Either may explicitly authorize agent queue enrollment, auto-merge, or merging.
 Agents must verify the requester's GitHub identity.
 Other administrators must have verified current GitHub `admin` permission.
 
-The [agent rules](../../../AGENTS.md) and [repository skill](../../../.agents/skills/standard-pr-practice/SKILL.md#administrator-requested-merges) define this authority.
+The [agent rules](../../../AGENTS.md) and [repository skill](../../../.agents/skills/standard-pr-practice/SKILL.md#explicit-merge-requests) define this authority.
+
+A later rule also accepts explicit requests from other users with verified repository merge permission.
+See [merge permission authorization](MergePermissionAuthorization.md).
 
 ## Limits
 
