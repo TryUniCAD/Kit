@@ -111,7 +111,7 @@ public static class ReferenceOwner
     {
         if(ExpectedHash==null || !System.Text.RegularExpressions.Regex.IsMatch(ExpectedHash,"\\A[0-9a-f]{64}\\z"))
             throw new InvalidOperationException("Lifetime settings digest is invalid");
-        byte[] Raw=ReadBounded(Path.Combine(Output,Phase+"-lifetime-settings.json"),16384);
+        byte[] Raw=ReadBounded(SketchOutputPaths.Child(Output,Phase+"-lifetime-settings.json"),16384);
         if(Hash(Raw)!=ExpectedHash) throw new InvalidOperationException("Lifetime settings digest changed");
         var Json=new JavaScriptSerializer();
         var Settings=Json.DeserializeObject(Encoding.UTF8.GetString(Raw)) as Dictionary<string,object>;
@@ -126,12 +126,12 @@ public static class ReferenceOwner
         var Samples=Settings["nominal_sample_seconds"] as object[]; int[] Expected={0,5,10,20,30,45,60,90,120,150,180};
         if(Samples==null || Samples.Length!=Expected.Length) throw new InvalidOperationException("Lifetime observation schedule changed");
         for(int Index=0;Index<Expected.Length;Index++) if(!Object.Equals(Samples[Index],Expected[Index])) throw new InvalidOperationException("Lifetime observation timing changed");
-        var Receipt=Json.DeserializeObject(Encoding.UTF8.GetString(ReadBounded(Path.Combine(Output,"SourceReceipt.json"),4*1024*1024))) as Dictionary<string,object>;
+        var Receipt=Json.DeserializeObject(Encoding.UTF8.GetString(ReadBounded(SketchOutputPaths.Child(Output,"SourceReceipt.json"),4*1024*1024))) as Dictionary<string,object>;
         object BoundRevisionValue;
         object BoundManifestValue;
         if(Receipt==null || !Receipt.TryGetValue("source_revision",out BoundRevisionValue) || !Receipt.TryGetValue("manifest_sha256",out BoundManifestValue) ||
             !Object.Equals(Settings["source_revision"],BoundRevisionValue) || !Object.Equals(Settings["manifest_sha256"],BoundManifestValue) ||
-            !Object.Equals(Settings["source_receipt_sha256"],Hash(ReadBounded(Path.Combine(Output,"SourceReceipt.json"),4*1024*1024))) ||
+            !Object.Equals(Settings["source_receipt_sha256"],Hash(ReadBounded(SketchOutputPaths.Child(Output,"SourceReceipt.json"),4*1024*1024))) ||
             !Object.Equals(Settings["manifest_sha256"],Hash(ReadBounded(Manifest,4*1024*1024))))
             throw new InvalidOperationException("Lifetime settings do not bind this exact source and manifest");
     }
@@ -301,7 +301,7 @@ public static class ReferenceOwner
                 try { Marshal.FinalReleaseComObject(Application); } catch(Exception Error) { Errors.Add(Error.ToString()); }
             }
             Directory.CreateDirectory(Output);
-            using(var Stream=new FileStream(Path.Combine(Output,Phase+"-native.json"),FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
+            using(var Stream=new FileStream(SketchOutputPaths.Child(Output,Phase+"-native.json"),FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
                 byte[] Raw=new UTF8Encoding(false).GetBytes(new JavaScriptSerializer().Serialize(Record)+"\n");
                 Stream.Write(Raw,0,Raw.Length); Stream.Flush(true);
             }
