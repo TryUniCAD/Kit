@@ -1,4 +1,7 @@
 from types import MappingProxyType
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Patterns.PatOnlyField import (
+    PatOnlyField,
+)
 
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBodyRules import (
     SavedBodyRules,
@@ -193,7 +196,12 @@ KBodyFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=(NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+                BodyValue=(
+                    PatOnlyField(
+                        NativeField("Embed", "f548", "rf.suObArray"),
+                        "alternate moAtomFeature_c Branch",
+                    ),
+                ),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",

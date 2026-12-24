@@ -12,6 +12,11 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedSchemas
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedVirtuals import (
     KResolvedVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Patterns.PatLayouts import (
+    KPatFields,
+    KPatSchemas,
+    KPatVirtuals,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayouts import (
     KSavedAuxTypes,
     KSavedLayouts,
@@ -30,6 +35,7 @@ def MakeResolvedCtx(
     LinkContext: Mapping[str, int],
     UsageValue: BodyUsage | None,
     *,
+    PartPattern: bool = False,
     ReadSource: bool = False,
 ) -> BodyContext:
     UsageValue = NewBodyUsage(VersionValue, UsageValue)
@@ -57,14 +63,30 @@ def MakeResolvedCtx(
         )
     return BodyContext(
         VersionValue,
-        KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts,
-        KResolvedVirtuals | KSavedVirtuals if ReadSource else KResolvedVirtuals,
         (
-            KResolvedSchemas | KSavedSchemas | KSavedAuxTypes
-            if ReadSource
-            else KResolvedSchemas
+            KResolvedLayouts | KPatFields
+            if PartPattern
+            else KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts
+        ),
+        (
+            KResolvedVirtuals | KPatVirtuals
+            if PartPattern
+            else KResolvedVirtuals | KSavedVirtuals if ReadSource else KResolvedVirtuals
+        ),
+        (
+            KResolvedSchemas | KPatSchemas
+            if PartPattern
+            else (
+                KResolvedSchemas | KSavedSchemas | KSavedAuxTypes
+                if ReadSource
+                else KResolvedSchemas
+            )
         ),
         UsageValue,
-        FlagsValue={**LinkContext, "resolved_saved_layout": int(ReadSource)},
+        FlagsValue={
+            **LinkContext,
+            "resolved_saved_layout": int(ReadSource or PartPattern),
+            "part_local_pattern": int(PartPattern),
+        },
         PartRootValue=OwnerValue,
     )

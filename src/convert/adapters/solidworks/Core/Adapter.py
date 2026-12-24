@@ -1,4 +1,16 @@
 from __future__ import annotations as Annotations
+from convert.adapters.solidworks.Core.TypedResolved.Patterns.Cold.ApplyColdPat import (
+    ApplyColdPat,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Patterns.Cold.ColdPatError import (
+    ColdPatError,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Patterns.Cold.ColdPatPart import (
+    ColdPatPart,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Patterns.Cold.TryColdPat import (
+    TryColdPat,
+)
 from convert.adapters.solidworks.Core.LengthAttrs import LengthAttrs
 from convert.adapters.solidworks.Core.Dimensions.RuleContext import RuleContext
 from convert.adapters.solidworks.Core.Dimensions.CountValue import CountValue
@@ -384,11 +396,36 @@ def ReadNativePart(
     *,
     ModelValue: NativeModel | None = None,
 ) -> CadDoc:
-    Model = (
-        NativePartModel(Archive, Settings.configuration)
-        if ModelValue is None
-        else ModelValue
+    BaseValue = (
+        DecodePartBase(Archive, Settings.configuration) if ModelValue is None else None
     )
+    Model = BaseValue[0] if BaseValue is not None else ModelValue
+    if Model is None:
+        raise ValueError("SOLIDWORKS part read has no native model")
+    PatternInput = TryColdPat(Archive, Model, Settings, KPartBodyId)
+    if PatternInput is not None:
+        try:
+            return ReadPartDoc(
+                Instance, Archive, DataValue, Label, Settings, *PatternInput
+            )
+        except ColdPatError:
+            if Settings.strict:
+                raise
+    if BaseValue is not None:
+        Model = RefinePartModel(Archive, *BaseValue)
+    return ReadPartDoc(Instance, Archive, DataValue, Label, Settings, Model, None)
+
+
+# the pattern and ordinary readers share geometry and document construction
+def ReadPartDoc(
+    Instance: SldprtAdapter,
+    Archive: SldprtArchive,
+    DataValue: bytes,
+    Label: str,
+    Settings: ReadOptions,
+    Model: NativeModel,
+    PatternValue: ColdPatPart | None,
+) -> CadDoc:
     ConfigValues = Configurations(Model, Settings.configuration)
     UnresolvedTargets: list[Mapping[str, object]] = []
     ParamValues = Parameters(Model, UnresolvedTargets)
@@ -398,7 +435,13 @@ def ReadNativePart(
     SelectValues = Selections(Model)
     TimeValues = Timeline(Model, SelectValues)
     Payloads, PayloadDiags, ColdBrep = PartBrepData(
-        Archive, Model, Settings, SketchValues
+        Archive,
+        Model,
+        Settings,
+        SketchValues,
+        PatternBrep=(
+            PatternValue.GeometryValue.BrepValue if PatternValue is not None else None
+        ),
     )
     BrepValue, LocalOwner, LocalDiag, ActivePart = SelectPartBrep(
         Archive,
@@ -551,10 +594,33 @@ def ReadNativePart(
         ),
         units=UnitSystem.MILLIMETER,
     )
-    DocValue = ProjectPartDoc(DocValue, Model, Archive, Payloads, Settings)
-    DocValue.assert_valid()
+    DocValue = FinishPartDoc(
+        DocValue, Model, Archive, Payloads, Settings, PatternValue, ColdBrep
+    )
     ValidateSource(Label, False)
     return RetainSource(WithPartProps(DocValue, Archive), DataValue)
+
+
+# verified pattern history owns both geometry reads and reads that request only design data
+def FinishPartDoc(
+    DocValue: CadDoc,
+    Model: NativeModel,
+    Archive: SldprtArchive,
+    Payloads: tuple[BrepPayload, ...],
+    Settings: ReadOptions,
+    PatternValue: ColdPatPart | None,
+    ColdBrep: BrepModel | None,
+) -> CadDoc:
+    if PatternValue is not None:
+        if (
+            Settings.include_brep
+            and ColdBrep is not PatternValue.GeometryValue.BrepValue
+        ):
+            raise ColdPatError()
+        return ApplyColdPat(DocValue, PatternValue)
+    DocValue = ProjectPartDoc(DocValue, Model, Archive, Payloads, Settings)
+    DocValue.assert_valid()
+    return DocValue
 
 
 # physical and derived solids share one selection before the part body receives provenance
@@ -609,6 +675,8 @@ def PartBrepData(
     Model: NativeModel,
     Settings: ReadOptions,
     SketchValues: tuple[SketchData, ...],
+    *,
+    PatternBrep: BrepModel | None = None,
 ) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], BrepModel | None]:
     ColdBrep = None
     if (
@@ -616,7 +684,7 @@ def PartBrepData(
         and not Settings.extract_raw_brep
         and not any(KCacheStation.fullmatch(Record.name) for Record in Archive.records)
     ):
-        ColdBrep = ColdPrism(Model, KPartBodyId)
+        ColdBrep = PatternBrep or ColdPrism(Model, KPartBodyId)
         if ColdBrep is None:
             ColdBrep = ColdRectangle(Archive, Model, SketchValues, KPartBodyId)
     Payloads, Diagnostics = BrepPayloads(
@@ -2308,7 +2376,9 @@ def HasTwoBodyScope(ConfigData: bytes, Resolved: bytes, Generation: int | None) 
 
 
 # this definition exists because focused behavior needs one stable owner
-def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeModel:
+def DecodePartBase(
+    Archive: SldprtArchive, Requested: str | None
+) -> tuple[NativeModel, bytes, bytes, str, str]:
     Keywords = Archive.require(KeywordsStream)
     Lanes = {
         int(Match.group(1)): NameValue
@@ -2357,6 +2427,23 @@ def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeMode
         configuration_stream=ConfigStream,
         Display=ParseDisplay(Archive.get(KInformationStream) or b""),
     )
+    return Model, ConfigData, Resolved, ConfigStream, SelectedStream
+
+
+# ordinary callers retain the complete native refinement path
+def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeModel:
+    return RefinePartModel(Archive, *DecodePartBase(Archive, Requested))
+
+
+# pattern admission runs before ordinary native refinement
+def RefinePartModel(
+    Archive: SldprtArchive,
+    Model: NativeModel,
+    ConfigData: bytes,
+    Resolved: bytes,
+    ConfigStream: str,
+    SelectedStream: str,
+) -> NativeModel:
     if SelectedStream == KitResolvedStream:
         return Model
 
