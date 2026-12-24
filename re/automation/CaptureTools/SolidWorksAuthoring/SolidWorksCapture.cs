@@ -59,7 +59,7 @@ public sealed partial class SolidWorksCapture
 
     static double[] CheckedSection(double[] section, string name)
     {
-        if (section == null || section.Length <= 4 || section[0] != 0)
+        if (section == null || section.Length <= 4 || !section[0].Equals(0d))
             throw new InvalidOperationException("Section properties for " + name + ": " +
                 (section == null ? "null" : section.Length == 0 ? "empty" : section[0].ToString()));
         for (int index = 1; index <= 4; index++)
