@@ -15,9 +15,17 @@ function ScopeEntry(file, patch, allowance, remaining) {
     truncated: end < patch.length,
   };
   while (true) {
-    entry.patch = new TextDecoder("utf-8", { fatal: true }).decode(
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(
       patch.subarray(0, end),
     );
+    const hunk = text.indexOf("\n@@ ");
+    entry.patch =
+      file.previous_filename || hunk < 0
+        ? text
+        : text
+            .slice(0, hunk + 1)
+            .replace(/^(?:diff --git |--- |\+\+\+ )[^\n]*\n/gm, "") +
+          text.slice(hunk + 1);
     entry.assessed_bytes = end;
     entry.truncated = end < patch.length;
     if (!end || Buffer.byteLength(JSON.stringify(entry)) <= remaining) break;

@@ -67,6 +67,7 @@ try {
   git(["mv", "Authentication.py", "Boundary.py"]);
   write("Boundary.py", "unchanged = True\nchanged = True\n");
   write(".github/workflows/Build.yml", "name: Build\n");
+  write(".github/scripts/Review/Prompt.md", "Assess the changed contract.\n");
   write("Request.py", "authorize(request)\n");
   write("Authors.md", "Project contributors\n");
   write("SourceTwo.py", "second\n".repeat(20000));

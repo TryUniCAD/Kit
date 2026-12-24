@@ -7,6 +7,7 @@ The same rules apply to new PRs and explicit reassessments.
 
 The [collector](../../../../.github/scripts/Review/Bundle/Scoped/ScopeDiff.cjs) checks both names of a rename.
 Workflow, action, automation script, migration and access control paths can trigger medium reasoning.
+This includes the Markdown prompts that control the reviewer.
 Changes to authorization or credential handling in selected source lines can also trigger it.
 Ordinary prose and the PR description do not raise effort. These signals can miss unfamiliar
 names or code outside the selected excerpts. The verification table records the actual setting and truncation count.
@@ -14,6 +15,8 @@ names or code outside the selected excerpts. The verification table records the 
 At current settings, source and workflow changes can use up to 120,000 encoded diff bytes.
 Ordinary text uses at most 36,000 of those bytes. The collector reserves up to 2,048 bytes
 for each subsequent source file while room remains. Large files can still be partial.
+Each excerpt names its file once. The collector removes repeated path headers before
+the first hunk, preserving mode information, hunk locations, content and rename headers.
 The prompt shares unchanged planning text when that saves space. The manifest retains
 both original snapshots and preflight still counts their full size.
 

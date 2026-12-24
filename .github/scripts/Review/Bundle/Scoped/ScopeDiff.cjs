@@ -4,9 +4,10 @@ const { SourcePath } = require("./ScopeMaterial.cjs");
 
 function RiskLevel(file) {
   for (const name of [file.filename, file.previous_filename || ""]) {
+    if (/^\.github\/(workflows|actions|scripts)\//i.test(name)) return 5;
     if (/\.(md|rst|txt)$/i.test(name)) continue;
     if (
-      /^\.github\/(workflows|actions|scripts)\/|auth(?!or(?:s|ship)?(?:[./_-]|$))|credential|secret|password|token(?!iz)|security|permission|privilege|migration|workflow|sign[-_]?in|login/i.test(
+      /auth(?!or(?:s|ship)?(?:[./_-]|$))|credential|secret|password|token(?!iz)|security|permission|privilege|migration|workflow|sign[-_]?in|login/i.test(
         name,
       )
     )

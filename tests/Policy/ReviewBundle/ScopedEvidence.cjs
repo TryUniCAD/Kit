@@ -11,6 +11,7 @@ function CheckEvidence(root, scripts, request) {
     ["Request.py", "permission check in ordinary source", true],
     ["Boundary.py", "renamed authentication code", true],
     [".github/workflows/Build.yml", "build change", true],
+    [".github/scripts/Review/Prompt.md", "review instructions", true],
     ["Security.py", "scope\n".repeat(500) + "required acceptance at end", true],
     ["Security.py", "scope".repeat(5000), false],
     ["Security.py", "minimum allowance preflight", false],
@@ -105,6 +106,7 @@ function CheckEvidence(root, scripts, request) {
         "Request.py",
         "Boundary.py",
         ".github/workflows/Build.yml",
+        ".github/scripts/Review/Prompt.md",
       ].includes(entry.path),
     );
     assert.equal(result.context.review_scope.high_risk, sensitive);
@@ -194,6 +196,14 @@ function PrepareEvidence(root, scripts, request, filename, body) {
 
 function CheckPacket(root, scripts, context, complete) {
   const filename = context.files[0].path;
+  if (filename === "Boundary.py")
+    assert.match(context.review_scope.files[0].patch, /Authentication\.py/);
+  if (filename === "Adapter.py") {
+    const patch = context.review_scope.files[0].patch;
+    assert.doesNotMatch(patch, /diff --git|Adapter\.py/);
+    assert.match(patch, /^new file mode \d+\nindex .+\n@@/);
+    assert.equal(patch.split("+result = validated_input\n").length - 1, 150);
+  }
   if (filename === "Oversized.txt")
     assert.deepEqual(context.review_scope.unavailable_diffs, [filename]);
   if (filename === "LegacyTail.txt") {
