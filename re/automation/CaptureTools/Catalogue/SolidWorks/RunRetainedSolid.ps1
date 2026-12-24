@@ -21,6 +21,7 @@ $Interop=Get-Item -LiteralPath $InteropAssembly
 $Native=Get-Process -Id $OwnedPid
 if ($Native.HasExited -or $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -ne $OwnedCreated) { throw "Owned application lifetime changed" }
 $WebExtensions=Join-Path ([Runtime.InteropServices.RuntimeEnvironment]::GetRuntimeDirectory()) 'System.Web.Extensions.dll'
+Add-Type -Path (Join-Path $PSScriptRoot 'AttachDiagnostics.cs') -ReferencedAssemblies @('System.Core.dll',$WebExtensions)
 Add-Type -Path $Interop.FullName
 $Constants=Join-Path (Split-Path $Interop.FullName) 'SolidWorks.Interop.swconst.dll'; Add-Type -Path $Constants
 $ProgramSources=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Programs') -Filter '*.cs' -File -Recurse | Sort-Object FullName | ForEach-Object FullName)
@@ -29,7 +30,8 @@ Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring/SolidWorks
 $Application=$null
 try {
     if ($Native.HasExited -or $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -ne $OwnedCreated) { throw "Owned application lifetime changed before attachment" }
-    $Application=[SolidOwner]::AttachOwned($Native,$Executable.FullName,120)
+    $AttachWatch=[AttachDiagnostics]::new($Native,(Join-Path $SessionDirectory 'AttachDiagnostics.jsonl'),$Nonce,$Phase)
+    $Application=[SolidOwner]::AttachOwned($Native,$Executable.FullName,120,$AttachWatch.Callback)
     if ($Native.HasExited -or $Native.StartTime.ToUniversalTime().ToFileTimeUtc() -ne $OwnedCreated) { throw "Owned application lifetime changed after attachment" }
     $Attached=@{ pid=$OwnedPid; nonce=$Nonce; created=$Native.StartTime.ToUniversalTime().ToFileTimeUtc() }
     $MarkerPath=Join-Path $SessionDirectory 'Attached.json'
