@@ -24,7 +24,17 @@ The old limit compared the exact length with `GetLength` to 0.000001 mm. `GetLen
 
 ## Evidence
 
-RESULTS
+All 199 frozen recipes except the reserved one were replayed.
+
+| Reader | Checks | `read` | `qualified` | `partial` |
+| --- | --- | ---: | ---: | ---: |
+| Live | Live | 114 | 66 | 19 |
+| Live | New | 114 | 66 | 19 |
+| New | New | 126 | 66 | 7 |
+
+No recipe or field got worse. With the live reader only the reason of three pattern holds changes.
+
+One value was changed at a time in saves of five recipes: end points of 3D lines, points of parabolas, the pattern count, and relation operands of the circular pattern. The check held each one. A changed relation operand in a parabola or 3D sketch save goes unnoticed, because no relation list is compared there.
 
 ## Limits
 
