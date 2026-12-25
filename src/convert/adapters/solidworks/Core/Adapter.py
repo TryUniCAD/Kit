@@ -198,6 +198,9 @@ from convert.adapters.solidworks.Core.TypedResolved.OriginOwner import (
     BindOrigin,
     OriginOwner,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Sketches.WithSketchRefs import (
+    WithSketchRefs,
+)
 from convert.adapters.solidworks.Core.TypedResolved.TypedProvenance import (
     TypedProvenance,
 )
@@ -2397,8 +2400,11 @@ def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeMode
         Generation,
         Archive.get(ConfigStream + "-ModelHeader"),
     )
-    Decoded = ReadCutArchive(
-        Ordinary, ConfigData, Resolved, Generation, ConfigStream, SelectedStream
+    Decoded = WithSketchRefs(
+        ReadCutArchive(
+            Ordinary, ConfigData, Resolved, Generation, ConfigStream, SelectedStream
+        ),
+        Archive,
     )
     if Decoded.cut_source is not None or not HasTwoBodyScope(
         ConfigData, Resolved, Generation
@@ -3753,7 +3759,9 @@ def RuleContextA(
         ParamIds,
         tuple(MarkerValues),
         tuple(
-            Entity for Entity in MarkerValues if isinstance(Entity.geometry, CircleGeom)
+            Entity
+            for Entity in MarkerValues
+            if isinstance(Entity.geometry, (ArcGeom, CircleGeom))
         ),
         ProfileLines,
     )
