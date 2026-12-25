@@ -406,11 +406,21 @@ jobs:
       - *AuditSource
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 8
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: "1"
+          GIT_HTTP_LOW_SPEED_TIME: "120"
         with:
           persist-credentials: false
           fetch-depth: 0
-          filter: blob:none
           ref: ${{ env.AuditSha }}
+
+      - name: Verify the full shard checkout
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$AuditSha"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          test "$(git config --default full --get remote.origin.partialclonefilter)" = full
 
       - name: Set up uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0

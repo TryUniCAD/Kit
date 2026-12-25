@@ -231,3 +231,5 @@ flowchart LR
   PolicySentryStdlibBackport["PolicySentryStdlibBackport: Strict JSON backport for policy-sentry scanner dependency"]
   ReviewerVerdictReasons["ReviewerVerdictReasons: Harden review execution and explain every verdict"]
   ReviewerOpening["ReviewerOpening: Review new pull requests independently of merge authority"]
+  ReviewerTenSlots["ReviewerTenSlots: Prepare ten independent reviewer slots and verify assessment outcomes"]
+  ReviewerConcurrency --> ReviewerTenSlots

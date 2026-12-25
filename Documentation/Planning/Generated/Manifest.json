@@ -1,9 +1,9 @@
 {
-  "MainRevision": "33792c40b295b96203aa8bff2c460995d7cc0b28",
-  "ObservedOn": "2026-12-24",
+  "MainRevision": "c987608ce0323c24e62552434e93b109dfd39fe1",
+  "ObservedOn": "2026-12-25",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "782ec570ee9043a09ed1a7469d0973805dfcf4593b1cd4a7b7e1f8965e1d77fe",
-    "Documentation/Planning/PullRequests.json": "3a5ab54892f4e02359c407779b4c8d334171df190015341c159768984e942871",
+    "Documentation/Planning/Links.json": "26fb4f4128043c1d34e9466fed69243c0fa868f86cc560a4edf50a44268a435e",
+    "Documentation/Planning/PullRequests.json": "54fbf41519e971d454eb7535eb9f45cbf3339c73cfb1d89ef49651d9b371463e",
     "Documentation/Planning/SdkScopes.json": "7f15f5b54276724d664c5f61d353b7208641417290d9a98dc1a020a3373c3a7f",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
     "Documentation/Maintenance/ConversionBacklog.md": "5bbd8553038e8aec36495d03752d7e66af34c75c7caa5446e56bffb65f6a31c4",
@@ -20,10 +20,10 @@
     "Documentation/Planning/Generated/BoardSourceMap.json": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
     "Documentation/Planning/Generated/Board.css": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
   },
-  "ParentTasks": 129,
+  "ParentTasks": 130,
   "RegisterRows": 90,
   "Scopes": 4580,
-  "OpenPullRequests": 51,
-  "DeliveryRecords": 234,
+  "OpenPullRequests": 69,
+  "DeliveryRecords": 253,
   "ProseClaims": 112
 }

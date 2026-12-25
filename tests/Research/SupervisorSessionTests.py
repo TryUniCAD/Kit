@@ -21,36 +21,54 @@ def CheckOutcomes() -> None:
                 FixtureJob(
                     "outcome:complete",
                     "fixture.decode",
+                    lease_seconds=30,
                     inputs={"evidence": "evidence:one"},
                     options={"mode": "complete", "records": {"count": 7}},
                 ),
                 FixtureJob(
                     "outcome:rejected",
                     "fixture.other",
+                    lease_seconds=30,
                     options={"mode": "complete", "outcome": "rejected"},
                 ),
                 FixtureJob(
                     "outcome:invalid",
                     "fixture.decode",
+                    lease_seconds=30,
                     max_attempts=1,
                     options={"mode": "invalid"},
                 ),
                 FixtureJob(
                     "outcome:schema",
                     "fixture.decode",
+                    lease_seconds=30,
                     max_attempts=1,
                     options={"mode": "complete", "records": {"count": "many"}},
                 ),
                 FixtureJob(
-                    "outcome:crash", "fixture.decode", options={"mode": "crash"}
+                    "outcome:crash",
+                    "fixture.decode",
+                    lease_seconds=30,
+                    options={"mode": "crash"},
                 ),
                 FixtureJob("outcome:unpooled", "fixture.unpooled"),
             ]
         )
-        Events = Harness.RunIdle(IdleSeconds=4)
-        Summary = JsonCodec.loads(JsonCodec.dumps(Events[-1]))["summary"]
-        assert Summary["started"] == 6, Events
-        assert Summary["finished"] == {"completed": 1, "rejected": 1, "retry": 4}
+        Events = JsonCodec.loads(JsonCodec.dumps(Harness.RunIdle(IdleSeconds=4)))
+        Summary = Events[-1]["summary"]
+        Outcomes = "\n".join(
+            f"{Event['job']} #{Event['attempt']} {Event['outcome']} "
+            + f"stale={Event['stale']} {Event['reason']}"
+            for Event in Events
+            if Event.get("event") == "finished"
+        )
+        assert Summary["started"] == 6, Outcomes
+        assert Summary["stale"] == 0, Outcomes
+        assert Summary["finished"] == {
+            "completed": 1,
+            "rejected": 1,
+            "retry": 4,
+        }, Outcomes
         AssertReceipt(Harness)
         AssertFailures(Harness)
         StatePath = RootPath / "SupervisorState"

@@ -95,6 +95,10 @@ Create each credential through a separate login; copying one login into several 
 Persist each refreshed login only to its selected environment secret.
 Raise capacity only after every enabled slot has its own validated login.
 All sessions still share the account usage limits.
+For [ten concurrent reviews](../Changes/Review/Runtime/TenReviewSlots.md), verify independent sign-ins for slots 01 through 10 before setting `ACCOUNT_REVIEW_CAPACITY` to `10`.
+Check each slot's assessment and credential persistence. A green persistence step alone cannot confirm a usable login.
+Set the variable to `1` to route new admissions to the dedicated single login while repairing numbered sessions.
+Requests that already selected a slot keep their original assignment.
 See [independent slot verification](../Changes/Review/Runtime/IndependentAccountSlots.md).
 It retains the lock through native publication and rechecks existing reports after acquisition.
 Queued reloads preserve [handled receipt reuse](../Changes/Review/QueuedReceiptReuse.md) while rechecking live comment authorization; initial admission still refuses handled requests.
