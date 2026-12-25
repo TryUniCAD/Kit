@@ -192,10 +192,15 @@ def rejected(args):
     records = case.records()
     require([(r['outcome'], r['level'], r['attempt'], r['retries']) for r in records] == [('rejected', 1, 1, 0), ('rejected', 2, 2, 1)]
             and case.count() == 2, 'wrong rejected records')
-    text = run([*PYTHON, str(args.dispatcher.with_name('RepairUsage.py')), '--repairs', str(case.target / 'Repairs'),
-                '--gap-report', str(case.store / 'GapProgress.json') if (case.store / 'GapProgress.json').is_file() else str(status_report(case))])
-    require('2 recorded runs, 0 older runs' in text, text)
-    return 'rejected proposals escalate once, stop at the attempt limit and are never double counted'
+    status = case.store / 'GapProgress.json'
+    summary = [*PYTHON, str(args.dispatcher.with_name('RepairUsage.py')), '--repairs', str(case.target / 'Repairs'),
+               '--gap-report', str(status if status.is_file() else status_report(case))]
+    text = run(summary)
+    require('2 recorded runs, 0 runs without a record' in text, text)
+    max((case.target / 'Repairs/Usage').glob('*.json')).unlink()
+    text = run(summary)
+    require('1 recorded runs, 1 runs without a record' in text, text)
+    return 'rejected proposals escalate once, stop at the attempt limit and are never double counted; a lost record is recovered from its log'
 
 
 def status_report(case):
