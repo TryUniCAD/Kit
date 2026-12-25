@@ -19,6 +19,9 @@ circular saves stayed partial. Native negative controls remain outstanding.
 
 ## Linear spacing and relation holds
 
+The linear hold is replaced by a [comparison with native truth](LinearPatternRelationCheck.md). A reader without
+the relations is still held as described here.
+
 The spacing result remains visible under `fields.spacing_mm`. The recipe
 stays partial until the reader establishes the pattern subtype and operand
 bindings. Both positive patterns and the independent sketches can require

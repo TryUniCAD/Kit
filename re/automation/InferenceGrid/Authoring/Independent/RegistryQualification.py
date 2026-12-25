@@ -1078,7 +1078,6 @@ def PatternRelationHold():
     return dict(status="held", reason="pattern subtype and decoded operand bindings are unverified")
 
 
-# every native pattern relation needs one decoded linear relation on the same two circles, placed by its own direction, step and multiplier
 def LinearPatternRelation(reports, snapshot):
     count = 0
     try:
