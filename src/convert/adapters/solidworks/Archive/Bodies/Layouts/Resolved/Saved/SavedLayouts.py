@@ -47,13 +47,13 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidSche
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidVirtuals import (
     KSolidVirtuals,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedThreadFields import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Threads.SavedThreadFields import (
     KSavedThreadFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.ThreadSchemas import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Threads.ThreadSchemas import (
     KThreadSchemas,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.ThreadVirtuals import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Threads.ThreadVirtuals import (
     KThreadVirtuals,
 )
 

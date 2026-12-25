@@ -21,7 +21,7 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedVirtual
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.ConfigFolderFields import (
     KConfigFolderFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.ConfigThreadFields import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Threads.ConfigThreadFields import (
     KThreadHolderFields,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedFaceFields import (

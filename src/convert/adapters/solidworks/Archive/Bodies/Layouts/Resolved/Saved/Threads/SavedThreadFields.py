@@ -6,30 +6,8 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedAnch
 )
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
-# a cylinder reference names its face and stores the axis that the loader reads after the wrapper
-KCylinderRefFields = (
-    *KAnchorContext,
-    NativeField("Node", "f58", "moCompFace_c"),
-    NativeField(
-        "Branch",
-        "",
-        BodyValue=(NativeField("Fail", "cylinder reference without a component face"),),
-        ModeValue="Expression",
-        ExpressionValue=(
-            "compare",
-            ("NotEq",),
-            ("class_of", ("lookup", ("scope",), ("literal", "f58"))),
-            ("literal", "moCompFace_c"),
-        ),
-    ),
-    *KRefWrapperTailFields,
-    NativeField("Scalar", "fb0", "f64"),
-    NativeField("Scalar", "fb8", "f64"),
-    NativeField("Scalar", "fc0", "f64"),
-    NativeField("Scalar", "fc8", "f64"),
-    NativeField("Embed", "fd0", "mgPoint_c.restore"),
-    NativeField("Embed", "fe8", "mgVector_c.restore"),
-    NativeField("Scalar", "f100", "f64"),
+# the axis mode is signed in the loader so values with the top bit set carry no axis point
+KCylinderAxis = (
     NativeField("Scalar", "axis_mode", "u16"),
     NativeField(
         "Branch",
@@ -60,38 +38,66 @@ KCylinderRefFields = (
     ),
 )
 
+# a cylinder reference names its face and stores the axis that the loader reads after the wrapper
+KCylinderRefFields = (
+    *KAnchorContext,
+    NativeField("Node", "f58", "moCompFace_c"),
+    NativeField(
+        "Branch",
+        "",
+        BodyValue=(NativeField("Fail", "cylinder reference without a component face"),),
+        ModeValue="Expression",
+        ExpressionValue=(
+            "compare",
+            ("NotEq",),
+            ("class_of", ("lookup", ("scope",), ("literal", "f58"))),
+            ("literal", "moCompFace_c"),
+        ),
+    ),
+    *KRefWrapperTailFields,
+    NativeField("Scalar", "fb0", "f64"),
+    NativeField("Scalar", "fb8", "f64"),
+    NativeField("Scalar", "fc0", "f64"),
+    NativeField("Scalar", "fc8", "f64"),
+    NativeField("Embed", "fd0", "mgPoint_c.restore"),
+    NativeField("Embed", "fe8", "mgVector_c.restore"),
+    NativeField("Scalar", "f100", "f64"),
+    *KCylinderAxis,
+)
+
 # thread placement repeats a transform an identity and a flag for each stored instance
+KThreadPlacements = (
+    NativeField(
+        "Repeat",
+        "transforms",
+        BodyValue=(NativeField("Embed", "transform", "mgXform_c.restore"),),
+        CountValue="instance_count",
+        ModeValue="Positive",
+    ),
+    NativeField(
+        "Repeat",
+        "instance_ids",
+        BodyValue=(NativeField("Node", "instance_id", "moCThreadInstanceId_c"),),
+        CountValue="instance_count",
+        ModeValue="Positive",
+    ),
+    NativeField(
+        "Repeat",
+        "instance_flags",
+        BodyValue=(NativeField("Scalar", "flag", "i32"),),
+        CountValue="instance_count",
+        ModeValue="Positive",
+    ),
+    NativeField("Embed", "f178", "mgVector_c.restore"),
+)
+
+# the placement block is absent when the record stores no instance
 KThreadInstances = (
     NativeField("Scalar", "instance_count", "i32"),
     NativeField(
         "Branch",
         "instance_count",
-        BodyValue=(
-            NativeField(
-                "Repeat",
-                "transforms",
-                BodyValue=(NativeField("Embed", "transform", "mgXform_c.restore"),),
-                CountValue="instance_count",
-                ModeValue="Positive",
-            ),
-            NativeField(
-                "Repeat",
-                "instance_ids",
-                BodyValue=(
-                    NativeField("Node", "instance_id", "moCThreadInstanceId_c"),
-                ),
-                CountValue="instance_count",
-                ModeValue="Positive",
-            ),
-            NativeField(
-                "Repeat",
-                "instance_flags",
-                BodyValue=(NativeField("Scalar", "flag", "i32"),),
-                CountValue="instance_count",
-                ModeValue="Positive",
-            ),
-            NativeField("Embed", "f178", "mgVector_c.restore"),
-        ),
+        BodyValue=KThreadPlacements,
         ModeValue="Nonzero",
     ),
 )
