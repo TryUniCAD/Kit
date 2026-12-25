@@ -60,7 +60,8 @@ def readers(folder, revision):
     edit(tree / CORE / 'Adapter.py', r'ExtrusionEndCondition\.MID_PLANE', 'ExtrusionEndCondition.UP_TO_FIRST')
     wrong = commit(tree, 'map the code to another value')
     Git(tree, 'checkout', '--quiet', '--detach', revision)
-    edit(tree / CORE / 'BossProjection.py', r'termination_code=EndData\["conditions"\]\[0\],', 'termination_code=0,')
+    edit(tree / CORE / 'Native.py', r'schema_code=Schema,\n        direction_code=EndData.direction_code if EndData else None,\n        termination_code=EndData.termination_code if EndData else None,\n        selection_offsets=\(\),',
+         'schema_code=Schema,\n        direction_code=None,\n        termination_code=None,\n        selection_offsets=(),')
     return tree, dict(removed=removed, failing=failing, wrong=wrong, stale=commit(tree, 'decode the code differently'))
 
 
