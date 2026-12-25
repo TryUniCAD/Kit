@@ -10,10 +10,12 @@ For every baseline and edit save, `RegistryQualification.LinearPatternRelation` 
 - the reader gives the same number of type 57 relations as SOLIDWORKS, and at least one
 - each native relation matches exactly one decoded relation on the same two circles
 - the decoded subtype is linear
-- multiplier × step × direction equals the native distance between the two centres within 1e-7 mm
+- the decoded direction and both native centres have three components
+- multiplier × step × direction equals the native distance between the two centres within 1e-7 mm in every component
 
 Any difference keeps the field held with its reason, and the recipe stays `partial`. The same comparison is used in
-structural replay. `sk-circular-pattern` and the independent sketches are still held.
+structural replay. `sk-circular-pattern` and the independent sketches use the
+[complete relation list](SketchStructureChecks.md) instead.
 
 ## Why the old expectation was wrong
 

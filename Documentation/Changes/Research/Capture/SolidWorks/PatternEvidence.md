@@ -5,10 +5,11 @@ in `negative_controls`. The investigator inventory reports their counts
 under `native_verified_controls` separately from `native_verified_cases`.
 Existing reports with only positive samples keep their previous shape.
 
-Structural replay includes the circular pattern's inch variant. The current
-reader cannot verify the pattern subtype and operands or establish a
-complete constraint inventory for negative controls. These fields therefore
-remain held even when all curve checks pass. The linear spacing learner
+Structural replay includes the circular pattern's inch variant. A reader
+that publishes no complete relation list cannot verify the pattern subtype
+and operands or the negative controls. These fields then remain held even
+when all curve checks pass. [Sketch structure checks](SketchStructureChecks.md)
+describes the comparison for a reader that does publish the list. The linear spacing learner
 still measures only its scalar.
 
 The findings CLI preserved positive-only output byte for byte and rejected
