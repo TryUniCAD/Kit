@@ -5,6 +5,7 @@ import json
 import itertools
 import math
 import os
+import re
 import sqlite3
 import subprocess
 import sys
@@ -19,6 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 ROLES = ("training_a", "training_b", "validation_a", "validation_b")
+EXPERIMENT = re.compile("[0-9a-f]{64}")
+RESERVED = re.compile("holdout|canary|v8|p05|revol", re.IGNORECASE)
 ADMISSION = "no eligible progress-qualified successor cohort"
 
 
@@ -58,6 +61,17 @@ def Publish(path, value):
         except PermissionError:
             time.sleep(0.5)
     os.replace(temporary, path)
+
+
+# another process may hold a shared queue file for a moment
+def ReadShared(path):
+    for attempt in range(20):
+        try:
+            return path.read_bytes()
+        except PermissionError:
+            if attempt == 19:
+                raise
+            time.sleep(0.05)
 
 
 # a checkout is trusted only at its pinned clean revision
@@ -400,6 +414,111 @@ def Next(db, scope, plans, held):
         if roles and len(batch) + len(roles) <= min(remaining, scope["settings"]["batch"]):
             batch += [(recipe, role, plan["cases"][role]) for role in roles]
     return batch
+
+
+# requests are read again before every batch so a withdrawn one starts nothing more
+def Experiments(scope):
+    from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    from Records import digest
+    settings = scope["settings"].get("experiments")
+    if settings is None:
+        return {}
+    Require(isinstance(settings, dict) and set(settings) == {"queue", "budget"} and isinstance(settings["queue"], str)
+            and Path(settings["queue"]).is_absolute() and type(settings["budget"]) is int and settings["budget"] > 0,
+            "invalid experiment settings")
+    requests = {}
+    for path in sorted((Path(settings["queue"]) / "Requests").glob("*.json")):
+        if not EXPERIMENT.fullmatch(path.stem):
+            continue
+        cases = {}
+        try:
+            request = json.loads(ReadShared(path))
+            Require(request["id"] == path.stem == digest({k: v for k, v in request.items() if k != "id"}),
+                    "request differs from its identity")
+            Require(request["schema_version"] == 1 and request["kind"] == "gap-experiment"
+                    and request["capture_authorized"] is False, "unknown request form")
+            Require(request["capture_tools"] == scope["tools"], "request was compiled with other capture tools")
+            for row in request["experiments"]:
+                recipe = row["recipe"]
+                Require("solidworks" in KRecipeBuilders[recipe].get("applications", ("solidworks",)),
+                        "recipe is not a SOLIDWORKS recipe: " + recipe)
+                Require(not RESERVED.search(recipe), "recipe is reserved: " + recipe)
+                Require(recipe not in scope["preflight_held"], scope["preflight_held"].get(recipe, ""))
+                for part in ("training", "reserved"):
+                    case = row[part]["case"]
+                    Require(case["recipe"] == recipe and Digest(ValidateSolid(case)) == row[part]["case_sha256"],
+                            "case differs from its compiled hash: " + recipe)
+                    Require(recipe + "-" + part not in cases, "request repeats a recipe: " + recipe)
+                    cases[recipe + "-" + part] = case
+            Require(cases and len(cases) == request["planned_captures"], "request plans another number of captures")
+            Require(len({Digest(ValidateSolid(case)) for case in cases.values()}) == len(cases), "request repeats a case")
+        except FileNotFoundError:
+            continue
+        except (KeyError, TypeError, AttributeError, ValueError) as exc:
+            requests[path.stem] = dict(cases={}, error=type(exc).__name__ + ": " + str(exc))
+            continue
+        requests[path.stem] = dict(cases=cases)
+    return requests
+
+
+def Label(name):
+    return "experiment-" + name[:24]
+
+
+# requests spend their own budget inside the registry allowance and never start when they cannot finish
+def NextExperiments(db, scope, requests, held):
+    charged = {(r, k) for r, k in db.execute("select recipe, role from charge").fetchall()}
+    if not requests:
+        return []
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    spent = sum(r.startswith("experiment-") for r, _ in charged)
+    remaining = min(scope["budget"] - len(charged), scope["settings"]["experiments"]["budget"] - spent)
+    batch, pins = [], set()
+    for name, request in requests.items():
+        rows = [(Label(name), role, case) for role, case in request["cases"].items() if (Label(name), role) not in charged]
+        if not rows or Label(name) in held:
+            continue
+        if len(rows) > remaining:
+            request["waiting"] = f"the experiment needs {len(rows)} captures and {max(remaining, 0)} are left"
+            continue
+        remaining -= len(rows)
+        for row in rows:
+            pin = Digest(ValidateSolid(row[2]))
+            if pin not in pins and len(batch) < scope["settings"]["batch"]:
+                pins.add(pin)
+                batch.append(row)
+    return batch
+
+
+# the report names outcomes and hashes only so no reader of it learns a reserved result
+def ReportExperiments(scope, requests, held):
+    for name, request in requests.items():
+        roles = {}
+        for role, case in request["cases"].items():
+            path = scope["output"] / "Captures" / Label(name) / (role + ".json")
+            if path.exists():
+                from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+                raw = path.read_bytes()
+                roles[role] = dict(case_sha256=Digest(ValidateSolid(case)), receipt_sha256=sha256(raw).hexdigest(),
+                                   outcome="rejected" if "native_rejection" in json.loads(raw) else "reported")
+        rejected = sorted(role for role, row in roles.items() if row["outcome"] == "rejected")
+        if "error" in request:
+            state, reason = "refused", request["error"]
+        elif rejected:
+            state, reason = "rejected", "native capture rejected " + ", ".join(rejected)
+        elif len(roles) == len(request["cases"]):
+            state, reason = "captured", "every case has a receipt"
+        elif Label(name) in held:
+            state, reason = "held", held[Label(name)]
+        else:
+            state, reason = "pending", request.get("waiting", "waiting for a capture batch")
+        report = dict(request=name, state=state, reason=reason, roles=roles, revision=scope["revision"],
+                      capture_tools=scope["tools"], native_acceptance="not_established")
+        path = scope["output"] / "Experiments" / (name + ".json")
+        path.parent.mkdir(exist_ok=True)
+        if not path.exists() or json.loads(ReadShared(path)) != report:
+            Publish(path, report)
 
 
 def AwaitCapacity(scope, batch, stop):
@@ -1368,7 +1487,12 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
         held, crashes = Orphans(db, scope), {}
         Progress(db, scope, plans, held, crashes, "capturing", tickets=False)
         stop = scope["output"] / "Stop.json"
-        while not stop.exists() and (batch := Next(db, scope, plans, held)):
+        while not stop.exists():
+            experiments = Experiments(scope)
+            batch = Next(db, scope, plans, held) or NextExperiments(db, scope, experiments, held)
+            ReportExperiments(scope, experiments, held)
+            if not batch:
+                break
             Check(scope)
             try:
                 if not AwaitCapacity(scope, batch, stop):
@@ -1386,6 +1510,8 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
                 for recipe, role, case in batch:
                     if not (scope["output"] / "Captures" / recipe / (role + ".json")).exists():
                         held[recipe] = str(exc)
+                        if recipe not in plans:
+                            continue
                         crash = crashes.setdefault(recipe, dict(status="crashed", stage="capture", reason=str(exc),
                                                                  traceback=stack, roles={}))
                         crash["roles"][role] = case
