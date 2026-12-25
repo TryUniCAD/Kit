@@ -39,7 +39,7 @@ class Captures(Gate):
     """Admit training saves listed by a capture roster, next to the intake copies the inherited gate admits."""
     def __init__(self, store, intake, rosters):
         super().__init__(store, intake)
-        self.rows, self.refused, self.pins, self.kept = {}, [], {}, {}
+        self.rows, self.refused, self.pins, self.kept, self.sizes = {}, [], {}, {}, None
         for path in rosters:
             raw = path.read_bytes()
             self.pins[str(path)] = TypedStops.digest(raw)
@@ -61,6 +61,15 @@ class Captures(Gate):
         require(not TypedStops.excluded(row['file'], self.reserved), 'corpus marks it holdout or quarantine')
         self.admit_pin(row['sha256'])
 
+    def reserved_sizes(self):
+        """Sizes of all reserved parts, from the corpus manifest and the Git index. No reserved part is opened to learn them."""
+        if self.sizes is None:
+            assets = json.loads(TypedStops.MANIFEST.read_bytes())['assets']
+            listed = subprocess.run(['git', 'cat-file', '--batch-check=%(objectsize)'], cwd=ROOT, input='\n'.join(sorted(self.reserved_blobs())),
+                                    capture_output=True, text=True, check=True).stdout.split()
+            self.sizes = {a['size_bytes'] for a in assets if a['sha256'] in self.reserved['hashes']} | {int(size) for size in listed}
+        return self.sizes
+
     def capture(self, row):
         """Return the verified bytes of one roster save. Every check but that of the bytes themselves precedes the open."""
         self.permitted(row)
@@ -71,7 +80,8 @@ class Captures(Gate):
         copy = self.intake / 'Parts' / (pin + '.SLDPRT') if self.intake else None
         copied = copy is not None and copy.is_file()
         path = copy if copied else path
-        # Another part placed under this name is refused by its size, so its bytes stay unread.
+        # A roster and its measurements can both be wrong. A copy of a reserved part keeps its size under any name and claimed hash.
+        require(path.stat().st_size not in self.reserved_sizes(), 'it has the size of a reserved part')
         require(path.stat().st_size == size, 'its size differs from the authored save')
         if copied:
             self.admit(pin, copy)

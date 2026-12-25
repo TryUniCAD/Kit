@@ -96,7 +96,17 @@ def refusals(args, root):
     # The gate must refuse another part under a false roster hash without reading it.
     changed.write_bytes(b'another part')
     changed.with_name('neutral.SLDPRT').write_bytes(b'another part')
+    size, forged = max(gate.reserved_sizes()), root / 'forged' / Path(good['file']).name
+    forged.parent.mkdir()
+    with forged.open('wb') as stream:
+        stream.truncate(size)
+    claimed = json.loads(beside.read_bytes())
+    for save in claimed['saves']:
+        save['size_bytes'] = size
+    claimed = json.dumps(claimed).encode()
+    forged.with_name('measurements.json').write_bytes(claimed)
     trials = (('path names a reserved set', dict(good, recipe='revolve-thin')),
+              ('size of a reserved part', dict(good, file=str(forged), measurement=sha256(claimed).hexdigest())),
               ('its size differs', dict(good, file=str(changed))),
               ('do not show that', dict(good, file=str(changed.with_name('neutral.SLDPRT')))),
               ('path names a reserved set', dict(good, file=str(Path(good['file']).with_name('holdout.SLDPRT')))),
