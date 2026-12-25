@@ -1,0 +1,444 @@
+# SPDX-License-Identifier: MIT
+"""Run the decision worker through the real queue, kill it, refuse reserved parts before opening them and repeat its reports."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import copy
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import runpy
+import signal
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[4]
+sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
+from CheckGapProgress import write
+from CheckGapSupervision import read, require, wait_for
+from CheckReaderStops import ledger
+from ExposureStore import ExposureStore
+from GapProgress import inputs
+import DecisionWorker
+import GapIntake
+from DecisionWorker import API, BASELINES, DECISIONS, UNIT, Captures, controls, decide, documented, primitive, saves, separate, target_name, program_of
+from Records import digest
+
+WORKER = HERE / 'DecisionWorker.py'
+REPORTS = ('Decision.json', 'Decision.md')
+
+
+def fixture(root, ranking, selection, intake):
+    """Queue one gap to kill, one whose parts are all reserved, one of each decision, one no recipe can author, and one with a reserved part."""
+    pairs = [(d, g) for d, g in zip(selection['decisions'], ranking['ranked']) if d['decision'] in DECISIONS and g['usable_sources']]
+    by_kind = {kind: min((p for p in pairs if p[0]['decision'] == kind), key=lambda p: (len(p[1]['usable_sources']), p[1]['gap']), default=None)
+               for kind in DECISIONS}
+    require(all(by_kind.values()), 'the ranking lacks a usable gap for: ' + ', '.join(k for k, v in by_kind.items() if v is None))
+    pins = {pin for d, g in by_kind.values() for pin in g['sources']}
+    spare = next((p for p in pairs if not pins & set(p[1]['sources'])), None)
+    require(spare is not None, 'the ranking lacks a gap with parts of its own to reserve')
+    killed = copy.deepcopy(by_kind['missing_primitive'])
+    unknown = copy.deepcopy(by_kind['missing_primitive'])
+    for index, pair in enumerate((killed, unknown)):
+        for item in pair:
+            item['gap'] = sha256(f'decision-check-{index}'.encode()).hexdigest()[:16]
+    for item in unknown:
+        item['owner'] = dict(item['owner'], native_type='Rib', native_class=None)
+    pins |= set(spare[1]['sources'])
+    several = next((p for p in pairs if len(p[1]['usable_sources']) > 1 and set(p[1]['usable_sources']) - pins), None)
+    require(several is not None, 'the ranking lacks a gap with several parts and one of its own to reserve')
+    partial = copy.deepcopy(several)
+    for item in partial:
+        item['gap'] = sha256(b'decision-check-partial').hexdigest()[:16]
+    chosen = [killed, spare, *by_kind.values(), unknown, partial]
+    parts = {pin: dict(part, paths=[str(intake / 'Parts' / (pin + '.SLDPRT'))]) for pin, part in ranking['parts'].items()}
+    write(root / 'Ranking.json', dict(ranking, ranked=[g for _, g in chosen], parts=parts))
+    write(root / 'Selection.json', dict(selection, decisions=[d for d, _ in chosen], batches={},
+                                        ranking_sha256=sha256((root / 'Ranking.json').read_bytes()).hexdigest()))
+    return chosen, min(set(partial[1]['usable_sources']) - pins)
+
+
+def guarded_worker(mode, *options):
+    blocked = set() if mode == 'interrupt' else set(read(Path(mode)))
+    def guard(event, args):
+        if event != 'open' or not isinstance(args[0], (str, bytes, os.PathLike)):
+            return
+        path = Path(os.fsdecode(args[0]))
+        if str(path) in blocked:
+            raise AssertionError('check intercepted a forbidden part open: ' + str(path))
+        if mode == 'interrupt' and path.name == 'Decision.md':
+            os._exit(97)
+    sys.addaudithook(guard)
+    sys.argv = [str(WORKER), *options]
+    runpy.run_path(str(WORKER), run_name='__main__')
+
+
+def command(args, output, guard=None, captures=True, exposure=None):
+    flags = [sys.executable, '-X', 'utf8', '-B']
+    argv = [*flags, str(Path(__file__).resolve()), '--guard-worker', str(guard)] if guard else [*flags, str(WORKER)]
+    argv += ['--reader-root', str(args.reader_root), '--reader-revision', args.reader_revision, '--output', str(output), '--intake', str(args.intake)]
+    argv += [v for path in args.captures if captures for v in ('--captures', str(path))]
+    return argv + (['--exposure-store', str(exposure)] if exposure else [])
+
+
+def refusals(args, root):
+    """Offer the roster gate rows it must refuse, with every part open intercepted."""
+    good = next(row for path in args.captures for row in read(path)['roster'] if row['scope'] == 'parent_audit' and 'revolve' not in row['file']
+                and row['sha256'] not in {Path(name).stem for name in read(root / 'Reserved.json')})
+    gate = Captures(root / 'Exposure.sqlite3', None, args.captures)
+    held = next(iter(gate.reserved['hashes']))
+    exposed = read(root / 'Reserved.json')[0]
+    changed = root / 'changed' / Path(good['file']).name
+    changed.parent.mkdir()
+    beside = changed.with_name('measurements.json')
+    beside.write_bytes(Path(good['file']).with_name('measurements.json').read_bytes())
+    # The gate must refuse another part under a false roster hash without reading it.
+    changed.write_bytes(b'another part')
+    changed.with_name('neutral.SLDPRT').write_bytes(b'another part')
+    size, forged = max(gate.reserved_sizes()), root / 'forged' / Path(good['file']).name
+    forged.parent.mkdir()
+    with forged.open('wb') as stream:
+        stream.truncate(size)
+    claimed = json.loads(beside.read_bytes())
+    for save in claimed['saves']:
+        save['size_bytes'] = size
+    claimed = json.dumps(claimed).encode()
+    forged.with_name('measurements.json').write_bytes(claimed)
+    trials = (('path names a reserved set', dict(good, recipe='revolve-thin')),
+              ('size of a reserved part', dict(good, file=str(forged), measurement=sha256(claimed).hexdigest())),
+              ('its size differs', dict(good, file=str(changed))),
+              ('do not show that', dict(good, file=str(changed.with_name('neutral.SLDPRT')))),
+              ('path names a reserved set', dict(good, file=str(Path(good['file']).with_name('holdout.SLDPRT')))),
+              ('corpus marks it holdout or quarantine', dict(good, sha256=held)),
+              ('exposure store reserves it', dict(good, sha256=Path(exposed).stem)),
+              ('not a regular part file', dict(good, file=str(Path(good['file']).parent / '..' / Path(good['file']).parent.name / Path(good['file']).name))))
+    armed = [True]
+    def guard(event, arguments):
+        if armed and event == 'open' and str(arguments[0]).lower().endswith('.sldprt'):
+            raise AssertionError('a refused roster part was opened: ' + str(arguments[0]))
+    sys.addaudithook(guard)
+    try:
+        for why, row in trials:
+            try:
+                gate.capture(row)
+            except ValueError as error:
+                require(why in str(error), f'expected "{why}", got "{error}"')
+            else:
+                raise ValueError('the roster gate admitted a row it must refuse: ' + why)
+    finally:
+        armed.clear()
+    changed.write_bytes(bytes(Path(good['file']).stat().st_size))
+    for why, row in (('differ from the roster hash', dict(good, file=str(changed))),
+                     ('do not show that', dict(good, sha256='0' * 64)), ('do not show that', dict(good, recipe='plane-angle'))):
+        try:
+            gate.capture(row)
+        except ValueError as error:
+            require(why in str(error), str(error))
+        else:
+            raise ValueError('the roster gate admitted a save it must refuse: ' + why)
+    return len(trials) + 3
+
+
+def altered_controls(args, root):
+    """Take a recipe with every control, then lose its edit, unit and baseline parts one at a time."""
+    gate, api = Captures(root / 'Exposure.sqlite3', None, args.captures), documented()
+    recipe = next((name for name in sorted(gate.rows) if controls(gate, name, api)['status'] == 'complete'), None)
+    require(recipe is not None, 'no recipe in the roster has every control')
+    rows = gate.rows[recipe]
+    first = next(row for row in rows if gate.save(row) == BASELINES[0])
+    (root / 'same').mkdir()
+    (root / 'same/measurements.json').write_bytes(Path(first['file']).with_name('measurements.json').read_bytes())
+    def twin(row):
+        copied = root / 'same' / Path(row['file']).name
+        copied.write_bytes(gate.capture(first))
+        return dict(first, file=str(copied))
+    trials = (('one driving edit', lambda name: name.startswith('edit-'), lambda row: dict(row, sha256='0' * 64)),
+              ('unit change', lambda name: name == UNIT, lambda row: dict(row, file=str(root / 'absent' / Path(row['file']).name))),
+              ('two baseline saves', lambda name: name == BASELINES[0], lambda row: dict(row, file=str(root / 'holdout' / Path(row['file']).name))),
+              ('two baseline saves', lambda name: name in BASELINES, twin))
+    for lost, match, change in trials:
+        gate.kept.clear()
+        gate.rows[recipe] = [change(row) if match(gate.save(row)) else row for row in rows]
+        found = controls(gate, recipe, api)
+        require(found['status'] != 'complete' and found['missing'] == [lost] and found['refused_saves'],
+                f'a lost control was counted as retained: {lost}: ' + json.dumps(found)[:600])
+    require(any('same bytes' in row['reason'] for row in found['refused_saves']), 'one part under two names was not refused for its bytes')
+    gate.kept.clear()
+    seeded = controls(gate, 'mirror-body', api)
+    require(seeded['edits_of_other_features'] and seeded['missing'] == ['one driving edit']
+            and not any('seed_width' in save['save'] for save in seeded['request']['saves']),
+            'an edit of the seed sketch counted as an edit of the mirror: ' + json.dumps(seeded)[:600])
+    return recipe, len(trials)
+
+
+def partial_evidence(args, root):
+    """Hide the reader field of one record, then add one unlisted record to a matched gap. Neither may still be decided."""
+    import RecordClasses
+    gate, api = Captures(root / 'Exposure.sqlite3', None, args.captures), documented()
+    planes = ('plane-angle', 'plane-offset', 'plane-parallel')
+    records = {recipe: [found for _, found in saves(gate, recipe, 2)[0]] for recipe in planes}
+    listed = gate.rows[planes[0]]
+    lost = dict(listed[0], file=str(root / 'absent' / Path(listed[0]['file']).name))
+    gate.rows[planes[0]] = [lost, *listed]
+    found, refused = saves(gate, planes[0], 8)
+    require(listed[0]['sha256'] in {row['sha256'] for row, _ in found} and not refused, 'a refused copy hid a valid copy of the same save')
+    gate.rows[planes[0]] = listed
+    everything = {recipe: [found for _, found in saves(gate, recipe, len(gate.rows[recipe]))[0]] for recipe in planes}
+    unread = everything[planes[0]][-1].part.data
+    require(len(everything[planes[0]]) > 2 and unread not in [f.part.data for f in everything[planes[0]][:2]], 'no save lies beyond the limit')
+    kept = DecisionWorker.separate, DecisionWorker.choose
+    try:
+        DecisionWorker.separate = lambda *_: {'kind': 'class_tag', 'proven': True}
+        for rows, odd, expected in ((listed, None, True), (listed, unread, False), ([*listed, dict(lost, sha256='0' * 64)], None, False),
+                                    (listed[:1], None, False)):
+            gate.rows[planes[0]] = rows
+            DecisionWorker.choose = lambda selector, item: {'recipes': [] if item.part.data == odd else [
+                recipe for recipe, items in everything.items() if item.part.data in [f.part.data for f in items]]}
+            selector = DecisionWorker.compare(gate, planes, 2)['selector']
+            require(selector['proven'] is expected and expected is not bool(selector.get('against')), f'{len(rows)} listed save(s) gave the wrong proof')
+    finally:
+        DecisionWorker.separate, DecisionWorker.choose = kept
+    gate.rows[planes[0]] = [dict(row, recipe=planes[0]) for row in gate.rows[planes[1]]]
+    require(gate.measured(planes[0]) == (None, None), 'measurements of another recipe were used')
+    gate.rows[planes[0]] = listed
+    original, victim = RecordClasses.field_at, records[planes[-1]][0]
+    try:
+        RecordClasses.field_at = lambda found, offset: 'field'
+        every = separate(records, {}, set())
+        RecordClasses.field_at = lambda found, offset: None if found is victim else 'field'
+        most = separate(records, {}, set())
+    finally:
+        RecordClasses.field_at = original
+    require(every['kind'] == most['kind'] == 'class_tag' and every['proven'] and not most['proven'],
+            'a class tag must be proven by a field in every record, and only then')
+    original = RecordClasses.field_at, RecordClasses.class_at
+    selector = {'kind': 'class_tag', 'offset_after_name': 0, 'reader_field': 'field', 'values': {'one': 'class', 'two': 'other'}}
+    try:
+        RecordClasses.class_at = lambda found, offset: 'class'
+        for field, expected in (('field', ['one']), ('another field', []), (None, [])):
+            RecordClasses.field_at = lambda found, offset: field
+            require(DecisionWorker.choose(selector, victim)['recipes'] == expected, f'a live tag in {field} was matched to the proven field')
+    finally:
+        RecordClasses.field_at, RecordClasses.class_at = original
+    (row, target), = saves(gate, 'cosmetic-thread-blind', 1)[0]
+    held = []
+    marked = {'ranking': {'parts': {'0' * 64: {'split': 'holdout', 'paths': []}}}, 'decision': {'usable_sources': ['0' * 64]}}
+    require(not list(DecisionWorker.live_records(gate, marked['decision'], {}, marked['ranking'], held)) and len(held) == 1,
+            'a usable source marked holdout was skipped without a refusal')
+    support = next(f for f in target.part.model.features if f.name == 'SeedFeature')
+    matched = (row['sha256'], None, support.object_id, RecordClasses.record(target.part, support.object_id))
+    require(target.name == target_name(program_of(row['recipe'])), 'the target record changed')
+    decision = {'owner': {'native_type': None, 'native_class': None}}
+    require(primitive(gate, [matched], decision, args, api)[1] == 'resolved', 'a matched supporting record was not resolved')
+    status, reason = primitive(gate, [matched, ('0' * 64, *matched[1:])], decision, args, api)[1:]
+    require(status == 'unresolved' and '1 of 2' in reason, 'one supporting record resolved a gap with an unmatched record: ' + reason)
+    whole = (row['sha256'], None, None, target)
+    require(primitive(gate, [whole], decision, args, api)[1] == 'resolved', 'a matched target record was not resolved')
+    status, reason = primitive(gate, [whole, ('0' * 64, *whole[1:])], decision, args, api)[1:]
+    require(status == 'unresolved' and '1 of 2' in reason, 'a record with only the class of a matched target was resolved: ' + reason)
+    status, reason = primitive(gate, [('0' * 64, *whole[1:])], decision, args, api)[1:]
+    require(status == 'unresolved' and 'same recovered class' in reason, 'a record with no verified save was resolved by its class: ' + reason)
+    listed = gate.rows[row['recipe']]
+    for why, change in (('path names a reserved set', {row['recipe']: [dict(r, file=str(root / 'holdout.SLDPRT')) for r in listed]}),
+                        ('do not show that plane-angle authored it', {row['recipe']: [], 'plane-angle': [dict(row, recipe='plane-angle')]})):
+        before = dict(gate.rows)
+        gate.rows.update(change)
+        shown = primitive(gate, [matched], decision, args, api)[0]['records'][0]
+        gate.rows = before
+        require(shown['recipe'] is None and why in shown['refused_save'], f'a live record was attributed although its save {why}: ' + json.dumps(shown)[:400])
+    gate.rows['plane-angle'], gate.capture = [*gate.rows['plane-angle'], dict(row, recipe='plane-angle')], lambda row: b''
+    require(gate.author(row['sha256'])[0] is None and 'several recipes' in gate.author(row['sha256'])[1], 'bytes held by two recipes were given to one')
+    del gate.capture
+    gate.rows['plane-angle'].pop()
+    live = [(str(index), None, 'record', index) for index in range(2)]
+    compared = {'selector': {'kind': 'class_tag', 'proven': True, 'offset_after_name': 0, 'values': {}, 'reader_field': 'field'},
+                'saves': {'one': [], 'two': []}, 'refused': []}
+    kept = DecisionWorker.compare, DecisionWorker.choose
+    try:
+        DecisionWorker.compare = lambda *_: dict(compared)
+        for names, expected in ((['one'], 'resolved'), ([], 'unresolved'), (['one', 'two'], 'unresolved')):
+            DecisionWorker.choose = lambda selector, found: {'value': 'class', 'recipes': names if found else ['one']}
+            outcome = decide(gate, live, {'recipes': ['one', 'two']}, argparse.Namespace(saves=8), api)
+            require(outcome[1] == expected, f'a live record that matches {len(names)} candidates gave {outcome[1]}: ' + outcome[2])
+    finally:
+        DecisionWorker.compare, DecisionWorker.choose = kept
+
+
+def pinned_tools(root):
+    """A change to any file a decision reads must give its jobs a new identity."""
+    rows, original = [], GapIntake.digest
+    try:
+        GapIntake.digest = rows.extend
+        GapIntake.dependencies([str(WORKER)])
+    finally:
+        GapIntake.digest = original
+    names, tools = {name for name, _ in rows}, 're/automation/CaptureTools/Catalogue/'
+    missing = {WORKER.relative_to(ROOT).as_posix(), (HERE / 'RecordClasses.py').relative_to(ROOT).as_posix(), API.relative_to(ROOT).as_posix(),
+               're/automation/FeatureRecipeSpecs.json', tools + 'Recipes/RecipeRegistry.py', tools + 'Recipes/FeatureInsertRecipes.json',
+               tools + 'SolidWorks/Programs/ProgramPhases.cs'} - names
+    require(not missing, 'the job identity leaves out: ' + ', '.join(sorted(missing)))
+    folder = root / 'pinned'
+    folder.mkdir()
+    save, beside, roster = folder / 'recipe-solidworks-baseline-a.SLDPRT', folder / 'measurements.json', folder / 'Manifest.json'
+    part = b'first'
+    note = json.dumps({'configured_case': {'recipe': 'recipe'}, 'saves': [{'file': save.name, 'sha256': sha256(part).hexdigest(), 'size_bytes': len(part)}]}).encode()
+    row = {'file': str(save), 'sha256': sha256(part).hexdigest(), 'measurement': sha256(note).hexdigest(), 'recipe': 'recipe',
+           'scope': 'parent_audit', 'role': 'baseline'}
+    write(roster, {'training_only': True, 'qualification': False, 'roster': [row]})
+    state = lambda worker=WORKER: GapIntake.dependencies([str(worker), '--captures', str(roster)])
+    empty, other = state(), state(HERE / 'RetainedWorker.py')
+    for item, raw in ((beside, note), (save, part)):
+        lacking = state()
+        item.write_bytes(raw)
+        time, before = item.stat().st_mtime_ns, state()
+        require(before != lacking, f'{item.name} appeared without new work')
+        item.write_bytes(raw[::-1])
+        os.utime(item, ns=(time, time))
+        require(item.stat().st_mtime_ns == time and before != state(), f'{item.name} was replaced with the same size and time without new work')
+        require(other == state(HERE / 'RetainedWorker.py'), 'a retained save repeated the work of another worker')
+        item.write_bytes(raw)
+        require(before == state(), f'an unchanged {item.name} repeated finished work')
+    for item in (save, beside):
+        before = state()
+        item.unlink()
+        require(before != state(), f'{item.name} went away without new work')
+    require(state() == empty, 'the same missing files gave different work')
+    opened = []
+    sys.addaudithook(lambda event, arguments: opened.append(str(arguments[0])) if event == 'open' else None)
+    save.write_bytes(part)
+    beside.write_bytes(note)
+    state()
+    require({str(save), str(beside)} <= set(opened), 'the open of an admitted save was not seen')
+    held = next(iter(Captures(None, None, []).reserved['hashes']))
+    for refused in (dict(row, recipe='revolve-thin'), dict(row, sha256=held)):
+        write(roster, {'training_only': True, 'qualification': False, 'roster': [refused]})
+        opened.clear()
+        state()
+        require(opened and not {str(save), str(beside)} & set(opened), 'the job identity opened a refused save')
+    return len(names)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('--reader-root', type=Path, required=True)
+    parser.add_argument('--reader-revision', required=True)
+    parser.add_argument('--ranking', type=Path, required=True)
+    parser.add_argument('--selection', type=Path, required=True)
+    parser.add_argument('--intake', type=Path, required=True)
+    parser.add_argument('--captures', type=Path, action='append', required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    root, args.intake = args.output.resolve(), args.intake.resolve(strict=True)
+    root.mkdir(parents=True, exist_ok=False)
+    chosen, lone = fixture(root, read(args.ranking), read(args.selection), args.intake)
+    store, reserved = root / 'store', sorted(chosen[1][1]['usable_sources'])
+    exposure = ExposureStore(str(root / 'Exposure.sqlite3'))
+    exposure.Reserve('decision-check', ['archive:' + pin for pin in (*reserved, lone)], 'validation:decision-check')
+    exposure.close()
+    write(root / 'Reserved.json', [str(args.intake / 'Parts' / (pin + '.SLDPRT')) for pin in (*reserved, lone)])
+    argv = command(args, root / 'reports', root / 'Reserved.json', exposure=root / 'Exposure.sqlite3')
+    (root / 'guard').mkdir()
+    write(root / 'Gap.json', {'selection': str(root / 'Selection.json'), 'ranking': str(root / 'Ranking.json'), 'store': str(store),
+                              'stop_marker': str(root / 'guard' / 'Stop.json'), 'timeout_seconds': 1200, 'workers': dict.fromkeys(DECISIONS, argv)})
+    items = inputs(root / 'Gap.json')[2]
+    passed = []
+    def ok(message):
+        passed.append(message)
+        print(message, flush=True)
+    wake = [sys.executable, '-X', 'utf8', '-B', str(HERE / 'GapProgress.py'), '--config', str(root / 'Gap.json'), 'wake']
+
+    process = subprocess.Popen(wake, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding='utf-8')
+    def running():
+        session = ledger(store)[1]
+        return session if session and session[0] == items[0]['id'] else None
+    _, victim = wait_for(running, 'the first decision did not start', 120)
+    os.kill(victim, signal.SIGTERM if sys.platform == 'win32' else signal.SIGKILL)
+    process.communicate(timeout=120)
+    def direct(index, result, argv):
+        item = items[index]
+        env = dict(os.environ, GAP_JOB=item['id'], GAP_INDEX=str(item['rank']), GAP_PHASE='', GAP_WORKER=item['identity']['worker'] or '', GAP_RULE_KEY='',
+                   GAP_RERUN='', GAP_SELECTION=str(root / 'Selection.json'), GAP_RANKING=str(root / 'Ranking.json'), GAP_RESULT=str(root / result))
+        return subprocess.run(argv, env=env, capture_output=True, encoding='utf-8', timeout=1200)
+    def interrupted():
+        return (direct(2, 'interrupted.json', command(args, root / 'interrupted', 'interrupt')), sorted((root / 'interrupted').glob('gap-*')),
+                sorted((root / 'interrupted').glob('.pending-*/Decision.json')), direct(2, 'resumed.json', command(args, root / 'interrupted')))
+    # These runs do not touch the queue, so they share its waiting time.
+    pool = ThreadPoolExecutor(3)
+    repeats = [pool.submit(direct, index, f'repeat-{index}.json', command(args, root / 'repeat')) for index in range(2, 6)]
+    stopped = pool.submit(interrupted)
+    bare = pool.submit(direct, 6, 'bare.json', command(args, root / 'bare', captures=False))
+    for _ in items:
+        finished = subprocess.run(wake, capture_output=True, encoding='utf-8', timeout=1200)
+        require(finished.returncode == 0, 'wake failed: ' + finished.stderr[-1500:])
+        if all(ledger(store)[0].get(item['id'], ('queued',))[0] not in ('queued', 'running') for item in items):
+            break
+    jobs = ledger(store)[0]
+    require(set(jobs) == {item['id'] for item in items} and all(row[1] == 1 for row in jobs.values()), 'a job was lost or ran twice: ' + json.dumps(jobs))
+    require(jobs[items[0]['id']][0] == 'waiting_evidence' and not (root / 'reports' / items[0]['id'][:24]).exists(), 'the killed worker was not held')
+    ok('worker killed during a decision: the job was held with no report, and the queue went on')
+    state, _, reason = jobs[items[1]['id']]
+    require(state == 'waiting_evidence' and 'exposure store reserves it' in reason and 'intercepted' not in reason, 'reserved gap was not refused: ' + reason)
+    ok(f'a gap whose {len(reserved)} usable part(s) are reserved was refused before any open')
+
+    state, _, reason = jobs[items[7]['id']]
+    require(state == 'waiting_evidence' and lone[:16] in reason and 'exposure store reserves it' in reason
+            and not (root / 'reports' / items[7]['id'][:24]).exists(), 'a gap with one refused part was decided from the others: ' + reason)
+    ok(f"a gap with 1 of {len(chosen[7][1]['usable_sources'])} usable parts reserved was held, not decided from the rest")
+
+    reports = {}
+    for item, (_, gap) in zip(items[2:7], chosen[2:7]):
+        state, _, reason = jobs[item['id']]
+        folder = root / 'reports' / item['id'][:24]
+        require(folder.is_dir() and 'The gap stays open' in reason, item['decision'] + ' wrote no report: ' + reason)
+        report = reports[item['id']] = read(folder / 'Decision.json')
+        require(state == ('waiting_evidence' if report['status'] == 'unresolved' else 'completed'), 'outcome differs from the report: ' + reason)
+        require(report['gap'] == gap['gap'] and report['gap_status'] == 'open' and report['capture_authorized'] is False
+                and report['native_acceptance'] == 'not_established', 'the report claims too much')
+        for request in [c['request'] for c in report['finding'].get('controls', [report['finding']]) if c.get('request')] + [
+                report['finding'][k] for k in ('draft',) if report['finding'].get(k)]:
+            body = {k: v for k, v in request.items() if k != 'request_sha256'}
+            require(request['native_run'] == 'not_run' and request['capture_authorized'] is False and digest(body) == request['request_sha256'],
+                    'a request is not frozen or claims a native run')
+        ok(f"{item['decision']}: {report['status']}; {report['summary'][:180]}")
+    require(reports[items[6]['id']]['decision'] == 'missing_primitive', 'the last fixture gap must be the altered owner')
+
+    for run in (*(r.result() for r in repeats), bare.result()):
+        require(run.returncode == 0, 'direct run failed: ' + run.stderr[-1500:])
+    for item in items[2:6]:
+        first, again = (root / name / item['id'][:24] for name in ('reports', 'repeat'))
+        require(all((first / n).read_bytes() == (again / n).read_bytes() for n in REPORTS), item['decision'] + ' reports differ when repeated')
+    ok('each decision run again gave byte-identical JSON and Markdown reports')
+
+    first, published, pending, resumed = stopped.result()
+    require(first.returncode == 97 and not published and pending and resumed.returncode == 0
+            and (root / 'interrupted' / items[2]['id'][:24]).is_dir(), 'an interrupted report was published or could not be repeated: ' + resumed.stderr[-800:])
+    ok('a worker stopped between its two report files published nothing, and the same output then completed')
+    result = read(root / 'bare.json')
+    drafted = read(root / 'bare' / items[6]['id'][:24] / 'Decision.json')
+    require(result['outcome'] == 'completed' and drafted['status'] == 'draft' and drafted['finding']['draft']['member'].startswith('InsertRib')
+            and drafted['finding']['draft']['native_run'] == 'not_run' and all(v['value'] is None for v in drafted['finding']['draft']['arguments'].values()),
+            'the draft is missing or invents a value: ' + result['reason'])
+    ok('a record no recipe or program can author gave a documented draft with open arguments, marked not run')
+    ok(f'the roster gate refused {refusals(args, root)} bad rows, and opened no part for a reserved or misplaced one')
+    partial_evidence(args, root)
+    ok('a field missing from one record proved nothing, and a gap with one unmatched record stayed undecided')
+    ok(f'the job identity pins all {pinned_tools(root)} files a decision reads, and the state of every listed save')
+    recipe, lost = altered_controls(args, root)
+    ok(f'{recipe} was complete, and each of {lost} lost, changed or reserved controls was reported missing')
+    require(not subprocess.check_output(['git', '-C', str(args.reader_root), 'status', '--porcelain'], encoding='utf-8').strip(), 'the reader checkout changed')
+    ok('the pinned reader is unchanged')
+    print(json.dumps({'result': 'PASS', 'passed': len(passed), 'platform': sys.platform, 'native_acceptance': 'not_established'}, indent=2))
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[1] == '--guard-worker':
+        guarded_worker(*sys.argv[2:])
+        sys.exit(0)
+    try:
+        main()
+    except Exception as error:
+        import traceback
+        traceback.print_exc()
+        print(json.dumps({'result': 'FAIL', 'error': str(error)[:2000]}), file=sys.stderr)
+        sys.exit(1)
