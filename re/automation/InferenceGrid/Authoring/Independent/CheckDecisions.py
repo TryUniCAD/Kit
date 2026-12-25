@@ -173,14 +173,22 @@ def partial_evidence(args, root):
     gate.rows[planes[0]] = [lost, *listed]
     found, refused = saves(gate, planes[0], 8)
     require(listed[0]['sha256'] in {row['sha256'] for row, _ in found} and not refused, 'a refused copy hid a valid copy of the same save')
-    kept = DecisionWorker.separate
+    gate.rows[planes[0]] = listed
+    everything = {recipe: [found for _, found in saves(gate, recipe, len(gate.rows[recipe]))[0]] for recipe in planes}
+    unread = everything[planes[0]][-1].part.data
+    require(len(everything[planes[0]]) > 2 and unread not in [f.part.data for f in everything[planes[0]][:2]], 'no save lies beyond the limit')
+    kept = DecisionWorker.separate, DecisionWorker.choose
     try:
         DecisionWorker.separate = lambda *_: {'kind': 'class_tag', 'proven': True}
-        for rows, expected in ((listed, True), ([lost, *listed[1:]], False), (listed[:1], False)):
+        for rows, odd, expected in ((listed, None, True), (listed, unread, False), ([*listed, dict(lost, sha256='0' * 64)], None, False),
+                                    (listed[:1], None, False)):
             gate.rows[planes[0]] = rows
-            require(DecisionWorker.compare(gate, planes, 8)['selector']['proven'] is expected, f'{len(rows)} listed save(s) gave the wrong proof')
+            DecisionWorker.choose = lambda selector, item: {'recipes': [] if item.part.data == odd else [
+                recipe for recipe, items in everything.items() if item.part.data in [f.part.data for f in items]]}
+            selector = DecisionWorker.compare(gate, planes, 2)['selector']
+            require(selector['proven'] is expected and expected is not bool(selector.get('against')), f'{len(rows)} listed save(s) gave the wrong proof')
     finally:
-        DecisionWorker.separate = kept
+        DecisionWorker.separate, DecisionWorker.choose = kept
     gate.rows[planes[0]] = [dict(row, recipe=planes[0]) for row in gate.rows[planes[1]]]
     require(gate.measured(planes[0]) == (None, None), 'measurements of another recipe were used')
     gate.rows[planes[0]] = listed

@@ -362,8 +362,16 @@ def compare(gate, recipes, limit):
     edited = {recipe for recipe, rows in used.items() if any(row['drives_target'] for row in rows)}
     selector = ({'kind': None, 'proven': False, 'without_readable_saves': absent} if absent or len(records) < 2
                 else separate(records, readback(gate, recipes), edited))
-    # A refused save may hold another value, and one save cannot show that a value is stable.
-    selector['proven'] = selector['proven'] and not refused and all(len(items) > 1 for items in records.values())
+    if selector['proven']:
+        # The limit bounds the search only. Every listed save must be readable and agree, and one save cannot show a stable value.
+        against = []
+        for recipe in recipes:
+            every, held = saves(gate, recipe, len(gate.rows[recipe]))
+            against += held + [{'recipe': recipe, 'sha256': row['sha256'], 'reason': 'the field does not select this recipe'}
+                               for row, item in every if choose(selector, item)['recipes'] != [recipe]]
+            against += [{'recipe': recipe, 'reason': 'fewer than two readable saves'}] if len(every) < 2 else []
+        if against:
+            selector.update(proven=False, against=against)
     return {'selector': selector, 'saves': used, 'refused': refused}
 
 
@@ -555,6 +563,8 @@ def decide(gate, records, decision, args, api):
             why = 'no readable saves for ' + ', '.join(selector['without_readable_saves'])
         elif selector['kind']:
             why = f"{described(selector)} differs between the retained saves, but that alone does not prove a selecting field"
+            if selector.get('against'):
+                why = f"{described(selector)} separates the compared saves, but {len(selector['against'])} finding(s) in the listed saves speak against it"
         else:
             why = 'no class position or class fact differs between ' + '; '.join(' and '.join(pair) for pair in selector['unseparated'])
         matched = [lead for lead in selector.get('integer_leads', ()) if lead['equals_readback']]

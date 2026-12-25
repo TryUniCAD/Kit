@@ -64,14 +64,15 @@ Repeat the array for `identify_class`, `incomplete_controls` and `missing_primit
 - The measurements beside a save must carry the roster hash, name the same recipe and list
   the file name, size and hash of the save. Name and size are compared before the open.
   A roster row with the wrong recipe is refused.
-- A field counts as proven only when no save of a candidate was refused and each candidate
-  has at least two readable saves.
+- A field counts as proven only when it selects the right recipe for every listed save of
+  every candidate, no save was refused and each candidate has at least two readable saves.
 - A live record is matched to a recipe only through a save that passes, and never when two
   recipes hold it. Every live record of a gap needs such a match. A shared class alone
   leaves the gap undecided.
   Refused parts are listed under `refused_saves` with the reason.
 - `--exposure-store DB` refuses parts that a reservation store holds.
-- `--saves N` sets how many retained saves are compared for each recipe. The default is 8.
+- `--saves N` sets how many retained saves are searched for a separating field in each
+  recipe. The default is 8. A field found this way is then checked against all listed saves.
 
 The queue pins the worker, the roster file, the class walk, the API snapshot and every
 recipe, capture program and specification under `CaptureTools`. It also pins what
