@@ -32,6 +32,7 @@ store can call a rule validated while the project holds it, as one does for
   `native:<code>`. It is limited to the operation codes and schemas proven.
 - A patch may only fill a value that the reader did not have, on parts inside the
   proven conditions. Any other difference, in any part, refuses it.
+  The hash that the reader stores of the whole document may change only with it.
 - The existing repair checks also run: file scope, no recipe names, and stage
   replay before and after.
 - `Change.patch` and `Receipt.json` appear together or not at all. A new run first
@@ -53,6 +54,7 @@ and altered evidence. It uses the `extrude-midplane` captures.
 - `conditions_not_in_code` in the receipt lists rule conditions that the patch does
   not test, such as the archive generation. The replay checks them on the parts it
   reads; a reviewer must judge them for other parts.
+- The part comparison leaves out B-rep and tessellation data.
 - `--recipe` limits the replay. The receipt records the limit.
 - Native acceptance is not established by any of this.
 
@@ -69,3 +71,5 @@ Nothing was built for the writer, because existing code does not make it small.
    blind, every symmetric boss and every direction other than +Z.
 4. Measured acceptance: load, rebuild, edit and save the written file in
    SOLIDWORKS. This tool has no such step and must not claim it.
+
+See also [a job handle gotcha](../../../../Gotchas/Research/Automation/ClosingAJobHandleEndsItsOwnProcess.md).
