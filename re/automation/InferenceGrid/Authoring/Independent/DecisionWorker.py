@@ -65,16 +65,14 @@ class Captures(Gate):
         """Return the verified bytes of one roster save. Every check but that of the bytes themselves precedes the open."""
         self.permitted(row)
         path, pin = Path(row['file']), row['sha256']
-        raw = self.measurement(row)
-        require(raw is not None, 'no measurements with the roster hash lie beside the save')
-        authored = json.loads(raw)
-        saved = next((save for save in authored['saves'] if save['sha256'] == pin and save['file'] == path.name), None)
-        require(authored['configured_case']['recipe'] == row['recipe'] and saved, f"its measurements do not show that {row['recipe']} authored it")
+        authored = self.measurement(row)
+        require(authored is not None, f"its measurements do not show that {row['recipe']} authored it")
+        size = next(save['size_bytes'] for save in authored['saves'] if save['sha256'] == pin)
         copy = self.intake / 'Parts' / (pin + '.SLDPRT') if self.intake else None
         copied = copy is not None and copy.is_file()
         path = copy if copied else path
         # Another part placed under this name is refused by its size, so its bytes stay unread.
-        require(path.stat().st_size == saved['size_bytes'], 'its size differs from the authored save')
+        require(path.stat().st_size == size, 'its size differs from the authored save')
         if copied:
             self.admit(pin, copy)
         require(path.is_absolute() and path.suffix.lower() == '.sldprt' and path.resolve(strict=True) == path
@@ -120,19 +118,22 @@ class Captures(Gate):
     def measured(self, recipe):
         """Return the healthy feature types and measured values recorded beside the first save of a recipe."""
         for row in self.rows.get(recipe, ()):
-            raw = self.measurement(row)
-            if raw is not None:
-                return json.loads(raw), row['measurement']
+            authored = self.measurement(row)
+            if authored is not None:
+                return authored, row['measurement']
         return None, None
 
     def measurement(self, row):
-        """Return the verified measurements recorded beside one save, or None."""
+        """Return the measurements beside one save if they carry the roster hash and show that the recipe authored this file."""
         try:
             self.permitted(row)
             raw = Path(row['file']).with_name('measurements.json').read_bytes()
-        except (OSError, ValueError, RuntimeError):
+            require(TypedStops.digest(raw) == row['measurement'], 'measurements differ from the roster hash')
+            authored = json.loads(raw)
+            named = authored['configured_case']['recipe'] == row['recipe']
+            return authored if named and (Path(row['file']).name, row['sha256']) in {(s['file'], s['sha256']) for s in authored['saves']} else None
+        except FAILURES:
             return None
-        return raw if TypedStops.digest(raw) == row['measurement'] else None
 
     def states(self):
         """State what this gate gives a decision for every listed save. Verified bytes are already named by the roster hash."""
@@ -214,15 +215,15 @@ def saves(gate, recipe, limit):
             break
         if row['sha256'] in seen:
             continue
-        seen.add(row['sha256'])
         try:
             part = RecordClasses.read(gate.capture(row))
             ids = [f.object_id for f in part.model.features if f.name == target_name(case)]
             require(len(ids) == 1, f'{len(ids)} features are named {target_name(case)}')
             found.append((row, RecordClasses.record(part, ids[0])))
+            seen.add(row['sha256'])
         except FAILURES as error:
             refused.append({'recipe': recipe, 'sha256': row['sha256'], 'reason': str(error)[:200]})
-    return found, refused
+    return found, [row for row in refused if row['sha256'] not in seen]
 
 
 def shared(values):
@@ -361,6 +362,8 @@ def compare(gate, recipes, limit):
     edited = {recipe for recipe, rows in used.items() if any(row['drives_target'] for row in rows)}
     selector = ({'kind': None, 'proven': False, 'without_readable_saves': absent} if absent or len(records) < 2
                 else separate(records, readback(gate, recipes), edited))
+    # A refused save may hold another value, and one save cannot show that a value is stable.
+    selector['proven'] = selector['proven'] and not refused and all(len(items) > 1 for items in records.values())
     return {'selector': selector, 'saves': used, 'refused': refused}
 
 

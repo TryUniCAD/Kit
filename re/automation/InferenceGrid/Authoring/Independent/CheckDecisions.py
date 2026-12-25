@@ -168,6 +168,22 @@ def partial_evidence(args, root):
     gate, api = Captures(root / 'Exposure.sqlite3', None, args.captures), documented()
     planes = ('plane-angle', 'plane-offset', 'plane-parallel')
     records = {recipe: [found for _, found in saves(gate, recipe, 2)[0]] for recipe in planes}
+    listed = gate.rows[planes[0]]
+    lost = dict(listed[0], file=str(root / 'absent' / Path(listed[0]['file']).name))
+    gate.rows[planes[0]] = [lost, *listed]
+    found, refused = saves(gate, planes[0], 8)
+    require(listed[0]['sha256'] in {row['sha256'] for row, _ in found} and not refused, 'a refused copy hid a valid copy of the same save')
+    kept = DecisionWorker.separate
+    try:
+        DecisionWorker.separate = lambda *_: {'kind': 'class_tag', 'proven': True}
+        for rows, expected in ((listed, True), ([lost, *listed[1:]], False), (listed[:1], False)):
+            gate.rows[planes[0]] = rows
+            require(DecisionWorker.compare(gate, planes, 8)['selector']['proven'] is expected, f'{len(rows)} listed save(s) gave the wrong proof')
+    finally:
+        DecisionWorker.separate = kept
+    gate.rows[planes[0]] = [dict(row, recipe=planes[0]) for row in gate.rows[planes[1]]]
+    require(gate.measured(planes[0]) == (None, None), 'measurements of another recipe were used')
+    gate.rows[planes[0]] = listed
     original, victim = RecordClasses.field_at, records[planes[-1]][0]
     try:
         RecordClasses.field_at = lambda found, offset: 'field'
