@@ -20,8 +20,9 @@ from CheckGapSupervision import read, require, wait_for
 from CheckReaderStops import ledger
 from ExposureStore import ExposureStore
 from GapProgress import inputs
+import DecisionWorker
 import GapIntake
-from DecisionWorker import API, BASELINES, DECISIONS, UNIT, Captures, controls, documented, primitive, saves, separate, target_name, program_of
+from DecisionWorker import API, BASELINES, DECISIONS, UNIT, Captures, controls, decide, documented, primitive, saves, separate, target_name, program_of
 from Records import digest
 
 WORKER = HERE / 'DecisionWorker.py'
@@ -159,6 +160,18 @@ def partial_evidence(args, root):
     require(primitive(gate, [matched], decision, args, api)[1] == 'resolved', 'a matched supporting record was not resolved')
     status, reason = primitive(gate, [matched, ('0' * 64, *matched[1:])], decision, args, api)[1:]
     require(status == 'unresolved' and '1 of 2' in reason, 'one supporting record resolved a gap with an unmatched record: ' + reason)
+    live = [(str(index), None, 'record', index) for index in range(2)]
+    compared = {'selector': {'kind': 'class_tag', 'proven': True, 'offset_after_name': 0, 'values': {}, 'reader_field': 'field'},
+                'saves': {'one': [], 'two': []}, 'refused': []}
+    kept = DecisionWorker.compare, DecisionWorker.choose
+    try:
+        DecisionWorker.compare = lambda *_: dict(compared)
+        for names, expected in ((['one'], 'resolved'), ([], 'unresolved'), (['one', 'two'], 'unresolved')):
+            DecisionWorker.choose = lambda selector, found: {'value': 'class', 'recipes': names if found else ['one']}
+            outcome = decide(gate, live, {'recipes': ['one', 'two']}, argparse.Namespace(saves=8), api)
+            require(outcome[1] == expected, f'a live record that matches {len(names)} candidates gave {outcome[1]}: ' + outcome[2])
+    finally:
+        DecisionWorker.compare, DecisionWorker.choose = kept
 
 
 def pinned_tools():
@@ -280,7 +293,7 @@ def main():
     ok('a record no recipe or program can author gave a documented draft with open arguments, marked not run')
     ok(f'the roster gate refused {refusals(args, root)} bad rows, all but the changed bytes before any open')
     partial_evidence(args, root)
-    ok('a field missing from one record proved nothing, and one matched record did not resolve a gap with an unmatched one')
+    ok('a field missing from one record proved nothing, and a gap with one unmatched record stayed undecided')
     ok(f'the job identity pins all {pinned_tools()} files a decision reads, including recipes and capture programs')
     recipe, lost = altered_controls(args, root)
     ok(f'{recipe} was complete, and each of {lost} lost, changed or reserved controls was reported missing')

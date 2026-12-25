@@ -509,7 +509,7 @@ def decide(gate, records, decision, args, api):
     else:
         outcome = f"it selects {', '.join(chosen)} for all {len(finding['records'])} live record(s)"
     caveat = f"; no edited save tests it for {', '.join(finding['without_an_edited_save'])}" if finding['without_an_edited_save'] else ''
-    return finding, 'resolved', f"{described(selector)} differs between all {len(compared['saves'])} candidates; {outcome}{caveat}"
+    return finding, 'unresolved' if unmatched else 'resolved', f"{described(selector)} differs between all {len(compared['saves'])} candidates; {outcome}{caveat}"
 
 
 def complete(gate, records, decision, args, api):
