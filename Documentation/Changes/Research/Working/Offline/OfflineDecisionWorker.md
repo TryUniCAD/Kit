@@ -91,6 +91,9 @@ before it publishes, the worker works out the same identity and holds the job if
 A save or measurement that reads differently during the run also ends it with no report, even
 if the first state returns.
 
+Reading a store no longer renames jobs. SQLite makes an empty journal beside a store that is
+only read, and deletes it again. The queue used to take that for a change.
+
 If any usable part of a gap is refused, reserved or missing, the gap waits. It is never decided
 from the remaining parts.
 

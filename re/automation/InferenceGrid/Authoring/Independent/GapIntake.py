@@ -12,6 +12,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -64,6 +65,20 @@ def listing(folder):
     return digest(rows)
 
 
+def journal(path):
+    """Read what a database has not merged yet. Opening one to read makes an empty journal and deletes it again, which changes nothing."""
+    for attempt in range(20):
+        try:
+            return path.with_name(path.name + '-wal').read_bytes()
+        except FileNotFoundError:
+            return b''
+        except PermissionError:
+            # Windows denies access to a file whose deletion is pending
+            if attempt == 19:
+                raise
+            time.sleep(.05)
+
+
 def fingerprint(arguments, folders=True):
     """Pin the files and folders an argument list names. A worker's own output folder must not change its identity."""
     rows = []
@@ -72,8 +87,7 @@ def fingerprint(arguments, folders=True):
         if not path.is_absolute() or not path.exists():
             rows.append([text, None])
         elif path.is_file():
-            names = [path, path.with_name(path.name + '-wal')]
-            rows.append([text, [sha256(p.read_bytes()).hexdigest() for p in names if p.is_file()]])
+            rows.append([text, [sha256(raw).hexdigest() for raw in (path.read_bytes(), *filter(None, [journal(path)]))]])
         elif not folders:
             rows.append([text, None])
         else:

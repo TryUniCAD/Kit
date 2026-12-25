@@ -11,6 +11,7 @@ import runpy
 import signal
 import subprocess
 import sys
+import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -18,6 +19,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
 from CheckGapProgress import write
 from CheckGapSupervision import read, require, wait_for
 from CheckReaderStops import ledger
+from ReaderStopWorker import exposed
 from ExposureStore import ExposureStore
 from GapProgress import inputs
 import DecisionWorker
@@ -192,6 +194,30 @@ def changed_saves(args, root):
     save.write_bytes(raw[save])
     ends(gate.retained, 'appeared')
     return len(raw) * 2 + 1
+
+
+def read_store(root):
+    """Reading the exposure store beside the queue must keep a job's name. A new reservation must change it, even before it is merged."""
+    path = root / 'Read.sqlite3'
+    store = ExposureStore(str(path))
+    store.Reserve('decision-check', ['archive:' + 'a' * 64], 'validation:decision-check')
+    store.close()
+    name = lambda: GapIntake.fingerprint([str(path)], folders=False)
+    first, until = name(), time.monotonic() + 5
+    def reading():
+        while time.monotonic() < until:
+            exposed(path)
+    with ThreadPoolExecutor(3) as pool:
+        readers = [pool.submit(reading) for _ in range(3)]
+        names = {name() for _ in iter(lambda: time.monotonic() < until, False)}
+        for reader in readers:
+            reader.result()
+    require(names == {first}, 'reading the exposure store renamed the jobs')
+    store = ExposureStore(str(path))
+    store.Reserve('decision-check-2', ['archive:' + 'b' * 64], 'validation:decision-check')
+    require(name() != first, 'a new reservation was not seen while the store was open')
+    store.close()
+    require(name() != first, 'a new reservation was not seen')
 
 
 def altered_controls(args, root):
@@ -498,6 +524,8 @@ def main():
     ok(f'a save that arrived after its job was named gave no report, and {changed_saves(args, root)} changes during a run each ended it')
     partial_evidence(args, root)
     ok('a field missing from one record proved nothing, and a gap with one unmatched record stayed undecided')
+    read_store(root)
+    ok('reading the exposure store kept every job name, and a new reservation changed it')
     ok(f'the job identity pins all {pinned_tools(root)} files a decision reads, and the state of every listed save')
     recipe, lost = altered_controls(args, root)
     ok(f'{recipe} was complete, and each of {lost} lost, changed or reserved controls was reported missing')
