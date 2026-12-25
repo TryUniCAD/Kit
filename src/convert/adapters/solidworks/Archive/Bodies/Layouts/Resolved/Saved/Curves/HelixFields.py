@@ -4,6 +4,8 @@ from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 # the loader reads the taper size only when its angle exceeds this magnitude in either direction
 KTaperLimit = 1e-6
+
+# both limit checks read the same stored angle
 KTaperValue = ("lookup", ("scope",), ("literal", "taper_angle"))
 
 # pitch height turns and angles share one block whose variable form is refused until it is measured
