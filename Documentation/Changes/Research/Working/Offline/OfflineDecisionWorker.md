@@ -67,10 +67,11 @@ The queue pins the worker and the roster file, so a change to either repeats the
 
 On Windows with reader `1a79a30326a9d241f4a913b9d3ac23ccf77114a8`:
 
-- `CheckDecisions.py` passed 13 of 13. It kills a worker, refuses reserved parts
+- `CheckDecisions.py` passed 14 of 14. It kills a worker, refuses reserved parts
   before they are opened, interrupts publication, repeats each report, exercises a
   draft and feeds six bad roster rows. It also changes, removes and reserves the
   edit, unit and baseline parts of a complete recipe. Each one was reported missing.
+  A reader field absent from one record, and one unmatched record in a gap, both stay undecided.
 - All 16 queued gaps ran through `GapProgress.py` on a copy of the live queue: 14
   `completed`, 2 `waiting_evidence`, one attempt each. Repeated queue runs gave
   byte-identical reports.

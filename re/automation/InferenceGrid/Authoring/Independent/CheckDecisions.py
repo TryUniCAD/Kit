@@ -20,7 +20,7 @@ from CheckGapSupervision import read, require, wait_for
 from CheckReaderStops import ledger
 from ExposureStore import ExposureStore
 from GapProgress import inputs
-from DecisionWorker import BASELINES, DECISIONS, UNIT, Captures, controls, documented
+from DecisionWorker import BASELINES, DECISIONS, UNIT, Captures, controls, documented, primitive, saves, separate, target_name, program_of
 from Records import digest
 
 WORKER = HERE / 'DecisionWorker.py'
@@ -127,6 +127,32 @@ def altered_controls(args, root):
     return recipe, len(trials)
 
 
+def partial_evidence(args, root):
+    """Hide the reader field of one record, then add one unlisted record to a matched gap. Neither may still be decided."""
+    import RecordClasses
+    gate, api = Captures(root / 'Exposure.sqlite3', None, args.captures), documented()
+    planes = ('plane-angle', 'plane-offset', 'plane-parallel')
+    records = {recipe: [found for _, found in saves(gate, recipe, 2)[0]] for recipe in planes}
+    original, victim = RecordClasses.field_at, records[planes[-1]][0]
+    try:
+        RecordClasses.field_at = lambda found, offset: 'field'
+        every = separate(records, {}, set())
+        RecordClasses.field_at = lambda found, offset: None if found is victim else 'field'
+        most = separate(records, {}, set())
+    finally:
+        RecordClasses.field_at = original
+    require(every['kind'] == most['kind'] == 'class_tag' and every['proven'] and not most['proven'],
+            'a class tag must be proven by a field in every record, and only then')
+    (row, target), = saves(gate, 'cosmetic-thread-blind', 1)[0]
+    support = next(f for f in target.part.model.features if f.name == 'SeedFeature')
+    matched = (row['sha256'], None, support.object_id, RecordClasses.record(target.part, support.object_id))
+    require(target.name == target_name(program_of(row['recipe'])), 'the target record changed')
+    decision = {'owner': {'native_type': None, 'native_class': None}}
+    require(primitive(gate, [matched], decision, args, api)[1] == 'resolved', 'a matched supporting record was not resolved')
+    status, reason = primitive(gate, [matched, ('0' * 64, *matched[1:])], decision, args, api)[1:]
+    require(status == 'unresolved' and '1 of 2' in reason, 'one supporting record resolved a gap with an unmatched record: ' + reason)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--reader-root', type=Path, required=True)
@@ -224,6 +250,8 @@ def main():
             'the draft is missing or invents a value: ' + result['reason'])
     ok('a record no recipe or program can author gave a documented draft with open arguments, marked not run')
     ok(f'the roster gate refused {refusals(args, root)} bad rows, all but the changed bytes before any open')
+    partial_evidence(args, root)
+    ok('a field missing from one record proved nothing, and one matched record did not resolve a gap with an unmatched one')
     recipe, lost = altered_controls(args, root)
     ok(f'{recipe} was complete, and each of {lost} lost, changed or reserved controls was reported missing')
     require(not subprocess.check_output(['git', '-C', str(args.reader_root), 'status', '--porcelain'], encoding='utf-8').strip(), 'the reader checkout changed')

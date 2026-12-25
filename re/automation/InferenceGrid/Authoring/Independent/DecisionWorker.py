@@ -186,11 +186,17 @@ def separate(records, readbacks, edited):
             for name, (at, _, _) in found.part.defined.items():
                 if found.body <= at < found.end:
                     offsets.setdefault(at - found.body, set()).add(recipe)
+    lead = None
     for offset in sorted(o for o, seen in offsets.items() if len(seen) == len(records)):
         values = {recipe: shared(R.class_at(found, offset) for found in items) for recipe, items in records.items()}
         if None not in values.values() and len(set(values.values())) == len(values):
-            field = shared({R.field_at(found, offset) for items in records.values() for found in items} - {None})
-            return {'kind': 'class_tag', 'offset_after_name': offset, 'values': values, 'reader_field': field, 'proven': field is not None}
+            field = shared(R.field_at(found, offset) for items in records.values() for found in items)
+            tag = {'kind': 'class_tag', 'offset_after_name': offset, 'values': values, 'reader_field': field, 'proven': field is not None}
+            if tag['proven']:
+                return tag
+            lead = lead or tag
+    if lead:
+        return lead
     found = integers(records, readbacks)
     matched = [lead for lead in found if lead['equals_readback']]
     numbers = {'integer_leads': (matched + [lead for lead in found if not lead['equals_readback']])[:8], 'integer_lead_count': len(found)}
@@ -532,6 +538,12 @@ def primitive(gate, records, decision, args, api):
             (targets if role == 'target' else supports).add(row['recipe'])
         rows.append(item)
     finding = {'records': rows}
+    known = {row['native_class'] for row in rows if row['role'] == 'target'} - {None}
+    uncovered = [row for row in rows if row['role'] is None and row['native_class'] not in known]
+    if (supports or targets) and uncovered:
+        finding['matched_recipes'] = sorted(supports | targets)
+        return finding, 'unresolved', (f"{len(uncovered)} of {len(rows)} live record(s) match no retained save, so {', '.join(finding['matched_recipes'])} "
+                                       'cannot answer for the whole gap; it needs a retained save that holds the unmatched record(s)')
     if supports and not targets:
         finding['supported_by'] = sorted(supports)
         example = next(r for r in rows if r['role'] == 'supporting')
