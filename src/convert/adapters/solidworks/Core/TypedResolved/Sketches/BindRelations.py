@@ -5,7 +5,7 @@ from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
 from convert.adapters.solidworks.Core.Native import NativeSketch
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker
-from convert.adapters.solidworks.Core.SketchPattern import SketchPattern
+from convert.adapters.solidworks.Core.Records.SketchPattern import SketchPattern
 from convert.adapters.solidworks.Core.TypedResolved.NativeRecord import NativeRecord
 from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
 from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindShapes import (

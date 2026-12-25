@@ -43,9 +43,9 @@ from convert.adapters.solidworks.Core.NativeDimension import (
 )
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker as NativeMarker
 from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
-from convert.adapters.solidworks.Core.SketchPattern import SketchPattern
+from convert.adapters.solidworks.Core.Records.SketchPattern import SketchPattern
 from convert.adapters.solidworks.Core.ConstructionLines import ReadGuideLines
-from convert.adapters.solidworks.Core.CurvePoints import CurvePoints
+from convert.adapters.solidworks.Core.Records.CurvePoints import CurvePoints
 from convert.adapters.solidworks.Core.CountedPoints import (
     CountedPoints,
     SpatialPoints,

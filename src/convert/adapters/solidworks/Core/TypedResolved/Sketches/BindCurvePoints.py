@@ -3,7 +3,7 @@ from dataclasses import replace as Replace
 
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
-from convert.adapters.solidworks.Core.CurvePoints import CurvePoints
+from convert.adapters.solidworks.Core.Records.CurvePoints import CurvePoints
 from convert.adapters.solidworks.Core.Native import NativeFeature
 from convert.adapters.solidworks.Core.TypedResolved.NativeRecord import NativeRecord
 from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
