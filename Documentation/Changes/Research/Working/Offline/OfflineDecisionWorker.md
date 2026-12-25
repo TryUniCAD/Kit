@@ -72,9 +72,9 @@ On Windows with reader `1a79a30326a9d241f4a913b9d3ac23ccf77114a8`:
   draft and feeds six bad roster rows. It also changes, removes and reserves the
   edit, unit and baseline parts of a complete recipe. Each one was reported missing.
   A reader field absent from one record, and one unmatched record in a gap, both stay undecided.
-- All 16 queued gaps ran through `GapProgress.py` on a copy of the live queue: 14
-  `completed`, 2 `waiting_evidence`, one attempt each. Repeated queue runs gave
-  byte-identical reports.
+- All 16 queued gaps ran through `GapProgress.py` in the live offline queue: 13
+  `completed`, 3 `waiting_evidence`. All three `design_decision` gaps wait, because
+  no reader field is established by every record of the gap.
 
 Run the check with a finished ranking that holds all four decisions:
 
