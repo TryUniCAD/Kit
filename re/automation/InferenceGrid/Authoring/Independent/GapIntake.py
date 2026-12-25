@@ -111,14 +111,15 @@ def retained(arguments):
     # The worker's own gate refuses reserved saves before any open. That module imports this one.
     from DecisionWorker import FAILURES, Captures
     named = {name: [Path(v) for flag, v in zip(arguments, arguments[1:]) if flag == name] for name in ('--captures', '--intake', '--exposure-store')}
+    store, intake = (next(iter(named[name]), None) for name in ('--exposure-store', '--intake'))
     try:
-        gate = Captures(*(next(iter(named[name]), None) for name in ('--exposure-store', '--intake')), named['--captures'])
+        gate = Captures(store, intake and intake.resolve(), named['--captures'])
         return digest(gate.states())
     except FAILURES as error:
         return str(error)
 
 
-def dependencies(arguments):
+def dependencies(arguments, saves=None):
     """Pin the rule scripts and frozen records behind a command, so a repaired rule or a new version of it is new work.
 
     Shared tools outside this folder are left out: a change to a capture recipe must not repeat every finished gap.
@@ -142,7 +143,7 @@ def dependencies(arguments):
             for tool in (tools / 'FeatureRecipeSpecs.json', tools / 'PairSpecs.json', *(tools / 'CaptureTools').rglob('*')):
                 if tool.suffix in ('.py', '.cs', '.json') and tool.is_file():
                     found[tool] = sha256(tool.read_bytes()).hexdigest()
-            found[Path('retained saves')] = retained(arguments)
+            found[Path('retained saves')] = saves or retained(arguments)
         near = (next((f / name for f in (path.parent, HERE, ROOT) if (f / name).is_file()), None) for name in names)
         waiting += [p for p in near if p is not None and p.name not in QUEUE and (p.suffix == '.json' or p.parent in (path.parent, HERE))]
     return digest(sorted([p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p), pin] for p, pin in found.items()))

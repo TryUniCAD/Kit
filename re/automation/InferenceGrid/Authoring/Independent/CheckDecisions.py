@@ -22,7 +22,7 @@ from ExposureStore import ExposureStore
 from GapProgress import inputs
 import DecisionWorker
 import GapIntake
-from DecisionWorker import API, BASELINES, DECISIONS, UNIT, Captures, controls, decide, documented, primitive, saves, separate, target_name, program_of
+from DecisionWorker import API, BASELINES, DECISIONS, UNIT, Captures, Changed, controls, decide, documented, primitive, saves, separate, target_name, program_of
 from Records import digest
 
 WORKER = HERE / 'DecisionWorker.py'
@@ -154,6 +154,44 @@ def refusals(args, root):
         else:
             raise ValueError('the roster gate admitted a save it must refuse: ' + why)
     return len(trials) + 3
+
+
+def changed_saves(args, root):
+    """Replace, remove and restore a save and its measurements after the gate fixed their state. Only the first state may be read."""
+    gate = roster_gate(args, root)
+    good = next(row for rows in gate.rows.values() for row in rows if gate.measurement(row) and 'revolve' not in row['file'])
+    folder = root / 'moved'
+    folder.mkdir()
+    save, beside = folder / Path(good['file']).name, folder / 'measurements.json'
+    raw = {save: Path(good['file']).read_bytes(), beside: Path(good['file']).with_name('measurements.json').read_bytes()}
+    for path, content in raw.items():
+        path.write_bytes(content)
+    row = dict(good, file=str(save))
+    gate.rows = {good['recipe']: [row]}
+    gate.freeze()
+    def ends(call, why):
+        try:
+            call(good['recipe'])
+        except Changed:
+            return
+        raise ValueError('a save that changed during the run was used or passed over: ' + why)
+    require(gate.capture(row) == raw[save] and gate.measured(good['recipe'])[0], 'an unchanged save was refused')
+    for path, content in raw.items():
+        for altered in (content[::-1], None):
+            path.unlink() if altered is None else path.write_bytes(altered)
+            gate.kept.clear()
+            ends(gate.retained, path.name)
+            ends(lambda _: gate.author(row['sha256']), path.name)
+            if path == beside:
+                ends(gate.measured, path.name)
+            path.write_bytes(content)
+            require(gate.capture(row) == raw[save], 'a restored save was refused')
+    save.unlink()
+    gate.frozen = None
+    gate.freeze()
+    save.write_bytes(raw[save])
+    ends(gate.retained, 'appeared')
+    return len(raw) * 2 + 1
 
 
 def altered_controls(args, root):
@@ -357,7 +395,7 @@ def main():
     (root / 'guard').mkdir()
     write(root / 'Gap.json', {'selection': str(root / 'Selection.json'), 'ranking': str(root / 'Ranking.json'), 'store': str(store),
                               'stop_marker': str(root / 'guard' / 'Stop.json'), 'timeout_seconds': 1200, 'workers': dict.fromkeys(DECISIONS, argv)})
-    items = inputs(root / 'Gap.json')[2]
+    queued, items = argv, inputs(root / 'Gap.json')[2]
     passed = []
     def ok(message):
         passed.append(message)
@@ -371,19 +409,35 @@ def main():
     _, victim = wait_for(running, 'the first decision did not start', 120)
     os.kill(victim, signal.SIGTERM if sys.platform == 'win32' else signal.SIGKILL)
     process.communicate(timeout=120)
-    def direct(index, result, argv):
+    def renamed(index, command_line):
+        """The queue's name for the same gap under another command."""
+        worker = digest([GapIntake.fingerprint(command_line, folders=False), GapIntake.dependencies(command_line)])
+        return 'gap-' + digest(dict(items[index]['identity'], worker=worker)), command_line, worker
+    def direct(index, result, argv, name=None):
         item = items[index]
-        env = dict(os.environ, GAP_JOB=item['id'], GAP_INDEX=str(item['rank']), GAP_PHASE='', GAP_WORKER=item['identity']['worker'] or '', GAP_RULE_KEY='',
+        job, named, worker = name or (item['id'], queued, item['identity']['worker'])
+        env = dict(os.environ, GAP_JOB=job, GAP_COMMAND=json.dumps(named), GAP_INDEX=str(item['rank']), GAP_PHASE='', GAP_WORKER=worker, GAP_RULE_KEY='',
                    GAP_RERUN='', GAP_SELECTION=str(root / 'Selection.json'), GAP_RANKING=str(root / 'Ranking.json'), GAP_RESULT=str(root / result))
         return subprocess.run(argv, env=env, capture_output=True, encoding='utf-8', timeout=1200)
     def interrupted():
         return (direct(2, 'interrupted.json', command(args, root / 'interrupted', 'interrupt')), sorted((root / 'interrupted').glob('gap-*')),
                 sorted((root / 'interrupted').glob('.pending-*/Decision.json')), direct(2, 'resumed.json', command(args, root / 'interrupted')))
+    (root / 'late').mkdir()
+    good = next(row for path in args.captures for row in read(path)['roster'] if row['scope'] == 'parent_audit' and 'revolve' not in row['file'])
+    added = root / 'late' / Path(good['file']).name
+    write(root / 'late/Manifest.json', {'training_only': True, 'qualification': False, 'roster': [dict(good, file=str(added))]})
+    tardy = command(argparse.Namespace(**dict(vars(args), captures=[root / 'late/Manifest.json'])), root / 'late/reports')
+    before = renamed(4, tardy)
+    for name in (added.name, 'measurements.json'):
+        added.with_name(name).write_bytes(Path(good['file']).with_name(name).read_bytes())
+    without = command(args, root / 'bare', captures=False)
+    plain = renamed(6, without)
     # These runs do not touch the queue, so they share its waiting time.
     pool = ThreadPoolExecutor(3)
+    late = pool.submit(direct, 4, 'late.json', tardy, before)
     repeats = [pool.submit(direct, index, f'repeat-{index}.json', command(args, root / 'repeat')) for index in range(2, 6)]
     stopped = pool.submit(interrupted)
-    bare = pool.submit(direct, 6, 'bare.json', command(args, root / 'bare', captures=False))
+    bare = pool.submit(direct, 6, 'bare.json', without, plain)
     for _ in items:
         finished = subprocess.run(wake, capture_output=True, encoding='utf-8', timeout=1200)
         require(finished.returncode == 0, 'wake failed: ' + finished.stderr[-1500:])
@@ -419,7 +473,7 @@ def main():
         ok(f"{item['decision']}: {report['status']}; {report['summary'][:180]}")
     require(reports[items[6]['id']]['decision'] == 'missing_primitive', 'the last fixture gap must be the altered owner')
 
-    for run in (*(r.result() for r in repeats), bare.result()):
+    for run in (*(r.result() for r in repeats), bare.result(), late.result()):
         require(run.returncode == 0, 'direct run failed: ' + run.stderr[-1500:])
     for item in items[2:6]:
         first, again = (root / name / item['id'][:24] for name in ('reports', 'repeat'))
@@ -431,12 +485,16 @@ def main():
             and (root / 'interrupted' / items[2]['id'][:24]).is_dir(), 'an interrupted report was published or could not be repeated: ' + resumed.stderr[-800:])
     ok('a worker stopped between its two report files published nothing, and the same output then completed')
     result = read(root / 'bare.json')
-    drafted = read(root / 'bare' / items[6]['id'][:24] / 'Decision.json')
+    drafted = read(root / 'bare' / plain[0][:24] / 'Decision.json')
     require(result['outcome'] == 'completed' and drafted['status'] == 'draft' and drafted['finding']['draft']['member'].startswith('InsertRib')
             and drafted['finding']['draft']['native_run'] == 'not_run' and all(v['value'] is None for v in drafted['finding']['draft']['arguments'].values()),
             'the draft is missing or invents a value: ' + result['reason'])
     ok('a record no recipe or program can author gave a documented draft with open arguments, marked not run')
     ok(f'the roster gate refused {refusals(args, root)} bad rows, and opened no part for a reserved or misplaced one')
+    result = read(root / 'late.json')
+    require(result['outcome'] == 'waiting_evidence' and 'changed after this job was named' in result['reason'] and not (root / 'late/reports').exists(),
+            'a job used a save that arrived after it was named: ' + result['reason'])
+    ok(f'a save that arrived after its job was named gave no report, and {changed_saves(args, root)} changes during a run each ended it')
     partial_evidence(args, root)
     ok('a field missing from one record proved nothing, and a gap with one unmatched record stayed undecided')
     ok(f'the job identity pins all {pinned_tools(root)} files a decision reads, and the state of every listed save')

@@ -86,6 +86,11 @@ A save that appears, changes or goes away is new work, even when its size and ti
 the same. A change to any of these
 repeats these jobs. Other workers still ignore recipe changes.
 
+The queue passes its command to the worker in `GAP_COMMAND`. Before it decides, and again
+before it publishes, the worker works out the same identity and holds the job if it differs.
+A save or measurement that reads differently during the run also ends it with no report, even
+if the first state returns.
+
 If any usable part of a gap is refused, reserved or missing, the gap waits. It is never decided
 from the remaining parts.
 
