@@ -193,7 +193,10 @@ KBodyFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=(NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+                BodyValue=SavedBodyRules(
+                    (NativeField("Embed", "f548", "rf.suObArray"),),
+                    (NativeField("Fail", "alternate moAtomFeature_c Branch"),),
+                ),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",
