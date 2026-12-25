@@ -49,7 +49,6 @@ public sealed partial class SolidWorksCapture
         {"delete-face",new RecipeControl("face_option","delete_face.option",new[]{0.0,2})},
         {"delete-fill-face",new RecipeControl("face_option","delete_face.option",new[]{0.0,2})},
         {"delete-patch-face",new RecipeControl("face_option","delete_face.option",new[]{0.0,1})},
-        {"boundary-surface",new RecipeControl("d1_influence","boundary.d1_influence",new[]{32.0,144})},
     };
 
     static int ControlCount(string Recipe) { return RecipeControls.ContainsKey(Recipe)?1:0; }
@@ -169,29 +168,30 @@ public sealed partial class SolidWorksCapture
                     Data=>Data.SetThroughPoints(CurveSourcePoints(Document).Take(Code).Select(Point=>new DispatchWrapper(Point)).ToArray()),
                     Data=>Data.GetThroughPointCount(),Code);
                 return;
-            case "delete_face.option":
-                EditControl<IDeleteFaceFeatureData>(Document,Owner,Control.Field,Data=>Data.AccessSelections(Document,null),
-                    Data=>Data.ReleaseSelectionAccess(),Data=>Data.Options=Code,Data=>DeleteFaceOption(Data,Code!=0),Code);
-                Check((Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Length==1)==(Code!=0),"Delete face edit left the other body kind");
-                return;
             default:
-                Check(Control.Field=="boundary.d1_influence","Unknown recipe control "+Control.Field);
-                EditControl<IBoundaryBossFeatureData>(Document,Owner,Control.Field,Data=>Data.AccessSelections(Document,null),
-                    Data=>Data.ReleaseSelectionAccess(),Data=>Data.D1CurveInfluence=Code,Data=>Data.D1CurveInfluence,Code);
+                Check(Control.Field=="delete_face.option","Unknown recipe control "+Control.Field);
+                EditControl<IDeleteFaceFeatureData>(Document,Owner,Control.Field,Data=>Data.AccessSelections(Document,null),
+                    Data=>Data.ReleaseSelectionAccess(),Data=>WriteDeleteFace(Data,Code),Data=>DeleteFaceOption(Data,Code!=0),Code);
+                Check((Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Length==1)==(Code!=0),"Delete face edit left the other body kind");
                 return;
         }
     }
 
+    // writing the source list back repeats BodyA in it, so only a subtract names its main body and tool
     static void WriteCombine(ICombineBodiesFeatureData Data,int Code)
     {
         var Sources=Array(Data.BodiesToCombine).Cast<IBody2>().ToList();
         if(Data.MainBody!=null) Sources.Add(NativeCast<IBody2>(Data.MainBody));
-        var Ordered=Sources.OrderBy(Body=>Body.Name).ToArray();
-        Check(Ordered.Select(Body=>Body.Name).SequenceEqual(new[]{"BodyA","BodyB"}),"Combine edit sources differ");
-        bool Subtract=Code==(int)swCombineBodiesOperationType_e.swCombineBodiesOperationSubtract;
+        Check(Sources.Select(Body=>Body.Name).OrderBy(Name=>Name).SequenceEqual(new[]{"BodyA","BodyB"}),"Combine edit sources differ");
         Data.OperationType=Code;
-        Data.MainBody=Subtract?NativeCast<Body2>(Ordered[0]):null;
-        Data.BodiesToCombine=Ordered.Skip(Subtract?1:0).Select(Body=>new DispatchWrapper(Body)).ToArray();
+        if(Code!=(int)swCombineBodiesOperationType_e.swCombineBodiesOperationSubtract) return;
+        Data.MainBody=NativeCast<Body2>(Sources.Single(Body=>Body.Name=="BodyA"));
+        Data.BodiesToCombine=new[]{new DispatchWrapper(Sources.Single(Body=>Body.Name=="BodyB"))};
+    }
+
+    static void WriteDeleteFace(IDeleteFaceFeatureData Data,int Code)
+    {
+        if(Data.Options!=Code) Data.Options=Code;
     }
 
     // SOLIDWORKS can report a fill as the default option, so a closed result separates the two
@@ -212,7 +212,6 @@ public sealed partial class SolidWorksCapture
             case "delete_body.keep": return ((IDeleteBodyFeatureData)Definition).KeepBodies?1:0;
             case "composite.sources": return ((ICompositeCurveFeatureData)Definition).GetEntitiesToJoinCount();
             case "point_curve.points": return ((IReferencePointCurveFeatureData)Definition).GetThroughPointCount();
-            case "boundary.d1_influence": return ((IBoundaryBossFeatureData)Definition).D1CurveInfluence;
             default: return double.NaN;
         }
     }

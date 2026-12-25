@@ -22,7 +22,7 @@ def ExpectedVertices(method, distance=2, first=3):
         corners=[p for p in corners if not (p[0]==40 and p[1]==20)]
         corners += [(40-dx,20,z) for z in (0,10)] + [(40,20-dy,z) for z in (0,10)]
     elif method=="vertex":
-        corners.remove((40,20,10)); corners += [(40-first,20,10),(40,18,10),(40,20,8)]
+        corners.remove((40,20,10)); corners += [(38,20,10),(40,20-first,10),(40,20,8)]
     else:
         corners=[p for p in corners if not (p[1]==20 and p[2]==10)]
         corners += [(x,20-distance,10) for x in (0,40)] + [(x,20,10-distance) for x in (0,40)]

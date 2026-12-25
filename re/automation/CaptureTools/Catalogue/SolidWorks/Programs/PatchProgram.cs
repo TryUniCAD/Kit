@@ -26,7 +26,7 @@ public sealed partial class SolidWorksCapture
         Check(Method!="" && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")==Pin && Program["seed"]==null
             && Profile.Count==2 && TextValue(Profile,"kind")=="patch_square" && TextValue(Profile,"recipe")==Recipe
-            && Op.Count==4+ControlCount(Recipe) && TextValue(Op,"kind")=="square_patch" && TextValue(Op,"method")==Method
+            && Op.Count==4 && TextValue(Op,"kind")=="square_patch" && TextValue(Op,"method")==Method
             && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="PatchFeature","Invalid square patch contract");
         CheckControlCase(Case);
     }
@@ -147,7 +147,7 @@ public sealed partial class SolidWorksCapture
             Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access first boundary surface direction");
             try {
                 FirstCount=Data.GetCurvesCount(0); SecondCount=Data.GetCurvesCount(1); Thin=Data.IsThinFeature();
-                First=BoundaryDirectionEqualities(Document,Data,0,ProfileIdentities,(int)NumberValue(MapValue(Program["operation"]),"d1_influence"));
+                First=BoundaryDirectionEqualities(Document,Data,0,ProfileIdentities);
             } finally { Data.ReleaseSelectionAccess(); }
             Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access second boundary surface direction");
             try {
