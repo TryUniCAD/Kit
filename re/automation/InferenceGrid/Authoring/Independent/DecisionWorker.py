@@ -716,14 +716,16 @@ def execute(args, job, index, selection_path, ranking_path):
             and sorted(decision['sources']) == sorted(gap['sources']) and set(decision['usable_sources']) <= set(decision['sources']),
             'decision differs from ranking')
     require(ranking['reader_revision'] == args.reader_revision, 'reader revision differs from ranking')
-    basis = gap_identity(decision, ranking, selection.get('experiments'), worker=os.environ.get('GAP_WORKER') or None, rerun=os.environ.get('GAP_RERUN') or None)
+    returned = Path(os.environ['GAP_RETURNED']) if os.environ.get('GAP_RETURNED') else None
+    basis = gap_identity(decision, ranking, selection.get('experiments'), worker=os.environ.get('GAP_WORKER') or None, rerun=os.environ.get('GAP_RERUN') or None,
+                         returned=returned and Hash(returned))
     require(job == 'gap-' + digest(basis), 'job identity does not match selected decision')
     reader = {'root': str(args.reader_root), 'revision': args.reader_revision}
     CheckedReader(reader)
     sys.path.insert(0, str(args.reader_root / 'src'))
     import convert
     require(Path(convert.__file__).resolve().is_relative_to(args.reader_root.resolve()), 'the pinned reader was not imported')
-    gate, refused = Captures(args.exposure_store, args.intake, args.captures), []
+    gate, refused = Captures(args.exposure_store, args.intake, args.captures + ([returned] if returned else [])), []
     records = list(live_records(gate, decision, gap, ranking, refused))
     if refused or not records:
         return 'waiting_evidence', f"{len(refused)} usable source(s) of gap {gap['gap']} could not be read: " + '; '.join(

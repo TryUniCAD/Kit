@@ -1,0 +1,419 @@
+# SPDX-License-Identifier: MIT
+"""Design controlled saves for gaps that wait for evidence, queue them for the capture registry and return the results. Never captures."""
+import argparse
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parents[2])]
+from Records import digest
+
+TOOLS = 're/automation/CaptureTools'
+CONTRASTS = ('two baseline saves', 'one driving edit', 'unit change')
+ACCEPT = ['every save reopens in a fresh process with no error or warning',
+          'the target record is equal in both baseline saves apart from identities and times',
+          'the edited setting reads back with its new value',
+          'the inch save keeps the same system values as the baseline']
+FALSIFY = ['a candidate field differs between the baseline saves', 'a candidate field changes in the inch save',
+           'a candidate field changes with the driving edit, although the recipe stays the same']
+
+
+class Refused(ValueError):
+    pass
+
+
+def require(value, message):
+    if not value:
+        raise Refused(message)
+
+
+def content(path):
+    """Read a file that another process may hold for a moment."""
+    for attempt in range(20):
+        try:
+            return Path(path).read_bytes()
+        except PermissionError:
+            if attempt == 19:
+                raise
+            time.sleep(.05)
+
+
+def pinned(path, pin):
+    raw = content(path)
+    require(sha256(raw).hexdigest() == pin, f'{path} differs from its recorded hash')
+    return raw
+
+
+def settings(cfg):
+    """Return the queue settings, or None unless the configuration turns the queue on."""
+    value = cfg.get('experiments')
+    if value is None:
+        return None
+    if (not isinstance(value, dict) or set(value) != {'enabled', 'queue', 'capture_budget', 'reserved', 'registry'}
+            or type(value['enabled']) is not bool or type(value['capture_budget']) is not int or value['capture_budget'] < 1
+            or not isinstance(value['registry'], dict) or set(value['registry']) != {'root', 'revision', 'output'}
+            or any(not isinstance(p, str) or not Path(p).is_absolute()
+                   for p in (value['queue'], value['reserved'], value['registry']['root'], value['registry']['output']))
+            or not isinstance(value['registry']['revision'], str) or len(value['registry']['revision']) != 40
+            or set(value['registry']['revision']) - set('0123456789abcdef')):
+        raise ValueError('invalid experiment queue settings')
+    return value if value['enabled'] else None
+
+
+def records(folder):
+    """Every published record of one queue folder. A record is content addressed, so an edited one is refused."""
+    found = {}
+    for path in sorted(Path(folder).glob('*.json')):
+        value = json.loads(content(path))
+        require(value.get('id') == digest({k: v for k, v in value.items() if k != 'id'}), f'{path} differs from its identity')
+        found[value['id']] = value
+    return found
+
+
+def returned(cfg):
+    """The roster of returned training saves for each gap state, as a path and hash."""
+    chosen = settings(cfg)
+    if chosen is None:
+        return {}
+    found = {}
+    for path in sorted((Path(chosen['queue']) / 'Returned').glob('*.json')):
+        raw = content(path)
+        found[json.loads(raw)['root']] = str(path), sha256(raw).hexdigest()
+    return found
+
+
+def signal(cfg):
+    """A digest that changes when the registry reports on a request, so a drained supervisor wakes."""
+    chosen = settings(cfg)
+    if chosen is None:
+        return None
+    rows = []
+    for path in sorted((Path(chosen['registry']['output']) / 'Experiments').glob('*.json')):
+        try:
+            rows.append([path.name, sha256(content(path)).hexdigest()])
+        except OSError:
+            rows.append([path.name, None])
+    return digest(rows)
+
+
+def root_of(identity):
+    return digest({k: v for k, v in identity.items() if k not in ('rerun', 'returned')})
+
+
+# ---- explanations and design
+
+def explanations(report):
+    """List the fields that still explain the choice of recipe, or raise why no capture can tell them apart."""
+    require(report['decision'] == 'design_decision', f"a {report['decision']} report names no competing explanations, so no capture can separate them")
+    finding, reasons = report['finding'], []
+    selector, controls = finding['selector'], finding.get('controls', [])
+    if selector['kind'] is None and selector.get('without_readable_saves'):
+        absent = selector['without_readable_saves']
+        unreadable = sorted(c['recipe'] for c in controls if c['recipe'] in absent and c.get('retained_saves'))
+        require(not unreadable, f"the reader cannot read the retained saves of {', '.join(unreadable)}, so more saves would not help")
+        return [f"any field of the target record; no save of {', '.join(absent)} has been compared yet"]
+    require(selector['kind'], 'no class or value differs between the retained saves of ' + '; '.join(' and '.join(pair) for pair in selector.get('unseparated', []))
+            + ', so the reader must expose another field')
+    contradicted = [row for row in selector.get('against', ()) if row['reason'] != 'fewer than two readable saves']
+    if contradicted:
+        reasons.append(f'{len(contradicted)} finding(s) in the retained saves already contradict the only explanation')
+    fits = [list(selector['classes']), *selector.get('equally_good', ())] if selector['kind'] == 'class_presence' else []
+    matched = [lead for lead in selector.get('integer_leads', ()) if lead['equals_readback']]
+    if selector['kind'] == 'class_tag' and selector['reader_field'] is None:
+        reasons.append(f"the reader names no field for the class tag {selector['offset_after_name']} bytes after the record name, and a capture cannot supply that name")
+    if len(fits) < 2:
+        foreign = sorted({json.dumps(row['value'], sort_keys=True) for row in finding.get('records', ()) if not row['recipes']})
+        if foreign:
+            reasons.append(f"live records hold {', '.join(foreign)}, which no candidate recipe writes, so a recipe that writes it is needed first")
+    if controls and all(c['status'] == 'complete' for c in controls):
+        reasons.append('every control is already retained and the explanations still agree with all of them')
+    require(not reasons, '; '.join(reasons))
+    if selector['kind'] == 'class_presence':
+        return (['presence of ' + ', '.join(names) for names in fits]
+                + [f"integer at {lead['offset']} bytes from the {lead['anchor']}, equal to {', '.join(lead['equals_readback'])}" for lead in matched])
+    if selector['kind'] == 'class_tag':
+        return [f"class tag {selector['offset_after_name']} bytes after the record name"]
+    return [f"integer at {selector['offset']} bytes from the {selector['anchor']}"]
+
+
+def compiled(chosen, recipes):
+    """Compile the candidate cases with the exact tools of the registry that would capture them."""
+    registry = chosen['registry']
+    result = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve()), '--root', registry['root'], '--revision', registry['revision'],
+                             '--registry-output', registry['output'], '--recipes', *recipes],
+                            env=dict(os.environ, PYTHONUTF8='1'), capture_output=True, text=True, encoding='utf-8', timeout=300)
+    if result.returncode:
+        raise OSError('the registry checkout could not compile the experiment: ' + result.stderr.strip()[-600:])
+    return json.loads(result.stdout)
+
+
+def design(chosen, report, open_, basis):
+    """Choose the fewest cases that test every open explanation where a contrast is missing."""
+    from ReaderStopWorker import NAMES
+    excluded = set(json.loads(content(chosen['reserved'])))
+    lacking = [c for c in report['finding']['controls'] if c['status'] != 'complete']
+    held = sorted(c['recipe'] for c in lacking if c['recipe'] in excluded or NAMES.search(c['recipe']))
+    require(not held, f"{', '.join(held)} is reserved")
+    cases = compiled(chosen, [c['recipe'] for c in lacking])
+    experiments, reasons = [], {}
+    for control in lacking:
+        recipe, case = control['recipe'], cases[control['recipe']]
+        if 'error' in case:
+            reasons.setdefault(case['error'], []).append(recipe)
+            continue
+        experiments.append(dict(case, recipe=recipe, missing=control.get('missing', list(CONTRASTS))))
+        experiments[-1]['tests'] = len(open_) * len(experiments[-1]['missing'])
+    require(not reasons, '; '.join(f"{', '.join(names)}: {reason}" for reason, names in sorted(reasons.items())))
+    experiments.sort(key=lambda e: (-e['tests'] / len(e['training']['saves']), e['recipe']))
+    body = dict(basis, schema_version=1, kind='gap-experiment', gap=report['gap'], explanations=open_, experiments=experiments,
+                planned_captures=2 * len(experiments), accept=ACCEPT, falsify=FALSIFY,
+                custody='reserved cases were frozen here before any capture; their results are never opened by this queue and never enter a roster',
+                capture_authorized=False, native_acceptance='not_established')
+    return dict(body, id=digest(body))
+
+
+def cases_of(recipe, planned):
+    """Return the training and reserved case of one recipe, compiled and checked, in the registry checkout."""
+    from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    from CaseEvidence import CaseToken, ControlTokens
+    from RegistryQualification import Digest, Value
+
+    def checked(case):
+        full = ValidateSolid(case)
+        program = full['options']['program']
+        target = program['operation'].get('feature_name') or 'RecipeFeature'
+        saves = [{'save': name, 'use': 'repeat', 'change': None} for name in ('baseline-a', 'baseline-b')]
+        for edit in program['edits']:
+            changed = sorted(k for k in full['parameters'].keys() | edit['parameters'].keys() if full['parameters'].get(k) != edit['parameters'].get(k))
+            require(changed == [edit['parameter']], f"the edit of {edit['parameter']} changes {', '.join(changed) or 'nothing'}, not one input")
+            owned = program['bindings'].get(edit['parameter'], {}).get('owner') == target
+            saves.append({'save': f"edit-{edit['parameter']}-{edit['value']}", 'use': 'driving_edit' if owned else 'edit_of_another_feature',
+                          'change': {'parameter': edit['parameter'], 'from': full['parameters'].get(edit['parameter']), 'to': edit['value']}})
+        for variant in program['variants']:
+            options = {k: v for k, v in variant['options'].items() if k != 'variant'}
+            require(variant['parameters'] == full['parameters'] and options == {k: v for k, v in full['options'].items() if k != 'program'},
+                    f"the variant {variant['name']} changes more than one input")
+            saves.append({'save': variant['name'], 'use': 'negative_control' if variant['name'] == 'units-inch' else 'variant',
+                          'change': {'variant': variant['name']}})
+        uses = [row['use'] for row in saves]
+        require('driving_edit' in uses, f'the program has no edit that drives {target}')
+        require('negative_control' in uses, 'the program has no inch save as negative control')
+        return {'case': case, 'case_sha256': Digest(full), 'saves': saves}
+
+    builder = KRecipeBuilders.get(recipe)
+    require(builder is not None and 'solidworks' in builder.get('applications', ('solidworks',)), 'the registry cannot author this recipe')
+    training = checked({'recipe': recipe, 'parameters': {}})
+    require(builder.get('domains'), 'the recipe has no parameter domain, so no independent case can be reserved')
+    seen = ControlTokens(training['case'])
+    for case in planned.get('cases', {}).values():
+        seen |= ControlTokens(case)
+    # The registry plans its own cases with seeds below 256.
+    for seed in range(256, 512):
+        case = {'recipe': recipe, 'parameters': {n: Value(builder, n, seed, 0, i) for i, n in enumerate(sorted(builder['domains']))}}
+        try:
+            fresh = not ControlTokens(case) & seen and CaseToken(case) not in seen
+        except ValueError:
+            continue
+        if fresh:
+            return {'training': training, 'reserved': checked(case)}
+    raise Refused('its parameter domain holds no case that the training and registry cases leave unused')
+
+
+# ---- results
+
+def roster(request, status, registry):
+    """Verify every returned training file and list it for the decision worker. The reserved results are only hashed."""
+    folder = registry / 'Captures' / ('experiment-' + request['id'][:24])
+    rows, builds, held = [], set(), {}
+    for experiment in request['experiments']:
+        recipe = experiment['recipe']
+        for part in ('training', 'reserved'):
+            role = recipe + '-' + part
+            told = status['roles'].get(role)
+            require(told is not None, f'the registry returned no {role} result')
+            require(told['outcome'] == 'reported', f'the registry rejected {role}')
+            require(told['case_sha256'] == experiment[part]['case_sha256'], f'{role} was captured from another case')
+            raw = pinned(folder / (role + '.json'), told['receipt_sha256'])
+            if part == 'reserved':
+                continue
+            receipt = json.loads(raw)
+            require(sha256(json.dumps(receipt['case'], sort_keys=True, allow_nan=False).encode()).hexdigest() == experiment[part]['case_sha256'],
+                    f'{role} holds another case')
+            require(receipt['capture_tools'] == request['capture_tools'], f'{role} was captured with other tools')
+            measured, pin = receipt['measurements'], receipt['receipt']['measurement_receipt_sha256']
+            require(measured['errors'] == 0 and receipt['receipt']['errors'] == 0, f'{role} reports capture errors')
+            builds.add(measured['exact_application_build'])
+            files = {a['file']: a for a in receipt['archives']}
+            names = [f"{recipe}-solidworks-{save['save']}.SLDPRT" for save in experiment[part]['saves']]
+            missing = sorted(set(names) - files.keys())
+            require(len(files) == len(receipt['archives']) and not missing, f"{role} is partial; it lacks {', '.join(missing) or 'distinct file names'}")
+            for name, save in zip(names, experiment[part]['saves']):
+                archive, path = files[name], Path(files[name]['path'])
+                require(path.is_absolute() and path.name == name and path.resolve(strict=True).is_relative_to(registry.resolve() / 'Batches'),
+                        f'{name} lies outside the registry batches')
+                require(not archive['save_errors'] and not archive['save_warnings'], f'{name} was saved with errors or warnings')
+                require(archive['sha256'] not in held, f"{name} has the same bytes as {held.get(archive['sha256'])}")
+                held[archive['sha256']] = name
+                pinned(path, archive['sha256'])
+                pinned(path.with_name('measurements.json'), pin)
+                rows.append({'recipe': recipe, 'role': 'training', 'scope': 'training_audit', 'file': str(path), 'sha256': archive['sha256'],
+                             'bytes': archive['size_bytes'], 'measurement': pin, 'capture': request['id'], 'id': role + ':' + save['save']})
+    require(len(builds) == 1, 'the saves come from different application builds: ' + ', '.join(sorted(map(str, builds))))
+    return rows
+
+
+def collect(cfg):
+    """Turn verified registry results into a training roster for the exact gap state that asked for them."""
+    from GapProgress import atomic
+    chosen, outcomes = settings(cfg), {}
+    if chosen is None:
+        return outcomes
+    queue, registry = Path(chosen['queue']), Path(chosen['registry']['output'])
+    back = returned(cfg)
+    for name, request in records(queue / 'Requests').items():
+        path = registry / 'Experiments' / (name + '.json')
+        if request['root'] in back:
+            outcomes[name] = 'returned', 'the verified training saves are part of the gap record'
+            continue
+        if not path.is_file():
+            outcomes[name] = 'queued', 'the registry has not reported on this request'
+            continue
+        raw = content(path)
+        try:
+            status = json.loads(raw)
+            if status['state'] != 'captured':
+                outcomes[name] = ('queued' if status['state'] == 'pending' else 'result_refused'), 'registry: ' + status['reason']
+                continue
+            require(status['request'] == name, 'the registry report belongs to another request')
+            rows = roster(request, status, registry)
+        except (Refused, KeyError, TypeError, AttributeError, json.JSONDecodeError, FileNotFoundError) as error:
+            outcomes[name] = 'result_refused', (str(error) if isinstance(error, (Refused, FileNotFoundError)) else 'malformed registry result: ' + repr(error))[:600]
+            continue
+        (queue / 'Returned').mkdir(parents=True, exist_ok=True)
+        atomic(queue / 'Returned' / (request['root'][:24] + '.json'),
+               {'root': request['root'], 'gap': request['gap'], 'request': name, 'training_only': True, 'qualification': False, 'roster': rows})
+        outcomes[name] = 'returned', 'the verified training saves are part of the gap record'
+    return outcomes
+
+
+# ---- one step after each wake
+
+def advance(config_path, report, outcomes, checkpoint=None):
+    """Bring the requests in line with the gaps that wait now, and publish why each gap has a request or none."""
+    from GapProgress import atomic, inputs
+    cfg, _, items, _, _ = inputs(config_path)
+    chosen = settings(cfg)
+    if chosen is None:
+        return None
+    queue, registry = Path(chosen['queue']), Path(chosen['registry']['output'])
+    (queue / 'Requests').mkdir(parents=True, exist_ok=True)
+    try:
+        previous = {row['root']: row for row in json.loads(content(queue / 'Queue.json'))['gaps']}
+    except (FileNotFoundError, json.JSONDecodeError):
+        previous = {}
+    tools = subprocess.run(['git', '-C', chosen['registry']['root'], 'rev-parse', chosen['registry']['revision'] + ':' + TOOLS],
+                           capture_output=True, text=True, check=True).stdout.strip()
+    pins = {'capture_tools': tools, 'designer_sha256': sha256(content(__file__)).hexdigest(), 'reserved_sha256': sha256(content(chosen['reserved'])).hexdigest()}
+    requests, waiting = records(queue / 'Requests'), {row['id']: row for row in report['blocked'] if row['state'] == 'waiting_evidence'}
+    keep, rows, fresh = set(), [], []
+    for item in items:
+        root, entry = root_of(item['identity']), waiting.get(item['id'])
+        own = [name for name, r in requests.items() if r['root'] == root]
+        row = {'gap': item['gap'], 'root': root, 'decision': item['decision'], 'request': None}
+        if item['identity'].get('returned'):
+            keep.update(own)
+            rows.append(dict(row, state='returned', request=own[0] if own else None, reason='the gap was given its captures' if entry is None else
+                             'the returned captures did not settle the gap, and one gap state gets one experiment: ' + entry['reason'][:600]))
+            continue
+        if entry is None:
+            # The attempt has not finished, so nothing says that its evidence changed.
+            keep.update(name for name in own if all(requests[name][k] == v for k, v in pins.items()))
+            continue
+        path = next((e for e in entry.get('evidence', ()) if Path(e['path']).name == 'Decision.json'), None)
+        if path is None:
+            rows.append(dict(row, state='refused', reason='the gap has no decision report that names what to capture: ' + entry['reason'][:600]))
+            continue
+        basis = dict(pins, root=root, report_sha256=path['sha256'], reader_revision=item['pins']['reader_revision'], rule_sha256=item['identity']['rule_sha256'])
+        row['basis'] = digest(basis)
+        current = next((name for name in own if all(requests[name][k] == v for k, v in basis.items())), None)
+        if current:
+            keep.add(current)
+            state, reason = outcomes.get(current, ('queued', 'the registry has not reported on this request'))
+            rows.append(dict(row, request=current, state=state, reason=reason))
+        elif previous.get(root, {}).get('basis') == row['basis'] and previous[root]['state'] == 'refused':
+            rows.append(previous[root])
+        else:
+            rows.append(row)
+            fresh.append((row, path, basis))
+    for name in sorted(requests.keys() - keep):
+        (queue / 'Stale').mkdir(exist_ok=True)
+        move(queue / 'Requests' / (name + '.json'), queue / 'Stale' / (name + '.json'))
+    # Captures that already ran for a withdrawn request stay spent.
+    used = sum(requests[name]['planned_captures'] for name in keep)
+    for name, request in records(queue / 'Stale').items():
+        path = registry / 'Experiments' / (name + '.json')
+        if path.is_file():
+            used += len(json.loads(content(path)).get('roles', {}))
+    for row, evidence, basis in fresh:
+        try:
+            decision = json.loads(pinned(evidence['path'], evidence['sha256']))
+            request = design(chosen, decision, explanations(decision), basis)
+        except (Refused, KeyError, TypeError) as error:
+            row.update(state='refused', reason=str(error) if isinstance(error, Refused) else 'malformed decision report: ' + repr(error))
+            continue
+        left = chosen['capture_budget'] - used
+        if request['planned_captures'] > left:
+            row.update(state='over_budget', reason=f"the experiment needs {request['planned_captures']} captures and {max(left, 0)} of {chosen['capture_budget']} are left")
+            continue
+        if checkpoint:
+            checkpoint('design')
+        atomic(queue / 'Requests' / (request['id'] + '.json'), request)
+        if checkpoint:
+            checkpoint('request')
+        used += request['planned_captures']
+        row.update(request=request['id'], state='queued', reason='the registry has not reported on this request')
+    atomic(queue / 'Queue.json', {'schema_version': 1, 'capture_budget': chosen['capture_budget'], 'captures_planned': used, 'gaps': rows,
+                                  'capture_authorized': False, 'native_acceptance': 'not_established'})
+    return rows
+
+
+def move(source, target):
+    for attempt in range(20):
+        try:
+            return os.replace(source, target)
+        except PermissionError:
+            if attempt == 19:
+                raise
+            time.sleep(.05)
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Compile candidate experiments with one pinned registry checkout.', allow_abbrev=False)
+    parser.add_argument('--root', type=Path, required=True)
+    parser.add_argument('--revision', required=True)
+    parser.add_argument('--registry-output', type=Path, required=True)
+    parser.add_argument('--recipes', nargs='+', required=True)
+    args = parser.parse_args()
+    automation = args.root.resolve(strict=True) / 're/automation'
+    sys.path[:0] = [str(p) for p in (automation, args.root / 'src', automation / 'InferenceGrid/Authoring', automation / 'InferenceGrid/Authoring/Independent')]
+    sys.modules.pop('Records')
+    from RegistryQualification import Clean
+    Clean(args.root, args.revision)
+    result = {}
+    for recipe in args.recipes:
+        plan = args.registry_output / 'Plans' / (recipe + '.json')
+        try:
+            result[recipe] = cases_of(recipe, json.loads(content(plan)) if plan.is_file() else {})
+        except ValueError as error:
+            result[recipe] = {'error': str(error)}
+    print(json.dumps(result, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()
