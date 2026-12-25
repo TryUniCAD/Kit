@@ -453,7 +453,8 @@ def Experiments(scope):
                     cases[recipe + "-" + part] = case
             Require(cases and len(cases) == request["planned_captures"], "request plans another number of captures")
             Require(len({Digest(ValidateSolid(case)) for case in cases.values()}) == len(cases), "request repeats a case")
-        except FileNotFoundError:
+        except (FileNotFoundError, PermissionError):
+            # A withdrawn or held file starts nothing now. The next round reads it again.
             continue
         except (KeyError, TypeError, AttributeError, ValueError) as exc:
             requests[path.stem] = dict(cases={}, error=type(exc).__name__ + ": " + str(exc))
@@ -517,8 +518,12 @@ def ReportExperiments(scope, requests, held):
                       capture_tools=scope["tools"], native_acceptance="not_established")
         path = scope["output"] / "Experiments" / (name + ".json")
         path.parent.mkdir(exist_ok=True)
-        if not path.exists() or json.loads(ReadShared(path)) != report:
-            Publish(path, report)
+        try:
+            if not path.exists() or json.loads(ReadShared(path)) != report:
+                Publish(path, report)
+        except PermissionError as exc:
+            # The next round or owner start publishes it again.
+            print(f"Experiment report delayed: {exc}", file=sys.stderr, flush=True)
 
 
 def AwaitCapacity(scope, batch, stop):
