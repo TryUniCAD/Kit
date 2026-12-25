@@ -58,7 +58,7 @@ def CheckOutcomes() -> None:
         Summary = Events[-1]["summary"]
         Outcomes = "\n".join(
             f"{Event['job']} #{Event['attempt']} {Event['outcome']} "
-            f"stale={Event['stale']} {Event['reason']}"
+            + f"stale={Event['stale']} {Event['reason']}"
             for Event in Events
             if Event.get("event") == "finished"
         )
