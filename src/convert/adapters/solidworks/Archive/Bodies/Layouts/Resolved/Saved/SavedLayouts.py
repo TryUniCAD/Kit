@@ -47,6 +47,15 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidSche
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidVirtuals import (
     KSolidVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedThreadFields import (
+    KSavedThreadFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.ThreadSchemas import (
+    KThreadSchemas,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.ThreadVirtuals import (
+    KThreadVirtuals,
+)
 
 # cached notes and historical marks retain a distinct saved owner
 KSavedAuxTypes = MappingProxyType(
@@ -63,6 +72,7 @@ KSavedLayouts = MappingProxyType(
         **KSavedDatumFields,
         **KSavedCurveFields,
         **KSavedExtrudeFields,
+        **KSavedThreadFields,
     }
 )
 
@@ -74,6 +84,7 @@ KSavedSchemas = MappingProxyType(
         **KDatumSchemas,
         **KCurveSchemas,
         **KSolidSchemas,
+        **KThreadSchemas,
     }
 )
 
@@ -85,5 +96,6 @@ KSavedVirtuals = MappingProxyType(
         **KDatumVirtuals,
         **KCurveVirtuals,
         **KSolidVirtuals,
+        **KThreadVirtuals,
     }
 )

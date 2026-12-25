@@ -21,6 +21,9 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedVirtual
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.ConfigFolderFields import (
     KConfigFolderFields,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.ConfigThreadFields import (
+    KThreadHolderFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedFaceFields import (
     KSavedFaceFields,
 )
@@ -41,6 +44,7 @@ KConfigLayouts = MappingProxyType(
         **KPartLayouts,
         **KSavedFaceFields,
         **KConfigFolderFields,
+        **KThreadHolderFields,
     }
 )
 
@@ -51,6 +55,8 @@ KConfigSchemas = MappingProxyType(
         **KSharedSchemas,
         **KSavedAuxTypes,
         **KPartSchemas,
+        "moCThreadInstRefEntHolder_c": (1,),
+        "moCThreadRefEntHolder_c": (1,),
         "moCompFace_c": (1,),
         "moFtrFolder_c": (1,),
         "moMateReferenceGroupFolder_c": (1,),
