@@ -8,7 +8,7 @@ from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
 KStreamTail = b"\x00" * 4
 
 
-# a rip ends with its counted body list, its gap and an empty curved rip pointer
+# a rip ends with its counted body list and its gap and an empty curved rip pointer
 def RipGap(RawData: bytes) -> int | None:
     GapOffset = len(RawData) - len(KStreamTail) - 10
     if GapOffset < 6 or RawData[GapOffset + 8 : GapOffset + 10] != b"\x00\x00":
@@ -29,7 +29,7 @@ def RipGap(RawData: bytes) -> int | None:
 def KnitTolerance(RawData: bytes) -> int | None:
     Offset = len(RawData) - len(KStreamTail) - 24
     if Offset < 24 or any(
-        Flag not in (0, 1) for Flag in UnpackFrom("<6I", RawData, Offset - 24)
+        FlagValue not in (0, 1) for FlagValue in UnpackFrom("<6I", RawData, Offset - 24)
     ):
         return None
     MinimumGap, MaximumGap = UnpackFrom("<2d", RawData, Offset + 8)

@@ -38,7 +38,7 @@ def ArcMarker(
     return Matches[0]
 
 
-# each pattern keeps its saved counts, unit direction and spacing beside every relation it owns
+# each pattern keeps its saved counts and unit direction and spacing beside every relation it owns
 def PatternFacts(PatternValue: Mapping[str, object]) -> dict[str, object]:
     Direction = NativeRecord(PatternValue.get("direction"))
     return {
@@ -65,7 +65,7 @@ def PatternRule(
         or PatternIndex >= len(Patterns)
     ):
         raise ValueError("the linear relation names no saved pattern")
-    Seed, Instance = (
+    SeedIndex, CopyIndex = (
         ArcMarker(RelationValue.get(NameValue), Sketch, ArcRows)
         for NameValue in ("h1", "h2")
     )
@@ -76,7 +76,7 @@ def PatternRule(
             f"{RelationValue.get('position')}"
         ),
         kind=f"native_{KPatternCode}",
-        references=(f"native-index:{Seed}", f"native-index:{Instance}"),
+        references=(f"native-index:{SeedIndex}", f"native-index:{CopyIndex}"),
         parameter=None,
         value=None,
         native_offset=Handle.StartOffset,

@@ -2003,7 +2003,7 @@ def RebindDimsMut(
 
 
 # only a document with one shown thickness can own the single linked configuration value
-def LinkThicknessMut(
+def LinkThickMut(
     Features: list[NativeFeature],
     ConfigData: bytes,
     ConfigStream: str,
@@ -2197,7 +2197,7 @@ def DecodeNative(
     BindAxesMut(NativeFeatures, Classes)
     FeatureIndexes = RebindDimsMut(NativeFeatures, ScalarOwner, InchByOwner, Display)
     if ConfigStream and Display is not None:
-        LinkThicknessMut(NativeFeatures, ConfigData, ConfigStream, Display)
+        LinkThickMut(NativeFeatures, ConfigData, ConfigStream, Display)
     StateData, Author, Planes, UnframedPlanes = CreateState(
         Resolved,
         ResolvedStream,
