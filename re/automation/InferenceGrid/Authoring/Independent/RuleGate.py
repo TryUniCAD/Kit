@@ -50,7 +50,14 @@ def atomic(path, data):
             stream.write(raw)
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(name, path)
+        for attempt in range(10):
+            try:
+                os.replace(name, path)
+                break
+            except OSError as error:
+                if getattr(error, 'winerror', None) not in (5, 32, 33) or attempt == 9:
+                    raise
+                time.sleep(.05 * (attempt + 1))
         if os.name != 'nt':
             directory = os.open(path.parent, os.O_RDONLY)
             try:

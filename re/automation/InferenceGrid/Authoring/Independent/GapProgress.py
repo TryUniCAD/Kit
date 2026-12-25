@@ -90,7 +90,8 @@ def atomic(path, value):
                 os.replace(temporary, path)
                 break
             except OSError as error:
-                if getattr(error, 'winerror', None) not in (32, 33):
+                # Windows denies access, not sharing, when another process has the target open
+                if getattr(error, 'winerror', None) not in (5, 32, 33):
                     raise
                 if attempt == 9:
                     raise OSError(f'could not publish {path}: file remained locked after 10 attempts') from error

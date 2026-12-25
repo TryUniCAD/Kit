@@ -168,6 +168,22 @@ def run():
         if process.poll() is None:
             stop(process, guard)
 
+    guard, output, config, gap, jobs = setup('refused')
+    # A folder in place of the report refuses every publication on each platform.
+    blocker = gap.parent / 'store/GapProgress.json'
+    blocker.mkdir(parents=True)
+    process = launch(current, config)
+    try:
+        wait_for(lambda: read(output / 'Attempts.json').get('gap_progress', {}).get('recoveries', 0) >= 2, 'failed wake was not repeated')
+        blocker.rmdir()
+        wait_for(lambda: blocker.is_file() and read(blocker).get('discovery', {}).get('verified_results')
+                 and status(output).get('workers', {}).get('gap_progress', {}).get('state') == 'waiting', 'queue stayed stopped after failed wakes')
+        passed.append('failed wakes repeated with growing delays until the report could be written, then the queue finished')
+        stop(process, guard)
+    finally:
+        if process.poll() is None:
+            stop(process, guard)
+
     guard, output, config, gap, jobs = setup('interrupted')
     mapping_path = gap.parent / 'worker.json'
     mapping = read(mapping_path); mapping['sleep'] = 30; write(mapping_path, mapping)
