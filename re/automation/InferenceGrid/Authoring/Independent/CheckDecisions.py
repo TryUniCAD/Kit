@@ -216,6 +216,14 @@ def pinned_tools(root):
     save.unlink()
     states.append(GapIntake.dependencies([str(WORKER), '--captures', str(roster)]))
     require(len(set(states)) == 3 and states[0] == states[3], 'a retained save appeared, changed or went away without new work')
+    for item in (save, save.with_name('measurements.json')):
+        item.write_bytes(b'first')
+        time, before = item.stat().st_mtime_ns, GapIntake.dependencies([str(WORKER), '--captures', str(roster)])
+        item.write_bytes(b'other')
+        os.utime(item, ns=(time, time))
+        require(item.stat().st_mtime_ns == time and before != GapIntake.dependencies([str(WORKER), '--captures', str(roster)]),
+                f'{item.name} was replaced with the same size and time without new work')
+        item.unlink()
     other = [GapIntake.dependencies([str(HERE / 'RetainedWorker.py'), '--captures', str(roster)])]
     save.write_bytes(b'first')
     other.append(GapIntake.dependencies([str(HERE / 'RetainedWorker.py'), '--captures', str(roster)]))

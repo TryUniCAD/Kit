@@ -107,7 +107,7 @@ def named_files(path, raw):
 
 
 def retained(arguments):
-    """State every save a capture roster lists without opening it, so a save that appears, changes or goes away is new work."""
+    """Hash every save a capture roster lists, so a save that appears, changes or goes away is new work."""
     listed = {}
     intake = next((Path(value) for flag, value in zip(arguments, arguments[1:]) if flag == '--intake'), None)
     for flag, value in zip(arguments, arguments[1:]):
@@ -120,8 +120,7 @@ def retained(arguments):
         for path, pin in rows:
             for item in (path, path.with_name('measurements.json'), *([intake / 'Parts' / (pin + path.suffix)] if intake else [])):
                 try:
-                    stat = item.stat()
-                    listed[item] = [stat.st_size, stat.st_mtime_ns]
+                    listed[item] = sha256(item.read_bytes()).hexdigest()
                 except OSError:
                     listed[item] = None
     return listed
