@@ -45,7 +45,7 @@ def edit(path, pattern, replacement):
 
 
 def readers(folder, revision):
-    """The same reader without the rule, with a wrong mapping, and one that cannot take the rule's value."""
+    """The same reader without the rule, one that cannot take its value, one with a wrong mapping, and one that decodes the code differently."""
     tree = checkout(ROOT, folder, revision)
     def forget(member):
         return r'else \(\s+' + re.escape(member) + r'\s+if Operation\.termination_code == 6\s+' + re.escape(CARRIED) + r'\s+\)'
@@ -58,7 +58,10 @@ def readers(folder, revision):
     failing = commit(tree, 'stop on the rule value')
     Git(tree, 'checkout', '--quiet', '--detach', revision)
     edit(tree / CORE / 'Adapter.py', r'ExtrusionEndCondition\.MID_PLANE', 'ExtrusionEndCondition.UP_TO_FIRST')
-    return tree, dict(removed=removed, failing=failing, wrong=commit(tree, 'map the code to another value'))
+    wrong = commit(tree, 'map the code to another value')
+    Git(tree, 'checkout', '--quiet', '--detach', revision)
+    edit(tree / CORE / 'BossProjection.py', r'termination_code=EndData\["conditions"\]\[0\],', 'termination_code=0,')
+    return tree, dict(removed=removed, failing=failing, wrong=wrong, stale=commit(tree, 'decode the code differently'))
 
 
 def main():
@@ -145,6 +148,7 @@ def main():
         print('Killed during the work, then run on the live reader: rule already there, no patch, nothing left', flush=True)
         refused('FailedReplay', 'the patch changes how a part stops', 'failing')
         refused('Conflict', 'a rule never replaces a value', 'wrong')
+        refused('Stale', 'stale rule', 'stale')
         refused('Held', 'held rule', 'removed', store='direction', rule='principal-boss-direction-4')
         refused('BlindLevel', 'requires explicit acceptance', 'removed', level='blind')
         refused('Unproven', 'exactly one record', 'removed', rule='never-proven')

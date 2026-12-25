@@ -114,7 +114,9 @@ def freeze(registry, target, reserved, recipes):
                 name = Path(archive['path']).relative_to(registry)
                 files[name.as_posix()] = archive['sha256']
                 archive['path'] = str(target / name)
-            atomic(target / path.relative_to(registry), receipt)
+            copy = target / path.relative_to(registry)
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            atomic(copy, receipt)
     require(not recipes or not recipes - set(kept) - set(left), 'registry lacks a requested recipe')
     files.update({p: h for p, h in listed.items() if Path(p).parts[-2] in kept and not closed(p)})
     require(files, 'registry holds no usable native file')
@@ -328,7 +330,12 @@ def build(args, rule, binding, work):
     pause('DURING')
     before = read(base, sources, work / 'ProvenBefore.json', name, work / 'Before')
     require(not any('error' in v for v in before.values()), 'the reader stops on a proven original')
-    observations = both(lambda source: observe(dict(rule, reader_root=str(base)), binding['entry'], source), *((v['path'],) for v in proven.values()))
+    def observed_on_target(source):
+        try:
+            return observe(dict(rule, reader_root=str(base)), binding['entry'], source)
+        except ValueError as error:
+            raise ValueError(f'stale rule: it no longer runs on the target reader: {error}') from error
+    observations = both(observed_on_target, *((v['path'],) for v in proven.values()))
     units = {f['name']: f['unit'] for f in rule['fields']}
     codes, missing = {c: set() for c in CODES}, set()
     owners = {}
@@ -373,7 +380,8 @@ def build(args, rule, binding, work):
             require(SameValues(step['definition'].get(s['target']), neutral(s, part['fields'][f])), f'failed replay: the patched reader does not give the measured {f} of {pin}')
     first, second = both(RepairReader.Replay, (ROOT, base, work / 'Registry', work / 'StagesBefore.json'), (ROOT, candidate, work / 'Registry', work / 'StagesAfter.json'))
     stages = RepairReader.Compare(first, second, {}, {})
-    natives = {pin: str(work / 'Registry' / p) for p, pin in files.items()}
+    # The captures also hold the lock files of open parts, which are not parts.
+    natives = {pin: str(work / 'Registry' / p) for p, pin in files.items() if not Path(p).name.startswith('~$')}
     old, new = both(read, (base, natives, work / 'RegistryBefore.json', name), (candidate, natives, work / 'RegistryAfter.json', name))
     changed = outside(old, new, [neutral(spec, int(k)) for k in spec['values']], rule, base, natives)
     Git(candidate, 'diff', '--exit-code', '--')
