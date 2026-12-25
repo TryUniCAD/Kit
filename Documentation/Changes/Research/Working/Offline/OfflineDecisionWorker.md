@@ -65,7 +65,9 @@ Repeat the array for `identify_class`, `incomplete_controls` and `missing_primit
 - `--saves N` sets how many retained saves are compared for each recipe. The default is 8.
 
 The queue pins the worker, the roster file, the class walk, the API snapshot and every
-recipe, capture program and specification under `CaptureTools`. A change to any of them
+recipe, capture program and specification under `CaptureTools`. It also pins the size
+and time of each listed save, its measurements and its intake copy, without opening them.
+A save that appears, changes or goes away is new work. A change to any of these
 repeats these jobs. Other workers still ignore recipe changes.
 
 If any usable part of a gap is refused, reserved or missing, the gap waits. It is never decided

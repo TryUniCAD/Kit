@@ -192,7 +192,7 @@ def partial_evidence(args, root):
         DecisionWorker.compare, DecisionWorker.choose = kept
 
 
-def pinned_tools():
+def pinned_tools(root):
     """A change to any file a decision reads must give its jobs a new identity."""
     rows, original = [], GapIntake.digest
     try:
@@ -205,6 +205,21 @@ def pinned_tools():
                're/automation/FeatureRecipeSpecs.json', tools + 'Recipes/RecipeRegistry.py', tools + 'Recipes/FeatureInsertRecipes.json',
                tools + 'SolidWorks/Programs/ProgramPhases.cs'} - names
     require(not missing, 'the job identity leaves out: ' + ', '.join(sorted(missing)))
+    folder = root / 'pinned'
+    folder.mkdir()
+    save, roster, states = folder / 'recipe-solidworks-baseline-a.SLDPRT', folder / 'Manifest.json', []
+    write(roster, {'roster': [{'file': str(save), 'sha256': '0' * 64}]})
+    for raw in (None, b'first', b'other bytes'):
+        if raw:
+            save.write_bytes(raw)
+        states.append(GapIntake.dependencies([str(WORKER), '--captures', str(roster)]))
+    save.unlink()
+    states.append(GapIntake.dependencies([str(WORKER), '--captures', str(roster)]))
+    require(len(set(states)) == 3 and states[0] == states[3], 'a retained save appeared, changed or went away without new work')
+    other = [GapIntake.dependencies([str(HERE / 'RetainedWorker.py'), '--captures', str(roster)])]
+    save.write_bytes(b'first')
+    other.append(GapIntake.dependencies([str(HERE / 'RetainedWorker.py'), '--captures', str(roster)]))
+    require(other[0] == other[1], 'a retained save repeated the work of another worker')
     return len(names)
 
 
@@ -312,7 +327,7 @@ def main():
     ok(f'the roster gate refused {refusals(args, root)} bad rows, all but the changed bytes before any open')
     partial_evidence(args, root)
     ok('a field missing from one record proved nothing, and a gap with one unmatched record stayed undecided')
-    ok(f'the job identity pins all {pinned_tools()} files a decision reads, including recipes and capture programs')
+    ok(f'the job identity pins all {pinned_tools(root)} files a decision reads, and the state of every listed save')
     recipe, lost = altered_controls(args, root)
     ok(f'{recipe} was complete, and each of {lost} lost, changed or reserved controls was reported missing')
     require(not subprocess.check_output(['git', '-C', str(args.reader_root), 'status', '--porcelain'], encoding='utf-8').strip(), 'the reader checkout changed')

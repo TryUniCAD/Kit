@@ -106,6 +106,27 @@ def named_files(path, raw):
     return [v for v in value if Path(v).is_absolute() and (v.endswith('.py') or Path(v).resolve().is_relative_to(ROOT))] if isinstance(value, list) and all(isinstance(v, str) for v in value) else []
 
 
+def retained(arguments):
+    """State every save a capture roster lists without opening it, so a save that appears, changes or goes away is new work."""
+    listed = {}
+    intake = next((Path(value) for flag, value in zip(arguments, arguments[1:]) if flag == '--intake'), None)
+    for flag, value in zip(arguments, arguments[1:]):
+        if flag != '--captures':
+            continue
+        try:
+            rows = [(Path(row['file']), row['sha256']) for row in json.loads(Path(value).read_bytes())['roster']]
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        for path, pin in rows:
+            for item in (path, path.with_name('measurements.json'), *([intake / 'Parts' / (pin + path.suffix)] if intake else [])):
+                try:
+                    stat = item.stat()
+                    listed[item] = [stat.st_size, stat.st_mtime_ns]
+                except OSError:
+                    listed[item] = None
+    return listed
+
+
 def dependencies(arguments):
     """Pin the rule scripts and frozen records behind a command, so a repaired rule or a new version of it is new work.
 
@@ -130,6 +151,7 @@ def dependencies(arguments):
             for tool in (tools / 'FeatureRecipeSpecs.json', tools / 'PairSpecs.json', *(tools / 'CaptureTools').rglob('*')):
                 if tool.suffix in ('.py', '.cs', '.json') and tool.is_file():
                     found[tool] = sha256(tool.read_bytes()).hexdigest()
+            found.update(retained(arguments))
         near = (next((f / name for f in (path.parent, HERE, ROOT) if (f / name).is_file()), None) for name in names)
         waiting += [p for p in near if p is not None and p.name not in QUEUE and (p.suffix == '.json' or p.parent in (path.parent, HERE))]
     return digest(sorted([p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p), pin] for p, pin in found.items()))
