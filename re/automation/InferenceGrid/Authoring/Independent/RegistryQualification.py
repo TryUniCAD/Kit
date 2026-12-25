@@ -763,10 +763,11 @@ def Learn(scope, recipe, reports, snapshot, roles=ROLES):
                 validation_sources=sorted({row["source"] for row in validation}),
                 **({"structure": structure} if measured else {}))
     if recipe == "sk-linear-pattern":
-        fields["sketch.pattern_relation"] = PatternRelationHold()
-        result["status"] = "partial"
-        if done:
-            result["reason"] = fields["sketch.pattern_relation"]["reason"]
+        relation = fields["sketch.pattern_relation"] = LinearPatternRelation(reports.values(), snapshot)
+        if relation["status"] != "read":
+            result["status"] = "partial"
+            if done:
+                result["reason"] = relation["reason"]
     return result
 
 
@@ -1077,6 +1078,46 @@ def PatternRelationHold():
     return dict(status="held", reason="pattern subtype and decoded operand bindings are unverified")
 
 
+# every native pattern relation needs one decoded linear relation on the same two circles, placed by its own direction, step and multiplier
+def LinearPatternRelation(reports, snapshot):
+    count = 0
+    try:
+        for report in reports:
+            for filename, reading in report["measurements"]["observations"]["reopened_files"].items():
+                if filename not in snapshot[id(report)]:
+                    continue
+                document = SketchDocument(snapshot[id(report)][filename])
+                for native in reading["sketches"]:
+                    sketch, = [s for s in document.sketches if s.name == native["name"]]
+                    relations = [r for r in native["relations"] if r["type"] == 57]
+                    decoded = [c for c in sketch.constraints if c.attributes.get("native_code") == 57]
+                    Require(len(decoded) == len(relations) > 0,
+                            f"reader carries {len(decoded)} of {len(relations)} native pattern relations in {filename}")
+                    curves = {(tuple(e["id"]), e["type"]): Local(e, native["model_to_sketch_transform"]) for e in native["entities"]}
+                    entities = {e.id: e for e in sketch.entities}
+                    pending = list(decoded)
+                    for relation in relations:
+                        operands = [curves[tuple(e["id"]), e["segment_type"]] for e in relation["entities"]]
+                        Require(len(operands) == 2 and all(o and o["kind"] == "circle" for o in operands),
+                                "native pattern operands are not two sketch circles in " + filename)
+                        matches = [c for c in pending if len(c.references) == 2
+                                   and all(Entity(o, [entities[ref.entity_id]]) for o, ref in zip(operands, c.references))]
+                        Require(len(matches) == 1, "decoded pattern operands differ from native operands in " + filename)
+                        pattern = matches[0].attributes["native_pattern"]
+                        Require(pattern["subtype"] == "linear", "decoded pattern is not linear in " + filename)
+                        shift = [b - a for a, b in zip(*(o["center_mm"] for o in operands))]
+                        Require(all(abs(pattern["multiplier"] * pattern["step_mm"] * axis - moved) <= 1e-7
+                                    for axis, moved in zip(pattern["direction"], shift)),
+                                "decoded pattern step does not place the native instance in " + filename)
+                        pending.remove(matches[0])
+                    count += len(relations)
+    except (AttributeError, KeyError, TypeError, ValueError) as exc:
+        return dict(status="held", reason=str(exc), traceback=traceback.format_exc())
+    if not count:
+        return PatternRelationHold()
+    return dict(status="read", relations=count)
+
+
 # a structural recipe reads when every native operation fact is decoded in every authored file
 def Structure(scope, recipe, reports, snapshot, names=("structure",)):
     reports = [reports[name] for name in names]
@@ -1105,9 +1146,11 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
         keys = [k for k in rows[0]["values"] if all(k in r["values"] and name in r["facts"]
                                                      and Close(r["values"][k], r["facts"][name]) for r in rows)]
         fields[name] = dict(status="read", keys=keys) if keys else dict(status="held", reason="no reader scalar carries the native fact")
-    # The current curve projection carries neither pattern operands nor a complete relation inventory.
+    # Circular patterns and the negative controls still lack a complete decoded relation inventory.
     from PatternControls import NEGATIVE_CONTROLS
-    if recipe in ("sk-circular-pattern", "sk-linear-pattern"):
+    if recipe == "sk-linear-pattern":
+        fields["sketch.pattern_relation"] = LinearPatternRelation(reports, snapshot)
+    elif recipe == "sk-circular-pattern":
         fields["sketch.pattern_relation"] = PatternRelationHold()
     elif recipe in NEGATIVE_CONTROLS:
         fields["sketch.pattern_relation"] = dict(
