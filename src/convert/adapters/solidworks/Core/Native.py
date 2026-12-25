@@ -37,6 +37,7 @@ from convert.adapters.solidworks.Core.Dimensions.LinkThickness import (
     KThicknessName,
     LinkThickness,
 )
+from convert.adapters.solidworks.Core.Dimensions.TailLength import TailLength
 from convert.adapters.solidworks.Core.Dimensions.PatternPairs import PatternPairs
 from convert.adapters.solidworks.Core.Dimensions.ReadPairLength import ReadPairLength
 from convert.adapters.solidworks.Core.Dimensions.ReadSketchLen import ReadSketchLen
@@ -1718,6 +1719,17 @@ def BuildNativeList(
             )
         )
         NativeFeatures[-1] = BindFinish(NativeFeatures[-1], Owned, Display)
+        if Record is not None and not Dimensions:
+            NativeFeatures[-1] = Replace(
+                NativeFeatures[-1],
+                dimensions=TailLength(
+                    NativeFeatures[-1].class_name,
+                    NativeFeatures[-1].data,
+                    Record.offset,
+                    len(Resolved),
+                    ResolvedStream,
+                ),
+            )
     return (RecordById, ScalarOwner, NativeFeatures, InchByOwner)
 
 
