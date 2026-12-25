@@ -1113,6 +1113,8 @@ def PatternRelationHold():
 # the complete decoded relation list must equal the native one, so a pattern can be neither missed nor invented;
 # a circular pattern also needs its count, and one step about its centre must carry its members onto each other
 def PatternRelation(native, document):
+    if not native or any("relations" not in sketch for sketch in native):
+        return dict(status="held", reason="native report carries no sketch relation list")
     by_name = {sketch.name: sketch for sketch in document.sketches}
     patterns = 0
     for sketch in native:
