@@ -45,4 +45,4 @@ The related quirks are recorded for [dynamic mirror](../../../../Gotchas/Researc
 
 ## Shutdown races
 
-The first live batches after this change stopped on two process exit races, not on a recipe. An owned kill now waits for a process that is already exiting, and a SOLIDWORKS exit before the owned stop repeats the phase. See [the gotcha](../../../../Gotchas/Research/Workers/SolidWorks/ExitRacesOwnedForceStop.md).
+The first live batches after this change stopped on two process exit races, not on a recipe. An owned kill now waits for a process that is already exiting, and a SOLIDWORKS exit before the owned stop repeats the phase. See [the gotcha](../../../../Gotchas/Research/Workers/SolidWorks/Shutdown/ExitRacesOwnedForceStop.md).
