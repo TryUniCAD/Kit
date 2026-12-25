@@ -35,5 +35,11 @@
       "Status": "current-head remote CI and approval pending",
       "Sharing": "When still over budget after patch removal, identical target and before text share the before bytes via an explicit host-verified reference; different targets remain full snapshots"
     }
+  },
+  "ReviewerVerdictReasons": {
+    "Verification": "Process checks passed on 5db90d953bfbbd2029d0877310476d727407d40b in run 51459087309. Protected run 51459172199 returned no assessment. The pinned local client repeated failed handshakes on that revision. With scoped arguments blob 29d4f299644fdfd6e26ca2342a82af6ce91d1b46 it stopped after one connection and the host rendered an unscored fixture report. Container and protected verification remain open."
+  },
+  "ReviewerOpening": {
+    "Verification": "PR 611 head 848c116b3878a89f0454720916f97c1fe476a6de received merge policy finding 6500901522. On a6c1fed88cbf791cf2afefef5a9a988853d9ae40, 191 isolated checks and nine simulated webhook scenarios passed. On 46bac1d528e37c988b7e7daff6f69e60e7064238, both required checks passed but protected run 51672552377 stopped at catalog HTTP 503 before assessment. See Documentation/Changes/Review/Runtime/OfflineReviewCatalog.md for the isolated startup checks. Protected run 51675866974 approved 366c63b533c78a32cc6b18b189bb20f844e8f22e after selecting 18 of 68 diffs. The isolated replay supplied all 39 code, workflow and test diffs. See Documentation/Changes/Review/Runtime/AdaptiveReviewDepth.md for effort and transport checks. Approved head 5c650bcb3e92cf5d1ebca2b2d710ff3107e5c8b5 failed queue security on d8995735906ef2ea357c61368df271844a8f360d. Isolated scanners passed on the code in 65037de62450a592dfb6492787793de1bc759705. See Documentation/Changes/Ci/Security/ReviewerQueueDependencies.md."
   }
 }

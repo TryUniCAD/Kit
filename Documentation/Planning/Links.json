@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-24",
-  "MainRevision": "33792c40b295b96203aa8bff2c460995d7cc0b28",
+  "ObservedOn": "2026-12-25",
+  "MainRevision": "c987608ce0323c24e62552434e93b109dfd39fe1",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
@@ -2664,10 +2664,10 @@
       "ExternalResource": "None",
       "Branch": "fix/review-reasons-20261223-2231",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/760",
-      "Verification": "Process checks passed on 5db90d953bfbbd2029d0877310476d727407d40b in run 51459087309. Protected run 51459172199 returned no assessment. The pinned local client repeated failed handshakes on that revision. With scoped arguments blob 29d4f299644fdfd6e26ca2342a82af6ce91d1b46 it stopped after one connection and the host rendered an unscored fixture report. Container and protected verification remain open.",
       "Source": "Documentation/Changes/Review/Publication/VerdictReasons.md",
       "Exit": "Verify real process outcomes, private error classification, approvals, unscored failures and retained findings without public spending notices. Confirm live assessment after protected rollout.",
-      "Blocker": "Protected review failed before a verdict on PRs 600, 759 and 760. Project sync and assignment lack GitHub permissions."
+      "Blocker": "Protected review failed before a verdict on PRs 600, 759 and 760. Project sync and assignment lack GitHub permissions.",
+      "Details": "Documentation/Planning/Evidence/ReviewerHistory.json#ReviewerVerdictReasons"
     },
     {
       "Id": "ReviewerOpening",
@@ -2682,10 +2682,27 @@
       "ExternalResource": "None",
       "Branch": "fix/review-eligibility-20261224-2115",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/765",
-      "Verification": "PR 611 head 848c116b3878a89f0454720916f97c1fe476a6de received merge policy finding 6500901522. On a6c1fed88cbf791cf2afefef5a9a988853d9ae40, 191 isolated checks and nine simulated webhook scenarios passed. On 46bac1d528e37c988b7e7daff6f69e60e7064238, both required checks passed but protected run 51672552377 stopped at catalog HTTP 503 before assessment. See Documentation/Changes/Review/Runtime/OfflineReviewCatalog.md for the isolated startup checks. Protected run 51675866974 approved 366c63b533c78a32cc6b18b189bb20f844e8f22e after selecting 18 of 68 diffs. The isolated replay supplied all 39 code, workflow and test diffs. See Documentation/Changes/Review/Runtime/AdaptiveReviewDepth.md for effort and transport checks. Approved head 5c650bcb3e92cf5d1ebca2b2d710ff3107e5c8b5 failed queue security on d8995735906ef2ea357c61368df271844a8f360d. Isolated scanners passed on the code in 65037de62450a592dfb6492787793de1bc759705. See Documentation/Changes/Ci/Security/ReviewerQueueDependencies.md.",
       "Source": "Documentation/Changes/Review/Admission/OpeningReview.md",
       "Exit": "Verify opening and mention reviews, immutable fork input, approval independent of merge authority and one bounded pass with medium reasoning for high-risk changes and low otherwise. Confirm on the protected default branch.",
-      "Blocker": "OSV and Scorecard require new queue evidence. Project access is unavailable and GitHub denied native PR assignment. Live verification requires default branch rollout and deployment of the signed webhook."
+      "Blocker": "OSV and Scorecard require new queue evidence. Project access is unavailable and GitHub denied native PR assignment. Live verification requires default branch rollout and deployment of the signed webhook.",
+      "Details": "Documentation/Planning/Evidence/ReviewerHistory.json#ReviewerOpening"
+    },
+    {
+      "Id": "ReviewerTenSlots",
+      "Name": "Prepare ten independent reviewer slots and verify assessment outcomes",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex a2581163-8975-4676-9c26-fd6977a768dc",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Parent": "ReviewerConcurrency",
+      "Dependencies": ["ReviewerConcurrency"],
+      "ExternalResource": "AccountReview environment managed separately by the slot provisioning owner",
+      "Branch": "feat/review-capacity-ten-20261225-1314",
+      "DeliveryPR": "",
+      "Source": "Documentation/Changes/Review/Runtime/TenReviewSlots.md",
+      "Exit": "Verify ten distinct slot locks and credential selections, keep one-slot recovery, shorten serialized accounting and expose failed assessments after publication. Live capacity needs ten independent verified sessions.",
+      "Blocker": "Numbered sessions need renewed sign-in evidence. Project sync lacks read:project."
     }
   ],
   "Dependencies": {

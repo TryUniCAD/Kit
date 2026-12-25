@@ -229,6 +229,8 @@ flowchart LR
   A08c-MoveBody["A08c-MoveBody: Move"]
   ReviewerVerdictReasons["ReviewerVerdictReasons: Harden review execution and explain every verdict"]
   ReviewerOpening["ReviewerOpening: Review new pull requests independently of merge authority"]
+  ReviewerTenSlots["ReviewerTenSlots: Prepare ten independent reviewer slots and verify assessment outcomes"]
+  ReviewerConcurrency --> ReviewerTenSlots
 ```
 
 Source gates and detailed child prerequisites remain binding.

@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const assert = require("node:assert/strict");
-const { execFileSync } = require("node:child_process");
+const { execFileSync, spawnSync } = require("node:child_process");
 const { CheckEvidence } = require("./ScopedEvidence.cjs");
 const scripts = path.resolve(
   __dirname,
@@ -412,6 +412,17 @@ try {
       );
       assert.equal(diagnostics.report_available, true);
       assert.equal(diagnostics.assessment_available, report.score !== null);
+      const slot = spawnSync(python, ["-P", "-m", "Usage.CheckSlot"], {
+        cwd: root,
+        encoding: "utf8",
+        env: { ...process.env, PYTHONPATH: path.dirname(scripts) },
+        timeout: 10000,
+      });
+      assert.equal(slot.status, report.score === null ? 1 : 0, slot.stderr);
+      if (scenario === "authentication")
+        assert.match(slot.stderr, /could not sign in/);
+      else if (report.score === null)
+        assert.match(slot.stderr, /returned no assessment/);
       assert.equal(
         diagnostics.process,
         report.score !== null

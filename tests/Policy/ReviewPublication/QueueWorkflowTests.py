@@ -40,10 +40,21 @@ def CheckQueueFlow() -> None:
     assert "needs: [admit, budget]" in JobMaps["review"]
     assert "needs: [admit, acknowledge, budget, review]" in JobMaps["react"]
     assert "group: account-review-spending-ledger" in JobMaps["budget"]
+    assert "group: account-review-spending-ledger" in JobMaps["settle"]
+    assert "vars.ACCOUNT_REVIEW_CAPACITY" in JobMaps["admit"]
+    assert "sparse-checkout: &ReviewTools" in JobMaps["admit"]
+    for JobName in ("acknowledge", "budget", "settle", "react"):
+        assert "sparse-checkout: *ReviewTools" in JobMaps[JobName]
+    assert "sparse-checkout:" not in JobMaps["review"]
     assert "needs.budget.outputs.allowed == 'true'" in JobMaps["review"]
     assert "environment: AccountReview" in JobMaps["review"]
     assert "group: ${{ needs.admit.outputs.group }}" in JobMaps["review"]
-    assert "secrets.CODEX_AUTH_JSON_15" in JobMaps["review"]
+    for Index in range(1, 16):
+        Binding = f"CODEX_AUTH_JSON_{Index:02d}"
+        assert (
+            f"needs.admit.outputs.secret == '{Binding}' && secrets.{Binding})"
+            in JobMaps["review"]
+        )
     assert "secrets[" not in JobMaps["review"]
     assert "REVIEW_AUTH_SECRET: ${{ needs.admit.outputs.secret }}" in JobMaps["review"]
     assert "image: ${{ steps.image.outcome }}" in JobMaps["review"]
@@ -53,7 +64,11 @@ def CheckQueueFlow() -> None:
         JobMaps["review"].index("run: python .github/scripts/Review/PollMentions.py")
         < JobMaps["review"].index("run: python .github/scripts/Review/Prepare.py")
         < JobMaps["review"].index("run: python .github/scripts/Review/RunModel.py")
+        < JobMaps["review"].index("run: python .github/scripts/Review/SaveAuth.py")
+        < JobMaps["review"].index("run: python .github/scripts/Review/Publish.py")
+        < JobMaps["review"].index("run: python -m Usage.CheckSlot")
     )
+    assert "needs.review.outputs.published != 'true' &&" in JobMaps["react"]
     assert "name: ReviewRequest" not in Workflow
 
 

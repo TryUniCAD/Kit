@@ -1,6 +1,6 @@
 # Open delivery collision inventory
 
-Observed 2026-12-24; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
+Observed 2026-12-25; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
@@ -162,10 +162,10 @@ Observed 2026-12-24; contacts are PR authors, not inferred owners. Refresh live 
 | [#593](https://github.com/TryUniCAD/Kit/pull/593) | fix(deps-dev): bump black from 26.10.1 to 26.12.0 | dependabot[bot] | dependabot/uv/black-26.12.0 → main |
 | [#594](https://github.com/TryUniCAD/Kit/pull/594) | fix(deps-dev): bump types-pywin32 from 312.0.0.20261122 to 312.0.0.20261202 | dependabot[bot] | dependabot/uv/types-pywin32-312.0.0.20261202 → main |
 | [#595](https://github.com/TryUniCAD/Kit/pull/595) | fix(deps-dev): bump semgrep from 1.187.0 to 1.188.0 | dependabot[bot] | dependabot/uv/semgrep-1.188.0 → main |
-| [#600](https://github.com/TryUniCAD/Kit/pull/600) | consolidate research automation and evidence deliveries | Stephen316 | t3/research-stack-union → main |
+| [#600](https://github.com/TryUniCAD/Kit/pull/600) | consolidate research automation and evidence deliveries | Stephen316 | t3/research-stack-union → codex/research-stack-part-7 (stack parent #772) |
 | [#611](https://github.com/TryUniCAD/Kit/pull/611) | feat: consolidate repository operations and decoder delivery | Stephen316 | t3/repository-operations-union → main |
 | [#612](https://github.com/TryUniCAD/Kit/pull/612) | feat: consolidate reader and research deliveries | Stephen316 | codex/consolidate-reader-research → codex/reader-research-code (stack parent #764) |
-| [#749](https://github.com/TryUniCAD/Kit/pull/749) | Discover independent SOLIDWORKS radius evidence from capture claims | Stephen316 | codex/sw-owner-evidence → t3/research-stack-union (stack parent #600) |
+| [#749](https://github.com/TryUniCAD/Kit/pull/749) | Discover independent SOLIDWORKS radius evidence from capture claims | Stephen316 | codex/sw-owner-evidence → codex/owner-evidence-part-4 (stack parent #776) |
 | [#750](https://github.com/TryUniCAD/Kit/pull/750) | feat(research): select retained extrusion counterexamples | Stephen316 | codex/sw-extrusion-counterexamples → codex/sw-owner-evidence (stack parent #749) |
 | [#751](https://github.com/TryUniCAD/Kit/pull/751) | fix(reader): bind exact sketch radii and arc lengths behind rounded labels | Stephen316 | codex/sketch-radius-scalars → codex/consolidate-reader-research (stack parent #612) |
 | [#752](https://github.com/TryUniCAD/Kit/pull/752) | Check SolidWorks capture API usage before native capture | Stephen316 | fix/api-preflight → codex/sw-owner-evidence (stack parent #749) |
@@ -181,3 +181,21 @@ Observed 2026-12-24; contacts are PR authors, not inferred owners. Refresh live 
 | [#763](https://github.com/TryUniCAD/Kit/pull/763) | feat(research): add offline gap investigation tools and part family audits | Stephen316 | codex/gap-tools-upstream → codex/fork-gap-integration (stack parent #757) |
 | [#764](https://github.com/TryUniCAD/Kit/pull/764) | feat(solidworks): deliver reader and decoding code | Stephen316 | codex/reader-research-code → main |
 | [#765](https://github.com/TryUniCAD/Kit/pull/765) | fix(review): review new pull requests independently of merge authority | jdharcourt | fix/review-eligibility-20261224-2115 → main |
+| [#785](https://github.com/TryUniCAD/Kit/pull/785) | feat(research): add offline workers for the remaining gap decisions | Stephen316 | codex/gap-decision-workers → codex/reader-stop-windows (stack parent #779) |
+| [#784](https://github.com/TryUniCAD/Kit/pull/784) | fix(research): repair the held SOLIDWORKS capture recipes | Stephen316 | codex/held-capture-recipes → codex/sw-owner-evidence (stack parent #749) |
+| [#783](https://github.com/TryUniCAD/Kit/pull/783) | docs(research): add the SOLIDWORKS part automation plan | Stephen316 | codex/solidworks-automation-plan → main |
+| [#782](https://github.com/TryUniCAD/Kit/pull/782) | research: validate the boss direction rule on 12 new captures | Stephen316 | codex/boss-direction-captures → codex/gap-tools-upstream (stack parent #763) |
+| [#781](https://github.com/TryUniCAD/Kit/pull/781) | fix(research): limit repeated repair runs for each recipe | Stephen316 | codex/repair-recipe-limit → codex/sw-owner-evidence (stack parent #749) |
+| [#779](https://github.com/TryUniCAD/Kit/pull/779) | fix(research): let the reader stop worker read intake parts | Stephen316 | codex/reader-stop-windows → codex/gap-tools-upstream (stack parent #763) |
+| [#778](https://github.com/TryUniCAD/Kit/pull/778) | feat(research): record owned attachment diagnostics | Stephen316 | codex/attach-diagnostics → codex/sw-owner-evidence (stack parent #749) |
+| [#776](https://github.com/TryUniCAD/Kit/pull/776) | feat(research): owner evidence inference modules (part 4 of 5) | Stephen316 | codex/owner-evidence-part-4 → codex/owner-evidence-part-3 (stack parent #775) |
+| [#775](https://github.com/TryUniCAD/Kit/pull/775) | feat(research): owner evidence tools and gotchas (part 3 of 5) | Stephen316 | codex/owner-evidence-part-3 → codex/owner-evidence-part-2 (stack parent #774) |
+| [#774](https://github.com/TryUniCAD/Kit/pull/774) | feat(research): owner evidence change records (part 2 of 5) | Stephen316 | codex/owner-evidence-part-2 → codex/owner-evidence-part-1 (stack parent #773) |
+| [#773](https://github.com/TryUniCAD/Kit/pull/773) | feat(research): inference tests and research records (part 1 of 5) | Stephen316 | codex/owner-evidence-part-1 → t3/research-stack-union (stack parent #600) |
+| [#772](https://github.com/TryUniCAD/Kit/pull/772) | feat(research): SOLIDWORKS capture programs in C# (part 7 of 8) | Stephen316 | codex/research-stack-part-7 → codex/research-stack-part-6 (stack parent #771) |
+| [#771](https://github.com/TryUniCAD/Kit/pull/771) | feat(research): saved-edit evidence and remaining recipe drafts (part 6 of 8) | Stephen316 | codex/research-stack-part-6 → codex/research-stack-part-5 (stack parent #770) |
+| [#770](https://github.com/TryUniCAD/Kit/pull/770) | feat(research): recipe drafts and operations tools (part 5 of 8) | Stephen316 | codex/research-stack-part-5 → codex/research-stack-part-4 (stack parent #769) |
+| [#769](https://github.com/TryUniCAD/Kit/pull/769) | feat(research): inference grid, capture and round-trip tools (part 4 of 8) | Stephen316 | codex/research-stack-part-4 → codex/research-stack-part-3 (stack parent #768) |
+| [#768](https://github.com/TryUniCAD/Kit/pull/768) | feat(research): research gotchas and acceptance evidence (part 3 of 8) | Stephen316 | codex/research-stack-part-3 → codex/research-stack-part-2 (stack parent #767) |
+| [#767](https://github.com/TryUniCAD/Kit/pull/767) | feat(research): research change records and acceptance evidence (part 2 of 8) | Stephen316 | codex/research-stack-part-2 → codex/research-stack-part-1 (stack parent #766) |
+| [#766](https://github.com/TryUniCAD/Kit/pull/766) | feat(research): reader, investigator and inference code (part 1 of 8) | Stephen316 | codex/research-stack-part-1 → main |
