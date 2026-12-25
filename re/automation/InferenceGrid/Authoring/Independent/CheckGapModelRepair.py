@@ -6,6 +6,7 @@ from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -80,33 +81,48 @@ def provider(mode, starts):
     return 0
 
 
+def template(home, reader_root):
+    home.mkdir()
+    _, source, registry, _, _, pin = fixture(home, reader_root)
+    reader = home / 'reader'
+    # The link check replays the full reader; a small one keeps every dispatcher run short here.
+    git(reader, 'rm', '-rq', '--sparse', '.')
+    for name, text in {'src/convert/__init__.py': READER, 'src/convert/adapters/__init__.py': '',
+                       'src/convert/adapters/solidworks/__init__.py': '', RULE: 'FIXED = False\n'}.items():
+        (reader / name).parent.mkdir(parents=True, exist_ok=True)
+        (reader / name).write_text(text, encoding='utf-8')
+    git(reader, 'add', 'src')
+    git(reader, 'commit', '-qm', 'fixture reader gap')
+    owner = home / 'owner'
+    git(home, 'clone', '--quiet', '--shared', '--no-checkout', '--', AUTOMATION.parents[1], owner)
+    kept = ('re/automation/CaptureTools/Catalogue/Recipes', 're/automation/PairedCaptures/' + RECIPE)
+    git(owner, 'sparse-checkout', 'set', '--cone', *kept, 're/automation/InferenceGrid/Authoring/Independent')
+    git(owner, 'checkout', '--quiet', '--detach', git(AUTOMATION.parents[1], 'rev-parse', 'HEAD'))
+    git(owner, 'rm', '-rq', '--cached', '--sparse', '.')
+    qualification = owner / 're/automation/InferenceGrid/Authoring/Independent/RegistryQualification.py'
+    qualification.write_text(STAGE, encoding='utf-8')
+    git(owner, 'add', '--sparse', *kept, qualification)
+    git(owner, 'commit', '-qm', 'fixture owner stage')
+    return reader, owner, registry, source, pin
+
+
 class Case:
     def __init__(self, args, name, mode, budget=20, timeout=600):
         self.home, self.mode = args.output / name, mode
         self.home.mkdir()
-        _, source, self.registry, self.settings, _, pin = fixture(self.home, args.reader_root)
-        reader = self.home / 'reader'
-        # The link check replays the full reader; a small one keeps every dispatcher run short here.
-        git(reader, 'rm', '-rq', '--sparse', '.')
-        for name, text in {'src/convert/__init__.py': READER, 'src/convert/adapters/__init__.py': '',
-                           'src/convert/adapters/solidworks/__init__.py': '', RULE: 'FIXED = False\n'}.items():
-            (reader / name).parent.mkdir(parents=True, exist_ok=True)
-            (reader / name).write_text(text, encoding='utf-8')
-        git(reader, 'add', 'src')
-        git(reader, 'commit', '-qm', 'fixture reader gap')
+        reader, owner = self.home / 'reader', self.home / 'owner'
+        base_reader, base_owner, base_registry, source, pin = args.template
+        for origin, clone in ((base_reader, reader), (base_owner, owner)):
+            revision = git(origin, 'rev-parse', 'HEAD')
+            git(self.home, 'clone', '--quiet', '--shared', '--no-checkout', '--', origin, clone)
+            git(clone, 'checkout', '--quiet', '--detach', revision)
         revision = git(reader, 'rev-parse', 'HEAD')
-        Publish(self.settings, dict(read(self.settings), reader_revision=revision))
-        owner = self.home / 'owner'
-        git(self.home, 'clone', '--quiet', '--shared', '--no-checkout', '--', AUTOMATION.parents[1], owner)
-        git(owner, 'sparse-checkout', 'set', '--cone', 're/automation/CaptureTools/Catalogue/Recipes',
-            're/automation/InferenceGrid/Authoring/Independent', 're/automation/PairedCaptures/' + RECIPE)
-        git(owner, 'checkout', '--quiet', '--detach', git(AUTOMATION.parents[1], 'rev-parse', 'HEAD'))
-        kept = ('re/automation/CaptureTools/Catalogue/Recipes', 're/automation/PairedCaptures/' + RECIPE)
-        git(owner, 'rm', '-rq', '--cached', '--sparse', '.')
-        qualification = owner / 're/automation/InferenceGrid/Authoring/Independent/RegistryQualification.py'
-        qualification.write_text(STAGE, encoding='utf-8')
-        git(owner, 'add', '--sparse', *kept, qualification)
-        git(owner, 'commit', '-qm', 'fixture owner stage')
+        self.registry, self.settings = self.home / 'registry', self.home / 'registry.json'
+        shutil.copytree(base_registry, self.registry)
+        receipt = self.registry / 'Captures' / RECIPE / 'structure.json'
+        archives = [dict(a, path=str(self.registry / Path(a['path']).relative_to(base_registry))) for a in read(receipt)['archives']]
+        Publish(receipt, dict(read(receipt), archives=archives))
+        Publish(self.settings, dict(output=str(self.registry), reader=str(reader), reader_revision=revision))
         Publish(self.registry / 'Summary.json', dict(revision=git(owner, 'rev-parse', 'HEAD'), state='drained'))
         self.gap, self.job = progress(self.home / 'gap', revision, pin, source)
         self.store, self.starts = self.gap.parent / 'store', self.home / 'starts.txt'
@@ -355,6 +371,7 @@ def main():
     args.output, args.dispatcher = args.output.resolve(), args.dispatcher.resolve(strict=True)
     args.reader_root = args.reader_root.resolve(strict=True)
     args.output.mkdir(parents=True)
+    args.template = template(args.output / 'template', args.reader_root)
     failed = 0
 
     def guarded(name):
