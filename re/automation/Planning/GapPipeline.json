@@ -1228,6 +1228,37 @@
       ],
       "acceptance_check": "CheckGapAdvice.py",
       "next_action": "verify Windows isolation and executable identity before any live call"
+    },
+    {
+      "id": "cap-decision-worker",
+      "owner": "delegated gap decision agent",
+      "scope": "offline worker for design, class, control and missing recipe decisions",
+      "files": [
+        "re/automation/InferenceGrid/Authoring/Independent/DecisionWorker.py",
+        "re/automation/InferenceGrid/Authoring/Independent/RecordClasses.py"
+      ],
+      "functions": [
+        {
+          "path": "re/automation/InferenceGrid/Authoring/Independent/DecisionWorker.py",
+          "name": "execute"
+        }
+      ],
+      "callers": [],
+      "state": "implemented_disconnected",
+      "inputs": "one gap decision, pinned reader, intake state, training-only capture rosters",
+      "outputs": "Decision.json and Decision.md with a finding, capture request, draft or missing evidence",
+      "exit_codes": "0 result published; holds are in the result",
+      "revision_checks": "selection, ranking, reader, roster, source and evidence pins",
+      "evidence": "one report folder per job",
+      "resume": "existing GapProgress lease and no-repeat; reports are staged and published together",
+      "dependencies": [
+        "cap-progress",
+        "cap-intake",
+        "cap-rank"
+      ],
+      "delivery": "local branch; Windows host not deployed",
+      "acceptance_check": "CheckDecisions.py; capture and native acceptance remain open",
+      "next_action": "configure the four worker keys on the Windows host; send control requests to the native owner"
     }
   ]
 }
