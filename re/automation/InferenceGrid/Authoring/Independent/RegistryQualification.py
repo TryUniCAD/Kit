@@ -884,6 +884,7 @@ def Spline(geometry):
 
 # The portable arc uses a dimensionless parameter along the perpendicular axis.
 def Parabola(native, entity):
+    from CaptureTools.Catalogue.SolidWorks.CheckSketch import MatchParabolaLength
     if entity.kind.value != "arc_parabola" or entity.construction is not native.get("construction"):
         return False
     try:
@@ -916,7 +917,7 @@ def Parabola(native, entity):
             return t * math.hypot(1, t) + math.asinh(t)
 
         measured = focal * (primitive(last) - primitive(first))
-        return abs(measured - length) <= 1e-6
+        return abs(measured - length) <= 1e-6 or MatchParabolaLength(native, dict(length_mm=measured))
     except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
         return False
 
@@ -980,8 +981,31 @@ def Entity(native, decoded):
     return sum(map(same, decoded)) == 1
 
 
+# spatial reader lines in millimetres, or None when a spatial sketch holds a curve the reader leaves undecoded
+def SpatialLines(document):
+    result = {}
+    for sketch in document.sketches:
+        native = [e for e in sketch.entities if e.kind.value == "native"]
+        lines = [(e.construction, [[v * 1000 for v in end] for end in e.geometry.data["line_metres_3d"]])
+                 for e in native if "line_metres_3d" in e.geometry.data]
+        placed = [e for e in native if "line_metres_3d" in e.geometry.data or "point_metres_3d" in e.geometry.data
+                  or e.geometry.entity_type in ("plane", "helper")]
+        result[sketch.name] = lines if len(placed) == len(sketch.entities) else None
+    return result
+
+
+# a spatial native line reads when exactly one reader line has its construction state and both ends in model space
+def SpatialLine(native, lines):
+    def near(a, b):
+        return len(a) == len(b) == 3 and all(abs(x - y) <= 1e-7 for x, y in zip(a, b))
+    want = native["start_mm"], native["end_mm"]
+    return sum(construction is native["construction"] and (
+        near(ends[0], want[0]) and near(ends[1], want[1]) or near(ends[0], want[1]) and near(ends[1], want[0]))
+        for construction, ends in lines) == 1
+
+
 # every native sketch entity must decode once and the reader must invent no extra curves
-def SketchFields(native, decoded, tree):
+def SketchFields(native, decoded, tree, spatial):
     fields = {}
     for sketch in native:
         name = sketch["name"]
@@ -1001,6 +1025,15 @@ def SketchFields(native, decoded, tree):
             planar = False
         transform = frame if frame is not None else [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
         got = decoded.get(name, [])
+        lines = spatial.get(name)
+        if (owners == ["3DProfileFeature"] and sketch.get("is_3d") is True and frame is None and lines is not None
+                and sketch["entities"] and all(e.get("kind") == "line" for e in sketch["entities"])):
+            for index, entity in enumerate(sketch["entities"]):
+                fields["sketch." + name + "." + str(index) + ".line"] = dict(status="read") if SpatialLine(entity, lines) else dict(
+                    status="held", reason="reader does not decode the native spatial line")
+            if len(lines) != len(sketch["entities"]):
+                fields["sketch." + name + ".count"] = dict(status="held", reason="reader curve count %d differs from native %d" % (len(lines), len(sketch["entities"])))
+            continue
         reason = "spatial or unclassified sketch cannot be verified with planar geometry"
         if not planar and not sketch["entities"]:
             fields["sketch." + name + ".dimension"] = dict(status="held", reason=reason)
@@ -1077,6 +1110,53 @@ def PatternRelationHold():
     return dict(status="held", reason="pattern subtype and decoded operand bindings are unverified")
 
 
+# the complete decoded relation list must equal the native one, so a pattern can be neither missed nor invented;
+# a circular pattern also needs its count, and one step about its centre must carry its members onto each other
+def PatternRelation(native, document):
+    by_name = {sketch.name: sketch for sketch in document.sketches}
+    patterns = 0
+    for sketch in native:
+        decoded = by_name.get(sketch["name"])
+        if decoded is None or "native_relations" not in decoded.attributes:
+            return dict(status="held", reason="reader publishes no complete relation inventory")
+        entities = {e.id: e for e in decoded.entities}
+        curves = {(int(e["kind"] != "line"), *e["id"]): e for e in sketch["entities"]}
+        left = [(r["type"], [entities[i] for i in r["entity_ids"]]) for r in decoded.attributes["native_relations"]]
+        circular = decoded.attributes["native_circular_patterns"]
+        kinds = [p["type"] for p in circular]
+        counts = []
+        for relation in sketch["relations"]:
+            operands = [curves.get((e.get("segment_type"), *e["id"])) for e in relation["entities"]]
+            if None in operands:
+                return dict(status="held", reason="native relation names an entity outside the measured curves")
+            if relation["type"] in kinds:
+                counts.append(relation["type"])
+                continue
+            match = next((row for row in left if row[0] == relation["type"] and len(row[1]) == len(operands) and any(
+                all(Entity(n, [e]) for n, e in zip(operands, order)) for order in (row[1], row[1][::-1]))), None)
+            if match is None:
+                return dict(status="held", reason="reader does not decode native relation type %d" % relation["type"])
+            left.remove(match)
+        if left or sorted(counts) != sorted(kinds):
+            return dict(status="held", reason="reader relations differ from the native inventory")
+        if len(circular) > 1:
+            return dict(status="held", reason="members of several circular patterns are unverified")
+        for pattern in circular:
+            linked = [set(r["entity_ids"]) for r in decoded.attributes["native_relations"] if len(r["entity_ids"]) == 2]
+            members = {i: entities[i].geometry for i in set().union(*linked)}
+            if len(members) != pattern["count"] or any(entities[i].kind.value != "circle" for i in members):
+                return dict(status="held", reason="reader pattern count differs from its linked circles")
+            x, y = pattern["centre_mm"]
+            c, s = math.cos(math.tau / pattern["count"]), math.sin(math.tau / pattern["count"])
+            for g in members.values():
+                dx, dy = g.center.x - x, g.center.y - y
+                turned = x + c * dx - s * dy, y + s * dx + c * dy
+                if sum(math.dist(turned, (h.center.x, h.center.y)) <= 1e-7 and abs(g.radius - h.radius) <= 1e-7 for h in members.values()) != 1:
+                    return dict(status="held", reason="reader pattern centre does not carry its circles onto each other")
+            patterns += 1
+    return dict(status="read", patterns=patterns)
+
+
 # a structural recipe reads when every native operation fact is decoded in every authored file
 def Structure(scope, recipe, reports, snapshot, names=("structure",)):
     reports = [reports[name] for name in names]
@@ -1091,13 +1171,20 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
         rows = [dict(row, facts=Facts(report["measurements"]["observations"]["reopened_files"][row["file"]])) for report, row in pairs]
     except (ValueError, KeyError, OSError) as exc:
         return dict(status="held", stage="read", reason=str(exc), traceback=traceback.format_exc())
+    from PatternControls import NEGATIVE_CONTROLS
+    expected_patterns = {"sk-circular-pattern": 1, **dict.fromkeys(NEGATIVE_CONTROLS, 0)}
     fields = {}
     for report, row in pairs:
         reading = report["measurements"]["observations"]["reopened_files"][row["file"]]
         raw = snapshot[id(report)][row["file"]]
         document = SketchDocument(raw)
-        measured = SketchFields(reading.get("sketches") or [], SketchEntities(document), reading.get("feature_tree") or [])
+        measured = SketchFields(reading.get("sketches") or [], SketchEntities(document), reading.get("feature_tree") or [], SpatialLines(document))
         measured.update(ProjectionLinks(report["case"], reading, document))
+        if recipe in expected_patterns:
+            relation = PatternRelation(reading.get("sketches") or [], document)
+            if relation.pop("patterns", expected_patterns[recipe]) != expected_patterns[recipe]:
+                relation = dict(status="held", reason="reader pattern inventory contradicts the recipe")
+            measured["sketch.pattern_relation"] = relation
         for key, value in measured.items():
             if fields.get(key, dict(status="read"))["status"] == "read":
                 fields[key] = value
@@ -1105,13 +1192,9 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
         keys = [k for k in rows[0]["values"] if all(k in r["values"] and name in r["facts"]
                                                      and Close(r["values"][k], r["facts"][name]) for r in rows)]
         fields[name] = dict(status="read", keys=keys) if keys else dict(status="held", reason="no reader scalar carries the native fact")
-    # The current curve projection carries neither pattern operands nor a complete relation inventory.
-    from PatternControls import NEGATIVE_CONTROLS
-    if recipe in ("sk-circular-pattern", "sk-linear-pattern"):
+    # The reader does not decode linear pattern operands.
+    if recipe == "sk-linear-pattern":
         fields["sketch.pattern_relation"] = PatternRelationHold()
-    elif recipe in NEGATIVE_CONTROLS:
-        fields["sketch.pattern_relation"] = dict(
-            status="held", reason="absence of a decoded pattern requires a complete relation inventory")
     if not fields:
         fields = Graph(pairs, snapshot)
     if not fields:
@@ -1123,7 +1206,7 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
 # owner-side learning code and registry descriptors determine the result independently of capture builders
 def ResultSources():
     folder = ROOT / "re/automation/CaptureTools/Catalogue/Recipes"
-    paths = [folder.parent / "SolidWorks/CheckFeatureInsert.py", ROOT / "re/automation/PatternControls.py", folder.parent / "SolidWorks/SketchControlMeasures.py", Path(__file__), Path(__file__).with_name("ScalarExposure.py"), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), Path(__file__).with_name("SketchEllipse.py"), Path(__file__).with_name("ChamferCorrelation.py"), folder.parent / "SolidWorks/CheckFixedChamfer.py", folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
+    paths = [folder.parent / "SolidWorks/CheckFeatureInsert.py", folder.parent / "SolidWorks/CheckSketch.py", ROOT / "re/automation/PatternControls.py", folder.parent / "SolidWorks/SketchControlMeasures.py", Path(__file__), Path(__file__).with_name("ScalarExposure.py"), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), Path(__file__).with_name("SketchEllipse.py"), Path(__file__).with_name("ChamferCorrelation.py"), folder.parent / "SolidWorks/CheckFixedChamfer.py", folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
     return Digest([(str(p.relative_to(ROOT)), sha256(p.read_bytes()).hexdigest()) for p in paths])
 
 
