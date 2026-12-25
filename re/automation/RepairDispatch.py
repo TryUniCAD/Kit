@@ -12,6 +12,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import RepairReader
+import RepairUsage
 from RepairTickets import Identity, Publish, Read
 from RepairVerification import (API_DOCS, CAPTURE, COAUTHOR, ROOT, WORKTREES, CapturePython,
                                 Compare, Compile, CoverageAllowed, CoverageChecks, CoverageRecipes,
@@ -215,7 +216,7 @@ class ProviderDeferred(Exception):
     pass
 
 
-def Agent(args, root, evidence, log, model):
+def Agent(args, root, evidence, log, model, usage):
     from WindowsProcess import WindowsProcess
     from WindowsResources import host_resources
 
@@ -234,16 +235,24 @@ def Agent(args, root, evidence, log, model):
                                       "USERPROFILE", "WINDIR"}}
     environment["KIT_REPAIR_MODEL"] = model
     with evidence.open("rb") as prompt, log.open("wb") as stream:
+        usage.Start()
+        outcome = "agent_failed"
         process = WindowsProcess([str(arg) for arg in argv], root, environment,
                                  stream.fileno(), stream.fileno(), stdin=prompt.fileno())
         try:
             status = process.wait(args.timeout)
             process.finish()
             if status == 75 and args.agent_command:
+                outcome = "provider_unavailable"
                 raise ProviderDeferred()
             if status:
                 raise ValueError(f"agent exited {status}")
+            outcome = "rejected"
+        except subprocess.TimeoutExpired:
+            outcome = "timeout"
+            raise
         finally:
+            usage.Stop(outcome)
             process.close()
 
 
@@ -281,13 +290,13 @@ def Commit(tree, staged, message):
     return Git(tree, "rev-parse", "HEAD").stdout.strip()
 
 
-def OwnerAttempt(args, scratch, tree, ticket, log, model):
+def OwnerAttempt(args, scratch, tree, ticket, log, model, usage):
     snapshot = scratch / "Measurements.jsonl"
     count = Snapshot(args.output, snapshot)
     if not count:
         raise ValueError("owner repair requires retained measurements before agent launch")
     baseline = Replay(tree, snapshot, scratch / "Baseline.jsonl")
-    Agent(args, tree, Prompt(scratch, ticket, BRIEF), log, model)
+    Agent(args, tree, Prompt(scratch, ticket, BRIEF), log, model, usage)
     Stage(tree, ticket["owner_commit"], recipes=ticket["recipes"])
     staged = Git(tree, "write-tree").stdout.strip()
     Compile(tree, scratch, args.interop)
@@ -296,8 +305,8 @@ def OwnerAttempt(args, scratch, tree, ticket, log, model):
     return Commit(tree, staged, CommitMessage(log, ticket)), dict(measurements=count, passed=passed, reader_changed=False)
 
 
-def CoverageAttempt(args, scratch, tree, ticket, log, model):
-    Agent(args, tree, Prompt(scratch, ticket, COVERAGE_BRIEF), log, model)
+def CoverageAttempt(args, scratch, tree, ticket, log, model, usage):
+    Agent(args, tree, Prompt(scratch, ticket, COVERAGE_BRIEF), log, model, usage)
     base = ticket["owner_commit"]
     Stage(tree, base, allowed=CoverageAllowed)
     recipes = dict.fromkeys(CoverageRecipes(tree, base, ticket["features"]), ticket["id"])
@@ -308,7 +317,7 @@ def CoverageAttempt(args, scratch, tree, ticket, log, model):
                         recipes=recipes, measurements=0, passed=0, coverage_checks=checks, reader_changed=False)
 
 
-def ReaderAttempt(args, scratch, tree, pin, ticket, log, model):
+def ReaderAttempt(args, scratch, tree, pin, ticket, log, model, usage):
     with Worktree(args.repo, args.worktrees, ticket["id"] + "-owner", ticket["owner_commit"]) as owner:
         if Git(pin, "--no-optional-locks", "status", "--porcelain").stdout:
             raise ValueError("configured reader pin is dirty")
@@ -324,7 +333,7 @@ def ReaderAttempt(args, scratch, tree, pin, ticket, log, model):
         replay = subprocess.list2cmdline([*run, "replay", str(owner), ".", str(snapshot), "ReaderCandidate.json"])
         diff = subprocess.list2cmdline([*run, "diff", str(baseline_path), "ReaderCandidate.json", "ReaderDiff.json"])
         brief = READER_BRIEF + f"\nPinned reader: {pin}\n{replay}\n{diff}\n"
-        Agent(args, tree, Prompt(scratch, ticket, brief), log, model)
+        Agent(args, tree, Prompt(scratch, ticket, brief), log, model, usage)
         explanation = tree / RepairReader.EXPLANATIONS
         if explanation.is_symlink() or explanation.resolve() != explanation.absolute():
             raise ValueError("redirected reader explanation")
@@ -349,6 +358,7 @@ def Attempt(args, repairs, ticket, number):
     runs = repairs / "Attempts" / identity
     runs.mkdir(parents=True, exist_ok=True)
     log = runs / f"{number}.log"
+    usage = RepairUsage.Run(repairs, ticket, number, model, log, args.prices)
     Log(repairs, f"{identity} attempt {number} {model} recipes={','.join(ticket['recipes'])}")
     try:
         reader = ticket["class"] == RepairReader.READER_CLASS
@@ -362,18 +372,21 @@ def Attempt(args, repairs, ticket, number):
         ) as tree:
             scratch = Path(work)
             if reader:
-                commit, evidence = ReaderAttempt(args, scratch, tree, repo, ticket, log, model)
+                commit, evidence = ReaderAttempt(args, scratch, tree, repo, ticket, log, model, usage)
             elif ticket.get("kind") == "coverage":
-                commit, evidence = CoverageAttempt(args, scratch, tree, ticket, log, model)
+                commit, evidence = CoverageAttempt(args, scratch, tree, ticket, log, model, usage)
             else:
-                commit, evidence = OwnerAttempt(args, scratch, tree, ticket, log, model)
+                commit, evidence = OwnerAttempt(args, scratch, tree, ticket, log, model, usage)
             accepted = {**dict(commit=commit, base=base, recipes=ticket["recipes"],
                                model=model, attempt=number), **evidence}
             Publish(runs / "Verified.json", accepted)
+            usage.Verify()
             return accepted
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         Log(repairs, f"{identity} attempt {number} failed: {error} {getattr(error, 'stderr', '') or ''}")
         return None
+    finally:
+        usage.Finish()
 
 
 # an accepted owner repair that no longer applies to the advanced owner is withdrawn and attempted again on it
@@ -456,6 +469,7 @@ def Dispatch(args):
     repairs = args.output / "Repairs"
     with Lock(repairs / "Dispatch.lock"), ThreadPoolExecutor(max_workers=args.agents) as pool, \
             ThreadPoolExecutor(max_workers=1) as discovery, DispatchState(repairs) as (running, attempts):
+        RepairUsage.Recover(repairs, args.prices)
         accepted = Read(repairs / "Accepted.json", {})
         census_task, census_owner, coverage, census_retry = None, None, [], 0
         retry_path = repairs / "ProviderRetry.json"
@@ -577,6 +591,7 @@ def Main():
     parser.add_argument("--attempts", type=int, default=2)
     parser.add_argument("--recipe-runs", type=int, default=16)
     parser.add_argument("--timeout", type=int, default=1800)
+    parser.add_argument("--prices", type=Path, help="price file for usage records")
     parser.add_argument("--poll-seconds", type=float, default=5)
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--agent-command", nargs=argparse.REMAINDER)
@@ -587,6 +602,7 @@ def Main():
     args.repo = args.repo.resolve(strict=True)
     args.worktrees = args.worktrees.resolve()
     args.api_docs = args.api_docs.resolve()
+    args.prices = json.loads(args.prices.read_bytes()) if args.prices else None
     if args.interop:
         args.interop = args.interop.resolve()
     args.worktrees.mkdir(parents=True, exist_ok=True)
