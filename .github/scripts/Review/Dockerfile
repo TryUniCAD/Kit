@@ -9,6 +9,6 @@ WORKDIR /
 ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt CODEX_CA_CERTIFICATE=/etc/ssl/certs/ca-certificates.crt
 RUN npm install --global --ignore-scripts @openai/codex@0.171.0
 COPY Runtime/InstallCatalog.cjs /opt/kit-review/InstallCatalog.cjs
-RUN node /opt/kit-review/InstallCatalog.cjs
+RUN --network=none node /opt/kit-review/InstallCatalog.cjs
 USER node
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 CMD ["codex", "--version"]

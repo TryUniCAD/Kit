@@ -1,0 +1,51 @@
+--- a/clients/githubrepo/client.go
++++ b/clients/githubrepo/client.go
+@@ -316,3 +316,47 @@
+ func (client *Client) ListCheckRunsForRef(ref string) ([]clients.CheckRun, error) {
+-	return client.checkruns.listCheckRunsForRef(ref)
++	runs, err := client.checkruns.listCheckRunsForRef(ref)
++	if err == nil || client.checkruns.errSetup == nil ||
++		!strings.Contains(client.checkruns.errSetup.Error(), "organization has an IP allow list enabled") {
++		return runs, err
++	}
++
++	client.checkruns.logger.Info("Scorecard #5382: reading repository check suites through REST for " + ref)
++	options := &github.ListCheckSuiteOptions{ListOptions: github.ListOptions{Page: 1, PerPage: 100}}
++	seen := make(map[int64]bool)
++	total := -1
++	for {
++		data, response, err := client.repoClient.Checks.ListCheckSuitesForRef(
++			client.ctx, client.repourl.owner, client.repourl.repo, ref, options)
++		if err != nil {
++			return nil, fmt.Errorf("list repository check suites for %s: %w", ref, err)
++		}
++		if data == nil || data.Total == nil || data.CheckSuites == nil ||
++			(total >= 0 && total != *data.Total) {
++			return nil, fmt.Errorf("inconsistent check suite response for %s", ref)
++		}
++		total = *data.Total
++		for _, suite := range data.CheckSuites {
++			if suite.GetID() <= 0 || seen[suite.GetID()] || suite.GetHeadSHA() != ref ||
++				suite.GetApp().GetSlug() == "" || suite.GetStatus() == "" ||
++				(suite.GetStatus() == "completed" && suite.GetConclusion() == "") {
++				return nil, fmt.Errorf("invalid or duplicate check suite for %s", ref)
++			}
++			seen[suite.GetID()] = true
++			runs = append(runs, clients.CheckRun{
++				Status:     suite.GetStatus(),
++				Conclusion: suite.GetConclusion(),
++				App:        clients.CheckRunApp{Slug: suite.GetApp().GetSlug()},
++			})
++		}
++		if response.NextPage == 0 {
++			if len(runs) != total {
++				return nil, fmt.Errorf("incomplete check suites for %s: got %d of %d", ref, len(runs), total)
++			}
++			return runs, nil
++		}
++		if response.NextPage != options.Page+1 || len(data.CheckSuites) == 0 || len(runs) >= total {
++			return nil, fmt.Errorf("invalid check suite pagination for %s", ref)
++		}
++		options.Page = response.NextPage
++	}
+ }

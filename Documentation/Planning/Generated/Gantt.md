@@ -239,6 +239,7 @@ flowchart LR
   ReadmeLiveProgress["ReadmeLiveProgress: Live README feature progress and streamlined onboarding"]
   PolicySentryStdlibBackport["PolicySentryStdlibBackport: Strict JSON backport for policy-sentry scanner dependency"]
   ReviewerVerdictReasons["ReviewerVerdictReasons: Harden review execution and explain every verdict"]
+  ReviewerOpening["ReviewerOpening: Review new pull requests independently of merge authority"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

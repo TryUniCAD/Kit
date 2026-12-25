@@ -2,6 +2,26 @@ from pathlib import Path
 from re import DOTALL, MULTILINE, finditer
 
 
+# both entry points must stay limited to metadata before privileged jobs can start
+def CheckTriggers() -> None:
+    RootPath = Path(__file__).resolve().parents[3]
+    Workflow = (RootPath / ".github/workflows/AccountReview.yml").read_text()
+    Dispatcher = (RootPath / ".github/workflows/ReviewRequest.yml").read_text()
+    Opening = Dispatcher.split("  pull_request_target:", 1)[1].split(
+        "  issue_comment:", 1
+    )[0]
+    assert "types: [opened]" in Opening
+    assert "github.event.action == 'opened'" in Dispatcher
+    assert "github.run_attempt == 1" in Dispatcher
+    assert "github.rest.actions.createWorkflowDispatch" in Dispatcher
+    assert "secrets:" not in Dispatcher and "actions/checkout" not in Dispatcher
+    assert "workflow_dispatch:" in Workflow
+    assert "github.event.sender.type == 'Bot'" in Workflow
+    assert "inputs.comment == '' && inputs.opening != ''" in Workflow
+    assert "github.run_attempt == 1" in Workflow
+    assert "github.event.pull_request.head" not in Workflow
+
+
 # normal workflow sections expose policy edges while actionlint and zizmor validate full yaml semantics
 def CheckQueueFlow() -> None:
     RootPath = Path(__file__).resolve().parents[3]
@@ -13,6 +33,7 @@ def CheckQueueFlow() -> None:
         )
     }
     assert "needs: admit" in JobMaps["acknowledge"]
+    assert "needs.admit.outputs.mention == 'true'" in JobMaps["acknowledge"]
     assert "concurrency:" not in JobMaps["acknowledge"]
     assert "CODEX_AUTH_JSON" not in JobMaps["acknowledge"]
     assert "secrets." not in JobMaps["admit"]
@@ -25,9 +46,30 @@ def CheckQueueFlow() -> None:
     assert "secrets.CODEX_AUTH_JSON_15" in JobMaps["review"]
     assert "secrets[" not in JobMaps["review"]
     assert "REVIEW_AUTH_SECRET: ${{ needs.admit.outputs.secret }}" in JobMaps["review"]
+    assert "image: ${{ steps.image.outcome }}" in JobMaps["review"]
+    assert "REVIEW_IMAGE_STATUS: ${{ needs.review.outputs.image }}" in JobMaps["react"]
+    assert "if: always() && steps.image.outcome == 'success'" in JobMaps["review"]
     assert (
         JobMaps["review"].index("run: python .github/scripts/Review/PollMentions.py")
         < JobMaps["review"].index("run: python .github/scripts/Review/Prepare.py")
         < JobMaps["review"].index("run: python .github/scripts/Review/RunModel.py")
     )
     assert "name: ReviewRequest" not in Workflow
+
+
+# stale image receipts force every review to rebuild when a copied source misses the publisher trigger
+def CheckImagePaths() -> None:
+    RootPath = Path(__file__).resolve().parents[3]
+    ImageRoot = Path(".github/scripts/Review")
+    Recipe = (RootPath / ImageRoot / "Dockerfile").read_text()
+    Inputs = {ImageRoot / "Dockerfile"} | {
+        ImageRoot / Entry.split()[1]
+        for Entry in Recipe.splitlines()
+        if Entry.startswith("COPY ")
+    }
+    Workflow = (RootPath / ".github/workflows/ReviewImage.yml").read_text()
+    Receipt = (RootPath / ImageRoot / "Runtime/ImageHashes.py").read_text()
+    for Source in Inputs:
+        assert f"      - {Source.as_posix()}\n" in Workflow
+        assert f'"{Source.as_posix()}"' in Receipt
+    assert "RUN --network=none node /opt/kit-review/InstallCatalog.cjs" in Recipe

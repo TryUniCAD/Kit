@@ -55,7 +55,11 @@ def BuildBundle(
     if "review_scope" in BundleData:
         Context["review_scope"] = BundleData.pop("review_scope")
         ObjectMap(Context["review_runtime"])["review_mode"] = "adaptive-diff"
-        ObjectMap(Context["review_runtime"])["reasoning_effort"] = "low"
+        ObjectMap(Context["review_runtime"])["reasoning_effort"] = (
+            Settings.get("HighRiskReasoningEffort", "medium")
+            if ObjectMap(Context["review_scope"])["high_risk"]
+            else Settings["ReasoningEffort"]
+        )
         ObjectMap(Context["review_runtime"])["service_tier"] = "default"
     Context["omitted_file_count"] = BundleData["required_unavailable_count"]
     Context["input_complete"] = BundleData["required_unavailable_count"] == 0

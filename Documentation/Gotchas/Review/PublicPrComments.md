@@ -4,7 +4,8 @@ Restricting PR creation to collaborators might appear to make comment-triggered 
 GitHub still permits public comments on visible PRs.
 An app mention alone therefore does not establish authorization.
 
-Use the comment author's live repository permissions rather than the PR author's permissions or an association label.
+Match the commenter's immutable ID to the PR author or verify live repository membership.
+Do not use a public association label or a merge role.
 Reject unauthorized commands before accessing app or account credentials.
 The account reviewer performs that check in a separate read-only admission job.
 

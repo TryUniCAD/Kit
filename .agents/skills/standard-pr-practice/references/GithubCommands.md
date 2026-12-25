@@ -79,7 +79,7 @@ GitHub review submissions carry `commit_id`, comments can link their original/cu
 
 ## Trigger, answer, and resolve
 
-Review is mention only. When a PR is nearly ready, needs approval, or is being prepared for merge, post one whole configured mention as a new PR comment. Check for an existing request on the same head first. The commenter needs current write, maintain, or admin permission. Verify the resulting workflow and reviewed revision. Opening or updating the PR does not request review. A manual dispatch retry accepts only input `comment` naming an authorized unhandled mention.
+Opening a PR starts one review. Check the opening run and any existing request before posting a mention. For reassessment, the PR author or a repository collaborator posts one complete configured command in a new PR comment. Verify the resulting workflow and reviewed revision. A manual dispatch retry accepts only input `comment` naming an authorized unhandled mention.
 
 ```sh
 jq -je '.AccountReview.MentionCommands[0] | select(type == "string" and length > 0)' .agents/skills/standard-pr-practice/ReviewBot.json > /tmp/kit-review-comment.txt

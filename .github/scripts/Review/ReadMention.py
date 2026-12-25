@@ -33,14 +33,23 @@ def ReadMention(
                 "type": Commenter["type"],
             },
         },
-        "issue": {"number": PullNumber, "pull_request": {}},
+        "issue": {
+            "number": PullNumber,
+            "pull_request": {},
+            "user": {"id": ObjectMap(IssueData["user"])["id"]},
+        },
         "sender": {"id": Commenter["id"]},
     }
     if not CanComment(RepoName, EventData, Settings):
         return None
     PullData = ObjectMap(ApiCall(f"repos/{RepoName}/pulls/{PullNumber}"))
     HeadData = ObjectMap(PullData["head"])
-    if ObjectMap(HeadData["repo"])["full_name"] != RepoName:
+    if (
+        PullData["state"] != "open"
+        or not HeadData.get("repo")
+        or ObjectMap(ObjectMap(PullData["base"])["repo"])["full_name"] != RepoName
+        or ObjectMap(PullData["user"])["id"] != ObjectMap(IssueData["user"])["id"]
+    ):
         return None
     if not QueueMode and HasMention(
         RepoName, str(HeadData["sha"]), Comment["id"], Settings

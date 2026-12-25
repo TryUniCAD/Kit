@@ -5,11 +5,12 @@ Follow [AGENTS.md](AGENTS.md) and the canonical
 The [reviewer registry](.agents/skills/standard-pr-practice/ReviewBot.json)
 is the sole source of reviewer identities and trigger commands.
 
-Reviews run only after an authorized mention, independently of CI and merge conflicts.
-When a PR is nearly ready, needs approval, or is being prepared for merge,
-post one complete `AccountReview.MentionCommands` entry as a new PR comment.
-Opening, pushing, editing, and ready-for-review transitions alone do not request review.
-Check for an existing request on the current head before posting a duplicate.
+Opening any PR starts one automatic review. Check its current revision and pending requests before posting a mention.
+The author or a repository collaborator can request reassessment with one complete
+`AccountReview.MentionCommands` entry as a new PR comment.
+Reopening, pushing, editing or marking ready does not start another review.
+Exclude merge privileges and policy choices about who may authorize merges from findings, scores and approval.
+Continue to report implementation defects that bypass enforced checks.
 Never invoke a removed reviewer or its slash commands.
 
 Review the bounded delivery across all changed paths, including `Documentation/` and `re/`.

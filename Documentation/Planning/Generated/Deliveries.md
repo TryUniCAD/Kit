@@ -1,6 +1,6 @@
 # Open delivery collision inventory
 
-Observed 2026-12-23; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
+Observed 2026-12-24; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
@@ -164,7 +164,7 @@ Observed 2026-12-23; contacts are PR authors, not inferred owners. Refresh live 
 | [#595](https://github.com/TryUniCAD/Kit/pull/595) | fix(deps-dev): bump semgrep from 1.187.0 to 1.188.0 | dependabot[bot] | dependabot/uv/semgrep-1.188.0 → main |
 | [#600](https://github.com/TryUniCAD/Kit/pull/600) | consolidate research automation and evidence deliveries | Stephen316 | t3/research-stack-union → main |
 | [#611](https://github.com/TryUniCAD/Kit/pull/611) | feat: consolidate repository operations and decoder delivery | Stephen316 | t3/repository-operations-union → main |
-| [#612](https://github.com/TryUniCAD/Kit/pull/612) | feat: consolidate reader and research deliveries | Stephen316 | codex/consolidate-reader-research → main |
+| [#612](https://github.com/TryUniCAD/Kit/pull/612) | feat: consolidate reader and research deliveries | Stephen316 | codex/consolidate-reader-research → codex/reader-research-code (stack parent #764) |
 | [#749](https://github.com/TryUniCAD/Kit/pull/749) | Discover independent SOLIDWORKS radius evidence from capture claims | Stephen316 | codex/sw-owner-evidence → t3/research-stack-union (stack parent #600) |
 | [#750](https://github.com/TryUniCAD/Kit/pull/750) | feat(research): select retained extrusion counterexamples | Stephen316 | codex/sw-extrusion-counterexamples → codex/sw-owner-evidence (stack parent #749) |
 | [#751](https://github.com/TryUniCAD/Kit/pull/751) | fix(reader): bind exact sketch radii and arc lengths behind rounded labels | Stephen316 | codex/sketch-radius-scalars → codex/consolidate-reader-research (stack parent #612) |
@@ -234,3 +234,7 @@ Observed 2026-12-23; contacts are PR authors, not inferred owners. Refresh live 
 | [#553](https://github.com/TryUniCAD/Kit/pull/553) | feat: run catalogue decoders in parallel by default | Stephen316 | feat/parallel-default-decoder → main |
 | [#554](https://github.com/TryUniCAD/Kit/pull/554) | fix(research): acquire evidence before retrying saved repairs | Stephen316 | codex/automatic-evidence-retry → codex/investigator-lifecycle-context (stack parent #548) |
 | [#555](https://github.com/TryUniCAD/Kit/pull/555) | feat: add live progress and streamline README | Stephen316 | codex/readme-live-progress → main |
+| [#762](https://github.com/TryUniCAD/Kit/pull/762) | fix(ci): verify pinned csharp codeql bundle | Stephen316 | codex/csharp-codeql-bundle → main |
+| [#763](https://github.com/TryUniCAD/Kit/pull/763) | feat(research): add offline gap investigation tools and part family audits | Stephen316 | codex/gap-tools-upstream → codex/fork-gap-integration (stack parent #757) |
+| [#764](https://github.com/TryUniCAD/Kit/pull/764) | feat(solidworks): deliver reader and decoding code | Stephen316 | codex/reader-research-code → main |
+| [#765](https://github.com/TryUniCAD/Kit/pull/765) | fix(review): review new pull requests independently of merge authority | jdharcourt | fix/review-eligibility-20261224-2115 → main |

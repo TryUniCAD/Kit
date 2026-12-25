@@ -1,33 +1,39 @@
 name: Request account review
 
 on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] Owner approved metadata only dispatch without secrets or PR code.
+    types: [opened]
   issue_comment: # zizmor: ignore[dangerous-triggers] Owner approved live permission checks and protected default branch dispatch only.
     types: [created]
 
 permissions: {}
 
 concurrency:
-  group: review-request-${{ github.event.issue.number || github.run_id }}
+  group: review-request-${{ github.event.pull_request.number || github.event.issue.number || github.run_id }}
   cancel-in-progress: false
   queue: max
 
 jobs:
   request:
     name: Dispatch protected account review
-    if: vars.ACCOUNT_REVIEW_ENABLED == 'true' && vars.REVIEW_WEBHOOK_ENABLED != 'true'
+    if: >-
+      vars.ACCOUNT_REVIEW_ENABLED == 'true' &&
+      ((github.event_name == 'pull_request_target' && github.event.action == 'opened' && github.run_attempt == 1) ||
+      (github.event_name == 'issue_comment' && vars.REVIEW_WEBHOOK_ENABLED != 'true'))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       actions: write # Dispatches only the protected default branch review workflow.
       contents: read # Reads the fixed reviewer registry from the trusted default branch.
-      pull-requests: read # Validates the PR repository and live requester permission.
+      pull-requests: read # Validates the PR repository and live requester identity.
     steps:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const RepoName = `${context.repo.owner}/${context.repo.repo}`;
-            if (context.eventName !== 'issue_comment' || context.payload.action !== 'created') return;
-            const PullNumber = context.payload.issue?.number;
+            const Opening = context.eventName === 'pull_request_target' && context.payload.action === 'opened';
+            if (!Opening && (context.eventName !== 'issue_comment' || context.payload.action !== 'created')) return;
+            const PullNumber = Opening ? context.payload.pull_request?.number : context.payload.issue?.number;
             if (!Number.isSafeInteger(PullNumber) || PullNumber < 1) return;
             const BranchName = context.payload.repository.default_branch;
             const RegistryFile = await github.rest.repos.getContent({
@@ -42,27 +48,40 @@ jobs:
               core.notice('Review request protocol is awaiting default branch deployment');
               return;
             }
-            let CommentId = null;
-            if (context.eventName === 'issue_comment') {
+            let Inputs;
+            if (Opening) {
+              const Pull = context.payload.pull_request;
+              if (Registry.Reviewers[0].Trigger !== 'opened+comment' || Pull.state !== 'open' ||
+                  Pull.base.repo?.full_name !== RepoName || !Pull.head.repo) return;
+              Inputs = {opening: JSON.stringify({
+                number: PullNumber, id: Pull.id, repository_id: Pull.base.repo.id,
+                head_repository_id: Pull.head.repo.id, head_sha: Pull.head.sha, base_ref: Pull.base.ref,
+              })};
+            } else {
               const Comment = context.payload.comment;
               if (!context.payload.issue.pull_request || Comment.user.type !== 'User' ||
+                  !Number.isSafeInteger(Comment.user.id) || Comment.user.id < 1 ||
                   context.payload.sender.id !== Comment.user.id ||
                   Comment.created_at !== Comment.updated_at || typeof Comment.body !== 'string' ||
                   Comment.body.length > 128 || !Registry.AccountReview.MentionCommands.some(
                     (Command) => Command.toLowerCase() === Comment.body.trim().toLowerCase())) return;
-              const LoginName = Comment.user.login;
-              if (!/^[A-Za-z0-9-]{1,39}$/.test(LoginName)) return;
-              const Permission = await github.rest.repos.getCollaboratorPermissionLevel({
-                ...context.repo, username: LoginName,
-              });
-              if (!['write', 'maintain', 'admin'].includes(Permission.data.permission)) return;
-              CommentId = Comment.id;
+              const PullInfo = await github.rest.pulls.get({...context.repo, pull_number: PullNumber});
+              if (PullInfo.data.state !== 'open' || !PullInfo.data.head.repo ||
+                  PullInfo.data.base.repo?.full_name !== RepoName) return;
+              if (PullInfo.data.user.id !== Comment.user.id) {
+                if (!/^[A-Za-z0-9-]{1,39}$/.test(Comment.user.login)) return;
+                try {
+                  await github.rest.repos.checkCollaborator({...context.repo, username: Comment.user.login});
+                } catch (error) {
+                  if (error.status === 404) return;
+                  throw error;
+                }
+              }
+              Inputs = {comment: String(Comment.id)};
             }
-            const PullInfo = await github.rest.pulls.get({...context.repo, pull_number: PullNumber});
-            if (PullInfo.data.state !== 'open' || PullInfo.data.head.repo?.full_name !== RepoName) return;
             await github.rest.actions.createWorkflowDispatch({
               ...context.repo,
               workflow_id: Registry.AccountReview.Workflow.split('/').pop(),
               ref: BranchName,
-              inputs: {comment: String(CommentId)},
+              inputs: Inputs,
             });

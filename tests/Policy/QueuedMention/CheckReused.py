@@ -18,6 +18,7 @@ def CheckReused(TempPath: Path, RootPath: Path) -> None:
                     "base_sha": "b" * 40,
                     "base_ref": "main",
                     "repository_id": 1,
+                    "head_repository_id": 2,
                     "authorized_request": True,
                 },
             }

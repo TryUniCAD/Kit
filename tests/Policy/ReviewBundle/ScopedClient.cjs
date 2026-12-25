@@ -30,11 +30,18 @@ async function checkResponse(status) {
   let requests = 0;
   const server = handshake ? https.createServer() : http.createServer();
   server.on("connection", () => connections++);
-  server.on("request", (request, response) => {
+  server.on("request", async (request, response) => {
     requests++;
     assert.equal(request.method, "POST");
     assert.equal(request.url, "/v1/responses");
-    request.resume();
+    const chunks = [];
+    for await (const chunk of request) chunks.push(chunk);
+    const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    assert.equal(body.model, "gpt-6.1-terra");
+    assert.ok(["low", "medium"].includes(body.reasoning.effort));
+    assert.ok(
+      args.includes(`model_reasoning_effort="${body.reasoning.effort}"`),
+    );
     if (status === 503) {
       response.writeHead(status, { "Content-Type": "application/json" });
       response.end(

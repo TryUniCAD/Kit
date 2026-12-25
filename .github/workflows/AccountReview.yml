@@ -5,25 +5,33 @@ on:
     inputs:
       comment:
         description: Authorized PR conversation comment to process
-        required: true
+        required: false
+        type: string
+      opening:
+        description: Opening metadata supplied by the repository dispatcher
+        required: false
         type: string
 
 permissions: {}
 
 concurrency:
-  group: account-review-request-comment-${{ inputs.comment || github.run_id }}
+  group: account-review-request-${{ inputs.comment || github.run_id }}
   cancel-in-progress: false
   queue: max
 
 jobs:
   admit:
     name: Authorize review request
-    if: vars.ACCOUNT_REVIEW_ENABLED == 'true'
+    if: >-
+      vars.ACCOUNT_REVIEW_ENABLED == 'true' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      ((inputs.comment != '' && inputs.opening == '') ||
+      (inputs.comment == '' && inputs.opening != '' && github.event.sender.type == 'Bot' && github.run_attempt == 1))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: read
-      pull-requests: read # Reads public comment commands and verifies commenter permissions without app credentials.
+      pull-requests: read # Reads the live PR and request without app credentials.
       checks: read # Reads the app's native request receipts without granting publication access.
     outputs:
       allowed: ${{ steps.admission.outputs.allowed }}
@@ -37,10 +45,11 @@ jobs:
           persist-credentials: false
       - name: Read the requested authorized mention
         id: poll
+        if: inputs.comment != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: python .github/scripts/Review/PollMentions.py
-      - name: Verify comment command and live collaborator permission
+      - name: Verify the opening event or live review request
         id: admission
         env:
           GH_TOKEN: ${{ github.token }}
@@ -57,13 +66,13 @@ jobs:
   acknowledge:
     name: Acknowledge authorized review before the account queue
     needs: admit
-    if: needs.admit.outputs.allowed == 'true'
+    if: needs.admit.outputs.allowed == 'true' && needs.admit.outputs.mention == 'true'
     environment: AccountReview
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: read
-      pull-requests: read # Revalidates the live comment and collaborator permission before acknowledgement.
+      pull-requests: read # Revalidates the comment and requester before acknowledgement.
       checks: read # Avoids acknowledging an already handled request.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -139,7 +148,7 @@ jobs:
         run: python .github/scripts/Review/PollMentions.py --queued
       - name: Obtain budget notification token
         id: budget-token
-        if: steps.request.outputs.mention == 'true'
+        if: steps.request.outputs.mention == 'true' || steps.request.outputs.opening == 'true'
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ vars.REVIEW_APP_ID }}
@@ -148,7 +157,7 @@ jobs:
           permission-checks: write
           permission-pull-requests: write
       - name: Report the shared daily spending limit on the requested PR
-        if: steps.request.outputs.mention == 'true'
+        if: steps.request.outputs.mention == 'true' || steps.request.outputs.opening == 'true'
         env:
           GH_TOKEN: ${{ steps.budget-token.outputs.token }}
           PYTHONPATH: .github/scripts/Review
@@ -165,6 +174,7 @@ jobs:
       queue: max
     outputs:
       run: ${{ steps.runtime.outputs.run }}
+      image: ${{ steps.image.outcome }}
       reused: ${{ steps.runtime.outcome == 'success' && steps.runtime.outputs.run == 'false' }}
       published: ${{ steps.publish.outcome == 'success' }}
       ready: ${{ steps.input.outputs.ready }}
@@ -194,7 +204,7 @@ jobs:
           permission-checks: write
           permission-actions: read
           permission-contents: read
-      - name: Reload and reauthorize the live mention after queue waiting
+      - name: Reload and reauthorize the review request after queue waiting
         env:
           GH_TOKEN: ${{ github.token }}
         run: python .github/scripts/Review/PollMentions.py --queued
@@ -233,6 +243,7 @@ jobs:
           PYTHONPATH: .github/scripts/Review
         run: python -m Runtime.SelectRuntime
       - name: Restore pinned isolated runtime or build the initial image
+        id: image
         if: steps.runtime.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -264,7 +275,7 @@ jobs:
         run: python .github/scripts/Review/RunModel.py
       - name: Obtain credential persistence token
         timeout-minutes: 2
-        if: always() && steps.runtime.outputs.run == 'true'
+        if: always() && steps.image.outcome == 'success'
         id: auth-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
@@ -274,7 +285,7 @@ jobs:
           permission-environments: write
       - name: Persist refreshed login and remove local credentials
         timeout-minutes: 2
-        if: always() && steps.runtime.outputs.run == 'true' && steps.auth-token.outcome == 'success'
+        if: always() && steps.auth-token.outcome == 'success'
         env:
           GH_TOKEN: ${{ steps.auth-token.outputs.token }}
           REVIEW_AUTH_SECRET: ${{ needs.admit.outputs.secret }}
@@ -383,7 +394,11 @@ jobs:
   react:
     name: Complete review outcome
     needs: [admit, acknowledge, budget, review]
-    if: always() && ((needs.review.outputs.selected == 'true' && needs.review.outputs.run != 'false') || needs.admit.outputs.mention == 'true')
+    if: >-
+      always() && needs.admit.outputs.allowed == 'true' &&
+      (needs.admit.outputs.mention == 'true' ||
+      (needs.review.outputs.selected == 'true' && needs.review.outputs.run != 'false') ||
+      (needs.budget.outputs.allowed == 'true' && contains(fromJSON('["failure", "cancelled"]'), needs.review.result)))
     environment: AccountReview
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -419,9 +434,10 @@ jobs:
         if: (needs.admit.outputs.allowed == 'true' && needs.budget.outputs.allowed == 'true' && contains(fromJSON('["failure", "cancelled"]'), needs.review.result)) || (needs.review.outputs.selected == 'true' && (needs.review.outputs.ready != 'true' || (needs.review.outputs.reused != 'true' && needs.review.outputs.published != 'true')))
         env:
           GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
+          REVIEW_IMAGE_STATUS: ${{ needs.review.outputs.image }}
         run: python .github/scripts/Review/FailReview.py
       - name: Replace progress reaction with verified outcome
-        if: always() && steps.reaction-token.outcome == 'success'
+        if: always() && steps.reaction-token.outcome == 'success' && needs.admit.outputs.mention == 'true'
         env:
           GH_TOKEN: ${{ steps.reaction-token.outputs.token }}
           REVIEW_SUCCEEDED: ${{ needs.review.outputs.published == 'true' || needs.review.outputs.reused == 'true' }}
