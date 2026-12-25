@@ -409,7 +409,7 @@ public sealed partial class SolidWorksCapture
     // reports the default spacing, so the driving dimensions are the values that define the pattern
     static IDimension FillPatternDimension(IFeature Owner,string Property)
     {
-        bool Perforation=((IFillPatternFeatureData)Owner.GetDefinition()).PatternLayoutType==(int)swPatternLayoutType_e.swPatternLayoutPerforation;
+        bool Perforation=NativeCast<IFillPatternFeatureData>(Owner.GetDefinition()).PatternLayoutType==(int)swPatternLayoutType_e.swPatternLayoutPerforation;
         string Name=Property=="InstanceSpacing"?(Perforation?"D1":"D5"):Property=="Margins"?"D3":Property=="Diameter"?"D10":null;
         Check(Name!=null,"Fill pattern has no mapped dimension for "+Property);
         return Dimensions(Owner).Single(Dimension=>Dimension.Name==Name);

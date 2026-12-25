@@ -23,6 +23,10 @@ Three shared repairs came from the same runs. Showing the application no longer 
 
 About 1000 lines of boundary insertion code that inferred the result from the selection are removed. The feature tree comparison replaces them.
 
+## Release after a repair
+
+A recipe voided twice stayed held even after an accepted repair, so the two boundary recipes were never captured again. An accepted repair now releases the earlier voids of its recipe and keeps them in `void_released`. See [the hold that outlived repairs](../../../../Gotchas/Research/Automation/VoidHoldOutlivesRepair.md).
+
 ## Effect on existing plans
 
 The written `sweep-thin` recipe and its hash changed: the profile is a circle of 6 mm diameter with a 1 mm outside wall. A plan that pins the earlier hash must be compiled again before capture. No other recipe definition changed.

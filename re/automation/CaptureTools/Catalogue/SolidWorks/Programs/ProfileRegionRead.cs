@@ -15,7 +15,7 @@ public sealed partial class SolidWorksCapture
 {
     static object ProfileEdgeRead(IEdge Edge)
     {
-        var Curve=(ICurve)Edge.GetCurve();
+        var Curve=NativeCast<ICurve>(Edge.GetCurve());
         Check(Curve!=null,"Profile topology edge has no curve");
         var Parameters=Edge.GetCurveParams3();
         Check(Parameters!=null,"Profile topology edge has no parameterization");
@@ -62,7 +62,7 @@ public sealed partial class SolidWorksCapture
         const double Tolerance=1e-8;
         Func<double[],double[],bool> Same=(A,B)=>A.Zip(B,(X,Y)=>Math.Abs(X-Y)).All(Delta=>Delta<Tolerance);
         var Open=Array(Region.GetEdges()).Cast<IEdge>().Select(Edge=> {
-            var Curve=(ICurve)Edge.GetCurve(); var Parameters=Edge.GetCurveParams3();
+            var Curve=NativeCast<ICurve>(Edge.GetCurve()); var Parameters=Edge.GetCurveParams3();
             var Start=(double[])Parameters.StartPoint; var End=(double[])Parameters.EndPoint;
             var Swept=CrossProduct(Start,End).Select(Value=>Value/2).ToArray();
             if(!Curve.IsLine()) {

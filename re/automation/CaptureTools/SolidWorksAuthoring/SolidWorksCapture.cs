@@ -210,7 +210,7 @@ public sealed partial class SolidWorksCapture
         Check(block.LockAngle, "Lock sketch block angle " + block.Name);
         var position = (double[])block.InstancePosition.ArrayData;
         var point = sketch.Is3D() ? position
-            : (double[])((MathPoint)block.InstancePosition.MultiplyTransform(sketch.ModelToSketchTransform.IInverse())).ArrayData;
+            : (double[])NativeCast<MathPoint>(block.InstancePosition.MultiplyTransform(sketch.ModelToSketchTransform.IInverse())).ArrayData;
         int before = FixedRelationCount(sketch);
         doc.ClearSelection2(true);
         Check(doc.Extension.SelectByID2("", "SKETCHPOINT", point[0], point[1], point[2], false, 0, null, 0),

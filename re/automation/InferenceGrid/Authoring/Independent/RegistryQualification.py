@@ -264,6 +264,8 @@ def Ledger(scope):
                "digest text, outcome text, primary key(recipe,role))")
     db.execute("create table if not exists void(recipe text, role text, request text, batch text, reason text, "
                "voided real)")
+    db.execute("create table if not exists void_released(recipe text, role text, request text, batch text, "
+               "reason text, voided real, released real)")
     return db
 
 
@@ -365,6 +367,10 @@ def Retire(db, scope, plans=None):
             db.execute("insert into retired select *, ? from charge where recipe=?", (time.time(), recipe))
             db.execute("delete from charge where recipe=?", (recipe,))
             db.executemany("insert into repair_retry values(?,?)", [(ticket, recipe) for ticket in tickets])
+            # Voids from before a repair cannot hold the repaired recipe, or no accepted repair would ever be captured.
+            if tickets:
+                db.execute("insert into void_released select *, ? from void where recipe=?", (time.time(), recipe))
+                db.execute("delete from void where recipe=?", (recipe,))
         retry.add(recipe)
     return retry
 
