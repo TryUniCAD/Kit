@@ -196,7 +196,7 @@ def ExpectedRecipe(CaseValue):
         from CaptureTools.Catalogue.Recipes.ReferenceProgram import ReferenceCase
         from CaptureTools.Catalogue.SolidWorks.Reference.ReferenceExpect import ReferenceExpect
 
-        return ReferenceExpect(ReferenceCase(Normal))
+        return ReferenceExpect(ReferenceCase(Normal), choice=Normal["parameters"].get("reference_choice", 0))
     if Operation["kind"] == "sketch_relation":
         from CaptureTools.Catalogue.Recipes.ExpectedRelation import ExpectedRelation
 

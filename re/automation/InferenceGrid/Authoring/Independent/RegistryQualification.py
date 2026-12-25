@@ -124,7 +124,8 @@ def Value(builder, name, seed, index, position):
 
 # validation values must be unseen by training for every continuous control
 def Separated(builder, cases):
-    for name, unit in builder["units"].items():
+    for name in builder["domains"]:
+        unit = builder["units"][name]
         seen = [cases[role]["parameters"][name] for role in ROLES]
         if unit == "count":
             Require(len(set(seen)) >= 2, "count control does not vary")
@@ -623,8 +624,9 @@ def Truth(recipe, reading):
         CheckControls(recipe, reading, values)
         return values
     units = KRecipeBuilders[recipe]["units"]
-    return {row["name"]: row["system_value"] * (180 / math.pi if units[row["name"]] == "deg" else 1000)
-            for row in bindings if row.get("name") in units and row.get("driven_state") == 2}
+    return {row["name"]: row["value"] if units[row["name"]] == "choice"
+            else row["system_value"] * (180 / math.pi if units[row["name"]] == "deg" else 1000)
+            for row in bindings if row.get("name") in units and (units[row["name"]] == "choice" or row.get("driven_state") == 2)}
 
 
 # binding rows pair native truth with reader scalars for each authored file

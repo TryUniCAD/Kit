@@ -49,6 +49,12 @@ public sealed partial class SolidWorksCapture
         {"delete-face",new RecipeControl("face_option","delete_face.option",new[]{0.0,2})},
         {"delete-fill-face",new RecipeControl("face_option","delete_face.option",new[]{0.0,2})},
         {"delete-patch-face",new RecipeControl("face_option","delete_face.option",new[]{0.0,1})},
+        {"plane-coincident",new RecipeControl("reference_choice","reference.choice",new[]{0.0,1})},
+        {"plane-mid",new RecipeControl("reference_choice","reference.choice",new[]{0.0,1})},
+        {"plane-parallel",new RecipeControl("reference_choice","reference.choice",new[]{0.0,1})},
+        {"plane-perpendicular",new RecipeControl("reference_choice","reference.choice",new[]{0.0,1})},
+        {"plane-tangent",new RecipeControl("reference_choice","reference.choice",new[]{0.0,1})},
+        {"plane-projected",new RecipeControl("reference_choice","reference.choice",new[]{0.0,1})},
     };
 
     static int ControlCount(string Recipe) { return RecipeControls.ContainsKey(Recipe)?1:0; }
@@ -167,6 +173,9 @@ public sealed partial class SolidWorksCapture
                     Data=>Data.ReleaseSelectionAccess(),
                     Data=>Data.SetThroughPoints(CurveSourcePoints(Document).Take(Code).Select(Point=>new DispatchWrapper(Point)).ToArray()),
                     Data=>Data.GetThroughPointCount(),Code);
+                return;
+            case "reference.choice":
+                ReferenceChoiceEdit(Document,Owner,TextValue(MapValue(Program["profile"]),"recipe"),Code);
                 return;
             default:
                 Check(Control.Field=="delete_face.option","Unknown recipe control "+Control.Field);

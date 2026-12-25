@@ -6,6 +6,8 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import DrivingControl
+
 KReferenceBuilders = {'plane-coincident': {'applications': ('solidworks',),
                       'modes': ('qualification',),
                       'profile': 'reference_geometry',
@@ -263,3 +265,7 @@ KReferenceBuilders = {'plane-coincident': {'applications': ('solidworks',),
                         'unsupported_variants': (),
                         'written_edit': None,
                         'written_recipe_sha256': '22e652251b8a772f08e9e7b64304bb7a8b0c0de2097900a2142463fd2889037e'}}
+
+for Name in ("plane-coincident", "plane-mid", "plane-parallel", "plane-perpendicular", "plane-tangent", "plane-projected"):
+    KReferenceBuilders[Name].update(DrivingControl(
+        "RecipeFeature", "reference_choice", "reference.choice", 0, (0, 1), "choice", 1, Planned=False))
