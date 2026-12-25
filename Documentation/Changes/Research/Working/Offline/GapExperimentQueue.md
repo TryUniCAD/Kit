@@ -31,6 +31,8 @@ results back to the same gap. It starts no capture and calls no model.
   of the request. Only then does the gap get a new job identity with the training
   saves. One gap state gets one experiment, so a gap that stays open is not captured
   again and again.
+- Returned saves lapse when their recipe is reserved later or the capture tools
+  change. The gap goes back to its earlier state, and no worker reads them.
 - The queue hashes the receipt of a reserved case but never reads it. Reserved saves
   are never listed for a worker.
 - `DecisionWorker.py` now also counts an edit whose owner is recorded in the save's
@@ -59,7 +61,7 @@ The registry must run a revision that reads the queue and must have its own
 `CheckExperimentQueue.py` runs the real queue and the real registry intake in
 temporary folders on Windows, with a stand-in for the native batch. It covers
 disabled, over budget, refused, killed twice, repeated, held files, stale, and 12
-kinds of bad result, plus a reservation made after the capture.
+kinds of bad result, plus a reservation made after the capture and after the return.
 
 A dry run on a copy of the live gaps gave one request for three waiting gaps. A
 replay with retained registry saves of `curve-helix` and `curve-spiral` went through

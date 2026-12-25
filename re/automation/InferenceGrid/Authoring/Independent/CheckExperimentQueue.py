@@ -365,6 +365,19 @@ def returned(root, args, ok):
     require(len(runs(root)) == 6 and len(requests(root)) == 1, 'the answered gap was repeated')
     ok('good captures went back to their gap only; it was retried once with the training saves, and no reserved save was opened')
 
+    path = next((root / 'queue/Returned').glob('*.json'))
+    raw = path.read_bytes()
+    write(path, dict(read(path), capture_tools='f' * 40))
+    require(not ExperimentQueue.returned(read(config)), 'saves of other capture tools stayed with the gap')
+    path.write_bytes(raw)
+    write(root / 'Reserved.json', ['parabola-focus-7', 'curve-spiral'])
+    value = drain(config)
+    require(value['counts_by_state'] == {'waiting_evidence': 5} and not requests(root) and 'curve-spiral is reserved' in queue(root)['1']['reason'],
+            'saves of a recipe reserved after their return stayed with the gap')
+    write(root / 'Reserved.json', ['parabola-focus-7'])
+    require(list(ExperimentQueue.returned(read(config))) == [body['root']] and len(runs(root)) == 6, 'a withdrawn roster was used or lost')
+    ok('returned saves are withdrawn when their recipe is reserved later or the capture tools change, and no worker runs with them')
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)

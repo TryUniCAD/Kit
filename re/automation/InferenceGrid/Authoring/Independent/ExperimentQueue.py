@@ -77,14 +77,18 @@ def records(folder):
 
 
 def returned(cfg):
-    """The roster of returned training saves for each gap state, as a path and hash."""
+    """The roster of returned training saves for each gap state, as a path and hash. A roster lapses with its tools or a reservation."""
     chosen = settings(cfg)
-    if chosen is None:
+    paths = sorted((Path(chosen['queue']) / 'Returned').glob('*.json')) if chosen else []
+    if not paths:
         return {}
-    found = {}
-    for path in sorted((Path(chosen['queue']) / 'Returned').glob('*.json')):
+    from ReaderStopWorker import NAMES
+    tools, excluded, found = tools_of(chosen), set(json.loads(content(chosen['reserved']))), {}
+    for path in paths:
         raw = content(path)
-        found[json.loads(raw)['root']] = str(path), sha256(raw).hexdigest()
+        value = json.loads(raw)
+        if value['capture_tools'] == tools and not any(row['recipe'] in excluded or NAMES.search(row['recipe']) for row in value['roster']):
+            found[value['root']] = str(path), sha256(raw).hexdigest()
     return found
 
 
@@ -278,10 +282,13 @@ def roster(request, status, registry):
     return rows
 
 
+def tools_of(chosen):
+    return subprocess.run(['git', '-C', chosen['registry']['root'], 'rev-parse', chosen['registry']['revision'] + ':' + TOOLS],
+                          capture_output=True, text=True, check=True).stdout.strip()
+
+
 def pins_of(chosen):
-    tools = subprocess.run(['git', '-C', chosen['registry']['root'], 'rev-parse', chosen['registry']['revision'] + ':' + TOOLS],
-                           capture_output=True, text=True, check=True).stdout.strip()
-    return {'capture_tools': tools, 'designer_sha256': sha256(content(__file__)).hexdigest(), 'reserved_sha256': sha256(content(chosen['reserved'])).hexdigest()}
+    return {'capture_tools': tools_of(chosen), 'designer_sha256': sha256(content(__file__)).hexdigest(), 'reserved_sha256': sha256(content(chosen['reserved'])).hexdigest()}
 
 
 def collect(cfg):
@@ -315,7 +322,7 @@ def collect(cfg):
             continue
         (queue / 'Returned').mkdir(parents=True, exist_ok=True)
         atomic(queue / 'Returned' / (request['root'][:24] + '.json'),
-               {'root': request['root'], 'gap': request['gap'], 'request': name, 'training_only': True, 'qualification': False, 'roster': rows})
+               {'root': request['root'], 'gap': request['gap'], 'request': name, 'capture_tools': request['capture_tools'], 'training_only': True, 'qualification': False, 'roster': rows})
         outcomes[name] = 'returned', 'the verified training saves are part of the gap record'
     return outcomes
 
