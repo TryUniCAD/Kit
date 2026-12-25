@@ -686,17 +686,24 @@ def GapProgress(spec, guard, output, children, attempts, rechecks):
                 attempts["gap_progress"] = record
                 Publish(output / "Attempts.json", attempts)
     progress = report.get("status") == "ready" and report_hash != record.get("before_sha256")
-    retry = interrupted and record.get("recoveries", 0) < 1
+    recoveries = record.get("recoveries", 0)
+    retry = interrupted and recoveries < 1
+    if record.get("exit") in (None, 0) or changed or progress or retry:
+        rechecks.pop("failed", None)
+    elif time.monotonic() >= rechecks.setdefault("failed", time.monotonic() + GAP_RECHECK_SECONDS * 2 ** min(recoveries, 6)):
+        # nothing else wakes the queue again after a brief fault, such as a report that another process had open
+        rechecks.pop("failed")
+        retry = True
     result = dict(state=report.get("status", "held"), summary="offline gap progress",
                   detail=str(report_path), exit=record.get("exit"), gap_progress_sha256=report_hash,
                   wait=report.get("wait"))
     if record and not (changed or progress or retry):
         if record.get("exit") not in (None, 0):
-            result.update(state="held", summary="gap wake failed; inspect gap log")
+            result.update(state="held", summary="gap wake failed, will be repeated; inspect gap log")
         elif result["state"] == "ready" or not report:
             result.update(state="held", summary="unchanged gap wake; inspect gap log")
         return result
-    recovery_count = record.get("recoveries", 0) + 1 if retry and not changed else 0
+    recovery_count = recoveries + 1 if retry and not changed else 0
     args = [sys.executable, "-B", str(Path(__file__).with_name("Independent") / "GapProgress.py"),
             "--config", str(config), "wake"]
     with (output / "GapProgress.log").open("ab") as log:
