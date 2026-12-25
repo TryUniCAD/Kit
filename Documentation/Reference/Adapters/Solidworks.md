@@ -449,6 +449,15 @@ Reversed candidates have no new native acceptance evidence while the CAD API is 
 [Reversed reader scope](../../Changes/Solidworks/Inspection/Parts/SolidworksReverseColdBoss.md)
 [Candidate preparation and limits](../../Changes/Solidworks/Construction/SolidworksReverseBossPreparation.md)
 
+The measured Front Plane rectangle also supports two driving sketch
+dimensions and the local equation `"D1@Sketch1" / 2` for a forward blind
+boss. The neutral sketch supplies an explicit fixed Origin point and
+corner coincidence. Strict reading binds both real dimension owners and
+the driven boss depth. Use the same offline measurement envelope with
+the exact width-to-depth receipt and epoch. Strict cold readback can use
+that same receipt after whole-model comparison.
+[Measured equation](../../Changes/Solidworks/Construction/SolidworksMeasuredWidthDepth.md)
+
 The combined SDK adapter listing describes the reader for shared formats.
 Use `AdapterRegistry.writers()` after discovery for writer metadata.
 Use `kit formats --json` for the exact reader and writer aliases and extensions.

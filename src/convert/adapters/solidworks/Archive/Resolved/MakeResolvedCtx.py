@@ -12,6 +12,13 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedSchemas
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedVirtuals import (
     KResolvedVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.AnchorFields import (
+    KAnchorFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.WidthDimLayouts import (
+    KWidthDimLayouts,
+    KWidthDimSchemas,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayouts import (
     KSavedAuxTypes,
     KSavedLayouts,
@@ -30,6 +37,7 @@ def MakeResolvedCtx(
     LinkContext: Mapping[str, int],
     UsageValue: BodyUsage | None,
     *,
+    PartRelations: bool = False,
     ReadSource: bool = False,
 ) -> BodyContext:
     UsageValue = NewBodyUsage(VersionValue, UsageValue)
@@ -55,16 +63,25 @@ def MakeResolvedCtx(
         raise BodyUnsupported(
             "ordinary resolved graph has an unsupported manager suffix"
         )
+    LayoutValues = KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts
+    SchemaValues = (
+        KResolvedSchemas | KSavedSchemas | KSavedAuxTypes
+        if ReadSource
+        else KResolvedSchemas
+    )
+    if PartRelations:
+        LayoutValues = {**LayoutValues, **KAnchorFields, **KWidthDimLayouts}
+        SchemaValues = {**SchemaValues, **KWidthDimSchemas}
     return BodyContext(
         VersionValue,
-        KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts,
+        LayoutValues,
         KResolvedVirtuals | KSavedVirtuals if ReadSource else KResolvedVirtuals,
-        (
-            KResolvedSchemas | KSavedSchemas | KSavedAuxTypes
-            if ReadSource
-            else KResolvedSchemas
-        ),
+        SchemaValues,
         UsageValue,
-        FlagsValue={**LinkContext, "resolved_saved_layout": int(ReadSource)},
+        FlagsValue={
+            **LinkContext,
+            "resolved_saved_layout": int(ReadSource),
+            "part_relations": int(PartRelations),
+        },
         PartRootValue=OwnerValue,
     )

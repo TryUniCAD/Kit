@@ -95,6 +95,9 @@ if TYPE_CHECKING:
         SavedBlindBody,
     )
     from convert.adapters.solidworks.Resolved.RectanglePart import RectanglePart
+    from convert.adapters.solidworks.Core.TypedResolved.Equations.WidthDepthLink import (
+        WidthDepthLink,
+    )
 
 # this binding exists because shared behavior needs one stable value
 KRadiansToDegrees = 180.0 / MathValue.pi
@@ -1213,6 +1216,7 @@ class NativeModel:
     bounding_box: NativeBoundingBox | None = None
     linear_display: LinearDisplay | None = None
     cut_source: CutSource | None = None
+    WidthDepth: WidthDepthLink | None = None
     saved_blind_body: SavedBlindBody | None = None
 
 
