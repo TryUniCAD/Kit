@@ -60,7 +60,7 @@ def git(repo, *args):
 def provider(mode, starts):
     prompt = sys.stdin.read()
     with starts.open('a', encoding='utf-8') as stream:
-        stream.write(mode + '\n')
+        stream.write(f'{mode} {os.getpid()}\n')
     model = os.environ['KIT_REPAIR_MODEL']
     if mode != 'silent':
         print(f'repair provider {model} medium requested {model}\nOpenAI Codex v0.0.0\n--------\nworkdir: fixture\nmodel: {model}\n'
@@ -217,6 +217,7 @@ def unavailable(args):
             'a refused call used up an attempt')
     case.step()
     require(case.count() == 1, 'the provider hold was ignored')
+    require(read(case.registry / 'Repairs/GapRuns.json') == {RECIPE: 0}, 'a refused call used up a recipe run')
     os.replace(case.target / 'Repairs/ProviderRetry.json', case.home / 'released.json')
     pause = case.registry / 'PauseRepairs.json'
     pause.write_text('{}')
@@ -266,6 +267,46 @@ def interrupted(args):
     require([r['outcome'] for r in records] == ['unfinished', 'rejected'] and records[0]['calls'][0]['model'] == 'gpt-6.1-terra'
             and len(list(case.target.parent.iterdir())) == 1, 'the restart lost or repeated a record')
     return 'a killed run stays unfinished, keeps its charge, uses its attempt and is not counted twice'
+
+
+def stopped(args):
+    case = Case(args, 'stopped', 'hang')
+    marker = case.gap.parent / 'stop.json'
+    with ThreadPoolExecutor(1) as pool:
+        step = pool.submit(case.step)
+        until(lambda: case.count() == 1, 'the fake model did not start')
+        model = int(case.starts.read_text().split()[1])
+        require(process_start(model, live=True), 'the fake model is not running')
+        marker.touch()
+        report, _ = step.result(timeout=120)
+    require(process_start(model, live=True) is None, 'the model outlived the stop marker')
+    require('stop marker' in report['wait'] and case.records()[0]['outcome'] == 'unfinished' and report['budget']['charged'] == 2, json.dumps(report))
+    return 'a stop marker ends the dispatcher and the model below it before the pass reports'
+
+
+def shared(args):
+    case = Case(args, 'shared', 'reject')
+    repairs = case.registry / 'Repairs'
+    Publish(repairs / 'RecipeRuns.json', {RECIPE: dict(stage=2, runs=15)})
+    case.step()
+    require(case.count() == 1 and read(repairs / 'GapRuns.json') == {RECIPE: 1}, 'a gap repair was not counted in the registry')
+    require('limit of 16' in case.step()[1]['reason'] and case.count() == 1, 'gap repairs passed the shared limit')
+    Publish(repairs / 'Classes.json', dict(tickets={RECIPE: 'fixture'}))
+    ticket = dict(id='fixture', stage='read')
+    Publish(repairs / RECIPE / 'Ticket.json', ticket)
+    probe = ('import sys,json;from pathlib import Path;import RepairDispatch as D;p=Path(sys.argv[1]);r=D.RecipeRuns(p);'
+             'print(json.dumps([sorted(D.HeldRecipes(p,r,16)),r,D.STAGES]))')
+    def held(runs):
+        Publish(repairs / 'RecipeRuns.json', {RECIPE: runs})
+        environment = dict(os.environ, PYTHONPATH=str(args.dispatcher.parent))
+        result = subprocess.run([sys.executable, '-B', '-c', probe, str(repairs)], env=environment, capture_output=True, text=True, timeout=60)
+        require(result.returncode == 0, result.stderr)
+        return json.loads(result.stdout)
+    stage = held(dict(stage=99, runs=0))[2].index('read')
+    require(held(dict(stage=stage, runs=15))[0] == [RECIPE] and not held(dict(stage=stage, runs=14))[0], 'the registry dispatcher ignores gap repairs')
+    names, runs, _ = held(dict(stage=stage - 1, runs=16))
+    require(not names and runs[RECIPE] == dict(stage=stage, runs=0, gap_runs=1), 'a later stage did not renew the shared limit')
+    return 'gap repairs and registry repairs share one limit of 16, and a later stage renews it for both'
 
 
 def silent(args):
@@ -362,7 +403,7 @@ def supervised(args):
 
 
 CASES = dict(success=success, supervised=supervised, unavailable=unavailable, rejected=rejected, killed=interrupted, blocked=blocked,
-             timeout=timeout, silent=silent, budget=budget)
+             timeout=timeout, silent=silent, budget=budget, stopped=stopped, shared=shared)
 
 
 def main():

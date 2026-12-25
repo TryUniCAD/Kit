@@ -12,7 +12,8 @@ import time
 
 from GapProgress import atomic, hash_file, job_directory, read, reported
 from Records import digest
-from RepairTickets import Read
+from Processes import process_start, start_process, stop_orphan
+from RepairTickets import Publish, Read
 from Supervisor import Busy, lock
 
 LINK = Path(__file__).resolve().with_name('GapRepairLink.py')
@@ -72,11 +73,33 @@ def hold(registry, targets, stop_marker):
     return None
 
 
-def recipe_runs(registry, targets, own, recipe):
-    counts = registry / 'Repairs' / 'RecipeRuns.json'
-    require(counts.is_file() or not (registry / 'Repairs' / 'Dispatch.log').exists(), 'registry repair run counts are missing')
-    return sum(Read(root / 'Repairs' / 'RecipeRuns.json', {}).get(recipe, {}).get('runs', 0)
-               for root in (registry, *targets) if root != own)
+def own_runs(target, recipe):
+    return Read(target / 'Repairs' / 'RecipeRuns.json', {}).get(recipe, {}).get('runs', 0)
+
+
+def charge_recipe(registry, recipe, amount):
+    """Count a gap repair in the registry, under the lock its dispatcher holds while it checks and charges the same limit."""
+    repairs = registry / 'Repairs'
+    require((repairs / 'RecipeRuns.json').is_file() or not (repairs / 'Dispatch.log').exists(), 'registry repair run counts are missing')
+    repairs.mkdir(exist_ok=True)
+    until = time.monotonic() + 30
+    while True:
+        try:
+            held = lock(repairs / 'RecipeRuns.lock')
+            break
+        except Busy:
+            if time.monotonic() >= until:
+                raise
+            time.sleep(.05)
+    try:
+        row, gaps = Read(repairs / 'RecipeRuns.json', {}).get(recipe, {}), Read(repairs / 'GapRuns.json', {})
+        used = gaps.get(recipe, 0)
+        if amount > 0 and row.get('runs', 0) + used - row.get('gap_runs', 0) >= RECIPE_RUNS:
+            return False
+        Publish(repairs / 'GapRuns.json', dict(gaps, **{recipe: max(0, used + amount)}))
+        return True
+    finally:
+        os.close(held)
 
 
 def spent(budget):
@@ -100,15 +123,27 @@ def dispatch(cfg, binding, runs, stop_marker, log):
             '--worktrees', cfg['worktrees'], '--agents', '1', '--attempts', str(min(state + 1, ATTEMPTS)),
             '--recipe-runs', str(runs), '--timeout', str(cfg['timeout_seconds']), '--poll-seconds', '1', '--once',
             '--agent-command', *cfg['agent_command']]
-    with log.open('ab') as stream, subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=stream, stderr=stream) as process:
-        try:
-            while process.poll() is None:
-                if stop_marker.exists():
-                    raise ValueError('the gap stop marker appeared during a repair')
-                time.sleep(.2)
-        finally:
-            if process.poll() is None:
-                process.kill()
+    with log.open('ab') as stream:
+        process, gate = start_process(argv, os.getcwd(), dict(os.environ), stream, stream)
+    started = process_start(process.pid, live=True)
+    try:
+        if sys.platform == 'win32':
+            process.resume()
+        else:
+            os.write(gate, b'x')
+            os.close(gate)
+        while process.poll() is None:
+            if stop_marker.exists():
+                raise ValueError('the gap stop marker appeared during a repair')
+            time.sleep(.2)
+    finally:
+        # the model runs below the dispatcher, so the whole tree has to end before the charge is settled
+        stopped = process.poll() is not None or stop_orphan(process.pid, started, 2, getattr(process, 'job_name', None))
+        if stopped:
+            process.wait(timeout=10)
+        if sys.platform == 'win32':
+            process.close()
+        require(stopped, 'the repair process tree could not be stopped')
     require(process.returncode == 0, f'the repair dispatcher exited with {process.returncode}; inspect {log.name}')
 
 
@@ -172,14 +207,13 @@ def step(cfg):
                     continue
                 target = Path(binding['output'])
                 row['ticket'] = binding['id']
-                left = RECIPE_RUNS - recipe_runs(registry, targets, target, binding['recipe'])
-                own = Read(target / 'Repairs' / 'RecipeRuns.json', {}).get(binding['recipe'], {}).get('runs', 0)
-                if own >= left:
-                    row.update(status='held', reason=f"recipe {binding['recipe']} reached its limit of {RECIPE_RUNS} repair runs")
-                    continue
                 wait = hold(registry, targets, marker)
                 if wait:
                     row.update(status='repair_pending', reason=wait)
+                    continue
+                own = own_runs(target, binding['recipe'])
+                if not charge_recipe(registry, binding['recipe'], 1):
+                    row.update(status='held', reason=f"recipe {binding['recipe']} reached its limit of {RECIPE_RUNS} repair runs")
                     continue
                 usage = {p.name for p in (target / 'Repairs' / 'Usage').glob('*.json')}
                 charge = dict(job=job, started=time.time(), reserved=CALLS_PER_ATTEMPT, calls=None)
@@ -187,13 +221,16 @@ def step(cfg):
                 atomic(budget_path, budget)
                 sent = True
                 try:
-                    dispatch(cfg, binding, left, marker, store / 'GapRepairDispatch.log')
+                    dispatch(cfg, binding, own + 1, marker, store / 'GapRepairDispatch.log')
                 except (OSError, ValueError, subprocess.SubprocessError) as error:
                     wait = str(error)
                     raise
                 finally:
                     charge['calls'] = calls(target / 'Repairs', usage, charge['started'])
                     atomic(budget_path, budget)
+                    # the dispatcher takes back a run that the provider refused or that never started
+                    if own_runs(target, binding['recipe']) == own:
+                        charge_recipe(registry, binding['recipe'], -1)
                 result = link(cfg, 'collect', job)
                 row.update(status=result['status'], reason=result['reason'])
                 if charge['calls'] == 0:

@@ -18,8 +18,11 @@ dispatcher and return the result to the same gap. It is off by default.
 - A result does not approve itself. The dispatcher's checks decide, and an accepted
   repair still needs a replay on the original parts.
 - A pass starts nothing while the gap stop marker, the registry's `PauseRepairs.json`
-  or a provider retry hold exists. The stop marker also ends a running repair.
-- A recipe is held after 16 runs, counted over the registry and all gap repairs.
+  or a provider retry hold exists. The stop marker also ends a running repair, with the
+  model process below it.
+- A recipe is held after 16 runs, counted over the registry and all gap repairs. The
+  registry keeps the gap runs in `Repairs/GapRuns.json`. Both sides check and charge
+  under `Repairs/RecipeRuns.lock`.
 - Each attempt charges two calls before it starts, because the provider script can try
   a second model. The charge becomes the recorded number of calls when the run
   ends. It stays at two when that number is unknown.
@@ -68,6 +71,5 @@ reader and a fake provider. No model was called.
 - On 25 December 2026, none of the 25 live reader gaps could become a ticket. Their
   parts are intake copies that Git does not track, and no registry recipe has all of
   its captures inside one gap's sources. The link refuses both on purpose.
-- The registry dispatcher does not count gap repairs against its own recipe limit.
 - A gap that already has a ticket keeps it when a changed worker gives the gap a new
   job. The old result then stays with the old job.

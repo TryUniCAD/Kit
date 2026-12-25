@@ -187,7 +187,7 @@ def copy_evidence(source, stage, target, receipts, allowed, reserved):
 
 
 DISPATCH_FILES = {'Accepted.json', 'Ready.json', 'DispatchState.json', 'Dispatch.log',
-                  'Dispatch.lock', 'DispatchFailures.jsonl', 'ProviderRetry.json', 'Integrate.lock', 'RecipeRuns.json'}
+                  'Dispatch.lock', 'DispatchFailures.jsonl', 'ProviderRetry.json', 'Integrate.lock', 'RecipeRuns.json', 'RecipeRuns.lock'}
 
 
 def manifest(output, identity):
