@@ -190,6 +190,6 @@ def CheckProgramShape(CaseValue, Observed, *, as_built=False, rebuilt_archive=No
         raise ValueError("SOLIDWORKS written recipe lacks native feature owners")
     CheckProfile(CaseValue, Observed)
     if Program["operation"]["kind"] in ("fillet", "chamfer", "simple_hole", "shell", "move_body", "scale_body", "draft_neutral", "mirror_body"):
-        CheckFilletSeed(Program, Observed, ("SeedBody", "MirrorBody") if Program["operation"]["kind"] == "mirror_body" else ("SeedBody",))
+        CheckFilletSeed(Program, Observed, ("SeedBody", "MirrorBody") if Program["operation"]["kind"] == "mirror_body" and not Program["operation"]["merge_result"] else ("SeedBody",))
     CheckProgramOps(CaseValue, Observed)
     CheckControls(CaseValue, Observed)

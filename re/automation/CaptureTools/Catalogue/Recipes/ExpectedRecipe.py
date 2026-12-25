@@ -160,7 +160,7 @@ def ExpectedRecipe(CaseValue):
         return {"body_count":0,"surface_body_count":2,"volume_mm3":None,"center_of_mass_mm":None,
                 "bounds_mm":[[0,0,0],[40,20,Distance]],"surface_area_mm2":1600,"semantic":{"operation_kind":"offset_surface"}}
     if Operation["kind"] == "planar_surface":
-        Width=Normal["parameters"]["width_mm"]
+        Width=30 if Operation["boundary_choice"] else Normal["parameters"]["width_mm"]
         return {"body_count":0,"surface_body_count":1,"volume_mm3":None,"center_of_mass_mm":None,
                 "bounds_mm":[[0,0,0],[Width,20,0]],"surface_area_mm2":Width*20,"semantic":{"operation_kind":"planar_surface"}}
     if Operation["kind"] == "convert_face_edges":

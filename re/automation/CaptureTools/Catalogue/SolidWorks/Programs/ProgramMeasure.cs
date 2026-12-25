@@ -62,7 +62,7 @@ public sealed partial class SolidWorksCapture
         if(IsThickenSurfaceProgram(Program)) return ThickenSurfaceMeasure(Document,Label);
         if(IsExtendSurfaceProgram(Program)) return ExtendSurfaceMeasure(Document,Label);
         if(IsOffsetSurfaceProgram(Program)) return OffsetSurfaceMeasure(Document,Label);
-        if(IsPlanarSurfaceProgram(Program)) return PlanarSurfaceMeasure(Document,Label);
+        if(IsPlanarSurfaceProgram(Program)) return PlanarSurfaceMeasure(Document,Label,Program);
         if(IsConvertFaceEdgesProgram(Program)) return ConvertFaceEdgesMeasure(Document,Label);
         if(IsMassReferenceProgram(Program)) return MassReferenceMeasure(Document,Label);
         if(IsFaceSketchProgram(Program)) return FaceSketchMeasure(Document,Label);
@@ -87,7 +87,9 @@ public sealed partial class SolidWorksCapture
         var Reading=Measure(Document,Label,false);
         var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         bool Mirroring=TextValue(MapValue(Program["operation"]),"kind")=="mirror_body";
-        Check(Bodies.Length==(Mirroring?2:1),"Written solid recipe body count differs");
+        object Merged;
+        bool Separate=MapValue(Program["operation"]).TryGetValue("merge_result",out Merged) && Convert.ToDouble(Merged)==0;
+        Check(Bodies.Length==(Separate?2:1),"Written solid recipe body count differs");
         Reading["surface_body_count"]=Array(((IPartDoc)Document).GetBodies2(1,false)).Length;
         if(Mirroring) {
             var Masses=Bodies.Select(MirrorMass).ToArray();double Volume=Masses.Sum(Mass=>Mass[3]);

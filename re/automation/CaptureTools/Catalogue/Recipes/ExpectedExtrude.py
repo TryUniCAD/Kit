@@ -32,7 +32,7 @@ def ExpectedExtrude(Program, Direction):
             / Volume,
         ]
         return {
-            "body_count": 1,
+            "body_count": 1 if Operation["merge_result"] else 2,
             "volume_mm3": Volume,
             "center_of_mass_mm": Center,
             "bounds_mm": [

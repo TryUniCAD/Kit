@@ -23,16 +23,16 @@ def CheckBodyOps(case, observed):
         raise ValueError("body operation feature tree differs or has diagnostics")
     feature=next(f for f in features if f["name"]=="RecipeFeature"); native=observed["body_operation"]
     if method=="split":
-        x=case["parameters"]["split_x_mm"]
+        x=case["parameters"]["split_x_mm"]; consumed=case["parameters"]["consume_bodies"]==1
         binding=observed["parameter_bindings"]["split_x_mm"]
         if (feature["type"]!="Split" or "SplitPlane" not in feature["parents"] or native["kind"]!="split"
-                or native["consume"] is not False or native["tool_count"]!=1 or native["tool_is_split_plane"] is not True
-                or native["result_count"]!=2 or binding["owner"]!="SplitPlane" or binding["field"]!="split_x_mm"
+                or native["consume"] is not consumed or native["tool_count"]!=1 or native["tool_is_split_plane"] is not True
+                or native["result_count"] not in ((0,2) if consumed else (2,)) or binding["owner"]!="SplitPlane" or binding["field"]!="split_x_mm"
                 or binding["driven_state"]!=2 or not Near(binding["value"],x)):
             raise ValueError("split feature tool, result or driver differs")
         left=[b for b in bodies if CheckBody(b,None,[0,0,0,x,20,10],[x/2,10,5],x*200)]
         right=[b for b in bodies if CheckBody(b,None,[x,0,0,40,20,10],[(x+40)/2,10,5],(40-x)*200)]
-        if len(left)!=1 or len(right)!=1 or left[0] is right[0]:
+        if not consumed and (len(left)!=1 or len(right)!=1 or left[0] is right[0]):
             raise ValueError("split body results differ")
     elif method=="delete":
         if (feature["type"]!="DeleteBody" or "SeedFeatureB" not in feature["parents"] or native["kind"]!="delete"

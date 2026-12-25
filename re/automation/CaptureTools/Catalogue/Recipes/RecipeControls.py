@@ -15,6 +15,12 @@ def DrivingControl(Owner, Name, Field, Default, Domain, Unit, Edit, Planned=True
             "written_edit": (Name, Edit)}
 
 
+def AddControl(Descriptor, Control):
+    for Key, Value in Control.items():
+        if isinstance(Value, dict):
+            Descriptor[Key] = {**Descriptor.get(Key, {}), **Value}
+
+
 def ControlBindings(Descriptor):
     return {Name: {"owner": Owner, "field": Field} for Name, (Owner, Field) in Descriptor["native_fields"].items()}
 

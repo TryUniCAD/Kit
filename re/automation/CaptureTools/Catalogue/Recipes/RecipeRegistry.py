@@ -24,6 +24,7 @@ from CaptureTools.Catalogue.Recipes.RelationRegistry import KRelationBuilders
 from CaptureTools.Catalogue.Recipes.ReferenceRegistry import KReferenceBuilders
 
 from CaptureTools.Catalogue.Recipes.FeatureInsertRecipes import INSERT_BUILDERS
+from CaptureTools.Catalogue.Recipes.RecipeControls import AddControl, DrivingControl
 
 KRecipeBuilders = {
     **INSERT_BUILDERS,
@@ -41,7 +42,7 @@ KRecipeBuilders = {
     **KPatternBuilders,
     **KFaceEditBuilders,
     **KSheetBuilders,
-    "mirror-body": {'applications': ('solidworks',), 'modes': ('qualification',), 'profile': 'rectangle', 'operation': 'mirror_body', 'extent': 'mirror_plane', 'effect': 'adds', 'seed': 'block', 'defaults': {'seed_width_mm': 40}, 'units': {'seed_width_mm': 'mm'}, 'domains': {'seed_width_mm': (32, 48)}, 'native_fields': {'seed_width_mm': ('SeedProfile', 'seed_width_mm')}, 'basis': ('XY',), 'direction': (1,), 'supported_variants': ('units-inch',), 'unsupported_variants': ('merge-result', 'feature-mirror', 'other-planes'), 'written_edit': None, 'written_recipe_sha256': '717a00e18847828fa737ab061aa261ce53f3789d392134e4499369c5f08f52f7'},
+    "mirror-body": {'applications': ('solidworks',), 'modes': ('qualification',), 'profile': 'rectangle', 'operation': 'mirror_body', 'extent': 'mirror_plane', 'effect': 'adds', 'seed': 'block', 'defaults': {'seed_width_mm': 40}, 'units': {'seed_width_mm': 'mm'}, 'domains': {'seed_width_mm': (32, 48)}, 'native_fields': {'seed_width_mm': ('SeedProfile', 'seed_width_mm')}, 'basis': ('XY',), 'direction': (1,), 'supported_variants': ('units-inch',), 'unsupported_variants': ('feature-mirror', 'other-planes'), 'written_edit': None, 'written_recipe_sha256': '717a00e18847828fa737ab061aa261ce53f3789d392134e4499369c5f08f52f7'},
 
     "draft-neutral": {'applications': ('solidworks',),
  'modes': ('qualification',),
@@ -503,6 +504,10 @@ KRecipeBuilders["hole-support-qualification"] = {**KRecipeBuilders["hole-simple"
 KRecipeBuilders["hole-depth-qualification"] = {**KRecipeBuilders["hole-simple"], "supported_variants": (), "option_domains": {"hole_depth_mm": (2, 8)}, "written_recipe_sha256": "8626b393e32c865dc55cdabce55a1aa4bb852980966e9fe848fb6b53ade5c870"}
 
 # These research fixtures exercise document references without adding catalogue routes.
+for RecipeKey, Field, Default in (("mirror-body", "mirror.merge", 0), ("extrude-up-to", "extrude.merge", 1)):
+    AddControl(KRecipeBuilders[RecipeKey], DrivingControl(
+        "RecipeFeature", "merge_result", Field, Default, (0, 1), "choice", 1 - Default, Planned=False))
+
 KDocumentBuilders = {
     "assembly-demonstrator": {
         "document_kind": "assembly",
@@ -556,7 +561,7 @@ KDocumentBuilders["assembly-concentric-face-qualification"] = {
     "document_kind": "assembly",
     "parameters": {
         "first_component": {"type":"document","role":"component","kind":"part","default":{"recipe":"hole-simple","case":"54baa3c3f6a592a7","role":"component","kind":"part"}},
-        "second_component": {"type":"document","role":"component","kind":"part","default":{"recipe":"extrude-up-to","case":"d32dc6a5ef970c6f","role":"component","kind":"part"}},
+        "second_component": {"type":"document","role":"component","kind":"part","default":{"recipe":"extrude-up-to","case":"2ec1aa27dd85ba3d","role":"component","kind":"part"}},
         "offset_mm": {"type":"real","default":50,"domain":[20,80],"edit":60},
     },
 }

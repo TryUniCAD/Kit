@@ -44,6 +44,8 @@ public sealed partial class SolidWorksCapture
     {
         var Profile=ProgramProfile(Document,Row("kind","rectangle","support","plane","origin_mm",new[]{0.0,0.0,0.0},
             "width_mm",NumberValue(MapValue(Program["profile"]),"width_mm"),"height_mm",20),"XY","SurfaceProfile",false);
+        ProgramProfile(Document,Row("kind","rectangle","support","plane","origin_mm",new[]{0.0,0.0,0.0},"width_mm",30,"height_mm",20),"XY","AlternateProfile",false);
+        Check(NumberValue(MapValue(Program["operation"]),"boundary_choice").Equals(0),"Planar surface is built on its first profile");
         var Before=new HashSet<string>(Features(Document).Select(Item=>Item.Name)); Document.ClearSelection2(true);
         Check(Profile.Select2(false,1),"Select planar surface boundary sketch with mark one");
         Check(Document.InsertPlanarRefSurface(),"Insert planar surface"); Rebuild(Document);
@@ -51,13 +53,29 @@ public sealed partial class SolidWorksCapture
         Check(Surfaces.Length==1 && Surfaces[0].GetDefinition() is ISurfacePlanarFeatureData,"Find unique typed planar surface");
         Surfaces[0].Name="PlanarSurfaceFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
+    static IFeature[] PlanarBoundaryChoices(IModelDoc2 Document)
+    {
+        var Tree=Features(Document); return new[]{"SurfaceProfile","AlternateProfile"}.Select(Name=>Tree.Single(Item=>Item.Name==Name)).ToArray();
+    }
+    int PlanarBoundaryChoice(IModelDoc2 Document,ISurfacePlanarFeatureData Data)
+    {
+        var Boundaries=Array(Data.BoundingEntities); Check(Boundaries.Length==1,"Planar surface requires one boundary sketch");
+        var Matches=PlanarBoundaryChoices(Document).Select((Choice,Index)=>new{Index,Same=app.IsSame(Boundaries[0],Choice)==1 || app.IsSame(Boundaries[0],Choice.GetSpecificFeature2())==1})
+            .Where(Item=>Item.Same).ToArray();
+        Check(Matches.Length==1,"Planar surface boundary is not one authored sketch"); return Matches[0].Index;
+    }
+    Dictionary<string,object> PlanarProfileReading(IFeature Profile)
+    {
+        var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2()); var Driver=Dimensions(Profile).Single(Item=>Item.Name=="width_mm");
+        return Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray(),"width_mm",Driver.SystemValue*1000,"width_driven_state",Driver.DrivenState);
+    }
     void PlanarSurfaceEdit(IModelDoc2 Document,string Parameter,double Width)
     {
         Check(Parameter=="width_mm" && Width>=40 && Width<=50,"Planar surface width outside supported domain");
         var Profile=Features(Document).Single(Item=>Item.Name=="SurfaceProfile"); var Driver=Dimensions(Profile).Single(Item=>Item.Name=="width_mm");
         SetDrivingDimension(Document,Driver,"Edit planar surface profile width",Width*.001);
     }
-    Dictionary<string,object> PlanarSurfaceMeasure(IModelDoc2 Document,string Label)
+    Dictionary<string,object> PlanarSurfaceMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
         var Reading=Measure(Document,Label,false); var Part=NativeCast<IPartDoc>(Document);
         var Solids=Array(Part.GetBodies2(0,false)); var Surfaces=Array(Part.GetBodies2(1,false)).Cast<IBody2>().ToArray();
@@ -69,15 +87,18 @@ public sealed partial class SolidWorksCapture
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
         var Profile=Tree.Single(Feature=>Feature.Name=="SurfaceProfile"); var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
-        var Driver=Dimensions(Profile).Single(Item=>Item.Name=="width_mm"); var Owner=Tree.Single(Feature=>Feature.Name=="PlanarSurfaceFeature");
+        var Alternate=Tree.Single(Feature=>Feature.Name=="AlternateProfile"); var Owner=Tree.Single(Feature=>Feature.Name=="PlanarSurfaceFeature");
         Reading["surface"]=Row("bounds_mm",MirrorBounds(Body),"face_count",Faces.Length,"edge_count",Edges.Length,"area_mm2",Face.GetArea()*1e6,
             "normal",Face.Normal,"plane_params_m",Surface.PlaneParams,"face_owner_equality",app.IsSame(Face.GetFeature(),Owner),
             "edges",Edges.Select(Edge=>Row("endpoints_mm",FilletEndpoints(Edge).Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray(),"coedge_count",Array(Edge.GetCoEdges()).Length)).ToArray(),
-            "profile",Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray(),"width_mm",Driver.SystemValue*1000,"width_driven_state",Driver.DrivenState));
+            "profile",PlanarProfileReading(Profile),"alternate_profile",PlanarProfileReading(Alternate));
         var Data=NativeAs<ISurfacePlanarFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access planar surface boundaries");
         try {
             var Boundaries=Array(Data.BoundingEntities); Check(Boundaries.Length==Data.GetBoundingEntitiesCount(),"Planar boundary count differs");
-            Reading["planar_boundaries"]=Boundaries.Select(Item=>Row("description",DescribeEntity(Item),"profile_equality",app.IsSame(Item,Profile),"sketch_equality",app.IsSame(Item,Sketch))).ToArray();
+            Reading["planar_boundaries"]=Boundaries.Select(Item=>Row("description",DescribeEntity(Item),"profile_equality",app.IsSame(Item,Profile),"sketch_equality",app.IsSame(Item,Sketch),"alternate_equality",app.IsSame(Item,Alternate))).ToArray();
+            var Bindings=MapValue(Program["bindings"]); var Width=MapValue(Bindings["width_mm"]); var Choice=MapValue(Bindings["boundary_choice"]);
+            Reading["parameter_bindings"]=Row("width_mm",Row("owner",Width["owner"],"field",Width["field"],"value",BindingValue(Profile,TextValue(Width,"field"))),
+                "boundary_choice",Row("owner",Choice["owner"],"field",Choice["field"],"value",PlanarBoundaryChoice(Document,Data)));
         } finally { Data.ReleaseSelectionAccess(); }
         return Reading;
     }
