@@ -68,28 +68,34 @@ KRefWrapperTailFields = (
     NativeField("Scalar", "f38", "i32"),
 )
 
-# the wrapper accepts only its typed component sketch handle
+# a saved sketch may anchor to a sketch entity or to the face it was drawn on
+KAnchorSelections = (
+    "sequence",
+    (("literal", "moCompFace_c"), ("literal", "moCompSketchEntHandle_c")),
+)
+
+# the wrapper accepts only a typed sketch or face selection
 KRefWrapperHead = NativeField(
     "Branch",
     "pattern_datum",
     BodyValue=(NativeField("Fail", "unsupported pattern anchor on saved part lane"),),
     OtherValue=(
-        NativeField("Node", "f58", "moCompSketchEntHandle_c"),
+        NativeField("Node", "f58"),
         NativeField(
             "Branch",
             "",
             BodyValue=(
                 NativeField(
                     "Fail",
-                    "anchor wrapper requires its component sketch selection",
+                    "anchor wrapper requires a sketch or face selection",
                 ),
             ),
             ModeValue="Expression",
             ExpressionValue=(
                 "compare",
-                ("NotEq",),
+                ("NotIn",),
                 ("class_of", ("lookup", ("scope",), ("literal", "f58"))),
-                ("literal", "moCompSketchEntHandle_c"),
+                KAnchorSelections,
             ),
         ),
     ),
@@ -125,7 +131,7 @@ KSavedAnchor = MappingProxyType(
             *KAnchorContext,
             NativeField("Base", "moRefWrapper_c"),
             NativeField("Scalar", "fb0", "u16"),
-            NativeField("Node", "fb8", "moPointBackedUpData_c"),
+            NativeField("Node", "fb8"),
         ),
         "sgExtEnt_c": (
             *KAnchorContext,

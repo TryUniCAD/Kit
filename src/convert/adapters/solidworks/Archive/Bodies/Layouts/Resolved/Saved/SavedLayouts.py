@@ -44,6 +44,15 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SharedLay
     KSharedSchemas,
     KSharedVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Shapes.ShapeFields import (
+    KShapeFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Shapes.ShapeSchemas import (
+    KShapeSchemas,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Shapes.ShapeVirtuals import (
+    KShapeVirtuals,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidSchemas import (
     KSolidSchemas,
 )
@@ -76,6 +85,7 @@ KSavedLayouts = MappingProxyType(
         **KSavedCurveFields,
         **KHelixFields,
         **KSavedExtrudeFields,
+        **KShapeFields,
         **KSavedThreadFields,
     }
 )
@@ -88,6 +98,7 @@ KSavedSchemas = MappingProxyType(
         **KDatumSchemas,
         **KCurveSchemas,
         **KSolidSchemas,
+        **KShapeSchemas,
         **KThreadSchemas,
     }
 )
@@ -100,6 +111,7 @@ KSavedVirtuals = MappingProxyType(
         **KDatumVirtuals,
         **KCurveVirtuals,
         **KSolidVirtuals,
+        **KShapeVirtuals,
         **KThreadVirtuals,
     }
 )

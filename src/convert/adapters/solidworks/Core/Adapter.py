@@ -2465,6 +2465,7 @@ def Parameters(
             AxisParameter(Feature, AxisName, AxisValue, Coordinate)
             for AxisName, AxisValue, Coordinate in AxisCoordinates(Feature)
         )
+        Parameters.extend(PointParameters(Feature))
         for Dimension, ParamId in ParamEntries(Feature.object_id, Feature.dimensions):
             NativeValue = (
                 Dimension.native_value
@@ -2559,6 +2560,27 @@ def AxisCoordinates(
         for Coordinate, Component in enumerate(
             ("StartX", "StartY", "StartZ", "EndX", "EndY", "EndZ")
         )
+    )
+
+
+# entered curve points define the curve so their coordinates are driving values
+def PointParameters(Feature: NativeFeature) -> tuple[Param, ...]:
+    if Feature.EnteredPoints is None:
+        return ()
+    return tuple(
+        Param(
+            id=ParamId(Feature.object_id, f"Point{Index}{Component}"),
+            name=f"Point{Index}{Component}",
+            value=ParamValue(Coordinate, ValueKind.LENGTH, "m"),
+            role=ParamRole.DRIVING,
+            owner_id=FeatureId(Feature.object_id),
+            provenance=TypedProvenance(
+                Feature.EnteredPoints.Owner,
+                f"{Feature.object_id}:Point{Index}{Component}",
+            ),
+        )
+        for Index, PointValue in enumerate(Feature.EnteredPoints.Metres, 1)
+        for Component, Coordinate in zip("XYZ", PointValue, strict=True)
     )
 
 
@@ -3128,6 +3150,39 @@ def ClosedSketch(Sketch: NativeSketch) -> tuple[tuple[str, ...], ...]:
     return tuple(ClosedProfiles)
 
 
+# a complete relation list also proves which relations a sketch does not hold
+def RelationA(
+    Sketch: NativeSketch, MarkerEntities: Mapping[int, str]
+) -> Mapping[str, object]:
+    if Sketch.Relations is None or any(
+        Index not in MarkerEntities
+        for _, Operands in Sketch.Relations
+        for Index in Operands
+    ):
+        return {}
+    return {
+        "native_relations": tuple(
+            FrozenMapping(
+                {
+                    "type": RelationType,
+                    "entity_ids": tuple(MarkerEntities[Index] for Index in Operands),
+                }
+            )
+            for RelationType, Operands in Sketch.Relations
+        ),
+        "native_circular_patterns": tuple(
+            FrozenMapping(
+                {
+                    "type": Pattern.RelationType,
+                    "count": Pattern.Count,
+                    "centre_mm": Sketch.markers[Pattern.CentreMarker].coordinates_mm,
+                }
+            )
+            for Pattern in Sketch.CircularPatterns
+        ),
+    }
+
+
 # this definition exists because focused behavior needs one stable owner
 def SketchA(Sketch: NativeSketch, ParamIds: set[str]) -> SketchData:
     if Sketch.TypedLines is not None:
@@ -3184,6 +3239,7 @@ def SketchA(Sketch: NativeSketch, ParamIds: set[str]) -> SketchData:
                 "support_plane_native_id": Sketch.support_plane_id,
                 "support_plane_source": Sketch.support_source,
                 "unframed_support_plane_native_id": Sketch.unframed_support_plane_id,
+                **RelationA(Sketch, MarkerEntities),
             }
         ),
     )
@@ -3267,6 +3323,8 @@ def MarkerGeometry(
 ) -> tuple[GeomKind, KGeometryTypes]:
     if Marker.SpatialMetres is not None:
         return (GeomKind.NATIVE, NativeMarkerA(Marker, "point"))
+    if Marker.SpatialEnds is not None:
+        return (GeomKind.NATIVE, NativeMarkerA(Marker, "line"))
     Linear = MarkerLinear(
         Marker, CoordinatesByPrefix, CoordinatesByIndex, ResolvedSemantic
     )
@@ -3425,7 +3483,7 @@ def MarkerEntity(
 # this definition exists because focused behavior needs one stable owner
 def MarkerCurve(Marker: NativeMarker) -> str:
     Endpoints = Marker.endpoint_indices
-    if Endpoints is None:
+    if Endpoints is None or Marker.semantic == "parabola":
         return Marker.semantic
     Circular = (
         len(Marker.data) >= 102 and Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
@@ -3718,6 +3776,11 @@ def NativeMarkerA(Marker: NativeMarker, EntityType: str | None = None) -> Native
                 **(
                     {"point_metres_3d": Marker.SpatialMetres}
                     if Marker.SpatialMetres is not None
+                    else {}
+                ),
+                **(
+                    {"line_metres_3d": Marker.SpatialEnds}
+                    if Marker.SpatialEnds is not None
                     else {}
                 ),
             }
@@ -4090,6 +4153,7 @@ def BodyRefs(
     Order: int,
     Floor: int,
     Earlier: Mapping[int, bytes],
+    StampGap: int,
 ) -> list[int]:
     Handles, StampAt = BodyRefOffsets(RawData, Orders, Order, Floor, Earlier)
     HandleRuns: list[list[tuple[int, int]]] = []
@@ -4123,13 +4187,20 @@ def BodyRefs(
         for OwnerId, Value in Stamps.items()
         if len(Value) == 1
     )
-    if all(LeftStamp[1] < Right[1] for LeftStamp, Right in zip(Single, Single[1:])):
+    if all(
+        LeftStamp[1] + StampGap <= Right[1]
+        for LeftStamp, Right in zip(Single, Single[1:])
+    ):
         Found.extend(OwnerId for _, _, OwnerId in Single)
     return [
         OwnerId
         for OwnerId in dict.fromkeys(Found)
         if OwnerId in Earlier and Floor < Orders.get(OwnerId, -1) < Order
     ]
+
+
+# stamps count whole seconds so the curves a loft or sweep consumes may share one
+KCurveConsumers = frozenset({"moBlend_c", "moSweep_c"})
 
 
 # datum feature classes have no body dependency to preserve
@@ -4218,7 +4289,12 @@ def TimelineInputs(
             ):
                 return Owners
         Inputs = BodyRefs(
-            Feature.data, Orders, Orders[Feature.object_id], Floor, Earlier
+            Feature.data,
+            Orders,
+            Orders[Feature.object_id],
+            Floor,
+            Earlier,
+            0 if Feature.class_name in KCurveConsumers else 1,
         )
         if Feature.class_name == "moSplit_c":
             TrimPlane = SplitPlaneInput(Feature, PlaneById)
@@ -4368,7 +4444,7 @@ def Timeline(
         ParamIds += tuple(
             ParamId(Feature.object_id, AxisName)
             for AxisName, _, _ in AxisCoordinates(Feature)
-        )
+        ) + tuple(PointValue.id for PointValue in PointParameters(Feature))
         Attributes, OperationValue, Selected, PreviousOperation = TimelineStatus(
             Feature, Operation, SelectionIds, SketchById, PreviousOperation
         )

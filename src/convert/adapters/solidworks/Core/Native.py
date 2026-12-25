@@ -43,7 +43,9 @@ from convert.adapters.solidworks.Core.NativeDimension import (
 )
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker as NativeMarker
 from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
+from convert.adapters.solidworks.Core.Records.SketchPattern import SketchPattern
 from convert.adapters.solidworks.Core.ConstructionLines import ReadGuideLines
+from convert.adapters.solidworks.Core.Records.CurvePoints import CurvePoints
 from convert.adapters.solidworks.Core.CountedPoints import (
     CountedPoints,
     SpatialPoints,
@@ -1191,6 +1193,8 @@ class NativeSketch:
     TypedLines: LineLoop | None = None
     TypedFrame: Transform | None = None
     FaceOwner: int | None = None
+    Relations: tuple[tuple[int, tuple[int, ...]], ...] | None = None
+    CircularPatterns: tuple[SketchPattern, ...] = ()
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -1281,6 +1285,7 @@ class NativeFeature:
     native_stream: str = ResolvedFeaturesStream
     EmptySheetMetalMaster: bool = False
     Axes: tuple[AxisGeometry, ...] = ()
+    EnteredPoints: CurvePoints | None = None
 
 
 # this definition exists because focused behavior needs one stable owner
