@@ -994,14 +994,17 @@ def SpatialLines(document):
     return result
 
 
-# a spatial native line reads when exactly one reader line has its construction state and both ends in model space
-def SpatialLine(native, lines):
+# a spatial native line takes one unused reader line with its construction state and both ends in model space
+def TakeSpatialLine(native, lines):
     def near(a, b):
         return len(a) == len(b) == 3 and all(abs(x - y) <= 1e-7 for x, y in zip(a, b))
     want = native["start_mm"], native["end_mm"]
-    return sum(construction is native["construction"] and (
-        near(ends[0], want[0]) and near(ends[1], want[1]) or near(ends[0], want[1]) and near(ends[1], want[0]))
-        for construction, ends in lines) == 1
+    for index, (construction, ends) in enumerate(lines):
+        if construction is native["construction"] and (
+                near(ends[0], want[0]) and near(ends[1], want[1]) or near(ends[0], want[1]) and near(ends[1], want[0])):
+            del lines[index]
+            return True
+    return False
 
 
 # every native sketch entity must decode once and the reader must invent no extra curves
@@ -1028,8 +1031,9 @@ def SketchFields(native, decoded, tree, spatial):
         lines = spatial.get(name)
         if (owners == ["3DProfileFeature"] and sketch.get("is_3d") is True and frame is None and lines is not None
                 and sketch["entities"] and all(e.get("kind") == "line" for e in sketch["entities"])):
+            left = list(lines)
             for index, entity in enumerate(sketch["entities"]):
-                fields["sketch." + name + "." + str(index) + ".line"] = dict(status="read") if SpatialLine(entity, lines) else dict(
+                fields["sketch." + name + "." + str(index) + ".line"] = dict(status="read") if TakeSpatialLine(entity, left) else dict(
                     status="held", reason="reader does not decode the native spatial line")
             if len(lines) != len(sketch["entities"]):
                 fields["sketch." + name + ".count"] = dict(status="held", reason="reader curve count %d differs from native %d" % (len(lines), len(sketch["entities"])))
@@ -1132,19 +1136,25 @@ def PatternRelation(native, document):
             if None in operands:
                 return dict(status="held", reason="native relation names an entity outside the measured curves")
             if relation["type"] in kinds:
-                counts.append(relation["type"])
+                counts.append((relation["type"], operands))
                 continue
             match = next((row for row in left if row[0] == relation["type"] and len(row[1]) == len(operands) and any(
                 all(Entity(n, [e]) for n, e in zip(operands, order)) for order in (row[1], row[1][::-1]))), None)
             if match is None:
                 return dict(status="held", reason="reader does not decode native relation type %d" % relation["type"])
             left.remove(match)
-        if left or sorted(counts) != sorted(kinds):
+        if left or sorted(kind for kind, _ in counts) != sorted(kinds):
             return dict(status="held", reason="reader relations differ from the native inventory")
         if len(circular) > 1:
             return dict(status="held", reason="members of several circular patterns are unverified")
         for pattern in circular:
-            linked = [set(r["entity_ids"]) for r in decoded.attributes["native_relations"] if len(r["entity_ids"]) == 2]
+            pairs = [r for r in decoded.attributes["native_relations"] if len(r["entity_ids"]) == 2]
+            # the native count relation names the seed and one of its copies
+            seed = next((r["type"] for r in pairs if len(counts[0][1]) == 2 and any(
+                all(Entity(n, [entities[i]]) for n, i in zip(counts[0][1], order)) for order in (r["entity_ids"], r["entity_ids"][::-1]))), None)
+            if seed is None:
+                return dict(status="held", reason="native pattern count names circles that the reader does not link")
+            linked = [set(r["entity_ids"]) for r in pairs if r["type"] == seed]
             members = {i: entities[i].geometry for i in set().union(*linked)}
             if len(members) != pattern["count"] or any(entities[i].kind.value != "circle" for i in members):
                 return dict(status="held", reason="reader pattern count differs from its linked circles")

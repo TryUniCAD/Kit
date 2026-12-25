@@ -13,6 +13,7 @@ The registry `structure` stage held some sketches that the reader decodes correc
 
 - A 3D sketch is compared only when all its native curves are lines and the reader places every entity. Anything else stays held.
 - Every native relation needs its own decoded relation with the same type and the same operands. A missing or extra relation holds the recipe.
+- The native count relation must name two circles that the reader links as pattern members.
 - A reader without a relation list keeps the pattern recipes held.
 - `sk-linear-pattern` stays held, because the reader does not decode its operands.
 
