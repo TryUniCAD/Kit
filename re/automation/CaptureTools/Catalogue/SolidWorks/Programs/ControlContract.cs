@@ -44,7 +44,7 @@ public sealed partial class SolidWorksCapture
         {"fillet-asymmetric",new RecipeControl("radius_mm","fillet.radius",.5,3.5)},
         {"curve-helix",new RecipeControl("height_mm","helix.height",4,20)},
         {"curve-spiral",new RecipeControl("pitch_mm","spiral.pitch",3,8)},
-        {"curve-composite",new RecipeControl("source_count","composite.sources",new[]{2.0,3})},
+        {"curve-composite",new RecipeControl("first_source","composite.first_source",new[]{0.0,1})},
         {"curve-ref-points",new RecipeControl("point_count","point_curve.points",new[]{2.0,3})},
         {"delete-face",new RecipeControl("face_option","delete_face.option",new[]{0.0,2})},
         {"delete-fill-face",new RecipeControl("face_option","delete_face.option",new[]{0.0,2})},
@@ -156,11 +156,11 @@ public sealed partial class SolidWorksCapture
                 EditControl<IDeleteBodyFeatureData>(Document,Owner,Control.Field,Data=>Data.AccessSelections(Model,null),
                     Data=>Data.ReleaseSelectionAccess(),Data=>Data.KeepBodies=Code==1,Data=>Data.KeepBodies,Code==1);
                 return;
-            case "composite.sources":
+            case "composite.first_source":
                 EditControl<ICompositeCurveFeatureData>(Document,Owner,Control.Field,Data=>Data.AccessSelections(Model,null),
                     Data=>Data.ReleaseSelectionAccess(),
-                    Data=>Data.SetEntitiesToJoin(CurveSourceEdges(Document).Take(Code).Select(Edge=>new DispatchWrapper(Edge)).ToArray()),
-                    Data=>Data.GetEntitiesToJoinCount(),Code);
+                    Data=>Data.SetEntitiesToJoin(CurveSourceEdges(Document).Skip(Code).Take(3).Select(Edge=>new DispatchWrapper(Edge)).ToArray()),
+                    Data=>CompositeFirstSource(Document,Data),Code);
                 return;
             case "point_curve.points":
                 EditControl<IReferencePointCurveFeatureData>(Document,Owner,Control.Field,Data=>Data.AccessSelections(Model,null),
@@ -170,8 +170,14 @@ public sealed partial class SolidWorksCapture
                 return;
             default:
                 Check(Control.Field=="delete_face.option","Unknown recipe control "+Control.Field);
-                EditControl<IDeleteFaceFeatureData>(Document,Owner,Control.Field,Data=>Data.AccessSelections(Document,null),
-                    Data=>Data.ReleaseSelectionAccess(),Data=>WriteDeleteFace(Data,Code),Data=>DeleteFaceOption(Data,Code!=0),Code);
+                // once a face fill fails, every later fill in the same process fails, so the retry needs a fresh one
+                try {
+                    EditControl<IDeleteFaceFeatureData>(Document,Owner,Control.Field,Data=>Data.AccessSelections(Document,null),
+                        Data=>Data.ReleaseSelectionAccess(),Data=>Data.Options=Code,Data=>DeleteFaceOption(Data,Code!=0),Code);
+                } catch(InvalidOperationException Error) {
+                    if(Code==0) throw;
+                    throw new InvalidOperationException("Delete face fill unavailable in this process: "+Error.Message,Error);
+                }
                 Check((Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Length==1)==(Code!=0),"Delete face edit left the other body kind");
                 return;
         }
@@ -189,9 +195,14 @@ public sealed partial class SolidWorksCapture
         Data.BodiesToCombine=new[]{new DispatchWrapper(Sources.Single(Body=>Body.Name=="BodyB"))};
     }
 
-    static void WriteDeleteFace(IDeleteFaceFeatureData Data,int Code)
+    // SOLIDWORKS keeps the first segment count of a composite curve for the session, so the edit moves the path instead of shortening it
+    int CompositeFirstSource(IModelDoc2 Document,ICompositeCurveFeatureData Data)
     {
-        if(Data.Options!=Code) Data.Options=Code;
+        object Types; var Sources=Array(Data.GetEntitiesToJoin(out Types));
+        var Unused=CurveSourceEdges(Document).Select((Edge,Index)=>new{Index,Used=Sources.Any(Item=>app.IsSame(Item,Edge)==1)})
+            .Where(Item=>!Item.Used).Select(Item=>Item.Index).ToArray();
+        Check(Sources.Length==3 && Unused.Length==1,"Composite curve does not join three of the four top edges");
+        return (Unused[0]+1)%4;
     }
 
     // SOLIDWORKS can report a fill as the default option, so a closed result separates the two
@@ -210,7 +221,6 @@ public sealed partial class SolidWorksCapture
             case "spiral.pitch": return ((IHelixFeatureData)Definition).Pitch*1000;
             case "combine.operation": return ((ICombineBodiesFeatureData)Definition).OperationType;
             case "delete_body.keep": return ((IDeleteBodyFeatureData)Definition).KeepBodies?1:0;
-            case "composite.sources": return ((ICompositeCurveFeatureData)Definition).GetEntitiesToJoinCount();
             case "point_curve.points": return ((IReferencePointCurveFeatureData)Definition).GetThroughPointCount();
             default: return double.NaN;
         }

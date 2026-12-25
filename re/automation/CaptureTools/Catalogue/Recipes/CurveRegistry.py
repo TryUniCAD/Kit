@@ -24,6 +24,6 @@ KCurveBuilders["curve-helix"].update(DrivingControl(
 KCurveBuilders["curve-spiral"].update(DrivingControl(
     "CurveFeature", "pitch_mm", "spiral.pitch", 5.0, (3.0, 8.0), "mm", 4.0))
 KCurveBuilders["curve-composite"].update(DrivingControl(
-    "CurveFeature", "source_count", "composite.sources", 3, (2, 3), "choice", 2, Planned=False))
+    "CurveFeature", "first_source", "composite.first_source", 0, (0, 1), "choice", 1, Planned=False))
 KCurveBuilders["curve-ref-points"].update(DrivingControl(
     "CurveFeature", "point_count", "point_curve.points", 2, (2, 3), "choice", 3, Planned=False))

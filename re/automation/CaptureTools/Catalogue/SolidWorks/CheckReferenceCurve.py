@@ -114,7 +114,7 @@ def CheckReferenceCurve(case, observed):
             raise ValueError("reference curve snapshot identity or census differs")
     if method in ("composite","ref-points"):
         controls=observed["curve_controls"]; equalities=controls["source_equalities"]
-        expected_count=int(case["parameters"]["source_count" if method=="composite" else "point_count"])
+        expected_count=3 if method=="composite" else int(case["parameters"]["point_count"])
         if ("SeedFeature" not in owner["parents"] or controls["source_count"]!=expected_count or len(equalities)!=expected_count
                 or any(not isinstance(row,list) or len(row)!=expected_count for row in equalities)
                 or any(sum(row[index]==1 for row in equalities)!=1 for index in range(expected_count))
@@ -128,7 +128,7 @@ def CheckReferenceCurve(case, observed):
         if method=="ref-points" and expected_count==3:
             CheckThreePointCurve(segments,length)
             return
-        if not Near(length,(100 if expected_count==3 else 60) if method=="composite" else sqrt(2000)):
+        if not Near(length,(80 if case["parameters"]["first_source"] else 100) if method=="composite" else sqrt(2000)):
             raise ValueError("reference curve length differs")
         endpoints=[]
         for segment in segments:
@@ -138,11 +138,12 @@ def CheckReferenceCurve(case, observed):
                     raise ValueError("reference curve sample is invalid")
                 x,y,z=point
                 if method=="composite":
-                    on_path=(Near(y,0) and -1e-6<=x<=40+1e-6) or (Near(x,40) and -1e-6<=y<=20+1e-6) or (expected_count==3 and Near(y,20) and -1e-6<=x<=40+1e-6)
+                    on_path=(Near(x,40) and -1e-6<=y<=20+1e-6) or (Near(y,20) and -1e-6<=x<=40+1e-6) or (
+                        Near(x,0) and -1e-6<=y<=20+1e-6 if case["parameters"]["first_source"] else Near(y,0) and -1e-6<=x<=40+1e-6)
                 else:
                     on_path=-1e-6<=x<=40+1e-6 and Near(y,x/2)
                 if not Near(z,10) or not on_path: raise ValueError("reference curve measured geometry differs")
-        targets=([0,0,10],[0,20,10] if expected_count==3 else [40,20,10]) if method=="composite" else ([0,0,10],[40,20,10])
+        targets=([0,0,10],[40,0,10] if case["parameters"]["first_source"] else [0,20,10]) if method=="composite" else ([0,0,10],[40,20,10])
         if any(not any(Vector(point,target) for point in endpoints) for target in targets):
             raise ValueError("reference curve endpoints differ")
         return

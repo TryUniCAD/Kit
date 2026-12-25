@@ -50,7 +50,7 @@ public sealed partial class SolidWorksCapture
             ProgramSeed(Document,Row("kind","block","width_mm",40,"depth_mm",20,"height_mm",10),"XY");
             Document.ClearSelection2(true);
             if(Method=="composite") {
-                var Edges=CurveSourceEdges(Document).Take((int)NumberValue(Operation,"source_count")).ToArray();
+                var Edges=CurveSourceEdges(Document).Skip((int)NumberValue(Operation,"first_source")).Take(3).ToArray();
                 for(int Index=0;Index<Edges.Length;Index++) ReferenceSelect(Document,Edges[Index],Index!=0,1);
                 Check(Document.InsertCompositeCurve(),"Create composite reference curve");
             } else {
@@ -77,7 +77,8 @@ public sealed partial class SolidWorksCapture
     {
         return new[]{ReferenceEdge(Document,new[]{0.0,0.0,.010},new[]{.040,0.0,.010}),
             ReferenceEdge(Document,new[]{.040,0.0,.010},new[]{.040,.020,.010}),
-            ReferenceEdge(Document,new[]{.040,.020,.010},new[]{0.0,.020,.010})};
+            ReferenceEdge(Document,new[]{.040,.020,.010},new[]{0.0,.020,.010}),
+            ReferenceEdge(Document,new[]{0.0,.020,.010},new[]{0.0,0.0,.010})};
     }
     IVertex[] CurveSourcePoints(IModelDoc2 Document)
     {
@@ -372,10 +373,11 @@ public sealed partial class SolidWorksCapture
         var Owner=Tree.Single(Feature=>Feature.Name=="CurveFeature");
         ReadReferenceSegments(Document,Owner,Reading,Label,Method);
         if(Method=="composite") {
-            var Expected=CurveSourceEdges(Document).Take((int)NumberValue(MapValue(Program["operation"]),"source_count")).ToArray(); var Data=NativeAs<ICompositeCurveFeatureData>(Owner.GetDefinition());
+            var Expected=CurveSourceEdges(Document).Skip((int)NumberValue(MapValue(Program["operation"]),"first_source")).Take(3).ToArray(); var Data=NativeAs<ICompositeCurveFeatureData>(Owner.GetDefinition());
             Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access composite curve sources");
             try {
                 object Types; var Sources=Array(Data.GetEntitiesToJoin(out Types));
+                Reading["parameter_bindings"]=Row("first_source",Row("owner",Owner.Name,"field","composite.first_source","value",CompositeFirstSource(Document,Data)));
                 Reading["curve_controls"]=Row("source_count",Data.GetEntitiesToJoinCount(),"source_types",Types,
                     "source_equalities",Sources.Select(Item=>Expected.Select(Target=>app.IsSame(Item,Target)).ToArray()).ToArray());
             } finally { Data.ReleaseSelectionAccess(); }
