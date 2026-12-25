@@ -125,6 +125,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | A08c-MoveBody | Move | checking | Stephen316 | ; See source | See source ([source](../../../Documentation/Reference/Research/AutomationSteps.md)) |
 | ReviewerVerdictReasons | Harden review execution and explain every verdict | checking | jdharcourt | ; See source | Verify real process outcomes, private error classification, approvals, unscored failures and retained findings without public spending notices. Confirm live assessment after protected rollout. ([source](../../../Documentation/Changes/Review/Publication/VerdictReasons.md)) |
 | ReviewerOpening | Review new pull requests independently of merge authority | checking | jdharcourt | ; See source | Verify opening and mention reviews, immutable fork input, approval independent of merge authority and one bounded pass with medium reasoning for high-risk changes and low otherwise. Confirm on the protected default branch. ([source](../../../Documentation/Changes/Review/Admission/OpeningReview.md)) |
+| ReviewerTenSlots | Prepare ten independent reviewer slots and verify assessment outcomes | checking | jdharcourt | ReviewerConcurrency; See source | Verify ten distinct slot locks and credential selections, keep one-slot recovery, shorten serialized accounting and expose failed assessments after publication. Live capacity needs ten independent verified sessions. ([source](../../../Documentation/Changes/Review/Runtime/TenReviewSlots.md)) |
 
 ## Detailed research rows
 

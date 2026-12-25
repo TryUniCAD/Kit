@@ -105,7 +105,7 @@ def CheckHoldout(TmpPath: FilePath) -> None:
 
 # a supplied candidate exercises reader promotion independently of corpus discovery eligibility
 def CheckReplay(TmpPath: FilePath, MonkeyPatch: PatchScope) -> None:
-    from shutil import copytree as CopyTree
+    from shutil import copytree as CopyTree, ignore_patterns as IgnorePatterns
     from struct import unpack_from as UnpackFrom
 
     from convert.adapters.solidworks.Container.Container import SldprtArchive
@@ -166,7 +166,10 @@ def CheckReplay(TmpPath: FilePath, MonkeyPatch: PatchScope) -> None:
     assert Reports["reader-passes"]["stop"] == "no_verified_patch"
     assert (TmpPath / "reader-pass-1/evidence.json").is_file()
     Checkout = TmpPath / "replay"
-    _ = CopyTree(RootPath / "src", Checkout / "src")
+    _ = CopyTree(
+        RootPath / "src", Checkout / "src", ignore=IgnorePatterns("__pycache__")
+    )
+    assert not any((Checkout / "src").rglob("__pycache__"))
     _ = RunProcess(
         ["git", "apply", "--no-index", "-"],
         cwd=Checkout,

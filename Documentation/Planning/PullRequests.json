@@ -1,5 +1,5 @@
 {
-  "ObservedOn": "2026-12-24",
+  "ObservedOn": "2026-12-25",
   "Repository": "TryUniCAD/Kit",
   "Purpose": "Open deliveries and previously open PRs refreshed from GitHub. Historical records retain their observation dates.",
   "PullRequests": [
@@ -44,7 +44,7 @@
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-23T17:18:56Z",
       "PreviousObservation": {
         "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
@@ -93,23 +93,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-03T10:10:05Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 169,
-          "title": "Score how completely both readers decode the pinned corpus",
-          "url": "https://github.com/TryUniCAD/Kit/pull/169",
-          "author": "Stephen316",
-          "headBranch": "codex/read-scoreboard",
-          "headSha": "0c738898af66a49ba43c36ddff7f19e44500f695",
-          "baseBranch": "main",
-          "baseSha": "bd16f35d5a8e5c9440c62f8c4809265ec60dd130",
-          "state": "open",
-          "isDraft": true,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "bd16f35d5a8e5c9440c62f8c4809265ec60dd130",
       "headSha": "96d85c7246d1f3a3dc4ea361a661d058887b3051",
       "observedOn": "2026-12-04",
@@ -119,7 +102,8 @@
       "baseRefName": "main",
       "headRefOid": "96d85c7246d1f3a3dc4ea361a661d058887b3051",
       "baseRefOid": "bd16f35d5a8e5c9440c62f8c4809265ec60dd130",
-      "mergedAt": "2026-12-03T10:10:03Z"
+      "mergedAt": "2026-12-03T10:10:03Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#169"
     },
     {
       "number": 200,
@@ -132,7 +116,7 @@
       "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-29T13:06:54Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/200",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/200"
@@ -148,7 +132,7 @@
       "baseSha": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-28T22:44:25Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/225",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/225"
@@ -164,7 +148,7 @@
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-23T11:59:44Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/232",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/232"
@@ -180,7 +164,7 @@
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-23T12:06:21Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/236",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/236"
@@ -196,7 +180,7 @@
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-23T12:09:49Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/237",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/237"
@@ -212,7 +196,7 @@
       "baseSha": "2a11680d389beebd999619fb763b2c7df121b3b6",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-28T22:42:02Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/238",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/238"
@@ -228,7 +212,7 @@
       "baseSha": "2a11680d389beebd999619fb763b2c7df121b3b6",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-29T16:30:05Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/239",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/239"
@@ -244,7 +228,7 @@
       "baseSha": "68cec987d0b720762ae95f2f92799eb113d23b44",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-28T19:45:39Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/240",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/240"
@@ -260,7 +244,7 @@
       "baseSha": "3e668e3bab350bfef30fd2fe88a56ee9644d6bba",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-23T12:48:14Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/242",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/242"
@@ -276,7 +260,7 @@
       "baseSha": "68cc0de3f78c6dcf7f41d9c6424aae24eab9310a",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-24T00:04:44Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/243",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/243"
@@ -292,7 +276,7 @@
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-23T11:59:38Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/244",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/244"
@@ -308,7 +292,7 @@
       "baseSha": "228576933623a72fd547444950db922c2edd22a7",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-28T19:54:07Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/245",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/245"
@@ -324,7 +308,7 @@
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-23T12:06:59Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/246",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/246"
@@ -340,7 +324,7 @@
       "baseSha": "fe199c82dbdfd50a9655a2868d94dbc783919e15",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-28T22:41:57Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/247",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/247"
@@ -356,7 +340,7 @@
       "baseSha": "fe199c82dbdfd50a9655a2868d94dbc783919e15",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-28T19:54:18Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/248",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/248"
@@ -372,7 +356,7 @@
       "baseSha": "6881cf4529cd505f073eef72c62287ee82a3ecf3",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-28T19:54:23Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/249",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/249"
@@ -388,7 +372,7 @@
       "baseSha": "e5294382aad0c04ba26554dfe381fd03daec110a",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-27T17:31:31Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/250",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/250"
@@ -404,7 +388,7 @@
       "baseSha": "48da1cc86a14490a10253ffe2782d7cf2415d895",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-28T19:54:28Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/252",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/252"
@@ -420,7 +404,7 @@
       "baseSha": "68cc0de3f78c6dcf7f41d9c6424aae24eab9310a",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-23T23:49:58Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/254",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/254"
@@ -436,7 +420,7 @@
       "baseSha": "48da1cc86a14490a10253ffe2782d7cf2415d895",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-28T19:54:43Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/255",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/255"
@@ -452,7 +436,7 @@
       "baseSha": "8d98c4e347c5ee1cfdbeae52a09eb243517540b7",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-28T19:54:46Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/256",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/256"
@@ -468,7 +452,7 @@
       "baseSha": "31254df08b173d8cd218cf6b0b81b9703ae23fea",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-27T17:31:31Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/257",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/257"
@@ -484,7 +468,7 @@
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-23T11:56:55Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/258",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/258"
@@ -500,7 +484,7 @@
       "baseSha": "43afdb7c8e93d4905588c02c0c98b303859389f8",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-23T12:50:23Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/259",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/259"
@@ -532,7 +516,7 @@
       "baseSha": "f45f428e27536fff961facd6143e6645fb45e91e",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-11-28T19:54:59Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/261",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/261"
@@ -563,23 +547,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-02T13:47:15Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 296,
-          "title": "docs: plan deterministic SOLIDWORKS reader and writer delivery",
-          "url": "https://github.com/TryUniCAD/Kit/pull/296",
-          "author": "Stephen316",
-          "headBranch": "docs/solidworks-reader-writer-plan",
-          "headSha": "82682592bfe42de08d7248ac6ce345fbb4c0f408",
-          "baseBranch": "main",
-          "baseSha": "e256f46be00f033df297b769d39ad7309c00d5d7",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "abf487face65f1e88e7bf1a82095c19b5f0c0315",
       "headSha": "2600a1a31122fa1bc1496400764ebda9a5ace10a",
       "observedOn": "2026-12-04",
@@ -588,7 +555,8 @@
       "baseRefName": "main",
       "headRefOid": "2600a1a31122fa1bc1496400764ebda9a5ace10a",
       "baseRefOid": "abf487face65f1e88e7bf1a82095c19b5f0c0315",
-      "mergedAt": "2026-12-02T13:47:12Z"
+      "mergedAt": "2026-12-02T13:47:12Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#296"
     },
     {
       "number": 299,
@@ -1002,23 +970,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-03T17:42:43Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 340,
-          "title": "fix(solidworks): recover active partition vertex boundaries",
-          "url": "https://github.com/TryUniCAD/Kit/pull/340",
-          "author": "Stephen316",
-          "headBranch": "codex/sw-active-partition-vertex-read",
-          "headSha": "e363096b3180a3e9ff9da94e2fd5a6b4031e0629",
-          "baseBranch": "codex/solidworks-2026-native",
-          "baseSha": "6cf4d8a9ec216fdb82a873f5fffd3f2aa48d586b",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "79defca7384c014dee80de9165cce0ca289c3405",
       "headSha": "922727b8b8c1deffc6ddc5497c9e2da30577229e",
       "observedOn": "2026-12-04",
@@ -1028,7 +979,8 @@
       "baseRefName": "main",
       "headRefOid": "922727b8b8c1deffc6ddc5497c9e2da30577229e",
       "baseRefOid": "79defca7384c014dee80de9165cce0ca289c3405",
-      "mergedAt": "2026-12-03T17:42:40Z"
+      "mergedAt": "2026-12-03T17:42:40Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#340"
     },
     {
       "number": 341,
@@ -1080,23 +1032,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-03T10:04:50Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 343,
-          "title": "docs(research): trace saved SOLIDWORKS trimmed curve records",
-          "url": "https://github.com/TryUniCAD/Kit/pull/343",
-          "author": "Stephen316",
-          "headBranch": "codex/sw-p03-trimmed-carrier-boundary",
-          "headSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
-          "baseBranch": "codex/sw-active-partition-vertex-read",
-          "baseSha": "e97ece6bf26ca1163fcc24b40333b5ddcb316c4b",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "ad0f09ad4763e1b7f67e61dd5598d845839f9a24",
       "headSha": "9a67cc0a859e9ad27840b70f11e503b185807aba",
       "observedOn": "2026-12-04",
@@ -1106,7 +1041,8 @@
       "baseRefName": "codex/sw-active-partition-vertex-read",
       "headRefOid": "9a67cc0a859e9ad27840b70f11e503b185807aba",
       "baseRefOid": "ad0f09ad4763e1b7f67e61dd5598d845839f9a24",
-      "mergedAt": null
+      "mergedAt": null,
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#343"
     },
     {
       "number": 344,
@@ -1139,23 +1075,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-03T10:04:42Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 345,
-          "title": "docs(research): trace the complete saved SOLIDWORKS active owner graph",
-          "url": "https://github.com/TryUniCAD/Kit/pull/345",
-          "author": "Stephen316",
-          "headBranch": "codex/sw-p03-active-owner-boundary",
-          "headSha": "c1a14e3f2cc9c751adb44fb21e28d4dc468ca0e0",
-          "baseBranch": "codex/sw-p03-trimmed-carrier-boundary",
-          "baseSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
       "headSha": "c1a14e3f2cc9c751adb44fb21e28d4dc468ca0e0",
       "observedOn": "2026-12-04",
@@ -1165,7 +1084,8 @@
       "baseRefName": "codex/sw-p03-trimmed-carrier-boundary",
       "headRefOid": "c1a14e3f2cc9c751adb44fb21e28d4dc468ca0e0",
       "baseRefOid": "d57ebb378c7f7e0e55617ca68a0b79a0622458b6",
-      "mergedAt": null
+      "mergedAt": null,
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#345"
     },
     {
       "number": 348,
@@ -1211,23 +1131,6 @@
       "baseBranch": "main",
       "state": "closed",
       "isDraft": false,
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 365,
-          "title": "chore(deps-dev): bump ruff from 0.17.5 to 0.17.6",
-          "url": "https://github.com/TryUniCAD/Kit/pull/365",
-          "author": "dependabot[bot]",
-          "headBranch": "dependabot/uv/ruff-0.17.6",
-          "headSha": "e7048434b6306a433812bc232b80e9f01bc9f83d",
-          "baseBranch": "main",
-          "baseSha": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "headSha": "e7048434b6306a433812bc232b80e9f01bc9f83d",
       "observedAt": "2026-12-01T22:29:25.505923+00:00",
       "MergeRevision": "0d3d2fc0be9c8ffa919501c967c7118f868a592a",
@@ -1240,7 +1143,8 @@
       "baseRefName": "main",
       "headRefOid": "e7048434b6306a433812bc232b80e9f01bc9f83d",
       "baseRefOid": "8e6feaca7855b83d9b916168739249e0e69d2ff4",
-      "mergedAt": "2026-12-01T22:05:59Z"
+      "mergedAt": "2026-12-01T22:05:59Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#365"
     },
     {
       "number": 366,
@@ -1267,23 +1171,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-01T23:50:55Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 367,
-          "title": "docs(research): reconcile the automation register with merged PR 288",
-          "url": "https://github.com/TryUniCAD/Kit/pull/367",
-          "author": "usehoplite[bot]",
-          "headBranch": "codex/automation-register-pr288-status",
-          "headSha": "d5eca450817266e24bfe8a39762e54cb08d56f11",
-          "baseBranch": "main",
-          "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "674af69c779e92bd936d917728331047c3ae20f9",
       "headSha": "ad0a1de119c61ac397060cf7003957eb1ccfb8b6",
       "observedOn": "2026-12-04",
@@ -1293,7 +1180,8 @@
       "baseRefName": "main",
       "headRefOid": "ad0a1de119c61ac397060cf7003957eb1ccfb8b6",
       "baseRefOid": "674af69c779e92bd936d917728331047c3ae20f9",
-      "mergedAt": "2026-12-01T23:50:53Z"
+      "mergedAt": "2026-12-01T23:50:53Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#367"
     },
     {
       "number": 368,
@@ -1818,23 +1706,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-01T23:25:41Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 396,
-          "title": "feat(fusion): read owned offset-start circular extrusions through sdk and cli",
-          "url": "https://github.com/TryUniCAD/Kit/pull/396",
-          "author": "jdharcourt",
-          "headBranch": "feat/fusion-offset-sdk-reader-20261127",
-          "headSha": "db8f98f207352c69ea7bca2680ef835790b10c23",
-          "baseBranch": "main",
-          "baseSha": "a994c0c94c1b9fbf62125649b2f3fecf924b0820",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
       "headSha": "86cb3bec7491748bd73bcd025c81a119dd7c8d43",
       "observedOn": "2026-12-04",
@@ -1844,7 +1715,8 @@
       "baseRefName": "main",
       "headRefOid": "86cb3bec7491748bd73bcd025c81a119dd7c8d43",
       "baseRefOid": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-      "mergedAt": "2026-12-01T23:25:39Z"
+      "mergedAt": "2026-12-01T23:25:39Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#396"
     },
     {
       "number": 397,
@@ -1856,23 +1728,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-02T23:19:36Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 397,
-          "title": "feat(cad): qualify Fusion draft and rim reads with measured CLI parity",
-          "url": "https://github.com/TryUniCAD/Kit/pull/397",
-          "author": "jdharcourt",
-          "headBranch": "feat/decoded-cad-read-write-20261127",
-          "headSha": "a0ef4d2e03122a02a0d12b3762263f86d014c913",
-          "baseBranch": "main",
-          "baseSha": "a994c0c94c1b9fbf62125649b2f3fecf924b0820",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "headSha": "ae344812ac9c2436bd028e834983b13d31a5aa66",
       "baseSha": "075bb51f35f79de903add5ec72c8bb2eedb809a0",
       "observedOn": "2026-12-04",
@@ -1885,7 +1740,8 @@
       "baseRefName": "main",
       "headRefOid": "ae344812ac9c2436bd028e834983b13d31a5aa66",
       "baseRefOid": "075bb51f35f79de903add5ec72c8bb2eedb809a0",
-      "mergedAt": "2026-12-02T23:19:33Z"
+      "mergedAt": "2026-12-02T23:19:33Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#397"
     },
     {
       "number": 398,
@@ -2035,23 +1891,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-02T02:07:11Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 406,
-          "title": "fix(fusion): bind writer acceptance to exact native measurements",
-          "url": "https://github.com/TryUniCAD/Kit/pull/406",
-          "author": "Stephen316",
-          "headBranch": "codex/fusion-writer-native-measurement",
-          "headSha": "3c56f031986e5189fb43570f0ec8026f7e492974",
-          "baseBranch": "main",
-          "baseSha": "ccd3e28ac6c300805a2da2f723d6cc6207d5de19",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "c76180535669afa6000769245aff6b9001e8be2f",
       "headSha": "7d6b846dd9cbb86f9a6c1fb14767578b00603d3f",
       "observedOn": "2026-12-04",
@@ -2061,7 +1900,8 @@
       "baseRefName": "main",
       "headRefOid": "7d6b846dd9cbb86f9a6c1fb14767578b00603d3f",
       "baseRefOid": "c76180535669afa6000769245aff6b9001e8be2f",
-      "mergedAt": "2026-12-02T02:07:08Z"
+      "mergedAt": "2026-12-02T02:07:08Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#406"
     },
     {
       "number": 407,
@@ -2238,23 +2078,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-02T07:47:50Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 418,
-          "title": "chore(deps): bump actions/create-github-app-token from 2.2.2 to 3.4.0",
-          "url": "https://github.com/TryUniCAD/Kit/pull/418",
-          "author": "dependabot[bot]",
-          "headBranch": "dependabot/github_actions/actions/create-github-app-token-3.4.0",
-          "headSha": "8421a4872b673ddbcb7326a56fd0fdd0b60b039b",
-          "baseBranch": "main",
-          "baseSha": "e256f46be00f033df297b769d39ad7309c00d5d7",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "e256f46be00f033df297b769d39ad7309c00d5d7",
       "headSha": "8421a4872b673ddbcb7326a56fd0fdd0b60b039b",
       "observedOn": "2026-12-04",
@@ -2264,7 +2087,8 @@
       "baseRefName": "main",
       "headRefOid": "8421a4872b673ddbcb7326a56fd0fdd0b60b039b",
       "baseRefOid": "e256f46be00f033df297b769d39ad7309c00d5d7",
-      "mergedAt": "2026-12-02T07:47:48Z"
+      "mergedAt": "2026-12-02T07:47:48Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#418"
     },
     {
       "number": 419,
@@ -2276,23 +2100,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-02T08:01:06Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 419,
-          "title": "chore(deps-dev): bump zizmor from 1.32.0 to 1.33.1",
-          "url": "https://github.com/TryUniCAD/Kit/pull/419",
-          "author": "dependabot[bot]",
-          "headBranch": "dependabot/uv/zizmor-1.33.1",
-          "headSha": "a66d70efd95eface9949e9cb5b8bed5d763a99c1",
-          "baseBranch": "main",
-          "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
       "headSha": "a66d70efd95eface9949e9cb5b8bed5d763a99c1",
       "observedOn": "2026-12-04",
@@ -2302,7 +2109,8 @@
       "baseRefName": "main",
       "headRefOid": "a66d70efd95eface9949e9cb5b8bed5d763a99c1",
       "baseRefOid": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
-      "mergedAt": "2026-12-02T08:01:04Z"
+      "mergedAt": "2026-12-02T08:01:04Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#419"
     },
     {
       "number": 420,
@@ -2314,23 +2122,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-02T07:53:26Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 420,
-          "title": "chore(deps-dev): bump types-pywin32 from 312.0.0.20261104 to 312.0.0.20261122",
-          "url": "https://github.com/TryUniCAD/Kit/pull/420",
-          "author": "dependabot[bot]",
-          "headBranch": "dependabot/uv/types-pywin32-312.0.0.20261122",
-          "headSha": "84d667ffa8e0999efe04d4578a7b7ae1e0cffb70",
-          "baseBranch": "main",
-          "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
       "headSha": "84d667ffa8e0999efe04d4578a7b7ae1e0cffb70",
       "observedOn": "2026-12-04",
@@ -2340,7 +2131,8 @@
       "baseRefName": "main",
       "headRefOid": "84d667ffa8e0999efe04d4578a7b7ae1e0cffb70",
       "baseRefOid": "54e4a19ce6539ca69fcaeb2e7507bb3770f5c32e",
-      "mergedAt": "2026-12-02T07:53:24Z"
+      "mergedAt": "2026-12-02T07:53:24Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#420"
     },
     {
       "number": 432,
@@ -2373,23 +2165,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-02T08:35:42Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 434,
-          "title": "chore(deps-dev): bump checkov from 3.4.6 to 3.4.8",
-          "url": "https://github.com/TryUniCAD/Kit/pull/434",
-          "author": "dependabot[bot]",
-          "headBranch": "dependabot/uv/checkov-3.4.8",
-          "headSha": "59537fc27dce07f5e07783f53fd2fc88608be27d",
-          "baseBranch": "main",
-          "baseSha": "f776bbc8b7be819ae13dc35ce94d38f5bd96bb15",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "f776bbc8b7be819ae13dc35ce94d38f5bd96bb15",
       "headSha": "59537fc27dce07f5e07783f53fd2fc88608be27d",
       "observedOn": "2026-12-04",
@@ -2399,7 +2174,8 @@
       "baseRefName": "main",
       "headRefOid": "59537fc27dce07f5e07783f53fd2fc88608be27d",
       "baseRefOid": "f776bbc8b7be819ae13dc35ce94d38f5bd96bb15",
-      "mergedAt": null
+      "mergedAt": null,
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#434"
     },
     {
       "number": 435,
@@ -2411,23 +2187,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-03T10:10:05Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 435,
-          "title": "chore(deps-dev): bump cyclonedx-bom from 4.6.1 to 9.0.0",
-          "url": "https://github.com/TryUniCAD/Kit/pull/435",
-          "author": "dependabot[bot]",
-          "headBranch": "dependabot/uv/cyclonedx-bom-9.0.0",
-          "headSha": "ff3daebedb425601bcee1af0dc77dbc708c323f3",
-          "baseBranch": "main",
-          "baseSha": "f776bbc8b7be819ae13dc35ce94d38f5bd96bb15",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "7d9391ade6c518b542bfadc59e4f3b1ad5841fd2",
       "headSha": "70c11253bcb0321cf82d78c30cab96c32c72551e",
       "observedOn": "2026-12-04",
@@ -2445,7 +2204,8 @@
       "baseRefName": "main",
       "headRefOid": "70c11253bcb0321cf82d78c30cab96c32c72551e",
       "baseRefOid": "7d9391ade6c518b542bfadc59e4f3b1ad5841fd2",
-      "mergedAt": "2026-12-03T10:10:03Z"
+      "mergedAt": "2026-12-03T10:10:03Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#435"
     },
     {
       "number": 437,
@@ -2456,23 +2216,6 @@
       "baseBranch": "main",
       "state": "closed",
       "isDraft": false,
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 437,
-          "title": "feat(research): consolidate reader and writer verification",
-          "url": "https://github.com/TryUniCAD/Kit/pull/437",
-          "author": "Stephen316",
-          "headBranch": "codex/swarm-shared-semantic-20261201",
-          "headSha": "bbf6043131aaa77f277cee9dca6e30906ca06e10",
-          "baseBranch": "main",
-          "baseSha": "1fd8c71979baabf6034a6e9de88362d468b73a15",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "headSha": "b76afb3d8aa88cfe08f638256b7fa5e6faf18724",
       "observedAt": "2026-12-01T22:29:25.506402+00:00",
       "MergeRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
@@ -2485,7 +2228,8 @@
       "baseRefName": "main",
       "headRefOid": "b76afb3d8aa88cfe08f638256b7fa5e6faf18724",
       "baseRefOid": "25270455c025d33a67997d7430fe0be7394c8684",
-      "mergedAt": "2026-12-01T22:24:52Z"
+      "mergedAt": "2026-12-01T22:24:52Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#437"
     },
     {
       "number": 438,
@@ -2539,23 +2283,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-02T05:32:00Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 440,
-          "title": "feat(solidworks): preserve boss ownership and measured readback",
-          "url": "https://github.com/TryUniCAD/Kit/pull/440",
-          "author": "Stephen316",
-          "headBranch": "codex/swarm-sw-semantic-closure",
-          "headSha": "0e40fbef3e1e845f5fcda95065ddb6821c453699",
-          "baseBranch": "main",
-          "baseSha": "304b8b6ec5914c0cfcc3aca4fcc0c88d905e6887",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "baseSha": "6c93bbe4a344302e6ced99d5e89137f6ac09572d",
       "headSha": "1cbc2bbcf5e829180de2ffa61bfe44ca51060667",
       "observedOn": "2026-12-04",
@@ -2565,7 +2292,8 @@
       "baseRefName": "main",
       "headRefOid": "1cbc2bbcf5e829180de2ffa61bfe44ca51060667",
       "baseRefOid": "6c93bbe4a344302e6ced99d5e89137f6ac09572d",
-      "mergedAt": "2026-12-02T05:31:57Z"
+      "mergedAt": "2026-12-02T05:31:57Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#440"
     },
     {
       "number": 441,
@@ -2577,23 +2305,6 @@
       "state": "closed",
       "isDraft": false,
       "updatedAt": "2026-12-03T08:58:46Z",
-      "PreviousObservation": {
-        "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
-        "SnapshotPurpose": "Three active swarm package PRs refreshed at 2026-12-01 15:55:44 UTC; other rows retain previous recorded observations; this is a checkpoint, not live status or acceptance evidence Rows retain individually recorded observation times; newer accepted main observations are preserved.",
-        "Record": {
-          "number": 441,
-          "title": "feat(fusion): extend strict reads and verify measured circular spans",
-          "url": "https://github.com/TryUniCAD/Kit/pull/441",
-          "author": "Stephen316",
-          "headBranch": "codex/fusion-closure-20261201",
-          "headSha": "13a25915cddb72b117ae37354bd86ccfea9deebf",
-          "baseBranch": "feat/decoded-cad-read-write-20261127",
-          "baseSha": "a0ef4d2e03122a02a0d12b3762263f86d014c913",
-          "state": "open",
-          "isDraft": false,
-          "observedOn": "2026-12-01"
-        }
-      },
       "headSha": "f2cd841eb4d6a74b25af0da5419b3a433f4e7722",
       "baseSha": "01fc9a04d4c6397dd1deb2cfa719199447904f37",
       "mergeability": "conflicting",
@@ -2605,7 +2316,8 @@
       "baseRefName": "main",
       "headRefOid": "f2cd841eb4d6a74b25af0da5419b3a433f4e7722",
       "baseRefOid": "01fc9a04d4c6397dd1deb2cfa719199447904f37",
-      "mergedAt": "2026-12-03T08:58:44Z"
+      "mergedAt": "2026-12-03T08:58:44Z",
+      "PreviousObservationSource": "Documentation/Planning/Evidence/DeliveryHistory.json#441"
     },
     {
       "author": "Stephen316",
@@ -3084,7 +2796,7 @@
       "baseSha": "41417bb019dbfdaffeac957c3e140d7f678ea69e",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-05T17:16:00Z"
     },
     {
@@ -3098,7 +2810,7 @@
       "baseSha": "261d642eb7fd291b7dcbf45cd3d1ed90f4d2a65b",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-05T16:12:58Z"
     },
     {
@@ -3112,7 +2824,7 @@
       "baseSha": "4c43eaad7fc2a0b95c4b19d195939d7d8e4a85d7",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-05T16:36:23Z"
     },
     {
@@ -3126,7 +2838,7 @@
       "baseSha": "3c39a33dfc1a266022ee7bda0b08c4790f68f0cf",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-05T16:46:02Z"
     },
     {
@@ -3140,7 +2852,7 @@
       "baseSha": "6640bfcaf8c7f70333c3d3a7a0a31a376d1baf89",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-05T20:02:06Z"
     },
     {
@@ -3154,8 +2866,8 @@
       "baseSha": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T17:45:33Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-25T13:23:04Z"
     },
     {
       "number": 590,
@@ -3163,13 +2875,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/590",
       "author": "dependabot[bot]",
       "headBranch": "dependabot/github_actions/github/codeql-action/upload-sarif-ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
-      "headSha": "c65a1bd6d43b4f21a4f11e982e7177a8a8d60b08",
+      "headSha": "6c8a8bbc5617ff4f845a4644d77519a1e22fd99d",
       "baseBranch": "main",
-      "baseSha": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
+      "baseSha": "c987608ce0323c24e62552434e93b109dfd39fe1",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T17:46:01Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-25T00:03:46Z"
     },
     {
       "number": 591,
@@ -3182,7 +2894,7 @@
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-14T08:35:50Z"
     },
     {
@@ -3196,7 +2908,7 @@
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-14T08:35:57Z"
     },
     {
@@ -3210,7 +2922,7 @@
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-14T08:36:01Z"
     },
     {
@@ -3224,7 +2936,7 @@
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-14T08:36:06Z"
     },
     {
@@ -3238,7 +2950,7 @@
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-14T08:36:19Z"
     },
     {
@@ -3247,13 +2959,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/600",
       "author": "Stephen316",
       "headBranch": "t3/research-stack-union",
-      "headSha": "eeb0ec77d4441f6c8630f8475acd7c3f1a40273f",
-      "baseBranch": "main",
-      "baseSha": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
+      "headSha": "fd15462f593dbe1eebd61f9d9729064cd08c057a",
+      "baseBranch": "codex/research-stack-part-7",
+      "baseSha": "c0e5f305e5135178b7abed32f6dc7ed729185e97",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T18:17:09Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:42:00Z"
     },
     {
       "number": 611,
@@ -3261,13 +2973,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/611",
       "author": "Stephen316",
       "headBranch": "t3/repository-operations-union",
-      "headSha": "852961d86f3902821abc0270502124d28f3d814c",
+      "headSha": "2ac47aa03151a37f27931b51d694a09c6d43b8df",
       "baseBranch": "main",
-      "baseSha": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
+      "baseSha": "33792c40b295b96203aa8bff2c460995d7cc0b28",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T21:33:23Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T23:53:32Z"
     },
     {
       "number": 612,
@@ -3275,13 +2987,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/612",
       "author": "Stephen316",
       "headBranch": "codex/consolidate-reader-research",
-      "headSha": "a4705c30ba5a857b84e9f431e0953f8b1d0aa1c0",
+      "headSha": "8e49ef894292e2cd72b0330b5102bf74ee19831e",
       "baseBranch": "codex/reader-research-code",
       "baseSha": "96a4e2e57a15f24200f59938763ee3045056f101",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T21:36:54Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T21:52:52Z"
     },
     {
       "number": 749,
@@ -3289,13 +3001,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/749",
       "author": "Stephen316",
       "headBranch": "codex/sw-owner-evidence",
-      "headSha": "40decc6437e01873b21a1342a61f29104698226b",
-      "baseBranch": "t3/research-stack-union",
-      "baseSha": "eeb0ec77d4441f6c8630f8475acd7c3f1a40273f",
+      "headSha": "c92d529d677b6d4c99babf5d75702736406c6b48",
+      "baseBranch": "codex/owner-evidence-part-4",
+      "baseSha": "4bef36103ab99eb51152bb0e9b0b76ce1d10a8c0",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T18:17:16Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T23:24:18Z"
     },
     {
       "number": 750,
@@ -3317,13 +3029,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/751",
       "author": "Stephen316",
       "headBranch": "codex/sketch-radius-scalars",
-      "headSha": "61126535cc2f972494f361301355f77105e05671",
+      "headSha": "c59770a7ef64ed04ddc6bbaa45d1f9179c34d508",
       "baseBranch": "codex/consolidate-reader-research",
-      "baseSha": "c5409970f19a7e1c4943cb0d9beaef8bb055e874",
+      "baseSha": "8e49ef894292e2cd72b0330b5102bf74ee19831e",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T17:47:38Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T23:41:01Z"
     },
     {
       "number": 752,
@@ -3378,8 +3090,8 @@
       "baseSha": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T18:11:37Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:00:22Z"
     },
     {
       "number": 756,
@@ -3392,8 +3104,8 @@
       "baseSha": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T18:15:20Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:00:21Z"
     },
     {
       "number": 757,
@@ -3401,13 +3113,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/757",
       "author": "Stephen316",
       "headBranch": "codex/fork-gap-integration",
-      "headSha": "99f43feb2fe1bd7cc08ddc8e72787504e12c28f6",
+      "headSha": "defb372479db32dc6fae00e142dbf8ab4221fb6b",
       "baseBranch": "codex/sw-owner-evidence",
-      "baseSha": "40decc6437e01873b21a1342a61f29104698226b",
+      "baseSha": "c92d529d677b6d4c99babf5d75702736406c6b48",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T18:17:12Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T23:26:28Z"
     },
     {
       "number": 758,
@@ -3420,7 +3132,7 @@
       "baseSha": "218701b09e38ac8832d59273a0183dc17b3a5c55",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
+      "observedOn": "2026-12-25",
       "updatedAt": "2026-12-23T16:26:50Z"
     },
     {
@@ -3462,8 +3174,8 @@
       "baseSha": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T18:17:28Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:00:20Z"
     },
     {
       "number": 763,
@@ -3471,13 +3183,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/763",
       "author": "Stephen316",
       "headBranch": "codex/gap-tools-upstream",
-      "headSha": "ca835881b101162629661b5874f89badab42fa66",
+      "headSha": "08eb95038430693b8d9977c517dacdedcdab2adb",
       "baseBranch": "codex/fork-gap-integration",
-      "baseSha": "99f43feb2fe1bd7cc08ddc8e72787504e12c28f6",
+      "baseSha": "defb372479db32dc6fae00e142dbf8ab4221fb6b",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T21:37:11Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T23:32:49Z"
     },
     {
       "number": 764,
@@ -3490,8 +3202,8 @@
       "baseSha": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T21:36:53Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:00:20Z"
     },
     {
       "number": 765,
@@ -3499,23 +3211,293 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/765",
       "author": "jdharcourt",
       "headBranch": "fix/review-eligibility-20261224-2115",
-      "headSha": "5c650bcb3e92cf5d1ebca2b2d710ff3107e5c8b5",
+      "headSha": "550a3da09682f99c73edbb5a2c265c5bda993d6f",
+      "baseBranch": "main",
+      "baseSha": "33792c40b295b96203aa8bff2c460995d7cc0b28",
+      "state": "merged",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-25T00:01:01Z",
+      "mergedAt": "2026-12-25T00:00:59Z",
+      "mergeSha": "c987608ce0323c24e62552434e93b109dfd39fe1"
+    },
+    {
+      "number": 785,
+      "title": "feat(research): add offline workers for the remaining gap decisions",
+      "url": "https://github.com/TryUniCAD/Kit/pull/785",
+      "author": "Stephen316",
+      "headBranch": "codex/gap-decision-workers",
+      "headSha": "136f54b064e7c8b90c816babc77707c12caf3112",
+      "baseBranch": "codex/reader-stop-windows",
+      "baseSha": "1669ff8c1f3792775b4299c65a6d47816296b641",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-25T13:10:22Z"
+    },
+    {
+      "number": 784,
+      "title": "fix(research): repair the held SOLIDWORKS capture recipes",
+      "url": "https://github.com/TryUniCAD/Kit/pull/784",
+      "author": "Stephen316",
+      "headBranch": "codex/held-capture-recipes",
+      "headSha": "859762c7798e889424beee1a24c016591766794e",
+      "baseBranch": "codex/sw-owner-evidence",
+      "baseSha": "c92d529d677b6d4c99babf5d75702736406c6b48",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-25T13:15:36Z"
+    },
+    {
+      "number": 783,
+      "title": "docs(research): add the SOLIDWORKS part automation plan",
+      "url": "https://github.com/TryUniCAD/Kit/pull/783",
+      "author": "Stephen316",
+      "headBranch": "codex/solidworks-automation-plan",
+      "headSha": "9efbc8ce30b4b4a44d28b95c2db363a5ac3c123f",
+      "baseBranch": "main",
+      "baseSha": "33792c40b295b96203aa8bff2c460995d7cc0b28",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-25T00:04:19Z"
+    },
+    {
+      "number": 782,
+      "title": "research: validate the boss direction rule on 12 new captures",
+      "url": "https://github.com/TryUniCAD/Kit/pull/782",
+      "author": "Stephen316",
+      "headBranch": "codex/boss-direction-captures",
+      "headSha": "78907e5227d639f581b6b1892bf777ace4e2e16e",
+      "baseBranch": "codex/gap-tools-upstream",
+      "baseSha": "08eb95038430693b8d9977c517dacdedcdab2adb",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-25T13:23:00Z"
+    },
+    {
+      "number": 781,
+      "title": "fix(research): limit repeated repair runs for each recipe",
+      "url": "https://github.com/TryUniCAD/Kit/pull/781",
+      "author": "Stephen316",
+      "headBranch": "codex/repair-recipe-limit",
+      "headSha": "bfe16b90e861f4fa7f0c5734d801f5df079191fa",
+      "baseBranch": "codex/sw-owner-evidence",
+      "baseSha": "c92d529d677b6d4c99babf5d75702736406c6b48",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-25T00:07:27Z"
+    },
+    {
+      "number": 779,
+      "title": "fix(research): let the reader stop worker read intake parts",
+      "url": "https://github.com/TryUniCAD/Kit/pull/779",
+      "author": "Stephen316",
+      "headBranch": "codex/reader-stop-windows",
+      "headSha": "1669ff8c1f3792775b4299c65a6d47816296b641",
+      "baseBranch": "codex/gap-tools-upstream",
+      "baseSha": "08eb95038430693b8d9977c517dacdedcdab2adb",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-25T13:18:24Z"
+    },
+    {
+      "number": 778,
+      "title": "feat(research): record owned attachment diagnostics",
+      "url": "https://github.com/TryUniCAD/Kit/pull/778",
+      "author": "Stephen316",
+      "headBranch": "codex/attach-diagnostics",
+      "headSha": "78beff54a885a02d3eb34cb5c968287ab2ad72b8",
+      "baseBranch": "codex/sw-owner-evidence",
+      "baseSha": "c92d529d677b6d4c99babf5d75702736406c6b48",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T23:12:51Z"
+    },
+    {
+      "number": 776,
+      "title": "feat(research): owner evidence inference modules (part 4 of 5)",
+      "url": "https://github.com/TryUniCAD/Kit/pull/776",
+      "author": "Stephen316",
+      "headBranch": "codex/owner-evidence-part-4",
+      "headSha": "4bef36103ab99eb51152bb0e9b0b76ce1d10a8c0",
+      "baseBranch": "codex/owner-evidence-part-3",
+      "baseSha": "a34efd2f3c3fbe367981bea10e8275112dc6840b",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:47:07Z"
+    },
+    {
+      "number": 775,
+      "title": "feat(research): owner evidence tools and gotchas (part 3 of 5)",
+      "url": "https://github.com/TryUniCAD/Kit/pull/775",
+      "author": "Stephen316",
+      "headBranch": "codex/owner-evidence-part-3",
+      "headSha": "a34efd2f3c3fbe367981bea10e8275112dc6840b",
+      "baseBranch": "codex/owner-evidence-part-2",
+      "baseSha": "0ccfd17bc11a0587eba4de1287354d1b66aaba91",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:39:41Z"
+    },
+    {
+      "number": 774,
+      "title": "feat(research): owner evidence change records (part 2 of 5)",
+      "url": "https://github.com/TryUniCAD/Kit/pull/774",
+      "author": "Stephen316",
+      "headBranch": "codex/owner-evidence-part-2",
+      "headSha": "0ccfd17bc11a0587eba4de1287354d1b66aaba91",
+      "baseBranch": "codex/owner-evidence-part-1",
+      "baseSha": "4090dc307533d5b34f9e2a822f697241990d8707",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:37:12Z"
+    },
+    {
+      "number": 773,
+      "title": "feat(research): inference tests and research records (part 1 of 5)",
+      "url": "https://github.com/TryUniCAD/Kit/pull/773",
+      "author": "Stephen316",
+      "headBranch": "codex/owner-evidence-part-1",
+      "headSha": "4090dc307533d5b34f9e2a822f697241990d8707",
+      "baseBranch": "t3/research-stack-union",
+      "baseSha": "fd15462f593dbe1eebd61f9d9729064cd08c057a",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:44:57Z"
+    },
+    {
+      "number": 772,
+      "title": "feat(research): SOLIDWORKS capture programs in C# (part 7 of 8)",
+      "url": "https://github.com/TryUniCAD/Kit/pull/772",
+      "author": "Stephen316",
+      "headBranch": "codex/research-stack-part-7",
+      "headSha": "c0e5f305e5135178b7abed32f6dc7ed729185e97",
+      "baseBranch": "codex/research-stack-part-6",
+      "baseSha": "8decfe181d34d9f19d82ac1fd658707fc55d7471",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:35:11Z"
+    },
+    {
+      "number": 771,
+      "title": "feat(research): saved-edit evidence and remaining recipe drafts (part 6 of 8)",
+      "url": "https://github.com/TryUniCAD/Kit/pull/771",
+      "author": "Stephen316",
+      "headBranch": "codex/research-stack-part-6",
+      "headSha": "8decfe181d34d9f19d82ac1fd658707fc55d7471",
+      "baseBranch": "codex/research-stack-part-5",
+      "baseSha": "2e39ca2fea88cb0b8898ef21e89015c62be9f757",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:27:23Z"
+    },
+    {
+      "number": 770,
+      "title": "feat(research): recipe drafts and operations tools (part 5 of 8)",
+      "url": "https://github.com/TryUniCAD/Kit/pull/770",
+      "author": "Stephen316",
+      "headBranch": "codex/research-stack-part-5",
+      "headSha": "2e39ca2fea88cb0b8898ef21e89015c62be9f757",
+      "baseBranch": "codex/research-stack-part-4",
+      "baseSha": "18598316cdf3af193cccc01b8d4e4a4159f1ff39",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:17:53Z"
+    },
+    {
+      "number": 769,
+      "title": "feat(research): inference grid, capture and round-trip tools (part 4 of 8)",
+      "url": "https://github.com/TryUniCAD/Kit/pull/769",
+      "author": "Stephen316",
+      "headBranch": "codex/research-stack-part-4",
+      "headSha": "18598316cdf3af193cccc01b8d4e4a4159f1ff39",
+      "baseBranch": "codex/research-stack-part-3",
+      "baseSha": "8c40711ceaf636e46bd6fcbdcdef235962e42697",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:00:19Z"
+    },
+    {
+      "number": 768,
+      "title": "feat(research): research gotchas and acceptance evidence (part 3 of 8)",
+      "url": "https://github.com/TryUniCAD/Kit/pull/768",
+      "author": "Stephen316",
+      "headBranch": "codex/research-stack-part-3",
+      "headSha": "8c40711ceaf636e46bd6fcbdcdef235962e42697",
+      "baseBranch": "codex/research-stack-part-2",
+      "baseSha": "7d24ed041fe5c67b574a1261556a03c31fba3b65",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:02:50Z"
+    },
+    {
+      "number": 767,
+      "title": "feat(research): research change records and acceptance evidence (part 2 of 8)",
+      "url": "https://github.com/TryUniCAD/Kit/pull/767",
+      "author": "Stephen316",
+      "headBranch": "codex/research-stack-part-2",
+      "headSha": "7d24ed041fe5c67b574a1261556a03c31fba3b65",
+      "baseBranch": "codex/research-stack-part-1",
+      "baseSha": "7978163bce4d5a1b98ec6a6794584ff882092fce",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:05:43Z"
+    },
+    {
+      "number": 766,
+      "title": "feat(research): reader, investigator and inference code (part 1 of 8)",
+      "url": "https://github.com/TryUniCAD/Kit/pull/766",
+      "author": "Stephen316",
+      "headBranch": "codex/research-stack-part-1",
+      "headSha": "7978163bce4d5a1b98ec6a6794584ff882092fce",
       "baseBranch": "main",
       "baseSha": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-24",
-      "updatedAt": "2026-12-24T23:18:26Z"
+      "observedOn": "2026-12-25",
+      "updatedAt": "2026-12-24T22:12:52Z"
+    },
+    {
+      "number": 786,
+      "title": "feat(review): prepare ten concurrent reviewers and flag failed assessments",
+      "url": "https://github.com/TryUniCAD/Kit/pull/786",
+      "author": "jdharcourt",
+      "headBranch": "feat/review-capacity-ten-20261225-1314",
+      "headSha": "81a8e8453209b50ddce8391d1c6e30e1b946c0f2",
+      "baseBranch": "main",
+      "baseSha": "c987608ce0323c24e62552434e93b109dfd39fe1",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-25",
+      "observedAt": "2026-12-25T15:23:45Z",
+      "updatedAt": "2026-12-25T15:09:49Z"
     }
   ],
-  "ObservedAt": "2026-12-24T21:37:49Z",
+  "ObservedAt": "2026-12-25T13:25:19Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 508, 510, 513, 515,
     516, 589, 590, 591, 592, 593, 594, 595, 600, 611, 612, 749, 751, 755, 756,
-    757, 758, 762, 763, 764, 765
+    757, 758, 762, 763, 764, 766, 767, 768, 769, 770, 771, 772, 773, 774, 775,
+    776, 778, 779, 781, 782, 783, 784, 785, 786
   ],
-  "CurrentMainRevision": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
-  "IntegrationBase": "2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f",
-  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/2b51994f1f5ce8a9888e70b3d595e3d1c5ec8a9f/Documentation/Planning/PullRequests.json"
+  "CurrentMainRevision": "c987608ce0323c24e62552434e93b109dfd39fe1",
+  "IntegrationBase": "c987608ce0323c24e62552434e93b109dfd39fe1",
+  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/c987608ce0323c24e62552434e93b109dfd39fe1/Documentation/Planning/PullRequests.json"
 }
