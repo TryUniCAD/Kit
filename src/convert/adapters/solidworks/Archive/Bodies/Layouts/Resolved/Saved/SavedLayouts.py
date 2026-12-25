@@ -1,5 +1,8 @@
 from types import MappingProxyType
 
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Curves.HelixFields import (
+    KHelixFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.CurveSchemas import (
     KCurveSchemas,
 )
@@ -71,6 +74,7 @@ KSavedLayouts = MappingProxyType(
         **KDatumRefFields,
         **KSavedDatumFields,
         **KSavedCurveFields,
+        **KHelixFields,
         **KSavedExtrudeFields,
         **KSavedThreadFields,
     }
