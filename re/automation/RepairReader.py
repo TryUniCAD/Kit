@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 READER_CLASS = "reader structure"
-READER_BRANCH = "codex/sketch-radius-scalars"
+READER_BRANCH = "codex/reader-stop-fixes"
 EXPLANATIONS = "ReaderRepairExplanations.json"
 NATIVE = {".sldprt", ".sldasm", ".slddrw"}
 
