@@ -37,10 +37,10 @@ def commit(tree, message):
     return Git(tree, 'rev-parse', 'HEAD').stdout.strip()
 
 
-def edit(path, pattern, replacement):
+def edit(path, pattern, replacement, places=1):
     text = path.read_bytes().decode()
     changed, count = re.subn(pattern, lambda _: replacement, text)
-    require(count == 1, f'{path.name}: expected one place, found {count}')
+    require(count == places, f'{path.name}: expected {places} places, found {count}')
     path.write_bytes(changed.encode())
 
 
@@ -60,8 +60,7 @@ def readers(folder, revision):
     edit(tree / CORE / 'Adapter.py', r'ExtrusionEndCondition\.MID_PLANE', 'ExtrusionEndCondition.UP_TO_FIRST')
     wrong = commit(tree, 'map the code to another value')
     Git(tree, 'checkout', '--quiet', '--detach', revision)
-    edit(tree / CORE / 'Native.py', r'schema_code=Schema,\n        direction_code=EndData.direction_code if EndData else None,\n        termination_code=EndData.termination_code if EndData else None,\n        selection_offsets=\(\),',
-         'schema_code=Schema,\n        direction_code=None,\n        termination_code=None,\n        selection_offsets=(),')
+    edit(tree / CORE / 'Native.py', r'termination_code=EndData\.termination_code if EndData else None,', 'termination_code=None,', 2)
     return tree, dict(removed=removed, failing=failing, wrong=wrong, stale=commit(tree, 'decode the code differently'))
 
 
