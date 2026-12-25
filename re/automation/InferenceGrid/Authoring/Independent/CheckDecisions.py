@@ -20,7 +20,7 @@ from CheckGapSupervision import read, require, wait_for
 from CheckReaderStops import ledger
 from ExposureStore import ExposureStore
 from GapProgress import inputs
-from DecisionWorker import DECISIONS, Captures
+from DecisionWorker import BASELINES, DECISIONS, UNIT, Captures, controls, documented
 from Records import digest
 
 WORKER = HERE / 'DecisionWorker.py'
@@ -107,6 +107,24 @@ def refusals(args, root):
     else:
         raise ValueError('changed roster bytes were admitted')
     return len(trials) + 1
+
+
+def altered_controls(args, root):
+    """Take a recipe with every control, then lose its edit, unit and baseline parts one at a time."""
+    gate, api = Captures(root / 'Exposure.sqlite3', None, args.captures), documented()
+    recipe = next((name for name in sorted(gate.rows) if controls(gate, name, api)['status'] == 'complete'), None)
+    require(recipe is not None, 'no recipe in the roster has every control')
+    rows = gate.rows[recipe]
+    trials = (('one driving edit', lambda name: name.startswith('edit-'), lambda row: dict(row, sha256='0' * 64)),
+              ('unit change', lambda name: name == UNIT, lambda row: dict(row, file=str(root / 'absent' / Path(row['file']).name))),
+              ('two baseline saves', lambda name: name == BASELINES[0], lambda row: dict(row, file=str(root / 'holdout' / Path(row['file']).name))))
+    for lost, match, change in trials:
+        gate.kept.clear()
+        gate.rows[recipe] = [change(row) if match(gate.save(row)) else row for row in rows]
+        found = controls(gate, recipe, api)
+        require(found['status'] != 'complete' and found['missing'] == [lost] and found['refused_saves'],
+                f'a lost control was counted as retained: {lost}: ' + json.dumps(found)[:600])
+    return recipe, len(trials)
 
 
 def main():
@@ -206,6 +224,8 @@ def main():
             'the draft is missing or invents a value: ' + result['reason'])
     ok('a record no recipe or program can author gave a documented draft with open arguments, marked not run')
     ok(f'the roster gate refused {refusals(args, root)} bad rows, all but the changed bytes before any open')
+    recipe, lost = altered_controls(args, root)
+    ok(f'{recipe} was complete, and each of {lost} lost, changed or reserved controls was reported missing')
     require(not subprocess.check_output(['git', '-C', str(args.reader_root), 'status', '--porcelain'], encoding='utf-8').strip(), 'the reader checkout changed')
     ok('the pinned reader is unchanged')
     print(json.dumps({'result': 'PASS', 'passed': len(passed), 'platform': sys.platform, 'native_acceptance': 'not_established'}, indent=2))

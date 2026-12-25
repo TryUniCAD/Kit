@@ -56,6 +56,8 @@ Repeat the array for `identify_class`, `incomplete_controls` and `missing_primit
 - `--captures` names a training-only capture roster and may be repeated. Each part's
   name, corpus, exposure and path are checked before it is opened, and its hash after.
   Without a roster the worker has no retained saves to compare.
+  A save counts as a control only when its part passes the same gate and hash check.
+  Refused parts are listed under `refused_saves` with the reason.
 - `--exposure-store DB` refuses parts that a reservation store holds.
 - `--saves N` sets how many retained saves are compared for each recipe. The default is 8.
 
@@ -65,9 +67,10 @@ The queue pins the worker and the roster file, so a change to either repeats the
 
 On Windows with reader `1a79a30326a9d241f4a913b9d3ac23ccf77114a8`:
 
-- `CheckDecisions.py` passed 12 of 12. It kills a worker, refuses reserved parts
+- `CheckDecisions.py` passed 13 of 13. It kills a worker, refuses reserved parts
   before they are opened, interrupts publication, repeats each report, exercises a
-  draft and feeds six bad roster rows.
+  draft and feeds six bad roster rows. It also changes, removes and reserves the
+  edit, unit and baseline parts of a complete recipe. Each one was reported missing.
 - All 16 queued gaps ran through `GapProgress.py` on a copy of the live queue: 14
   `completed`, 2 `waiting_evidence`, one attempt each. Repeated queue runs gave
   byte-identical reports.

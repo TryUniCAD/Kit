@@ -39,7 +39,7 @@ class Captures(Gate):
     """Admit training saves listed by a capture roster, next to the intake copies the inherited gate admits."""
     def __init__(self, store, intake, rosters):
         super().__init__(store, intake)
-        self.rows, self.refused, self.pins = {}, [], {}
+        self.rows, self.refused, self.pins, self.kept = {}, [], {}, {}
         for path in rosters:
             raw = path.read_bytes()
             self.pins[str(path)] = TypedStops.digest(raw)
@@ -72,6 +72,22 @@ class Captures(Gate):
         require(TypedStops.hashlib.sha1(b'blob %d\0' % len(raw) + raw).hexdigest() not in self.reserved_blobs(),
                 'a reserved repository part has the same bytes')
         return raw
+
+    def retained(self, recipe):
+        """Return the save names with a verified part, and why the listed parts of every other name were refused."""
+        if recipe not in self.kept:
+            kept, refused = set(), []
+            for row in self.rows.get(recipe, ()):
+                name = self.save(row)
+                if name in kept:
+                    continue
+                try:
+                    self.capture(row)
+                    kept.add(name)
+                except FAILURES as error:
+                    refused.append({'save': name, 'sha256': row['sha256'], 'reason': str(error)[:200]})
+            self.kept[recipe] = sorted(kept), [row for row in refused if row['save'] not in kept]
+        return self.kept[recipe]
 
     def measured(self, recipe):
         """Return the healthy feature types and measured values recorded beside the first save of a recipe."""
@@ -330,12 +346,12 @@ def controls(gate, recipe, api):
     program = case['options']['program']
     measured, pin = gate.measured(recipe)
     kind = native_type(measured, target_name(case)) or program['operation'].get('type')
-    kept = sorted({gate.save(row) for row in gate.rows.get(recipe, ())})
+    kept, refused = gate.retained(recipe)
     edits = [{'parameter': e['parameter'], 'value': e['value'], 'owner': program['bindings'].get(e['parameter'], {}).get('owner')}
              for e in program['edits']]
     variants = [v['name'] for v in program['variants']]
     result = {'recipe': recipe, 'native_type': kind, 'target': target_name(case), 'measurement_sha256': pin,
-              'program': {'edits': edits, 'variants': variants}, 'retained_saves': kept}
+              'program': {'edits': edits, 'variants': variants}, 'retained_saves': kept, 'refused_saves': refused}
     missing = [name for name, there in (('two baseline saves', set(BASELINES) <= set(kept)), ('one driving edit', any(s.startswith('edit-') for s in kept)),
                                         ('unit change', UNIT in kept)) if not there]
     result['missing'] = missing
