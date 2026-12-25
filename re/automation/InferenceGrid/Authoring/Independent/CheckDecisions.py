@@ -1,0 +1,224 @@
+# SPDX-License-Identifier: MIT
+"""Run the decision worker through the real queue, kill it, refuse reserved parts before opening them and repeat its reports."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import copy
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import runpy
+import signal
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[4]
+sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
+from CheckGapProgress import write
+from CheckGapSupervision import read, require, wait_for
+from CheckReaderStops import ledger
+from ExposureStore import ExposureStore
+from GapProgress import inputs
+from DecisionWorker import DECISIONS, Captures
+from Records import digest
+
+WORKER = HERE / 'DecisionWorker.py'
+REPORTS = ('Decision.json', 'Decision.md')
+
+
+def fixture(root, ranking, selection, intake):
+    """Queue one gap to kill, one whose parts are all reserved, one of each decision, and one no recipe can author."""
+    pairs = [(d, g) for d, g in zip(selection['decisions'], ranking['ranked']) if d['decision'] in DECISIONS and g['usable_sources']]
+    by_kind = {kind: min((p for p in pairs if p[0]['decision'] == kind), key=lambda p: (len(p[1]['usable_sources']), p[1]['gap']), default=None)
+               for kind in DECISIONS}
+    require(all(by_kind.values()), 'the ranking lacks a usable gap for: ' + ', '.join(k for k, v in by_kind.items() if v is None))
+    pins = {pin for d, g in by_kind.values() for pin in g['sources']}
+    spare = next((p for p in pairs if not pins & set(p[1]['sources'])), None)
+    require(spare is not None, 'the ranking lacks a gap with parts of its own to reserve')
+    killed = copy.deepcopy(by_kind['missing_primitive'])
+    unknown = copy.deepcopy(by_kind['missing_primitive'])
+    for index, pair in enumerate((killed, unknown)):
+        for item in pair:
+            item['gap'] = sha256(f'decision-check-{index}'.encode()).hexdigest()[:16]
+    for item in unknown:
+        item['owner'] = dict(item['owner'], native_type='Rib', native_class=None)
+    chosen = [killed, spare, *by_kind.values(), unknown]
+    parts = {pin: dict(part, paths=[str(intake / 'Parts' / (pin + '.SLDPRT'))]) for pin, part in ranking['parts'].items()}
+    write(root / 'Ranking.json', dict(ranking, ranked=[g for _, g in chosen], parts=parts))
+    write(root / 'Selection.json', dict(selection, decisions=[d for d, _ in chosen], batches={},
+                                        ranking_sha256=sha256((root / 'Ranking.json').read_bytes()).hexdigest()))
+    return chosen
+
+
+def guarded_worker(mode, *options):
+    blocked = set() if mode == 'interrupt' else set(read(Path(mode)))
+    def guard(event, args):
+        if event != 'open' or not isinstance(args[0], (str, bytes, os.PathLike)):
+            return
+        path = Path(os.fsdecode(args[0]))
+        if str(path) in blocked:
+            raise AssertionError('check intercepted a forbidden part open: ' + str(path))
+        if mode == 'interrupt' and path.name == 'Decision.md':
+            os._exit(97)
+    sys.addaudithook(guard)
+    sys.argv = [str(WORKER), *options]
+    runpy.run_path(str(WORKER), run_name='__main__')
+
+
+def command(args, output, guard=None, captures=True, exposure=None):
+    flags = [sys.executable, '-X', 'utf8', '-B']
+    argv = [*flags, str(Path(__file__).resolve()), '--guard-worker', str(guard)] if guard else [*flags, str(WORKER)]
+    argv += ['--reader-root', str(args.reader_root), '--reader-revision', args.reader_revision, '--output', str(output), '--intake', str(args.intake)]
+    argv += [v for path in args.captures if captures for v in ('--captures', str(path))]
+    return argv + (['--exposure-store', str(exposure)] if exposure else [])
+
+
+def refusals(args, root):
+    """Offer the roster gate rows it must refuse, with every part open intercepted."""
+    good = next(row for path in args.captures for row in read(path)['roster'] if row['scope'] == 'parent_audit' and 'revolve' not in row['file'])
+    gate = Captures(root / 'Exposure.sqlite3', None, args.captures)
+    held = next(iter(gate.reserved['hashes']))
+    exposed = read(root / 'Reserved.json')[0]
+    trials = (('path names a reserved set', dict(good, recipe='revolve-thin')),
+              ('path names a reserved set', dict(good, file=str(Path(good['file']).with_name('holdout.SLDPRT')))),
+              ('corpus marks it holdout or quarantine', dict(good, sha256=held)),
+              ('exposure store reserves it', dict(good, sha256=Path(exposed).stem)),
+              ('not a regular part file', dict(good, file=str(Path(good['file']).parent / '..' / Path(good['file']).parent.name / Path(good['file']).name))))
+    armed = [True]
+    def guard(event, arguments):
+        if armed and event == 'open' and str(arguments[0]).lower().endswith('.sldprt'):
+            raise AssertionError('a refused roster part was opened: ' + str(arguments[0]))
+    sys.addaudithook(guard)
+    try:
+        for why, row in trials:
+            try:
+                gate.capture(row)
+            except ValueError as error:
+                require(why in str(error), f'expected "{why}", got "{error}"')
+            else:
+                raise ValueError('the roster gate admitted a row it must refuse: ' + why)
+    finally:
+        armed.clear()
+    try:
+        gate.capture(dict(good, sha256='0' * 64))
+    except ValueError as error:
+        require('differ from the roster hash' in str(error), str(error))
+    else:
+        raise ValueError('changed roster bytes were admitted')
+    return len(trials) + 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('--reader-root', type=Path, required=True)
+    parser.add_argument('--reader-revision', required=True)
+    parser.add_argument('--ranking', type=Path, required=True)
+    parser.add_argument('--selection', type=Path, required=True)
+    parser.add_argument('--intake', type=Path, required=True)
+    parser.add_argument('--captures', type=Path, action='append', required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    root, args.intake = args.output.resolve(), args.intake.resolve(strict=True)
+    root.mkdir(parents=True, exist_ok=False)
+    chosen = fixture(root, read(args.ranking), read(args.selection), args.intake)
+    store, reserved = root / 'store', sorted(chosen[1][1]['usable_sources'])
+    exposure = ExposureStore(str(root / 'Exposure.sqlite3'))
+    exposure.Reserve('decision-check', ['archive:' + pin for pin in reserved], 'validation:decision-check')
+    exposure.close()
+    write(root / 'Reserved.json', [str(args.intake / 'Parts' / (pin + '.SLDPRT')) for pin in reserved])
+    argv = command(args, root / 'reports', root / 'Reserved.json', exposure=root / 'Exposure.sqlite3')
+    (root / 'guard').mkdir()
+    write(root / 'Gap.json', {'selection': str(root / 'Selection.json'), 'ranking': str(root / 'Ranking.json'), 'store': str(store),
+                              'stop_marker': str(root / 'guard' / 'Stop.json'), 'timeout_seconds': 1200, 'workers': dict.fromkeys(DECISIONS, argv)})
+    items = inputs(root / 'Gap.json')[2]
+    passed = []
+    def ok(message):
+        passed.append(message)
+        print(message, flush=True)
+    wake = [sys.executable, '-X', 'utf8', '-B', str(HERE / 'GapProgress.py'), '--config', str(root / 'Gap.json'), 'wake']
+
+    process = subprocess.Popen(wake, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding='utf-8')
+    def running():
+        session = ledger(store)[1]
+        return session if session and session[0] == items[0]['id'] else None
+    _, victim = wait_for(running, 'the first decision did not start', 120)
+    os.kill(victim, signal.SIGTERM if sys.platform == 'win32' else signal.SIGKILL)
+    process.communicate(timeout=120)
+    def direct(index, result, argv):
+        item = items[index]
+        env = dict(os.environ, GAP_JOB=item['id'], GAP_INDEX=str(item['rank']), GAP_PHASE='', GAP_WORKER=item['identity']['worker'] or '', GAP_RULE_KEY='',
+                   GAP_RERUN='', GAP_SELECTION=str(root / 'Selection.json'), GAP_RANKING=str(root / 'Ranking.json'), GAP_RESULT=str(root / result))
+        return subprocess.run(argv, env=env, capture_output=True, encoding='utf-8', timeout=1200)
+    def interrupted():
+        return (direct(2, 'interrupted.json', command(args, root / 'interrupted', 'interrupt')), sorted((root / 'interrupted').glob('gap-*')),
+                sorted((root / 'interrupted').glob('.pending-*/Decision.json')), direct(2, 'resumed.json', command(args, root / 'interrupted')))
+    # These runs do not touch the queue, so they share its waiting time.
+    pool = ThreadPoolExecutor(3)
+    repeats = [pool.submit(direct, index, f'repeat-{index}.json', command(args, root / 'repeat')) for index in range(2, 6)]
+    stopped = pool.submit(interrupted)
+    bare = pool.submit(direct, 6, 'bare.json', command(args, root / 'bare', captures=False))
+    for _ in items:
+        finished = subprocess.run(wake, capture_output=True, encoding='utf-8', timeout=1200)
+        require(finished.returncode == 0, 'wake failed: ' + finished.stderr[-1500:])
+        if all(ledger(store)[0].get(item['id'], ('queued',))[0] not in ('queued', 'running') for item in items):
+            break
+    jobs = ledger(store)[0]
+    require(set(jobs) == {item['id'] for item in items} and all(row[1] == 1 for row in jobs.values()), 'a job was lost or ran twice: ' + json.dumps(jobs))
+    require(jobs[items[0]['id']][0] == 'waiting_evidence' and not (root / 'reports' / items[0]['id'][:24]).exists(), 'the killed worker was not held')
+    ok('worker killed during a decision: the job was held with no report, and the queue went on')
+    state, _, reason = jobs[items[1]['id']]
+    require(state == 'waiting_evidence' and 'exposure store reserves it' in reason and 'intercepted' not in reason, 'reserved gap was not refused: ' + reason)
+    ok(f'a gap whose {len(reserved)} usable part(s) are reserved was refused before any open')
+
+    reports = {}
+    for item, (_, gap) in zip(items[2:], chosen[2:]):
+        state, _, reason = jobs[item['id']]
+        folder = root / 'reports' / item['id'][:24]
+        require(folder.is_dir() and 'The gap stays open' in reason, item['decision'] + ' wrote no report: ' + reason)
+        report = reports[item['id']] = read(folder / 'Decision.json')
+        require(state == ('waiting_evidence' if report['status'] == 'unresolved' else 'completed'), 'outcome differs from the report: ' + reason)
+        require(report['gap'] == gap['gap'] and report['gap_status'] == 'open' and report['capture_authorized'] is False
+                and report['native_acceptance'] == 'not_established', 'the report claims too much')
+        for request in [c['request'] for c in report['finding'].get('controls', [report['finding']]) if c.get('request')] + [
+                report['finding'][k] for k in ('draft',) if report['finding'].get(k)]:
+            body = {k: v for k, v in request.items() if k != 'request_sha256'}
+            require(request['native_run'] == 'not_run' and request['capture_authorized'] is False and digest(body) == request['request_sha256'],
+                    'a request is not frozen or claims a native run')
+        ok(f"{item['decision']}: {report['status']}; {report['summary'][:180]}")
+    require(reports[items[-1]['id']]['decision'] == 'missing_primitive', 'the last fixture gap must be the altered owner')
+
+    for run in (*(r.result() for r in repeats), bare.result()):
+        require(run.returncode == 0, 'direct run failed: ' + run.stderr[-1500:])
+    for item in items[2:6]:
+        first, again = (root / name / item['id'][:24] for name in ('reports', 'repeat'))
+        require(all((first / n).read_bytes() == (again / n).read_bytes() for n in REPORTS), item['decision'] + ' reports differ when repeated')
+    ok('each decision run again gave byte-identical JSON and Markdown reports')
+
+    first, published, pending, resumed = stopped.result()
+    require(first.returncode == 97 and not published and pending and resumed.returncode == 0
+            and (root / 'interrupted' / items[2]['id'][:24]).is_dir(), 'an interrupted report was published or could not be repeated: ' + resumed.stderr[-800:])
+    ok('a worker stopped between its two report files published nothing, and the same output then completed')
+    result = read(root / 'bare.json')
+    drafted = read(root / 'bare' / items[6]['id'][:24] / 'Decision.json')
+    require(result['outcome'] == 'completed' and drafted['status'] == 'draft' and drafted['finding']['draft']['member'].startswith('InsertRib')
+            and drafted['finding']['draft']['native_run'] == 'not_run' and all(v['value'] is None for v in drafted['finding']['draft']['arguments'].values()),
+            'the draft is missing or invents a value: ' + result['reason'])
+    ok('a record no recipe or program can author gave a documented draft with open arguments, marked not run')
+    ok(f'the roster gate refused {refusals(args, root)} bad rows, all but the changed bytes before any open')
+    require(not subprocess.check_output(['git', '-C', str(args.reader_root), 'status', '--porcelain'], encoding='utf-8').strip(), 'the reader checkout changed')
+    ok('the pinned reader is unchanged')
+    print(json.dumps({'result': 'PASS', 'passed': len(passed), 'platform': sys.platform, 'native_acceptance': 'not_established'}, indent=2))
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[1] == '--guard-worker':
+        guarded_worker(*sys.argv[2:])
+        sys.exit(0)
+    try:
+        main()
+    except Exception as error:
+        import traceback
+        traceback.print_exc()
+        print(json.dumps({'result': 'FAIL', 'error': str(error)[:2000]}), file=sys.stderr)
+        sys.exit(1)
