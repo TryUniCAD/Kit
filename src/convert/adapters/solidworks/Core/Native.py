@@ -43,6 +43,7 @@ from convert.adapters.solidworks.Core.NativeDimension import (
 )
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker as NativeMarker
 from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
+from convert.adapters.solidworks.Core.SketchPattern import SketchPattern
 from convert.adapters.solidworks.Core.ConstructionLines import ReadGuideLines
 from convert.adapters.solidworks.Core.CurvePoints import CurvePoints
 from convert.adapters.solidworks.Core.CountedPoints import (
@@ -1192,6 +1193,8 @@ class NativeSketch:
     TypedLines: LineLoop | None = None
     TypedFrame: Transform | None = None
     FaceOwner: int | None = None
+    Relations: tuple[tuple[int, tuple[int, ...]], ...] | None = None
+    CircularPatterns: tuple[SketchPattern, ...] = ()
 
 
 # this definition exists because focused behavior needs one stable owner

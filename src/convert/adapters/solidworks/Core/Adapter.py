@@ -3150,6 +3150,39 @@ def ClosedSketch(Sketch: NativeSketch) -> tuple[tuple[str, ...], ...]:
     return tuple(ClosedProfiles)
 
 
+# a complete relation list also proves which relations a sketch does not hold
+def RelationA(
+    Sketch: NativeSketch, MarkerEntities: Mapping[int, str]
+) -> Mapping[str, object]:
+    if Sketch.Relations is None or any(
+        Index not in MarkerEntities
+        for _, Operands in Sketch.Relations
+        for Index in Operands
+    ):
+        return {}
+    return {
+        "native_relations": tuple(
+            FrozenMapping(
+                {
+                    "type": RelationType,
+                    "entity_ids": tuple(MarkerEntities[Index] for Index in Operands),
+                }
+            )
+            for RelationType, Operands in Sketch.Relations
+        ),
+        "native_circular_patterns": tuple(
+            FrozenMapping(
+                {
+                    "type": Pattern.RelationType,
+                    "count": Pattern.Count,
+                    "centre_mm": Sketch.markers[Pattern.CentreMarker].coordinates_mm,
+                }
+            )
+            for Pattern in Sketch.CircularPatterns
+        ),
+    }
+
+
 # this definition exists because focused behavior needs one stable owner
 def SketchA(Sketch: NativeSketch, ParamIds: set[str]) -> SketchData:
     if Sketch.TypedLines is not None:
@@ -3206,6 +3239,7 @@ def SketchA(Sketch: NativeSketch, ParamIds: set[str]) -> SketchData:
                 "support_plane_native_id": Sketch.support_plane_id,
                 "support_plane_source": Sketch.support_source,
                 "unframed_support_plane_native_id": Sketch.unframed_support_plane_id,
+                **RelationA(Sketch, MarkerEntities),
             }
         ),
     )
@@ -4152,7 +4186,8 @@ def BodyRefs(
         for OwnerId, Value in Stamps.items()
         if len(Value) == 1
     )
-    if all(LeftStamp[1] < Right[1] for LeftStamp, Right in zip(Single, Single[1:])):
+    # stamps count whole seconds so features made in one second share a stamp
+    if all(LeftStamp[1] <= Right[1] for LeftStamp, Right in zip(Single, Single[1:])):
         Found.extend(OwnerId for _, _, OwnerId in Single)
     return [
         OwnerId

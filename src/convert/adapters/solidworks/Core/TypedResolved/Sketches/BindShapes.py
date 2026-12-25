@@ -143,7 +143,7 @@ def BindSpatial(
         ):
             raise ValueError("the spatial sketch holds an unsupported curve")
         if StateFlags & KHelperFlag:
-            Markers.append(Marker)
+            Markers.append(Replace(Marker, semantic="helper", endpoint_indices=None))
             continue
         Start, EndValue = Marker.endpoint_indices
         if max(Start, EndValue) >= len(Metres):
