@@ -89,7 +89,16 @@ def refusals(args, root):
     gate = Captures(root / 'Exposure.sqlite3', None, args.captures)
     held = next(iter(gate.reserved['hashes']))
     exposed = read(root / 'Reserved.json')[0]
+    changed = root / 'changed' / Path(good['file']).name
+    changed.parent.mkdir()
+    beside = changed.with_name('measurements.json')
+    beside.write_bytes(Path(good['file']).with_name('measurements.json').read_bytes())
+    # The gate must refuse another part under a false roster hash without reading it.
+    changed.write_bytes(b'another part')
+    changed.with_name('neutral.SLDPRT').write_bytes(b'another part')
     trials = (('path names a reserved set', dict(good, recipe='revolve-thin')),
+              ('its size differs', dict(good, file=str(changed))),
+              ('do not show that', dict(good, file=str(changed.with_name('neutral.SLDPRT')))),
               ('path names a reserved set', dict(good, file=str(Path(good['file']).with_name('holdout.SLDPRT')))),
               ('corpus marks it holdout or quarantine', dict(good, sha256=held)),
               ('exposure store reserves it', dict(good, sha256=Path(exposed).stem)),
@@ -109,11 +118,7 @@ def refusals(args, root):
                 raise ValueError('the roster gate admitted a row it must refuse: ' + why)
     finally:
         armed.clear()
-    changed = root / 'changed' / Path(good['file']).name
-    changed.parent.mkdir()
-    changed.write_bytes(b'changed')
-    beside = changed.with_name('measurements.json')
-    beside.write_bytes(Path(good['file']).with_name('measurements.json').read_bytes())
+    changed.write_bytes(bytes(Path(good['file']).stat().st_size))
     for why, row in (('differ from the roster hash', dict(good, file=str(changed))),
                      ('do not show that', dict(good, sha256='0' * 64)), ('do not show that', dict(good, recipe='plane-angle'))):
         try:
@@ -243,7 +248,7 @@ def pinned_tools(root):
     folder.mkdir()
     save, beside, roster = folder / 'recipe-solidworks-baseline-a.SLDPRT', folder / 'measurements.json', folder / 'Manifest.json'
     part = b'first'
-    note = json.dumps({'configured_case': {'recipe': 'recipe'}, 'saves': [{'sha256': sha256(part).hexdigest()}]}).encode()
+    note = json.dumps({'configured_case': {'recipe': 'recipe'}, 'saves': [{'file': save.name, 'sha256': sha256(part).hexdigest(), 'size_bytes': len(part)}]}).encode()
     row = {'file': str(save), 'sha256': sha256(part).hexdigest(), 'measurement': sha256(note).hexdigest(), 'recipe': 'recipe',
            'scope': 'parent_audit', 'role': 'baseline'}
     write(roster, {'training_only': True, 'qualification': False, 'roster': [row]})

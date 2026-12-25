@@ -62,18 +62,21 @@ class Captures(Gate):
         self.admit_pin(row['sha256'])
 
     def capture(self, row):
-        """Return the verified bytes of one roster save. Every name and hash check precedes the open."""
+        """Return the verified bytes of one roster save. Every check but that of the bytes themselves precedes the open."""
         self.permitted(row)
         path, pin = Path(row['file']), row['sha256']
         raw = self.measurement(row)
         require(raw is not None, 'no measurements with the roster hash lie beside the save')
         authored = json.loads(raw)
-        require(authored['configured_case']['recipe'] == row['recipe'] and pin in {save['sha256'] for save in authored['saves']},
-                f"its measurements do not show that {row['recipe']} authored it")
+        saved = next((save for save in authored['saves'] if save['sha256'] == pin and save['file'] == path.name), None)
+        require(authored['configured_case']['recipe'] == row['recipe'] and saved, f"its measurements do not show that {row['recipe']} authored it")
         copy = self.intake / 'Parts' / (pin + '.SLDPRT') if self.intake else None
-        if copy is not None and copy.is_file():
+        copied = copy is not None and copy.is_file()
+        path = copy if copied else path
+        # Another part placed under this name is refused by its size, so its bytes stay unread.
+        require(path.stat().st_size == saved['size_bytes'], 'its size differs from the authored save')
+        if copied:
             self.admit(pin, copy)
-            path = copy
         require(path.is_absolute() and path.suffix.lower() == '.sldprt' and path.resolve(strict=True) == path
                 and stat.S_ISREG(path.lstat().st_mode), 'not a regular part file at its canonical path')
         raw = path.read_bytes()

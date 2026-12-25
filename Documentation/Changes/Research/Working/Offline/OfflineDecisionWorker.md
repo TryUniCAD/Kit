@@ -62,7 +62,7 @@ Repeat the array for `identify_class`, `incomplete_controls` and `missing_primit
   A save counts as a control only when its part passes the same gate and hash check.
   The same bytes under two names count as one save.
 - The measurements beside a save must carry the roster hash, name the same recipe and list
-  the hash of the save. A roster row with the wrong recipe is refused. A live record is
+  the file name, size and hash of the save. Name and size are compared before the open. A roster row with the wrong recipe is refused. A live record is
   matched to a recipe only through a save that passes, and never when two recipes hold it.
   Every live record of a gap needs such a match. A shared class alone leaves the gap undecided.
   Refused parts are listed under `refused_saves` with the reason.
@@ -86,7 +86,7 @@ On Windows with reader `1a79a30326a9d241f4a913b9d3ac23ccf77114a8`:
 
 - `CheckDecisions.py` passed 16 of 16. It kills a worker, refuses reserved parts
   before they are opened, interrupts publication, repeats each report, exercises a
-  draft and feeds eight bad roster rows. It also changes, removes and reserves the
+  draft and feeds ten bad roster rows. It also changes, removes and reserves the
   edit, unit and baseline parts of a complete recipe. Each one was reported missing.
   A reader field absent from one record, and one unmatched record in a gap, both stay undecided.
   A seed sketch edit of `mirror-body` does not count as an edit of the mirror.
