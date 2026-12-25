@@ -1,0 +1,73 @@
+# Send gaps to the repair dispatcher
+
+The offline gap supervisor can now send an eligible gap to the existing repair
+dispatcher and return the result to the same gap. It is off by default.
+
+## Behavior
+
+`SuperviseResearch.py` starts `GapModelRepair.py` when its settings contain
+`gap_repairs`. Each pass handles at most one gap:
+
+1. It exports a ticket with `GapRepairLink.py`.
+2. It runs `RepairDispatch.py --once` for one attempt.
+3. It collects the result into the gap's `repair-result.json`. `GapProgress.json`
+   shows that result with the gap, and the gap stays open.
+
+- One gap and evidence state gets one ticket. A restart, a repeated wake or a changed
+  worker does not create another.
+- A result does not approve itself. The dispatcher's checks decide, and an accepted
+  repair still needs a replay on the original parts.
+- A pass starts nothing while the gap stop marker, the registry's `PauseRepairs.json`
+  or a provider retry hold exists. The stop marker also ends a running repair.
+- A recipe is held after 16 runs, counted over the registry and all gap repairs.
+- Each attempt charges two calls before it starts, because the provider script can try
+  a second model. The charge becomes the recorded number of calls when the run
+  ends. It stays at two when that number is unknown.
+- After a pass that sent a gap, the next one follows at once. Otherwise the supervisor
+  waits 30 minutes.
+
+`Store/GapRepairs.json` lists each gap with its state, reason and ticket, and the calls
+charged against the budget.
+
+`GapRepairLink.py` had two defects, which are fixed here:
+
+- It refused its own ticket after the current dispatcher had run, because that
+  dispatcher also writes `RecipeRuns.json`.
+- It accepted reserved recipes whose names hold no reserved word, such as
+  `parabola-focus-7`. `--reserved` now names a list of them.
+
+## Configuration
+
+Write a settings file with absolute paths:
+
+```json
+{
+  "gap_config": "GAP_CONFIG",
+  "registry_config": "REGISTRY_CONFIG",
+  "repo": "CHECKOUT_WITH_THE_OWNER_REVISION",
+  "worktrees": "EMPTY_WORK_FOLDER",
+  "dispatcher": ["PYTHON", "-B", "REPAIR_CHECKOUT/re/automation/RepairDispatch.py"],
+  "agent_command": ["PYTHON", "-I", "-B", "PROVIDER_SCRIPT"],
+  "reserved": "RESERVED_RECIPES.json",
+  "max_calls": 4
+}
+```
+
+Then add `"gap_repairs": {"config": "SETTINGS_FILE", "sha256": "SETTINGS_SHA256"}` to
+the supervisor settings and restart the supervisor. The dispatcher must come from a
+revision that has the recipe limit and [usage records](https://github.com/TryUniCAD/Kit/blob/codex/repair-usage-records/Documentation/Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RepairUsageRecords.md).
+Remove `gap_repairs` to turn it off.
+
+## Verification
+
+`CheckGapModelRepair.py` passes on Windows with the real dispatcher, a small fixture
+reader and a fake provider. No model was called.
+
+## Limitations
+
+- On 25 December 2026, none of the 25 live reader gaps could become a ticket. Their
+  parts are intake copies that Git does not track, and no registry recipe has all of
+  its captures inside one gap's sources. The link refuses both on purpose.
+- The registry dispatcher does not count gap repairs against its own recipe limit.
+- A gap that already has a ticket keeps it when a changed worker gives the gap a new
+  job. The old result then stays with the old job.
