@@ -64,6 +64,7 @@ Repeat the array for `identify_class`, `incomplete_controls` and `missing_primit
 - The measurements beside a save must carry the roster hash, name the same recipe and list
   the hash of the save. A roster row with the wrong recipe is refused. A live record is
   matched to a recipe only through a save that passes, and never when two recipes hold it.
+  Every live record of a gap needs such a match. A shared class alone leaves the gap undecided.
   Refused parts are listed under `refused_saves` with the reason.
 - `--exposure-store DB` refuses parts that a reservation store holds.
 - `--saves N` sets how many retained saves are compared for each recipe. The default is 8.

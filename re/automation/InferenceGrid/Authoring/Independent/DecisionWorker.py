@@ -597,8 +597,7 @@ def primitive(gate, records, decision, args, api):
             (targets if role == 'target' else supports).add(recipe)
         rows.append(item)
     finding = {'records': rows}
-    known = {row['native_class'] for row in rows if row['role'] == 'target'} - {None}
-    uncovered = [row for row in rows if row['role'] is None and row['native_class'] not in known]
+    uncovered = [row for row in rows if row['role'] is None]
     if (supports or targets) and uncovered:
         finding['matched_recipes'] = sorted(supports | targets)
         return finding, 'unresolved', (f"{len(uncovered)} of {len(rows)} live record(s) match no retained save, so {', '.join(finding['matched_recipes'])} "
@@ -641,9 +640,11 @@ def primitive(gate, records, decision, args, api):
     if len(candidates) > 1:
         finding['comparison'] = compare(gate, candidates, args.saves)
     lacking = [c['recipe'] for c in finding['controls'] if c['status'] != 'complete']
-    how = 'identical retained saves' if targets else 'the same recovered class'
-    reason = f"existing recipe(s) {', '.join(sorted(targets) or candidates)} author this record, shown by {how}"
-    others = sorted(set(candidates) - targets) if targets else []
+    if not targets:
+        return finding, 'unresolved', (f"{', '.join(candidates)} author(s) the same recovered class, but a class does not show which recipe made "
+                                       'this record; it needs a verified save that holds the record')
+    reason = f"existing recipe(s) {', '.join(sorted(targets))} author this record, shown by identical retained saves"
+    others = sorted(set(candidates) - targets)
     if others:
         reason += f"; {', '.join(others)} author(s) the same native type"
     if len(candidates) > 1:

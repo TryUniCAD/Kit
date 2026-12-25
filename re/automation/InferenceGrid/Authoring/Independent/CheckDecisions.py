@@ -194,6 +194,12 @@ def partial_evidence(args, root):
     require(primitive(gate, [matched], decision, args, api)[1] == 'resolved', 'a matched supporting record was not resolved')
     status, reason = primitive(gate, [matched, ('0' * 64, *matched[1:])], decision, args, api)[1:]
     require(status == 'unresolved' and '1 of 2' in reason, 'one supporting record resolved a gap with an unmatched record: ' + reason)
+    whole = (row['sha256'], None, None, target)
+    require(primitive(gate, [whole], decision, args, api)[1] == 'resolved', 'a matched target record was not resolved')
+    status, reason = primitive(gate, [whole, ('0' * 64, *whole[1:])], decision, args, api)[1:]
+    require(status == 'unresolved' and '1 of 2' in reason, 'a record with only the class of a matched target was resolved: ' + reason)
+    status, reason = primitive(gate, [('0' * 64, *whole[1:])], decision, args, api)[1:]
+    require(status == 'unresolved' and 'same recovered class' in reason, 'a record with no verified save was resolved by its class: ' + reason)
     listed = gate.rows[row['recipe']]
     for why, change in (('path names a reserved set', {row['recipe']: [dict(r, file=str(root / 'holdout.SLDPRT')) for r in listed]}),
                         ('do not show that plane-angle authored it', {row['recipe']: [], 'plane-angle': [dict(row, recipe='plane-angle')]})):
