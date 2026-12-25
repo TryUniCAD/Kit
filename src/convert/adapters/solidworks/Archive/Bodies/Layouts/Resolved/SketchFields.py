@@ -3,6 +3,9 @@ from types import MappingProxyType
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBodyRules import (
     SavedBodyRules,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Sketches.SavedShapeFields import (
+    KShapeFlagRules,
+)
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 # current resolved owner field order comes from proven serializer rules rather than saved programs
@@ -75,7 +78,13 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "ellipses",
                 "i32",
-                BodyValue=(NativeField("Fail", "alternate sgSketch ellipses"),),
+                BodyValue=SavedBodyRules(
+                    (
+                        *KShapeFlagRules,
+                        NativeField("Embed", "ellipse", "sk.sgEllipse.Serialize"),
+                    ),
+                    (NativeField("Fail", "alternate sgSketch ellipses"),),
+                ),
                 CountValue="nellipses",
                 ModeValue="Positive",
             ),
@@ -865,8 +874,9 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "val_g3",
                 "u16",
-                BodyValue=(
-                    NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 val_g3"),
+                BodyValue=SavedBodyRules(
+                    (NativeField("Node", "d", "sgValG3Dim"),),
+                    (NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 val_g3"),),
                 ),
                 CountValue="ng3",
             ),
@@ -902,8 +912,9 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "log_g3",
                 "u16",
-                BodyValue=(
-                    NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 log_g3"),
+                BodyValue=SavedBodyRules(
+                    (NativeField("Embed", "d", "sk.sgLogG3Dim.Serialize"),),
+                    (NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 log_g3"),),
                 ),
                 CountValue="nlog3",
             ),
@@ -1013,9 +1024,15 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "slots",
                 "i32",
-                BodyValue=(
-                    NativeField(
-                        "Fail", "alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots"
+                BodyValue=SavedBodyRules(
+                    (
+                        NativeField("Scalar", "key", "i32"),
+                        NativeField("Node", "slot", "sgSlot_c"),
+                    ),
+                    (
+                        NativeField(
+                            "Fail", "alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots"
+                        ),
                     ),
                 ),
                 CountValue="n",
