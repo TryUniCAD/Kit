@@ -303,16 +303,16 @@ def run():
         require(fixture_start, 'ordinary worker identity unavailable')
         ranking_path = gap.parent / 'Ranking.json'
         ranking_path.write_bytes(ranking_path.read_bytes() + b' ')
-        wait_for(lambda: read(output / 'Attempts.json').get('gap_progress', {}).get('recoveries') == 1
+        wait_for(lambda: read(output / 'Attempts.json').get('gap_progress', {}).get('recoveries') == 4
                  and read(output / 'Attempts.json').get('gap_progress', {}).get('finished') is True,
-                 'failed gap child was not reconciled once')
+                 'failed gap child was not repeated')
         require(status(output).get('workers', {}).get('gap_progress', {}).get('exit') == 1,
                 'failed gap child exit was not recorded')
         log = (output / 'GapProgress.log').read_bytes()
         time.sleep(1.5)
-        require((output / 'GapProgress.log').read_bytes() == log, 'unchanged failure repeatedly woke')
+        require((output / 'GapProgress.log').read_bytes() == log, 'an unchanged failure was repeated without its growing delay')
         require(status(output)['workers']['fixture']['state'] == 'running', 'gap failure stopped ordinary worker')
-        passed.append('failed gap child reconciled once without busy loop; ordinary worker kept running')
+        passed.append('failed gap child repeated with growing delays, without a busy loop; ordinary worker kept running')
         gap.write_bytes(gap.read_bytes() + b' ')
         wait_for(lambda: 'gap settings changed' in status(output).get('workers', {}).get('gap_progress', {}).get('detail', ''),
                  'changed config hash was not refused')
