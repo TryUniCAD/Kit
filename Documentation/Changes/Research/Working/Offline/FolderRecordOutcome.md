@@ -33,8 +33,8 @@ in a separate store:
 | Annotations, Notes, Notes end tag | 32 each | Set aside. Annotations lists only the two fixed Notes markers |
 | Exploded Views | 32 | Set aside. The record is `moPrtExplViewManager_c` in `Config-0` |
 | Lights and Cameras | 32 | Held. The record is `moEnvFolder_c` and lists four lights |
-| Ambient | 32 | Held. It stores an intensity, a colour and switches |
-| Directional | 96 | Held. Each light also stores a direction |
+| Ambient | 32 | Held. It stores numbers such as 0.5 and 16777215, which look like an intensity and a colour |
+| Directional | 96 | Held. Each light also stores a unit vector, which looks like its direction |
 
 The lights equal the standard scene in all 32 parts, but they are stored values, so
 the reader must publish them. [Where the light records are](../../../../Gotchas/Research/Readers/Records/SceneRecordsLiveInConfig.md)
@@ -58,8 +58,10 @@ of the gap configuration. Use the same arguments as
 - They also have that value in 580 retained capture saves of many recipes. No save there uses
   one of these folders.
 - In 291 unreserved corpus parts, four history folders hold items, and light folders hold two,
-  three or four lights. The comparison reports each as stored content.
-- `CheckDecisions.py` queues one gap of each kind. It also changes a folder name, two fields
+  three or four lights. The comparison reports each as stored content. In 14 corpus parts the body
+  folders have 0 in field `f360`, not 1. Such a record is held.
+- All 18 gaps ran through `GapProgress.py`: 15 `completed`, 3 `waiting_evidence`.
+- `CheckDecisions.py` queues four of these gaps, three without content and one with. It also changes a folder name, two fields
   and removes one field, and requires each change to be reported.
 
 ## Limitations
