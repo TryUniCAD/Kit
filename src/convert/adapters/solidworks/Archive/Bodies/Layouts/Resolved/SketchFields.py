@@ -840,6 +840,43 @@ KSketchFields = MappingProxyType(
             NativeField("Scalar", "fd4", "u16"),
             NativeField("Scalar", "seg_tol", "f64"),
         ),
+        "sgPattern": (
+            NativeField("Scalar", "head_position", "i32"),
+            NativeField("Scalar", "visible_count", "i32"),
+            NativeField("Scalar", "count_visible", "i32"),
+            NativeField("Node", "note_pattern", "moNotePattern_c"),
+        ),
+        "sgLinearPattern": (
+            NativeField("Base", "sgPattern"),
+            NativeField("Scalar", "count_x", "u16"),
+            NativeField("Scalar", "count_y", "u16"),
+            NativeField("Scalar", "user_count_x", "u16"),
+            NativeField("Scalar", "user_count_y", "u16"),
+            NativeField("Scalar", "array_x", "u16"),
+            NativeField("Scalar", "array_y", "u16"),
+            NativeField("Embed", "direction", "mgVector_c.restore"),
+            NativeField("Node", "guide_x", "sgLineHandle"),
+            NativeField("Node", "guide_y", "sgLineHandle"),
+            NativeField("Scalar", "has_guides", "u16"),
+            NativeField("Scalar", "is_edge_x", "u16"),
+            NativeField("Scalar", "is_edge_y", "u16"),
+            NativeField("Node", "edge_x", "moLineRef_w"),
+            NativeField("Node", "edge_y", "moLineRef_w"),
+            NativeField("Node", "count_dimension", "sgLinearPattCntDim"),
+            NativeField("Scalar", "step", "f64"),
+            NativeField("Scalar", "is_fixed_x", "u16"),
+        ),
+        "sgLinearPattCon": (
+            NativeField("Base", "sk.sgLogG2Dim.FUN_4c58b970"),
+            NativeField("Scalar", "pattern", "u16"),
+            NativeField("Scalar", "next", "u16"),
+            NativeField("Scalar", "previous", "u16"),
+            NativeField("Scalar", "position", "u16"),
+            NativeField("Scalar", "multiplier", "u16"),
+            NativeField("Scalar", "auto_points", "u16"),
+            NativeField("Scalar", "scale_x", "i32"),
+            NativeField("Scalar", "scale_y", "i32"),
+        ),
         "sk.sgSketch.FUN_4c5a0f00": (
             NativeField(
                 "Array",
@@ -920,22 +957,14 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "linear_patterns",
                 "u16",
-                BodyValue=(
-                    NativeField(
-                        "Fail", "alternate sk.sgSketch.FUN_4c5a0f00 linear_patterns"
-                    ),
-                ),
+                BodyValue=(NativeField("Embed", "pattern", "sgLinearPattern"),),
                 CountValue="nlinpatt",
             ),
             NativeField(
                 "Array",
                 "linear_patt_cons",
                 "u16",
-                BodyValue=(
-                    NativeField(
-                        "Fail", "alternate sk.sgSketch.FUN_4c5a0f00 linear_patt_cons"
-                    ),
-                ),
+                BodyValue=(NativeField("Embed", "d", "sgLinearPattCon"),),
                 CountValue="nlincon",
             ),
             NativeField(

@@ -18,6 +18,10 @@ from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindOuterPoint impo
     BindOuterPoint,
     SketchNode,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindPatterns import (
+    KPatternMark,
+    BindPatterns,
+)
 
 
 # only sketch tables and radial sizes are needed after the walk
@@ -54,6 +58,16 @@ def HasLooseRefs(Sketch: NativeSketch) -> bool:
     )
 
 
+# a sketch without the saved relation mark cannot hold a pattern and needs no archive walk
+def HasPattern(Sketch: NativeSketch, Archive: SldprtArchive) -> bool:
+    return (
+        KPatternMark
+        in (Archive.get(Sketch.native_stream) or b"")[
+            Sketch.native_offset : Sketch.native_end
+        ]
+    )
+
+
 # the decoded tables replace only facts that the byte scan could not establish
 def BindSketch(
     Sketch: NativeSketch,
@@ -87,7 +101,9 @@ def BindSketch(
 
 # a later unsupported class cannot change a sketch table that already ended at its own boundary
 def WithSketchRefs(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
-    if not any(HasLooseRefs(Sketch) for Sketch in Model.sketches):
+    if not any(
+        HasLooseRefs(Sketch) or HasPattern(Sketch, Archive) for Sketch in Model.sketches
+    ):
         return Model
     NodesMut: dict[str, list[ArchiveNode]] = {"sgCircleDim": [], "sgSketch": []}
     try:
@@ -101,13 +117,17 @@ def WithSketchRefs(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         pass
     except (KeyError, TypeError, ValueError):
         return Model
+    Tables = NodesMut["sgSketch"]
     return Replace(
         Model,
         sketches=tuple(
-            (
-                BindSketch(Sketch, Model, NodesMut["sgSketch"], NodesMut["sgCircleDim"])
-                if HasLooseRefs(Sketch)
-                else Sketch
+            BindPatterns(
+                (
+                    BindSketch(Sketch, Model, Tables, NodesMut["sgCircleDim"])
+                    if HasLooseRefs(Sketch)
+                    else Sketch
+                ),
+                Tables,
             )
             for Sketch in Model.sketches
         ),
