@@ -110,6 +110,7 @@ def dependencies(arguments):
     """Pin the rule scripts and frozen records behind a command, so a repaired rule or a new version of it is new work.
 
     Shared tools outside this folder are left out: a change to a capture recipe must not repeat every finished gap.
+    Decisions are the exception, because they compile recipes and search capture programs for their answer.
     """
     found, waiting = {}, [Path(a) for a in arguments if Path(a).is_absolute() and Path(a).suffix in ('.py', '.json')]
     while waiting:
@@ -124,6 +125,11 @@ def dependencies(arguments):
                 names += [str(p) for p in path.parent.glob('Bindings/*.json')]
         except (ValueError, SyntaxError, RecursionError):
             continue
+        if path.name == 'DecisionWorker.py':
+            tools = ROOT / 're/automation'
+            for tool in (tools / 'FeatureRecipeSpecs.json', tools / 'PairSpecs.json', *(tools / 'CaptureTools').rglob('*')):
+                if tool.suffix in ('.py', '.cs', '.json') and tool.is_file():
+                    found[tool] = sha256(tool.read_bytes()).hexdigest()
         near = (next((f / name for f in (path.parent, HERE, ROOT) if (f / name).is_file()), None) for name in names)
         waiting += [p for p in near if p is not None and p.name not in QUEUE and (p.suffix == '.json' or p.parent in (path.parent, HERE))]
     return digest(sorted([p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p), pin] for p, pin in found.items()))

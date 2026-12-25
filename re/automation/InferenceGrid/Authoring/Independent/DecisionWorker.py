@@ -639,13 +639,13 @@ def execute(args, job, index, selection_path, ranking_path):
     require(Path(convert.__file__).resolve().is_relative_to(args.reader_root.resolve()), 'the pinned reader was not imported')
     gate, refused = Captures(args.exposure_store, args.intake, args.captures), []
     records = list(live_records(gate, decision, gap, ranking, refused))
-    if not records:
-        return 'waiting_evidence', f"No usable source of gap {gap['gap']} could be read: " + '; '.join(
+    if refused or not records:
+        return 'waiting_evidence', f"{len(refused)} usable source(s) of gap {gap['gap']} could not be read: " + '; '.join(
             f"{r['sha256'][:16]} {r['reason']}" for r in refused)[:1400] + '. The gap stays open. ' + LIMIT, []
     finding, status, summary = DECISIONS[decision['decision']](gate, records, decision, args, documented())
     report = {'schema_version': 1, 'gap': gap['gap'], 'gap_status': 'open', 'decision': decision['decision'], 'stage': gap['stage'], 'owner': gap['owner'],
               'status': status, 'summary': summary, 'finding': finding, 'reader_revision': args.reader_revision,
-              'sources': sorted({pin for pin, _, _, _ in records}), 'refused': refused + finding.pop('refused', []),
+              'sources': sorted({pin for pin, _, _, _ in records}), 'refused': finding.pop('refused', []),
               'captures': sorted(gate.pins.values()), 'tools': {relative(p): Hash(p) for p in (Path(__file__), HERE / 'RecordClasses.py', HERE / 'ClassIdentity.py', API)},
               'capture_authorized': False, 'native_acceptance': 'not_established', 'limits': LIMIT}
     with staged(args.output, job) as (output, final):

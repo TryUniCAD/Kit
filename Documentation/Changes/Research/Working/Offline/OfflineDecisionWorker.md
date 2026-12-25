@@ -61,17 +61,23 @@ Repeat the array for `identify_class`, `incomplete_controls` and `missing_primit
 - `--exposure-store DB` refuses parts that a reservation store holds.
 - `--saves N` sets how many retained saves are compared for each recipe. The default is 8.
 
-The queue pins the worker and the roster file, so a change to either repeats these jobs.
+The queue pins the worker, the roster file, the class walk, the API snapshot and every
+recipe, capture program and specification under `CaptureTools`. A change to any of them
+repeats these jobs. Other workers still ignore recipe changes.
+
+If any usable part of a gap is refused or missing, the gap waits. It is never decided
+from the remaining parts.
 
 ## Verification
 
 On Windows with reader `1a79a30326a9d241f4a913b9d3ac23ccf77114a8`:
 
-- `CheckDecisions.py` passed 14 of 14. It kills a worker, refuses reserved parts
+- `CheckDecisions.py` passed 16 of 16. It kills a worker, refuses reserved parts
   before they are opened, interrupts publication, repeats each report, exercises a
   draft and feeds six bad roster rows. It also changes, removes and reserves the
   edit, unit and baseline parts of a complete recipe. Each one was reported missing.
   A reader field absent from one record, and one unmatched record in a gap, both stay undecided.
+  So does a gap with one reserved part, and the check lists the files the identity pins.
 - All 16 queued gaps ran through `GapProgress.py` in the live offline queue: 13
   `completed`, 3 `waiting_evidence`. All three `design_decision` gaps wait, because
   no reader field is established by every record of the gap.

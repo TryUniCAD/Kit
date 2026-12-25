@@ -20,7 +20,8 @@ from CheckGapSupervision import read, require, wait_for
 from CheckReaderStops import ledger
 from ExposureStore import ExposureStore
 from GapProgress import inputs
-from DecisionWorker import BASELINES, DECISIONS, UNIT, Captures, controls, documented, primitive, saves, separate, target_name, program_of
+import GapIntake
+from DecisionWorker import API, BASELINES, DECISIONS, UNIT, Captures, controls, documented, primitive, saves, separate, target_name, program_of
 from Records import digest
 
 WORKER = HERE / 'DecisionWorker.py'
@@ -28,7 +29,7 @@ REPORTS = ('Decision.json', 'Decision.md')
 
 
 def fixture(root, ranking, selection, intake):
-    """Queue one gap to kill, one whose parts are all reserved, one of each decision, and one no recipe can author."""
+    """Queue one gap to kill, one whose parts are all reserved, one of each decision, one no recipe can author, and one with a reserved part."""
     pairs = [(d, g) for d, g in zip(selection['decisions'], ranking['ranked']) if d['decision'] in DECISIONS and g['usable_sources']]
     by_kind = {kind: min((p for p in pairs if p[0]['decision'] == kind), key=lambda p: (len(p[1]['usable_sources']), p[1]['gap']), default=None)
                for kind in DECISIONS}
@@ -43,12 +44,18 @@ def fixture(root, ranking, selection, intake):
             item['gap'] = sha256(f'decision-check-{index}'.encode()).hexdigest()[:16]
     for item in unknown:
         item['owner'] = dict(item['owner'], native_type='Rib', native_class=None)
-    chosen = [killed, spare, *by_kind.values(), unknown]
+    pins |= set(spare[1]['sources'])
+    several = next((p for p in pairs if len(p[1]['usable_sources']) > 1 and set(p[1]['usable_sources']) - pins), None)
+    require(several is not None, 'the ranking lacks a gap with several parts and one of its own to reserve')
+    partial = copy.deepcopy(several)
+    for item in partial:
+        item['gap'] = sha256(b'decision-check-partial').hexdigest()[:16]
+    chosen = [killed, spare, *by_kind.values(), unknown, partial]
     parts = {pin: dict(part, paths=[str(intake / 'Parts' / (pin + '.SLDPRT'))]) for pin, part in ranking['parts'].items()}
     write(root / 'Ranking.json', dict(ranking, ranked=[g for _, g in chosen], parts=parts))
     write(root / 'Selection.json', dict(selection, decisions=[d for d, _ in chosen], batches={},
                                         ranking_sha256=sha256((root / 'Ranking.json').read_bytes()).hexdigest()))
-    return chosen
+    return chosen, min(set(partial[1]['usable_sources']) - pins)
 
 
 def guarded_worker(mode, *options):
@@ -76,7 +83,8 @@ def command(args, output, guard=None, captures=True, exposure=None):
 
 def refusals(args, root):
     """Offer the roster gate rows it must refuse, with every part open intercepted."""
-    good = next(row for path in args.captures for row in read(path)['roster'] if row['scope'] == 'parent_audit' and 'revolve' not in row['file'])
+    good = next(row for path in args.captures for row in read(path)['roster'] if row['scope'] == 'parent_audit' and 'revolve' not in row['file']
+                and row['sha256'] not in {Path(name).stem for name in read(root / 'Reserved.json')})
     gate = Captures(root / 'Exposure.sqlite3', None, args.captures)
     held = next(iter(gate.reserved['hashes']))
     exposed = read(root / 'Reserved.json')[0]
@@ -153,6 +161,22 @@ def partial_evidence(args, root):
     require(status == 'unresolved' and '1 of 2' in reason, 'one supporting record resolved a gap with an unmatched record: ' + reason)
 
 
+def pinned_tools():
+    """A change to any file a decision reads must give its jobs a new identity."""
+    rows, original = [], GapIntake.digest
+    try:
+        GapIntake.digest = rows.extend
+        GapIntake.dependencies([str(WORKER)])
+    finally:
+        GapIntake.digest = original
+    names, tools = {name for name, _ in rows}, 're/automation/CaptureTools/Catalogue/'
+    missing = {WORKER.relative_to(ROOT).as_posix(), (HERE / 'RecordClasses.py').relative_to(ROOT).as_posix(), API.relative_to(ROOT).as_posix(),
+               're/automation/FeatureRecipeSpecs.json', tools + 'Recipes/RecipeRegistry.py', tools + 'Recipes/FeatureInsertRecipes.json',
+               tools + 'SolidWorks/Programs/ProgramPhases.cs'} - names
+    require(not missing, 'the job identity leaves out: ' + ', '.join(sorted(missing)))
+    return len(names)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--reader-root', type=Path, required=True)
@@ -165,12 +189,12 @@ def main():
     args = parser.parse_args()
     root, args.intake = args.output.resolve(), args.intake.resolve(strict=True)
     root.mkdir(parents=True, exist_ok=False)
-    chosen = fixture(root, read(args.ranking), read(args.selection), args.intake)
+    chosen, lone = fixture(root, read(args.ranking), read(args.selection), args.intake)
     store, reserved = root / 'store', sorted(chosen[1][1]['usable_sources'])
     exposure = ExposureStore(str(root / 'Exposure.sqlite3'))
-    exposure.Reserve('decision-check', ['archive:' + pin for pin in reserved], 'validation:decision-check')
+    exposure.Reserve('decision-check', ['archive:' + pin for pin in (*reserved, lone)], 'validation:decision-check')
     exposure.close()
-    write(root / 'Reserved.json', [str(args.intake / 'Parts' / (pin + '.SLDPRT')) for pin in reserved])
+    write(root / 'Reserved.json', [str(args.intake / 'Parts' / (pin + '.SLDPRT')) for pin in (*reserved, lone)])
     argv = command(args, root / 'reports', root / 'Reserved.json', exposure=root / 'Exposure.sqlite3')
     (root / 'guard').mkdir()
     write(root / 'Gap.json', {'selection': str(root / 'Selection.json'), 'ranking': str(root / 'Ranking.json'), 'store': str(store),
@@ -215,8 +239,13 @@ def main():
     require(state == 'waiting_evidence' and 'exposure store reserves it' in reason and 'intercepted' not in reason, 'reserved gap was not refused: ' + reason)
     ok(f'a gap whose {len(reserved)} usable part(s) are reserved was refused before any open')
 
+    state, _, reason = jobs[items[7]['id']]
+    require(state == 'waiting_evidence' and lone[:16] in reason and 'exposure store reserves it' in reason
+            and not (root / 'reports' / items[7]['id'][:24]).exists(), 'a gap with one refused part was decided from the others: ' + reason)
+    ok(f"a gap with 1 of {len(chosen[7][1]['usable_sources'])} usable parts reserved was held, not decided from the rest")
+
     reports = {}
-    for item, (_, gap) in zip(items[2:], chosen[2:]):
+    for item, (_, gap) in zip(items[2:7], chosen[2:7]):
         state, _, reason = jobs[item['id']]
         folder = root / 'reports' / item['id'][:24]
         require(folder.is_dir() and 'The gap stays open' in reason, item['decision'] + ' wrote no report: ' + reason)
@@ -230,7 +259,7 @@ def main():
             require(request['native_run'] == 'not_run' and request['capture_authorized'] is False and digest(body) == request['request_sha256'],
                     'a request is not frozen or claims a native run')
         ok(f"{item['decision']}: {report['status']}; {report['summary'][:180]}")
-    require(reports[items[-1]['id']]['decision'] == 'missing_primitive', 'the last fixture gap must be the altered owner')
+    require(reports[items[6]['id']]['decision'] == 'missing_primitive', 'the last fixture gap must be the altered owner')
 
     for run in (*(r.result() for r in repeats), bare.result()):
         require(run.returncode == 0, 'direct run failed: ' + run.stderr[-1500:])
@@ -252,6 +281,7 @@ def main():
     ok(f'the roster gate refused {refusals(args, root)} bad rows, all but the changed bytes before any open')
     partial_evidence(args, root)
     ok('a field missing from one record proved nothing, and one matched record did not resolve a gap with an unmatched one')
+    ok(f'the job identity pins all {pinned_tools()} files a decision reads, including recipes and capture programs')
     recipe, lost = altered_controls(args, root)
     ok(f'{recipe} was complete, and each of {lost} lost, changed or reserved controls was reported missing')
     require(not subprocess.check_output(['git', '-C', str(args.reader_root), 'status', '--porcelain'], encoding='utf-8').strip(), 'the reader checkout changed')
