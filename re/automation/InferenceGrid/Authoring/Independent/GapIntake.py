@@ -12,6 +12,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -64,6 +65,20 @@ def listing(folder):
     return digest(rows)
 
 
+def journal(path):
+    """Read what a database has not merged yet. Opening one to read makes an empty journal and deletes it again, which changes nothing."""
+    for attempt in range(20):
+        try:
+            return path.with_name(path.name + '-wal').read_bytes()
+        except FileNotFoundError:
+            return b''
+        except PermissionError:
+            # Windows denies access to a file whose deletion is pending
+            if attempt == 19:
+                raise
+            time.sleep(.05)
+
+
 def fingerprint(arguments, folders=True):
     """Pin the files and folders an argument list names. A worker's own output folder must not change its identity."""
     rows = []
@@ -72,8 +87,7 @@ def fingerprint(arguments, folders=True):
         if not path.is_absolute() or not path.exists():
             rows.append([text, None])
         elif path.is_file():
-            names = [path, path.with_name(path.name + '-wal')]
-            rows.append([text, [sha256(p.read_bytes()).hexdigest() for p in names if p.is_file()]])
+            rows.append([text, [sha256(raw).hexdigest() for raw in (path.read_bytes(), *filter(None, [journal(path)]))]])
         elif not folders:
             rows.append([text, None])
         else:
@@ -111,14 +125,15 @@ def retained(arguments):
     # The worker's own gate refuses reserved saves before any open. That module imports this one.
     from DecisionWorker import FAILURES, Captures
     named = {name: [Path(v) for flag, v in zip(arguments, arguments[1:]) if flag == name] for name in ('--captures', '--intake', '--exposure-store')}
+    store, intake = (next(iter(named[name]), None) for name in ('--exposure-store', '--intake'))
     try:
-        gate = Captures(*(next(iter(named[name]), None) for name in ('--exposure-store', '--intake')), named['--captures'])
+        gate = Captures(store, intake and intake.resolve(), named['--captures'])
         return digest(gate.states())
     except FAILURES as error:
         return str(error)
 
 
-def dependencies(arguments):
+def dependencies(arguments, saves=None):
     """Pin the rule scripts and frozen records behind a command, so a repaired rule or a new version of it is new work.
 
     Shared tools outside this folder are left out: a change to a capture recipe must not repeat every finished gap.
@@ -142,7 +157,7 @@ def dependencies(arguments):
             for tool in (tools / 'FeatureRecipeSpecs.json', tools / 'PairSpecs.json', *(tools / 'CaptureTools').rglob('*')):
                 if tool.suffix in ('.py', '.cs', '.json') and tool.is_file():
                     found[tool] = sha256(tool.read_bytes()).hexdigest()
-            found[Path('retained saves')] = retained(arguments)
+            found[Path('retained saves')] = saves or retained(arguments)
         near = (next((f / name for f in (path.parent, HERE, ROOT) if (f / name).is_file()), None) for name in names)
         waiting += [p for p in near if p is not None and p.name not in QUEUE and (p.suffix == '.json' or p.parent in (path.parent, HERE))]
     return digest(sorted([p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p), pin] for p, pin in found.items()))

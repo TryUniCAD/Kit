@@ -583,7 +583,7 @@ def advance(config_path, checkpoint_dir=None):
     result_path.unlink(missing_ok=True)
     from Artifacts import Artifacts
     objects = Artifacts(store)
-    env = dict(os.environ, PYTHONUTF8='1', GAP_JOB=job, GAP_INDEX=str(item['rank']), GAP_PHASE=item['identity']['phase'] or '', GAP_WORKER=item['identity']['worker'] or '', GAP_RULE_KEY=rule_key or '', GAP_RERUN=str(item['identity'].get('rerun') or ''),
+    env = dict(os.environ, PYTHONUTF8='1', GAP_JOB=job, GAP_COMMAND=json.dumps(argv), GAP_INDEX=str(item['rank']), GAP_PHASE=item['identity']['phase'] or '', GAP_WORKER=item['identity']['worker'] or '', GAP_RULE_KEY=rule_key or '', GAP_RERUN=str(item['identity'].get('rerun') or ''),
                GAP_SELECTION=str(objects.path(pin['selection'])), GAP_RANKING=str(objects.path(pin['ranking'])),
                GAP_RESULT=str(result_path))
     process = None

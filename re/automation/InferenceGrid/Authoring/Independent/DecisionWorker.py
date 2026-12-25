@@ -15,8 +15,9 @@ ROOT = HERE.parents[4]
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
 from Records import digest
 from GapExperiments import Recipes
+from GapIntake import dependencies, fingerprint
 from GapProgress import atomic, gap_identity
-from ReaderStopWorker import NAMES, Gate, locate, relative, require, staged
+from ReaderStopWorker import NAMES, Gate, exposed, locate, relative, require, staged
 from WorkingFiles import CheckedReader, Hash
 import TypedStops
 
@@ -35,11 +36,15 @@ LIMIT = ('This report reads retained parts only. It does not change the reader, 
 FAILURES = (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, RuntimeError, ImportError, subprocess.SubprocessError)
 
 
+class Changed(Exception):
+    """A retained save differs from what this job was named for. No refusal handler may take it for a missing save."""
+
+
 class Captures(Gate):
     """Admit training saves listed by a capture roster, next to the intake copies the inherited gate admits."""
     def __init__(self, store, intake, rosters):
         super().__init__(store, intake)
-        self.rows, self.refused, self.pins, self.kept, self.sizes = {}, [], {}, {}, None
+        self.rows, self.refused, self.pins, self.kept, self.sizes, self.frozen = {}, [], {}, {}, None, None
         for path in rosters:
             raw = path.read_bytes()
             self.pins[str(path)] = TypedStops.digest(raw)
@@ -62,16 +67,43 @@ class Captures(Gate):
         self.admit_pin(row['sha256'])
 
     def reserved_sizes(self):
-        """Sizes of all reserved parts, from the corpus manifest and the Git index. No reserved part is opened to learn them."""
+        """Sizes of all reserved parts, from the corpus manifest, the Git index and the intake folder. No reserved part is opened to learn them."""
         if self.sizes is None:
             assets = json.loads(TypedStops.MANIFEST.read_bytes())['assets']
             listed = subprocess.run(['git', 'cat-file', '--batch-check=%(objectsize)'], cwd=ROOT, input='\n'.join(sorted(self.reserved_blobs())),
                                     capture_output=True, text=True, check=True).stdout.split()
-            self.sizes = {a['size_bytes'] for a in assets if a['sha256'] in self.reserved['hashes']} | {int(size) for size in listed}
+            known = {a['sha256']: a['size_bytes'] for a in assets}
+            held = exposed(self.store)
+            for pin in held - set(known):
+                copy = self.intake / 'Parts' / (pin + '.SLDPRT') if self.intake else None
+                require(copy is not None and copy.is_file(), f'the exposure store reserves {pin[:16]}, whose size is unknown, so no roster save can be told from it')
+                known[pin] = copy.stat().st_size
+            self.sizes = {known[pin] for pin in self.reserved['hashes'] | held} | {int(size) for size in listed}
         return self.sizes
 
+    def freeze(self):
+        """Fix what this gate decides for every listed save, and return the digest that is part of the job identity."""
+        states = self.states()
+        self.frozen = {tuple(state[:4]): state[4:] for state in states}
+        return digest(states)
+
+    def agree(self, row, place, found):
+        """End the run when a save reads differently than before, even if its first state returns later."""
+        if self.frozen is not None and self.frozen[row['recipe'], row['file'], row['sha256'], row['measurement']][place] != found:
+            raise Changed(f"the retained save {row['file']} changed during the run")
+
     def capture(self, row):
-        """Return the verified bytes of one roster save. Every check but that of the bytes themselves precedes the open."""
+        """Return the verified bytes of one roster save, or raise why it is refused."""
+        try:
+            raw = self.opened(row)
+        except FAILURES as error:
+            self.agree(row, 0, str(error))
+            raise
+        self.agree(row, 0, None)
+        return raw
+
+    def opened(self, row):
+        """Every check but that of the bytes themselves precedes the open."""
         self.permitted(row)
         path, pin = Path(row['file']), row['sha256']
         authored = self.measurement(row)
@@ -140,10 +172,13 @@ class Captures(Gate):
             raw = Path(row['file']).with_name('measurements.json').read_bytes()
             require(TypedStops.digest(raw) == row['measurement'], 'measurements differ from the roster hash')
             authored = json.loads(raw)
-            named = authored['configured_case']['recipe'] == row['recipe']
-            return authored if named and (Path(row['file']).name, row['sha256']) in {(s['file'], s['sha256']) for s in authored['saves']} else None
+            if (authored['configured_case']['recipe'] != row['recipe']
+                    or (Path(row['file']).name, row['sha256']) not in {(s['file'], s['sha256']) for s in authored['saves']}):
+                authored = None
         except FAILURES:
-            return None
+            authored = None
+        self.agree(row, 1, authored is not None)
+        return authored
 
     def states(self):
         """State what this gate gives a decision for every listed save. Verified bytes are already named by the roster hash."""
@@ -155,7 +190,7 @@ class Captures(Gate):
                     refusal = None
                 except FAILURES as error:
                     refusal = str(error)
-                found.append([recipe, row['file'], row['sha256'], row['measurement'], refusal])
+                found.append([recipe, row['file'], row['sha256'], row['measurement'], refusal, self.measurement(row) is not None])
         return found
 
 
@@ -703,6 +738,15 @@ def markdown(report):
     return '\n'.join(lines + ['## Limits', '', LIMIT, ''])
 
 
+def named_for(gate):
+    """Require that the queue named this job for the command, files and saves that this run reads."""
+    saves, worker = gate.freeze(), os.environ.get('GAP_WORKER')
+    if worker:
+        command = json.loads(os.environ['GAP_COMMAND'])
+        require(worker == digest([fingerprint(command, folders=False), dependencies(command, saves)]),
+                'the command, a file it reads or a retained save changed after this job was named')
+
+
 def execute(args, job, index, selection_path, ranking_path):
     selection_raw, ranking_raw = selection_path.read_bytes(), ranking_path.read_bytes()
     selection, ranking = json.loads(selection_raw), json.loads(ranking_raw)
@@ -718,12 +762,13 @@ def execute(args, job, index, selection_path, ranking_path):
     require(ranking['reader_revision'] == args.reader_revision, 'reader revision differs from ranking')
     basis = gap_identity(decision, ranking, selection.get('experiments'), worker=os.environ.get('GAP_WORKER') or None, rerun=os.environ.get('GAP_RERUN') or None)
     require(job == 'gap-' + digest(basis), 'job identity does not match selected decision')
+    gate, refused = Captures(args.exposure_store, args.intake, args.captures), []
+    named_for(gate)
     reader = {'root': str(args.reader_root), 'revision': args.reader_revision}
     CheckedReader(reader)
     sys.path.insert(0, str(args.reader_root / 'src'))
     import convert
     require(Path(convert.__file__).resolve().is_relative_to(args.reader_root.resolve()), 'the pinned reader was not imported')
-    gate, refused = Captures(args.exposure_store, args.intake, args.captures), []
     records = list(live_records(gate, decision, gap, ranking, refused))
     if refused or not records:
         return 'waiting_evidence', f"{len(refused)} usable source(s) of gap {gap['gap']} could not be read: " + '; '.join(
@@ -739,6 +784,7 @@ def execute(args, job, index, selection_path, ranking_path):
         (output / 'Decision.md').write_text(markdown(report), encoding='utf-8', newline='\n')
         CheckedReader(reader)
         require(selection_path.read_bytes() == selection_raw and ranking_path.read_bytes() == ranking_raw, 'selection or ranking changed during run')
+        named_for(Captures(args.exposure_store, args.intake, args.captures))
         evidence = [{'path': str(final / name), 'sha256': Hash(output / name)} for name in ('Decision.json', 'Decision.md')]
     paths = {str(path): pin for pin, path, _, _ in records} | gate.pins
     evidence += [{'path': path, 'sha256': pin} for path, pin in sorted(paths.items())]
@@ -764,7 +810,7 @@ def main():
     require(re.fullmatch(r'gap-[0-9a-f]{64}', job) is not None and result_path.is_absolute(), 'invalid job identity or result path')
     try:
         outcome, reason, evidence = execute(args, job, int(os.environ['GAP_INDEX']), Path(os.environ['GAP_SELECTION']), Path(os.environ['GAP_RANKING']))
-    except FAILURES as error:
+    except (*FAILURES, Changed) as error:
         outcome, reason, evidence = 'waiting_evidence', 'Decision held: ' + (str(error)[:1400] or type(error).__name__) + '. The gap stays open. ' + LIMIT, []
     atomic(result_path, {'job': job, 'outcome': outcome, 'reason': reason, 'evidence': evidence})
     print(json.dumps({'job': job, 'outcome': outcome, 'reason': reason}, ensure_ascii=False))
