@@ -65,14 +65,23 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidVirt
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.BodyCopyFields import (
     KBodyCopyFields,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.EdgeIds import (
+    KEdgeIdFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.FaceFields import (
     KFaceFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.FilletFields import (
+    KFilletFields,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.PlaneFields import (
     KPlaneFields,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.SheetFields import (
     KSheetFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.SplitFields import (
+    KSplitFields,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.StartFields import (
     KStartFields,
@@ -123,6 +132,9 @@ KSavedLayouts = MappingProxyType(
         **KPlaneFields,
         **KSheetFields,
         **KSurfaceIdFields,
+        **KEdgeIdFields,
+        **KFilletFields,
+        **KSplitFields,
     }
 )
 

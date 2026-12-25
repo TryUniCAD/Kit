@@ -2,6 +2,9 @@ from types import MappingProxyType
 
 # solid feature classes stay out of the cold writer until a saved record proves them
 KToolClasses = (
+    "moEmboss_c",
+    "moSplit_c",
+    "Fillet_c",
     "Chamfer_c",
     "moCenterOfMassRefPoint_c",
     "moCenterOfMass_c",
@@ -71,6 +74,12 @@ KToolSchemas = MappingProxyType(
         "moGeneralCurveRef_w": (1,),
         "moOrderedFaceArray_c": (1,),
         "moShellSurfIdRep_c": (1,),
+        "edgeRadiusObject_c": (1,),
+        "faceRadiusObject_c": (1,),
+        "edgeParamsObject_c": (1,),
+        "moFaceBlendSurfIdRep_c": (1,),
+        "moFaceBlendItemPair_c": (1,),
+        "moFaceBlendItem_c": (1,),
         "moSimpleEdgeIdRep_c": (1,),
         "moSolidRef_w": (1,),
         "moSurfaceIdRep_c": (1,),
