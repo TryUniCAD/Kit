@@ -149,7 +149,7 @@ def PendingCapturePins(repairs, accepted, current):
     return covered
 
 
-def Pending(repairs, accepted):
+def Pending(repairs, accepted, held):
     index = Read(repairs / "Classes.json", {})
     current = index.get("tickets", {})
     covered = {item for row in accepted.values() for item in row["recipes"].items()}
@@ -160,12 +160,12 @@ def Pending(repairs, accepted):
         if not ticket or ticket["id"] != identity:
             continue
         members = ticket["recipes"]
-        if any(current.get(r) != pin or (r, pin) in covered for r, pin in members.items()):
+        if any(r in held or current.get(r) != pin or (r, pin) in covered for r, pin in members.items()):
             continue
         tickets.append(ticket)
         claimed.update(members)
     for recipe, identity in current.items():
-        if recipe in claimed or (recipe, identity) in covered:
+        if recipe in held or recipe in claimed or (recipe, identity) in covered:
             continue
         ticket = Read(repairs / recipe / "Ticket.json")
         if ticket and ticket["id"] == identity:
@@ -187,16 +187,21 @@ def RecipeRuns(repairs):
     return runs
 
 
-def Exhausted(runs, ticket, limit):
-    members = ticket.get("tickets", [ticket])
-    for member in members:
-        stage = STAGES.index(member["stage"]) if member["stage"] in STAGES else 0
-        row = runs.setdefault(member["recipe"], dict(stage=stage, runs=0))
+def HeldRecipes(repairs, runs, limit):
+    held = set()
+    for recipe, identity in Read(repairs / "Classes.json", {}).get("tickets", {}).items():
+        ticket = Read(repairs / recipe / "Ticket.json")
+        if not ticket or ticket["id"] != identity:
+            continue
+        stage = STAGES.index(ticket["stage"]) if ticket["stage"] in STAGES else 0
+        row = runs.setdefault(recipe, dict(stage=stage, runs=0))
         if row["stage"] is None:
             row["stage"] = stage
         elif stage > row["stage"]:
             row.update(stage=stage, runs=0)
-    return all(runs[member["recipe"]]["runs"] >= limit for member in members)
+        if row["runs"] >= limit:
+            held.add(recipe)
+    return held
 
 
 def Charge(repairs, runs, recipes, amount):
@@ -477,8 +482,14 @@ def Dispatch(args):
                 Log(repairs, f"{identity} accepted {verified['commit']} replayed={verified['measurements']} passed={verified['passed']}")
             rebase = Rebase(args, repairs, accepted, attempts)
             active = {recipe for ticket in running.values() for recipe in ticket["recipes"]}
+            runs = RecipeRuns(repairs)
+            holding = HeldRecipes(repairs, runs, args.recipe_runs)
+            Publish(repairs / "RecipeRuns.json", runs)
+            for recipe in sorted(holding - held):
+                Log(repairs, f"{recipe} held after {runs[recipe]['runs']} repair runs without reaching a later stage")
+            held = holding
             pending = [{**ticket, "owner_commit": rebase[ticket["id"]]["owner"]} if ticket["id"] in rebase else ticket
-                       for ticket in Pending(repairs, accepted)]
+                       for ticket in Pending(repairs, accepted, held)]
             reader_running = any(ticket["class"] == RepairReader.READER_CLASS for ticket in running.values())
             reader_pin = None
             if any(ticket["class"] == RepairReader.READER_CLASS for ticket in pending):
@@ -487,19 +498,11 @@ def Dispatch(args):
                 except (OSError, ValueError, KeyError):
                     pass
             reader_waiting = any(row.get("reader_sha") and row["base"] == reader_pin for row in accepted.values())
-            runs = RecipeRuns(repairs)
-            exhausted = {ticket["id"] for ticket in pending if Exhausted(runs, ticket, args.recipe_runs)}
-            Publish(repairs / "RecipeRuns.json", runs)
-            holding = {recipe for ticket in pending if ticket["id"] in exhausted for recipe in ticket["recipes"]}
-            for recipe in sorted(holding - held):
-                Log(repairs, f"{recipe} held after {runs[recipe]['runs']} repair runs without reaching a later stage")
-            held = holding
             for ticket in pending:
                 identity = ticket["id"]
                 if len(running) >= args.agents:
                     break
-                if (identity in exhausted or ticket["recipes"].keys() & active
-                        or attempts.get(identity, 0) >= args.attempts):
+                if ticket["recipes"].keys() & active or attempts.get(identity, 0) >= args.attempts:
                     continue
                 reader = ticket["class"] == RepairReader.READER_CLASS
                 if reader and (reader_running or reader_waiting or reader_pin is not None

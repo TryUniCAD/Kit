@@ -47,8 +47,8 @@ this repetition, the dispatcher also counts repair runs for each recipe in
 in `Repairs/Dispatch.log`. Change the limit with `--recipe-runs`.
 
 The count returns to zero only when the recipe reaches a later stage than before,
-in the order charge, capture, read, structure and learn. A class ticket runs while
-at least one of its recipes is below the limit. Runs that the provider defers are
+in the order charge, capture, read, structure and learn. A class ticket that
+contains a held recipe is split, so that only its other recipes run. Runs that the provider defers are
 not counted. On first use, the dispatcher takes the counts from `Dispatch.log`.
 
 To release a held recipe after new evidence, delete its entry from
@@ -87,4 +87,5 @@ The limit for each recipe was checked on 24 December 2026 with copies of 30 live
 tickets and a stand-in for the agent. The test replaced every ticket identity 20
 times. The previous dispatcher started 1,258 runs. The new dispatcher started 272,
 and no recipe exceeded 16 counted runs. The check also covered stage renewal,
-movement between two stages, operator release and provider deferral.
+movement between two stages, operator release, provider deferral
+and a class ticket with one held recipe.
