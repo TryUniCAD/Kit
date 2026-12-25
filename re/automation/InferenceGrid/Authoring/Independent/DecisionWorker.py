@@ -525,7 +525,7 @@ def draft(owner, api):
 # ---- the decisions
 
 def live_records(gate, decision, gap, ranking, refused):
-    if decision['decision'] == 'read_folder_record':
+    if decision.get('decision') == 'read_folder_record':
         import FolderRecords as Records
     else:
         import RecordClasses as Records
