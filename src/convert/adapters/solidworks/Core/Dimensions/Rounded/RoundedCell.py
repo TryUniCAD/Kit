@@ -53,7 +53,9 @@ def RoundedCell(
         or Dimension.native_value is not None
         or Label is None
         or Label.group(1)
-        != {"radius": "R", "diameter": "<MOD-DIAM>"}.get(Dimension.kind)
+        not in {"radius": ("R", None), "diameter": ("<MOD-DIAM>",)}.get(
+            Dimension.kind, (None,)
+        )
         or Display is None
         or Display.UnitName != "mm"
         or Display.Decimals is None
