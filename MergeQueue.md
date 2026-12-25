@@ -218,6 +218,7 @@ The trusted-base `CI Agg` of the first sharded candidate still requires that nam
 The CI allowlist matches shard check names by pattern because the shard count changes with the suite.
 
 Fusion archive and CLI process compatibility run in this complete suite.
+The [reader replay fixture](Documentation/Changes/Ci/Testing/ReaderReplaySourceCopy.md) omits Python cache directories when copying sources from a shared checkout.
 The planner verifies native schema provenance before collecting tests from `tests/`.
 The normal shards execute these cases with the other collected tests.
 The existing completeness report and acceptance gate cover their results.

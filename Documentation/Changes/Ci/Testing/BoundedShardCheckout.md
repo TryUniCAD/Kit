@@ -14,4 +14,5 @@ An unsuccessful checkout fails the shard and blocks acceptance. Full fetches can
 Two candidates for [PR 786](https://github.com/TryUniCAD/Kit/pull/786) stalled [before tests started](../../../Gotchas/Ci/Shards/DeferredBlobFetch.md).
 On the second candidate, all eight Gitleaks and five TruffleHog jobs used unfiltered full-history checkouts.
 Their checkout actions reached the candidate commit in [23.2](https://github.com/TryUniCAD/Kit/actions/runs/51797424206/job/160132619190) to [37.8 seconds](https://github.com/TryUniCAD/Kit/actions/runs/51797424206/job/160132619142).
-Verify the next candidate by checking the shard logs, the complete suite report and the queue acceptance result.
+On [candidate 49e5150c](https://github.com/TryUniCAD/Kit/actions/runs/51803231607) all 43 Linux shards passed checkout and revision verification.
+The [reader replay fixture](ReaderReplaySourceCopy.md) failed later on shard 8, so the suite did not complete.
