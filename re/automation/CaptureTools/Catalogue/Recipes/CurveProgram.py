@@ -26,5 +26,5 @@ def CurveProgram(case, descriptor):
         seed={"kind":kind,"source_sha256":pin}
     return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":seed,
             "profile":{"kind":"curve_source","recipe":case["recipe"]},
-            "operation":{"kind":"reference_curve","method":case["recipe"].removeprefix("curve-"),"effect":descriptor["effect"],"feature_name":"CurveFeature",**case["parameters"]},
+            "operation":{"kind":"reference_curve","method":"helix" if case["recipe"].startswith("curve-helix") else case["recipe"].removeprefix("curve-"),"effect":descriptor["effect"],"feature_name":"CurveFeature",**case["parameters"]},
             "bindings":ControlBindings(descriptor)}

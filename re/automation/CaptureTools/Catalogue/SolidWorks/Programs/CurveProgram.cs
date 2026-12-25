@@ -28,8 +28,8 @@ public sealed partial class SolidWorksCapture
     static void CheckCurveCase(Dictionary<string,object> Case)
     {
         var Options=MapValue(Case["options"]); var Program=MapValue(Options["program"]); var Profile=MapValue(Program["profile"]); var Op=MapValue(Program["operation"]);
-        string Recipe=TextValue(Case,"recipe"); string Method=Recipe=="curve-helix"?"helix":Recipe=="curve-spiral"?"spiral":Recipe=="curve-xyz"?"xyz":Recipe=="curve-composite"?"composite":Recipe=="curve-ref-points"?"ref-points":"";
-        string Pin=Method=="helix"?"6064e80c45afc9e84f11b9d65ceac5e3b44da5dcaf6cae66dc57f32afcbe6364":Method=="spiral"?"a9a31895b4135b69cb114090bfe51d505f2780ccf7afb3833bd071abb4acdcc3":Method=="xyz"?"efc37ad0db29ef2ad35904b7ad3c4b510d63971ddfb90d38c89d3945ee310ac5":Method=="composite"?"65fb548b9d823afd3e0985ddabf0331ca82c596587aa23a22150b9df409a7b5b":"7d08ba944b6de7e0cc0649529d7b296a173587c7d56af90b1fcb35ebce9fe3bd";
+        string Recipe=TextValue(Case,"recipe"); bool ByRevolution=Recipe=="curve-helix-revolution"; string Method=Recipe=="curve-helix" || ByRevolution?"helix":Recipe=="curve-spiral"?"spiral":Recipe=="curve-xyz"?"xyz":Recipe=="curve-composite"?"composite":Recipe=="curve-ref-points"?"ref-points":"";
+        string Pin=ByRevolution?"064be59066a62d592ee44cf37d6e1280770ef542db593a4b472df6e878299100":Method=="helix"?"6064e80c45afc9e84f11b9d65ceac5e3b44da5dcaf6cae66dc57f32afcbe6364":Method=="spiral"?"a9a31895b4135b69cb114090bfe51d505f2780ccf7afb3833bd071abb4acdcc3":Method=="xyz"?"efc37ad0db29ef2ad35904b7ad3c4b510d63971ddfb90d38c89d3945ee310ac5":Method=="composite"?"65fb548b9d823afd3e0985ddabf0331ca82c596587aa23a22150b9df409a7b5b":"7d08ba944b6de7e0cc0649529d7b296a173587c7d56af90b1fcb35ebce9fe3bd";
         var Seed=Program["seed"] as Dictionary<string,object>;
         Check(Method!="" && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")==Pin
@@ -62,7 +62,9 @@ public sealed partial class SolidWorksCapture
             var Profile=ProgramProfile(Document,Row("kind","circle","support",Method=="helix"?"seed_top_face":"plane",
                 "origin_mm",new[]{0.0,0.0,Method=="helix"?10.0:0.0},"diameter_mm",Method=="helix"?20:10),"XY","CurveProfile",false);
             Document.ClearSelection2(true); Check(Profile.Select2(false,0),"Select reference curve circle");
-            Document.InsertHelix(false,true,false,false,Method=="helix"?2:3,Method=="helix"?Millimetres(Operation,"height_mm"):.010,Method=="helix"?.002:Millimetres(Operation,"pitch_mm"),Method=="helix"?5:3,0,0);
+            bool ByHeight=Operation.ContainsKey("height_mm"); double Pitch=ByHeight?.002:Millimetres(Operation,"pitch_mm");
+            var DefinedBy=ByHeight?swHelixDefinedBy_e.swHelixDefinedByHeightAndPitch:Method=="helix"?swHelixDefinedBy_e.swHelixDefinedByPitchAndRevolution:swHelixDefinedBy_e.swHelixDefinedBySpiral;
+            Document.InsertHelix(false,true,false,false,(int)DefinedBy,ByHeight?Millimetres(Operation,"height_mm"):Method=="helix"?5*Pitch:.010,Pitch,Method=="helix"?5:3,0,0);
         } else {
             Document.InsertCurveFileBegin();
             Check(Document.InsertCurveFilePoint(0,0,0) && Document.InsertCurveFilePoint(.010,.005,.005)

@@ -167,8 +167,9 @@ def CheckReferenceCurve(case, observed):
     if (profile["fully_defined"] is not True or len(circle)!=1 or circle[0]["kind"]!="circle" or circle[0]["construction"] is not False
             or not Vector(circle[0]["center_mm"],[0,0,10 if method=="helix" else 0]) or not Near(circle[0]["radius_mm"],10 if method=="helix" else 5)):
         raise ValueError("reference curve circle differs")
-    if (controls["defined_by"]!=(2 if method=="helix" else 3) or not Near(controls["pitch_m"]*1000,2 if method=="helix" else case["parameters"]["pitch_mm"])
-            or not Near(controls["revolutions"],case["parameters"]["height_mm"]/2 if method=="helix" else 3) or not Near(controls["start_angle"],0)
+    by_height="height_mm" in case["parameters"]
+    if (controls["defined_by"]!=(3 if method=="spiral" else 2 if by_height else 0) or not Near(controls["pitch_m"]*1000,case["parameters"].get("pitch_mm",2))
+            or not Near(controls["revolutions"],3 if method=="spiral" else case["parameters"]["height_mm"]/2 if by_height else 5) or not Near(controls["start_angle"],0)
             or controls["reverse"] is not False or controls["clockwise"] is not True or controls["taper"] is not False or controls["variable_pitch"] is not False):
         raise ValueError("reference curve native controls differ")
     start_radius=circle[0]["radius_mm"]
@@ -176,7 +177,7 @@ def CheckReferenceCurve(case, observed):
     pitch=controls["pitch_m"]*1000
     turns=controls["revolutions"]
     if method=="helix":
-        height=case["parameters"]["height_mm"]; turn=2*pi*turns
+        height=case["parameters"]["height_mm"] if by_height else pitch*turns; turn=2*pi*turns
         if not Near(controls["height_m"]*1000,height):
             raise ValueError("helix height or length differs")
         if samples[0][2]>samples[-1][2]: samples=list(reversed(samples))

@@ -43,6 +43,7 @@ public sealed partial class SolidWorksCapture
         {"fillet-face",new RecipeControl("radius_mm","fillet.radius",.5,4)},
         {"fillet-asymmetric",new RecipeControl("radius_mm","fillet.radius",.5,3.5)},
         {"curve-helix",new RecipeControl("height_mm","helix.height",4,20)},
+        {"curve-helix-revolution",new RecipeControl("pitch_mm","helix.pitch",1,4)},
         {"curve-spiral",new RecipeControl("pitch_mm","spiral.pitch",3,8)},
         {"curve-composite",new RecipeControl("first_source","composite.first_source",new[]{0.0,1})},
         {"curve-ref-points",new RecipeControl("point_count","point_curve.points",new[]{2.0,3})},
@@ -150,6 +151,7 @@ public sealed partial class SolidWorksCapture
                 EditControl<IHelixFeatureData>(Document,Owner,Control.Field,Data=>true,Data=>{},
                     Data=>Data.Height=Metres,Data=>Data.Height,Metres);
                 return;
+            case "helix.pitch":
             case "spiral.pitch":
                 EditControl<IHelixFeatureData>(Document,Owner,Control.Field,Data=>true,Data=>{},
                     Data=>Data.Pitch=Metres,Data=>Data.Pitch,Metres);
@@ -227,6 +229,7 @@ public sealed partial class SolidWorksCapture
             case "chamfer.distance1": return ((IChamferFeatureData2)Definition).GetEdgeChamferDistance(0)*1000;
             case "vertex_chamfer.distance1": return ((IChamferFeatureData2)Definition).GetVertexChamferDistance(0)*1000;
             case "helix.height": return ((IHelixFeatureData)Definition).Height*1000;
+            case "helix.pitch":
             case "spiral.pitch": return ((IHelixFeatureData)Definition).Pitch*1000;
             case "combine.operation": return ((ICombineBodiesFeatureData)Definition).OperationType;
             case "delete_body.keep": return ((IDeleteBodyFeatureData)Definition).KeepBodies?1:0;
