@@ -19,8 +19,10 @@ requires an explanation keyed by its generated change ID. The ticket's
 attempt evidence records the before and after results, native file digests,
 parameter changes and explanations.
 
-The integrator fast-forwards `codex/sketch-radius-scalars` only from the
-verified reader base. It creates a fresh detached pin in `D:/KitRuns/ReaderPins`
+The integrator fast-forwards `codex/reader-stop-fixes` only from the
+verified reader base. The branch head must equal the configured reader pin or
+the accepted repair, so `READER_BRANCH` has to name the branch that supplied the
+live reader. Any other head holds every reader repair. It creates a fresh detached pin in `D:/KitRuns/ReaderPins`
 and publishes its `reader_sha` and `reader` path to `Repairs/Ready.json`.
 AutoDeploy passes the path to HandoffRegistry even when the owner revision
 is already current. The dispatcher admits one reader repair at a time for the
@@ -46,6 +48,12 @@ The bare remote fast-forwarded only the reader branch. The baseline pin
 remained clean, the reader-only handoff command passed the new path as its
 fourth argument, and the copied ledger retired the ticket recipe exactly
 once after switching pins. A second ticket waited for an updated pin, and a divergent local reader branch was preserved.
+
+On 25 December 2026 capture and the offline gap supervisor moved to one reader,
+`446cca26639929acee86d5f0dc89e383b382703e`, the head of `codex/reader-stop-fixes`.
+The former branch head no longer matched the live pin. A temporary Git remote
+reproduced both cases: the integrator refused a repair while the branch and pin
+differed, and accepted it once they matched.
 
 Separately, two replays of 20 copied native files using reader revision
 `f9b8e21a216719b063d062441063c65b7a3b4ff4` produced identical parameter
