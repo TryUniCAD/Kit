@@ -5,6 +5,7 @@ from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 from convert.adapters.solidworks.Archive.Bodies.ReadFrame import ReadFrame
 from convert.adapters.solidworks.Archive.Bodies.Reading.ReadArrayMut import ReadArrayMut
 from convert.adapters.solidworks.Archive.Bodies.Reading.ReadBBoxMut import ReadBBoxMut
+from convert.adapters.solidworks.Archive.Bodies.Reading.ReadBlockMut import ReadBlockMut
 from convert.adapters.solidworks.Archive.Bodies.Reading.ReadBooleanMut import (
     ReadBooleanMut,
 )
@@ -72,6 +73,7 @@ KReadActions: MappingProxyType[str, Callable[[ReadFrame, NativeField], None]] = 
             "Boolean": ReadBooleanMut,
             "MassCaches": ReadMassMut,
             "BBoxCache": ReadBBoxMut,
+            "BodyBlock": ReadBlockMut,
             "Normalize": ReadNormalMut,
         }
     )
