@@ -315,6 +315,9 @@ class CatalogueDesktop:
                         write_private(folder/"Lifetime.json",life)
                         raise SolidRecovery(UNSAFE_NATIVE_EXIT,
                             f"catalogue owned cleanup could not be established; inspect {folder}") from failure
+            if failure is None and life.get('exit_observed') is True and life.get('forced_stop') is not True:
+                failure=RuntimeError(f'catalogue {phase} SOLIDWORKS exited before its owned force stop; inspect {folder}')
+                life['failure']=str(failure)
             self.capacity.phase_finished(manifest,phase,failure is None and result is not None)
         try:
             for stream in streams:

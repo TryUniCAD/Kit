@@ -98,8 +98,9 @@ class DesktopProcess:
     def kill(self):
         try:
             win32process.TerminateProcess(self.handle, 1)
-        except pywintypes.error:
-            if self.poll() is None:
+        except pywintypes.error as error:
+            # Windows refuses to terminate a process that is already exiting, before its handle is signaled.
+            if error.winerror != 5 or win32event.WaitForSingleObject(self.handle, 15000) != win32event.WAIT_OBJECT_0:
                 raise
             return False
         return True
