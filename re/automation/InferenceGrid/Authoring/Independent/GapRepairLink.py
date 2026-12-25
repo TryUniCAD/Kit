@@ -32,8 +32,13 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
+def forbidden(text, reserved):
+    names = '|'.join(map(re.escape, reserved['names']))
+    return bool(FORBIDDEN.search(text) or names and re.search(rf'(?<![a-z0-9])(?:{names})(?![a-z0-9])', text, re.I))
+
+
 def safe(source, pin, reserved):
-    require(pin not in reserved['hashes'] and not FORBIDDEN.search(str(source))
+    require(pin not in reserved['hashes'] and not forbidden(str(source), reserved)
             and not excluded(source, reserved), 'reserved source')
 
 
@@ -115,7 +120,7 @@ def registry_file(output, path):
     return path
 
 
-def registry_recipe(output, item, hits):
+def registry_recipe(output, item, hits, reserved):
     from CaptureTools.Catalogue.Recipes.FixedChamferRegistry import KChamferStudyPairs
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
 
@@ -124,7 +129,7 @@ def registry_recipe(output, item, hits):
         recipe = path.stem
         if item['recipe'] and recipe != item['recipe']:
             continue
-        if not LABEL.fullmatch(recipe) or FORBIDDEN.search(recipe) or recipe in KChamferStudyPairs:
+        if not LABEL.fullmatch(recipe) or forbidden(recipe, reserved) or recipe in KChamferStudyPairs:
             continue
         raw = registry_file(output, path).read_bytes()
         plan = json.loads(raw)
@@ -182,7 +187,7 @@ def copy_evidence(source, stage, target, receipts, allowed, reserved):
 
 
 DISPATCH_FILES = {'Accepted.json', 'Ready.json', 'DispatchState.json', 'Dispatch.log',
-                  'Dispatch.lock', 'DispatchFailures.jsonl', 'ProviderRetry.json', 'Integrate.lock'}
+                  'Dispatch.lock', 'DispatchFailures.jsonl', 'ProviderRetry.json', 'Integrate.lock', 'RecipeRuns.json'}
 
 
 def manifest(output, identity):
@@ -195,7 +200,12 @@ def manifest(output, identity):
         parts = relative.parts
         if parts[0] == 'Repairs' and (
             (len(parts) == 2 and parts[1] in DISPATCH_FILES and path.is_file())
-            or (parts in (('Repairs', 'Attempts'), ('Repairs', 'Attempts', identity)) and path.is_dir())
+            or (parts in (('Repairs', 'Attempts'), ('Repairs', 'Attempts', identity), ('Repairs', 'Usage')) and path.is_dir())
+            or (len(parts) == 3 and parts[1] == 'Usage' and path.is_file()
+                and re.fullmatch(re.escape(identity) + '-[1-9][0-9]*[.]json', parts[2]))
+            # a dispatcher killed while it replaced one of its files leaves the temporary copy
+            or (parts[1:-1] in ((), ('Usage',), ('Attempts', identity)) and path.is_file()
+                and re.fullmatch('tmp[a-z0-9_]{8}', parts[-1]))
             or (len(parts) == 4 and parts[1:3] == ('Attempts', identity) and path.is_file()
                 and re.fullmatch(r'Verified[.]json|[1-9][0-9]*[.](?:log|ReaderEvidence[.]json)', parts[3]))
         ):
@@ -256,7 +266,7 @@ def export(args, output, target, folder, ledger, item, all_items, paths, pins, r
         message, report, hits = reader_cause(ledger, row, item, ranked, reserved)
     elif row['state'] == 'completed':
         ledger_result(ledger, row, reserved)
-    plan, raw, cases, role, tools, receipts = registry_recipe(output, item, hits)
+    plan, raw, cases, role, tools, receipts = registry_recipe(output, item, hits, reserved)
     recipe = plan.stem
     require(recipe not in Read(output / 'Repairs' / 'Classes.json', {}).get('owner_holds', {}),
             'registry recipe is held by its owner')
@@ -418,12 +428,15 @@ def main():
     parser.add_argument('--registry-config', type=Path, required=True)
     parser.add_argument('--repo', type=Path, default=ROOT)
     parser.add_argument('--attempts', type=int, help='same attempt limit as the dispatcher (default: 2)', default=2)
+    parser.add_argument('--reserved', type=Path, help='JSON list of further recipe names that must never enter a ticket')
     parser.add_argument('--checkpoint-dir', type=Path, help=argparse.SUPPRESS)
     parser.add_argument('command', choices=('export', 'collect'))
     parser.add_argument('job')
     args = parser.parse_args()
     try:
         require(re.fullmatch(r'gap-[0-9a-f]{64}', args.job) and args.attempts > 0, 'invalid job id or attempt limit')
+        reserved = dict(reservations(), names=read(args.reserved) if args.reserved else [])
+        require(isinstance(reserved['names'], list) and all(isinstance(n, str) and n for n in reserved['names']), 'invalid reserved list')
         registry = read(args.registry_config)
         output = Path(registry['output']).resolve()
         args.repo = args.repo.resolve(strict=True)
@@ -441,7 +454,7 @@ def main():
         try:
             with Ledger(store) as ledger:
                 action = export if args.command == 'export' else collect
-                result = action(args, output, target, folder, ledger, item, items, paths, pins, reservations())
+                result = action(args, output, target, folder, ledger, item, items, paths, pins, reserved)
         finally:
             os.close(fd)
         print(json.dumps(result, sort_keys=True))

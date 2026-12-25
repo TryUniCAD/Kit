@@ -23,6 +23,7 @@ from RetainedCycle import Clean, Publish, ReadBytes, ROOT
 from Records import digest
 
 GAP_RECHECK_SECONDS = 30
+GAP_REPAIR_SECONDS = 1800
 
 
 def Busy(path):
@@ -738,6 +739,59 @@ def GapProgress(spec, guard, output, children, attempts, rechecks):
     return dict(result, state="starting", pid=process.pid)
 
 
+def GapRepairStop(children):
+    from Processes import stop_orphan
+    child = children.pop("gap_repairs", None)
+    if child is None:
+        return
+    if child.poll() is None and not stop_orphan(child.pid, child.started, 2, getattr(child, "job_name", None)) and child.poll() is None:
+        raise OSError("gap repair child could not be stopped")
+    child.wait(timeout=10)
+    if sys.platform == "win32":
+        child.close()
+
+
+def GapRepairs(spec, gap, output, children, rechecks):
+    from Processes import process_start, start_process
+    Require(isinstance(spec, dict) and set(spec) == {"config", "sha256"}
+            and isinstance(spec["config"], str) and Path(spec["config"]).is_absolute(), "invalid gap repair settings")
+    config = Path(spec["config"]).resolve(strict=True)
+    raw = ReadBytes(config)
+    Require(sha256(raw).hexdigest() == spec["sha256"], "gap repair settings changed")
+    policy = json.loads(raw)
+    Require(gap and Path(policy["gap_config"]).resolve() == Path(gap["config"]).resolve()
+            and sha256(ReadBytes(Path(gap["config"]))).hexdigest() == gap["sha256"], "gap repairs name another gap queue")
+    path = Path(json.loads(ReadBytes(Path(gap["config"])))["store"]) / "GapRepairs.json"
+    child = children.get("gap_repairs")
+    if child is not None and child.poll() is None:
+        return dict(state="running", pid=child.pid, summary="sending a gap to the repair dispatcher")
+    report = json.loads(ReadBytes(path)) if path.is_file() else {}
+    if child is not None:
+        rechecks["gap_repair_exit"] = child.returncode
+        GapRepairStop(children)
+        ready = rechecks["gap_repair_exit"] == 0 and report.get("status") == "ready"
+        rechecks["gap_repairs"] = time.monotonic() + (0 if ready else GAP_REPAIR_SECONDS)
+    if time.monotonic() < rechecks.get("gap_repairs", 0):
+        if rechecks["gap_repair_exit"]:
+            return dict(state="held", summary="gap repair pass failed, will be repeated; inspect gap repair log", exit=rechecks["gap_repair_exit"])
+        used = report["budget"]
+        return dict(state=report["status"], summary=f"{used['charged']} of {used['max_calls']} model calls charged",
+                    detail=str(path), wait=report["wait"])
+    if not (Path(json.loads(ReadBytes(Path(gap["config"])))["store"]) / "ledger.sqlite3").is_file():
+        return dict(state="waiting", summary="waiting for the first gap wake")
+    args = [sys.executable, "-B", str(Path(__file__).with_name("Independent") / "GapModelRepair.py"), "--config", str(config)]
+    with (output / "GapRepairs.log").open("ab") as log:
+        process, gate = start_process(args, str(ROOT), dict(os.environ), log, log)
+    process.started = process_start(process.pid, live=True)
+    children["gap_repairs"] = process
+    if sys.platform == "win32":
+        process.resume()
+    else:
+        os.write(gate, b"x")
+        os.close(gate)
+    return dict(state="starting", pid=process.pid, summary="checking gaps for the repair dispatcher")
+
+
 def Supervise(config, approved=None):
     settings = Load(config)
     Clean(ROOT, settings["revision"])
@@ -753,6 +807,8 @@ def Supervise(config, approved=None):
     Require("projection_advice" not in settings["workers"], "reserved projection advice worker name")
     if "gap_progress" in settings:
         Require("gap_progress" not in settings["workers"], "reserved gap progress worker name")
+    if "gap_repairs" in settings:
+        Require("gap_repairs" not in settings["workers"], "reserved gap repairs worker name")
     if Busy(output/"Supervisor.sqlite3"):
         live=Load(output/"Supervisor.json")
         Require(live["config"]==digest(settings) and live["snapshot"]==snapshot, "different active supervisor")
@@ -767,6 +823,8 @@ def Supervise(config, approved=None):
         cleanup.callback(DrainAdvice, children)
         if "gap_progress" in settings:
             cleanup.callback(GapStop, children, attempts)
+        if "gap_repairs" in settings:
+            cleanup.callback(GapRepairStop, children)
         finished = {}
         observed = set()
         prior_run = output / "Supervisor.json"
@@ -806,6 +864,15 @@ def Supervise(config, approved=None):
                     state["workers"]["gap_progress"] = dict(state="held", summary="inspect gap evidence", detail=str(exc)[:160],
                         exit=gap_child.returncode if gap_child is not None else record.get("exit"),
                         gap_progress_sha256=record.get("report_sha256"), wait=record.get("wait"))
+            if "gap_repairs" in settings:
+                try:
+                    state["workers"]["gap_repairs"] = GapRepairs(settings["gap_repairs"], settings.get("gap_progress"), output, children, rechecks)
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
+                    try:
+                        GapRepairStop(children)
+                    except (OSError, subprocess.SubprocessError) as stop_error:
+                        exc = RuntimeError(str(exc) + "; stop failed: " + str(stop_error))
+                    state["workers"]["gap_repairs"] = dict(state="held", summary="inspect gap repair settings", detail=str(exc)[:160])
             if settings.get("registry"):
                 from ResearchRules import Index
                 try:
