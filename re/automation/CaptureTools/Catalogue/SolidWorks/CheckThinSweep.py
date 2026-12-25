@@ -6,23 +6,28 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from math import pi
+
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
 from CaptureTools.Catalogue.SolidWorks.CheckSweepSources import CheckSweepSources
-from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vector
+from CaptureTools.Catalogue.SolidWorks.CheckCombine import Near, Vector
 
 
 def CheckThinSweep(case, observed):
-    expected=ExpectedRecipe(case)
-    if (observed["body_count"]!=1 or observed["surface_body_count"]!=0 or
-            not CheckBody(observed["result_body"],None,sum(expected["bounds_mm"],[]),expected["center_of_mass_mm"],expected["volume_mm3"])):
+    expected=ExpectedRecipe(case); body=observed["result_body"]
+    if (observed["body_count"]!=1 or observed["surface_body_count"]!=0 or not Vector(body["bounds_mm"],sum(expected["bounds_mm"],[]))
+            or not Vector(body["center_of_mass_mm"],expected["center_of_mass_mm"]) or not Near(body["volume_mm3"],expected["volume_mm3"])):
         raise ValueError("thin sweep solid differs")
-    faces=observed["solid_faces"]
-    if len(faces)!=6: raise ValueError("thin sweep face roster differs")
-    for normal,coordinate,area in (([-1,0,0],0,10),([1,0,0],30,10),([0,-1,0],0,30),([0,1,0],10,30),([0,0,-1],0,300),([0,0,1],1,300)):
-        index=next(i for i,v in enumerate(normal) if v)
-        matches=[face for face in faces if Vector(face["normal"],normal) and Near(face["area_mm2"],area)
-                 and isinstance(face["plane_params_m"],list) and len(face["plane_params_m"])==6 and Near(face["plane_params_m"][index+3]*1000,coordinate)]
-        if len(matches)!=1: raise ValueError("thin sweep face geometry differs")
+    faces=observed["sweep_faces"]; cylinders=[face for face in faces if face["kind"]=="cylinder"]
+    if len(faces)!=4 or len(cylinders)!=2 or any(face["owner_equality"]!=1 for face in faces): raise ValueError("thin sweep face roster differs")
+    for radius in (3,4):
+        matches=[face for face in cylinders if Near(face["radius_mm"],radius) and Near(face["area_mm2"],60*pi*radius)
+                 and (Vector(face["axis"],[1,0,0]) or Vector(face["axis"],[-1,0,0])) and Vector(face["axis_point_mm"][1:],[0,0])]
+        if len(matches)!=1: raise ValueError("thin sweep wall geometry differs")
+    for x,normal in ((0,[-1,0,0]),(30,[1,0,0])):
+        matches=[face for face in faces if face["kind"]=="plane" and Vector(face["normal"],normal) and Near(face["area_mm2"],7*pi)
+                 and len(face["plane_params_m"])==6 and Near(face["plane_params_m"][3]*1000,x)]
+        if len(matches)!=1: raise ValueError("thin sweep end face differs")
     features=observed["feature_tree"]; names=[item["name"] for item in features]
     if (len(names)!=len(set(names)) or not {"SweepProfile","SweepPath","ThinSweepFeature"}<=set(names)
             or any(item["suppressed"] is not False or item["warning"] is not False or item["error_code"]!=0 for item in features)):
@@ -33,12 +38,13 @@ def CheckThinSweep(case, observed):
     profiles=observed["sweep_profiles"]
     if profiles["profile_fully_defined"] is not True or profiles["path_fully_defined"] is not True:
         raise ValueError("thin sweep profiles not fully defined")
-    for key,first,last in (("profile",[0,0,0],[0,10,0]),("path",[0,0,0],[30,0,0])):
-        lines=profiles[key]
-        if (len(lines)!=1 or lines[0]["kind"]!="line" or lines[0]["construction"] is not False or
-                not ((Vector(lines[0]["start_mm"],first) and Vector(lines[0]["end_mm"],last)) or
-                     (Vector(lines[0]["end_mm"],first) and Vector(lines[0]["start_mm"],last)))):
-            raise ValueError("thin sweep profile or path geometry differs")
+    circles=profiles["profile"]; lines=profiles["path"]
+    if (len(circles)!=1 or circles[0]["kind"]!="circle" or circles[0]["construction"] is not False
+            or not Vector(circles[0]["center_mm"],[0,0,0]) or not Near(circles[0]["radius_mm"],3)
+            or len(lines)!=1 or lines[0]["kind"]!="line" or lines[0]["construction"] is not False
+            or not ((Vector(lines[0]["start_mm"],[0,0,0]) and Vector(lines[0]["end_mm"],[30,0,0])) or
+                    (Vector(lines[0]["end_mm"],[0,0,0]) and Vector(lines[0]["start_mm"],[30,0,0])))):
+        raise ValueError("thin sweep profile or path geometry differs")
     native=observed["sweep"]
     CheckSweepSources(native)
     if (native["circular_profile"] is not False or native["thin"] is not True or native["thin_type"]!=0 or not Near(native["thickness_m"],.001)

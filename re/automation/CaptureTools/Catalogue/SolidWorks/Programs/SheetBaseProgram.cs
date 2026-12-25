@@ -116,7 +116,10 @@ public sealed partial class SolidWorksCapture
     }
     static void EditSheetThickness(IModelDoc2 Document,IFeature Sheet,IFeature Owner,Func<double> Read,double Requested)
     {
-        EditDefinitionDimension(Document,new[]{Sheet,Owner},"Set sheet thickness",
+        // a definition write to a sheet without a base flange is accepted and dropped; the sheet metal folder owns the driving thickness
+        var Folder=NativeAs<ISheetMetalFolder>(Document.FeatureManager.GetSheetMetalFolder());
+        var Owners=Folder==null?new[]{Sheet,Owner}:new[]{Sheet,Owner,NativeCast<IFeature>(Folder.GetFeature())};
+        EditDefinitionDimension(Document,Owners,"Set sheet thickness",
             Read,Requested,
             "Thickness",()=>{
                 if(Owner.GetDefinition() is IBaseFlangeFeatureData) {

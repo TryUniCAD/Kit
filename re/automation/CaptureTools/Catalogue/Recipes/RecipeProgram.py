@@ -24,7 +24,7 @@ def RecipeProgram(CaseValue, Descriptor):
                 "operation":{"kind":"sketch_block","mode":"instances" if CaseValue["recipe"]=="sk-block-instance" else "definition","effect":"none","feature_name":"Tab"},"bindings":{}}
     if Descriptor["operation"] == "thin_sweep":
         return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
-                "profile":{"kind":"sweep_lines","profile_length_mm":10,"path_length_mm":30},
+                "profile":{"kind":"sweep_circle","diameter_mm":6,"path_length_mm":30},
                 "operation":{"kind":"thin_sweep","thickness_mm":1,"effect":"none","feature_name":"ThinSweepFeature"},"bindings":{}}
     if Descriptor["operation"] == "surface_sweep":
         return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,

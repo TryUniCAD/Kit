@@ -10,14 +10,14 @@ from math import pi
 
 from CaptureTools.Catalogue.Recipes.CompileRecipe import CompileRecipe
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
-from CaptureTools.Catalogue.SolidWorks.CheckCombine import PlaneNormal, CheckBody, Near, Vector
+from CaptureTools.Catalogue.SolidWorks.CheckCombine import PlaneNormal, CheckBody, FlatPatternMember, Near, Vector
 from CaptureTools.Catalogue.SolidWorks.CheckSheetEdgeFlange import CheckSheetEdgeFlange
 
 
-def CheckFoldReferences(reading, area, owners):
+def CheckFoldReferences(reading, area):
     face=reading["fixed_face"]; plane=face["plane_params_m"]
     if (reading["bend_names"]!=["SeedBend"] or reading["bend_equalities"]!=[1]
-            or face["owner_name"] not in owners or not Vector(face["normal"],[0,0,-1]) or not Near(face["area_mm2"],area)
+            or face["owner_name"]!="RecipeFeature" or not Vector(face["normal"],[0,0,-1]) or not Near(face["area_mm2"],area)
             or not isinstance(plane,list) or len(plane)!=6 or not PlaneNormal(plane[:3],[0,0,-1]) or not Near(plane[5],0)):
         raise ValueError("fold fixed face or source bend differs")
 
@@ -29,7 +29,7 @@ def CheckUnfold(observed):
         raise ValueError("unfolded solid differs")
     features=observed["feature_tree"]; names=[f["name"] for f in features]
     if (len(names)!=len(set(names)) or not {"RecipeProfile","RecipeFeature","EdgeFlangeFeature","SeedBend","UnfoldFeature"}<=set(names)
-            or any((f["suppressed"] is not False and f["type"] not in ("FlatPattern","Fold")) or f["warning"] is not False or f["error_code"]!=0 for f in features)):
+            or any((f["suppressed"] is not False and f["type"]!="Fold" and not FlatPatternMember(f)) or f["warning"] is not False or f["error_code"]!=0 for f in features)):
         raise ValueError("unfold feature tree differs")
     flats=[f for f in features if f["type"]=="FlatPattern"]
     folds=[f for f in features if f["type"]=="Fold"]
@@ -39,6 +39,7 @@ def CheckUnfold(observed):
     bend=next(f for f in features if f["name"]=="SeedBend"); unfold=next(f for f in features if f["name"]=="UnfoldFeature")
     if (base["type"]!="SMBaseFlange" or "RecipeProfile" not in base["parents"] or edge["type"]!="EdgeFlange"
             or "RecipeFeature" not in edge["parents"] or bend["type"]!="OneBend" or unfold["type"]!="UnFold"
+            or not {"EdgeFlangeFeature","SeedBend"}<=set(unfold["parents"])
             or sum(f["type"]=="SheetMetal" for f in features)!=1):
         raise ValueError("unfold source feature ownership differs")
     profile=observed["profile"]; entities=profile["entities"]
@@ -70,7 +71,7 @@ def CheckUnfold(observed):
     for first,last in expected_edges:
         matches=[e for e in outline["edges"] if len(e)==2 and ((Vector(e[0],first) and Vector(e[1],last)) or (Vector(e[1],first) and Vector(e[0],last)))]
         if len(matches)!=1: raise ValueError("unfold outline geometry differs")
-    CheckFoldReferences(observed["unfold"],720,{"RecipeFeature"})
+    CheckFoldReferences(observed["unfold"],720)
     if observed["units_code"]!=5: raise ValueError("sheet display units differ")
 
 
@@ -78,9 +79,11 @@ def CheckSheetFold(case, observed):
     if case["recipe"]=="sm-unfold":
         CheckUnfold(observed); return
     CheckSheetEdgeFlange(CompileRecipe({"recipe":"sm-edge-flange"}),observed)
-    features=observed["feature_tree"]; fold=next((f for f in features if f["name"]=="FoldFeature"),None)
-    unfold=next((f for f in features if f["name"]=="UnfoldFeature"),None)
-    if fold is None or unfold is None or fold["type"]!="Fold" or unfold["type"]!="UnFold" or "UnfoldFeature" not in fold["parents"]:
-        raise ValueError("fold feature or unfold parent differs")
-    CheckFoldReferences(observed["fold"],40*(26+3*pi/4),{"RecipeFeature","UnfoldFeature"})
+    features=observed["feature_tree"]; names=[f["name"] for f in features]
+    # a native fold lists the bends it refolds as parents, not the unfold, so tree order and the unfolded state tie the pair together
+    if (names.count("FoldFeature")!=1 or names.count("UnfoldFeature")!=1 or names.index("FoldFeature")<names.index("UnfoldFeature")
+            or any(f["type"]!=kind or not {"EdgeFlangeFeature","SeedBend"}<=set(f["parents"])
+                   for name,kind in (("FoldFeature","Fold"),("UnfoldFeature","UnFold")) for f in features if f["name"]==name)):
+        raise ValueError("fold feature, source bend or unfold order differs")
+    CheckFoldReferences(observed["fold"],720)
     CheckUnfold(observed["unfolded"])

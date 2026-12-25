@@ -44,6 +44,57 @@ public sealed partial class SolidWorksCapture
         return Loops.ToArray();
     }
 
+    static double[] CrossProduct(double[] A,double[] B)
+    {
+        return new[]{A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]};
+    }
+
+    static double[] TurnAbout(double[] Point,double[] Center,double[] Axis,double Angle)
+    {
+        var Arm=Point.Zip(Center,(P,C)=>P-C).ToArray(); var Side=CrossProduct(Axis,Arm);
+        double Along=Arm.Zip(Axis,(X,Y)=>X*Y).Sum()*(1-Math.Cos(Angle));
+        return Enumerable.Range(0,3).Select(I=>Center[I]+Arm[I]*Math.Cos(Angle)+Side[I]*Math.Sin(Angle)+Axis[I]*Along).ToArray();
+    }
+
+    // each edge carries the area vector swept from the origin, so a closed loop sums to its own plane area
+    static double RegionArea(ISketchRegion Region)
+    {
+        const double Tolerance=1e-8;
+        Func<double[],double[],bool> Same=(A,B)=>A.Zip(B,(X,Y)=>Math.Abs(X-Y)).All(Delta=>Delta<Tolerance);
+        var Open=Array(Region.GetEdges()).Cast<IEdge>().Select(Edge=> {
+            var Curve=(ICurve)Edge.GetCurve(); var Parameters=Edge.GetCurveParams3();
+            var Start=(double[])Parameters.StartPoint; var End=(double[])Parameters.EndPoint;
+            var Swept=CrossProduct(Start,End).Select(Value=>Value/2).ToArray();
+            if(!Curve.IsLine()) {
+                Check(Curve.IsCircle(),"Region area supports line and circle edges only");
+                var Circle=(double[])Curve.CircleParams; var Center=Circle.Take(3).ToArray(); var Axis=Circle.Skip(3).Take(3).ToArray();
+                double Angle=Math.Abs(Parameters.UMaxValue-Parameters.UMinValue);
+                double Turn=Same(TurnAbout(Start,Center,Axis,Angle),End)?1:-1;
+                Check(Angle>0 && Angle<2*Math.PI+Tolerance && Same(TurnAbout(Start,Center,Axis,Turn*Angle),End),"Region arc ends differ from its angle");
+                double Bulge=Turn*Circle[6]*Circle[6]*(Angle-Math.Sin(Angle))/2;
+                Swept=Swept.Zip(Axis,(Value,Unit)=>Value+Bulge*Unit).ToArray();
+            }
+            return new { Start, End, Swept };
+        }).ToList();
+        Check(Open.Count>0 && Open.Count==Region.GetEdgesCount(),"Region area edge census differs");
+        var Loops=new List<double>();
+        while(Open.Count>0) {
+            var First=Open[0]; Open.RemoveAt(0);
+            var Cursor=First.End; var Total=First.Swept;
+            while(!Same(Cursor,First.Start)) {
+                var Next=Open.Where(Edge=>Same(Edge.Start,Cursor) || Same(Edge.End,Cursor)).ToArray();
+                Check(Next.Length==1,"Region edges do not form simple closed loops");
+                Open.Remove(Next[0]);
+                bool Forward=Same(Next[0].Start,Cursor);
+                Total=Total.Zip(Next[0].Swept,(A,B)=>Forward?A+B:A-B).ToArray();
+                Cursor=Forward?Next[0].End:Next[0].Start;
+            }
+            Loops.Add(Math.Sqrt(Total.Sum(Value=>Value*Value)));
+        }
+        double Outer=Loops.Max();
+        return Outer-(Loops.Sum()-Outer);
+    }
+
     static object ProfileRegionRead(ISketchRegion Region)
     {
         var Edges=Array(Region.GetEdges()).Cast<IEdge>().ToArray();

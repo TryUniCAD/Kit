@@ -197,6 +197,31 @@ public sealed partial class SolidWorksCapture
             (remaining.Length == 0 ? "none reported by the entity solver" : string.Join(", ", remaining));
     }
 
+    static int FixedRelationCount(ISketch sketch)
+    {
+        return Array(sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>()
+            .Count(relation => relation.GetRelationType() == (int)swConstraintType_e.swConstraintType_FIXED);
+    }
+
+    // SOLIDWORKS ignores sgFIXED on a selected block instance, so its insertion point takes the relation.
+    static void FixSketchBlock(IModelDoc2 doc, ISketch sketch, ISketchBlockInstance block)
+    {
+        block.LockAngle = true;
+        Check(block.LockAngle, "Lock sketch block angle " + block.Name);
+        var position = (double[])block.InstancePosition.ArrayData;
+        var point = sketch.Is3D() ? position
+            : (double[])((MathPoint)block.InstancePosition.MultiplyTransform(sketch.ModelToSketchTransform.IInverse())).ArrayData;
+        int before = FixedRelationCount(sketch);
+        doc.ClearSelection2(true);
+        Check(doc.Extension.SelectByID2("", "SKETCHPOINT", point[0], point[1], point[2], false, 0, null, 0),
+            "Select sketch block insertion point " + block.Name);
+        doc.SketchAddConstraints("sgFIXED");
+        doc.ClearSelection2(true);
+        Check(FixedRelationCount(sketch) == before + 1, "Fix sketch block insertion point " + block.Name);
+        var moved = (double[])block.InstancePosition.ArrayData;
+        Check(moved.Zip(position, (a, b) => Math.Abs(a - b)).All(delta => delta < 1e-9), "Fixed sketch block moved " + block.Name);
+    }
+
     static void DefineFreeSketchEntities(IModelDoc2 doc, ISketch sketch, IFeature feature, string name)
     {
         const int under = (int)swConstrainedStatus_e.swUnderConstrained;
@@ -205,22 +230,15 @@ public sealed partial class SolidWorksCapture
         var blocks = Array(sketch.GetSketchBlockInstances()).Cast<ISketchBlockInstance>().ToArray();
         if (segments.Length + points.Length + blocks.Length == 0) return;
 
-        var before = Dimensions(feature).ToDictionary(d => d.Name, d => new { d.DrivenState, d.SystemValue });
+        // linked display dimensions share one parameter, as the two equal distances of a sketch chamfer do
+        var before = Dimensions(feature).GroupBy(d => d.Name).ToDictionary(g => g.Key, g => new { g.First().DrivenState, g.First().SystemValue });
         doc.ClearSelection2(true);
         try
         {
             foreach (var block in blocks)
             {
-                block.LockAngle = true;
-                Check(block.LockAngle, "Lock sketch block angle " + block.Name);
-                var fixedBlocks = Array(sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>()
-                    .Where(relation => relation.GetRelationType() == (int)swConstraintType_e.swConstraintType_FIXED)
-                    .SelectMany(relation => Array(relation.GetEntities())).OfType<ISketchBlockInstance>();
-                if (fixedBlocks.Any(item => item.Name == block.Name)) continue;
-                doc.ClearSelection2(true);
-                Check(block.Select(false, null), "Select free sketch block " + block.Name);
-                doc.SketchAddConstraints("sgFIXED");
-                doc.ClearSelection2(true);
+                if (sketch.GetConstrainedStatus() != under) break;
+                FixSketchBlock(doc, sketch, block);
             }
             // IRelationManager.AddRelation disconnects SOLIDWORKS; the selection route is the stable way to add a fix.
             Action<Func<bool>, string> fix = (select, label) =>
@@ -268,7 +286,7 @@ public sealed partial class SolidWorksCapture
         }
         finally { doc.ClearSelection2(true); }
 
-        var after = Dimensions(feature).ToDictionary(d => d.Name);
+        var after = Dimensions(feature).GroupBy(d => d.Name).ToDictionary(g => g.Key, g => g.First());
         foreach (var entry in before)
         {
             IDimension dimension;
@@ -477,19 +495,29 @@ public sealed partial class SolidWorksCapture
             DesktopRetained.Add(Path.GetFullPath(path));
             return;
         }
-        app.CloseDoc(doc.GetTitle());
+        CloseHidden(doc);
         if(RoutineReadback) {
             Check(app.GetDocumentCount()==0,"Routine document close retained an open document");
             Check(String.IsNullOrEmpty(path) || app.GetOpenDocumentByName(path)==null,
                 "Routine document close retained the saved model in memory");
         }
     }
+    IModelDoc2[] OpenDocuments()
+    {
+        return Array(app.GetDocuments()).OfType<IModelDoc2>().ToArray();
+    }
+    void CloseHidden(IModelDoc2 doc)
+    {
+        // closing the last shown document of a visible application discards every hidden document with it
+        if(app.GetDocumentCount()>1 && doc.Visible) doc.Visible=false;
+        app.CloseDoc(doc.GetTitle());
+    }
     void CloseFailedOpen(IModelDoc2 document,string expected,int initialDocuments)
     {
         string path=Path.GetFullPath(document.GetPathName());
         Check(String.Equals(path,Path.GetFullPath(expected),StringComparison.OrdinalIgnoreCase),
             "Refuse failed-open cleanup of a different document "+expected);
-        app.CloseDoc(document.GetTitle());
+        CloseHidden(document);
         Check(app.GetOpenDocumentByName(expected)==null && app.GetDocumentCount()==initialDocuments,
             "Failed-open cleanup retained a native document "+expected);
         DesktopRetained.Remove(path);

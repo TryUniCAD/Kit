@@ -204,12 +204,6 @@ public sealed partial class SolidWorksCapture
         return NativeMarks?Mark:Mark==1?16384:Mark==2?1:Mark;
     }
 
-    static DispatchWrapper[] FillPatternDispatchArray(object[] Entities)
-    {
-        Check(Entities.All(Entity=>Entity!=null),"Fill pattern reference is null");
-        return Entities.Select(Entity=>new DispatchWrapper(Entity)).ToArray();
-    }
-
     static IEdge FillPatternBoundaryDirection(object[] Boundary)
     {
         return Boundary.OfType<IFace2>()
@@ -262,6 +256,7 @@ public sealed partial class SolidWorksCapture
         Check(Boundary.Length>0 && Boundary.Length==ExpectedBoundary && Boundary.All(Entity=>Entity!=null),
             "Fill pattern boundary selection differs from the requested roster: expected "+ExpectedBoundary
             +", selected "+Boundary.Length);
+        Check(FeaturesToPattern.Concat(FacesToPattern).Concat(BodiesToPattern).All(Entity=>Entity!=null),"Fill pattern reference is null");
         Check(Direction.Length<=1 && Center.Length<=1,"Fill pattern direction and seed center require single references");
         if(Direction.Length==0) {
             var Edge=FillPatternBoundaryDirection(Boundary);
@@ -292,7 +287,7 @@ public sealed partial class SolidWorksCapture
             Property.SetValue(Data,Value,null);
             programCalls.Add(Row("method","IFillPatternFeatureData."+PropertyName,"arguments",new[]{Value}));
         };
-        foreach(string Name in new[]{"PatternLayoutType","LayoutSpacingType","FeaturesToPatternType"}) SetProperty(Name);
+        foreach(string Name in new[]{"PatternLayoutType","LayoutSpacingType","FeaturesToPatternType","CreateSeedCutType"}) SetProperty(Name);
         var Properties=new List<string>{"Margins"};
         if(Layout==swPatternLayoutType_e.swPatternLayoutPerforation) {
             Properties.Add("InstanceSpacing");
@@ -303,7 +298,6 @@ public sealed partial class SolidWorksCapture
             if(Layout==swPatternLayoutType_e.swPatternLayoutPolygon) Properties.Add("PatternLayoutPolygonSides");
         }
         if(Pattern==swFeaturesToPatternType_e.swFeaturesToPatternCreateSeedCut) {
-            Properties.Add("CreateSeedCutType");
             Properties.Add("FlipShapeDirection");
             if(Cut==swCreateSeedCutType_e.swCreateSeedCutCircle) Properties.Add("Diameter");
             if(Cut==swCreateSeedCutType_e.swCreateSeedCutSquare || Cut==swCreateSeedCutType_e.swCreateSeedCutDiamond)
@@ -314,7 +308,7 @@ public sealed partial class SolidWorksCapture
             if(Cut!=swCreateSeedCutType_e.swCreateSeedCutCircle && Cut!=swCreateSeedCutType_e.swCreateSeedCutNone)
                 Properties.Add("Rotation");
         }
-        Data.PatternFillBoundaryArray=FillPatternDispatchArray(Boundary);
+        Data.PatternFillBoundaryArray=Boundary;
         programCalls.Add(Row("method","IFillPatternFeatureData.PatternFillBoundaryArray","boundary_count",Boundary.Length));
         if(Direction.Length!=0) {
             Data.PatternDirection=Direction.Single();
@@ -330,16 +324,16 @@ public sealed partial class SolidWorksCapture
                 "Fill pattern cannot mix body and feature/face seeds");
             if(BodiesToPattern.Length!=0) {
                 Data.PatternElement=(int)swPatternElementSelection_e.swBodiesToPattern;
-                Data.PatternBodyArray=FillPatternDispatchArray(BodiesToPattern);
+                Data.PatternBodyArray=BodiesToPattern;
                 programCalls.Add(Row("method","IFillPatternFeatureData.PatternBodyArray","body_count",BodiesToPattern.Length));
             } else {
                 Data.PatternElement=(int)swPatternElementSelection_e.swFeatureFaces;
                 if(FeaturesToPattern.Length!=0) {
-                    Data.PatternFeatureArray=FillPatternDispatchArray(FeaturesToPattern);
+                    Data.PatternFeatureArray=FeaturesToPattern;
                     programCalls.Add(Row("method","IFillPatternFeatureData.PatternFeatureArray","feature_count",FeaturesToPattern.Length));
                 }
                 if(FacesToPattern.Length!=0) {
-                    Data.PatternFaceArray=FillPatternDispatchArray(FacesToPattern);
+                    Data.PatternFaceArray=FacesToPattern;
                     programCalls.Add(Row("method","IFillPatternFeatureData.PatternFaceArray","face_count",FacesToPattern.Length));
                 }
                 Data.GeometryPattern=(bool)Arguments["GeometryPattern"];
@@ -403,19 +397,43 @@ public sealed partial class SolidWorksCapture
         Result.Name="RecipeFeature";
         if(FillPattern) {
             var Readback=MapValue(Op["readback"]);
-            var Access=Definition.GetMethod("AccessSelections");
-            var Release=Definition.GetMethod("ReleaseSelectionAccess");
             foreach(var Control in MapValue(Op["controls"])) {
-                var Property=Definition.GetProperty((string)Control.Value);
-                var Expected=Readback[Property.Name];
+                var Expected=Readback[(string)Control.Value];
                 double Requested=Convert.ToDouble(Expected is string?Arguments[(string)Expected]:Expected,CultureInfo.InvariantCulture);
-                var Actual=ReadDefinition<object>(Result,Document,null,"Read inserted feature "+Property.Name,
-                    (Data,Model,Component)=>(bool)Access.Invoke(Data,new object[]{Model,Component}),
-                    Data=>Release.Invoke(Data,null),Data=>new[]{Property.GetValue(Data,null)});
-                if(!DefinitionValueMatches(Requested,Actual[0]))
-                    FeatureInsertEdit(Document,Program,Control.Key,Requested*1000);
+                EditFillPattern(Document,Result,(string)Control.Value,Requested);
             }
         }
+    }
+
+    // CreateFeature keeps the default seed size, ModifyDefinition leaves the pattern unchanged and a reopened definition
+    // reports the default spacing, so the driving dimensions are the values that define the pattern
+    static IDimension FillPatternDimension(IFeature Owner,string Property)
+    {
+        bool Perforation=((IFillPatternFeatureData)Owner.GetDefinition()).PatternLayoutType==(int)swPatternLayoutType_e.swPatternLayoutPerforation;
+        string Name=Property=="InstanceSpacing"?(Perforation?"D1":"D5"):Property=="Margins"?"D3":Property=="Diameter"?"D10":null;
+        Check(Name!=null,"Fill pattern has no mapped dimension for "+Property);
+        return Dimensions(Owner).Single(Dimension=>Dimension.Name==Name);
+    }
+
+    static void EditFillPattern(IModelDoc2 Document,IFeature Owner,string Property,double Requested)
+    {
+        var Driver=FillPatternDimension(Owner,Property);
+        if(!DefinitionValueMatches(Requested,Driver.SystemValue)) SetDrivingDimension(Document,Driver,"Edit fill pattern "+Property,Requested);
+        VerifyDefinitionValues("Edit fill pattern "+Property,new object[]{Requested},new object[]{FillPatternDimension(Owner,Property).SystemValue});
+    }
+
+    static object InsertedValue(IFeature Owner,Type Definition,object Data,string Name)
+    {
+        var Property=Definition.GetProperty(Name);
+        return Definition==typeof(IFillPatternFeatureData) && Property.PropertyType==typeof(double)
+            ?FillPatternDimension(Owner,Name).SystemValue:Property.GetValue(Data,null);
+    }
+
+    static object[] SeedCutCylinders(IBody2 Body)
+    {
+        return Array(Body.GetFaces()).Cast<IFace2>().Select(Face=>new { Face, Surface=NativeCast<ISurface>(Face.GetSurface()) })
+            .Where(Item=>Item.Surface.IsCylinder()).Select(Item=>(object)Row("diameter_mm",((double[])Item.Surface.CylinderParams)[6]*2000,
+                "area_mm2",Item.Face.GetArea()*1e6)).ToArray();
     }
 
     static IFeature InsertOwner(IModelDoc2 Document,Dictionary<string,object> Op)
@@ -436,6 +454,10 @@ public sealed partial class SolidWorksCapture
             var Sheet=Features(Document).Single(Feature=>Feature.GetTypeName2()=="SheetMetal");
             EditSheetThickness(Document,Sheet,Owner,()=>Convert.ToDouble(Property.GetValue(Owner.GetDefinition(),null),
                 CultureInfo.InvariantCulture),Requested);
+            return;
+        }
+        if(Type==typeof(IFillPatternFeatureData)) {
+            EditFillPattern(Document,Owner,Property.Name,Requested);
             return;
         }
         EditDefinition<object>(Document,Owner,"Edit inserted feature "+Property.Name,
@@ -505,7 +527,7 @@ public sealed partial class SolidWorksCapture
         var Op=MapValue(Program["operation"]); var Owner=InsertOwner(Document,Op);
         var Type=InsertDefinition(Op); var Data=Owner.GetDefinition();
         Check(Type.IsInstanceOfType(Data),"Inserted readback definition type differs");
-        var Definition=MapValue(Op["readback"]).Keys.ToDictionary(Key=>Key,Key=>Type.GetProperty(Key).GetValue(Data,null));
+        var Definition=MapValue(Op["readback"]).Keys.ToDictionary(Key=>Key,Key=>InsertedValue(Owner,Type,Data,Key));
         var projection=Type==typeof(IProjectionCurveFeatureData)?ProjectionReading(Document,Owner,Op):null;
         var Reading=Measure(Document,Label,false);
         if(projection!=null) Reading["projection_operands"]=projection;
@@ -530,6 +552,7 @@ public sealed partial class SolidWorksCapture
             var Faults=Body.Check3;
             return Faults==null?0:Faults.Count;
         });
+        if(Type==typeof(IFillPatternFeatureData)) Reading["seed_cut_cylinders"]=Solids.SelectMany(Body=>SeedCutCylinders(Body)).ToArray();
         Reading["parameter_bindings"]=MapValue(Op["controls"]).ToDictionary(Control=>Control.Key,Control=>(object)
             Row("owner","RecipeFeature","field","definition."+Control.Value,"value",Convert.ToDouble(Definition[(string)Control.Value])*1000));
         return Reading;

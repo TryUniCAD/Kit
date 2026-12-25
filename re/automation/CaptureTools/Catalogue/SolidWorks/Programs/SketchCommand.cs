@@ -149,33 +149,41 @@ public sealed partial class SolidWorksCapture
     void RunVerifiedSketchAction(IModelDoc2 Document,ISketchSegment[] Segments,string Member,int CommandId,
         Func<bool> Invoke,Func<bool> Completed,Func<bool> Unchanged,params object[] Arguments)
     {
+        Check(!Completed(),Member+" requested state already exists");
         Func<bool,bool> Accepted=Result=> {
             if(!Result) return false;
             Check(Completed(),Member+" native command did not produce the requested state");
             return true;
         };
+        // MakeSketchChain can return false after making the path, so the native state decides
+        Func<bool> Verified=()=>Invoke() || Completed();
         Func<bool> Alternate=()=> {
             Check(app.IsCommandEnabled(CommandId),Member+" native command is disabled: "+CommandId);
             return Document.Extension.RunCommand(CommandId,"");
         };
         if(Segments==null)
-            RunSketchCommandCore(Document,Member,Invoke,Accepted,null,null,Arguments,Alternate,Unchanged);
+            RunSketchCommandCore(Document,Member,Verified,Accepted,null,null,Arguments,Alternate,Unchanged);
         else
-            RunSelectedSketchCommand(Document,Segments,Member,Invoke,Accepted,Arguments,Alternate,Unchanged);
+            RunSelectedSketchCommand(Document,Segments,Member,Verified,Accepted,Arguments,Alternate,Unchanged);
     }
 
-    void SetSketchDynamicMirror(IModelDoc2 Document,ISketchSegment Axis,bool Enabled)
+    // SetDynamicMirror and GetDynamicMirror report false even while mirroring, so the mirrored copy is the evidence
+    ISketchSegment DrawDynamicMirror(IModelDoc2 Document,ISketchSegment Axis,Func<ISketchSegment> Draw)
     {
-        const int DynamicMirrorEntities=529;
-        var Manager=Document.SketchManager;
-        bool WasEnabled=Manager.GetDynamicMirror();
-        if(!Enabled && !WasEnabled) return;
-        Check(!Enabled || !WasEnabled,"Disable dynamic mirror before selecting a new axis");
-        Check(!Enabled || Axis!=null && OptionalSketchInterface<ISketchLine>(Axis)!=null,
-            "Enabling dynamic mirror requires a selected line");
-        RunVerifiedSketchAction(Document,Enabled?new[]{Axis}:null,"SetDynamicMirror",DynamicMirrorEntities,
-            ()=>Manager.SetDynamicMirror(Enabled),()=>Manager.GetDynamicMirror()==Enabled,
-            ()=>Manager.GetDynamicMirror()==WasEnabled,Enabled);
+        var Manager=Document.SketchManager; var Sketch=NativeCast<ISketch>(Manager.ActiveSketch);
+        Check(OptionalSketchInterface<ISketchLine>(Axis)!=null,"Dynamic mirror requires a line axis");
+        Func<int> Symmetric=()=>Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>()
+            .Count(Relation=>Relation.GetRelationType()==(int)swConstraintType_e.swConstraintType_SYMMETRIC);
+        int Segments=Array(Sketch.GetSketchSegments()).Length, Relations=Symmetric();
+        ISketchSegment Source;
+        SelectSketchSegments(Document,new[]{Axis});
+        Manager.SetDynamicMirror(true);
+        try { Source=Draw(); }
+        finally { Manager.SetDynamicMirror(false); }
+        int AddedSegments=Array(Sketch.GetSketchSegments()).Length-Segments, AddedRelations=Symmetric()-Relations;
+        Check(AddedSegments==2 && AddedRelations>0,"Dynamic mirror did not copy the drawn segment: added segments="+AddedSegments
+            +" symmetric relations="+AddedRelations);
+        return Source;
     }
 
     static string SketchPathMembership(ISketchSegment[] Segments)

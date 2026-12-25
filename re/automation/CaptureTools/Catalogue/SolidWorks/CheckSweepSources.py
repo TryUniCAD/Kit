@@ -34,6 +34,8 @@ def CheckSweepSources(native):
         for channel in ("definition","marked"):
             rows=check.get(channel+"_equalities")
             evidence=check.get(channel)
+            if channel=="marked" and rows==[] and evidence==[] and FeatureEquality(check["definition"][0])==1:
+                continue
             if (not isinstance(rows,list) or len(rows)!=1 or not SameSource(rows[0])
                     or not isinstance(evidence,list) or len(evidence)!=1 or not isinstance(evidence[0],dict)):
                 raise ValueError(f"sweep {role} {channel} source differs")
@@ -41,7 +43,7 @@ def CheckSweepSources(native):
             if (type(item.get("expected_feature_id")) is not int or "source_feature_id" not in item
                     or item["expected_feature_id"]!=check["definition"][0]["expected_feature_id"]):
                 raise ValueError(f"sweep {role} expected feature differs")
-            raw=[item.get("feature_equality"),item.get("sketch_equality")]
+            raw=[FeatureEquality(item),item.get("sketch_equality")]
             raw.append(SegmentComparison(item,role))
             owner=item.get("source_feature_id")
             if owner is not None and (type(owner) is not int or type(item.get("expected_feature_id")) is not int
@@ -60,6 +62,11 @@ def CheckSweepSources(native):
 
 def SameSource(row):
     return isinstance(row,list) and all(type(value) is int for value in row) and 1 in row
+
+
+def FeatureEquality(item):
+    persistent=item.get("persistent_equality")
+    return item.get("feature_equality") if persistent is None else persistent
 
 
 def SegmentComparison(item,role):

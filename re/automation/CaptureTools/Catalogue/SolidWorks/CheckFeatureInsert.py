@@ -60,6 +60,17 @@ def CheckProjectedParents(operation, observed):
     parents(observed["inserted_feature"], expected)
 
 
+def CheckSeedCuts(seed, diameter, observed):
+    if seed["kind"] != "block":
+        raise ValueError("unsupported fill pattern seed")
+    cuts = observed["seed_cut_cylinders"]
+    if not cuts or any(not isclose(cut["diameter_mm"], diameter, rel_tol=1e-8) for cut in cuts):
+        raise ValueError("fill pattern seed cuts are missing or have another diameter")
+    volume = seed["width_mm"] * seed["depth_mm"] * seed["height_mm"] - sum(cut["area_mm2"] for cut in cuts) * diameter / 4
+    if not isclose(observed["volume_mm3"], volume, rel_tol=1e-6):
+        raise ValueError("fill pattern volume differs from its seed cuts")
+
+
 def CheckFeatureInsert(case, observed):
     operation = case["options"]["program"]["operation"]
     feature = observed["inserted_feature"]
@@ -99,3 +110,6 @@ def CheckFeatureInsert(case, observed):
             or len(surface_faces) != operation["surface_bodies"] or not (solid_faces or surface_faces)
             or any(count <= 0 for count in [*solid_faces, *surface_faces]) or not valid_volume):
         raise ValueError("SOLIDWORKS inserted feature has invalid body measurements")
+    arguments = operation["arguments"]
+    if operation["member"] == "FeatureFillPattern" and arguments["FeaturesToPatternType"] == 1 and arguments["CreateSeedCutType"] == 1:
+        CheckSeedCuts(case["options"]["program"]["seed"], arguments["Diameter"] * 1000, observed)

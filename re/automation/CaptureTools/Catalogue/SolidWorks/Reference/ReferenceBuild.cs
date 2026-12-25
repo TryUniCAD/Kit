@@ -75,12 +75,23 @@ public sealed partial class SolidWorksCapture
     // a face named by its normal is the outermost one along that normal, so cut floors sharing the normal do not compete
     static IFace2 ReferenceFace(IModelDoc2 Document,double[] Normal)
     {
+        return ReferenceFaces(Document,Normal).Single();
+    }
+
+    // unfolding leaves the base, bend and flange faces separate on one plane, so the feature that made the face picks it
+    static IFace2 ReferenceFace(IModelDoc2 Document,double[] Normal,string Owner)
+    {
+        return ReferenceFaces(Document,Normal).Single(Face=> { var Feature=Face.GetFeature() as IFeature; return Feature!=null && Feature.Name==Owner; });
+    }
+
+    static IFace2[] ReferenceFaces(IModelDoc2 Document,double[] Normal)
+    {
         var Matches=Array(ReferenceBody(Document).GetFaces()).Cast<IFace2>()
             .Where(Face=>Face.Normal is double[] && ReferenceNear((double[])Face.Normal,Normal)).ToArray();
-        if(Matches.Length<2) return Matches.Single();
+        if(Matches.Length<2) return Matches;
         Func<IFace2,double> Offset=Face=> { var Plane=NativeCast<ISurface>(Face.GetSurface()).PlaneParams as double[]; return Plane==null?double.NaN:Plane[3]*Normal[0]+Plane[4]*Normal[1]+Plane[5]*Normal[2]; };
         double Outer=Matches.Max(Offset);
-        return Matches.Single(Face=>Math.Abs(Offset(Face)-Outer)<1e-9);
+        return Matches.Where(Face=>Math.Abs(Offset(Face)-Outer)<1e-9).ToArray();
     }
 
     static IVertex ReferenceVertex(IModelDoc2 Document,double X,double Y,double Z)

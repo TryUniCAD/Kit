@@ -224,22 +224,25 @@ public sealed partial class SolidWorksCapture
                 Entities.Add(Entity);
             }
             int SupportType=0; var Support=Sketch.Is3D()?null:OptionalSketchInterface<IFeature>(Sketch.GetReferenceEntity(ref SupportType));
-            int Regions=Sketch.Is3D()?0:Sketch.GetSketchRegionCount(); object Area=null;
+            int Regions=Sketch.Is3D()?0:Sketch.GetSketchRegionCount(); object Area=null; string AreaSource=null;
             if(Regions>0) {
                 Document.ClearSelection2(true); Check(Feature.Select2(false,0),"Select closed sketch for section measurement");
                 var Section=Document.Extension.GetSectionProperties2(new object[]{Feature}) as double[];
-                if(Section==null || Section.Length<2 || !Section[0].Equals(0.0))
-                    throw new InvalidOperationException("Native closed sketch section measurement failed: regions="+Regions
-                        +" values="+(Section==null?"null":Section.Length.ToString())
-                        +" status="+(Section==null || Section.Length==0?"absent":Section[0].ToString("R",System.Globalization.CultureInfo.InvariantCulture)));
-                Area=Section[1]*1e6; Document.ClearSelection2(true);
+                if(Section!=null && Section.Length>=2 && Section[0].Equals(0.0)) { Area=Section[1]*1e6; AreaSource="section"; }
+                else {
+                    // section properties reject a sketch whose curves cross, although its regions are valid
+                    var Native=Array(Sketch.GetSketchRegions()).Cast<ISketchRegion>().ToArray();
+                    Check(Native.Length==Regions,"Sketch region census differs");
+                    Area=Native.Sum(Region=>RegionArea(Region))*1e6; AreaSource="region_edges";
+                }
+                Document.ClearSelection2(true);
             }
             string Recipe=TextValue(MapValue(Program["profile"]),"recipe");
             var SketchRow=Row("name",Feature.Name,"support_type",SupportType,"support_name",Support==null?null:Support.Name,
                 "support_face_owner",Sketch.Is3D()?null:SketchFaceOwner(Sketch),
                 "support_face_identity",Sketch.Is3D()?null:SketchFaceIdentity(Document,Sketch),
                 "is_3d",Sketch.Is3D(),"model_to_sketch_transform",Sketch.Is3D()?null:Sketch.ModelToSketchTransform.ArrayData,"constraint_status",Sketch.GetConstrainedStatus(),
-                "fully_defined",Sketch.GetConstrainedStatus()==3,"region_count",Regions,"section_area_mm2",Area,"entities",Entities,
+                "fully_defined",Sketch.GetConstrainedStatus()==3,"region_count",Regions,"section_area_mm2",Area,"section_area_source",AreaSource,"entities",Entities,
                 "points_mm",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>RelationPosition(Sketch,V(Point))).ToArray(),
                 "point_records",Array(Sketch.GetSketchPoints2()).Cast<ISketchPoint>().Select(Point=>Row("id",Point.GetID(),"position_mm",RelationPosition(Sketch,V(Point)))).ToArray(),
                 "relations",Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>().Select(Relation=> {

@@ -30,8 +30,8 @@ public sealed partial class SolidWorksCapture
         var Profiles=new List<object>();
         var Paths=new List<object>();
         object First=Manager.GetSelectedObject6(1,1), Second=Manager.GetSelectedObject6(1,4);
-        var ProfileMatches=SweepSourceEqualities(First,Profile,Profiles);
-        var PathMatches=SweepSourceEqualities(Second,Path,Paths);
+        var ProfileMatches=SweepSourceEqualities(Document,First,Profile,Profiles);
+        var PathMatches=SweepSourceEqualities(Document,Second,Path,Paths);
         if(ProfileMatches.Contains(1) && PathMatches.Contains(1)) return;
         Check(false,
             "Sweep selected objects differ: "+Json.Serialize(Row(
@@ -74,12 +74,24 @@ public sealed partial class SolidWorksCapture
         return Evidence;
     }
 
-    int[] SweepSourceEqualities(object Source,IFeature Feature,List<object> Evidence)
+    // IsSame can report a feature reached through two wrappers as different, so its persistent identity decides
+    static int? PersistentSourceEquality(IModelDoc2 Document,object Source,IFeature Expected)
+    {
+        var Extension=Document.Extension;
+        var Left=Extension.GetPersistReference3(Source) as byte[];
+        var Right=Extension.GetPersistReference3(Expected) as byte[];
+        if(Left==null || Left.Length==0 || Right==null || Right.Length==0) return null;
+        return Extension.IsSamePersistentID(Left,Right);
+    }
+
+    int[] SweepSourceEqualities(IModelDoc2 Document,object Source,IFeature Feature,List<object> Evidence)
     {
         if(Source==null) return new int[0];
         var Sketch=NativeCast<ISketch>(Feature.GetSpecificFeature2());
         int FeatureEquality=app.IsSame(Source,Feature), SketchEquality=app.IsSame(Source,Sketch);
-        var Matches=new List<int>{FeatureEquality,SketchEquality};
+        int? PersistentEquality=FeatureEquality==(int)swObjectEquality.swObjectSame || !(Source is IFeature)
+            ?null:PersistentSourceEquality(Document,Source,Feature);
+        var Matches=new List<int>{PersistentEquality??FeatureEquality,SketchEquality};
         IFeature SourceFeature=Source as IFeature;
         if(Source is ISketchSegment) SourceFeature=(Source as ISketchSegment).GetSketch() as IFeature;
         if(Source is ISketchContour) SourceFeature=(Source as ISketchContour).Sketch as IFeature;
@@ -108,22 +120,25 @@ public sealed partial class SolidWorksCapture
         if(Source is ISketchContour) Types.Add("ISketchContour");
         if(Source is ISketchRegion) Types.Add("ISketchRegion");
         if(Source is IFace2) Types.Add("IFace2");
-        Evidence.Add(Row("type",Source.GetType().FullName,"interfaces",Types,"feature_equality",FeatureEquality,"sketch_equality",SketchEquality,"source_feature_id",SourceId,"expected_feature_id",FeatureId,"segments",Segments,"curves",Curves));
-        bool Direct=FeatureEquality==1 || SketchEquality==1 || Segments.Contains(1) || Curves.Contains(1);
+        Evidence.Add(Row("type",Source.GetType().FullName,"interfaces",Types,"feature_equality",FeatureEquality,"persistent_equality",PersistentEquality,"sketch_equality",SketchEquality,"source_feature_id",SourceId,"expected_feature_id",FeatureId,"segments",Segments,"curves",Curves));
+        bool Direct=FeatureEquality==1 || PersistentEquality==1 || SketchEquality==1 || Segments.Contains(1) || Curves.Contains(1);
         return Direct && Segments.Count==1 && Curves.Count==1 && (Curves[0]==null)==(Segments[0]==1)
             && (!SourceId.HasValue || SourceId.Value==FeatureId)
             ?Matches.ToArray():new int[0];
     }
 
-    int[][] SweepSourceReadings(object Source,IFeature Feature,ISelectionMgr Selection,int Mark,List<object> Checks)
+    int[][] SweepSourceReadings(IModelDoc2 Document,object Source,IFeature Feature,ISelectionMgr Selection,int Mark,List<object> Checks)
     {
         var Items=Source is System.Array?Array(Source):new[]{Source};
         var DefinitionChecks=new List<object>(); var MarkedChecks=new List<object>();
-        var Definition=Items.Select(Item=>SweepSourceEqualities(Item,Feature,DefinitionChecks)).ToArray();
+        var Definition=Items.Select(Item=>SweepSourceEqualities(Document,Item,Feature,DefinitionChecks)).ToArray();
         var Marked=Enumerable.Range(1,Selection.GetSelectedObjectCount2(Mark))
-            .Select(Index=>SweepSourceEqualities(Selection.GetSelectedObject6(Index,Mark),Feature,MarkedChecks)).ToArray();
+            .Select(Index=>SweepSourceEqualities(Document,Selection.GetSelectedObject6(Index,Mark),Feature,MarkedChecks)).ToArray();
         bool DefinitionMatches=Definition.Length==1 && Definition.All(Matches=>Matches.Contains(1));
-        bool MarkedMatches=Marked.Length==1 && Marked.All(Matches=>Matches.Contains(1));
+        // a sweep cut reopens its selections without marks, so an empty list needs feature identity from the definition
+        bool MarkedMatches=Marked.Length==0
+            ?DefinitionChecks.Cast<Dictionary<string,object>>().All(Item=>(int)Item["feature_equality"]==1 || (int?)Item["persistent_equality"]==1)
+            :Marked.Length==1 && Marked[0].Contains(1);
         Checks.Add(Row("definition",DefinitionChecks,"definition_equalities",Definition,
             "marked",MarkedChecks,"marked_equalities",Marked,"mark",Mark,
             "identity_source",DefinitionMatches && MarkedMatches?"definition":"unmatched"));
@@ -140,8 +155,8 @@ public sealed partial class SolidWorksCapture
         try {
             var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
             var ProfileChecks=new List<object>(); var PathChecks=new List<object>();
-            var ProfileMatches=SweepSourceReadings(Data.Profile,Profile,Selection,1,ProfileChecks);
-            var PathMatches=SweepSourceReadings(Data.Path,Path,Selection,4,PathChecks);
+            var ProfileMatches=SweepSourceReadings(Document,Data.Profile,Profile,Selection,1,ProfileChecks);
+            var PathMatches=SweepSourceReadings(Document,Data.Path,Path,Selection,4,PathChecks);
             var Read=Row("circular_profile",Data.CircularProfile,
                 "twist_type",(int)Data.TwistControlType,"twist_angle",Data.GetTwistAngle(),
                 "profile_equalities",ProfileMatches.Length>0 && ProfileMatches.All(Matches=>Matches.Contains(1))
@@ -158,6 +173,17 @@ public sealed partial class SolidWorksCapture
             if(Extra!=null) Extra(Read);
             return Read;
         } finally { Data.ReleaseSelectionAccess(); }
+    }
+
+    Dictionary<string,object>[] SweepFaces(IBody2 Body,IFeature Owner)
+    {
+        return Array(Body.GetFaces()).Cast<IFace2>().Select(Face=> {
+            var Surface=NativeCast<ISurface>(Face.GetSurface()); var Result=Row("area_mm2",Face.GetArea()*1e6,"owner_equality",app.IsSame(Face.GetFeature(),Owner));
+            if(Surface.IsCylinder()) { var P=(double[])Surface.CylinderParams; Result["kind"]="cylinder"; Result["axis_point_mm"]=P.Take(3).Select(Value=>Value*1000).ToArray(); Result["axis"]=P.Skip(3).Take(3).ToArray(); Result["radius_mm"]=P[6]*1000; }
+            else if(Surface.IsPlane()) { Result["kind"]="plane"; Result["normal"]=Face.Normal; Result["plane_params_m"]=Surface.PlaneParams; }
+            else Result["kind"]="other";
+            return Result;
+        }).ToArray();
     }
 
     void InsertSketchSweep(IModelDoc2 Document,IFeature Profile,IFeature Path,string Name,bool Cut,double Thickness)

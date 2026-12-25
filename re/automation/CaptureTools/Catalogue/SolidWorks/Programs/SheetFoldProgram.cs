@@ -44,7 +44,7 @@ public sealed partial class SolidWorksCapture
         Check(Unfolds.Length==1 && Unfolds[0].GetDefinition() is IFoldsFeatureData,"Create typed unfold feature"); Unfolds[0].Name="UnfoldFeature";
         if(TextValue(MapValue(Program["operation"]),"mode")=="fold") {
             Before=new HashSet<string>(Features(Document).Select(Feature=>Feature.Name));
-            Face=ReferenceFace(Document,new[]{0.0,0,-1}); Selection=NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData(); Selection.Mark=1;
+            Face=ReferenceFace(Document,new[]{0.0,0,-1},"RecipeFeature"); Selection=NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData(); Selection.Mark=1;
             Document.ClearSelection2(true); Check(Unfolds[0].Select2(false,0) && NativeCast<IEntity>(Face).Select4(true,Selection) && Bends[0].Select2(true,4),"Select unfold, fixed face and same bend for fold");
             Document.InsertSheetMetalFold(); Rebuild(Document);
             var Folds=Features(Document).Where(Feature=>!Before.Contains(Feature.Name) && Feature.GetTypeName2()=="Fold").ToArray();
@@ -65,16 +65,38 @@ public sealed partial class SolidWorksCapture
                 "bend_names",Bends.Select(Item=>Item.Name).ToArray(),"bend_equalities",Bends.Select(Item=>app.IsSame(Item,Bend)).ToArray());
         } finally { Data.ReleaseSelectionAccess(); }
     }
+    // an edge shared by two coplanar faces is interior, and collinear boundary edges join into one outline side
+    static List<double[][]> CoplanarOutline(IFace2[] Faces)
+    {
+        var Edges=Faces.SelectMany(Face=>Array(Face.GetEdges()).Cast<IEdge>()).Select(Edge=> {
+            var Ends=FilletEndpoints(Edge);
+            Check(Ends!=null,"Coplanar outline must have linear edges");
+            return Ends;
+        }).ToArray();
+        Func<double[][],double[][],bool> Same=(A,B)=>(ReferenceNear(A[0],B[0]) && ReferenceNear(A[1],B[1])) || (ReferenceNear(A[0],B[1]) && ReferenceNear(A[1],B[0]));
+        var Outline=Edges.Where(Edge=>Edges.Count(Other=>Same(Edge,Other))==1).ToList();
+        for(int First=0;First<Outline.Count;First++)
+            for(int Last=First+1;Last<Outline.Count;Last++) {
+                var A=Outline[First]; var B=Outline[Last];
+                int Side=ReferenceNear(A[0],B[0]) || ReferenceNear(A[0],B[1])?0:ReferenceNear(A[1],B[0]) || ReferenceNear(A[1],B[1])?1:-1;
+                if(Side<0) continue;
+                var Shared=A[Side]; var Start=A[1-Side]; var End=ReferenceNear(B[0],Shared)?B[1]:B[0];
+                double Whole=OutlineLength(Start,End);
+                if(Math.Abs(OutlineLength(Start,Shared)+OutlineLength(Shared,End)-Whole)>1e-9) continue;
+                Outline[First]=new[]{Start,End}; Outline.RemoveAt(Last); Last=First;
+            }
+        return Outline;
+    }
+    static double OutlineLength(double[] A,double[] B)
+    {
+        return Math.Sqrt(A.Zip(B,(Left,Right)=>(Left-Right)*(Left-Right)).Sum());
+    }
     Dictionary<string,object> SheetUnfoldMeasure(IModelDoc2 Document,string Label)
     {
         var Reading=SheetEdgeFlangeMeasure(Document,Label);
-        var Top=ReferenceFace(Document,new[]{0.0,0,1});
-        Reading["unfold_outline"]=Row("area_mm2",Top.GetArea()*1e6,"edges",Array(Top.GetEdges()).Cast<IEdge>().Select(Edge=> {
-            var Ends=FilletEndpoints(Edge); string EndsStep="Unfold outline must have linear edges";
-            if(Ends==null) throw new InvalidOperationException(EndsStep);
-            LastStep=EndsStep;
-            return Ends.Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray();
-        }).ToArray());
+        var Top=ReferenceFaces(Document,new[]{0.0,0,1});
+        Reading["unfold_outline"]=Row("area_mm2",Top.Sum(Face=>Face.GetArea())*1e6,"face_count",Top.Length,
+            "edges",CoplanarOutline(Top).Select(Ends=>Ends.Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray()).ToArray());
         Reading["unfold"]=SheetFoldReading(Document,"UnfoldFeature"); return Reading;
     }
     Dictionary<string,object> SheetFoldMeasure(IModelDoc2 Document,string Label)

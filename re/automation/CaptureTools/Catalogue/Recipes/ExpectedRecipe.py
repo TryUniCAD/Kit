@@ -129,8 +129,9 @@ def ExpectedRecipe(CaseValue):
                 "center_of_mass_mm":[20,10,(40000-Removed*(10-8/(3*pi)))/Volume],
                 "bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"cut_sweep"}}
     if Operation["kind"] == "thin_sweep":
-        return {"body_count":1,"surface_body_count":0,"volume_mm3":300,"center_of_mass_mm":[15,5,.5],
-                "bounds_mm":[[0,0,0],[30,10,1]],"semantic":{"operation_kind":"thin_sweep"}}
+        from math import pi
+        return {"body_count":1,"surface_body_count":0,"volume_mm3":210*pi,"center_of_mass_mm":[15,0,0],
+                "bounds_mm":[[0,-4,-4],[30,4,4]],"semantic":{"operation_kind":"thin_sweep"}}
     if Operation["kind"] == "surface_sweep":
         return {"body_count":0,"surface_body_count":1,"volume_mm3":None,"center_of_mass_mm":None,
                 "bounds_mm":[[0,0,0],[30,10,0]],"surface_area_mm2":300,"semantic":{"operation_kind":"surface_sweep"}}

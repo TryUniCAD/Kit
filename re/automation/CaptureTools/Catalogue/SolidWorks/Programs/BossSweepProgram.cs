@@ -68,14 +68,7 @@ public sealed partial class SolidWorksCapture
         var Driver=Dimensions(Profile).Single(Item=>Item.Name=="diameter_mm");
         Reading["sweep_profiles"]=Row("profile_fully_defined",ProfileSketch.GetConstrainedStatus()==3,"profile",ProfileSegments.Select(RelationEntity).ToArray(),
             "path_fully_defined",PathSketch.GetConstrainedStatus()==3,"path",PathSegments.Select(RelationEntity).ToArray(),"diameter_mm",Driver.SystemValue*1000,"diameter_driven_state",Driver.DrivenState);
-        var Faces=Array(Body.GetFaces()).Cast<IFace2>().ToArray();
-        Reading["sweep_faces"]=Faces.Select(Face=> {
-            var Surface=NativeCast<ISurface>(Face.GetSurface()); var Result=Row("area_mm2",Face.GetArea()*1e6,"owner_equality",app.IsSame(Face.GetFeature(),Owner));
-            if(Surface.IsCylinder()) { var P=(double[])Surface.CylinderParams; Result["kind"]="cylinder"; Result["axis_point_mm"]=P.Take(3).Select(Value=>Value*1000).ToArray(); Result["axis"]=P.Skip(3).Take(3).ToArray(); Result["radius_mm"]=P[6]*1000; }
-            else if(Surface.IsPlane()) { Result["kind"]="plane"; Result["normal"]=Face.Normal; Result["plane_params_m"]=Surface.PlaneParams; }
-            else Result["kind"]="other";
-            return Result;
-        }).ToArray();
+        Reading["sweep_faces"]=SweepFaces(Body,Owner);
         Reading["sweep"]=SweepDefinitionReading(Document,Owner,Profile,Path,false);
         return Reading;
     }

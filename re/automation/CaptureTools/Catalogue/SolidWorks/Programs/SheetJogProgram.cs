@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -31,8 +32,9 @@ public sealed partial class SolidWorksCapture
             && TextValue(Op,"effect")=="adds" && TextValue(Op,"feature_name")=="JogFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid jog contract");
     }
-    void SheetJogBuild(IModelDoc2 Document)
+    void SheetJogBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
+        var Op=MapValue(Program["operation"]);
         SheetBaseBuild(Document,Row("operation",Row("thickness_mm",1)));
         var Sheet=Features(Document).Single(Item=>Item.GetTypeName2()=="SheetMetal");
         SetRectangularSheetRelief(Document,Sheet);
@@ -43,7 +45,10 @@ public sealed partial class SolidWorksCapture
         var Profile=EndSketch(Document,Sketch,"BendProfile"); Document.ClearSelection2(true);
         Check(Profile.Select2(false,0),"Select exact bend line sketch");
         Check(Document.Extension.SelectByRay(.010,.010,.010,0,0,-1,.00001,2,true,0,0),"Select fixed sheet side at x less than bend line");
-        Document.InsertSheetMetalJog(Math.PI/2,.001,.005,false,false,3,1);
+        // this method takes degrees and its own position codes, where 1 is the outside offset that the definition reports as 2,
+        // and an unflipped jog leaves the sheet against the fixed face normal
+        const short OutsideOffset=1, BendCenterline=(short)swJogPositionType_e.swJogPositionBendCenterline-1;
+        Document.InsertSheetMetalJog(NumberValue(Op,"angle_deg"),.001,NumberValue(Op,"offset_mm")*.001,true,false,OutsideOffset,BendCenterline);
         var Jogs=Features(Document).Where(Item=>Item.GetTypeName2()=="Jog").ToArray();
         Check(Jogs.Length==1 && Jogs[0].GetDefinition() is IJogFeatureData,"Create unique typed jog");
         Jogs[0].Name="JogFeature"; Document.ClearSelection2(true); Rebuild(Document);
