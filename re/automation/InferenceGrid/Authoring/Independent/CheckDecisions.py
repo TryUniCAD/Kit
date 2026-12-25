@@ -82,11 +82,19 @@ def command(args, output, guard=None, captures=True, exposure=None):
     return argv + (['--exposure-store', str(exposure)] if exposure else [])
 
 
+def roster_gate(args, root):
+    """Learn the reserved sizes with the intake, then judge each altered roster file itself and not its intake copy."""
+    gate = Captures(root / 'Exposure.sqlite3', args.intake, args.captures)
+    gate.reserved_sizes()
+    gate.intake = None
+    return gate
+
+
 def refusals(args, root):
     """Offer the roster gate rows it must refuse, with every part open intercepted."""
     good = next(row for path in args.captures for row in read(path)['roster'] if row['scope'] == 'parent_audit' and 'revolve' not in row['file']
                 and row['sha256'] not in {Path(name).stem for name in read(root / 'Reserved.json')})
-    gate = Captures(root / 'Exposure.sqlite3', None, args.captures)
+    gate = roster_gate(args, root)
     held = next(iter(gate.reserved['hashes']))
     exposed = read(root / 'Reserved.json')[0]
     changed = root / 'changed' / Path(good['file']).name
@@ -96,32 +104,40 @@ def refusals(args, root):
     # The gate must refuse another part under a false roster hash without reading it.
     changed.write_bytes(b'another part')
     changed.with_name('neutral.SLDPRT').write_bytes(b'another part')
-    size, forged = max(gate.reserved_sizes()), root / 'forged' / Path(good['file']).name
-    forged.parent.mkdir()
-    with forged.open('wb') as stream:
-        stream.truncate(size)
-    claimed = json.loads(beside.read_bytes())
-    for save in claimed['saves']:
-        save['size_bytes'] = size
-    claimed = json.dumps(claimed).encode()
-    forged.with_name('measurements.json').write_bytes(claimed)
+    def forge(name, size):
+        forged = root / name / Path(good['file']).name
+        forged.parent.mkdir()
+        with forged.open('wb') as stream:
+            stream.truncate(size)
+        claimed = json.loads(beside.read_bytes())
+        for save in claimed['saves']:
+            save['size_bytes'] = size
+        claimed = json.dumps(claimed).encode()
+        forged.with_name('measurements.json').write_bytes(claimed)
+        return dict(good, file=str(forged), measurement=sha256(claimed).hexdigest())
+    unsized = ExposureStore(str(root / 'Unsized.sqlite3'))
+    unsized.Reserve('decision-check', ['archive:' + 'f' * 64], 'validation:decision-check')
+    unsized.close()
+    blind = Captures(root / 'Unsized.sqlite3', None, args.captures)
     trials = (('path names a reserved set', dict(good, recipe='revolve-thin')),
-              ('size of a reserved part', dict(good, file=str(forged), measurement=sha256(claimed).hexdigest())),
+              ('size of a reserved part', forge('forged', max(gate.reserved_sizes()))),
+              ('size of a reserved part', forge('exposed', Path(exposed).stat().st_size)),
               ('its size differs', dict(good, file=str(changed))),
               ('do not show that', dict(good, file=str(changed.with_name('neutral.SLDPRT')))),
               ('path names a reserved set', dict(good, file=str(Path(good['file']).with_name('holdout.SLDPRT')))),
               ('corpus marks it holdout or quarantine', dict(good, sha256=held)),
               ('exposure store reserves it', dict(good, sha256=Path(exposed).stem)),
               ('not a regular part file', dict(good, file=str(Path(good['file']).parent / '..' / Path(good['file']).parent.name / Path(good['file']).name))))
+    trials = [(gate, *trial) for trial in trials] + [(blind, 'whose size is unknown', good)]
     armed = [True]
     def guard(event, arguments):
         if armed and event == 'open' and str(arguments[0]).lower().endswith('.sldprt'):
             raise AssertionError('a refused roster part was opened: ' + str(arguments[0]))
     sys.addaudithook(guard)
     try:
-        for why, row in trials:
+        for judge, why, row in trials:
             try:
-                gate.capture(row)
+                judge.capture(row)
             except ValueError as error:
                 require(why in str(error), f'expected "{why}", got "{error}"')
             else:
@@ -142,7 +158,7 @@ def refusals(args, root):
 
 def altered_controls(args, root):
     """Take a recipe with every control, then lose its edit, unit and baseline parts one at a time."""
-    gate, api = Captures(root / 'Exposure.sqlite3', None, args.captures), documented()
+    gate, api = roster_gate(args, root), documented()
     recipe = next((name for name in sorted(gate.rows) if controls(gate, name, api)['status'] == 'complete'), None)
     require(recipe is not None, 'no recipe in the roster has every control')
     rows = gate.rows[recipe]
@@ -175,7 +191,7 @@ def altered_controls(args, root):
 def partial_evidence(args, root):
     """Hide the reader field of one record, then add one unlisted record to a matched gap. Neither may still be decided."""
     import RecordClasses
-    gate, api = Captures(root / 'Exposure.sqlite3', None, args.captures), documented()
+    gate, api = roster_gate(args, root), documented()
     planes = ('plane-angle', 'plane-offset', 'plane-parallel')
     records = {recipe: [found for _, found in saves(gate, recipe, 2)[0]] for recipe in planes}
     listed = gate.rows[planes[0]]

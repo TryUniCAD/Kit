@@ -16,7 +16,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[2])]
 from Records import digest
 from GapExperiments import Recipes
 from GapProgress import atomic, gap_identity
-from ReaderStopWorker import NAMES, Gate, locate, relative, require, staged
+from ReaderStopWorker import NAMES, Gate, exposed, locate, relative, require, staged
 from WorkingFiles import CheckedReader, Hash
 import TypedStops
 
@@ -62,12 +62,18 @@ class Captures(Gate):
         self.admit_pin(row['sha256'])
 
     def reserved_sizes(self):
-        """Sizes of all reserved parts, from the corpus manifest and the Git index. No reserved part is opened to learn them."""
+        """Sizes of all reserved parts, from the corpus manifest, the Git index and the intake folder. No reserved part is opened to learn them."""
         if self.sizes is None:
             assets = json.loads(TypedStops.MANIFEST.read_bytes())['assets']
             listed = subprocess.run(['git', 'cat-file', '--batch-check=%(objectsize)'], cwd=ROOT, input='\n'.join(sorted(self.reserved_blobs())),
                                     capture_output=True, text=True, check=True).stdout.split()
-            self.sizes = {a['size_bytes'] for a in assets if a['sha256'] in self.reserved['hashes']} | {int(size) for size in listed}
+            known = {a['sha256']: a['size_bytes'] for a in assets}
+            held = exposed(self.store)
+            for pin in held - set(known):
+                copy = self.intake / 'Parts' / (pin + '.SLDPRT') if self.intake else None
+                require(copy is not None and copy.is_file(), f'the exposure store reserves {pin[:16]}, whose size is unknown, so no roster save can be told from it')
+                known[pin] = copy.stat().st_size
+            self.sizes = {known[pin] for pin in self.reserved['hashes'] | held} | {int(size) for size in listed}
         return self.sizes
 
     def capture(self, row):

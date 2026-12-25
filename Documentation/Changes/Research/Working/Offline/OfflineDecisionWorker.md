@@ -64,9 +64,10 @@ Repeat the array for `identify_class`, `incomplete_controls` and `missing_primit
 - The measurements beside a save must carry the roster hash, name the same recipe and list
   the file name, size and hash of the save. Name and size are compared before the open.
   A roster row with the wrong recipe is refused.
-- A file with the exact size of any reserved corpus or repository part is refused before the
-  open, whatever its name, roster hash and measurements claim. The sizes come from the corpus
-  manifest and the Git index. An exposure store holds no sizes, so its parts are refused by hash.
+- A file with the exact size of any reserved part is refused before the open, whatever its
+  name, roster hash and measurements claim. The sizes come from the corpus manifest, the Git
+  index and the intake folder. An exposure store holds hashes only. When it reserves a part
+  whose size none of these give, every roster save is refused.
 - A field counts as proven only when it selects the right recipe for every listed save of
   every candidate, no save was refused and each candidate has at least two readable saves.
 - A live record is matched to a recipe only through a save that passes, and never when two
