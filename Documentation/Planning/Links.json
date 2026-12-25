@@ -2702,7 +2702,7 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/786",
       "Source": "Documentation/Changes/Review/Runtime/TenReviewSlots.md",
       "Exit": "Verify ten distinct slot locks and credential selections, keep one-slot recovery, shorten serialized accounting and expose failed assessments after publication. Live capacity needs ten independent verified sessions.",
-      "Blocker": "All 43 checkouts passed on 49e5150c. CheckReplay copied transient bytecode. Its repair needs review, CI and queue acceptance. GitHub denied assignment and project access.",
+      "Blocker": "Replay passed on e36bf4b8. CheckOutcomes saw seven starts instead of six. Its repair needs review, CI and queue acceptance. GitHub denied assignment and project access.",
       "Verification": "19 process and planning checks passed at 7dc70e67e49ef11a2af222b4d4397afc9362d9c8. Three hosted review jobs overlapped at c987608ce0323c24e62552434e93b109dfd39fe1 with capacity ten. See Source for run links."
     }
   ],

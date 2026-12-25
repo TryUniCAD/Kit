@@ -2,8 +2,8 @@
   "MainRevision": "c987608ce0323c24e62552434e93b109dfd39fe1",
   "ObservedOn": "2026-12-25",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "33ceb6e6c45d18f6085ffd07ece1b9122bc363d8e0d53b2bb0c52c3132e14fb4",
-    "Documentation/Planning/PullRequests.json": "11c0ad2d37ada2a36c8ce49eb190d15aa960d7ab36a7ab0bf4d030987078395f",
+    "Documentation/Planning/Links.json": "087a8c63c591a0c2ff5865418de82951d423d520afc85e268a5a52f3276a0bf7",
+    "Documentation/Planning/PullRequests.json": "0cd057ef81d10e18ea08d6ec2f84d79252a72bf692385226bcad89cb403d3d40",
     "Documentation/Planning/SdkScopes.json": "7f15f5b54276724d664c5f61d353b7208641417290d9a98dc1a020a3373c3a7f",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
     "Documentation/Maintenance/ConversionBacklog.md": "df5613df6115b6cf26ddf8cb556611fd641051f9700a00c3aeb24161c3168a4a",

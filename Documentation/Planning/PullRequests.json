@@ -3479,14 +3479,14 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/786",
       "author": "jdharcourt",
       "headBranch": "feat/review-capacity-ten-20261225-1314",
-      "headSha": "35ed26568579cd85e0378cd6b41e9e74672d1355",
+      "headSha": "81a8e8453209b50ddce8391d1c6e30e1b946c0f2",
       "baseBranch": "main",
       "baseSha": "c987608ce0323c24e62552434e93b109dfd39fe1",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-25",
-      "observedAt": "2026-12-25T15:03:30Z",
-      "updatedAt": "2026-12-25T14:53:06Z"
+      "observedAt": "2026-12-25T15:23:45Z",
+      "updatedAt": "2026-12-25T15:09:49Z"
     }
   ],
   "ObservedAt": "2026-12-25T13:25:19Z",

@@ -219,6 +219,7 @@ The CI allowlist matches shard check names by pattern because the shard count ch
 
 Fusion archive and CLI process compatibility run in this complete suite.
 The [reader replay fixture](Documentation/Changes/Ci/Testing/ReaderReplaySourceCopy.md) omits Python cache directories when copying sources from a shared checkout.
+For a [supervisor outcome failure](Documentation/Changes/Ci/Testing/SupervisorOutcomeLeases.md), inspect each attempt in the shard report before attributing an extra start to a lease expiry.
 The planner verifies native schema provenance before collecting tests from `tests/`.
 The normal shards execute these cases with the other collected tests.
 The existing completeness report and acceptance gate cover their results.
