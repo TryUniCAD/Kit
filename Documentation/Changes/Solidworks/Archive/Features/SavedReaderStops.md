@@ -54,9 +54,8 @@ One bit was changed at a time, in one save for each test.
 
 The helix test covered every byte outside the carried curve body and every sixteenth byte inside it. "Seen as a changed value" means that the decoded record differs. It does not mean that the reader knows the value is wrong.
 
-The same test was run on one outer point (456 bytes) and one arc size (211 bytes). A change dropped the link, changed it, stopped the read, or left it in place with different retained bytes. Two weaknesses remain:
+The same test was run on one outer point (456 bytes) and one arc size (211 bytes). A change dropped the link, changed it, stopped the read, or left it in place with different retained bytes. A position that differs from the point it refers to now drops the link. One weakness remains:
 
-- a changed position of an outer point is published as the new position, because it is not compared with the point that it refers to
 - 265 point bytes and 52 size bytes do not take part in the link checks, so a change there shows only in the retained bytes
 
 ## Limits
@@ -70,6 +69,6 @@ Most field meanings are unknown and keep their loader offsets as names. No save 
 - a tapered helix
 - a helix with variable pitch, which is refused
 
-An outer point was measured only for the part origin. An arc size was measured only for a radius.
+An outer point was measured only for the part origin. Its position must equal the source point in sketch coordinates, so a reference between sketches with different frames stays unresolved. An arc size was measured only for a radius.
 
 See the gotchas on [thread streams](../../../../Gotchas/Solidworks/Archive/CosmeticThreadsUseTwoStreams.md), [helix tapers](../../../../Gotchas/Solidworks/Archive/HelixTaperSizeIsConditional.md), [outer points](../../../../Gotchas/Solidworks/Archive/OuterPointsLookLikeLines.md) and [operand codes](../../../../Gotchas/Solidworks/Archive/SketchOperandCodesAreClassTags.md).

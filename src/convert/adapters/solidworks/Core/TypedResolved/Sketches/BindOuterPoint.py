@@ -33,9 +33,16 @@ def SketchNode(
     return Matches[0]
 
 
-# a saved label is only trusted when the earlier sketch still holds the point that it names
+# both copies of a point use sketch coordinates in metres
+def ReadMetres(PointValue: Mapping[str, object]) -> tuple[float, float]:
+    Position = NativeRecord(PointValue.get("pos"))
+    return RequireScalar(Position.get("x")), RequireScalar(Position.get("y"))
+
+
+# a saved copy is only trusted when the earlier sketch still holds that point at the same position
 def ReadPointOwner(
     Entity: ArchiveNode,
+    Metres: tuple[float, float],
     Sketch: NativeSketch,
     Features: Sequence[NativeFeature],
     NodesValue: Sequence[ArchiveNode],
@@ -60,7 +67,10 @@ def ReadPointOwner(
     TableRows = NativeRows(Source.FieldsValue.get("points"))
     if SlotIndex >= len(TableRows):
         raise ValueError("the outer point slot exceeds its source table")
-    Target = NativeRecord(TableRows[SlotIndex].get("point")).get("f0c")
+    SourcePoint = NativeRecord(TableRows[SlotIndex].get("point"))
+    if ReadMetres(SourcePoint) != Metres:
+        raise ValueError("the outer point position disagrees with its source table")
+    Target = SourcePoint.get("f0c")
     PointName, _, FeatureName = Label.partition("@")
     Prefix = PointName.rstrip("0123456789")
     if (
@@ -98,11 +108,10 @@ def BindOuterPoint(
         or sum(Other.get("f0c") == Marker.object_index for Other in Points) != 1
     ):
         return Marker
-    Position = NativeRecord(PointValue.get("pos"))
     try:
-        Metres = RequireScalar(Position.get("x")), RequireScalar(Position.get("y"))
+        Metres = ReadMetres(PointValue)
         Owner = ReadPointOwner(
-            RequireNative(Entity, "sgExtEnt_c"), Sketch, Features, NodesValue
+            RequireNative(Entity, "sgExtEnt_c"), Metres, Sketch, Features, NodesValue
         )
     except (TypeError, ValueError):
         return Marker
