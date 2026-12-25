@@ -24,6 +24,7 @@ class NativeMarker:
     PointSlot: int | None = None
     SpatialSlot: int | None = None
     SpatialMetres: tuple[float, ...] | None = None
+    SpatialEnds: tuple[tuple[float, ...], tuple[float, ...]] | None = None
     OriginOwner: int | None = None
     ProxyMetres: tuple[float, float] | None = None
     ProxyOwner: tuple[int, int, int] | None = None

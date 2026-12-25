@@ -2465,6 +2465,7 @@ def Parameters(
             AxisParameter(Feature, AxisName, AxisValue, Coordinate)
             for AxisName, AxisValue, Coordinate in AxisCoordinates(Feature)
         )
+        Parameters.extend(PointParameters(Feature))
         for Dimension, ParamId in ParamEntries(Feature.object_id, Feature.dimensions):
             NativeValue = (
                 Dimension.native_value
@@ -2559,6 +2560,27 @@ def AxisCoordinates(
         for Coordinate, Component in enumerate(
             ("StartX", "StartY", "StartZ", "EndX", "EndY", "EndZ")
         )
+    )
+
+
+# entered curve points define the curve, so their coordinates are driving values
+def PointParameters(Feature: NativeFeature) -> tuple[Param, ...]:
+    if Feature.EnteredPoints is None:
+        return ()
+    return tuple(
+        Param(
+            id=ParamId(Feature.object_id, f"Point{Index}{Component}"),
+            name=f"Point{Index}{Component}",
+            value=ParamValue(Coordinate, ValueKind.LENGTH, "m"),
+            role=ParamRole.DRIVING,
+            owner_id=FeatureId(Feature.object_id),
+            provenance=TypedProvenance(
+                Feature.EnteredPoints.Owner,
+                f"{Feature.object_id}:Point{Index}{Component}",
+            ),
+        )
+        for Index, PointValue in enumerate(Feature.EnteredPoints.Metres, 1)
+        for Component, Coordinate in zip("XYZ", PointValue, strict=True)
     )
 
 
@@ -3267,6 +3289,8 @@ def MarkerGeometry(
 ) -> tuple[GeomKind, KGeometryTypes]:
     if Marker.SpatialMetres is not None:
         return (GeomKind.NATIVE, NativeMarkerA(Marker, "point"))
+    if Marker.SpatialEnds is not None:
+        return (GeomKind.NATIVE, NativeMarkerA(Marker, "line"))
     Linear = MarkerLinear(
         Marker, CoordinatesByPrefix, CoordinatesByIndex, ResolvedSemantic
     )
@@ -3425,7 +3449,7 @@ def MarkerEntity(
 # this definition exists because focused behavior needs one stable owner
 def MarkerCurve(Marker: NativeMarker) -> str:
     Endpoints = Marker.endpoint_indices
-    if Endpoints is None:
+    if Endpoints is None or Marker.semantic == "parabola":
         return Marker.semantic
     Circular = (
         len(Marker.data) >= 102 and Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
@@ -3718,6 +3742,11 @@ def NativeMarkerA(Marker: NativeMarker, EntityType: str | None = None) -> Native
                 **(
                     {"point_metres_3d": Marker.SpatialMetres}
                     if Marker.SpatialMetres is not None
+                    else {}
+                ),
+                **(
+                    {"line_metres_3d": Marker.SpatialEnds}
+                    if Marker.SpatialEnds is not None
                     else {}
                 ),
             }
@@ -4369,6 +4398,7 @@ def Timeline(
             ParamId(Feature.object_id, AxisName)
             for AxisName, _, _ in AxisCoordinates(Feature)
         )
+        ParamIds += tuple(PointValue.id for PointValue in PointParameters(Feature))
         Attributes, OperationValue, Selected, PreviousOperation = TimelineStatus(
             Feature, Operation, SelectionIds, SketchById, PreviousOperation
         )

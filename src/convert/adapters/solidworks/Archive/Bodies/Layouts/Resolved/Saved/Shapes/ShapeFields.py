@@ -5,6 +5,11 @@ from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 # sketch shape records follow the loader order for file version 19000 and are read only from saved parts
 KShapeFields = MappingProxyType(
     {
+        "mo3DPlaneBackedUpData_c": (
+            NativeField("Embed", "root", "mgPoint_c.restore"),
+            NativeField("Embed", "x_axis", "mgVector_c.restore"),
+            NativeField("Embed", "y_axis", "mgVector_c.restore"),
+        ),
         "mo3DProfileFeature_c": (NativeField("Base", "moProfileFeature_c"),),
         "moCurveInFile_c": (
             NativeField("Base", "moReferenceCurve_c"),
