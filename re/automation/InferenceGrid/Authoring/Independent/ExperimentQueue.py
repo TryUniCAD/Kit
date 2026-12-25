@@ -377,12 +377,14 @@ def advance(config_path, report, outcomes, checkpoint=None):
     for name in sorted(requests.keys() - keep):
         (queue / 'Stale').mkdir(exist_ok=True)
         move(queue / 'Requests' / (name + '.json'), queue / 'Stale' / (name + '.json'))
-    # Captures that already ran for a withdrawn request stay spent.
+    # A withdrawn request can still be running, so it keeps its full budget until the registry reports what it was charged.
     used = sum(requests[name]['planned_captures'] for name in keep)
     for name, request in records(queue / 'Stale').items():
+        if name in keep:
+            continue
         path = registry / 'Experiments' / (name + '.json')
-        if name not in keep and path.is_file():
-            used += len(json.loads(content(path)).get('roles', {}))
+        told = json.loads(content(path)) if path.is_file() else {}
+        used += told['charged'] if told.get('state') == 'withdrawn' else request['planned_captures']
     for row, evidence, basis in fresh:
         left, known = chosen['capture_budget'] - used, previous.get(row['root'], {})
         if known.get('basis') == row['basis'] and known.get('planned', 0) > left:

@@ -39,7 +39,7 @@ class Captures(Gate):
     """Admit training saves listed by a capture roster, next to the intake copies the inherited gate admits."""
     def __init__(self, store, intake, rosters):
         super().__init__(store, intake)
-        self.rows, self.refused, self.pins, self.kept, self.sizes = {}, [], {}, {}, None
+        self.rows, self.refused, self.pins, self.kept, self.held, self.sizes = {}, [], {}, {}, {}, None
         for path in rosters:
             raw = path.read_bytes()
             self.pins[str(path)] = TypedStops.digest(raw)
@@ -110,7 +110,22 @@ class Captures(Gate):
                 except FAILURES as error:
                     refused.append({'save': name, 'sha256': row['sha256'], 'reason': str(error)[:200]})
             self.kept[recipe] = sorted(kept), [row for row in refused if row['save'] not in kept]
+            self.held[recipe] = held
         return self.kept[recipe]
+
+    def driving(self, recipe, case):
+        """Return the retained save names with a verified part whose own program edits the target."""
+        kept, _ = self.retained(recipe)
+        found = set()
+        for row in self.rows.get(recipe, ()):
+            name = self.save(row)
+            if name in kept and name not in found and self.held[recipe].get(row['sha256'], name) == name and driven(self, row, case):
+                try:
+                    self.capture(row)
+                    found.add(name)
+                except FAILURES:
+                    continue
+        return found
 
     def author(self, pin):
         """Return the one recipe whose verified saves hold these bytes, or why none can be named."""
@@ -181,11 +196,13 @@ def drives_target(save, case):
     return case['options']['program']['bindings'].get(save.split('-')[1], {}).get('owner') == target_name(case)
 
 
-def driven(gate, recipe, save, case):
-    """A registry with newer recipes can author edits that this catalogue does not know, so the recorded case counts too."""
-    return drives_target(save, case) or any(
-        'program' in authored['configured_case'].get('options', {}) and drives_target(save, authored['configured_case'])
-        for authored in (gate.measurement(row) for row in gate.rows.get(recipe, ()) if save.startswith('edit-') and gate.save(row) == save) if authored)
+def driven(gate, row, case):
+    """The program recorded with this save decides. The catalogue counts only for a save that recorded none."""
+    save = gate.save(row)
+    authored = gate.measurement(row) if save.startswith('edit-') else None
+    if authored and 'program' in authored['configured_case'].get('options', {}):
+        case = authored['configured_case']
+    return drives_target(save, case)
 
 
 def find(value, wanted):
@@ -373,7 +390,7 @@ def compare(gate, recipes, limit):
         if found:
             records[recipe] = [item for _, item in found]
         case = program_of(recipe)
-        used[recipe] = [{'save': gate.save(row), 'role': row['role'], 'sha256': row['sha256'], 'drives_target': driven(gate, recipe, gate.save(row), case)}
+        used[recipe] = [{'save': gate.save(row), 'role': row['role'], 'sha256': row['sha256'], 'drives_target': driven(gate, row, case)}
                         for row, _ in found]
     absent = [recipe for recipe in recipes if recipe not in records]
     edited = {recipe for recipe, rows in used.items() if any(row['drives_target'] for row in rows)}
@@ -438,15 +455,16 @@ def controls(gate, recipe, api):
     measured, pin = gate.measured(recipe)
     kind = native_type(measured, target_name(case)) or program['operation'].get('type')
     kept, refused = gate.retained(recipe)
+    driving = gate.driving(recipe, case)
     edits = [{'parameter': e['parameter'], 'value': e['value'], 'owner': program['bindings'].get(e['parameter'], {}).get('owner')}
              for e in program['edits']]
     variants = [v['name'] for v in program['variants']]
     result = {'recipe': recipe, 'native_type': kind, 'target': target_name(case), 'measurement_sha256': pin,
               'program': {'edits': edits, 'variants': variants}, 'retained_saves': kept, 'refused_saves': refused}
-    missing = [name for name, there in (('two baseline saves', set(BASELINES) <= set(kept)), ('one driving edit', any(driven(gate, recipe, s, case) for s in kept)),
+    missing = [name for name, there in (('two baseline saves', set(BASELINES) <= set(kept)), ('one driving edit', driving),
                                         ('unit change', UNIT in kept)) if not there]
     result['missing'] = missing
-    result['edits_of_other_features'] = [s for s in kept if s.startswith('edit-') and not driven(gate, recipe, s, case)]
+    result['edits_of_other_features'] = [s for s in kept if s.startswith('edit-') and s not in driving]
     if not missing:
         return dict(result, status='complete')
     states, changes, open_ = [{'save': name, 'change': None} for name in BASELINES], [], []

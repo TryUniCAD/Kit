@@ -84,6 +84,7 @@ def registry(folder, budget):
         requests, held = R.Experiments(scope), R.Orphans(db, scope)
         rows = R.NextExperiments(db, scope, requests, held)
         R.ReportExperiments(scope, requests, held)
+        R.ReportWithdrawn(db, scope, requests)
         if not rows:
             break
         batches.append([row[1] for row in rows])
@@ -209,6 +210,27 @@ def over_budget(base, args):
     drain(root / 'Gap.json')
     require(queue(root)['1']['state'] == 'over_budget' and not requests(root), 'the budget was passed')
     return 'over budget: ' + queue(root)['1']['reason']
+
+
+def withdrawn(base, args):
+    root = base / 'withdrawn'
+    drain(fixture(root, args, 4, reports=REPORTS[:1]))
+    require(capture(root, args, 3)['charges'] == 0, 'the registry passed its experiment budget')
+
+    def replace(revision):
+        """The registry may have started the old request, so nothing new fits until it reports."""
+        old = requests(root)[0].stem
+        drain(fixture(root, args, 4, revision=revision, reports=REPORTS[:1]))
+        require(queue(root)['1']['state'] == 'over_budget' and not requests(root), 'a request that can still run gave its budget away')
+        capture(root, args)
+        drain(root / 'Gap.json')
+        return read(root / 'registry/Experiments' / (old + '.json'))
+    told = replace('d' * 40)
+    require(told['state'] == 'withdrawn' and told['charged'] == 0 and len(requests(root)) == 1, 'an unused budget was not given back')
+    require(capture(root, args)['charges'] == 4, 'the new request was not captured')
+    told = replace('e' * 40)
+    require(told['charged'] == 4 and not requests(root) and queue(root)['1']['state'] == 'over_budget', 'the budget was spent twice')
+    return 'a withdrawn request kept its full budget until the registry reported its charges, and spent cases stayed spent'
 
 
 def interrupted(base, args):
@@ -395,7 +417,7 @@ def main():
         print(message, flush=True)
 
     with ThreadPoolExecutor(2) as pool:
-        others = [pool.submit(section, base, args) for section in (switched_off, interrupted, outdated, over_budget)]
+        others = [pool.submit(section, base, args) for section in (switched_off, interrupted, outdated, over_budget, withdrawn)]
         returned(base / 'main', args, ok)
         for section in others:
             ok(section.result())

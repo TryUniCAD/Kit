@@ -35,8 +35,11 @@ results back to the same gap. It starts no capture and calls no model.
   change. The gap goes back to its earlier state, and no worker reads them.
 - The queue hashes the receipt of a reserved case but never reads it. Reserved saves
   are never listed for a worker.
-- `DecisionWorker.py` now also counts an edit whose owner is recorded in the save's
-  measurements. Before, a save of a newer recipe was not counted as an edit.
+- A withdrawn request keeps its full budget until the registry reports how many of its
+  cases were charged. Its captures can still be running before that.
+- `DecisionWorker.py` takes the owner of an edit from the program recorded with that
+  save. The catalogue decides only for a save that recorded no program. Before, a save
+  of a newer recipe was not counted as an edit.
 
 ## Configuration
 
