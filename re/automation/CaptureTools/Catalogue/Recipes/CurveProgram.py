@@ -10,6 +10,8 @@ from hashlib import sha256
 from json import dumps, loads
 from pathlib import Path
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import ControlBindings
+
 
 def CurveProgram(case, descriptor):
     seed=None
@@ -24,4 +26,5 @@ def CurveProgram(case, descriptor):
         seed={"kind":kind,"source_sha256":pin}
     return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":seed,
             "profile":{"kind":"curve_source","recipe":case["recipe"]},
-            "operation":{"kind":"reference_curve","method":case["recipe"].removeprefix("curve-"),"effect":descriptor["effect"],"feature_name":"CurveFeature"},"bindings":{}}
+            "operation":{"kind":"reference_curve","method":case["recipe"].removeprefix("curve-"),"effect":descriptor["effect"],"feature_name":"CurveFeature",**case["parameters"]},
+            "bindings":ControlBindings(descriptor)}

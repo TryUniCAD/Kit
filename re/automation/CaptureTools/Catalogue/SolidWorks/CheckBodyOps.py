@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
+from CaptureTools.Catalogue.SolidWorks.CheckControls import CheckControls
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Vector, Near
 
 
@@ -35,9 +36,9 @@ def CheckBodyOps(case, observed):
             raise ValueError("split body results differ")
     elif method=="delete":
         if (feature["type"]!="DeleteBody" or "SeedFeatureB" not in feature["parents"] or native["kind"]!="delete"
-                or native["keep_bodies"] is not False or len(native["sources"])!=1
+                or native["keep_bodies"] is not (case["parameters"]["keep_bodies"]==1) or len(native["sources"])!=1
                 or not CheckBody(native["sources"][0],"BodyB",[20,0,0,60,20,10],[40,10,5],8000)
-                or not CheckBody(bodies[0],None,[0,0,0,40,20,10],[20,10,5],8000)):
+                or not CheckBody(bodies[0],None,sum(expected["bounds_mm"],[]),expected["center_of_mass_mm"],8000)):
             raise ValueError("delete body source, mode or retained body differs")
     else:
         if (feature["type"]!="MoveCopyBody" or "SeedFeature" not in feature["parents"] or native["kind"]!="move_body"
@@ -50,5 +51,4 @@ def CheckBodyOps(case, observed):
         copied=[b for b in bodies if CheckBody(b,None,[0,30,0,40,50,10],[20,40,5],8000)]
         if len(original)!=1 or len(copied)!=1:
             raise ValueError("copy-body individual results differ")
-    if observed["units_code"]!=5:
-        raise ValueError("body operation display units differ")
+    CheckControls(case, observed)

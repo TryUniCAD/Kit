@@ -6,10 +6,16 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import DrivingControl
+
 PINS = {'fillet-face': '2957cca10799db61ee69333296c0f9c97414b74410ed742c320695264f940299', 'fillet-full-round': '8de61702bfc71a6e43e09a3baeebe47eb8af03849c359cffdefb02c30cce332f', 'fillet-asymmetric': 'fbe0993ef43205afeaade2d8fc0741a4cdf2698e673d60509f6f4612810e8650'}
 KFixedFilletBuilders = {name: {
     "applications": ("solidworks",), "modes": ("qualification",), "profile": "block_seed", "operation": "fixed_fillet",
     "extent": "none", "effect": "removes", "seed": "block", "defaults": {}, "units": {}, "domains": {}, "native_fields": {},
-    "basis": ("XY",), "direction": (1,), "supported_variants": (), "unsupported_variants": (),
+    "basis": ("XY",), "direction": (1,), "supported_variants": ("units-inch",), "unsupported_variants": (),
     "written_edit": None, "written_recipe_sha256": pin,
 } for name,pin in PINS.items()}
+
+for name, limit in (("fillet-face", 4.0), ("fillet-asymmetric", 3.5)):
+    KFixedFilletBuilders[name].update(DrivingControl(
+        "RecipeFeature", "radius_mm", "fillet.radius", 2.0, (0.5, limit), "mm", 3.0))

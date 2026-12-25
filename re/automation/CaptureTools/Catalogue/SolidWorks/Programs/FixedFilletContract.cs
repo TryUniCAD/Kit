@@ -32,10 +32,8 @@ public sealed partial class SolidWorksCapture
         Check(Program["schema"] is int && (int)Program["schema"]==1 && Seed.Count==2 && TextValue(Seed,"kind")=="block"
             && TextValue(Seed,"source_sha256")=="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd","Unbound block seed");
         Check(Profile.Count==2 && TextValue(Profile,"kind")=="block_seed" && TextValue(Profile,"recipe")==Recipe
-            && Op.Count==4 && TextValue(Op,"kind")=="fixed_fillet" && TextValue(Op,"method")==Recipe.Substring(7)
+            && Op.Count==4+ControlCount(Recipe) && TextValue(Op,"kind")=="fixed_fillet" && TextValue(Op,"method")==Recipe.Substring(7)
             && TextValue(Op,"effect")=="removes" && TextValue(Op,"feature_name")=="RecipeFeature","Invalid fixed fillet operation");
-        Check(MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0
-          && MapValue(Case["parameters"]).Count==0 && Options.Count==4 && TextValue(Options,"basis")=="XY"
-          && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline","Invalid fixed fillet case scope");
+        CheckControlCase(Case);
     }
 }

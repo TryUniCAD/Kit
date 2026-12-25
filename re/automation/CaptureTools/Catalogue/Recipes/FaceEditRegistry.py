@@ -6,6 +6,8 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import DrivingControl
+
 PINS={"move-face":"dce1f4518c399cd0e1d24623288b99fc9a5b3253cebd261c5a3ba8b264a92caf",
       "offset-face":"89c1e8588057e031ca8309e767b52bd026f4c4fa7a5ccfc929b0dc8361d71394"}
 KFaceEditBuilders={name:{"applications":("solidworks",),"modes":("qualification",),"profile":"face_seed",
@@ -24,6 +26,9 @@ KFaceEditBuilders.update({name:{"applications":("solidworks",),"modes":("qualifi
     for name,pin in {"delete-face":"5e7d6f279876b6804d0d0443a28eeb8fc4572e8a5f139a701989c76c6ba7d981",
     "delete-fill-face":"21089425e9b1c5779c2924592d9517381d646ad85fab9d144cef0d46d0ab757a",
     "delete-patch-face":"3399e14860b56645977bef4cc8c90594c64ec07ea171d41f97d96f16b3c0b2e5"}.items()})
+for name, option, options in (("delete-face", 0, (0, 2)), ("delete-fill-face", 2, (0, 2)), ("delete-patch-face", 1, (0, 1))):
+    KFaceEditBuilders[name].update(supported_variants=("units-inch",), **DrivingControl(
+        "RecipeFeature", "face_option", "delete_face.option", option, options, "choice", 0 if option else 2, Planned=False))
 
 KFaceEditBuilders["rotate-face"]={"applications":("solidworks",),"modes":("qualification",),"profile":"face_seed",
     "operation":"face_edit","extent":"none","effect":"adds","seed":"block","defaults":{},"units":{},"domains":{},

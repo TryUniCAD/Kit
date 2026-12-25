@@ -9,6 +9,7 @@
 from math import isclose
 
 from CaptureTools.Catalogue.Recipes.ProgramCase import ProgramCase
+from CaptureTools.Catalogue.SolidWorks.CheckControls import CheckTreeUnchanged
 from CaptureTools.Catalogue.SolidWorks.CheckProgramShape import CheckProgramShape
 
 
@@ -83,6 +84,9 @@ def CheckProgramReads(CaseValue, Observed):
         if Reading["open_status"] != {"errors": 0, "warnings": 0}:
             raise ValueError("SOLIDWORKS written archive reopened with diagnostics")
         CheckProgramShape(Expected[FileName], Reading)
+    for Reading in Observed["edits"]:
+        for Tree in (Reading["edited"], Reading["restored"], Archives[Reading["saved_file"]]):
+            CheckTreeUnchanged(Observed["unchanged_rebuild"], Tree)
     if Program["operation"]["kind"] == "sheet_cross_break":
         from CaptureTools.Catalogue.SolidWorks.CheckSheetCrossBreak import CheckCrossBreakContinuity
         CheckCrossBreakContinuity(Observed)

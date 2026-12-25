@@ -10,12 +10,12 @@ from hashlib import sha256
 from json import dumps, loads
 from pathlib import Path
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import ControlBindings
+
 SEED_PIN = "59b4db1aa11959755126479d1349383df3dcea217ccdac2cdaaad6e9817047e8"
 
 
 def CombineProgram(case, descriptor):
-    if case["options"]["variant"] != "baseline":
-        raise ValueError("combine supports only its pinned baseline")
     source = Path(__file__).resolve().parents[3] / "FeatureRecipeSpecs.json"
     if source.is_symlink() or not source.is_file():
         raise ValueError("written two-block seed must be a regular source file")
@@ -30,4 +30,5 @@ def CombineProgram(case, descriptor):
             "seed": {"kind": "two_blocks", "source_sha256": SEED_PIN},
             "profile": {"kind": "two_blocks", "recipe": case["recipe"]},
             "operation": {"kind": "combine", "method": case["recipe"].removeprefix("combine-"),
-                          "effect": "removes", "feature_name": "RecipeFeature"}, "bindings": {}}
+                          "effect": "removes", "feature_name": "RecipeFeature", **case["parameters"]},
+            "bindings": ControlBindings(descriptor)}

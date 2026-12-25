@@ -9,6 +9,7 @@
 from math import isfinite, pi, sqrt
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
+from CaptureTools.Catalogue.SolidWorks.CheckControls import CheckControls
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vector
 from CaptureTools.Catalogue.SolidWorks.CheckDraft import CheckDraftFace
 
@@ -29,7 +30,7 @@ def CheckFixedFillet(case, observed):
             or native["type"]!={"asymmetric":0,"face":2,"full-round":3}[method] or native["profile_type"]!=0
             or native["asymmetric"] is not (method=="asymmetric") or native["tangent_propagation"] is not False):
         raise ValueError("native fillet feature or controls differ")
-    if method!="full-round" and not Near(native["radius_m"]*1000,2):
+    if method!="full-round" and not Near(native["radius_m"]*1000,case["parameters"]["radius_mm"]):
         raise ValueError("native fillet first radius differs")
     if method=="asymmetric":
         if not Near(native["distance_m"]*1000,4) or native["face_sets"]!=[]:
@@ -51,8 +52,7 @@ def CheckFixedFillet(case, observed):
             if len(entry["faces"])!=1:
                 raise ValueError("fillet source face count differs")
             CheckDraftFace(entry["faces"][0],*mapping[entry["index"]])
-    if observed["units_code"]!=5:
-        raise ValueError("fillet display units differ")
+    CheckControls(case, observed)
 
 
 def CheckAsymmetricBody(body,document,bounds):

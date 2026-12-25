@@ -7,13 +7,15 @@
 # to you under it immediately and permanently.
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
+from CaptureTools.Catalogue.SolidWorks.CheckControls import CheckControls
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import Near, Vector
 
 
 def CheckSquarePatch(case, observed):
     expected=ExpectedRecipe(case); method=expected["semantic"]["method"]
-    if observed["body_count"]!=0 or observed["surface_body_count"]!=1 or observed["units_code"]!=5:
-        raise ValueError("square patch body census or units differ")
+    if observed["body_count"]!=0 or observed["surface_body_count"]!=1:
+        raise ValueError("square patch body census differs")
+    CheckControls(case, observed)
     geometry=observed["patch_geometry"]; normal=geometry["normal"]; plane=geometry["plane_params_m"]
     if (not Vector(geometry["bounds_mm"],sum(expected["bounds_mm"],[])) or geometry["face_count"]!=1 or not Near(geometry["area_mm2"],400)
             or geometry["owner_equality"]!=1 or not (Vector(normal,[0,0,1]) or Vector(normal,[0,0,-1]))

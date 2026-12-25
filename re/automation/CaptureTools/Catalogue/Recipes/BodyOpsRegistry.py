@@ -6,6 +6,8 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import DrivingControl
+
 PINS = {"delete-body": "d83e26cdaa80e54bfd7adc4160a5c0452be49177a4afeb9efe01ae22fbc3f37e",
         "copy-body": "5b281808c9c533fcac920a997fc7f3b0b0774463a05f9d4c0dfa2dcc45652f34"}
 KBodyOpsBuilders = {name: {
@@ -15,6 +17,9 @@ KBodyOpsBuilders = {name: {
     "basis": ("XY",), "direction": (1,), "supported_variants": (), "unsupported_variants": (),
     "written_edit": None, "written_recipe_sha256": pin,
 } for name,pin in PINS.items()}
+
+KBodyOpsBuilders["delete-body"].update(supported_variants=("units-inch",), **DrivingControl(
+    "RecipeFeature", "keep_bodies", "delete_body.keep", 0, (0, 1), "choice", 1, Planned=False))
 
 KBodyOpsBuilders["split-body"] = {
     "applications": ("solidworks",), "modes": ("qualification",), "profile": "body_seed",

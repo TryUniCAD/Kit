@@ -10,6 +10,7 @@ from hashlib import sha256
 from json import dumps, loads
 from pathlib import Path
 from CaptureTools.Catalogue.Recipes.BodyOpsProgram import SEEDS
+from CaptureTools.Catalogue.Recipes.RecipeControls import ControlBindings
 
 
 def FaceEditProgram(case, descriptor):
@@ -36,7 +37,8 @@ def FaceEditProgram(case, descriptor):
                 "profile":{"kind":"face_seed","recipe":case["recipe"]},"operation":{"kind":"face_sketch","effect":"keeps","feature_name":"FaceSketch"},"bindings":{}}
     if descriptor["operation"]=="face_delete":
         return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"block","source_sha256":SEEDS["block"]},
-                "profile":{"kind":"face_seed","recipe":case["recipe"]},"operation":{"kind":"face_delete","mode":{"delete-face":"delete","delete-fill-face":"fill","delete-patch-face":"patch"}[case["recipe"]],"effect":descriptor["effect"],"feature_name":"RecipeFeature"},"bindings":{}}
+                "profile":{"kind":"face_seed","recipe":case["recipe"]},"operation":{"kind":"face_delete","mode":{"delete-face":"delete","delete-fill-face":"fill","delete-patch-face":"patch"}[case["recipe"]],"effect":descriptor["effect"],"feature_name":"RecipeFeature",**case["parameters"]},
+                "bindings":ControlBindings(descriptor)}
     if case["recipe"]=="rotate-face":
         return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"block","source_sha256":SEEDS["block"]},
                 "profile":{"kind":"face_seed","recipe":"rotate-face"},"operation":{"kind":"face_edit","method":"rotate","effect":"adds","feature_name":"RecipeFeature"},"bindings":{}}

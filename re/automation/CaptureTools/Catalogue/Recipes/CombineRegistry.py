@@ -6,6 +6,8 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import DrivingControl
+
 PINS = {
     "combine-add": "1cdf378ec79705cdeefba69d33fd14e1c7a4dbf9a65d9edf1a0204783ca14542",
     "combine-subtract": "f82292aa7ec6db42e8da66c550160bad275d6d6ba9089821a9d27da12c8071db",
@@ -14,7 +16,8 @@ PINS = {
 KCombineBuilders = {name: {
     "applications": ("solidworks",), "modes": ("qualification",), "profile": "two_blocks",
     "operation": "combine", "extent": "none", "effect": "removes", "seed": "two_blocks",
-    "defaults": {}, "units": {}, "domains": {}, "native_fields": {}, "basis": ("XY",), "direction": (1,),
-    "supported_variants": (), "unsupported_variants": ("keep-tools", "new-component"),
-    "written_edit": None, "written_recipe_sha256": pin,
-} for name,pin in PINS.items()}
+    "basis": ("XY",), "direction": (1,),
+    "supported_variants": ("units-inch",), "unsupported_variants": ("keep-tools", "new-component"),
+    "written_recipe_sha256": pin,
+    **DrivingControl("RecipeFeature", "operation_code", "combine.operation", code, (0, 1, 2), "choice", edit, Planned=False),
+} for (name,pin),(code,edit) in zip(PINS.items(), ((0, 2), (1, 2), (2, 0)))}

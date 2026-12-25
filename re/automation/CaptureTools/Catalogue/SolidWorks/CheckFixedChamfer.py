@@ -9,19 +9,20 @@
 from itertools import product
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
+from CaptureTools.Catalogue.SolidWorks.CheckControls import CheckControls
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vector
 from CaptureTools.Catalogue.SolidWorks.CheckDraft import CheckDraftFace
 from CaptureTools.Catalogue.SolidWorks.CheckMirror import MirrorPoints
 
 
-def ExpectedVertices(method, distance=2):
+def ExpectedVertices(method, distance=2, first=3):
     corners=list(product((0,40),(0,20),(0,10)))
     if method in ("distance-distance","offset-face"):
-        dx,dy=(2,3) if method=="distance-distance" else (distance,distance)
+        dx,dy=(2,first) if method=="distance-distance" else (distance,distance)
         corners=[p for p in corners if not (p[0]==40 and p[1]==20)]
         corners += [(40-dx,20,z) for z in (0,10)] + [(40,20-dy,z) for z in (0,10)]
     elif method=="vertex":
-        corners.remove((40,20,10)); corners += [(38,20,10),(40,18,10),(40,20,8)]
+        corners.remove((40,20,10)); corners += [(40-first,20,10),(40,18,10),(40,20,8)]
     else:
         corners=[p for p in corners if not (p[1]==20 and p[2]==10)]
         corners += [(x,20-distance,10) for x in (0,40)] + [(x,20,10-distance) for x in (0,40)]
@@ -43,7 +44,7 @@ def CheckFixedChamfer(case, observed):
             corners += [(40-dx,20,z) for z in (0,10)] + [(40,20-dy,z) for z in (0,10)]
             geometry |= CheckBody(body,None,bounds,center,volume) and MirrorPoints(body["vertices_mm"],corners)
     else:
-        geometry=CheckBody(body,None,bounds,expected["center_of_mass_mm"],expected["volume_mm3"]) and MirrorPoints(body["vertices_mm"],ExpectedVertices(method,case["parameters"].get("distance_mm",2)))
+        geometry=CheckBody(body,None,bounds,expected["center_of_mass_mm"],expected["volume_mm3"]) and MirrorPoints(body["vertices_mm"],ExpectedVertices(method,case["parameters"].get("distance_mm",2),case["parameters"].get("distance1_mm")))
     if (observed["body_count"]!=1 or observed["surface_body_count"]!=0 or not geometry):
         raise ValueError("chamfer result geometry differs")
     features=observed["feature_tree"]; names=[f["name"] for f in features]
@@ -58,11 +59,12 @@ def CheckFixedChamfer(case, observed):
             raise ValueError("native chamfer feature differs")
         if method=="vertex":
             if (native["kind"]!="vertex" or native["type"]!=3 or not Vector(native["vertex_mm"],[40,20,10])
-                    or not Near(native["distance1_m"]*1000,2) or not Near(native["distance2_m"]*1000,2)):
+                    or not Near(native["distance1_m"]*1000,case["parameters"]["distance1_mm"])
+                    or not Near(native["distance2_m"]*1000,2) or not Near(native["distance3_m"]*1000,2)):
                 raise ValueError("vertex chamfer source or distances differ")
         else:
             if (native["kind"]!="chamfer" or native["type"]!=2 or
-                    sorted(round(native[key]*1000,6) for key in ("distance1_m","distance2_m"))!=sorted(op["study_distances_mm"] if study else [2,3])
+                    sorted(round(native[key]*1000,6) for key in ("distance1_m","distance2_m"))!=sorted(op["study_distances_mm"] if study else [2,case["parameters"]["distance1_mm"]])
                     or native["tangent_propagation"] is not False or native["equal_distance"] is not False
                     or type(native["flipped"]) is not bool or (not study and native["flipped"] is not False) or native["keep_features"] is not False):
                 raise ValueError("distance chamfer definition differs")
@@ -81,5 +83,4 @@ def CheckFixedChamfer(case, observed):
                 (Vector(edges[0][0],[40,20,0]) and Vector(edges[0][1],[40,20,10])) or
                 (Vector(edges[0][1],[40,20,0]) and Vector(edges[0][0],[40,20,10]))):
             raise ValueError("chamfer source edge differs")
-    if observed["units_code"]!=5:
-        raise ValueError("chamfer display units differ")
+    CheckControls(case, observed)

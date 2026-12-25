@@ -20,6 +20,8 @@ public sealed partial class SolidWorksCapture
         var Extrude=Definition as IExtrudeFeatureData2;
         var Revolve=Definition as IRevolveFeatureData2;
         var Fillet=Definition as ISimpleFilletFeatureData2;
+        double Controlled=ControlValue(Definition,FieldPath);
+        if(!double.IsNaN(Controlled)) return Controlled;
         if(FieldPath=="face_chamfer.distance" && Fillet!=null) return Fillet.DefaultRadius*1000;
         if(FieldPath=="corner.distance" && Definition is IBreakCornerFeatureData) return ((IBreakCornerFeatureData)Definition).Distance*1000;
         if(FieldPath=="sheet.thickness") {
@@ -92,7 +94,7 @@ public sealed partial class SolidWorksCapture
 
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
-        if(IsFixedChamferProgram(Program)) { FixedChamferEdit(Document,Program,Parameter,Value); return; }
+        if(IsControlProgram(Program)) { ControlEdit(Document,Program,Parameter,Value); return; }
         if(IsFeatureInsertProgram(Program)) { FeatureInsertEdit(Document,Program,Parameter,Value); return; }
         if(IsBossSweepProgram(Program)) { BossSweepEdit(Document,Parameter,Value); return; }
         if(IsThickenSurfaceProgram(Program)) { ThickenSurfaceEdit(Document,Parameter,Value); return; }

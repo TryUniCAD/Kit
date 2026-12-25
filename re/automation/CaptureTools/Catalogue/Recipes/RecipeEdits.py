@@ -8,6 +8,7 @@
 
 from math import nextafter
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import ControlDomain
 from CaptureTools.Catalogue.Recipes.RecipeProgram import RecipeProgram
 from CaptureTools.Catalogue.Recipes.RecipeRules import RecipeRules
 
@@ -18,7 +19,10 @@ def EditValue(ParamName, Parameters, Descriptor):
     if ParamName=="count" and Descriptor["operation"]=="feature_pattern":
         Lower,Upper=Descriptor["domains"][ParamName]
         return float(Lower if Current==Upper else Upper)
-    Lower, Upper = Descriptor["domains"][ParamName]
+    if Descriptor["units"][ParamName] == "choice":
+        Default = Descriptor["defaults"][ParamName]
+        return float(Descriptor["written_edit"][1] if Current == Default else Default)
+    Lower, Upper = ControlDomain(Descriptor, ParamName)
     if ParamName == "minor_mm":
         Upper = min(Upper, nextafter(Parameters["major_mm"], Lower))
     elif ParamName == "major_mm":

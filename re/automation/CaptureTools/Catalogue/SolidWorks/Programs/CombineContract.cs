@@ -32,10 +32,8 @@ public sealed partial class SolidWorksCapture
         Check(Program["schema"] is int && (int)Program["schema"]==1 && Seed.Count==2 && TextValue(Seed,"kind")=="two_blocks"
           && TextValue(Seed,"source_sha256")=="59b4db1aa11959755126479d1349383df3dcea217ccdac2cdaaad6e9817047e8","Unbound two-block seed");
         Check(Profile.Count==2 && TextValue(Profile,"kind")=="two_blocks" && TextValue(Profile,"recipe")==Recipe
-          && Op.Count==4 && TextValue(Op,"kind")=="combine" && TextValue(Op,"method")==Recipe.Substring(8)
+          && Op.Count==5 && TextValue(Op,"kind")=="combine" && TextValue(Op,"method")==Recipe.Substring(8)
           && TextValue(Op,"effect")=="removes" && TextValue(Op,"feature_name")=="RecipeFeature","Invalid combine operation");
-        Check(MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0
-          && MapValue(Case["parameters"]).Count==0 && Options.Count==4 && TextValue(Options,"basis")=="XY"
-          && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline","Invalid combine case scope");
+        CheckControlCase(Case);
     }
 }

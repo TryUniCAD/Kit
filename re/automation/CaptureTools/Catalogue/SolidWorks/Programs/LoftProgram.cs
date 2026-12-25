@@ -2067,13 +2067,13 @@ public sealed partial class SolidWorksCapture
         catch(InvalidComObjectException) { return null; }
         return Results.Count==1?Results[0]:null;
     }
-    int[][] BoundaryDirectionEqualities(IModelDoc2 Document,IBoundaryBossFeatureData Data,int Direction,BoundaryProfileIdentity[] ProfileIdentities)
+    int[][] BoundaryDirectionEqualities(IModelDoc2 Document,IBoundaryBossFeatureData Data,int Direction,BoundaryProfileIdentity[] ProfileIdentities,int ExpectedInfluence=NetBlendGlobalInfluence)
     {
         int Count=Data.GetCurvesCount(Direction);
         if(Count>1) {
             int Influence=Direction==0?Data.D1CurveInfluence:Data.D2CurveInfluence;
-            Check(Influence==NetBlendGlobalInfluence,"Boundary direction influence differs: direction="+Direction
-                +" curves="+Count+" expected="+NetBlendGlobalInfluence+" observed="+Influence);
+            Check(Influence==ExpectedInfluence,"Boundary direction influence differs: direction="+Direction
+                +" curves="+Count+" expected="+ExpectedInfluence+" observed="+Influence);
         }
         object[] Sources=null;
         Exception CurveReadError=null;

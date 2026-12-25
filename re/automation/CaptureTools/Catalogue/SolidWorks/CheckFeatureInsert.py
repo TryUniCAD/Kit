@@ -2,6 +2,8 @@
 
 from math import isclose, isfinite
 
+from CaptureTools.Catalogue.SolidWorks.CheckControls import CheckControls
+
 
 def CheckProjectionOperands(operation, evidence):
     source, = [s["name"] for s in operation["selections"] if s["kind"] == "feature"]
@@ -101,6 +103,7 @@ def CheckFeatureInsert(case, observed):
             equal = type(actual) in (float, int) and isclose(actual, expected, rel_tol=1e-8, abs_tol=1e-10)
         if not equal:
             raise ValueError(f"SOLIDWORKS inserted definition differs at {name}: {actual!r} != {expected!r}")
+    CheckControls(case, observed)
     surface_faces = observed["surface_face_counts"]
     solid_faces = observed["solid_face_counts"]
     solids = operation.get("solid_bodies", 1)

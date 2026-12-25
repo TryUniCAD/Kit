@@ -9,6 +9,7 @@
 from math import isclose
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
+from CaptureTools.Catalogue.SolidWorks.CheckControls import CheckControls
 from CaptureTools.Catalogue.SolidWorks.CheckProgramOps import CheckProgramOps
 from CaptureTools.Catalogue.SolidWorks.CheckProfile import CheckProfile
 from CaptureTools.Catalogue.SolidWorks.CheckFillet import CheckFilletSeed
@@ -191,18 +192,4 @@ def CheckProgramShape(CaseValue, Observed, *, as_built=False, rebuilt_archive=No
     if Program["operation"]["kind"] in ("fillet", "chamfer", "simple_hole", "shell", "move_body", "scale_body", "draft_neutral", "mirror_body"):
         CheckFilletSeed(Program, Observed, ("SeedBody", "MirrorBody") if Program["operation"]["kind"] == "mirror_body" else ("SeedBody",))
     CheckProgramOps(CaseValue, Observed)
-    Bindings = Observed["parameter_bindings"]
-    if set(Bindings) != set(CaseValue["parameters"]):
-        raise ValueError("SOLIDWORKS written recipe lacks driving parameter witnesses")
-    for ParamName, ParamValue in CaseValue["parameters"].items():
-        Binding = Bindings[ParamName]
-        Contract = Program["bindings"][ParamName]
-        if (
-            Binding["owner"] != Contract["owner"]
-            or Binding["field"] != Contract["field"]
-            or not isclose(Binding["value"], ParamValue, rel_tol=1e-9, abs_tol=1e-7)
-        ):
-            raise ValueError("SOLIDWORKS native parameter owner or value differs")
-    ExpectedUnits = 3 if CaseValue["options"]["variant"] == "units-inch" else 5
-    if Observed["units_code"] != ExpectedUnits:
-        raise ValueError("SOLIDWORKS written recipe display unit witness differs")
+    CheckControls(CaseValue, Observed)

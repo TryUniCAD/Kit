@@ -170,7 +170,7 @@ def ExpectedRecipe(CaseValue):
         return {"body_count":1,"surface_body_count":0,"volume_mm3":8000,"center_of_mass_mm":[20,10,5],
                 "bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"face_sketch"}}
     if Operation["kind"] == "face_delete":
-        Delete=Operation["mode"]=="delete"
+        Delete=Operation["face_option"]==0
         return {"body_count":0 if Delete else 1,"surface_body_count":1 if Delete else 0,
                 "volume_mm3":None if Delete else 8000,"center_of_mass_mm":None if Delete else [20,10,5],
                 "bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"face_delete","mode":Operation["mode"]}}

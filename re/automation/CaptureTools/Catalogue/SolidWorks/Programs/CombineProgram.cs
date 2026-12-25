@@ -61,11 +61,10 @@ public sealed partial class SolidWorksCapture
     {
         TwoBlockSeed(Document);
         var Sources=SeedPair(Document);
-        string Method=TextValue(MapValue(Program["operation"]),"method");
-        bool Subtract=Method=="subtract";
-        int Code=(int)(Subtract?swBodyOperationType_e.SWBODYCUT:Method=="add"?swBodyOperationType_e.SWBODYADD:swBodyOperationType_e.SWBODYINTERSECT);
-        int Stored=(int)(Subtract?swCombineBodiesOperationType_e.swCombineBodiesOperationSubtract:
-            Method=="add"?swCombineBodiesOperationType_e.swCombineBodiesOperationAdd:swCombineBodiesOperationType_e.swCombineBodiesOperationCommon);
+        int Stored=(int)NumberValue(MapValue(Program["operation"]),"operation_code");
+        bool Subtract=Stored==(int)swCombineBodiesOperationType_e.swCombineBodiesOperationSubtract;
+        int Code=(int)(Subtract?swBodyOperationType_e.SWBODYCUT:Stored==(int)swCombineBodiesOperationType_e.swCombineBodiesOperationAdd
+            ?swBodyOperationType_e.SWBODYADD:swBodyOperationType_e.SWBODYINTERSECT);
         int FirstMark=Subtract?1:2;
         string Call=ProgramCall("IFeatureManager.InsertCombineFeature","marked bodies, C# example null ToolVar",
             Code,null,null,Sources[0].Name,FirstMark,Sources[1].Name,2);

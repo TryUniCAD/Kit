@@ -12,6 +12,7 @@ SEEDS = {
     "cylinder": dict(kind="cylinder", diameter_mm=20, height_mm=10),
     "sheet": dict(kind="sheet", thickness_mm=1),
 }
+UNIT_VARIANTS = {"InsertCosmeticThread3", "InsertProjectedSketch2"}
 DATUM_PLANES = {"Front Plane", "Top Plane", "Right Plane"}
 
 
@@ -85,7 +86,7 @@ def descriptor(row):
         units=dict.fromkeys(controls, "mm"),
         native_fields={name: ("RecipeFeature", "definition." + control["property"])
                        for name, control in controls.items()},
-        basis=("XY",), direction=(1,), supported_variants=(), unsupported_variants=(),
+        basis=("XY",), direction=(1,), supported_variants=("units-inch",) if row["member"] in UNIT_VARIANTS else (), unsupported_variants=(),
         written_edit=None, insert=row,
         written_recipe_sha256=source_hash,
     )

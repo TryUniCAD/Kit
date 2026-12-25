@@ -6,11 +6,12 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
-from math import asinh, atan2, dist, hypot, isclose, isfinite, pi, sqrt
+from math import asinh, atan2, cos, dist, hypot, isclose, isfinite, pi, sin, sqrt
 from hashlib import sha256
 from pathlib import Path
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
+from CaptureTools.Catalogue.SolidWorks.CheckControls import CheckControls
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import Near, Vector
 
 
@@ -65,10 +66,26 @@ def VerifyCurveSnapshots(observed, directory):
     return witnesses
 
 
+def CheckThreePointCurve(segments, length):
+    points=[point for segment in segments for point in segment["samples_mm"]]
+    if any(not isinstance(point,list) or len(point)!=3 or any(type(v) not in (int,float) or not isfinite(v) for v in point) for point in points):
+        raise ValueError("reference curve sample is invalid")
+    ends=[point for segment in segments for point in (segment["samples_mm"][0],segment["samples_mm"][-1])]
+    if (any(not Near(point[2],10) for point in points) or length<=sqrt(2000)+40
+            or any(not any(Vector(point,target) for point in ends) for target in ([0,0,10],[0,20,10]))):
+        raise ValueError("reference curve endpoints or plane differ")
+    middle=[40,20,10]
+    if not any(Vector(point,middle) for point in ends):
+        step=max(dist(a,b) for segment in segments for a,b in zip(segment["samples_mm"],segment["samples_mm"][1:]))
+        if min(dist(point,middle) for point in points)>step/2+1e-6:
+            raise ValueError("reference curve misses its middle point")
+
+
 def CheckReferenceCurve(case, observed):
     expected=ExpectedRecipe(case); method=expected["semantic"]["method"]
-    if observed["body_count"]!=expected["body_count"] or observed["surface_body_count"]!=0 or observed["units_code"]!=5:
-        raise ValueError("reference curve body census or units differ")
+    if observed["body_count"]!=expected["body_count"] or observed["surface_body_count"]!=0:
+        raise ValueError("reference curve body census differs")
+    CheckControls(case, observed)
     if method in ("helix","composite","ref-points"):
         body=observed["result_body"]
         if (not Vector(body["bounds_mm"],sum(expected["bounds_mm"],[])) or not Vector(body["center_of_mass_mm"],expected["center_of_mass_mm"])
@@ -97,17 +114,21 @@ def CheckReferenceCurve(case, observed):
             raise ValueError("reference curve snapshot identity or census differs")
     if method in ("composite","ref-points"):
         controls=observed["curve_controls"]; equalities=controls["source_equalities"]
-        expected_count=3 if method=="composite" else 2
+        expected_count=int(case["parameters"]["source_count" if method=="composite" else "point_count"])
         if ("SeedFeature" not in owner["parents"] or controls["source_count"]!=expected_count or len(equalities)!=expected_count
                 or any(not isinstance(row,list) or len(row)!=expected_count for row in equalities)
                 or any(sum(row[index]==1 for row in equalities)!=1 for index in range(expected_count))
                 or any(sum(value==1 for value in row)!=1 for row in equalities)):
             raise ValueError("reference curve source identity differs")
-        if method=="ref-points" and (controls["closed"] is not False or equalities!=[[1,0],[0,1]]):
+        if method=="ref-points" and (controls["closed"] is not False or equalities!=[[int(row==column) for column in range(expected_count)] for row in range(expected_count)]):
             raise ValueError("reference point curve order or closure differs")
         if not segments or any(len(segment["samples_mm"])!=161 for segment in segments):
             raise ValueError("reference curve segment census differs")
-        if not Near(sum(segment["length_mm"] for segment in segments),100 if method=="composite" else sqrt(2000)):
+        length=sum(segment["length_mm"] for segment in segments)
+        if method=="ref-points" and expected_count==3:
+            CheckThreePointCurve(segments,length)
+            return
+        if not Near(length,(100 if expected_count==3 else 60) if method=="composite" else sqrt(2000)):
             raise ValueError("reference curve length differs")
         endpoints=[]
         for segment in segments:
@@ -117,11 +138,11 @@ def CheckReferenceCurve(case, observed):
                     raise ValueError("reference curve sample is invalid")
                 x,y,z=point
                 if method=="composite":
-                    on_path=(Near(y,0) and -1e-6<=x<=40+1e-6) or (Near(x,40) and -1e-6<=y<=20+1e-6) or (Near(y,20) and -1e-6<=x<=40+1e-6)
+                    on_path=(Near(y,0) and -1e-6<=x<=40+1e-6) or (Near(x,40) and -1e-6<=y<=20+1e-6) or (expected_count==3 and Near(y,20) and -1e-6<=x<=40+1e-6)
                 else:
                     on_path=-1e-6<=x<=40+1e-6 and Near(y,x/2)
                 if not Near(z,10) or not on_path: raise ValueError("reference curve measured geometry differs")
-        targets=([0,0,10],[0,20,10]) if method=="composite" else ([0,0,10],[40,20,10])
+        targets=([0,0,10],[0,20,10] if expected_count==3 else [40,20,10]) if method=="composite" else ([0,0,10],[40,20,10])
         if any(not any(Vector(point,target) for point in endpoints) for target in targets):
             raise ValueError("reference curve endpoints differ")
         return
@@ -145,8 +166,8 @@ def CheckReferenceCurve(case, observed):
     if (profile["fully_defined"] is not True or len(circle)!=1 or circle[0]["kind"]!="circle" or circle[0]["construction"] is not False
             or not Vector(circle[0]["center_mm"],[0,0,10 if method=="helix" else 0]) or not Near(circle[0]["radius_mm"],10 if method=="helix" else 5)):
         raise ValueError("reference curve circle differs")
-    if (controls["defined_by"]!=(2 if method=="helix" else 3) or not Near(controls["pitch_m"],.002 if method=="helix" else .005)
-            or not Near(controls["revolutions"],5 if method=="helix" else 3) or not Near(controls["start_angle"],0)
+    if (controls["defined_by"]!=(2 if method=="helix" else 3) or not Near(controls["pitch_m"]*1000,2 if method=="helix" else case["parameters"]["pitch_mm"])
+            or not Near(controls["revolutions"],case["parameters"]["height_mm"]/2 if method=="helix" else 3) or not Near(controls["start_angle"],0)
             or controls["reverse"] is not False or controls["clockwise"] is not True or controls["taper"] is not False or controls["variable_pitch"] is not False):
         raise ValueError("reference curve native controls differ")
     start_radius=circle[0]["radius_mm"]
@@ -154,14 +175,15 @@ def CheckReferenceCurve(case, observed):
     pitch=controls["pitch_m"]*1000
     turns=controls["revolutions"]
     if method=="helix":
-        if not Near(controls["height_m"],.010):
+        height=case["parameters"]["height_mm"]; turn=2*pi*turns
+        if not Near(controls["height_m"]*1000,height):
             raise ValueError("helix height or length differs")
         if samples[0][2]>samples[-1][2]: samples=list(reversed(samples))
-        if not Vector(samples[0],[10,0,10]) or not Vector(samples[-1],[10,0,20]): raise ValueError("helix endpoints differ")
+        if not Vector(samples[0],[10,0,10]) or not Vector(samples[-1],[10*cos(turn),-10*sin(turn),10+height]): raise ValueError("helix endpoints differ")
         length=turns*hypot(2*pi*start_radius,pitch)
     else:
         if hypot(*samples[0][:2])>hypot(*samples[-1][:2]): samples=list(reversed(samples))
-        if not Vector(samples[0],[5,0,0]) or not Vector(samples[-1],[20,0,0]): raise ValueError("spiral endpoints differ")
+        if not Vector(samples[0],[5,0,0]) or not Vector(samples[-1],[5+pitch*turns,0,0]): raise ValueError("spiral endpoints differ")
         slope=pitch/(2*pi)
         def primitive(radius):
             return (radius*hypot(radius,slope)+slope*slope*asinh(radius/slope))/(2*slope)

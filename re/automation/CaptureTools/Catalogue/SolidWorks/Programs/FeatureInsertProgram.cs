@@ -100,9 +100,8 @@ public sealed partial class SolidWorksCapture
     static void CheckFeatureInsertCase(Dictionary<string,object> Case)
     {
         var Options=MapValue(Case["options"]); var Program=MapValue(Options["program"]);
-        Check(Options.Count==4 && TextValue(Options,"basis")=="XY" && NumberValue(Options,"direction").Equals(1)
-            && TextValue(Options,"variant")=="baseline" && NumberValue(Program,"schema").Equals(1)
-            && Array(Program["variants"]).Length==0,"Invalid feature insert envelope");
+        CheckUnitVariant(Case);
+        Check(NumberValue(Program,"schema").Equals(1),"Invalid feature insert envelope");
         CheckFeatureInsertProgram(Program);
         var Parameters=MapValue(Case["parameters"]); var Controls=MapValue(MapValue(Program["operation"])["controls"]);
         var Edits=Array(Program["edits"]).Select(MapValue).ToArray();

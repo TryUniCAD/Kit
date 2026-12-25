@@ -10,13 +10,13 @@ from hashlib import sha256
 from json import dumps, loads
 from pathlib import Path
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import ControlBindings
+
 SEEDS={"block": "f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd",
        "two_blocks": "59b4db1aa11959755126479d1349383df3dcea217ccdac2cdaaad6e9817047e8"}
 
 
 def BodyOpsProgram(case, descriptor):
-    if case["options"]["variant"]!="baseline":
-        raise ValueError("body operation supports only its pinned baseline")
     path=Path(__file__).resolve().parents[3] / "FeatureRecipeSpecs.json"
     if path.is_symlink() or not path.is_file():
         raise ValueError("body seed source is not a regular file")
@@ -35,4 +35,5 @@ def BodyOpsProgram(case, descriptor):
     return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":kind,"source_sha256":pin},
             "profile":{"kind":"body_seed","recipe":case["recipe"]},
             "operation":{"kind":"body_operation","method":"delete" if case["recipe"]=="delete-body" else "copy",
-                         "effect":descriptor["effect"],"feature_name":"RecipeFeature"},"bindings":{}}
+                         "effect":descriptor["effect"],"feature_name":"RecipeFeature",**case["parameters"]},
+            "bindings":ControlBindings(descriptor)}

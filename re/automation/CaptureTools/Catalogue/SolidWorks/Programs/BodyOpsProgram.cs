@@ -40,7 +40,7 @@ public sealed partial class SolidWorksCapture
             var Bodies=TwoBlockSeed(Document);
             Document.ClearSelection2(true);
             Check(Bodies[1].Select2(false,null),"Select exact BodyB for deletion");
-            Feature=Document.FeatureManager.InsertDeleteBody2(false) as IFeature;
+            Feature=Document.FeatureManager.InsertDeleteBody2(NumberValue(MapValue(Program["operation"]),"keep_bodies").Equals(1)) as IFeature;
             if(Feature==null) throw new InvalidOperationException("Create typed delete-body feature");
             Check(Feature.GetTypeName2()=="DeleteBody" && Feature.GetDefinition() is IDeleteBodyFeatureData,"Create typed delete-body feature");
         } else {

@@ -50,7 +50,7 @@ public sealed partial class SolidWorksCapture
         int Type=Method=="asymmetric"?0:Method=="face"?2:3;
         Check(Data!=null && Data.Initialize(Type),"Initialize native fixed fillet");
         Data.ConicTypeForCrossSectionProfile=0; Data.AsymmetricFillet=Method=="asymmetric";
-        if(Method!="full-round") Data.DefaultRadius=.002;
+        if(Method!="full-round") Data.DefaultRadius=Millimetres(MapValue(Program["operation"]),"radius_mm");
         if(Method=="asymmetric") Data.DefaultDistance=.004;
         Data.PropagateToTangentFaces=false; Data.OverflowType=0;
         var Feature=Document.FeatureManager.CreateFeature(Data) as IFeature;

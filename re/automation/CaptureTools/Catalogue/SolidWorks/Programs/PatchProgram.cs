@@ -23,14 +23,12 @@ public sealed partial class SolidWorksCapture
         var Options=MapValue(Case["options"]); var Program=MapValue(Options["program"]); var Profile=MapValue(Program["profile"]); var Op=MapValue(Program["operation"]);
         string Recipe=TextValue(Case,"recipe"); string Method=Recipe=="surface-filled"?"filled":Recipe=="boundary-surface"?"boundary":"";
         string Pin=Method=="filled"?"4c86c2a01174737551a8feeb4cacf7b7fb67af56fb388f52fdfa4078acb4a1ff":"318aa7391a3761cdf311846c97173e6a5d5f2f3cdb2b7bf6f5ab2249a8cd6599";
-        Check(Method!="" && MapValue(Case["parameters"]).Count==0 && Options.Count==4 && TextValue(Options,"basis")=="XY"
-            && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline"
-            && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
+        Check(Method!="" && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")==Pin && Program["seed"]==null
             && Profile.Count==2 && TextValue(Profile,"kind")=="patch_square" && TextValue(Profile,"recipe")==Recipe
-            && Op.Count==4 && TextValue(Op,"kind")=="square_patch" && TextValue(Op,"method")==Method
-            && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="PatchFeature"
-            && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid square patch contract");
+            && Op.Count==4+ControlCount(Recipe) && TextValue(Op,"kind")=="square_patch" && TextValue(Op,"method")==Method
+            && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="PatchFeature","Invalid square patch contract");
+        CheckControlCase(Case);
     }
     IFeature PatchLine(IModelDoc2 Document,string Name,double[] A,double[] B)
     {
@@ -149,7 +147,7 @@ public sealed partial class SolidWorksCapture
             Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access first boundary surface direction");
             try {
                 FirstCount=Data.GetCurvesCount(0); SecondCount=Data.GetCurvesCount(1); Thin=Data.IsThinFeature();
-                First=BoundaryDirectionEqualities(Document,Data,0,ProfileIdentities);
+                First=BoundaryDirectionEqualities(Document,Data,0,ProfileIdentities,(int)NumberValue(MapValue(Program["operation"]),"d1_influence"));
             } finally { Data.ReleaseSelectionAccess(); }
             Document.ClearSelection2(true); Check(Data.AccessSelections(Document,null),"Access second boundary surface direction");
             try {

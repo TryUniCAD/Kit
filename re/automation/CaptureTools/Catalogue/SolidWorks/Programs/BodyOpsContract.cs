@@ -42,11 +42,9 @@ public sealed partial class SolidWorksCapture
                 && TextValue(Options,"basis")=="XY" && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline", "Invalid split scope");
             return;
         }
-        Check(Profile.Count==2 && TextValue(Profile,"kind")=="body_seed" && TextValue(Profile,"recipe")==Recipe && Operation.Count==4
+        Check(Profile.Count==2 && TextValue(Profile,"kind")=="body_seed" && TextValue(Profile,"recipe")==Recipe && Operation.Count==4+ControlCount(Recipe)
             && TextValue(Operation,"kind")=="body_operation" && TextValue(Operation,"method")== (Delete?"delete":"copy")
             && TextValue(Operation,"effect")== (Delete?"removes":"adds") && TextValue(Operation,"feature_name")=="RecipeFeature","Invalid body operation");
-        Check(MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0
-          && MapValue(Case["parameters"]).Count==0 && Options.Count==4 && TextValue(Options,"basis")=="XY"
-          && Options["direction"] is int && (int)Options["direction"]==1 && TextValue(Options,"variant")=="baseline","Invalid body case scope");
+        CheckControlCase(Case);
     }
 }

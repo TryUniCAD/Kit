@@ -9,6 +9,7 @@
 from math import isclose, isfinite
 
 from CaptureTools.Catalogue.Recipes.ExpectedRecipe import ExpectedRecipe
+from CaptureTools.Catalogue.SolidWorks.CheckControls import CheckControls
 
 
 def Near(actual, expected):
@@ -36,7 +37,7 @@ def CheckBody(body, name, bounds, center, volume):
 
 
 def CheckCombine(case, observed):
-    expected=ExpectedRecipe(case); method=case["options"]["program"]["operation"]["method"]
+    expected=ExpectedRecipe(case); method=expected["semantic"]["method"]
     if observed["body_count"]!=1 or observed["surface_body_count"]!=0:
         raise ValueError("combine body count differs")
     result=observed["result_body"]; bounds=expected["bounds_mm"][0]+expected["bounds_mm"][1]
@@ -63,5 +64,4 @@ def CheckCombine(case, observed):
             or not CheckBody(by_name["BodyB"],"BodyB",[20,0,0,60,20,10],[40,10,5],8000)
             or (method=="subtract" and (main["name"]!="BodyA" or tools[0]["name"]!="BodyB"))):
         raise ValueError("native combine source geometry or subtract direction differs")
-    if observed["units_code"]!=5:
-        raise ValueError("combine display units differ")
+    CheckControls(case, observed)

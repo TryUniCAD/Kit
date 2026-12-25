@@ -10,12 +10,12 @@ from hashlib import sha256
 from json import dumps, loads
 from pathlib import Path
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import ControlBindings
+
 SEED_PIN="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd"
 
 
 def FixedFilletProgram(case, descriptor):
-    if case["options"]["variant"]!="baseline":
-        raise ValueError("fixed fillet supports only its pinned baseline")
     path=Path(__file__).resolve().parents[3] / "FeatureRecipeSpecs.json"
     if path.is_symlink() or not path.is_file():
         raise ValueError("block seed source is not a regular file")
@@ -28,4 +28,5 @@ def FixedFilletProgram(case, descriptor):
         raise ValueError("written block seed changed")
     return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":"block","source_sha256":digest},
             "profile":{"kind":"block_seed","recipe":case["recipe"]},
-            "operation":{"kind":"fixed_fillet","method":case["recipe"].removeprefix("fillet-"),"effect":"removes","feature_name":"RecipeFeature"},"bindings":{}}
+            "operation":{"kind":"fixed_fillet","method":case["recipe"].removeprefix("fillet-"),"effect":"removes","feature_name":"RecipeFeature",**case["parameters"]},
+            "bindings":ControlBindings(descriptor)}
