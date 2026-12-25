@@ -32,6 +32,26 @@ from SourceConditions import mismatch, survey
 HOLDS = HERE / 'ReaderRules/Holds.json'
 READER = 'src/convert/adapters/solidworks'
 DIGEST = 'solidworks_source_semantic_sha256'
+# Where the reader keeps each structured condition of a rule, once a patch makes an operation carry it.
+CARRIED = {'container_version': 'source_container_version', 'generation': 'source_generation', 'native_class': 'source_class'}
+CARRY = '''    ClassNames = {Feature.object_id: Feature.class_name for Feature in Model.features}
+    Model = Replace(
+        Model,
+        operations=tuple(
+            Replace(
+                Operation,
+                source_container_version=Archive.format_version,
+                source_generation=ContainerMo(Archive.streams),
+                source_class=ClassNames.get(Operation.object_id, ""),
+            )
+            for Operation in Model.operations
+        ),
+    )
+'''
+FIELDS = '''    source_container_version: int | None = None
+    source_generation: int | None = None
+    source_class: str = ""
+'''
 CODES = ('family_code', 'operation_code', 'schema_code')
 FILES = {'Change.patch', 'Receipt.json'}
 SPARE = 4 * 1024**3
@@ -248,7 +268,7 @@ def written(sample, value):
 
 
 def guard(variable, codes):
-    return [f'{variable}.{name} == {allowed[0]}' if len(allowed) == 1 else f"{variable}.{name} in ({', '.join(map(str, allowed))})"
+    return [f'{variable}.{name} == {json.dumps(allowed[0])}' if len(allowed) == 1 else f"{variable}.{name} in ({', '.join(map(json.dumps, allowed))})"
             for name, allowed in codes.items()]
 
 
@@ -284,6 +304,27 @@ def insert(root, name, values, codes):
             block += [' ' * (outer + 4 * depth) + ')' for depth in range(len(missing) - 1, 0, -1)]
             lines[fallback.lineno - 1:fallback.lineno] = [head + b'(', *(b.encode() for b in block), b' ' * outer + b')' + tail]
         path.write_bytes(b'\n'.join(lines))
+    return places
+
+
+def carry(root):
+    """Make each decoded operation state the archive and class it came from, so the new code can test every structured condition."""
+    places = []
+    for relative, kind, name, text in ((READER + '/Core/Native.py', ast.ClassDef, 'NativeOperation', FIELDS), (READER + '/Core/Adapter.py', ast.FunctionDef, 'NativePartModel', CARRY)):
+        path = root / relative
+        source = path.read_bytes().decode()
+        if text in source:
+            continue
+        require('source_generation' not in source, relative + ' carries the source conditions in another form')
+        tree = ast.parse(source)
+        owner, = (n for n in tree.body if isinstance(n, kind) and n.name == name)
+        after = [n for n in owner.body if isinstance(n, ast.AnnAssign)][-1:] if kind is ast.ClassDef else [
+            n for n in owner.body if isinstance(n, ast.Assign) and ast.unparse(n.targets[0]) == 'Model' and isinstance(n.value, ast.Call) and ast.unparse(n.value.func) == 'DecodeNativeModel']
+        require(len(after) == 1, relative + ' has no single place to carry the source conditions')
+        lines = source.split('\n')
+        lines[after[0].end_lineno:after[0].end_lineno] = text.rstrip('\n').split('\n')
+        path.write_bytes('\n'.join(lines).encode())
+        places.append(dict(file=relative, line=after[0].end_lineno, carrier='source conditions', codes=[]))
     return places
 
 
@@ -362,12 +403,15 @@ def build(args, rule, binding, work):
             else [rule['conditions']['schema']]) and len(codes['family_code']) == len(codes['operation_code']) == 1, 'the proven originals do not share one kind of native operation')
     shown = {str(v['fields'][field]) for v in proven.values()}
     require(shown == set(spec['values']), 'the binding lists a code that no proven original shows')
-    codes['schema_code'] = rule['conditions']['schema'] if isinstance(rule['conditions']['schema'], list) else [rule['conditions']['schema']]
-    codes = {c: sorted(v) for c, v in codes.items()}
+    listed = {k: v if isinstance(v, list) else [v] for k, v in rule['conditions'].items()}
+    codes['schema_code'] = listed['schema']
+    codes = {CARRIED[k]: sorted(listed[k] if k == 'native_class' else map(int, listed[k])) for k in CARRIED} | {c: sorted(v) for c, v in codes.items()}
 
     candidate = checkout(args.repo, work / 'Candidate', args.reader_revision)
+    carried = carry(candidate)
     places = insert(candidate, name, {int(k): v for k, v in spec['values'].items()}, codes)
     require(places, 'the reader has no place that carries this native code; its typed source path is missing')
+    places += carried
     files, recipes, left = freeze(args.registry, work / 'Registry', args.reserved, args.recipes)
     Stage(candidate, args.reader_revision, ReaderAllowed, [*recipes, rule['rule_id']])
     staged = Git(candidate, 'write-tree').stdout.strip()
@@ -394,7 +438,7 @@ def build(args, rule, binding, work):
         counts[row['status']] = counts.get(row['status'], 0) + 1
     return patch, dict(
         status='review_required', files=sorted({p['file'] for p in places}), places=places, guards=codes,
-        conditions_not_in_code=sorted(set(rule['conditions']) - {'schema'}),
+        conditions_for_reviewer={k: v for k, v in rule['conditions'].items() if k not in {'schema', *CARRIED}},
         checks=dict(scope='passed', proven_originals=sorted(proven), stage_recipes=len(recipes), stage_status=counts, stages_improved=stages['improved'],
                     parameter_changes=len(stages['parameter_changes']), registry_parts=len(natives), registry_parts_changed=changed,
                     registry_parts_stopped=sum('error' in v for v in new.values()), recipes_left_out=left,
@@ -441,7 +485,6 @@ def generate(args):
             pause('BEFORE_PUBLISH')
             folder.parent.mkdir(exist_ok=True)
             os.replace(ready, folder)
-        store.db.execute('COMMIT')
         return dict(receipt, folder=str(folder) if patch else None)
     finally:
         if gate is not None:
@@ -471,7 +514,11 @@ def main():
     args.reserved, args.recipes = set(load(args.reserved.read_bytes())), set(args.recipes)
     hold_children()
     with Lock(args.output / 'Run.lock'):
-        report = generate(args)
+        try:
+            report = generate(args)
+        except BaseException:
+            withdraw(args.output / 'Patches' / f'{args.rule_id}-{args.reader_revision[:12]}')
+            raise
     print(json.dumps(report, sort_keys=True))
 
 

@@ -23,6 +23,23 @@ RULE = 'source-owned-midplane'
 CORE = 'src/convert/adapters/solidworks/Core/'
 CARRIED = 'else f"native:{Operation.termination_code}"'
 RECIPE = 'extrude-midplane'
+GUARDS = '''
+import sys
+from dataclasses import replace
+from pathlib import Path
+sys.path.insert(0, sys.argv[1] + '/src')
+from convert.adapters.solidworks import SldprtArchive
+from convert.adapters.solidworks.Core.Adapter import BuildExtrude, NativePartModel, OperationAttrs
+model = NativePartModel(SldprtArchive.from_bytes(Path(sys.argv[2]).read_bytes()), None)
+operation, = (o for o in model.operations if o.kind == 'join')
+def ends(**change):
+    changed = replace(operation, **change)
+    return [getattr(BuildExtrude(changed).end_condition, 'value', BuildExtrude(changed).end_condition), OperationAttrs(changed)['end_condition']]
+assert ends() == ['mid_plane'] * 2, ends()
+for change in (dict(source_generation=18000), dict(source_generation=None), dict(source_container_version=3), dict(source_class='moCut_c'),
+               dict(schema_code=1), dict(family_code=1), dict(operation_code=2)):
+    assert ends(**change) == ['native:6'] * 2, (change, ends(**change))
+'''
 
 
 def require(value, message):
@@ -135,6 +152,14 @@ def main():
         require(report['knowledge_sha256'] and report['reader_revision'] == revisions['removed'] and report['checks']['registry_parts_changed'], 'receipt lacks its evidence')
         print(f"Proven: patch for {len(report['places'])} places; {len(report['checks']['proven_originals'])} proven originals and "
               f"{report['checks']['registry_parts']} registry parts checked", flush=True)
+        patched = checkout(tree, root / 'patched', revisions['removed'])
+        (root / 'Change.patch').write_bytes(files['Change.patch'])
+        Git(patched, 'apply', str(root / 'Change.patch'))
+        part = next(p for p in sorted((args.registry / 'Batches').rglob(RECIPE + '-*.SLDPRT')) if RECIPE == p.parent.name)
+        run = subprocess.run([sys.executable, '-c', GUARDS, str(patched), str(part)], capture_output=True, text=True)
+        require(run.returncode == 0, 'the patch reaches outside the proven conditions: ' + run.stderr)
+        remove(patched)
+        print('Conditions: another generation, container, class, schema or operation keeps its native code', flush=True)
         killed('Proven', 'BEFORE_PUBLISH')
         print('Killed before publication: the earlier patch is withdrawn and no new one is left', flush=True)
         code, _, err = finish(start('Proven', 'removed'))

@@ -29,7 +29,9 @@ store can call a rule validated while the project holds it, as one does for
   accepted explicitly when it is not blind.
 - The rule must still give the measured values on the target reader.
 - The change goes before each fallback that reports the same native code as
-  `native:<code>`. It is limited to the operation codes and schemas proven.
+  `native:<code>`. The new code tests the proven container version, archive
+  generation, native class, schema and operation codes. The patch makes each
+  decoded operation carry the first three, because the reader did not keep them.
 - A patch may only fill a value that the reader did not have, on parts inside the
   proven conditions. Any other difference, in any part, refuses it.
   The hash that the reader stores of the whole document may change only with it.
@@ -37,23 +39,24 @@ store can call a rule validated while the project holds it, as one does for
   replay before and after.
 - `Change.patch` and `Receipt.json` appear together or not at all. A new run first
   withdraws the earlier patch for the same rule and reader. A killed run leaves no
-  patch, and the next run clears its work folder.
+  patch, unless it was killed after every check passed and the patch was complete.
+  The next run clears its work folder.
 
 ## Verification
 
 `CheckRuleToReader.py` covers a proven rule, a kill during the work, a kill just
 before publication, a repeated run, a rule already in the reader, a failed replay,
 a conflicting value, a stale rule, a held rule, an unproven rule, a withdrawn rule
-and altered evidence. It uses the `extrude-midplane` captures.
+and altered evidence. It also requires that the patched reader keeps the native code
+when any structured condition differs. It uses the `extrude-midplane` captures.
 
 ## Limitations
 
 - Only a rule with one coded field can be written, and only where the reader
   already carries the native code. A rule for a length or a direction is refused:
   its record does not state the typed source path as data, only as Python code.
-- `conditions_not_in_code` in the receipt lists rule conditions that the patch does
-  not test, such as the archive generation. The replay checks them on the parts it
-  reads; a reviewer must judge them for other parts.
+- `conditions_for_reviewer` in the receipt holds the rule's free text restrictions,
+  such as "single join". No code tests them, so a reviewer must judge them.
 - The part comparison leaves out B-rep and tessellation data.
 - `--recipe` limits the replay. The receipt records the limit.
 - Native acceptance is not established by any of this.
