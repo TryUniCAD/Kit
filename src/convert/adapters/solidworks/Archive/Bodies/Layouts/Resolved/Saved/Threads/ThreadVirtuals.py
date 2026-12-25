@@ -1,7 +1,7 @@
 from types import MappingProxyType
 
 # cosmetic threads inherit the same serializer slots as other ordinary features
-KThreadVirtuals = MappingProxyType(
+KThreadVirtuals: MappingProxyType[tuple[str, int], int | str | None] = MappingProxyType(
     {
         ("moCosmeticThread_c", 1000): "moFeature_c.SerializeXmlData",
         ("moCosmeticThread_c", 1016): True,

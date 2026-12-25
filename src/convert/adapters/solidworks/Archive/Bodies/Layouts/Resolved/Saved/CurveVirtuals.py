@@ -1,7 +1,7 @@
 from types import MappingProxyType
 
 # projected curves inherit the same serializer slots as other body features
-KCurveVirtuals = MappingProxyType(
+KCurveVirtuals: MappingProxyType[tuple[str, int], int | str | None] = MappingProxyType(
     {
         ("moHelix_c", 1000): "moFeature_c.SerializeXmlData",
         ("moHelix_c", 1016): True,

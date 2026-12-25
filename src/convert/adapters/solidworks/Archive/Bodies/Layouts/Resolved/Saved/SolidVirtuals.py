@@ -1,7 +1,7 @@
 from types import MappingProxyType
 
 # solid features resolve the same inherited node slots as the ordinary extrusion
-KSolidVirtuals = MappingProxyType(
+KSolidVirtuals: MappingProxyType[tuple[str, int], int | str | None] = MappingProxyType(
     {
         ("moICE_c", 1000): "moFeature_c.SerializeXmlData",
         ("moICE_c", 1016): True,
