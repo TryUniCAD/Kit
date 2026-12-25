@@ -188,8 +188,27 @@ def RecipeRuns(repairs):
     return runs
 
 
+@contextmanager
+def RunLock(repairs):
+    until = time.monotonic() + 30
+    while True:
+        lock = Lock(repairs / "RecipeRuns.lock")
+        try:
+            lock.__enter__()
+            break
+        except OSError:
+            if time.monotonic() >= until:
+                raise
+            time.sleep(0.05)
+    try:
+        yield
+    finally:
+        lock.__exit__(None, None, None)
+
+
+# repairs sent from offline gaps count in GapRuns.json, and both kinds share one limit
 def HeldRecipes(repairs, runs, limit):
-    held = set()
+    held, gaps = set(), Read(repairs / "GapRuns.json", {})
     for recipe, identity in Read(repairs / "Classes.json", {}).get("tickets", {}).items():
         ticket = Read(repairs / recipe / "Ticket.json")
         if not ticket or ticket["id"] != identity:
@@ -199,8 +218,8 @@ def HeldRecipes(repairs, runs, limit):
         if row["stage"] is None:
             row["stage"] = stage
         elif stage > row["stage"]:
-            row.update(stage=stage, runs=0)
-        if row["runs"] >= limit:
+            row.update(stage=stage, runs=0, gap_runs=gaps.get(recipe, 0))
+        if row["runs"] + gaps.get(recipe, 0) - row.get("gap_runs", 0) >= limit:
             held.add(recipe)
     return held
 
@@ -496,42 +515,43 @@ def Dispatch(args):
                 Log(repairs, f"{identity} accepted {verified['commit']} replayed={verified['measurements']} passed={verified['passed']}")
             rebase = Rebase(args, repairs, accepted, attempts)
             active = {recipe for ticket in running.values() for recipe in ticket["recipes"]}
-            runs = RecipeRuns(repairs)
-            holding = HeldRecipes(repairs, runs, args.recipe_runs)
-            Publish(repairs / "RecipeRuns.json", runs)
-            for recipe in sorted(holding - held):
-                Log(repairs, f"{recipe} held after {runs[recipe]['runs']} repair runs without reaching a later stage")
-            held = holding
-            pending = [{**ticket, "owner_commit": rebase[ticket["id"]]["owner"]} if ticket["id"] in rebase else ticket
-                       for ticket in Pending(repairs, accepted, held)]
-            reader_running = any(ticket["class"] == RepairReader.READER_CLASS for ticket in running.values())
-            reader_pin = None
-            if any(ticket["class"] == RepairReader.READER_CLASS for ticket in pending):
-                try:
-                    _, reader_pin = RepairReader.ReaderPin(args)
-                except (OSError, ValueError, KeyError):
-                    pass
-            reader_waiting = any(row.get("reader_sha") and row["base"] == reader_pin for row in accepted.values())
-            for ticket in pending:
-                identity = ticket["id"]
-                if len(running) >= args.agents:
-                    break
-                if ticket["recipes"].keys() & active or attempts.get(identity, 0) >= args.attempts:
-                    continue
-                reader = ticket["class"] == RepairReader.READER_CLASS
-                if reader and (reader_running or reader_waiting or reader_pin is not None
-                               and ticket["reader_commit"] != reader_pin):
-                    continue
-                if host_resources()["available_memory_bytes"] < 6 * 1024**3:
-                    break
-                number = attempts.get(identity, 0) + 1
-                attempts[identity] = number
-                Publish(repairs / "DispatchState.json", attempts)
-                Charge(repairs, runs, ticket["recipes"], 1)
-                task = pool.submit(Attempt, args, repairs, ticket, number)
-                running[task] = ticket
-                active.update(ticket["recipes"])
-                reader_running |= reader
+            with RunLock(repairs):
+                runs = RecipeRuns(repairs)
+                holding = HeldRecipes(repairs, runs, args.recipe_runs)
+                Publish(repairs / "RecipeRuns.json", runs)
+                for recipe in sorted(holding - held):
+                    Log(repairs, f"{recipe} held after {runs[recipe]['runs']} repair runs without reaching a later stage")
+                held = holding
+                pending = [{**ticket, "owner_commit": rebase[ticket["id"]]["owner"]} if ticket["id"] in rebase else ticket
+                           for ticket in Pending(repairs, accepted, held)]
+                reader_running = any(ticket["class"] == RepairReader.READER_CLASS for ticket in running.values())
+                reader_pin = None
+                if any(ticket["class"] == RepairReader.READER_CLASS for ticket in pending):
+                    try:
+                        _, reader_pin = RepairReader.ReaderPin(args)
+                    except (OSError, ValueError, KeyError):
+                        pass
+                reader_waiting = any(row.get("reader_sha") and row["base"] == reader_pin for row in accepted.values())
+                for ticket in pending:
+                    identity = ticket["id"]
+                    if len(running) >= args.agents:
+                        break
+                    if ticket["recipes"].keys() & active or attempts.get(identity, 0) >= args.attempts:
+                        continue
+                    reader = ticket["class"] == RepairReader.READER_CLASS
+                    if reader and (reader_running or reader_waiting or reader_pin is not None
+                                   and ticket["reader_commit"] != reader_pin):
+                        continue
+                    if host_resources()["available_memory_bytes"] < 6 * 1024**3:
+                        break
+                    number = attempts.get(identity, 0) + 1
+                    attempts[identity] = number
+                    Publish(repairs / "DispatchState.json", attempts)
+                    Charge(repairs, runs, ticket["recipes"], 1)
+                    task = pool.submit(Attempt, args, repairs, ticket, number)
+                    running[task] = ticket
+                    active.update(ticket["recipes"])
+                    reader_running |= reader
             if len(running) < args.agents:
                 summary = Read(args.output / "Summary.json", {})
                 owner = summary.get("revision")

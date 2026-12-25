@@ -46,6 +46,10 @@ this repetition, the dispatcher also counts repair runs for each recipe in
 `Repairs/RecipeRuns.json`. After 16 runs it holds the recipe and records the hold
 in `Repairs/Dispatch.log`. Change the limit with `--recipe-runs`.
 
+Repairs sent from offline gaps use the same limit. They are counted in
+`Repairs/GapRuns.json`. Both sides hold `Repairs/RecipeRuns.lock` while they check
+and charge a run.
+
 The count returns to zero only when the recipe reaches a later stage than before,
 in the order charge, capture, read, structure and learn. A class ticket that
 contains a held recipe is split, so that only its other recipes run. Runs that the provider defers are

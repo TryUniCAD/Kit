@@ -155,7 +155,10 @@ def Past(repairs, records):
                 continue
             run["calls"] = Calls(path.read_bytes())
             if count[key] == 1:
-                run["elapsed_seconds"] = max(0, stat.st_mtime - stat.st_birthtime)
+                # some platforms report no creation time
+                created = getattr(stat, "st_birthtime", None)
+                if created is not None:
+                    run["elapsed_seconds"] = max(0, stat.st_mtime - created)
         result.append(run)
     return result
 
