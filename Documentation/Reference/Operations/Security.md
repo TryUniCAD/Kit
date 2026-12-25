@@ -59,7 +59,7 @@ Do not suppress a finding merely to make a status green.
 
 ## Development dependencies
 
-The development lock requires wcmatch 11.2 or later for multi-star filename matching denial of service.
+The development lock requires wcmatch 13.0.0 or later for multi-star and globstar matching denial of service.
 See the [wcmatch repair](../../Changes/Dependencies/WcmatchStarMatching.md) for the override and verification limits.
 
 The development lock requires asteval 1.0.9 or later for the native memory sandbox escape.
@@ -89,3 +89,7 @@ This procedure does not authorize an agent to send a report without a user reque
 - [Archive validation](../../../src/convert/adapters/freecad/Archive.py)
 - [Write boundaries](../Architecture/Engine.md)
 - [Feedback](../../Maintenance/Feedback.md)
+
+## Vendored scanner dependency
+
+The development scanner uses a [maintained policy-sentry JSON backport](../../Changes/Dependencies/PolicySentryBackport.md) with pinned source provenance and additional vendored-source security scans.

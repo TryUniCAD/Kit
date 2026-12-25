@@ -112,6 +112,8 @@ def CheckProgress(TmpPath: FilePath) -> None:
         RunPath,
         "--solidworks-catalogue",
         KCatalogue,
+        "--workers",
+        "1",
         "--reserved-memory-mib",
         "1047808",
         "--max-seconds",

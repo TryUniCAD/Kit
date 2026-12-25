@@ -46,6 +46,11 @@ def without_token(record):
     return {key: value for key, value in record.items() if key != "lease_token"}
 
 
+class StaleReply:
+    def __init__(self, reason):
+        self.reason = reason
+
+
 class A03Adapter:
     OutputArtifactsVersion = 1
     GroupClaimsVersion = 1
@@ -68,7 +73,7 @@ class A03Adapter:
         if result.returncode == 5:
             raise StaleOwner("a03 rejected the replaced supervisor owner")
         if stale and result.returncode == 3:
-            return None
+            return StaleReply(result.stderr.strip()[-512:])
         if items[0] == "finish" and result.returncode == 4:
             raise InvalidOutput(result.stderr.strip()[-2048:])
         if result.returncode != 0:
@@ -173,13 +178,13 @@ class A03Adapter:
 
     def RenewLease(self, path):
         response = self.Invoke("heartbeat", "--lease", path, stale=True)
-        return {"stale": True} if response is None else {"stale": False, "lease_until": response["lease_until"], "deadline": response["deadline"]}
+        return {"stale": True, "controller_refusal": response.reason} if isinstance(response, StaleReply) else {"stale": False, "lease_until": response["lease_until"], "deadline": response["deadline"]}
 
     def FinishJob(self, path, outcome, result, reason):
         payload = read_record(result)
         declared = payload.get("result")
         output_args = ["--output-root", Path(result).parent / "work"] if isinstance(declared, dict) and "artifacts" in declared else []
-        return {"stale": self.Invoke("finish", "--lease", path, "--result", result, "--outcome", outcome, "--reason", reason, *output_args, stale=True) is None}
+        return {"stale": isinstance(self.Invoke("finish", "--lease", path, "--result", result, "--outcome", outcome, "--reason", reason, *output_args, stale=True), StaleReply)}
 
     def FetchInput(self, sha256, destination):
         if self.local_staging and self.owner is not None:

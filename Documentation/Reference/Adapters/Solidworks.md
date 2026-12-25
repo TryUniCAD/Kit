@@ -21,6 +21,8 @@ See [format selection](../../Tasks/SelectFormat.md) for a discovery example.
 Registration is not evidence of complete feature-family support.
 Inspect the exact source, target, and capability results for each conversion.
 
+Historical [controlled decode records](../../../re/solidworks/measurements/VerifiedDecodeEvidence/README.md) describe a separate research build and do not qualify current adapter behavior. Their [provenance](../../../re/solidworks/measurements/VerifiedDecodeEvidence/ImportProvenance.md) records the source revision and import checks.
+
 ## Try the measured part writer
 
 Use `kit decode Part.SLDPRT -o Part.json` to inspect the neutral design.
@@ -371,6 +373,9 @@ The resolved-feature grammar includes class definitions and object references.
 The archive map changes as records are read.
 Structural edits require consistent identifiers and map indices.
 See [feature resolution](SolidworksFeatures.md) for the observed grammar.
+See the [historical decode evidence](../../../re/solidworks/measurements/VerifiedDecodeEvidence/README.md)
+for neutral models recorded in a prior research build.
+Those observations do not extend the current adapter's supported scope.
 
 The `moCompFeature_c` record supplies feature-tree ordering information in the documented research families.
 Do not infer rebuild order from physical stream order alone.

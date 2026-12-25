@@ -230,9 +230,32 @@ require("./RunBundle.cjs")
           `${container}:/opt/kit-review/Models.json`,
           path.join(root, "Models.json"),
         ]);
+        const executable = execFileSync(
+          "docker",
+          [
+            "run",
+            "--rm",
+            "kit-review-runtime",
+            "node",
+            "-e",
+            "const p=require('path');const q=require.resolve('@openai/codex-linux-x64/package.json',{paths:['/usr/local/lib/node_modules/@openai/codex']});process.stdout.write(p.join(p.dirname(q),'vendor/x86_64-unknown-linux-musl/bin/codex'))",
+          ],
+          { encoding: "utf8", timeout: 60000 },
+        ).trim();
+        execFileSync("docker", [
+          "cp",
+          `${container}:${executable}`,
+          path.join(root, "ScopedCodex"),
+        ]);
+        fs.chmodSync(path.join(root, "ScopedCodex"), 0o700);
       } finally {
         execFileSync("docker", ["rm", container]);
       }
+      await require("../ReviewRuntime/ScopedHttp.cjs")(
+        path.join(root, "ScopedCodex"),
+        path.join(root, "Models.json"),
+        path.resolve(scripts, "../ReviewSchema.json"),
+      );
       const directRequest = JSON.parse(
         fs.readFileSync(path.join(root, "Request.json")),
       );

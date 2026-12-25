@@ -7,7 +7,9 @@ from Validate import ValidateReport
 
 
 # completion preserves valid verdicts and findings without inventing approval after a transport failure
-def FinishScoped(Context: dict[str, object], Reason: str) -> str:
+def FinishScoped(
+    Context: dict[str, object], Reason: str, Category: str | None = None
+) -> str:
     ReportPath = Path("ReviewOutput/Report.json")
     UsagePath = Path("ReviewUsage/Usage.json")
     Usage = ObjectMap(JsonTools.loads(UsagePath.read_text()))
@@ -39,6 +41,34 @@ def FinishScoped(Context: dict[str, object], Reason: str) -> str:
     Usage["execution_status"] = Usage.get("status")
     Usage["status"] = "completed"
     Usage["completion_reason"] = Reason
+    if Category is not None:
+        Usage["failure_category"] = (
+            Category
+            if Category
+            in (
+                "budget_exhausted",
+                "refresh_rotated",
+                "refresh_failed",
+                "authentication",
+                "model_unavailable",
+                "unsupported_capability",
+                "feature_rejected",
+                "command_rejected",
+                "permission_denied",
+                "sandbox_failed",
+                "container_denied",
+                "certificate_authority",
+                "certificate_failed",
+                "connection_failed",
+                "rate_limited",
+                "quota_reached",
+                "timeout",
+                "invalid_request",
+                "server",
+                "unknown",
+            )
+            else "unknown"
+        )
     if not Usage.get("attempts"):
         Usage.update(
             usage_complete=True,
