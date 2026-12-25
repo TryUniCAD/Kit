@@ -19,6 +19,12 @@ HERE = Path(__file__).resolve().parent
 SELF = Path(__file__).resolve()
 PYTHON = [sys.executable, '-B']
 RULE = 'src/convert/adapters/solidworks/FixtureRule.py'
+READER = '''from types import SimpleNamespace
+
+
+def open_document(raw, **options):
+    return SimpleNamespace(feature_timeline=[], sketches=[], parameters=[])
+'''
 STAGE = '''from pathlib import Path
 
 
@@ -79,8 +85,13 @@ class Case:
         self.home.mkdir()
         _, source, self.registry, self.settings, _, pin = fixture(self.home, args.reader_root)
         reader = self.home / 'reader'
-        (reader / RULE).write_text('FIXED = False\n', encoding='utf-8')
-        git(reader, 'add', RULE)
+        # The link check replays the full reader; a small one keeps every dispatcher run short here.
+        git(reader, 'rm', '-rq', '--sparse', '.')
+        for name, text in {'src/convert/__init__.py': READER, 'src/convert/adapters/__init__.py': '',
+                           'src/convert/adapters/solidworks/__init__.py': '', RULE: 'FIXED = False\n'}.items():
+            (reader / name).parent.mkdir(parents=True, exist_ok=True)
+            (reader / name).write_text(text, encoding='utf-8')
+        git(reader, 'add', 'src')
         git(reader, 'commit', '-qm', 'fixture reader gap')
         revision = git(reader, 'rev-parse', 'HEAD')
         Publish(self.settings, dict(read(self.settings), reader_revision=revision))
