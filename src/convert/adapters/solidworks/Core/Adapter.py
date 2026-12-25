@@ -183,6 +183,15 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
     KCacheStation,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineSketch import LineSketch
+from convert.adapters.solidworks.Core.TypedResolved.Revolves.Cold.ApplyColdRev import (
+    ApplyColdRev,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Revolves.Cold.IsColdRev import (
+    IsColdRev,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Revolves.Cold.ReadColdRev import (
+    ReadColdRev,
+)
 from convert.adapters.solidworks.Core.TypedResolved.OriginOwner import (
     BindOrigin,
     OriginOwner,
@@ -384,10 +393,15 @@ def ReadNativePart(
     *,
     ModelValue: NativeModel | None = None,
 ) -> CadDoc:
-    Model = (
-        NativePartModel(Archive, Settings.configuration)
-        if ModelValue is None
-        else ModelValue
+    Model, ColdValue = ReadColdRev(
+        Archive,
+        (
+            NativePartModel(Archive, Settings.configuration)
+            if ModelValue is None
+            else ModelValue
+        ),
+        Settings,
+        KPartBodyId,
     )
     ConfigValues = Configurations(Model, Settings.configuration)
     UnresolvedTargets: list[Mapping[str, object]] = []
@@ -398,7 +412,11 @@ def ReadNativePart(
     SelectValues = Selections(Model)
     TimeValues = Timeline(Model, SelectValues)
     Payloads, PayloadDiags, ColdBrep = PartBrepData(
-        Archive, Model, Settings, SketchValues
+        Archive,
+        Model,
+        Settings,
+        SketchValues,
+        ColdValue.ShapeValue.BrepValue if ColdValue is not None else None,
     )
     BrepValue, LocalOwner, LocalDiag, ActivePart = SelectPartBrep(
         Archive,
@@ -551,7 +569,11 @@ def ReadNativePart(
         ),
         units=UnitSystem.MILLIMETER,
     )
-    DocValue = ProjectPartDoc(DocValue, Model, Archive, Payloads, Settings)
+    DocValue = (
+        ApplyColdRev(DocValue, ColdValue)
+        if ColdValue is not None
+        else ProjectPartDoc(DocValue, Model, Archive, Payloads, Settings)
+    )
     DocValue.assert_valid()
     ValidateSource(Label, False)
     return RetainSource(WithPartProps(DocValue, Archive), DataValue)
@@ -609,6 +631,7 @@ def PartBrepData(
     Model: NativeModel,
     Settings: ReadOptions,
     SketchValues: tuple[SketchData, ...],
+    DerivedValue: BrepModel | None = None,
 ) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], BrepModel | None]:
     ColdBrep = None
     if (
@@ -616,7 +639,7 @@ def PartBrepData(
         and not Settings.extract_raw_brep
         and not any(KCacheStation.fullmatch(Record.name) for Record in Archive.records)
     ):
-        ColdBrep = ColdPrism(Model, KPartBodyId)
+        ColdBrep = DerivedValue or ColdPrism(Model, KPartBodyId)
         if ColdBrep is None:
             ColdBrep = ColdRectangle(Archive, Model, SketchValues, KPartBodyId)
     Payloads, Diagnostics = BrepPayloads(
@@ -2357,7 +2380,7 @@ def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeMode
         configuration_stream=ConfigStream,
         Display=ParseDisplay(Archive.get(KInformationStream) or b""),
     )
-    if SelectedStream == KitResolvedStream:
+    if SelectedStream == KitResolvedStream or IsColdRev(Archive, Model):
         return Model
 
     Model = WithTypedNative(Model, Archive)
