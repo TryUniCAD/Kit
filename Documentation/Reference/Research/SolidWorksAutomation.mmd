@@ -1,0 +1,62 @@
+flowchart TD
+    %% Planned workflow. Executor shares are targets to measure, never quotas.
+    IN["Previously unseen part<br/>Pin bytes, version and original failure"] --> A
+    A["1 · Discover<br/>Check prior evidence and rank shared gaps"] --> C{"Can existing tools perform<br/>the required experiment?"}
+    C -->|Yes| D["Reuse or combine operations"]
+    C -->|No| X["Extend only the missing operation"]
+    D --> E["2 · Plan<br/>Compile the experiment and reserve blind cases"]
+    X --> E
+    E --> F["3 · Collect<br/>Reuse verified evidence or capture under supervision"]
+    F --> G{"Healthy controls and<br/>verified measurements?"}
+    G -->|Yes| I["4 · Infer<br/>Compare edits and repeat saves"]
+    G -->|No| FX{"Repair allowance left<br/>for this recipe?"}
+    FX -->|Yes| RP["Repair the shared capture or checker code<br/>Verify offline before another capture"]
+    RP --> F
+    FX -->|No| H["Hold the item and record the evidence it needs<br/>Continue independent work"]
+    I --> J{"Meaning supported<br/>by evidence?"}
+    J -->|Unclear| K["Test competing explanations<br/>Propose a new control or record a blocker"]
+    K --> H
+    J -->|Yes| L["5 · Describe<br/>Record a candidate rule with evidence and scope"]
+    L --> M{"Can existing code<br/>express the rule?"}
+    M -->|No| N["Extend a reusable reader or writer operation"]
+    M -->|Yes| O["6 · Implement and verify<br/>Build deterministically and freeze the candidate"]
+    N --> O
+    O --> P["Reader check<br/>Fields, history and links"]
+    O --> Q["Writer check when in scope<br/>Generated files and native edits"]
+    P --> R{"Blind cases and regressions<br/>pass for this direction?"}
+    Q --> R
+    R -->|No| S["Save the counterexample<br/>Reserve new blind cases"]
+    R -->|Yes| T["Publish only the verified scope<br/>Retry the original part"]
+    S --> U["Checkpoint outcome, evidence and next action"]
+    T --> U
+    H --> U
+    U --> Done{"All part requirements verified?"}
+    Done -->|Yes| EndGoal["Report evidence for the full scope"]
+    Done -->|No| SelectNext{"Eligible unfinished work?"}
+    SelectNext -->|Yes| A
+    SelectNext -->|No| WaitForChange["Record blockers and wait for<br/>new evidence or access"]
+    WaitForChange -->|Changed| A
+    Resume["Restart"] --> Reconcile["Reconcile attempts, holds and operator controls"]
+    Reconcile --> U
+
+    subgraph Policy["At every stage"]
+      Z["Level 0 · Deterministic · 90% target<br/>Search, plan, run, compare and accept"]
+      Z -->|Judgment needed| Y{"Supervisor selects a level by<br/>task, evidence and prior failures"}
+      Y --> W["Level 1 · Lightweight · 7%"]
+      Y --> V["Level 2 · Strong · 2.5%"]
+      Y --> B["Level 3 · Highest · 0.5%"]
+      W --> AA["Check every proposal deterministically"]
+      V --> AA
+      B --> AA
+      AA --> AB["Record level, calls, cost and outcome"]
+    end
+    U ~~~ Z
+    classDef auto fill:#e6f1ff,stroke:#5084b6,color:#12304c
+    classDef model fill:#f2eaff,stroke:#8862bc,color:#432368
+    classDef gate fill:#fff2d6,stroke:#bd8526,color:#55370b
+    classDef record fill:#def5eb,stroke:#34876a,color:#164938
+    class IN,A,D,E,F,I,O,P,Q,Z,AA auto
+    class X,K,N,W,V,B,RP model
+    class C,G,J,M,R,Y,FX,Done,SelectNext gate
+    class H,L,S,T,U,AB,EndGoal,WaitForChange,Resume,Reconcile record
+    style Policy fill:#f5f7fb,stroke:#8694aa,color:#172c47
