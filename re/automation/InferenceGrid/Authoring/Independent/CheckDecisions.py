@@ -391,7 +391,8 @@ def main():
     exposure.Reserve('decision-check', ['archive:' + pin for pin in (*reserved, lone)], 'validation:decision-check')
     exposure.close()
     write(root / 'Reserved.json', [str(args.intake / 'Parts' / (pin + '.SLDPRT')) for pin in (*reserved, lone)])
-    argv = command(args, root / 'reports', root / 'Reserved.json', exposure=root / 'Exposure.sqlite3')
+    held = root / 'Exposure.sqlite3'
+    argv = command(args, root / 'reports', root / 'Reserved.json', exposure=held)
     (root / 'guard').mkdir()
     write(root / 'Gap.json', {'selection': str(root / 'Selection.json'), 'ranking': str(root / 'Ranking.json'), 'store': str(store),
                               'stop_marker': str(root / 'guard' / 'Stop.json'), 'timeout_seconds': 1200, 'workers': dict.fromkeys(DECISIONS, argv)})
@@ -420,8 +421,8 @@ def main():
                    GAP_RERUN='', GAP_SELECTION=str(root / 'Selection.json'), GAP_RANKING=str(root / 'Ranking.json'), GAP_RESULT=str(root / result))
         return subprocess.run(argv, env=env, capture_output=True, encoding='utf-8', timeout=1200)
     def interrupted():
-        return (direct(2, 'interrupted.json', command(args, root / 'interrupted', 'interrupt')), sorted((root / 'interrupted').glob('gap-*')),
-                sorted((root / 'interrupted').glob('.pending-*/Decision.json')), direct(2, 'resumed.json', command(args, root / 'interrupted')))
+        return (direct(2, 'interrupted.json', command(args, root / 'interrupted', 'interrupt', exposure=held)), sorted((root / 'interrupted').glob('gap-*')),
+                sorted((root / 'interrupted').glob('.pending-*/Decision.json')), direct(2, 'resumed.json', command(args, root / 'interrupted', exposure=held)))
     (root / 'late').mkdir()
     good = next(row for path in args.captures for row in read(path)['roster'] if row['scope'] == 'parent_audit' and 'revolve' not in row['file'])
     added = root / 'late' / Path(good['file']).name
@@ -435,7 +436,7 @@ def main():
     # These runs do not touch the queue, so they share its waiting time.
     pool = ThreadPoolExecutor(3)
     late = pool.submit(direct, 4, 'late.json', tardy, before)
-    repeats = [pool.submit(direct, index, f'repeat-{index}.json', command(args, root / 'repeat')) for index in range(2, 6)]
+    repeats = [pool.submit(direct, index, f'repeat-{index}.json', command(args, root / 'repeat', exposure=held)) for index in range(2, 6)]
     stopped = pool.submit(interrupted)
     bare = pool.submit(direct, 6, 'bare.json', without, plain)
     for _ in items:
