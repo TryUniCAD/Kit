@@ -37,3 +37,6 @@ These runs used the existing workflow. They establish parallel hosted jobs. The 
 The [planning snapshot](../../../Planning/PullRequests.json) keeps previous observations for closed deliveries in [delivery history](../../../Planning/Evidence/DeliveryHistory.json), keyed by PR number.
 The [task register](../../../Planning/Links.json) links earlier verification notes in [reviewer history](../../../Planning/Evidence/ReviewerHistory.json).
 This keeps both inputs within the [planning reader limit](../../../Gotchas/Review/Context/PlanningRegisterSize.md).
+
+On [4abc3e59](https://github.com/TryUniCAD/Kit/commit/4abc3e59ccba2221685cafcff1cd32edb587af75) the PR checks and [review](https://github.com/TryUniCAD/Kit/pull/786#pullrequestreview-6508100122) passed.
+Two candidates timed out during Linux test setup. The [checkout repair](../../Ci/Testing/BoundedShardCheckout.md) keeps the full suite and the reviewer’s single attempt intact.

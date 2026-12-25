@@ -2702,7 +2702,7 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/786",
       "Source": "Documentation/Changes/Review/Runtime/TenReviewSlots.md",
       "Exit": "Verify ten distinct slot locks and credential selections, keep one-slot recovery, shorten serialized accounting and expose failed assessments after publication. Live capacity needs ten independent verified sessions.",
-      "Blocker": "Current-head review, CI and merge queue pending. GitHub denied native assignment and project access.",
+      "Blocker": "Two Linux shard checkouts timed out on 4abc3e59. The repair needs review, CI and queue acceptance. GitHub denied native assignment and project access.",
       "Verification": "19 process and planning checks passed at 7dc70e67e49ef11a2af222b4d4397afc9362d9c8. Three hosted review jobs overlapped at c987608ce0323c24e62552434e93b109dfd39fe1 with capacity ten. See Source for run links."
     }
   ],

@@ -204,6 +204,8 @@ See [Enterprise runtime activation](Documentation/Changes/Ci/Scheduling/Enterpri
 The count cap takes precedence if it requires more shards.
 Platform shards use platform-specific duration histories from the shared plan instead of count-based modulo selection.
 See [runtime scheduling](Documentation/Changes/Ci/QueueRuntimeScheduling.md).
+Linux shards [fetch the complete candidate and history](Documentation/Changes/Ci/Testing/BoundedShardCheckout.md) before checkout.
+If checkout stalls, inspect the fetch and checkout timestamps in the shard log before requeuing.
 Each `Test suite / Shard (n)` job runs only its planned node IDs.
 The shard runs them [in parallel on every CPU](Documentation/Changes/ParallelTestShards.md) with pytest-xdist.
 The plan orders each shard so that a fast test follows each slow test.
