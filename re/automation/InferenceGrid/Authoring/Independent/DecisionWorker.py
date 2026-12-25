@@ -288,7 +288,9 @@ def choose(selector, found):
     else:
         at, field = place(found, selector['anchor'], selector['offset']), None
         value = None if at is None else int.from_bytes(found.part.data[at:at + 4], 'little')
-    return {'value': value, 'reader_field': field, 'recipes': [recipe for recipe, expected in selector['values'].items() if expected == value]}
+    # The same class at the same distance can belong to another field, so a proven field must hold the live tag too.
+    same = selector.get('reader_field') in (None, field)
+    return {'value': value, 'reader_field': field, 'recipes': [recipe for recipe, expected in selector['values'].items() if same and expected == value]}
 
 
 def described(selector):

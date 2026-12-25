@@ -22,7 +22,8 @@ a model.
 - A separating field is called proven only when it is a class tag in a field the
   reader names, or an integer equal to an independent native measurement for three or
   more recipes. The presence of a class proves nothing until every candidate has an
-  edited save. Other differences are reported as leads.
+  edited save. Other differences are reported as leads. A live record matches a proven
+  field only when its own tag lies in that field.
 - `Decision.json` and `Decision.md` are published together. Equal inputs give equal
   bytes. An interrupted run can be repeated with the same output folder.
 - An unresolved gap ends as `waiting_evidence`. A finding, request or draft ends as

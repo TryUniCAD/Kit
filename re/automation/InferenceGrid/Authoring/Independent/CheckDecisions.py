@@ -157,6 +157,15 @@ def partial_evidence(args, root):
         RecordClasses.field_at = original
     require(every['kind'] == most['kind'] == 'class_tag' and every['proven'] and not most['proven'],
             'a class tag must be proven by a field in every record, and only then')
+    original = RecordClasses.field_at, RecordClasses.class_at
+    selector = {'kind': 'class_tag', 'offset_after_name': 0, 'reader_field': 'field', 'values': {'one': 'class', 'two': 'other'}}
+    try:
+        RecordClasses.class_at = lambda found, offset: 'class'
+        for field, expected in (('field', ['one']), ('another field', []), (None, [])):
+            RecordClasses.field_at = lambda found, offset: field
+            require(DecisionWorker.choose(selector, victim)['recipes'] == expected, f'a live tag in {field} was matched to the proven field')
+    finally:
+        RecordClasses.field_at, RecordClasses.class_at = original
     (row, target), = saves(gate, 'cosmetic-thread-blind', 1)[0]
     held = []
     marked = {'ranking': {'parts': {'0' * 64: {'split': 'holdout', 'paths': []}}}, 'decision': {'usable_sources': ['0' * 64]}}
