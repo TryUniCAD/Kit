@@ -345,7 +345,13 @@ KBodyFields = MappingProxyType(
                 "Array",
                 "f678",
                 "i32",
-                BodyValue=(NativeField("Fail", "alternate moAtomFeature_c f678"),),
+                BodyValue=SavedBodyRules(
+                    (
+                        NativeField("Scalar", "key", "i32"),
+                        NativeField("Scalar", "value", "i32"),
+                    ),
+                    (NativeField("Fail", "alternate moAtomFeature_c f678"),),
+                ),
                 CountValue="n678",
                 ModeValue="Positive",
             ),
@@ -353,7 +359,13 @@ KBodyFields = MappingProxyType(
                 "Array",
                 "f5d8",
                 "i32",
-                BodyValue=(NativeField("Fail", "alternate moAtomFeature_c f5d8"),),
+                BodyValue=SavedBodyRules(
+                    (
+                        NativeField("Node", "edge", "moCompEdge_c"),
+                        NativeField("Scalar", "value", "u32"),
+                    ),
+                    (NativeField("Fail", "alternate moAtomFeature_c f5d8"),),
+                ),
                 CountValue="n5d8",
                 ModeValue="Positive",
             ),
@@ -361,7 +373,13 @@ KBodyFields = MappingProxyType(
                 "Array",
                 "f400",
                 "i32",
-                BodyValue=(NativeField("Fail", "alternate moAtomFeature_c f400"),),
+                BodyValue=SavedBodyRules(
+                    (
+                        NativeField("Scalar", "key", "i32"),
+                        NativeField("Scalar", "value", "i32"),
+                    ),
+                    (NativeField("Fail", "alternate moAtomFeature_c f400"),),
+                ),
                 CountValue="n400",
                 ModeValue="Positive",
             ),

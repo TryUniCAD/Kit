@@ -62,8 +62,24 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidSche
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidVirtuals import (
     KSolidVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.BodyCopyFields import (
+    KBodyCopyFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.FaceFields import (
+    KFaceFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.StartFields import (
     KStartFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.SurfaceIds import (
+    KSurfaceIdFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.ToolFields import (
+    KToolFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.ToolSchemas import (
+    KToolSchemas,
+    KToolVirtuals,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Threads.SavedThreadFields import (
     KSavedThreadFields,
@@ -95,6 +111,10 @@ KSavedLayouts = MappingProxyType(
         **KSavedShapeFields,
         **KSavedSizeFields,
         **KStartFields,
+        **KToolFields,
+        **KFaceFields,
+        **KBodyCopyFields,
+        **KSurfaceIdFields,
     }
 )
 
@@ -108,6 +128,7 @@ KSavedSchemas = MappingProxyType(
         **KSolidSchemas,
         **KThreadSchemas,
         **KSketchSchemas,
+        **KToolSchemas,
     }
 )
 
@@ -121,5 +142,6 @@ KSavedVirtuals = MappingProxyType(
         **KSolidVirtuals,
         **KThreadVirtuals,
         **KSketchVirtuals,
+        **KToolVirtuals,
     }
 )
