@@ -40,7 +40,7 @@ def CheckMirrorPlan(TmpPath: FilePath) -> None:
         == "units-inch"
     )
     assert all(
-        CaseValue["options"]["program"]["operation"]["merge"] is False
+        CaseValue["options"]["program"]["operation"]["merge_result"] == 0
         for CaseValue in Cases
     )
     assert not (TmpPath / "Run/Store").exists()
