@@ -37,7 +37,7 @@ python -B re/automation/RepairUsage.py --repairs REGISTRY/Repairs --gap-report G
 ```
 
 `--repairs` accepts several folders. `--gap-report` supplies the verified results of
-the deterministic level. Runs older than the first record are recovered from
+the deterministic level. Runs without a record are recovered from
 `Dispatch.log` and the attempt logs.
 
 Cost needs a price file. Prices are for one million tokens. `cached` is the price of

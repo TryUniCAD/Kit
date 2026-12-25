@@ -139,8 +139,6 @@ def Past(repairs, records):
                       and run["attempt"] == record["attempt"] and run["started"] <= record["started"] + 1), None)
         if match:
             runs.remove(match)
-    if records:
-        runs = [run for run in runs if run["started"] < min(row["started"] for row in records)]
     last, count = {}, {}
     for run in runs:
         key = run["task"], run["attempt"]
@@ -153,10 +151,11 @@ def Past(repairs, records):
             continue
         stat = path.stat()
         if last[key] is run and not any((row["task"], row["attempt"]) == key for row in records):
-            if stat.st_mtime >= run["started"]:
-                run["calls"] = Calls(path.read_bytes())
-                if count[key] == 1:
-                    run["elapsed_seconds"] = max(0, stat.st_mtime - stat.st_birthtime)
+            if stat.st_mtime < run["started"]:
+                continue
+            run["calls"] = Calls(path.read_bytes())
+            if count[key] == 1:
+                run["elapsed_seconds"] = max(0, stat.st_mtime - stat.st_birthtime)
         result.append(run)
     return result
 
@@ -196,7 +195,7 @@ def Summary(outputs, gap_report, prices):
     widths = [max(len(row[column]) for row in rows) for column in range(len(rows[0]))]
     for row in rows:
         print("  ".join(value.ljust(width) for value, width in zip(row, widths)).rstrip())
-    print(f"\n{len(runs) - old} recorded runs, {old} older runs recovered from logs. Cost currency: "
+    print(f"\n{len(runs) - old} recorded runs, {old} runs without a record recovered from logs. Cost currency: "
           f"{(prices or {}).get('currency', UNKNOWN)}. \"unknown\" means not reported and is never estimated.")
 
 
