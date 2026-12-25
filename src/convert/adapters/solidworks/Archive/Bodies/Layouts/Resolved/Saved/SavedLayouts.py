@@ -1,10 +1,22 @@
 from types import MappingProxyType
 
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.DatumRefFields import (
+    KDatumRefFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.DatumSchemas import (
+    KDatumSchemas,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.DatumVirtuals import (
+    KDatumVirtuals,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.HoleSchemas import (
     KHoleSchemas,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.HoleVirtuals import (
     KHoleVirtuals,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedDatumFields import (
+    KSavedDatumFields,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedFaceFields import (
     KSavedFaceFields,
@@ -29,6 +41,8 @@ KSavedLayouts = MappingProxyType(
         **KSharedLayouts,
         **KSavedFaceFields,
         **KSavedHoleFields,
+        **KDatumRefFields,
+        **KSavedDatumFields,
     }
 )
 
@@ -37,6 +51,7 @@ KSavedSchemas = MappingProxyType(
     {
         **KSharedSchemas,
         **KHoleSchemas,
+        **KDatumSchemas,
     }
 )
 
@@ -45,5 +60,6 @@ KSavedVirtuals = MappingProxyType(
     {
         **KSharedVirtuals,
         **KHoleVirtuals,
+        **KDatumVirtuals,
     }
 )

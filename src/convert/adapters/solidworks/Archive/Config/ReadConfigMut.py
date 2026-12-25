@@ -21,8 +21,11 @@ def ReadConfigMut(
     HeaderValue: ArchiveNode,
     *,
     UsageValue: BodyUsage | None = None,
+    ReadSource: bool = False,
 ) -> ConfigGraph:
-    ContextValue = MakeConfigCtx(VersionValue, HeaderValue, UsageValue)
+    ContextValue = MakeConfigCtx(
+        VersionValue, HeaderValue, UsageValue, ReadSource=ReadSource
+    )
     ReaderValue = GraphReader(
         BinaryReader(BufferValue),
         ArchiveMaps(1),
