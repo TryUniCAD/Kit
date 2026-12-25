@@ -93,11 +93,11 @@ def main():
     def start(label, reader, store='rules', rule=RULE, level='disclosed_disjoint', env=None, output=None):
         argv = [sys.executable, '-B', str(HERE / 'RuleToReader.py'), '--store', str(root / store / 'Knowledge'), '--rule-id', rule, '--evidence-level', level,
                 '--reader-repo', str(tree), '--reader-revision', revisions.get(reader, args.reader_revision), '--registry', str(args.registry),
-                '--reserved', str(args.reserved), '--recipe', RECIPE, '--output', str(output or root / label)]
+                '--reserved', str(args.reserved), '--recipe', RECIPE, '--workers', '1', '--output', str(output or root / label)]
         return subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=dict(os.environ, **(env or {})))
 
     def finish(process):
-        out, err = process.communicate(timeout=900)
+        out, err = process.communicate(timeout=1800)
         return process.returncode, out, err
 
     def patch(label):
@@ -116,7 +116,7 @@ def main():
         """Stop the run at a stage, kill it, and require that no patch and no reader process is left."""
         marker = root / (label + '.marker')
         process = start(label, 'removed', env={'RULE_TO_READER_TEST_' + stage: str(marker)})
-        deadline = time.monotonic() + 900
+        deadline = time.monotonic() + 1800
         while not marker.exists() and process.poll() is None and time.monotonic() < deadline:
             time.sleep(.05)
         require(marker.exists(), label + ' never reached its stage: ' + (process.communicate()[1] if process.poll() is not None else 'timeout'))

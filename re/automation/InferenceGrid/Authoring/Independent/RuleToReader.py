@@ -31,10 +31,10 @@ from SourceConditions import mismatch, survey
 
 HOLDS = HERE / 'ReaderRules/Holds.json'
 READER = 'src/convert/adapters/solidworks'
+DIGEST = 'solidworks_source_semantic_sha256'
 CODES = ('family_code', 'operation_code', 'schema_code')
 FILES = {'Change.patch', 'Receipt.json'}
 SPARE = 4 * 1024**3
-WORKERS = 2
 
 
 def pause(stage):
@@ -193,8 +193,10 @@ def read_parts(request, target):
         if request['keep']:
             atomic(Path(request['keep']) / (pin + '.json'), document)
         found = {}
+        # The reader stores a hash of the whole document, so this one value must follow every other.
+        digest = document['metadata'].pop(DIGEST)
         mask(document, '', None, found)
-        result[pin] = dict(values=found, rest=sha256(json.dumps(document, sort_keys=True).encode()).hexdigest())
+        result[pin] = dict(values=found, digest=digest, rest=sha256(json.dumps(document, sort_keys=True).encode()).hexdigest())
     atomic(target, result)
 
 
@@ -294,7 +296,8 @@ def outside(before, after, wanted, rule, base, paths):
         if 'error' in old or 'error' in new:
             require(old == new, 'the patch changes how a part stops: ' + pin)
             continue
-        require(old['rest'] == new['rest'] and old['values'].keys() == new['values'].keys(), 'the patch changes another value of part ' + pin)
+        require(old['rest'] == new['rest'] and old['values'].keys() == new['values'].keys() and (old['digest'] == new['digest'] or old['values'] != new['values']),
+                'the patch changes another value of part ' + pin)
         for path, (native, value) in old['values'].items():
             if value != new['values'][path][1]:
                 require(unread(value) and any(new['values'][path][1] in (w, w['value']) for w in wanted), 'the patch replaces a value it does not own in part ' + pin)
@@ -312,9 +315,9 @@ def spare():
     require(host_resources()['available_memory_bytes'] >= SPARE, 'less than 4 GiB of memory is free')
 
 
-def both(function, *rows):
+def both(workers, function, *rows):
     spare()
-    with ThreadPoolExecutor(WORKERS) as pool:
+    with ThreadPoolExecutor(workers) as pool:
         return list(pool.map(lambda row: function(*row), rows))
 
 
@@ -335,7 +338,7 @@ def build(args, rule, binding, work):
             return observe(dict(rule, reader_root=str(base)), binding['entry'], source)
         except ValueError as error:
             raise ValueError(f'stale rule: it no longer runs on the target reader: {error}') from error
-    observations = both(observed_on_target, *((v['path'],) for v in proven.values()))
+    observations = both(args.workers, observed_on_target, *((v['path'],) for v in proven.values()))
     units = {f['name']: f['unit'] for f in rule['fields']}
     codes, missing = {c: set() for c in CODES}, set()
     owners = {}
@@ -378,11 +381,11 @@ def build(args, rule, binding, work):
         step = load((work / 'After' / (pin + '.json')).read_bytes())['feature_timeline']['$tuple'][owners[pin]]
         for f, s in binding['fields'].items():
             require(SameValues(step['definition'].get(s['target']), neutral(s, part['fields'][f])), f'failed replay: the patched reader does not give the measured {f} of {pin}')
-    first, second = both(RepairReader.Replay, (ROOT, base, work / 'Registry', work / 'StagesBefore.json'), (ROOT, candidate, work / 'Registry', work / 'StagesAfter.json'))
+    first, second = both(args.workers, RepairReader.Replay, (ROOT, base, work / 'Registry', work / 'StagesBefore.json'), (ROOT, candidate, work / 'Registry', work / 'StagesAfter.json'))
     stages = RepairReader.Compare(first, second, {}, {})
     # The captures also hold the lock files of open parts, which are not parts.
     natives = {pin: str(work / 'Registry' / p) for p, pin in files.items() if not Path(p).name.startswith('~$')}
-    old, new = both(read, (base, natives, work / 'RegistryBefore.json', name), (candidate, natives, work / 'RegistryAfter.json', name))
+    old, new = both(args.workers, read, (base, natives, work / 'RegistryBefore.json', name), (candidate, natives, work / 'RegistryAfter.json', name))
     changed = outside(old, new, [neutral(spec, int(k)) for k in spec['values']], rule, base, natives)
     Git(candidate, 'diff', '--exit-code', '--')
     require(Git(candidate, 'write-tree').stdout.strip() == staged, 'the patched reader changed during its checks')
@@ -459,6 +462,7 @@ def main():
     parser.add_argument('--registry', type=Path, required=True, help='frozen registry with Files.json, Plans, Captures and Batches; it is only read')
     parser.add_argument('--reserved', type=Path, required=True, help='JSON list of names that are never opened')
     parser.add_argument('--recipe', dest='recipes', action='append', default=[], help='limit the registry replay; the receipt records the limit')
+    parser.add_argument('--workers', type=int, choices=(1, 2), default=2, help='reader processes at a time')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     require(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', args.rule_id), 'invalid rule identity')
