@@ -10,7 +10,8 @@ import subprocess
 import sys
 import time
 
-from CheckGapRepairLink import RECIPE, fixture, progress, progress_argv
+from CheckGapRepairLink import RECIPE, fixture, link_argv, progress, progress_argv
+from GapModelRepair import dispatch, settings
 from GapProgress import AUTOMATION, atomic, hash_file, job_directory, read
 from Processes import process_start, start_process, stop_orphan
 from RepairTickets import Publish, Read
@@ -100,8 +101,12 @@ class Case:
         git(owner, 'sparse-checkout', 'set', '--cone', 're/automation/CaptureTools/Catalogue/Recipes',
             're/automation/InferenceGrid/Authoring/Independent', 're/automation/PairedCaptures/' + RECIPE)
         git(owner, 'checkout', '--quiet', '--detach', git(AUTOMATION.parents[1], 'rev-parse', 'HEAD'))
-        (owner / 're/automation/InferenceGrid/Authoring/Independent/RegistryQualification.py').write_text(STAGE, encoding='utf-8')
-        git(owner, 'commit', '-qam', 'fixture owner stage')
+        kept = ('re/automation/CaptureTools/Catalogue/Recipes', 're/automation/PairedCaptures/' + RECIPE)
+        git(owner, 'rm', '-rq', '--cached', '--sparse', '.')
+        qualification = owner / 're/automation/InferenceGrid/Authoring/Independent/RegistryQualification.py'
+        qualification.write_text(STAGE, encoding='utf-8')
+        git(owner, 'add', '--sparse', *kept, qualification)
+        git(owner, 'commit', '-qm', 'fixture owner stage')
         Publish(self.registry / 'Summary.json', dict(revision=git(owner, 'rev-parse', 'HEAD'), state='drained'))
         self.gap, self.job = progress(self.home / 'gap', revision, pin, source)
         self.store, self.starts = self.gap.parent / 'store', self.home / 'starts.txt'
@@ -174,7 +179,6 @@ def rejected(args):
     text = run([*PYTHON, str(args.dispatcher.with_name('RepairUsage.py')), '--repairs', str(case.target / 'Repairs'),
                 '--gap-report', str(case.store / 'GapProgress.json') if (case.store / 'GapProgress.json').is_file() else str(status_report(case))])
     require('2 recorded runs, 0 older runs' in text, text)
-    print(text, flush=True)
     return 'rejected proposals escalate once, stop at the attempt limit and are never double counted'
 
 
@@ -270,8 +274,10 @@ def blocked(args):
     require('limit of 16' in case.step()[1]['reason'] and case.count() == 0, 'the recipe limit was ignored')
     Publish(runs, {RECIPE: dict(stage=2, runs=15)})
     usage = case.target / 'Repairs/Usage'
+    binding = json.loads(run(link_argv(case.settings, case.policy['repo'], case.gap, case.job, 'export')))
     usage.write_text('blocks every usage record')
-    case.step()
+    dispatch(settings(case.config), binding, 1,
+             case.gap.parent / 'stop.json', case.home / 'dispatch.log')
     verified, = (case.target / 'Repairs/Attempts').glob('*/Verified.json')
     require(read(verified)['reader_changed'] and case.count() == 1, 'a failed usage record lost the repair')
     usage.unlink()
