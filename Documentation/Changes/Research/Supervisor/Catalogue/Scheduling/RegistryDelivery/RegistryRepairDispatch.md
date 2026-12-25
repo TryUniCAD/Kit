@@ -54,6 +54,9 @@ not counted. On first use, the dispatcher takes the counts from `Dispatch.log`.
 To release a held recipe after new evidence, delete its entry from
 `RecipeRuns.json`. The dispatcher reads the file again on its next poll.
 
+Each model run leaves a [usage record](RepairUsageRecords.md) with its calls, tokens, cost and
+outcome.
+
 Offline checker replay and compilation establish repair eligibility. Native
 recapture and qualification establish whether the repaired feature works.
 The dispatcher and integrator do not start a SOLIDWORKS process.
