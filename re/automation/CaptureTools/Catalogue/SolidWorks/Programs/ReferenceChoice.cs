@@ -67,7 +67,7 @@ public sealed partial class SolidWorksCapture
 
     void ReferenceChoiceEdit(IModelDoc2 Document,IFeature Owner,string Recipe,int Code)
     {
-        Check(ReferenceChoice(Owner,Recipe)==1-Code,"Plane is not at its other choice before the edit");
+        Check(ReferenceChoice(Owner,Recipe).Equals(1.0-Code),"Plane is not at its other choice before the edit");
         var Attempts=new List<string>();
         foreach(var Write in ReferenceChoiceWrites(Document,Recipe,Code==1)) {
             var Data=NativeCast<IRefPlaneFeatureData>(Owner.GetDefinition());
@@ -77,7 +77,7 @@ public sealed partial class SolidWorksCapture
             finally { if(!Committed) Data.ReleaseSelectionAccess(); }
             Document.ClearSelection2(true); Rebuild(Document);
             bool Warning; int Error=Owner.GetErrorCode2(out Warning); double Actual=ReferenceChoice(Owner,Recipe);
-            if(Committed && Error==0 && !Warning && Actual==Code) return;
+            if(Committed && Error==0 && !Warning && Actual.Equals((double)Code)) return;
             Attempts.Add("committed "+Committed+" error "+Error+" choice "+Actual);
         }
         Check(false,"Plane choice "+Code+" of "+Recipe+" was not reached: "+string.Join("; ",Attempts));

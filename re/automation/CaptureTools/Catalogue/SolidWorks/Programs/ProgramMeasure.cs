@@ -88,7 +88,7 @@ public sealed partial class SolidWorksCapture
         var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         bool Mirroring=TextValue(MapValue(Program["operation"]),"kind")=="mirror_body";
         object Merged;
-        bool Separate=MapValue(Program["operation"]).TryGetValue("merge_result",out Merged) && Convert.ToDouble(Merged)==0;
+        bool Separate=MapValue(Program["operation"]).TryGetValue("merge_result",out Merged) && Convert.ToDouble(Merged).Equals(0.0);
         Check(Bodies.Length==(Separate?2:1),"Written solid recipe body count differs");
         Reading["surface_body_count"]=Array(((IPartDoc)Document).GetBodies2(1,false)).Length;
         if(Mirroring) {

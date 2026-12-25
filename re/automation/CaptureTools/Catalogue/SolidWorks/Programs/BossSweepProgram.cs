@@ -55,7 +55,7 @@ public sealed partial class SolidWorksCapture
         Data.AlignWithEndFaces=false;
         Data.TwistControlType=(short)swTwistControlType_e.swTwistControlConstantTwistAlongPath;
         Data.SetTwistAngle(Angle);
-        if(Angle==0) Data.TwistControlType=(short)swTwistControlType_e.swTwistControlFollowPath;
+        if(Angle.Equals(0.0)) Data.TwistControlType=(short)swTwistControlType_e.swTwistControlFollowPath;
     }
     // the angle is only defined for a constant twist
     static object SweepTwist(ISweepFeatureData Data)
