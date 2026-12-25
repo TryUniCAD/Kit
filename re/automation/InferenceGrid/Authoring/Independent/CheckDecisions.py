@@ -109,13 +109,20 @@ def refusals(args, root):
                 raise ValueError('the roster gate admitted a row it must refuse: ' + why)
     finally:
         armed.clear()
-    try:
-        gate.capture(dict(good, sha256='0' * 64))
-    except ValueError as error:
-        require('differ from the roster hash' in str(error), str(error))
-    else:
-        raise ValueError('changed roster bytes were admitted')
-    return len(trials) + 1
+    changed = root / 'changed' / Path(good['file']).name
+    changed.parent.mkdir()
+    changed.write_bytes(b'changed')
+    beside = changed.with_name('measurements.json')
+    beside.write_bytes(Path(good['file']).with_name('measurements.json').read_bytes())
+    for why, row in (('differ from the roster hash', dict(good, file=str(changed))),
+                     ('do not show that', dict(good, sha256='0' * 64)), ('do not show that', dict(good, recipe='plane-angle'))):
+        try:
+            gate.capture(row)
+        except ValueError as error:
+            require(why in str(error), str(error))
+        else:
+            raise ValueError('the roster gate admitted a save it must refuse: ' + why)
+    return len(trials) + 3
 
 
 def altered_controls(args, root):
@@ -124,15 +131,24 @@ def altered_controls(args, root):
     recipe = next((name for name in sorted(gate.rows) if controls(gate, name, api)['status'] == 'complete'), None)
     require(recipe is not None, 'no recipe in the roster has every control')
     rows = gate.rows[recipe]
+    first = next(row for row in rows if gate.save(row) == BASELINES[0])
+    (root / 'same').mkdir()
+    (root / 'same/measurements.json').write_bytes(Path(first['file']).with_name('measurements.json').read_bytes())
+    def twin(row):
+        copied = root / 'same' / Path(row['file']).name
+        copied.write_bytes(gate.capture(first))
+        return dict(first, file=str(copied))
     trials = (('one driving edit', lambda name: name.startswith('edit-'), lambda row: dict(row, sha256='0' * 64)),
               ('unit change', lambda name: name == UNIT, lambda row: dict(row, file=str(root / 'absent' / Path(row['file']).name))),
-              ('two baseline saves', lambda name: name == BASELINES[0], lambda row: dict(row, file=str(root / 'holdout' / Path(row['file']).name))))
+              ('two baseline saves', lambda name: name == BASELINES[0], lambda row: dict(row, file=str(root / 'holdout' / Path(row['file']).name))),
+              ('two baseline saves', lambda name: name in BASELINES, twin))
     for lost, match, change in trials:
         gate.kept.clear()
         gate.rows[recipe] = [change(row) if match(gate.save(row)) else row for row in rows]
         found = controls(gate, recipe, api)
         require(found['status'] != 'complete' and found['missing'] == [lost] and found['refused_saves'],
                 f'a lost control was counted as retained: {lost}: ' + json.dumps(found)[:600])
+    require(any('same bytes' in row['reason'] for row in found['refused_saves']), 'one part under two names was not refused for its bytes')
     gate.kept.clear()
     seeded = controls(gate, 'mirror-body', api)
     require(seeded['edits_of_other_features'] and seeded['missing'] == ['one driving edit']
@@ -178,6 +194,18 @@ def partial_evidence(args, root):
     require(primitive(gate, [matched], decision, args, api)[1] == 'resolved', 'a matched supporting record was not resolved')
     status, reason = primitive(gate, [matched, ('0' * 64, *matched[1:])], decision, args, api)[1:]
     require(status == 'unresolved' and '1 of 2' in reason, 'one supporting record resolved a gap with an unmatched record: ' + reason)
+    listed = gate.rows[row['recipe']]
+    for why, change in (('path names a reserved set', {row['recipe']: [dict(r, file=str(root / 'holdout.SLDPRT')) for r in listed]}),
+                        ('do not show that plane-angle authored it', {row['recipe']: [], 'plane-angle': [dict(row, recipe='plane-angle')]})):
+        before = dict(gate.rows)
+        gate.rows.update(change)
+        shown = primitive(gate, [matched], decision, args, api)[0]['records'][0]
+        gate.rows = before
+        require(shown['recipe'] is None and why in shown['refused_save'], f'a live record was attributed although its save {why}: ' + json.dumps(shown)[:400])
+    gate.rows['plane-angle'], gate.capture = [*gate.rows['plane-angle'], dict(row, recipe='plane-angle')], lambda row: b''
+    require(gate.author(row['sha256'])[0] is None and 'several recipes' in gate.author(row['sha256'])[1], 'bytes held by two recipes were given to one')
+    del gate.capture
+    gate.rows['plane-angle'].pop()
     live = [(str(index), None, 'record', index) for index in range(2)]
     compared = {'selector': {'kind': 'class_tag', 'proven': True, 'offset_after_name': 0, 'values': {}, 'reader_field': 'field'},
                 'saves': {'one': [], 'two': []}, 'refused': []}
@@ -208,25 +236,33 @@ def pinned_tools(root):
     folder = root / 'pinned'
     folder.mkdir()
     save, beside, roster = folder / 'recipe-solidworks-baseline-a.SLDPRT', folder / 'measurements.json', folder / 'Manifest.json'
-    row = {'file': str(save), 'sha256': sha256(b'first').hexdigest(), 'measurement': sha256(b'first').hexdigest(), 'recipe': 'recipe',
+    part = b'first'
+    note = json.dumps({'configured_case': {'recipe': 'recipe'}, 'saves': [{'sha256': sha256(part).hexdigest()}]}).encode()
+    row = {'file': str(save), 'sha256': sha256(part).hexdigest(), 'measurement': sha256(note).hexdigest(), 'recipe': 'recipe',
            'scope': 'parent_audit', 'role': 'baseline'}
     write(roster, {'training_only': True, 'qualification': False, 'roster': [row]})
     state = lambda worker=WORKER: GapIntake.dependencies([str(worker), '--captures', str(roster)])
     empty, other = state(), state(HERE / 'RetainedWorker.py')
-    for item in (save, beside):
-        item.write_bytes(b'first')
+    for item, raw in ((beside, note), (save, part)):
+        lacking = state()
+        item.write_bytes(raw)
         time, before = item.stat().st_mtime_ns, state()
-        require(before != empty, f'{item.name} appeared without new work')
-        item.write_bytes(b'other')
+        require(before != lacking, f'{item.name} appeared without new work')
+        item.write_bytes(raw[::-1])
         os.utime(item, ns=(time, time))
         require(item.stat().st_mtime_ns == time and before != state(), f'{item.name} was replaced with the same size and time without new work')
         require(other == state(HERE / 'RetainedWorker.py'), 'a retained save repeated the work of another worker')
+        item.write_bytes(raw)
+        require(before == state(), f'an unchanged {item.name} repeated finished work')
+    for item in (save, beside):
+        before = state()
         item.unlink()
-        require(state() == empty, f'{item.name} went away without new work')
+        require(before != state(), f'{item.name} went away without new work')
+    require(state() == empty, 'the same missing files gave different work')
     opened = []
     sys.addaudithook(lambda event, arguments: opened.append(str(arguments[0])) if event == 'open' else None)
-    for item in (save, beside):
-        item.write_bytes(b'first')
+    save.write_bytes(part)
+    beside.write_bytes(note)
     state()
     require({str(save), str(beside)} <= set(opened), 'the open of an admitted save was not seen')
     held = next(iter(Captures(None, None, []).reserved['hashes']))
@@ -339,7 +375,7 @@ def main():
             and drafted['finding']['draft']['native_run'] == 'not_run' and all(v['value'] is None for v in drafted['finding']['draft']['arguments'].values()),
             'the draft is missing or invents a value: ' + result['reason'])
     ok('a record no recipe or program can author gave a documented draft with open arguments, marked not run')
-    ok(f'the roster gate refused {refusals(args, root)} bad rows, all but the changed bytes before any open')
+    ok(f'the roster gate refused {refusals(args, root)} bad rows, and opened no part for a reserved or misplaced one')
     partial_evidence(args, root)
     ok('a field missing from one record proved nothing, and a gap with one unmatched record stayed undecided')
     ok(f'the job identity pins all {pinned_tools(root)} files a decision reads, and the state of every listed save')

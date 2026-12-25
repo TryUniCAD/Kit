@@ -65,6 +65,11 @@ class Captures(Gate):
         """Return the verified bytes of one roster save. Every name and hash check precedes the open."""
         self.permitted(row)
         path, pin = Path(row['file']), row['sha256']
+        raw = self.measurement(row)
+        require(raw is not None, 'no measurements with the roster hash lie beside the save')
+        authored = json.loads(raw)
+        require(authored['configured_case']['recipe'] == row['recipe'] and pin in {save['sha256'] for save in authored['saves']},
+                f"its measurements do not show that {row['recipe']} authored it")
         copy = self.intake / 'Parts' / (pin + '.SLDPRT') if self.intake else None
         if copy is not None and copy.is_file():
             self.admit(pin, copy)
@@ -80,18 +85,34 @@ class Captures(Gate):
     def retained(self, recipe):
         """Return the save names with a verified part, and why the listed parts of every other name were refused."""
         if recipe not in self.kept:
-            kept, refused = set(), []
+            kept, refused, held = set(), [], {}
             for row in self.rows.get(recipe, ()):
                 name = self.save(row)
                 if name in kept:
                     continue
                 try:
+                    # One part under two names is one capture, so it cannot show which fields change between captures.
+                    require(row['sha256'] not in held, f"same bytes as the save {held.get(row['sha256'])}")
                     self.capture(row)
                     kept.add(name)
+                    held[row['sha256']] = name
                 except FAILURES as error:
                     refused.append({'save': name, 'sha256': row['sha256'], 'reason': str(error)[:200]})
             self.kept[recipe] = sorted(kept), [row for row in refused if row['save'] not in kept]
         return self.kept[recipe]
+
+    def author(self, pin):
+        """Return the one recipe whose verified saves hold these bytes, or why none can be named."""
+        recipes, reason = set(), None
+        for row in (row for rows in self.rows.values() for row in rows if row['sha256'] == pin):
+            try:
+                self.capture(row)
+                recipes.add(row['recipe'])
+            except FAILURES as error:
+                reason = str(error)[:200]
+        if len(recipes) > 1:
+            return None, 'listed under several recipes: ' + ', '.join(sorted(recipes))
+        return next(iter(recipes), None), None if recipes else reason
 
     def measured(self, recipe):
         """Return the healthy feature types and measured values recorded beside the first save of a recipe."""
@@ -120,7 +141,7 @@ class Captures(Gate):
                     refusal = None
                 except FAILURES as error:
                     refusal = str(error)
-                found.append([recipe, row['file'], row['sha256'], refusal, self.measurement(row) is not None])
+                found.append([recipe, row['file'], row['sha256'], row['measurement'], refusal])
         return found
 
 
@@ -561,18 +582,19 @@ def complete(gate, records, decision, args, api):
 
 def primitive(gate, records, decision, args, api):
     import RecordClasses
-    listed = {row['sha256']: row for rows in gate.rows.values() for row in rows}
     rows, targets, supports = [], set(), set()
     for pin, _, feature, found in records:
-        row, own = listed.get(pin), RecordClasses.own_class(found)
+        (recipe, refusal), own = gate.author(pin), RecordClasses.own_class(found)
         stop = found.part.stop
         item = {'sha256': pin, 'feature': feature, 'name': found.name, 'native_class': own['native_class'], 'class_tag': own, 'recipe': None, 'role': None,
                 'walk_stops_inside': stop if stop and stop['offset'] is not None and stop['root'] == own['tag_offset'] else None}
-        case = program_of(row['recipe']) if row else None
+        case = program_of(recipe) if recipe else None
+        if refusal:
+            item['refused_save'] = refusal
         if case:
             role = 'target' if found.name == target_name(case) else 'supporting'
-            item.update(recipe=row['recipe'], role=role)
-            (targets if role == 'target' else supports).add(row['recipe'])
+            item.update(recipe=recipe, role=role)
+            (targets if role == 'target' else supports).add(recipe)
         rows.append(item)
     finding = {'records': rows}
     known = {row['native_class'] for row in rows if row['role'] == 'target'} - {None}
