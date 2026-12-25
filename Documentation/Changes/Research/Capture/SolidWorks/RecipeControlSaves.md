@@ -48,6 +48,8 @@ The owner capture route ran in SOLIDWORKS 34.4.1 on source copies of this branch
 - All twenty-nine recipes passed with their edit, inch, restored and reopened saves. The five recipes with new planned cases ran at one validation set of dimensions in the final round.
 - Seven unrelated recipes passed as controls: `sm-hem-open`, `sk-fillet`, `pattern-fill-perforation`, `move-face`, `surface-filled`, `boundary-boss` and `copy-body`.
 - One injected face fill failure was repeated in a fresh process, and `delete-face` then passed. Two processes in the final rounds exited by themselves and were also repeated.
+- In the live registry run 28 of the twenty-nine recipes were captured. `delete-face` was held because its saved fill failed to rebuild, as `surface-filled` had been before. Fresh processes rebuilt both saves, so the rebuild check now reports the lost face fill and the phase is repeated.
+- With that change `surface-filled`, `delete-face`, `delete-fill-face` and `delete-patch-face` passed. One forced and two natural fill failures were each repeated in a fresh process.
 - Retained live measurements of the recipes that did not change give the same verdict with the old and new checkers.
 - Altered copies of the new readings, such as a wrong edited value, unit or feature tree, were all rejected.
 

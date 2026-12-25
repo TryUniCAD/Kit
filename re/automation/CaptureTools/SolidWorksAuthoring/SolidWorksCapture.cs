@@ -482,7 +482,9 @@ public sealed partial class SolidWorksCapture
         object features, codes, warnings;
         bool reported = doc.Extension.GetWhatsWrong(out features, out codes, out warnings);
         var names = Array(features).Select(item => item is IFeature ? ((IFeature)item).Name : Convert.ToString(item)).ToArray();
-        throw new InvalidOperationException("Rebuild " + doc.GetTitle() + " failed; GetWhatsWrong=" + reported +
+        // a process that lost its face fill fails every fill rebuild, while a fresh process rebuilds the same file
+        bool fill = Array(features).OfType<IFeature>().Any(item => new[]{"DelFace","FillRefSurface"}.Contains(item.GetTypeName2()));
+        throw new InvalidOperationException((fill ? "Face fill unavailable in this process: " : "") + "Rebuild " + doc.GetTitle() + " failed; GetWhatsWrong=" + reported +
             ", features=" + Json.Serialize(names) + ", codes=" + Json.Serialize(Array(codes)) +
             ", warnings=" + Json.Serialize(Array(warnings)));
     }

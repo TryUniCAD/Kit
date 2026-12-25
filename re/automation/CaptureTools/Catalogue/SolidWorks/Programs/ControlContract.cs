@@ -176,7 +176,7 @@ public sealed partial class SolidWorksCapture
                         Data=>Data.ReleaseSelectionAccess(),Data=>Data.Options=Code,Data=>DeleteFaceOption(Data,Code!=0),Code);
                 } catch(InvalidOperationException Error) {
                     if(Code==0) throw;
-                    throw new InvalidOperationException("Delete face fill unavailable in this process: "+Error.Message,Error);
+                    throw new InvalidOperationException("Face fill unavailable in this process: "+Error.Message,Error);
                 }
                 Check((Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Length==1)==(Code!=0),"Delete face edit left the other body kind");
                 return;
