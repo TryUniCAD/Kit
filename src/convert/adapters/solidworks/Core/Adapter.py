@@ -4146,13 +4146,14 @@ def BodyRefOffsets(
     return Handles, StampAt
 
 
-# copied runs and ordered stamps in whole seconds preserve ownership even when two features share a second
+# copied reference runs and ordered creation stamps preserve their earlier feature ownership
 def BodyRefs(
     RawData: bytes,
     Orders: Mapping[int, int],
     Order: int,
     Floor: int,
     Earlier: Mapping[int, bytes],
+    StampGap: int,
 ) -> list[int]:
     Handles, StampAt = BodyRefOffsets(RawData, Orders, Order, Floor, Earlier)
     HandleRuns: list[list[tuple[int, int]]] = []
@@ -4186,13 +4187,20 @@ def BodyRefs(
         for OwnerId, Value in Stamps.items()
         if len(Value) == 1
     )
-    if all(LeftStamp[1] <= Right[1] for LeftStamp, Right in zip(Single, Single[1:])):
+    if all(
+        LeftStamp[1] + StampGap <= Right[1]
+        for LeftStamp, Right in zip(Single, Single[1:])
+    ):
         Found.extend(OwnerId for _, _, OwnerId in Single)
     return [
         OwnerId
         for OwnerId in dict.fromkeys(Found)
         if OwnerId in Earlier and Floor < Orders.get(OwnerId, -1) < Order
     ]
+
+
+# stamps count whole seconds so the curves a loft or sweep consumes may share one
+KCurveConsumers = frozenset({"moBlend_c", "moSweep_c"})
 
 
 # datum feature classes have no body dependency to preserve
@@ -4281,7 +4289,12 @@ def TimelineInputs(
             ):
                 return Owners
         Inputs = BodyRefs(
-            Feature.data, Orders, Orders[Feature.object_id], Floor, Earlier
+            Feature.data,
+            Orders,
+            Orders[Feature.object_id],
+            Floor,
+            Earlier,
+            0 if Feature.class_name in KCurveConsumers else 1,
         )
         if Feature.class_name == "moSplit_c":
             TrimPlane = SplitPlaneInput(Feature, PlaneById)
