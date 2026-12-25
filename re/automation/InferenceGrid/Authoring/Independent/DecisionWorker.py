@@ -181,6 +181,13 @@ def drives_target(save, case):
     return case['options']['program']['bindings'].get(save.split('-')[1], {}).get('owner') == target_name(case)
 
 
+def driven(gate, recipe, save, case):
+    """A registry with newer recipes can author edits that this catalogue does not know, so the recorded case counts too."""
+    return drives_target(save, case) or any(
+        'program' in authored['configured_case'].get('options', {}) and drives_target(save, authored['configured_case'])
+        for authored in (gate.measurement(row) for row in gate.rows.get(recipe, ()) if save.startswith('edit-') and gate.save(row) == save) if authored)
+
+
 def find(value, wanted):
     """Yield measured scalars in system units whose key means the same as a documented property."""
     if isinstance(value, dict):
@@ -366,7 +373,7 @@ def compare(gate, recipes, limit):
         if found:
             records[recipe] = [item for _, item in found]
         case = program_of(recipe)
-        used[recipe] = [{'save': gate.save(row), 'role': row['role'], 'sha256': row['sha256'], 'drives_target': drives_target(gate.save(row), case)}
+        used[recipe] = [{'save': gate.save(row), 'role': row['role'], 'sha256': row['sha256'], 'drives_target': driven(gate, recipe, gate.save(row), case)}
                         for row, _ in found]
     absent = [recipe for recipe in recipes if recipe not in records]
     edited = {recipe for recipe, rows in used.items() if any(row['drives_target'] for row in rows)}
@@ -436,10 +443,10 @@ def controls(gate, recipe, api):
     variants = [v['name'] for v in program['variants']]
     result = {'recipe': recipe, 'native_type': kind, 'target': target_name(case), 'measurement_sha256': pin,
               'program': {'edits': edits, 'variants': variants}, 'retained_saves': kept, 'refused_saves': refused}
-    missing = [name for name, there in (('two baseline saves', set(BASELINES) <= set(kept)), ('one driving edit', any(drives_target(s, case) for s in kept)),
+    missing = [name for name, there in (('two baseline saves', set(BASELINES) <= set(kept)), ('one driving edit', any(driven(gate, recipe, s, case) for s in kept)),
                                         ('unit change', UNIT in kept)) if not there]
     result['missing'] = missing
-    result['edits_of_other_features'] = [s for s in kept if s.startswith('edit-') and not drives_target(s, case)]
+    result['edits_of_other_features'] = [s for s in kept if s.startswith('edit-') and not driven(gate, recipe, s, case)]
     if not missing:
         return dict(result, status='complete')
     states, changes, open_ = [{'save': name, 'change': None} for name in BASELINES], [], []

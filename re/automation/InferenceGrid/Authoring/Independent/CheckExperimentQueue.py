@@ -1,0 +1,397 @@
+# SPDX-License-Identifier: MIT
+"""Queue experiments for waiting gaps, capture them with a stand-in for SOLIDWORKS, and interfere with every step."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import ctypes
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import threading
+import time
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parents[2])]
+from CheckGapProgress import command, write
+from GapProgress import gap_identity, inputs
+from Records import digest
+import ExperimentQueue
+
+
+def require(value, message):
+    if not value:
+        raise AssertionError(message)
+
+
+def read(path):
+    return json.loads(Path(path).read_bytes())
+
+
+def worker(folder):
+    """Stand in for the decision worker: wait without returned saves, finish with them."""
+    folder, index = Path(folder), int(os.environ['GAP_INDEX'])
+    selection, ranking, given = read(os.environ['GAP_SELECTION']), read(os.environ['GAP_RANKING']), os.environ['GAP_RETURNED']
+    decision, job = selection['decisions'][index], os.environ['GAP_JOB']
+    basis = gap_identity(decision, ranking, selection['experiments'], worker=os.environ['GAP_WORKER'], rerun=os.environ['GAP_RERUN'] or None,
+                         returned=given and sha256(Path(given).read_bytes()).hexdigest())
+    require(job == 'gap-' + digest(basis), 'the job identity does not name the returned saves')
+    with (folder / 'runs.txt').open('a', encoding='utf-8') as log:
+        log.write(json.dumps([decision['gap'], [row['id'] for row in read(given)['roster']] if given else None]) + '\n')
+    path = Path(os.environ['GAP_RESULT']).with_name('Decision.json')
+    write(path, read(folder / 'Reports.json')[decision['gap']])
+    write(os.environ['GAP_RESULT'], {'job': job, 'outcome': 'completed' if given else 'waiting_evidence', 'reason': 'stand-in decision',
+                                     'evidence': [{'path': str(path), 'sha256': sha256(path.read_bytes()).hexdigest()}]})
+
+
+def registry(folder, budget):
+    """Run the real registry intake, charge ledger and receipts of one checkout. Only the native batch is replaced."""
+    import RegistryQualification as R
+    import CaptureTools.Catalogue.SolidWorks.RunSolidBatch as native
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    folder = Path(folder)
+
+    def batch(cases, directory, host, **_):
+        reports = []
+        for number, case in enumerate(cases):
+            full = ValidateSolid(case)
+            place = directory / f'Case{number}' / case['recipe']
+            place.mkdir(parents=True)
+            program, archives = full['options']['program'], []
+            for save in ['baseline-a', 'baseline-b', *(f"edit-{e['parameter']}-{e['value']:.17g}" for e in program['edits']), *(v['name'] for v in program['variants'])]:
+                path = place / f"{case['recipe']}-solidworks-{save}.SLDPRT"
+                raw = f'synthetic {R.Digest(full)} {save}'.encode()
+                path.write_bytes(raw)
+                archives.append({'file': path.name, 'path': str(path), 'sha256': sha256(raw).hexdigest(), 'size_bytes': len(raw), 'save_errors': 0, 'save_warnings': 0})
+            measured = {'errors': [], 'exact_application_build': 'synthetic', 'configured_case': full, 'saves': archives}
+            write(place / 'measurements.json', measured)
+            pin = sha256((place / 'measurements.json').read_bytes()).hexdigest()
+            reports.append({'case': full, 'archives': archives, 'measurements': measured, 'receipt': {'errors': 0, 'measurement_receipt_sha256': pin}})
+        return reports
+
+    native.RunSolidBatch, R.Check = batch, lambda scope: None
+    (folder / 'guard').mkdir(exist_ok=True)
+    settings = {'batch': 3}
+    if budget:
+        settings['experiments'] = {'queue': str(folder / 'queue'), 'budget': budget}
+    scope = {'settings': settings, 'output': folder / 'registry', 'guard_path': folder / 'guard/Guard.json', 'host': {}, 'budget': 100,
+             'revision': 'synthetic', 'tools': R.Tools(), 'preflight_held': {}}
+    (folder / 'registry').mkdir(exist_ok=True)
+    db, batches = R.Ledger(scope), []
+    while True:
+        requests, held = R.Experiments(scope), R.Orphans(db, scope)
+        rows = R.NextExperiments(db, scope, requests, held)
+        R.ReportExperiments(scope, requests, held)
+        if not rows:
+            break
+        batches.append([row[1] for row in rows])
+        R.Capture(db, scope, rows)
+    print(json.dumps({'batches': batches, 'charges': db.execute('select count(*) from charge').fetchone()[0]}))
+    db.close()
+
+
+def report(gap, candidates, missing, fits=(('moA_c',), ('moB_c',))):
+    controls = [{'recipe': recipe, 'status': 'request' if lacks else 'complete', 'missing': lacks, 'retained_saves': ['baseline-a', 'baseline-b']}
+                for recipe, lacks in zip(candidates, missing, strict=True)]
+    return {'gap': gap, 'decision': 'design_decision', 'status': 'unresolved',
+            'finding': {'candidates': candidates, 'controls': controls, 'records': [{'recipes': [candidates[0]], 'value': None}],
+                        'selector': {'kind': 'class_presence', 'classes': {name: {} for name in fits[0]}, 'equally_good': [list(f) for f in fits[1:]], 'proven': False}}}
+
+
+BOTH = ['one driving edit', 'unit change']
+UNNAMED = report('4' * 16, ['curve-helix', 'curve-spiral'], [BOTH, BOTH])
+UNNAMED['finding']['selector'] = {'kind': 'class_tag', 'offset_after_name': 9, 'reader_field': None, 'values': {}, 'proven': False}
+UNNAMED['finding']['records'] = [{'recipes': [], 'value': 'moForeign_c'}]
+REPORTS = [report('1' * 16, ['curve-helix', 'curve-spiral'], [BOTH, BOTH]), report('2' * 16, ['chamfer-vertex', 'chamfer-distance-distance'], [[], BOTH]),
+           report('3' * 16, ['curve-helix', 'curve-spiral'], [[], []]), UNNAMED, report('5' * 16, ['parabola-focus-7', 'curve-helix'], [BOTH, []])]
+
+
+def fixture(root, args, budget=8, revision='a' * 40, reports=REPORTS, **changes):
+    root.mkdir(parents=True, exist_ok=True)
+    write(root / 'Reports.json', {r['gap']: r for r in reports})
+    write(root / 'Reserved.json', ['parabola-focus-7'])
+    common = [{'gap': r['gap'], 'stage': 'undecoded_feature', 'reason': 'synthetic', 'owner': {}, 'files': 1, 'designs': 1, 'blocked': [],
+               'usable_sources': [digest(r['gap'])]} for r in reports]
+    write(root / 'Ranking.json', {'schema_version': 1, 'capture_authorized': False, 'reader_revision': revision, 'rule_sha256': 'b' * 64, 'parts': {},
+                                  'ranked': [dict(row, sources={row['usable_sources'][0]: {}}) for row in common]})
+    write(root / 'Selection.json', {'schema_version': 1, 'capture_authorized': False, 'experiments': {}, 'batches': {},
+                                    'ranking_sha256': sha256((root / 'Ranking.json').read_bytes()).hexdigest(),
+                                    'decisions': [dict(row, sources=row['usable_sources'], decision='design_decision', next='decide', capture_authorized=False)
+                                                  for row in common]})
+    config = {'selection': str(root / 'Selection.json'), 'ranking': str(root / 'Ranking.json'), 'store': str(root / 'store'),
+              'stop_marker': str(root / 'Stop.json'), 'timeout_seconds': 60,
+              'workers': {'design_decision': [sys.executable, '-B', str(Path(__file__).resolve()), '--worker', str(root)]}}
+    if budget is not None:
+        config['experiments'] = dict({'enabled': True, 'queue': str(root / 'queue'), 'capture_budget': budget, 'reserved': str(root / 'Reserved.json'),
+                                      'registry': {'root': str(args.registry_root), 'revision': args.registry_revision, 'output': str(root / 'registry')}}, **changes)
+    write(root / 'Gap.json', config)
+    return root / 'Gap.json'
+
+
+def drain(config, limit=12):
+    for _ in range(limit):
+        value = command(config, 'wake')
+        if not value['next_action']:
+            return value
+    raise AssertionError('the queue did not drain')
+
+
+def queue(root):
+    return {row['gap'][0]: row for row in read(root / 'queue/Queue.json')['gaps']}
+
+
+def requests(root):
+    return sorted((root / 'queue/Requests').glob('*.json'))
+
+
+def runs(root):
+    return [json.loads(line) for line in (root / 'runs.txt').read_text(encoding='utf-8').splitlines()]
+
+
+def capture(root, args, budget=8):
+    environment = dict(os.environ, PYTHONUTF8='1', CHECK_REGISTRY=str(args.registry_root))
+    result = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve()), '--registry', str(root), str(budget)], capture_output=True, text=True,
+                            timeout=120, env=environment)
+    require(result.returncode == 0, 'registry intake failed: ' + result.stderr[-1500:])
+    return json.loads(result.stdout.splitlines()[-1])
+
+
+def killed(config, root, stage, before=()):
+    folder = root / ('stop-' + stage)
+    folder.mkdir()
+    for name in ('claim', 'started', 'result', 'settlement', *before):
+        (folder / (name + '.continue')).touch()
+    process, end = command(config, 'wake', folder, wait=False), time.monotonic() + 60
+    while not (folder / stage).exists():
+        require(process.poll() is None and time.monotonic() < end, 'the wake did not reach ' + stage)
+        time.sleep(.05)
+    process.kill()
+    process.communicate(timeout=10)
+
+
+def hold(path, seconds):
+    """Open a file as a Windows program that shares nothing does."""
+    create = ctypes.WinDLL('kernel32', use_last_error=True).CreateFileW
+    create.restype, create.argtypes = ctypes.c_void_p, [ctypes.c_wchar_p, *[ctypes.c_uint32] * 2, ctypes.c_void_p, *[ctypes.c_uint32] * 2, ctypes.c_void_p]
+    handle = create(str(path), 0x80000000, 0, None, 3, 0, None)
+    require(handle != ctypes.c_void_p(-1).value, 'the check could not hold ' + str(path))
+    def release():
+        time.sleep(seconds)
+        ctypes.WinDLL('kernel32').CloseHandle(ctypes.c_void_p(handle))
+    thread = threading.Thread(target=release)
+    thread.start()
+    return thread
+
+
+def switched_off(base, args):
+    few = REPORTS[:2]
+    for config in (fixture(base / 'absent', args, None, reports=few), fixture(base / 'disabled', args, enabled=False, reports=few)):
+        value = drain(config)
+        require(value['counts_by_state'] == {'waiting_evidence': 2} and not (config.parent / 'queue').exists(), 'a disabled queue did something')
+    config = base / 'absent/Gap.json'
+    known = read(fixture(base / 'invalid', args, reports=few))
+    for change in ({'capture_budget': 0}, {'capture_budget': None}, {'capture_budget': True}, {'queue': 'relative'}):
+        write(config, dict(known, experiments=dict(known['experiments'], **change)))
+        try:
+            inputs(config)
+        except ValueError:
+            continue
+        raise AssertionError(f'accepted the settings {change}')
+    require(capture(base / 'absent', args, 0) == {'batches': [], 'charges': 0}, 'a registry without experiment settings captured')
+    return 'nothing is queued or captured without the switch, and a queue without a capture budget is refused'
+
+
+def over_budget(base, args):
+    root = base / 'poor'
+    drain(fixture(root, args, 3, reports=REPORTS[:1]))
+    require(queue(root)['1']['state'] == 'over_budget' and not requests(root), 'the budget was passed')
+    return 'over budget: ' + queue(root)['1']['reason']
+
+
+def interrupted(base, args):
+    root = base / 'killed'
+    config = fixture(root, args, reports=REPORTS[:1])
+    killed(config, root, 'design')
+    require(not requests(root), 'a request appeared before it was complete')
+    killed(config, root, 'request', ['design'])
+    require(len(requests(root)) == 1 and not (root / 'queue/Queue.json').exists(), 'the second kill came at another moment')
+    first = requests(root)[0].read_bytes()
+    drain(config)
+    require(len(requests(root)) == 1 and requests(root)[0].read_bytes() == first and len(runs(root)) == 1, 'a kill changed or repeated the request')
+    requests(root)[0].unlink()
+    (root / 'queue/Queue.json').unlink()
+    drain(config)
+    require(requests(root)[0].read_bytes() == first, 'the same gap state gave other bytes')
+    return 'two kills left one request, and a request made again from the same state is byte-identical'
+
+
+def outdated(base, args):
+    for label, change in {'another reader': {'revision': 'd' * 40}, 'other evidence': {'reports': [report('1' * 16, ['curve-helix', 'curve-spiral'], [['unit change'], BOTH])]}}.items():
+        folder = base / ('stale-' + label.split()[1])
+        config = fixture(folder, args, reports=REPORTS[:1])
+        drain(config)
+        old = requests(folder)[0].stem
+        fixture(folder, args, **dict({'reports': REPORTS[:1]}, **change))
+        if 'reports' in change:
+            shutil.rmtree(folder / 'store')
+        drain(config)
+        require(requests(folder)[0].stem != old and [p.stem for p in (folder / 'queue/Stale').glob('*.json')] == [old] and len(requests(folder)) == 1, label + ' kept the old request')
+    write(folder / 'Reserved.json', ['parabola-focus-7', 'curve-spiral'])
+    drain(config)
+    require(not requests(folder) and 'curve-spiral is reserved' in queue(folder)['1']['reason'], 'a new reservation kept the old request')
+    return 'another reader, other evidence and a new reservation each withdrew the old request'
+
+
+def returned(root, args, ok):
+    config = fixture(root, args)
+    drain(config)
+    body = read(requests(root)[0])
+    rows = queue(root)
+    for gap, words in {'2': 'no parameter domain', '3': 'every control is already retained', '4': 'the reader names no field', '5': 'parabola-focus-7 is reserved'}.items():
+        require(rows[gap]['state'] == 'refused' and rows[gap]['request'] is None and words in rows[gap]['reason'], f'gap {gap}: ' + str(rows[gap]))
+        print('  refused: ' + rows[gap]['reason'])
+    require('moForeign_c' in rows['4']['reason'], 'the foreign record was not named')
+    ok('four gaps that no capture can settle were refused with the missing capability')
+
+    for experiment in body['experiments']:
+        training, reserved = experiment['training'], experiment['reserved']
+        for part in (training, reserved):
+            uses = [save['use'] for save in part['saves']]
+            require(uses.count('repeat') == 2 and 'driving_edit' in uses and 'negative_control' in uses, 'a control is missing')
+            require(all(save['change'] is None or save['change'].get('from') != save['change'].get('to', 0) for save in part['saves']), 'an edit changes nothing')
+        used = [{save['change']['to'] for save in part['saves'] if save['use'] == 'driving_edit'} for part in (training, reserved)]
+        require(training['case_sha256'] != reserved['case_sha256'] and not used[0] & used[1], 'the reserved case is not independent')
+    require(body['capture_authorized'] is False and body['planned_captures'] == 4 and len(body['explanations']) == 2, 'unexpected request')
+    ok('the request holds repeats, one-input edits, inch controls and separate reserved cases for both recipes')
+
+    stamp, count = requests(root)[0].stat().st_mtime_ns, len(runs(root))
+    for _ in range(2):
+        drain(config)
+    require(requests(root)[0].stat().st_mtime_ns == stamp and len(runs(root)) == count == 5, 'a repeated wake did work again')
+    if sys.platform == 'win32':
+        held = [hold(root / 'queue' / name, 1) for name in ('Queue.json',)] + [hold(requests(root)[0], .6)]
+        drain(config)
+        [thread.join() for thread in held]
+        thread = hold(requests(root)[0], 12)
+        try:
+            command(config, 'wake')
+        except ValueError as error:
+            require('experiment queue' in str(error), 'the wake failed elsewhere: ' + str(error))
+        else:
+            raise AssertionError('a file held for a long time was ignored')
+        require(read(root / 'store/GapProgress.json')['counts_by_state'] == {'waiting_evidence': 5}, 'a held file damaged the gap report')
+        thread.join()
+        drain(config)
+        ok('repeated wakes changed nothing; files held by another process were waited for, and a long hold only delayed the queue')
+
+    unchanged = requests(root)[0]
+    name = unchanged.stem
+    status = root / 'registry/Experiments' / (name + '.json')
+    before = ExperimentQueue.signal(read(config))
+    require(capture(root, args, 3) == {'batches': [], 'charges': 0} and read(status)['state'] == 'pending', 'the registry passed its experiment budget')
+    require(ExperimentQueue.signal(read(config)) != before, 'a registry report does not wake the supervisor')
+    write(root / 'queue/Requests' / ('e' * 64 + '.json'), dict(body, planned_captures=0))
+    wrong = dict({k: v for k, v in body.items() if k != 'id'}, capture_tools='c' * 40)
+    write(root / 'queue/Requests' / (digest(wrong) + '.json'), dict(wrong, id=digest(wrong)))
+    result = capture(root, args)
+    require(result['charges'] == 4 and sorted(sum(result['batches'], [])) == sorted(f'{r}-{p}' for r in ('curve-helix', 'curve-spiral') for p in ('training', 'reserved')),
+            'unexpected captures: ' + str(result))
+    require(capture(root, args) == {'batches': [], 'charges': 4}, 'a second registry run captured again')
+    refusals = {p.stem: read(p) for p in status.parent.glob('*.json') if p != status}
+    require(len(refusals) == 2 and all(r['state'] == 'refused' and not r['roles'] for r in refusals.values()), 'a forged or outdated request was captured')
+    for path in requests(root):
+        if path != unchanged:
+            path.unlink()
+    ok('the registry kept its own budget, refused an edited request and one for other tools, and captured each case once')
+
+    folder = root / 'registry/Captures' / ('experiment-' + name[:24])
+    receipt_path = folder / 'curve-helix-training.json'
+    saved = {path: path.read_bytes() for path in (status, receipt_path)}
+    archives = {row['file']: Path(row['path']) for row in read(receipt_path)['archives']}
+    edited, baseline = next(p for n, p in archives.items() if '-edit-' in n), next(p for n, p in archives.items() if 'baseline-a' in n)
+    saved[edited] = edited.read_bytes()
+
+    def forge(change):
+        receipt, told = read(receipt_path), read(status)
+        change(receipt)
+        write(receipt_path, receipt)
+        told['roles']['curve-helix-training']['receipt_sha256'] = sha256(receipt_path.read_bytes()).hexdigest()
+        write(status, told)
+
+    def outside(receipt):
+        receipt['archives'][0]['path'] = str(root / baseline.name)
+        shutil.copyfile(baseline, root / baseline.name)
+        shutil.copyfile(baseline.with_name('measurements.json'), root / 'measurements.json')
+
+    trials = {'a changed save': lambda: edited.write_bytes(b'other bytes'), 'a lost save': edited.unlink,
+              'a changed receipt': lambda: receipt_path.write_bytes(saved[receipt_path] + b' '),
+              'a partial receipt': lambda: forge(lambda r: r['archives'].pop()), 'a repeated save': lambda: forge(lambda r: r['archives'][1].update(sha256=r['archives'][0]['sha256'])),
+              'another case': lambda: forge(lambda r: r['case']['parameters'].update(height_mm=11.0)), 'other tools': lambda: forge(lambda r: r.update(capture_tools='0' * 40)),
+              'two application builds': lambda: forge(lambda r: r['measurements'].update(exact_application_build='other')), 'a save outside the batches': lambda: forge(outside),
+              'a malformed report': lambda: status.write_text('[]', encoding='utf-8'), 'capture errors': lambda: forge(lambda r: r['measurements'].update(errors=['synthetic'])),
+              'a rejected reserved case': lambda: write(status, dict(read(status), roles={k: dict(v, outcome='rejected' if 'reserved' in k else v['outcome'])
+                                                                                       for k, v in read(status)['roles'].items()}))}
+    for label, damage in trials.items():
+        damage()
+        state, reason = ExperimentQueue.collect(read(config))[name]
+        require(state == 'result_refused' and not (root / 'queue/Returned').exists(), f'{label} was accepted: {state} {reason}')
+        print(f'  {label}: {reason[:170]}')
+        for path, raw in saved.items():
+            path.write_bytes(raw)
+    edited.write_bytes(b'other bytes')
+    drain(config)
+    require(queue(root)['1']['state'] == 'result_refused' and len(runs(root)) == 5, 'the gap was repeated with refused captures')
+    edited.write_bytes(saved[edited])
+    ok(f'{len(trials)} bad, partial or mismatched results were refused with a reason, and the gap was not retried')
+
+    opened = []
+    reserved = {str(path).lower() for path in (root / 'registry/Batches').rglob('*.SLDPRT') if read(path.with_name('measurements.json'))['configured_case']['parameters']
+                in [e['reserved']['case']['parameters'] for e in body['experiments']]}
+    require(len(reserved) == 8, 'the check did not find the reserved saves')
+    sys.addaudithook(lambda event, values: opened.append(str(values[0]).lower()) if event == 'open' else None)
+    require(ExperimentQueue.collect(read(config))[name][0] == 'returned', 'good captures were refused')
+    require(str(edited).lower() in opened and not reserved & set(opened), 'a reserved save was opened')
+    value = drain(config)
+    again = runs(root)[5:]
+    require(len(again) == 1 and again[0][0] == '1' * 16 and len(again[0][1]) == 8 and all('-training:' in row for row in again[0][1]), 'unexpected retry: ' + str(again))
+    require(value['counts_by_state'] == {'completed': 1, 'waiting_evidence': 4} and queue(root)['1']['state'] == 'returned', 'the gap did not take its captures')
+    drain(config)
+    require(len(runs(root)) == 6 and len(requests(root)) == 1, 'the answered gap was repeated')
+    ok('good captures went back to their gap only; it was retried once with the training saves, and no reserved save was opened')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('--registry-root', type=Path, required=True, help='clean checkout whose registry reads the queue')
+    parser.add_argument('--registry-revision', required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    args.registry_root = args.registry_root.resolve(strict=True)
+    base = args.output.resolve()
+    base.mkdir(parents=True, exist_ok=False)
+    passed = []
+
+    def ok(message):
+        passed.append(message)
+        print(message, flush=True)
+
+    with ThreadPoolExecutor(2) as pool:
+        others = [pool.submit(section, base, args) for section in (switched_off, interrupted, outdated, over_budget)]
+        returned(base / 'main', args, ok)
+        for section in others:
+            ok(section.result())
+    print(json.dumps({'result': 'PASS', 'passed': len(passed), 'platform': sys.platform, 'registry_revision': args.registry_revision,
+                      'captures': 'synthetic; SOLIDWORKS was not started', 'native_acceptance': 'not_established'}, indent=2))
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['--worker']:
+        sys.exit(worker(sys.argv[2]))
+    if sys.argv[1:2] == ['--registry']:
+        automation = Path(os.environ['CHECK_REGISTRY']) / 're/automation'
+        sys.modules.pop('Records')
+        sys.path[:0] = [str(p) for p in (automation, automation.parents[1] / 'src', automation / 'InferenceGrid/Authoring', automation / 'InferenceGrid/Authoring/Independent')]
+        sys.exit(registry(sys.argv[2], int(sys.argv[3])))
+    main()

@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -170,8 +171,10 @@ def design(chosen, report, open_, basis):
         experiments[-1]['tests'] = len(open_) * len(experiments[-1]['missing'])
     require(not reasons, '; '.join(f"{', '.join(names)}: {reason}" for reason, names in sorted(reasons.items())))
     experiments.sort(key=lambda e: (-e['tests'] / len(e['training']['saves']), e['recipe']))
+    leads = [name for name in open_ if name.startswith('integer')] if len(report['finding']['candidates']) < 3 else []
     body = dict(basis, schema_version=1, kind='gap-experiment', gap=report['gap'], explanations=open_, experiments=experiments,
-                planned_captures=2 * len(experiments), accept=ACCEPT, falsify=FALSIFY,
+                planned_captures=2 * len(experiments),
+                leaves_open=[name + ': two recipes can contradict it but not prove it' for name in leads], accept=ACCEPT, falsify=FALSIFY,
                 custody='reserved cases were frozen here before any capture; their results are never opened by this queue and never enter a roster',
                 capture_authorized=False, native_acceptance='not_established')
     return dict(body, id=digest(body))
@@ -186,7 +189,8 @@ def cases_of(recipe, planned):
 
     def checked(case):
         full = ValidateSolid(case)
-        program = full['options']['program']
+        program = full.get('options', {}).get('program')
+        require(program, 'the registry compiles no recipe program for it')
         target = program['operation'].get('feature_name') or 'RecipeFeature'
         saves = [{'save': name, 'use': 'repeat', 'change': None} for name in ('baseline-a', 'baseline-b')]
         for edit in program['edits']:
@@ -196,9 +200,9 @@ def cases_of(recipe, planned):
             saves.append({'save': f"edit-{edit['parameter']}-{edit['value']}", 'use': 'driving_edit' if owned else 'edit_of_another_feature',
                           'change': {'parameter': edit['parameter'], 'from': full['parameters'].get(edit['parameter']), 'to': edit['value']}})
         for variant in program['variants']:
-            options = {k: v for k, v in variant['options'].items() if k != 'variant'}
-            require(variant['parameters'] == full['parameters'] and options == {k: v for k, v in full['options'].items() if k != 'program'},
-                    f"the variant {variant['name']} changes more than one input")
+            options = {k: v for k, v in full['options'].items() if k != 'program'}
+            changed = [k for k in options.keys() | variant['options'].keys() if options.get(k) != variant['options'].get(k)]
+            require(variant['parameters'] == full['parameters'] and len(changed) == 1, f"the variant {variant['name']} does not change exactly one input")
             saves.append({'save': variant['name'], 'use': 'negative_control' if variant['name'] == 'units-inch' else 'variant',
                           'change': {'variant': variant['name']}})
         uses = [row['use'] for row in saves]
@@ -227,6 +231,12 @@ def cases_of(recipe, planned):
 
 # ---- results
 
+def state_of(save):
+    """Compare an edit by its number, because SOLIDWORKS programs write 14 where Python writes 14.0."""
+    edit = re.fullmatch(r'edit-(\w+)-(.+)', save)
+    return (edit[1], float(edit[2])) if edit else save
+
+
 def roster(request, status, registry):
     """Verify every returned training file and list it for the decision worker. The reserved results are only hashed."""
     folder = registry / 'Captures' / ('experiment-' + request['id'][:24])
@@ -247,14 +257,14 @@ def roster(request, status, registry):
                     f'{role} holds another case')
             require(receipt['capture_tools'] == request['capture_tools'], f'{role} was captured with other tools')
             measured, pin = receipt['measurements'], receipt['receipt']['measurement_receipt_sha256']
-            require(measured['errors'] == 0 and receipt['receipt']['errors'] == 0, f'{role} reports capture errors')
+            require(not measured['errors'] and not receipt['receipt']['errors'], f'{role} reports capture errors')
             builds.add(measured['exact_application_build'])
-            files = {a['file']: a for a in receipt['archives']}
-            names = [f"{recipe}-solidworks-{save['save']}.SLDPRT" for save in experiment[part]['saves']]
-            missing = sorted(set(names) - files.keys())
+            files = {state_of(Path(a['file']).stem.removeprefix(recipe + '-solidworks-')): a for a in receipt['archives']}
+            missing = [save['save'] for save in experiment[part]['saves'] if state_of(save['save']) not in files]
             require(len(files) == len(receipt['archives']) and not missing, f"{role} is partial; it lacks {', '.join(missing) or 'distinct file names'}")
-            for name, save in zip(names, experiment[part]['saves']):
-                archive, path = files[name], Path(files[name]['path'])
+            for save in experiment[part]['saves']:
+                archive = files[state_of(save['save'])]
+                name, path = archive['file'], Path(archive['path'])
                 require(path.is_absolute() and path.name == name and path.resolve(strict=True).is_relative_to(registry.resolve() / 'Batches'),
                         f'{name} lies outside the registry batches')
                 require(not archive['save_errors'] and not archive['save_warnings'], f'{name} was saved with errors or warnings')
@@ -292,7 +302,7 @@ def collect(cfg):
                 continue
             require(status['request'] == name, 'the registry report belongs to another request')
             rows = roster(request, status, registry)
-        except (Refused, KeyError, TypeError, AttributeError, json.JSONDecodeError, FileNotFoundError) as error:
+        except (ValueError, KeyError, TypeError, AttributeError, FileNotFoundError) as error:
             outcomes[name] = 'result_refused', (str(error) if isinstance(error, (Refused, FileNotFoundError)) else 'malformed registry result: ' + repr(error))[:600]
             continue
         (queue / 'Returned').mkdir(parents=True, exist_ok=True)
