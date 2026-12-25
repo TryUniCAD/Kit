@@ -20,9 +20,19 @@ Slots queue independently, so busy slots, available hosted runners and shared ac
 On [the earlier single-slot run](https://github.com/TryUniCAD/Kit/actions/runs/51789993971), the reservation job finished at 13:09:59 UTC and the protected job started at 13:15:43 UTC.
 Checkout occupied 22 of 32 seconds in the reservation job and 23 of 31 seconds in settlement.
 
-Eighteen isolated process and workflow checks passed. They exercised three rotations of ten slots, the single-login recovery path, the fifteen-slot limit, shared accounting and simulated review outcomes.
+On [7dc70e67](https://github.com/TryUniCAD/Kit/commit/7dc70e67e49ef11a2af222b4d4397afc9362d9c8), eighteen isolated process and workflow checks and the planning compatibility check passed. They exercised three rotations of ten slots, the single-login recovery path, the fifteen-slot limit, shared accounting and simulated review outcomes.
+With only the two trusted checkout directories available, the metadata job imports succeeded and ten concurrent selectors returned ten distinct bindings and locks.
 The workflow checks for an assessment after publication. An unscored result remains visible on the PR and fails the workflow without a duplicate failure report. A scored request for changes remains a successful assessment.
-These checks use disposable fixtures. Hosted concurrency and credential health require separate live evidence.
+
+## Live rollout on 2026-12-25
+
+The operator verified ten fresh independent logins with tool-free model calls. All ten processes overlapped for 3.69 seconds.
+At 13:22:45 UTC the operator confirmed a capacity of ten on [main at c987608c](https://github.com/TryUniCAD/Kit/commit/c987608ce0323c24e62552434e93b109dfd39fe1).
+Three admission jobs read that value. Their protected review jobs started at [13:24:19](https://github.com/TryUniCAD/Kit/actions/runs/51791764277/job/160114984761), [13:24:44](https://github.com/TryUniCAD/Kit/actions/runs/51791775066/job/160115148071) and [13:25:09 UTC](https://github.com/TryUniCAD/Kit/actions/runs/51791839492/job/160115309842).
+All three were running together at 13:25:29 UTC. The first two protected jobs overlapped for 101 seconds. Both saved their logins and published scored approvals on [PR 782](https://github.com/TryUniCAD/Kit/pull/782#pullrequestreview-6508044102) and [PR 589](https://github.com/TryUniCAD/Kit/pull/589#pullrequestreview-6508047805).
+These runs used the existing workflow. They establish parallel hosted jobs. The model steps ran at different times. Ten-way hosted concurrency and the effect of sparse checkout remain unmeasured.
+
+## Planning evidence
 
 The [planning snapshot](../../../Planning/PullRequests.json) keeps previous observations for closed deliveries in [delivery history](../../../Planning/Evidence/DeliveryHistory.json), keyed by PR number.
 The [task register](../../../Planning/Links.json) links earlier verification notes in [reviewer history](../../../Planning/Evidence/ReviewerHistory.json).

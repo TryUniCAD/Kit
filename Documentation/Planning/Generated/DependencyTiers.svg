@@ -385,6 +385,6 @@
 <text x="16" y="4434" fill="#66615b" font-size="10">checking · jdharcourt</text>
 <rect x="610.0" y="4409" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerOpening: Verify opening and mention reviews, immutable fork input, approval independent of merge authority and one bounded pass with medium reasoning for high-risk changes and low otherwise. Confirm on the protected default branch.</title></rect>
 <text x="16" y="4456">ReviewerTenSlots · Prepare ten independent reviewer slots and verify assess…</text>
-<text x="16" y="4470" fill="#66615b" font-size="10">active · jdharcourt</text>
+<text x="16" y="4470" fill="#66615b" font-size="10">checking · jdharcourt</text>
 <rect x="680.0" y="4445" width="62.0" height="22" rx="2" fill="#9b773f"><title>ReviewerTenSlots: Verify ten distinct slot locks and credential selections, keep one-slot recovery, shorten serialized accounting and expose failed assessments after publication. Live capacity needs ten independent verified sessions.</title></rect>
 </g></svg>

@@ -2690,19 +2690,20 @@
     {
       "Id": "ReviewerTenSlots",
       "Name": "Prepare ten independent reviewer slots and verify assessment outcomes",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex a2581163-8975-4676-9c26-fd6977a768dc",
       "Runner": "OpenAI",
       "Area": "Infrastructure",
       "Parent": "ReviewerConcurrency",
       "Dependencies": ["ReviewerConcurrency"],
-      "ExternalResource": "AccountReview environment managed separately by the slot provisioning owner",
+      "ExternalResource": "Protected AccountReview environment",
       "Branch": "feat/review-capacity-ten-20261225-1314",
-      "DeliveryPR": "",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/786",
       "Source": "Documentation/Changes/Review/Runtime/TenReviewSlots.md",
       "Exit": "Verify ten distinct slot locks and credential selections, keep one-slot recovery, shorten serialized accounting and expose failed assessments after publication. Live capacity needs ten independent verified sessions.",
-      "Blocker": "Numbered sessions need renewed sign-in evidence. Project sync lacks read:project."
+      "Blocker": "Current-head review, CI and merge queue pending. GitHub denied native assignment and project access.",
+      "Verification": "19 process and planning checks passed at 7dc70e67e49ef11a2af222b4d4397afc9362d9c8. Three hosted review jobs overlapped at c987608ce0323c24e62552434e93b109dfd39fe1 with capacity ten. See Source for run links."
     }
   ],
   "Dependencies": {
