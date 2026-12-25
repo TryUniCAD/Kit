@@ -22,7 +22,22 @@ KPlaneRefHead = (
     NativeField(
         "Branch",
         "",
-        BodyValue=(NativeField("Fail", "plane wrapper requires its actual datum"),),
+        BodyValue=(
+            NativeField(
+                "Branch",
+                "",
+                BodyValue=(
+                    NativeField("Fail", "plane wrapper requires its actual datum"),
+                ),
+                ModeValue="Expression",
+                ExpressionValue=(
+                    "compare",
+                    ("NotEq",),
+                    ("class_of", ("lookup", ("scope",), ("literal", "f58"))),
+                    ("literal", "moCompFace_c"),
+                ),
+            ),
+        ),
         ModeValue="Expression",
         ExpressionValue=(
             "compare",

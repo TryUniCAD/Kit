@@ -4,6 +4,7 @@ from convert.adapters.solidworks.Archive.Bodies.BodyContext import BodyContext
 from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
 from convert.adapters.solidworks.Archive.Bodies.BranchByFlag import BranchByFlag
 from convert.adapters.solidworks.Archive.Bodies.FieldScope import FieldScope
+from convert.adapters.solidworks.Archive.Bodies.HasItems import HasItems
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 from convert.adapters.solidworks.Archive.Bodies.ReadScopeValue import ReadScopeValue
 from convert.adapters.solidworks.Archive.Expressions.ExprFrame import ExprFrame
@@ -30,6 +31,8 @@ def IsBranchTaken(
         )
     if ModeValue == "Class":
         return NodeValue.ClassValue.NameValue == RuleValue.NameValue
+    if ModeValue == "Items":
+        return HasItems(ScopeValue, RuleValue.NameValue)
     if ModeValue == "Nonzero":
         return ReadScopeValue(ScopeValue, RuleValue.NameValue) != 0
     if ModeValue == "NotEquals":

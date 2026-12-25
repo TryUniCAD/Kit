@@ -12,7 +12,8 @@ def CheckPacked(
     RuleValue: NativeField,
     ItemCount: int,
 ) -> None:
-    if RuleValue.ModeValue == "Empty":
+    IsPlainDisplay = NodeValue.ClassValue.NameValue == "moDisplayDim_c"
+    if RuleValue.ModeValue == "Empty" and not IsPlainDisplay:
         if ItemCount:
             raise BodyUnsupported(
                 "generic native array element grammar is unavailable for nonempty payloads"
@@ -23,9 +24,18 @@ def CheckPacked(
         RuleValue.ModeValue != "Double"
         or WidthValue != 8
         or RuleValue.TypeValue != "f64"
+        or (
+            IsPlainDisplay
+            and (
+                ItemCount != 1
+                or RuleValue.NameValue != "data"
+                or RuleValue.CountValue != "n"
+            )
+        )
         or NodeValue.ClassValue.NameValue
         not in (
             "moDisplayAngularDim_c",
+            "moDisplayDim_c",
             "moDisplayDistanceDim_c",
             "moDisplayRadialDim_c",
         )
