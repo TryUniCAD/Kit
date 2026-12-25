@@ -133,6 +133,11 @@ def altered_controls(args, root):
         found = controls(gate, recipe, api)
         require(found['status'] != 'complete' and found['missing'] == [lost] and found['refused_saves'],
                 f'a lost control was counted as retained: {lost}: ' + json.dumps(found)[:600])
+    gate.kept.clear()
+    seeded = controls(gate, 'mirror-body', api)
+    require(seeded['edits_of_other_features'] and seeded['missing'] == ['one driving edit']
+            and not any('seed_width' in save['save'] for save in seeded['request']['saves']),
+            'an edit of the seed sketch counted as an edit of the mirror: ' + json.dumps(seeded)[:600])
     return recipe, len(trials)
 
 
@@ -153,6 +158,10 @@ def partial_evidence(args, root):
     require(every['kind'] == most['kind'] == 'class_tag' and every['proven'] and not most['proven'],
             'a class tag must be proven by a field in every record, and only then')
     (row, target), = saves(gate, 'cosmetic-thread-blind', 1)[0]
+    held = []
+    marked = {'ranking': {'parts': {'0' * 64: {'split': 'holdout', 'paths': []}}}, 'decision': {'usable_sources': ['0' * 64]}}
+    require(not list(DecisionWorker.live_records(gate, marked['decision'], {}, marked['ranking'], held)) and len(held) == 1,
+            'a usable source marked holdout was skipped without a refusal')
     support = next(f for f in target.part.model.features if f.name == 'SeedFeature')
     matched = (row['sha256'], None, support.object_id, RecordClasses.record(target.part, support.object_id))
     require(target.name == target_name(program_of(row['recipe'])), 'the target record changed')

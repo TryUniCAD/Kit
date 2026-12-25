@@ -117,6 +117,13 @@ def target_name(case):
     return case['options']['program']['operation'].get('feature_name') or 'RecipeFeature'
 
 
+def drives_target(save, case):
+    """An edit of a supporting sketch or plane says nothing about which bytes hold the target's own setting."""
+    if case is None or not save.startswith('edit-'):
+        return False
+    return case['options']['program']['bindings'].get(save.split('-')[1], {}).get('owner') == target_name(case)
+
+
 def find(value, wanted):
     """Yield measured scalars in system units whose key means the same as a documented property."""
     if isinstance(value, dict):
@@ -299,9 +306,11 @@ def compare(gate, recipes, limit):
         refused += held
         if found:
             records[recipe] = [item for _, item in found]
-        used[recipe] = [{'save': gate.save(row), 'role': row['role'], 'sha256': row['sha256']} for row, _ in found]
+        case = program_of(recipe)
+        used[recipe] = [{'save': gate.save(row), 'role': row['role'], 'sha256': row['sha256'], 'drives_target': drives_target(gate.save(row), case)}
+                        for row, _ in found]
     absent = [recipe for recipe in recipes if recipe not in records]
-    edited = {recipe for recipe, rows in used.items() if any(row['save'].startswith('edit-') for row in rows)}
+    edited = {recipe for recipe, rows in used.items() if any(row['drives_target'] for row in rows)}
     selector = ({'kind': None, 'proven': False, 'without_readable_saves': absent} if absent or len(records) < 2
                 else separate(records, readback(gate, recipes), edited))
     return {'selector': selector, 'saves': used, 'refused': refused}
@@ -358,14 +367,15 @@ def controls(gate, recipe, api):
     variants = [v['name'] for v in program['variants']]
     result = {'recipe': recipe, 'native_type': kind, 'target': target_name(case), 'measurement_sha256': pin,
               'program': {'edits': edits, 'variants': variants}, 'retained_saves': kept, 'refused_saves': refused}
-    missing = [name for name, there in (('two baseline saves', set(BASELINES) <= set(kept)), ('one driving edit', any(s.startswith('edit-') for s in kept)),
+    missing = [name for name, there in (('two baseline saves', set(BASELINES) <= set(kept)), ('one driving edit', any(drives_target(s, case) for s in kept)),
                                         ('unit change', UNIT in kept)) if not there]
     result['missing'] = missing
+    result['edits_of_other_features'] = [s for s in kept if s.startswith('edit-') and not drives_target(s, case)]
     if not missing:
         return dict(result, status='complete')
     states, changes, open_ = [{'save': name, 'change': None} for name in BASELINES], [], []
     if 'one driving edit' in missing:
-        owned = next((e for e in edits if e['owner'] == target_name(case)), edits[0] if edits else None)
+        owned = next((e for e in edits if e['owner'] == target_name(case)), None)
         if owned:
             states.append({'save': f"edit-{owned['parameter']}-{owned['value']}", 'change': {'parameter': owned['parameter'], 'value': owned['value']}})
         else:
@@ -444,9 +454,12 @@ def draft(owner, api):
 
 def live_records(gate, decision, gap, ranking, refused):
     import RecordClasses
-    split = {pin for pin, part in ranking['parts'].items() if part.get('split') in ('holdout', 'quarantine')}
-    for pin in sorted(set(decision['usable_sources']) - split):
-        names = (ranking['parts'].get(pin) or {}).get('paths', [])
+    for pin in sorted(set(decision['usable_sources'])):
+        listed = ranking['parts'].get(pin) or {}
+        if listed.get('split') in ('holdout', 'quarantine'):
+            refused.append({'sha256': pin, 'reason': 'the ranking marks it ' + listed['split']})
+            continue
+        names = listed.get('paths', [])
         accepted, held = gate.check([(pin, next((p for p in (locate(name, gate.intake) for name in names) if p is not None), None))])
         refused += held
         for _, path in accepted:
@@ -502,7 +515,7 @@ def decide(gate, records, decision, args, api):
     chosen = sorted({recipe for row in finding['records'] for recipe in row['recipes']})
     unmatched = [row for row in finding['records'] if len(row['recipes']) != 1]
     finding['selected'] = chosen
-    finding['without_an_edited_save'] = sorted(recipe for recipe, items in compared['saves'].items() if not any(row['save'].startswith('edit-') for row in items))
+    finding['without_an_edited_save'] = sorted(recipe for recipe, items in compared['saves'].items() if not any(row['drives_target'] for row in items))
     if unmatched:
         values = sorted({json.dumps(row['value'], sort_keys=True) for row in unmatched})
         outcome = f"{len(unmatched)} of {len(finding['records'])} live record(s) hold {', '.join(values)}, which no candidate recipe authors"

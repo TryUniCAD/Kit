@@ -14,6 +14,8 @@ a model.
   the tag and of the class definition. Otherwise the class stays unresolved.
 - `incomplete_controls` lists the retained saves and writes a request for the missing
   driving edit and unit change. The request is identified by a hash of its content.
+  Only an edit that the target feature itself owns counts as its driving edit. Edits of
+  a supporting sketch or plane are listed under `edits_of_other_features`.
 - `missing_primitive` checks existing recipes and capture programs first. Only when
   nothing fits does it write a draft from documented API calls. A draft leaves
   unknown arguments open and is marked as not run.
@@ -65,7 +67,7 @@ The queue pins the worker, the roster file, the class walk, the API snapshot and
 recipe, capture program and specification under `CaptureTools`. A change to any of them
 repeats these jobs. Other workers still ignore recipe changes.
 
-If any usable part of a gap is refused or missing, the gap waits. It is never decided
+If any usable part of a gap is refused, reserved or missing, the gap waits. It is never decided
 from the remaining parts.
 
 ## Verification
@@ -77,6 +79,7 @@ On Windows with reader `1a79a30326a9d241f4a913b9d3ac23ccf77114a8`:
   draft and feeds six bad roster rows. It also changes, removes and reserves the
   edit, unit and baseline parts of a complete recipe. Each one was reported missing.
   A reader field absent from one record, and one unmatched record in a gap, both stay undecided.
+  A seed sketch edit of `mirror-body` does not count as an edit of the mirror.
   A live record that matches no candidate recipe, or more than one, also leaves the gap undecided.
   So does a gap with one reserved part, and the check lists the files the identity pins.
 - All 16 queued gaps ran through `GapProgress.py` in the live offline queue: 13
