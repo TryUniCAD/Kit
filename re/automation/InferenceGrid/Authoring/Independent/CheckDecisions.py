@@ -207,27 +207,34 @@ def pinned_tools(root):
     require(not missing, 'the job identity leaves out: ' + ', '.join(sorted(missing)))
     folder = root / 'pinned'
     folder.mkdir()
-    save, roster, states = folder / 'recipe-solidworks-baseline-a.SLDPRT', folder / 'Manifest.json', []
-    write(roster, {'roster': [{'file': str(save), 'sha256': '0' * 64}]})
-    for raw in (None, b'first', b'other bytes'):
-        if raw:
-            save.write_bytes(raw)
-        states.append(GapIntake.dependencies([str(WORKER), '--captures', str(roster)]))
-    save.unlink()
-    states.append(GapIntake.dependencies([str(WORKER), '--captures', str(roster)]))
-    require(len(set(states)) == 3 and states[0] == states[3], 'a retained save appeared, changed or went away without new work')
-    for item in (save, save.with_name('measurements.json')):
+    save, beside, roster = folder / 'recipe-solidworks-baseline-a.SLDPRT', folder / 'measurements.json', folder / 'Manifest.json'
+    row = {'file': str(save), 'sha256': sha256(b'first').hexdigest(), 'measurement': sha256(b'first').hexdigest(), 'recipe': 'recipe',
+           'scope': 'parent_audit', 'role': 'baseline'}
+    write(roster, {'training_only': True, 'qualification': False, 'roster': [row]})
+    state = lambda worker=WORKER: GapIntake.dependencies([str(worker), '--captures', str(roster)])
+    empty, other = state(), state(HERE / 'RetainedWorker.py')
+    for item in (save, beside):
         item.write_bytes(b'first')
-        time, before = item.stat().st_mtime_ns, GapIntake.dependencies([str(WORKER), '--captures', str(roster)])
+        time, before = item.stat().st_mtime_ns, state()
+        require(before != empty, f'{item.name} appeared without new work')
         item.write_bytes(b'other')
         os.utime(item, ns=(time, time))
-        require(item.stat().st_mtime_ns == time and before != GapIntake.dependencies([str(WORKER), '--captures', str(roster)]),
-                f'{item.name} was replaced with the same size and time without new work')
+        require(item.stat().st_mtime_ns == time and before != state(), f'{item.name} was replaced with the same size and time without new work')
+        require(other == state(HERE / 'RetainedWorker.py'), 'a retained save repeated the work of another worker')
         item.unlink()
-    other = [GapIntake.dependencies([str(HERE / 'RetainedWorker.py'), '--captures', str(roster)])]
-    save.write_bytes(b'first')
-    other.append(GapIntake.dependencies([str(HERE / 'RetainedWorker.py'), '--captures', str(roster)]))
-    require(other[0] == other[1], 'a retained save repeated the work of another worker')
+        require(state() == empty, f'{item.name} went away without new work')
+    opened = []
+    sys.addaudithook(lambda event, arguments: opened.append(str(arguments[0])) if event == 'open' else None)
+    for item in (save, beside):
+        item.write_bytes(b'first')
+    state()
+    require({str(save), str(beside)} <= set(opened), 'the open of an admitted save was not seen')
+    held = next(iter(Captures(None, None, []).reserved['hashes']))
+    for refused in (dict(row, recipe='revolve-thin'), dict(row, sha256=held)):
+        write(roster, {'training_only': True, 'qualification': False, 'roster': [refused]})
+        opened.clear()
+        state()
+        require(opened and not {str(save), str(beside)} & set(opened), 'the job identity opened a refused save')
     return len(names)
 
 

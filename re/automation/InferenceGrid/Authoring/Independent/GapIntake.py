@@ -107,23 +107,15 @@ def named_files(path, raw):
 
 
 def retained(arguments):
-    """Hash every save a capture roster lists, so a save that appears, changes or goes away is new work."""
-    listed = {}
-    intake = next((Path(value) for flag, value in zip(arguments, arguments[1:]) if flag == '--intake'), None)
-    for flag, value in zip(arguments, arguments[1:]):
-        if flag != '--captures':
-            continue
-        try:
-            rows = [(Path(row['file']), row['sha256']) for row in json.loads(Path(value).read_bytes())['roster']]
-        except (OSError, ValueError, KeyError, TypeError):
-            continue
-        for path, pin in rows:
-            for item in (path, path.with_name('measurements.json'), *([intake / 'Parts' / (pin + path.suffix)] if intake else [])):
-                try:
-                    listed[item] = sha256(item.read_bytes()).hexdigest()
-                except OSError:
-                    listed[item] = None
-    return listed
+    """State every save a capture roster lists as the worker would read it, so a save that appears, changes or goes away is new work."""
+    # The worker's own gate refuses reserved saves before any open. That module imports this one.
+    from DecisionWorker import FAILURES, Captures
+    named = {name: [Path(v) for flag, v in zip(arguments, arguments[1:]) if flag == name] for name in ('--captures', '--intake', '--exposure-store')}
+    try:
+        gate = Captures(*(next(iter(named[name]), None) for name in ('--exposure-store', '--intake')), named['--captures'])
+        return digest(gate.states())
+    except FAILURES as error:
+        return str(error)
 
 
 def dependencies(arguments):
@@ -150,7 +142,7 @@ def dependencies(arguments):
             for tool in (tools / 'FeatureRecipeSpecs.json', tools / 'PairSpecs.json', *(tools / 'CaptureTools').rglob('*')):
                 if tool.suffix in ('.py', '.cs', '.json') and tool.is_file():
                     found[tool] = sha256(tool.read_bytes()).hexdigest()
-            found.update(retained(arguments))
+            found[Path('retained saves')] = retained(arguments)
         near = (next((f / name for f in (path.parent, HERE, ROOT) if (f / name).is_file()), None) for name in names)
         waiting += [p for p in near if p is not None and p.name not in QUEUE and (p.suffix == '.json' or p.parent in (path.parent, HERE))]
     return digest(sorted([p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p), pin] for p, pin in found.items()))

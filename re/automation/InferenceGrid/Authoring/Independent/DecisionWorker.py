@@ -55,12 +55,16 @@ class Captures(Gate):
     def save(row):
         return Path(row['file']).stem.removeprefix(row['recipe'] + '-solidworks-')
 
+    def permitted(self, row):
+        """Refuse a reserved save by its names and recorded hash, before any file beside it is opened."""
+        require(not NAMES.search(row['recipe']) and not NAMES.search(row['file']), 'path names a reserved set')
+        require(not TypedStops.excluded(row['file'], self.reserved), 'corpus marks it holdout or quarantine')
+        self.admit_pin(row['sha256'])
+
     def capture(self, row):
         """Return the verified bytes of one roster save. Every name and hash check precedes the open."""
+        self.permitted(row)
         path, pin = Path(row['file']), row['sha256']
-        require(not NAMES.search(row['recipe']) and not NAMES.search(str(path)), 'path names a reserved set')
-        require(not TypedStops.excluded(path, self.reserved), 'corpus marks it holdout or quarantine')
-        self.admit_pin(pin)
         copy = self.intake / 'Parts' / (pin + '.SLDPRT') if self.intake else None
         if copy is not None and copy.is_file():
             self.admit(pin, copy)
@@ -92,14 +96,32 @@ class Captures(Gate):
     def measured(self, recipe):
         """Return the healthy feature types and measured values recorded beside the first save of a recipe."""
         for row in self.rows.get(recipe, ()):
-            if NAMES.search(recipe) or NAMES.search(row['file']):
-                continue
-            path = Path(row['file']).with_name('measurements.json')
-            if path.is_file():
-                raw = path.read_bytes()
-                if TypedStops.digest(raw) == row['measurement']:
-                    return json.loads(raw), row['measurement']
+            raw = self.measurement(row)
+            if raw is not None:
+                return json.loads(raw), row['measurement']
         return None, None
+
+    def measurement(self, row):
+        """Return the verified measurements recorded beside one save, or None."""
+        try:
+            self.permitted(row)
+            raw = Path(row['file']).with_name('measurements.json').read_bytes()
+        except (OSError, ValueError, RuntimeError):
+            return None
+        return raw if TypedStops.digest(raw) == row['measurement'] else None
+
+    def states(self):
+        """State what this gate gives a decision for every listed save. Verified bytes are already named by the roster hash."""
+        found = []
+        for recipe, rows in sorted(self.rows.items()):
+            for row in rows:
+                try:
+                    self.capture(row)
+                    refusal = None
+                except FAILURES as error:
+                    refusal = str(error)
+                found.append([recipe, row['file'], row['sha256'], refusal, self.measurement(row) is not None])
+        return found
 
 
 def program_of(recipe):
