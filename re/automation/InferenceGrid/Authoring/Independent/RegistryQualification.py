@@ -480,6 +480,10 @@ def NextExperiments(db, scope, requests, held):
         rows = [(Label(name), role, case) for role, case in request["cases"].items() if (Label(name), role) not in charged]
         if not rows or Label(name) in held:
             continue
+        holds = sorted({case["recipe"] for case in request["cases"].values()} & held.keys())
+        if holds:
+            request["waiting"] = "the registry holds " + ", ".join(holds)
+            continue
         if len(rows) > remaining:
             request["waiting"] = f"the experiment needs {len(rows)} captures and {max(remaining, 0)} are left"
             continue

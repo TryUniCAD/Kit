@@ -23,6 +23,8 @@ never raises it.
   other capture tools, if a case differs from its hash, or if it names a reserved or
   held recipe.
 - A request that needs more cases than are left waits as a whole.
+- A request waits as a whole while the current run holds one of its recipes after a
+  failure.
 - Requests are read again before each batch, so a withdrawn request starts no new one.
 - The learner does not evaluate these captures and no repair ticket is made for them.
   A rejected case is not tried again.
