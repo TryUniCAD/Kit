@@ -44,7 +44,7 @@ def HasEdges(
     SavedEdges = {
         frozenset((Markers[Start].coordinates_mm, Markers[EndValue].coordinates_mm))
         for Start, EndValue in Pairs
-        if max(Start, EndValue) < len(Markers)
+        if 0 <= min(Start, EndValue) and max(Start, EndValue) < len(Markers)
     }
     return all(
         frozenset((Corner, Corners[Index - 1])) in SavedEdges
@@ -145,7 +145,7 @@ def BindSpatial(
             Markers.append(Replace(Marker, semantic="helper", endpoint_indices=None))
             continue
         Start, EndValue = Marker.endpoint_indices
-        if max(Start, EndValue) >= len(Metres):
+        if min(Start, EndValue) < 0 or max(Start, EndValue) >= len(Metres):
             raise ValueError("the spatial line ends outside its point table")
         Markers.append(Replace(Marker, SpatialEnds=(Metres[Start], Metres[EndValue])))
     return Replace(Sketch, markers=tuple(Markers), profiles=())
