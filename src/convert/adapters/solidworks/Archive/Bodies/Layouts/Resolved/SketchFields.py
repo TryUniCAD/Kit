@@ -83,7 +83,13 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "parabolas",
                 "i32",
-                BodyValue=(NativeField("Fail", "alternate sgSketch parabolas"),),
+                BodyValue=SavedBodyRules(
+                    (
+                        NativeField("Scalar", "flags", "u16"),
+                        NativeField("Embed", "parabola", "sgParabola"),
+                    ),
+                    (NativeField("Fail", "alternate sgSketch parabolas"),),
+                ),
                 CountValue="nparabolas",
                 ModeValue="Positive",
             ),
@@ -99,7 +105,10 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "planes",
                 "i32",
-                BodyValue=(NativeField("Fail", "alternate sgSketch planes"),),
+                BodyValue=SavedBodyRules(
+                    (NativeField("Embed", "plane", "sg3DPlane"),),
+                    (NativeField("Fail", "alternate sgSketch planes"),),
+                ),
                 CountValue="nplanes",
                 ModeValue="Positive",
             ),
@@ -700,8 +709,9 @@ KSketchFields = MappingProxyType(
                 "Branch",
                 "",
                 BodyValue=(NativeField("Embed", "pos", "mgPoint_c.restore2D"),),
-                OtherValue=(
-                    NativeField("Fail", "alternate sk.sgPoint.FUN_4c58f910 Branch"),
+                OtherValue=SavedBodyRules(
+                    (NativeField("Embed", "pos", "mgPoint_c.restore"),),
+                    (NativeField("Fail", "alternate sk.sgPoint.FUN_4c58f910 Branch"),),
                 ),
                 ModeValue="Expression",
                 ExpressionValue=(
@@ -749,9 +759,15 @@ KSketchFields = MappingProxyType(
                             NativeField("Embed", "p1", "mgPoint_c.restore2D"),
                             NativeField("Embed", "p2", "mgPoint_c.restore2D"),
                         ),
-                        OtherValue=(
-                            NativeField(
-                                "Fail", "alternate sk.sgPoint.FUN_4c58f910 Branch"
+                        OtherValue=SavedBodyRules(
+                            (
+                                NativeField("Embed", "p1", "mgPoint_c.restore"),
+                                NativeField("Embed", "p2", "mgPoint_c.restore"),
+                            ),
+                            (
+                                NativeField(
+                                    "Fail", "alternate sk.sgPoint.FUN_4c58f910 Branch"
+                                ),
                             ),
                         ),
                         ModeValue="Expression",
@@ -902,8 +918,9 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "log_g3",
                 "u16",
-                BodyValue=(
-                    NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 log_g3"),
+                BodyValue=SavedBodyRules(
+                    (NativeField("Embed", "d", "sgLogG3Dim"),),
+                    (NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 log_g3"),),
                 ),
                 CountValue="nlog3",
             ),
@@ -942,9 +959,12 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "circular_patterns",
                 "u16",
-                BodyValue=(
-                    NativeField(
-                        "Fail", "alternate sk.sgSketch.FUN_4c5a0f00 circular_patterns"
+                BodyValue=SavedBodyRules(
+                    (NativeField("Embed", "d", "sgCircularPattern"),),
+                    (
+                        NativeField(
+                            "Fail", "alternate sk.sgSketch.FUN_4c5a0f00 circular_patterns"
+                        ),
                     ),
                 ),
                 CountValue="ncircpatt",
@@ -953,9 +973,12 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "circular_patt_cons",
                 "u16",
-                BodyValue=(
-                    NativeField(
-                        "Fail", "alternate sk.sgSketch.FUN_4c5a0f00 circular_patt_cons"
+                BodyValue=SavedBodyRules(
+                    (NativeField("Embed", "d", "sgCircularPattCon"),),
+                    (
+                        NativeField(
+                            "Fail", "alternate sk.sgSketch.FUN_4c5a0f00 circular_patt_cons"
+                        ),
                     ),
                 ),
                 CountValue="ncirccon",
