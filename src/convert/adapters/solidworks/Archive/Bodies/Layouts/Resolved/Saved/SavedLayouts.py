@@ -68,6 +68,12 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.Bo
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.FaceFields import (
     KFaceFields,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.PlaneFields import (
+    KPlaneFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.SheetFields import (
+    KSheetFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.StartFields import (
     KStartFields,
 )
@@ -114,6 +120,8 @@ KSavedLayouts = MappingProxyType(
         **KToolFields,
         **KFaceFields,
         **KBodyCopyFields,
+        **KPlaneFields,
+        **KSheetFields,
         **KSurfaceIdFields,
     }
 )

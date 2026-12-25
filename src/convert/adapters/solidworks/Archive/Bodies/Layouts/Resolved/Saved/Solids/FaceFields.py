@@ -54,6 +54,12 @@ KFaceFields = MappingProxyType(
             ),
             NativeField("Scalar", "f8f0", "u8"),
         ),
+        "moDelFaceData_c": (
+            NativeField("Embed", "f08", "suObArray.serializePtr"),
+            NativeField("Embed", "f10", "suObArray.serializePtr"),
+            NativeField("Embed", "f18", "suObArray.serializePtr"),
+            NativeField("Scalar", "f20", "i32"),
+        ),
         "moDelFace_c": (
             NativeField("Base", "moBodyFeature_c"),
             NativeField("Embed", "f850", "suObArray.serializePtr"),
