@@ -2563,7 +2563,7 @@ def AxisCoordinates(
     )
 
 
-# entered curve points define the curve, so their coordinates are driving values
+# entered curve points define the curve so their coordinates are driving values
 def PointParameters(Feature: NativeFeature) -> tuple[Param, ...]:
     if Feature.EnteredPoints is None:
         return ()
@@ -4146,7 +4146,7 @@ def BodyRefOffsets(
     return Handles, StampAt
 
 
-# copied reference runs and ordered creation stamps preserve their earlier feature ownership
+# copied runs and ordered stamps in whole seconds preserve ownership even when two features share a second
 def BodyRefs(
     RawData: bytes,
     Orders: Mapping[int, int],
@@ -4186,7 +4186,6 @@ def BodyRefs(
         for OwnerId, Value in Stamps.items()
         if len(Value) == 1
     )
-    # stamps count whole seconds so features made in one second share a stamp
     if all(LeftStamp[1] <= Right[1] for LeftStamp, Right in zip(Single, Single[1:])):
         Found.extend(OwnerId for _, _, OwnerId in Single)
     return [
@@ -4432,8 +4431,7 @@ def Timeline(
         ParamIds += tuple(
             ParamId(Feature.object_id, AxisName)
             for AxisName, _, _ in AxisCoordinates(Feature)
-        )
-        ParamIds += tuple(PointValue.id for PointValue in PointParameters(Feature))
+        ) + tuple(PointValue.id for PointValue in PointParameters(Feature))
         Attributes, OperationValue, Selected, PreviousOperation = TimelineStatus(
             Feature, Operation, SelectionIds, SketchById, PreviousOperation
         )

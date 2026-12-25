@@ -70,8 +70,7 @@ def HasLooseShapes(Sketch: NativeSketch, Features: Sequence[NativeFeature]) -> b
     ]
     return (
         any(
-            Profile.kind == "rectangle"
-            and not HasEdges(Profile, Sketch.markers, Pairs)
+            Profile.kind == "rectangle" and not HasEdges(Profile, Sketch.markers, Pairs)
             for Profile in Sketch.profiles
         )
         or any(IsParabola(Marker) for Marker in Sketch.markers)
@@ -174,7 +173,11 @@ def BindShapes(Sketch: NativeSketch, Fields: Mapping[str, object]) -> NativeSket
         markers=(
             *Sketch.markers[: len(Points)],
             *(
-                Replace(Marker, semantic=NameValue) if NameValue == "parabola" else Marker
+                (
+                    Replace(Marker, semantic=NameValue)
+                    if NameValue == "parabola"
+                    else Marker
+                )
                 for Marker, (NameValue, _) in zip(Sketch.markers[len(Points) :], Curves)
             ),
         ),

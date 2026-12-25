@@ -68,6 +68,12 @@ KRefWrapperTailFields = (
     NativeField("Scalar", "f38", "i32"),
 )
 
+# a saved sketch may anchor to a sketch entity or to the face it was drawn on
+KAnchorSelections = (
+    "sequence",
+    (("literal", "moCompFace_c"), ("literal", "moCompSketchEntHandle_c")),
+)
+
 # the wrapper accepts only a typed sketch or face selection
 KRefWrapperHead = NativeField(
     "Branch",
@@ -89,13 +95,7 @@ KRefWrapperHead = NativeField(
                 "compare",
                 ("NotIn",),
                 ("class_of", ("lookup", ("scope",), ("literal", "f58"))),
-                (
-                    "sequence",
-                    (
-                        ("literal", "moCompFace_c"),
-                        ("literal", "moCompSketchEntHandle_c"),
-                    ),
-                ),
+                KAnchorSelections,
             ),
         ),
     ),

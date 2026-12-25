@@ -125,7 +125,9 @@ def WithSketchRefs(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         or HasLooseShapes(Sketch, Model.features)
         or HasRepeats(Sketch)
         for Sketch in Model.sketches
-    ) and not any(Feature.class_name == "moCurveInFile_c" for Feature in Model.features):
+    ) and not any(
+        Feature.class_name == "moCurveInFile_c" for Feature in Model.features
+    ):
         return Model
     NodesMut: dict[str, list[ArchiveNode]] = {
         "moCurveInFile_c": [],

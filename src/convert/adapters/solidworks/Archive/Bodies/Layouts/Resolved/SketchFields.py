@@ -963,7 +963,8 @@ KSketchFields = MappingProxyType(
                     (NativeField("Embed", "d", "sgCircularPattern"),),
                     (
                         NativeField(
-                            "Fail", "alternate sk.sgSketch.FUN_4c5a0f00 circular_patterns"
+                            "Fail",
+                            "alternate sk.sgSketch.FUN_4c5a0f00 circular_patterns",
                         ),
                     ),
                 ),
@@ -977,7 +978,8 @@ KSketchFields = MappingProxyType(
                     (NativeField("Embed", "d", "sgCircularPattCon"),),
                     (
                         NativeField(
-                            "Fail", "alternate sk.sgSketch.FUN_4c5a0f00 circular_patt_cons"
+                            "Fail",
+                            "alternate sk.sgSketch.FUN_4c5a0f00 circular_patt_cons",
                         ),
                     ),
                 ),
