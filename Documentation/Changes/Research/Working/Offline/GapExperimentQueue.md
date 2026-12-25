@@ -59,7 +59,7 @@ The registry must run a revision that reads the queue and must have its own
 `CheckExperimentQueue.py` runs the real queue and the real registry intake in
 temporary folders on Windows, with a stand-in for the native batch. It covers
 disabled, over budget, refused, killed twice, repeated, held files, stale, and 12
-kinds of bad result.
+kinds of bad result, plus a reservation made after the capture.
 
 A dry run on a copy of the live gaps gave one request for three waiting gaps. A
 replay with retained registry saves of `curve-helix` and `curve-spiral` went through

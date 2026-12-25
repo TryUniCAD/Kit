@@ -206,6 +206,7 @@ def switched_off(base, args):
 def over_budget(base, args):
     root = base / 'poor'
     drain(fixture(root, args, 3, reports=REPORTS[:1]))
+    drain(root / 'Gap.json')
     require(queue(root)['1']['state'] == 'over_budget' and not requests(root), 'the budget was passed')
     return 'over budget: ' + queue(root)['1']['reason']
 
@@ -340,11 +341,14 @@ def returned(root, args, ok):
         print(f'  {label}: {reason[:170]}')
         for path, raw in saved.items():
             path.write_bytes(raw)
+    write(root / 'Reserved.json', ['parabola-focus-7', 'curve-spiral'])
+    require(name not in ExperimentQueue.collect(read(config)) and not (root / 'queue/Returned').exists(), 'captures of a newly reserved recipe were returned')
+    write(root / 'Reserved.json', ['parabola-focus-7'])
     edited.write_bytes(b'other bytes')
     drain(config)
     require(queue(root)['1']['state'] == 'result_refused' and len(runs(root)) == 5, 'the gap was repeated with refused captures')
     edited.write_bytes(saved[edited])
-    ok(f'{len(trials)} bad, partial or mismatched results were refused with a reason, and the gap was not retried')
+    ok(f'{len(trials)} bad, partial or mismatched results were refused with a reason, captures of a newly reserved recipe were not returned, and the gap was not retried')
 
     opened = []
     reserved = {str(path).lower() for path in (root / 'registry/Batches').rglob('*.SLDPRT') if read(path.with_name('measurements.json'))['configured_case']['parameters']

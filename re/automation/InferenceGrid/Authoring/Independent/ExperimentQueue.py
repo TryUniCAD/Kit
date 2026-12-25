@@ -278,6 +278,12 @@ def roster(request, status, registry):
     return rows
 
 
+def pins_of(chosen):
+    tools = subprocess.run(['git', '-C', chosen['registry']['root'], 'rev-parse', chosen['registry']['revision'] + ':' + TOOLS],
+                           capture_output=True, text=True, check=True).stdout.strip()
+    return {'capture_tools': tools, 'designer_sha256': sha256(content(__file__)).hexdigest(), 'reserved_sha256': sha256(content(chosen['reserved'])).hexdigest()}
+
+
 def collect(cfg):
     """Turn verified registry results into a training roster for the exact gap state that asked for them."""
     from GapProgress import atomic
@@ -285,11 +291,13 @@ def collect(cfg):
     if chosen is None:
         return outcomes
     queue, registry = Path(chosen['queue']), Path(chosen['registry']['output'])
-    back = returned(cfg)
+    back, pins = returned(cfg), pins_of(chosen)
     for name, request in records(queue / 'Requests').items():
         path = registry / 'Experiments' / (name + '.json')
         if request['root'] in back:
             outcomes[name] = 'returned', 'the verified training saves are part of the gap record'
+            continue
+        if any(request[k] != v for k, v in pins.items()):
             continue
         if not path.is_file():
             outcomes[name] = 'queued', 'the registry has not reported on this request'
@@ -327,9 +335,7 @@ def advance(config_path, report, outcomes, checkpoint=None):
         previous = {row['root']: row for row in json.loads(content(queue / 'Queue.json'))['gaps']}
     except (FileNotFoundError, json.JSONDecodeError):
         previous = {}
-    tools = subprocess.run(['git', '-C', chosen['registry']['root'], 'rev-parse', chosen['registry']['revision'] + ':' + TOOLS],
-                           capture_output=True, text=True, check=True).stdout.strip()
-    pins = {'capture_tools': tools, 'designer_sha256': sha256(content(__file__)).hexdigest(), 'reserved_sha256': sha256(content(chosen['reserved'])).hexdigest()}
+    pins = pins_of(chosen)
     requests, waiting = records(queue / 'Requests'), {row['id']: row for row in report['blocked'] if row['state'] == 'waiting_evidence'}
     keep, rows, fresh = set(), [], []
     for item in items:
@@ -368,18 +374,21 @@ def advance(config_path, report, outcomes, checkpoint=None):
     used = sum(requests[name]['planned_captures'] for name in keep)
     for name, request in records(queue / 'Stale').items():
         path = registry / 'Experiments' / (name + '.json')
-        if path.is_file():
+        if name not in keep and path.is_file():
             used += len(json.loads(content(path)).get('roles', {}))
     for row, evidence, basis in fresh:
+        left, known = chosen['capture_budget'] - used, previous.get(row['root'], {})
+        if known.get('basis') == row['basis'] and known.get('planned', 0) > left:
+            row.update({k: known[k] for k in ('state', 'planned')}, reason=short(known['planned'], left, chosen))
+            continue
         try:
             decision = json.loads(pinned(evidence['path'], evidence['sha256']))
             request = design(chosen, decision, explanations(decision), basis)
         except (Refused, KeyError, TypeError) as error:
             row.update(state='refused', reason=str(error) if isinstance(error, Refused) else 'malformed decision report: ' + repr(error))
             continue
-        left = chosen['capture_budget'] - used
         if request['planned_captures'] > left:
-            row.update(state='over_budget', reason=f"the experiment needs {request['planned_captures']} captures and {max(left, 0)} of {chosen['capture_budget']} are left")
+            row.update(state='over_budget', planned=request['planned_captures'], reason=short(request['planned_captures'], left, chosen))
             continue
         if checkpoint:
             checkpoint('design')
@@ -391,6 +400,10 @@ def advance(config_path, report, outcomes, checkpoint=None):
     atomic(queue / 'Queue.json', {'schema_version': 1, 'capture_budget': chosen['capture_budget'], 'captures_planned': used, 'gaps': rows,
                                   'capture_authorized': False, 'native_acceptance': 'not_established'})
     return rows
+
+
+def short(planned, left, chosen):
+    return f"the experiment needs {planned} captures and {max(left, 0)} of {chosen['capture_budget']} are left"
 
 
 def move(source, target):
