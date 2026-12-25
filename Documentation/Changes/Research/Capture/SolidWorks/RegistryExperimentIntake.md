@@ -26,6 +26,8 @@ never raises it.
 - A request waits as a whole while the current run holds one of its recipes after a
   failure.
 - Requests are read again before each batch, so a withdrawn request starts no new one.
+- A withdrawn request gets the state `withdrawn` and the number of cases it was charged
+  for. The queue needs this number before it can give the rest of the budget away.
 - The learner does not evaluate these captures and no repair ticket is made for them.
   A rejected case is not tried again.
 - `Experiments/<request>.json` reports the state, and for each case its receipt hash

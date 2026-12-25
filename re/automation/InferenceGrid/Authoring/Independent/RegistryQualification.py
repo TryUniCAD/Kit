@@ -518,16 +518,33 @@ def ReportExperiments(scope, requests, held):
             state, reason = "held", held[Label(name)]
         else:
             state, reason = "pending", request.get("waiting", "waiting for a capture batch")
-        report = dict(request=name, state=state, reason=reason, roles=roles, revision=scope["revision"],
-                      capture_tools=scope["tools"], native_acceptance="not_established")
-        path = scope["output"] / "Experiments" / (name + ".json")
-        path.parent.mkdir(exist_ok=True)
-        try:
-            if not path.exists() or json.loads(ReadShared(path)) != report:
-                Publish(path, report)
-        except PermissionError as exc:
-            # The next round or owner start publishes it again.
-            print(f"Experiment report delayed: {exc}", file=sys.stderr, flush=True)
+        PublishExperiment(scope, name, state, reason, roles=roles)
+
+
+def PublishExperiment(scope, name, state, reason, **facts):
+    report = dict(request=name, state=state, reason=reason, revision=scope["revision"],
+                  capture_tools=scope["tools"], native_acceptance="not_established", **facts)
+    path = scope["output"] / "Experiments" / (name + ".json")
+    path.parent.mkdir(exist_ok=True)
+    try:
+        if not path.exists() or json.loads(ReadShared(path)) != report:
+            Publish(path, report)
+    except PermissionError as exc:
+        # The next round or owner start publishes it again.
+        print(f"Experiment report delayed: {exc}", file=sys.stderr, flush=True)
+
+
+# no batch runs here, so the ledger holds every capture that a withdrawn request will ever use
+def ReportWithdrawn(db, scope, requests):
+    settings = scope["settings"].get("experiments")
+    if settings is None:
+        return
+    queue = Path(settings["queue"])
+    for path in sorted((queue / "Stale").glob("*.json")):
+        if not EXPERIMENT.fullmatch(path.stem) or path.stem in requests or (queue / "Requests" / path.name).exists():
+            continue
+        charged, = db.execute("select count(*) from charge where recipe=?", (Label(path.stem),)).fetchone()
+        PublishExperiment(scope, path.stem, "withdrawn", "the queue withdrew this request", roles={}, charged=charged)
 
 
 def AwaitCapacity(scope, batch, stop):
@@ -1500,6 +1517,7 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
             experiments = Experiments(scope)
             batch = Next(db, scope, plans, held) or NextExperiments(db, scope, experiments, held)
             ReportExperiments(scope, experiments, held)
+            ReportWithdrawn(db, scope, experiments)
             if not batch:
                 break
             Check(scope)
