@@ -33,7 +33,7 @@ A setting is either a length within a range or one of a few legal values. Length
 
 The checker requires the driven value, its owner and the display unit in every save, and the geometry that the value predicts. For every recipe with an edit it also requires the same feature names, types, order and suppression in the edited, restored and reopened readings. Only the flat pattern sketch folder may change its position, because SOLIDWORKS moves it between rebuilds.
 
-A face fill that stops working in a SOLIDWORKS process now repeats the phase in a fresh one. See [the gotcha](../../../../Gotchas/Research/Workers/SolidWorks/FaceFillStopsWorking.md).
+A face fill that stops working in a SOLIDWORKS process now repeats the phase in a fresh one. See [the gotcha](../../../../Gotchas/Research/Workers/SolidWorks/Operations/FaceFillStopsWorking.md).
 
 ## Capturing them in the live registry
 
@@ -43,7 +43,13 @@ The compiled cases of all twenty-nine recipes changed, so their earlier readings
 
 ## Verification
 
-VERIFICATION
+The owner capture route ran in SOLIDWORKS 34.4.1 on source copies of this branch, outside the live registry.
+
+- All twenty-nine recipes passed with their edit, inch, restored and reopened saves. The five recipes with new planned cases ran at one validation set of dimensions in the final round.
+- Seven unrelated recipes passed as controls: `sm-hem-open`, `sk-fillet`, `pattern-fill-perforation`, `move-face`, `surface-filled`, `boundary-boss` and `copy-body`.
+- One injected face fill failure was repeated in a fresh process, and `delete-face` then passed. Two processes in the final rounds exited by themselves and were also repeated.
+- Retained live measurements of the recipes that did not change give the same verdict with the old and new checkers.
+- Altered copies of the new readings, such as a wrong edited value, unit or feature tree, were all rejected.
 
 The evidence is local qualification output. It is not a production writer claim or an owner qualification.
 
