@@ -27,6 +27,9 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedCurv
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedDatumFields import (
     KSavedDatumFields,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedExtrudeFields import (
+    KSavedExtrudeFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedFaceFields import (
     KSavedFaceFields,
 )
@@ -37,6 +40,12 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SharedLay
     KSharedLayouts,
     KSharedSchemas,
     KSharedVirtuals,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidSchemas import (
+    KSolidSchemas,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidVirtuals import (
+    KSolidVirtuals,
 )
 
 # cached notes and historical marks retain a distinct saved owner
@@ -53,6 +62,7 @@ KSavedLayouts = MappingProxyType(
         **KDatumRefFields,
         **KSavedDatumFields,
         **KSavedCurveFields,
+        **KSavedExtrudeFields,
     }
 )
 
@@ -63,6 +73,7 @@ KSavedSchemas = MappingProxyType(
         **KHoleSchemas,
         **KDatumSchemas,
         **KCurveSchemas,
+        **KSolidSchemas,
     }
 )
 
@@ -73,5 +84,6 @@ KSavedVirtuals = MappingProxyType(
         **KHoleVirtuals,
         **KDatumVirtuals,
         **KCurveVirtuals,
+        **KSolidVirtuals,
     }
 )
