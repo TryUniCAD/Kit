@@ -35,6 +35,8 @@ def CheckPacked(
         or NodeValue.ClassValue.NameValue
         not in (
             "moDisplayAngularDim_c",
+            "moDisplayCircularPattCntDim_c",
+            "moDisplayArcLengthDim_c",
             "moDisplayDim_c",
             "moDisplayDistanceDim_c",
             "moDisplayRadialDim_c",

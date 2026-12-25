@@ -14,6 +14,9 @@ from convert.adapters.solidworks.Core.TypedResolved.ReadNativeLink import ReadNa
 from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindArcSize import (
     BindArcSize,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindCurvePoints import (
+    BindCurvePoints,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindOuterPoint import (
     BindOuterPoint,
     SketchNode,
@@ -21,6 +24,14 @@ from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindOuterPoint impo
 from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindPatterns import (
     KPatternMark,
     BindPatterns,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindRelations import (
+    BindRelations,
+    HasRepeats,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindShapes import (
+    BindShapes,
+    HasLooseShapes,
 )
 
 
@@ -99,13 +110,45 @@ def BindSketch(
         return Sketch
 
 
+# a sketch whose markers and tables disagree keeps the scanned shapes
+def WithShapes(
+    Sketch: NativeSketch, Model: NativeModel, Tables: Sequence[ArchiveNode]
+) -> NativeSketch:
+    if not HasLooseShapes(Sketch, Model.features):
+        return Sketch
+    try:
+        return BindShapes(Sketch, SketchNode(Tables, Sketch).FieldsValue)
+    except (TypeError, ValueError):
+        return Sketch
+
+
+# relations that cannot all be named leave the sketch without a relation list
+def WithRelations(Sketch: NativeSketch, Tables: Sequence[ArchiveNode]) -> NativeSketch:
+    if not HasRepeats(Sketch):
+        return Sketch
+    try:
+        return BindRelations(Sketch, SketchNode(Tables, Sketch).FieldsValue)
+    except (TypeError, ValueError):
+        return Sketch
+
+
 # a later unsupported class cannot change a sketch table that already ended at its own boundary
 def WithSketchRefs(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
     if not any(
-        HasLooseRefs(Sketch) or HasPattern(Sketch, Archive) for Sketch in Model.sketches
+        HasLooseRefs(Sketch)
+        or HasLooseShapes(Sketch, Model.features)
+        or HasRepeats(Sketch)
+        or HasPattern(Sketch, Archive)
+        for Sketch in Model.sketches
+    ) and not any(
+        Feature.class_name == "moCurveInFile_c" for Feature in Model.features
     ):
         return Model
-    NodesMut: dict[str, list[ArchiveNode]] = {"sgCircleDim": [], "sgSketch": []}
+    NodesMut: dict[str, list[ArchiveNode]] = {
+        "moCurveInFile_c": [],
+        "sgCircleDim": [],
+        "sgSketch": [],
+    }
     try:
         _ = ReadNativeLink(
             Archive,
@@ -120,12 +163,28 @@ def WithSketchRefs(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
     Tables = NodesMut["sgSketch"]
     return Replace(
         Model,
+        features=tuple(
+            BindCurvePoints(Feature, NodesMut["moCurveInFile_c"])
+            for Feature in Model.features
+        ),
         sketches=tuple(
             BindPatterns(
-                (
-                    BindSketch(Sketch, Model, Tables, NodesMut["sgCircleDim"])
-                    if HasLooseRefs(Sketch)
-                    else Sketch
+                WithRelations(
+                    WithShapes(
+                        (
+                            BindSketch(
+                                Sketch,
+                                Model,
+                                Tables,
+                                NodesMut["sgCircleDim"],
+                            )
+                            if HasLooseRefs(Sketch)
+                            else Sketch
+                        ),
+                        Model,
+                        Tables,
+                    ),
+                    Tables,
                 ),
                 Tables,
             )

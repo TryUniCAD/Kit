@@ -19,7 +19,8 @@ A pattern relation has the attribute `native_pattern`: subtype, both counts, dir
 - **Fillet.** The tree can list `D1` after other dimensions. The dimension named `D1` is the radius. A radius known from the feature type may have a plain label in the record.
 - **Thickness.** A feature that only shows the linked sheet thickness does not store it. The value comes from the one `moLengthParameter_c` named `Thickness` in `Contents/Config-0`. It must round to the shown text, and exactly one shown dimension may be linked.
 - **Gap and knit tolerance.** The value has a fixed place before the end of the record. The end is known only for the last feature of the stream, so the value is published only there.
-- **Pattern.** The typed walk now reads `sgLinearPattern` and `sgLinearPattCon`. Every operand must resolve to one drawn arc. If one does not, no pattern relation of that sketch is published. Circular patterns still stop the walk.
+- **Pattern.** The typed walk now reads `sgLinearPattern` and `sgLinearPattCon`. Every operand must resolve to one drawn arc. If one does not, no pattern relation of that sketch is published. Only one direction is supported: a second count other than 1, a copy with a second scale other than 0, or a first scale that differs from its multiplier withholds the relations. In all 28 readable saves of the recipe these values are 1, 0 and equal.
+- **Relation list.** The [relation list](SavedSketchShapes.md) of a sketch stays absent when it holds a linear pattern, so no relation appears in both places.
 
 Raw record bytes stay in the document. The writer has no new support.
 

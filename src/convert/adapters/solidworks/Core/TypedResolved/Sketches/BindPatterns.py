@@ -41,6 +41,8 @@ def ArcMarker(
 # each pattern keeps its saved counts and unit direction and spacing beside every relation it owns
 def PatternFacts(PatternValue: Mapping[str, object]) -> dict[str, object]:
     Direction = NativeRecord(PatternValue.get("direction"))
+    if PatternValue.get("count_y") != 1:
+        raise ValueError("a second pattern direction has no decoded step")
     return {
         "subtype": "linear",
         "counts": (PatternValue.get("count_x"), PatternValue.get("count_y")),
@@ -65,6 +67,10 @@ def PatternRule(
         or PatternIndex >= len(Patterns)
     ):
         raise ValueError("the linear relation names no saved pattern")
+    if RelationValue.get("scale_y") != 0 or RelationValue.get(
+        "scale_x"
+    ) != RelationValue.get("multiplier"):
+        raise ValueError("the linear relation leaves the first pattern direction")
     SeedIndex, CopyIndex = (
         ArcMarker(RelationValue.get(NameValue), Sketch, ArcRows)
         for NameValue in ("h1", "h2")
