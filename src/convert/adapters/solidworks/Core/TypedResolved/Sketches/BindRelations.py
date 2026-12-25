@@ -103,7 +103,7 @@ def ReadPattern(
 
 # value relations are published as dimensions and every other relation must be named here
 def BindRelations(Sketch: NativeSketch, Fields: Mapping[str, object]) -> NativeSketch:
-    ReadCurves(Sketch, Fields, len(NativeRows(Fields.get("points"))))
+    _ = ReadCurves(Sketch, Fields, len(NativeRows(Fields.get("points"))))
     Tables = NativeRecord(Fields.get("dims"))
     if any(Tables.get(TableName) for TableName in KOpenTables):
         raise ValueError("the sketch holds a relation without decoded operands")
