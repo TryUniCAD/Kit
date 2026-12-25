@@ -11,7 +11,7 @@ from math import isclose
 
 def CheckControls(case, observed):
     contracts = case["options"]["program"]["bindings"]
-    bindings = observed["parameter_bindings"]
+    bindings = observed.get("parameter_bindings", {})
     if set(bindings) != set(case["parameters"]) or set(contracts) != set(case["parameters"]):
         raise ValueError("SOLIDWORKS written recipe lacks driving parameter witnesses")
     for name, value in case["parameters"].items():
@@ -27,7 +27,9 @@ def CheckControls(case, observed):
 
 
 def CheckTreeUnchanged(baseline, observed):
+    # SOLIDWORKS lists the flat-pattern sketch folder before or after its sibling bends between rebuilds
     def tree(reading):
-        return [(feature["name"], feature["type"], feature["suppressed"]) for feature in reading["feature_tree"]]
+        return sorted(((feature["name"], feature["type"], feature["suppressed"]) for feature in reading["feature_tree"]),
+                      key=lambda row: row[1] == "FoldUpDownSketchFolder")
     if "feature_tree" in baseline and tree(baseline) != tree(observed):
         raise ValueError("SOLIDWORKS edit changed the feature tree")
