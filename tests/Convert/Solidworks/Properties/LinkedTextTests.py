@@ -7,6 +7,7 @@ from pytest import raises as ExpectError
 from convert import open_document as OpenDocument
 from convert import write_document as WriteDocument
 from tests.Convert.Commands.WrapDocument import WrapDocument
+from tests.Convert.Solidworks.Properties.RejectPartProps import RejectPartProps
 from tests.Convert.Solidworks.Properties.RunPartText import KPartCorpus
 from tests.Convert.Solidworks.Properties.WriteTextTests import KPartCause
 
@@ -14,7 +15,7 @@ from tests.Convert.Solidworks.Properties.WriteTextTests import KPartCause
 # an otherwise valid assembly write must account for its actual linked native part status
 def TestLinkedText() -> None:
     PartValue = OpenDocument(
-        KPartCorpus / "ladder/L1_boss.SLDPRT",
+        RejectPartProps((KPartCorpus / "ladder/L1_boss.SLDPRT").read_bytes()),
         source_format="solidworks.sldprt",
         include_tessellation=False,
     )

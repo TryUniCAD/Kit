@@ -8,12 +8,12 @@ KEmptyDimPart = (0,) * 10 + (-1,) * 4 + (0,) * 5 + (KConfigGen,)
 
 
 # reference wrappers can only continue when both optional transforms are absent
-def ReadRefTail(Cursor: ArchiveCursor) -> None:
+def ReadRefTail(Cursor: ArchiveCursor, *, Legacy: bool = False) -> None:
     _ = Cursor.ReadInts("<H")
     Cursor.ReadNull()
     _ = Cursor.ReadInts("<2i")
     RequireArch(Cursor.ReadInts("<2H"), (0, 0), "absent reference transforms")
-    _ = Cursor.ReadInts("<11i")
+    _ = Cursor.ReadInts("<10i" if Legacy else "<11i")
 
 
 # dimension handles reuse the same fields before either kind of sketch ownership

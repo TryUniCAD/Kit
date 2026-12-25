@@ -16,4 +16,6 @@ class RuleContext:
     ParamUsage: Defaultdict[str, int]
     RuleIdUsage: Defaultdict[str, int]
     ParamIds: set[str]
+    MarkerGeometry: tuple[SketchEntity, ...] = ()
     MarkerCircles: tuple[SketchEntity, ...] = ()
+    ProfileLines: tuple[SketchEntity, ...] = ()

@@ -1,6 +1,7 @@
 from interchange.geometry.Models.Sketch import SketchEntity
 from dataclasses import replace as Replace
 
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.HistoryPart import HistoryPart
 from convert.Formats.Fusion.ParamProjection import ParamOrigin as RecordOrigin
 from convert.Formats.Fusion.RecordSpan import RecordSpan
@@ -27,9 +28,7 @@ def ProjectSketches(
     tuple[FeatureStep, ...],
     tuple[Diagnostic, ...],
 ]:
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     Bases: dict[int, list[RecordSpan]] = {}
     for SpanValue in Spans:
         if not SpanValue.IsPrimary and SpanValue.ClassGuid == KSketchBase:

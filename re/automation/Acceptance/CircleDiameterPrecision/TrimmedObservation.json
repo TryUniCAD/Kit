@@ -1,0 +1,22 @@
+{
+  "capture_run": "Run32",
+  "original_capture": "P02-solidworks-baseline-a.SLDPRT",
+  "sha256": "daf817b6b7d5a0509739eeccb4734269c36984a40c2072aa367abbce52873c56",
+  "measurement_sha256": "eb8762b995b6a0b87d42bc18a5ae7c4c81d1f585062ab7ac3c245b52c0a3ebea",
+  "native_build": "34.4.1",
+  "fresh_reopen": {
+    "body_count": 0,
+    "driven_state": 2,
+    "diameter_m": 0.1349988,
+    "radius_mm": 67.4994,
+    "support": "Front Plane",
+    "open_status": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "control_basis": "retained_readonly_control",
+  "checkpoint_sha256": "eca9c6acee30dcd5b9fdaf3575fc77faecf9dface5e66010915c9caea46907ce",
+  "display_text": "135",
+  "display_decimals": 2
+}

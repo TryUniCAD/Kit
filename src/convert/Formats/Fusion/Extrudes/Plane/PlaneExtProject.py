@@ -1,3 +1,4 @@
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.Assembly.Solids.CreatorScopes import ReadAsmScopes
 from convert.Formats.Fusion.Extrudes.Plane.PlaneExtAttach import AttachPlaneExt
 from convert.Formats.Fusion.Extrudes.Plane.PlaneExtRead import ReadPlaneExt
@@ -30,9 +31,7 @@ def ProjectPlaneExt(
         for StepData in Steps
     ):
         return Steps, (), ()
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     ByNative = {
         int(StepData.provenance.native_id): StepData
         for StepData in Steps
