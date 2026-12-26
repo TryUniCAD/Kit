@@ -271,8 +271,8 @@ def processes(e, path, live, observed, max_age, extra):
         if (pid in tracked or name.casefold() in {"codex.exe", "sldworks.exe"}
                 or any(marker in normalized(command or "") for marker in markers)):
             e.block("active_worker", path, f"possible rollout worker PID {pid} ({name})")
-        elif not command and name.casefold() in {"python.exe", "pythonw.exe", "py.exe",
-                                                 "pwsh.exe", "powershell.exe", "cmd.exe"}:
+        elif not command and (re.fullmatch(r"python(?:[0-9]+(?:\.[0-9]+)*)?w?\.exe", name.casefold())
+                              or name.casefold() in {"py.exe", "pwsh.exe", "powershell.exe", "cmd.exe"}):
             e.block("unknown", path, f"command line unavailable for PID {pid} ({name})")
 
 
