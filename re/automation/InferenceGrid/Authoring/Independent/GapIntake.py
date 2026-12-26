@@ -271,14 +271,28 @@ def current(state):
     return state / 'Batches' / name
 
 
-def command(argv, limit):
+def command(argv, limit, stop=None):
     step = Path(argv[2]).name
     # A file instead of a pipe, because a surviving reader would keep a pipe open past the limit.
     with tempfile.TemporaryFile() as log:
         # Windows otherwise writes redirected output in a local code page, which cannot hold every part name.
         process = subprocess.Popen(argv, cwd=ROOT, env=dict(os.environ, PYTHONUTF8='1'), stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
         try:
-            code = process.wait(limit)
+            if stop is not None:
+                deadline = time.monotonic() + limit
+                while process.poll() is None:
+                    if stop.exists():
+                        raise IntakeHeld(f'{step} received a stop request')
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise subprocess.TimeoutExpired(argv, limit)
+                    try:
+                        process.wait(min(remaining, 0.2))
+                    except subprocess.TimeoutExpired:
+                        pass
+                code = process.returncode
+            else:
+                code = process.wait(limit)
         except subprocess.TimeoutExpired as error:
             raise IntakeHeld(f'{step} passed its {limit} second limit') from error
         finally:

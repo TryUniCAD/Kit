@@ -5,6 +5,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from hashlib import sha256
 import re
 
 KEYS = {'record', 'record_sha256', 'evaluations', 'report', 'report_sha256', 'slot'}
@@ -31,14 +32,15 @@ def next_row(intake):
     validate(intake)
     folder = Path(intake['reader']['reviewed_rules']).parent / 'BlindSubmissions'
     for row in intake['blind_submissions']:
-        receipt = folder / (row['record_sha256'] + '.json')
-        if not receipt.exists():
+        key = sha256(json.dumps(row, sort_keys=True).encode()).hexdigest()
+        receipt = folder / (key + '.json')
+        if not receipt.exists() and not (folder / (row['record_sha256'] + '.claim')).exists():
             return row, receipt
     return None
 
 
 def process(config, expected, marker):
-    from GapIntake import command, IntakeHeld
+    from GapIntake import command
     from GapProgress import read
     from Records import digest
 
@@ -47,12 +49,8 @@ def process(config, expected, marker):
     if not selected or marker.exists() or read(config) != expected:
         return
     row, receipt = selected
-    try:
-        command([sys.executable, '-B', str(Path(__file__).resolve()), str(Path(config).resolve()),
-                 digest(expected), row['record_sha256']], intake.get('timeout_seconds', 3600))
-    except IntakeHeld:
-        if not receipt.is_file():
-            raise
+    command([sys.executable, '-B', str(Path(__file__).resolve()), str(Path(config).resolve()),
+             digest(expected), row['record_sha256']], intake.get('timeout_seconds', 3600), stop=marker)
 
 
 def consume(config, revision, identity):
@@ -103,6 +101,13 @@ def consume(config, revision, identity):
         log['verification'] = preflight(args)
         if marker.exists() or read(config) != expected:
             raise ValueError('stopped or changed during verifier preflight')
+        claim = receipt.with_name(args.record_sha256 + '.claim')
+        with claim.open('x', encoding='utf-8') as stream:
+            stream.write(receipt.name)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if marker.exists() or read(config) != expected:
+            raise ValueError('stopped or changed before rule chain')
         log.update(status='held')
         submit(args, log)
     except Exception as error:

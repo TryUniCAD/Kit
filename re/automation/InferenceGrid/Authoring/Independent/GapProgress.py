@@ -535,7 +535,11 @@ def wake(config_path, checkpoint_dir=None):
                 return publish(store, items, raw['workers'], marker)
             if 'blind_submissions' in raw['intake']:
                 from BlindSubmissions import process
-                process(config_path, raw, marker)
+                try:
+                    process(config_path, raw, marker)
+                except GapIntake.IntakeHeld as error:
+                    return publish(store, items, raw['workers'], marker,
+                                   waiting(str(error), 'inspect the blind submission receipt before any reissue'))
                 if marker.exists():
                     return publish(store, items, raw['workers'], marker)
                 if read(config_path) != raw:
