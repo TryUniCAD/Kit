@@ -43,6 +43,15 @@ def PatternFacts(PatternValue: Mapping[str, object]) -> dict[str, object]:
     Direction = NativeRecord(PatternValue.get("direction"))
     if PatternValue.get("count_y") != 1:
         raise ValueError("a second pattern direction has no decoded step")
+    if (
+        PatternValue.get("is_edge_x") != 0
+        or PatternValue.get("is_edge_y") != 0
+        or any(
+            PatternValue.get(NameValue) is not None
+            for NameValue in ("edge_x", "edge_y", "count_dimension")
+        )
+    ):
+        raise ValueError("a pattern driven by an edge or count dimension is unproven")
     return {
         "subtype": "linear",
         "counts": (PatternValue.get("count_x"), PatternValue.get("count_y")),
