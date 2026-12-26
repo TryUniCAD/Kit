@@ -31,7 +31,7 @@ RERUNS = 3
 KEPT_JOBS = 8000
 
 
-def gap_identity(decision, ranking, experiments, phase=None, worker=None, rule_key=None, rerun=None):
+def gap_identity(decision, ranking, experiments, phase=None, worker=None, rule_key=None, rerun=None, returned=None):
     """Identify work by what it depends on, so an unrelated new part does not repeat finished attempts."""
     recipe = decision.get('recipe')
     result = {'gap': decision['gap'], 'decision': decision['decision'], 'recipe': recipe, 'phase': phase,
@@ -42,6 +42,8 @@ def gap_identity(decision, ranking, experiments, phase=None, worker=None, rule_k
         result['rule_key'] = rule_key
     if rerun:
         result['rerun'] = int(rerun)
+    if returned:
+        result['returned'] = returned
     return result
 
 
@@ -135,7 +137,12 @@ def job_directory(parent, job, *, create=False, fresh=False):
 def worker_pins(cfg):
     """A changed command, script or argument file is different work, even for the same gap."""
     named = [(k, v) for k, v in cfg['workers'].items()] + [((RULE, k), v) for k, v in cfg.get('rule_workers', {}).items()]
-    return {k: digest([GapIntake.fingerprint(v, folders=False), GapIntake.dependencies(v)]) for k, v in named}
+    pins = {k: digest([GapIntake.fingerprint(v, folders=False), GapIntake.dependencies(v)]) for k, v in named}
+    if cfg.get('experiments'):
+        import ExperimentQueue
+        state = ExperimentQueue.signal(cfg)
+        return pins | ({'experiments': state} if state else {})
+    return pins
 
 
 def rule_worker(decision, rules):
@@ -163,7 +170,7 @@ def inputs(config_path):
     required = {'store', 'stop_marker', 'workers'}
     sources = {'intake'} if isinstance(cfg, dict) and 'intake' in cfg else {'selection', 'ranking'}
     if (not isinstance(cfg, dict) or not required | sources <= cfg.keys()
-            or cfg.keys() - required - sources - {'timeout_seconds', 'rule_workers'}):
+            or cfg.keys() - required - sources - {'timeout_seconds', 'rule_workers', 'experiments'}):
         raise ValueError('invalid gap progress configuration')
     given = ('store', 'stop_marker') + (() if 'intake' in cfg else ('selection', 'ranking'))
     if any(not isinstance(cfg[k], str) or not Path(cfg[k]).is_absolute() for k in given):
@@ -209,7 +216,10 @@ def inputs(config_path):
         raise ValueError('selection and ranking lengths differ')
     items = []
     seen = set()
-    repeated = reruns(paths['store'])
+    repeated, returned = reruns(paths['store']), {}
+    if cfg.get('experiments'):
+        import ExperimentQueue
+        returned = ExperimentQueue.returned(cfg)
     for index, (decision, gap) in enumerate(zip(decisions, ranked, strict=True)):
         sources = decision['sources']
         if (decision.get('capture_authorized') is not False or decision['gap'] != gap['gap']
@@ -229,14 +239,18 @@ def inputs(config_path):
         for phase, kind, following, worker in phases:
             basis = gap_identity(decision, ranking, selection.get('experiments'), phase, worker, rule_key)
             base = digest(basis)
+            saves, pinned = returned.get(base, (None, None))
+            if pinned:
+                basis = gap_identity(decision, ranking, selection.get('experiments'), phase, worker, rule_key, returned=pinned)
+                base = digest(basis)
             if repeated.get(base):
-                basis = gap_identity(decision, ranking, selection.get('experiments'), phase, worker, rule_key, repeated[base])
+                basis = gap_identity(decision, ranking, selection.get('experiments'), phase, worker, rule_key, repeated[base], pinned)
             identity = digest(basis)
             if identity in seen:
                 raise ValueError('duplicate gap identity')
             seen.add(identity)
             items.append({'id': 'gap-' + identity, 'base': base, 'rank': index, 'gap': decision['gap'], 'recipe': decision.get('recipe'),
-                          'decision': kind, 'next': following, 'snapshot': snapshot, 'identity': basis,
+                          'decision': kind, 'next': following, 'snapshot': snapshot, 'identity': basis, 'returned': saves,
                           'pins': {'ranking_sha256': ranking_hash, 'selection_sha256': selection_hash, 'reader_revision': revision}})
     pin = {'selection': selection_hash, 'ranking': ranking_hash,
            'config': hash_file(config_path), 'reader_revision': revision}
@@ -422,7 +436,7 @@ def status(store, items, workers, stop_marker, busy=None):
             if row and row['state'] == 'queued' and why:
                 state = 'waiting_configuration'
             counts[item['decision']] += 1
-            entry = dict({k: v for k, v in item.items() if k not in ('identity', 'pins', 'base')},
+            entry = dict({k: v for k, v in item.items() if k not in ('identity', 'pins', 'base', 'returned')},
                          state=state, attempts=row['attempts'] if row else 0)
             attempt_dir = job_directory(Path(store) / 'gap-attempts', item['id'])
             entry['evidence_paths'] = [str(p) for p in (attempt_dir / 'worker.log', attempt_dir / 'result.json') if p.is_file()]
@@ -519,6 +533,35 @@ def wake(config_path, checkpoint_dir=None):
         raise ValueError(str(error)) from error
 
 
+def experiment(config_path, checkpoint_dir=None):
+    """One wake, with verified captures given to their gap before it and new requests written after it."""
+    cfg = read(config_path)
+    if not isinstance(cfg, dict) or not cfg.get('experiments'):
+        return wake(config_path, checkpoint_dir)
+    import ExperimentQueue
+    chosen = ExperimentQueue.settings(cfg)
+    if chosen is None or Path(cfg['stop_marker']).exists():
+        return wake(config_path, checkpoint_dir)
+    with GapIntake.owner(Path(chosen['queue'])):
+        fault, outcomes = None, None
+        try:
+            outcomes = ExperimentQueue.collect(cfg)
+        except (OSError, ValueError) as error:
+            fault = error
+        report = wake(config_path, checkpoint_dir)
+        if fault is None and not report['running'] and not Path(cfg['stop_marker']).exists():
+            try:
+                ExperimentQueue.advance(config_path, report, outcomes, checkpoint_dir and (lambda stage: checkpoint(checkpoint_dir, stage)))
+            except EmptyIntake:
+                pass
+            except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+                fault = error
+    # Other gaps go on. Once they are done, the failed wake makes the supervisor try again.
+    if fault is not None and not report['next_action']:
+        raise ValueError('experiment queue: ' + str(fault)) from fault
+    return report
+
+
 def prepare(store, paths, items, pin):
     with Ledger(store, create=True, max_running=1) as ledger:
         for name in ('selection', 'ranking'):
@@ -583,7 +626,7 @@ def advance(config_path, checkpoint_dir=None):
     result_path.unlink(missing_ok=True)
     from Artifacts import Artifacts
     objects = Artifacts(store)
-    env = dict(os.environ, PYTHONUTF8='1', GAP_JOB=job, GAP_INDEX=str(item['rank']), GAP_PHASE=item['identity']['phase'] or '', GAP_WORKER=item['identity']['worker'] or '', GAP_RULE_KEY=rule_key or '', GAP_RERUN=str(item['identity'].get('rerun') or ''),
+    env = dict(os.environ, PYTHONUTF8='1', GAP_JOB=job, GAP_INDEX=str(item['rank']), GAP_PHASE=item['identity']['phase'] or '', GAP_WORKER=item['identity']['worker'] or '', GAP_RULE_KEY=rule_key or '', GAP_RERUN=str(item['identity'].get('rerun') or ''), GAP_RETURNED=item['returned'] or '',
                GAP_SELECTION=str(objects.path(pin['selection'])), GAP_RANKING=str(objects.path(pin['ranking'])),
                GAP_RESULT=str(result_path))
     process = None
@@ -664,7 +707,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == 'wake':
-            report = wake(args.config, args.checkpoint_dir)
+            report = experiment(args.config, args.checkpoint_dir)
         else:
             why = None
             try:
