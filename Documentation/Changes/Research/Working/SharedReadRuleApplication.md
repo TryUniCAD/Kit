@@ -12,7 +12,7 @@ The caller must inspect conflicts before using the copy.
 Standalone replay still publishes its overlay and rankings under the existing store and gate checks.
 
 Extrusion direction application requires a forward source direction and a forward neutral reversal flag.
-See [reversal in extrusion direction bindings](../../../Gotchas/Research/Readers/ExtrusionDirectionBindingReversal.md).
+See [reversal in extrusion direction bindings](../../../Gotchas/Research/Readers/Rules/ExtrusionDirectionBindingReversal.md).
 The helper accepts read bindings only.
 
 ## Verification
