@@ -71,32 +71,42 @@ def Load(path):
     return json.loads(path.read_bytes())
 
 
-def Stages(qualification, snapshot):
+def StagePlans(snapshot):
     from CaptureTools.Catalogue.Recipes.FixedChamferRegistry import KChamferStudyPairs
-    results = {}
-    scope = {"output": snapshot}
+
+    plans = {}
     for path in sorted((snapshot / "Plans").glob("*.json")):
         plan = Load(path)
         recipe = path.stem
         if recipe in KChamferStudyPairs:
             continue
         roles = tuple(plan.get("cases", {}))
-        if "error" in plan or not roles or not all(
+        available = "error" not in plan and roles and all(
             (snapshot / "Captures" / recipe / (role + ".json")).is_file() for role in roles
-        ):
-            results[recipe] = {"status": "unavailable"}
-            continue
-        try:
-            captured = dict(reports={}, bytes={})
-            qualification.ReadResultInputs(scope, recipe, roles, captured)
-            result = qualification.EvaluateResult(scope, recipe, plan, captured)
-        except Exception as error:
-            result = {"status": "crashed", "reason": f"{type(error).__name__}: {error}"}
-        result.pop("traceback", None)
-        for field in result.get("fields", {}).values():
-            field.pop("traceback", None)
-        results[recipe] = result
-    return results
+        )
+        plans[recipe] = plan if available else None
+    return plans
+
+
+def StageResult(qualification, scope, recipe, plan):
+    if plan is None:
+        return {"status": "unavailable"}
+    try:
+        captured = dict(reports={}, bytes={})
+        qualification.ReadResultInputs(scope, recipe, tuple(plan["cases"]), captured)
+        result = qualification.EvaluateResult(scope, recipe, plan, captured)
+    except Exception as error:
+        result = {"status": "crashed", "reason": f"{type(error).__name__}: {error}"}
+    result.pop("traceback", None)
+    for field in result.get("fields", {}).values():
+        field.pop("traceback", None)
+    return result
+
+
+def Stages(qualification, snapshot):
+    scope = {"output": snapshot}
+    return {recipe: StageResult(qualification, scope, recipe, plan)
+            for recipe, plan in StagePlans(snapshot).items()}
 
 
 def Parameters(raw, suffix, open_document):
@@ -118,7 +128,7 @@ def Parameters(raw, suffix, open_document):
     return {key: sorted(rows, key=lambda row: json.dumps(row, sort_keys=True)) for key, rows in values.items()}
 
 
-def Run(owner, reader, snapshot, result):
+def ReplayImports(owner, reader):
     owner, reader = owner.resolve(strict=True), reader.resolve(strict=True)
     sys.path[:0] = [str(reader / "src"), str(owner / "re/automation")]
     from convert import open_document
@@ -127,6 +137,16 @@ def Run(owner, reader, snapshot, result):
 
     if not Path(adapter.__file__).resolve().is_relative_to(reader / "src"):
         raise ValueError("unexpected SOLIDWORKS reader")
+    return open_document, qualification
+
+
+def WriteReplay(result, stages, files, parameters):
+    result.write_text(json.dumps(dict(stages=stages, files=files, parameters=parameters),
+                                 allow_nan=False, sort_keys=True), encoding="utf-8")
+
+
+def Run(owner, reader, snapshot, result):
+    open_document, qualification = ReplayImports(owner, reader)
     files = Load(snapshot / "Files.json")
     cache, parameters = {}, {}
     for path, digest in files.items():
@@ -138,9 +158,7 @@ def Run(owner, reader, snapshot, result):
         if key not in cache:
             cache[key] = Parameters(raw, suffix, open_document)
         parameters[path] = cache[key]
-    result.write_text(json.dumps(dict(stages=Stages(qualification, snapshot), files=files,
-                                      parameters=parameters), allow_nan=False, sort_keys=True),
-                      encoding="utf-8")
+    WriteReplay(result, Stages(qualification, snapshot), files, parameters)
 
 
 def Changes(before, after):

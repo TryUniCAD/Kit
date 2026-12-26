@@ -37,6 +37,9 @@ For a smoke run, also use `--worktrees`, `--agent-command`, and the integrator's
 `--remote` and `--reader-pins` with temporary paths. Reader-route verification
 is offline, and native capture acceptance remains with the registry owner.
 
+The [baseline cache](ReaderBaselineCache.md) describes baseline reuse, the
+dispatcher log and the deployment procedure.
+
 ## Verification
 
 A Windows smoke run used a fake agent, temporary owner and reader
