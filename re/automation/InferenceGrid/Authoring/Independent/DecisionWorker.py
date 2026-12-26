@@ -525,7 +525,8 @@ def draft(owner, api):
 # ---- the decisions
 
 def live_records(gate, decision, gap, ranking, refused):
-    if decision.get('decision') == 'read_folder_record':
+    reading_folder = decision.get('decision') == 'read_folder_record'
+    if reading_folder:
         import FolderRecords as Records
     else:
         import RecordClasses as Records
@@ -538,11 +539,25 @@ def live_records(gate, decision, gap, ranking, refused):
         accepted, held = gate.check([(pin, next((p for p in (locate(name, gate.intake) for name in names) if p is not None), None))])
         refused += held
         for _, path in accepted:
-            raw = path.read_bytes()
-            require(TypedStops.digest(raw) == pin, 'source changed after admission')
-            part = Records.read(raw)
-            for feature in gap['sources'][pin]['features']:
-                yield pin, path, feature, Records.record(part, int(feature.rsplit(':', 1)[1]))
+            feature = None
+            found = []
+            try:
+                raw = path.read_bytes()
+                require(TypedStops.digest(raw) == pin, 'source changed after admission')
+                part = Records.read(raw)
+                features = gap['sources'][pin]['features']
+                if reading_folder:
+                    require(features, 'no folder records listed for the source')
+                for feature in features:
+                    found.append((pin, path, feature, Records.record(part, int(feature.rsplit(':', 1)[1]))))
+            except Exception as error:
+                if not reading_folder:
+                    raise
+                kind = type(error).__name__[:80]
+                reason = ' '.join(str(error)[:400].split()) or kind
+                refused.append(dict(sha256=pin, reason=reason, error=kind, feature=feature and feature[:160]))
+                continue
+            yield from found
 
 
 def identify(gate, records, decision, args, api):
@@ -685,10 +700,14 @@ def primitive(gate, records, decision, args, api):
     return finding, 'resolved', reason + (f"; {len(lacking)} of {len(candidates)} lack controls" if lacking else '; all controls are retained')
 
 
-def folder(gate, records, decision, args, api):
+def folder(gate, records, decision, args, api, refused=()):
     rows = [dict(sha256=pin, feature=feature, native_class=found.native_class, name=found.name, stream=found.stream, start=found.start,
                  known=found.known, value=found.carried) for pin, _, feature, found in records]
     finding = {'records': rows}
+    if refused or not rows:
+        finding['refused'] = list(refused)
+        return finding, 'unresolved', (f'{len(refused)} of {len(set(decision["usable_sources"]))} usable source(s) could not be read in full. '
+                                       f'{len(rows)} record(s) were read from the remaining sources. Complete source reads are required to decide this gap')
     shown = f"{len(rows)} record(s) of {', '.join(sorted({row['native_class'] for row in rows}))} in {len({row['sha256'] for row in rows})} part(s)"
     carrying = [row for row in rows if row['value'] or not row['known']]
     if not carrying:
@@ -721,7 +740,12 @@ def markdown(report):
     for request in requests:
         lines += ['## Capture request, not run', '', '```json', json.dumps(request, indent=2, sort_keys=True, ensure_ascii=False), '```', '']
     if report['refused']:
-        lines += ['## Refused parts', ''] + [f"- `{(r.get('sha256') or r.get('recipe', ''))[:16]}`: {r['reason']}" for r in report['refused']] + ['']
+        lines += ['## Refused parts', '']
+        for row in report['refused']:
+            source = (row.get('sha256') or row.get('recipe', ''))[:16]
+            feature = f" `{row['feature']}`" if row.get('feature') else ''
+            lines.append(f"- `{source}`{feature}: {row['reason']}")
+        lines.append('')
     return '\n'.join(lines + ['## Limits', '', report['limits'], ''])
 
 
@@ -747,10 +771,13 @@ def execute(args, job, index, selection_path, ranking_path):
     require(Path(convert.__file__).resolve().is_relative_to(args.reader_root.resolve()), 'the pinned reader was not imported')
     gate, refused = Captures(args.exposure_store, args.intake, args.captures), []
     records = list(live_records(gate, decision, gap, ranking, refused))
-    if refused or not records:
+    if decision['decision'] == 'read_folder_record' and (refused or not records):
+        finding, status, summary = folder(gate, records, decision, args, None, refused=refused)
+    elif refused or not records:
         return 'waiting_evidence', f"{len(refused)} usable source(s) of gap {gap['gap']} could not be read: " + '; '.join(
             f"{r['sha256'][:16]} {r['reason']}" for r in refused)[:1400] + '. The gap stays open. ' + LIMIT, []
-    finding, status, summary = DECISIONS[decision['decision']](gate, records, decision, args, documented())
+    else:
+        finding, status, summary = DECISIONS[decision['decision']](gate, records, decision, args, documented())
     report = {'schema_version': 1, 'gap': gap['gap'], 'gap_status': 'set_aside' if status == 'unused' else 'open', 'decision': decision['decision'], 'stage': gap['stage'], 'owner': gap['owner'],
               'status': status, 'summary': summary, 'finding': finding, 'reader_revision': args.reader_revision,
               'sources': sorted({pin for pin, _, _, _ in records}), 'refused': finding.pop('refused', []),
