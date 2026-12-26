@@ -26,8 +26,10 @@ dispatcher and return the result to the same gap. It is off by default.
 - Each attempt charges two calls before it starts, because the provider script can try
   a second model. The charge becomes the recorded number of calls when the run
   ends. It stays at two when that number is unknown.
-- After a pass that sent a gap, the next one follows at once. Otherwise the supervisor
-  waits 30 minutes.
+- After a pass that sent a gap, the next one follows at once. When a pass finds
+  no eligible gap, a newly completed reader result on the current ranking and
+  selection can bring the next pass forward. The normal retry is 30 minutes.
+  See [gap repair wake on reader results](GapRepairReaderWake.md).
 
 `Store/GapRepairs.json` lists each gap with its state, reason and ticket, and the calls
 charged against the budget.
