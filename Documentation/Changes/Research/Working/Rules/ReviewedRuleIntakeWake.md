@@ -21,3 +21,5 @@ knowledge-only wakes, read cache isolation, missing receipt rejection,
 roster drift rejection, retries after a roster change, and empty intake.
 The smoke establishes intake behavior only. Native CAD acceptance requires
 separate measured evidence.
+
+[Unchanged wakes preserve the intake pointer](StableIntakePointer.md).
