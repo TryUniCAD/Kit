@@ -3229,3 +3229,7 @@ Guided-pattern owner selection reports same-name typed candidates on ambiguity; 
 ## SW-AUTO-PIPELINE capture readback
 
 The pipeline owner continues [PR #749](https://github.com/TryUniCAD/Kit/pull/749) under the existing registry guard and pinned reader. [Capture readback](../../Changes/Research/Capture/SolidWorks/NativeCaptureReadback.md) covers boundary cuts, sweep cuts, reference curves and partial ellipses. Exit requires fresh controlled captures and independent verification on unseen inputs. The project remains In Progress.
+
+## Repair admission follow-up
+
+Task `SW-RepairFailsafes` is owned by this audit on `codex/repair-failsafes`, based on `codex/repair-usage-records`. It depends on the existing dispatcher, integrator and Windows resource checks. Delivery is the scoped follow-up PR. The exit requires process-boundary evidence for disk admission and repeated deferrals, and current-head review and CI. The audit does not establish native capture or conversion acceptance. See [repair admission and deferral reporting](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RepairFailsafes.md).

@@ -97,3 +97,5 @@ times. The previous dispatcher started 1,258 runs. The new dispatcher started 27
 and no recipe exceeded 16 counted runs. The check also covered stage renewal,
 movement between two stages, operator release, provider deferral
 and a class ticket with one held recipe.
+
+Repair admission also checks free disk space on the registry, repository, worktree, home and temporary volumes before starting new work. See [repair admission and deferral reporting](RepairFailsafes.md) for the reserve and logging behavior.
