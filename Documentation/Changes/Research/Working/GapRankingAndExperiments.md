@@ -32,7 +32,7 @@ original files after a reader change. Exit `0` names a next action. Exit
 Facts are grouped by stage, normalized reason and typed owner. Four
 categories stay separate. `format` is missing CAD knowledge.
 `tool_fault` is an exception inside Kit. `infrastructure` is a host or
-input problem. `housekeeping` is a folder record without design intent.
+input problem. `housekeeping` is a folder record, named by its type or class. It says nothing about the content.
 
 Within a category the order is distinct designs, blocked downstream
 features, distinct file hashes, then confidence of the owner. A design is
@@ -52,6 +52,7 @@ its original source hashes and evidence.
 | `design_decision` | Several recipes fit and a typed field must choose |
 | `identify_class` | The record class is unknown |
 | `missing_primitive` | No reviewed recipe builds this feature |
+| `read_folder_record` | [Read a folder record](Offline/FolderRecordOutcome.md) before it is set aside |
 | `reserved_holdout` | The family is reserved and cannot train a rule |
 | `investigate_reader` | The reader or loader must be traced first |
 | `repair_tool` | The fault must be fixed before the gap is known |

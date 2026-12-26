@@ -12,6 +12,7 @@ import signal
 import subprocess
 import sys
 import time
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -29,13 +30,16 @@ from Records import digest
 
 WORKER = HERE / 'DecisionWorker.py'
 REPORTS = ('Decision.json', 'Decision.md')
+QUEUED = tuple(kind for kind in DECISIONS if kind != 'read_folder_record')
+FOLDERS = ('Annotations', 'Comments', 'Exploded Views', 'Lights and Cameras')
+SCENES = ROOT / 're/solidworks/v2026/corpus/light-counts'
 
 
 def fixture(root, ranking, selection, intake):
     """Queue one gap to kill, one whose parts are all reserved, one of each decision, one no recipe can author, and one with a reserved part."""
-    pairs = [(d, g) for d, g in zip(selection['decisions'], ranking['ranked']) if d['decision'] in DECISIONS and g['usable_sources']]
+    pairs = [(d, g) for d, g in zip(selection['decisions'], ranking['ranked']) if d['decision'] in QUEUED and g['usable_sources']]
     by_kind = {kind: min((p for p in pairs if p[0]['decision'] == kind), key=lambda p: (len(p[1]['usable_sources']), p[1]['gap']), default=None)
-               for kind in DECISIONS}
+               for kind in QUEUED}
     require(all(by_kind.values()), 'the ranking lacks a usable gap for: ' + ', '.join(k for k, v in by_kind.items() if v is None))
     pins = {pin for d, g in by_kind.values() for pin in g['sources']}
     spare = next((p for p in pairs if not pins & set(p[1]['sources'])), None)
@@ -196,6 +200,41 @@ def changed_saves(args, root):
     return len(raw) * 2 + 1
 
 
+def returned_saves(args, root, item, direct, queued):
+    """Hand one job a returned roster next to the configured ones. The name must hold it once, with the state of its saves."""
+    folder = root / 'given'
+    folder.mkdir()
+    gate = roster_gate(args, root)
+    good = next(row for rows in gate.rows.values() for row in rows if gate.measurement(row) and 'revolve' not in row['file'])
+    save, roster = folder / Path(good['file']).name, folder / 'Returned.json'
+    raw = Path(good['file']).read_bytes()
+    save.write_bytes(raw)
+    save.with_name('measurements.json').write_bytes(Path(good['file']).with_name('measurements.json').read_bytes())
+    write(roster, {'training_only': True, 'qualification': False, 'roster': [dict(good, file=str(save))]})
+    def named():
+        pin = digest([sha256(roster.read_bytes()).hexdigest(), GapIntake.retained(queued, roster)])
+        return ('gap-' + digest(dict(item['identity'], returned=pin)), queued, item['identity']['worker']), pin
+    configured, (name, pin) = GapIntake.retained(queued), named()
+    save.write_bytes(raw[::-1])
+    require(named() != (name, pin) and GapIntake.retained(queued) == configured, 'a returned save is not named, or is named with the configured saves')
+    given = {'GAP_RETURNED': str(roster), 'GAP_RETURNED_PIN': pin}
+    output = lambda label: command(args, folder / label, exposure=root / 'Exposure.sqlite3')
+    changed = direct(2, 'given/changed.json', output('changed'), name, **given)
+    save.write_bytes(raw)
+    require(named() == (name, pin), 'a restored returned save kept another name')
+    trials = {'changed': (changed, 'a returned save changed after this job was named'),
+              'unnamed': (direct(2, 'given/unnamed.json', output('unnamed'), GAP_RETURNED=str(roster), GAP_RETURNED_PIN=''), 'job identity does not match'),
+              'lost': (direct(2, 'given/lost.json', output('lost'), name, GAP_RETURNED='', GAP_RETURNED_PIN=pin), 'job identity does not match')}
+    for label, (run, why) in trials.items():
+        result = read(folder / (label + '.json'))
+        require(run.returncode == 0 and result['outcome'] == 'waiting_evidence' and why in result['reason'] and not (folder / label).exists(),
+                f'{label}: ' + result['reason'])
+    run = direct(2, 'given/kept.json', output('kept'), name, **given)
+    require(run.returncode == 0 and (folder / 'kept' / name[0][:24]).is_dir(), 'the job refused its returned saves: ' + run.stderr[-800:] + read(folder / 'kept.json')['reason'])
+    report = read(folder / 'kept' / name[0][:24] / 'Decision.json')
+    require(sorted(report['captures']) == sorted(sha256(path.read_bytes()).hexdigest() for path in (*args.captures, roster)), 'the report does not list each roster once')
+
+
 def read_store(root):
     """Reading the exposure store beside the queue must keep a job's name. A new reservation must change it, even before it is merged."""
     path = root / 'Read.sqlite3'
@@ -249,6 +288,10 @@ def altered_controls(args, root):
     require(seeded['edits_of_other_features'] and seeded['missing'] == ['one driving edit']
             and not any('seed_width' in save['save'] for save in seeded['request']['saves']),
             'an edit of the seed sketch counted as an edit of the mirror: ' + json.dumps(seeded)[:600])
+    owned = SimpleNamespace(save=gate.save, measurement=lambda row: {'configured_case': {'options': {'program': {
+        'operation': {}, 'bindings': {'size': {'owner': row['owner']}}}}}})
+    edits = [{'recipe': 'one', 'file': 'one-solidworks-edit-size-2.SLDPRT', 'owner': owner} for owner in ('RecipeFeature', 'SeedFeature')]
+    require([DecisionWorker.driven(owned, row, None) for row in edits] == [True, False], 'one save took its edit owner from another save of that name')
     return recipe, len(trials)
 
 
@@ -345,6 +388,68 @@ def partial_evidence(args, root):
         DecisionWorker.compare, DecisionWorker.choose = kept
 
 
+def folders(args, root):
+    """Queue folder gaps with and without stored content. Only records that equal an unused folder may leave the owner's list."""
+    ranking, selection = read(args.ranking), read(args.selection)
+    chosen = [(dict(d, decision='read_folder_record', next='read every field'), g) for d, g in zip(selection['decisions'], ranking['ranked'])
+              if g['category'] == 'housekeeping' and g['owner']['native_type'] in FOLDERS]
+    require({g['owner']['native_type'] for _, g in chosen} == set(FOLDERS), 'the ranking lacks a folder gap')
+    root.mkdir()
+    (root / 'guard').mkdir()
+    parts = {pin: dict(part, paths=[str(args.intake / 'Parts' / (pin + '.SLDPRT'))]) for pin, part in ranking['parts'].items()}
+    write(root / 'Ranking.json', dict(ranking, ranked=[g for _, g in chosen], parts=parts))
+    write(root / 'Selection.json', dict(selection, decisions=[d for d, _ in chosen], batches={},
+                                        ranking_sha256=sha256((root / 'Ranking.json').read_bytes()).hexdigest()))
+    write(root / 'Gap.json', {'selection': str(root / 'Selection.json'), 'ranking': str(root / 'Ranking.json'), 'store': str(root / 'store'),
+                              'stop_marker': str(root / 'guard' / 'Stop.json'), 'timeout_seconds': 1200,
+                              'workers': {'read_folder_record': command(args, root / 'reports')}})
+    items = inputs(root / 'Gap.json')[2]
+    for _ in items:
+        run = subprocess.run([sys.executable, '-X', 'utf8', '-B', str(HERE / 'GapProgress.py'), '--config', str(root / 'Gap.json'), 'wake'],
+                             capture_output=True, encoding='utf-8', timeout=1200)
+        require(run.returncode == 0, 'folder wake failed: ' + run.stderr[-1500:])
+    jobs, aside = ledger(root / 'store')[0], []
+    for item, (_, gap) in zip(items, chosen):
+        state, _, reason = jobs[item['id']]
+        report = read(root / 'reports' / item['id'][:24] / 'Decision.json')
+        carrying = [row for row in report['finding']['records'] if row['value'] or not row['known']]
+        require({row['sha256'] for row in report['finding']['records']} == set(gap['usable_sources']), 'a part was left out of a folder report')
+        require((state == 'completed') == (report['gap_status'] == 'set_aside') == (not carrying), 'a folder outcome differs from its records: ' + reason)
+        require('not decoded' in reason if not carrying else 'The gap stays open' in reason, 'a folder outcome claims too much: ' + reason)
+        aside += [gap['owner']['native_type']] if not carrying else []
+    status = read(root / 'store/GapProgress.json')
+    require('waiting_owner' not in status['counts_by_state'] and status['accepted_capabilities'] == 0, 'a folder gap still waits for its owner')
+    require(sorted(aside) == ['Annotations', 'Comments', 'Exploded Views'], 'the wrong folder gaps were set aside: ' + ', '.join(sorted(aside)))
+    return aside, len(chosen)
+
+
+def folder_contents(args):
+    """Lights, history items, a new name, one changed field and one lost field must each count as stored content."""
+    import FolderRecords
+    lights = {}
+    for name in ('OneLights', 'TwoLights'):
+        path = SCENES / (name + '.SLDPRT')
+        DecisionWorker.Gate(None).admit(None, path)
+        part = FolderRecords.read(path.read_bytes())
+        lights[name] = FolderRecords.record(part, 6).carried
+        require(FolderRecords.record(part, 24).carried.get('f3c8.n') == 4, name + ' history items were not seen')
+    require([lights[n]['f60.list.n'] for n in lights] == [2, 3], 'the saved light count was not seen')
+    comments = FolderRecords.record(part, 8)
+    node = part.found[8][0][1]
+    require(comments.known and not comments.carried, 'an unused folder counts as content')
+    fields, title = node.FieldsValue, node.FieldsValue['f18'].FieldsValue
+    require(all(type(value) is dict for value in (fields, title)), 'the reader nodes cannot be altered')
+    for target, key, value in ((title, 'f08', 'Site notes'), (fields, 'f370', 1), (fields, 'f344', 0)):
+        kept = target[key]
+        target[key] = value
+        altered = FolderRecords.record(part, 8)
+        require(altered.carried or not altered.known, f'a changed {key} was not seen')
+        target[key] = kept
+    kept = fields.pop('f370')
+    require(FolderRecords.record(part, 8).carried == {'f370': 'absent'}, 'a lost field was not seen')
+    fields['f370'] = kept
+
+
 def pinned_tools(root):
     """A change to any file a decision reads must give its jobs a new identity."""
     rows, original = [], GapIntake.digest
@@ -354,7 +459,8 @@ def pinned_tools(root):
     finally:
         GapIntake.digest = original
     names, tools = {name for name, _ in rows}, 're/automation/CaptureTools/Catalogue/'
-    missing = {WORKER.relative_to(ROOT).as_posix(), (HERE / 'RecordClasses.py').relative_to(ROOT).as_posix(), API.relative_to(ROOT).as_posix(),
+    missing = {WORKER.relative_to(ROOT).as_posix(), (HERE / 'RecordClasses.py').relative_to(ROOT).as_posix(),
+               (HERE / 'FolderRecords.py').relative_to(ROOT).as_posix(), API.relative_to(ROOT).as_posix(),
                're/automation/FeatureRecipeSpecs.json', tools + 'Recipes/RecipeRegistry.py', tools + 'Recipes/FeatureInsertRecipes.json',
                tools + 'SolidWorks/Programs/ProgramPhases.cs'} - names
     require(not missing, 'the job identity leaves out: ' + ', '.join(sorted(missing)))
@@ -409,6 +515,9 @@ def main():
     parser.add_argument('--captures', type=Path, action='append', required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    sys.path.insert(0, str(args.reader_root / 'src'))
+    import convert
+    require(Path(convert.__file__).resolve().is_relative_to(args.reader_root.resolve()), 'the pinned reader was not imported')
     root, args.intake = args.output.resolve(), args.intake.resolve(strict=True)
     root.mkdir(parents=True, exist_ok=False)
     chosen, lone = fixture(root, read(args.ranking), read(args.selection), args.intake)
@@ -421,7 +530,7 @@ def main():
     argv = command(args, root / 'reports', root / 'Reserved.json', exposure=held)
     (root / 'guard').mkdir()
     write(root / 'Gap.json', {'selection': str(root / 'Selection.json'), 'ranking': str(root / 'Ranking.json'), 'store': str(store),
-                              'stop_marker': str(root / 'guard' / 'Stop.json'), 'timeout_seconds': 1200, 'workers': dict.fromkeys(DECISIONS, argv)})
+                              'stop_marker': str(root / 'guard' / 'Stop.json'), 'timeout_seconds': 1200, 'workers': dict.fromkeys(QUEUED, argv)})
     queued, items = argv, inputs(root / 'Gap.json')[2]
     passed = []
     def ok(message):
@@ -440,11 +549,11 @@ def main():
         """The queue's name for the same gap under another command."""
         worker = digest([GapIntake.fingerprint(command_line, folders=False), GapIntake.dependencies(command_line)])
         return 'gap-' + digest(dict(items[index]['identity'], worker=worker)), command_line, worker
-    def direct(index, result, argv, name=None):
+    def direct(index, result, argv, name=None, **given):
         item = items[index]
         job, named, worker = name or (item['id'], queued, item['identity']['worker'])
         env = dict(os.environ, GAP_JOB=job, GAP_COMMAND=json.dumps(named), GAP_INDEX=str(item['rank']), GAP_PHASE='', GAP_WORKER=worker, GAP_RULE_KEY='',
-                   GAP_RERUN='', GAP_SELECTION=str(root / 'Selection.json'), GAP_RANKING=str(root / 'Ranking.json'), GAP_RESULT=str(root / result))
+                   GAP_RERUN='', GAP_SELECTION=str(root / 'Selection.json'), GAP_RANKING=str(root / 'Ranking.json'), GAP_RESULT=str(root / result), **given)
         return subprocess.run(argv, env=env, capture_output=True, encoding='utf-8', timeout=1200)
     def interrupted():
         return (direct(2, 'interrupted.json', command(args, root / 'interrupted', 'interrupt', exposure=held)), sorted((root / 'interrupted').glob('gap-*')),
@@ -522,6 +631,8 @@ def main():
     require(result['outcome'] == 'waiting_evidence' and 'changed after this job was named' in result['reason'] and not (root / 'late/reports').exists(),
             'a job used a save that arrived after it was named: ' + result['reason'])
     ok(f'a save that arrived after its job was named gave no report, and {changed_saves(args, root)} changes during a run each ended it')
+    returned_saves(args, root, items[2], direct, queued)
+    ok('a returned save changed only the name of its own job; a changed save, an unnamed roster and a lost roster each gave no report')
     partial_evidence(args, root)
     ok('a field missing from one record proved nothing, and a gap with one unmatched record stayed undecided')
     read_store(root)
@@ -529,6 +640,10 @@ def main():
     ok(f'the job identity pins all {pinned_tools(root)} files a decision reads, and the state of every listed save')
     recipe, lost = altered_controls(args, root)
     ok(f'{recipe} was complete, and each of {lost} lost, changed or reserved controls was reported missing')
+    folder_contents(args)
+    ok('saved lights, history items, a new folder name, changed fields and a lost field each counted as stored content')
+    aside, total = folders(args, root / 'folders')
+    ok(f"{len(aside)} of {total} folder gaps equal an unused folder and were set aside: {', '.join(sorted(aside))}")
     require(not subprocess.check_output(['git', '-C', str(args.reader_root), 'status', '--porcelain'], encoding='utf-8').strip(), 'the reader checkout changed')
     ok('the pinned reader is unchanged')
     print(json.dumps({'result': 'PASS', 'passed': len(passed), 'platform': sys.platform, 'native_acceptance': 'not_established'}, indent=2))
