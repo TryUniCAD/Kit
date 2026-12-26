@@ -12,7 +12,8 @@ public sealed partial class SolidWorksCapture
 
     internal static Dictionary<string, object> MeasureDirectionPart(ISldWorks owned, IModelDoc2 doc, double[][] profileMm)
     {
-        Check(owned != null && doc != null && doc.GetType() == (int)swDocumentTypes_e.swDocPART,
+        if (owned == null || doc == null) throw new ArgumentNullException(owned == null ? "owned" : "doc");
+        Check(doc.GetType() == (int)swDocumentTypes_e.swDocPART,
             "Direction measurement requires an owned, reopened part");
         string path = doc.GetPathName();
         Check(!String.IsNullOrEmpty(path) && DirectionSame(owned, owned.GetOpenDocumentByName(path), doc),
@@ -31,11 +32,11 @@ public sealed partial class SolidWorksCapture
         DirectionCheckFeature(profile);
         DirectionCheckFeature(boss);
 
-        var sketch = profile.GetSpecificFeature2() as ISketch;
-        var definition = boss.GetDefinition() as IExtrudeFeatureData2;
-        Check(sketch != null && !sketch.Is3D() && sketch.GetSketchRegionCount() == 1,
+        var sketch = SketchInterface<ISketch>(profile.GetSpecificFeature2());
+        var definition = SketchInterface<IExtrudeFeatureData2>(boss.GetDefinition());
+        Check(!sketch.Is3D() && sketch.GetSketchRegionCount() == 1,
             "Sketch1 must have one closed planar region");
-        Check(definition != null && definition.IsBaseExtrude() && !definition.IsThinFeature()
+        Check(definition.IsBaseExtrude() && !definition.IsThinFeature()
             && !definition.BothDirections && !definition.GetDraftWhileExtruding(true)
             && definition.FromType == (int)swExtrudeFrom_e.swExtrudeFrom_SketchPlane
             && definition.GetEndCondition(true) == (int)swEndConditions_e.swEndCondBlind,
@@ -54,15 +55,15 @@ public sealed partial class SolidWorksCapture
             "Boss-Extrude1 must use the measured Sketch1");
 
         int supportType = 0;
-        var support = sketch.GetReferenceEntity(ref supportType) as IFeature;
-        Check(supportType == (int)swSelectType_e.swSelDATUMPLANES && support != null
+        var support = SketchInterface<IFeature>(sketch.GetReferenceEntity(ref supportType));
+        Check(supportType == (int)swSelectType_e.swSelDATUMPLANES
             && support.GetTypeName2() == "RefPlane", "Sketch1 must be supported by a principal datum plane");
         string plane = support.Name;
         int axis = System.Array.IndexOf(new[] { "Right Plane", "Top Plane", "Front Plane" }, plane);
         Check(axis >= 0, "Unsupported Sketch1 datum: " + plane);
 
         var inverse = sketch.ModelToSketchTransform.IInverse();
-        var mathUtility = (IMathUtility)owned.GetMathUtility();
+        var mathUtility = SketchInterface<IMathUtility>(owned.GetMathUtility());
         var origin = DirectionWorldPoint(mathUtility, inverse, Vector(0, 0, 0));
         var normalPoint = DirectionWorldPoint(mathUtility, inverse, Vector(0, 0, 1));
         var normal = normalPoint.Zip(origin, (point, zero) => point - zero).ToArray();
@@ -88,8 +89,8 @@ public sealed partial class SolidWorksCapture
         Check(reverse == definition.ReverseDirection && Math.Abs(depth - definition.GetDepth(true)) <= DirectionLengthToleranceM,
             "Rebuilt boss direction or depth disagrees with the saved blind extrusion definition");
 
-        var mass = body.GetMassProperties(1.0) as double[];
-        Check(mass != null && mass.Length == 12 && mass.All(DirectionFinite) && mass[3] > 0
+        var mass = SketchInterface<double[]>(body.GetMassProperties(1.0));
+        Check(mass.Length == 12 && mass.All(DirectionFinite) && mass[3] > 0
             && Math.Abs(mass[axis] - origin[axis] - offset / 2) <= DirectionLengthToleranceM,
             "Invalid world mass properties for the rebuilt blind boss");
 
@@ -119,7 +120,7 @@ public sealed partial class SolidWorksCapture
 
     static double[] DirectionWorldPoint(IMathUtility mathUtility, MathTransform inverse, double[] coordinates)
     {
-        var point = (IMathPoint)mathUtility.CreatePoint(coordinates);
+        var point = SketchInterface<IMathPoint>(mathUtility.CreatePoint(coordinates));
         var world = point.IMultiplyTransform(inverse).ArrayData as double[];
         Check(world != null && world.Length == 3 && world.All(DirectionFinite), "Invalid Sketch1 world transform");
         return world;
@@ -155,8 +156,8 @@ public sealed partial class SolidWorksCapture
         var edges = segments.Select(item =>
         {
             var segment = (ISketchSegment)item;
-            var line = segment as ISketchLine;
-            Check(line != null && !segment.ConstructionGeometry, "Sketch1 must contain only profile lines");
+            var line = SketchInterface<ISketchLine>(segment);
+            Check(!segment.ConstructionGeometry, "Sketch1 must contain only profile lines");
             return new[] { DirectionLocalPoint(line.IGetStartPoint2()), DirectionLocalPoint(line.IGetEndPoint2()) };
         }).ToArray();
 

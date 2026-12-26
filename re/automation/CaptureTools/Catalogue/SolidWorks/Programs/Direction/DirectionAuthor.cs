@@ -52,16 +52,14 @@ public sealed partial class SolidWorksCapture
         Check(document.Extension.SelectByID2(plane, "PLANE", 0, 0, 0, false, 0, null, 0), "Select " + plane);
         var manager = document.SketchManager;
         manager.InsertSketch(true);
-        var sketch = manager.ActiveSketch as ISketch;
-        Check(sketch != null, "Enter the direction profile sketch");
+        var sketch = SketchInterface<ISketch>(manager.ActiveSketch);
 
         var lines = new ISketchLine[profileMm.Length];
         for (int index = 0; index < lines.Length; index++)
         {
             var start = profileMm[index];
             var end = profileMm[(index + 1) % lines.Length];
-            lines[index] = ExactLine(document, start[0] / 1000.0, start[1] / 1000.0, end[0] / 1000.0, end[1] / 1000.0) as ISketchLine;
-            Check(lines[index] != null, "Create direction sketch line " + (index + 1));
+            lines[index] = SketchInterface<ISketchLine>(ExactLine(document, start[0] / 1000.0, start[1] / 1000.0, end[0] / 1000.0, end[1] / 1000.0));
         }
 
         for (int index = 0; index < lines.Length; index++)
@@ -79,10 +77,10 @@ public sealed partial class SolidWorksCapture
         profile.Name = "Sketch1";
         Rebuild(document);
         int supportType = 0;
-        var support = sketch.GetReferenceEntity(ref supportType) as IFeature;
+        var support = SketchInterface<IFeature>(sketch.GetReferenceEntity(ref supportType));
         var contours = Array(sketch.GetSketchContours()).Cast<ISketchContour>().ToArray();
         Check(document.GetActiveSketch2() == null && profile.Name == "Sketch1"
-            && support != null && support.GetTypeName2() == "RefPlane" && support.Name == plane
+            && support.GetTypeName2() == "RefPlane" && support.Name == plane
             && contours.Length == 1 && contours[0].IsClosed() && sketch.GetSketchRegionCount() == 1
             && Array(contours[0].GetSketchSegments()).Length == lines.Length,
             "Expected one closed Sketch1 contour on " + plane);
@@ -118,9 +116,9 @@ public sealed partial class SolidWorksCapture
         document.ClearSelection2(true);
         Rebuild(document);
 
-        var definition = boss.GetDefinition() as IExtrudeFeatureData2;
+        var definition = SketchInterface<IExtrudeFeatureData2>(boss.GetDefinition());
         var part = (IPartDoc)document;
-        Check(boss.Name == "Boss-Extrude1" && boss.GetTypeName2() == "Extrusion" && definition != null
+        Check(boss.Name == "Boss-Extrude1" && boss.GetTypeName2() == "Extrusion"
             && !definition.BothDirections && !definition.IsThinFeature() && !definition.GetDraftWhileExtruding(true)
             && definition.FromType == sketchPlane && definition.GetEndCondition(true) == blind
             && definition.ReverseDirection == reverse && Math.Abs(definition.GetDepth(true) - depthMetres) <= 1e-10
@@ -158,7 +156,7 @@ public sealed partial class SolidWorksCapture
         }
 
         double area = weights.Sum() / 2;
-        if (!(area >= 100) || double.IsInfinity(area))
+        if (area < 100 || !DirectionFinite(area))
             throw new ArgumentException("The profile must run counterclockwise and enclose at least 100 mm².", "profileMm");
         var centre = new[] { 0, 1 }.Select(axis =>
             weights.Select((weight, index) => (profileMm[index][axis] + ends[index][axis]) * weight).Sum() / (6 * area)).ToArray();

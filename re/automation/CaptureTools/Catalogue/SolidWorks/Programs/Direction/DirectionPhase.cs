@@ -107,7 +107,7 @@ public sealed partial class SolidWorksCapture
                 var doc = run.Open(path, out status, true);
                 Dictionary<string,object> record;
                 try {
-                    Check(doc.IsOpenedReadOnly() && NumberValue(MapValue(status),"warnings") == 0, "Unhealthy direction reopen");
+                    Check(doc.IsOpenedReadOnly() && (int)MapValue(status)["warnings"] == 0, "Unhealthy direction reopen");
                     Rebuild(doc);
                     record = MeasureDirectionPart(app, doc, plan.Profile);
                 } finally { run.Close(doc); }
