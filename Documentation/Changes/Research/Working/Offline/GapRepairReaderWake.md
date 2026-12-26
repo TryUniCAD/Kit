@@ -14,7 +14,9 @@ The repair worker still verifies the evidence, ticket eligibility, holds and
 budget. The supervisor keeps one repair child active at a time. If it cannot
 read the signal, it can retry on a subsequent tick. The existing 30-minute
 retry serves as the fallback and still applies to failures and holds.
-No settings changes are required.
+If the pre-launch read fails, the supervisor retains its last successful pre-launch
+snapshot. With no previous snapshot, the first successful probe can trigger one
+extra pass for existing results. No settings changes are required.
 
 ## Verification
 
@@ -26,3 +28,9 @@ a locked ledger, the failure retry, held passes and the settings hash guard.
 The pinned original stayed idle at the early-wake assertion. This smoke
 covers scheduling and child lifecycle. It uses no native or model calls and
 does not establish live deployment or dispatcher acceptance.
+
+
+A Windows replay held an exclusive ledger lock during the first launch, then
+published a reader result while the child ran. The original implementation
+missed the wake. Both fixed and intake runs started one pass at the 30-second
+probe and stayed idle after a later locked launch with no new results.

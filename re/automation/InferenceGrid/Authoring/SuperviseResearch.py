@@ -830,12 +830,7 @@ def GapRepairs(spec, gap, output, children, rechecks):
             rechecks["gap_repair_probe"] = now + GAP_RECHECK_SECONDS
             results = GapRepairResults(gap_policy, ledger)
             if results is not None:
-                seen, current = results
-                baseline = rechecks.get("gap_repair_results")
-                if baseline is None:
-                    rechecks["gap_repair_results"] = seen
-                else:
-                    early = bool(current - baseline)
+                early = bool(results[1] - rechecks.get("gap_repair_results", set()))
         if not early:
             used = report["budget"]
             return dict(state=report["status"], summary=f"{used['charged']} of {used['max_calls']} model calls charged",
@@ -845,7 +840,10 @@ def GapRepairs(spec, gap, output, children, rechecks):
     if results is None:
         results = GapRepairResults(gap_policy, ledger)
     # Mark only results visible before launch so a report published during the pass can wake it again.
-    rechecks["gap_repair_results"] = results[0] if results is not None else None
+    # A failed probe keeps the last reliable baseline. On first launch the next successful
+    # probe may cause one extra pass, but cannot swallow a completion from the running pass.
+    if results is not None:
+        rechecks["gap_repair_results"] = results[0]
     rechecks["gap_repairs"] = now + GAP_REPAIR_SECONDS
     rechecks["gap_repair_exit"] = "unobserved"
     args = [sys.executable, "-B", str(Path(__file__).with_name("Independent") / "GapModelRepair.py"), "--config", str(config)]
