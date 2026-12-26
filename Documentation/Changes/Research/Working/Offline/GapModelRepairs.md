@@ -68,8 +68,7 @@ reader and a fake provider. No model was called.
 
 ## Limitations
 
-- On 25 December 2026, none of the 25 live reader gaps could become a ticket. Their
-  parts are intake copies that Git does not track, and no registry recipe has all of
-  its captures inside one gap's sources. The link refuses both on purpose.
+- On 26 December 2026, none of the 25 live reader gaps could become a ticket.
+  [Pinned intake sources](PinnedIntakeRepairSources.md) lists the remaining reasons.
 - A gap that already has a ticket keeps it when a changed worker gives the gap a new
   job. The old result then stays with the old job.
