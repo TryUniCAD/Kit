@@ -8,4 +8,4 @@ A different filename can cause an early refusal or change the complete archive d
 Prepare and measure the archive for the exact encoded locator in the qualification contract.
 Run the measured regression in a POSIX environment. A Windows temporary destination supplies its own drive and directory to the writer.
 
-[Writer qualification procedure](../../../Reference/Research/CodecWriterQualification.md)
+[Writer qualification procedure](../../../Reference/Research/Writers/CodecWriterQualification.md)

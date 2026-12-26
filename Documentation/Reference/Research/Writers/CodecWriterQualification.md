@@ -6,8 +6,8 @@ Run the measured cases in a POSIX environment. The qualification container alrea
 1. Select at least two independent samples. Record a feature history value and a driving parameter value for each sample.
 2. Select the output filename. Keep the exact neutral document name and the `.SLDPRT` extension used for measurement.
 3. Use `C:\KitSdkCandidates\` followed by that exact filename as the encoded native locator.
-4. Prepare each generated archive for its locator and creation epoch. Use [the preparation tool](../../../re/tooling/sw2026/PreparePlainPartEvidence.py).
-5. Measure each archive separately under the [CAD success criteria](../Operations/CadSuccessCriteria.md).
+4. Prepare each generated archive for its locator and creation epoch. Use [the preparation tool](../../../../re/tooling/sw2026/PreparePlainPartEvidence.py).
+5. Measure each archive separately under the [CAD success criteria](../../Operations/CadSuccessCriteria.md).
 6. Store each CLI measurement envelope as a tracked JSON file under `re/`, `examples/`, or `tests/`.
 7. Record the sample hash, the semantic expectations, and the `native_measurement` fields for each contract case.
 
@@ -30,7 +30,7 @@ Regression replay applies the contract's same semantic checks through the checko
 
 Run `python re/automation/CodecPromotion/CheckContract.py CONTRACT.json` from a prepared POSIX checkout to replay the generated contract.
 On POSIX, the public CLI writes to a temporary host path and encodes the measured locator from its exact basename.
-See [the destination gotcha](../../Gotchas/Research/Encoder/MeasuredWriterQualificationLocator.md) for platform behavior.
+See [the destination gotcha](../../../Gotchas/Research/Encoder/MeasuredWriterQualificationLocator.md) for platform behavior.
 
 The `research_candidate` stage and other format contracts keep their existing case fields.
-See [measured part publication](../../Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md) for the public writer's scope and receipt requirements.
+See [measured part publication](../../../Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md) for the public writer's scope and receipt requirements.

@@ -4,7 +4,7 @@ Public SOLIDWORKS part writer qualification now binds each case to a pinned offl
 Baseline and candidate observations use the same read-only envelope and the public conversion command.
 Regression replay verifies the envelope again. The probe checks the written archive against the selected measured digest and length before semantic readback.
 
-Use the [writer qualification procedure](../../../../Reference/Research/CodecWriterQualification.md) to prepare the contract.
+Use the [writer qualification procedure](../../../../Reference/Research/Writers/CodecWriterQualification.md) to prepare the contract.
 The qualified destination mapping uses POSIX. The connector requires existing independent measurement evidence for each case.
 
 A synthetic process smoke exercised the committed-envelope probe and regression entry points with a substitute CLI.
