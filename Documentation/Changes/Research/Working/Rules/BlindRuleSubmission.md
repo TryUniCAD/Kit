@@ -67,3 +67,5 @@ A Windows Python 3.14 process smoke exercised the real chain, gate, store, and r
 The source-condition reader used synthetic observations.
 The smoke verified readiness for the exact identity, stable retry, a missing reviewed binding, and explicit gate holds and contradictions.
 It also verified that a wrong record pin, training-only evidence, disclosed evidence, mixed validation, and changed evaluation bytes left the store unopened.
+
+For unattended submission of owner-pinned rows, see [blind intake](BlindIntake.md).
