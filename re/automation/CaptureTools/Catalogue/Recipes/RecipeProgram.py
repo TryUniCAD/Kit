@@ -7,6 +7,9 @@
 # to you under it immediately and permanently.
 
 
+from CaptureTools.Catalogue.Recipes.RecipeControls import ControlBindings
+
+
 # native consumers receive explicit typed geometry extents owners and references instead of recipe switches
 def RecipeProgram(CaseValue, Descriptor):
     if "document_kind" in Descriptor:
@@ -33,8 +36,8 @@ def RecipeProgram(CaseValue, Descriptor):
     if Descriptor["operation"] == "boss_sweep":
         return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
                 "profile":{"kind":"sweep_circle","diameter_mm":CaseValue["parameters"]["diameter_mm"],"path_length_mm":30},
-                "operation":{"kind":"boss_sweep","effect":"none","feature_name":"SweepFeature"},
-                "bindings":{"diameter_mm":{"owner":"SweepProfile","field":"profile.diameter_mm"}}}
+                "operation":{"kind":"boss_sweep","effect":"none","feature_name":"SweepFeature","twist_deg":CaseValue["parameters"]["twist_deg"]},
+                "bindings":ControlBindings(Descriptor)}
     if Descriptor["operation"] == "revolve_surface":
         return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
                 "profile":{"kind":"radial_line","radius_mm":10,"height_mm":10},
@@ -55,8 +58,8 @@ def RecipeProgram(CaseValue, Descriptor):
     if Descriptor["operation"] == "planar_surface":
         return {"schema":1,"recipe_sha256":Descriptor["written_recipe_sha256"],"seed":None,
                 "profile":{"kind":"rectangle","width_mm":CaseValue["parameters"]["width_mm"],"height_mm":20},
-                "operation":{"kind":"planar_surface","effect":"none","feature_name":"PlanarSurfaceFeature"},
-                "bindings":{"width_mm":{"owner":"SurfaceProfile","field":"profile.width_mm"}}}
+                "operation":{"kind":"planar_surface","effect":"none","feature_name":"PlanarSurfaceFeature","boundary_choice":CaseValue["parameters"]["boundary_choice"]},
+                "bindings":ControlBindings(Descriptor)}
     if Descriptor["operation"] in ("face_edit", "face_delete", "face_sketch", "center_of_mass_reference", "convert_face_edges", "cut_sweep"):
         from CaptureTools.Catalogue.Recipes.FaceEditProgram import FaceEditProgram
         return FaceEditProgram(CaseValue, Descriptor)
@@ -181,8 +184,10 @@ def RecipeProgram(CaseValue, Descriptor):
         "angle2_deg": Parameters.get("angle2_deg", 0.0),
         "thin": Thin,
     }
+    if "merge_result" in Parameters:
+        Operation["merge_result"] = Parameters["merge_result"]
     if Descriptor["operation"] == "mirror_body":
-        Operation.update(plane="YZ", merge=False, knit=False, mirror_features=False, scope_options=0,
+        Operation.update(plane="YZ", knit=False, mirror_features=False, scope_options=0,
             selector={"kind":"single_seed_body", "seed_owner":"SeedFeature", "body_name":"SeedBody", "plane_owner":"Right Plane"})
     if Descriptor["operation"] == "draft_neutral":
         Operation.update(angle_deg=Parameters["angle_deg"], inward=True,

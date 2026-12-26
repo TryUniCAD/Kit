@@ -6,7 +6,7 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
-from CaptureTools.Catalogue.Recipes.RecipeControls import DrivingControl
+from CaptureTools.Catalogue.Recipes.RecipeControls import AddControl, DrivingControl
 
 PINS={"move-face":"dce1f4518c399cd0e1d24623288b99fc9a5b3253cebd261c5a3ba8b264a92caf",
       "offset-face":"89c1e8588057e031ca8309e767b52bd026f4c4fa7a5ccfc929b0dc8361d71394"}
@@ -58,8 +58,10 @@ KFaceEditBuilders["surface-planar"]={"applications":("solidworks",),"modes":("qu
     "operation":"planar_surface","extent":"none","effect":"none","seed":None,
     "defaults":{"width_mm":40},"units":{"width_mm":"mm"},"domains":{"width_mm":(40.0,50.0)},
     "native_fields":{"width_mm":("SurfaceProfile","profile.width_mm")},"basis":("XY",),"direction":(1,),
-    "supported_variants":(),"unsupported_variants":(),"written_edit":("width_mm",50),
+    "supported_variants":("units-inch",),"unsupported_variants":(),"written_edit":("width_mm",50),
     "written_recipe_sha256":"ec269ff47bb0db2f6e41b4b7005aaa0a7a3900ca3c28d8e56b75ecfd7ad3fe3e"}
+AddControl(KFaceEditBuilders["surface-planar"], DrivingControl(
+    "PlanarSurfaceFeature", "boundary_choice", "planar.boundary", 0, (0, 1), "choice", 1, Planned=False))
 
 KFaceEditBuilders["surface-offset"]={"applications":("solidworks",),"modes":("qualification",),"profile":"surface_rectangle",
     "operation":"offset_surface","extent":"none","effect":"none","seed":"surface",
@@ -98,8 +100,10 @@ KFaceEditBuilders["sweep-boss"]={"applications":("solidworks",),"modes":("qualif
     "operation":"boss_sweep","extent":"none","effect":"none","seed":None,
     "defaults":{"diameter_mm":4},"units":{"diameter_mm":"mm"},"domains":{"diameter_mm":(4.0,6.0)},
     "native_fields":{"diameter_mm":("SweepProfile","profile.diameter_mm")},"basis":("XY",),"direction":(1,),
-    "supported_variants":(),"unsupported_variants":("Twist 90 degrees along the path.","Path with a tangent arc."),"written_edit":("diameter_mm",6),
+    "supported_variants":("units-inch",),"unsupported_variants":("Path with a tangent arc.",),"written_edit":("diameter_mm",6),
     "written_recipe_sha256":"becffd3a316eafaa330c0886a98d9dcf2c9c0e356ecaaf2c8903e154bf74dc67"}
+AddControl(KFaceEditBuilders["sweep-boss"], DrivingControl(
+    "SweepFeature", "twist_deg", "sweep.twist_deg", 0, (0, 90), "choice", 90, Planned=False))
 
 KFaceEditBuilders["sweep-surface"]={"applications":("solidworks",),"modes":("qualification",),"profile":"sweep_lines",
     "operation":"surface_sweep","extent":"none","effect":"none","seed":None,

@@ -6,7 +6,7 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
-from CaptureTools.Catalogue.Recipes.RecipeControls import DrivingControl
+from CaptureTools.Catalogue.Recipes.RecipeControls import AddControl, DrivingControl
 
 PINS = {"delete-body": "d83e26cdaa80e54bfd7adc4160a5c0452be49177a4afeb9efe01ae22fbc3f37e",
         "copy-body": "5b281808c9c533fcac920a997fc7f3b0b0774463a05f9d4c0dfa2dcc45652f34"}
@@ -26,6 +26,8 @@ KBodyOpsBuilders["split-body"] = {
     "operation": "body_operation", "extent": "none", "effect": "keeps", "seed": "block",
     "defaults": {"split_x_mm":20}, "units": {"split_x_mm":"mm"}, "domains": {"split_x_mm":(5.0,35.0)},
     "native_fields": {"split_x_mm":("SplitPlane","split_x_mm")}, "basis": ("XY",), "direction": (1,),
-    "supported_variants": (), "unsupported_variants": (), "written_edit": ("split_x_mm",10),
+    "supported_variants": ("units-inch",), "unsupported_variants": (), "written_edit": ("split_x_mm",10),
     "written_recipe_sha256": "0d58df03d9d0def503825963a410ea77c8d72a552a93929d6d96aded945b1fbf",
 }
+AddControl(KBodyOpsBuilders["split-body"], DrivingControl(
+    "RecipeFeature", "consume_bodies", "split.consume", 0, (0, 1), "choice", 1, Planned=False))

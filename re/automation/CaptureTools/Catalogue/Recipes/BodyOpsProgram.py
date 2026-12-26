@@ -30,8 +30,8 @@ def BodyOpsProgram(case, descriptor):
     if case["recipe"] == "split-body":
         return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":kind,"source_sha256":pin},
                 "profile":{"kind":"body_seed","recipe":"split-body","split_x_mm":case["parameters"]["split_x_mm"]},
-                "operation":{"kind":"body_operation","method":"split","effect":"keeps","feature_name":"RecipeFeature"},
-                "bindings":{"split_x_mm":{"owner":"SplitPlane","field":"split_x_mm"}}}
+                "operation":{"kind":"body_operation","method":"split","effect":"keeps","feature_name":"RecipeFeature","consume_bodies":case["parameters"]["consume_bodies"]},
+                "bindings":ControlBindings(descriptor)}
     return {"schema":1,"recipe_sha256":descriptor["written_recipe_sha256"],"seed":{"kind":kind,"source_sha256":pin},
             "profile":{"kind":"body_seed","recipe":case["recipe"]},
             "operation":{"kind":"body_operation","method":"delete" if case["recipe"]=="delete-body" else "copy",

@@ -126,7 +126,9 @@ def check_geometry(reading, expected):
         scalar(sum((origin[i] - geometry['point_mm'][i]) * geometry['normal'][i] for i in range(3)), 0, linear, 0, 'plane incidence')
         check_references(definition['references'], geometry['reference_entities'], linear)
         constraints = definition.get('constraints')
-        require(isinstance(constraints, list) and constraints == geometry['constraints'], 'plane constraints differ')
+        # the flips that pick a tangent solution read back differently from what was written, so the plane location decides the side
+        flips = geometry.get('solution_flips', 0)
+        require(isinstance(constraints, list) and [value & ~flips for value in constraints] == [value & ~flips for value in geometry['constraints']], 'plane constraints differ')
         axes = [numbers(reference.get(key), 3, key) for key in ('x_axis', 'y_axis', 'normal')]
         for axis in axes:
             scalar(sum(x*x for x in axis), 1, angular, 0, 'unit plane basis')

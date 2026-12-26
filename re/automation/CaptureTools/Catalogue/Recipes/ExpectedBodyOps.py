@@ -8,6 +8,8 @@
 
 def ExpectedBodyOps(case):
     method=case["options"]["program"]["operation"]["method"]
+    if method=="split" and case["options"]["program"]["operation"]["consume_bodies"]:
+        return {"body_count":0,"volume_mm3":None,"center_of_mass_mm":None,"bounds_mm":[],"semantic":{"operation_kind":"body_operation","method":"split"}}
     if method=="split":
         return {"body_count":2,"volume_mm3":8000,"center_of_mass_mm":[20,10,5],"bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"body_operation","method":"split"}}
     if method=="delete":

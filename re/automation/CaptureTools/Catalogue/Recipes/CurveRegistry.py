@@ -21,6 +21,8 @@ KCurveBuilders={name:{"applications":("solidworks",),"modes":("qualification",),
 
 KCurveBuilders["curve-helix"].update(DrivingControl(
     "CurveFeature", "height_mm", "helix.height", 10.0, (4.0, 20.0), "mm", 14.0))
+KCurveBuilders["curve-helix-revolution"] = {**KCurveBuilders["curve-helix"], "unsupported_variants": (), "written_recipe_sha256": "064be59066a62d592ee44cf37d6e1280770ef542db593a4b472df6e878299100", **DrivingControl(
+    "CurveFeature", "pitch_mm", "helix.pitch", 2.0, (1.0, 4.0), "mm", 3.0)}
 KCurveBuilders["curve-spiral"].update(DrivingControl(
     "CurveFeature", "pitch_mm", "spiral.pitch", 5.0, (3.0, 8.0), "mm", 4.0))
 KCurveBuilders["curve-composite"].update(DrivingControl(

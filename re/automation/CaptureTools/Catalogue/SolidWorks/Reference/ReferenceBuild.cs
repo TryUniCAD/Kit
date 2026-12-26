@@ -260,6 +260,11 @@ public sealed partial class SolidWorksCapture
                         var Point=Document.SketchManager.CreatePoint(Millimetres(Params,"seed_radius_mm")*3,0,Height/2);
                         Check(Point!=null,"Create projection source point");
                         ReferenceSelect(Document,Point,false,0); Document.SketchAddConstraints("sgFIXED");
+                        if(Params.ContainsKey("reference_choice")) {
+                            var Second=Document.SketchManager.CreatePoint(0,Millimetres(Params,"seed_radius_mm")*3,Height/2);
+                            Check(Second!=null,"Create second projection source point");
+                            ReferenceSelect(Document,Second,false,0); Document.SketchAddConstraints("sgFIXED");
+                        }
                         Document.ClearSelection2(true); Document.SketchManager.Insert3DSketch(true);
                         ((IFeature)Active).Name="ProjectionPoint";
                         ReferenceSelect(Document,Point,false,0); ReferenceSelect(Document,Side,true,1);

@@ -18,7 +18,7 @@ public sealed partial class SolidWorksCapture
         var Seed=MapValue(Program["seed"]);var Operation=MapValue(Program["operation"]);var Profile=MapValue(Program["profile"]);var Selector=MapValue(Operation["selector"]);
         double Width=NumberValue(Seed,"width_mm");
         Check(TextValue(Seed,"kind")=="block" && Width>=32 && Width<=48 && NumberValue(Seed,"depth_mm").Equals(20.0) && NumberValue(Seed,"height_mm").Equals(10.0),"Mirror requires its bounded written block seed");
-        Check(TextValue(Operation,"effect")=="adds" && TextValue(Operation,"plane")=="YZ" && Operation["merge"] is bool && !(bool)Operation["merge"] && Operation["knit"] is bool && !(bool)Operation["knit"] && Operation["mirror_features"] is bool && !(bool)Operation["mirror_features"] && NumberValue(Operation,"scope_options").Equals(0.0) && Operation["thin"]==null,"Unsupported mirror operation options");
+        Check(TextValue(Operation,"effect")=="adds" && TextValue(Operation,"plane")=="YZ" && Operation["knit"] is bool && !(bool)Operation["knit"] && Operation["mirror_features"] is bool && !(bool)Operation["mirror_features"] && NumberValue(Operation,"scope_options").Equals(0.0) && Operation["thin"]==null,"Unsupported mirror operation options");
         Check(TextValue(Profile,"kind")=="rectangle" && TextValue(Profile,"support")=="plane" && NumberValue(Profile,"width_mm").Equals(Width) && NumberValue(Profile,"height_mm").Equals(20.0) && Array(Profile["origin_mm"]).Select(Convert.ToDouble).SequenceEqual(new[]{0.0,0.0,0.0}),"Mirror seed profile differs");
         Check(TextValue(Selector,"kind")=="single_seed_body" && TextValue(Selector,"seed_owner")=="SeedFeature" && TextValue(Selector,"body_name")=="SeedBody" && TextValue(Selector,"plane_owner")=="Right Plane" && Selector.Count==4 && TextValue(MapValue(Operation["end"]),"kind")=="mirror_plane","Mirror source selector differs");
     }
@@ -26,6 +26,7 @@ public sealed partial class SolidWorksCapture
     void MirrorProgram(IModelDoc2 Document,Dictionary<string,object> Program)
     {
         CheckMirrorProgram(Program);
+        Check(NumberValue(MapValue(Program["operation"]),"merge_result").Equals(0),"Mirror is built unmerged");
         var Bodies=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();Check(Bodies.Length==1,"Mirror requires exactly one original seed body");Bodies[0].Name="SeedBody";
         var SeedProfile=Features(Document).Single(Found=>Found.Name=="SeedProfile");var Seed=Features(Document).Single(Found=>Found.Name=="SeedFeature");
         Dimensions(SeedProfile).Single(Dimension=>Dimension.Name=="width_mm").Name="seed_width_mm";
@@ -38,13 +39,31 @@ public sealed partial class SolidWorksCapture
         Check(Feature!=null && Feature.GetTypeName2()=="MirrorSolid" && Feature.GetDefinition() is IMirrorSolidFeatureData,"Create typed unmerged mirror solid feature");Feature.Name="RecipeFeature";
         Document.ClearSelection2(true);Rebuild(Document);
         var Results=Array((NativeCast<IPartDoc>(Document)).GetBodies2(0,false)).Cast<IBody2>().ToArray();Check(Results.Length==2,"Unmerged mirror must produce two solid bodies");
-        double Width=NumberValue(MapValue(Program["seed"]),"width_mm");var Named=new HashSet<string>();
+        NameMirrorBodies(Results,NumberValue(MapValue(Program["seed"]),"width_mm"));
+    }
+
+    static void NameMirrorBodies(IBody2[] Results,double Width)
+    {
+        var Named=new HashSet<string>();
         foreach(var Body in Results) {
             var Bounds=MirrorBounds(Body);string Name=null;
             if(Math.Abs(Bounds[0])<1e-6 && Math.Abs(Bounds[3]-Width)<1e-6) Name="SeedBody";
             if(Math.Abs(Bounds[0]+Width)<1e-6 && Math.Abs(Bounds[3])<1e-6) Name="MirrorBody";
             Check(Name!=null && Named.Add(Name),"Mirror result must have two distinct semantic source/reflected bodies");Body.Name=Name;
         }
+    }
+
+    void MirrorMergeEdit(IModelDoc2 Document,IFeature Owner,bool Merge)
+    {
+        EditControl<IMirrorSolidFeatureData>(Document,Owner,"mirror.merge",Data=>Data.AccessSelections(Document,null),
+            Data=>Data.ReleaseSelectionAccess(),Data=>Data.Merge=Merge,Data=>Data.Merge,Merge);
+        Rebuild(Document);
+        var Results=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
+        Check(Results.Length==(Merge?1:2),"Mirror merge edit left "+Results.Length+" solid bodies");
+        if(Merge) { Results[0].Name="SeedBody"; return; }
+        for(int Index=0;Index<2;Index++) Results[Index].Name="Unnamed"+Index;
+        var Profile=Features(Document).Single(Found=>Found.Name=="SeedProfile");
+        NameMirrorBodies(Results,Dimensions(Profile).Single(Dimension=>Dimension.Name=="seed_width_mm").SystemValue*1000);
     }
 
     object MirrorReading(IModelDoc2 Document,IFeature Feature,IMirrorSolidFeatureData Mirror)

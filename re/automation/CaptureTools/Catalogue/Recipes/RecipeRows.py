@@ -20,6 +20,8 @@ def RecipeHash(RecipeKey):
         Source = Path(__file__).with_name("FeatureInsertRecipes.json")
     if RecipeKey == "hole-support-qualification":
         Source = Path(__file__).resolve().with_name("HoleSupportQualification.json")
+    if RecipeKey == "curve-helix-revolution":
+        Source = Path(__file__).resolve().with_name("HelixDefinitionQualification.json")
     if RecipeKey == "hole-depth-qualification":
         Source = Path(__file__).resolve().with_name("HoleDepthQualification.json")
     if Source.is_symlink() or not Source.is_file():

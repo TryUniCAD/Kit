@@ -43,12 +43,19 @@ public sealed partial class SolidWorksCapture
         {"fillet-face",new RecipeControl("radius_mm","fillet.radius",.5,4)},
         {"fillet-asymmetric",new RecipeControl("radius_mm","fillet.radius",.5,3.5)},
         {"curve-helix",new RecipeControl("height_mm","helix.height",4,20)},
+        {"curve-helix-revolution",new RecipeControl("pitch_mm","helix.pitch",1,4)},
         {"curve-spiral",new RecipeControl("pitch_mm","spiral.pitch",3,8)},
         {"curve-composite",new RecipeControl("first_source","composite.first_source",new[]{0.0,1})},
         {"curve-ref-points",new RecipeControl("point_count","point_curve.points",new[]{2.0,3})},
         {"delete-face",new RecipeControl("face_option","delete_face.option",new[]{0.0,2})},
         {"delete-fill-face",new RecipeControl("face_option","delete_face.option",new[]{0.0,2})},
         {"delete-patch-face",new RecipeControl("face_option","delete_face.option",new[]{0.0,1})},
+        {"plane-coincident",new RecipeControl("reference_choice","reference.choice",new[]{0.0,1})},
+        {"plane-mid",new RecipeControl("reference_choice","reference.choice",new[]{0.0,1})},
+        {"plane-parallel",new RecipeControl("reference_choice","reference.choice",new[]{0.0,1})},
+        {"plane-perpendicular",new RecipeControl("reference_choice","reference.choice",new[]{0.0,1})},
+        {"plane-tangent",new RecipeControl("reference_choice","reference.choice",new[]{0.0,1})},
+        {"plane-projected",new RecipeControl("reference_choice","reference.choice",new[]{0.0,1})},
     };
 
     static int ControlCount(string Recipe) { return RecipeControls.ContainsKey(Recipe)?1:0; }
@@ -118,7 +125,7 @@ public sealed partial class SolidWorksCapture
 
     void ControlEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
-        var Control=RecipeControls[TextValue(MapValue(Program["profile"]),"recipe")];
+        var Control=AddedControl(Program,Parameter)??RecipeControls[TextValue(MapValue(Program["profile"]),"recipe")];
         Check(Parameter==Control.Parameter && Control.Allows(Value),"Recipe control edit outside its domain");
         var Owner=Features(Document).Single(Feature=>Feature.Name==TextValue(MapValue(Program["operation"]),"feature_name"));
         var Model=NativeCast<ModelDoc2>(Document);
@@ -144,6 +151,7 @@ public sealed partial class SolidWorksCapture
                 EditControl<IHelixFeatureData>(Document,Owner,Control.Field,Data=>true,Data=>{},
                     Data=>Data.Height=Metres,Data=>Data.Height,Metres);
                 return;
+            case "helix.pitch":
             case "spiral.pitch":
                 EditControl<IHelixFeatureData>(Document,Owner,Control.Field,Data=>true,Data=>{},
                     Data=>Data.Pitch=Metres,Data=>Data.Pitch,Metres);
@@ -167,6 +175,30 @@ public sealed partial class SolidWorksCapture
                     Data=>Data.ReleaseSelectionAccess(),
                     Data=>Data.SetThroughPoints(CurveSourcePoints(Document).Take(Code).Select(Point=>new DispatchWrapper(Point)).ToArray()),
                     Data=>Data.GetThroughPointCount(),Code);
+                return;
+            case "reference.choice":
+                ReferenceChoiceEdit(Document,Owner,TextValue(MapValue(Program["profile"]),"recipe"),Code);
+                return;
+            case "mirror.merge":
+                MirrorMergeEdit(Document,Owner,Code==1);
+                return;
+            case "extrude.merge":
+                EditControl<IExtrudeFeatureData2>(Document,Owner,Control.Field,Data=>Data.AccessSelections(Document,null),
+                    Data=>Data.ReleaseSelectionAccess(),Data=>Data.Merge=Code==1,Data=>Data.Merge,Code==1);
+                return;
+            case "sweep.twist_deg":
+                EditControl<ISweepFeatureData>(Document,Owner,Control.Field,Data=>Data.AccessSelections(Document,null),
+                    Data=>Data.ReleaseSelectionAccess(),Data=>WriteSweepTwist(Data,Value*Math.PI/180),SweepTwist,Value*Math.PI/180);
+                return;
+            case "split.consume":
+                EditControl<ISplitBodyFeatureData>(Document,Owner,Control.Field,Data=>Data.AccessSelections(Model,null),
+                    Data=>Data.ReleaseSelectionAccess(),Data=>Data.Consume=Code==1,Data=>Data.Consume,Code==1);
+                return;
+            case "planar.boundary":
+                EditControl<ISurfacePlanarFeatureData>(Document,Owner,Control.Field,Data=>Data.AccessSelections(Document,null),
+                    Data=>Data.ReleaseSelectionAccess(),
+                    Data=>Data.BoundingEntities=new[]{new DispatchWrapper(PlanarBoundaryChoices(Document)[Code])},
+                    Data=>PlanarBoundaryChoice(Document,Data),Code);
                 return;
             default:
                 Check(Control.Field=="delete_face.option","Unknown recipe control "+Control.Field);
@@ -218,9 +250,14 @@ public sealed partial class SolidWorksCapture
             case "chamfer.distance1": return ((IChamferFeatureData2)Definition).GetEdgeChamferDistance(0)*1000;
             case "vertex_chamfer.distance1": return ((IChamferFeatureData2)Definition).GetVertexChamferDistance(0)*1000;
             case "helix.height": return ((IHelixFeatureData)Definition).Height*1000;
+            case "helix.pitch":
             case "spiral.pitch": return ((IHelixFeatureData)Definition).Pitch*1000;
             case "combine.operation": return ((ICombineBodiesFeatureData)Definition).OperationType;
             case "delete_body.keep": return ((IDeleteBodyFeatureData)Definition).KeepBodies?1:0;
+            case "mirror.merge": return ((IMirrorSolidFeatureData)Definition).Merge?1:0;
+            case "extrude.merge": return ((IExtrudeFeatureData2)Definition).Merge?1:0;
+            case "sweep.twist_deg": return (double)SweepTwist((ISweepFeatureData)Definition)*180/Math.PI;
+            case "split.consume": return ((ISplitBodyFeatureData)Definition).Consume?1:0;
             case "point_curve.points": return ((IReferencePointCurveFeatureData)Definition).GetThroughPointCount();
             default: return double.NaN;
         }

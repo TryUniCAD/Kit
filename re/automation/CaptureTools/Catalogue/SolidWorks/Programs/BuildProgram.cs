@@ -269,6 +269,7 @@ public sealed partial class SolidWorksCapture
         Check(Profile.Select2(false,0),"Select typed extrusion profile");
         if(EndPlane!=null) Check(EndPlane.Select2(true,1),"Select live extrusion end reference");
         bool Single=EndKind!="two_direction", Merge=TextValue(Operation,"effect")=="join";
+        Check(!Operation.ContainsKey("merge_result") || NumberValue(Operation,"merge_result").Equals(1),"Joined extrusion is built merged");
         int StartCode=TextValue(Start,"kind")=="offset"?3:0;
         double FirstDepth=Millimetres(End,"depth1_mm"), SecondDepth=Millimetres(End,"depth2_mm");
         double Offset=Millimetres(Start,"offset_mm");

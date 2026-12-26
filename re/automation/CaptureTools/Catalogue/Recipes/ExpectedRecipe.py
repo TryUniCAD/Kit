@@ -160,9 +160,9 @@ def ExpectedRecipe(CaseValue):
         return {"body_count":0,"surface_body_count":2,"volume_mm3":None,"center_of_mass_mm":None,
                 "bounds_mm":[[0,0,0],[40,20,Distance]],"surface_area_mm2":1600,"semantic":{"operation_kind":"offset_surface"}}
     if Operation["kind"] == "planar_surface":
-        Width=Normal["parameters"]["width_mm"]
+        Width,Height=(30,12) if Operation["boundary_choice"] else (Normal["parameters"]["width_mm"],20)
         return {"body_count":0,"surface_body_count":1,"volume_mm3":None,"center_of_mass_mm":None,
-                "bounds_mm":[[0,0,0],[Width,20,0]],"surface_area_mm2":Width*20,"semantic":{"operation_kind":"planar_surface"}}
+                "bounds_mm":[[0,0,0],[Width,Height,0]],"surface_area_mm2":Width*Height,"semantic":{"operation_kind":"planar_surface"}}
     if Operation["kind"] == "convert_face_edges":
         return {"body_count":1,"surface_body_count":0,"volume_mm3":8000,"center_of_mass_mm":[20,10,5],
                 "bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"convert_face_edges"}}
@@ -196,7 +196,7 @@ def ExpectedRecipe(CaseValue):
         from CaptureTools.Catalogue.Recipes.ReferenceProgram import ReferenceCase
         from CaptureTools.Catalogue.SolidWorks.Reference.ReferenceExpect import ReferenceExpect
 
-        return ReferenceExpect(ReferenceCase(Normal))
+        return ReferenceExpect(ReferenceCase(Normal), choice=Normal["parameters"].get("reference_choice", 0))
     if Operation["kind"] == "sketch_relation":
         from CaptureTools.Catalogue.Recipes.ExpectedRelation import ExpectedRelation
 

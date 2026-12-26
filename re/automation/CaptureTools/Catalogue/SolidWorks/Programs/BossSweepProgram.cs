@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -46,7 +47,20 @@ public sealed partial class SolidWorksCapture
         var End=Transform(new[]{.030,0.0,0.0},PathSketch.ModelToSketchTransform); var Line=ExactLine(Document,Start[0],Start[1],End[0],End[1]);
         Check(Line!=null,"Create straight sweep path"); FixSegment(Document,Line); var Path=EndSketch(Document,PathSketch,"SweepPath");
         var Profile=ProgramProfile(Document,Row("kind","circle","support","plane","origin_mm",new[]{0.0,0.0,0.0},"diameter_mm",NumberValue(MapValue(Program["profile"]),"diameter_mm")),"YZ","SweepProfile",false);
+        Check(NumberValue(MapValue(Program["operation"]),"twist_deg").Equals(0),"Sweep is built without twist");
         InsertSketchSweep(Document,Profile,Path,"SweepFeature",false,0);
+    }
+    static void WriteSweepTwist(ISweepFeatureData Data,double Angle)
+    {
+        Data.AlignWithEndFaces=false;
+        Data.TwistControlType=(short)swTwistControlType_e.swTwistControlConstantTwistAlongPath;
+        Data.SetTwistAngle(Angle);
+        if(Angle.Equals(0.0)) Data.TwistControlType=(short)swTwistControlType_e.swTwistControlFollowPath;
+    }
+    // the angle is only defined for a constant twist
+    static object SweepTwist(ISweepFeatureData Data)
+    {
+        return Data.TwistControlType==(int)swTwistControlType_e.swTwistControlConstantTwistAlongPath?Data.GetTwistAngle():0.0;
     }
     void BossSweepEdit(IModelDoc2 Document,string Parameter,double Diameter)
     {

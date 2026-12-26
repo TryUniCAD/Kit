@@ -20,8 +20,12 @@ def EditValue(ParamName, Parameters, Descriptor):
         Lower,Upper=Descriptor["domains"][ParamName]
         return float(Lower if Current==Upper else Upper)
     if Descriptor["units"][ParamName] == "choice":
-        Default = Descriptor["defaults"][ParamName]
-        return float(Descriptor["written_edit"][1] if Current == Default else Default)
+        Default, Written = Descriptor["defaults"][ParamName], Descriptor["written_edit"]
+        if Current != Default:
+            return float(Default)
+        if Written is not None and Written[0] == ParamName:
+            return float(Written[1])
+        return float(next(Value for Value in ControlDomain(Descriptor, ParamName) if Value != Default))
     Lower, Upper = ControlDomain(Descriptor, ParamName)
     if ParamName == "minor_mm":
         Upper = min(Upper, nextafter(Parameters["major_mm"], Lower))
