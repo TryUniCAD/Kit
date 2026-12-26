@@ -101,6 +101,14 @@ Native write verification remains pending until separate observation and compari
 
 Use the phase preparation directory and its separately retained `PhaseInputs.json` SHA-256.
 Supply the four raw JSON records from the observer's `phase` command.
+Run the phases in this order.
+
+1. `ControlBefore`
+2. `EditControl`
+3. `CandidateGenerated`
+4. `ControlAfter`
+
+Wait for each owned SOLIDWORKS process to exit before starting the next phase.
 Use the SHA-256 values independently recorded for those outputs.
 Keep `Edited.SLDPRT` beside the `CandidateGenerated` observation JSON.
 Choose a fresh output directory with an existing parent outside the phase inputs, owner bundle and source tree.
@@ -117,6 +125,7 @@ python -B re/tooling/sw2026/PrepareWriterReopenInput.py `
 
 [The handoff command](../../../../re/tooling/sw2026/PrepareWriterReopenInput.py) checks the phase requests against custody.
 Each observation must match its phase and source digest, and report a normal exit for a distinct owned SOLIDWORKS process.
+The command requires each recorded process exit time to precede the next process start time.
 The command checks the edited depth and the derivative digest from the candidate's save record.
 It publishes `CandidateReopen.json`, with no edit, and `ReopenInput.json`, which pins the evidence and request.
 The record stays at `awaiting_fresh_reopen` with write verification pending.
