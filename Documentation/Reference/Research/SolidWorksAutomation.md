@@ -13,7 +13,7 @@ Each new feature should require less handwritten code.
 
 The [workflow diagram](SolidWorksAutomation.mmd) shows the complete process.
 
-## Status on 24 December 2026
+## Status on 26 December 2026
 
 This section is a dated snapshot. The [step register](AutomationSteps.md) records the status of individual steps.
 
@@ -22,26 +22,29 @@ No result has native SOLIDWORKS acceptance.
 
 | Part of the plan | Evidence | Missing |
 | --- | --- | --- |
-| Run unattended on Windows | A scheduled task runs the offline gap supervisor. It recovered after a forced stop. | A computer restart test |
-| Rank gaps in unseen parts | The supervisor ranks gaps from an intake folder. It holds 62 gaps from 32 exposed training parts. | An unseen part |
-| Design and queue experiments | The registry compiles 202 recipes. A tool freezes requests for 12 direction captures. | An automatic path from a gap to a capture |
-| Capture measurements | 187 of 202 recipes have usable captures. | 15 held recipes |
-| Learn rules | 61 recipes passed scoped learning checks. The catalogue has 13 numeric rules. | General rules for most features |
-| Use models | The capture pipeline calls repair models. | A model route in the gap supervisor, and records of model use for each task |
-| Generate reader and writer changes | The repair path verifies and integrates scoped capture and reader changes. | Changes that start from a learned rule, and writer changes |
+| Run unattended on Windows | A scheduled task runs the offline gap supervisor. It started again without help after a computer restart on 25 December. | A run that crosses all stages |
+| Rank gaps in unseen parts | The supervisor ranks gaps from an intake folder. It holds 60 gaps from 32 exposed training parts. | An unseen part |
+| Design and queue experiments | A worker designs experiments for waiting gaps, and the registry can capture them. The checks pass. | Deployment. The path is not enabled. |
+| Capture measurements | 203 recipes ran and none is held. | Captures that the waiting gaps ask for |
+| Learn rules | 70 recipes passed scoped learning checks. | Three partial recipes, and general rules for most features |
+| Use models | The capture pipeline diagnoses and repairs failures with models. A link sends gaps through the same dispatcher within a call budget and records level, calls and cost. | Deployment of the link and the records, and a level 3 route |
+| Generate reader changes | A tool turns a proven rule into a checked reader patch. | It accepts one rule, which the reader already has |
+| Generate writer changes | None | Write rules, constructors and acceptance |
 | Validate on unseen cases | Projected-curve parent links passed on four reserved designs, after an earlier reserved test failed. | A second feature family, and a retry of an original unseen part |
 | Prove part conversion | None | Reader and writer acceptance |
 | Demonstrate the complete process | None | All items above |
 
-The registry outcomes are 61 learned, 108 read, 16 partial, 15 held and 2 captured for study.
+The registry outcomes are 70 learned, 128 read, 3 partial, none held and 2 captured for study.
 These outcomes measure different depths. Do not add them to report a percentage of automation or conversion.
+
+`sk-linear-pattern` waits for #801. `surface-planar` needs a check that compares references. The reader does not list all parents of `surface-cut`.
 
 ### Differences between the plan and current practice
 
-- **Two systems run separately.** The capture pipeline and the gap supervisor use different reader revisions and different stores.
-- **Repairs exceeded learning.** Two boundary recipes used 1,023 of 1,803 repair runs and remain held. A [limit for each recipe](#repair-limit) now applies.
-- **Model use is not measured.** No record shows how many tasks each executor level completes.
-- **Work waits for model access.** Repairs stop when the provider reaches its usage limit.
+- **Two systems run separately.** The capture pipeline and the gap supervisor now use the same reader revision. They still use different stores.
+- **Deployments are ahead of review.** The live owner and reader revisions combine several open pull requests.
+- **Automatic repairs depend on two delivery branches.** The pipeline builds owner repairs on `codex/sw-owner-evidence` and publishes reader repairs to `codex/sketch-radius-scalars`. When an operator deploys a newer revision without advancing the branch, the pipeline cannot deliver its repairs.
+- **A push can close a pull request.** GitHub marks a pull request as merged when its commits reach its base branch. This happened to #784, #788, #792, #796 and #798. Their content is in #749.
 
 ### Delivery
 
@@ -50,9 +53,11 @@ The automation is not on `main`. These pull requests contain it.
 | Content | Pull requests, in merge order |
 | --- | --- |
 | Research automation and capture pipeline | #766 to #772, #600, #773 to #776, #749 |
-| Gap supervisor and its workers | #757, #763, #779 |
-| Repair limit | #781, after #749 |
-| Reader changes | #764, #612, #751 and separately #756 |
+| Pattern relation check | #801, after #749 |
+| Repair limit, reader repair base and usage records | #781, #790, #794, after #749 |
+| Gap supervisor and its workers | #757, #763, #779, #782, #785, #789, #803 |
+| Experiment design, model link and rule to reader patch | #791, #795, #793, after the gap supervisor |
+| Reader changes | #764, #612, #751, #787, #797, #802, #799, #804, #806 and separately #756 |
 | Capture process identity | #755 |
 
 ## Who does what
@@ -147,14 +152,15 @@ An operator can release a recipe after new evidence.
 Complete these steps in order. Continue independent work when a step waits for access or review.
 
 1. **Deliver.** Merge the pull requests listed above, so that both systems start from one reviewed base.
-2. **Use one reader.** Pin the capture pipeline and the gap supervisor to the same reader revision. Record the deployed revisions together.
-3. **Connect the systems.** Send each eligible gap to the experiment planner or the existing repair path. Return the result to the same gap record.
-4. **Close held work.** Score the 12 direction captures. Run the reader-stop worker on its 28 gaps. Resolve the other 16 gaps that need work and the 15 held recipes.
-5. **Repeat the cycle on a second family.** Use reserved cases and no hand edits between stages.
-6. **Validate an unseen part.** Start from one intake file and finish with a retry of that file.
-7. **Measure executors.** Report verified outcomes, calls and cost for each level. Then revise the target shares.
-8. **Prove unattended operation.** Cross several task boundaries and a computer restart without duplicate attempts.
+2. **Close the partial recipes.** Compare references as well as numbers, and deploy the pattern relation check.
+3. **Enable experiments.** Deploy the experiment design and intake. Capture what the waiting gaps ask for and return each result to its gap record.
+4. **Enable model repairs for gaps.** Deploy the link with a call budget. Record level, calls and cost for each task.
+5. **Extend rule to reader patches.** State the typed source path of each rule as data, so that rules for lengths and directions can be written.
+6. **Repeat the cycle on a second family.** Use reserved cases and no hand edits between stages.
+7. **Validate an unseen part.** Start from one intake file and finish with a retry of that file.
+8. **Measure executors.** Report verified outcomes, calls and cost for each level. Then revise the target shares.
 9. **Write parts.** Build the generative writer from proven rules and qualify it in SOLIDWORKS.
+10. **Prove unattended operation.** Run all stages across several task boundaries and a computer restart without duplicate attempts.
 
 Fusion conversion, assemblies and drawings follow part reading and writing.
 
