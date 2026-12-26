@@ -6,6 +6,9 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from DirectionComparisonProof import Capture, compare, frozen_inputs, measured_cases, pinned
 from GapExposure import Gather, _store
@@ -106,11 +109,16 @@ def run(plan, identity):
         verify()
         reserve(db, history, (), identity, tokens)
         result['owner_request_sha256'] = identity
+        result['claims'] = sorted(tokens)
         raw = Capture.dump(result).encode()
         with target.open('xb') as stream:
             stream.write(raw)
             stream.flush()
             os.fsync(stream.fileno())
+        require(read() == request and not (directory / 'Stop.json').exists()
+                and os.path.samestat(original, Capture.checked_path(ledger).stat())
+                and pinned(target, sha(raw)) == raw, 'report changed before settlement')
+        reserve(db, history, {'direction-report:' + sha(raw)}, identity, tokens)
         return dict(status=result['status'], report_sha256=sha(raw), synthetic=result['synthetic'])
 
 
