@@ -1105,6 +1105,7 @@ def Graph(pairs, snapshot):
 
 # Keep variant selection identical when reading the archive and comparing its measurements.
 SKETCH_VARIANTS = (
+    "sk-linear-pattern",
     "partial-ellipse", "partial-ellipse-major", "partial-ellipse-seam",
     "parabola", "parabola-focus-3", "parabola-focus-7",
     "sk-rectangle-circles-independent", "sk-rectangle-circles-lines", "sk-circular-pattern",
@@ -1120,8 +1121,7 @@ def LinearPatternRelation(reports, snapshot):
     try:
         for report in reports:
             for filename, reading in report["measurements"]["observations"]["reopened_files"].items():
-                if filename not in snapshot[id(report)]:
-                    continue
+                Require(filename in snapshot[id(report)], "no saved bytes to compare for " + filename)
                 document = SketchDocument(snapshot[id(report)][filename])
                 for native in reading["sketches"]:
                     sketch, = [s for s in document.sketches if s.name == native["name"]]

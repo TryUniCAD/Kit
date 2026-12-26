@@ -5,8 +5,9 @@ compares the relations.
 
 ## Behavior
 
-For every baseline and edit save, `RegistryQualification.LinearPatternRelation` requires:
+For every reopened save, the inch variants included, `RegistryQualification.LinearPatternRelation` requires:
 
+- the saved bytes are available, so no reported save is skipped
 - the reader gives the same number of type 57 relations as SOLIDWORKS, and at least one
 - each native relation matches exactly one decoded relation on the same two circles
 - the decoded subtype is linear
@@ -30,7 +31,7 @@ Offline replay of the retained registry copy:
 | Reader | `sk-linear-pattern` |
 | --- | --- |
 | Without decoded relations (`bdc3710858`) | `partial`: "reader carries 0 of 3 native pattern relations" |
-| With decoded relations | `qualified`, 36 relations in the training and validation saves |
+| With decoded relations | `qualified`, 48 relations in all 16 training and validation saves |
 
 With both changes, 194 recipes were replayed before and after. The reserved recipe and all revolve recipes were left out.
 67 are qualified and 62 were before. None is worse.
