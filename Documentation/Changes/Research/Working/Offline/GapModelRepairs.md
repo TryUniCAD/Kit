@@ -73,3 +73,8 @@ reader and a fake provider. No model was called.
   [Pinned intake sources](PinnedIntakeRepairSources.md) lists the remaining reasons.
 - A gap that already has a ticket keeps it when a changed worker gives the gap a new
   job. The old result then stays with the old job.
+
+## Cost reporting
+
+Use the [read-only report](GapCostReport.md) to compare usage records with the
+reservation and provider log. New budget settlements include usage file digests.
