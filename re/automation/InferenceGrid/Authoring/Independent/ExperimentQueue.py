@@ -125,13 +125,17 @@ def signal(cfg):
     chosen = settings(cfg)
     if chosen is None:
         return None
-    rows = []
-    for path in sorted((Path(chosen['registry']['output']) / 'Experiments').glob('*.json')):
-        try:
-            rows.append([path.name, sha256(content(path)).hexdigest()])
-        except OSError:
-            rows.append([path.name, None])
-    returns = [(p.name, sha256(content(p)).hexdigest()) for p in sorted((Path(chosen['queue']) / 'Returned').glob('*.json'))]
+    def files(folder):
+        rows = []
+        for path in sorted(folder.glob('*.json')):
+            try:
+                rows.append([path.name, sha256(content(path)).hexdigest()])
+            except OSError:
+                rows.append([path.name, None])
+        return rows
+
+    rows = files(Path(chosen['registry']['output']) / 'Experiments')
+    returns = files(Path(chosen['queue']) / 'Returned')
     return digest([rows, returns, sha256(content(chosen['reserved'])).hexdigest()])
 
 
