@@ -13,7 +13,7 @@ from convert.adapters.solidworks.Archive.Reading.GraphReader import GraphReader
 from convert.adapters.solidworks.Archive.Reading.ReadNativeText import ReadTextMut
 from convert.adapters.solidworks.Archive.Tags.ReadTag import ReadTag
 from convert.adapters.solidworks.Container.Container import SldprtArchive
-from convert.adapters.solidworks.Core.Native import NativeModel
+from convert.adapters.solidworks.Core.Native import NativeModel, NativeOperation
 from convert.adapters.solidworks.Core.TypedResolved.NativeNodeId import NativeNodeId
 from convert.adapters.solidworks.Core.TypedResolved.NativeRecord import NativeRecord
 from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
@@ -109,10 +109,32 @@ def ObserveConcept(
         Parents[Owner] = tuple(Inputs)
 
 
-# fallback timeline readers need authored dependencies alongside topology ownership
+# surface operation records do not identify their profiles by timeline proximity
+def WithSurfaceParents(
+    Operation: NativeOperation,
+    Parents: Mapping[int, tuple[int, ...]],
+    SketchIds: set[int],
+) -> NativeOperation:
+    Inputs = Parents.get(Operation.object_id)
+    if Operation.kind != "surface" or Inputs is None:
+        return Operation
+    Sketches = [Parent for Parent in Inputs if Parent in SketchIds]
+    return Replace(
+        Operation,
+        dependencies=Inputs,
+        profile_id=Sketches[0] if len(Sketches) == 1 else None,
+    )
+
+
+# timeline readers need authored dependencies alongside topology ownership
 def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
-    SpecializedIds = {Operation.object_id for Operation in Model.operations}
-    SpecializedIds.update(Sketch.object_id for Sketch in Model.sketches)
+    SketchIds = {Sketch.object_id for Sketch in Model.sketches}
+    SpecializedIds = {
+        Operation.object_id
+        for Operation in Model.operations
+        if Operation.kind != "surface"
+    }
+    SpecializedIds.update(SketchIds)
     SpecializedIds.update(Plane.object_id for Plane in Model.planes)
     Names = {Name.offset: Name for Name in Model.names}
     FeatureIds: dict[int, int] = {}
@@ -153,6 +175,10 @@ def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeMode
         return Model
     return Replace(
         Model,
+        operations=tuple(
+            WithSurfaceParents(Operation, Parents, SketchIds)
+            for Operation in Model.operations
+        ),
         features=tuple(
             (
                 Replace(Feature, ConceptParents=Parents[Feature.object_id])
