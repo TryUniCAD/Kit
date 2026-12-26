@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 READER_CLASS = "reader structure"
-READER_BRANCH = "codex/reader-stop-fixes"
+READER_BRANCH = "codex/live-reader"
 EXPLANATIONS = "ReaderRepairExplanations.json"
 NATIVE = {".sldprt", ".sldasm", ".slddrw"}
 
