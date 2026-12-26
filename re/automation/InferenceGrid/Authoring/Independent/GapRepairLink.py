@@ -2,7 +2,7 @@
 """Link one gap to a recorded registry reader repair without running or closing it."""
 import argparse
 from argparse import Namespace
-from hashlib import sha256
+from hashlib import sha1, sha256
 import json
 import os
 from pathlib import Path
@@ -11,6 +11,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import time
 
 from GapProgress import (Ledger, RULE, checkpoint, hash_file, intact, job_directory,
@@ -164,9 +165,125 @@ def registry_file(output, path):
     return path
 
 
-def registry_recipe(output, item, hits, reserved):
+CAPTURE_TOOLS = 're/automation/CaptureTools'
+RECIPE_SPECS = 're/automation/FeatureRecipeSpecs.json'
+RECIPE_DATA = CAPTURE_TOOLS + '/Catalogue/Recipes/'
+COMPILE_CASES = """
+import json
+import sys
+
+sys.path.insert(0, sys.argv[1])
+from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+
+cases = json.load(sys.stdin)
+json.dump({role: ValidateSolid(case) for role, case in cases.items()}, sys.stdout, allow_nan=False)
+"""
+
+
+def registry_settings(args):
+    path = args.registry_config
+    raw = path.read_bytes()
+    if args.registry_sha256 is not None:
+        require(path.is_absolute() and path.resolve(strict=True) == path and path.is_file()
+                and sha256(raw).hexdigest() == args.registry_sha256, 'registry configuration pin differs')
+    return json.loads(raw)
+
+
+def owner_settings(args):
+    settings = registry_settings(args)
+    if not {'owner_repo','capture_revision','reviewed_capture_trees'}.intersection(settings):
+        return None
+    require(isinstance(settings.get('owner_repo'), str) and isinstance(settings.get('capture_revision'), str),
+            'configure both owner_repo and the full capture_revision in the trusted registry settings')
+    require(args.registry_sha256 is not None, 'owner compiler requires an independent registry pin')
+    root = Path(settings['owner_repo'])
+    require(root.is_absolute() and root.resolve(strict=True) == root and root.is_dir(),
+            'owner_repo must be the canonical absolute path of the trusted capture checkout')
+    revision = Sha(settings['capture_revision'])
+    mapping = settings.get('reviewed_capture_trees', {})
+    require(isinstance(mapping, dict), 'invalid reviewed capture trees')
+    guard = Path(settings['guard'])
+    require(guard.is_absolute() and guard.resolve(strict=True) == guard, 'invalid guard path')
+    raw = guard.read_bytes()
+    require(sha256(raw).hexdigest() == settings['guard_sha256'], 'registry guard changed')
+    bound = json.loads(raw)
+    require(bound['capture_revision'] == revision, 'guard names a different owner revision')
+    if mapping:
+        history = {row['revision'] for row in bound['registry_revision_history']}
+        for stamp, historical in mapping.items():
+            require(Sha(stamp) == stamp and Sha(historical) == historical and historical in history,
+                    'capture revision outside the configured guard history')
+    return root, revision, mapping, args.registry_sha256
+
+
+def owner_git(root, *argv):
+    env = {key: value for key, value in os.environ.items() if not key.upper().startswith('GIT_')}
+    return subprocess.run(['git', '--no-replace-objects', '--no-lazy-fetch', '-c', 'core.fsmonitor=false',
+                           '--no-optional-locks', '-C', str(root), *argv], env=env, check=True,
+                          capture_output=True, encoding='utf-8', timeout=60).stdout
+
+
+def clean_owner(root, revision):
+    require(Path(owner_git(root, 'rev-parse', '--show-toplevel').strip()) == root
+            and owner_git(root, 'rev-parse', 'HEAD').strip() == revision,
+            'owner checkout is at the wrong root or capture revision')
+    require(not owner_git(root, 'status', '--porcelain', '--untracked-files=normal'),
+            'owner checkout has modified, staged or untracked files')
+
+
+def copy_owner_compiler(root, revision, shadow):
+    entries = owner_git(root, 'ls-tree', '-rz', revision, '--', CAPTURE_TOOLS, RECIPE_SPECS)
+    for entry in entries.rstrip('\0').split('\0'):
+        info, name = entry.split('\t', 1)
+        path = Path(name)
+        if not (path.suffix == '.py' or name == RECIPE_SPECS
+                or path.suffix == '.json' and name.startswith(RECIPE_DATA)):
+            continue
+        require(not path.is_absolute() and '..' not in path.parts and path.as_posix() == name,
+                'invalid pinned owner compiler path')
+        mode, kind, oid = info.split()
+        source = root / path
+        require(kind == 'blob' and mode in ('100644', '100755') and source.resolve(strict=True) == source
+                and source.is_file(), 'owner compiler input is missing or redirected: ' + name)
+        raw = source.read_bytes()
+        require(sha1(f'blob {len(raw)}\0'.encode() + raw).hexdigest() == oid,
+                'owner compiler input differs from its pinned Git blob: ' + name)
+        target = shadow / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+
+
+def compile_cases(repo, configured, owner, tools, cases):
+    if configured is None:
+        from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+        return {role: ValidateSolid(case) for role, case in cases.items()}
+    root, revision, mapping, _ = configured
+    require(owner == revision, 'registry owner revision differs from the configured capture revision')
+    clean_owner(root, revision)
+    recorded = mapping.get(tools, revision)
+    if recorded != revision:
+        require(owner_git(root, 'merge-base', recorded, revision).strip() == recorded,
+                'historical tools are not from an owner ancestor')
+    tree = f'{recorded}:{CAPTURE_TOOLS}'
+    require(owner_git(repo, 'rev-parse', '--verify', tree).strip() ==
+            owner_git(root, 'rev-parse', '--verify', tree).strip() == tools,
+            'recorded capture tools differ from the pinned owner CaptureTools tree')
+    with TemporaryDirectory(prefix='gap-owner-') as folder:
+        shadow = Path(folder)
+        copy_owner_compiler(root, revision, shadow)
+        env = {key: value for key, value in os.environ.items()
+               if key.upper() in {'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'TMPDIR'}}
+        run = subprocess.run([sys.executable, '-I', '-S', '-B', '-X', 'utf8', '-c', COMPILE_CASES,
+                              str(shadow / 're' / 'automation')], cwd=shadow, env=env,
+                             input=json.dumps(cases, allow_nan=False), capture_output=True,
+                             encoding='utf-8', timeout=60)
+    require(run.returncode == 0, 'pinned owner compiler refused the replay cases: ' + run.stderr.strip()[-600:])
+    clean_owner(root, revision)
+    return json.loads(run.stdout)
+
+
+def registry_recipe(output, item, hits, reserved, repo, configured, owner):
     from CaptureTools.Catalogue.Recipes.FixedChamferRegistry import KChamferStudyPairs
-    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
 
     choices = []
     missing_tools = False
@@ -200,10 +317,13 @@ def registry_recipe(output, item, hits, reserved):
                     missing_tools = True
                     continue
                 tools = {Sha(r['capture_tools']) for r in receipts.values()}
-                require(len(tools) == 1 and all(
-                    r.get('case') == ValidateSolid(cases[p.stem]) and r.get('archives') and 'native_rejection' not in r
-                    for p, r in receipts.items()), 'recorded capture does not match the replay cases or tools')
-                choices.append((path.relative_to(output), raw, cases, primary, tools.pop(), receipts))
+                require(len(tools) == 1 and all(r.get('archives') and 'native_rejection' not in r for r in receipts.values()),
+                        'recorded capture does not match the replay cases or tools')
+                tools = tools.pop()
+                compiled = compile_cases(repo, configured, owner, tools, cases)
+                require(all(r.get('case') == compiled[p.stem] for p, r in receipts.items()),
+                        'recorded capture does not match the replay cases or tools')
+                choices.append((path.relative_to(output), raw, cases, primary, tools, receipts))
     if not choices and missing_tools:
         raise Settled('a matching registry recipe has a receipt without recorded capture tools')
     require(len(choices) == 1, 'registry needs exactly one recorded recipe and complete replay plan matching a gap source', Settled)
@@ -285,26 +405,37 @@ def pin(config, output):
 
 
 def current_pin(args, output, item):
-    reader, revision = pin(args.registry_config, output)
+    if args.registry_sha256 is None:
+        reader, revision = pin(args.registry_config, output)
+    else:
+        settings = registry_settings(args)
+        require(Path(settings['output']).resolve() == output, 'registry output changed')
+        reader = Path(settings['reader']).resolve(strict=True)
+        revision = Sha(settings['reader_revision'])
     require(revision == item['pins']['reader_revision'] and Git(reader, 'rev-parse', 'HEAD').stdout.strip() == revision
             and not Git(reader, '--no-optional-locks', 'status', '--porcelain').stdout,
             'gap or checkout differs from the configured reader pin')
     return reader, revision
 
 
-def ticket_evidence(args, output, ledger, row, item, ranked, reserved):
-    """Choose everything a ticket takes from the registry and the investigation, in a form that a second reading can be compared with."""
+def registry_owner(args, output):
     summary = read(registry_file(output, output / 'Summary.json'))
     require(summary.get('state') in ('stopped', 'drained'), 'registry snapshot is not stopped or drained')
     owner = Sha(summary['revision'])
     require(Git(args.repo, 'cat-file', '-t', owner, check=False).stdout.strip() == 'commit',
             'registry owner revision is not a recorded local commit')
+    return owner
+
+
+def ticket_evidence(args, output, ledger, row, item, ranked, reserved, configured):
+    """Choose everything a ticket takes from the registry and the investigation, in a form that a second reading can be compared with."""
+    owner = registry_owner(args, output)
     message, report, hits = ranked['reason'], None, set(ranked['usable_sources'])
     if item['decision'] == 'investigate_reader':
         message, report, hits = reader_cause(ledger, row, item, ranked, reserved)
     elif row['state'] == 'completed':
         ledger_result(ledger, row, reserved)
-    chosen = registry_recipe(output, item, hits, reserved)
+    chosen = registry_recipe(output, item, hits, reserved, args.repo, configured, owner)
     released(output, chosen[0].stem)
     return owner, message, report, chosen
 
@@ -324,6 +455,22 @@ def still_permitted(output, target, recipe, reserved):
     released(output, recipe)
 
 
+def compiler_pin(config):
+    if config is None:
+        return None
+    return config[3]
+
+
+def verify_binding(args, output, binding):
+    configured = owner_settings(args)
+    require(binding.get('compiler_pin') == compiler_pin(configured), 'owner compiler binding changed')
+    if configured:
+        require(registry_owner(args, output) == binding['owner_commit'] == configured[1],
+                'registry owner changed after export')
+        clean_owner(*configured[:2])
+    released(output, binding['recipe'])
+
+
 def export(args, output, target, folder, ledger, item, all_items, paths, pins, reserved):
     binding_path = folder / 'repair-ticket.json'
     previous = Read(binding_path)
@@ -340,13 +487,15 @@ def export(args, output, target, folder, ledger, item, all_items, paths, pins, r
         current_gap(ledger, item, all_items, paths, reserved)
         reader, revision = current_pin(args, output, item)
         bound_ticket(target, previous, item, reader, revision)
+        verify_binding(args, output, previous)
         require(reserved_now(args.reserved) == reserved, 'reserved list changed before export')
         return previous
     row = current_gap(ledger, item, all_items, paths, reserved)
     reader, revision = current_pin(args, output, item)
     job = item['id']
     originals(args, paths, ranking, item, reserved)
-    evidence = ticket_evidence(args, output, ledger, row, item, ranked, reserved)
+    configured = owner_settings(args)
+    evidence = ticket_evidence(args, output, ledger, row, item, ranked, reserved, configured)
     # Copying the captures rewrites their paths, so the comparison needs the text from before.
     proven = repr(evidence)
     owner, message, report, (plan, raw, cases, role, tools, receipts) = evidence
@@ -380,12 +529,16 @@ def export(args, output, target, folder, ledger, item, all_items, paths, pins, r
         binding = {'id': ticket['id'], 'recipe': recipe, 'reader_commit': revision, 'owner_commit': owner,
                    'output': str(target), 'registry_config': str(target / 'RegistryQualification.json'),
                    'ticket_sha256': hash_file(ticket_path), 'manifest_sha256': digest(manifest(stage, ticket['id']))}
+        if configured:
+            binding['compiler_pin'] = compiler_pin(configured)
         require(previous is None or previous == binding, 'gap already exported a different ticket')
         checkpoint(args.checkpoint_dir, 'ticket')
         require(reported(args.config)[3] == pins and current_pin(args, output, item) == (reader, revision),
                 'gap snapshot changed before export')
         row = current_gap(ledger, item, all_items, paths, reserved)
-        require(repr(ticket_evidence(args, output, ledger, row, item, ranked, reserved)) == proven, 'registry evidence changed before export')
+        require(repr(ticket_evidence(args, output, ledger, row, item, ranked, reserved, configured)) == proven,
+                'registry evidence changed before export')
+        require(owner_settings(args) == configured, 'owner compiler settings changed before export')
         originals(args, paths, ranking, item, reserved)
         # Last, because every proof above used these reservations.
         require(reserved_now(args.reserved) == reserved, 'reserved list changed before export')
@@ -471,6 +624,7 @@ def repair_outcome(repairs, binding, archives, attempts, idle):
 def collect(args, output, target, folder, ledger, item, items, paths, pins, reserved):
     binding = Read(folder / 'repair-ticket.json')
     require(binding is not None, 'gap has no exported repair ticket')
+    verify_binding(args, output, binding)
     current_gap(ledger, item, items, paths, reserved)
     reader, revision = current_pin(args, output, item)
     require(target.is_dir() and target.resolve() == target and (target / 'Repairs').resolve() == target / 'Repairs',
@@ -496,6 +650,7 @@ def collect(args, output, target, folder, ledger, item, items, paths, pins, rese
             require(repair_outcome(repairs, binding, archives, args.attempts, idle=dispatch is not None) == outcome,
                     'dispatcher outcome changed during collection')
             require(reserved_now(args.reserved) == reserved, 'reserved list changed during collection')
+            verify_binding(args, output, binding)
             Publish(folder / 'repair-result.json', result)
         return result
     finally:
@@ -512,6 +667,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--registry-config', type=Path, required=True)
+    parser.add_argument('--registry-sha256')
     parser.add_argument('--repo', type=Path, default=ROOT)
     parser.add_argument('--attempts', type=int, help='same attempt limit as the dispatcher (default: 2)', default=2)
     parser.add_argument('--reserved', type=Path, help='JSON list of further recipe names that must never enter a ticket')
@@ -522,7 +678,7 @@ def main():
     try:
         require(re.fullmatch(r'gap-[0-9a-f]{64}', args.job) and args.attempts > 0, 'invalid job id or attempt limit')
         reserved = reserved_now(args.reserved)
-        registry = read(args.registry_config)
+        registry = registry_settings(args)
         output = Path(registry['output']).resolve()
         args.repo = args.repo.resolve(strict=True)
         cfg, paths, items, pins, _ = reported(args.config)

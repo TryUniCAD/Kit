@@ -35,7 +35,7 @@ def require(ok, reason):
 
 def settings(path):
     cfg = read(path)
-    require(isinstance(cfg, dict) and FIELDS <= cfg.keys() <= FIELDS | {'timeout_seconds'}, 'invalid gap repair configuration')
+    require(isinstance(cfg, dict) and FIELDS <= cfg.keys() <= FIELDS | {'timeout_seconds', 'registry_sha256'}, 'invalid gap repair configuration')
     require(all(isinstance(cfg[k], str) and Path(cfg[k]).is_absolute() for k in ('gap_config', 'registry_config', 'repo', 'worktrees', 'reserved')),
             'all configured paths must be absolute')
     require(all(isinstance(cfg[k], list) and cfg[k] and all(isinstance(v, str) and v for v in cfg[k])
@@ -43,12 +43,39 @@ def settings(path):
     require(type(cfg['max_calls']) is int and cfg['max_calls'] > 0, 'an explicit model call budget is required')
     cfg.setdefault('timeout_seconds', 1800)
     require(type(cfg['timeout_seconds']) is int and cfg['timeout_seconds'] > 0, 'invalid timeout')
+    if 'registry_sha256' in cfg:
+        require(isinstance(cfg['registry_sha256'], str) and len(cfg['registry_sha256']) == 64
+                and all(c in '0123456789abcdef' for c in cfg['registry_sha256']), 'invalid registry pin')
     return cfg
 
 
+def registry_record(cfg):
+    path = Path(cfg['registry_config'])
+    if 'registry_sha256' not in cfg:
+        return read(path)
+    from hashlib import sha256
+    require(path.resolve(strict=True) == path and path.is_file(), 'redirected registry configuration')
+    data = path.read_bytes()
+    require(sha256(data).hexdigest() == cfg['registry_sha256'], 'registry configuration pin differs')
+    return json.loads(data)
+
+
+def watched_registry(cfg):
+    path = Path(cfg['registry_config'])
+    registry = registry_record(cfg)
+    paths = [path, Path(registry['output']) / 'Repairs' / 'Classes.json', Path(registry['output']) / 'Summary.json']
+    if 'registry_sha256' in cfg and 'owner_repo' in registry:
+        guard = Path(registry['guard'])
+        require(guard.is_absolute() and guard.resolve(strict=True) == guard and guard.is_file()
+                and hash_file(guard) == registry['guard_sha256'], 'registry guard changed')
+        paths.append(guard)
+    return paths
+
+
 def link(cfg, command, job):
+    pin = ['--registry-sha256', cfg['registry_sha256']] if 'registry_sha256' in cfg else []
     result = subprocess.run([sys.executable, '-B', str(LINK), '--config', cfg['gap_config'], '--registry-config', cfg['registry_config'],
-                             '--repo', cfg['repo'], '--attempts', str(ATTEMPTS), '--reserved', cfg['reserved'], command, job],
+                             *pin, '--repo', cfg['repo'], '--attempts', str(ATTEMPTS), '--reserved', cfg['reserved'], command, job],
                             capture_output=True, text=True, encoding='utf-8', timeout=900)
     if result.returncode:
         raise (Settled if result.returncode == SETTLED else ValueError)(result.stderr.strip()[-600:] or 'gap repair link failed')
@@ -64,10 +91,10 @@ def basis(cfg, gap, ranking, registry):
     """Pin every input a settled refusal can rest on: the link's checkout, the ranking, the intake listing and the registry records."""
     records = [registry / 'Summary.json', registry / 'Repairs' / 'Classes.json', *sorted((registry / 'Plans').glob('*.json')),
                *sorted((registry / 'Captures').glob('*/*.json'))]
-    named = [ranking, MANIFEST, Path(cfg['reserved']), Path(cfg['registry_config']), *records]
+    named = [ranking, MANIFEST, Path(cfg['reserved']), *watched_registry(cfg), *records]
     if 'intake' in gap:
         named.append(GapIntake.settings(gap['intake'])[1] / 'Current.json')
-    return digest([Git(LINK.parent, 'rev-parse', 'HEAD').stdout.strip(), GapIntake.dependencies([str(LINK)]),
+    return digest([cfg.get('registry_sha256'), Git(LINK.parent, 'rev-parse', 'HEAD').stdout.strip(), GapIntake.dependencies([str(LINK)]),
                    [[str(p), hash_file(p) if p.is_file() else None] for p in named]])
 
 
@@ -143,11 +170,13 @@ def custody(cfg, gap, ranking, job):
 
     def stamps():
         return [(p.stat().st_size, p.stat().st_mtime_ns) if p.is_file() else None for p in named]
-    seen = stamps()
+    def evidence():
+        return [(str(path), hash_file(path) if path.is_file() else None) for path in watched_registry(cfg)]
+    seen = stamps(), evidence()
 
     def check():
         nonlocal seen
-        found = stamps()
+        found = stamps(), evidence()
         if found != seen:
             # A failed proof must unwind dispatch and stop its process tree before any retry.
             link(cfg, 'export', job)
@@ -190,7 +219,7 @@ def dispatch(cfg, binding, runs, stop_marker, log, permitted):
 def step(cfg):
     gap, paths, items, _, _ = reported(cfg['gap_config'])
     store = paths['store'].resolve(strict=True)
-    registry = Path(read(cfg['registry_config'])['output']).resolve(strict=True)
+    registry = Path(registry_record(cfg)['output']).resolve(strict=True)
     attempts, home = store / 'gap-attempts', store / 'gap-repairs'
     home.mkdir(exist_ok=True)
     owner = lock(store / 'GapRepairs.lock')

@@ -4,6 +4,8 @@
 `RepairDispatch.py` already accepts, and collects the result. It adds no repair
 system, starts no dispatcher and closes no gap.
 
+For a separate registry compiler, follow [the pinning procedure](PinnedGapCompiler.md).
+
 ## Behavior
 
 - `export` writes an isolated repair folder for one gap fingerprint, holding the
