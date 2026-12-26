@@ -9,6 +9,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[1]), str(HERE.parents[2])]
 from GapKnowledge import Store
+from GapRanking import timeline_pin
 from ReviewedRuleRoster import freeze
 from RuleContract import require, CONDITIONS
 from RunRuleReplay import apply_fields, bound, still
@@ -51,11 +52,12 @@ def enrich(doc, source, pin, directory, revision, digest):
     original = doc.to_json(indent=None)
     evidence = dict(roster_sha256=digest, baseline_sha256=sha256(original.encode()).hexdigest(),
                     source_sha256=pin, applications=[], native_acceptance='not_established')
+    staged = json.loads(original)
+    evidence['timeline_before'] = timeline_pin(staged)
     if not selected['rules']:
         return doc, evidence
     part, = survey(reader['root'], [[str(source.resolve()), pin]])
     require('reason' not in part, 'cannot establish source conditions')
-    staged = json.loads(original)
     targets = set()
     with current(reader, selected) as store:
         for item in selected['rules']:
