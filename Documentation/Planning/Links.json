@@ -1172,6 +1172,7 @@
       ],
       "Source": "Documentation/Reference/Research/AutomationSteps.md",
       "Branch": "codex/repair-failsafes",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/810",
       "Exit": "Temporary-folder process verification and current-head PR checks and review",
       "Evidence": "Documentation/Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RepairFailsafes.md",
       "VerificationRevision": "b08cf5d5e44a157861e204f25487c81d9f80a98f"
