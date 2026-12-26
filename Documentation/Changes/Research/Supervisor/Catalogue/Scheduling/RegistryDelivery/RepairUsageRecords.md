@@ -50,6 +50,9 @@ cached input tokens, which are part of the input tokens.
 Replace the zeros with the contract prices. Give the same file to
 `RepairDispatch.py --prices` to store the cost in each record.
 
+The summary prices every call again from its `--prices` file and ignores the stored
+costs, so one total never mixes two price files or currencies.
+
 ## Verification
 
 `CheckGapModelRepair.py`, delivered with the gap supervisor link, runs this

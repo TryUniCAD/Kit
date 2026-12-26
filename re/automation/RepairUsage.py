@@ -189,7 +189,7 @@ def Summary(outputs, gap_report, prices):
             continue
         outcomes = [run["outcome"] for run in mine]
         named = [outcomes.count(name) for name in ("verified", "rejected", "unfinished")]
-        costs = [Cost(call["model"], call["tokens"], prices) if call["cost"] == UNKNOWN else call["cost"] for call in calls]
+        costs = [Cost(call["model"], call["tokens"], prices) for call in calls]
         rows.append((NAMES[level], str(len(mine)), *map(str, named), str(len(mine) - sum(named)),
                      Total([1] * len(calls) + lost), *(Total([call["tokens"][name] for call in calls] + lost) for name in TOKENS),
                      Total(costs + lost, 4),

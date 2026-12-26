@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 import RepairReader
 import RepairUsage
 from RepairTickets import Identity, Publish, Read
-from RepairVerification import (API_DOCS, CAPTURE, COAUTHOR, ROOT, WORKTREES, CapturePython,
+from RepairVerification import (API_DOCS, CAPTURE, ROOT, WORKTREES, CapturePython,
                                 Compare, Compile, CoverageAllowed, CoverageChecks, CoverageRecipes,
                                 Git, Lock, Log, ReaderAllowed, Replay, Sha, Snapshot, Stage, Worktree)
 
@@ -289,7 +289,7 @@ def CommitMessage(log, ticket):
         subject = f"fix(capture): repair {ticket['class']} for {', '.join(sorted(ticket['recipes']))}"
         body = ""
     trailers = (f"Ticket: {ticket['id']}\nRecipes: {', '.join(sorted(ticket['recipes']))}\n"
-                f"Failure-Class: {ticket['class']}\n{COAUTHOR}")
+                f"Failure-Class: {ticket['class']}")
     return "\n\n".join(part for part in (subject, body, trailers) if part)
 
 
