@@ -137,7 +137,9 @@ def job_directory(parent, job, *, create=False, fresh=False):
 def worker_pins(cfg):
     """A changed command, script or argument file is different work, even for the same gap."""
     named = [(k, v) for k, v in cfg['workers'].items()] + [((RULE, k), v) for k, v in cfg.get('rule_workers', {}).items()]
-    pins = {k: digest([GapIntake.fingerprint(v, folders=False), GapIntake.dependencies(v)]) for k, v in named}
+    # Decisions share one command, and reading every retained save takes seconds.
+    known = {command: digest([GapIntake.fingerprint(command, folders=False), GapIntake.dependencies(command)]) for command in {tuple(v) for _, v in named}}
+    pins = {k: known[tuple(v)] for k, v in named}
     if cfg.get('experiments'):
         import ExperimentQueue
         state = ExperimentQueue.signal(cfg)
