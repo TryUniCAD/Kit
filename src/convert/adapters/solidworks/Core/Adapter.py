@@ -198,6 +198,9 @@ from convert.adapters.solidworks.Core.TypedResolved.OriginOwner import (
     BindOrigin,
     OriginOwner,
 )
+from convert.adapters.solidworks.Core.TypedResolved.ReadParents import (
+    WithConceptParents,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Sketches.WithSketchRefs import (
     WithSketchRefs,
 )
@@ -2406,6 +2409,7 @@ def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeMode
         ),
         Archive,
     )
+    Decoded = WithConceptParents(Decoded, Archive)
     if Decoded.cut_source is not None or not HasTwoBodyScope(
         ConfigData, Resolved, Generation
     ):
@@ -4319,6 +4323,7 @@ def TimelineInputs(
             Earlier,
             0 if Feature.class_name in KCurveConsumers else 1,
         )
+        Inputs.extend(Feature.ConceptParents)
         if Feature.class_name == "moSplit_c":
             TrimPlane = SplitPlaneInput(Feature, PlaneById)
             if TrimPlane is not None and TrimPlane not in Inputs:

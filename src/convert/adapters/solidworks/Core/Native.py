@@ -1288,6 +1288,7 @@ class NativeFeature:
     Axes: tuple[AxisGeometry, ...] = ()
     EnteredPoints: CurvePoints | None = None
     Setting: FeatureSetting | None = None
+    ConceptParents: tuple[int, ...] = ()
 
 
 # this definition exists because focused behavior needs one stable owner
