@@ -87,6 +87,12 @@ def registry(folder, budget):
         R.ReportWithdrawn(db, scope, requests)
         if not rows:
             break
+        # a request withdrawn while the registry waits for memory must not start
+        asked, away = folder / 'queue/Requests', folder / 'queue/Away'
+        asked.rename(away)
+        gone = not R.Wanted(scope, rows)
+        away.rename(asked)
+        assert gone and R.Wanted(scope, rows), 'a withdrawn batch was still wanted'
         batches.append([row[1] for row in rows])
         R.Capture(db, scope, rows)
     print(json.dumps({'batches': batches, 'charges': db.execute('select count(*) from charge').fetchone()[0]}))

@@ -33,6 +33,9 @@ results back to the same gap. It starts no capture and calls no model.
   again and again.
 - Returned saves lapse when their recipe is reserved later or the capture tools
   change. The gap goes back to its earlier state, and no worker reads them.
+- A later change of the designer or of an unrelated reservation does not withdraw
+  returned saves. They are verified native files, and the worker judges them again
+  with the current rules. A change of the gap state itself does ask for a new request.
 - The queue hashes the receipt of a reserved case but never reads it. Reserved saves
   are never listed for a worker.
 - A withdrawn request keeps its full budget until the registry reports how many of its
