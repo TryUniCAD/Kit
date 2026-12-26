@@ -11,8 +11,10 @@ from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from pathlib import Path
+from secrets import token_bytes
 from tempfile import TemporaryDirectory
 
+import RepairBaseline
 import RepairReader
 import RepairUsage
 from RepairTickets import Identity, Publish, Read
@@ -23,6 +25,7 @@ from RepairVerification import (API_DOCS, CAPTURE, ROOT, WORKTREES, CapturePytho
 CODEX = Path(r"C:\Users\jdhar\AppData\Local\Programs\OpenAI\Codex\bin\codex.exe")
 MODELS = ("gpt-6.1-terra", "gpt-6.1-sol")
 REBASES = 2
+BASELINE_KEY = token_bytes(32)
 STAGES = ("charge", "capture", "read", "structure", "learn")
 BRIEF = """Repair the shared failure mechanism described in the ticket below. Read AGENTS.md,
 especially the per-class repair rule in CAD success criteria and reverse engineering.
@@ -355,13 +358,22 @@ def ReaderAttempt(args, scratch, tree, pin, ticket, log, model, usage):
         if Git(pin, "--no-optional-locks", "status", "--porcelain").stdout:
             raise ValueError("configured reader pin is dirty")
         snapshot = scratch / "Registry"
+        started = time.monotonic()
         RepairReader.Freeze(args.output, snapshot)
+        frozen = time.monotonic()
         baseline_path = scratch / "ReaderBaseline.json"
-        baseline = RepairReader.Replay(owner, pin, snapshot, baseline_path)
+        repairs = args.output / "Repairs"
+        baseline, stats = RepairBaseline.Replay(
+            owner, pin, snapshot, baseline_path, repairs / "ReaderBaselineCache.sqlite3",
+            BASELINE_KEY, ticket["reader_commit"], ticket["owner_commit"],
+        )
         if Git(pin, "rev-parse", "HEAD").stdout.strip() != ticket["reader_commit"] or Git(
             pin, "--no-optional-locks", "status", "--porcelain"
         ).stdout:
             raise ValueError("configured reader changed during baseline replay")
+        Log(repairs, f"{ticket['id']} reader baseline freeze={frozen - started:.1f}s "
+            f"replay={time.monotonic() - frozen:.1f}s hits={stats['hits']}/{stats['checks']} "
+            f"workers={stats['workers']}")
         run = [sys.executable, "-IB", RepairReader.__file__]
         replay = subprocess.list2cmdline([*run, "replay", str(owner), ".", str(snapshot), "ReaderCandidate.json"])
         diff = subprocess.list2cmdline([*run, "diff", str(baseline_path), "ReaderCandidate.json", "ReaderDiff.json"])

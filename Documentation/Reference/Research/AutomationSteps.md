@@ -3233,3 +3233,11 @@ The pipeline owner continues [PR #749](https://github.com/TryUniCAD/Kit/pull/749
 ## Repair admission follow-up
 
 Task `SW-RepairFailsafes` is owned by this audit on `codex/repair-failsafes`, based on `codex/repair-usage-records`. It depends on the existing dispatcher, integrator and Windows resource checks. Delivery is [PR #810](https://github.com/TryUniCAD/Kit/pull/810). Temporary-folder Windows process verification passed on the code at `b08cf5d5e44a157861e204f25487c81d9f80a98f`. Current-head review and CI remain pending. The audit does not establish native capture or conversion acceptance. See [repair admission and deferral reporting](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RepairFailsafes.md).
+
+
+Task `SW-RepairBaselineCache` is owned by the isolated implementation agent on
+`codex/repair-baseline-cache`. It depends on the dispatcher and pinned offline
+replay in [PR #810](https://github.com/TryUniCAD/Kit/pull/810). Its exit requires
+identical frozen replay output, cache integrity, bounded concurrency and
+current-head review and CI. The scoped project search found no matching card.
+See [reader repair baseline cache](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/ReaderBaselineCache.md).
