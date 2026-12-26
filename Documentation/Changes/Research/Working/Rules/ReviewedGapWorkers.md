@@ -28,3 +28,5 @@ No workers were configured. A separate synthetic direction rule passed
 the real gate and filled a missing field. Suspension blocked publication
 with the prior roster. These checks do not prove blind CAD accuracy,
 live model behavior or native acceptance.
+
+See [original part replay](ReviewedOriginalReplay.md) for before and after reports.

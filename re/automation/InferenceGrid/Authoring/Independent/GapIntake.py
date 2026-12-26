@@ -314,7 +314,14 @@ def original_replay(state, batch, now, atomic):
         if pointer.get('ranking_sha256', pins['ranking_sha256']) != pins['ranking_sha256']:
             raise IntakeHeld('reviewed ranking changed after publication')
         if 'original_replay' in pointer:
-            pins['original_replay'] = pointer['original_replay']
+            replay = pointer['original_replay']
+            if replay.get('status') == 'compared':
+                name = replay.get('file', '')
+                if (not name.startswith('OriginalReplay-') or Path(name).name != name
+                        or not (batch / name).is_file()
+                        or sha256((batch / name).read_bytes()).hexdigest() != replay.get('sha256')):
+                    replay = dict(status='held', reason='original replay evidence changed', repair_credit=False)
+            pins['original_replay'] = replay
         return pins
     if not pointer.get(ROSTER_PIN) or pointer[ROSTER_PIN] == now[ROSTER_PIN]:
         return pins
