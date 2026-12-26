@@ -418,7 +418,7 @@ def Next(db, scope, plans, held):
 
 
 # requests are read again before every batch so a withdrawn one starts nothing more
-def Experiments(scope):
+def Experiments(scope, identities=None):
     from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
     from Records import digest
@@ -429,7 +429,9 @@ def Experiments(scope):
             and Path(settings["queue"]).is_absolute() and type(settings["budget"]) is int and settings["budget"] > 0,
             "invalid experiment settings")
     requests = {}
-    for path in sorted((Path(settings["queue"]) / "Requests").glob("*.json")):
+    folder = Path(settings["queue"]) / "Requests"
+    paths = folder.glob("*.json") if identities is None else (folder / (name + ".json") for name in identities)
+    for path in sorted(paths):
         if not EXPERIMENT.fullmatch(path.stem):
             continue
         cases = {}
@@ -468,12 +470,16 @@ def Label(name):
     return "experiment-" + name[:24]
 
 
-# capacity can take hours to return, so a request must still ask for exactly these cases when the batch starts
-def Wanted(scope, batch):
-    if not any(name.startswith("experiment-") for name, _, _ in batch):
-        return True
-    asked = {(Label(name), role): case for name, request in Experiments(scope).items() for role, case in request["cases"].items()}
-    return all(asked.get((name, role)) == case for name, role, case in batch)
+# the full queued identity, not its short ledger label, must still ask for each case
+def UnwantedExperiments(scope, batch, selected):
+    labels = {name for name, _, _ in batch if name.startswith("experiment-")}
+    if not labels:
+        return set()
+    identities = {label: [name for name in selected if Label(name) == label] for label in labels}
+    current = Experiments(scope, [names[0] for names in identities.values() if len(names) == 1])
+    asked = {label: current.get(names[0], {}).get("cases", {})
+             for label, names in identities.items() if len(names) == 1}
+    return {name for name, role, case in batch if name in labels and asked.get(name, {}).get(role) != case}
 
 
 # requests spend their own budget inside the registry allowance and never start when they cannot finish
@@ -589,11 +595,30 @@ def Charge(db, scope, batch):
         db.execute("begin immediate")
         used = db.execute("select count(*) from charge").fetchone()[0]
         Require(used + len(batch) <= scope["budget"], "registry allowance exhausted")
+        charged = time.time()
         for recipe, role, case in batch:
-            db.execute("insert into charge values(?,?,?,?,?)", (recipe, role, Digest(case), "charged", time.time()))
+            db.execute("insert into charge values(?,?,?,?,?)", (recipe, role, Digest(case), "charged", charged))
             db.execute("delete from pending_receipt where recipe=? and role=?", (recipe, role))
         Publish(scope["output"] / "ScalarExposurePending.json",
                 dict(owner=scope["revision"], pid=os.getpid(), generation=os.urandom(16).hex()))
+    return charged
+
+
+# the oracle has not launched, so only this batch's provisional charges can be released
+def ReleaseUnlaunched(db, batch, charged):
+    with db:
+        db.execute("begin immediate")
+        for recipe, role, case in batch:
+            removed = db.execute("delete from charge where recipe=? and role=? and request=? and charged=? "
+                                 "and status='charged' and not exists (select 1 from pending_receipt "
+                                 "where recipe=? and role=?)", (recipe, role, Digest(case), charged, recipe, role))
+            Require(removed.rowcount == 1, "unlaunched batch charge changed")
+
+
+class ExperimentAdmissionHold(Exception):
+    def __init__(self, missing):
+        super().__init__("experiment request unavailable before native launch")
+        self.missing = missing
 
 
 def SettleReceipt(db, scope, recipe, role, request, charged, digest, outcome):
@@ -640,19 +665,28 @@ def CommitReceipt(db, scope, recipe, role, case, report):
 
 
 # one parallel native batch with per case receipts
-def Capture(db, scope, batch):
+def Capture(db, scope, batch, selected):
     from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
     pins = [Digest(ValidateSolid(case)) for _, _, case in batch]
     Require(len(set(pins)) == len(pins), "batch repeats a configured case")
     if (scope["output"] / "Stop.json").exists():
         return
-    Charge(db, scope, batch)
+    charged = Charge(db, scope, batch)
     folder = scope["output"] / "Batches" / Digest([[b[:2] for b in batch], scope["tools"], time.time()])[:16]
     folder.mkdir(parents=True, exist_ok=True)
+    # the desktop oracle calls this while waiting and again under its mutex before launch
+    def check_admission():
+        Check(scope)
+        if missing := UnwantedExperiments(scope, batch, selected):
+            raise ExperimentAdmissionHold(missing)
+
     try:
         reports = RunSolidBatch([b[2] for b in batch], folder / "Native", scope["host"], Revision=scope["revision"],
-                                WaitCheck=lambda: Check(scope), RepairEvidence=True)
+                                WaitCheck=check_admission, RepairEvidence=True)
+    except ExperimentAdmissionHold as exc:
+        ReleaseUnlaunched(db, batch, charged)
+        return dict.fromkeys(exc.missing, str(exc))
     except Exception as exc:
         from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery, UNSAFE_NATIVE_EXIT
         stack = traceback.format_exc()
@@ -1781,9 +1815,9 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
                 Check(scope)
                 if stop.exists():
                     break
-                if not Wanted(scope, batch):
+                if UnwantedExperiments(scope, batch, experiments):
                     continue
-                Capture(db, scope, batch)
+                held.update(Capture(db, scope, batch, experiments) or {})
             except Exception as exc:
                 from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery, UNSAFE_NATIVE_EXIT
                 if isinstance(exc, SolidRecovery) and exc.status == UNSAFE_NATIVE_EXIT:

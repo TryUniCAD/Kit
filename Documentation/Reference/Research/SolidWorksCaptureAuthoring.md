@@ -191,6 +191,11 @@ arc coordinates do not produce example-difference warnings. See the
 The [warning triage inventory](SolidWorksPreflightWarningTriage.md) records the
 baseline groups and the remaining unreviewed calls.
 
+Before desktop launch, registry qualification checks the full request ID and the selected
+cases again under the oracle mutex. If a request is withdrawn or edited during the wait,
+the batch holds before launch. The owner releases that batch's provisional charges and
+keeps earlier receipts and charges. See the [experiment admission change](../../Changes/Research/Capture/SolidWorks/OwnerAdmission/RegistryExperimentAdmission.md).
+
 Registry capture records checker exceptions and capture infrastructure failures as
 per-case rejections with diagnostic tracebacks. A failure with unconfirmed owned
 cleanup still stops the owner. See [checker isolation](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RegistryCheckerIsolation.md).
