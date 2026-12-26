@@ -150,7 +150,11 @@ def worker(mode):
         gap.update(gap_status='open', reproduced_on=ranked['usable_sources'], likely_cause={
             'status': 'hypothesis' if mode == 'reader' else 'none', 'statement': 'Synthetic reader cause',
             'evidence': ['recorded stop']},
-            groups=[{'example': {'stop': {'reader_frame': {'origin': 'reader'}}}}])
+            groups=[dict(source_sha256=ranked['usable_sources'], example=dict(
+                sha256=ranked['usable_sources'][0], stop=dict(
+                    reader_frame=dict(origin='reader', module='src/convert/Reader.py', line=25),
+                    position=dict(stream='Contents/CMgr', record_start=100, stream_offset=120),
+                    private='never export')))])
         atomic(report, dict(schema_version=1, capture_authorized=False, reader_edited=False,
                             reader_revision=ranking['reader_revision'], gaps=[gap]))
     atomic(path, dict(job=job, outcome='completed', reason='synthetic offline report',
@@ -481,7 +485,13 @@ def main(home, pinned):
     investigation, report_job = refused('unfinished', 'finished report', decision='investigate_reader')
     run(progress_argv(investigation, 'wake'))
     investig = json.loads(run(link_argv(settings, repo, investigation, report_job, 'export')))
-    require(read(Path(investig['output']) / 'Repairs' / RECIPE / 'Ticket.json')['message'] == 'Synthetic reader cause',
+    ticket = read(Path(investig['output']) / 'Repairs' / RECIPE / 'Ticket.json')
+    details = ticket['gap']['investigation']
+    require(details['stage'] == 'part_read' and details['reproduced_on'] == [pin]
+            and details['examples'] == [dict(sha256=pin, module='src/convert/Reader.py', line=25,
+                                            stream='Contents/CMgr', record_start=100, stream_offset=120)],
+            'ticket missing the frozen source or carrying unexpected reader details')
+    require(ticket['message'] == 'Synthetic reader cause',
             'finished investigation did not export its reader cause')
     require(git(pinned, 'rev-parse', 'HEAD') == revision and not git(pinned, 'status', '--porcelain'),
             'original pin was modified')

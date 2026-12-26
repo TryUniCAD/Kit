@@ -6,6 +6,8 @@ system, starts no dispatcher and closes no gap.
 
 For a separate registry compiler, follow [the pinning procedure](PinnedGapCompiler.md).
 
+See [reader stop evidence](ReaderStopTicketEvidence.md) for the observation and frozen source hashes passed to the repair agent.
+
 ## Behavior
 
 - `export` writes an isolated repair folder for one gap fingerprint, holding the
