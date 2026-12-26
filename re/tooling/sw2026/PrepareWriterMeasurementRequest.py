@@ -64,19 +64,7 @@ def read_expectations(path, locator):
     return raw, record, {locator, control, edited}
 
 
-def prepare_request(neutral, expectations, native_locator, written_at, output):
-    locator = PureWindowsPath(RequirePartPath(native_locator, written_at).PathName)
-    if exists(output):
-        raise FileExistsError("request output already exists")
-    output = output.resolve()
-    if output.is_relative_to(ROOT / "src"):
-        raise ValueError("request output must be a fresh directory outside the source tree")
-    require_directory(output.parent)
-    raw_expectations, expected, reserved_paths = read_expectations(expectations, locator)
-    if PureWindowsPath(output / locator.name) in reserved_paths:
-        raise ValueError("staged candidate must use a separate path from measurement locators")
-
-    raw_neutral = ReadBytes(neutral, DOCUMENT_LIMIT)
+def candidate_evidence(raw_neutral, expected, native_locator, written_at):
     document = CadDocument.from_dict(read_record(raw_neutral))
     if document.source.format_id == KPartFormatId:
         raise ValueError("measurement preparation requires authored neutral input")
@@ -105,6 +93,23 @@ def prepare_request(neutral, expectations, native_locator, written_at, output):
         "written_at": written_at,
         "streams": {name: [len(data), digest(data)] for name, data in candidate.StreamsValue.items()},
     }
+    return archive, manifest
+
+
+def prepare_request(neutral, expectations, native_locator, written_at, output):
+    locator = PureWindowsPath(RequirePartPath(native_locator, written_at).PathName)
+    if exists(output):
+        raise FileExistsError("request output already exists")
+    output = output.resolve()
+    if output.is_relative_to(ROOT / "src"):
+        raise ValueError("request output must be a fresh directory outside the source tree")
+    require_directory(output.parent)
+    raw_expectations, expected, reserved_paths = read_expectations(expectations, locator)
+    if PureWindowsPath(output / locator.name) in reserved_paths:
+        raise ValueError("staged candidate must use a separate path from measurement locators")
+
+    raw_neutral = ReadBytes(neutral, DOCUMENT_LIMIT)
+    archive, manifest = candidate_evidence(raw_neutral, expected, native_locator, written_at)
     manifest_bytes = (dumps(manifest, sort_keys=True, indent=2, allow_nan=False) + "\n").encode("utf-8")
 
     with TemporaryDirectory(prefix=".writer-measurement-", dir=output.parent) as temp:

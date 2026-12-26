@@ -62,6 +62,41 @@ The owner verifies these digests and the control pins before running separate na
 The request remains at `awaiting_native_measurement` until the owner runs the native procedure and records independent evidence.
 If preparation fails, correct the inputs and use a fresh destination.
 
+## Prepare observation phase inputs offline
+
+Run [the phase preparation tool](../../../../re/tooling/sw2026/PrepareWriterPhaseInputs.py)
+in a trusted Windows checkout with the SDK dependencies.
+Keep the owner bundle and the original expectations file in separate locations.
+Use the request SHA-256 printed by the preparation adapter and the independently supplied SHA-256 of the expectations file.
+Both control files must be present at their pinned Windows locators.
+Supply the intended observer executable and its independently recorded SHA-256.
+Choose a fresh output directory with an existing parent outside the bundle and source tree.
+
+```powershell
+python -B re/tooling/sw2026/PrepareWriterPhaseInputs.py `
+  --bundle OwnerBundle --request-sha256 $RequestSha256 `
+  --expectations Expectations.json --expectations-sha256 $ExpectationsSha256 `
+  --executable $ObserverExecutable --executable-sha256 $ObserverSha256 `
+  --output PhaseInputs
+```
+
+The tool checks the bundle and regenerates the candidate in memory from the pinned neutral input.
+It checks the control file digests separately and converts the expected edit from millimetres to metres.
+It publishes `PhaseInputs.json` and four pinned request files in one operation.
+An invalid pin, missing input, occupied encoded locator or existing output prevents publication.
+
+The request files match the [observer](../../../../re/tooling/sw2026/ObserveEncoderRoundTrip.py)
+`phase` input contract.
+They refer to the current Windows paths, so keep the inputs at those paths.
+Only `CandidateGenerated.json` requests an edit.
+`CandidateReopen` needs the later native save and a verified derivative digest.
+Use the linked [observer scope note](../../../Gotchas/Research/Writers/ObserverPhaseInputScope.md)
+when deciding which native procedure can use these inputs.
+
+The connector performs no native operations.
+The custody record, regenerated candidate and pinned controls are evidence of offline preparation.
+Native write verification remains pending until separate observation and comparison establish the required results.
+
 ## Assemble a request offline
 
 Use the opt-in builder to prepare a public `.sldprt` request for `codec-patch`.
