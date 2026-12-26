@@ -30,6 +30,8 @@ else:
     (run / "Request.json").write_text(json.dumps(job, indent=2))
 print("SOLIDWORKS output", run, flush=True)
 reader = config["reader"]
+if "reviewed_rules" in reader and not job.get("inputs"):
+    parser.error("reviewed rules require working inputs")
 dest = run / "Output"
 if job.get("inputs"):
     from WorkingFiles import Run, Save

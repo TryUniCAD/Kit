@@ -62,7 +62,7 @@ def LinkModels(documents,models,output,run,errors):
             errors[doc["source"]]=str(exc)[:280]
 
 
-def ReadOne(source, search, target, strict, expected, resolve=True):
+def ReadOne(source, search, target, strict, expected, resolve=True, reviewed=()):
     sys.path.insert(0, str(Path.cwd() / "src"))
     from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
     from convert.adapters.base import ReadOptions
@@ -313,6 +313,13 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
         doc,bound_holes=BindHoles(doc,hole_ends,hole_diameters,hole_supports,hole_placements)
     if Hash(source)!=expected:
         raise ValueError("working source changed during decode")
+    rule_metadata = {}
+    if reviewed:
+        sys.path.insert(0, str(Path(__file__).parent / "Independent"))
+        from ReviewedRead import enrich
+        doc, rule_metadata["reviewed_read"] = enrich(doc, source, expected, *reviewed)
+        if Hash(source) != expected:
+            raise ValueError("working source changed during rule application")
     target.write_text(doc.to_json(indent=None),encoding="utf-8")
     typed = []
     scalar_hold = None
@@ -328,7 +335,7 @@ def ReadOne(source, search, target, strict, expected, resolve=True):
         relationships = RelationshipReport(doc, source, expected)
         if relationships and Hash(source) != expected:
             raise ValueError("working source changed during relationship comparison")
-    print(json.dumps({**({"relationships":relationships} if relationships else {}),"typed_scalars":typed,"scalar_hold":scalar_hold,"fillet_radii":fillet_radii,"midplane_extents":midplane_extents,"plane_extents":plane_extents,"thin_extents":thin_extents,"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
+    print(json.dumps({**rule_metadata,**({"relationships":relationships} if relationships else {}),"typed_scalars":typed,"scalar_hold":scalar_hold,"fillet_radii":fillet_radii,"midplane_extents":midplane_extents,"plane_extents":plane_extents,"thin_extents":thin_extents,"directed_depths":directed_depths,"recovered_diagnostics":recovered,"bound_holes":bound_holes,"offset_switches":offset_switches,"tangent_switches":tangent_switches,"directions":directions,"merge_results":merges,"mirror":mirror,"end_planes":planes,"cut_read":cut,"components":components,"property_read":properties,"diagnostics":len(findings),"findings":findings,"fillet_owners":owners,"revolve_owners":sweeps,"hole_owners":holes,"hole_ends":hole_ends,"hole_supports":hole_supports,"hole_placements":hole_placements,"hole_diameters":hole_diameters}))
 
 
 def Save(path, value):
@@ -472,6 +479,12 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
     report = dict(documents=documents, holds=errors, reader=reader, state="running",
                   portable_complete=False, native_acceptance="not_established")
     Save(index, report)
+    reviewed = ()
+    if "reviewed_rules" in reader:
+        sys.path.insert(0, str(Path(__file__).parent / "Independent"))
+        from ReviewedRead import roster
+        report["reviewed_roster"] = roster(reader)
+        reviewed = (reader["reviewed_rules"], revision, report["reviewed_roster"]["sha256"])
     from WorkingComponents import Enqueue,Reconcile
     expected={}
     queue=sorted(files.items(),key=lambda pair:pair[0].suffix.lower()==".sldasm")
@@ -494,6 +507,8 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
                 from WorkingResume import Recover,Seal
                 binding=dict(source=key,sha256=pin,reader=reader,runner=runner_revision,
                              search=str(search) if search else None)
+                if reviewed:
+                    binding["reviewed_roster"] = reviewed[-1]
                 recovered=Recover(folder,binding,Hash)
             failures = []
             for strict in (True, False):
@@ -503,7 +518,8 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
                     temp = folder / "reading.tmp"
                     try:
                         result = subprocess.run([sys.executable,"-I","-X","utf8","-B",Path(__file__).resolve(),path,search or folder,temp,
-                                                 str(int(strict)),pin,str(int(search is not None))], cwd=sdk, capture_output=True,
+                                                 str(int(strict)),pin,str(int(search is not None)),
+                                                 *(reviewed if strict and path.suffix.lower()==".sldprt" else ())], cwd=sdk, capture_output=True,
                                                  encoding="utf-8", errors="replace", timeout=600)
                     except subprocess.TimeoutExpired:
                         raise ValueError("reader timeout")
@@ -1146,9 +1162,15 @@ def PublishWorking(run, report, runner_revision, catalogue, summary=None):
         temporary.write_text(summary, encoding="utf-8")
         temporary.replace(run / "Results.txt")
     report["state"] = "held" if errors else "research"
-    Save(index, report)
+    if "reviewed_roster" in report:
+        from ReviewedRead import current
+        with current(reader, report["reviewed_roster"]):
+            CheckedReader(reader)
+            Save(index, report)
+    else:
+        Save(index, report)
     return report
 
 
 if __name__ == "__main__":
-    ReadOne(*map(Path,sys.argv[1:4]),bool(int(sys.argv[4])),sys.argv[5],len(sys.argv)<7 or sys.argv[6]=="1")
+    ReadOne(*map(Path,sys.argv[1:4]),bool(int(sys.argv[4])),sys.argv[5],len(sys.argv)<7 or sys.argv[6]=="1",sys.argv[7:])
