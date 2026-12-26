@@ -395,6 +395,19 @@ def returned(root, args, ok):
 
     path = next((root / 'queue/Returned').glob('*.json'))
     raw = path.read_bytes()
+    before = ExperimentQueue.signal(read(config))
+    for change in (dict(qualification=True), dict(training_only=False), dict(gap='0' * 16),
+                   dict(request='1' * 64), dict(roster=read(path)['roster'][1:])):
+        write(path, dict(json.loads(raw), **change))
+        require(not ExperimentQueue.returned(read(config)), 'a substituted training return stayed with the gap')
+        require(ExperimentQueue.signal(read(config)) != before, 'a substituted return did not wake the supervisor')
+    path.write_bytes(raw)
+    write(status, dict(read(status), state='withdrawn'))
+    require(not ExperimentQueue.returned(read(config)), 'a withdrawn registry report stayed with the gap')
+    status.write_bytes(saved[status])
+    require(list(ExperimentQueue.returned(read(config))) == [body['root']], 'the restored report was not read')
+    require(not reserved & set(opened), 'a reserved save was opened during recheck')
+    ok('substituted rosters and a withdrawn registry report invalidated the return')
     write(path, dict(read(path), capture_tools='f' * 40))
     require(not ExperimentQueue.returned(read(config)), 'saves of other capture tools stayed with the gap')
     path.write_bytes(raw)

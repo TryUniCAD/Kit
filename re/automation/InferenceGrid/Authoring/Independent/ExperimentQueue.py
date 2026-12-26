@@ -83,12 +83,40 @@ def returned(cfg):
     if not paths:
         return {}
     from ReaderStopWorker import NAMES
-    tools, excluded, found = tools_of(chosen), set(json.loads(content(chosen['reserved']))), {}
+    queue = Path(chosen['queue'])
+    registry = Path(chosen['registry']['output'])
+    reserved = content(chosen['reserved'])
+    tools, excluded, found = tools_of(chosen), set(json.loads(reserved)), {}
     for path in paths:
-        raw = content(path)
-        value = json.loads(raw)
-        if value['capture_tools'] == tools and not any(row['recipe'] in excluded or NAMES.search(row['recipe']) for row in value['roster']):
-            found[value['root']] = str(path), sha256(raw).hexdigest()
+        try:
+            raw = content(path)
+            value = json.loads(raw)
+            name = value['request']
+            require(re.fullmatch('[a-f0-9]{64}', name), 'invalid experiment request id')
+            source = queue / 'Requests' / (name + '.json')
+            if not source.exists():
+                source = queue / 'Stale' / source.name
+            request_raw = content(source)
+            request = json.loads(request_raw)
+            require(name == request['id'] == digest({k: v for k, v in request.items() if k != 'id'}),
+                    'experiment request changed')
+            require(request['capture_tools'] == tools and path.name == request['root'][:24] + '.json',
+                    'different tools or return location')
+            if any(row['recipe'] in excluded or NAMES.search(row['recipe']) for row in request['experiments']):
+                continue
+            report = registry / 'Experiments' / source.name
+            status_raw = content(report)
+            status = json.loads(status_raw)
+            require(status['state'] == 'captured' and status['request'] == name and status['capture_tools'] == tools,
+                    'capture no longer current')
+            expected = training_return(request, roster(request, status, registry))
+            require(digest(value) == digest(expected) and content(report) == status_raw
+                    and content(path) == raw and content(source) == request_raw,
+                    'returned training evidence changed')
+            found[request['root']] = str(path), sha256(raw).hexdigest()
+        except (ValueError, KeyError, TypeError, AttributeError, OSError):
+            continue
+    require(content(chosen['reserved']) == reserved, 'reservations changed while checking returned training saves')
     return found
 
 
@@ -103,7 +131,8 @@ def signal(cfg):
             rows.append([path.name, sha256(content(path)).hexdigest()])
         except OSError:
             rows.append([path.name, None])
-    return digest(rows)
+    returns = [(p.name, sha256(content(p)).hexdigest()) for p in sorted((Path(chosen['queue']) / 'Returned').glob('*.json'))]
+    return digest([rows, returns, sha256(content(chosen['reserved'])).hexdigest()])
 
 
 def root_of(identity):
@@ -291,6 +320,11 @@ def pins_of(chosen):
     return {'capture_tools': tools_of(chosen), 'designer_sha256': sha256(content(__file__)).hexdigest(), 'reserved_sha256': sha256(content(chosen['reserved'])).hexdigest()}
 
 
+def training_return(request, rows):
+    return {'root': request['root'], 'gap': request['gap'], 'request': request['id'],
+            'capture_tools': request['capture_tools'], 'training_only': True, 'qualification': False, 'roster': rows}
+
+
 def collect(cfg):
     """Turn verified registry results into a training roster for the exact gap state that asked for them."""
     from GapProgress import atomic
@@ -301,7 +335,7 @@ def collect(cfg):
     back, pins = returned(cfg), pins_of(chosen)
     for name, request in records(queue / 'Requests').items():
         path = registry / 'Experiments' / (name + '.json')
-        if request['root'] in back:
+        if request['root'] in back and json.loads(pinned(*back[request['root']]))['request'] == name:
             outcomes[name] = 'returned', 'the verified training saves are part of the gap record'
             continue
         if any(request[k] != v for k, v in pins.items()):
@@ -316,13 +350,14 @@ def collect(cfg):
                 outcomes[name] = ('queued' if status['state'] == 'pending' else 'result_refused'), 'registry: ' + status['reason']
                 continue
             require(status['request'] == name, 'the registry report belongs to another request')
+            require(status['capture_tools'] == request['capture_tools'], 'registry reports other capture tools')
             rows = roster(request, status, registry)
         except (ValueError, KeyError, TypeError, AttributeError, FileNotFoundError) as error:
             outcomes[name] = 'result_refused', (str(error) if isinstance(error, (Refused, FileNotFoundError)) else 'malformed registry result: ' + repr(error))[:600]
             continue
         (queue / 'Returned').mkdir(parents=True, exist_ok=True)
         atomic(queue / 'Returned' / (request['root'][:24] + '.json'),
-               {'root': request['root'], 'gap': request['gap'], 'request': name, 'capture_tools': request['capture_tools'], 'training_only': True, 'qualification': False, 'roster': rows})
+               training_return(request, rows))
         outcomes[name] = 'returned', 'the verified training saves are part of the gap record'
     return outcomes
 
