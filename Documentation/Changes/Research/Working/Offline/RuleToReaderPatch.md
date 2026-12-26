@@ -50,8 +50,15 @@ a conflicting value, a stale rule, a held rule, an unproven rule, a withdrawn ru
 and altered evidence. It also requires that the patched reader keeps the native code
 when any structured condition differs. It uses the `extrude-midplane` captures.
 
+One run used the whole frozen registry: 196 recipes and 2,727 parts, about 35
+minutes with two processes. Only the 32 `extrude-midplane` parts changed, no part
+stopped, and the patch was byte-identical to the one from the short replay. The
+reserved recipe and the five revolve recipes were left out.
+
 ## Limitations
 
+- The generated code is stricter than the hand-written mapping in the live reader,
+  which tests only the end code. The two were not compared on other operations.
 - Only a rule with one coded field can be written, and only where the reader
   already carries the native code. A rule for a length or a direction is refused:
   its record does not state the typed source path as data, only as Python code.
