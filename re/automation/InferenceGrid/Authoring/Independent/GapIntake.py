@@ -359,6 +359,18 @@ def original_replay(state, batch, now, atomic):
                 **{k: comparison[k] for k in ('disappeared', 'moved', 'added', 'refused')}))
 
 
+def publish_current(state, atomic, **record):
+    # Repair custody watches this file during dispatch. Unchanged wakes must not impersonate new inputs.
+    path = state / 'Current.json'
+    if path.is_file() and not path.is_symlink() and not path.is_junction():
+        try:
+            if digest(load(path)) == digest(record):
+                return
+        except ValueError:
+            pass
+    atomic(path, record)
+
+
 def refresh(value, atomic):
     """Read and rank when content or pins changed. The caller holds owner(state)."""
     _, state = settings(value)
@@ -380,7 +392,7 @@ def refresh(value, atomic):
         for path in store.iterdir():
             path.unlink(missing_ok=True)
         check_reviewed(value['reader'], reviewed)
-        atomic(state / 'Current.json', dict(batch=None, key=now['key'], files={}, held=now['held'], **reviewed))
+        publish_current(state, atomic, batch=None, key=now['key'], files={}, held=now['held'], **reviewed)
         return None
     # A reused ranking names these files too, so they are restored even when nothing is read again.
     cache = dict(now['runner'], **reviewed)
@@ -436,7 +448,7 @@ def refresh(value, atomic):
         atomic(state / 'Failure.json', dict(key=now['key'], attempts=attempts, reason=str(error), **reviewed))
         raise IntakeHeld(str(error)) from error
     (state / 'Failure.json').unlink(missing_ok=True)
-    atomic(state / 'Current.json', dict(batch=now['key'], key=now['key'], files=files, held=now['held'], **reviewed, **replay))
+    publish_current(state, atomic, batch=now['key'], key=now['key'], files=files, held=now['held'], **reviewed, **replay)
     prune(state, batch, pins, home)
     return batch
 
