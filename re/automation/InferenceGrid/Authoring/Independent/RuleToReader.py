@@ -543,12 +543,13 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     require(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', args.rule_id), 'invalid rule identity')
-    require((args.store / 'Knowledge.sqlite3').is_file(), 'no knowledge store: ' + str(args.store))
-    args.output, args.registry, args.repo = args.output.resolve(), args.registry.resolve(strict=True), args.repo.resolve(strict=True)
-    args.reserved, args.recipes = set(load(args.reserved.read_bytes())), set(args.recipes)
-    hold_children()
+    args.output, args.recipes = args.output.resolve(), set(args.recipes)
     with Lock(args.output / 'Run.lock'):
         try:
+            require((args.store / 'Knowledge.sqlite3').is_file(), 'no knowledge store: ' + str(args.store))
+            args.registry, args.repo = args.registry.resolve(strict=True), args.repo.resolve(strict=True)
+            args.reserved = set(load(args.reserved.read_bytes()))
+            hold_children()
             report = generate(args)
         except BaseException:
             withdraw(args.output / 'Patches' / f'{args.rule_id}-{args.reader_revision[:12]}')

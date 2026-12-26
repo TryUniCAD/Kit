@@ -204,6 +204,7 @@ def main():
         code, _, err = finish(start('Proven', 'removed'))
         require(code == 0 and patch('Proven') == files, 'a repeated run gives other bytes: ' + err)
         print('Repeated after the kill: identical patch and receipt', flush=True)
+        refused('Proven', 'no knowledge store', 'removed', store='missing')
 
     def elsewhere():
         killed('Killed', 'DURING')
