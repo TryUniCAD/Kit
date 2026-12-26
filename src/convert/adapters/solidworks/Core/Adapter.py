@@ -4058,7 +4058,40 @@ def Selections(Model: NativeModel) -> tuple[Selection, ...]:
                     ),
                 )
             )
-    return (*Result, *DirectionAxis(Model))
+    return (
+        *Result,
+        *(
+            PickValue
+            for Operation in Model.operations
+            for PickValue in EdgeSelections(Operation)
+        ),
+        *DirectionAxis(Model),
+    )
+
+
+# a chamfer keeps its edge before the face that owns the first distance
+def EdgeSelections(Operation: NativeOperation) -> tuple[Selection, ...]:
+    Picks = Operation.Picks
+    if Picks is None:
+        return ()
+    return tuple(
+        Selection(
+            id=f"sldprt:selection:{Operation.object_id}:{RoleValue.replace(' ', '-')}",
+            name=f"{Picks.ProducerName} {RoleValue}",
+            path=(
+                SelectionPathElem(
+                    entity_kind="feature",
+                    entity_id=FeatureId(Picks.Producer),
+                    subelement=RoleValue,
+                ),
+            ),
+            point=VectorThree(*PointValue),
+        )
+        for RoleValue, PointValue in (
+            ("edge", Picks.EdgePoint),
+            ("distance face", Picks.FacePoint),
+        )
+    )
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -4379,6 +4412,7 @@ def TimelineOp(
             if SelectionId in SelectionIds
         )
     )
+    Selected += tuple(PickValue.id for PickValue in EdgeSelections(Operation))
     return (OperationValue, Selected)
 
 
@@ -4750,12 +4784,21 @@ def BuildDetail(
         Operation.kind == "chamfer"
         and Operation.length_mm is not None
         and Operation.mode is not None
-        and Operation.mode in {"equal_distance", "distance_angle"}
+        and (
+            Operation.mode in {"equal_distance", "distance_angle"}
+            or Operation.mode == "two_distances"
+            and Operation.second_length_mm is not None
+        )
     ):
         AngleValue = Operation.angle_degrees
         return ChamferFeature(
             distance=ParamValue(Operation.length_mm, ValueKind.LENGTH, "mm"),
             mode=Operation.mode,
+            second_distance=(
+                ParamValue(Operation.second_length_mm, ValueKind.LENGTH, "mm")
+                if Operation.second_length_mm is not None
+                else None
+            ),
             angle=(
                 ParamValue(AngleValue, ValueKind.ANGLE, "deg")
                 if AngleValue is not None

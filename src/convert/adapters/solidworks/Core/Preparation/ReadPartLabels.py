@@ -1,0 +1,17 @@
+from convert.adapters.solidworks.Archive.Construction.Chamfers.ChmfPlan import ChmfPlan
+from convert.adapters.solidworks.Archive.Construction.Part.Neutral.PartPlan import (
+    KPartPlan,
+)
+from convert.adapters.solidworks.Archive.Construction.Part.PartLabels import PartLabels
+from convert.adapters.solidworks.Core.Preparation.StockCut.TwoStockPlan import (
+    TwoStockPlan,
+)
+
+
+# the recipe and part name follow the first stock when a later feature extends it
+def ReadPartLabels(PlanValue: KPartPlan | TwoStockPlan | ChmfPlan) -> PartLabels:
+    if isinstance(PlanValue, ChmfPlan):
+        return PlanValue.StockValue
+    if isinstance(PlanValue, TwoStockPlan):
+        return PlanValue.StockValues[0]
+    return PlanValue

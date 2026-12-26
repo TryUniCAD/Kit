@@ -1,5 +1,9 @@
+from convert.adapters.solidworks.Archive.Construction.Chamfers.ChmfPlan import ChmfPlan
 from convert.adapters.solidworks.Archive.Construction.Part.Neutral.PartPlan import (
     KPartPlan,
+)
+from convert.adapters.solidworks.Core.Preparation.Chamfers.PlanChmfPart import (
+    PlanChmfPart,
 )
 from convert.adapters.solidworks.Core.Preparation.Circle.IsCirclePart import (
     IsCirclePart,
@@ -28,12 +32,17 @@ from convert.adapters.solidworks.Core.Preparation.StockCut.PlanTwoStocks import 
 from convert.adapters.solidworks.Core.Preparation.StockCut.TwoStockPlan import (
     TwoStockPlan,
 )
-from interchange.Enums.EnumFeatures import BooleanOp
+from interchange.Enums.EnumFeatures import BooleanOp, FeatureKind
 from interchange.document.Models.DocumentModel import CadDocument
 
 
 # selection and preparation must agree on one planner for each authored part profile
-def PlanNative(DocumentValue: CadDocument) -> KPartPlan | TwoStockPlan:
+def PlanNative(DocumentValue: CadDocument) -> KPartPlan | TwoStockPlan | ChmfPlan:
+    if any(
+        StepValue.kind == FeatureKind.KChamfer
+        for StepValue in DocumentValue.feature_timeline
+    ):
+        return PlanChmfPart(DocumentValue)
     if any(
         StepValue.operation == BooleanOp.KCutOperation
         for StepValue in DocumentValue.feature_timeline

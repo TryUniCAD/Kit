@@ -1,5 +1,9 @@
 from convert.adapters.base.ContractTypes import KTargetType
 from convert.adapters.base.WriteOptions import WriteOptions
+from convert.adapters.solidworks.Archive.Construction.Chamfers.ChmfPlan import ChmfPlan
+from convert.adapters.solidworks.Archive.Construction.Chamfers.MakeChmfPart import (
+    MakeChmfPart,
+)
 from convert.adapters.solidworks.Archive.Construction.Part.MakePlannedPart import (
     MakePlannedPart,
 )
@@ -14,6 +18,7 @@ from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import 
 )
 from convert.adapters.solidworks.Core.Preparation.BindPartIntent import BindPartIntent
 from convert.adapters.solidworks.Core.Preparation.FinalPartPath import FinalPartPath
+from convert.adapters.solidworks.Core.Preparation.ReadPartLabels import ReadPartLabels
 from convert.adapters.solidworks.Core.Preparation.StockCut.MakeStockPart import (
     MakeStockPart,
 )
@@ -30,10 +35,11 @@ from interchange.document.Models.DocumentModel import CadDocument
 def RunPartPrep(
     DocumentValue: CadDocument,
     TargetValue: KTargetType,
-    PlanValue: KPartPlan | TwoStockPlan,
+    PlanValue: KPartPlan | TwoStockPlan | ChmfPlan,
     RecipeValue: PartBuildInput,
     SettingsValue: WriteOptions,
 ) -> PartCandidate | StockCandidate:
+    LabelsValue = ReadPartLabels(PlanValue)
     ConfigValue = DocumentValue.configurations[0]
     if SettingsValue.configuration not in (
         None,
@@ -42,12 +48,11 @@ def RunPartPrep(
     ):
         raise ValueError("requested write configuration is unavailable")
     OutputValue = FinalPartPath(
-        TargetValue, SettingsValue, RecipeValue.OutputValue, PlanValue.NameValue
+        TargetValue, SettingsValue, RecipeValue.OutputValue, LabelsValue.NameValue
     )
+    InputValue = BindPartIntent(DocumentValue, LabelsValue, RecipeValue, OutputValue)
+    if isinstance(PlanValue, ChmfPlan):
+        return MakeChmfPart(DocumentValue, InputValue, PlanValue)
     if isinstance(PlanValue, TwoStockPlan):
-        InputValue = BindPartIntent(
-            DocumentValue, PlanValue.StockValues[0], RecipeValue, OutputValue
-        )
         return MakeStockPart(DocumentValue, InputValue, PlanValue)
-    InputValue = BindPartIntent(DocumentValue, PlanValue, RecipeValue, OutputValue)
     return MakePlannedPart(DocumentValue, InputValue, PlanValue)

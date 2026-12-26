@@ -82,7 +82,9 @@ KSavedRefFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=(NativeField("Embed", "f18", "moEntRefDownstreamIdData_c"),),
+                BodyValue=(
+                    NativeField("Fail", "moEntRefDownstreamIdData_c has no layout"),
+                ),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",

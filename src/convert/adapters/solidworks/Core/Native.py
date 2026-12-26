@@ -135,6 +135,7 @@ from convert.adapters.solidworks.Container.Format import (
     SERIALIZED_STRING_MARKER as SerializedStringMarker,
     dimension_scalar_value_offset as DimensionScalarValue,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Chamfers.EdgePicks import EdgePicks
 from convert.adapters.solidworks.Core.ProfileHeader import ProfileHeader
 from convert.adapters.solidworks.Resolved.Core import (
     ANGLE_COPY_DELTAS as AngleCopyDeltas,
@@ -1275,6 +1276,7 @@ class NativeOperation(NativeOpFrame):
     creates_base_body: bool = False
     start_offset_mm: float | None = None
     second_termination_code: int | None = None
+    Picks: EdgePicks | None = None
 
 
 # this definition exists because focused behavior needs one stable owner

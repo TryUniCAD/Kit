@@ -468,6 +468,10 @@ Use the [size receipt](../../../re/solidworks/measurements/2026/SdkWidthDepthPre
 It also writes two separate rectangle blocks and one through-all circular cut in the first block.
 Use the [cut receipt](../../../re/solidworks/measurements/2026/TwoStockColdNative01.json) in the same option. It covers one exact part.
 [Through-all cut scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedThroughCut.md)
+
+It also writes one rectangle block with a chamfer of one or two distances on one edge.
+Use the [chamfer receipt](../../../re/solidworks/measurements/2026/ChamferDistancePairDisclosedNative01.json) in the same option. It covers two exact parts.
+[Chamfer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedChamfer.md)
 [What the reader shows for these parts](../../Changes/Solidworks/Inspection/Parts/Curves/SolidworksClosedCurveReadback.md)
 [What each other feature still needs](../Research/SolidworksWriterCoverage.md)
 

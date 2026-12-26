@@ -14,6 +14,16 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Written.AdmitLa
 
 # only object classes with a model derived constructor may leave the reader table for emission
 KWrittenClasses = (
+    "Chamfer_c",
+    "moCStringHandle_c",
+    "moCompEdge_c",
+    "moEdgeRef_c",
+    "moEndFaceSurfIdRep_c",
+    "moExtObject_c",
+    "moFR_c",
+    "moFilletSurfIdRep_c",
+    "moFromSktEntSurfIdRep_c",
+    "moSurfaceIdRep_c",
     "moCompSketchEntHandle_c",
     "moCompSolidBody_c",
     "moDisplayRadialDim_c",

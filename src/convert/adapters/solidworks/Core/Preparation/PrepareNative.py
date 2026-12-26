@@ -9,6 +9,7 @@ from convert.adapters.solidworks.Core.Preparation.CheckPartOpts import CheckPart
 from convert.adapters.solidworks.Core.Preparation.MakePartRecipe import MakePartRecipe
 from convert.adapters.solidworks.Core.Preparation.PlanNative import PlanNative
 from convert.adapters.solidworks.Core.Preparation.RunPartPrep import RunPartPrep
+from convert.adapters.solidworks.Core.Preparation.ReadPartLabels import ReadPartLabels
 from convert.adapters.solidworks.Core.Preparation.Readback.CheckColdRead import (
     CheckColdRead,
 )
@@ -18,9 +19,6 @@ from convert.adapters.solidworks.Core.Preparation.Readback.ColdReadInput import 
 from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import IsColdRead
 from convert.adapters.solidworks.Core.Preparation.StockCut.StockCandidate import (
     StockCandidate,
-)
-from convert.adapters.solidworks.Core.Preparation.StockCut.TwoStockPlan import (
-    TwoStockPlan,
 )
 from interchange.document.Models.DocumentModel import CadDocument
 
@@ -47,14 +45,7 @@ def PrepareNative(
         InputValue,
         TargetValue,
         PlanValue,
-        MakePartRecipe(
-            (
-                PlanValue.StockValues[0]
-                if isinstance(PlanValue, TwoStockPlan)
-                else PlanValue
-            ),
-            WrittenAt,
-        ),
+        MakePartRecipe(ReadPartLabels(PlanValue), WrittenAt),
         SettingsValue,
     )
     if IsReadback:

@@ -14,6 +14,7 @@ It also supports one Front-plane circle with a fixed centre, a driving radius or
 It also supports one free Front-plane ellipse and one blind boss depth.
 It also supports one Front-plane rectangle with driving width and height. The depth is a driving size or half of the width.
 It also supports two separate rectangle blocks and one through-all circular cut that selects the first block.
+It also supports one rectangle block with a chamfer of one or two distances on one edge.
 Publication requires offline native measurement evidence for the exact generated archive.
 Assembly writing and general editable part round trips remain open work.
 See the [SDK roadmap](../../Roadmap.md) and [measured part writer contract](../Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md).

@@ -12,3 +12,12 @@ A through-all cut in the same direction as the sketch normal is now a `through_a
 
 - A part with a saved body does not use the typed records for these facts.
 - If one record cannot be read, the reader keeps the previous result for the complete part.
+
+## Distance chamfers
+
+The reader now shows a distance chamfer of such a part as a neutral chamfer. It takes the mode, `D1` and `D3` from the live dimensions.
+It also shows two selections with model points: the middle of the edge, and the middle of the face that sets the direction of `D1`.
+A chamfer with two distances was a native feature without a neutral definition before.
+A sketch that has only lines, without relations or sizes, now has exact line geometry in a part with more than one step.
+
+The points need one forward blind boss with straight sides that made all four faces of the edge. Other chamfers keep the previous result.

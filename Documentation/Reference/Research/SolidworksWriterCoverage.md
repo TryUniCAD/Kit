@@ -36,7 +36,7 @@ The field lists on those branches are separate from the reader lists. Nobody has
 | 2 | Full ellipse boss, Front Plane, forward | 0 | [yes][written] | [yes][ellipse-doc] | [yes][ellipse-doc] | [yes][ellipse-doc] | [yes][ellipse-receipt], two exact parts |
 | 3 | Rectangle with width and height sizes, and a depth equation | 0 | [yes][written] | [yes][width-doc] | [yes][width-doc] | [yes][width-doc] | [yes][width-receipt], two exact parts |
 | 4 | Through-all circular cut that selects one of two bodies | 0 | [yes][written] | [yes][cut-doc] | [yes][cut-doc] | [yes][cut-doc] | [yes][cut-receipt], one exact part |
-| 5 | Edge chamfer with one or two distances | 0 | [yes][tools] | [yes][chamfer-doc] | [yes][chamfer-doc] | [yes][chamfer-doc] | [yes][chamfer-receipt], reserved cases passed, [#240] |
+| 5 | Edge chamfer with one or two distances | 0 | [yes][written] | [yes][chamfer-doc] | [yes][chamfer-doc] | [yes][chamfer-doc] | [yes][chamfer-receipt], two exact parts |
 | 6 | Sweep of a circle along a quarter arc | 0 | [yes][choices] | [yes][sweep-doc] | [yes][sweep-doc] | [yes][sweep-doc] | [yes][sweep-receipt], [#238] |
 | 7 | Reversed line-loop boss | 1 | [yes][reverse] | [yes][reverse] | [yes][reverse] | [yes][reverse] | [pending][reverse] |
 | 8 | Reversed circle boss on the Top Plane | 1 | [yes][written] | [yes][circle-record] | [yes][circle-record] | [yes][circle-record] | [pending][circle-record], no receipt that can publish |
@@ -87,9 +87,9 @@ A new feature then needs rules for its values. It does not need a second copy of
 7. A receipt from SOLIDWORKS releases only the exact file that was measured.
 
 Steps 1 to 3, 6 and 7 are general. Steps 4 and 5 still need work for each feature.
-153 record classes with a `_c` name are in the reader tables and not in the writer tables.
+138 record classes with a `_c` name are in the reader tables and not in the writer tables.
 
-For ranks 5 and 6, admit the reader rows, reuse the value rules from the open pull request, and compare the streams with the measured streams.
+For rank 6, admit the reader rows, reuse the value rules from the open pull request, and compare the streams with the measured streams.
 Drop the field lists of that pull request when the reader rows give the same bytes.
 
 ## Update this page
@@ -108,8 +108,8 @@ The measurements that are still needed are in the [request file](../../../re/sol
 [width-receipt]: ../../../re/solidworks/measurements/2026/SdkWidthDepthPreparationNative01.json
 [cut-doc]: ../../../re/solidworks/records/ThroughCutWriter2026.md
 [cut-receipt]: ../../../re/solidworks/measurements/2026/TwoStockColdNative01.json
-[chamfer-doc]: https://github.com/TryUniCAD/Kit/blob/559f3b74d6/Documentation/Changes/Solidworks/Construction/SolidworksMeasuredDistanceChamfers.md
-[chamfer-receipt]: https://github.com/TryUniCAD/Kit/blob/559f3b74d6/re/solidworks/measurements/2026/ChamferDistancePairHeldoutNative01.json
+[chamfer-doc]: ../../../re/solidworks/records/ChamferWriter2026.md
+[chamfer-receipt]: ../../../re/solidworks/measurements/2026/ChamferDistancePairDisclosedNative01.json
 [sweep-doc]: https://github.com/TryUniCAD/Kit/blob/3c55f9f0b3/Documentation/Changes/Solidworks/Construction/SolidworksMeasuredSweep.md
 [sweep-receipt]: https://github.com/TryUniCAD/Kit/blob/3c55f9f0b3/re/solidworks/measurements/2026/SdkStandardSweepReceipt01.json
 [shell-doc]: https://github.com/TryUniCAD/Kit/blob/80d2751243/re/solidworks/records/OpenShellConstruction2026.md
@@ -132,7 +132,6 @@ The measurements that are still needed are in the [request file](../../../re/sol
 [angles]: ../../Changes/Solidworks/Inspection/Parts/LineAngles.md
 [#237]: https://github.com/TryUniCAD/Kit/pull/237
 [#238]: https://github.com/TryUniCAD/Kit/pull/238
-[#240]: https://github.com/TryUniCAD/Kit/pull/240
 [#243]: https://github.com/TryUniCAD/Kit/pull/243
 [#244]: https://github.com/TryUniCAD/Kit/pull/244
 [#246]: https://github.com/TryUniCAD/Kit/pull/246

@@ -147,6 +147,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:chamfer:distance-distance-chamfer",
+      "TaskId": "A12d-SharedPartFeatures",
+      "Boundary": "One chamfer with one or two distances on one straight edge of a Front-plane block",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/records/ChamferWriter2026.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:extrude:cut-extrude",
       "TaskId": "A12d-SharedPartFeatures",
       "Boundary": "One forward through-all circular cut in the Front-plane block of a two-block part",
