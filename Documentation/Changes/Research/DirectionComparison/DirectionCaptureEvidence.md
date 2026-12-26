@@ -33,3 +33,6 @@ A private Windows smoke simulated both phases, the archive reader and direction
 observations. The CLI reproduced the same request, allowed one comparison and
 held a repeat. Stop, modified report, changed sidecar pin or bytes, edited output,
 stale snapshot and consumed history all held. No vendor application ran.
+
+After private settlement and independent review, use the
+[direction preflight](DirectionPreflight.md) for a pinned vector evaluation.
