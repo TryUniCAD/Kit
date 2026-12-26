@@ -8,7 +8,8 @@ dispatcher and return the result to the same gap. It is off by default.
 `SuperviseResearch.py` starts `GapModelRepair.py` when its settings contain
 `gap_repairs`. Each pass handles at most one gap:
 
-1. It exports a ticket with `GapRepairLink.py`.
+1. It [waits for new reader investigations](ReaderInvestigationDispatch.md) before export.
+   It exports a ticket with `GapRepairLink.py`.
 2. It runs `RepairDispatch.py --once` for one attempt.
 3. It collects the result into the gap's `repair-result.json`. `GapProgress.json`
    shows that result with the gap, and the gap stays open.

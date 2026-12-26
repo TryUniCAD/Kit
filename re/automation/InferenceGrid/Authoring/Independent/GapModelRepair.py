@@ -216,6 +216,19 @@ def dispatch(cfg, binding, runs, stop_marker, log, permitted):
     require(process.returncode == 0, f'the repair dispatcher exited with {process.returncode}; inspect {log.name}')
 
 
+def unfinished_reader(store, job):
+    """Only skip work on a positive observation. The exporter still owns admission."""
+    try:
+        db = sqlite3.connect((store / 'ledger.sqlite3').as_uri() + '?mode=ro', uri=True, timeout=0)
+        try:
+            row = db.execute('SELECT state FROM jobs WHERE id=?', (job,)).fetchone()
+            return row is not None and row[0] != 'completed'
+        finally:
+            db.close()
+    except sqlite3.Error:
+        return False
+
+
 def step(cfg):
     gap, paths, items, _, _ = reported(cfg['gap_config'])
     store = paths['store'].resolve(strict=True)
@@ -262,6 +275,9 @@ def step(cfg):
                 if not binding_path and key in refusals:
                     kept[key] = refusals[key]
                     row.update(status='not_eligible', reason=refusals[key])
+                    continue
+                if not binding_path and item['decision'] == 'investigate_reader' and unfinished_reader(store, job):
+                    row.update(status='waiting', reason='reader investigation has not finished')
                     continue
                 if earlier != job:
                     claims[state] = job
