@@ -15,6 +15,8 @@ import time
 
 from GapProgress import (Ledger, RULE, checkpoint, hash_file, intact, job_directory,
                          read, reported)
+import GapIntake
+from ReaderStopWorker import Gate
 from Records import digest
 from RepairReader import NATIVE, READER_CLASS, ReaderPin
 from RepairTickets import Identity, Publish, Read
@@ -52,7 +54,30 @@ def checkout_copy(repo, raw):
     return next((path for path in (repo.joinpath(*parts[i:]) for i in range(1, len(parts))) if path.is_file()), recorded)
 
 
-def originals(repo, ranking, item, reserved):
+class Intake:
+    """Prove that a ranked source is the exact copy the configured intake pinned for the current batch."""
+    def __init__(self, value, batch):
+        self.folder, self.state = GapIntake.settings(value)
+        self.batch, self.gate = batch, Gate(None, self.state)
+
+    def owns(self, raw):
+        return Path(raw).is_absolute() and Path(raw).is_relative_to(self.state)
+
+    def prove(self, path, pin, reserved):
+        current = read(self.state / 'Current.json')
+        require(current.get('batch') == self.batch, 'intake batch changed after the ranking was read')
+        require(path.name == pin + '.SLDPRT' and path.parent.name == 'Parts' and path.parents[1].name.startswith('Reads-')
+                and path.parents[2] == self.state, 'source is not a part copy of the configured intake')
+        # Copies are named by hash, so only the names the parts arrived under can show that one is reserved.
+        for name, found in current['files'].items():
+            if found == pin:
+                safe(self.folder / name, pin, reserved)
+        self.gate.admit(pin, self.state / 'Parts' / path.name)
+        require(path.resolve(strict=True) == path and path.is_file(), 'intake source is redirected or not a regular file')
+        require(hash_file(path) == pin, 'source hash changed: ' + path.name)
+
+
+def originals(repo, ranking, item, reserved, intake=None):
     hashes = item['identity']['sources']
     require(hashes, 'gap has no recorded sources')
     for pin in hashes:
@@ -64,6 +89,9 @@ def originals(repo, ranking, item, reserved):
         for name in paths:
             raw = str(name).replace('\\', '/')
             safe(raw, pin, reserved)
+            if intake and intake.owns(raw):
+                intake.prove(Path(raw), pin, reserved)
+                continue
             local = checkout_copy(repo, raw)
             path = local.resolve(strict=True) if local.exists() else local.resolve()
             safe(path, pin, reserved)
@@ -151,6 +179,7 @@ def registry_recipe(output, item, hits, reserved):
                 primary = role
         else:
             if primary is not None:
+                require(all('capture_tools' in r for r in receipts.values()), 'a matching registry recipe has a receipt without recorded capture tools')
                 tools = {Sha(r['capture_tools']) for r in receipts.values()}
                 require(len(tools) == 1 and all(
                     r.get('case') == ValidateSolid(cases[p.stem]) and r.get('archives') and 'native_rejection' not in r
@@ -255,7 +284,8 @@ def export(args, output, target, folder, ledger, item, all_items, paths, pins, r
     ranking = read(paths['ranking'])
     ranked = ranking['ranked'][item['rank']]
     require(set(ranked['usable_sources']) == set(item['identity']['sources']), 'gap contains reserved or unusable sources')
-    originals(args.repo, ranking, item, reserved)
+    intake = Intake(args.intake, paths['ranking'].parent.name) if args.intake else None
+    originals(args.repo, ranking, item, reserved, intake)
     summary = read(registry_file(output, output / 'Summary.json'))
     require(summary.get('state') in ('stopped', 'drained'), 'registry snapshot is not stopped or drained')
     owner = Sha(summary['revision'])
@@ -303,6 +333,7 @@ def export(args, output, target, folder, ledger, item, all_items, paths, pins, r
         checkpoint(args.checkpoint_dir, 'ticket')
         require(reported(args.config)[3] == pins and current_pin(args, output, item) == (reader, revision),
                 'gap snapshot changed before export')
+        originals(args.repo, ranking, item, reserved, intake)
         current_gap(ledger, item, all_items, paths, reserved)
         Publish(binding_path, binding)
         for attempt in range(20):
@@ -440,7 +471,8 @@ def main():
         registry = read(args.registry_config)
         output = Path(registry['output']).resolve()
         args.repo = args.repo.resolve(strict=True)
-        _, paths, items, pins, _ = reported(args.config)
+        cfg, paths, items, pins, _ = reported(args.config)
+        args.intake = cfg.get('intake')
         item = next((i for i in items if i['id'] == args.job), None)
         require(item is not None, 'gap job is stale or missing from the current ranking')
         require(item['decision'] in ('repair_tool', 'investigate_reader'), 'gap is held or not a reader repair decision')
