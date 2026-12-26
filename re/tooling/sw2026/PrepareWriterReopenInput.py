@@ -118,17 +118,7 @@ def observation(path, sha256, request):
     return record, pin, owned_lifetime(record, request)
 
 
-def prepare_reopen(folder, phase_sha256, observations, output):
-    if os.name != "nt":
-        raise ValueError("reopen preparation requires the Windows paths used by the observer")
-    if exists(output):
-        raise FileExistsError("reopen output already exists")
-    check_directories(output)
-    custody, phase_pin, requests = phase_inputs(folder, phase_sha256)
-    bundle = Path(custody["custody"]["bundle"])
-    locator = Path(custody["candidate"]["native_locator"])
-    if any(output.is_relative_to(path) for path in (ROOT / "src", folder, bundle)) or locator.is_relative_to(output):
-        raise ValueError("reopen output must exclude the source tree, existing inputs and encoded candidate locator")
+def reopen_evidence(requests, observations, locator):
     observed = {}
     records = {}
     lifetimes = set()
@@ -162,6 +152,21 @@ def prepare_reopen(folder, phase_sha256, observations, output):
         **candidate, "role": "CandidateReopen", "source": str(derivative),
         "source_sha256": derivative_sha256, "edit_depth_m": None,
     }
+    return records, observed, lifetimes, derivative_pin, reopen
+
+
+def prepare_reopen(folder, phase_sha256, observations, output):
+    if os.name != "nt":
+        raise ValueError("reopen preparation requires the Windows paths used by the observer")
+    if exists(output):
+        raise FileExistsError("reopen output already exists")
+    check_directories(output)
+    custody, phase_pin, requests = phase_inputs(folder, phase_sha256)
+    bundle = Path(custody["custody"]["bundle"])
+    locator = Path(custody["candidate"]["native_locator"])
+    if any(output.is_relative_to(path) for path in (ROOT / "src", folder, bundle)) or locator.is_relative_to(output):
+        raise ValueError("reopen output must exclude the source tree, existing inputs and encoded candidate locator")
+    _, observed, _, derivative_pin, reopen = reopen_evidence(requests, observations, locator)
     with TemporaryDirectory(prefix=".writer-reopen-", dir=output.parent) as temp:
         staging = Path(temp) / "handoff"
         staging.mkdir()
