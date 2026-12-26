@@ -21,6 +21,10 @@ from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindOuterPoint impo
     BindOuterPoint,
     SketchNode,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindPatterns import (
+    KPatternMark,
+    BindPatterns,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindRelations import (
     BindRelations,
     HasRepeats,
@@ -62,6 +66,16 @@ def HasLooseRefs(Sketch: NativeSketch) -> bool:
         and Dimension.CircleOffset is None
         and len(Dimension.operands) == 1
         for Dimension in Sketch.dimensions
+    )
+
+
+# a sketch without the saved relation mark cannot hold a pattern and needs no archive walk
+def HasPattern(Sketch: NativeSketch, Archive: SldprtArchive) -> bool:
+    return (
+        KPatternMark
+        in (Archive.get(Sketch.native_stream) or b"")[
+            Sketch.native_offset : Sketch.native_end
+        ]
     )
 
 
@@ -124,6 +138,7 @@ def WithSketchRefs(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         HasLooseRefs(Sketch)
         or HasLooseShapes(Sketch, Model.features)
         or HasRepeats(Sketch)
+        or HasPattern(Sketch, Archive)
         for Sketch in Model.sketches
     ) and not any(
         Feature.class_name == "moCurveInFile_c" for Feature in Model.features
@@ -145,6 +160,7 @@ def WithSketchRefs(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         pass
     except (KeyError, TypeError, ValueError):
         return Model
+    Tables = NodesMut["sgSketch"]
     return Replace(
         Model,
         features=tuple(
@@ -152,22 +168,25 @@ def WithSketchRefs(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
             for Feature in Model.features
         ),
         sketches=tuple(
-            WithRelations(
-                WithShapes(
-                    (
-                        BindSketch(
-                            Sketch,
-                            Model,
-                            NodesMut["sgSketch"],
-                            NodesMut["sgCircleDim"],
-                        )
-                        if HasLooseRefs(Sketch)
-                        else Sketch
+            BindPatterns(
+                WithRelations(
+                    WithShapes(
+                        (
+                            BindSketch(
+                                Sketch,
+                                Model,
+                                Tables,
+                                NodesMut["sgCircleDim"],
+                            )
+                            if HasLooseRefs(Sketch)
+                            else Sketch
+                        ),
+                        Model,
+                        Tables,
                     ),
-                    Model,
-                    NodesMut["sgSketch"],
+                    Tables,
                 ),
-                NodesMut["sgSketch"],
+                Tables,
             )
             for Sketch in Model.sketches
         ),
