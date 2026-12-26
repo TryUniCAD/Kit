@@ -1146,6 +1146,7 @@ Dependencies: A12c-SharedCircleWriter and the constructors of the measured featu
 No native resource is claimed. All checks are offline.
 Exit for each feature: the measured parts are reproduced exactly, a new size reads back with every parameter, and unsupported input is refused.
 Done: the [ellipse boss](../../../re/solidworks/records/EllipseBossWriter2026.md), the [sized rectangle and its depth equation](../../../re/solidworks/records/SizedRectangleWriter2026.md), the [through-all circular cut](../../../re/solidworks/records/ThroughCutWriter2026.md), the [distance chamfer](../../../re/solidworks/records/ChamferWriter2026.md), the [quarter-arc sweep](../../../re/solidworks/records/SweepWriter2026.md), and writing a circle part again after a read.
+Open: the native measurement of 33 generated files. The [batch](../../../re/solidworks/records/PartWriterNativeBatch2026.md) is ready and was not run.
 The live project item is not updated. This record is the only claim.
 
 ### Existing A12 evidence
