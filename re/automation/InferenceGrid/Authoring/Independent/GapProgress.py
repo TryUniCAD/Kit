@@ -426,6 +426,9 @@ def status(store, items, workers, stop_marker, busy=None):
                          state=state, attempts=row['attempts'] if row else 0)
             attempt_dir = job_directory(Path(store) / 'gap-attempts', item['id'])
             entry['evidence_paths'] = [str(p) for p in (attempt_dir / 'worker.log', attempt_dir / 'result.json') if p.is_file()]
+            if (attempt_dir / 'repair-result.json').is_file():
+                repair = read(attempt_dir / 'repair-result.json')
+                entry['repair'] = {k: repair.get(k) for k in ('status', 'reason', 'ticket', 'candidate')}
             if row and row['receipt']:
                 entry['evidence_paths'].append(str(ledger.objects.path(row['receipt'])))
             session = sessions.get(item['id'])

@@ -27,6 +27,8 @@ python -B re/automation/InferenceGrid/Authoring/Independent/GapRepairLink.py \
 Give the returned `output` and `registry_config` to `RepairDispatch.py`, then run
 the same command with `collect` and the original registry configuration.
 
+[The gap supervisor can run these steps](GapModelRepairs.md) within a call budget.
+
 ## Verification
 
 `CheckGapRepairLink.py` passed on macOS. It ran the real dispatcher and baseline
@@ -37,7 +39,7 @@ replaced by stand-ins.
 
 ## Limitations
 
-- It has not run on Windows or with a real repair agent.
+- It has not run with a real repair agent.
 - `RepairDispatch.py` does not record the hash of the ticket and inputs it froze.
   The link therefore cannot prove that a concurrent edit did not change them
   while the dispatcher was starting.
