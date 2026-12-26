@@ -169,6 +169,7 @@ def registry_recipe(output, item, hits, reserved):
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
 
     choices = []
+    missing_tools = False
     for path in sorted((output / 'Plans').glob('*.json')):
         recipe = path.stem
         if item['recipe'] and recipe != item['recipe']:
@@ -195,12 +196,16 @@ def registry_recipe(output, item, hits, reserved):
                 primary = role
         else:
             if primary is not None:
-                require(all('capture_tools' in r for r in receipts.values()), 'a matching registry recipe has a receipt without recorded capture tools', Settled)
+                if any('capture_tools' not in r for r in receipts.values()):
+                    missing_tools = True
+                    continue
                 tools = {Sha(r['capture_tools']) for r in receipts.values()}
                 require(len(tools) == 1 and all(
                     r.get('case') == ValidateSolid(cases[p.stem]) and r.get('archives') and 'native_rejection' not in r
                     for p, r in receipts.items()), 'recorded capture does not match the replay cases or tools')
                 choices.append((path.relative_to(output), raw, cases, primary, tools.pop(), receipts))
+    if not choices and missing_tools:
+        raise Settled('a matching registry recipe has a receipt without recorded capture tools')
     require(len(choices) == 1, 'registry needs exactly one recorded recipe and complete replay plan matching a gap source', Settled)
     return choices[0]
 

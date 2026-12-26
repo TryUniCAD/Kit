@@ -16,6 +16,9 @@ A ranked source inside the intake state folder is accepted when all of these hol
 - The hash is not reserved, and no reserved repository part has the same bytes.
 - Neither copy is redirected by a link, and the bytes of both match the hash.
 
+The search skips matching recipes with missing capture tool records. Exactly one complete
+recipe must remain, regardless of the order in which the plans appear.
+
 `ReaderStopWorker.py` already applied most of these rules, so the link uses the same gate.
 Just before a ticket is published, the link reads the registry records, the investigation,
 the sources and every reservation again. It refuses if any of them changed. An existing ticket
@@ -52,6 +55,9 @@ refused to start it again after the list was corrected to reserve the active rec
 The Windows `manifest_release` run refused the same reserved hash twice. Removing only
 the temporary holdout row from a private corpus manifest allowed one fake provider start.
 
+The Windows `missing_tools` run made no calls when all three matches lacked capture tool
+records. Restoring only the middle recipe's record allowed one fake provider start.
+
 A dry run on a copy of the live store, with a fake agent, proved the sources of all 25 gaps.
 
 ## Limitations
@@ -59,9 +65,10 @@ A dry run on a copy of the live store, with a fake agent, proved the sources of 
 None of the 25 gaps can become a ticket yet. These rules are unchanged:
 
 - 19 gaps have no finished investigation, and 6 reports name no reader cause.
-- With a named cause, the registry rule would still refuse all 25. For 11, no registry capture
+- Before the search fix, the registry refused all 25 even with a named cause. For 11, no capture
   matches a source. For 10, a matching recipe has a receipt without its capture tools. For 2,
-  no single complete recipe matches. For 2, the recipe has captures outside the gap.
+  no single complete recipe matches. For 2, the recipe has captures outside the gap. The
+  10 missing-record cases need a fresh count with the updated search.
 
 A ticket for a part without a matching registry capture would have to give that part to the
 repair agent, and so to a model provider. Registry repairs do not do that, so it needs a

@@ -394,6 +394,25 @@ def blocked(args):
     return 'reserved recipes and the recipe limit are refused; a failed usage record neither loses nor repeats a repair'
 
 
+def missing_tools(args):
+    case = Case(args, 'missing_tools', 'success', intake='ordinary.SLDPRT')
+    receipt = case.registry / 'Captures' / RECIPE / 'structure.json'
+    original = read(receipt)
+    legacy = dict(original)
+    del legacy['capture_tools']
+    for name in ('A01', 'Z99'):
+        Publish(case.registry / 'Plans' / (name + '.json'),
+                dict(recipe=name, kind='structure', cases=dict(structure=dict(recipe=name))))
+        Publish(case.registry / 'Captures' / name / 'structure.json', legacy)
+    Publish(receipt, legacy)
+    report, row = case.step()
+    require(row['status'] == 'not_eligible' and 'without recorded capture tools' in row['reason'] and case.count() == 0, json.dumps(report))
+    Publish(receipt, original)
+    report, row = case.step()
+    require(row['status'] == 'repair_proposed_replay_needed' and case.count() == 1 and not report['refusals'], json.dumps(report))
+    return 'legacy matches on both sides of the unique complete recipe do not block dispatch, but alone remain ineligible'
+
+
 def manifest_release(args):
     case = Case(args, 'manifest_release', 'success', intake='ordinary.SLDPRT')
     # Change only a private corpus manifest, leaving the real holdout roster untouched.
@@ -499,7 +518,7 @@ def supervised(args):
 
 
 CASES = dict(success=success, supervised=supervised, unavailable=unavailable, rejected=rejected, killed=interrupted, blocked=blocked,
-             timeout=timeout, silent=silent, budget=budget, intake=intake, manifest_release=manifest_release, stopped=stopped, withdrawn=withdrawn, failed_proof=failed_proof, shared=shared)
+             timeout=timeout, silent=silent, budget=budget, intake=intake, missing_tools=missing_tools, manifest_release=manifest_release, stopped=stopped, withdrawn=withdrawn, failed_proof=failed_proof, shared=shared)
 
 
 def main():
