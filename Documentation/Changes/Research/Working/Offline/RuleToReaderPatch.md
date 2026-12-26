@@ -28,10 +28,21 @@ store can call a rule validated while the project holds it, as one does for
   record, evidence, implementation and gate history. The evidence level must be
   accepted explicitly when it is not blind.
 - The rule must still give the measured values on the target reader.
+- Every condition of the rule must have generated code that tests it. Otherwise the
+  rule is refused before a patch is written.
 - The change goes before each fallback that reports the same native code as
   `native:<code>`. The new code tests the proven container version, archive
-  generation, native class, schema and operation codes. The patch makes each
-  decoded operation carry the first three, because the reader did not keep them.
+  generation, native class, schema and operation codes, and the restrictions.
+- One restriction text has generated code: "single join, ordinary midplane end and
+  complete typed owner graph". It is matched exactly; any other text is refused.
+  - Single join: the part has exactly one decoded join.
+  - Complete typed owner graph: `ReadMidplaneScope.py`, which the patch adds to the
+    reader, needs a complete typed read, and one boss, profile and datum that match
+    the public operation.
+  - Ordinary midplane end: the same module needs a symmetric end centered on the
+    sketch plane, no second end, offset, draft or reference, and one live depth.
+- These are the checks that the rule itself makes on its proven parts. A clause that
+  fails, or cannot be read, keeps the native code.
 - A patch may only fill a value that the reader did not have, on parts inside the
   proven conditions. Any other difference, in any part, refuses it.
   The hash that the reader stores of the whole document may change only with it.
@@ -48,12 +59,9 @@ store can call a rule validated while the project holds it, as one does for
 before publication, a repeated run, a rule already in the reader, a failed replay,
 a conflicting value, a stale rule, a held rule, an unproven rule, a withdrawn rule
 and altered evidence. It also requires that the patched reader keeps the native code
-when any structured condition differs. It uses the `extrude-midplane` captures.
-
-One run used the whole frozen registry: 196 recipes and 2,727 parts, about 35
-minutes with two processes. Only the 32 `extrude-midplane` parts changed, no part
-stopped, and the patch was byte-identical to the one from the short replay. The
-reserved recipe and the five revolve recipes were left out.
+when any condition differs: two joins, another end, an incomplete owner graph or
+another structured value. Unknown and slightly altered restriction texts are refused
+and leave no patch. It uses the `extrude-midplane` captures.
 
 ## Limitations
 
@@ -62,8 +70,10 @@ reserved recipe and the five revolve recipes were left out.
 - Only a rule with one coded field can be written, and only where the reader
   already carries the native code. A rule for a length or a direction is refused:
   its record does not state the typed source path as data, only as Python code.
-- `conditions_for_reviewer` in the receipt holds the rule's free text restrictions,
-  such as "single join". No code tests them, so a reviewer must judge them.
+- The scope module is written by hand from the rule's code. A new restriction text
+  needs its own reviewed module.
+- No retained part has two joins and a midplane end. The check adds a second join to
+  the decoded model of a real part instead.
 - The part comparison leaves out B-rep and tessellation data.
 - `--recipe` limits the replay. The receipt records the limit.
 - Native acceptance is not established by any of this.

@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[1]), str(HERE.parents[2])]
 from RepairVerification import Git
-from RuleToReader import checkout, remove
+from RuleToReader import RESTRICTIONS, checkout, remove
 
 RULE = 'source-owned-midplane'
 CORE = 'src/convert/adapters/solidworks/Core/'
@@ -29,16 +29,48 @@ from dataclasses import replace
 from pathlib import Path
 sys.path.insert(0, sys.argv[1] + '/src')
 from convert.adapters.solidworks import SldprtArchive
+from convert.adapters.solidworks.Core import Adapter
 from convert.adapters.solidworks.Core.Adapter import BuildExtrude, NativePartModel, OperationAttrs
-model = NativePartModel(SldprtArchive.from_bytes(Path(sys.argv[2]).read_bytes()), None)
-operation, = (o for o in model.operations if o.kind == 'join')
-def ends(**change):
-    changed = replace(operation, **change)
+from convert.adapters.solidworks.Core.TypedResolved import ReadMidplaneScope as scope
+archive = SldprtArchive.from_bytes(Path(sys.argv[2]).read_bytes())
+def join():
+    return next(o for o in NativePartModel(archive, None).operations if o.kind == 'join')
+operation = join()
+def ends(changed=operation, **change):
+    changed = replace(changed, **change)
     return [getattr(BuildExtrude(changed).end_condition, 'value', BuildExtrude(changed).end_condition), OperationAttrs(changed)['end_condition']]
 assert ends() == ['mid_plane'] * 2, ends()
 for change in (dict(source_generation=18000), dict(source_generation=None), dict(source_container_version=3), dict(source_class='moCut_c'),
-               dict(schema_code=1), dict(family_code=1), dict(operation_code=2)):
+               dict(schema_code=1), dict(family_code=1), dict(operation_code=2), dict(source_joins=2), dict(source_owner_graph=False), dict(source_midplane_end=False)):
     assert ends(**change) == ['native:6'] * 2, (change, ends(**change))
+
+decode = Adapter.DecodeNativeModel
+def twice(*args, **options):
+    model = decode(*args, **options)
+    first = next(o for o in model.operations if o.kind == 'join')
+    return replace(model, operations=(*model.operations, replace(first, object_id=max(f.object_id for f in model.features) + 1)))
+Adapter.DecodeNativeModel = twice
+second = join()
+assert second.source_joins == 2 and ends(second) == ['native:6'] * 2, ('two joins', ends(second))
+Adapter.DecodeNativeModel = decode
+
+link = scope.ReadNativeLink
+def damaged(change):
+    def read(*args, **options):
+        value = link(*args, **options)
+        return change(value, next(n for n in value.ResolvedValue.RootsValue if n.ClassValue.NameValue == 'moExtrusion_c').FieldsValue) or value
+    scope.ReadNativeLink = read
+    changed = join()
+    scope.ReadNativeLink = link
+    assert ends(changed) == ['native:6'] * 2, ends(changed)
+    return changed.source_owner_graph, changed.source_midplane_end
+for name, value in (('f20', object()), ('f138', object()), ('fd0', object()), ('fb8', 1), ('f130', 1), ('f88', 1), ('f08', 0), ('f28', dict(n=1, items=[dict(o=None)]))):
+    assert damaged(lambda _, boss: boss['f818'].FieldsValue.update({name: value})) == (True, False), name
+assert damaged(lambda _, boss: boss['f818'].FieldsValue['f140'].FieldsValue.update(t=1)) == (True, False), 'offset start'
+assert damaged(lambda value, _: replace(value, ResolvedValue=replace(value.ResolvedValue, ReportValue=dict(value.ResolvedValue.ReportValue, completed=False)))) == (False, False), 'incomplete graph'
+assert damaged(lambda value, _: replace(value, ResolvedValue=replace(value.ResolvedValue, ReportValue=dict(value.ResolvedValue.ReportValue, provisional_schemas=['x'])))) == (False, False), 'provisional graph'
+assert damaged(lambda _, boss: boss['f60']['list'].update(n=0, items=[])) == (False, False), 'no profile owner'
+assert ends(join()) == ['mid_plane'] * 2
 '''
 
 
@@ -102,9 +134,16 @@ def main():
         require(run.returncode in (0, 3), 'rule chain: ' + run.stderr)
         return json.loads(run.stdout)['verdict']['verdict']
 
+    texts = {'unknown': 'single join, ordinary blind end and complete typed owner graph', 'altered': RESTRICTIONS + ' '}
+    for label, text in texts.items():
+        shutil.copytree(evidence, root / (label + '-evidence'))
+        record = root / (label + '-evidence/Knowledge.json')
+        value = json.loads(record.read_bytes())
+        value['conditions']['restrictions'] = text
+        record.write_text(json.dumps(value), encoding='utf-8')
     with ThreadPoolExecutor(2) as pool:
-        verdicts = list(pool.map(chain, (evidence, direction), (root / 'rules', root / 'direction')))
-    require(verdicts == ['validated', 'held'], 'unexpected verdicts: ' + str(verdicts))
+        verdicts = list(pool.map(chain, (evidence, direction, *(root / (t + '-evidence') for t in texts)), (root / 'rules', root / 'direction', *(root / t for t in texts))))
+    require(verdicts == ['validated', 'held', 'validated', 'validated'], 'unexpected verdicts: ' + str(verdicts))
     tree, revisions = readers(root / 'reader', args.reader_revision)
 
     def start(label, reader, store='rules', rule=RULE, level='disclosed_disjoint', env=None, output=None):
@@ -159,7 +198,7 @@ def main():
         run = subprocess.run([sys.executable, '-c', GUARDS, str(patched), str(part)], capture_output=True, text=True)
         require(run.returncode == 0, 'the patch reaches outside the proven conditions: ' + run.stderr)
         remove(patched)
-        print('Conditions: another generation, container, class, schema or operation keeps its native code', flush=True)
+        print('Conditions: another generation, container, class, schema or operation keeps its native code; so do two joins, another end and an incomplete owner graph', flush=True)
         killed('Proven', 'BEFORE_PUBLISH')
         print('Killed before publication: the earlier patch is withdrawn and no new one is left', flush=True)
         code, _, err = finish(start('Proven', 'removed'))
@@ -175,6 +214,8 @@ def main():
         refused('Conflict', 'a rule never replaces a value', 'wrong')
         refused('Stale', 'stale rule', 'stale')
         refused('Held', 'held rule', 'removed', store='direction', rule='principal-boss-direction-4')
+        refused('UnknownRestriction', 'unenforced condition', 'removed', store='unknown')
+        refused('AlteredRestriction', 'unenforced condition', 'removed', store='altered')
         refused('BlindLevel', 'requires explicit acceptance', 'removed', level='blind')
         refused('Unproven', 'exactly one record', 'removed', rule='never-proven')
 
