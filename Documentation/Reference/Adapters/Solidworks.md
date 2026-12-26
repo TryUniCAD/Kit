@@ -472,6 +472,10 @@ Use the [cut receipt](../../../re/solidworks/measurements/2026/TwoStockColdNativ
 It also writes one rectangle block with a chamfer of one or two distances on one edge.
 Use the [chamfer receipt](../../../re/solidworks/measurements/2026/ChamferDistancePairDisclosedNative01.json) in the same option. It covers two exact parts.
 [Chamfer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedChamfer.md)
+
+It also writes one round bar: a circle that sweeps along a quarter arc.
+Use the [sweep receipt](../../../re/solidworks/measurements/2026/SdkStandardSweepReceipt01.json) in the same option. It covers two exact parts.
+[Sweep scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSweep.md)
 [What the reader shows for these parts](../../Changes/Solidworks/Inspection/Parts/Curves/SolidworksClosedCurveReadback.md)
 [What each other feature still needs](../Research/SolidworksWriterCoverage.md)
 

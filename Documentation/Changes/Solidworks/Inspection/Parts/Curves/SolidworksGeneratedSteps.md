@@ -21,3 +21,17 @@ A chamfer with two distances was a native feature without a neutral definition b
 A sketch that has only lines, without relations or sizes, now has exact line geometry in a part with more than one step.
 
 The points need one forward blind boss with straight sides that made all four faces of the edge. Other chamfers keep the previous result.
+
+## Sweeps
+
+The reader now shows a circle sweep of such a part as a neutral sweep with its section sketch and its path sketch.
+Before, the sweep was a native feature, the path was on the wrong plane, and the reader added a circle that was not in the part.
+
+These facts now come from the typed records:
+
+- The path arc: its centre, start, end and radius.
+- The relations of the path: fixed point, vertical, horizontal and radius.
+- The fixed centre of the section circle.
+- The density of the part, as the body parameter `Density`.
+
+The reader does not calculate the swept solid.

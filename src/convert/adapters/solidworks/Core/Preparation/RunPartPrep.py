@@ -28,6 +28,11 @@ from convert.adapters.solidworks.Core.Preparation.StockCut.StockCandidate import
 from convert.adapters.solidworks.Core.Preparation.StockCut.TwoStockPlan import (
     TwoStockPlan,
 )
+from convert.adapters.solidworks.Archive.Construction.Sweeps.SweepPart import SweepPart
+from convert.adapters.solidworks.Core.Preparation.Sweeps.BuildSweepPart import (
+    BuildSweepPart,
+)
+from convert.adapters.solidworks.Core.Preparation.Sweeps.SweepIntent import SweepIntent
 from interchange.document.Models.DocumentModel import CadDocument
 
 
@@ -35,10 +40,10 @@ from interchange.document.Models.DocumentModel import CadDocument
 def RunPartPrep(
     DocumentValue: CadDocument,
     TargetValue: KTargetType,
-    PlanValue: KPartPlan | TwoStockPlan | ChmfPlan,
+    PlanValue: KPartPlan | TwoStockPlan | ChmfPlan | SweepIntent,
     RecipeValue: PartBuildInput,
     SettingsValue: WriteOptions,
-) -> PartCandidate | StockCandidate:
+) -> PartCandidate | StockCandidate | SweepPart:
     LabelsValue = ReadPartLabels(PlanValue)
     ConfigValue = DocumentValue.configurations[0]
     if SettingsValue.configuration not in (
@@ -51,6 +56,8 @@ def RunPartPrep(
         TargetValue, SettingsValue, RecipeValue.OutputValue, LabelsValue.NameValue
     )
     InputValue = BindPartIntent(DocumentValue, LabelsValue, RecipeValue, OutputValue)
+    if isinstance(PlanValue, SweepIntent):
+        return BuildSweepPart(DocumentValue, InputValue, PlanValue)
     if isinstance(PlanValue, ChmfPlan):
         return MakeChmfPart(DocumentValue, InputValue, PlanValue)
     if isinstance(PlanValue, TwoStockPlan):

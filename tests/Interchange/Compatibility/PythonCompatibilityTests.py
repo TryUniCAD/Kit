@@ -24,6 +24,7 @@ from interchange.Features.Fillets.RadiusFillet import RadiusFillet
 from interchange.Features.FeaturePlaneExt import PlaneExtrude
 from interchange.Features.FeaturePlaneRev import PlaneRevolve
 from interchange.Features.ScopedExtrude import ScopedExtrude
+from interchange.Features.SweepFeature import SweepFeature
 from interchange.serialization import KTypeRegistry
 from interchange.serialization import from_data as FromData
 from interchange.serialization import to_data as ToData
@@ -274,6 +275,7 @@ def CheckRegistry() -> None:
             RadiusFillet,
             PlaneExtrude,
             PlaneRevolve,
+            SweepFeature,
         )
     )
     assert KTypeRegistry["PlaneIntersectionAxis"] is InterchangeApi.PlaneAxis
@@ -286,6 +288,10 @@ def CheckRegistry() -> None:
         "PlaneIntersectionAxis",
         "ScopedExtrusionFeature",
     }
+    SweepWire = {"$type": "SweepFeature", "path_sketch_id": "sweep-path"}
+    SweepValue = FromData(SweepWire)
+    assert type(SweepValue) is SweepFeature
+    assert ToData(SweepValue) == SweepWire
 
 
 # historical feature state must survive pickle loading through public document validation

@@ -4,6 +4,7 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedLayouts
     KResolvedLayouts,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayouts import (
+    KSavedAuxTypes,
     KSavedLayouts,
     KSavedSchemas,
     KSavedVirtuals,
@@ -17,6 +18,7 @@ KWrittenClasses = (
     "Chamfer_c",
     "moCStringHandle_c",
     "moCompEdge_c",
+    "moCompProfile_c",
     "moEdgeRef_c",
     "moEndFaceSurfIdRep_c",
     "moExtObject_c",
@@ -27,11 +29,15 @@ KWrittenClasses = (
     "moCompSketchEntHandle_c",
     "moCompSolidBody_c",
     "moDisplayRadialDim_c",
+    "moGeneralCurveRef_w",
     "moICE_c",
+    "moNotesAreaFtrFolder_c",
     "moPointBackedUpData_c",
     "moSkDimHandleRadial_c",
     "moSkDimHandleValG2_c",
     "moSketchExtRef_w",
+    "moSweep_c",
+    "moWireContact_c",
     "sgArcHandle",
     "sgCircleDim",
     "sgEllipseHandle",
@@ -60,7 +66,10 @@ KWrittenLayouts = MappingProxyType(
 
 # schema numbers come from the same reader roster as their field rows
 KWrittenSchemas = MappingProxyType(
-    {NameValue: KSavedSchemas[NameValue] for NameValue in KWrittenClasses}
+    {
+        NameValue: (KSavedAuxTypes | KSavedSchemas)[NameValue]
+        for NameValue in KWrittenClasses
+    }
 )
 
 # virtual dispatch values stay bound to the admitted reader class

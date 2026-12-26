@@ -147,6 +147,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:sweep:circular-profile-sweep",
+      "TaskId": "A12d-SharedPartFeatures",
+      "Boundary": "One Right-plane circle along one Front-plane quarter arc",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/records/SweepWriter2026.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:chamfer:distance-distance-chamfer",
       "TaskId": "A12d-SharedPartFeatures",
       "Boundary": "One chamfer with one or two distances on one straight edge of a Front-plane block",

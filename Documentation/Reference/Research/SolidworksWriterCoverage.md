@@ -26,7 +26,7 @@ Each cell has one of these states:
 Features with the same number are in order of the work that remains.
 Work on an open pull request counts as evidence, because it can be reused.
 It is not in this branch and it is not accepted.
-The field lists on those branches are separate from the reader lists. Nobody has compared the two.
+The field lists on those branches are separate from the reader lists. They were compared only for ranks 1 to 6.
 
 ## Ranked table
 
@@ -37,7 +37,7 @@ The field lists on those branches are separate from the reader lists. Nobody has
 | 3 | Rectangle with width and height sizes, and a depth equation | 0 | [yes][written] | [yes][width-doc] | [yes][width-doc] | [yes][width-doc] | [yes][width-receipt], two exact parts |
 | 4 | Through-all circular cut that selects one of two bodies | 0 | [yes][written] | [yes][cut-doc] | [yes][cut-doc] | [yes][cut-doc] | [yes][cut-receipt], one exact part |
 | 5 | Edge chamfer with one or two distances | 0 | [yes][written] | [yes][chamfer-doc] | [yes][chamfer-doc] | [yes][chamfer-doc] | [yes][chamfer-receipt], two exact parts |
-| 6 | Sweep of a circle along a quarter arc | 0 | [yes][choices] | [yes][sweep-doc] | [yes][sweep-doc] | [yes][sweep-doc] | [yes][sweep-receipt], [#238] |
+| 6 | Sweep of a circle along a quarter arc | 0 | [yes][written] | [yes][sweep-doc] | [yes][sweep-doc] | [yes][sweep-doc] | [yes][sweep-receipt], two exact parts |
 | 7 | Reversed line-loop boss | 1 | [yes][reverse] | [yes][reverse] | [yes][reverse] | [yes][reverse] | [pending][reverse] |
 | 8 | Reversed circle boss on the Top Plane | 1 | [yes][written] | [yes][circle-record] | [yes][circle-record] | [yes][circle-record] | [pending][circle-record], no receipt that can publish |
 | 9 | Open shell | 1 | [yes][tools] | [yes][shell-doc] | [yes][shell-doc] | [yes][shell-doc] | [pending][shell-doc], [#252] |
@@ -87,16 +87,18 @@ A new feature then needs rules for its values. It does not need a second copy of
 7. A receipt from SOLIDWORKS releases only the exact file that was measured.
 
 Steps 1 to 3, 6 and 7 are general. Steps 4 and 5 still need work for each feature.
-138 record classes with a `_c` name are in the reader tables and not in the writer tables.
+132 record classes with a `_c` name are in the reader tables and not in the writer tables.
 
-For rank 6, admit the reader rows, reuse the value rules from the open pull request, and compare the streams with the measured streams.
-Drop the field lists of that pull request when the reader rows give the same bytes.
+Ranks 2 to 6 were made this way. The writer took the value rules from open pull requests and the field rows from the reader.
+The results equal the measured files, so the separate field lists of those pull requests are not needed.
+Ranks 7 to 9 now need only a native measurement or a port of the same type.
 
 ## Update this page
 
 Change a cell only when a file supports the new state.
 Link the file and state its limit.
 The measurements that are still needed are in the [request file](../../../re/solidworks/measurements/2026/PartWriterRequests.json).
+The [batch guide](../../../re/solidworks/records/PartWriterNativeBatch2026.md) tells you how to measure them.
 
 [written]: ../../../src/convert/adapters/solidworks/Archive/Bodies/Layouts/Resolved/Written/WrittenLayouts.py
 [circle-doc]: ../../../re/solidworks/records/CircleBossWriter2026.md
@@ -110,8 +112,8 @@ The measurements that are still needed are in the [request file](../../../re/sol
 [cut-receipt]: ../../../re/solidworks/measurements/2026/TwoStockColdNative01.json
 [chamfer-doc]: ../../../re/solidworks/records/ChamferWriter2026.md
 [chamfer-receipt]: ../../../re/solidworks/measurements/2026/ChamferDistancePairDisclosedNative01.json
-[sweep-doc]: https://github.com/TryUniCAD/Kit/blob/3c55f9f0b3/Documentation/Changes/Solidworks/Construction/SolidworksMeasuredSweep.md
-[sweep-receipt]: https://github.com/TryUniCAD/Kit/blob/3c55f9f0b3/re/solidworks/measurements/2026/SdkStandardSweepReceipt01.json
+[sweep-doc]: ../../../re/solidworks/records/SweepWriter2026.md
+[sweep-receipt]: ../../../re/solidworks/measurements/2026/SdkStandardSweepReceipt01.json
 [shell-doc]: https://github.com/TryUniCAD/Kit/blob/80d2751243/re/solidworks/records/OpenShellConstruction2026.md
 [reverse]: ../../Changes/Solidworks/Construction/SolidworksReverseBossPreparation.md
 [annular-geometry]: ../../../re/solidworks/WriterResearch/AnnularBoss/SketchGeometry.md
@@ -131,7 +133,6 @@ The measurements that are still needed are in the [request file](../../../re/sol
 [curves]: ../../Changes/Solidworks/Archive/Features/SavedProjectedCurves.md
 [angles]: ../../Changes/Solidworks/Inspection/Parts/LineAngles.md
 [#237]: https://github.com/TryUniCAD/Kit/pull/237
-[#238]: https://github.com/TryUniCAD/Kit/pull/238
 [#243]: https://github.com/TryUniCAD/Kit/pull/243
 [#244]: https://github.com/TryUniCAD/Kit/pull/244
 [#246]: https://github.com/TryUniCAD/Kit/pull/246

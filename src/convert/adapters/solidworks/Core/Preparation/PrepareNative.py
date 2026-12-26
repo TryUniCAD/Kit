@@ -6,6 +6,7 @@ from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import 
     PartCandidate,
 )
 from convert.adapters.solidworks.Core.Preparation.CheckPartOpts import CheckPartOpts
+from convert.adapters.solidworks.Archive.Construction.Sweeps.SweepPart import SweepPart
 from convert.adapters.solidworks.Core.Preparation.MakePartRecipe import MakePartRecipe
 from convert.adapters.solidworks.Core.Preparation.PlanNative import PlanNative
 from convert.adapters.solidworks.Core.Preparation.RunPartPrep import RunPartPrep
@@ -29,7 +30,7 @@ def PrepareNative(
     TargetValue: KTargetType,
     WrittenAt: int,
     OptionsValue: WriteOptions | None = None,
-) -> PartCandidate | StockCandidate:
+) -> PartCandidate | StockCandidate | SweepPart:
     SettingsValue = CheckPartOpts(OptionsValue)
     IsReadback = IsColdRead(DocumentValue)
     InputValue = DocumentValue

@@ -7,6 +7,7 @@ from convert.adapters.solidworks.Archive.Header.HeaderFields import KHeaderVersi
 from convert.adapters.solidworks.Archive.Scalars.EncodeScalar import EncodeScalar
 
 from convert.adapters.solidworks.Archive.Bodies.Fields.GhostWord import (
+    KGhostCountMask,
     KGhostShift,
     KGhostFlagMin,
     KGhostFlagMax,
@@ -21,8 +22,8 @@ def WriteGhostMut(FrameValue: WriteFrame, RuleValue: NativeField) -> None:
         raise BodyUnsupported("SOLIDWORKS ghost count requires archive version 19000")
     Scope = FrameValue.ScopeValue
     Count = len(ReadBodyRows(Scope, RuleValue.CountValue))
-    if Count != 0:
-        raise BodyUnsupported("unqualified populated SOLIDWORKS ghost rows")
+    if Count > KGhostCountMask:
+        raise BodyUnsupported("SOLIDWORKS ghost rows exceed their packed count")
     Flags = ReadScopeValue(Scope, RuleValue.OtherName)
     if type(Flags) is not int or not KGhostFlagMin <= Flags <= KGhostFlagMax:
         raise ValueError("native ghost flags require a signed four bit integer")

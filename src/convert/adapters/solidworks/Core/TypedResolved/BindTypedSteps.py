@@ -17,7 +17,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Lines.BindLineLoop import (
 from convert.adapters.solidworks.Core.TypedResolved.NativeLink import NativeLink
 from convert.adapters.solidworks.Core.TypedResolved.NativeRecord import NativeRecord
 from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
+from convert.adapters.solidworks.Core.TypedResolved.ReadDensity import ReadDensity
 from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
+from convert.adapters.solidworks.Core.TypedResolved.Sweeps.BindSweeps import BindSweeps
 
 
 # a cache free history takes its supports ends and body scope from the linked feature records
@@ -31,15 +33,21 @@ def BindTypedSteps(Model: NativeModel, LinkValue: NativeLink) -> NativeModel:
             for SketchValue in Model.sketches
         ),
     )
-    First, *Others = (
+    Operations = tuple(
         BindChamfer(BindThrough(Operation, NodesValue), Model, NodesValue)
         for Operation in Model.operations
     )
+    Model = BindSweeps(Model, NodesValue, LinkValue)
     return ReplaceValue(
         Model,
-        operations=(
-            ReplaceValue(First, creates_base_body=First.kind == "join"),
-            *Others,
+        Density=ReadDensity(LinkValue),
+        operations=tuple(
+            (
+                ReplaceValue(Operation, creates_base_body=Operation.kind == "join")
+                if Index == 0
+                else Operation
+            )
+            for Index, Operation in enumerate(Operations)
         ),
     )
 

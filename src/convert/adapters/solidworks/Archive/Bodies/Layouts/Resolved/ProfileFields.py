@@ -392,10 +392,7 @@ KProfileFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=SavedBodyRules(
-                    (NativeField("BodyBlock", "block"),),
-                    (NativeField("Fail", "alternate mo_loadBodyFromArchive Branch"),),
-                ),
+                BodyValue=(NativeField("BodyBlock", "block"),),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",

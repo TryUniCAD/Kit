@@ -18,5 +18,9 @@ KKnownReceipts = MappingProxyType(
             "3d550644a3c0730f3204794d923e7351a6d82c95782d4d6570ce55cf0d8ccded",
             "e4fdfc9bf94e51fa2d6f0e2fd69e533539ce85f71f1a6283b119648fc7e696bb",
         ),
+        "3fc73a95a4fa55276b4dcdd8d343ae698935330f18dec403dfea8d5333510f66": (
+            "fd2aefd501b6d3eccf6db1ca3ff927bb50eead360ba29ccc42d2e80a2e96b3ed",
+            "e5c7565141dac97b7a7c331a9c7317a3a1bfdfc217915319ec91af18e4f8b9da",
+        ),
     }
 )

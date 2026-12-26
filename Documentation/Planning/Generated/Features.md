@@ -153,7 +153,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:cut-sweep | Cut sweep | Unmapped — check current claims |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:surface-sweep | Surface sweep | Unmapped — check current claims |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:solid-profile-sweep | Solid profile sweep | Unmapped — check current claims |
-| SOLIDWORKS | Sweep family / solid | sw:family:sweep:circular-profile-sweep | Circular profile sweep | Unmapped — check current claims |
+| SOLIDWORKS | Sweep family / solid | sw:family:sweep:circular-profile-sweep | Circular profile sweep | A12d-SharedPartFeatures |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:thin-sweep | Thin sweep | Unmapped — check current claims |
 | SOLIDWORKS | Loft family / surface | sw:family:loft:boss-base-loft | Boss base loft | Unmapped — check current claims |
 | SOLIDWORKS | Loft family / surface | sw:family:loft:cut-loft | Cut loft | Unmapped — check current claims |

@@ -2,7 +2,10 @@ from dataclasses import replace as ReplaceValue
 
 from convert.adapters.solidworks.Container.Archive import ContainerMo
 from convert.adapters.solidworks.Container.Container import SldprtArchive
-from convert.adapters.solidworks.Container.Format import KPartitionStream
+from convert.adapters.solidworks.Container.Format import (
+    KGhostPartition,
+    KPartitionStream,
+)
 from convert.adapters.solidworks.Core.Native import NativeModel
 from convert.adapters.solidworks.Core.TypedResolved.BindEmptyMaster import (
     BindEmptyMaster,
@@ -48,7 +51,10 @@ def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
     if (
         ContainerMo(Archive.streams) != 19000
         or not Model.sketches
-        or not Model.operations
+        or not (
+            Model.operations
+            or any(Feature.class_name == "moSweep_c" for Feature in Model.features)
+        )
     ):
         return Model
     HasActive = KPartitionStream in Archive.streams
@@ -56,7 +62,8 @@ def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
     if HasActive and not IsSingle:
         return Model
     if not HasActive and any(
-        KCacheStation.fullmatch(Record.name) for Record in Archive.records
+        Record.name != KGhostPartition and KCacheStation.fullmatch(Record.name)
+        for Record in Archive.records
     ):
         return Model
     try:
