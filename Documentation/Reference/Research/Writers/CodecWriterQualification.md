@@ -69,14 +69,14 @@ in a trusted Windows checkout with the SDK dependencies.
 Keep the owner bundle and the original expectations file in separate locations.
 Use the request SHA-256 printed by the preparation adapter and the independently supplied SHA-256 of the expectations file.
 Both control files must be present at their pinned Windows locators.
-Supply the intended observer executable and its independently recorded SHA-256.
+Supply the SOLIDWORKS executable and its independently recorded SHA-256.
 Choose a fresh output directory with an existing parent outside the bundle and source tree.
 
 ```powershell
 python -B re/tooling/sw2026/PrepareWriterPhaseInputs.py `
   --bundle OwnerBundle --request-sha256 $RequestSha256 `
   --expectations Expectations.json --expectations-sha256 $ExpectationsSha256 `
-  --executable $ObserverExecutable --executable-sha256 $ObserverSha256 `
+  --executable $SolidWorksExecutable --executable-sha256 $SolidWorksSha256 `
   --output PhaseInputs
 ```
 
@@ -96,6 +96,34 @@ when deciding which native procedure can use these inputs.
 The connector performs no native operations.
 The custody record, regenerated candidate and pinned controls are evidence of offline preparation.
 Native write verification remains pending until separate observation and comparison establish the required results.
+
+## Prepare a fresh candidate reopen offline
+
+Use the phase preparation directory and its separately retained `PhaseInputs.json` SHA-256.
+Supply the four raw JSON records from the observer's `phase` command.
+Use the SHA-256 values independently recorded for those outputs.
+Keep `Edited.SLDPRT` beside the `CandidateGenerated` observation JSON.
+Choose a fresh output directory with an existing parent outside the phase inputs, owner bundle and source tree.
+
+```powershell
+python -B re/tooling/sw2026/PrepareWriterReopenInput.py `
+  --phase-inputs PhaseInputs --phase-inputs-sha256 $PhaseInputsSha256 `
+  --control-before Before/Record.json $BeforeSha256 `
+  --edit-control EditControl/Record.json $EditControlSha256 `
+  --candidate-generated Candidate/Record.json $CandidateSha256 `
+  --control-after After/Record.json $AfterSha256 `
+  --output ReopenInput
+```
+
+[The handoff command](../../../../re/tooling/sw2026/PrepareWriterReopenInput.py) checks the phase requests against custody.
+Each observation must match its phase and source digest, and report a normal exit for a distinct owned SOLIDWORKS process.
+The command checks the edited depth and the derivative digest from the candidate's save record.
+It publishes `CandidateReopen.json`, with no edit, and `ReopenInput.json`, which pins the evidence and request.
+The record stays at `awaiting_fresh_reopen` with write verification pending.
+If evidence is missing or inconsistent, the command reports a hold and publishes neither file.
+
+This command launches no phase.
+The owner still needs a fresh process for the reopen and independent measurement comparisons for native acceptance.
 
 ## Assemble a request offline
 
