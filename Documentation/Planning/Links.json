@@ -3,6 +3,7 @@
   "ObservedOn": "2026-12-23",
   "MainRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
   "ScopeLinks": [
+    {"ScopeId": "sw:family:extrude:cut-extrude", "TaskId": "A12d-SharedPartFeatures", "Boundary": "One forward through-all circular cut in the Front-plane block of a two-block part", "Stages": {"write": {"Status": "checking", "Evidence": "re/solidworks/records/ThroughCutWriter2026.md", "Revision": ""}}},
     {"ScopeId": "sw:family:sketchconics:ellipse", "TaskId": "A12d-SharedPartFeatures", "Boundary": "One free Front-plane full ellipse boss with a driving depth", "Stages": {"write": {"Status": "checking", "Evidence": "re/solidworks/records/EllipseBossWriter2026.md", "Revision": ""}}},
     {"ScopeId": "sw:family:sketchconics:circle", "TaskId": "A12c-SharedCircleWriter", "Boundary": "One Front-plane circle boss with a fixed centre and a driving radius or diameter", "Stages": {"write": {"Status": "checking", "Evidence": "re/solidworks/records/CircleBossWriter2026.md", "Revision": ""}}},
     {"ScopeId": "sw:family:document:document-properties", "TaskId": "A08c-CutEmptyProps", "Boundary": "Empty owners on typed P04 cuts", "Stages": {"decode": {"Status": "checking", "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md", "Revision": ""}}},

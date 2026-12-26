@@ -14,6 +14,15 @@ from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import 
 )
 from convert.adapters.solidworks.Core.Preparation.BindPartIntent import BindPartIntent
 from convert.adapters.solidworks.Core.Preparation.FinalPartPath import FinalPartPath
+from convert.adapters.solidworks.Core.Preparation.StockCut.MakeStockPart import (
+    MakeStockPart,
+)
+from convert.adapters.solidworks.Core.Preparation.StockCut.StockCandidate import (
+    StockCandidate,
+)
+from convert.adapters.solidworks.Core.Preparation.StockCut.TwoStockPlan import (
+    TwoStockPlan,
+)
 from interchange.document.Models.DocumentModel import CadDocument
 
 
@@ -21,10 +30,10 @@ from interchange.document.Models.DocumentModel import CadDocument
 def RunPartPrep(
     DocumentValue: CadDocument,
     TargetValue: KTargetType,
-    PlanValue: KPartPlan,
+    PlanValue: KPartPlan | TwoStockPlan,
     RecipeValue: PartBuildInput,
     SettingsValue: WriteOptions,
-) -> PartCandidate:
+) -> PartCandidate | StockCandidate:
     ConfigValue = DocumentValue.configurations[0]
     if SettingsValue.configuration not in (
         None,
@@ -35,5 +44,10 @@ def RunPartPrep(
     OutputValue = FinalPartPath(
         TargetValue, SettingsValue, RecipeValue.OutputValue, PlanValue.NameValue
     )
+    if isinstance(PlanValue, TwoStockPlan):
+        InputValue = BindPartIntent(
+            DocumentValue, PlanValue.StockValues[0], RecipeValue, OutputValue
+        )
+        return MakeStockPart(DocumentValue, InputValue, PlanValue)
     InputValue = BindPartIntent(DocumentValue, PlanValue, RecipeValue, OutputValue)
     return MakePlannedPart(DocumentValue, InputValue, PlanValue)

@@ -22,11 +22,23 @@ from convert.adapters.solidworks.Core.Preparation.Equations.PlanSizedPart import
 from convert.adapters.solidworks.Core.Preparation.PlanPartWrite import (
     PlanPartWrite,
 )
+from convert.adapters.solidworks.Core.Preparation.StockCut.PlanTwoStocks import (
+    PlanTwoStocks,
+)
+from convert.adapters.solidworks.Core.Preparation.StockCut.TwoStockPlan import (
+    TwoStockPlan,
+)
+from interchange.Enums.EnumFeatures import BooleanOp
 from interchange.document.Models.DocumentModel import CadDocument
 
 
 # selection and preparation must agree on one planner for each authored part profile
-def PlanNative(DocumentValue: CadDocument) -> KPartPlan:
+def PlanNative(DocumentValue: CadDocument) -> KPartPlan | TwoStockPlan:
+    if any(
+        StepValue.operation == BooleanOp.KCutOperation
+        for StepValue in DocumentValue.feature_timeline
+    ):
+        return PlanTwoStocks(DocumentValue)
     if IsSizedPart(DocumentValue):
         return PlanSizedPart(DocumentValue)
     if IsCirclePart(DocumentValue):

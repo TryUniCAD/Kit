@@ -464,7 +464,11 @@ Use the [ellipse receipt](../../../re/solidworks/measurements/2026/SdkColdEllips
 It also writes one rectangle boss on the Front Plane with a driving width and height, from the origin.
 Use the [size receipt](../../../re/solidworks/measurements/2026/SdkWidthDepthPreparationNative01.json) in the same option. It covers two exact parts.
 [Sized rectangle scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSizedRectangle.md)
-[What the reader shows for these parts](../../Changes/Solidworks/Inspection/Parts/SolidworksClosedCurveReadback.md)
+
+It also writes two separate rectangle blocks and one through-all circular cut in the first block.
+Use the [cut receipt](../../../re/solidworks/measurements/2026/TwoStockColdNative01.json) in the same option. It covers one exact part.
+[Through-all cut scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedThroughCut.md)
+[What the reader shows for these parts](../../Changes/Solidworks/Inspection/Parts/Curves/SolidworksClosedCurveReadback.md)
 [What each other feature still needs](../Research/SolidworksWriterCoverage.md)
 
 The combined SDK adapter listing describes the reader for shared formats.

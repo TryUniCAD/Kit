@@ -28,5 +28,6 @@ def CheckWriteInput(
     CheckEquations(DocumentData)
     CheckSupports(DocumentData)
     CheckSourceText(DocumentData)
-    if type(AdapterData) is not SldprtWriter or not IsColdRead(DocumentData):
-        CheckHistory(DocumentData)
+    IsPart = type(AdapterData) is SldprtWriter
+    if not IsPart or not IsColdRead(DocumentData):
+        CheckHistory(DocumentData, WritesThrough=IsPart)

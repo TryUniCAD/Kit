@@ -16,6 +16,12 @@ from convert.adapters.solidworks.Core.Preparation.Readback.ColdReadInput import 
     ColdReadInput,
 )
 from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import IsColdRead
+from convert.adapters.solidworks.Core.Preparation.StockCut.StockCandidate import (
+    StockCandidate,
+)
+from convert.adapters.solidworks.Core.Preparation.StockCut.TwoStockPlan import (
+    TwoStockPlan,
+)
 from interchange.document.Models.DocumentModel import CadDocument
 
 
@@ -25,7 +31,7 @@ def PrepareNative(
     TargetValue: KTargetType,
     WrittenAt: int,
     OptionsValue: WriteOptions | None = None,
-) -> PartCandidate:
+) -> PartCandidate | StockCandidate:
     SettingsValue = CheckPartOpts(OptionsValue)
     IsReadback = IsColdRead(DocumentValue)
     InputValue = DocumentValue
@@ -41,7 +47,14 @@ def PrepareNative(
         InputValue,
         TargetValue,
         PlanValue,
-        MakePartRecipe(PlanValue, WrittenAt),
+        MakePartRecipe(
+            (
+                PlanValue.StockValues[0]
+                if isinstance(PlanValue, TwoStockPlan)
+                else PlanValue
+            ),
+            WrittenAt,
+        ),
         SettingsValue,
     )
     if IsReadback:

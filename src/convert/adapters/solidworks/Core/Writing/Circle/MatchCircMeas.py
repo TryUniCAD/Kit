@@ -7,6 +7,9 @@ from convert.adapters.solidworks.Archive.Construction.Part.Neutral.CirclePlan im
 from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import (
     PartCandidate,
 )
+from convert.adapters.solidworks.Core.Preparation.StockCut.StockCandidate import (
+    StockCandidate,
+)
 from convert.adapters.solidworks.Core.Writing.Circle.CheckCircTrail import (
     CheckCircTrail,
 )
@@ -37,10 +40,11 @@ def CheckCircFiles(CaseValue: dict[str, object], Streams: Mapping[str, bytes]) -
 
 # only the exact regenerated measured circle candidate can acquire publication status
 def MatchCircMeas(
-    Receipt: dict[str, object], Candidate: PartCandidate
+    Receipt: dict[str, object], Candidate: PartCandidate | StockCandidate
 ) -> Mapping[str, object]:
-    PlanValue = Candidate.PlanValue
-    if not isinstance(PlanValue, CirclePlan):
+    if not isinstance(Candidate, PartCandidate) or not isinstance(
+        PlanValue := Candidate.PlanValue, CirclePlan
+    ):
         raise ValueError("circle measurement requires the actual circle preparation")
     Digest = CalcSha(Candidate.BytesValue).hexdigest()
     RowsValue = tuple(

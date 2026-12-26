@@ -1,4 +1,3 @@
-from typing import cast as CastValue
 from convert.adapters.solidworks.Archive.Construction.Blind.BlindEndInput import (
     BlindEndInput,
 )
@@ -8,14 +7,17 @@ from convert.adapters.solidworks.Archive.Construction.Blind.BlindEndRefs import 
 from convert.adapters.solidworks.Archive.Construction.Blind.MakeBlindEnd import (
     MakeBlindEnd,
 )
+from convert.adapters.solidworks.Archive.Construction.Extrusion.BindExtrusionMut import (
+    BindExtrudeMut,
+)
 from convert.adapters.solidworks.Archive.Construction.Extrusion.ExtrusionGraph import (
     ExtrusionGraph,
 )
 from convert.adapters.solidworks.Archive.Construction.Extrusion.MakeBossDimMut import (
     MakeBossDimMut,
 )
-from convert.adapters.solidworks.Archive.Construction.Extrusion.MakeBossNodeMut import (
-    MakeBossNodeMut,
+from convert.adapters.solidworks.Archive.Construction.Extrusion.MakeExtrusionNodeMut import (
+    MakeExtrudeMut,
 )
 from convert.adapters.solidworks.Archive.Construction.Nodes.FeatureTarget import (
     FeatureTarget,
@@ -48,7 +50,9 @@ def MakeBlindMut(
         raise ValueError(
             "blind boss requires its actual generated profile in the owning part"
         )
-    FeatureValue = MakeBossNodeMut(NameValue, OwnerValue, TargetValue, Allocator)
+    FeatureValue = MakeExtrudeMut(
+        "moExtrusion_c", NameValue, OwnerValue, TargetValue, Allocator
+    )
     DimensionsValue = tuple(
         MakeBossDimMut(
             FeatureValue,
@@ -76,18 +80,7 @@ def MakeBlindMut(
             FromEnd,
         ),
     )
-    FeatureValue.FieldsValue.update(
-        {
-            "f60": {
-                "list": {"n": 1, "items": [{"o": ProfileValue.ProfileValue}]},
-                "tail": 0,
-            },
-            "f28": CastValue(int, FeatureValue.FieldsValue["f28"]) | 0x140,
-            "f810": -1,
-            "f818": EndValue,
-            "f838": 0.0,
-        }
-    )
+    BindExtrudeMut(FeatureValue, ProfileValue, EndValue)
     return ExtrusionGraph(
         FeatureValue, ProfileValue, EndValue, DimensionsValue, FromValue
     )

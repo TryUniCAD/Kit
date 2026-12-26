@@ -1,6 +1,9 @@
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedVirtuals import (
     KResolvedVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayouts import (
+    KSavedVirtuals,
+)
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Core.TypedResolved.NativeLink import NativeLink
 from convert.adapters.solidworks.Core.TypedResolved.NativeNodeId import NativeNodeId
@@ -12,7 +15,8 @@ def IndexFeatures(LinkValue: NativeLink) -> dict[int, ArchiveNode]:
     ResultValue: dict[int, ArchiveNode] = {}
     for RootValue in LinkValue.ResolvedValue.RootsValue:
         NodeValue = RequireNative(RootValue)
-        TargetValue = KResolvedVirtuals.get((NodeValue.ClassValue.NameValue, 0x3E8))
+        SlotKey = (NodeValue.ClassValue.NameValue, 0x3E8)
+        TargetValue = KResolvedVirtuals.get(SlotKey, KSavedVirtuals.get(SlotKey))
         if TargetValue not in (
             "moFeature_c.SerializeXmlData",
             "moRefPlane_c.SerializeXmlData",

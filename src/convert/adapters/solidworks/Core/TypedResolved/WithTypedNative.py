@@ -25,6 +25,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ReadPrismFrame import (
     ReadPrismFrame,
 )
+from convert.adapters.solidworks.Core.TypedResolved.BindTypedSteps import (
+    BindTypedSteps,
+)
 from convert.adapters.solidworks.Core.TypedResolved.IndexFeatures import IndexFeatures
 from convert.adapters.solidworks.Core.TypedResolved.Lines.BindLineLoop import (
     BindLineLoop,
@@ -44,11 +47,14 @@ from convert.adapters.solidworks.Core.TypedResolved.SavedBody.ReadSavedBlindBody
 def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
     if (
         ContainerMo(Archive.streams) != 19000
-        or len(Model.sketches) != 1
-        or len(Model.operations) != 1
+        or not Model.sketches
+        or not Model.operations
     ):
         return Model
     HasActive = KPartitionStream in Archive.streams
+    IsSingle = len(Model.sketches) == len(Model.operations) == 1
+    if HasActive and not IsSingle:
+        return Model
     if not HasActive and any(
         KCacheStation.fullmatch(Record.name) for Record in Archive.records
     ):
@@ -61,6 +67,11 @@ def WithTypedNative(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         )
     except (KeyError, TypeError, ValueError):
         return Model
+    if not IsSingle:
+        try:
+            return BindTypedSteps(Model, LinkValue)
+        except (KeyError, TypeError, ValueError):
+            return Model
     try:
         Typed, Owner = BindPrismIntent(Model, LinkValue)
     except (KeyError, TypeError, ValueError):

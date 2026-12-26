@@ -21,4 +21,4 @@ The receipt rule does not change: only a measured file is published.
 - An ellipse part that was read back cannot be written again. The file stores three points. The neutral ellipse stores two radii and an axis, and the three points cannot be calculated back exactly from them.
 - A sized rectangle that was read back cannot be written again. The public sketch does not show the relation between the corner and the origin.
 
-See [the matching size gotcha](../../../../Gotchas/Solidworks/Archive/MatchingSizeLooksLikeCircle.md) and [the equation gotcha](../../../../Gotchas/Solidworks/Archive/EquationsMoveTheSketch.md).
+See [the matching size gotcha](../../../../../Gotchas/Solidworks/Archive/Sketches/MatchingSizeLooksLikeCircle.md) and [the equation gotcha](../../../../../Gotchas/Solidworks/Archive/Sketches/EquationsMoveTheSketch.md).

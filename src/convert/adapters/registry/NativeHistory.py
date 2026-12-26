@@ -8,7 +8,7 @@ from interchange.Features.FeatureKinds import NativeFeature
 
 
 # shared conversion boundaries must reject incomplete native history even after source relabeling
-def CheckHistory(Document: CadDocument) -> None:
+def CheckHistory(Document: CadDocument, *, WritesThrough: bool = False) -> None:
     Findings = sorted(
         {
             f"{PartValue.source.path}: {StepValue.id} ({Definition.format_id}:{Definition.type_id})"
@@ -28,7 +28,7 @@ def CheckHistory(Document: CadDocument) -> None:
             for PartValue in WalkDocuments(Document)
             for Finding in (
                 *SketchFindings(PartValue),
-                *EndFindings(PartValue),
+                *EndFindings(PartValue, WritesThrough=WritesThrough),
                 *FeatureFindings(PartValue),
                 *AssemblyIssues(PartValue),
             )

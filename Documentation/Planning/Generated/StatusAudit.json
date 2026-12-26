@@ -147,6 +147,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:extrude:cut-extrude",
+      "TaskId": "A12d-SharedPartFeatures",
+      "Boundary": "One forward through-all circular cut in the Front-plane block of a two-block part",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/records/ThroughCutWriter2026.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:ellipse",
       "TaskId": "A12d-SharedPartFeatures",
       "Boundary": "One free Front-plane full ellipse boss with a driving depth",

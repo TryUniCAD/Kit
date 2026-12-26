@@ -4682,14 +4682,14 @@ def BuildExtrude(Operation: NativeOperation | None) -> ExtrusionFeature | None:
         if (
             Operation.kind == "cut"
             and Operation.termination_code == 1
-            and Operation.direction_code == 0
+            and Operation.direction_code in (0, 1)
             and Operation.second_length_mm is None
             and Operation.profile_id is not None
         ):
             return ExtrusionFeature(
                 length=None,
                 end_condition=ExtrusionEndCondition.THROUGH_ALL,
-                reversed=True,
+                reversed=Operation.direction_code == 0,
             )
         return None
     return ExtrusionFeature(
