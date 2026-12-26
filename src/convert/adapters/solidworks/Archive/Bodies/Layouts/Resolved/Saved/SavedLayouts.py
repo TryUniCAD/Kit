@@ -98,6 +98,9 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.St
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.SurfaceIds import (
     KSurfaceIdFields,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.SweepFields import (
+    KSweepFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.ToolFields import (
     KToolFields,
 )
@@ -145,6 +148,7 @@ KSavedLayouts = MappingProxyType(
         **KEdgeIdFields,
         **KFilletFields,
         **KSplitFields,
+        **KSweepFields,
     }
 )
 

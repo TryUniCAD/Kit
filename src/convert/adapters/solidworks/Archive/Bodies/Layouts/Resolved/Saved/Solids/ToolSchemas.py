@@ -24,6 +24,8 @@ KToolClasses = (
     "moRuledSrfFromEdge_c",
     "moScale_c",
     "moShell_c",
+    "moSweepCut_c",
+    "moSweep_c",
     "moThicken_c",
 )
 
@@ -85,6 +87,11 @@ KToolSchemas = MappingProxyType(
         "moSurfaceIdRep_c": (1,),
         "suUIntArray": (1,),
         "moVertDim_c": (1,),
+        "moCompProfile_c": (1,),
+        "moEndPointRef_w": (1,),
+        "moSweepSideSurfIdRep_c": (1,),
+        "moTwistDataForBiDirectionalSweep_c": (1,),
+        "moWireContact_c": (1,),
         "su_CDWordArray": (0,),
     }
 )
