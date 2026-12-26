@@ -28,6 +28,40 @@ Both paths pass the envelope to `kit convert --native-measurement` and check the
 Qualification then uses the pinned reference decoder to check feature history and driving parameters.
 Regression replay applies the contract's same semantic checks through the checkout decoder.
 
+## Prepare an owner measurement request offline
+
+Use the [measurement preparation adapter](../../../../re/tooling/sw2026/PrepareWriterMeasurementRequest.py)
+for an authored neutral SOLIDWORKS part in the bounded Front-plane line-loop blind boss family.
+Use a trusted checkout and the SDK dependencies.
+Supply the exact absolute Windows part locator, the Unix creation epoch in seconds, and a fresh output directory.
+Keep the output directory outside `src/` and create its parent before running the command.
+
+Supply a separate expectations JSON file from the owner.
+
+| Field | Value |
+| --- | --- |
+| `control` | Original control with its absolute Windows `native_locator` and lowercase `sha256` |
+| `edited_control` | Independently authored edited control with the same fields |
+| `initial_depth_mm` | Expected original blind depth in millimetres |
+| `edit` | Object with `dimension` set to `depth` and `value_mm` set to the expected absolute edited depth |
+
+Use distinct part locators for the candidate and the two controls.
+The adapter checks the depth against the neutral model and verifies that the edit changes the driving dimension.
+The owner supplies the control pins. The adapter does not open either control.
+
+```sh
+python re/tooling/sw2026/PrepareWriterMeasurementRequest.py \
+  --neutral Neutral.json --expectations Expectations.json \
+  --native-locator 'C:\KitSdkCandidates\Example.SLDPRT' \
+  --written-at 1767225600 --output OwnerBundle
+```
+
+Give the owner the complete output directory. It contains the candidate, `Candidate.json`, the original inputs, and `MeasurementRequest.json`.
+The request records the candidate and input byte counts and SHA-256 digests.
+The owner verifies these digests and the control pins before running separate native measurements.
+The request remains at `awaiting_native_measurement` until the owner runs the native procedure and records independent evidence.
+If preparation fails, correct the inputs and use a fresh destination.
+
 ## Assemble a request offline
 
 Use the opt-in builder to prepare a public `.sldprt` request for `codec-patch`.
