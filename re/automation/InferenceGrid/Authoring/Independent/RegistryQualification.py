@@ -1817,8 +1817,9 @@ def ExperimentWake(config):
         Require(not UnwantedExperiments(scope, batch, selected), "request changed during experiment wake check")
         Check(scope)
         Require(not stop.exists() and Load(summary) == state, "registry changed during experiment wake check")
+        cases = {name: Digest(requests[name]['cases']) for name in selected}
         return dict(wake=True, capture_authorized=False,
-                    key=Digest([boundary, selected, [(name, role) for name, role, _ in batch]]))
+                    key=Digest([boundary, cases, [(name, role) for name, role, _ in batch]]))
 
 
 # batches run until the plan or allowance is exhausted then results are learned
