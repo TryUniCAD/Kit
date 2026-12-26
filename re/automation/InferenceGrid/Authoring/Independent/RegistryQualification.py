@@ -467,6 +467,14 @@ def Label(name):
     return "experiment-" + name[:24]
 
 
+# capacity can take hours to return, so a request must still ask for exactly these cases when the batch starts
+def Wanted(scope, batch):
+    if not any(name.startswith("experiment-") for name, _, _ in batch):
+        return True
+    asked = {(Label(name), role): case for name, request in Experiments(scope).items() for role, case in request["cases"].items()}
+    return all(asked.get((name, role)) == case for name, role, case in batch)
+
+
 # requests spend their own budget inside the registry allowance and never start when they cannot finish
 def NextExperiments(db, scope, requests, held):
     charged = {(r, k) for r, k in db.execute("select recipe, role from charge").fetchall()}
@@ -1527,6 +1535,8 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
                 Check(scope)
                 if stop.exists():
                     break
+                if not Wanted(scope, batch):
+                    continue
                 Capture(db, scope, batch)
             except Exception as exc:
                 from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery, UNSAFE_NATIVE_EXIT
