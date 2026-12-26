@@ -132,6 +132,40 @@ def ledger_result(ledger, row, reserved):
     return result
 
 
+def investigation(gap, receipts):
+    available = {a['sha256'] for receipt in receipts.values() for a in receipt['archives']}
+    hits = set(gap['reproduced_on']) & available
+    require(hits, 'no reproducing source in the isolated registry')
+    details = {key: gap.get(key) for key in ('stage', 'reason', 'owner', 'field')}
+    require(len(json.dumps(details)) <= 8192, 'oversized ranked investigation details')
+    examples = []
+    for group in gap['groups']:
+        example = group['example']
+        pin = example.get('sha256')
+        if pin not in hits or pin not in group.get('source_sha256', []):
+            continue
+        stop = example.get('stop') or {}
+        frame = stop.get('reader_frame') or {}
+        pos = stop.get('position') or {}
+        if not isinstance(frame, dict) or not isinstance(pos, dict):
+            continue
+        module, line = frame.get('module'), frame.get('line')
+        if not (frame.get('origin') == 'reader' and isinstance(module, str) and len(module) <= 256
+                and re.fullmatch(r'src/convert/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+[.]py', module)
+                and type(line) is int and 0 < line < 10000000):
+            continue
+        location = dict(sha256=pin, module=module, line=line)
+        start, offset = pos.get('record_start'), pos.get('stream_offset')
+        stream = pos.get('stream')
+        if (type(start) is int and type(offset) is int and 0 <= start <= offset < 2**63
+                and isinstance(stream, str) and re.fullmatch(r'[A-Za-z0-9_ /-]{1,128}', stream)):
+            location.update(stream=stream, record_start=start, stream_offset=offset)
+        examples.append(location)
+        if len(examples) == 3:
+            break
+    return dict(details, reproduced_on=sorted(hits), examples=examples)
+
+
 def reader_cause(ledger, row, item, ranked, reserved):
     require(row['state'] == 'completed', 'investigate_reader requires a finished report naming a reader cause')
     result = ledger_result(ledger, row, reserved)
@@ -156,7 +190,7 @@ def reader_cause(ledger, row, item, ranked, reserved):
             and cause.get('status') == 'hypothesis' and isinstance(cause.get('statement'), str)
             and cause['statement'].strip() and cause.get('evidence') and reader_origin,
             'finished report does not name a reader cause reproduced on a gap source', Settled)
-    return cause['statement'], reports[0]['sha256'], hits
+    return cause['statement'], reports[0]['sha256'], hits, gap
 
 
 def registry_file(output, path):
@@ -430,14 +464,16 @@ def registry_owner(args, output):
 def ticket_evidence(args, output, ledger, row, item, ranked, reserved, configured):
     """Choose everything a ticket takes from the registry and the investigation, in a form that a second reading can be compared with."""
     owner = registry_owner(args, output)
+    observation = None
     message, report, hits = ranked['reason'], None, set(ranked['usable_sources'])
     if item['decision'] == 'investigate_reader':
-        message, report, hits = reader_cause(ledger, row, item, ranked, reserved)
+        message, report, hits, observation = reader_cause(ledger, row, item, ranked, reserved)
     elif row['state'] == 'completed':
         ledger_result(ledger, row, reserved)
     chosen = registry_recipe(output, item, hits, reserved, args.repo, configured, owner)
     released(output, chosen[0].stem)
-    return owner, message, report, chosen
+    details = investigation(observation, chosen[-1]) if observation is not None else None
+    return owner, message, report, details, chosen
 
 
 def released(output, recipe):
@@ -498,7 +534,7 @@ def export(args, output, target, folder, ledger, item, all_items, paths, pins, r
     evidence = ticket_evidence(args, output, ledger, row, item, ranked, reserved, configured)
     # Copying the captures rewrites their paths, so the comparison needs the text from before.
     proven = repr(evidence)
-    owner, message, report, (plan, raw, cases, role, tools, receipts) = evidence
+    owner, message, report, details, (plan, raw, cases, role, tools, receipts) = evidence
     recipe = plan.stem
     receipt = Path('Captures') / recipe / (role + '.json')
     ticket = dict(recipe=recipe, case=receipts[receipt]['case'], cases=cases, stage='read', native_stage=None,
@@ -508,6 +544,8 @@ def export(args, output, target, folder, ledger, item, all_items, paths, pins, r
                   reader_commit=revision, member=None, **{'class': READER_CLASS},
                   gap=dict(id=item['gap'], job=job, fingerprint=job[4:], source_hashes=sorted(item['identity']['sources']),
                            investigation_sha256=report))
+    if details is not None:
+        ticket['gap']['investigation'] = details
     target.parent.mkdir(parents=True, exist_ok=True)
     require(target.parent.resolve() == target.parent, 'redirected repair output parent')
     stage = target.with_name('.' + target.name)
