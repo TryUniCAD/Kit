@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-from CheckGapRepairLink import RECIPE, fixture, link_argv, progress, progress_argv
+from CheckGapRepairLink import RECIPE, fixture, link_argv, listing, progress, progress_argv
 from GapModelRepair import charge_recipe, dispatch, settings
 from GapProgress import AUTOMATION, atomic, hash_file, read
 from Processes import process_start, start_process, stop_orphan
@@ -107,7 +107,7 @@ def template(home, reader_root):
 
 
 class Case:
-    def __init__(self, args, name, mode, budget=20, timeout=600):
+    def __init__(self, args, name, mode, budget=20, timeout=600, intake=None):
         self.home, self.mode = args.output / name, mode
         self.home.mkdir()
         reader, owner = self.home / 'reader', self.home / 'owner'
@@ -124,7 +124,8 @@ class Case:
         Publish(receipt, dict(read(receipt), archives=archives))
         Publish(self.settings, dict(output=str(self.registry), reader=str(reader), reader_revision=revision))
         Publish(self.registry / 'Summary.json', dict(revision=git(owner, 'rev-parse', 'HEAD'), state='drained'))
-        self.gap, self.job = progress(self.home / 'gap', revision, pin, source)
+        self.gap, self.job = progress(self.home / 'gap', revision, pin, source, intake=intake)
+        self.pin = pin
         self.store, self.starts = self.gap.parent / 'store', self.home / 'starts.txt'
         self.target = self.store / 'gap-repairs' / self.job[:24]
         prices, reserved = self.home / 'prices.json', self.home / 'reserved.json'
@@ -358,6 +359,17 @@ def blocked(args):
     return 'reserved recipes and the recipe limit are refused; a failed usage record neither loses nor repeats a repair'
 
 
+def intake(args):
+    case = Case(args, 'intake', 'success', intake='canary.SLDPRT')
+    for _ in range(2):
+        report, row = case.step()
+        require(row['status'] == 'not_eligible' and 'reserved source' in row['reason'] and len(report['refusals']) == 1 and case.count() == 0, json.dumps(report))
+    listing(case.gap.parent, {'Operator/private-part.SLDPRT': case.pin})
+    report, row = case.step()
+    require(row['status'] == 'repair_proposed_replay_needed' and case.count() == 1 and not report['refusals'], json.dumps(report))
+    return 'a pinned intake source reaches the dispatcher once its refusal no longer matches the intake'
+
+
 @contextmanager
 def supervisor(case, repairs):
     guard, output = case.gap.parent, case.home / 'output'
@@ -414,7 +426,7 @@ def supervised(args):
 
 
 CASES = dict(success=success, supervised=supervised, unavailable=unavailable, rejected=rejected, killed=interrupted, blocked=blocked,
-             timeout=timeout, silent=silent, budget=budget, stopped=stopped, shared=shared)
+             timeout=timeout, silent=silent, budget=budget, intake=intake, stopped=stopped, shared=shared)
 
 
 def main():

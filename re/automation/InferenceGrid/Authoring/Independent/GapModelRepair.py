@@ -10,6 +10,7 @@ import subprocess
 import sys
 import time
 
+import GapIntake
 from GapProgress import atomic, hash_file, job_directory, read, reported
 from Records import digest
 from Processes import process_start, start_process, stop_orphan
@@ -152,7 +153,7 @@ def dispatch(cfg, binding, runs, stop_marker, log):
 
 
 def step(cfg):
-    _, paths, items, _, _ = reported(cfg['gap_config'])
+    gap, paths, items, _, _ = reported(cfg['gap_config'])
     store = paths['store'].resolve(strict=True)
     registry = Path(read(cfg['registry_config'])['output']).resolve(strict=True)
     attempts, home = store / 'gap-attempts', store / 'gap-repairs'
@@ -162,7 +163,9 @@ def step(cfg):
         report_path, claims_path, budget_path = store / 'GapRepairs.json', store / 'GapRepairClaims.json', store / 'GapRepairBudget.json'
         claims, budget = Read(claims_path, {}), Read(budget_path, [])
         refusals = Read(report_path, {}).get('refusals', {})
-        summary = hash_file(registry / 'Summary.json')
+        # A refusal holds only for the link that gave it and the parts it saw.
+        basis = [hash_file(registry / 'Summary.json'), GapIntake.dependencies([str(LINK)]), hash_file(paths['ranking']),
+                 hash_file(GapIntake.settings(gap['intake'])[1] / 'Current.json') if 'intake' in gap else None]
         marker = paths['stop_marker']
         targets = [p for p in home.iterdir() if p.is_dir() and not p.name.startswith('.')]
         rows, kept, sent = [], {}, False
@@ -193,7 +196,7 @@ def step(cfg):
                     if not sent and not wait:
                         wait = f"the budget of {cfg['max_calls']} model calls is used up"
                     continue
-                key = digest([job, summary, hash_file(cfg['reserved']), Read(registry / 'Repairs' / 'Classes.json', {})])
+                key = digest([job, basis, hash_file(cfg['reserved']), Read(registry / 'Repairs' / 'Classes.json', {})])
                 if not binding_path and key in refusals:
                     kept[key] = refusals[key]
                     row.update(status='not_eligible', reason=refusals[key])
