@@ -96,6 +96,9 @@ describes the offline sketch checks and the command diagnostics to inspect after
 [Guided pattern preselection](../../Changes/Research/Workers/SolidWorks/NativeControlCapture/GuidedPatternPreselection.md)
 describes seed selection for curve-, sketch-, and table-driven catalogue captures.
 
+[Matched curve pattern direction study](../../Changes/Research/Workers/SolidWorks/PatternDirectionStudy/MatchedPatternDirection.md)
+specifies the explicit training case that uses an independent sketch as the direction.
+
 [Fillet tangent propagation](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/FilletTangentPropagation.md) reads the loader-owned switch and prepares guarded contrast controls.
 
 [Adjacent-tangent fillet fixture](../../Changes/Research/Workers/SolidWorks/Extrusions/Fillets/AdjacentTangentFilletFixture.md) describes the generated witness for a rebuild that traverses a line?arc?line tangent chain.
