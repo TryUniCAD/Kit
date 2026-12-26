@@ -6,6 +6,7 @@ from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -365,9 +366,21 @@ def intake(args):
         report, row = case.step()
         require(row['status'] == 'not_eligible' and 'reserved source' in row['reason'] and len(report['refusals']) == 1 and case.count() == 0, json.dumps(report))
     listing(case.gap.parent, {'Operator/private-part.SLDPRT': case.pin})
+    ranked, shared = (case.gap.parent / 'intake' / place / 'Parts' / (case.pin + '.SLDPRT') for place in ('Reads-fixture', '.'))
+    receipt = case.registry / 'Captures' / RECIPE / 'structure.json'
+    # Each fault is repaired without a change to the ranking or a listing, so the next reason shows that the link was asked again.
+    for path, damage, refusal, kept in ((shared, b' ', 'differ from the intake hash', 0), (ranked, b' ', 'source hash changed', 0),
+                                        (shared, None, 'cannot find|No such file', 0), (receipt, None, 'exactly one recorded recipe', 1)):
+        raw = path.read_bytes()
+        path.write_bytes(raw + damage) if damage else path.unlink()
+        for _ in range(1 + kept):
+            report, row = case.step()
+            require(row['status'] == 'not_eligible' and re.search(refusal, row['reason']) and len(report['refusals']) == kept and case.count() == 0,
+                    f'{refusal}: {json.dumps(report)}')
+        path.write_bytes(raw)
     report, row = case.step()
     require(row['status'] == 'repair_proposed_replay_needed' and case.count() == 1 and not report['refusals'], json.dumps(report))
-    return 'a pinned intake source reaches the dispatcher once its refusal no longer matches the intake'
+    return 'a pinned intake source reaches the dispatcher once a reserved name, damaged or missing copies and a missing receipt are repaired'
 
 
 @contextmanager

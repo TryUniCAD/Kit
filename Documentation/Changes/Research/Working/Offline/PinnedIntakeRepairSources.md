@@ -23,8 +23,11 @@ The ticket does not contain the intake part, its name or its path. As before, it
 registry captures whose hash belongs to the gap, in a folder outside the checkout.
 
 `GapModelRepair.py` remembers why a gap was refused. That memory ignored the link and the
-intake, so a repaired link would never have been asked again. A refusal now lapses when the
-link's scripts, the ranking or the intake snapshot change.
+intake, so a repaired link would never have been asked again. It now remembers only refusals
+that rest on recorded inputs, such as a reserved name or a recipe that does not match. They
+lapse when the link's checkout, the ranking, the intake snapshot, the reserved list or a
+registry record changes. A refusal that rests on the state of a file, a checkout or a running
+job is never remembered, so a repaired part copy is accepted at the next pass.
 
 ## Configuration
 

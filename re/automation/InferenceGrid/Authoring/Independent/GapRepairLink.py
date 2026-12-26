@@ -29,9 +29,16 @@ LABEL = re.compile(r'[a-zA-Z0-9][a-zA-Z0-9_-]*')
 FORBIDDEN = re.compile(r'holdout|hidden|canary|reserved|quarantine|revol|(?<![a-z0-9])(?:v8|p05)(?![a-z0-9])', re.I)
 
 
-def require(ok, reason):
+SETTLED = 3
+
+
+class Settled(ValueError):
+    """A refusal that rests only on recorded inputs, so the same inputs always give it again. The state of a file never settles one."""
+
+
+def require(ok, reason, error=ValueError):
     if not ok:
-        raise ValueError(reason)
+        raise error(reason)
 
 
 def forbidden(text, reserved):
@@ -39,9 +46,9 @@ def forbidden(text, reserved):
     return bool(FORBIDDEN.search(text) or names and re.search(rf'(?<![a-z0-9])(?:{names})(?![a-z0-9])', text, re.I))
 
 
-def safe(source, pin, reserved):
+def safe(source, pin, reserved, error=Settled):
     require(pin not in reserved['hashes'] and not forbidden(str(source), reserved)
-            and not excluded(source, reserved), 'reserved source')
+            and not excluded(source, reserved), 'reserved source', error)
 
 
 def checkout_copy(repo, raw):
@@ -83,7 +90,7 @@ def originals(repo, ranking, item, reserved, intake=None):
     for pin in hashes:
         part = ranking['parts'].get(pin, {})
         require(part.get('split') not in ('holdout', 'quarantine', 'reserved')
-                and not part.get('reserved') and pin not in reserved['hashes'], 'reserved source')
+                and not part.get('reserved') and pin not in reserved['hashes'], 'reserved source', Settled)
         paths = part.get('paths') or []
         require(paths, 'gap source lacks a tracked path')
         for name in paths:
@@ -94,7 +101,7 @@ def originals(repo, ranking, item, reserved, intake=None):
                 continue
             local = checkout_copy(repo, raw)
             path = local.resolve(strict=True) if local.exists() else local.resolve()
-            safe(path, pin, reserved)
+            safe(path, pin, reserved, ValueError)
             require(path == local and path.is_relative_to(repo) and path.suffix.lower() == '.sldprt',
                     'source is redirected or not tracked in the source checkout')
             result = Git(repo, 'ls-files', '--error-unmatch', '--', ':(literal)' + path.relative_to(repo).as_posix(), check=False)
@@ -110,7 +117,7 @@ def ledger_result(ledger, row, reserved):
         path = Path(entry['path'])
         if path.suffix.lower() in NATIVE:
             safe(path, entry['sha256'], reserved)
-            safe(path.resolve(), entry['sha256'], reserved)
+            safe(path.resolve(), entry['sha256'], reserved, ValueError)
     require(intact(ledger, row), 'gap report evidence is stale or changed')
     return result
 
@@ -119,7 +126,7 @@ def reader_cause(ledger, row, item, ranked, reserved):
     require(row['state'] == 'completed', 'investigate_reader requires a finished report naming a reader cause')
     result = ledger_result(ledger, row, reserved)
     reports = [e for e in result['evidence'] if Path(e['path']).name == 'ReaderStops.json']
-    require(len(reports) == 1, 'finished report does not name a reader cause')
+    require(len(reports) == 1, 'finished report does not name a reader cause', Settled)
     report = read(reports[0]['path'])
     require(report.get('schema_version') == 1 and report.get('reader_revision') == item['pins']['reader_revision']
             and report.get('reader_edited') is False and report.get('capture_authorized') is False,
@@ -138,7 +145,7 @@ def reader_cause(ledger, row, item, ranked, reserved):
     require(gap.get('gap_status') == 'open' and hits and hits <= set(ranked['usable_sources'])
             and cause.get('status') == 'hypothesis' and isinstance(cause.get('statement'), str)
             and cause['statement'].strip() and cause.get('evidence') and reader_origin,
-            'finished report does not name a reader cause reproduced on a gap source')
+            'finished report does not name a reader cause reproduced on a gap source', Settled)
     return cause['statement'], reports[0]['sha256'], hits
 
 
@@ -179,13 +186,13 @@ def registry_recipe(output, item, hits, reserved):
                 primary = role
         else:
             if primary is not None:
-                require(all('capture_tools' in r for r in receipts.values()), 'a matching registry recipe has a receipt without recorded capture tools')
+                require(all('capture_tools' in r for r in receipts.values()), 'a matching registry recipe has a receipt without recorded capture tools', Settled)
                 tools = {Sha(r['capture_tools']) for r in receipts.values()}
                 require(len(tools) == 1 and all(
                     r.get('case') == ValidateSolid(cases[p.stem]) and r.get('archives') and 'native_rejection' not in r
                     for p, r in receipts.items()), 'recorded capture does not match the replay cases or tools')
                 choices.append((path.relative_to(output), raw, cases, primary, tools.pop(), receipts))
-    require(len(choices) == 1, 'registry needs exactly one recorded recipe and complete replay plan matching a gap source')
+    require(len(choices) == 1, 'registry needs exactly one recorded recipe and complete replay plan matching a gap source', Settled)
     return choices[0]
 
 
@@ -202,7 +209,7 @@ def copy_evidence(source, stage, target, receipts, allowed, reserved):
                     and origin.suffix.lower() in NATIVE and origin.is_relative_to(source / 'Batches'),
                     'archive is not a unique native file in registry Batches')
             names.add(name)
-            require(pin in allowed, 'archive digest is outside the gap source allowlist')
+            require(pin in allowed, 'archive digest is outside the gap source allowlist', Settled)
             relative = registry_file(source, origin).relative_to(source)
             if relative not in copied:
                 data = origin.read_bytes()
@@ -283,7 +290,7 @@ def export(args, output, target, folder, ledger, item, all_items, paths, pins, r
     job = item['id']
     ranking = read(paths['ranking'])
     ranked = ranking['ranked'][item['rank']]
-    require(set(ranked['usable_sources']) == set(item['identity']['sources']), 'gap contains reserved or unusable sources')
+    require(set(ranked['usable_sources']) == set(item['identity']['sources']), 'gap contains reserved or unusable sources', Settled)
     intake = Intake(args.intake, paths['ranking'].parent.name) if args.intake else None
     originals(args.repo, ranking, item, reserved, intake)
     summary = read(registry_file(output, output / 'Summary.json'))
@@ -299,7 +306,7 @@ def export(args, output, target, folder, ledger, item, all_items, paths, pins, r
     plan, raw, cases, role, tools, receipts = registry_recipe(output, item, hits, reserved)
     recipe = plan.stem
     require(recipe not in Read(output / 'Repairs' / 'Classes.json', {}).get('owner_holds', {}),
-            'registry recipe is held by its owner')
+            'registry recipe is held by its owner', Settled)
     receipt = Path('Captures') / recipe / (role + '.json')
     ticket = dict(recipe=recipe, case=receipts[receipt]['case'], cases=cases, stage='read', native_stage=None,
                   status='rejected' if item['decision'] == 'repair_tool' else 'partial', message=message, traceback=None,
@@ -493,7 +500,7 @@ def main():
         return 0
     except (Busy, OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error, subprocess.SubprocessError) as error:
         print('gap repair link refused: ' + str(error), file=sys.stderr)
-        return 1
+        return SETTLED if isinstance(error, Settled) else 1
 
 
 if __name__ == '__main__':

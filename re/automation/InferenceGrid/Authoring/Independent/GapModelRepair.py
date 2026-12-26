@@ -4,7 +4,6 @@ import argparse
 import json
 import os
 from pathlib import Path
-import re
 import sqlite3
 import subprocess
 import sys
@@ -12,9 +11,11 @@ import time
 
 import GapIntake
 from GapProgress import atomic, hash_file, job_directory, read, reported
+from GapRepairLink import SETTLED, Settled
 from Records import digest
 from Processes import process_start, start_process, stop_orphan
 from RepairTickets import Publish, Read
+from RepairVerification import Git
 from Supervisor import Busy, lock
 
 LINK = Path(__file__).resolve().with_name('GapRepairLink.py')
@@ -49,13 +50,24 @@ def link(cfg, command, job):
                              '--repo', cfg['repo'], '--attempts', str(ATTEMPTS), '--reserved', cfg['reserved'], command, job],
                             capture_output=True, text=True, encoding='utf-8', timeout=900)
     if result.returncode:
-        raise ValueError(result.stderr.strip()[-600:] or 'gap repair link failed')
+        raise (Settled if result.returncode == SETTLED else ValueError)(result.stderr.strip()[-600:] or 'gap repair link failed')
     return json.loads(result.stdout)
 
 
 def evidence_state(item):
     """A replaced worker or a repeated attempt gives a gap a new job, but not new evidence."""
     return digest({k: item['identity'].get(k) for k in ('gap', 'reader_revision', 'sources', 'evidence')})
+
+
+def basis(cfg, gap, ranking, registry):
+    """Pin every input a settled refusal can rest on: the link's checkout, the ranking, the intake listing and the registry records."""
+    records = [registry / 'Summary.json', registry / 'Repairs' / 'Classes.json', *sorted((registry / 'Plans').glob('*.json')),
+               *sorted((registry / 'Captures').glob('*/*.json'))]
+    named = [ranking, Path(cfg['reserved']), Path(cfg['registry_config']), *records]
+    if 'intake' in gap:
+        named.append(GapIntake.settings(gap['intake'])[1] / 'Current.json')
+    return digest([Git(LINK.parent, 'rev-parse', 'HEAD').stdout.strip(), GapIntake.dependencies([str(LINK)]),
+                   [[str(p), hash_file(p) if p.is_file() else None] for p in named]])
 
 
 def bound(attempts, job):
@@ -163,9 +175,7 @@ def step(cfg):
         report_path, claims_path, budget_path = store / 'GapRepairs.json', store / 'GapRepairClaims.json', store / 'GapRepairBudget.json'
         claims, budget = Read(claims_path, {}), Read(budget_path, [])
         refusals = Read(report_path, {}).get('refusals', {})
-        # A refusal holds only for the link that gave it and the parts it saw.
-        basis = [hash_file(registry / 'Summary.json'), GapIntake.dependencies([str(LINK)]), hash_file(paths['ranking']),
-                 hash_file(GapIntake.settings(gap['intake'])[1] / 'Current.json') if 'intake' in gap else None]
+        given = basis(cfg, gap, paths['ranking'], registry)
         marker = paths['stop_marker']
         targets = [p for p in home.iterdir() if p.is_dir() and not p.name.startswith('.')]
         rows, kept, sent = [], {}, False
@@ -196,7 +206,7 @@ def step(cfg):
                     if not sent and not wait:
                         wait = f"the budget of {cfg['max_calls']} model calls is used up"
                     continue
-                key = digest([job, basis, hash_file(cfg['reserved']), Read(registry / 'Repairs' / 'Classes.json', {})])
+                key = digest([job, given])
                 if not binding_path and key in refusals:
                     kept[key] = refusals[key]
                     row.update(status='not_eligible', reason=refusals[key])
@@ -207,8 +217,8 @@ def step(cfg):
                 try:
                     binding = link(cfg, 'export', job)
                 except ValueError as error:
-                    # A gap that is running or changing is only busy, and a published ticket is never forgotten.
-                    if not binding_path and not re.search('running|changed|stale|stop marker|requires a finished report|another supervisor holds', str(error)):
+                    # Any other refusal can end without a new input, and a published ticket is never forgotten.
+                    if not binding_path and isinstance(error, Settled):
                         kept[key] = str(error)
                     row.update(status='not_eligible', reason=str(error))
                     continue
@@ -245,6 +255,8 @@ def step(cfg):
                 wait = hold(registry, [*targets, target], marker) or wait
             except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
                 row.update(status='held', reason=str(error)[-600:])
+        if kept and basis(cfg, gap, paths['ranking'], registry) != given:
+            kept = {}
         report = dict(status='waiting' if wait or not sent else 'ready', wait=wait or (None if sent else 'no gap can be sent to repair now'),
                       budget=dict(max_calls=cfg['max_calls'], charged=spent(budget)), gaps=rows, refusals=kept,
                       native_acceptance='not_established')
