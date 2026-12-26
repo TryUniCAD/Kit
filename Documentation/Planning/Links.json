@@ -1160,6 +1160,23 @@
   "Schedules": [],
   "ExtraTasks": [
     {
+      "Id": "SW-RepairFailsafes",
+      "Name": "Repair admission and deferral reporting",
+      "Status": "checking",
+      "Owner": "Codex isolated failsafe audit",
+      "Agent": "T3 Code Codex worktree t3-1f062d72-5737a373cc747fa8",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": [
+        "A08"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/repair-failsafes",
+      "Exit": "Temporary-folder process verification and current-head PR checks and review",
+      "Evidence": "Documentation/Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RepairFailsafes.md",
+      "VerificationRevision": "b08cf5d5e44a157861e204f25487c81d9f80a98f"
+    },
+    {
       "Id": "A08b-DisjointValidation",
       "Name": "Frozen exposure gate for independent registered decoder validation",
       "Status": "checking",
