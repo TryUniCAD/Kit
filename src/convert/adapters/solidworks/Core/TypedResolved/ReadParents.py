@@ -36,7 +36,7 @@ def ReadParents(NodeValue: ArchiveNode) -> tuple[ArchiveNode, ...]:
 
 
 # the common concept list can refer to earlier feature roots without reopening their bodies
-def ReadAliasList(Cursor: BinaryReader) -> tuple[int, ...]:
+def ReadAliasesMut(Cursor: BinaryReader) -> tuple[int, ...]:
     Count, Cursor.OffsetValue = ReadCount(
         Cursor.BytesValue, Cursor.OffsetValue, LimitValue=Cursor.LimitValue
     )
@@ -60,15 +60,15 @@ def ReadParentSlots(DataValue: bytes, NameEnd: int) -> tuple[int, ...]:
     Cursor.TakeBytes(16)
     ReadTextMut(Cursor)
     if Cursor.ReadUnsigned(4):
-        ReadAliasList(Cursor)
+        ReadAliasesMut(Cursor)
     TagValue, Cursor.OffsetValue = ReadTag(DataValue, Cursor.OffsetValue)
     if TagValue.KindValue not in {"Null", "ObjectRef"}:
         return ()
-    return ReadAliasList(Cursor)
+    return ReadAliasesMut(Cursor)
 
 
 # archive slots must resolve to the same earlier named roots as the public feature timeline
-def ObserveConcept(
+def KeepConceptMut(
     Candidates: Mapping[int, tuple[int, tuple[int, ...]]],
     FeatureIds: Mapping[int, int],
     Parents: dict[int, tuple[int, ...]],
@@ -90,8 +90,8 @@ def ObserveConcept(
     ):
         return
     Inputs = []
-    for Slot in Slots:
-        Parent = FindObject(Reader.MapValue, Slot)
+    for SlotValue in Slots:
+        Parent = FindObject(Reader.MapValue, SlotValue)
         if not isinstance(Parent, ArchiveNode) or Parent.EndOffset is None:
             return
         NameValue = Parent.FieldsValue.get("f18")
@@ -110,7 +110,7 @@ def ObserveConcept(
 
 
 # surface operation records do not identify their profiles by timeline proximity
-def WithSurfaceParents(
+def BindSurfParents(
     Operation: NativeOperation,
     Parents: Mapping[int, tuple[int, ...]],
     SketchIds: set[int],
@@ -126,17 +126,11 @@ def WithSurfaceParents(
     )
 
 
-# timeline readers need authored dependencies alongside topology ownership
-def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
-    SketchIds = {Sketch.object_id for Sketch in Model.sketches}
-    SpecializedIds = {
-        Operation.object_id
-        for Operation in Model.operations
-        if Operation.kind != "surface"
-    }
-    SpecializedIds.update(SketchIds)
-    SpecializedIds.update(Plane.object_id for Plane in Model.planes)
-    Names = {Name.offset: Name for Name in Model.names}
+# alias resolution needs stable feature identities at verified archive offsets
+def ParentRows(
+    Model: NativeModel, SpecializedIds: set[int]
+) -> tuple[dict[int, int], dict[int, tuple[int, tuple[int, ...]]]]:
+    Names = {ItemValue.offset: ItemValue for ItemValue in Model.names}
     FeatureIds: dict[int, int] = {}
     Candidates: dict[int, tuple[int, tuple[int, ...]]] = {}
     for Feature in Model.features:
@@ -157,6 +151,20 @@ def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeMode
             continue
         if Slots:
             Candidates[Offset] = (Feature.object_id, Slots)
+    return FeatureIds, Candidates
+
+
+# timeline readers need authored dependencies alongside topology ownership
+def WithParents(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
+    SketchIds = {Sketch.object_id for Sketch in Model.sketches}
+    SpecializedIds = {
+        Operation.object_id
+        for Operation in Model.operations
+        if Operation.kind != "surface"
+    }
+    SpecializedIds.update(SketchIds)
+    SpecializedIds.update(Plane.object_id for Plane in Model.planes)
+    FeatureIds, Candidates = ParentRows(Model, SpecializedIds)
     if not Candidates:
         return Model
     Parents: dict[int, tuple[int, ...]] = {}
@@ -165,7 +173,7 @@ def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeMode
             Archive,
             Model.active_configuration_id,
             ReadSource=None,
-            ObserveBody=PartialValue(ObserveConcept, Candidates, FeatureIds, Parents),
+            ObserveBody=PartialValue(KeepConceptMut, Candidates, FeatureIds, Parents),
         )
     except BodyUnsupported:
         pass
@@ -176,7 +184,7 @@ def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeMode
     return Replace(
         Model,
         operations=tuple(
-            WithSurfaceParents(Operation, Parents, SketchIds)
+            BindSurfParents(Operation, Parents, SketchIds)
             for Operation in Model.operations
         ),
         features=tuple(
