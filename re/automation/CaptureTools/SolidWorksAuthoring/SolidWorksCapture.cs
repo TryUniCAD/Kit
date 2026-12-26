@@ -307,7 +307,15 @@ public sealed partial class SolidWorksCapture
         var transform = sketch.ModelToSketchTransform;
         var start = Transform(World(basis,a,b,n),transform);
         var end = Transform(World(basis,c,d,n),transform);
-        var segments = Array(doc.SketchManager.CreateCornerRectangle(start[0],start[1],0,end[0],end[1],0)).Cast<ISketchSegment>().ToArray();
+        var manager = doc.SketchManager;
+        bool previousAddToDB = manager.AddToDB;
+        ISketchSegment[] segments;
+        try
+        {
+            manager.AddToDB = true;
+            segments = Array(manager.CreateCornerRectangle(start[0],start[1],0,end[0],end[1],0)).Cast<ISketchSegment>().ToArray();
+        }
+        finally { manager.AddToDB = previousAddToDB; }
         Check(segments.Length == 4, "Create four rectangle edges");
         return segments;
     }
