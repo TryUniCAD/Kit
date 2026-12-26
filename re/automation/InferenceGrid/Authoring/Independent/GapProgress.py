@@ -26,6 +26,7 @@ OFFLINE = frozenset({'retained_controls', 'investigate_reader', 'repair_tool', '
 # A frozen rule can be evaluated on retained evidence while the capture for the same gap still waits for its owner.
 RULE = 'offline_rule'
 CAPTURE = frozenset({'executable', 'exposure_held'})
+CLAIM_WORKER = 'gap-progress'
 RERUNS = 3
 # The shared ledger refuses more than 10000 jobs.
 KEPT_JOBS = 8000
@@ -395,6 +396,24 @@ def settle(ledger, session, pin):
                       (canonical(result), session['job']))
 
 
+def recover_claims_without_sessions(ledger):
+    rows = ledger.db.execute("""
+        SELECT j.* FROM jobs j
+        JOIN gap_items item ON item.id=j.id
+        LEFT JOIN gap_sessions session ON session.job=j.id
+        WHERE j.state='running' AND j.worker=? AND j.active_attempt IS NOT NULL
+          AND j.kind='gap.' || substr(j.id, 5, 32) || '.' || item.decision
+          AND session.job IS NULL
+        """, (CLAIM_WORKER,)).fetchall()
+    for row in rows:
+        reason = 'interrupted before the gap session was recorded; inspect the attempt before retry'
+        receipt = ledger.revoke(row, 'waiting_evidence')
+        ledger.db.execute("UPDATE jobs SET state='waiting_evidence',parked=1,receipt=?,result=NULL,reason=? WHERE id=?",
+                          (receipt, reason, row['id']))
+        ledger.enqueue_children(row['id'])
+        ledger.event(row['id'], 'gap_claim_recovered', {'reason': reason, 'receipt': receipt})
+
+
 def recover(store, pin):
     with Ledger(store) as ledger:
         rows = ledger.db.execute("SELECT * FROM gap_sessions WHERE phase<>'published'").fetchall()
@@ -411,6 +430,7 @@ def recover(store, pin):
                     elif sys.platform != 'win32' and group_running(pid):
                         raise OSError('orphan group remains but its leader identity cannot be verified')
                 settle(ledger, session, pin)
+        recover_claims_without_sessions(ledger)
     return None
 
 
@@ -583,8 +603,8 @@ def advance(config_path, checkpoint_dir=None):
             if chosen is None:
                 claim = None
             else:
-                ledger.pool('gap-progress', [chosen['kind']])
-                claim = ledger.claim('gap-progress', 'gap-progress')
+                ledger.pool(CLAIM_WORKER, [chosen['kind']])
+                claim = ledger.claim(CLAIM_WORKER, CLAIM_WORKER)
                 if claim['job'] is None:
                     busy = {'condition': 'controller: ' + claim['reason'],
                             'resume': 'wake after controller capacity or job prerequisites change'}
