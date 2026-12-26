@@ -23,3 +23,5 @@ roster with no workers configured. Adding a rejected candidate changed
 the roster alone, triggered a fresh read and produced a comparison with
 zero disappeared, moved, added or refused findings. Repeated wakes kept
 the pins. No unseen files or real rule improvements were evaluated.
+
+See [reviewed field comparisons](ReviewedFieldComparison.md) for per-source timeline evidence.
