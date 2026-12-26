@@ -46,6 +46,7 @@ from convert.adapters.solidworks.Core.ProjectedEdges import ProjectedEdges
 from convert.adapters.solidworks.Core.Records.SketchPattern import SketchPattern
 from convert.adapters.solidworks.Core.ConstructionLines import ReadGuideLines
 from convert.adapters.solidworks.Core.Records.CurvePoints import CurvePoints
+from convert.adapters.solidworks.Core.Records.FeatureSetting import FeatureSetting
 from convert.adapters.solidworks.Core.CountedPoints import (
     CountedPoints,
     SpatialPoints,
@@ -1286,6 +1287,7 @@ class NativeFeature:
     EmptySheetMetalMaster: bool = False
     Axes: tuple[AxisGeometry, ...] = ()
     EnteredPoints: CurvePoints | None = None
+    Setting: FeatureSetting | None = None
 
 
 # this definition exists because focused behavior needs one stable owner
