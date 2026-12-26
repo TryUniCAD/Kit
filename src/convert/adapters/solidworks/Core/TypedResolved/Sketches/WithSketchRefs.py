@@ -9,6 +9,10 @@ from convert.adapters.solidworks.Archive.Reading.GraphReader import GraphReader
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Native import NativeModel, NativeSketch
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker
+from convert.adapters.solidworks.Core.TypedResolved.BindSettings import (
+    KSettingClasses,
+    BindSettings,
+)
 from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
 from convert.adapters.solidworks.Core.TypedResolved.ReadNativeLink import ReadNativeLink
 from convert.adapters.solidworks.Core.TypedResolved.Sketches.BindArcSize import (
@@ -126,13 +130,15 @@ def WithSketchRefs(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         or HasRepeats(Sketch)
         for Sketch in Model.sketches
     ) and not any(
-        Feature.class_name == "moCurveInFile_c" for Feature in Model.features
+        Feature.class_name in ("moCurveInFile_c", *KSettingClasses)
+        for Feature in Model.features
     ):
         return Model
     NodesMut: dict[str, list[ArchiveNode]] = {
         "moCurveInFile_c": [],
         "sgCircleDim": [],
         "sgSketch": [],
+        **{NameValue: [] for NameValue in KSettingClasses},
     }
     try:
         _ = ReadNativeLink(
@@ -148,7 +154,11 @@ def WithSketchRefs(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
     return Replace(
         Model,
         features=tuple(
-            BindCurvePoints(Feature, NodesMut["moCurveInFile_c"])
+            BindSettings(
+                BindCurvePoints(Feature, NodesMut["moCurveInFile_c"]),
+                Model.operations,
+                NodesMut.get(Feature.class_name, []),
+            )
             for Feature in Model.features
         ),
         sketches=tuple(
