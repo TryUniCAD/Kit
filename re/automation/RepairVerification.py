@@ -24,7 +24,6 @@ COVERAGE_SOURCES = {
 }
 API_DOCS = Path("D:/KitRuns/SW-AUTO-PIPELINE/SwApiHelp")
 REQUIRED_DOCUMENTS = ("Documentation/Reference/Operations", "re/Playbook")
-COAUTHOR = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 
 def Git(root, *args, check=True):

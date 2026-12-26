@@ -19,10 +19,13 @@ requires an explanation keyed by its generated change ID. The ticket's
 attempt evidence records the before and after results, native file digests,
 parameter changes and explanations.
 
-The integrator fast-forwards `codex/reader-stop-fixes` only from the
+The integrator fast-forwards `codex/live-reader` only from the
 verified reader base. The branch head must equal the configured reader pin or
 the accepted repair, so `READER_BRANCH` has to name the branch that supplied the
-live reader. Any other head holds every reader repair. It creates a fresh detached pin in `D:/KitRuns/ReaderPins`
+live reader. Any other head holds every reader repair. No pull request may use this
+branch as its base, because GitHub marks a pull request as merged when its commits
+reach its base. After an operator changes the live reader, the operator must also
+fast-forward this branch. The integrator creates a fresh detached pin in `D:/KitRuns/ReaderPins`
 and publishes its `reader_sha` and `reader` path to `Repairs/Ready.json`.
 AutoDeploy passes the path to HandoffRegistry even when the owner revision
 is already current. The dispatcher admits one reader repair at a time for the
@@ -54,6 +57,9 @@ On 25 December 2026 capture and the offline gap supervisor moved to one reader,
 The former branch head no longer matched the live pin. A temporary Git remote
 reproduced both cases: the integrator refused a repair while the branch and pin
 differed, and accepted it once they matched.
+
+On 26 December 2026 the live reader moved ahead of `codex/reader-stop-fixes`, and two
+accepted reader repairs were held. `codex/live-reader` now names the live reader.
 
 Separately, two replays of 20 copied native files using reader revision
 `f9b8e21a216719b063d062441063c65b7a3b4ff4` produced identical parameter

@@ -46,6 +46,11 @@ this repetition, the dispatcher also counts repair runs for each recipe in
 `Repairs/RecipeRuns.json`. After 16 runs it holds the recipe and records the hold
 in `Repairs/Dispatch.log`. Change the limit with `--recipe-runs`.
 
+Repairs sent from offline gaps use the same limit. They are counted in
+`Repairs/GapRuns.json`. Both sides hold `Repairs/RecipeRuns.lock` while they check
+and charge a run. A recipe without a row in `RecipeRuns.json` starts again from zero,
+so removing its row also releases the runs that gaps have used.
+
 The count returns to zero only when the recipe reaches a later stage than before,
 in the order charge, capture, read, structure and learn. A class ticket that
 contains a held recipe is split, so that only its other recipes run. Runs that the provider defers are
@@ -53,6 +58,9 @@ not counted. On first use, the dispatcher takes the counts from `Dispatch.log`.
 
 To release a held recipe after new evidence, delete its entry from
 `RecipeRuns.json`. The dispatcher reads the file again on its next poll.
+
+Each model run leaves a [usage record](RepairUsageRecords.md) with its calls, tokens, cost and
+outcome.
 
 Offline checker replay and compilation establish repair eligibility. Native
 recapture and qualification establish whether the repaired feature works.

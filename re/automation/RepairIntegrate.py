@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 import RepairReader
 from RepairTickets import Identity, Publish, Read
-from RepairVerification import (API_DOCS, COAUTHOR, INSERT_RECIPES, OWNER, REQUIRED_DOCUMENTS, ROOT, WORKTREES,
+from RepairVerification import (API_DOCS, INSERT_RECIPES, OWNER, REQUIRED_DOCUMENTS, ROOT, WORKTREES,
                                 Compare, Compile, CoverageAdded, CoverageAllowed, CoverageChecks,
                                 CoverageRecipes, Git, Lock, Log, ReaderAllowed, Replay, Sha, Snapshot,
                                 ValidateDiff, Worktree)
@@ -118,9 +118,7 @@ def IntegrateOwner(args, path, owner, pending, ready, reader):
                 replay = Replay(tree, snapshot, scratch / "Candidate.jsonl")
                 Compare(baseline, replay, row["recipes"], count, coverage=row.get("kind") == "coverage")
                 message = Git(tree, "show", "-s", "--format=%B", commit).stdout.strip()
-                if message.endswith(COAUTHOR):
-                    message = message[:-len(COAUTHOR)].rstrip()
-                Git(tree, "commit", "-m", message, "-m", f"(cherry picked from commit {commit})", "-m", COAUTHOR)
+                Git(tree, "commit", "-m", message, "-m", f"(cherry picked from commit {commit})")
                 revision = Sha(Git(tree, "rev-parse", "HEAD").stdout.strip())
                 Git(tree, "push", "--no-verify", args.remote, revision + ":refs/heads/" + OWNER)
             except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
