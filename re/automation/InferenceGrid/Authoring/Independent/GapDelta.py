@@ -159,7 +159,7 @@ def body_state(proof, target, label):
     closed = completed == len(attempts)
     require(proof["closed"] is closed, f"{label}: claimed closure disagrees with trace")
     return {"closed": closed, "completed_attempts": completed, "attempts": len(attempts),
-            "controls": proof["control_count"]}
+            "controls": proof["control_count"], "calls": proof["calls"]}
 
 
 def attempt_delta(before, after, label, regressions):
@@ -194,6 +194,8 @@ def body_delta(baseline, candidate, proof_sha, pin, job, gap, readers, documents
     after = body_state(new, target, label)
     if after["controls"] < before["controls"] or old["completed_controls"] != new["completed_controls"]:
         regressions.append(f"{label}: sampled body controls changed or coverage decreased")
+    if after["calls"] < before["calls"]:
+        regressions.append(f"{label}: body call coverage decreased")
     changed_typed = attempt_delta(old["attempts"], new["attempts"], label, regressions)
     if old["attempts"] != new["attempts"]:
         require(old["report"] != new["report"], f"{label}: changed trace reused baseline report digest")

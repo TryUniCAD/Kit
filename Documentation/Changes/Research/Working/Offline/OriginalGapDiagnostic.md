@@ -51,7 +51,7 @@ trace report digests and a different reader commit.
 
 The diagnostic checks all supplied jobs. It refuses roster or source
 changes, new missing or extra parents, changed plane or support guards,
-reduced body coverage, and changed sampled body controls.
+reduced total body calls or control counts, and changed sampled body controls.
 
 | Exit | Result |
 | ---- | ------ |
@@ -73,6 +73,9 @@ no-op, one-of-two closure, unchanged typed counts, unchanged document
 digest, reused trace digest, reused reader, and a moved target. It also
 rejected unrelated parent and body regressions, missing proof, a mismatched
 baseline pin, an acceptance flag, and duplicate JSON keys.
+An extended synthetic process smoke also rejected reduced total calls in
+both a selected save and an unrelated job, with baseline calls of 100 and
+candidate calls of 2. Unchanged call counts passed the positive case.
 
 See the [reader stop ticket evidence](ReaderStopTicketEvidence.md) for the
 separate export procedure.
