@@ -42,7 +42,7 @@ def ReadAliasesMut(Cursor: BinaryReader) -> tuple[int, ...]:
     )
     if Count > (Cursor.GetRemaining() - 4) // 2:
         raise ValueError("truncated concept reference list")
-    Slots = []
+    Slots: list[int] = []
     for _ in range(Count):
         TagValue, Cursor.OffsetValue = ReadTag(
             Cursor.BytesValue, Cursor.OffsetValue, LimitValue=Cursor.LimitValue
@@ -50,17 +50,17 @@ def ReadAliasesMut(Cursor: BinaryReader) -> tuple[int, ...]:
         if TagValue.KindValue != "ObjectRef" or TagValue.IndexValue is None:
             raise ValueError("concept reference is not an existing object alias")
         Slots.append(TagValue.IndexValue)
-    Cursor.TakeBytes(4)
+    _ = Cursor.TakeBytes(4)
     return tuple(Slots)
 
 
 # the shared prefix precedes feature specific fields that may lack a typed body reader
 def ReadParentSlots(DataValue: bytes, NameEnd: int) -> tuple[int, ...]:
     Cursor = BinaryReader(DataValue, NameEnd)
-    Cursor.TakeBytes(16)
-    ReadTextMut(Cursor)
+    _ = Cursor.TakeBytes(16)
+    _ = ReadTextMut(Cursor)
     if Cursor.ReadUnsigned(4):
-        ReadAliasesMut(Cursor)
+        _ = ReadAliasesMut(Cursor)
     TagValue, Cursor.OffsetValue = ReadTag(DataValue, Cursor.OffsetValue)
     if TagValue.KindValue not in {"Null", "ObjectRef"}:
         return ()
@@ -89,7 +89,7 @@ def KeepConceptMut(
         != RuntimeClass("moNodeName_c", 1)
     ):
         return
-    Inputs = []
+    Inputs: list[int] = []
     for SlotValue in Slots:
         Parent = FindObject(Reader.MapValue, SlotValue)
         if not isinstance(Parent, ArchiveNode) or Parent.EndOffset is None:
@@ -169,7 +169,7 @@ def WithParents(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         return Model
     Parents: dict[int, tuple[int, ...]] = {}
     try:
-        ReadNativeLink(
+        _ = ReadNativeLink(
             Archive,
             Model.active_configuration_id,
             ReadSource=None,
