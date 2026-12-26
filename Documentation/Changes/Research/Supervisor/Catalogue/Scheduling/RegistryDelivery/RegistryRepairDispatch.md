@@ -48,7 +48,8 @@ in `Repairs/Dispatch.log`. Change the limit with `--recipe-runs`.
 
 Repairs sent from offline gaps use the same limit. They are counted in
 `Repairs/GapRuns.json`. Both sides hold `Repairs/RecipeRuns.lock` while they check
-and charge a run.
+and charge a run. A recipe without a row in `RecipeRuns.json` starts again from zero,
+so removing its row also releases the runs that gaps have used.
 
 The count returns to zero only when the recipe reaches a later stage than before,
 in the order charge, capture, read, structure and learn. A class ticket that

@@ -214,7 +214,7 @@ def HeldRecipes(repairs, runs, limit):
         if not ticket or ticket["id"] != identity:
             continue
         stage = STAGES.index(ticket["stage"]) if ticket["stage"] in STAGES else 0
-        row = runs.setdefault(recipe, dict(stage=stage, runs=0))
+        row = runs.setdefault(recipe, dict(stage=stage, runs=0, gap_runs=gaps.get(recipe, 0)))
         if row["stage"] is None:
             row["stage"] = stage
         elif stage > row["stage"]:
