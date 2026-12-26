@@ -47,6 +47,11 @@ All checks ran offline. No SOLIDWORKS process was started.
 - Live readings of unchanged cases give the same verdict with the old and new checkers.
 - Synthetic edited readings pass, and the baseline is refused as the edit and the edit as the baseline.
 
-A live run must still prove that SOLIDWORKS accepts, reads back, restores and reopens each new edit with the same feature tree. It must also show how a merged body, a consumed split and a twisted side face are really reported.
+The first live run was on 26 December 2026, with reader `bdc3710858`. Ten of the 12 recipes were accepted and one new control, the helix revolutions, was qualified. `mirror-body` and `surface-planar` failed:
 
-Quirks found here: [plane edits](../../../../Gotchas/Research/Recipes/Authoring/ConstraintPlaneEdits.md), [sweep twist](../../../../Gotchas/Research/Recipes/Authoring/SweepTwistAndThinEdits.md), [planar surface boundary](../../../../Gotchas/Research/Recipes/Authoring/PlanarSurfaceBoundaryEdit.md) and [split bodies](../../../../Gotchas/Research/Recipes/Authoring/SplitFeaturePreview.md).
+- The merged mirror was saved correctly, but the checker expected the reflection transform. The saved measurements pass with the corrected checker.
+- The second sketch of `surface-planar` snapped to the first. Its height is now 12 mm. This still needs a live run.
+
+`extrude-up-to`, `split-body` and `sweep-boss` went from qualified to partial, because no reader value follows `merge_result`, `consume_bodies` and `twist_deg` yet. These are now open reader gaps with saves to solve them.
+
+Quirks found here: [plane edits](../../../../Gotchas/Research/Recipes/Authoring/ConstraintPlaneEdits.md), [sweep twist](../../../../Gotchas/Research/Recipes/Authoring/SweepTwistAndThinEdits.md), [planar surface boundary](../../../../Gotchas/Research/Recipes/Authoring/PlanarSurfaceBoundaryEdit.md), [merged mirrors](../../../../Gotchas/Research/Recipes/Authoring/MirrorMergeTransform.md) and [split bodies](../../../../Gotchas/Research/Recipes/Authoring/SplitFeaturePreview.md).
