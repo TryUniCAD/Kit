@@ -12,7 +12,7 @@ import sys
 import time
 
 from CheckGapRepairLink import RECIPE, fixture, link_argv, progress, progress_argv
-from GapModelRepair import dispatch, settings
+from GapModelRepair import charge_recipe, dispatch, settings
 from GapProgress import AUTOMATION, atomic, hash_file, read
 from Processes import process_start, start_process, stop_orphan
 from RepairTickets import Publish, Read
