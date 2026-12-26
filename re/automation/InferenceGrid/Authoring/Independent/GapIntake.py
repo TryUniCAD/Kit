@@ -120,15 +120,15 @@ def named_files(path, raw):
     return [v for v in value if Path(v).is_absolute() and (v.endswith('.py') or Path(v).resolve().is_relative_to(ROOT))] if isinstance(value, list) and all(isinstance(v, str) for v in value) else []
 
 
-def retained(arguments):
-    """State every save a capture roster lists as the worker would read it, so a save that appears, changes or goes away is new work."""
+def retained(arguments, returned=None):
+    """State every save the command's rosters list, or only those of a returned roster, as the worker would read it, so a save that appears, changes or goes away is new work."""
     # The worker's own gate refuses reserved saves before any open. That module imports this one.
     from DecisionWorker import FAILURES, Captures
     named = {name: [Path(v) for flag, v in zip(arguments, arguments[1:]) if flag == name] for name in ('--captures', '--intake', '--exposure-store')}
     store, intake = (next(iter(named[name]), None) for name in ('--exposure-store', '--intake'))
     try:
-        gate = Captures(store, intake and intake.resolve(), named['--captures'])
-        return digest(gate.states())
+        gate = Captures(store, intake and intake.resolve(), [] if returned else named['--captures'], returned)
+        return digest(gate.states(given=bool(returned)))
     except FAILURES as error:
         return str(error)
 

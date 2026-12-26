@@ -12,6 +12,7 @@ import signal
 import subprocess
 import sys
 import time
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -249,6 +250,10 @@ def altered_controls(args, root):
     require(seeded['edits_of_other_features'] and seeded['missing'] == ['one driving edit']
             and not any('seed_width' in save['save'] for save in seeded['request']['saves']),
             'an edit of the seed sketch counted as an edit of the mirror: ' + json.dumps(seeded)[:600])
+    owned = SimpleNamespace(save=gate.save, measurement=lambda row: {'configured_case': {'options': {'program': {
+        'operation': {}, 'bindings': {'size': {'owner': row['owner']}}}}}})
+    edits = [{'recipe': 'one', 'file': 'one-solidworks-edit-size-2.SLDPRT', 'owner': owner} for owner in ('RecipeFeature', 'SeedFeature')]
+    require([DecisionWorker.driven(owned, row, None) for row in edits] == [True, False], 'one save took its edit owner from another save of that name')
     return recipe, len(trials)
 
 

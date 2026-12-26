@@ -42,10 +42,10 @@ class Changed(Exception):
 
 class Captures(Gate):
     """Admit training saves listed by a capture roster, next to the intake copies the inherited gate admits."""
-    def __init__(self, store, intake, rosters):
+    def __init__(self, store, intake, rosters, returned=None):
         super().__init__(store, intake)
-        self.rows, self.refused, self.pins, self.kept, self.sizes, self.frozen = {}, [], {}, {}, None, None
-        for path in rosters:
+        self.rows, self.refused, self.pins, self.kept, self.held, self.given, self.sizes, self.frozen = {}, [], {}, {}, {}, set(), None, None
+        for path in (*rosters, *([returned] if returned else [])):
             raw = path.read_bytes()
             self.pins[str(path)] = TypedStops.digest(raw)
             roster = json.loads(raw)
@@ -53,6 +53,8 @@ class Captures(Gate):
             for row in roster['roster']:
                 if row['scope'] in SCOPES:
                     self.rows.setdefault(row['recipe'], []).append(row)
+                    if path is returned:
+                        self.given.add(id(row))
         for recipe, rows in self.rows.items():
             rows.sort(key=lambda row: (row['role'], self.save(row), row['sha256']))
 
@@ -82,10 +84,10 @@ class Captures(Gate):
         return self.sizes
 
     def freeze(self):
-        """Fix what this gate decides for every listed save, and return the digest that is part of the job identity."""
-        states = self.states()
-        self.frozen = {tuple(state[:4]): state[4:] for state in states}
-        return digest(states)
+        """Fix what this gate decides for every listed save. Return one digest for the configured and one for the returned saves."""
+        states = self.states(), self.states(given=True)
+        self.frozen = {tuple(state[:4]): state[4:] for part in states for state in part}
+        return tuple(map(digest, states))
 
     def agree(self, row, place, found):
         """End the run when a save reads differently than before, even if its first state returns later."""
@@ -142,7 +144,22 @@ class Captures(Gate):
                 except FAILURES as error:
                     refused.append({'save': name, 'sha256': row['sha256'], 'reason': str(error)[:200]})
             self.kept[recipe] = sorted(kept), [row for row in refused if row['save'] not in kept]
+            self.held[recipe] = held
         return self.kept[recipe]
+
+    def driving(self, recipe, case):
+        """Return the retained save names with a verified part whose own program edits the target."""
+        kept, _ = self.retained(recipe)
+        found = set()
+        for row in self.rows.get(recipe, ()):
+            name = self.save(row)
+            if name in kept and name not in found and self.held[recipe].get(row['sha256'], name) == name and driven(self, row, case):
+                try:
+                    self.capture(row)
+                    found.add(name)
+                except FAILURES:
+                    continue
+        return found
 
     def author(self, pin):
         """Return the one recipe whose verified saves hold these bytes, or why none can be named."""
@@ -180,11 +197,13 @@ class Captures(Gate):
         self.agree(row, 1, authored is not None)
         return authored
 
-    def states(self):
-        """State what this gate gives a decision for every listed save. Verified bytes are already named by the roster hash."""
+    def states(self, given=False):
+        """State what this gate gives a decision for every configured or every returned save. Verified bytes are already named by the roster hash."""
         found = []
         for recipe, rows in sorted(self.rows.items()):
             for row in rows:
+                if (id(row) in self.given) is not given:
+                    continue
                 try:
                     self.capture(row)
                     refusal = None
@@ -214,6 +233,15 @@ def drives_target(save, case):
     if case is None or not save.startswith('edit-'):
         return False
     return case['options']['program']['bindings'].get(save.split('-')[1], {}).get('owner') == target_name(case)
+
+
+def driven(gate, row, case):
+    """The program recorded with this save decides. The catalogue counts only for a save that recorded none."""
+    save = gate.save(row)
+    authored = gate.measurement(row) if save.startswith('edit-') else None
+    if authored and 'program' in authored['configured_case'].get('options', {}):
+        case = authored['configured_case']
+    return drives_target(save, case)
 
 
 def find(value, wanted):
@@ -401,7 +429,7 @@ def compare(gate, recipes, limit):
         if found:
             records[recipe] = [item for _, item in found]
         case = program_of(recipe)
-        used[recipe] = [{'save': gate.save(row), 'role': row['role'], 'sha256': row['sha256'], 'drives_target': drives_target(gate.save(row), case)}
+        used[recipe] = [{'save': gate.save(row), 'role': row['role'], 'sha256': row['sha256'], 'drives_target': driven(gate, row, case)}
                         for row, _ in found]
     absent = [recipe for recipe in recipes if recipe not in records]
     edited = {recipe for recipe, rows in used.items() if any(row['drives_target'] for row in rows)}
@@ -466,15 +494,16 @@ def controls(gate, recipe, api):
     measured, pin = gate.measured(recipe)
     kind = native_type(measured, target_name(case)) or program['operation'].get('type')
     kept, refused = gate.retained(recipe)
+    driving = gate.driving(recipe, case)
     edits = [{'parameter': e['parameter'], 'value': e['value'], 'owner': program['bindings'].get(e['parameter'], {}).get('owner')}
              for e in program['edits']]
     variants = [v['name'] for v in program['variants']]
     result = {'recipe': recipe, 'native_type': kind, 'target': target_name(case), 'measurement_sha256': pin,
               'program': {'edits': edits, 'variants': variants}, 'retained_saves': kept, 'refused_saves': refused}
-    missing = [name for name, there in (('two baseline saves', set(BASELINES) <= set(kept)), ('one driving edit', any(drives_target(s, case) for s in kept)),
+    missing = [name for name, there in (('two baseline saves', set(BASELINES) <= set(kept)), ('one driving edit', driving),
                                         ('unit change', UNIT in kept)) if not there]
     result['missing'] = missing
-    result['edits_of_other_features'] = [s for s in kept if s.startswith('edit-') and not drives_target(s, case)]
+    result['edits_of_other_features'] = [s for s in kept if s.startswith('edit-') and s not in driving]
     if not missing:
         return dict(result, status='complete')
     states, changes, open_ = [{'save': name, 'change': None} for name in BASELINES], [], []
@@ -738,13 +767,15 @@ def markdown(report):
     return '\n'.join(lines + ['## Limits', '', LIMIT, ''])
 
 
-def named_for(gate):
+def named_for(gate, returned):
     """Require that the queue named this job for the command, files and saves that this run reads."""
-    saves, worker = gate.freeze(), os.environ.get('GAP_WORKER')
+    (saves, given), worker = gate.freeze(), os.environ.get('GAP_WORKER')
     if worker:
         command = json.loads(os.environ['GAP_COMMAND'])
         require(worker == digest([fingerprint(command, folders=False), dependencies(command, saves)]),
                 'the command, a file it reads or a retained save changed after this job was named')
+    if returned:
+        require(os.environ['GAP_RETURNED_PIN'] == digest([gate.pins[str(returned)], given]), 'a returned save changed after this job was named')
 
 
 def execute(args, job, index, selection_path, ranking_path):
@@ -760,10 +791,12 @@ def execute(args, job, index, selection_path, ranking_path):
             and sorted(decision['sources']) == sorted(gap['sources']) and set(decision['usable_sources']) <= set(decision['sources']),
             'decision differs from ranking')
     require(ranking['reader_revision'] == args.reader_revision, 'reader revision differs from ranking')
-    basis = gap_identity(decision, ranking, selection.get('experiments'), worker=os.environ.get('GAP_WORKER') or None, rerun=os.environ.get('GAP_RERUN') or None)
-    require(job == 'gap-' + digest(basis), 'job identity does not match selected decision')
-    gate, refused = Captures(args.exposure_store, args.intake, args.captures), []
-    named_for(gate)
+    returned = Path(os.environ['GAP_RETURNED']) if os.environ.get('GAP_RETURNED') else None
+    basis = gap_identity(decision, ranking, selection.get('experiments'), worker=os.environ.get('GAP_WORKER') or None, rerun=os.environ.get('GAP_RERUN') or None,
+                         returned=os.environ.get('GAP_RETURNED_PIN') or None)
+    require(job == 'gap-' + digest(basis) and bool(returned) == ('returned' in basis), 'job identity does not match selected decision')
+    gate, refused = Captures(args.exposure_store, args.intake, args.captures, returned), []
+    named_for(gate, returned)
     reader = {'root': str(args.reader_root), 'revision': args.reader_revision}
     CheckedReader(reader)
     sys.path.insert(0, str(args.reader_root / 'src'))
@@ -784,7 +817,7 @@ def execute(args, job, index, selection_path, ranking_path):
         (output / 'Decision.md').write_text(markdown(report), encoding='utf-8', newline='\n')
         CheckedReader(reader)
         require(selection_path.read_bytes() == selection_raw and ranking_path.read_bytes() == ranking_raw, 'selection or ranking changed during run')
-        named_for(Captures(args.exposure_store, args.intake, args.captures))
+        named_for(Captures(args.exposure_store, args.intake, args.captures, returned), returned)
         evidence = [{'path': str(final / name), 'sha256': Hash(output / name)} for name in ('Decision.json', 'Decision.md')]
     paths = {str(path): pin for pin, path, _, _ in records} | gate.pins
     evidence += [{'path': path, 'sha256': pin} for path, pin in sorted(paths.items())]
