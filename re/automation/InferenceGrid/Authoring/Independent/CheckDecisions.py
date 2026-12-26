@@ -305,7 +305,6 @@ def folders(args, root):
 
 def folder_contents(args):
     """Lights, history items, a new name, one changed field and one lost field must each count as stored content."""
-    sys.path.insert(0, str(args.reader_root / 'src'))
     import FolderRecords
     lights = {}
     for name in ('OneLights', 'TwoLights'):
@@ -396,6 +395,9 @@ def main():
     parser.add_argument('--captures', type=Path, action='append', required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    sys.path.insert(0, str(args.reader_root / 'src'))
+    import convert
+    require(Path(convert.__file__).resolve().is_relative_to(args.reader_root.resolve()), 'the pinned reader was not imported')
     root, args.intake = args.output.resolve(), args.intake.resolve(strict=True)
     root.mkdir(parents=True, exist_ok=False)
     chosen, lone = fixture(root, read(args.ranking), read(args.selection), args.intake)
