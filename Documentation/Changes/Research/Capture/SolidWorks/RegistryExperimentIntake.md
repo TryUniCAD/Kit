@@ -26,6 +26,7 @@ never raises it.
 - A request waits as a whole while the current run holds one of its recipes after a
   failure.
 - Requests are read again before each batch, so a withdrawn request starts no new one.
+  They are read once more after the wait for free memory, just before the charge.
 - A withdrawn request gets the state `withdrawn` and the number of cases it was charged
   for. The queue needs this number before it can give the rest of the budget away.
 - The learner does not evaluate these captures and no repair ticket is made for them.
