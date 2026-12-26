@@ -296,14 +296,25 @@ def shared(args):
     Publish(repairs / RECIPE / 'Ticket.json', ticket)
     probe = ('import sys,json;from pathlib import Path;import RepairDispatch as D;p=Path(sys.argv[1]);r=D.RecipeRuns(p);'
              'print(json.dumps([sorted(D.HeldRecipes(p,r,16)),r,D.STAGES]))')
-    def held(runs):
-        Publish(repairs / 'RecipeRuns.json', {RECIPE: runs})
+
+    def run():
         environment = dict(os.environ, PYTHONPATH=str(args.dispatcher.parent))
         result = subprocess.run([sys.executable, '-B', '-c', probe, str(repairs)], env=environment, capture_output=True, text=True, timeout=60)
         require(result.returncode == 0, result.stderr)
         return json.loads(result.stdout)
+
+    def held(runs):
+        Publish(repairs / 'RecipeRuns.json', {RECIPE: runs})
+        return run()
     stage = held(dict(stage=99, runs=0))[2].index('read')
     require(held(dict(stage=stage, runs=15))[0] == [RECIPE] and not held(dict(stage=stage, runs=14))[0], 'the registry dispatcher ignores gap repairs')
+    Publish(repairs / 'RecipeRuns.json', {})
+    Publish(repairs / 'GapRuns.json', {RECIPE: 16})
+    names, _, _ = run()
+    require(not names, 'a released recipe was held again for old gap runs')
+    Publish(repairs / 'RecipeRuns.json', {})
+    require(charge_recipe(case.registry, RECIPE, 1) and read(repairs / 'RecipeRuns.json')[RECIPE]['gap_runs'] == 16, 'a gap repair did not start a released recipe from zero')
+    Publish(repairs / 'GapRuns.json', {RECIPE: 1})
     names, runs, _ = held(dict(stage=stage - 1, runs=16))
     require(not names and runs[RECIPE] == dict(stage=stage, runs=0, gap_runs=1), 'a later stage did not renew the shared limit')
     return 'gap repairs and registry repairs share one limit of 16, and a later stage renews it for both'

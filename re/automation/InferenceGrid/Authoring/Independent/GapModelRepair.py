@@ -92,9 +92,13 @@ def charge_recipe(registry, recipe, amount):
                 raise
             time.sleep(.05)
     try:
-        row, gaps = Read(repairs / 'RecipeRuns.json', {}).get(recipe, {}), Read(repairs / 'GapRuns.json', {})
+        runs, gaps = Read(repairs / 'RecipeRuns.json', {}), Read(repairs / 'GapRuns.json', {})
         used = gaps.get(recipe, 0)
-        if amount > 0 and row.get('runs', 0) + used - row.get('gap_runs', 0) >= RECIPE_RUNS:
+        if recipe not in runs:
+            # An operator releases a recipe by removing its row, so a missing row starts from the runs counted now.
+            runs[recipe] = {'stage': None, 'runs': 0, 'gap_runs': used}
+            Publish(repairs / 'RecipeRuns.json', runs)
+        if amount > 0 and runs[recipe]['runs'] + used - runs[recipe].get('gap_runs', 0) >= RECIPE_RUNS:
             return False
         Publish(repairs / 'GapRuns.json', dict(gaps, **{recipe: max(0, used + amount)}))
         return True
@@ -189,7 +193,7 @@ def step(cfg):
                     if not sent and not wait:
                         wait = f"the budget of {cfg['max_calls']} model calls is used up"
                     continue
-                key = digest([job, summary, hash_file(cfg['reserved'])])
+                key = digest([job, summary, hash_file(cfg['reserved']), Read(registry / 'Repairs' / 'Classes.json', {})])
                 if not binding_path and key in refusals:
                     kept[key] = refusals[key]
                     row.update(status='not_eligible', reason=refusals[key])
