@@ -21,6 +21,9 @@ Just before a ticket is published, the link reads the registry records, the inve
 the sources and every reservation again. It refuses if any of them changed. An existing ticket
 faces the current reservations and owner holds each time it is handed to the dispatcher. A
 reservation that appears while a repair runs ends the repair, with the model below it.
+If a watched input changes and the ticket cannot be verified again, the supervisor stops
+the dispatcher and its model immediately. Even a temporary export failure holds that
+attempt. A later attempt must pass the current checks.
 
 The ticket does not contain the intake part, its name or its path. As before, it holds only
 registry captures whose hash belongs to the gap, in a folder outside the checkout.
@@ -43,6 +46,8 @@ On Windows, `CheckGapRepairLink.py` covers the accepted source and each refusal,
 junctions and symbolic links. Reservations, registry records and owner holds also change during an
 export and after it.
 `CheckGapModelRepair.py` sends an intake gap through the real dispatcher with a fake provider.
+The Windows `failed_proof` run stopped the model on an invalid reservation list and
+refused to start it again after the list was corrected to reserve the active recipe.
 
 A dry run on a copy of the live store, with a fake agent, proved the sources of all 25 gaps.
 

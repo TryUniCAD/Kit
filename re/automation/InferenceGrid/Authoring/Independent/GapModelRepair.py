@@ -143,21 +143,15 @@ def custody(cfg, gap, ranking, job):
 
     def stamps():
         return [(p.stat().st_size, p.stat().st_mtime_ns) if p.is_file() else None for p in named]
-    seen, after = stamps(), 0
+    seen = stamps()
 
     def check():
-        nonlocal seen, after
+        nonlocal seen
         found = stamps()
-        if found == seen or time.monotonic() < after:
-            return
-        try:
+        if found != seen:
+            # A failed proof must unwind dispatch and stop its process tree before any retry.
             link(cfg, 'export', job)
             seen = found
-        except Settled:
-            raise
-        except ValueError:
-            # The store or the output is changing, which says nothing about a reservation.
-            after = time.monotonic() + 30
     return check
 
 

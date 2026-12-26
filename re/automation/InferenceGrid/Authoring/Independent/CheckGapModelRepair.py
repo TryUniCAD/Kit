@@ -286,6 +286,23 @@ def stopped(args):
     return 'a stop marker ends the dispatcher and the model below it before the pass reports'
 
 
+def failed_proof(args):
+    case = Case(args, 'failed_proof', 'hang')
+    names = Path(case.policy['reserved'])
+    with ThreadPoolExecutor(1) as pool:
+        step = pool.submit(case.step)
+        until(lambda: case.count() == 1, 'the fake model did not start')
+        model = int(case.starts.read_text().split()[1])
+        Publish(names, [None])
+        try:
+            report, row = step.result(timeout=25)
+        finally:
+            Publish(names, [RECIPE])
+    require(process_start(model, live=True) is None and row['status'] == 'held' and 'invalid reserved list' in row['reason'], json.dumps(report))
+    require(case.step()[1]['status'] == 'not_eligible' and case.count() == 1, 'the held repair restarted on a reserved part')
+    return 'a failed export stops the running model without a grace period and a later reservation prevents redispatch'
+
+
 def withdrawn(args):
     case = Case(args, 'withdrawn', 'hang')
     names = Path(case.policy['reserved'])
@@ -456,7 +473,7 @@ def supervised(args):
 
 
 CASES = dict(success=success, supervised=supervised, unavailable=unavailable, rejected=rejected, killed=interrupted, blocked=blocked,
-             timeout=timeout, silent=silent, budget=budget, intake=intake, stopped=stopped, withdrawn=withdrawn, shared=shared)
+             timeout=timeout, silent=silent, budget=budget, intake=intake, stopped=stopped, withdrawn=withdrawn, failed_proof=failed_proof, shared=shared)
 
 
 def main():
