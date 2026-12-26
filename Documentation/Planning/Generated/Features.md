@@ -63,7 +63,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:three-point-center-rectangle | Three point center rectangle | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:parallelogram | Parallelogram | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:polygon | Polygon | Unmapped — check current claims |
-| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:circle | Circle | A08c-CircleDiameterPrecision, PR373 |
+| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:circle | Circle | A12c-SharedCircleWriter, A08c-CircleDiameterPrecision, PR373 |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:perimeter-circle | Perimeter circle | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:centerpoint-arc | Centerpoint arc | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:tangent-arc | Tangent arc | Unmapped — check current claims |

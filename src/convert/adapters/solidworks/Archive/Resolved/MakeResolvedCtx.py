@@ -18,6 +18,11 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedLayo
     KSavedSchemas,
     KSavedVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Written.WrittenLayouts import (
+    KWrittenLayouts,
+    KWrittenSchemas,
+    KWrittenVirtuals,
+)
 from convert.adapters.solidworks.Archive.Bodies.NewBodyUsage import NewBodyUsage
 from convert.adapters.solidworks.Archive.Maps.MapSnapshot import MapSnapshot
 from convert.adapters.solidworks.Archive.Resolved.FindModelRoot import FindModelRoot
@@ -57,12 +62,12 @@ def MakeResolvedCtx(
         )
     return BodyContext(
         VersionValue,
-        KResolvedLayouts | KSavedLayouts if ReadSource else KResolvedLayouts,
-        KResolvedVirtuals | KSavedVirtuals if ReadSource else KResolvedVirtuals,
+        KResolvedLayouts | KSavedLayouts if ReadSource else KWrittenLayouts,
+        (KResolvedVirtuals | (KSavedVirtuals if ReadSource else KWrittenVirtuals)),
         (
             KResolvedSchemas | KSavedSchemas | KSavedAuxTypes
             if ReadSource
-            else KResolvedSchemas
+            else KResolvedSchemas | KWrittenSchemas
         ),
         UsageValue,
         FlagsValue={**LinkContext, "resolved_saved_layout": int(ReadSource)},

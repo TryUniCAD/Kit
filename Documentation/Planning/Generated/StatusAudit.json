@@ -147,6 +147,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "A12c-SharedCircleWriter",
+      "Boundary": "One Front-plane circle boss with a fixed centre and a driving radius or diameter",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/records/CircleBossWriter2026.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:document:document-properties",
       "TaskId": "A08c-CutEmptyProps",
       "Boundary": "Empty owners on typed P04 cuts",

@@ -1127,6 +1127,17 @@ Related deliveries preserve narrower boundaries. The [absolute depth units fix](
 
 Recent independent writer evidence remains separately owned. The [Fusion snapshot generator](https://github.com/TryUniCAD/Kit/pull/318) generates snapshot geometry and ownership links from a fixed-cuboid request. Full saved-source writing remains open. The [combined SOLIDWORKS native witness](https://github.com/TryUniCAD/Kit/pull/319) records twelve healthy lifetimes across geometry and supported presentation. The [document precision native witness](https://github.com/TryUniCAD/Kit/pull/320) records four fresh controlled lifetimes. The [resaved renderer diagnostic](https://github.com/TryUniCAD/Kit/pull/321) identifies the appearance-allocator disagreement and preserves the strict reader refusals. The [generated appearance witness](https://github.com/TryUniCAD/Kit/pull/323) binds two appearance scalars through fresh Definition generation and independent readback. The [empty cut-list property owner](https://github.com/TryUniCAD/Kit/pull/324) binds a Boolean intent to a fresh typed property substream, with exact standalone comparisons. The [Fusion saved parameter handoff](https://github.com/TryUniCAD/Kit/pull/326) retains named bindings and expressions from both observed allocation families through source-free generation. The [Fusion saved camera roles](https://github.com/TryUniCAD/Kit/pull/327) records exact source-free named camera generation and retained limits. Native application verification remains open. The [P03 keyword-order fix](https://github.com/TryUniCAD/Kit/pull/330) corrects the strict design projection while retaining the other 31 members. The [Fusion empty configuration envelope](https://github.com/TryUniCAD/Kit/pull/331) preserves both empty member orders and explicit absence. The [SOLIDWORKS empty-owner composition](https://github.com/TryUniCAD/Kit/pull/332) combines the typed empty property and appearance scopes in one generated part. Whole-source, native appearance and public conversion qualification remain open.
 
+### A12c-SharedCircleWriter
+
+Stephen316 owns this task on `codex/solidworks-part-writer`, stacked on `codex/live-reader`.
+Scope: one Front-plane circle boss that uses the reader field definitions, and the [writer coverage table](SolidworksWriterCoverage.md).
+Dependencies: the live reader, the constructors of [PR #239](https://github.com/TryUniCAD/Kit/pull/239) and the measured part writer contract.
+No native resource is claimed. All checks are offline.
+Exit: two measured parts are reproduced exactly, a new size reads back with every parameter, and unsupported input is refused.
+Open: native measurement of the new size, reserved tests, other planes and directions, and writing a part again after a read.
+The [request file](../../../re/solidworks/measurements/2026/PartWriterRequests.json) lists the measurements.
+The live project item is not updated. This record is the only claim.
+
 ### Existing A12 evidence
 
 The [caller-supplied rectangular Boss candidate](../../Changes/Research/Writers/SolidWorks/Metadata/SolidWorksPortableBossCandidate.md) accepts a validated neutral document and explicit typed target state for the bounded Front/Right, signed blind-extrusion scope.

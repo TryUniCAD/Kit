@@ -451,6 +451,13 @@ Reversed candidates have no new native acceptance evidence while the CAD API is 
 [Reversed reader scope](../../Changes/Solidworks/Inspection/Parts/SolidworksReverseColdBoss.md)
 [Candidate preparation and limits](../../Changes/Solidworks/Construction/SolidworksReverseBossPreparation.md)
 
+The same constructor writes one circle boss on the Front Plane.
+The circle needs a fixed centre and one driving radius or diameter. The boss is forward and blind.
+Use the [circle receipt](../../../re/solidworks/measurements/2026/SdkCircleNative01.json) in the same option. It covers two exact parts.
+Read a generated circle part with `include_brep=False`.
+[Circle writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedCircleWriter.md)
+[What each other feature still needs](../Research/SolidworksWriterCoverage.md)
+
 The combined SDK adapter listing describes the reader for shared formats.
 Use `AdapterRegistry.writers()` after discovery for writer metadata.
 Use `kit formats --json` for the exact reader and writer aliases and extensions.

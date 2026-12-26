@@ -3,6 +3,7 @@
   "ObservedOn": "2026-12-23",
   "MainRevision": "218701b09e38ac8832d59273a0183dc17b3a5c55",
   "ScopeLinks": [
+    {"ScopeId": "sw:family:sketchconics:circle", "TaskId": "A12c-SharedCircleWriter", "Boundary": "One Front-plane circle boss with a fixed centre and a driving radius or diameter", "Stages": {"write": {"Status": "checking", "Evidence": "re/solidworks/records/CircleBossWriter2026.md", "Revision": ""}}},
     {"ScopeId": "sw:family:document:document-properties", "TaskId": "A08c-CutEmptyProps", "Boundary": "Empty owners on typed P04 cuts", "Stages": {"decode": {"Status": "checking", "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md", "Revision": ""}}},
     {
       "ScopeId": "sw:family:document:document-properties",
@@ -1091,6 +1092,7 @@
   ],
   "Schedules": [],
   "ExtraTasks": [
+    {"Id": "A12c-SharedCircleWriter", "Name": "Write a circle boss from the reader field definitions", "Status": "checking", "Owner": "Stephen316", "Agent": "SOLIDWORKS part writer worker", "Runner": "Local", "Area": "SOLIDWORKS", "Dependencies": ["A12"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/solidworks-part-writer", "DeliveryPR": "", "Exit": "Two measured parts are reproduced exactly, a new size reads back, and unsupported input is refused", "Blocker": "Depends on codex/live-reader. Native measurement of the new size is pending", "Evidence": "re/solidworks/records/CircleBossWriter2026.md"},
     {"DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/626", "Id": "A08c-CutEmptyProps", "Name": "Check empty property owners on centered cuts", "Status": "checking", "Owner": "Stephen316", "Agent": "Codex cut properties", "Runner": "Local Codex", "Area": "SOLIDWORKS", "Dependencies": ["B04-SW2026-SKETCH-PROPS"], "Source": "Documentation/Maintenance/ConversionBacklog.md", "Branch": "codex/cut-equation-empty-props", "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSDs-o", "Exit": "Prove P04 empty owners and refuse malformed streams", "Blocker": "Requires PR #619 and review", "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md"},
     {
       "Id": "B04-SW2026-SKETCH-PROPS",

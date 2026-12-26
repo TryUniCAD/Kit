@@ -56,20 +56,15 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "arcs",
                 "i32",
-                BodyValue=SavedBodyRules(
-                    (
-                        NativeField("Scalar", "flags", "u16"),
-                        NativeField(
-                            "Branch",
-                            "flags",
-                            BodyValue=(
-                                NativeField("Fail", "alternate sketch arc body"),
-                            ),
-                            ModeValue="NotEquals",
-                        ),
-                        NativeField("Embed", "arc", "sk.sgArc.FUN_4c585150"),
+                BodyValue=(
+                    NativeField("Scalar", "flags", "u16"),
+                    NativeField(
+                        "Branch",
+                        "flags",
+                        BodyValue=(NativeField("Fail", "alternate sketch arc body"),),
+                        ModeValue="NotEquals",
                     ),
-                    (NativeField("Fail", "alternate sgSketch arcs"),),
+                    NativeField("Embed", "arc", "sk.sgArc.FUN_4c585150"),
                 ),
                 CountValue="narcs",
                 ModeValue="Positive",
@@ -615,10 +610,7 @@ KSketchFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=SavedBodyRules(
-                    (NativeField("Scalar", "f18", "i32"),),
-                    (NativeField("Fail", "alternate sk.sgEntHandle.Serialize Branch"),),
-                ),
+                BodyValue=(NativeField("Scalar", "f18", "i32"),),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",
@@ -907,10 +899,7 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "val_g1",
                 "u16",
-                BodyValue=SavedBodyRules(
-                    (NativeField("Node", "d", "sgValG1Dim"),),
-                    (NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 val_g1"),),
-                ),
+                BodyValue=(NativeField("Node", "d", "sgValG1Dim"),),
                 CountValue="ng1",
             ),
             NativeField(

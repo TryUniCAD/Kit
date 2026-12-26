@@ -1,0 +1,155 @@
+{
+  "schema": "kit.sw2026.part-writer-measurement-requests.v1",
+  "state": "requested",
+  "executed": false,
+  "oracle": "SOLIDWORKS 2026 SP05.2 34.5.2.0604",
+  "generator": "re/tooling/sw2026/CheckCircleWriter.py",
+  "written_at": 1794974400,
+  "lifecycle": [
+    "healthy control before",
+    "fresh open with no errors",
+    "full rebuild",
+    "read feature tree, sketch, relations and driving sizes",
+    "mass, area, centre of mass and body count",
+    "edit sketch size, rebuild and measure",
+    "edit depth, rebuild and measure",
+    "save",
+    "reopen in a fresh process and measure",
+    "healthy control after"
+  ],
+  "generated_files": [
+    {
+      "id": "circle-gamma",
+      "priority": 1,
+      "part": "Kit circle offline gamma",
+      "destination": "C:\\KitSdkCandidates\\Kit circle offline gamma.SLDPRT",
+      "plane": "Front Plane",
+      "direction": "forward",
+      "centre_mm": [
+        -31.4,
+        12.65
+      ],
+      "diameter_mm": 14.3,
+      "depth_mm": 6.35,
+      "files": [
+        {
+          "compressor": "1.3.1",
+          "bytes": 8426,
+          "sha256": "9ca2395fa5f6007a5631ebffa0b929a8db5c8b27e388321e55924452fbdb1e72"
+        },
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9703,
+          "sha256": "d28f1ebbc88ba539d77055d875bf8ed2a83b3b6bd8055f30d44fad0738bbdbee"
+        }
+      ],
+      "reason": "First size that no native receipt covers"
+    },
+    {
+      "id": "circle-alpha-zlib-ng",
+      "priority": 2,
+      "part": "SDK circle radius alpha",
+      "files": [
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9691,
+          "sha256": "3546fcd4f58f123d03d713f62a2c01ee538de5f77b8c0e810888d694b3154b12"
+        }
+      ],
+      "reason": "Streams are measured. The zlib-ng file is not"
+    },
+    {
+      "id": "circle-beta-zlib-ng",
+      "priority": 2,
+      "part": "SDK circle diameter beta",
+      "files": [
+        {
+          "compressor": "1.3.1.zlib-ng",
+          "bytes": 9691,
+          "sha256": "1d23bd9094dafcbbb053671bdccd3843a7002a1dcc120095e52ea0a99af80c3f"
+        }
+      ],
+      "reason": "Streams are measured. The zlib-ng file is not"
+    },
+    {
+      "id": "reversed-line-boss",
+      "priority": 3,
+      "files": [],
+      "source": "re/solidworks/DecodedPromotion20261127/Preparation/Receipt.json",
+      "reason": "Six prepared files have no native result"
+    }
+  ],
+  "reserved_tests": [
+    {
+      "id": "circle-reserved",
+      "priority": 3,
+      "needs": "Two circle parts with sizes chosen by an independent author and hidden until the writer revision is frozen",
+      "vary": [
+        "centre quadrant",
+        "radius or diameter driver",
+        "depth above and below the radius"
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "id": "circle-top-reversed",
+      "priority": 3,
+      "needs": "Authored circle boss on the Top Plane, reversed, with a radius",
+      "pairs": [
+        "forward and reversed",
+        "Front, Top and Right Plane"
+      ],
+      "fields": [
+        "profile support reference",
+        "end direction",
+        "display text point",
+        "mass and centre of mass"
+      ]
+    },
+    {
+      "id": "ring-boss",
+      "priority": 4,
+      "needs": "Generated two-circle ring boss, after a file can be prepared",
+      "fields": [
+        "display leader and ratio values that differ by up to four units in the last place",
+        "contour order"
+      ]
+    },
+    {
+      "id": "line-arc-loop",
+      "priority": 4,
+      "needs": "One closed loop with three lines and one arc, then two arcs",
+      "pairs": [
+        "arc before and after the first line",
+        "clockwise and anticlockwise arc"
+      ],
+      "fields": [
+        "arc start, end and centre slots",
+        "handles between lines and arcs",
+        "tangent relation",
+        "mass and centre of mass"
+      ]
+    },
+    {
+      "id": "offset-plane",
+      "priority": 4,
+      "needs": "One offset plane from Front Plane with a sketch boss on it",
+      "pairs": [
+        "two offsets",
+        "positive and flipped"
+      ],
+      "fields": [
+        "plane identifiers",
+        "parent reference",
+        "display corners",
+        "driving distance owner"
+      ]
+    }
+  ],
+  "rules": [
+    "Do not use a vendor save as a template",
+    "Bind each result to the exact SHA-256",
+    "Discard the batch if a control fails"
+  ]
+}
