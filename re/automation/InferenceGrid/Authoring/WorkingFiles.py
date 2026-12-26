@@ -1133,14 +1133,20 @@ def PublishWorking(run, report, runner_revision, catalogue, summary=None):
         sys.path.append(str(Path(__file__).resolve().parent / "Independent"))
         CheckedReader(reader)
         try:
-            ranking = Rank(documents, errors, index.parent, reader["revision"], Hash)
+            ranking = Rank(documents, errors, index.parent, reader["revision"], Hash,
+                           report.get("reviewed_roster", {}).get("sha256"))
         except (ValueError, KeyError, TypeError, OSError, AttributeError, ImportError) as exc:
             errors["gap ranking"] = str(exc)[:280] or type(exc).__name__
             (run / "GapRanking.json").unlink(missing_ok=True)
             if summary is not None:
                 summary += "\n\nGap ranking held " + errors["gap ranking"]
         else:
-            Save(run / "GapRanking.json", ranking)
+            if "reviewed_roster" in report:
+                from ReviewedRead import current
+                with current(reader, report["reviewed_roster"]):
+                    Save(run / "GapRanking.json", ranking)
+            else:
+                Save(run / "GapRanking.json", ranking)
             report["gap_ranking"] = dict(artifact="GapRanking.json", sha256=Hash(run / "GapRanking.json"),
                 parts=len(ranking["parts"]), designs=ranking["designs"], unavailable=len(ranking["unavailable"]),
                 gaps=len(ranking["ranked"]), capture_authorized=False)

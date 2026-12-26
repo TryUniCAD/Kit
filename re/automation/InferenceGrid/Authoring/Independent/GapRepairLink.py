@@ -172,6 +172,9 @@ def reader_cause(ledger, row, item, ranked, reserved):
     reports = [e for e in result['evidence'] if Path(e['path']).name == 'ReaderStops.json']
     require(len(reports) == 1, 'finished report does not name a reader cause', Settled)
     report = read(reports[0]['path'])
+    require(report.get('reviewed_roster_sha256') == item['pins'].get('reviewed_roster_sha256'),
+            'investigation differs from the ranked rule roster')
+    require(report.get('probe_scope') != 'sdk_baseline_only', 'baseline probes cannot establish a reviewed reader cause', Settled)
     require(report.get('schema_version') == 1 and report.get('reader_revision') == item['pins']['reader_revision']
             and report.get('reader_edited') is False and report.get('capture_authorized') is False,
             'investigation report differs from the pinned offline reader')

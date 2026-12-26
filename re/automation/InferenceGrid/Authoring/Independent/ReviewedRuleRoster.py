@@ -54,7 +54,7 @@ def freeze(store_path, reader_root, reader_revision):
                     if witness is not None and witness != conditions:
                         selected, _ = store.lookup(family, witness, purpose='read', evidence_level='blind')
                         require(selected == identity, 'blind lookup selects another candidate for overlapping conditions')
-                rules.append(dict(entry, binding_sha256=binding_hash))
+                rules.append(dict(entry, binding_sha256=binding_hash, history_sha256=history_digest(store, identity)))
             except (ValueError, TypeError, KeyError, AttributeError, OSError, sqlite3.Error,
                     tarfile.TarError, OverflowError, RecursionError) as error:
                 held.append(dict(entry, reason=str(error) or type(error).__name__))
@@ -62,3 +62,22 @@ def freeze(store_path, reader_root, reader_revision):
         return dict(payload, sha256=sha(json.dumps(payload, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()))
     finally:
         store.db.close()
+
+
+def history_digest(store, identity):
+    from RuleGate import versions
+    evidence = {}
+    def include(key):
+        if key in evidence:
+            return
+        rule = store.object(key)
+        path, = store.db.execute('SELECT history FROM gates WHERE rule_id=?', (rule['rule_id'],)).fetchone()
+        history = versions(Path(path))
+        require(history, 'missing rule history')
+        verdicts = sorted(row[0] for row in store.db.execute('SELECT hash FROM verdicts WHERE knowledge_hash=?', (key,)))
+        require(history[-1].get('exchange') == store.object(verdicts[-1]), 'rule history changed')
+        evidence[key] = dict(verdicts=verdicts, history=history)
+        for dependency in rule.get('dependencies', []):
+            include(dependency['knowledge_sha256'])
+    include(identity)
+    return sha(json.dumps(evidence, sort_keys=True, separators=(',', ':'), allow_nan=False).encode())

@@ -38,6 +38,8 @@ def gap_identity(decision, ranking, experiments, phase=None, worker=None, rule_k
             'reader_revision': ranking['reader_revision'], 'rule_sha256': ranking.get('rule_sha256'),
             'sources': sorted(decision['sources']), 'experiment': digest((experiments or {}).get(recipe) or {}),
             'worker': worker, 'evidence': digest({k: decision.get(k) for k in ('stage', 'reason', 'owner', 'field', 'usable_sources')})}
+    if 'reviewed_roster_sha256' in ranking:
+        result['reviewed_roster_sha256'] = ranking['reviewed_roster_sha256']
     if phase == RULE and rule_key and rule_key.startswith('stage:'):
         result['rule_key'] = rule_key
     if rerun:
@@ -204,6 +206,23 @@ def inputs(config_path):
         raise ValueError('ranking lacks a reader revision')
     if 'intake' in cfg and revision != cfg['intake']['reader']['revision']:
         raise EmptyIntake('intake batch predates the configured reader')
+    reader = cfg.get('intake', {}).get('reader', {})
+    reviewed = {}
+    key = 'reviewed_roster_sha256'
+    if 'reviewed_rules' in reader:
+        from ReviewedRead import roster
+        try:
+            expected = roster(reader)['sha256']
+        except (OSError, sqlite3.Error, ValueError, KeyError, TypeError) as error:
+            raise EmptyIntake('reviewed rule roster unavailable') from error
+        state = GapIntake.settings(cfg['intake'])[1]
+        pointer = GapIntake.load(state / 'Current.json')
+        if (pointer.get('batch') != batch.name or
+                any(data.get(key) != expected for data in (ranking, selection, pointer))):
+            raise EmptyIntake('reviewed rule roster changed before gap work')
+        reviewed[key] = expected
+    elif key in ranking or key in selection:
+        raise EmptyIntake('reviewed rankings require the configured knowledge store')
     decisions, ranked = selection['decisions'], ranking['ranked']
     if len(decisions) != len(ranked):
         raise ValueError('selection and ranking lengths differ')
@@ -237,8 +256,8 @@ def inputs(config_path):
             seen.add(identity)
             items.append({'id': 'gap-' + identity, 'base': base, 'rank': index, 'gap': decision['gap'], 'recipe': decision.get('recipe'),
                           'decision': kind, 'next': following, 'snapshot': snapshot, 'identity': basis,
-                          'pins': {'ranking_sha256': ranking_hash, 'selection_sha256': selection_hash, 'reader_revision': revision}})
-    pin = {'selection': selection_hash, 'ranking': ranking_hash,
+                          'pins': {**reviewed, 'ranking_sha256': ranking_hash, 'selection_sha256': selection_hash, 'reader_revision': revision}})
+    pin = {**reviewed, 'selection': selection_hash, 'ranking': ranking_hash,
            'config': hash_file(config_path), 'reader_revision': revision}
     return cfg, paths, items, pin, config_path
 
@@ -589,11 +608,16 @@ def advance(config_path, checkpoint_dir=None):
     env = dict(os.environ, PYTHONUTF8='1', GAP_JOB=job, GAP_COMMAND=json.dumps(argv), GAP_INDEX=str(item['rank']), GAP_PHASE=item['identity']['phase'] or '', GAP_WORKER=item['identity']['worker'] or '', GAP_RULE_KEY=rule_key or '', GAP_RERUN=str(item['identity'].get('rerun') or ''),
                GAP_SELECTION=str(objects.path(pin['selection'])), GAP_RANKING=str(objects.path(pin['ranking'])),
                GAP_RESULT=str(result_path))
+    env.pop('GAP_REVIEWED_RULES', None)
+    if 'reviewed_roster_sha256' in pin:
+        env['GAP_REVIEWED_RULES'] = cfg['intake']['reader']['reviewed_rules']
     process = None
     gate = None
     started = None
     ended_by = None
     try:
+        if 'reviewed_roster_sha256' in pin and inputs(config_path)[3] != pin:
+            raise ValueError('reviewed inputs changed before launch')
         if paths['stop_marker'].exists():
             raise ValueError('stop marker appeared before worker launch')
         with (folder / 'worker.log').open('ab') as log:
@@ -647,7 +671,13 @@ def advance(config_path, checkpoint_dir=None):
     with Ledger(store) as ledger:
         ledger.db.execute("UPDATE gap_sessions SET phase='result',result=? WHERE job=?", (canonical(result), job))
     checkpoint(checkpoint_dir, 'result')
-    current_cfg, current_paths, current_items, current, _ = inputs(config_path)
+    try:
+        current_cfg, current_paths, current_items, current, _ = inputs(config_path)
+    except EmptyIntake:
+        with Ledger(store) as ledger:
+            session = ledger.db.execute('SELECT * FROM gap_sessions WHERE job=?', (job,)).fetchone()
+            settle(ledger, session, {})
+        raise
     with Ledger(store) as ledger:
         session = ledger.db.execute('SELECT * FROM gap_sessions WHERE job=?', (job,)).fetchone()
         settle(ledger, session, current)

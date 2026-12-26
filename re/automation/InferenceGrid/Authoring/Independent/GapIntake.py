@@ -365,6 +365,10 @@ def refresh(value, atomic):
             if fingerprint(value.get('rank_arguments', [])) != now['rank']:
                 raise IntakeHeld('a ranking input changed while it was used')
         check_reviewed(value['reader'], reviewed)
+        if reviewed:
+            for name in ('Ranking.json', 'Selection.json'):
+                if load((partial or batch) / name).get(ROSTER_PIN) != reviewed[ROSTER_PIN]:
+                    raise IntakeHeld('ranked batch differs from the current reviewed rule roster')
         if partial is not None:
             os.replace(partial, batch)
     except (IntakeHeld, OSError) as error:
