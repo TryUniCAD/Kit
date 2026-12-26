@@ -14,7 +14,7 @@ import time
 from GapProgress import AUTOMATION, atomic, hash_file, job_directory, read, reported
 from GapRepairLink import Intake
 from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
-from RepairTickets import Publish
+from RepairTickets import Publish, Read
 from TypedStops import PINNED, reservations
 
 HERE = Path(__file__).resolve().parent
@@ -302,19 +302,33 @@ def pinned_intake(home, revision, pin, source, repo, settings):
         else:
             raise ValueError('intake proof accepted: ' + refusal)
 
-    check = home / 'late'
-    late = [*export[:-2], '--checkpoint-dir', str(check), *export[-2:]]
-    with subprocess.Popen(late, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as process:
-        until = time.monotonic() + 45
-        while not (check / 'ticket').exists() and process.poll() is None and time.monotonic() < until:
-            time.sleep(.05)
-        listing(root, {**accepted, 'canary.SLDPRT': pin})
-        (check / 'ticket.continue').touch()
-        _, err = process.communicate(timeout=45)
-    require(process.returncode != 0 and 'reserved source' in err and not (root / 'store' / 'gap-repairs' / job[:24]).exists(),
-            err or 'a source reserved during the export entered a ticket')
-    listing(root, accepted)
+    registry = Path(read(settings)['output'])
+    receipt = registry / 'Captures' / RECIPE / 'structure.json'
+    classes = registry / 'Repairs' / 'Classes.json'
+    recorded, ordinary = read(receipt), Read(classes, {})
+    target = root / 'store' / 'gap-repairs' / job[:24]
+    changes = [('reserved source', lambda: listing(root, {**accepted, 'canary.SLDPRT': pin}), lambda: listing(root, accepted)),
+               ('reserved list changed', lambda: Publish(names, ['parabola-focus-7', 'private-part']), lambda: Publish(names, ['parabola-focus-7'])),
+               ('registry evidence changed', lambda: Publish(receipt, dict(recorded, note='late')), lambda: Publish(receipt, recorded)),
+               ('held by its owner', lambda: Publish(classes, dict(ordinary, owner_holds={RECIPE: {}})), lambda: Publish(classes, ordinary))]
+    for number, (refusal, change, restore) in enumerate(changes):
+        check = home / f'late-{number}'
+        late = [*export[:-2], '--checkpoint-dir', str(check), *export[-2:]]
+        with subprocess.Popen(late, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as process:
+            until = time.monotonic() + 45
+            while not (check / 'ticket').exists() and process.poll() is None and time.monotonic() < until:
+                time.sleep(.05)
+            change()
+            (check / 'ticket.continue').touch()
+            _, err = process.communicate(timeout=45)
+        require(process.returncode != 0 and refusal in err and not target.exists(), err or 'a change during the export was missed: ' + refusal)
+        restore()
     binding = json.loads(run(export))
+    for refusal, change, restore in (changes[0], ('reserved source', *changes[1][1:]), ('reserved source', lambda: Publish(names, [RECIPE]), changes[1][2]), changes[3]):
+        change()
+        run(export, refusal)
+        restore()
+    require(json.loads(run(export)) == binding, 'an ended reservation changed the ticket')
     output = Path(binding['output'])
     texts = [p.read_text(encoding='utf-8') for p in output.rglob('*.json')]
     require(not any('private-part' in text or 'Reads-fixture' in text for text in texts), 'a ticket names the intake part or its copy')
@@ -442,7 +456,7 @@ def main(home, pinned):
         return config, bad
 
     linked = pinned_intake(home, revision, pin, source, repo, settings)
-    print('passed: pinned intake source accepted; reserved name, reserved hash, reserved bytes, unlisted, changed and late changed sources refused; '
+    print('passed: pinned intake source accepted; reserved name, reserved hash, reserved bytes, unlisted and changed sources refused; changes during an export or after it refused; '
           f'redirected by {linked}', flush=True)
     for name, checkout in (('moved', '/another/checkout/'), ('drive', 'D:\\another\\')):
         moved, moved_job = progress(home / name, revision, pin, checkout + source.relative_to(repo).as_posix())

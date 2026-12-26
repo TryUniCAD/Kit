@@ -17,7 +17,10 @@ A ranked source inside the intake state folder is accepted when all of these hol
 - Neither copy is redirected by a link, and the bytes of both match the hash.
 
 `ReaderStopWorker.py` already applied most of these rules, so the link uses the same gate.
-All sources, tracked or not, are now proven a second time before the ticket is published.
+Just before a ticket is published, the link reads the registry records, the investigation,
+the sources and every reservation again. It refuses if any of them changed. An existing ticket
+faces the current reservations and owner holds each time it is handed to the dispatcher. A
+reservation that appears while a repair runs ends the repair, with the model below it.
 
 The ticket does not contain the intake part, its name or its path. As before, it holds only
 registry captures whose hash belongs to the gap, in a folder outside the checkout.
@@ -37,7 +40,8 @@ that section accepts tracked files only.
 ## Verification
 
 On Windows, `CheckGapRepairLink.py` covers the accepted source and each refusal, with real
-junctions and symbolic links and a part that becomes reserved during an export.
+junctions and symbolic links. Reservations, registry records and owner holds also change during an
+export and after it.
 `CheckGapModelRepair.py` sends an intake gap through the real dispatcher with a fake provider.
 
 A dry run on a copy of the live store, with a fake agent, proved the sources of all 25 gaps.

@@ -17,6 +17,7 @@ from Processes import process_start, start_process, stop_orphan
 from RepairTickets import Publish, Read
 from RepairVerification import Git
 from Supervisor import Busy, lock
+from TypedStops import MANIFEST
 
 LINK = Path(__file__).resolve().with_name('GapRepairLink.py')
 FIELDS = {'gap_config', 'registry_config', 'repo', 'worktrees', 'dispatcher', 'agent_command', 'reserved', 'max_calls'}
@@ -134,7 +135,34 @@ def calls(repairs, before, started):
     return sum(len(r['calls']) for r in records)
 
 
-def dispatch(cfg, binding, runs, stop_marker, log):
+def custody(cfg, gap, ranking, job):
+    """Return a check that proves the ticket again whenever a list of reserved parts has changed since this call."""
+    named = [Path(cfg['reserved']), MANIFEST, ranking]
+    if 'intake' in gap:
+        named.append(GapIntake.settings(gap['intake'])[1] / 'Current.json')
+
+    def stamps():
+        return [(p.stat().st_size, p.stat().st_mtime_ns) if p.is_file() else None for p in named]
+    seen, after = stamps(), 0
+
+    def check():
+        nonlocal seen, after
+        found = stamps()
+        if found == seen or time.monotonic() < after:
+            return
+        try:
+            link(cfg, 'export', job)
+            seen = found
+        except Settled:
+            raise
+        except ValueError:
+            # The store or the output is changing, which says nothing about a reservation.
+            after = time.monotonic() + 30
+    return check
+
+
+def dispatch(cfg, binding, runs, stop_marker, log, permitted):
+    permitted()
     state = Read(Path(binding['output']) / 'Repairs' / 'DispatchState.json', {}).get(binding['id'], 0)
     argv = [*cfg['dispatcher'], '--output', binding['output'], '--registry-config', binding['registry_config'], '--repo', cfg['repo'],
             '--worktrees', cfg['worktrees'], '--agents', '1', '--attempts', str(min(state + 1, ATTEMPTS)),
@@ -152,6 +180,7 @@ def dispatch(cfg, binding, runs, stop_marker, log):
         while process.poll() is None:
             if stop_marker.exists():
                 raise ValueError('the gap stop marker appeared during a repair')
+            permitted()
             time.sleep(.2)
     finally:
         # the model runs below the dispatcher, so the whole tree has to end before the charge is settled
@@ -214,6 +243,7 @@ def step(cfg):
                 if earlier != job:
                     claims[state] = job
                     atomic(claims_path, claims)
+                permitted = custody(cfg, gap, paths['ranking'], job)
                 try:
                     binding = link(cfg, 'export', job)
                 except ValueError as error:
@@ -224,13 +254,15 @@ def step(cfg):
                     continue
                 target = Path(binding['output'])
                 row['ticket'] = binding['id']
-                wait = hold(registry, targets, marker)
-                if wait:
-                    row.update(status='repair_pending', reason=wait)
-                    continue
                 own = own_runs(target, binding['recipe'])
                 if not charge_recipe(registry, binding['recipe'], 1):
                     row.update(status='held', reason=f"recipe {binding['recipe']} reached its limit of {RECIPE_RUNS} repair runs")
+                    continue
+                # The charge can wait for a lock, so the holds are read after it.
+                wait = hold(registry, [*targets, target], marker)
+                if wait:
+                    charge_recipe(registry, binding['recipe'], -1)
+                    row.update(status='repair_pending', reason=wait)
                     continue
                 usage = {p.name for p in (target / 'Repairs' / 'Usage').glob('*.json')}
                 charge = dict(job=job, started=time.time(), reserved=CALLS_PER_ATTEMPT, calls=None)
@@ -238,7 +270,7 @@ def step(cfg):
                 atomic(budget_path, budget)
                 sent = True
                 try:
-                    dispatch(cfg, binding, own + 1, marker, store / 'GapRepairDispatch.log')
+                    dispatch(cfg, binding, own + 1, marker, store / 'GapRepairDispatch.log', permitted)
                 except (OSError, ValueError, subprocess.SubprocessError) as error:
                     wait = str(error)
                     raise

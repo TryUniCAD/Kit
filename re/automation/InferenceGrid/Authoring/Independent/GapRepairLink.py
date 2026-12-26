@@ -41,6 +41,13 @@ def require(ok, reason, error=ValueError):
         raise error(reason)
 
 
+def reserved_now(path):
+    """Read every reservation again. Nothing keeps one between two proofs."""
+    names = read(path) if path else []
+    require(isinstance(names, list) and all(isinstance(n, str) and n for n in names), 'invalid reserved list')
+    return dict(reservations(), names=names)
+
+
 def forbidden(text, reserved):
     names = '|'.join(map(re.escape, reserved['names']))
     return bool(FORBIDDEN.search(text) or names and re.search(rf'(?<![a-z0-9])(?:{names})(?![a-z0-9])', text, re.I))
@@ -84,7 +91,9 @@ class Intake:
         require(hash_file(path) == pin, 'source hash changed: ' + path.name)
 
 
-def originals(repo, ranking, item, reserved, intake=None):
+def originals(args, paths, ranking, item, reserved):
+    # A new gate reads the reserved repository parts again for each proof.
+    repo, intake = args.repo, Intake(args.intake, paths['ranking'].parent.name) if args.intake else None
     hashes = item['identity']['sources']
     require(hashes, 'gap has no recorded sources')
     for pin in hashes:
@@ -278,21 +287,8 @@ def current_pin(args, output, item):
     return reader, revision
 
 
-def export(args, output, target, folder, ledger, item, all_items, paths, pins, reserved):
-    row = current_gap(ledger, item, all_items, paths, reserved)
-    reader, revision = current_pin(args, output, item)
-    binding_path = folder / 'repair-ticket.json'
-    previous = Read(binding_path)
-    if target.exists():
-        require(previous is not None, 'isolated repair output has no binding')
-        bound_ticket(target, previous, item, reader, revision)
-        return previous
-    job = item['id']
-    ranking = read(paths['ranking'])
-    ranked = ranking['ranked'][item['rank']]
-    require(set(ranked['usable_sources']) == set(item['identity']['sources']), 'gap contains reserved or unusable sources', Settled)
-    intake = Intake(args.intake, paths['ranking'].parent.name) if args.intake else None
-    originals(args.repo, ranking, item, reserved, intake)
+def ticket_evidence(args, output, ledger, row, item, ranked, reserved):
+    """Choose everything a ticket takes from the registry and the investigation, in a form that a second reading can be compared with."""
     summary = read(registry_file(output, output / 'Summary.json'))
     require(summary.get('state') in ('stopped', 'drained'), 'registry snapshot is not stopped or drained')
     owner = Sha(summary['revision'])
@@ -303,10 +299,53 @@ def export(args, output, target, folder, ledger, item, all_items, paths, pins, r
         message, report, hits = reader_cause(ledger, row, item, ranked, reserved)
     elif row['state'] == 'completed':
         ledger_result(ledger, row, reserved)
-    plan, raw, cases, role, tools, receipts = registry_recipe(output, item, hits, reserved)
-    recipe = plan.stem
+    chosen = registry_recipe(output, item, hits, reserved)
+    released(output, chosen[0].stem)
+    return owner, message, report, chosen
+
+
+def released(output, recipe):
     require(recipe not in Read(output / 'Repairs' / 'Classes.json', {}).get('owner_holds', {}),
             'registry recipe is held by its owner', Settled)
+
+
+def still_permitted(output, target, recipe, reserved):
+    """An existing ticket is handed out again before every attempt, so its captures face the reservations of that moment."""
+    require(not forbidden(recipe, reserved), 'reserved source', Settled)
+    for path in sorted((target / 'Captures' / recipe).glob('*.json')):
+        for archive in read(path)['archives']:
+            safe(archive['file'], archive['sha256'], reserved)
+            safe(Path(archive['path']).relative_to(target), archive['sha256'], reserved)
+    released(output, recipe)
+
+
+def export(args, output, target, folder, ledger, item, all_items, paths, pins, reserved):
+    binding_path = folder / 'repair-ticket.json'
+    previous = Read(binding_path)
+    data = paths['ranking'].read_bytes()
+    require(sha256(data).hexdigest() == item['pins']['ranking_sha256'], 'ranking changed after it was read')
+    ranking = json.loads(data)
+    ranked = ranking['ranked'][item['rank']]
+    require(set(ranked['usable_sources']) == set(item['identity']['sources']), 'gap contains reserved or unusable sources', Settled)
+    if target.exists():
+        require(previous is not None, 'isolated repair output has no binding')
+        # Reservations come first, so no passing state of the store or the output can hide one.
+        originals(args, paths, ranking, item, reserved)
+        still_permitted(output, target, previous['recipe'], reserved)
+        current_gap(ledger, item, all_items, paths, reserved)
+        reader, revision = current_pin(args, output, item)
+        bound_ticket(target, previous, item, reader, revision)
+        require(reserved_now(args.reserved) == reserved, 'reserved list changed before export')
+        return previous
+    row = current_gap(ledger, item, all_items, paths, reserved)
+    reader, revision = current_pin(args, output, item)
+    job = item['id']
+    originals(args, paths, ranking, item, reserved)
+    evidence = ticket_evidence(args, output, ledger, row, item, ranked, reserved)
+    # Copying the captures rewrites their paths, so the comparison needs the text from before.
+    proven = repr(evidence)
+    owner, message, report, (plan, raw, cases, role, tools, receipts) = evidence
+    recipe = plan.stem
     receipt = Path('Captures') / recipe / (role + '.json')
     ticket = dict(recipe=recipe, case=receipts[receipt]['case'], cases=cases, stage='read', native_stage=None,
                   status='rejected' if item['decision'] == 'repair_tool' else 'partial', message=message, traceback=None,
@@ -340,8 +379,11 @@ def export(args, output, target, folder, ledger, item, all_items, paths, pins, r
         checkpoint(args.checkpoint_dir, 'ticket')
         require(reported(args.config)[3] == pins and current_pin(args, output, item) == (reader, revision),
                 'gap snapshot changed before export')
-        originals(args.repo, ranking, item, reserved, intake)
-        current_gap(ledger, item, all_items, paths, reserved)
+        row = current_gap(ledger, item, all_items, paths, reserved)
+        require(repr(ticket_evidence(args, output, ledger, row, item, ranked, reserved)) == proven, 'registry evidence changed before export')
+        originals(args, paths, ranking, item, reserved)
+        # Last, because every proof above used these reservations.
+        require(reserved_now(args.reserved) == reserved, 'reserved list changed before export')
         Publish(binding_path, binding)
         for attempt in range(20):
             try:
@@ -448,6 +490,7 @@ def collect(args, output, target, folder, ledger, item, items, paths, pins, rese
             bound_ticket(target, binding, item, reader, revision)
             require(repair_outcome(repairs, binding, archives, args.attempts, idle=dispatch is not None) == outcome,
                     'dispatcher outcome changed during collection')
+            require(reserved_now(args.reserved) == reserved, 'reserved list changed during collection')
             Publish(folder / 'repair-result.json', result)
         return result
     finally:
@@ -473,15 +516,14 @@ def main():
     args = parser.parse_args()
     try:
         require(re.fullmatch(r'gap-[0-9a-f]{64}', args.job) and args.attempts > 0, 'invalid job id or attempt limit')
-        reserved = dict(reservations(), names=read(args.reserved) if args.reserved else [])
-        require(isinstance(reserved['names'], list) and all(isinstance(n, str) and n for n in reserved['names']), 'invalid reserved list')
+        reserved = reserved_now(args.reserved)
         registry = read(args.registry_config)
         output = Path(registry['output']).resolve()
         args.repo = args.repo.resolve(strict=True)
         cfg, paths, items, pins, _ = reported(args.config)
         args.intake = cfg.get('intake')
         item = next((i for i in items if i['id'] == args.job), None)
-        require(item is not None, 'gap job is stale or missing from the current ranking')
+        require(item is not None, 'gap job is stale or missing from the current ranking', Settled)
         require(item['decision'] in ('repair_tool', 'investigate_reader'), 'gap is held or not a reader repair decision')
         store = paths['store'].resolve(strict=True)
         target = store / 'gap-repairs' / args.job[:24]

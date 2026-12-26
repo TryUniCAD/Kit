@@ -286,6 +286,23 @@ def stopped(args):
     return 'a stop marker ends the dispatcher and the model below it before the pass reports'
 
 
+def withdrawn(args):
+    case = Case(args, 'withdrawn', 'hang')
+    names = Path(case.policy['reserved'])
+    with ThreadPoolExecutor(1) as pool:
+        step = pool.submit(case.step)
+        until(lambda: case.count() == 1, 'the fake model did not start')
+        model = int(case.starts.read_text().split()[1])
+        Publish(names, ['parabola-focus-7', 'another-recipe'])
+        time.sleep(15)
+        require(process_start(model, live=True), 'an unrelated reservation ended the repair')
+        Publish(names, ['parabola-focus-7', RECIPE])
+        report, row = step.result(timeout=120)
+    require(process_start(model, live=True) is None and row['status'] == 'held' and 'reserved source' in row['reason'], json.dumps(report))
+    require(case.step()[1]['status'] == 'not_eligible' and case.count() == 1, 'a reserved ticket was sent again')
+    return 'a source reserved during a repair ends the model, and its ticket is not sent again'
+
+
 def shared(args):
     case = Case(args, 'shared', 'reject')
     repairs = case.registry / 'Repairs'
@@ -352,7 +369,7 @@ def blocked(args):
     binding = json.loads(run(link_argv(case.settings, case.policy['repo'], case.gap, case.job, 'export')))
     usage.write_text('blocks every usage record')
     dispatch(settings(case.config), binding, 1,
-             case.gap.parent / 'stop.json', case.home / 'dispatch.log')
+             case.gap.parent / 'stop.json', case.home / 'dispatch.log', lambda: None)
     verified, = (case.target / 'Repairs/Attempts').glob('*/Verified.json')
     require(read(verified)['reader_changed'] and case.count() == 1, 'a failed usage record lost the repair')
     usage.unlink()
@@ -439,7 +456,7 @@ def supervised(args):
 
 
 CASES = dict(success=success, supervised=supervised, unavailable=unavailable, rejected=rejected, killed=interrupted, blocked=blocked,
-             timeout=timeout, silent=silent, budget=budget, intake=intake, stopped=stopped, shared=shared)
+             timeout=timeout, silent=silent, budget=budget, intake=intake, stopped=stopped, withdrawn=withdrawn, shared=shared)
 
 
 def main():
