@@ -6,6 +6,8 @@
 every gap open, authorizes no capture, claims no native acceptance and never calls
 a model.
 
+A fifth decision, `read_folder_record`, is described in [folder record outcome](FolderRecordOutcome.md).
+
 ## Behavior
 
 - `design_decision` compares the retained saves of every candidate recipe. It names
