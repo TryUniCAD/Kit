@@ -305,12 +305,31 @@ def repeats(ledger, item):
     return row[0] if row else 0
 
 
-def repeat_changed(ledger, items):
+CHANGED_INPUTS = 'selection, ranking, reader or settings changed during the attempt'
+
+
+def stale_reader(ledger, item, row):
+    if (item['decision'] != 'investigate_reader' or row['state'] != 'waiting_evidence'
+            or row['reason'] != 'result invalidated: ' + CHANGED_INPUTS):
+        return False
+    session = ledger.db.execute('SELECT phase, pin, result FROM gap_sessions WHERE job=?', (item['id'],)).fetchone()
+    if not session or session['phase'] not in ('settled', 'published') or not session['result']:
+        return False
+    old = json.loads(session['pin'])
+    expected = dict(job=item['id'], outcome='waiting_evidence', reason=row['reason'], evidence=[])
+    if json.loads(session['result']) != expected or old.get('reader_revision') != item['pins']['reader_revision']:
+        return False
+    return any(old[key] != item['pins'][key + '_sha256'] for key in ('selection', 'ranking'))
+
+
+def repeat_changed(ledger, items, workers):
     """Give a finished attempt a new, bounded one when the evidence it relied on has changed since."""
     changed = False
     for item in items:
-        row = ledger.db.execute("SELECT * FROM jobs WHERE id=? AND state='completed'", (item['id'],)).fetchone()
-        if row is None or repeats(ledger, item) >= RERUNS or intact(ledger, row):
+        row = ledger.db.execute("SELECT * FROM jobs WHERE id=?", (item['id'],)).fetchone()
+        if row is None or repeats(ledger, item) >= RERUNS:
+            continue
+        if not (item["decision"] in workers and stale_reader(ledger, item, row)) and (row['state'] != 'completed' or intact(ledger, row)):
             continue
         ledger.db.execute('INSERT INTO gap_reruns VALUES (?,1,1) ON CONFLICT(base) DO UPDATE SET count=count+1,repeats=repeats+1', (item['base'],))
         changed = True
@@ -378,7 +397,7 @@ def settle(ledger, session, pin):
     if result is not None:
         try:
             if json.loads(session['pin']) != pin:
-                raise ValueError('selection, ranking, reader or settings changed during the attempt')
+                raise ValueError(CHANGED_INPUTS)
             ledger.verify_object(pin['selection'])
             ledger.verify_object(pin['ranking'])
             verify_result(result, session['job'])
@@ -486,6 +505,13 @@ def status(store, items, workers, stop_marker, busy=None):
                     else:
                         entry['reason'] = f'completed evidence changed again after {RERUNS} repeats; inspect what changes it'
                     blocked.append(entry)
+            elif row and item['decision'] in workers and stale_reader(ledger, item, row):
+                if repeats(ledger, item) < RERUNS:
+                    entry['reason'] = 'ranking changed during reader investigation; the next wake retries it'
+                    repeat = repeat or entry
+                else:
+                    entry['reason'] = f'input changes exhausted {RERUNS} repeats; inspect the ranking'
+                blocked.append(entry)
             elif why:
                 entry['reason'] = why
                 blocked.append(entry)
@@ -580,7 +606,7 @@ def advance(config_path, checkpoint_dir=None):
     if busy or paths['stop_marker'].exists():
         return publish(store, items, cfg['workers'], paths['stop_marker'], busy)
     with Ledger(store) as ledger:
-        changed = repeat_changed(ledger, items)
+        changed = repeat_changed(ledger, items, cfg["workers"])
     if changed:
         items = inputs(config_path)[2]
         with Ledger(store) as ledger:
