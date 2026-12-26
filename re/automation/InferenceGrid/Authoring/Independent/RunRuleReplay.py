@@ -79,6 +79,35 @@ def neutral(spec, value):
             'unit': spec['document_unit'], 'value': value * spec['scale']}
 
 
+def apply_fields(rule, binding, source: Path, source_hash, document):
+    """Apply a reviewed read binding to a copy of the exact source's strict document."""
+    require(binding['purpose'] == 'read', 'write bindings are held: a read rule is not evidence for writing')
+    observed = observe(rule, binding['entry'], source)
+    position, step = owner(document, binding, observed)
+    part, = survey(rule['reader_root'], [[str(source.resolve()), source_hash]])
+    why = mismatch(rule['conditions'], part, step['attributes']['native_object_id'])
+    require(why is None, 'the rule does not cover this part: ' + str(why))
+    read_as = (document['source']['container_version'], document['metadata']['solidworks.part_text_properties']['archive_version'])
+    require([str(v) for v in read_as] == [str(part['container_version']), str(part['generation'])],
+            'the finished read states another container version or generation than its source')
+    rows, filled = [], copy.deepcopy(document)
+    for field, spec in sorted(binding['fields'].items()):
+        target = spec['target']
+        proof = observed[spec['provenance']]
+        if step['definition']['$type'] == 'ExtrusionFeature' and target == 'direction':
+            # PrincipalBossDirection already applies the source reversal. Native projection applies the neutral flag again.
+            require(proof.get('reversed') is False and step['definition'].get('reversed', False) is False,
+                    'ambiguous reversed extrusion direction binding')
+        value, existing = neutral(spec, observed[field]), step['definition'].get(target)
+        state = 'added' if existing is None else 'agrees' if SameValues(existing, value) else 'conflict'
+        if state == 'added':
+            filled['feature_timeline']['$tuple'][position]['definition'][target] = value
+        rows.append(dict(field=field, path=f"/feature_timeline/$tuple/{position}/definition/{target}", owner=step['id'],
+                         value=value, reader_value=existing, state=state, provenance=proof))
+    conflicts = [r['field'] for r in rows if r['state'] == 'conflict']
+    return filled, rows, conflicts
+
+
 def written(path):
     """True for the exact files a replay writes, at the exact depth it writes them."""
     parts = path.parts
@@ -116,24 +145,8 @@ def replay(args):
         require(sha256(document_raw).hexdigest() == entry['document'], 'finished document changed')
         document = json.loads(document_raw)
 
-        observed = observe(rule, binding['entry'], args.source)
+        filled, rows, conflicts = apply_fields(rule, binding, args.source, source_hash, document)
         sys.path.insert(0, str(Path(rule['reader_root']) / 'src'))
-        position, step = owner(document, binding, observed)
-        part, = survey(rule['reader_root'], [[str(args.source.resolve()), source_hash]])
-        why = mismatch(rule['conditions'], part, step['attributes']['native_object_id'])
-        require(why is None, 'the rule does not cover this part: ' + str(why))
-        read_as = (document['source']['container_version'], document['metadata']['solidworks.part_text_properties']['archive_version'])
-        require([str(v) for v in read_as] == [str(part['container_version']), str(part['generation'])],
-                'the finished read states another container version or generation than its source')
-        rows, filled = [], copy.deepcopy(document)
-        for field, spec in sorted(binding['fields'].items()):
-            value, existing = neutral(spec, observed[field]), step['definition'].get(spec['target'])
-            state = 'added' if existing is None else 'agrees' if SameValues(existing, value) else 'conflict'
-            if state == 'added':
-                filled['feature_timeline']['$tuple'][position]['definition'][spec['target']] = value
-            rows.append(dict(field=field, path=f"/feature_timeline/$tuple/{position}/definition/{spec['target']}", owner=step['id'],
-                             value=value, reader_value=existing, state=state, provenance=observed[spec['provenance']]))
-        conflicts = [r['field'] for r in rows if r['state'] == 'conflict']
 
         staging = args.output.with_name(args.output.name + '.partial')
         clear(staging)
