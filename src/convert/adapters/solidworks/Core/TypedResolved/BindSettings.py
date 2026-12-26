@@ -11,16 +11,15 @@ from convert.adapters.solidworks.Core.TypedResolved.NativeNodeId import NativeNo
 from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
 from interchange.Enums.EnumValues import ValueKind
 
+# each owner names its choice the field that stores it and every number that means on
+KChoiceFields = {
+    "moICE_c": ("MergeResult", "f128", (1,)),
+    "moMirrorSolid_c": ("MergeResult", "f9c0", (-1, 1)),
+    "moSplit_c": ("ConsumeBodies", "f918", (1,)),
+}
+
 # the first boss has no body to join so only later bosses and these owners hold a choice
-KSettingClasses = ("moICE_c", "moSplit_c", "moSweepCut_c", "moSweep_c")
-
-
-# a saved choice is either off or on and any other number is damage
-def ReadChoice(FieldsValue: Mapping[str, object], FieldName: str) -> int:
-    ChoiceValue = FieldsValue.get(FieldName)
-    if type(ChoiceValue) is not int or ChoiceValue not in (0, 1):
-        raise ValueError("a saved feature choice must be zero or one")
-    return ChoiceValue
+KSettingClasses = (*KChoiceFields, "moSweepCut_c", "moSweep_c")
 
 
 # the loader keeps the twist in radians and in turns so both copies must agree
@@ -39,7 +38,7 @@ def ReadTwist(FieldsValue: Mapping[str, object]) -> float:
     return Radians
 
 
-# each owner class stores one choice at the offset that its own loader reads
+# a choice is stored by the owner itself except for a boss whose end record holds it
 def ReadSetting(NodeValue: ArchiveNode, StreamName: str) -> FeatureSetting:
     ClassName, SourceValue = NodeValue.ClassValue.NameValue, NodeValue
     if ClassName == "moICE_c":
@@ -49,26 +48,20 @@ def ReadSetting(NodeValue: ArchiveNode, StreamName: str) -> FeatureSetting:
         "offset": SourceValue.StartOffset,
         "end": SourceValue.EndOffset,
     }
-    if ClassName == "moICE_c":
+    if ClassName not in KChoiceFields:
         return FeatureSetting(
             OwnerValue,
-            "MergeResult",
-            ReadChoice(SourceValue.FieldsValue, "f128"),
-            ValueKind.INTEGER,
+            "TwistAngle",
+            ReadTwist(SourceValue.FieldsValue),
+            ValueKind.ANGLE,
+            "rad",
         )
-    if ClassName == "moSplit_c":
-        return FeatureSetting(
-            OwnerValue,
-            "ConsumeBodies",
-            ReadChoice(SourceValue.FieldsValue, "f918"),
-            ValueKind.INTEGER,
-        )
+    NameValue, FieldName, OnValues = KChoiceFields[ClassName]
+    ChoiceValue = SourceValue.FieldsValue.get(FieldName)
+    if type(ChoiceValue) is not int or ChoiceValue not in (0, *OnValues):
+        raise ValueError("a saved feature choice must be off or on")
     return FeatureSetting(
-        OwnerValue,
-        "TwistAngle",
-        ReadTwist(SourceValue.FieldsValue),
-        ValueKind.ANGLE,
-        "rad",
+        OwnerValue, NameValue, int(ChoiceValue != 0), ValueKind.INTEGER
     )
 
 
