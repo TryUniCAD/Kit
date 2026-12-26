@@ -400,6 +400,7 @@ Use measured throughput, sample counts and the longest dependency chain to updat
 
 ## Related information
 
+- [SOLIDWORKS part automation plan](SolidWorksAutomation.md)
 - [Implementation steps and contributor progress](AutomationSteps.md)
 - [Parallel research sessions and Codex runners](ParallelSessions.md)
 - [Research automation agent instructions](../../../re/AGENTS.md)
