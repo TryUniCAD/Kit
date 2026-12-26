@@ -396,6 +396,15 @@ def returned(root, args, ok):
     require(len(runs(root)) == 6 and len(requests(root)) == 1, 'the answered gap was repeated')
     ok('good captures went back to their gap only; it was retried once with the training saves, and no reserved save was opened')
 
+    names = lambda: {item['gap'][0]: item['id'] for item in inputs(config)[2]}
+    first = names()
+    edited.write_bytes(b'other bytes')
+    other = names()
+    require([gap for gap in first if other[gap] != first[gap]] == ['1'], 'a changed returned save must rename the job of its own gap only')
+    edited.write_bytes(saved[edited])
+    require(names() == first, 'a restored returned save kept another name')
+    ok('a returned save that changed later renamed the job of its own gap only')
+
     path = next((root / 'queue/Returned').glob('*.json'))
     raw = path.read_bytes()
     write(path, dict(read(path), capture_tools='f' * 40))

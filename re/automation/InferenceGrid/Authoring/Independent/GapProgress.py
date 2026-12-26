@@ -22,7 +22,7 @@ import GapIntake
 
 OFFLINE = frozenset({'retained_controls', 'investigate_reader', 'repair_tool', 'identify_class',
                      'design_decision', 'missing_primitive', 'incomplete_controls', 'irrelevant_contrast',
-                     'retry_infrastructure'})
+                     'retry_infrastructure', 'read_folder_record'})
 # A frozen rule can be evaluated on retained evidence while the capture for the same gap still waits for its owner.
 RULE = 'offline_rule'
 CAPTURE = frozenset({'executable', 'exposure_held'})
