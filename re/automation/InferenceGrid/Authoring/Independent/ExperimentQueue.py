@@ -383,8 +383,15 @@ def advance(config_path, report, outcomes, checkpoint=None):
         if name in keep:
             continue
         path = registry / 'Experiments' / (name + '.json')
-        told = json.loads(content(path)) if path.is_file() else {}
-        used += told['charged'] if told.get('state') == 'withdrawn' else request['planned_captures']
+        planned = request['planned_captures']
+        try:
+            told = json.loads(content(path))
+        except (OSError, ValueError, UnicodeError):
+            told = None
+        charged = told.get('charged') if isinstance(told, dict) else None
+        valid = (isinstance(told, dict) and told.get('state') == 'withdrawn' and told.get('request') == name
+                 and type(charged) is int and 0 <= charged <= planned)
+        used += charged if valid else planned
     for row, evidence, basis in fresh:
         left, known = chosen['capture_budget'] - used, previous.get(row['root'], {})
         if known.get('basis') == row['basis'] and known.get('planned', 0) > left:
