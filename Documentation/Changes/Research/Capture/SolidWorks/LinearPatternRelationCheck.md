@@ -29,11 +29,14 @@ Offline replay of the retained registry copy:
 
 | Reader | `sk-linear-pattern` |
 | --- | --- |
-| Without decoded relations (`446cca2663`) | `partial`: "reader carries 0 of 3 native pattern relations" |
+| Without decoded relations (`bdc3710858`) | `partial`: "reader carries 0 of 3 native pattern relations" |
 | With decoded relations | `qualified`, 36 relations in the training and validation saves |
 
-With both changes, 199 recipes were replayed before and after. 71 are qualified and 66 were before. None is worse.
-`sk-circular-pattern`, `sk-rectangle-circles-independent` and `sk-rectangle-circles-lines` stay `partial`.
+With both changes, 194 recipes were replayed before and after. The reserved recipe and all revolve recipes were left out.
+67 are qualified and 62 were before. None is worse.
+
+One decoded value was changed at a time: a direction with two components, an empty direction, a third component of 0.5
+and a step that is 0.0001 mm too long. The check held each one.
 
 ## Limits
 
