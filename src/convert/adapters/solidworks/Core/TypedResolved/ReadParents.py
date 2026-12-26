@@ -3,6 +3,9 @@ from dataclasses import replace as Replace
 from functools import partial as PartialValue
 
 from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.EdgeIds import (
+    KSingleEdges,
+)
 from convert.adapters.solidworks.Archive.Counts.ReadCount import ReadCount
 from convert.adapters.solidworks.Archive.Maps.FindClass import FindClass
 from convert.adapters.solidworks.Archive.Maps.FindObject import FindObject
@@ -17,7 +20,10 @@ from convert.adapters.solidworks.Core.Native import NativeModel
 from convert.adapters.solidworks.Core.TypedResolved.NativeNodeId import NativeNodeId
 from convert.adapters.solidworks.Core.TypedResolved.NativeRecord import NativeRecord
 from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
-from convert.adapters.solidworks.Core.TypedResolved.ReadNativeLink import ReadNativeLink
+from convert.adapters.solidworks.Core.TypedResolved.ReadNativeLink import (
+    ReadNativeLink,
+    SavedNodes,
+)
 from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
 
 
@@ -67,18 +73,78 @@ def ReadParentSlots(DataValue: bytes, NameEnd: int) -> tuple[int, ...]:
     return ReadAliasList(Cursor)
 
 
+# an entity owner includes its creation stamp because topology IDs can be reused
+def EntityOwner(Record: object) -> tuple[int, int]:
+    Link = RequireNative(NativeRecord(Record).get("f10"), "moFR_c")
+    Identity = NativeRecord(Link.FieldsValue.get("f10"))
+    Owner, Stamp = Identity.get("f00"), Identity.get("f08")
+    if type(Owner) is not int or type(Stamp) is not int or Owner <= 0 or Stamp <= 0:
+        raise ValueError("sheet entity has no persistent owner identity")
+    return Owner, Stamp
+
+
+# a selected boundary edge must agree with the derived edge's source ordinal
+def BoundaryIdentity(Node: ArchiveNode) -> tuple[int, int, str, int] | None:
+    ClassValue = Node.ClassValue
+    Ordinal = Node.FieldsValue.get("f38")
+    if (
+        not isinstance(ClassValue, RuntimeClass)
+        or ClassValue.NameValue not in KSingleEdges
+        or type(Ordinal) is not int
+    ):
+        return None
+    Owner, Stamp = EntityOwner(Node.FieldsValue.get("f10"))
+    return Owner, Stamp, ClassValue.NameValue, Ordinal
+
+
+# only boundary edges reused by the consumer add construction dependencies to a sheet selection
+def SheetBoundarySources(Reader: GraphReader, End: int, Owner: int) -> tuple[int, ...]:
+    Wrappers = tuple(SavedNodes(Reader, End, "moConstSurfRef_w"))
+    if not Wrappers:
+        return ()
+    Derived: set[tuple[int, int, str, int]] = set()
+    for Edge in SavedNodes(Reader, End, "moDerivedEdgeIdRep_c"):
+        try:
+            if EntityOwner(Edge.FieldsValue.get("f10"))[0] != Owner:
+                continue
+            Source = RequireNative(NativeRecord(Edge.FieldsValue.get("f38")).get("f08"))
+            Identity = BoundaryIdentity(Source)
+            if Identity is not None:
+                Derived.add(Identity)
+        except ValueError:
+            continue
+    if not Derived:
+        return ()
+    Sources: dict[int, None] = {}
+    for Wrapper in Wrappers:
+        try:
+            Sheet = RequireNative(Wrapper.FieldsValue.get("f58"), "moCompSurfaceBody_c")
+            Face = RequireNative(Sheet.FieldsValue.get("f0"), "moFaceRef_c")
+            for Entry in NativeRows(Face.FieldsValue.get("f10")):
+                Entity = Entry.get("f08")
+                if Entity is None:
+                    continue
+                Identity = BoundaryIdentity(RequireNative(Entity))
+                if Identity is not None and Identity in Derived:
+                    Sources[Identity[0]] = None
+        except ValueError:
+            continue
+    return tuple(Sources)
+
+
 # archive slots must resolve to the same earlier named roots as the public feature timeline
 def ObserveConcept(
-    Candidates: Mapping[int, tuple[int, tuple[int, ...]]],
+    Candidates: Mapping[int, tuple[int, int, tuple[int, ...]]],
     FeatureIds: Mapping[int, int],
     Parents: dict[int, tuple[int, ...]],
+    BoundarySources: dict[int, tuple[int, ...]],
     Reader: GraphReader,
     NodeValue: ArchiveNode,
 ) -> None:
     Offset = Reader.Cursor.OffsetValue
     if Reader.NestingDepth != 1 or Offset not in Candidates:
         return
-    Owner, Slots = Candidates[Offset]
+    Owner, End, Slots = Candidates[Offset]
     TagValue, _ = ReadTag(Reader.Cursor.BytesValue, Offset)
     if (
         not isinstance(NodeValue.ClassValue, RuntimeClass)
@@ -88,6 +154,16 @@ def ObserveConcept(
         or FindClass(Reader.MapValue, TagValue.IndexValue)
         != RuntimeClass("moNodeName_c", 1)
     ):
+        return
+    if End > Offset:
+        Sources = tuple(
+            Source
+            for Source in SheetBoundarySources(Reader, End, Owner)
+            if Source in Parents
+        )
+        if Sources:
+            BoundarySources[Owner] = Sources
+    if not Slots:
         return
     Inputs = []
     for Slot in Slots:
@@ -114,9 +190,16 @@ def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeMode
     SpecializedIds = {Operation.object_id for Operation in Model.operations}
     SpecializedIds.update(Sketch.object_id for Sketch in Model.sketches)
     SpecializedIds.update(Plane.object_id for Plane in Model.planes)
+    SurfaceIds = {
+        Operation.object_id
+        for Operation in Model.operations
+        if Operation.kind == "surface"
+    }
+    OrdinaryIds = SpecializedIds - SurfaceIds
+    HasSheetRefs = any(b"moConstSurfRef_w" in Record.data for Record in Archive.records)
     Names = {Name.offset: Name for Name in Model.names}
     FeatureIds: dict[int, int] = {}
-    Candidates: dict[int, tuple[int, tuple[int, ...]]] = {}
+    Candidates: dict[int, tuple[int, int, tuple[int, ...]]] = {}
     for Feature in Model.features:
         Offset = Feature.native_offset
         NameValue = Names.get(Offset) if Offset is not None else None
@@ -127,29 +210,51 @@ def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeMode
         ):
             continue
         FeatureIds[Offset] = Feature.object_id
-        if Feature.object_id in SpecializedIds:
+        if Feature.object_id in OrdinaryIds:
             continue
         try:
             Slots = ReadParentSlots(Feature.data, NameValue.text_end - Offset)
         except ValueError:
-            continue
-        if Slots:
-            Candidates[Offset] = (Feature.object_id, Slots)
+            Slots = ()
+        End = (
+            Offset + len(Feature.data)
+            if HasSheetRefs and Feature.object_id not in SpecializedIds
+            else Offset
+        )
+        if Slots or End > Offset:
+            Candidates[Offset] = (Feature.object_id, End, Slots)
     if not Candidates:
         return Model
     Parents: dict[int, tuple[int, ...]] = {}
+    BoundarySources: dict[int, tuple[int, ...]] = {}
     try:
         ReadNativeLink(
             Archive,
             Model.active_configuration_id,
             ReadSource=None,
-            ObserveBody=PartialValue(ObserveConcept, Candidates, FeatureIds, Parents),
+            ObserveBody=PartialValue(
+                ObserveConcept, Candidates, FeatureIds, Parents, BoundarySources
+            ),
         )
     except BodyUnsupported:
         pass
     except (KeyError, TypeError, ValueError):
         return Model
-    if not Parents:
+    SketchSupports = {
+        Sketch.object_id: (
+            Sketch.support_plane_id if Sketch.FaceOwner is None else Sketch.FaceOwner
+        )
+        for Sketch in Model.sketches
+    }
+    for Owner, Sources in BoundarySources.items():
+        Inputs = list(Parents.get(Owner, ()))
+        for Source in Sources:
+            for Profile in Parents.get(Source, ()):
+                if Profile in SketchSupports:
+                    Inputs.extend((Profile, SketchSupports[Profile]))
+        if Inputs:
+            Parents[Owner] = tuple(dict.fromkeys(Inputs))
+    if not Parents.keys() - SpecializedIds:
         return Model
     return Replace(
         Model,
@@ -157,6 +262,7 @@ def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeMode
             (
                 Replace(Feature, ConceptParents=Parents[Feature.object_id])
                 if Feature.object_id in Parents
+                and Feature.object_id not in SpecializedIds
                 else Feature
             )
             for Feature in Model.features

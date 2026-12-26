@@ -1,17 +1,28 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 
 from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
 from convert.adapters.solidworks.Archive.Cmgr.ReadCmgrMut import ReadCmgrMut
 from convert.adapters.solidworks.Archive.Config.MakeLinkContext import MakeLinkContext
 from convert.adapters.solidworks.Archive.Config.ReadConfigMut import ReadConfigMut
 from convert.adapters.solidworks.Archive.Header.ReadNativeHeader import ReadHeaderGraph
+from convert.adapters.solidworks.Archive.Maps.ArchiveMaps import ArchiveMaps
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
+from convert.adapters.solidworks.Archive.Objects.ClassDescField import (
+    KClassDescWord,
+    KClassNameCodec,
+)
+from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
+from convert.adapters.solidworks.Archive.Reading.BinaryReader import BinaryReader
 from convert.adapters.solidworks.Archive.Reading.GraphReader import GraphReader
+from convert.adapters.solidworks.Archive.Reading.ReadGraphNode import ReadNodeMut
 from convert.adapters.solidworks.Archive.Resolved.ReadResolvedMut import ReadResolvedMut
+from convert.adapters.solidworks.Archive.Tags.ArchiveTag import ArchiveTag
+from convert.adapters.solidworks.Archive.Tags.EncodeTag import EncodeTag
 from convert.adapters.solidworks.Container.Archive import ContainerMo
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Container.Format import KitResolvedStream
 from convert.adapters.solidworks.Core.TypedResolved.NativeLink import NativeLink
+from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
 
 
 # public semantic reads must enter through the same proven configuration and resolved alias chain
@@ -56,3 +67,35 @@ def ReadNativeLink(
         ObserveBody=ObserveBody,
     )
     return NativeLink(ConfigValue, ResolvedValue, ConfigName, StreamName, SourceValue)
+
+
+# a nested selection can be recovered without consuming the enclosing feature body
+def SavedNodes(Reader: GraphReader, End: int, ClassName: str) -> Iterator[ArchiveNode]:
+    Cursor = Reader.Cursor
+    ClassValue = RuntimeClass(ClassName, 1)
+    Slot = Reader.MapValue.ClassLookup.get(ClassValue)
+    Name = ClassName.encode(KClassNameCodec)
+    Pattern = (
+        EncodeTag(ArchiveTag("ClassRef", Slot))
+        if Slot is not None
+        else EncodeTag(ArchiveTag("NewClass", None))
+        + KClassDescWord.pack(ClassValue.SchemaValue)
+        + KClassDescWord.pack(len(Name))
+        + Name
+    )
+    Start = Cursor.OffsetValue
+    while (Offset := Cursor.BytesValue.find(Pattern, Start, End)) != -1:
+        Start = Offset + len(Pattern)
+        Seed = Reader.MapValue.Snapshot()
+        Probe = GraphReader(
+            BinaryReader(Cursor.BytesValue, Offset, End),
+            ArchiveMaps(Seed.CounterValue, Seed),
+            Reader.BodyReader,
+            Reader.NestingDepth,
+        )
+        try:
+            NodeValue = RequireNative(ReadNodeMut(Probe), ClassName)
+        except (KeyError, TypeError, ValueError):
+            continue
+        Start = Probe.Cursor.OffsetValue
+        yield NodeValue
