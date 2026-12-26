@@ -685,11 +685,13 @@ def Capture(db, scope, batch):
 
 
 # reader scalars normalized to recipe units by owner and name
-def Scalars(raw, typed=None):
+def Scalars(raw, typed=None, *, reading=None, references=None, reference_choices=()):
     from InferenceGrid.Authoring.Independent.TypedScalars import NormalizeScalar
     from convert import open_document
     document = open_document(raw, source_format="solidworks.sldprt", strict=True,
                              include_brep=False, include_tessellation=False)
+    if reference_choices:
+        references.update(ReferenceRows(document, reading, reference_choices))
     if typed is not None:
         try:
             from InferenceGrid.Authoring.Independent.TypedScalars import TypedScalars
@@ -782,6 +784,72 @@ def Truth(recipe, reading):
             for row in bindings if row.get("name") in units and (units[row["name"]] == "choice" or row.get("driven_state") == 2)}
 
 
+def ReferenceRows(document, reading, choices):
+    bindings = reading.get("parameter_bindings")
+    if not isinstance(bindings, dict):
+        return {}
+    tree = reading.get("feature_tree", ())
+    by_name = {}
+    for feature in tree:
+        by_name.setdefault(feature["name"], []).append(feature)
+    timeline = document.FeatureTimeline
+    by_id = {}
+    native_ids = {}
+    for feature in timeline:
+        by_id.setdefault(feature.EntityId, []).append(feature)
+        native_ids.setdefault(feature.Attributes.get("native_object_id"), []).append(feature)
+
+    # Native readback and file metadata use different spellings for these feature types.
+    aliases = {"ProfileFeature": "Sketch", "PlanarSurface": "Surface-Plane",
+               "3DProfileFeature": "3D Sketch", "RefPlane": "Plane"}
+
+    def feature_named(name):
+        matches = by_name.get(name, ())
+        Require(len(matches) == 1, "native feature name is missing or ambiguous: " + name)
+        return matches[0]
+
+    def identity(feature):
+        return feature["type"], feature["name"]
+
+    def decode(feature):
+        native_type, name = identity(feature)
+        matches = [step for step in timeline if step.EntityName == name
+                   and step.Attributes.get("native_type") == aliases.get(native_type, native_type)]
+        Require(len(matches) == 1, "decoded feature identity is missing or ambiguous: " + name)
+        step = matches[0]
+        native_id = step.Attributes.get("native_object_id")
+        Require(type(native_id) is int and len(native_ids[native_id]) == len(by_id[step.EntityId]) == 1,
+                "decoded native feature identity is missing or duplicated: " + name)
+        return step
+
+    def direct_parents(owner):
+        parents = owner["parents"]
+        Require(len(set(parents)) == len(parents), "duplicate native parent reference")
+        inherited = {name for parent in parents for name in feature_named(parent)["parents"]}
+        return tuple(identity(feature_named(name)) for name in parents if name not in inherited)
+
+    rows = {}
+    for name in choices:
+        binding = bindings.get(name, {})
+        owner_name = binding.get("owner")
+        if not isinstance(owner_name, str) or owner_name not in by_name:
+            continue
+        try:
+            owner = feature_named(owner_name)
+            expected = direct_parents(owner)
+        except (KeyError, ValueError):
+            continue
+        try:
+            decoded = decode(owner)
+            wanted = tuple(decode(feature_named(parent)).EntityId for _, parent in expected)
+            actual = decoded.InputFeatureIds
+            matches = len(set(actual)) == len(actual) and tuple(actual) == wanted
+        except (KeyError, ValueError):
+            matches = False
+        rows[name] = (identity(owner), expected, matches)
+    return rows
+
+
 # binding rows pair native truth with reader scalars for each authored file
 def CaptureOnly(report):
     case = report["case"]
@@ -790,7 +858,7 @@ def CaptureOnly(report):
     return case["recipe"] in KChamferStudyPairs or operation.get("capture_only") is True
 
 
-def Rows(report, snapshot, *, include_variants=False):
+def Rows(report, snapshot, *, include_variants=False, reference_choices=()):
     Require(not CaptureOnly(report), "capture-only study requires independent ownership evidence")
     rows = []
     reopened = report["measurements"]["observations"]["reopened_files"]
@@ -809,8 +877,11 @@ def Rows(report, snapshot, *, include_variants=False):
         raw = snapshot[id(report)][name]
         Require(sha256(raw).hexdigest() == archive["sha256"], "native archive changed")
         truth = Truth(report["case"]["recipe"], reopened[name])
-        typed = []
-        rows.append(dict(file=name, source=archive["sha256"], truth=truth, values=Scalars(raw, typed), typed=typed))
+        typed, references = [], {}
+        values = Scalars(raw, typed, reading=reopened[name], references=references,
+                         reference_choices=reference_choices)
+        rows.append(dict(file=name, source=archive["sha256"], truth=truth, values=values,
+                         typed=typed, references=references))
     Require(rows, "no authored files")
     return rows
 
@@ -820,12 +891,17 @@ def Close(left, right):
     return math.isclose(left, right, rel_tol=1e-9, abs_tol=1e-7)
 
 
+class NoScalarBinding(ValueError):
+    pass
+
+
 # a control binds only to the one scalar that tracks it in every training file
 def Bind(rows, name):
     Require(len({r["truth"][name] for r in rows}) >= 2, "control does not vary in training")
     keys = [k for k in rows[0]["values"]
             if all(k in r["values"] and Close(r["values"][k], r["truth"][name]) for r in rows)]
-    Require(keys, "no reader scalar tracks the control")
+    if not keys:
+        raise NoScalarBinding("no reader scalar tracks the control")
     Require(len(keys) == 1, "ambiguous reader scalars " + ",".join(keys))
     return keys[0]
 
@@ -838,10 +914,39 @@ def Validate(rows, name, key):
     return len(rows)
 
 
+def ReferenceField(training, validation, name):
+    observations = [row["references"].get(name) for row in training]
+    if not all(observations):
+        return None
+    owner = observations[0][0]
+    targets = {}
+    for row, (found_owner, parents, _) in zip(training, observations, strict=True):
+        if found_owner != owner or not parents:
+            return None
+        choice = row["truth"][name]
+        if targets.setdefault(choice, parents) != parents:
+            return None
+    if len(targets) < 2 or len(set(targets.values())) != len(targets):
+        return None
+    for row in training + validation:
+        observed = row["references"].get(name)
+        parents = targets.get(row["truth"][name])
+        Require(parents is not None and observed == (owner, parents, True),
+                "reader references differ from the native choice in " + row["file"])
+    return dict(status="qualified", key="/".join((*owner, "parents")), kind="reference",
+                training=len(training), validation=len(validation))
+
+
 # per field learning keeps partial progress visible
-def Field(training, validation, name):
+def Field(training, validation, name, unit):
     try:
-        key = Bind(training, name)
+        try:
+            key = Bind(training, name)
+        except NoScalarBinding:
+            reference = ReferenceField(training, validation, name) if unit == "choice" else None
+            if reference is not None:
+                return reference
+            raise
         return dict(status="qualified", key=key, training=len(training), validation=Validate(validation, name, key))
     except (ValueError, KeyError) as exc:
         return dict(status="held", reason=str(exc), traceback=traceback.format_exc())
@@ -871,10 +976,14 @@ def Learn(scope, recipe, reports, snapshot, roles=ROLES):
     rejected = {role: r["native_rejection"] for role, r in reports.items() if "native_rejection" in r}
     if rejected:
         return dict(status="held", stage="capture", reason=sorted(set(map(str, rejected.values())))[0], roles=rejected)
+    from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+    units = KRecipeBuilders[recipe]["units"]
+    choices = tuple(name for name, unit in units.items() if unit == "choice")
     try:
-        training_rows = {role: Rows(reports[role], snapshot) for role in roles[:len(roles) // 2]}
+        training_rows = {role: Rows(reports[role], snapshot, reference_choices=choices)
+                         for role in roles[:len(roles) // 2]}
         training = [row for group in training_rows.values() for row in group]
-        validation = [row for role in roles[len(roles) // 2:] for row in Rows(reports[role], snapshot)]
+        validation = [row for role in roles[len(roles) // 2:] for row in Rows(reports[role], snapshot, reference_choices=choices)]
     except (ValueError, KeyError, OSError) as exc:
         return dict(status="held", stage="read", reason=str(exc), traceback=traceback.format_exc())
     names = sorted(training[0]["truth"])
@@ -884,7 +993,7 @@ def Learn(scope, recipe, reports, snapshot, roles=ROLES):
             "inconsistent control roster across native saves")
     Require({row["source"] for row in training}.isdisjoint(row["source"] for row in validation),
             "validation overlaps a training archive")
-    fields = {name: Field(training, validation, name) for name in names}
+    fields = {name: Field(training, validation, name, units.get(name)) for name in names}
     measured = any("parameter_bindings" not in reading and "face_edit" not in reading
                    for report in reports.values()
                    for reading in report["measurements"]["observations"]["reopened_files"].values())
@@ -903,9 +1012,8 @@ def Learn(scope, recipe, reports, snapshot, roles=ROLES):
             return structure
     done = all(f["status"] == "qualified" for f in fields.values())
     if done:
-        from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
         for name, result in fields.items():
-            selector = Selector(training, validation, name, KRecipeBuilders[recipe]["units"].get(name))
+            selector = Selector(training, validation, name, units.get(name))
             if selector:
                 result["selector"] = selector
     contrast = {}
