@@ -2465,7 +2465,7 @@ def Parameters(
             AxisParameter(Feature, AxisName, AxisValue, Coordinate)
             for AxisName, AxisValue, Coordinate in AxisCoordinates(Feature)
         )
-        Parameters.extend(PointParameters(Feature))
+        Parameters.extend((*PointParameters(Feature), *SettingParams(Feature)))
         for Dimension, ParamId in ParamEntries(Feature.object_id, Feature.dimensions):
             NativeValue = (
                 Dimension.native_value
@@ -2581,6 +2581,29 @@ def PointParameters(Feature: NativeFeature) -> tuple[Param, ...]:
         )
         for Index, PointValue in enumerate(Feature.EnteredPoints.Metres, 1)
         for Component, Coordinate in zip("XYZ", PointValue, strict=True)
+    )
+
+
+# saved choices use their own key so that a dimension with the same name stays separate
+def SettingParams(Feature: NativeFeature) -> tuple[Param, ...]:
+    if Feature.Setting is None:
+        return ()
+    return (
+        Param(
+            id=ParamId(Feature.object_id, f"setting:{Feature.Setting.NameValue}"),
+            name=Feature.Setting.NameValue,
+            value=ParamValue(
+                Feature.Setting.Number,
+                Feature.Setting.KindValue,
+                Feature.Setting.UnitValue,
+            ),
+            role=ParamRole.DRIVING,
+            owner_id=FeatureId(Feature.object_id),
+            provenance=TypedProvenance(
+                Feature.Setting.Owner,
+                f"{Feature.object_id}:{Feature.Setting.NameValue}",
+            ),
+        ),
     )
 
 
@@ -4449,7 +4472,10 @@ def Timeline(
         ParamIds += tuple(
             ParamId(Feature.object_id, AxisName)
             for AxisName, _, _ in AxisCoordinates(Feature)
-        ) + tuple(PointValue.id for PointValue in PointParameters(Feature))
+        ) + tuple(
+            ParamItem.id
+            for ParamItem in (*PointParameters(Feature), *SettingParams(Feature))
+        )
         Attributes, OperationValue, Selected, PreviousOperation = TimelineStatus(
             Feature, Operation, SelectionIds, SketchById, PreviousOperation
         )
