@@ -199,7 +199,7 @@ from convert.adapters.solidworks.Core.TypedResolved.OriginOwner import (
     OriginOwner,
 )
 from convert.adapters.solidworks.Core.TypedResolved.ReadParents import (
-    WithConceptParents,
+    WithParents,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Sketches.WithSketchRefs import (
     WithSketchRefs,
@@ -2334,6 +2334,25 @@ def HasTwoBodyScope(ConfigData: bytes, Resolved: bytes, Generation: int | None) 
     return True
 
 
+# a requested configuration must resolve before the reader opens its saved lane
+def PartConfigId(Initial: NativeModel, InitialId: int, Requested: str | None) -> int:
+    if Requested is None:
+        return InitialId
+    Selected = next(
+        (
+            ItemValue.configuration_id
+            for ItemValue in Initial.configurations
+            if ItemValue.name == Requested
+        ),
+        None,
+    )
+    if Selected is None:
+        raise SldprtFormatError(
+            f"configuration {Requested!r} is unavailable; choices are {sorted((ItemValue.name for ItemValue in Initial.configurations))}"
+        )
+    return Selected
+
+
 # this definition exists because focused behavior needs one stable owner
 def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeModel:
     Keywords = Archive.require(KeywordsStream)
@@ -2352,21 +2371,7 @@ def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeMode
         configuration_id=InitialId,
         resolved_stream=InitialStream,
     )
-    SelectedId = InitialId
-    if Requested is not None:
-        Selected = next(
-            (
-                ItemValue.configuration_id
-                for ItemValue in Initial.configurations
-                if ItemValue.name == Requested
-            ),
-            None,
-        )
-        if Selected is None:
-            raise SldprtFormatError(
-                f"configuration {Requested!r} is unavailable; choices are {sorted((ItemValue.name for ItemValue in Initial.configurations))}"
-            )
-        SelectedId = Selected
+    SelectedId = PartConfigId(Initial, InitialId, Requested)
     if SelectedId not in Lanes:
         raise SldprtFormatError(
             f"native data for configuration {SelectedId} is unavailable; available lanes are {sorted(Lanes)}"
@@ -2409,7 +2414,7 @@ def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeMode
         ),
         Archive,
     )
-    Decoded = WithConceptParents(Decoded, Archive)
+    Decoded = WithParents(Decoded, Archive)
     if Decoded.cut_source is not None or not HasTwoBodyScope(
         ConfigData, Resolved, Generation
     ):

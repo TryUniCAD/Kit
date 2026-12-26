@@ -13,7 +13,7 @@ from convert.adapters.solidworks.Archive.Reading.GraphReader import GraphReader
 from convert.adapters.solidworks.Archive.Reading.ReadNativeText import ReadTextMut
 from convert.adapters.solidworks.Archive.Tags.ReadTag import ReadTag
 from convert.adapters.solidworks.Container.Container import SldprtArchive
-from convert.adapters.solidworks.Core.Native import NativeModel
+from convert.adapters.solidworks.Core.Native import NativeModel, NativeOperation
 from convert.adapters.solidworks.Core.TypedResolved.NativeNodeId import NativeNodeId
 from convert.adapters.solidworks.Core.TypedResolved.NativeRecord import NativeRecord
 from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
@@ -36,13 +36,13 @@ def ReadParents(NodeValue: ArchiveNode) -> tuple[ArchiveNode, ...]:
 
 
 # the common concept list can refer to earlier feature roots without reopening their bodies
-def ReadAliasList(Cursor: BinaryReader) -> tuple[int, ...]:
+def ReadAliasesMut(Cursor: BinaryReader) -> tuple[int, ...]:
     Count, Cursor.OffsetValue = ReadCount(
         Cursor.BytesValue, Cursor.OffsetValue, LimitValue=Cursor.LimitValue
     )
     if Count > (Cursor.GetRemaining() - 4) // 2:
         raise ValueError("truncated concept reference list")
-    Slots = []
+    Slots: list[int] = []
     for _ in range(Count):
         TagValue, Cursor.OffsetValue = ReadTag(
             Cursor.BytesValue, Cursor.OffsetValue, LimitValue=Cursor.LimitValue
@@ -50,25 +50,25 @@ def ReadAliasList(Cursor: BinaryReader) -> tuple[int, ...]:
         if TagValue.KindValue != "ObjectRef" or TagValue.IndexValue is None:
             raise ValueError("concept reference is not an existing object alias")
         Slots.append(TagValue.IndexValue)
-    Cursor.TakeBytes(4)
+    _ = Cursor.TakeBytes(4)
     return tuple(Slots)
 
 
 # the shared prefix precedes feature specific fields that may lack a typed body reader
 def ReadParentSlots(DataValue: bytes, NameEnd: int) -> tuple[int, ...]:
     Cursor = BinaryReader(DataValue, NameEnd)
-    Cursor.TakeBytes(16)
-    ReadTextMut(Cursor)
+    _ = Cursor.TakeBytes(16)
+    _ = ReadTextMut(Cursor)
     if Cursor.ReadUnsigned(4):
-        ReadAliasList(Cursor)
+        _ = ReadAliasesMut(Cursor)
     TagValue, Cursor.OffsetValue = ReadTag(DataValue, Cursor.OffsetValue)
     if TagValue.KindValue not in {"Null", "ObjectRef"}:
         return ()
-    return ReadAliasList(Cursor)
+    return ReadAliasesMut(Cursor)
 
 
 # archive slots must resolve to the same earlier named roots as the public feature timeline
-def ObserveConcept(
+def KeepConceptMut(
     Candidates: Mapping[int, tuple[int, tuple[int, ...]]],
     FeatureIds: Mapping[int, int],
     Parents: dict[int, tuple[int, ...]],
@@ -89,9 +89,9 @@ def ObserveConcept(
         != RuntimeClass("moNodeName_c", 1)
     ):
         return
-    Inputs = []
-    for Slot in Slots:
-        Parent = FindObject(Reader.MapValue, Slot)
+    Inputs: list[int] = []
+    for SlotValue in Slots:
+        Parent = FindObject(Reader.MapValue, SlotValue)
         if not isinstance(Parent, ArchiveNode) or Parent.EndOffset is None:
             return
         NameValue = Parent.FieldsValue.get("f18")
@@ -109,12 +109,28 @@ def ObserveConcept(
         Parents[Owner] = tuple(Inputs)
 
 
-# fallback timeline readers need authored dependencies alongside topology ownership
-def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
-    SpecializedIds = {Operation.object_id for Operation in Model.operations}
-    SpecializedIds.update(Sketch.object_id for Sketch in Model.sketches)
-    SpecializedIds.update(Plane.object_id for Plane in Model.planes)
-    Names = {Name.offset: Name for Name in Model.names}
+# surface operation records do not identify their profiles by timeline proximity
+def BindSurfParents(
+    Operation: NativeOperation,
+    Parents: Mapping[int, tuple[int, ...]],
+    SketchIds: set[int],
+) -> NativeOperation:
+    Inputs = Parents.get(Operation.object_id)
+    if Operation.kind != "surface" or Inputs is None:
+        return Operation
+    Sketches = [Parent for Parent in Inputs if Parent in SketchIds]
+    return Replace(
+        Operation,
+        dependencies=Inputs,
+        profile_id=Sketches[0] if len(Sketches) == 1 else None,
+    )
+
+
+# alias resolution needs stable feature identities at verified archive offsets
+def ParentRows(
+    Model: NativeModel, SpecializedIds: set[int]
+) -> tuple[dict[int, int], dict[int, tuple[int, tuple[int, ...]]]]:
+    Names = {ItemValue.offset: ItemValue for ItemValue in Model.names}
     FeatureIds: dict[int, int] = {}
     Candidates: dict[int, tuple[int, tuple[int, ...]]] = {}
     for Feature in Model.features:
@@ -135,15 +151,29 @@ def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeMode
             continue
         if Slots:
             Candidates[Offset] = (Feature.object_id, Slots)
+    return FeatureIds, Candidates
+
+
+# timeline readers need authored dependencies alongside topology ownership
+def WithParents(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
+    SketchIds = {Sketch.object_id for Sketch in Model.sketches}
+    SpecializedIds = {
+        Operation.object_id
+        for Operation in Model.operations
+        if Operation.kind != "surface"
+    }
+    SpecializedIds.update(SketchIds)
+    SpecializedIds.update(Plane.object_id for Plane in Model.planes)
+    FeatureIds, Candidates = ParentRows(Model, SpecializedIds)
     if not Candidates:
         return Model
     Parents: dict[int, tuple[int, ...]] = {}
     try:
-        ReadNativeLink(
+        _ = ReadNativeLink(
             Archive,
             Model.active_configuration_id,
             ReadSource=None,
-            ObserveBody=PartialValue(ObserveConcept, Candidates, FeatureIds, Parents),
+            ObserveBody=PartialValue(KeepConceptMut, Candidates, FeatureIds, Parents),
         )
     except BodyUnsupported:
         pass
@@ -153,6 +183,10 @@ def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeMode
         return Model
     return Replace(
         Model,
+        operations=tuple(
+            BindSurfParents(Operation, Parents, SketchIds)
+            for Operation in Model.operations
+        ),
         features=tuple(
             (
                 Replace(Feature, ConceptParents=Parents[Feature.object_id])
