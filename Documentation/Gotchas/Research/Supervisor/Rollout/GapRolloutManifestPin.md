@@ -14,4 +14,4 @@ A clear report therefore does not prove isolated repair manifest integrity.
 
 Verify the manifest and its referenced files separately before deployment or rollback.
 Keep the operator fence in place until the required evidence is complete.
-See the [preflight reference](../../../Reference/Research/GapRolloutPreflight.md).
+See the [preflight reference](../../../../Reference/Research/Supervisor/GapRolloutPreflight.md).
