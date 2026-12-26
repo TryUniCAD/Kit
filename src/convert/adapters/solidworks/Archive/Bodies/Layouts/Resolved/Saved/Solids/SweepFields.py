@@ -42,6 +42,10 @@ KSweepChoices = (
         ModeValue="Equals",
         MaskValue=2,
     ),
+)
+
+# scope thin wall and end sizes follow the path choices in the same embedded block
+KSweepSizes = (
     NativeField("Embed", "f820_98", "suObList"),
     NativeField("Embed", "f820_e0", "suObList"),
     NativeField("Scalar", "f820_230", "i32"),
@@ -96,6 +100,7 @@ KSweepFields = MappingProxyType(
         "moSweep_c": (
             NativeField("Base", "moBodyFeature_c"),
             *KSweepChoices,
+            *KSweepSizes,
             NativeField("Scalar", "fc0c", "i32"),
             NativeField("Scalar", "fc10", "u8"),
             NativeField("Scalar", "fc14", "u8"),
