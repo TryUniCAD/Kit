@@ -31,7 +31,7 @@ class IntakeHeld(ValueError):
 
 
 def settings(value):
-    if (not isinstance(value, dict) or not FIELDS <= value.keys() or value.keys() - FIELDS - {'rank_arguments', 'timeout_seconds'}
+    if (not isinstance(value, dict) or not FIELDS <= value.keys() or value.keys() - FIELDS - {'rank_arguments', 'timeout_seconds', 'blind_submissions'}
             or any(not isinstance(value[k], str) or not Path(value[k]).is_absolute() for k in ('folder', 'state'))
             or not isinstance(value['reader'], dict)
             or not {'root', 'revision'} <= value['reader'].keys()
@@ -42,6 +42,9 @@ def settings(value):
         directory = value['reader']['reviewed_rules']
         if not isinstance(directory, str) or not Path(directory).is_absolute():
             raise ValueError('intake reviewed rule store must be an absolute path')
+    if 'blind_submissions' in value:
+        from BlindSubmissions import validate
+        validate(value)
     extra, limit = value.get('rank_arguments', []), value.get('timeout_seconds', 3600)
     if not isinstance(extra, list) or any(not isinstance(x, str) for x in extra) or type(limit) is not int or not 1 <= limit <= 86400:
         raise ValueError('invalid intake rank arguments or timeout')
@@ -234,6 +237,10 @@ def load(path):
 def pending(value):
     """True when the folder content or a ranking input no longer matches the published batch."""
     _, state = settings(value)
+    if 'blind_submissions' in value:
+        from BlindSubmissions import next_row
+        if next_row(value):
+            return True
     now, last, failed = survey(value), load(state / 'Current.json'), load(state / 'Failure.json')
     if failed.get('key') == now['key'] and failed.get('attempts', 0) >= ATTEMPTS:
         return False

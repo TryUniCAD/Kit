@@ -533,6 +533,13 @@ def wake(config_path, checkpoint_dir=None):
                     return publish(store, items, cfg['workers'], marker, busy)
             if marker.exists():
                 return publish(store, items, raw['workers'], marker)
+            if 'blind_submissions' in raw['intake']:
+                from BlindSubmissions import process
+                process(config_path, raw, marker)
+                if marker.exists():
+                    return publish(store, items, raw['workers'], marker)
+                if read(config_path) != raw:
+                    raise ValueError('gap settings changed during blind submission')
             try:
                 batch = GapIntake.refresh(raw['intake'], atomic)
             except GapIntake.IntakeHeld as error:
