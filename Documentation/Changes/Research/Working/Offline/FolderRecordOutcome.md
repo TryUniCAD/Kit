@@ -61,6 +61,8 @@ of the gap configuration. Use the same arguments as
   three or four lights. The comparison reports each as stored content. In 14 corpus parts the body
   folders have 0 in field `f360`, not 1. Such a record is held.
 - All 18 gaps ran through `GapProgress.py`: 15 `completed`, 3 `waiting_evidence`.
+- Reader `bdc37108587331ab192e7eea07d06f5be0653eef` gives the same result for every folder record of the 32 parts. It was compared
+  directly. The queue refuses a reader that differs from the ranking, so a new ranking is needed first.
 - `CheckDecisions.py` queues four of these gaps, three without content and one with. It also changes a folder name, two fields
   and removes one field, and requires each change to be reported.
 
