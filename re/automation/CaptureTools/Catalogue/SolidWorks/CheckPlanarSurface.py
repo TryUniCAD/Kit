@@ -29,12 +29,12 @@ def CheckPlanarSurface(case, observed):
     if owner["type"]!="PlanarSurface" or ("AlternateProfile" if alternate else "SurfaceProfile") not in owner["parents"]:
         raise ValueError("planar surface profile parent differs")
     edges=[edge["endpoints_mm"] for edge in body["edges"] if edge["coedge_count"]==1]
-    for name, width, bounding in (("profile",case["parameters"]["width_mm"],not alternate),("alternate_profile",30,alternate)):
+    for name, width, height, bounding in (("profile",case["parameters"]["width_mm"],20,not alternate),("alternate_profile",30,12,alternate)):
         profile=body[name]; lines=profile["entities"]
         if (profile["fully_defined"] is not True or not Near(profile["width_mm"],width) or profile["width_driven_state"]!=2 or len(lines)!=4
                 or any(line["kind"]!="line" or line["construction"] is not False for line in lines)):
             raise ValueError("planar surface width driver or profile differs")
-        for first,last in (([0,0,0],[width,0,0]),([width,0,0],[width,20,0]),([width,20,0],[0,20,0]),([0,20,0],[0,0,0])):
+        for first,last in (([0,0,0],[width,0,0]),([width,0,0],[width,height,0]),([width,height,0],[0,height,0]),([0,height,0],[0,0,0])):
             def matches(ends):
                 return sum(len(pair)==2 and any(Vector(a,first) and Vector(b,last) for a,b in (pair,pair[::-1])) for pair in ends)
             if matches([[line["start_mm"],line["end_mm"]] for line in lines])!=1 or bounding and matches(edges)!=1:

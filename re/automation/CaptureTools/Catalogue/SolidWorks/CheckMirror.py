@@ -48,9 +48,11 @@ def CheckMirror(Program, Feature, Observed):
     for I in range(3):
         for J in range(3):
             if not isclose(sum(Matrix[I*3+K]*Matrix[J*3+K] for K in range(3)),1.0 if I==J else 0.0,rel_tol=1e-9,abs_tol=1e-9):raise ValueError("SOLIDWORKS mirror transform axes are not orthonormal")
+    # a merged result reports an identity transform so its measured body carries the proof of the reflection
+    Sign=1 if Merged else -1
     for Point in Corners:
         Actual=[Matrix[12]*sum(Point[J]*Matrix[J*3+I] for J in range(3))+Matrix[9+I]*1000 for I in range(3)]
-        if any(not MirrorNear(A,B) for A,B in zip(Actual,(-Point[0],Point[1],Point[2]),strict=True)):raise ValueError("SOLIDWORKS mirror transform is not reflection about YZ")
+        if any(not MirrorNear(A,B) for A,B in zip(Actual,(Sign*Point[0],Point[1],Point[2]),strict=True)):raise ValueError("SOLIDWORKS mirror transform differs from its merge choice")
     Bodies=Observed["mirror_bodies"]
     Spans={"SeedBody":(-Width,Width)} if Merged else {"SeedBody":(0.0,Width),"MirrorBody":(-Width,0.0)}
     if len(Bodies)!=len(Spans) or {Body["name"] for Body in Bodies}!=set(Spans):raise ValueError("SOLIDWORKS mirror result body identities differ")

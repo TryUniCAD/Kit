@@ -44,7 +44,8 @@ public sealed partial class SolidWorksCapture
     {
         var Profile=ProgramProfile(Document,Row("kind","rectangle","support","plane","origin_mm",new[]{0.0,0.0,0.0},
             "width_mm",NumberValue(MapValue(Program["profile"]),"width_mm"),"height_mm",20),"XY","SurfaceProfile",false);
-        ProgramProfile(Document,Row("kind","rectangle","support","plane","origin_mm",new[]{0.0,0.0,0.0},"width_mm",30,"height_mm",20),"XY","AlternateProfile",false);
+        // a corner that touches an edge of the first profile snaps to it and leaves the height dimension driven
+        ProgramProfile(Document,Row("kind","rectangle","support","plane","origin_mm",new[]{0.0,0.0,0.0},"width_mm",30,"height_mm",12),"XY","AlternateProfile",false);
         Check(NumberValue(MapValue(Program["operation"]),"boundary_choice").Equals(0),"Planar surface is built on its first profile");
         var Before=new HashSet<string>(Features(Document).Select(Item=>Item.Name)); Document.ClearSelection2(true);
         Check(Profile.Select2(false,1),"Select planar surface boundary sketch with mark one");
