@@ -16,11 +16,17 @@ HEADER = (rb"OpenAI Codex v[^\r\n]*\r?\n-+\r?\nworkdir: [^\r\n]*\r?\nmodel: (?P<
 MARKER = rb"repair provider \S+ \S+ requested (?P<requested>\S+)\r?\n"
 FIRST = re.compile(rb"(?:" + MARKER + rb")?" + HEADER)
 SWITCH = re.compile(rb"(?m)^" + MARKER + HEADER)
+COMPAT = re.compile(
+    rb"(?m)^" + MARKER + rb"OpenAI Codex vcompat-jsonl\r?\n--------\r?\nworkdir: withheld\r?\n"
+    rb"model: unknown(?:-fallback)?\r?\nprovider: unknown\r?\nreasoning effort: unknown\r?\n--------\r?\n"
+)
 REFUSED = re.compile(rb"usage limit|rate.limit|quota|out of credits|too many requests|capacity|unavailable|429|5.hour limit", re.I)
 START = re.compile(r"(?m)^(\S+Z) (?:([0-9a-f]{24}) (?:attempt (\d+) (?:failed: (.*)|(\S+) recipes=\S*)|(accepted) [0-9a-f]{40}.*))$")
 
 
 def Cost(model, tokens, prices):
+    if model in (UNKNOWN, "unknown-fallback"):
+        return UNKNOWN
     rate = ((prices or {}).get("models") or {}).get(model)
     if not rate or any(tokens[name] == UNKNOWN for name in ("input", "cached", "output")):
         return UNKNOWN
@@ -28,8 +34,90 @@ def Cost(model, tokens, prices):
             + tokens["output"] * rate["output"]) / 1_000_000
 
 
-# an agent can print older logs, so a second call counts only after a refusal by the first provider
 def Calls(raw, prices=None):
+    if COMPAT.match(raw):
+        return StructuredCalls(COMPAT.sub(b"", raw), prices)
+    first_line = raw.split(b"\n", 1)[0]
+    if Event(first_line).get("type") == "repair.attempt.started":
+        return StructuredCalls(raw, prices)
+    return LegacyCalls(raw, prices)
+
+
+def Event(line):
+    if not line.startswith(b"{"):
+        return {}
+    try:
+        event = json.loads(line)
+    except (ValueError, RecursionError):
+        return {}
+    return event if isinstance(event, dict) else {}
+
+
+def StructuredTokens(usage):
+    tokens = dict.fromkeys(TOKENS, UNKNOWN)
+    if isinstance(usage, dict):
+        for name, field in (("input", "input_tokens"), ("cached", "cached_input_tokens"), ("output", "output_tokens")):
+            value = usage.get(field)
+            if type(value) is int and 0 <= value <= 2**63 - 1:
+                tokens[name] = value
+    inputs, cached, outputs = (tokens[name] for name in ("input", "cached", "output"))
+    if cached != UNKNOWN and (inputs == UNKNOWN or cached > inputs):
+        tokens["cached"] = UNKNOWN
+    if inputs != UNKNOWN and outputs != UNKNOWN:
+        tokens["total"] = inputs + outputs
+    return tokens
+
+
+def StructuredCalls(raw, prices):
+    lines = iter(raw.splitlines())
+    start = Event(next(lines, b""))
+    calls = []
+    previous = None
+    selected_fields = ("requested_model", "selected_model", "selected_effort")
+    while start.get("type") == "repair.attempt.started":
+        attempt = start.get("attempt")
+        if type(attempt) is not int or attempt != (1 if previous is None else 2):
+            return UNKNOWN
+        if any(not isinstance(start.get(name), str) or not start[name] for name in selected_fields):
+            return UNKNOWN
+        if previous is not None and start["requested_model"] != calls[0]["requested_model"]:
+            return UNKNOWN
+
+        finish, completions = {}, []
+        for line in lines:
+            event = Event(line)
+            kind = event.get("type")
+            if kind == "repair.attempt.finished" and type(event.get("attempt")) is int and event["attempt"] == attempt:
+                finish = event
+                break
+            if kind == "repair.attempt.started" or kind == "repair.attempt.finished":
+                break
+            if kind == "turn.completed":
+                completions.append(event.get("usage"))
+
+        observed = {}
+        for name in ("model", "provider", "effort"):
+            value = start.get(f"observed_{name}")
+            observed[name] = value if isinstance(value, str) and value else UNKNOWN
+        model = observed["model"]
+        tokens = StructuredTokens(completions[0] if len(completions) == 1 else None)
+        calls.append(dict(**observed, **{name: start[name] for name in selected_fields}, level=LEVELS.get(model, UNKNOWN),
+                          tokens=tokens, cost=Cost(model, tokens, prices)))
+        if not finish or not isinstance(finish.get("outcome"), str) or not finish["outcome"]:
+            return UNKNOWN
+        if finish.get("outcome") != "provider unavailable" or attempt == 2:
+            break
+        line = next(lines, b"")
+        if line == b"provider switch refused: previous worktree has edits":
+            break
+        previous, start = attempt, Event(line)
+        if start.get("type") != "repair.attempt.started":
+            return UNKNOWN
+    return calls or UNKNOWN
+
+
+# an agent can print older logs, so a second call counts only after a refusal by the first provider
+def LegacyCalls(raw, prices):
     first = FIRST.match(raw)
     if not first:
         return UNKNOWN
