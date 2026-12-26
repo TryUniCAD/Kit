@@ -456,6 +456,10 @@ The circle needs a fixed centre and one driving radius or diameter. The boss is 
 Use the [circle receipt](../../../re/solidworks/measurements/2026/SdkCircleNative01.json) in the same option. It covers two exact parts.
 Read a generated circle part with `include_brep=False`.
 [Circle writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedCircleWriter.md)
+
+It also writes one free ellipse boss on the Front Plane, forward and blind.
+Use the [ellipse receipt](../../../re/solidworks/measurements/2026/SdkColdEllipseReceipt01.json) in the same option. It covers two exact parts.
+[Ellipse writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedEllipseWriter.md)
 [What each other feature still needs](../Research/SolidworksWriterCoverage.md)
 
 The combined SDK adapter listing describes the reader for shared formats.

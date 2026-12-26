@@ -68,7 +68,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:centerpoint-arc | Centerpoint arc | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:tangent-arc | Tangent arc | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:three-point-arc | Three point arc | Unmapped — check current claims |
-| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:ellipse | Ellipse | Unmapped — check current claims |
+| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:ellipse | Ellipse | A12d-SharedPartFeatures |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:partial-ellipse | Partial ellipse | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:parabola | Parabola | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:conic | Conic | Unmapped — check current claims |

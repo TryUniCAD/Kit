@@ -30,9 +30,16 @@ def WriteResolMut(
     WriteSource: bool = False,
 ) -> tuple[bytes, ResolvedGraph]:
     ContextValue = MakeResolvedCtx(
-        VersionValue, SeedValue, LinkContext, UsageValue, ReadSource=WriteSource
+        VersionValue,
+        SeedValue,
+        LinkContext,
+        UsageValue,
+        ReadSource=WriteSource,
+        HasBodyMap=ExtraFields is not None,
     )
-    if ContextValue.FlagsValue["cmgr_f658"] != int(WriteSource):
+    if ContextValue.FlagsValue["cmgr_f658"] != int(
+        WriteSource or ExtraFields is not None
+    ):
         raise BodyUnsupported(
             "ordinary resolved graph has an unsupported manager suffix"
         )

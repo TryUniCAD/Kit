@@ -147,6 +147,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:sketchconics:ellipse",
+      "TaskId": "A12d-SharedPartFeatures",
+      "Boundary": "One free Front-plane full ellipse boss with a driving depth",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/records/EllipseBossWriter2026.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "A12c-SharedCircleWriter",
       "Boundary": "One Front-plane circle boss with a fixed centre and a driving radius or diameter",

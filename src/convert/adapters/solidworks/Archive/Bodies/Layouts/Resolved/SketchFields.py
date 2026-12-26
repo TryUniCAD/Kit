@@ -73,12 +73,9 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "ellipses",
                 "i32",
-                BodyValue=SavedBodyRules(
-                    (
-                        *KShapeFlagRules,
-                        NativeField("Embed", "ellipse", "sk.sgEllipse.Serialize"),
-                    ),
-                    (NativeField("Fail", "alternate sgSketch ellipses"),),
+                BodyValue=(
+                    *KShapeFlagRules,
+                    NativeField("Embed", "ellipse", "sk.sgEllipse.Serialize"),
                 ),
                 CountValue="nellipses",
                 ModeValue="Positive",

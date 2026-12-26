@@ -1,10 +1,10 @@
 from convert.adapters.base.ContractTypes import KTargetType
 from convert.adapters.base.WriteOptions import WriteOptions
-from convert.adapters.solidworks.Archive.Construction.Part.MakeBlindPart import (
-    MakeBlindPartFromPlan,
+from convert.adapters.solidworks.Archive.Construction.Part.MakePlannedPart import (
+    MakePlannedPart,
 )
-from convert.adapters.solidworks.Archive.Construction.Part.Neutral.BlindPlan import (
-    BlindPlan,
+from convert.adapters.solidworks.Archive.Construction.Part.Neutral.PartPlan import (
+    KPartPlan,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.PartBuildInput import (
     PartBuildInput,
@@ -21,7 +21,7 @@ from interchange.document.Models.DocumentModel import CadDocument
 def RunPartPrep(
     DocumentValue: CadDocument,
     TargetValue: KTargetType,
-    PlanValue: BlindPlan,
+    PlanValue: KPartPlan,
     RecipeValue: PartBuildInput,
     SettingsValue: WriteOptions,
 ) -> PartCandidate:
@@ -36,4 +36,4 @@ def RunPartPrep(
         TargetValue, SettingsValue, RecipeValue.OutputValue, PlanValue.NameValue
     )
     InputValue = BindPartIntent(DocumentValue, PlanValue, RecipeValue, OutputValue)
-    return MakeBlindPartFromPlan(DocumentValue, InputValue, PlanValue)
+    return MakePlannedPart(DocumentValue, InputValue, PlanValue)

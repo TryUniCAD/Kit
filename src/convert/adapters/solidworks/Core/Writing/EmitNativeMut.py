@@ -14,6 +14,18 @@ from convert.adapters.solidworks.Core.Writing.Circle.ReadCircMeas import ReadCir
 from convert.adapters.solidworks.Core.Writing.Circle.MatchCircMeas import MatchCircMeas
 from convert.adapters.solidworks.Core.Preparation.PrepareNative import PrepareNative
 from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import IsColdRead
+from convert.adapters.solidworks.Core.Writing.Measured.KnownReceipts import (
+    KKnownReceipts,
+)
+from convert.adapters.solidworks.Core.Writing.Measured.MatchKnownMeas import (
+    MatchKnownMeas,
+)
+from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasInput import (
+    ReadMeasInput,
+)
+from convert.adapters.solidworks.Core.Writing.Measured.ReceiptDigest import (
+    ReceiptDigest,
+)
 from convert.adapters.solidworks.Core.Writing.Measured.MatchPartMeas import (
     MatchPartMeas,
 )
@@ -29,9 +41,10 @@ def EmitNativeMut(
 ) -> WriteResult:
     SettingsValue = CheckPartOpts(OptionsValue)
     CircleValue = IsCirclePart(DocumentValue)
-    WrittenAt, Receipt = (
-        ReadCircMeas(SettingsValue) if CircleValue else ReadPartMeas(SettingsValue)
-    )
+    WrittenAt, Receipt = ReadMeasInput(SettingsValue)
+    ReportSha = ReceiptDigest(Receipt)
+    if ReportSha not in KKnownReceipts:
+        _ = ReadCircMeas(SettingsValue) if CircleValue else ReadPartMeas(SettingsValue)
     OutputPath = (
         FilePath(TargetValue).expanduser().resolve()
         if isinstance(TargetValue, (str, FilePath))
@@ -42,9 +55,13 @@ def EmitNativeMut(
     )
     Payload = Candidate.BytesValue
     Evidence = (
-        MatchCircMeas(Receipt, Candidate)
-        if CircleValue
-        else MatchPartMeas(Receipt, Payload)
+        MatchKnownMeas(ReportSha, Payload)
+        if ReportSha in KKnownReceipts
+        else (
+            MatchCircMeas(Receipt, Candidate)
+            if CircleValue
+            else MatchPartMeas(Receipt, Payload)
+        )
     )
     if OutputPath is not None:
         with OutputPath.open("wb" if SettingsValue.overwrite else "xb") as OutputFile:

@@ -49,13 +49,18 @@ def EmitPartStreams(
 ) -> tuple[dict[str, bytes], ConfigGraph, ResolvedGraph]:
     HeaderValue, TopHeader, ManagerHeader = HeadersValue
     ConfigBytes, ConfigValue = WriteConfigMut(SystemValue.RootValue, 19000, HeaderValue)
+    HasBodyMap = CastValue(int, SystemValue.ManagerValue.FieldsValue["f658"])
     ContextValue = {
         "model_compressed_stream": 1,
         "model_is_part": 1,
-        "cmgr_f658": CastValue(int, SystemValue.ManagerValue.FieldsValue["f658"]),
+        "cmgr_f658": HasBodyMap,
     }
     ResolvedBytes, ResolvedValue = WriteResolMut(
-        FeatureValues, None, 19000, ConfigValue.MapValue, ContextValue
+        FeatureValues,
+        {"n": 0, "fcd8": []} if HasBodyMap else None,
+        19000,
+        ConfigValue.MapValue,
+        ContextValue,
     )
     StreamsValue = {
         "Header2": WriteHeadGraph(TopHeader, 19000),

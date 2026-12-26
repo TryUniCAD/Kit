@@ -18,11 +18,16 @@ KWrittenClasses = (
     "moSkDimHandleRadial_c",
     "sgArcHandle",
     "sgCircleDim",
+    "sgEllipseHandle",
     "sgEntHandle",
 )
 
-# embedded sketch entities have a field row but no archive class of their own
-KWrittenRecords = ("sk.sgArc.FUN_4c585150",)
+# inline sketch entities and the body map have field rows but no archive class of their own
+KWrittenRecords = (
+    "moPartConfiguration_c.SerializeMBSMDataObjects",
+    "sk.sgArc.FUN_4c585150",
+    "sk.sgEllipse.Serialize",
+)
 
 # admitted rows extend the established writer table without replacing its measured definitions
 KWrittenLayouts = MappingProxyType(

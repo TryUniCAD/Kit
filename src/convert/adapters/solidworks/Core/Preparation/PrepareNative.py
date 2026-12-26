@@ -5,15 +5,9 @@ from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import (
     PartCandidate,
 )
-from convert.adapters.solidworks.Core.Preparation.Circle.IsCirclePart import (
-    IsCirclePart,
-)
-from convert.adapters.solidworks.Core.Preparation.Circle.PrepareCircle import (
-    PrepareCircle,
-)
 from convert.adapters.solidworks.Core.Preparation.CheckPartOpts import CheckPartOpts
 from convert.adapters.solidworks.Core.Preparation.MakePartRecipe import MakePartRecipe
-from convert.adapters.solidworks.Core.Preparation.PlanPartWrite import PlanPartWrite
+from convert.adapters.solidworks.Core.Preparation.PlanNative import PlanNative
 from convert.adapters.solidworks.Core.Preparation.RunPartPrep import RunPartPrep
 from convert.adapters.solidworks.Core.Preparation.Readback.CheckColdRead import (
     CheckColdRead,
@@ -42,14 +36,14 @@ def PrepareNative(
                 "unnamed native streams require an explicit final destination"
             )
         InputValue = ColdReadInput(DocumentValue, PureWindowsPath(FinalValue).stem)
-    if IsCirclePart(InputValue):
-        Candidate = PrepareCircle(InputValue, TargetValue, WrittenAt, SettingsValue)
-    else:
-        PlanValue = PlanPartWrite(InputValue)
-        RecipeValue = MakePartRecipe(PlanValue, WrittenAt)
-        Candidate = RunPartPrep(
-            InputValue, TargetValue, PlanValue, RecipeValue, SettingsValue
-        )
+    PlanValue = PlanNative(InputValue)
+    Candidate = RunPartPrep(
+        InputValue,
+        TargetValue,
+        PlanValue,
+        MakePartRecipe(PlanValue, WrittenAt),
+        SettingsValue,
+    )
     if IsReadback:
         CheckColdRead(DocumentValue, Candidate.BytesValue)
     return Candidate

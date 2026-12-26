@@ -33,7 +33,7 @@ The field lists on those branches are separate from the reader lists. Nobody has
 | Rank | Feature | Missing | Layout | Owner | Ids | Geometry | Native |
 | ---: | --- | ---: | --- | --- | --- | --- | --- |
 | 1 | Circle boss, Front Plane, forward, with a radius or diameter | 0 | [yes][written] | [yes][circle-doc] | [yes][circle-doc] | [yes][circle-receipt] | [yes][circle-receipt], two exact parts |
-| 2 | Full ellipse boss, Front Plane, forward | 0 | [yes][tools] | [yes][ellipse-doc] | [yes][ellipse-doc] | [yes][ellipse-doc] | [yes][ellipse-receipt], [#237] |
+| 2 | Full ellipse boss, Front Plane, forward | 0 | [yes][written] | [yes][ellipse-doc] | [yes][ellipse-doc] | [yes][ellipse-doc] | [yes][ellipse-receipt], two exact parts |
 | 3 | Rectangle with width and height sizes, and a depth equation | 0 | [yes][holes] | [yes][width-doc] | [yes][width-doc] | [yes][width-doc] | [yes][width-receipt], [#258] |
 | 4 | Through-all circular cut that selects one of two bodies | 0 | [yes][extrudes] | [yes][cut-doc] | [yes][cut-doc] | [yes][cut-doc] | [yes][cut-receipt], [#249] |
 | 5 | Edge chamfer with one or two distances | 0 | [yes][tools] | [yes][chamfer-doc] | [yes][chamfer-doc] | [yes][chamfer-doc] | [yes][chamfer-receipt], reserved cases passed, [#240] |
@@ -102,8 +102,8 @@ The measurements that are still needed are in the [request file](../../../re/sol
 [circle-doc]: ../../../re/solidworks/records/CircleBossWriter2026.md
 [circle-receipt]: ../../../re/solidworks/measurements/2026/SdkCircleNative01.json
 [circle-record]: https://github.com/TryUniCAD/Kit/blob/c0f28702d0/re/solidworks/records/SdkMeasuredCircleMain2026.md
-[ellipse-doc]: https://github.com/TryUniCAD/Kit/blob/4936ee2140/Documentation/Changes/Solidworks/Construction/SolidworksMeasuredEllipseBoss.md
-[ellipse-receipt]: https://github.com/TryUniCAD/Kit/blob/4936ee2140/re/solidworks/measurements/2026/SdkColdEllipseReceipt01.json
+[ellipse-doc]: ../../../re/solidworks/records/EllipseBossWriter2026.md
+[ellipse-receipt]: ../../../re/solidworks/measurements/2026/SdkColdEllipseReceipt01.json
 [width-doc]: https://github.com/TryUniCAD/Kit/blob/b5e1299c76/re/solidworks/records/MeasuredWidthDepthMain2026.md
 [width-receipt]: https://github.com/TryUniCAD/Kit/blob/b5e1299c76/re/solidworks/measurements/2026/SdkWidthDepthPreparationNative01.json
 [cut-doc]: https://github.com/TryUniCAD/Kit/blob/856f8040b1/Documentation/Changes/Solidworks/Construction/SolidworksMeasuredSelectedStock.md
