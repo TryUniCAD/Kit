@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Rank gaps from a finished working run, choose experiments and compare with an earlier ranking."""
 from argparse import ArgumentParser
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -70,7 +71,14 @@ def Main():
         report = json.loads(raw)
         if report["state"] == "running":
             raise ValueError("the working run has not finished")
-        ranking = Rank(report["documents"], report["holds"], args.run / "Output", report["reader"]["revision"], Hash)
+        reader = report["reader"]
+        reviewed = report.get("reviewed_roster") if "reviewed_rules" in reader else None
+        if "reviewed_rules" in reader:
+            from ReviewedRead import current, roster
+            if not isinstance(reviewed, dict) or roster(reader) != reviewed:
+                raise ValueError("reviewed rule roster changed since the working read")
+        pin = reviewed["sha256"] if reviewed is not None else None
+        ranking = Rank(report["documents"], report["holds"], args.run / "Output", reader["revision"], Hash, pin)
         if not ranking["parts"]:
             raise ValueError("no part evidence is available")
         exposure_requested = any((args.exposure_store, args.exposure_baseline, args.exposure_snapshot,
@@ -92,6 +100,8 @@ def Main():
         else:
             hold = None if args.exposure_unchecked else "exposure history was not supplied"
         selection = Select(ranking, catalogue, reserved, exposure_hold=hold)
+        if pin is not None:
+            selection["reviewed_roster_sha256"] = pin
         selection["exposure"] = (history if history is not None else
                                  dict(status="not_checked", reason="executable cases require the owner's exposure check"))
         comparison = Compare(json.loads(args.baseline.read_bytes()), ranking) if args.baseline else None
@@ -116,7 +126,10 @@ def Main():
             Write(staging / "Comparison.json", comparison)
         text = Summary(ranking, selection, comparison)
         (staging / "Summary.txt").write_text(text, encoding="utf-8")
-        staging.rename(args.output)
+        with current(reader, reviewed) if reviewed is not None else nullcontext():
+            if index.read_bytes() != raw:
+                raise ValueError("the working run changed during ranking")
+            staging.rename(args.output)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         parser.exit(1, "gap ranking refused: " + (str(error) or type(error).__name__) + "\n")
     print(text, end="")

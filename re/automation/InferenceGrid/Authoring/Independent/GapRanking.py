@@ -389,8 +389,21 @@ def ReadPart(path, entry, folder, revision, digest_file, identity_cache=None):
                               if not housekeeping(signature(s))))
 
 
-def Rank(documents, holds, output, revision, digest_file):
+def Rank(documents, holds, output, revision, digest_file, reviewed_roster_sha256=None):
     """Group facts by cause. Identical bytes count once and similar structures share one design."""
+    if reviewed_roster_sha256 is not None:
+        if not isinstance(reviewed_roster_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", reviewed_roster_sha256):
+            raise ValueError("invalid reviewed rule roster pin")
+        for path, entry in documents.items():
+            if not path.lower().endswith(".sldprt"):
+                continue
+            if type(entry.get("strict")) is not bool:
+                raise ValueError("part strict-read status is invalid")
+            if entry["strict"]:
+                receipt = entry.get("reviewed_read")
+                if (not isinstance(receipt, dict) or receipt.get("roster_sha256") != reviewed_roster_sha256
+                        or receipt.get("source_sha256") != entry.get("sha256")):
+                    raise ValueError("strict part reviewed read receipt does not match roster and source")
     parts, unavailable, paths, identity_cache = {}, {}, {}, {}
     for path, entry in sorted(documents.items(), key=lambda pair: (pair[1]["sha256"], pair[0])):
         if not path.lower().endswith(".sldprt"):
@@ -441,7 +454,7 @@ def Rank(documents, holds, output, revision, digest_file):
     order = {"exact_class": 0, "typed_owner": 1, "message_only": 2}
     ranked = sorted(groups.values(), key=lambda r: (CATEGORIES.index(r["category"]), r["stage"] == "retained_record_bytes", -r["designs"], -r["blocked"],
                                                     -r["files"], order[r["confidence"]], r["gap"]))
-    return dict(schema_version=1, scope="research_only", capture_authorized=False, native_acceptance="not_established",
+    result = dict(schema_version=1, scope="research_only", capture_authorized=False, native_acceptance="not_established",
                 reader_revision=revision, rule_sha256=sha256(b"".join(Path(p).read_bytes() for p in (__file__, Path(__file__).with_name("ClassIdentity.py"), AUTOMATION / "ReaderEvidence.py"))).hexdigest(),
                 parts={pin: dict(paths=sorted(paths[pin]), design=p["design"], strict=p["strict"],
                                  split=splits.get(pin, "unregistered"), coverage=p["coverage"], roster=p["roster"],
@@ -449,6 +462,9 @@ def Rank(documents, holds, output, revision, digest_file):
                                  gaps=sorted(g[:16] for g in p["gaps"]))
                        for pin, p in sorted(parts.items())},
                 designs=len({p["design"] for p in parts.values()}), unavailable=unavailable, ranked=ranked)
+    if reviewed_roster_sha256 is not None:
+        result["reviewed_roster_sha256"] = reviewed_roster_sha256
+    return result
 
 
 def Compare(before, after):
