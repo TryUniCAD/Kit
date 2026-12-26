@@ -216,17 +216,16 @@ def dispatch(cfg, binding, runs, stop_marker, log, permitted):
     require(process.returncode == 0, f'the repair dispatcher exited with {process.returncode}; inspect {log.name}')
 
 
-def unfinished_reader(store, job):
+def reader_state(store, job):
     """Only skip work on a positive observation. The exporter still owns admission."""
     try:
         db = sqlite3.connect((store / 'ledger.sqlite3').as_uri() + '?mode=ro', uri=True, timeout=0)
         try:
-            row = db.execute('SELECT state FROM jobs WHERE id=?', (job,)).fetchone()
-            return row is not None and row[0] != 'completed'
+            return db.execute('SELECT state, result FROM jobs WHERE id=?', (job,)).fetchone()
         finally:
             db.close()
     except sqlite3.Error:
-        return False
+        return None
 
 
 def step(cfg):
@@ -272,12 +271,15 @@ def step(cfg):
                         wait = f"the budget of {cfg['max_calls']} model calls is used up"
                     continue
                 key = digest([job, given])
-                if not binding_path and key in refusals:
+                if not binding_path and item['decision'] == 'investigate_reader':
+                    observed = reader_state(store, job)
+                    if observed and observed[0] != 'completed':
+                        row.update(status='waiting', reason='reader investigation has not finished')
+                        continue
+                    key = digest([job, given, observed[1]]) if observed and observed[1] else None
+                if not binding_path and key is not None and key in refusals:
                     kept[key] = refusals[key]
                     row.update(status='not_eligible', reason=refusals[key])
-                    continue
-                if not binding_path and item['decision'] == 'investigate_reader' and unfinished_reader(store, job):
-                    row.update(status='waiting', reason='reader investigation has not finished')
                     continue
                 if earlier != job:
                     claims[state] = job
@@ -287,7 +289,7 @@ def step(cfg):
                     binding = link(cfg, 'export', job)
                 except ValueError as error:
                     # Any other refusal can end without a new input, and a published ticket is never forgotten.
-                    if not binding_path and isinstance(error, Settled):
+                    if not binding_path and key is not None and isinstance(error, Settled):
                         kept[key] = str(error)
                     row.update(status='not_eligible', reason=str(error))
                     continue

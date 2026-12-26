@@ -13,10 +13,11 @@ import sys
 import time
 
 from CheckGapRepairLink import RECIPE, fixture, link_argv, listing, progress, progress_argv
-from GapModelRepair import charge_recipe, dispatch, settings
+from GapModelRepair import basis, charge_recipe, dispatch, settings
 from GapProgress import AUTOMATION, atomic, hash_file, read
 from Processes import process_start, start_process, stop_orphan
 from RepairTickets import Publish, Read
+from Records import digest
 
 HERE = Path(__file__).resolve().parent
 SELF = Path(__file__).resolve()
@@ -159,13 +160,19 @@ class Case:
 
 def reader_wait(args):
     case = Case(args, 'reader_wait', 'success', decision='investigate_reader')
+    gap = read(case.gap)
+    given = basis(case.policy, gap, Path(gap['ranking']), case.registry)
+    prior = {digest([case.job, given]): 'investigate_reader requires a finished report naming a reader cause'}
+    Publish(case.store / 'GapRepairs.json', dict(refusals=prior))
     report, row = case.step()
     require(row['status'] == 'waiting' and not report['refusals'] and case.count() == 0
             and not (case.store / 'GapRepairClaims.json').exists()
             and not (case.store / 'GapRepairBudget.json').exists(), json.dumps(report))
     run(progress_argv(case.gap, 'wake'))
+    require(basis(case.policy, gap, Path(gap['ranking']), case.registry) == given, 'fixture cache inputs changed')
+    Publish(case.store / 'GapRepairs.json', dict(refusals=prior))
     report, row = case.step()
-    require(row['status'] == 'repair_proposed_replay_needed' and case.count() == 1
+    require(row['status'] == 'repair_proposed_replay_needed' and case.count() == 1 and not report['refusals']
             and report['budget']['charged'] == 1, json.dumps(report))
     case.step()
     require(case.count() == 1, 'reader result dispatched twice')
