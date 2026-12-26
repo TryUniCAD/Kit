@@ -19,3 +19,9 @@ The smoke checked both trailing-control orders and verified that write verificat
 Nine cases held publication, including changed pins, reused or overlapping lifetimes, and measurement differences.
 The smoke blocked process launches, network calls, and COM imports inside the offline commands.
 Native acceptance remains pending.
+
+Each recorded exit must precede the next start strictly. ControlBefore must
+finish before EditControl starts. An additional Windows process smoke held
+a reopen starting exactly at the preceding exit. In the four-request
+workflow ControlAfter already finished before the reopen request was issued,
+so the five observations alone cannot demonstrate a control after that reopen.

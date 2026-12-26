@@ -145,15 +145,15 @@ def process_order(records):
         for role, identity in zip(PHASES, identities, strict=True)
     }
     ordered = sorted(intervals.values())
-    require(all(left[1] <= right[0] for left, right in zip(ordered, ordered[1:])), "owned process lifetimes overlap")
+    require(all(left[1] < right[0] for left, right in zip(ordered, ordered[1:])), "owned process lifetimes overlap")
     before, edit_control, generated, after, reopen = (
         intervals[role] for role in ("ControlBefore", "EditControl", "CandidateGenerated", "ControlAfter", "CandidateReopen")
     )
     require(
-        max(before[1], edit_control[1]) <= generated[0] and generated[1] <= min(after[0], reopen[0]),
+        before[1] < edit_control[0] and edit_control[1] < generated[0] and generated[1] < min(after[0], reopen[0]),
         "candidate observations are out of order",
     )
-    return reopen[1] <= after[0]
+    return reopen[1] < after[0]
 
 
 def prepare_handoff(reopen_input, reopen_input_sha256, candidate_reopen, expectations, expectations_sha256, output):
