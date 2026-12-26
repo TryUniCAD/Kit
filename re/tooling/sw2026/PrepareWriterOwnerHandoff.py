@@ -108,7 +108,7 @@ def compare_states(records, points, initial, edited):
     before = records["ControlBefore"]["states"]["Rebuilt"]
     opposite = records["EditControl"]["states"]["Rebuilt"]
     checks = {}
-    for role in PHASES:
+    for role in records:
         checks[role] = {}
         for name, state in records[role]["states"].items():
             is_edited = role in ("EditControl", "CandidateReopen") or name == "Edited"
@@ -134,7 +134,7 @@ def compare_states(records, points, initial, edited):
 
 
 def process_order(records):
-    identities = [records[role]["oracle_identity"] for role in PHASES]
+    identities = [record["oracle_identity"] for record in records.values()]
     builds = {(item["build"], item["revision"], item["sha256"]) for item in identities}
     require(len(builds) == 1, "owned SOLIDWORKS builds differ between observations")
     build, revision, _ = next(iter(builds))
@@ -142,7 +142,7 @@ def process_order(records):
 
     intervals = {
         role: (int(identity["started"].removeprefix("windows:")), records[role]["exit"]["exit_filetime"])
-        for role, identity in zip(PHASES, identities, strict=True)
+        for role, identity in zip(records, identities, strict=True)
     }
     ordered = sorted(intervals.values())
     require(all(left[1] < right[0] for left, right in zip(ordered, ordered[1:])), "owned process lifetimes overlap")
@@ -153,10 +153,13 @@ def process_order(records):
         before[1] < edit_control[0] and edit_control[1] < generated[0] and generated[1] < min(after[0], reopen[0]),
         "candidate observations are out of order",
     )
+    if "FinalControl" in intervals:
+        require(max(reopen[1], after[1]) < intervals["FinalControl"][0], "final control must follow all five observations")
+        return True
     return reopen[1] < after[0]
 
 
-def prepare_handoff(reopen_input, reopen_input_sha256, candidate_reopen, expectations, expectations_sha256, output):
+def prepare_handoff(reopen_input, reopen_input_sha256, candidate_reopen, expectations, expectations_sha256, output, final_control=None):
     if os.name != "nt":
         raise ValueError("owner handoff requires the Windows paths used by the observer")
     if exists(output):
@@ -201,6 +204,14 @@ def prepare_handoff(reopen_input, reopen_input_sha256, candidate_reopen, expecta
     records["CandidateReopen"] = reopened
     pins["CandidateReopen"] = reopen_pin
 
+    lifetimes.add(lifetime)
+    if final_control is not None:
+        final, final_pin, final_lifetime = observation(*final_control, requests["ControlAfter"])
+        require(final_lifetime not in lifetimes, "final control reused an earlier owned SOLIDWORKS process")
+        require(not ({"save_status", "derivative_sha256"} & final.keys()), "final control must be read only")
+        lifetimes.add(final_lifetime)
+        records["FinalControl"] = final
+        pins["FinalControl"] = final_pin
     control_after_reopen = process_order(records)
     points, initial, edited = expected_profile(custody, expectations, expectations_sha256)
     checks = compare_states(records, points, initial, edited)
@@ -212,7 +223,7 @@ def prepare_handoff(reopen_input, reopen_input_sha256, candidate_reopen, expecta
         "independent_expectations": {"path": str(expectations), "sha256": expectations_sha256},
         "observations": pins,
         "derivative": derivative,
-        "distinct_owned_processes": len(lifetimes) + 1,
+        "distinct_owned_processes": len(lifetimes),
         "control_after_reopen": control_after_reopen,
         "numeric_checks": checks,
         "write_verification": {"status": "pending"},
@@ -232,6 +243,7 @@ def main(argv=None):
     parser.add_argument("--reopen-input", type=Path, required=True)
     parser.add_argument("--reopen-input-sha256", required=True)
     parser.add_argument("--candidate-reopen", nargs=2, metavar=("RECORD", "SHA256"), required=True)
+    parser.add_argument("--final-control", nargs=2, metavar=("RECORD", "SHA256"))
     parser.add_argument("--expectations", type=Path, required=True)
     parser.add_argument("--expectations-sha256", required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -241,6 +253,7 @@ def main(argv=None):
         pin = prepare_handoff(
             absolute(args.reopen_input), args.reopen_input_sha256, (absolute(record_path), record_sha256),
             absolute(args.expectations), args.expectations_sha256, absolute(args.output),
+            (absolute(args.final_control[0]), args.final_control[1]) if args.final_control else None,
         )
     except (OSError, ValueError, TypeError, KeyError, ArithmeticError, RuntimeError) as error:
         parser.exit(1, f"{parser.prog}: held: {error}\n")
