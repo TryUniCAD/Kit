@@ -23,6 +23,7 @@ FIELDS = {'folder', 'state', 'reader', 'revision'}
 ATTEMPTS = 2
 CONTENT_LIMIT = 4 * 1024 * 1024
 KEPT_BATCHES = 20
+ROSTER_PIN = 'reviewed_roster_sha256'
 
 
 class IntakeHeld(ValueError):
@@ -32,9 +33,15 @@ class IntakeHeld(ValueError):
 def settings(value):
     if (not isinstance(value, dict) or not FIELDS <= value.keys() or value.keys() - FIELDS - {'rank_arguments', 'timeout_seconds'}
             or any(not isinstance(value[k], str) or not Path(value[k]).is_absolute() for k in ('folder', 'state'))
-            or not isinstance(value['reader'], dict) or set(value['reader']) != {'root', 'revision'}
+            or not isinstance(value['reader'], dict)
+            or not {'root', 'revision'} <= value['reader'].keys()
+            or value['reader'].keys() - {'root', 'revision', 'reviewed_rules'}
             or not isinstance(value['revision'], str)):
         raise ValueError('invalid intake settings')
+    if 'reviewed_rules' in value['reader']:
+        directory = value['reader']['reviewed_rules']
+        if not isinstance(directory, str) or not Path(directory).is_absolute():
+            raise ValueError('intake reviewed rule store must be an absolute path')
     extra, limit = value.get('rank_arguments', []), value.get('timeout_seconds', 3600)
     if not isinstance(extra, list) or any(not isinstance(x, str) for x in extra) or type(limit) is not int or not 1 <= limit <= 86400:
         raise ValueError('invalid intake rank arguments or timeout')
@@ -171,6 +178,30 @@ def seen(path):
     return [stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns]
 
 
+def reviewed_pin(reader):
+    from ReviewedRead import roster
+    try:
+        return roster(reader)['sha256']
+    except (ValueError, OSError, sqlite3.Error) as error:
+        raise IntakeHeld(f'cannot read the reviewed rule roster: {error}') from error
+
+
+def check_reviewed(reader, expected):
+    if expected and reviewed_pin(reader) != expected[ROSTER_PIN]:
+        raise IntakeHeld('the reviewed rule roster changed during intake')
+
+
+def check_documents(run, expected):
+    if expected:
+        try:
+            report = load(run / 'Output' / 'Documents.json')
+        except ValueError as error:
+            raise IntakeHeld('invalid document index for reviewed intake') from error
+        roster = report.get('reviewed_roster') if isinstance(report, dict) else None
+        if not isinstance(roster, dict) or roster.get('sha256') != expected[ROSTER_PIN]:
+            raise IntakeHeld('document index does not match the reviewed rule roster')
+
+
 def survey(value, keep=None):
     """Hash every readable part, optionally handing its exact bytes to keep(). Unstable parts are held by name."""
     folder, _ = settings(value)
@@ -191,8 +222,9 @@ def survey(value, keep=None):
             keep(files[name], raw)
     runner = dict(root=str(ROOT), revision=value['revision'], reader=value['reader'], working_only=True)
     rank = fingerprint(value.get('rank_arguments', []))
-    key = digest(dict(sources=sorted(set(files.values())), runner=runner, rank=rank))[:24]
-    return dict(files=files, held=held, runner=runner, rank=rank, key=key)
+    reviewed = {ROSTER_PIN: reviewed_pin(value['reader'])} if 'reviewed_rules' in value['reader'] else {}
+    key = digest(dict(sources=sorted(set(files.values())), runner=runner, rank=rank, **reviewed))[:24]
+    return dict(files=files, held=held, runner=runner, rank=rank, key=key, **reviewed)
 
 
 def load(path):
@@ -205,7 +237,7 @@ def pending(value):
     now, last, failed = survey(value), load(state / 'Current.json'), load(state / 'Failure.json')
     if failed.get('key') == now['key'] and failed.get('attempts', 0) >= ATTEMPTS:
         return False
-    return any(last.get(k) != now[k] for k in ('key', 'files', 'held'))
+    return any(last.get(k) != now.get(k) for k in ('key', 'files', 'held', ROSTER_PIN))
 
 
 @contextmanager
@@ -286,13 +318,16 @@ def refresh(value, atomic):
     # The reader and every worker use these exact copies, so an edit during a wake cannot mix two versions.
     now = survey(value, keep)
     files, pins = now['files'], set(now['files'].values())
+    reviewed = {ROSTER_PIN: now[ROSTER_PIN]} if ROSTER_PIN in now else {}
     if not files:
         for path in store.iterdir():
             path.unlink(missing_ok=True)
-        atomic(state / 'Current.json', dict(batch=None, key=now['key'], files={}, held=now['held']))
+        check_reviewed(value['reader'], reviewed)
+        atomic(state / 'Current.json', dict(batch=None, key=now['key'], files={}, held=now['held'], **reviewed))
         return None
     # A reused ranking names these files too, so they are restored even when nothing is read again.
-    home = state / ('Reads-' + digest(now['runner'])[:16])
+    cache = dict(now['runner'], **reviewed)
+    home = state / ('Reads-' + digest(cache)[:16])
     inputs = home / 'Parts'
     inputs.mkdir(parents=True, exist_ok=True)
     for path in inputs.iterdir():
@@ -303,8 +338,9 @@ def refresh(value, atomic):
         if not target.is_file() or sha256(target.read_bytes()).hexdigest() != pin:
             shutil.copyfile(store / (pin + '.SLDPRT'), target)
     batch = state / 'Batches' / now['key']
-    if not batch.is_dir():
-        try:
+    try:
+        partial = None
+        if not batch.is_dir():
             profile = home / 'Runner.json'
             if not profile.is_file():
                 atomic(profile, now['runner'])
@@ -313,24 +349,31 @@ def refresh(value, atomic):
             previous = runs()
             command([sys.executable, '-B', str(HERE.parent / 'RunSolidWorks.py'), '--config', str(profile),
                      *(['--resume', str(previous[-1])] if previous else [str(inputs)])], limit)
+            finished = runs()
+            if not finished:
+                raise IntakeHeld('the reader did not produce a run')
+            run = finished[-1]
+            check_documents(run, reviewed)
             partial = batch.with_name(now['key'] + '.new')
             for leftover in (partial, partial.with_name(partial.name + '.partial')):
                 shutil.rmtree(leftover, ignore_errors=True)
-            command([sys.executable, '-B', str(HERE / 'RankGaps.py'), '--run', str(runs()[-1]), '--output', str(partial),
+            command([sys.executable, '-B', str(HERE / 'RankGaps.py'), '--run', str(run), '--output', str(partial),
                      *value.get('rank_arguments', [])], limit)
             ranking = load(partial / 'Ranking.json')
             if set(ranking.get('parts', {})) | set(ranking.get('unavailable', {})) != pins:
                 raise IntakeHeld('the ranking does not cover exactly the parts that were read')
             if fingerprint(value.get('rank_arguments', [])) != now['rank']:
                 raise IntakeHeld('a ranking input changed while it was used')
+        check_reviewed(value['reader'], reviewed)
+        if partial is not None:
             os.replace(partial, batch)
-        except (IntakeHeld, OSError) as error:
-            failed = load(state / 'Failure.json')
-            attempts = failed.get('attempts', 0) + 1 if failed.get('key') == now['key'] else 1
-            atomic(state / 'Failure.json', dict(key=now['key'], attempts=attempts, reason=str(error)))
-            raise IntakeHeld(str(error)) from error
+    except (IntakeHeld, OSError) as error:
+        failed = load(state / 'Failure.json')
+        attempts = failed.get('attempts', 0) + 1 if failed.get('key') == now['key'] else 1
+        atomic(state / 'Failure.json', dict(key=now['key'], attempts=attempts, reason=str(error), **reviewed))
+        raise IntakeHeld(str(error)) from error
     (state / 'Failure.json').unlink(missing_ok=True)
-    atomic(state / 'Current.json', dict(batch=now['key'], key=now['key'], files=files, held=now['held']))
+    atomic(state / 'Current.json', dict(batch=now['key'], key=now['key'], files=files, held=now['held'], **reviewed))
     prune(state, batch, pins, home)
     return batch
 
