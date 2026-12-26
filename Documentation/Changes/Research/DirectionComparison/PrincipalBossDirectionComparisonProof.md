@@ -25,7 +25,11 @@ The six pairs must cover both signs on each of the three principal axes.
 The observer receives each save's raw bytes. `RuleGate.agrees` compares its
 prediction with the measured direction for that pair.
 
-The command prints one JSON report with both pins for each save and its comparison
+The direct CLI is for synthetic fixtures only. For actual captures use
+[the one-shot owner entry point](DirectionOwnerComparison.md). It checks
+the prior evidence roster and claims controls before prediction.
+
+The synthetic command prints one JSON report with both pins for each save and its comparison
 result. Exit `0` means all 12 rows agree. Exit `1` means a disagreement or an
 observer refusal. Exit `2` means an input or dependency failed its checks.
 
@@ -44,3 +48,5 @@ measurement, and binding bytes.
 ## Related information
 
 [Capture requests and binding](../Working/Offline/PrincipalBossDirectionCaptureRequests.md)
+
+For an owner-only run with persistent reservations, see [one-shot comparison](DirectionOwnerComparison.md).

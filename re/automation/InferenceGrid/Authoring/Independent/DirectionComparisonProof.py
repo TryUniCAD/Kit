@@ -104,18 +104,23 @@ def measured_cases(split, binding, split_path, captures):
         Capture.require(build is None or measured == tuple(build['world_direction']),
                         'measured direction differs from the frozen build: ' + case['case_id'])
         cases.append((case['case_id'], measured, pair))
-    Capture.require(Capture.plan_checks(requests, set()) == split['plan_checks'], 'frozen plan checks differ')
+    prior = set()
+    if not binding['synthetic']:
+        evidence, prior = Capture.prior_values()
+        Capture.require(evidence == split['prior_evidence'], 'prior evidence differs from frozen roster')
+    Capture.require(Capture.plan_checks(requests, prior) == split['plan_checks'], 'frozen plan checks differ')
     Capture.require(len({bound['source_sha256'] for _, _, pair in cases for _, _, bound, _ in pair}) == 12,
                     'two saves contain the same source bytes')
     Capture.require(len({measured for _, measured, _ in cases}) == 6, 'expected six distinct signed directions')
     return cases
 
 
-def compare(split_path, split_sha256, frozen_revision, binding_path, binding_sha256, captures, reader):
+def compare(split_path, split_sha256, frozen_revision, binding_path, binding_sha256, captures, reader, *, before_observe=None):
     split_path = Capture.checked_path(split_path)
     captures = Capture.checked_path(captures)
     reader = Capture.checked_path(reader, reserved=False)
     split, binding = frozen_inputs(split_path, split_sha256, frozen_revision, binding_path, binding_sha256)
+    Capture.require(binding['synthetic'] or before_observe is not None, 'use the one-shot owner check for actual saves')
     cases = measured_cases(split, binding, split_path, captures)
     Capture.require(Path(os.fsdecode(git(reader, 'rev-parse', '--show-toplevel').strip())) == reader
                     and git(reader, 'rev-parse', 'HEAD').strip().decode('ascii') == READER_REV
@@ -125,6 +130,8 @@ def compare(split_path, split_sha256, frozen_revision, binding_path, binding_sha
     reader_src = Capture.checked_path(reader / 'src', reserved=False)
     sys.path.insert(0, str(reader_src))
     try:
+        if before_observe is not None:
+            before_observe(cases)
         from PrincipalBossDirection import observe
         from RuleGate import agrees
 
