@@ -52,6 +52,10 @@ comparison into a blind verdict. The normal rule gate, family history
 and independent original replay are still required. No runtime, model,
 rule publication or production acceptance is authorized here.
 
+## Collecting the twelve saves
+
+Use the [direction fixture owner](DirectionFixtureOwner.md) for a separately authorized private cohort. Keep its process receipts with the owner. Never mix them into the binder folder.
+
 ## Process checks
 
 The private Windows smoke used a synthetic frozen split and simulated
