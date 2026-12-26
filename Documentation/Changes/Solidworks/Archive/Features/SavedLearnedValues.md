@@ -37,11 +37,11 @@ Field order and widths come from the serializers of the installed loader, build 
 
 All 333 retained saves with a shown `Thickness` have exactly one such parameter, and it rounds to the shown text.
 
-The reader was compared with base `446cca2663` on 2,916 unique retained files:
+The reader was compared with base `bdc3710858` on 2,770 unique retained files. The reserved recipe and all revolve recipes were left out:
 
 | Difference | Files |
 | --- | ---: |
-| Parameters unchanged | 2820 |
+| Parameters unchanged | 2674 |
 | `Thickness` exact, not rounded (`sm-lofted-bend`) | 63 |
 | `D1` exact, not rounded (`fillet-asymmetric`) | 9 |
 | `Gap` added (`sm-rip`) | 12 |
@@ -50,7 +50,7 @@ The reader was compared with base `446cca2663` on 2,916 unique retained files:
 
 No existing value moved by more than 0.005 mm, which is the rounding of the shown text.
 
-In the offline replay of 199 capture recipes, 71 are qualified and 66 were before. None is worse. `sk-linear-pattern` also needs the check change that compares the relations with native truth.
+In the offline replay of 194 capture recipes, 67 are qualified and 62 were before. None is worse. `sk-linear-pattern` also needs the check change that compares the relations with native truth.
 
 ## Limits
 
