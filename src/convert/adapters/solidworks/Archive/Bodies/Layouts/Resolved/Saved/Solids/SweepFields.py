@@ -1,5 +1,8 @@
 from types import MappingProxyType
 
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.UnitFields import (
+    KUnitFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 # the sweep choices sit inside the feature so their names carry the offset of that block
@@ -67,6 +70,7 @@ KSweepChoices = (
 # sweeps keep their path choices apart from the dimensions that those choices own
 KSweepFields = MappingProxyType(
     {
+        "moAngleUserUnits_c": KUnitFields["moAngleUserUnits_c"],
         "moCompProfile_c": (NativeField("Base", "moCompFeature_c"),),
         "moContact_c": (
             NativeField("Embed", "f50", "rf.suObArray"),
@@ -141,6 +145,7 @@ KSweepFields = MappingProxyType(
             NativeField("Scalar", "f10", "f64"),
             NativeField("Scalar", "f18", "f64"),
         ),
+        "moUserUnits_c.Serialize": KUnitFields["moUserUnits_c.Serialize"],
         "moWireContact_c": (
             NativeField("Base", "moContact_c"),
             NativeField("Node", "fe8"),

@@ -87,6 +87,7 @@ KToolSchemas = MappingProxyType(
         "moSurfaceIdRep_c": (1,),
         "suUIntArray": (1,),
         "moVertDim_c": (1,),
+        "moAngleUserUnits_c": (1,),
         "moCompProfile_c": (1,),
         "moEndPointRef_w": (1,),
         "moSweepSideSurfIdRep_c": (1,),
