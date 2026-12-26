@@ -28,6 +28,51 @@ Both paths pass the envelope to `kit convert --native-measurement` and check the
 Qualification then uses the pinned reference decoder to check feature history and driving parameters.
 Regression replay applies the contract's same semantic checks through the checkout decoder.
 
+## Assemble a request offline
+
+Use the opt-in builder to prepare a public `.sldprt` request for `codec-patch`.
+Commit the case files, measurement envelopes, and research note before you run the builder.
+The checkout can be sparse if its local Git object database contains these files.
+
+Create an input JSON object with the following fields.
+
+| Field | Value |
+| --- | --- |
+| `name` | Patch name with 4 to 19 ASCII letters and an initial capital |
+| `base` | Full commit ID at the research checkout's HEAD |
+| `scope` | Scope of the independently recorded finding |
+| `reference` | Repository-relative path to the format rule's research Markdown under `re/` |
+| `rule` | Independently documented format rule, up to 3,200 characters after trimming |
+| `modules` | One to twelve distinct Python paths under `src/convert/adapters/` or `src/convert/Formats/` |
+| `discovery_sha256` | Nonempty list of discovery sample SHA-256 digests |
+| `cases` | Two to sixteen independently supplied qualification cases |
+
+Supply `file`, `expect`, and `native_measurement` for each case.
+Use repository-relative paths for both files.
+For `expect`, supply the independently recorded scalar values keyed by their document pointers.
+Include a feature history pointer and a parameter pointer in each case.
+At least one shared pointer must have distinct values between cases.
+For `native_measurement`, supply the table fields above except for `sha256`.
+Select the exact archive digest, filename, and locator from the retained measurement evidence.
+
+From the research checkout, run the builder with your input path and a new output path.
+
+```sh
+python re/automation/BuildWriterRequest.py --inputs WriterInputs.json --output WriterRequest.json
+```
+
+Use `--root` to select a different local research checkout.
+The builder hashes committed sample and envelope bytes, checks the selected build row, and validates the contract.
+It prints the base commit and the SHA-256 digest of the new request.
+If validation fails, correct the supplied inputs or restore the pinned Git objects before retrying.
+An existing destination prevents publication.
+
+The request carries the supplied expectations and references to existing measurements.
+Preparation checks input consistency only. Qualification still requires independent evidence, a settled inference receipt, and execution through `codec-patch`.
+The builder leaves job submission and qualification to the operator.
+
+## Replay a contract
+
 Run `python re/automation/CodecPromotion/CheckContract.py CONTRACT.json` from a prepared POSIX checkout to replay the generated contract.
 On POSIX, the public CLI writes to a temporary host path and encodes the measured locator from its exact basename.
 See [the destination gotcha](../../../Gotchas/Research/Encoder/MeasuredWriterQualificationLocator.md) for platform behavior.
