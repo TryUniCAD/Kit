@@ -71,9 +71,40 @@ The request carries the supplied expectations and references to existing measure
 Preparation checks input consistency only. Qualification still requires independent evidence, a settled inference receipt, and execution through `codec-patch`.
 The builder leaves job submission and qualification to the operator.
 
+## Qualify and replay a supplied candidate
+
+Pass the assembled request to `codec-patch` with the completed inference job
+and receipt, an explicit replacement JSON file, and a locally installed
+qualification image ID.
+
+```sh
+python re/automation/CodecPatch.py --request WriterRequest.json \
+  --store Store --job "$JOB" --receipt "$RECEIPT_SHA256" \
+  --candidate Candidate.json --image "$IMAGE_ID" \
+  --replay-writer-contract --output Writer.patch
+```
+
+Run this command from the trusted research checkout at the request's base.
+Replace `$IMAGE_ID` with the full `sha256:` image ID. The candidate JSON maps
+each approved module path to its complete replacement source.
+Replay mode requires that file and accepts only measured public SOLIDWORKS part
+contracts. It uses the existing receipt and discovery checks.
+
+The command observes the base and candidate against the pinned cases. It then
+reads the generated contract from the Git index and replays its cases through the
+same restricted container and pinned reference decoder. A failed qualification,
+failed replay, unavailable image, or existing destination prevents publication.
+The JSON result binds the patch to its base and receipt and reports the replay
+case count, image ID, and SHA-256 digests of the request, candidate and staged
+contract. The command produces a patch for review without applying it.
+
 ## Replay a contract
 
-Run `python re/automation/CodecPromotion/CheckContract.py CONTRACT.json` from a prepared POSIX checkout to replay the generated contract.
+Run `python re/automation/CodecPromotion/CheckContract.py CONTRACT.json` from a
+prepared, trusted POSIX checkout to run its regression checks. This entry point
+executes the checkout codec on the host. For a supplied candidate, use the
+sandboxed replay command above.
+See [the checkout execution gotcha](../../../Gotchas/Research/Encoder/WriterContractReplayRunsCheckoutCode.md).
 On POSIX, the public CLI writes to a temporary host path and encodes the measured locator from its exact basename.
 See [the destination gotcha](../../../Gotchas/Research/Encoder/MeasuredWriterQualificationLocator.md) for platform behavior.
 
