@@ -302,6 +302,56 @@ def stop_tree(process):
         raise IntakeHeld(f'process {process.pid} passed its limit and could not be stopped') from error
 
 
+def original_replay(state, batch, now, atomic):
+    from GapRanking import Compare
+
+    pointer = load(state / 'Current.json')
+    raw = (batch / 'Ranking.json').read_bytes()
+    after = json.loads(raw)
+    basis = digest(dict(runner=now['runner'], rank=now['rank'], sources=sorted(set(now['files'].values()))))
+    pins = dict(ranking_sha256=sha256(raw).hexdigest(), replay_basis=basis)
+    if pointer.get('batch') == now['key']:
+        if pointer.get('ranking_sha256', pins['ranking_sha256']) != pins['ranking_sha256']:
+            raise IntakeHeld('reviewed ranking changed after publication')
+        if 'original_replay' in pointer:
+            pins['original_replay'] = pointer['original_replay']
+        return pins
+    if not pointer.get(ROSTER_PIN) or pointer[ROSTER_PIN] == now[ROSTER_PIN]:
+        return pins
+    try:
+        if now['held'] or pointer.get('held') or pointer.get('replay_basis') != basis:
+            raise ValueError('incomplete sources or different replay inputs')
+        old = current(state)
+        if old is None:
+            raise ValueError('previous batch missing')
+        prior = (old / 'Ranking.json').read_bytes()
+        if sha256(prior).hexdigest() != pointer.get('ranking_sha256'):
+            raise ValueError('previous ranking changed after publication')
+        before = json.loads(prior)
+        if before.get(ROSTER_PIN) != pointer[ROSTER_PIN] or after.get(ROSTER_PIN) != now[ROSTER_PIN]:
+            raise ValueError('reviewed roster mismatch')
+        for ranking in (before, after):
+            if set(ranking['parts']) != set(now['files'].values()) or ranking['reader_revision'] != now['runner']['reader']['revision']:
+                raise ValueError('originals or reader changed')
+            if any(part.get('strict') is not True or part.get('split') in ('holdout', 'quarantine')
+                   for part in ranking['parts'].values()):
+                raise ValueError('originals require strict, unrestricted evidence')
+        comparison = Compare(before, after)
+        for part in comparison['parts'].values():
+            part['disappeared'] = part.pop('closed')
+        comparison['disappeared'] = comparison.pop('closed')
+        report = dict(before=pointer['ranking_sha256'], after=pins['ranking_sha256'],
+                      previous_roster=pointer[ROSTER_PIN], current_roster=now[ROSTER_PIN],
+                      comparison=comparison, repair_credit=False, scope='research_only')
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        return dict(pins, original_replay=dict(status='held', reason=str(error), repair_credit=False))
+    path = batch / ('OriginalReplay-' + digest(report) + '.json')
+    atomic(path, report)
+    return dict(pins, original_replay=dict(status='compared', file=path.name, repair_credit=False,
+                sha256=sha256(path.read_bytes()).hexdigest(),
+                **{k: comparison[k] for k in ('disappeared', 'moved', 'added', 'refused')}))
+
+
 def refresh(value, atomic):
     """Read and rank when content or pins changed. The caller holds owner(state)."""
     _, state = settings(value)
@@ -371,13 +421,15 @@ def refresh(value, atomic):
                     raise IntakeHeld('ranked batch differs from the current reviewed rule roster')
         if partial is not None:
             os.replace(partial, batch)
+        replay = original_replay(state, batch, now, atomic) if reviewed else {}
+        check_reviewed(value["reader"], reviewed)
     except (IntakeHeld, OSError) as error:
         failed = load(state / 'Failure.json')
         attempts = failed.get('attempts', 0) + 1 if failed.get('key') == now['key'] else 1
         atomic(state / 'Failure.json', dict(key=now['key'], attempts=attempts, reason=str(error), **reviewed))
         raise IntakeHeld(str(error)) from error
     (state / 'Failure.json').unlink(missing_ok=True)
-    atomic(state / 'Current.json', dict(batch=now['key'], key=now['key'], files=files, held=now['held'], **reviewed))
+    atomic(state / 'Current.json', dict(batch=now['key'], key=now['key'], files=files, held=now['held'], **reviewed, **replay))
     prune(state, batch, pins, home)
     return batch
 
