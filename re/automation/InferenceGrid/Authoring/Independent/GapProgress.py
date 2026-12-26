@@ -523,6 +523,9 @@ def wake(config_path, checkpoint_dir=None):
                 items = []
                 with Ledger(store, create=True, max_running=1) as ledger:
                     initialize(ledger, items)
+                busy = recover(store, {})
+                if busy:
+                    return publish(store, items, raw['workers'], marker, busy)
             else:
                 # Settle an interrupted attempt against the batch it used before a new batch replaces it.
                 busy = prepare(store, paths, items, pin)
