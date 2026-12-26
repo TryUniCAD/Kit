@@ -64,7 +64,7 @@ def basis(cfg, gap, ranking, registry):
     """Pin every input a settled refusal can rest on: the link's checkout, the ranking, the intake listing and the registry records."""
     records = [registry / 'Summary.json', registry / 'Repairs' / 'Classes.json', *sorted((registry / 'Plans').glob('*.json')),
                *sorted((registry / 'Captures').glob('*/*.json'))]
-    named = [ranking, Path(cfg['reserved']), Path(cfg['registry_config']), *records]
+    named = [ranking, MANIFEST, Path(cfg['reserved']), Path(cfg['registry_config']), *records]
     if 'intake' in gap:
         named.append(GapIntake.settings(gap['intake'])[1] / 'Current.json')
     return digest([Git(LINK.parent, 'rev-parse', 'HEAD').stdout.strip(), GapIntake.dependencies([str(LINK)]),

@@ -31,7 +31,7 @@ registry captures whose hash belongs to the gap, in a folder outside the checkou
 `GapModelRepair.py` remembers why a gap was refused. That memory ignored the link and the
 intake, so a repaired link would never have been asked again. It now remembers only refusals
 that rest on recorded inputs, such as a reserved name or a recipe that does not match. They
-lapse when the link's checkout, the ranking, the intake snapshot, the reserved list or a
+lapse when the link's checkout, the ranking, the intake snapshot, the corpus manifest, the reserved list or a
 registry record changes. A refusal that rests on the state of a file, a checkout or a running
 job is never remembered, so a repaired part copy is accepted at the next pass.
 
@@ -48,6 +48,9 @@ export and after it.
 `CheckGapModelRepair.py` sends an intake gap through the real dispatcher with a fake provider.
 The Windows `failed_proof` run stopped the model on an invalid reservation list and
 refused to start it again after the list was corrected to reserve the active recipe.
+
+The Windows `manifest_release` run refused the same reserved hash twice. Removing only
+the temporary holdout row from a private corpus manifest allowed one fake provider start.
 
 A dry run on a copy of the live store, with a fake agent, proved the sources of all 25 gaps.
 

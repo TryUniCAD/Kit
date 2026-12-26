@@ -394,6 +394,32 @@ def blocked(args):
     return 'reserved recipes and the recipe limit are refused; a failed usage record neither loses nor repeats a repair'
 
 
+def manifest_release(args):
+    case = Case(args, 'manifest_release', 'success', intake='ordinary.SLDPRT')
+    # Change only a private corpus manifest, leaving the real holdout roster untouched.
+    clone = case.home / 'link'
+    git(case.home, 'clone', '--quiet', '--shared', '--no-checkout', '--', AUTOMATION.parents[1], clone)
+    local = clone / 're/automation'
+    for pattern in ('*.py', 'FailureRecovery/Schema.sql', 'CaptureTools/Catalogue/Recipes/*.json'):
+        for source in AUTOMATION.rglob(pattern):
+            target = local / source.relative_to(AUTOMATION)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+    manifest = local / 'Corpus.json'
+    roster = read(AUTOMATION / 'Corpus.json')
+    held = dict(path='fixture.SLDPRT', sha256=case.pin, split='holdout')
+    Publish(manifest, dict(roster, assets=[*roster['assets'], held]))
+    argv = case.argv()
+    argv[argv.index(str(HERE / 'GapModelRepair.py'))] = str(local / HERE.relative_to(AUTOMATION) / 'GapModelRepair.py')
+    for _ in range(2):
+        report = json.loads(run(argv))
+        require(len(report['refusals']) == 1 and 'reserved source' in report['gaps'][0]['reason'] and case.count() == 0, json.dumps(report))
+    Publish(manifest, roster)
+    report = json.loads(run(argv))
+    require(report['gaps'][0]['status'] == 'repair_proposed_replay_needed' and case.count() == 1 and not report['refusals'], json.dumps(report))
+    return 'a manifest-only release expires the cached refusal and dispatches once'
+
+
 def intake(args):
     case = Case(args, 'intake', 'success', intake='canary.SLDPRT')
     for _ in range(2):
@@ -473,7 +499,7 @@ def supervised(args):
 
 
 CASES = dict(success=success, supervised=supervised, unavailable=unavailable, rejected=rejected, killed=interrupted, blocked=blocked,
-             timeout=timeout, silent=silent, budget=budget, intake=intake, stopped=stopped, withdrawn=withdrawn, failed_proof=failed_proof, shared=shared)
+             timeout=timeout, silent=silent, budget=budget, intake=intake, manifest_release=manifest_release, stopped=stopped, withdrawn=withdrawn, failed_proof=failed_proof, shared=shared)
 
 
 def main():
