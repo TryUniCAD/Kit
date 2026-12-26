@@ -34,7 +34,20 @@ READER = 'src/convert/adapters/solidworks'
 DIGEST = 'solidworks_source_semantic_sha256'
 # Where the reader keeps each structured condition of a rule, once a patch makes an operation carry it.
 CARRIED = {'container_version': 'source_container_version', 'generation': 'source_generation', 'native_class': 'source_class'}
+# The one restriction text that has generated code. The scope module repeats the checks of the rule that states this text.
+RESTRICTIONS = 'single join, ordinary midplane end and complete typed owner graph'
+RESTRICTED = {'source_joins': [1], 'source_owner_graph': [True], 'source_midplane_end': [True]}
+SCOPE = 'Core/TypedResolved/ReadMidplaneScope.py'
+IMPORT = '''from convert.adapters.solidworks.Core.TypedResolved.ReadMidplaneScope import (
+    ReadMidplaneScope,
+)
+'''
 CARRY = '''    ClassNames = {Feature.object_id: Feature.class_name for Feature in Model.features}
+    Scopes = {
+        Operation.object_id: ReadMidplaneScope(Archive, Model, Operation)
+        for Operation in Model.operations
+    }
+    Joins = sum(Operation.kind == "join" for Operation in Model.operations)
     Model = Replace(
         Model,
         operations=tuple(
@@ -43,6 +56,9 @@ CARRY = '''    ClassNames = {Feature.object_id: Feature.class_name for Feature i
                 source_container_version=Archive.format_version,
                 source_generation=ContainerMo(Archive.streams),
                 source_class=ClassNames.get(Operation.object_id, ""),
+                source_joins=Joins,
+                source_owner_graph=Scopes[Operation.object_id][0],
+                source_midplane_end=Scopes[Operation.object_id][1],
             )
             for Operation in Model.operations
         ),
@@ -51,6 +67,9 @@ CARRY = '''    ClassNames = {Feature.object_id: Feature.class_name for Feature i
 FIELDS = '''    source_container_version: int | None = None
     source_generation: int | None = None
     source_class: str = ""
+    source_joins: int = 0
+    source_owner_graph: bool = False
+    source_midplane_end: bool = False
 '''
 CODES = ('family_code', 'operation_code', 'schema_code')
 FILES = {'Change.patch', 'Receipt.json'}
@@ -268,7 +287,8 @@ def written(sample, value):
 
 
 def guard(variable, codes):
-    return [f'{variable}.{name} == {json.dumps(allowed[0])}' if len(allowed) == 1 else f"{variable}.{name} in ({', '.join(map(json.dumps, allowed))})"
+    return [f'{variable}.{name}' if allowed[0] is True else f'{variable}.{name} == {json.dumps(allowed[0])}' if len(allowed) == 1 else
+            f"{variable}.{name} in ({', '.join(map(json.dumps, allowed))})"
             for name, allowed in codes.items()]
 
 
@@ -310,6 +330,11 @@ def insert(root, name, values, codes):
 def carry(root):
     """Make each decoded operation state the archive and class it came from, so the new code can test every structured condition."""
     places = []
+    scope, wanted = root / READER / SCOPE, (HERE / 'ReaderRules' / Path(SCOPE).name).read_bytes()
+    require(not scope.exists() or scope.read_bytes() == wanted, SCOPE + ' exists in another form')
+    if not scope.exists():
+        scope.write_bytes(wanted)
+        places.append(dict(file=scope.relative_to(root).as_posix(), line=1, carrier='source conditions', codes=[]))
     for relative, kind, name, text in ((READER + '/Core/Native.py', ast.ClassDef, 'NativeOperation', FIELDS), (READER + '/Core/Adapter.py', ast.FunctionDef, 'NativePartModel', CARRY)):
         path = root / relative
         source = path.read_bytes().decode()
@@ -322,7 +347,13 @@ def carry(root):
             n for n in owner.body if isinstance(n, ast.Assign) and ast.unparse(n.targets[0]) == 'Model' and isinstance(n.value, ast.Call) and ast.unparse(n.value.func) == 'DecodeNativeModel']
         require(len(after) == 1, relative + ' has no single place to carry the source conditions')
         lines = source.split('\n')
+        first = None
+        if kind is ast.FunctionDef:
+            first = next((n for n in tree.body if isinstance(n, ast.ImportFrom) and n.module == 'convert.adapters.solidworks.Core.TypedResolved.WithTypedNative'), None)
+            require(first is not None, relative + ' has no place for the scope import')
         lines[after[0].end_lineno:after[0].end_lineno] = text.rstrip('\n').split('\n')
+        if first is not None:
+            lines[first.lineno - 1:first.lineno - 1] = IMPORT.rstrip('\n').split('\n')
         path.write_bytes('\n'.join(lines).encode())
         places.append(dict(file=relative, line=after[0].end_lineno, carrier='source conditions', codes=[]))
     return places
@@ -364,6 +395,9 @@ def both(workers, function, *rows):
 
 def build(args, rule, binding, work):
     """Return a patch and its evidence, or no patch when the reader applies the rule already."""
+    conditions = rule['conditions']
+    require(set(conditions) == {'schema', 'restrictions', *CARRIED} and conditions['restrictions'] == RESTRICTIONS,
+            f"unenforced condition: no generated code tests {({k: v for k, v in conditions.items() if k not in {'schema', *CARRIED}} or 'missing restrictions')}")
     base = checkout(args.repo, work / 'Base', args.reader_revision)
     proven = originals(rule, binding['fields'], work / 'Originals')
     sources = {pin: str(v['path']) for pin, v in proven.items()}
@@ -405,7 +439,7 @@ def build(args, rule, binding, work):
     require(shown == set(spec['values']), 'the binding lists a code that no proven original shows')
     listed = {k: v if isinstance(v, list) else [v] for k, v in rule['conditions'].items()}
     codes['schema_code'] = listed['schema']
-    codes = {CARRIED[k]: sorted(listed[k] if k == 'native_class' else map(int, listed[k])) for k in CARRIED} | {c: sorted(v) for c, v in codes.items()}
+    codes = RESTRICTED | {CARRIED[k]: sorted(listed[k] if k == 'native_class' else map(int, listed[k])) for k in CARRIED} | {c: sorted(v) for c, v in codes.items()}
 
     candidate = checkout(args.repo, work / 'Candidate', args.reader_revision)
     carried = carry(candidate)
@@ -438,7 +472,7 @@ def build(args, rule, binding, work):
         counts[row['status']] = counts.get(row['status'], 0) + 1
     return patch, dict(
         status='review_required', files=sorted({p['file'] for p in places}), places=places, guards=codes,
-        conditions_for_reviewer={k: v for k, v in rule['conditions'].items() if k not in {'schema', *CARRIED}},
+        conditions=conditions,
         checks=dict(scope='passed', proven_originals=sorted(proven), stage_recipes=len(recipes), stage_status=counts, stages_improved=stages['improved'],
                     parameter_changes=len(stages['parameter_changes']), registry_parts=len(natives), registry_parts_changed=changed,
                     registry_parts_stopped=sum('error' in v for v in new.values()), recipes_left_out=left,
@@ -470,7 +504,7 @@ def generate(args):
         receipt = dict(result, schema_version=1, rule_id=args.rule_id, family=family, knowledge_sha256=identity, binding_sha256=binding_hash,
                        implementation=rule['implementation'], evaluations=rule['evaluations'], evidence_level=args.evidence_level,
                        proven_on_reader=rule['reader_revision'], reader_revision=args.reader_revision,
-                       generator_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+                       generator_sha256=sha256(Path(__file__).read_bytes()).hexdigest(), scope_sha256=sha256((HERE / 'ReaderRules' / Path(SCOPE).name).read_bytes()).hexdigest(),
                        patch_sha256=sha256(patch).hexdigest() if patch else None, write_rule=False, native_acceptance='not_established')
         store.steady()
         gate = still(store, args.rule_id)
