@@ -24,6 +24,7 @@ from Records import digest
 
 GAP_RECHECK_SECONDS = 30
 GAP_REPAIR_SECONDS = 1800
+GAP_REPAIR_IDLE = "no gap can be sent to repair now"
 
 
 def Busy(path):
@@ -751,6 +752,48 @@ def GapRepairStop(children):
         child.close()
 
 
+def GapRepairResults(policy, ledger):
+    # The signal is advisory. The repair worker still verifies inputs and charges any dispatch.
+    try:
+        if "intake" in policy:
+            from Independent import GapIntake
+            _, intake = GapIntake.settings(policy["intake"])
+            batch = GapIntake.current(intake)
+            if batch is None or GapIntake.load(intake / "Failure.json"):
+                return None
+            selection, ranking = batch / "Selection.json", batch / "Ranking.json"
+        else:
+            selection, ranking = Path(policy["selection"]), Path(policy["ranking"])
+        ranking_raw = ReadBytes(ranking)
+        if "intake" in policy and json.loads(ranking_raw).get("reader_revision") != policy["intake"]["reader"]["revision"]:
+            return None
+        snapshot = digest(dict(selection=sha256(ReadBytes(selection)).hexdigest(),
+                               ranking=sha256(ranking_raw).hexdigest()))
+        with closing(sqlite3.connect(ledger.resolve().as_uri() + "?mode=ro", uri=True, timeout=0)) as db:
+            rows = db.execute("""
+                SELECT jobs.id, jobs.result, gap_items.snapshot, gap_items.decision, gap_sessions.result
+                FROM jobs JOIN gap_items ON gap_items.id = jobs.id
+                          JOIN gap_sessions ON gap_sessions.job = jobs.id
+                WHERE jobs.state = 'completed' AND jobs.result IS NOT NULL
+                  AND gap_items.decision IN ('investigate_reader', 'repair_tool')
+                  AND gap_sessions.phase = 'published'
+            """).fetchall()
+        seen, current = set(), set()
+        for job, result, ranked, decision, raw in rows:
+            entry = json.loads(raw)
+            if entry["job"] != job or entry["outcome"] != "completed":
+                continue
+            if decision == "investigate_reader" and sum(
+                    Path(e["path"]).name == "ReaderStops.json" for e in entry["evidence"]) != 1:
+                continue
+            seen.add((job, result))
+            if ranked == snapshot:
+                current.add((job, result))
+        return seen, current
+    except (OSError, sqlite3.Error, ValueError, KeyError, TypeError):
+        return None
+
+
 def GapRepairs(spec, gap, output, children, rechecks):
     from Processes import process_start, start_process
     Require(isinstance(spec, dict) and set(spec) == {"config", "sha256"}
@@ -759,26 +802,52 @@ def GapRepairs(spec, gap, output, children, rechecks):
     raw = ReadBytes(config)
     Require(sha256(raw).hexdigest() == spec["sha256"], "gap repair settings changed")
     policy = json.loads(raw)
-    Require(gap and Path(policy["gap_config"]).resolve() == Path(gap["config"]).resolve()
-            and sha256(ReadBytes(Path(gap["config"]))).hexdigest() == gap["sha256"], "gap repairs name another gap queue")
-    path = Path(json.loads(ReadBytes(Path(gap["config"])))["store"]) / "GapRepairs.json"
+    Require(gap and Path(policy["gap_config"]).resolve() == Path(gap["config"]).resolve(),
+            "gap repairs name another gap queue")
+    gap_raw = ReadBytes(Path(gap["config"]))
+    Require(sha256(gap_raw).hexdigest() == gap["sha256"], "gap repairs name another gap queue")
+    gap_policy = json.loads(gap_raw)
+    store = Path(gap_policy["store"])
+    path, ledger = store / "GapRepairs.json", store / "ledger.sqlite3"
     child = children.get("gap_repairs")
     if child is not None and child.poll() is None:
         return dict(state="running", pid=child.pid, summary="sending a gap to the repair dispatcher")
     report = json.loads(ReadBytes(path)) if path.is_file() else {}
+    now = time.monotonic()
     if child is not None:
         rechecks["gap_repair_exit"] = child.returncode
         GapRepairStop(children)
         ready = rechecks["gap_repair_exit"] == 0 and report.get("status") == "ready"
-        rechecks["gap_repairs"] = time.monotonic() + (0 if ready else GAP_REPAIR_SECONDS)
-    if time.monotonic() < rechecks.get("gap_repairs", 0):
+        rechecks["gap_repairs"] = now + (0 if ready else GAP_REPAIR_SECONDS)
+        rechecks["gap_repair_probe"] = now + GAP_RECHECK_SECONDS
+    results = None
+    if now < rechecks.get("gap_repairs", 0):
         if rechecks["gap_repair_exit"]:
             return dict(state="held", summary="gap repair pass failed, will be repeated; inspect gap repair log", exit=rechecks["gap_repair_exit"])
-        used = report["budget"]
-        return dict(state=report["status"], summary=f"{used['charged']} of {used['max_calls']} model calls charged",
-                    detail=str(path), wait=report["wait"])
-    if not (Path(json.loads(ReadBytes(Path(gap["config"])))["store"]) / "ledger.sqlite3").is_file():
+        early = False
+        if (report.get("status") == "waiting" and report.get("wait") == GAP_REPAIR_IDLE
+                and now >= rechecks["gap_repair_probe"]):
+            rechecks["gap_repair_probe"] = now + GAP_RECHECK_SECONDS
+            results = GapRepairResults(gap_policy, ledger)
+            if results is not None:
+                seen, current = results
+                baseline = rechecks.get("gap_repair_results")
+                if baseline is None:
+                    rechecks["gap_repair_results"] = seen
+                else:
+                    early = bool(current - baseline)
+        if not early:
+            used = report["budget"]
+            return dict(state=report["status"], summary=f"{used['charged']} of {used['max_calls']} model calls charged",
+                        detail=str(path), wait=report["wait"])
+    if not ledger.is_file():
         return dict(state="waiting", summary="waiting for the first gap wake")
+    if results is None:
+        results = GapRepairResults(gap_policy, ledger)
+    # Mark only results visible before launch so a report published during the pass can wake it again.
+    rechecks["gap_repair_results"] = results[0] if results is not None else None
+    rechecks["gap_repairs"] = now + GAP_REPAIR_SECONDS
+    rechecks["gap_repair_exit"] = "unobserved"
     args = [sys.executable, "-B", str(Path(__file__).with_name("Independent") / "GapModelRepair.py"), "--config", str(config)]
     with (output / "GapRepairs.log").open("ab") as log:
         process, gate = start_process(args, str(ROOT), dict(os.environ), log, log)
