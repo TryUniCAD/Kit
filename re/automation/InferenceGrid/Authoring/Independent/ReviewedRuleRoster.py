@@ -75,7 +75,8 @@ def history_digest(store, identity):
         history = versions(Path(path))
         require(history, 'missing rule history')
         verdicts = sorted(row[0] for row in store.db.execute('SELECT hash FROM verdicts WHERE knowledge_hash=?', (key,)))
-        require(history[-1].get('exchange') == store.object(verdicts[-1]), 'rule history changed')
+        latest = history[-1].get('exchange')
+        require(any(store.object(pin) == latest for pin in verdicts), 'rule history changed')
         evidence[key] = dict(verdicts=verdicts, history=history)
         for dependency in rule.get('dependencies', []):
             include(dependency['knowledge_sha256'])
