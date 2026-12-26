@@ -274,6 +274,56 @@ def traced(classes, codes, reader, sites, diagnostics):
     return held
 
 
+def face_trace(monitoring, tool, reader, trace):
+    """Observe the typed selector and generic fallback only inside a Delete Face timeline read."""
+    core = reader / 'src/convert/adapters/solidworks/Core'
+    sites = {}
+    for module, name, filename in (
+        ('Records.ReadFaceOwner', 'ReadFaceOwner', 'Records/ReadFaceOwner.py'),
+        ('Records.DeleteFaceRefs', 'DeleteFaceRefs', 'Records/DeleteFaceRefs.py'),
+        ('Adapter', 'BodyRefs', 'Adapter.py'),
+    ):
+        loaded = sys.modules.get('convert.adapters.solidworks.Core.' + module)
+        code = getattr(getattr(loaded, name, None), '__code__', None)
+        if code is not None and Path(code.co_filename) == core / filename:
+            sites[code] = name
+
+    def returned(code, offset, result):
+        try:
+            frame = sys._getframe(1)
+            owner = frame.f_back
+            name = sites[code]
+            if name == 'ReadFaceOwner':
+                if owner.f_code.co_name != 'DeleteFaceRefs':
+                    return
+                owner = owner.f_back
+            if owner.f_code.co_name != 'TimelineInputs' or Path(owner.f_code.co_filename) != core / 'Adapter.py':
+                return
+            feature = owner.f_locals['Feature']
+            if feature.class_name != 'moDelFace_c':
+                return
+            if len(trace['events']) >= 64:
+                trace['truncated'] = True
+                return
+            row = dict(function=name, feature=feature.object_id, line=frame.f_lineno)
+            if name == 'ReadFaceOwner':
+                row['body_offset'] = frame.f_locals['Offset']
+                row['accepted'] = result is not None
+                if result is not None:
+                    row['owner'], row['body_end'] = result
+            else:
+                row['owners'] = list(result[:16])
+                row['owner_count'] = len(result)
+            trace['events'].append(row)
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+            trace['incomplete'] = True
+
+    monitoring.register_callback(tool, monitoring.events.PY_RETURN, returned)
+    for code in sites:
+        monitoring.set_local_events(tool, code, monitoring.events.PY_RETURN)
+    return sites
+
+
 def neutral(source, expected, reader, targets, streams):
     import WorkingFiles
     reasons = set(targets['reasons'])
@@ -298,7 +348,7 @@ def neutral(source, expected, reader, targets, streams):
     def started(code, offset):
         if (code.co_filename, code.co_qualname) not in watch:
             return monitoring.DISABLE
-        monitoring.set_local_events(tool, code, monitoring.events.LINE)
+        monitoring.set_local_events(tool, code, monitoring.events.LINE | monitoring.get_local_events(tool, code))
     def checked(code, line):
         for guard in watch[(code.co_filename, code.co_qualname)]:
             if line not in (guard['line'], guard['frame']['line']):
@@ -320,15 +370,21 @@ def neutral(source, expected, reader, targets, streams):
     monitoring.register_callback(tool, monitoring.events.PY_START, started)
     monitoring.register_callback(tool, monitoring.events.LINE, checked)
     events = (monitoring.events.RAISE | monitoring.events.EXCEPTION_HANDLED) if reasons else 0
-    monitoring.set_events(tool, events | (monitoring.events.PY_START if watch else 0))
+    face = {'events': []}
+    monitored = {}
     escaped = None
     try:
+        from convert.adapters.solidworks.Core import Adapter
+        monitored = face_trace(monitoring, tool, reader, face)
+        monitoring.set_events(tool, events | (monitoring.events.PY_START if watch else 0))
         with tempfile.TemporaryDirectory(prefix='rs-') as scratch, contextlib.redirect_stdout(io.StringIO()):
             WorkingFiles.ReadOne(source, source.parent, Path(scratch) / 'Document.json', True, expected, True)
     except Exception as error:
         escaped = describe(error, reader, 'escaped', raised)
     finally:
         monitoring.set_events(tool, 0)
+        for code in monitored:
+            monitoring.set_local_events(tool, code, 0)
         monitoring.free_tool_id(tool)
         for cls, original in held:
             cls.__init__ = original
@@ -341,7 +397,7 @@ def neutral(source, expected, reader, targets, streams):
                         key=lambda r: (-r['built'], json.dumps(r['builder'], sort_keys=True)))
         constructions[wire] = {'status': 'traced', 'field': value['field'], 'sites': listed}
     return {'stops': stops, 'escaped': escaped, 'diagnostics': diagnostics, 'constructions': constructions,
-            'checks': checks}
+            'checks': checks, **({'delete_face': face} if face['events'] or face.get('incomplete') else {})}
 
 
 def probe(request):
