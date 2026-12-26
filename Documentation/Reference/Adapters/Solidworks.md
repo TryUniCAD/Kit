@@ -460,6 +460,11 @@ Read a generated circle part with `include_brep=False`.
 It also writes one free ellipse boss on the Front Plane, forward and blind.
 Use the [ellipse receipt](../../../re/solidworks/measurements/2026/SdkColdEllipseReceipt01.json) in the same option. It covers two exact parts.
 [Ellipse writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedEllipseWriter.md)
+
+It also writes one rectangle boss on the Front Plane with a driving width and height, from the origin.
+Use the [size receipt](../../../re/solidworks/measurements/2026/SdkWidthDepthPreparationNative01.json) in the same option. It covers two exact parts.
+[Sized rectangle scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSizedRectangle.md)
+[What the reader shows for these parts](../../Changes/Solidworks/Inspection/Parts/SolidworksClosedCurveReadback.md)
 [What each other feature still needs](../Research/SolidworksWriterCoverage.md)
 
 The combined SDK adapter listing describes the reader for shared formats.

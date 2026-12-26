@@ -54,10 +54,10 @@ def check_model(payload, case):
     demand((str(curve.kind), curve.construction, sketch.name, support.name, driver.name, driver.owner_id,
             driver.value.unit, model.configurations[0].name)
            == ("ellipse", False, "EllipseProfile", "Front Plane", "D1", boss.id, "mm", "Default")
+           and sketch.closed_profile_entity_ids == ((curve.id,),) and str(boss.operation) == "create"
            and str(boss.definition.end_condition) == "blind" and not boss.definition.reversed,
            f"{name}: feature semantics changed")
-    # The public reader drops these authored facts; the measured streams above still carry them.
-    return {"operation": str(boss.operation), "closed_profiles": len(sketch.closed_profile_entity_ids)}
+    return {"operation": str(boss.operation)}
 
 
 def check_graph(payload, case):

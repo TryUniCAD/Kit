@@ -95,6 +95,7 @@ from convert.adapters.solidworks.Core.Dimensions.RefineFinish import (
     RefineFinish,
 )
 from convert.adapters.solidworks.Core.Dimensions.ChamferMode import ChamferMode
+from convert.adapters.solidworks.Core.TypedResolved.Curves.TypedCurve import TypedCurve
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineLoop import LineLoop
 from interchange.geometry.Models.Transform import Transform
 from convert.adapters.solidworks.Core.Dimensions.CountValue import CountValue
@@ -1197,6 +1198,7 @@ class NativeSketch:
     rectangle: RectanglePart | None = None
     rectangle_geometry_stream: str | None = None
     TypedLines: LineLoop | None = None
+    TypedCurve: TypedCurve | None = None
     TypedFrame: Transform | None = None
     FaceOwner: int | None = None
     Relations: tuple[tuple[int, tuple[int, ...]], ...] | None = None

@@ -4,6 +4,12 @@ from convert.adapters.solidworks.Archive.Construction.Ellipse.EllipsePlan import
 from convert.adapters.solidworks.Archive.Construction.Ellipse.MakeEllipsePart import (
     MakeEllipsePart,
 )
+from convert.adapters.solidworks.Archive.Construction.Part.Equations.SizedPlan import (
+    SizedPlan,
+)
+from convert.adapters.solidworks.Archive.Construction.Part.Equations.MakeSizedPart import (
+    MakeSizedPart,
+)
 from convert.adapters.solidworks.Archive.Construction.Part.MakeBlindPart import (
     MakeBlindPartFromPlan,
 )
@@ -33,4 +39,6 @@ def MakePlannedPart(
         return MakeCirclePart(DocumentValue, InputValue)
     if isinstance(PlanValue, EllipsePlan):
         return MakeEllipsePart(DocumentValue, InputValue)
+    if isinstance(PlanValue, SizedPlan):
+        return MakeSizedPart(DocumentValue, InputValue, PlanValue)
     return MakeBlindPartFromPlan(DocumentValue, InputValue, PlanValue)

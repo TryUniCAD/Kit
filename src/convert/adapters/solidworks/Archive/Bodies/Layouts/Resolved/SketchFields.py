@@ -661,26 +661,23 @@ KSketchFields = MappingProxyType(
             NativeField("Scalar", "fa0", "u16"),
             NativeField("Scalar", "fa4", "u16"),
         ),
-        "sgPntPntDist": SavedBodyRules(
-            (
-                NativeField("Base", "sk.sgDim.FUN_4c5868d0"),
-                NativeField("Scalar", "fa0", "u16"),
-                NativeField(
-                    "Branch",
-                    "fa0",
-                    BodyValue=(NativeField("Fail", "unsupported distance transform"),),
-                    ModeValue="NotEquals",
-                ),
-                NativeField("Node", "h1", "sgPointHandle"),
-                NativeField("Node", "h2", "sgPointHandle"),
-                NativeField("Scalar", "f180", "u16"),
-                NativeField("Scalar", "f184", "u16"),
-                NativeField("Scalar", "f1b8", "u16"),
-                NativeField("Scalar", "f1bc", "u16"),
-                NativeField("Node", "plane", "sg3DPlaneHandle"),
-                NativeField("Embed", "dir", "mgVector_c.restore"),
+        "sgPntPntDist": (
+            NativeField("Base", "sk.sgDim.FUN_4c5868d0"),
+            NativeField("Scalar", "fa0", "u16"),
+            NativeField(
+                "Branch",
+                "fa0",
+                BodyValue=(NativeField("Fail", "unsupported distance transform"),),
+                ModeValue="NotEquals",
             ),
-            (NativeField("Fail", "source distance dimension requires saved context"),),
+            NativeField("Node", "h1", "sgPointHandle"),
+            NativeField("Node", "h2", "sgPointHandle"),
+            NativeField("Scalar", "f180", "u16"),
+            NativeField("Scalar", "f184", "u16"),
+            NativeField("Scalar", "f1b8", "u16"),
+            NativeField("Scalar", "f1bc", "u16"),
+            NativeField("Node", "plane", "sg3DPlaneHandle"),
+            NativeField("Embed", "dir", "mgVector_c.restore"),
         ),
         "sk.sgLogG1Dim.Serialize": (
             NativeField("Base", "sk.sgLogDim.Serialize"),
@@ -903,10 +900,7 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "val_g2",
                 "u16",
-                BodyValue=SavedBodyRules(
-                    (NativeField("Node", "d", "sgValG2Dim"),),
-                    (NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 val_g2"),),
-                ),
+                BodyValue=(NativeField("Node", "d", "sgValG2Dim"),),
                 CountValue="ng2",
             ),
             NativeField(
@@ -941,10 +935,7 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "log_g2",
                 "u16",
-                BodyValue=SavedBodyRules(
-                    (NativeField("Embed", "d", "sk.sgLogG2Dim.FUN_4c58b970"),),
-                    (NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 log_g2"),),
-                ),
+                BodyValue=(NativeField("Embed", "d", "sk.sgLogG2Dim.FUN_4c58b970"),),
                 CountValue="nlog2",
             ),
             NativeField(

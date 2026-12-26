@@ -193,6 +193,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
     ColdRectangle,
     KCacheStation,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Curves.CurveSketch import (
+    CurveSketch,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Lines.LineSketch import LineSketch
 from convert.adapters.solidworks.Core.TypedResolved.OriginOwner import (
     BindOrigin,
@@ -3270,6 +3273,8 @@ def SketchA(Sketch: NativeSketch, ParamIds: set[str]) -> SketchData:
             }
         ),
     )
+    if Sketch.TypedCurve is not None:
+        Neutral = CurveSketch(Neutral, Sketch.TypedCurve)
     return ProjectRect(
         Neutral,
         Sketch.rectangle,

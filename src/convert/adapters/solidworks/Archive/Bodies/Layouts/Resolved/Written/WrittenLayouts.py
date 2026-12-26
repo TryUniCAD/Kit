@@ -14,12 +14,18 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Written.AdmitLa
 
 # only object classes with a model derived constructor may leave the reader table for emission
 KWrittenClasses = (
+    "moCompSketchEntHandle_c",
     "moDisplayRadialDim_c",
+    "moPointBackedUpData_c",
     "moSkDimHandleRadial_c",
+    "moSkDimHandleValG2_c",
+    "moSketchExtRef_w",
     "sgArcHandle",
     "sgCircleDim",
     "sgEllipseHandle",
     "sgEntHandle",
+    "sgExtEnt_c",
+    "sgPntPntDist",
 )
 
 # inline sketch entities and the body map have field rows but no archive class of their own
@@ -27,6 +33,7 @@ KWrittenRecords = (
     "moPartConfiguration_c.SerializeMBSMDataObjects",
     "sk.sgArc.FUN_4c585150",
     "sk.sgEllipse.Serialize",
+    "sk.sgLogG2Dim.FUN_4c58b970",
 )
 
 # admitted rows extend the established writer table without replacing its measured definitions

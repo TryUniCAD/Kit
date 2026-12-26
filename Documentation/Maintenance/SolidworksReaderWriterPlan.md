@@ -12,6 +12,7 @@ Kit has part and assembly readers, a neutral JSON model, a job controller, and d
 The bounded part writer supports one unconstrained Front-plane loop of 3–64 straight segments and one blind boss depth.
 It also supports one Front-plane circle with a fixed centre, a driving radius or diameter, and one blind boss depth.
 It also supports one free Front-plane ellipse and one blind boss depth.
+It also supports one Front-plane rectangle with driving width and height. The depth is a driving size or half of the width.
 Publication requires offline native measurement evidence for the exact generated archive.
 Assembly writing and general editable part round trips remain open work.
 See the [SDK roadmap](../../Roadmap.md) and [measured part writer contract](../Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md).
