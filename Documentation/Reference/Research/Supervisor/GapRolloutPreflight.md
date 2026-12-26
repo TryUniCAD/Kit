@@ -1,4 +1,4 @@
-﻿# Gap rollout preflight
+# Gap rollout preflight
 
 This read-only preflight helps an operator inspect a stopped supervisor before deployment or rollback.
 It checks supplied evidence and prints a JSON report. It does not change the installation.
@@ -45,4 +45,4 @@ The script consumes an operator-supplied Windows inventory; it does not collect 
 It validates a manifest pin's syntax, not the complete isolated manifest. It does not prove checkout cleanliness or billing accuracy.
 File stamps detect some concurrent changes, but the scan is not an atomic snapshot or a lock.
 A clear result is point-in-time evidence, not authorization to deploy, a deployment, or a rollback test.
-See [guard deployment snapshot](../../Gotchas/Research/Workers/SolidWorks/Operations/GuardDeploymentSnapshot.md) for running guard ownership.
+See [guard deployment snapshot](../../../Gotchas/Research/Workers/SolidWorks/Operations/GuardDeploymentSnapshot.md) for running guard ownership.
