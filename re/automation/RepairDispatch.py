@@ -2,6 +2,8 @@ import argparse
 import json
 import os
 import re
+import shutil
+import tempfile
 import subprocess
 import sys
 import time
@@ -235,12 +237,24 @@ class ProviderDeferred(Exception):
     pass
 
 
-def Agent(args, root, evidence, log, model, usage):
-    from WindowsProcess import WindowsProcess
+def ResourceHold(args):
     from WindowsResources import host_resources
 
     if host_resources()["available_memory_bytes"] < 6 * 1024**3:
-        raise MemoryError("free physical memory fell below 6 GiB before agent launch")
+        return "free physical memory below 6 GiB"
+    for path in (args.output, args.repo, args.worktrees, Path.home(), Path(tempfile.gettempdir())):
+        try:
+            if shutil.disk_usage(path).free < 10 * 1024**3:
+                return f"free disk space below 10 GiB at {path}"
+        except OSError as error:
+            return f"disk space unavailable at {path}: {error}"
+    return None
+
+
+def Agent(args, root, evidence, log, model, usage):
+    from WindowsProcess import WindowsProcess
+    if reason := ResourceHold(args):
+        raise MemoryError(reason)
     argv = args.agent_command or [
         str(CODEX), "--ask-for-approval", "never", "exec", "--sandbox", "workspace-write",
         "--no-subagents", "--ephemeral", "-m", model,
@@ -483,8 +497,6 @@ def DispatchState(repairs):
 
 
 def Dispatch(args):
-    from WindowsResources import host_resources
-
     repairs = args.output / "Repairs"
     with Lock(repairs / "Dispatch.lock"), ThreadPoolExecutor(max_workers=args.agents) as pool, \
             ThreadPoolExecutor(max_workers=1) as discovery, DispatchState(repairs) as (running, attempts):
@@ -493,12 +505,20 @@ def Dispatch(args):
         census_task, census_owner, coverage, census_retry = None, None, [], 0
         retry_path = repairs / "ProviderRetry.json"
         held = set()
+        resource_hold = None
         while True:
             if (args.output / "PauseRepairs.json").exists() or Read(retry_path, {}).get("after", 0) > time.time():
                 if args.once:
                     return
                 time.sleep(args.poll_seconds)
                 continue
+            reason = ResourceHold(args)
+            if reason != resource_hold:
+                if reason:
+                    Log(repairs, f"repair admission held: {reason}")
+                elif resource_hold:
+                    Log(repairs, "repair admission resumed")
+                resource_hold = reason
             paths = (repairs / "Attempts").glob("*/Verified.json")
             for path in paths:
                 identity = path.parent.name
@@ -542,7 +562,7 @@ def Dispatch(args):
                     if reader and (reader_running or reader_waiting or reader_pin is not None
                                    and ticket["reader_commit"] != reader_pin):
                         continue
-                    if host_resources()["available_memory_bytes"] < 6 * 1024**3:
+                    if reason:
                         break
                     number = attempts.get(identity, 0) + 1
                     attempts[identity] = number
@@ -563,12 +583,12 @@ def Dispatch(args):
                         census_retry = time.monotonic() + 60
                     census_task = None
                 retry = census_retry and not args.once and time.monotonic() >= census_retry
-                if owner and (owner != census_owner or retry) and census_task is None:
+                if not reason and owner and (owner != census_owner or retry) and census_task is None:
                     census_owner, coverage, census_retry = owner, [], 0
                     census_task = discovery.submit(CoverageCensus, args, owner)
                 if owner == census_owner:
                     for ticket in CoveragePending(coverage, repairs, running, attempts, accepted, args.attempts):
-                        if len(running) >= args.agents or host_resources()["available_memory_bytes"] < 6 * 1024**3:
+                        if len(running) >= args.agents or reason:
                             break
                         identity = ticket["id"]
                         number = attempts.get(identity, 0) + 1
