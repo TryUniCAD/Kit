@@ -1,6 +1,6 @@
 # Freeze the reviewed reader rule roster
 
-The [reviewed rule roster](../../../../re/automation/InferenceGrid/Authoring/Independent/ReviewedRuleRoster.py) lists the read rules eligible for an automated reader change.
+The [reviewed rule roster](../../../../../re/automation/InferenceGrid/Authoring/Independent/ReviewedRuleRoster.py) lists the read rules eligible for an automated reader change.
 It accounts for every candidate in one knowledge-store snapshot.
 
 ## Use

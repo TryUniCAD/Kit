@@ -53,3 +53,5 @@ another container version, SIGKILL, a withdrawn rule and a withdrawal during pub
 
 This is disclosed evidence, not blind. It proves neither a repaired gap nor a
 decoder promoted into `src`, and no native acceptance.
+
+For automatic application to strict working reads, see [reviewed working rules](Offline/ReviewedWorkingRules.md).
