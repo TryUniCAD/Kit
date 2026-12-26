@@ -314,7 +314,7 @@ def WithParents(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
     except (KeyError, TypeError, ValueError):
         return Model
     AddSupportsMut(Model, Parents, BoundarySources)
-    if not Parents.keys() - SpecializedIds:
+    if not Parents:
         return Model
     return Replace(
         Model,
