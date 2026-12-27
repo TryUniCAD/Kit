@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import sys
 import threading
@@ -15,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path[:0] = [str(HERE), str(HERE.parents[2])]
 import GapIntake
+from GapKnowledge import Store
 from GapProgress import inputs
 from CheckGapProgress import write
 
@@ -174,6 +176,70 @@ def main():
         require(report['discovery']['verified_results'] == 0 and not report['blocked'], command + ' kept work of a removed part')
     require(not list((state / 'Parts').iterdir()), 'copies of removed parts were kept')
     ok('removing the last part removes its results and copies')
+    knowledge = root / 'Knowledge'
+    rule_store = Store(knowledge)
+    rule_store.db.close()
+    reviewed_intake = dict(policy['intake'], reader=dict(intake['reader'], reviewed_rules=str(knowledge)))
+    withdrawal = """
+import sqlite3, sys
+with sqlite3.connect(sys.argv[1], timeout=0) as db:
+    db.execute('INSERT INTO pending VALUES (?, ?)', ('synthetic-rule', 'withdrawal'))
+"""
+
+    def withdraw():
+        return subprocess.run([sys.executable, '-B', '-c', withdrawal, str(knowledge / 'Knowledge.sqlite3')],
+                              capture_output=True, text=True, timeout=15)
+
+    def publish_under_contention(path, value):
+        require(path == state / 'Current.json', 'unexpected publication target')
+        result = withdraw()
+        require(result.returncode != 0 and 'database is locked' in result.stderr,
+                'withdrawal committed before the reviewed pointer was written: ' + result.stderr)
+        write(path, value)
+
+    with GapIntake.owner(state):
+        require(GapIntake.refresh(reviewed_intake, publish_under_contention) is None,
+                'empty reviewed intake published a batch')
+    result = withdraw()
+    require(result.returncode == 0, 'publication did not release its knowledge snapshot: ' + result.stderr)
+    ok('a separate withdrawal process cannot commit while the reviewed intake pointer is published')
+
+    policy['intake'] = reviewed_intake
+    write(config, policy)
+    (other / 'part.SLDPRT').write_bytes(first)
+    checkpoints = root / 'reviewed-settlement'
+    checkpoints.mkdir()
+    for stage in ('claim', 'started', 'result', 'settlement'):
+        (checkpoints / (stage + '.continue')).touch()
+    process = subprocess.Popen([sys.executable, '-B', str(HERE / 'GapProgress.py'), '--config', str(config),
+                                '--checkpoint-dir', str(checkpoints), 'wake'],
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        deadline = time.monotonic() + 120
+        while not (checkpoints / 'reviewed-settlement').is_file():
+            require(process.poll() is None and time.monotonic() < deadline,
+                    'worker did not reach reviewed settlement')
+            time.sleep(.05)
+        with sqlite3.connect(knowledge / 'Knowledge.sqlite3') as db:
+            raw = b'{}'
+            db.execute('INSERT INTO objects VALUES (?, ?)', (pin(raw), raw))
+            db.execute('INSERT INTO candidates VALUES (?, ?, ?)', (pin(raw), 'changed-roster', 'synthetic'))
+        (checkpoints / 'reviewed-settlement.continue').touch()
+        out, err = process.communicate(timeout=30)
+        require(process.returncode == 0, 'reviewed settlement wake failed: ' + err)
+        require(json.loads(out)['discovery']['verified_results'] == 0, 'stale reviewed result was credited')
+        with sqlite3.connect(store / 'ledger.sqlite3') as db:
+            row = db.execute("SELECT jobs.state, jobs.reason FROM jobs JOIN gap_sessions ON jobs.id=gap_sessions.job "
+                             "WHERE json_extract(gap_sessions.pin, '$.reviewed_roster_sha256')=?",
+                             (pointer()[GapIntake.ROSTER_PIN],)).fetchone()
+        require(row is not None and row[0] == 'waiting_evidence' and 'reviewed rule roster changed' in row[1],
+                'the ledger did not hold the stale reviewed result')
+    finally:
+        if process.poll() is None:
+            process.kill()
+        process.communicate()
+    ok('a roster change after the final input check prevents completed result settlement')
+
     print(json.dumps({'result': 'PASS', 'revision': revision, 'platform': sys.platform, 'worker': 'stand-in that records its selection',
                       'native_acceptance': 'not_established'}))
 
