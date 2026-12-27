@@ -1066,6 +1066,7 @@ jobs:
             Cli
             tools
             .github/scripts
+            modules/PolicySentry
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1080,6 +1081,9 @@ jobs:
 
       - name: Run Bandit SAST
         run: uv run bandit -q -r src Cli tools .github/scripts -x .venv,examples,modules,re,tests -s B101,B105,B314,B404,B405,B603,B607
+
+      - name: Scan vendored policy-sentry with Bandit
+        run: uv run bandit -q -r modules/PolicySentry
 
   semgrep:
     needs: admission
@@ -1115,6 +1119,9 @@ jobs:
       - name: Run Semgrep SAST
         run: uv run semgrep scan --config=p/default --error --metrics=off --timeout=30 --exclude=.venv --exclude=examples --exclude=modules --exclude=re
 
+      - name: Scan vendored policy-sentry with Semgrep
+        run: uv run semgrep scan --config=p/default --error --metrics=off --timeout=30 --no-git-ignore --max-target-bytes=0 modules/PolicySentry
+
   pip-audit:
     needs: admission
     if: *FullAcceptance
@@ -1130,6 +1137,7 @@ jobs:
           sparse-checkout: |
             src
             Cli
+            modules/PolicySentry
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1162,6 +1170,7 @@ jobs:
           sparse-checkout: |
             src
             Cli
+            modules/PolicySentry
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1319,6 +1328,7 @@ jobs:
             src
             Cli
             .github/scripts
+            modules/PolicySentry
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv
@@ -1351,6 +1361,7 @@ jobs:
             Cli
             tools
             .github/scripts
+            modules/PolicySentry
           ref: ${{ env.AuditSha }}
 
       - name: Set up uv

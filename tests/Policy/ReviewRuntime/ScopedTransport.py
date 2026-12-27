@@ -119,6 +119,18 @@ def FailAttempt(CaseName: str) -> None:
 
 # fixture report files and process exits exercise finalization without exposing a live account
 def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
+    if CaseName == "http_failure":
+        print(
+            JsonTools.dumps({"type": "error", "message": "fixture credential"}),
+            flush=True,
+        )
+        print(
+            JsonTools.dumps(
+                {"type": "turn.failed", "error": {"message": "fixture credential"}}
+            ),
+            flush=True,
+        )
+        raise SystemExit(1)
     if CaseName == "blocking":
         Report["summary"] = "The write path bypasses the permission check."
         Report["findings"] = [
@@ -132,6 +144,31 @@ def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
         ]
     if CaseName == "timeout":
         TimeTools.sleep(2)
+    if CaseName in ("category", "event_category", "malicious_category"):
+        ErrorCode = (
+            "model_not_found"
+            if CaseName != "malicious_category"
+            else "model_not_found fixture credential"
+        )
+        print(
+            JsonTools.dumps(
+                {
+                    "type": "error",
+                    "error": {"code": ErrorCode, "message": "fixture credential"},
+                }
+            ),
+            flush=True,
+        )
+        print(
+            (
+                "model_not_found fixture credential"
+                if CaseName == "category"
+                else "fixture credential"
+            ),
+            file=SysTools.stderr,
+            flush=True,
+        )
+        raise SystemExit(1)
     if CaseName == "partial":
         Report["complete"] = False
         Report["summary"] = "Could not verify the permission check in the caller."
