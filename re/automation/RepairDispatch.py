@@ -2,6 +2,8 @@ import argparse
 import json
 import os
 import re
+import shutil
+import tempfile
 import subprocess
 import sys
 import time
@@ -9,8 +11,10 @@ from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from pathlib import Path
+from secrets import token_bytes
 from tempfile import TemporaryDirectory
 
+import RepairBaseline
 import RepairReader
 import RepairUsage
 from RepairTickets import Identity, Publish, Read
@@ -21,6 +25,7 @@ from RepairVerification import (API_DOCS, CAPTURE, ROOT, WORKTREES, CapturePytho
 CODEX = Path(r"C:\Users\jdhar\AppData\Local\Programs\OpenAI\Codex\bin\codex.exe")
 MODELS = ("gpt-6.1-terra", "gpt-6.1-sol")
 REBASES = 2
+BASELINE_KEY = token_bytes(32)
 STAGES = ("charge", "capture", "read", "structure", "learn")
 BRIEF = """Repair the shared failure mechanism described in the ticket below. Read AGENTS.md,
 especially the per-class repair rule in CAD success criteria and reverse engineering.
@@ -235,12 +240,24 @@ class ProviderDeferred(Exception):
     pass
 
 
-def Agent(args, root, evidence, log, model, usage):
-    from WindowsProcess import WindowsProcess
+def ResourceHold(args):
     from WindowsResources import host_resources
 
     if host_resources()["available_memory_bytes"] < 6 * 1024**3:
-        raise MemoryError("free physical memory fell below 6 GiB before agent launch")
+        return "free physical memory below 6 GiB"
+    for path in (args.output, args.repo, args.worktrees, Path.home(), Path(tempfile.gettempdir())):
+        try:
+            if shutil.disk_usage(path).free < 10 * 1024**3:
+                return f"free disk space below 10 GiB at {path}"
+        except OSError as error:
+            return f"disk space unavailable at {path}: {error}"
+    return None
+
+
+def Agent(args, root, evidence, log, model, usage):
+    from WindowsProcess import WindowsProcess
+    if reason := ResourceHold(args):
+        raise MemoryError(reason)
     argv = args.agent_command or [
         str(CODEX), "--ask-for-approval", "never", "exec", "--sandbox", "workspace-write",
         "--no-subagents", "--ephemeral", "-m", model,
@@ -341,13 +358,22 @@ def ReaderAttempt(args, scratch, tree, pin, ticket, log, model, usage):
         if Git(pin, "--no-optional-locks", "status", "--porcelain").stdout:
             raise ValueError("configured reader pin is dirty")
         snapshot = scratch / "Registry"
+        started = time.monotonic()
         RepairReader.Freeze(args.output, snapshot)
+        frozen = time.monotonic()
         baseline_path = scratch / "ReaderBaseline.json"
-        baseline = RepairReader.Replay(owner, pin, snapshot, baseline_path)
+        repairs = args.output / "Repairs"
+        baseline, stats = RepairBaseline.Replay(
+            owner, pin, snapshot, baseline_path, repairs / "ReaderBaselineCache.sqlite3",
+            BASELINE_KEY, ticket["reader_commit"], ticket["owner_commit"],
+        )
         if Git(pin, "rev-parse", "HEAD").stdout.strip() != ticket["reader_commit"] or Git(
             pin, "--no-optional-locks", "status", "--porcelain"
         ).stdout:
             raise ValueError("configured reader changed during baseline replay")
+        Log(repairs, f"{ticket['id']} reader baseline freeze={frozen - started:.1f}s "
+            f"replay={time.monotonic() - frozen:.1f}s hits={stats['hits']}/{stats['checks']} "
+            f"workers={stats['workers']}")
         run = [sys.executable, "-IB", RepairReader.__file__]
         replay = subprocess.list2cmdline([*run, "replay", str(owner), ".", str(snapshot), "ReaderCandidate.json"])
         diff = subprocess.list2cmdline([*run, "diff", str(baseline_path), "ReaderCandidate.json", "ReaderDiff.json"])
@@ -483,8 +509,6 @@ def DispatchState(repairs):
 
 
 def Dispatch(args):
-    from WindowsResources import host_resources
-
     repairs = args.output / "Repairs"
     with Lock(repairs / "Dispatch.lock"), ThreadPoolExecutor(max_workers=args.agents) as pool, \
             ThreadPoolExecutor(max_workers=1) as discovery, DispatchState(repairs) as (running, attempts):
@@ -493,12 +517,20 @@ def Dispatch(args):
         census_task, census_owner, coverage, census_retry = None, None, [], 0
         retry_path = repairs / "ProviderRetry.json"
         held = set()
+        resource_hold = None
         while True:
             if (args.output / "PauseRepairs.json").exists() or Read(retry_path, {}).get("after", 0) > time.time():
                 if args.once:
                     return
                 time.sleep(args.poll_seconds)
                 continue
+            reason = ResourceHold(args)
+            if reason != resource_hold:
+                if reason:
+                    Log(repairs, f"repair admission held: {reason}")
+                elif resource_hold:
+                    Log(repairs, "repair admission resumed")
+                resource_hold = reason
             paths = (repairs / "Attempts").glob("*/Verified.json")
             for path in paths:
                 identity = path.parent.name
@@ -542,7 +574,7 @@ def Dispatch(args):
                     if reader and (reader_running or reader_waiting or reader_pin is not None
                                    and ticket["reader_commit"] != reader_pin):
                         continue
-                    if host_resources()["available_memory_bytes"] < 6 * 1024**3:
+                    if reason:
                         break
                     number = attempts.get(identity, 0) + 1
                     attempts[identity] = number
@@ -563,12 +595,12 @@ def Dispatch(args):
                         census_retry = time.monotonic() + 60
                     census_task = None
                 retry = census_retry and not args.once and time.monotonic() >= census_retry
-                if owner and (owner != census_owner or retry) and census_task is None:
+                if not reason and owner and (owner != census_owner or retry) and census_task is None:
                     census_owner, coverage, census_retry = owner, [], 0
                     census_task = discovery.submit(CoverageCensus, args, owner)
                 if owner == census_owner:
                     for ticket in CoveragePending(coverage, repairs, running, attempts, accepted, args.attempts):
-                        if len(running) >= args.agents or host_resources()["available_memory_bytes"] < 6 * 1024**3:
+                        if len(running) >= args.agents or reason:
                             break
                         identity = ticket["id"]
                         number = attempts.get(identity, 0) + 1
