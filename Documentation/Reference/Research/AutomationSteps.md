@@ -3205,6 +3205,9 @@ a writable owner remote. Its exit condition is a failing recipe ticket that
 passes isolated agent dispatch, compilation, checker replay, integration and
 one-time retry selection. Native feature acceptance remains in the owner loop.
 
+For per-call accounting, see [structured repair usage](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/StructuredRepairUsage.md).
+A selected model alone does not establish a billable model or cost.
+
 See [Registry repair dispatch](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RegistryRepairDispatch.md)
 for operation and the verification boundary.
 If the dispatcher waits during shutdown, check the
