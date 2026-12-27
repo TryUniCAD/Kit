@@ -34,8 +34,9 @@ A completed investigation can explain a failure while the file remains unresolve
 | Independent checks | Four reserved projected-curve designs passed earlier. The new direction check covers six signed axes at two depths in simulation. | Verify a private cohort with real measurements and rerun regressions. |
 | Writer | Research tools prepare inputs and compare an edited part, a fresh reopen and an optional final control. The handoff passed synthetic checks. | Generate the full supported part from proven rules and measure real edits and reopens in SOLIDWORKS. |
 
-The diagram labels installed steps **live** and capabilities checked in research pull requests **built**.
-**Partial** marks a missing connection or limited coverage. **Open** requires further proof.
+The diagram uses green borders for built steps, including work in open pull requests.
+Dashed amber borders mean partly built. Thin grey borders mean work has yet to start or the outcome remains unproven.
+The fill colours distinguish deterministic work, model judgment, decisions and saved evidence.
 No complete part conversion has earned native acceptance. See the [step register](AutomationSteps.md) for individual steps.
 
 ### Differences between the plan and current practice

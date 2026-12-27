@@ -1,42 +1,73 @@
 flowchart TD
-    Start["LIVE · Start or resume<br/>Check stops, claims and remaining limits"] --> Rank["LIVE · Read parts and rank gaps<br/>Keep original bytes and failure evidence"]
-    Rank --> Plan["LIVE · Design the next experiment<br/>Reuse operations or request a missing one"]
-    Plan --> Measure["PARTIAL · Collect evidence<br/>Reuse verified saves or request controlled capture"]
-    Measure --> Healthy{"Do controls and readings agree?"}
-    Healthy -->|No| Fix["LIVE · Bounded repair<br/>Record attempts, usage and estimates"]
-    Fix --> Hold["Checkpoint the result<br/>Retry only with changed evidence and budget"]
-    Healthy -->|Yes| Infer["PARTIAL · Compare edits and repeat saves<br/>Check structure, ownership and loader evidence"]
-    Infer --> Rule["Record the candidate, scope and evidence<br/>Freeze the implementation before validation"]
-    Rule --> Blind["NEXT · Validate on unseen parts<br/>Protect reserved cases and test regressions"]
-    Blind --> Pass{"Independent evidence passes?"}
-    Pass -->|No| Hold
-    Pass -->|Yes| Apply["BUILT · Apply reviewed reader rules<br/>Recheck the roster on change or withdrawal"]
-    Apply --> Replay["BUILT · Reread the same original files<br/>Compare fields, history, links and regressions"]
-    Replay --> Closed{"Original gap demonstrably closed?"}
-    Closed -->|No| Hold
-    Closed -->|Yes| Read["OPEN · Complete editable part decoding"]
-    Rule --> Write["PARTIAL · Generate without donor data<br/>Pin the model, destination and expectations"]
-    Write --> Test["BUILT · Compare writer observations<br/>Control, edit, rebuild, reopen and final control"]
-    Test --> Native["OPEN · Prove native acceptance<br/>Check real measurements against controls"]
-    Native --> Full{"Lossless parametric round trip proven?"}
-    Read --> Full
-    Full -->|No| Hold
-    Full -->|Yes| Ship["OPEN · Verify release and recovery<br/>Queue the merge and test unattended runs"]
-    Hold --> Next["LIVE · Select independent work<br/>If idle, wake on new evidence or access"]
-    Next -.-> Rank
-    subgraph Policy["Decision policy · targets, not measured usage"]
-      Auto["Deterministic first · 90%"] --> Decide["Judgment only when needed<br/>Light 7% · Strong 2.5% · Highest 0.5%"]
-      Decide --> Verify["Check proposals deterministically<br/>Record costs and outcomes"]
+    %% Planned workflow. Executor shares are targets to measure, never quotas.
+    IN["Previously unseen part<br/>Pin bytes, version and original failure"] --> A
+    A["1 · Discover<br/>Check prior evidence and rank shared gaps"] --> C{"Can existing tools perform<br/>the required experiment?"}
+    C -->|Yes| D["Reuse or combine operations"]
+    C -->|No| X["Extend only the missing operation"]
+    D --> E["2 · Plan<br/>Compile the experiment and reserve blind cases"]
+    X --> E
+    E --> F["3 · Collect<br/>Reuse verified evidence or capture under supervision"]
+    F --> G{"Healthy controls and<br/>verified measurements?"}
+    G -->|Yes| I["4 · Infer<br/>Compare edits and repeat saves"]
+    G -->|No| FX{"Repair allowance left<br/>for this recipe?"}
+    FX -->|Yes| RP["Repair the shared capture or checker code<br/>Verify offline before another capture"]
+    RP --> F
+    FX -->|No| H["Hold the item and record the evidence it needs<br/>Continue independent work"]
+    I --> J{"Meaning supported<br/>by evidence?"}
+    J -->|Unclear| K["Test competing explanations<br/>Propose a new control or record a blocker"]
+    K --> H
+    J -->|Yes| L["5 · Describe<br/>Record a candidate rule with evidence and scope"]
+    L --> M{"Can existing code<br/>express the rule?"}
+    M -->|No| N["Extend a reusable reader or writer operation"]
+    M -->|Yes| O["6 · Implement and verify<br/>Build deterministically and freeze the candidate"]
+    N --> O
+    O --> P["Reader check<br/>Fields, history and links"]
+    O --> Q["Generate the part without donor data"]
+    Q --> WCheck["Check writer evidence<br/>Edit, rebuild, reopen and final control"]
+    P --> Private["Check private capture receipts<br/>and paired measurements"]
+    Private --> R{"Do unseen cases and<br/>regressions pass?"}
+    WCheck --> R
+    R -->|No| S["Save the counterexample<br/>Reserve new blind cases"]
+    R -->|Yes| T["Apply the verified rule<br/>within its reviewed scope"]
+    S --> U["Checkpoint outcome, evidence and next action"]
+    T --> Retry["Retry the original files<br/>Compare fields, history and links"]
+    Retry --> Proof{"Did the original gap close<br/>without regressions?"}
+    Proof -->|Yes| U
+    Proof -->|No| S
+    H --> U
+    U --> Done{"All part requirements verified?"}
+    Done -->|Yes| EndGoal["Report evidence for the full scope"]
+    Done -->|No| SelectNext{"Eligible unfinished work?"}
+    SelectNext -->|Yes| A
+    SelectNext -->|No| WaitForChange["Record blockers and wait for<br/>new evidence or access"]
+    WaitForChange -->|Changed| A
+    Resume["Restart"] --> Reconcile["Reconcile attempts, holds and operator controls"]
+    Reconcile --> U
+
+    subgraph Policy["At every stage"]
+      Z["Level 0 · Deterministic · 90% target<br/>Search, plan, run, compare and accept"]
+      Z -->|Judgment needed| Y{"Supervisor selects a level by<br/>task, evidence and prior failures"}
+      Y --> W["Level 1 · Lightweight · 7%"]
+      Y --> V["Level 2 · Strong · 2.5%"]
+      Y --> B["Level 3 · Highest · 0.5%"]
+      W --> AA["Check every proposal deterministically"]
+      V --> AA
+      B --> AA
+      AA --> AB["Record level, calls, cost estimates and outcome"]
     end
-    Next ~~~ Auto
-    classDef live fill:#e1f6eb,stroke:#167454,color:#073d2c,stroke-width:2px
-    classDef built fill:#e8f1ff,stroke:#3263a5,color:#133963,stroke-width:2px
-    classDef partial fill:#fff3db,stroke:#a96505,color:#613600,stroke-width:2px,stroke-dasharray:6 3
-    classDef pending fill:#f5f6fa,stroke:#788397,color:#29354a
-    classDef focus fill:#422a79,stroke:#2e185d,color:#ffffff,stroke-width:3px
-    class Start,Rank,Plan,Fix,Next live
-    class Apply,Replay,Test built
-    class Measure,Infer,Write partial
-    class Read,Native,Ship,Full,Closed,Pass,Healthy,Hold,Rule,Auto,Decide,Verify pending
-    class Blind focus
-    style Policy fill:#fafaff,stroke:#bdc6d9,color:#26334a
+    U ~~~ Z
+    classDef auto fill:#e6f1ff,stroke:#5084b6,color:#12304c
+    classDef model fill:#f2eaff,stroke:#8862bc,color:#432368
+    classDef gate fill:#fff2d6,stroke:#bd8526,color:#55370b
+    classDef record fill:#def5eb,stroke:#34876a,color:#164938
+    class IN,A,D,E,F,I,O,P,Q,Z,AA,Private,Retry,WCheck auto
+    class X,K,N,W,V,B,RP model
+    class C,G,J,M,R,Y,FX,Done,SelectNext,Proof gate
+    class H,L,S,T,U,AB,EndGoal,WaitForChange,Resume,Reconcile record
+    style Policy fill:#f5f7fb,stroke:#8694aa,color:#172c47
+    classDef built stroke:#16a34a,stroke-width:5px
+    classDef partial stroke:#d97706,stroke-width:4px,stroke-dasharray:8 5
+    classDef todo stroke:#9ca3af,stroke-width:1px
+    class A,AA,AB,C,D,E,F,FX,G,H,I,IN,J,K,L,O,P,Private,Retry,T,WCheck,RP,Reconcile,Resume,S,SelectNext,U,V,W,WaitForChange,X,Z built
+    class M,N,Q,R,Y partial
+    class B,Done,EndGoal,Proof todo
