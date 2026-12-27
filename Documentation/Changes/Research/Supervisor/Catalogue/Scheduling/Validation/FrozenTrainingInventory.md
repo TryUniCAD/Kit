@@ -5,7 +5,7 @@ the training identities already retained for each active worker. Each
 worker pin covers the count and SHA-256 of that sorted set. The persistent
 exposure database keeps its existing schema.
 
-Use the [independent gate](DisjointRuleValidation.md) with a fresh freeze
+Use the [independent gate](../DisjointRuleValidation.md) with a fresh freeze
 from a complete, trusted store. Refill checks the pins in its selection
 transaction. Verification checks them before loading validation cases
 and again after comparison. A new training identity makes an earlier

@@ -35,13 +35,13 @@ capture receipts, archives and fresh-process native measurements.
 
 ## Check restored training evidence
 
-Use the [training inventory procedure](FrozenTrainingInventory.md) before
+Use the [training inventory procedure](Validation/FrozenTrainingInventory.md) before
 refill or verification after recovery. Keep the full database across
 freezes. Added training evidence requires a new baseline.
 
 ## Resume after interruption
 
-Keep [projection markers](InterruptedRuleProjections.md) with the store.
+Keep [projection markers](Validation/InterruptedRuleProjections.md) with the store.
 An unfinished or unmarked comparison cannot count on retry. Supply fresh
 cases and keep all existing reservations.
 
