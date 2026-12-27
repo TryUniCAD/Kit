@@ -22,7 +22,7 @@ counts give no assurance about any individual slot.
 
 Matching cohort paths let the command compare snapshot declarations with
 all overlapping frozen file pins. Supply `--pin-observations HASHES.json` to
-compare additional observations. Use a JSON object whose keys are frozen
+compare additional observations. The [Windows observation helper](ExplicitPinObservations.md) can assemble this file. Use a JSON object whose keys are frozen
 absolute path strings and whose values are lowercase SHA-256 values from an
 independent, authorized record. The report states how many pins it compared
 from each source. All path strings inside inputs remain comparison keys.
