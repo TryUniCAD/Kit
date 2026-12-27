@@ -6,6 +6,7 @@ sys.dont_write_bytecode = True
 from argparse import ArgumentParser
 import os
 from pathlib import Path
+from sqlite3 import Error as SQLiteError
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -17,8 +18,9 @@ from PrepareWriterReopenInput import (
     EXPECTATION_LIMIT, NATIVE_LIMIT, RECORD_LIMIT, absolute, canonical_json, phase_inputs,
     read_artifact, read_pinned, read_record, require_sha256,
 )
+from ReconcileWriterCharges import reconcile
 from VerifyWriterDecisionHistory import read_step, verify_history
-from VerifyWriterDispatchJournal import verify_dispatch_journal
+from VerifyWriterDispatchJournal import replay_dispatch_journal
 from VerifyWriterRebuilds import SEQUENCE_ANCHORS, retained_sequence
 
 
@@ -124,11 +126,16 @@ def check_history(handoff, packed, phase_pin, pins, workers, requests, predecess
 
 def preflight(
     path, sha256, *, predecessors=(), root_sha256=None, final_sha256=None, journal=None, journal_sha256=None,
+    ledger=None, ledger_sha256=None,
 ):
+    if (ledger is None) != (ledger_sha256 is None):
+        raise ValueError("supply both the owner ledger and its independently retained SHA-256 digest")
     if (journal is None) != (journal_sha256 is None):
         raise ValueError("supply both the dispatch journal and its independently retained SHA-256 digest")
     if journal is not None and (root_sha256 is None or final_sha256 is None):
         raise ValueError("dispatch journal requires both independently retained decision digests")
+    if ledger is not None and journal is None:
+        raise ValueError("owner ledger requires the independently pinned dispatch journal")
     if os.name != "nt":
         raise ValueError("packing preflight requires the original Windows evidence paths")
     if path.name != "PackingEvidence.json":
@@ -199,6 +206,7 @@ def preflight(
     same(packed["candidate_sha256"], custody["candidate"]["sha256"], "packing candidate")
     same(packed["derivative"], derivative, "packing derivative")
 
+    accounting_checks = {}
     if journal is None:
         journal_report = {"status": "not_supplied"}
         holds.append({"code": "dispatch_journal_missing", "detail": (
@@ -207,13 +215,27 @@ def preflight(
     else:
         if not decisions:
             raise ValueError("dispatch journal requires complete baseline decision history")
-        journal_report = verify_dispatch_journal(
+        journal_report, journal_phase, dispatches = replay_dispatch_journal(
             journal, journal_sha256, root_sha256=root_sha256, final_sha256=final_sha256,
         )
         same(
             (journal_report["root_decision"], journal_report["final_decision"]),
             decisions, "dispatch journal decision endpoints",
         )
+        same(journal_phase, phase_pin, "dispatch journal phase inputs")
+        if ledger is not None:
+            terminal = journal_report["dispatch_journal"]
+            output = Path(terminal["path"]).parent.parent
+            charges = reconcile(
+                output, ledger, phase_pin["sha256"], ledger_sha256, terminal["sha256"], phase_path,
+            )
+            same(
+                (charges["phase_inputs_sha256"], charges["attempt_id"], charges["dispatches"],
+                 charges["terminal_sha256"]),
+                (phase_pin["sha256"], journal_report["attempt_id"], dispatches, terminal["sha256"]),
+                "owner charge reconciliation bindings",
+            )
+            accounting_checks["charge_reconciliation"] = charges
 
     identity = records["ControlBefore"]["oracle_identity"]
     product = ORACLES.get((identity["build"], identity["sha256"]))
@@ -245,6 +267,7 @@ def preflight(
             "independent_decision_digests_matched": bool(decisions) and root_sha256 is not None,
             "known_oracle_product": product,
             "dispatch_journal": journal_report,
+            **accounting_checks,
         },
         "packing_holds": packed["holds"],
         "outstanding": holds,
@@ -257,6 +280,8 @@ def main(argv=None):
     parser.add_argument("--packing-sha256", required=True)
     parser.add_argument("--journal", type=Path, help="path to DispatchJournal/SequenceCompleted.json")
     parser.add_argument("--journal-sha256", help="independently retained terminal journal digest")
+    parser.add_argument("--ledger", type=Path, help="frozen owner SQLite ledger outside the sequence output")
+    parser.add_argument("--ledger-sha256", help="independently retained owner ledger digest")
     parser.add_argument("--sequence-root-sha256", help="independently retained root decision hash")
     parser.add_argument("--sequence-sha256", help="independently retained final decision hash")
     parser.add_argument("--sequence-predecessor", type=Path, action="append", default=[],
@@ -269,8 +294,10 @@ def main(argv=None):
             root_sha256=args.sequence_root_sha256, final_sha256=args.sequence_sha256,
             journal=absolute(args.journal) if args.journal is not None else None,
             journal_sha256=args.journal_sha256,
+            ledger=absolute(args.ledger) if args.ledger is not None else None,
+            ledger_sha256=args.ledger_sha256,
         )
-    except (OSError, ValueError, TypeError, KeyError, ArithmeticError, RuntimeError, AttributeError) as error:
+    except (OSError, ValueError, TypeError, KeyError, ArithmeticError, RuntimeError, AttributeError, SQLiteError) as error:
         parser.exit(1, f"{parser.prog}: held: {error}\n")
     print(canonical_json(report).decode("utf-8"), end="")
     return 0

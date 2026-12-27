@@ -9,3 +9,5 @@ A legacy diagnostic without the pair reports `not_supplied` and adds the `dispat
 ## Verification
 
 A Windows Python 3.14 process exercise used synthetic marker bytes. Three diagnostic paths stayed held, including a replay with six observations and 278 numeric checks. Fourteen invalid inputs produced no preflight report, including an altered start, a mismatched endpoint, changed worker custody and a changed build manifest. No native application ran.
+
+To check the dispatch allowance records in the same run, add the [owner ledger arguments](WriterAccountingPreflight.md).

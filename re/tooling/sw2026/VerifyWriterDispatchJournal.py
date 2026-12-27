@@ -47,7 +47,7 @@ def check_inventory(directory):
         raise ValueError(f"journal inventory differs (missing={sorted(expected - actual)}, extra={sorted(actual - expected)})")
 
 
-def verify_dispatch_journal(path, sha256, *, root_sha256, final_sha256):
+def replay_dispatch_journal(path, sha256, *, root_sha256, final_sha256):
     path = Path(path)
     directory = path.parent
     if not path.is_absolute() or ".." in path.parts or path.name != TERMINAL or directory.name != "DispatchJournal":
@@ -87,6 +87,7 @@ def verify_dispatch_journal(path, sha256, *, root_sha256, final_sha256):
     }, "terminal journal")
 
     seen_targets = set()
+    bindings = []
     previous_dispatch_end = previous_worker_end = None
     reopen_index = ORDER.index("CandidateReopen")
     for index, (role, row, completion_pin) in enumerate(zip(ORDER, rows, dispatches, strict=True)):
@@ -111,6 +112,10 @@ def verify_dispatch_journal(path, sha256, *, root_sha256, final_sha256):
             **prefix, "event": "dispatch_started", "target": str(target), "decision": history[decision_index],
             "request": {"sha256": digest(request_raw), "bytes": len(request_raw)}, "started_utc": start["started_utc"],
         }, f"{role} start")
+        bindings.append({
+            "ordinal": ordinal, "role": role, "target": str(target),
+            "request_sha256": start["request"]["sha256"], "decision": start["decision"],
+        })
 
         record, record_pin, _ = observation(record_path, row["record"]["sha256"], request)
         same(record_pin, row["record"], f"{role} record pin")
@@ -138,11 +143,17 @@ def verify_dispatch_journal(path, sha256, *, root_sha256, final_sha256):
         previous_dispatch_end, previous_worker_end = ended, worker_end
 
     check_inventory(directory)
-    return {
+    report = {
         "status": "dispatch_journal_verified", "attempt_id": attempt, "dispatch_journal": journal_pin,
         "root_decision": history[0], "final_decision": history[-1], "roles": ORDER,
         "sequence_status": COMPLETE, "write_verification": "pending", "capture_authorized": False,
     }
+    return report, final["phase_inputs"], bindings
+
+
+def verify_dispatch_journal(path, sha256, *, root_sha256, final_sha256):
+    report, _, _ = replay_dispatch_journal(path, sha256, root_sha256=root_sha256, final_sha256=final_sha256)
+    return report
 
 
 def main(argv=None):
