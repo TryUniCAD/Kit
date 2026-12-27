@@ -2,6 +2,7 @@
 """One supervisor wake of revision-bound, offline gap work."""
 import argparse
 from collections import Counter
+from contextlib import ExitStack
 from hashlib import sha256
 import json
 import os
@@ -38,6 +39,8 @@ def gap_identity(decision, ranking, experiments, phase=None, worker=None, rule_k
             'reader_revision': ranking['reader_revision'], 'rule_sha256': ranking.get('rule_sha256'),
             'sources': sorted(decision['sources']), 'experiment': digest((experiments or {}).get(recipe) or {}),
             'worker': worker, 'evidence': digest({k: decision.get(k) for k in ('stage', 'reason', 'owner', 'field', 'usable_sources')})}
+    if 'reviewed_roster_sha256' in ranking:
+        result['reviewed_roster_sha256'] = ranking['reviewed_roster_sha256']
     if phase == RULE and rule_key and rule_key.startswith('stage:'):
         result['rule_key'] = rule_key
     if rerun:
@@ -204,6 +207,23 @@ def inputs(config_path):
         raise ValueError('ranking lacks a reader revision')
     if 'intake' in cfg and revision != cfg['intake']['reader']['revision']:
         raise EmptyIntake('intake batch predates the configured reader')
+    reader = cfg.get('intake', {}).get('reader', {})
+    reviewed = {}
+    key = 'reviewed_roster_sha256'
+    if 'reviewed_rules' in reader:
+        from ReviewedRead import roster
+        try:
+            expected = roster(reader)['sha256']
+        except (OSError, sqlite3.Error, ValueError, KeyError, TypeError) as error:
+            raise EmptyIntake('reviewed rule roster unavailable') from error
+        state = GapIntake.settings(cfg['intake'])[1]
+        pointer = GapIntake.load(state / 'Current.json')
+        if (pointer.get('batch') != batch.name or
+                any(data.get(key) != expected for data in (ranking, selection, pointer))):
+            raise EmptyIntake('reviewed rule roster changed before gap work')
+        reviewed[key] = expected
+    elif key in ranking or key in selection:
+        raise EmptyIntake('reviewed rankings require the configured knowledge store')
     decisions, ranked = selection['decisions'], ranking['ranked']
     if len(decisions) != len(ranked):
         raise ValueError('selection and ranking lengths differ')
@@ -237,8 +257,8 @@ def inputs(config_path):
             seen.add(identity)
             items.append({'id': 'gap-' + identity, 'base': base, 'rank': index, 'gap': decision['gap'], 'recipe': decision.get('recipe'),
                           'decision': kind, 'next': following, 'snapshot': snapshot, 'identity': basis,
-                          'pins': {'ranking_sha256': ranking_hash, 'selection_sha256': selection_hash, 'reader_revision': revision}})
-    pin = {'selection': selection_hash, 'ranking': ranking_hash,
+                          'pins': {**reviewed, 'ranking_sha256': ranking_hash, 'selection_sha256': selection_hash, 'reader_revision': revision}})
+    pin = {**reviewed, 'selection': selection_hash, 'ranking': ranking_hash,
            'config': hash_file(config_path), 'reader_revision': revision}
     return cfg, paths, items, pin, config_path
 
@@ -353,7 +373,8 @@ def checkpoint(folder, stage):
             time.sleep(.05)
 
 
-def settle(ledger, session, pin):
+def settle(ledger, session, pin, custody, reader=None):
+    custody_error = None
     result = json.loads(session['result']) if session['result'] else None
     if result is not None:
         try:
@@ -362,7 +383,11 @@ def settle(ledger, session, pin):
             ledger.verify_object(pin['selection'])
             ledger.verify_object(pin['ranking'])
             verify_result(result, session['job'])
+            if GapIntake.ROSTER_PIN in pin:
+                custody.enter_context(GapIntake.reviewed_custody(reader, pin))
         except (ValueError, OSError, TypeError, KeyError) as error:
+            if isinstance(error, GapIntake.IntakeHeld):
+                custody_error = str(error)
             result = {'job': session['job'], 'outcome': 'waiting_evidence',
                       'reason': 'result invalidated: ' + str(error)[:1900], 'evidence': []}
     else:
@@ -374,10 +399,11 @@ def settle(ledger, session, pin):
         ledger.refresh()
     ledger.db.execute("UPDATE gap_sessions SET phase='settled',result=?,token='' WHERE job=?",
                       (canonical(result), session['job']))
+    return custody_error
 
 
-def recover(store, pin):
-    with Ledger(store) as ledger:
+def recover(store, pin, reader=None):
+    with ExitStack() as custody, Ledger(store) as ledger:
         rows = ledger.db.execute("SELECT * FROM gap_sessions WHERE phase<>'published'").fetchall()
         for session in rows:
             if session['phase'] != 'settled':
@@ -391,7 +417,7 @@ def recover(store, pin):
                             raise OSError('orphan worker could not be stopped')
                     elif sys.platform != 'win32' and group_running(pid):
                         raise OSError('orphan group remains but its leader identity cannot be verified')
-                settle(ledger, session, pin)
+                settle(ledger, session, pin, custody, reader)
     return None
 
 
@@ -504,9 +530,12 @@ def wake(config_path, checkpoint_dir=None):
                 items = []
                 with Ledger(store, create=True, max_running=1) as ledger:
                     initialize(ledger, items)
+                busy = recover(store, {})
+                if busy:
+                    return publish(store, items, raw['workers'], marker, busy)
             else:
                 # Settle an interrupted attempt against the batch it used before a new batch replaces it.
-                busy = prepare(store, paths, items, pin)
+                busy = prepare(store, paths, items, pin, cfg)
                 if busy:
                     return publish(store, items, cfg['workers'], marker, busy)
             if marker.exists():
@@ -522,19 +551,19 @@ def wake(config_path, checkpoint_dir=None):
         raise ValueError(str(error)) from error
 
 
-def prepare(store, paths, items, pin):
+def prepare(store, paths, items, pin, cfg):
     with Ledger(store, create=True, max_running=1) as ledger:
         for name in ('selection', 'ranking'):
             if ledger.objects.put_file(paths[name]) != pin[name]:
                 raise ValueError(name + ' changed during import')
         initialize(ledger, items)
-    return recover(store, pin)
+    return recover(store, pin, cfg.get('intake', {}).get('reader'))
 
 
 def advance(config_path, checkpoint_dir=None):
     cfg, paths, items, pin, config_path = inputs(config_path)
     store = paths['store']
-    busy = prepare(store, paths, items, pin)
+    busy = prepare(store, paths, items, pin, cfg)
     if busy or paths['stop_marker'].exists():
         return publish(store, items, cfg['workers'], paths['stop_marker'], busy)
     with Ledger(store) as ledger:
@@ -589,11 +618,16 @@ def advance(config_path, checkpoint_dir=None):
     env = dict(os.environ, PYTHONUTF8='1', GAP_JOB=job, GAP_COMMAND=json.dumps(argv), GAP_INDEX=str(item['rank']), GAP_PHASE=item['identity']['phase'] or '', GAP_WORKER=item['identity']['worker'] or '', GAP_RULE_KEY=rule_key or '', GAP_RERUN=str(item['identity'].get('rerun') or ''),
                GAP_SELECTION=str(objects.path(pin['selection'])), GAP_RANKING=str(objects.path(pin['ranking'])),
                GAP_RESULT=str(result_path))
+    env.pop('GAP_REVIEWED_RULES', None)
+    if 'reviewed_roster_sha256' in pin:
+        env['GAP_REVIEWED_RULES'] = cfg['intake']['reader']['reviewed_rules']
     process = None
     gate = None
     started = None
     ended_by = None
     try:
+        if 'reviewed_roster_sha256' in pin and inputs(config_path)[3] != pin:
+            raise ValueError('reviewed inputs changed before launch')
         if paths['stop_marker'].exists():
             raise ValueError('stop marker appeared before worker launch')
         with (folder / 'worker.log').open('ab') as log:
@@ -647,15 +681,26 @@ def advance(config_path, checkpoint_dir=None):
     with Ledger(store) as ledger:
         ledger.db.execute("UPDATE gap_sessions SET phase='result',result=? WHERE job=?", (canonical(result), job))
     checkpoint(checkpoint_dir, 'result')
-    current_cfg, current_paths, current_items, current, _ = inputs(config_path)
-    with Ledger(store) as ledger:
+    try:
+        current_cfg, current_paths, current_items, current, _ = inputs(config_path)
+    except EmptyIntake:
+        with ExitStack() as custody, Ledger(store) as ledger:
+            session = ledger.db.execute('SELECT * FROM gap_sessions WHERE job=?', (job,)).fetchone()
+            settle(ledger, session, {}, custody)
+        raise
+    if GapIntake.ROSTER_PIN in current:
+        checkpoint(checkpoint_dir, 'reviewed-settlement')
+    with ExitStack() as custody, Ledger(store) as ledger:
         session = ledger.db.execute('SELECT * FROM gap_sessions WHERE job=?', (job,)).fetchone()
-        settle(ledger, session, current)
+        custody_error = settle(ledger, session, current, custody, current_cfg.get('intake', {}).get('reader'))
         if current_paths['store'] == store:
             initialize(ledger, current_items)
     checkpoint(checkpoint_dir, 'settlement')
     if current_paths['store'] != store:
         raise ValueError('controller store changed during the attempt; inspect the previous store')
+    if custody_error is not None:
+        return publish(store, [], current_cfg['workers'], current_paths['stop_marker'],
+                       {'condition': 'result invalidated: ' + custody_error, 'resume': 'wake again'})
     return publish(store, current_items, current_cfg['workers'], current_paths['stop_marker'])
 
 

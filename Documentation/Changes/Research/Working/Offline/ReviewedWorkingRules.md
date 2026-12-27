@@ -36,3 +36,5 @@ resumed both the default and empty-store configurations. All four strict results
 matched, including the document hash and empty hold set. Separate synthetic
 checks exercised candidate selection and shared field application. The P03 check
 does not demonstrate a real newly eligible rule filling a missing field.
+
+For unattended use, see [reviewed gap workers](../Rules/ReviewedGapWorkers.md).

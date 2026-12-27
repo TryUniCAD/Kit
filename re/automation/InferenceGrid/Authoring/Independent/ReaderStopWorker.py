@@ -24,6 +24,7 @@ from Records import digest
 from GapProgress import atomic, gap_identity
 from GapRanking import READERS, normalize, rows, signature
 from WorkingFiles import CheckedReader, Hash, Run
+from ReviewedWorkerRead import configure_reviewed_read, check_reviewed_read
 import TypedStops
 
 SOURCES = 3
@@ -34,6 +35,7 @@ DOCUMENT = {'undecoded_feature', 'retained_record_bytes', 'uninterpreted_code', 
 HELD = set(READERS) | {'typed_scalars', 'scalar_projection', 'archive_generation'}
 LIMIT = ('This investigates where the pinned reader stops. It does not change the reader, does not fix or close the gap, '
          'and establishes no native acceptance.')
+BASELINE = 'sdk_baseline_only'
 CURSORS = ('Cursor', 'CursorValue', 'ReaderValue', 'FrameValue', 'Section')
 
 
@@ -564,6 +566,8 @@ def run_probe(source, pin, reader, revision, targets, folder, gate):
                              cwd=reader, capture_output=True, encoding='utf-8', timeout=900)
     require(process.returncode == 0, 'probe failed for ' + pin[:16] + ': ' + process.stderr[-600:])
     result = json.loads(process.stdout)
+    if targets.get('scope') == BASELINE:
+        result['scope'] = BASELINE
     atomic(folder / (pin[:16] + '.json'), result)
     return result
 
@@ -719,7 +723,7 @@ def next_steps(groups, observed, command):
     return steps
 
 
-def investigate(output, reader, revision, criteria, sources, refused, nominated, limit_note, command, gate):
+def investigate(output, reader, revision, criteria, sources, refused, nominated, limit_note, command, gate, reviewed_pin=None):
     folder = output / 'Read'
     folder.mkdir()
     probes = output / 'Probes'
@@ -727,6 +731,7 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
     paths = [p for _, p in sources] + [p for _, p in nominated]
     with contextlib.redirect_stdout(sys.stderr):
         report = Run(paths, folder, reader)
+    check_reviewed_read(report, reviewed_pin)
     documents = {e['sha256']: e for e in report['documents'].values()}
     ranking = json.loads((folder / 'GapRanking.json').read_bytes())
     loaded = {}
@@ -739,7 +744,7 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
         return loaded[pin]
     rows_ = [row for row in ranking['ranked'] if matches(row, criteria)][:10]
     targets = {}
-    for pin, _ in sources:
+    for pin, _ in sources if reviewed_pin is None else ():
         target = targets.setdefault(pin, {'reasons': set(), 'codes': set(), 'classes': {}, 'neutral': False})
         for row in rows_:
             if pin not in row['sources']:
@@ -757,11 +762,13 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
                         target['classes'][where[0]] = where[1] if kind == 'absent_without_finding' else target['classes'].get(where[0])
     results = {}
     for pin, path in sources:
-        target = targets[pin]
-        results[pin] = run_probe(path, pin, Path(reader['root']), revision, {'reasons': sorted(target['reasons']), 'codes': sorted(target['codes']),
-                                                                   'classes': sorted(target['classes'].items()), 'neutral': target['neutral']}, probes, gate)
+        target = targets.get(pin)
+        request = ({'neutral': False, 'scope': BASELINE} if reviewed_pin is not None else
+                   {'reasons': sorted(target['reasons']), 'codes': sorted(target['codes']),
+                    'classes': sorted(target['classes'].items()), 'neutral': target['neutral']})
+        results[pin] = run_probe(path, pin, Path(reader['root']), revision, request, probes, gate)
     found = {}
-    for row in rows_:
+    for row in rows_ if reviewed_pin is None else ():
         for pin, _ in sources:
             if pin in row['sources']:
                 item = occurrence(row, kind_of(row, documents.get(pin)), pin, documents.get(pin), document(pin), results[pin])
@@ -770,14 +777,17 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
     guards = [i['predicate'] for items in found.values() for i in items if i['predicate']]
     watch = list({guard_key(g): g for g in guards}.values())
     for pin, path in nominated:
-        results[pin] = run_probe(path, pin, Path(reader['root']), revision, {'reasons': [], 'codes': [], 'classes': [], 'watch': watch,
-                                                                   'neutral': bool(watch)}, probes, gate)
+        request = ({'neutral': False, 'scope': BASELINE} if reviewed_pin is not None else
+                   {'reasons': [], 'codes': [], 'classes': [], 'watch': watch, 'neutral': bool(watch)})
+        results[pin] = run_probe(path, pin, Path(reader['root']), revision, request, probes, gate)
     named = {pin: relative(path) for pin, path in sources + nominated}
     read = [{'sha256': pin, 'path': named[pin], 'strict': (documents.get(pin) or {}).get('strict', False),
              'read_errors': [e.strip().splitlines()[-1][:240] for e in (documents.get(pin) or {}).get('errors', [])]} for pin, _ in sources]
+    reviewed_inconclusive = ({s['sha256'] for s in read if not s['strict'] or s['read_errors']}
+                             if reviewed_pin is not None else set())
     gaps = []
     for row in rows_:
-        failing = [pin for pin, _ in sources if pin in row['sources']]
+        failing = [pin for pin, _ in sources if pin in row['sources'] and pin not in reviewed_inconclusive]
         occurrences = found.get(row['gap'], [])
         grouped = {}
         for item in occurrences:
@@ -788,19 +798,26 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
         passing = [pin for pin, _ in nominated if pin in documents and documents[pin]['strict'] and pin not in row['sources']
                    and (not row['owner'] or any(signature(s) == row['owner'] for s in rows(document(pin).get('feature_timeline'))))]
         also = [pin for pin, _ in nominated if pin in row['sources']]
-        observed = observations([facts(i['sha256'], document(i['sha256']), results[i['sha256']], row)
-                                 for i in occurrences], [facts(p, document(p), results[p], row) for p in passing])
+        observed = (observations([facts(i['sha256'], document(i['sha256']), results[i['sha256']], row)
+                                  for i in occurrences], [facts(p, document(p), results[p], row) for p in passing])
+                    if reviewed_pin is None else [])
         gaps.append({'gap': row['gap'], 'stage': row['stage'], 'reason': row['reason'], 'owner': row['owner'], 'field': row.get('field'),
-                     'reproduced_on': failing, 'not_reproduced_on': [pin for pin, _ in sources if pin not in row['sources']],
+                     'reproduced_on': failing, 'not_reproduced_on': [pin for pin, _ in sources
+                                                                      if pin not in row['sources'] and pin not in reviewed_inconclusive],
                      'groups': groups, 'comparison': {'label': 'other differences, not proposed causes',
                                                       'controls': [comparisons(p, named[p], groups, results[p]) for p in passing],
                                                       'nominated_parts_that_also_stop': [{'sha256': p, 'path': named[p]} for p in also],
                                                       'observations': observed},
                      'likely_cause': hypothesis(groups, len(failing)),
-                     'next_steps': next_steps(groups, observed, command), 'gap_status': 'open'})
+                     'next_steps': (next_steps(groups, observed, command) if reviewed_pin is None else
+                                    ['Trace the reproduced finding with a probe that applies the reviewed roster.']),
+                     'gap_status': 'open'})
     result = {'schema_version': 1, 'scope': 'research_only', 'capture_authorized': False, 'native_acceptance': 'not_established',
               'fix_claimed': False, 'reader_edited': False, 'reader_revision': revision, 'request': criteria,
               'sources': {'limit': limit_note, 'read': read, 'refused': refused}, 'gaps': gaps, 'limits': LIMIT}
+    if reviewed_pin is not None:
+        result.update(reviewed_roster_sha256=reviewed_pin, probe_scope=BASELINE,
+                      inconclusive_sources=sorted(reviewed_inconclusive))
     atomic(output / 'ReaderStops.json', result)
     (output / 'ReaderStops.md').write_text(markdown(result), encoding='utf-8', newline='\n')
     return result, results
@@ -809,6 +826,8 @@ def investigate(output, reader, revision, criteria, sources, refused, nominated,
 def markdown(report):
     lines = ['# Reader stop investigation', '',
              f"Pinned reader {report['reader_revision']}. {LIMIT} Native acceptance: not established.", '']
+    if 'reviewed_roster_sha256' in report:
+        lines += [f"Reviewed roster {report['reviewed_roster_sha256']}. SDK probes describe the baseline only.", '']
     sources = report['sources']
     lines += ['## Sources', '', f"Re-read strictly: {len(sources['read'])} ({sources['limit']}).",
               *[f"- {s['path']} ({s['sha256'][:16]}), strict read {'succeeded' if s['strict'] else 'failed'}" for s in sources['read']]]
@@ -954,6 +973,7 @@ def execute(args, job, index, selection_path, ranking_path):
                          rerun=os.environ.get('GAP_RERUN') or None)
     require(job == 'gap-' + digest(basis), 'job identity does not match selected decision')
     reader = {'root': str(args.reader_root), 'revision': revision}
+    reviewed_pin = configure_reviewed_read(reader, ranking)
     CheckedReader(reader)
     gate = Gate(args.exposure_store, args.intake)
     finished, has_owner = finished_index(args.passing_from)
@@ -977,7 +997,7 @@ def execute(args, job, index, selection_path, ranking_path):
     command = ('ReaderStopWorker.py ' + ('--intake INTAKE ' if gate.intake else '') + ' '.join('--source ' + relative(p) for _, p in sources)
                + ''.join(' --compare ' + relative(p) for _, p in nominated) + ' --reason "' + gap['reason'] + '"')
     with staged(args.output, job) as (output, final):
-        report, results = investigate(output, reader, revision, criteria, sources, refused, nominated, note, command, gate)
+        report, results = investigate(output, reader, revision, criteria, sources, refused, nominated, note, command, gate, reviewed_pin)
         CheckedReader(reader)
         require(selection_path.read_bytes() == selection_raw and ranking_path.read_bytes() == ranking_raw, 'selection or ranking changed during run')
         evidence = pins(output, sources, nominated, results, reader_files(report, args.reader_root))
@@ -993,6 +1013,8 @@ def execute(args, job, index, selection_path, ranking_path):
               f"{len(decision['usable_sources'])} usable sources, {len(refused)} refused; the stop reproduced on {reproduced} "
               f"in {groups} group(s); {len(found['comparison']['controls']) if found else 0} comparison control(s). "
               f"The gap itself stays open and no fix is claimed; any cause in the report is a hypothesis. {LIMIT}")
+    if reviewed_pin is not None:
+        reason += ' SDK probes provide baseline observations only. The reviewed reread does not attribute a cause.'
     return 'completed', reason, evidence
 
 
