@@ -167,6 +167,7 @@ jobs:
             Cli
             tools
             .github/scripts
+            modules/PolicySentry
       - *ReadPhase
 
       - name: Set up uv
@@ -198,6 +199,7 @@ jobs:
             src
             Cli
             .github/scripts
+            modules/PolicySentry
       - *ReadPhase
 
       - name: Set up uv
@@ -721,6 +723,7 @@ jobs:
             src
             Cli
             .github
+            modules/PolicySentry
 
       - *ReadPhase
 

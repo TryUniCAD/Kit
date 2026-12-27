@@ -7,7 +7,12 @@ const WorkflowDir = Path.resolve(__dirname, "../../../.github/workflows");
 function ReadWorkflows(IsQueue, NativeCount) {
   const Workflows = [];
   for (const File of Fs.readdirSync(WorkflowDir).sort()) {
-    if (!/\.ya?ml$/.test(File) || File === "PullRequest.yml") continue;
+    if (
+      !/\.ya?ml$/.test(File) ||
+      File === "PullRequest.yml" ||
+      File === "ReviewRequest.yml"
+    )
+      continue;
     const Source = Fs.readFileSync(Path.join(WorkflowDir, File), "utf8");
     const [Header, Jobs] = Source.split(/^jobs:\s*$/m);
     const Triggers = Header.match(/^on:\n([\s\S]*?)(?=^\S)/m)?.[1] ?? "";

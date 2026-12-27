@@ -1,12 +1,16 @@
 import argparse
 import json
+import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from Lease import project_lock
 from Project import graphql, rest
 from BatchFields import load_fields
 from Prompt import task_prompt
+from Status.Category import imported_status
+from Planning.Status.Remote import metadata
 
 
 def save_state(path, state):
@@ -45,9 +49,9 @@ def missing_values(item, remote, status_options):
     if item.get("Start"):
         values.update({"Start date": item["Start"], "Target date": item["Finish"]})
     values = {name: value for name, value in values.items() if name not in remote["Fields"] or remote["Fields"][name] in {None, ""}}
-    status = item["Status"].lower()
-    if not remote["Status"] or remote["Status"] == "Todo" and status in {"active", "checking", "open", "complete"}:
-        values["Status"] = status_options["Done" if status == "complete" else "In Progress" if status in {"active", "checking", "open"} else "Todo"]
+    status = imported_status(item, remote["Status"], remote["Fields"].get("Recorded status"))
+    if status != remote["Status"]:
+        values["Status"] = status_options[status]
     return {name: value for name, value in values.items() if value not in {None, ""}}
 
 
@@ -74,6 +78,7 @@ def main():
         items = {key: value for key, value in items.items() if key in args.only}
     with project_lock(project["id"]):
         token = args.token_file.read_text().strip()
+        metadata(project["id"], token, provision=True)
         state = {"Project": project["id"], "Items": {}, "NeedsRescan": True}
         save_state(path, state)
         scan(token, project["id"], state, path)
