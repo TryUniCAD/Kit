@@ -2707,6 +2707,13 @@ remain open. Delivery branch is `codex/auto-resolve` above #642.
 
 ### SW-AUTO-PIPELINE
 
+Codex owns `codex/field-batch-sealed-replay` for sealed field-batch qualification,
+based on PR [#883](https://github.com/TryUniCAD/Kit/pull/883). It depends on
+that verifier and the matching exposure store. The scoped exit requires report
+compatibility and synthetic subprocess verification; independent cases, original
+part retries and native acceptance remain open. Delivery is the separate PR for
+this branch. [Change entry](../../Changes/Research/Supervisor/Catalogue/Integration/SealedFieldBatchReplay.md).
+
 Codex owns the combined branch `codex/sw-unified-discovery` above #702,
 including #693, #743, #661, #660 and #662. [Integration evidence](../../Changes/Research/Workers/SolidWorks/Documents/UnifiedDiscoveryValidation.md)
 records the version 2 exposure gate. Twelve rules remain held. Exit requires
