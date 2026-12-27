@@ -25,7 +25,7 @@ from convert.adapters.solidworks.Core.Dimensions.BindCounts import BindCounts
 from convert.adapters.solidworks.Core.Dimensions.PatternPairs import PatternPairs
 from convert.adapters.solidworks.Core.Dimensions.ReadPairLength import ReadPairLength
 from convert.adapters.solidworks.Core.Dimensions.ReadSketchLen import ReadSketchLen
-from convert.adapters.solidworks.Core.Dimensions.FaceRim import BindRim
+from convert.adapters.solidworks.Core.Dimensions.FaceRim import BindRim, IsFaceRim
 from convert.adapters.solidworks.Core.NativeScalar import NativeScalar as NativeScalar
 from convert.adapters.solidworks.Core.NativeDimension import (
     NativeDimension as NativeDimension,
@@ -1582,11 +1582,25 @@ def BuildNativeList(
             NameValue = f"{Feature.kind or Feature.xml_tag} {Feature.object_id}"
         Owned = ScalarOwner.get(Feature.object_id, ())
         NamedScalars = InchByOwner.get(Feature.object_id, {})
+        Measures = tuple(Semantic(Feature.kind, tuple(Feature.dimensions)))
+        # face rims need geometric corroboration before a rounded display can acquire a driver
+        RimMarkers = (
+            ParseMarkers(Resolved, Record.offset, EndsValue[Record.offset])
+            if Feature.kind == "Sketch"
+            and Record
+            and Display
+            and Display.UnitName == "mm"
+            and any(Item.kind == "diameter" for Item in Measures)
+            else ()
+        )
+        FaceRim = bool(RimMarkers) and IsFaceRim(RimMarkers, RimMarkers[-1])
         Dimensions = tuple(
             (
-                BindDimension(ItemValue, Owned, Display, NamedScalars)
-                for ItemValue in Semantic(Feature.kind, tuple(Feature.dimensions))
+                ItemValue
+                if FaceRim and ItemValue.kind == "diameter"
+                else BindDimension(ItemValue, Owned, Display, NamedScalars)
             )
+            for ItemValue in Measures
         )
         Dimensions = BindSketchDims(
             Feature,
@@ -3221,7 +3235,8 @@ def DecodeSketch(
     ProfileValues, ProfileMarkers, Dimensions = DecodeProfiles(
         Markers, Feature.dimensions
     )
-    if not ProfileValues:
+    # keep the native support marker and its construction role for face-attached circles
+    if not ProfileValues and not (Markers and IsFaceRim(tuple(Markers), Markers[-1])):
         Diameter = CountedArc(
             DataValue, Start, EndValue, Markers, Dimensions, OwnedScalars, Units
         )

@@ -1,6 +1,6 @@
 from dataclasses import replace as Replace
 from decimal import Context, Decimal, ROUND_HALF_UP, localcontext
-from math import isclose as IsClose, isfinite as IsFinite
+from math import isclose as IsClose, isfinite as IsFinite, ulp as UnitStep
 
 from convert.adapters.solidworks.Core.Inch.InchDecimal import InchDecimal
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
@@ -47,8 +47,12 @@ def RoundedDiameter(
         return None
     with localcontext(Context(prec=34, rounding=ROUND_HALF_UP)):
         Millimetres = Decimal(str(Scalar.value)) * 1000
-        if Millimetres.quantize(Decimal(1).scaleb(-Display.Decimals)) != Decimal(
-            str(Label[0])
+        Step = Decimal(1).scaleb(-Display.Decimals)
+        Shown = Decimal(str(Label[0]))
+        # conversion noise can displace a lower half-up tie by a few binary steps
+        Noise = Decimal(str(4 * UnitStep(Scalar.value))) * 1000
+        if Millimetres.quantize(Step) != Shown and not (
+            Noise < Step / 1000 and abs(Millimetres - (Shown - Step / 2)) <= Noise
         ):
             return None
     return Replace(
