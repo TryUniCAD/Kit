@@ -16,28 +16,43 @@ from RunRuleReplay import apply_fields, bound, still
 from SourceConditions import survey, mismatch
 
 
-def roster(reader):
+def knowledge_path(reader):
     path = Path(reader["reviewed_rules"])
     require(
         path.is_absolute() and (path / "Knowledge.sqlite3").is_file(),
         "missing reviewed rule store",
     )
-    return freeze(path, Path(reader["root"]).resolve(strict=True), reader["revision"])
+    return path
+
+
+def roster(reader):
+    root = Path(reader["root"]).resolve(strict=True)
+    store = Store(knowledge_path(reader))
+    try:
+        store.steady()
+        return freeze(store, root, reader["revision"])
+    finally:
+        store.db.close()
 
 
 @contextmanager
-def current(reader, expected):
+def locked_roster(reader):
+    root = Path(reader["root"]).resolve(strict=True)
     with ExitStack() as stack:
-        store = Store(Path(reader["reviewed_rules"]))
+        store = Store(knowledge_path(reader))
         stack.callback(store.db.close)
         store.steady()
         for (rule_id,) in store.db.execute(
             "SELECT rule_id FROM gates ORDER BY rule_id"
         ):
             stack.callback(still(store, rule_id).close)
-        require(
-            roster(reader) == expected, "reviewed rules changed during working read"
-        )
+        yield store, freeze(store, root, reader["revision"])
+
+
+@contextmanager
+def current(reader, expected):
+    with locked_roster(reader) as (store, selected):
+        require(selected == expected, "reviewed rules changed during working read")
         yield store
 
 

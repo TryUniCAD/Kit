@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import sys
 import threading
@@ -15,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path[:0] = [str(HERE), str(HERE.parents[2])]
 import GapIntake
+from GapKnowledge import Store
 from GapProgress import inputs
 from CheckGapProgress import write
 
@@ -174,6 +176,34 @@ def main():
         require(report['discovery']['verified_results'] == 0 and not report['blocked'], command + ' kept work of a removed part')
     require(not list((state / 'Parts').iterdir()), 'copies of removed parts were kept')
     ok('removing the last part removes its results and copies')
+    knowledge = root / 'Knowledge'
+    rule_store = Store(knowledge)
+    rule_store.db.close()
+    reviewed_intake = dict(policy['intake'], reader=dict(intake['reader'], reviewed_rules=str(knowledge)))
+    withdrawal = """
+import sqlite3, sys
+with sqlite3.connect(sys.argv[1], timeout=0) as db:
+    db.execute('INSERT INTO pending VALUES (?, ?)', ('synthetic-rule', 'withdrawal'))
+"""
+
+    def withdraw():
+        return subprocess.run([sys.executable, '-B', '-c', withdrawal, str(knowledge / 'Knowledge.sqlite3')],
+                              capture_output=True, text=True, timeout=15)
+
+    def publish_under_contention(path, value):
+        require(path == state / 'Current.json', 'unexpected publication target')
+        result = withdraw()
+        require(result.returncode != 0 and 'database is locked' in result.stderr,
+                'withdrawal committed before the reviewed pointer was written: ' + result.stderr)
+        write(path, value)
+
+    with GapIntake.owner(state):
+        require(GapIntake.refresh(reviewed_intake, publish_under_contention) is None,
+                'empty reviewed intake published a batch')
+    result = withdraw()
+    require(result.returncode == 0, 'publication did not release its knowledge snapshot: ' + result.stderr)
+    ok('a separate withdrawal process cannot commit while the reviewed intake pointer is published')
+
     print(json.dumps({'result': 'PASS', 'revision': revision, 'platform': sys.platform, 'worker': 'stand-in that records its selection',
                       'native_acceptance': 'not_established'}))
 

@@ -275,13 +275,12 @@ def reviewed_custody(reader, expected):
     if not expected:
         yield
         return
-    from ReviewedRead import current, roster
+    from ReviewedRead import locked_roster
 
     try:
-        selected = roster(reader)
-        if selected["sha256"] != expected[ROSTER_PIN]:
-            raise IntakeHeld("the reviewed rule roster changed during intake")
-        with current(reader, selected):
+        with locked_roster(reader) as (_, selected):
+            if selected["sha256"] != expected[ROSTER_PIN]:
+                raise IntakeHeld("the reviewed rule roster changed during intake")
             yield
     except (ValueError, OSError, sqlite3.Error) as error:
         raise IntakeHeld(str(error)) from error
@@ -453,8 +452,6 @@ def refresh(value, atomic):
     files, pins = now["files"], set(now["files"].values())
     reviewed = {ROSTER_PIN: now[ROSTER_PIN]} if ROSTER_PIN in now else {}
     if not files:
-        for path in store.iterdir():
-            path.unlink(missing_ok=True)
         with reviewed_custody(value["reader"], reviewed):
             atomic(
                 state / "Current.json",
@@ -462,6 +459,8 @@ def refresh(value, atomic):
                     batch=None, key=now["key"], files={}, held=now["held"], **reviewed
                 ),
             )
+        for path in store.iterdir():
+            path.unlink(missing_ok=True)
         return None
     # A reused ranking names these files too, so they are restored even when nothing is read again.
     cache = dict(now["runner"], **reviewed)
