@@ -186,6 +186,8 @@ def main():
         "logical job identity changed",
     )
     require(left["worker"] != right["worker"], "worker dependencies must be distinct")
+    require(data["before"]["manifest"]["fingerprint"] != data["after"]["manifest"]["fingerprint"],
+            "worker fingerprints must be distinct")
     a, b = data["before"]["decision"], data["after"]["decision"]
     require(a["stage"] == b["stage"] and a["owner"] == b["owner"], "stage or owner changed")
     report = {
@@ -205,6 +207,7 @@ def main():
             "finding_changed": digest(a["finding"]) != digest(b["finding"]),
             "finding_sha256": [digest(a["finding"]), digest(b["finding"])],
             "refused": [a["refused"], b["refused"]],
+            "captures": [a["captures"], b["captures"]],
             "captures_changed": a["captures"] != b["captures"],
             "tools_changed": a["tools"] != b["tools"],
             "summary": [a["summary"], b["summary"]],
