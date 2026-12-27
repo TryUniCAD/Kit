@@ -222,6 +222,20 @@ checks, and the derivative pin only after those checks pass. The result remains
 custody layout. This intermediate is not a measurement receipt, and it does not
 replace or bypass the packer's checks. Native write verification stays pending.
 
+## Preflight retained packing evidence
+
+Run `CheckWriterAttestationPrerequisites.py` on Windows with `--packing` and
+the independently retained `--packing-sha256`. Supply the independently
+retained `--sequence-root-sha256` and `--sequence-sha256` with each
+`--sequence-predecessor` in chronological order for complete decision replay.
+Keep the original pinned paths available.
+
+The command rechecks the owner comparison, retained build files and custody
+read-only. Its standard output reports verified offline checks and outstanding
+prerequisites. A completed diagnostic stays pending. See the
+[attestation preflight](../../../Changes/Research/Writers/OwnerMeasurement/WriterAttestationPreflight.md)
+for the command and exit codes.
+
 ## Assemble a request offline
 
 Use the opt-in builder to prepare a public `.sldprt` request for `codec-patch`.

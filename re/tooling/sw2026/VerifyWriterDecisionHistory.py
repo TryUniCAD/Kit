@@ -41,7 +41,7 @@ def verify_transition(earlier, later):
     raise ValueError("invalid sequence decision transition")
 
 
-def verify_history(paths, root_sha256, final_sha256, phase, rows, requests):
+def verify_history(paths, root_sha256, final_sha256, phase, rows, requests, *, require_reopen_transition=False):
     if not len(ORDER) + 1 <= len(paths) <= MAX_HISTORY_DECISIONS or len(set(paths)) != len(paths):
         raise ValueError("sequence history requires seven to 32 distinct decision paths")
     if any(not path.is_absolute() or ".." in path.parts or path.name != "Decision.json" for path in paths):
@@ -52,6 +52,7 @@ def verify_history(paths, root_sha256, final_sha256, phase, rows, requests):
     previous, final_pin, later = read_step(paths[-1], final_sha256, phase, rows, requests)
     if later["status"] != "observations_complete_pending_owner_review":
         raise ValueError("final sequence decision requires all six observations")
+    reopen_prepared = False
     for path in reversed(paths[:-1]):
         if (
             type(previous) is not dict
@@ -69,7 +70,10 @@ def verify_history(paths, root_sha256, final_sha256, phase, rows, requests):
         if pin != expected_pin:
             raise ValueError("sequence predecessor byte count differs")
         verify_transition(earlier, later)
+        reopen_prepared |= earlier["status"] == "prepare_reopen_input" and later.get("next_phase") == "CandidateReopen"
         later = earlier
     if previous is not None or later["completed"]:
         raise ValueError("root sequence decision must start before the first observation")
+    if require_reopen_transition and not reopen_prepared:
+        raise ValueError("sequence history lacks the reopen-preparation transition")
     return pin, final_pin

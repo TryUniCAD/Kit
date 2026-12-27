@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(ROOT / "src")]
-from PrepareWriterPhaseInputs import prepare_phases
+from PrepareWriterPhaseInputs import phase_material
 from PrepareWriterReopenInput import (
     phase_inputs,
     observation,
@@ -19,6 +19,7 @@ from PrepareWriterReopenInput import (
     read_record,
     read_artifact,
     canonical_json,
+    digest,
     EXPECTATION_LIMIT,
     exclusive_rename,
     sync_directory,
@@ -42,18 +43,16 @@ def select(args, include_evidence=False):
     custody, phase_pin, requests = phase_inputs(folder, args.phase_sha256)
     owner = custody["custody"]
     candidate = requests["CandidateGenerated"]
-    with TemporaryDirectory(prefix="WriterSequence-") as tmp:
-        regenerated = prepare_phases(
-            owner["bundle"],
-            owner["request_sha256"],
-            owner["expectations_path"],
-            owner["expectations_sha256"],
-            candidate["executable"],
-            candidate["executable_sha256"],
-            Path(tmp) / "Phases",
-        )
-        if regenerated["sha256"] != args.phase_sha256:
-            raise ValueError("phase custody differs from regenerated requests")
+    regenerated, _ = phase_material(
+        owner["bundle"],
+        owner["request_sha256"],
+        owner["expectations_path"],
+        owner["expectations_sha256"],
+        candidate["executable"],
+        candidate["executable_sha256"],
+    )
+    if digest(canonical_json(regenerated)) != args.phase_sha256:
+        raise ValueError("phase custody differs from regenerated requests")
     if (args.reopen_input is None) != (args.reopen_sha256 is None):
         raise ValueError("reopen inputs must be supplied together")
     entries = args.record or []
