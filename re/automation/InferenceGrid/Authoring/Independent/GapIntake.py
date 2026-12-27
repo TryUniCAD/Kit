@@ -344,7 +344,13 @@ def original_replay(state, batch, now, atomic):
                    for part in ranking['parts'].values()):
                 raise ValueError('originals require strict, unrestricted evidence')
         comparison = Compare(before, after)
-        for part in comparison['parts'].values():
+        for pin, part in comparison['parts'].items():
+            earlier = before['parts'][pin]['reviewed_fields']
+            later = after['parts'][pin]['reviewed_fields']
+            if earlier['before'] != later['before']:
+                raise ValueError('original feature timeline changed before reviewed rules')
+            part['reviewed_fields'] = dict(previous=earlier, current=later,
+                                           timeline_changed=earlier['after'] != later['after'])
             part['disappeared'] = part.pop('closed')
         comparison['disappeared'] = comparison.pop('closed')
         report = dict(before=pointer['ranking_sha256'], after=pins['ranking_sha256'],
