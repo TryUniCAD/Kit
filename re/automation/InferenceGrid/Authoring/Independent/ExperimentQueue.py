@@ -121,17 +121,49 @@ def returned(cfg):
     return found
 
 
+# cache only pinned training locations so repeated polling avoids rereading receipts
 @lru_cache(maxsize=512)
-def receipt_digest(path, identity):
+def ReceiptInputs(path, identity, ExpectedHash):
     with open(path, 'rb') as stream:
         raw = stream.read(4 * 1024 * 1024 + 1)
     if len(raw) > 4 * 1024 * 1024:
-        return ('oversize', identity)
-    return sha256(raw).hexdigest()
+        return ('oversize', identity), ()
+    ActualHash = sha256(raw).hexdigest()
+    if ActualHash != ExpectedHash:
+        return ActualHash, ()
+    try:
+        return ActualHash, tuple((Entry['file'], Entry['path']) for Entry in json.loads(raw)['archives'])
+    except (ValueError, KeyError, TypeError):
+        return ActualHash, ()
 
 
+# only training evidence under the configured registry can affect the wake signal
+def EvidenceStamp(Batches, FilePath):
+    try:
+        if not FilePath.is_relative_to(Batches) or FilePath.resolve(strict=True) != FilePath or not FilePath.is_file():
+            return None
+        Details = FilePath.stat()
+        return (Details.st_dev, Details.st_ino, Details.st_size, Details.st_mtime_ns, Details.st_ctime_ns)
+    except (OSError, RuntimeError, ValueError):
+        return None
+
+
+# detect changes to the same saves that roster verification consumes without opening their contents
+def TrainingStamps(Registry, Recipe, Training, Locations):
+    Batches = Registry / 'Batches'
+    Archives = {state_of(Path(Label).stem.removeprefix(Recipe + '-solidworks-')): (Label, Path(Location))
+                for Label, Location in Locations}
+    Stamps = []
+    for Entry in Training['saves']:
+        Label, Source = Archives[state_of(Entry['save'])]
+        if Source.name == Label and Source.is_absolute():
+            Stamps.append((EvidenceStamp(Batches, Source), EvidenceStamp(Batches, Source.with_name('measurements.json'))))
+    return Stamps
+
+
+# a drained supervisor must revisit returns when any training dependency changes
 def signal(cfg):
-    """Wake on changes to current reports, returns, requests and their training receipts."""
+    """Wake on changes to current reports, returns, requests and training evidence."""
     chosen = settings(cfg)
     if chosen is None:
         return None
@@ -165,6 +197,9 @@ def signal(cfg):
 
     queue = Path(chosen['queue']).resolve()
     registry = Path(chosen['registry']['output']).resolve()
+    from ReaderStopWorker import NAMES
+    Reservations = content(chosen['reserved'])
+    Excluded = set(json.loads(Reservations))
     rows = files(registry, 'Experiments')
     returns = files(queue, 'Returned')
     dependencies = []
@@ -189,6 +224,8 @@ def signal(cfg):
                 recipe = experiment['recipe']
                 if not isinstance(recipe, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._+-]{0,127}', recipe):
                     continue
+                if recipe in Excluded or NAMES.search(recipe):
+                    continue
                 role = recipe + '-training'
                 if role not in report['roles']:
                     continue
@@ -198,16 +235,18 @@ def signal(cfg):
                         raise OSError('receipt is not a regular file in the capture folder')
                     stat = path.stat()
                     identity = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
-                    receipt = receipt_digest(str(path), identity)
+                    receipt, Locations = ReceiptInputs(str(path), identity, report['roles'][role].get('receipt_sha256'))
                     after = path.stat()
                     if (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns) != identity:
                         receipt = None
                 except (OSError, RuntimeError):
                     receipt = None
                 dependencies.append([name, role, receipt])
+                if isinstance(receipt, str) and Locations:
+                    dependencies.append(TrainingStamps(registry, recipe, experiment['training'], Locations))
         except (ValueError, KeyError, TypeError, AttributeError):
             continue
-    return digest([rows, returns, sha256(content(chosen['reserved'])).hexdigest(), dependencies])
+    return digest([rows, returns, sha256(Reservations).hexdigest(), dependencies])
 
 
 def root_of(identity):

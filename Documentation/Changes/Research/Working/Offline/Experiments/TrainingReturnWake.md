@@ -7,7 +7,11 @@ The existing reservation-list, report and returned-roster signals remain active.
 
 The queue derives receipt names from validated request IDs and recipe names. It
 reads only the configured queue and registry locations. It does not open
-reserved capture receipts or follow paths from a receipt. A receipt hash is
+receipts for reserved recipes or reserved capture roles. For a pinned training
+receipt, it matches the requested saves and checks file identity, size and
+timestamps for each archive and its adjacent `measurements.json` under the
+registry batch directory. Polling does not read the contents of those files.
+Missing files and paths that resolve elsewhere are treated as unavailable. A receipt hash is
 cached against file identity and timestamps, so unchanged polls do not reread
 it. Each metadata file read is limited to 4 MiB plus one byte; larger files use
 size and modification time as their signal. The cache relies on filesystem
