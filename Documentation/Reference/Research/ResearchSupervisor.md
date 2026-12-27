@@ -2,6 +2,10 @@
 
 ## Qualified field publication
 
+The [original retry summary](../../Changes/Research/Supervisor/Catalogue/Integration/OriginalRetrySummary.md) combines qualified receipts and two rankings in one offline command. Review additions and regressions across the whole cohort before interpreting individual closures.
+
+Use the [original receipt comparison](../../Changes/Research/Supervisor/Catalogue/Integration/OriginalQualifiedReadComparison.md) to compare a retained projection with a matched original. Supply independent rule and validation hashes. An exact historical match remains pending until current qualification and retry conditions are checked.
+
 Configure [field reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/QualifiedFieldPublication.md)
 to project registered fields from a pinned part after independent verification.
 Check each worker separately for held evidence.
