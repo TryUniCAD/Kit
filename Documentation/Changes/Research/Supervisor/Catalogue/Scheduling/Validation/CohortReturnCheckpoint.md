@@ -17,3 +17,5 @@ Keep the committed snapshot, catalogue result, sealed inputs, ledger and logs to
 ## Verification
 
 A Windows Python 3.14 exercise ran 38 synthetic scenarios using separate processes, SQLite locks and file replacement. It rejected stale queued results, invalid statuses, mismatched rosters and malformed verification flags. Interruption after committing a complete checkpoint recovered with one launch per synthetic cohort. Earlier interruption required owner review. The exercise covered process termination only. Native acceptance, unseen validation and original retries remain open.
+
+After final snapshot publication, follow [sealed cohort recovery](SealedCohortResume.md).

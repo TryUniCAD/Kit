@@ -90,6 +90,15 @@ def Execute(command, root, path):
                               stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT).returncode
 
 
+# Interrupted verification can leave an empty log or a redirected artifact requiring review.
+def ArtifactPresent(path):
+    try:
+        path.lstat()
+    except FileNotFoundError:
+        return False
+    return True
+
+
 def Run(config, output, live, resume=False, expected=None):
     config_hash = Hash(config)
     Require(expected is None or expected==config_hash, "supervisor authorization changed")
@@ -108,13 +117,6 @@ def Run(config, output, live, resume=False, expected=None):
     recovery = guard / "KnownStartupRecovery"
     modules = recovery / "Modules"
     Require({p.name: Hash(p) for p in modules.iterdir()} == settings["modules"], "host policy changed")
-    sys.path.insert(0,str(modules))
-    from MemoryAdmission import HasCapturePause, LaunchMemory
-    from ParallelHost import ParallelHost
-    import win32com.client
-    wmi = win32com.client.GetObject("winmgmts:root/cimv2")
-    def Free():
-        return int(next(iter(wmi.ExecQuery("SELECT FreePhysicalMemory FROM Win32_OperatingSystem"))).FreePhysicalMemory)*1024
 
     claims = guard / "ProgressCapture"
     lock = claims / "Owner.sqlite3"
@@ -125,6 +127,29 @@ def Run(config, output, live, resume=False, expected=None):
         output.mkdir(exist_ok=False)
     with closing(sqlite3.connect(lock, timeout=0)) as owner:
         owner.execute("BEGIN EXCLUSIVE")
+        sealed = False
+        if resume:
+            snapshot_hash = Hash(output/"Snapshot.json")
+            snapshot = Read(output/"Snapshot.json", snapshot_hash)
+            Require(snapshot["baseline"] == settings["baseline"] and snapshot["status"] in ("preparing","prepared","returned","held"),
+                    "unrecoverable cohort; owner review required")
+            sealed = snapshot["status"] in ("returned","held")
+            verification = [ArtifactPresent(output/name) for name in ("Verify.log", "Validation.json")]
+            if sealed:
+                Require(all(verification), "sealed snapshot has incomplete verifier evidence; owner review required")
+            else:
+                Require(not any(verification) and not any(output.glob(".Validation.json.*.tmp")),
+                        "verification evidence precedes a sealed snapshot; owner review required")
+        if not sealed:
+            sys.path.insert(0,str(modules))
+            from MemoryAdmission import HasCapturePause, LaunchMemory
+            from ParallelHost import ParallelHost
+            import win32com.client
+            wmi = win32com.client.GetObject("winmgmts:root/cimv2")
+
+            def Free():
+                return int(next(iter(wmi.ExecQuery("SELECT FreePhysicalMemory FROM Win32_OperatingSystem"))).FreePhysicalMemory)*1024
+
         selection = output / "Selection"
         select = selector / "re/automation/InferenceGrid/Authoring/Independent/RunRefill.py"
         command = [select, "--supervisor", supervisor, "--store",settings["store"], "--baseline",settings["baseline"]]
@@ -158,21 +183,19 @@ def Run(config, output, live, resume=False, expected=None):
             Require(requested,"no eligible independent refill")
             for slot in sorted(requested):
                 command.extend(["--slot",slot])
-        import tempfile
-        if resume:
-            snapshot = Read(output/"Snapshot.json")
-            Require(snapshot["baseline"] == settings["baseline"] and snapshot["status"] in ("preparing","prepared","returned"),
-                    "unrecoverable cohort")
-            with tempfile.TemporaryDirectory(dir=output) as temp:
-                fresh = Path(temp)/"Selection"
-                code = Execute([*command,"--output",fresh],selector,Path(temp)/"Selector.log")
-                Require(code == 0 and Read(fresh/"Selection.json") == Read(selection/"Selection.json"),
-                        "refill selection changed before recovery")
-                for path in fresh.glob("*Cases.json"):
-                    Require(Hash(path)==Hash(selection/path.name),"refill cases changed")
-        else:
-            code = Execute([*command,"--output",selection],selector,output/"Selector.log")
-        Require(code == 0, "selection exhausted or invalid")
+        if not sealed:
+            if resume:
+                import tempfile
+                with tempfile.TemporaryDirectory(dir=output) as temp:
+                    fresh = Path(temp)/"Selection"
+                    code = Execute([*command,"--output",fresh],selector,Path(temp)/"Selector.log")
+                    Require(code == 0 and Read(fresh/"Selection.json") == Read(selection/"Selection.json"),
+                            "refill selection changed before recovery")
+                    for path in fresh.glob("*Cases.json"):
+                        Require(Hash(path)==Hash(selection/path.name),"refill cases changed")
+            else:
+                code = Execute([*command,"--output",selection],selector,output/"Selector.log")
+            Require(code == 0, "selection exhausted or invalid")
         report = Read(selection/"Selection.json")
         Require(report["baseline"] == settings["baseline"] and report["snapshot_sha256"] == settings["snapshot"]
                 and report["source_revision"] == settings["selector_revision"]
@@ -186,7 +209,7 @@ def Run(config, output, live, resume=False, expected=None):
         last = previous_runs[-1]["before"] if previous_runs else state["last_refill_completed"]
         if not resume:
             snapshot = dict(cohorts=[], baseline=settings["baseline"], status="preparing", native_acceptance="not_established")
-        if resume and snapshot["status"]=="returned":
+        if sealed:
             Require(snapshot["cohorts"][:len(previous_runs)]==previous_runs,"different qualification history")
             snapshot["cohorts"]=snapshot["cohorts"][len(previous_runs):]
         prior = {e["mode"]:e for e in snapshot["cohorts"]}
@@ -194,6 +217,13 @@ def Run(config, output, live, resume=False, expected=None):
         if snapshot["status"] == "returned":
             Require(set(prior) == set(report["batches"]) and all(e["status"] == "returned" for e in prior.values()),
                     "final snapshot has an unfinished cohort")
+        elif sealed:
+            expected_modes = [mode for mode in ("qualification","holdout") if report["batches"].get(mode)]
+            rows = snapshot["cohorts"]
+            Require(rows and list(prior) == expected_modes[:len(rows)]
+                    and all(e["status"] == "returned" for e in rows[:-1])
+                    and rows[-1]["status"] == "held" and "result_sha256" not in rows[-1],
+                    "invalid held cohort history")
         def Check(samples):
             Read(config,config_hash)
             Read(supervisor,report["supervisor_sha256"])
@@ -221,6 +251,8 @@ def Run(config, output, live, resume=False, expected=None):
                         and all(Hash(folder/name)==h for name,h in previous["hashes"].items()),
                         "saved cohort changed")
                 CheckPlan(folder, state["source_pin"], mode, samples, previous["hashes"]["AuthoringPlan.json"])
+                if sealed and previous["status"] == "held":
+                    break
                 if previous["status"] in ("incomplete", "returned"):
                     Require(type(previous.get("exit_code")) is int, "prior admission requires owner review")
                     CheckReturn(previous)
@@ -305,6 +337,10 @@ def Run(config, output, live, resume=False, expected=None):
             Publish(output/"Snapshot.json",snapshot)
             entry["status"] = "returned"
             Publish(output/"Snapshot.json",snapshot)
+        if sealed:
+            Read(config, config_hash)
+            Read(supervisor, report["supervisor_sha256"])
+            return ResumeVerification(settings, output, snapshot_hash, snapshot["status"] == "held")
         snapshot["status"]=("held" if any(e["status"]=="held" for e in snapshot["cohorts"]) else "returned") if live else "prepared"
         if live:
             snapshot["cohorts"] = previous_runs + snapshot["cohorts"]
@@ -316,11 +352,55 @@ def Run(config, output, live, resume=False, expected=None):
             return Verify(settings, output)
 
 
+# Both verification paths must use the authorized exposure store.
+def ExposurePath(settings):
+    evidence = Path(settings["store"])
+    Require(evidence.name=="Exposure.sqlite3" and evidence.resolve(strict=True)==evidence, "wrong exposure store")
+    return evidence
+
+
+# The gate commits its report seal before publishing Validation.json.
+def ResumeVerification(settings, output, snapshot_hash, capture_held=False):
+    try:
+        snapshot = output/"Snapshot.json"
+        log = output/"Verify.log"
+        report = output/"Validation.json"
+        Require(all(stat.S_ISREG(path.lstat().st_mode) and path.resolve(strict=True)==path
+                    for path in (log, report)), "invalid verifier artifact")
+        verdict = Read(report)
+        qualified, held = verdict["qualified"], verdict["held"]
+        status = verdict["status"]
+        Require(verdict["baseline"] == settings["baseline"] and verdict["snapshot"] == str(snapshot)
+                and verdict["snapshot_sha256"] == snapshot_hash and Hash(snapshot) == snapshot_hash,
+                "saved verdict does not match the sealed snapshot")
+        Require(isinstance(qualified, dict) and isinstance(held, dict) and not (qualified.keys() & held.keys())
+                and (bool(held) or bool(qualified)) and status == ("held" if held else "qualified"),
+                "invalid saved verdict")
+        lines = log.read_bytes().splitlines()
+        Require(lines and json.loads(lines[-1]) == dict(status=status, baseline=settings["baseline"]),
+                "missing verifier completion log")
+        report_hash = sha256(json.dumps(verdict, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")).hexdigest()
+        with closing(sqlite3.connect(ExposurePath(settings).as_uri()+"?mode=ro", uri=True, timeout=0)) as db:
+            row = db.execute("SELECT reason FROM refused WHERE baseline=? AND slot=?",
+                             (settings["baseline"], "@projection/report/"+report_hash)).fetchone()
+        Require(row == ("complete",), "missing verifier report seal")
+    except (OSError, sqlite3.Error, ValueError, KeyError, TypeError) as error:
+        raise ValueError(f"unverified sealed snapshot; owner review required ({error})") from error
+    result = dict(status="historical_verdict", recorded_status=status,
+                  recorded_qualified=sorted(qualified), recorded_held=sorted(held),
+                  current_eligibility="not_established", native_acceptance="not_established")
+    if capture_held:
+        result["capture_held"] = True
+    if capture_held or held:
+        result["owner_review_required"] = True
+    print(json.dumps(result))
+    return 3 if capture_held or held else 0
+
+
 def Verify(settings, output):
     selector = Path(settings["selector"])
     Worktree(selector, settings["selector_revision"])
-    evidence = Path(settings["store"])
-    Require(evidence.name=="Exposure.sqlite3" and evidence.resolve(strict=True)==evidence, "wrong exposure store")
+    evidence = ExposurePath(settings)
     snapshot = Read(output/"Snapshot.json")
     Require(snapshot["baseline"] == settings["baseline"] and snapshot["status"] in ("held","returned"),
             "unexpected verification input")
