@@ -1,6 +1,6 @@
 # Retire interrupted independent projections
 
-Run the [independent rule gate](DisjointRuleValidation.md) with a fresh
+Run the [independent rule gate](../DisjointRuleValidation.md) with a fresh
 freeze and retain the exposure database between invocations. The verifier
 commits a pending marker with the initial reservation before reading case
 evidence. Only a compared case with successful final input and ownership
