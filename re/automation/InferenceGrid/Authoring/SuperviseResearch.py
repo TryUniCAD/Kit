@@ -1252,10 +1252,9 @@ def Supervise(config, approved=None):
                     if exc.sqlite_errorcode in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
                         state["workers"][label] = dict(state="running", summary="waiting for field publication reservation")
                     else:
-                        finished.pop(label, None)
                         state["workers"][label] = dict(state="held", summary=str(exc)[:160])
                 except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
-                    finished.pop(label, None)
+                    # Preserve the committed receipt for revalidation, never its eligibility.
                     state["workers"][label] = dict(state="held",summary=str(exc)[:160])
             advice = guard / "ResearchAdvice.sqlite3"
             calls = 0

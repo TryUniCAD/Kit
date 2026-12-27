@@ -51,6 +51,17 @@ def CheckTrainingCustodyLocations(roster):
     Require(isinstance(roster, dict) and type(roster.get("version")) is int and roster["version"] == 1,
             "baseline lacks training custody roster, freeze again before validation")
 
+    def paths(values):
+        return isinstance(values, list) and all(isinstance(v, str) and Path(v).is_absolute() for v in values)
+
+    Require(paths(roster.get("directories")) and paths(roster.get("absent")),
+            "invalid training custody locations")
+    for group in ("receipts", "checkpoints", "reports"):
+        mapping = roster.get(group)
+        Require(isinstance(mapping, dict) and all(
+            isinstance(name, str) and Path(name).is_absolute() and paths(values)
+            for name, values in mapping.items()), "invalid training custody " + group)
+
     for name in roster["absent"]:
         path = Path(name)
         Require(path_info(path, "training custody absence", optional=True) is None,
