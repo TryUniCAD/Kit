@@ -1,4 +1,4 @@
-﻿# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT
 import argparse
 from contextlib import closing
 from datetime import datetime
@@ -321,11 +321,11 @@ def journal_rows(evidence, output, terminal_sha, charges):
              "write_verification": "pending"}
     require(terminal["decision"] == prior_pin and after["decision"] == final, "terminal selector decision differs")
     folders = {folder, output / "ReopenInput", *targets, *(output / f"Decision{i:02d}" for i in range(8))}
-    return attempt, phase["sha256"], matched, names, folders
+    return attempt, phase, matched, names, folders
 
 
 # The caller supplies owner-retained digests and can archive the stdout result.
-def reconcile(output, ledger, plan, ledger_sha, terminal_sha):
+def reconcile(output, ledger, plan, ledger_sha, terminal_sha, phase_inputs):
     directory(output)
     directory(ledger.parent)
     require(ledger.is_absolute() and not ledger.is_relative_to(output), "owner ledger must be outside sequence output")
@@ -334,7 +334,9 @@ def reconcile(output, ledger, plan, ledger_sha, terminal_sha):
     evidence = Evidence()
     session, charges = ledger_rows(evidence.read(ledger, LEDGER_LIMIT, ledger_sha), plan, output)
     attempt, phase, matched, journal_names, folders = journal_rows(evidence, output, terminal_sha, charges)
-    require(plan == phase, "owner plan SHA-256 differs from retained phase-input SHA-256")
+    require(plan == phase["sha256"], "owner plan SHA-256 differs from retained phase-input SHA-256")
+    require(phase_inputs.is_absolute(), "expected an absolute phase-input path")
+    evidence.pinned(phase_inputs, phase, RECORD_LIMIT)
     evidence.recheck()
     no_sidecars(ledger)
     require(set(output.iterdir()) == folders
@@ -349,7 +351,7 @@ def reconcile(output, ledger, plan, ledger_sha, terminal_sha):
         "write_verification": "pending",
         "capture_authorized": False,
         "plan_sha256": plan,
-        "phase_inputs_sha256": phase,
+        "phase_inputs_sha256": phase["sha256"],
         "output": str(output),
         "owner_session_id": session,
         "attempt_id": attempt,
@@ -364,12 +366,13 @@ def main():
     parser = argparse.ArgumentParser(description="Reconcile a frozen writer admission ledger and dispatch journal.")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--ledger", type=Path, required=True)
+    parser.add_argument("--phase-inputs", type=Path, required=True)
     parser.add_argument("--plan-sha256", required=True)
     parser.add_argument("--ledger-sha256", required=True)
     parser.add_argument("--terminal-sha256", required=True)
     args = parser.parse_args()
     try:
-        result = reconcile(args.output, args.ledger, args.plan_sha256, args.ledger_sha256, args.terminal_sha256)
+        result = reconcile(args.output, args.ledger, args.plan_sha256, args.ledger_sha256, args.terminal_sha256, args.phase_inputs)
     except (OSError, ValueError, TypeError, KeyError, OverflowError, RecursionError, RuntimeError, sqlite3.Error) as error:
         parser.exit(2, f"reconciliation refused: {error}\n")
     print(json.dumps(result, indent=2, ensure_ascii=True))
