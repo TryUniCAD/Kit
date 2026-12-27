@@ -9,7 +9,7 @@ import sys
 import tarfile
 
 from ReviewedRuleRoster import freeze
-from RuleContract import HEX, evaluation, load, record, require, rule_hashes, sha, verdict
+from RuleContract import HEX, evaluation, load, record, require, requires_admission, rule_hashes, sha, verdict
 from RunRuleChain import HERE, ROOT
 
 
@@ -26,8 +26,8 @@ def blind_record(path, identity, directory, *, bindings=None):
         raw = evidence_path.read_bytes()
         require(sha(raw) == ref['sha256'], 'validation evaluation SHA-256 differs')
         evidence = evaluation(load(raw))
-        if bindings is not None and 'verifier' in evidence:
-            bindings.append(evidence['verifier'])
+        if bindings is not None and requires_admission(rule['rule_id'], evidence):
+            bindings.append(evidence.get('verifier'))
         require(evidence['role'] == 'validation' and evidence['validation_evidence'] == 'blind',
                 'every validation evaluation must declare blind evidence')
         require(all(evidence[key] == rule[key] for key in ('rule_id', 'family', 'implementation', 'reader_revision'))

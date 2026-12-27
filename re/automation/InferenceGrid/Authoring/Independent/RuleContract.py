@@ -14,6 +14,12 @@ CONDITIONS = {'container_version', 'generation', 'native_class', 'schema'}
 HEX = re.compile(r'^[0-9a-f]{64}$')
 REV = re.compile(r'^[0-9a-f]{40}$')
 NAME = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
+DIRECTION_RULE = "principal-boss-direction-4"
+
+
+def requires_admission(rule_id, evidence):
+    return ("verifier" in evidence or "owner_request_sha256" in evidence
+            or (rule_id == DIRECTION_RULE and evidence.get("validation_evidence") == "blind"))
 
 
 def require(ok, message):

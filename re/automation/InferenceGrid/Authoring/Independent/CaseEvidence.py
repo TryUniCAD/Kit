@@ -60,7 +60,11 @@ def Observe(raw, reopened):
 
 # accepted controller objects bind measurements and archives before validation
 def CaseEvidence(row, *, provenance=False):
-    return BindSamples(row, Retained(row, observer=Observe, provenance=provenance))
+    samples = Retained(row, observer=Observe)
+    if provenance:
+        from VerifierObservations import PinSamples
+        PinSamples(row, samples)
+    return BindSamples(row, samples)
 
 
 def BindSamples(row,samples):

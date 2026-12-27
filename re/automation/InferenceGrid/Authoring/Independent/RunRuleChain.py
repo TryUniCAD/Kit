@@ -13,7 +13,7 @@ import tempfile
 import time
 
 from GapKnowledge import Store
-from RuleContract import REV, load, record, rule_hashes, verdict
+from RuleContract import REV, load, record, requires_admission, rule_hashes, verdict
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -102,8 +102,8 @@ def main():
     admission = (args.exposure_store, args.report, args.report_sha256, args.slot)
     if (args.admission_config is None) != (args.admission_revision is None) or (args.admission_config and not all(admission)):
         raise ValueError('incomplete supervisor admission pins')
-    if any(value is not None for value in admission) and (not all(admission) or args.prepare):
-        raise ValueError('use every sealed admission pin with an unmodified record')
+    if any(value is not None for value in admission) and (not all(admission) or not args.record_sha256 or args.prepare):
+        raise ValueError('use every admission pin including the digest of the unmodified record')
     if bool(args.before) != bool(args.after):
         raise ValueError('both rankings must be supplied together')
     original = args.record.resolve()
@@ -122,8 +122,10 @@ def main():
         path = path if path.is_absolute() else ROOT / path
         if path.resolve().parent != evidence_dir:
             raise ValueError('evaluation reference is outside the supplied directory: ' + ref['path'])
-        if ref['role'] == 'validation' and 'verifier' in load(pinned_bytes(path, ref['sha256'], ROOT)) and not all(admission):
-            raise ValueError('verifier-backed evaluation requires sealed admission')
+        if ref['role'] == 'validation' and not all(admission):
+            evaluation = load(pinned_bytes(path, ref['sha256'], ROOT))
+            if requires_admission(rule['rule_id'], evaluation):
+                raise ValueError('verifier-backed evaluation requires pinned admission')
     # The operation identity includes exact candidate and optional ranking bytes.
     request = {'record_path': str(source), 'record_sha256': hashlib.sha256(raw).hexdigest(),
                'evaluations': str(evidence_dir),
@@ -140,22 +142,21 @@ def main():
         lock.execute('CREATE TABLE IF NOT EXISTS chain_lock (id INTEGER PRIMARY KEY)')
         lock.execute('BEGIN IMMEDIATE')
         if all(admission):
-            from BlindAdmission import EXPOSURE_BUSY, ExposureBusy, sealed_report
+            from BlindAdmission import EXPOSURE_BUSY, ExposureBusy, authorized, report_reservation
             from GapProgress import read
             from Records import digest
 
             # This process owns both the exposure reservation and publication to Knowledge.
             try:
-                locks.enter_context(sealed_report(args, hold_writers=True))
+                report = locks.enter_context(report_reservation(args, hold_writers=True))
             except ExposureBusy:
                 return EXPOSURE_BUSY
             sys.path.insert(0, str(HERE))
-            from PreflightBlindRule import preflight
-            from BlindAdmission import authorized
+            from PreflightBlindRule import check_candidate, preflight
             config = read(args.admission_config) if args.admission_config else None
             if config is not None and (digest(config) != args.admission_revision or Path(config['stop_marker']).exists()):
                 raise ValueError('stopped or changed before sealed rule chain')
-            checked = preflight(args, reader=config['intake']['reader'] if config is not None else None)
+            checked = check_candidate(args, report, reader=config['intake']['reader'] if config is not None else None)
             locks.enter_context(authorized(original_hash, checked['verifier'], request['admission']))
         store = Store(args.store / 'Knowledge')
         try:

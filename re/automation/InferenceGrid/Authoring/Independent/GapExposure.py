@@ -198,7 +198,7 @@ def _selection(value):
     return tokens
 
 
-def _inventory(roots, selections):
+def _inventory(roots, selections, *, reserved=None):
     tokens, fingerprints, anchors, native_anchors, archives = set(), {}, {}, set(), []
     for root in roots:
         root = _path(root)
@@ -209,6 +209,10 @@ def _inventory(roots, selections):
                 continue
             path = Path(name)
             lower = path.name.lower()
+            reads_content = (lower in CASE_FILES or lower in ('owner.sqlite3', 'selection.json')
+                             or (lower.endswith('.json') and HASH.fullmatch(lower[:-5])))
+            if reserved is not None and reads_content and path.samefile(reserved):
+                raise ValueError("store cannot also be an inventory input")
             if lower == "owner.sqlite3" and path.parent.name.lower() == "progresscapture":
                 with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=0, isolation_level=None)) as owner:
                     owner.execute("begin")
@@ -252,7 +256,39 @@ def _inventory(roots, selections):
     return tokens, fingerprints
 
 
-def Gather(store, baseline, snapshot_path, snapshot_sha256, *, capture_roots, archive_roots, selections):
+def _gather_inputs(db, store, baseline, snapshot_path, snapshot_sha256, roots, selections, *, reserved=None):
+    tokens, record = _store(db, baseline, snapshot_sha256)
+    if any(Path(name).samefile(store) for name in (*record.get("pins", {}), *record.get("gate", {}))):
+        raise ValueError("store cannot also be a frozen input file")
+    _frozen_inputs(record, snapshot_path, snapshot_sha256, roots)
+    extra, fingerprints = _inventory(roots, selections, reserved=reserved)
+    return tokens | extra, record, extra, fingerprints
+
+
+def _check_inputs(snapshot_path, snapshot_raw, snapshot_sha256, roots, selections, record, extra, fingerprints,
+                  *, reserved=None):
+    _frozen_inputs(record, snapshot_path, snapshot_sha256, roots)
+    extra_after, fingerprints_after = _inventory(roots, selections, reserved=reserved)
+    if extra_after != extra or fingerprints_after != fingerprints or _read(snapshot_path) != snapshot_raw:
+        raise ValueError("history changed during read")
+
+
+def _check_sidecars(store, wal_mode):
+    wal = Path(str(store) + "-wal")
+    shm = Path(str(store) + "-shm")
+    journal = Path(str(store) + "-journal")
+    if wal_mode and _exists(wal) != _exists(shm):
+        raise ValueError("incomplete WAL sidecars")
+    for path in (wal, shm, journal):
+        if _exists(path):
+            _path(path)
+    if _exists(journal):
+        raise ValueError("exposure journal requires recovery")
+    return wal
+
+
+def Gather(store, baseline, snapshot_path, snapshot_sha256, *, capture_roots, archive_roots, selections,
+           _writer=None):
     """Return an inventory or a hold. Roots and selections must be the complete trusted history roster."""
     try:
         if not isinstance(baseline, str) or not isinstance(snapshot_sha256, str) or not HASH.fullmatch(baseline) or not HASH.fullmatch(snapshot_sha256):
@@ -264,20 +300,32 @@ def Gather(store, baseline, snapshot_path, snapshot_sha256, *, capture_roots, ar
         roots = [*capture_roots, *archive_roots]
         store = _path(store)
         snapshot_path = _path(snapshot_path)
+        db = _writer(store) if _writer is not None else None
+        if _writer is not None and db is None:
+            raise ValueError("the inventory requires the publishing reservation")
+        if db is not None and (snapshot_path.samefile(store) or any(Path(path).samefile(store) for path in selections)):
+            raise ValueError("store cannot also be an inventory input")
         snapshot_raw = _read(snapshot_path)
         if sha256(snapshot_raw).hexdigest() != snapshot_sha256:
             raise ValueError("owner snapshot changed")
+        # Reuse the publishing connection while it owns the reservation. Opening
+        # and closing raw database handles here can release POSIX SQLite locks.
+        if db is not None:
+            wal_mode = db.execute("PRAGMA journal_mode").fetchone()[0] == "wal"
+            _check_sidecars(store, wal_mode)
+            tokens, record, extra, fingerprints = _gather_inputs(
+                db, store, baseline, snapshot_path, snapshot_sha256, roots, selections, reserved=store)
+            _check_inputs(snapshot_path, snapshot_raw, snapshot_sha256, roots, selections, record, extra, fingerprints,
+                          reserved=store)
+            _check_sidecars(store, wal_mode)
+            if _writer(store) is not db:
+                raise ValueError("the publishing reservation changed during the inventory")
+            return dict(status="complete", tokens=sorted(tokens), reason=None, snapshot_sha256=snapshot_sha256,
+                        baseline=baseline, capture_authorized=False)
         header = _read(store)[:20]
         if len(header) < 20 or header[:16] != b"SQLite format 3\x00":
             raise ValueError("invalid exposure database header")
-        wal = Path(str(store) + "-wal")
-        shm = Path(str(store) + "-shm")
-        if header[18] == 2 and _exists(wal) != _exists(shm):
-            raise ValueError("incomplete WAL sidecars")
-        if any(path.is_symlink() for path in (wal, shm, Path(str(store) + "-journal"))):
-            raise ValueError("redirected exposure sidecar")
-        if _exists(Path(str(store) + "-journal")):
-            raise ValueError("exposure journal requires recovery")
+        wal = _check_sidecars(store, header[18] == 2)
         _lock_check(store)
         before = _db_files(store)
         # A clean, closed WAL database has no sidecars. Immutable prevents SQLite
@@ -288,22 +336,15 @@ def Gather(store, baseline, snapshot_path, snapshot_sha256, *, capture_roots, ar
             db.execute("pragma query_only=on")
             db.execute("begin")
             version = db.execute("pragma data_version").fetchone()[0]
-            tokens, record = _store(db, baseline, snapshot_sha256)
-            if any(Path(name) == store for name in (*record.get("pins", {}), *record.get("gate", {}))):
-                raise ValueError("store cannot also be a frozen input file")
-            _frozen_inputs(record, snapshot_path, snapshot_sha256, roots)
-            extra, fingerprints = _inventory(roots, selections)
-            tokens.update(extra)
+            tokens, record, extra, fingerprints = _gather_inputs(
+                db, store, baseline, snapshot_path, snapshot_sha256, roots, selections)
             db.execute("commit")
             if db.execute("pragma data_version").fetchone()[0] != version:
                 raise ValueError("exposure store changed during read")
         _lock_check(store)
         if _db_files(store) != before:
             raise ValueError("exposure store changed during read")
-        _frozen_inputs(record, snapshot_path, snapshot_sha256, roots)
-        extra_after, fingerprints_after = _inventory(roots, selections)
-        if extra_after != extra or fingerprints_after != fingerprints or _read(snapshot_path) != snapshot_raw:
-            raise ValueError("history changed during read")
+        _check_inputs(snapshot_path, snapshot_raw, snapshot_sha256, roots, selections, record, extra, fingerprints)
         _lock_check(store)
         if _db_files(store) != before:
             raise ValueError("exposure store changed during read")

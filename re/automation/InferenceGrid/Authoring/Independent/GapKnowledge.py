@@ -11,7 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[5]
 HERE = Path(__file__).resolve().parent
-from RuleContract import unresolved, CONDITIONS, HEX, REV, NAME, require, sha, load, text, scalar, pins, record, verdict, evaluation, pinned_bytes, reader_check
+from RuleContract import DIRECTION_RULE, requires_admission, unresolved, CONDITIONS, HEX, REV, NAME, require, sha, load, text, scalar, pins, record, verdict, evaluation, pinned_bytes, reader_check
 
 
 def enforce_gate(raw, decision):
@@ -67,7 +67,8 @@ def check_evaluations(items, evidence_level):
         require(ev['role'] == item['role'], 'verdict evaluation role differs')
         if ev['role'] == 'validation':
             levels.add(ev['validation_evidence'])
-            if 'verifier' in ev:
+            if requires_admission(ev['rule_id'], ev):
+                require(isinstance(ev.get('verifier'), dict), 'missing verifier binding')
                 bindings.append(ev['verifier'])
         for row in ev['rows']:
             pinned_bytes(row['source_path'], row['source_sha256'], ROOT)
@@ -77,6 +78,26 @@ def check_evaluations(items, evidence_level):
     require(evidence_level != 'blind' or levels == {'blind'}, 'blind verdict conflicts with disclosed validation')
     return bindings
 
+
+
+def verify_admitted_gate(raw, decision, bindings, pins):
+    from argparse import Namespace
+    from BlindAdmission import DIRECTION_ATTESTATION, authorized, report_reservation, verify_direction
+
+    identity = decision['knowledge_sha256']
+    args = Namespace(report=Path(pins['report']), report_sha256=pins['report_sha256'], slot=pins['slot'],
+                     exposure_store=Path(pins['exposure_store']), record_sha256=identity)
+    rule = record(load(raw))
+    with report_reservation(args) as report:
+        if report.get('kind') == DIRECTION_ATTESTATION:
+            expected = verify_direction(args, rule, report)['verifier']
+        else:
+            require(rule['rule_id'] != DIRECTION_RULE, 'blind direction validation requires owner settlement')
+            expected = dict(report_sha256=args.report_sha256, slot=args.slot,
+                            rule=report['qualified'][args.slot]['rule'])
+        require(all(binding == expected for binding in bindings), 'verifier admission differs')
+        with authorized(identity, expected, pins):
+            enforce_gate(raw, decision)
 
 
 class Store:
@@ -170,24 +191,17 @@ class Store:
             require(required <= {(e['path'], e['sha256'], e['role']) for e in v['evaluations']}, 'verdict omits candidate evaluation')
             bindings = check_evaluations(v['evaluations'], v['evidence_level'])
             if bindings:
-                from argparse import Namespace
-                from BlindAdmission import check_report
                 row = self.db.execute('SELECT evidence FROM admissions WHERE knowledge_hash=?', (identity,)).fetchone()
                 require(row is not None, 'missing verifier admission history')
-                pins = load(row[0])
-                report = check_report(Namespace(report=Path(pins['report']), report_sha256=pins['report_sha256'],
-                                                slot=pins['slot'], exposure_store=Path(pins['exposure_store'])))
-                expected = dict(report_sha256=pins['report_sha256'], slot=pins['slot'],
-                                rule=report['qualified'][pins['slot']]['rule'])
-                require(all(binding == expected for binding in bindings), 'verifier admission differs')
+                verify_admitted_gate(self.raw(identity), v, bindings, load(row[0]))
+            else:
+                enforce_gate(self.raw(identity), v)
         require(not rule['counterexamples'], 'recorded counterexamples for rule: ' + rule['rule_id'])
         for key, value in rule['conditions'].items():
             require(not unresolved(value), 'unresolved condition: ' + key)
         check_pins(rule['implementation'], ROOT, 'implementation')
         check_pins(rule['evaluations'], ROOT, 'evaluation')
         reader_check(rule)
-        for v in decisions:
-            enforce_gate(self.raw(identity), v)
         history = self.db.execute('SELECT history FROM gates WHERE rule_id=?', (rule['rule_id'],)).fetchone()
         for v in decisions:
             enforce_current(history[0] if history else None, v)

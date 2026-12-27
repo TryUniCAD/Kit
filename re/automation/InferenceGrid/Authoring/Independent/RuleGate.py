@@ -16,7 +16,7 @@ import time
 from GapRanking import Compare
 from NativeAcceptance.CompareDocument import SameValues, UnorderedEqual
 from SourceConditions import mismatch, survey
-from RuleContract import rule_hashes, unresolved, record as validate_record, verdict as validate_verdict, evaluation as validate_evaluation, pinned_bytes, reader_check
+from RuleContract import requires_admission, rule_hashes, unresolved, record as validate_record, verdict as validate_verdict, evaluation as validate_evaluation, pinned_bytes, reader_check
 
 ROOT = Path(__file__).resolve().parents[5]
 HEX = re.compile(r'^[0-9a-f]{64}$')
@@ -304,9 +304,10 @@ def assess(record_path, baseline_path, candidate_path, previous, on_sources, rec
             if not text(ev['lineage']):
                 problem(role + ': missing lineage')
             if role == 'validation':
-                if 'verifier' in ev and record_bytes is None:
-                    from BlindAdmission import current as current_admission
-                    current_admission(tracked[record_path], ev['verifier'])
+                if requires_admission(rule_id, ev):
+                    from BlindAdmission import current
+                    identity = digest(record_bytes) if record_bytes is not None else tracked[record_path]
+                    current(identity, ev.get('verifier'))
                 level = ev.get('validation_evidence')
                 if level not in ('blind', 'disclosed_disjoint'):
                     problem('validation: missing or invalid evidence level')
