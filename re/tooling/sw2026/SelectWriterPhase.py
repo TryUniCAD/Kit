@@ -20,6 +20,10 @@ from PrepareWriterReopenInput import (
     read_artifact,
     canonical_json,
     EXPECTATION_LIMIT,
+    exclusive_rename,
+    sync_directory,
+    write_artifact,
+    require_sha256,
 )
 from VerifyWriterWorkerCustody import verify_workers
 
@@ -33,7 +37,7 @@ ORDER = (
 )
 
 
-def select(args):
+def select(args, include_evidence=False):
     folder = Path(args.phase_inputs).resolve()
     custody, phase_pin, requests = phase_inputs(folder, args.phase_sha256)
     owner = custody["custody"]
@@ -53,9 +57,7 @@ def select(args):
     if (args.reopen_input is None) != (args.reopen_sha256 is None):
         raise ValueError("reopen inputs must be supplied together")
     entries = args.record or []
-    if len(entries) > len(ORDER) or [item[0] for item in entries] != list(
-        ORDER[: len(entries)]
-    ):
+    if len(entries) > len(ORDER) or [item[0] for item in entries] != list(ORDER[: len(entries)]):
         raise ValueError("records must be a contiguous prefix of the six phases")
     records, pins, lifetimes = {}, {}, set()
     if len(entries) >= 4:
@@ -107,14 +109,12 @@ def select(args):
         if role != "CandidateGenerated"
     ):
         raise ValueError("unexpected save in a read-only observation")
-    verify_workers(records, pins, requests)
+    custody_pins = verify_workers(records, pins, requests)
     identities = [records[role]["oracle_identity"] for role in records]
     if identities:
         builds = {(p["sha256"], p["build"], p["revision"]) for p in identities}
         if len(builds) != 1 or any(
-            type(p[k]) is not str or not p[k]
-            for p in identities
-            for k in ("build", "revision")
+            type(p[k]) is not str or not p[k] for p in identities for k in ("build", "revision")
         ):
             raise ValueError("process build identity differs")
     intervals = [
@@ -128,39 +128,121 @@ def select(args):
         raise ValueError("process phases are overlapping or out of order")
     next_role = ORDER[len(entries)] if len(entries) < len(ORDER) else None
     if next_role == "CandidateReopen" and not args.reopen_input:
-        return {
+        result = {
             "status": "prepare_reopen_input",
             "completed": list(ORDER[: len(entries)]),
             "write_verification": "pending",
         }
+        return (result, phase_pin, pins, custody_pins, requests) if include_evidence else result
     request = requests.get("ControlAfter" if next_role == "FinalControl" else next_role)
-    return {
-        "status": "phase_ready"
-        if next_role
-        else "observations_complete_pending_owner_review",
+    result = {
+        "status": "phase_ready" if next_role else "observations_complete_pending_owner_review",
         "completed": list(ORDER[: len(entries)]),
         "next_phase": next_role,
         "request": request,
         "write_verification": "pending",
     }
+    return (result, phase_pin, pins, custody_pins, requests) if include_evidence else result
+
+
+def sequence(args):
+    prior_path, prior_sha = args.prior_decision, args.prior_sha256
+    if (prior_path is None) != (prior_sha is None):
+        raise ValueError("prior decision and independent digest must be supplied together")
+    result, phase, pins, custody, requests = select(args, include_evidence=True)
+    entries = args.record or []
+    rows = [
+        {
+            "role": role,
+            "request": requests["ControlAfter" if role == "FinalControl" else role],
+            "record": pins[role],
+            "custody": custody[role],
+        }
+        for role, _, _ in entries
+    ]
+    prior_pin = None
+    if prior_path is None:
+        if entries:
+            raise ValueError("a new sequence must begin before the first observation")
+    else:
+        require_sha256(prior_sha, "prior decision")
+        raw, prior_pin = read_pinned(
+            Path(prior_path).resolve(), prior_sha, EXPECTATION_LIMIT, "prior decision"
+        )
+        prior = read_record(raw)
+        if (
+            type(prior) is not dict
+            or set(prior) != {"schema", "phase_inputs", "previous", "observations", "decision"}
+            or prior["schema"] != "kit.sw2026.writer-sequence-decision.v1"
+            or prior["phase_inputs"] != phase
+            or type(prior["observations"]) is not list
+            or type(prior["decision"]) is not dict
+        ):
+            raise ValueError("invalid prior sequence decision")
+        count = len(prior["observations"])
+        if count > len(ORDER) or len(rows) not in (count, count + 1) or rows[:count] != prior["observations"]:
+            raise ValueError("prior sequence observations differ or are incomplete")
+        if prior["decision"].get("completed") != list(ORDER[:count]):
+            raise ValueError("prior sequence decision is inconsistent")
+        last = prior["decision"]
+        if len(rows) > count:
+            if (
+                last.get("status") != "phase_ready"
+                or last.get("next_phase") != ORDER[count]
+                or canonical_json(last.get("request")) != canonical_json(rows[count]["request"])
+            ):
+                raise ValueError("prior decision does not permit this observation")
+        elif last != result and not (
+            count == 4
+            and last.get("status") == "prepare_reopen_input"
+            and result.get("next_phase") == "CandidateReopen"
+        ):
+            raise ValueError("prior decision cannot be replaced")
+    decision = {
+        "schema": "kit.sw2026.writer-sequence-decision.v1",
+        "phase_inputs": phase,
+        "previous": prior_pin,
+        "observations": rows,
+        "decision": result,
+    }
+    output = Path(args.sequence_output).absolute()
+    if output.is_symlink() or output.exists():
+        raise FileExistsError("sequence output already exists")
+    with TemporaryDirectory(prefix=".writer-sequence-", dir=output.parent) as temp:
+        staging = Path(temp) / "decision"
+        staging.mkdir()
+        raw_decision = canonical_json(decision)
+        if len(raw_decision) > EXPECTATION_LIMIT:
+            raise ValueError("decision exceeds the replay size limit")
+        pin = write_artifact(staging, "Decision.json", raw_decision)
+        sync_directory(staging)
+        if select(args, include_evidence=True) != (result, phase, pins, custody, requests):
+            raise ValueError("sequence evidence changed during publication")
+        if prior_path is not None:
+            read_pinned(Path(prior_path).resolve(), prior_sha, EXPECTATION_LIMIT, "prior decision")
+        exclusive_rename(staging, output)
+        sync_directory(output.parent)
+    return dict(result, sequence_decision={**pin, "path": str(output / "Decision.json")})
 
 
 def main():
-    p = argparse.ArgumentParser(
-        description="Identify the next writer phase without launching it"
-    )
+    p = argparse.ArgumentParser(description="Identify the next writer phase without launching it")
     p.add_argument("--phase-inputs", required=True)
     p.add_argument("--phase-sha256", required=True)
-    p.add_argument(
-        "--record", nargs=3, action="append", metavar=("ROLE", "PATH", "SHA256")
-    )
+    p.add_argument("--record", nargs=3, action="append", metavar=("ROLE", "PATH", "SHA256"))
     p.add_argument("--reopen-input")
     p.add_argument("--reopen-sha256")
+    p.add_argument("--sequence-output")
+    p.add_argument("--prior-decision")
+    p.add_argument("--prior-sha256")
     args = p.parse_args()
     try:
+        if not args.sequence_output and (args.prior_decision or args.prior_sha256):
+            raise ValueError("prior sequence decision requires sequence output")
+        result = sequence(args) if args.sequence_output else select(args)
         print(
             json.dumps(
-                dict(select(args), capture_authorized=False),
+                dict(result, capture_authorized=False),
                 sort_keys=True,
                 allow_nan=False,
             )

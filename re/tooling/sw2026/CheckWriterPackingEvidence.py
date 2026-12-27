@@ -339,7 +339,7 @@ order = (
 paths = {**observations, "CandidateReopen": observation, "FinalControl": final}
 
 
-def select(n, extra=(), bad=False):
+def select(n, extra=(), bad=False, proof=()):
     cmd = [
         sys.executable,
         "-B",
@@ -355,7 +355,7 @@ def select(n, extra=(), bad=False):
         cmd += ["--record", role, str(paths[role]), gethash(paths[role])]
     if n >= 4 and not extra:
         cmd += ["--reopen-input", str(reopen), "--reopen-sha256", prepared["sha256"]]
-    cmd += list(extra)
+    cmd += list(extra) + list(proof)
     result = subprocess.run(cmd, env=env, text=True, capture_output=True, timeout=160)
     if bad:
         assert result.returncode == 1, (result.stdout, result.stderr)
@@ -368,10 +368,20 @@ def select(n, extra=(), bad=False):
     )
     assert data["next_phase"] == (order[n] if n < 6 else None)
     print(n, data["status"], data["next_phase"], flush=True)
+    return data.get("sequence_decision")
 
 
+prior = []
+history = []
 for n in range(7):
-    select(n)
+    out = case / f"Decision{n}"
+    proof = select(n, proof=[*prior, "--sequence-output", str(out)])
+    assert proof["sha256"] == gethash(out / "Decision.json")
+    prior = ["--prior-decision", proof["path"], "--prior-sha256", proof["sha256"]]
+    history.append(prior)
+select(2, bad=True, proof=[*history[0], "--sequence-output", str(case / "Skipped")])
+assert not (case / "Skipped").exists()
+select(6)
 select(
     0,
     [
@@ -413,6 +423,15 @@ log = paths["ControlBefore"].parent / "Worker.log"
 original_log = log.read_bytes()
 log.write_bytes(b"tampered")
 select(1, bad=True)
+custody_file = log.parent / "Custody.json"
+original_custody = custody_file.read_bytes()
+replacement = json.loads(original_custody)
+replacement["worker_log_sha256"] = gethash(log)
+write(custody_file, replacement)
+select(1)
+select(2, bad=True, proof=[*history[1], "--sequence-output", str(case / "Substitution")])
+assert not (case / "Substitution").exists()
+custody_file.write_bytes(original_custody)
 log.write_bytes(original_log)
 run(
     "PrepareWriterOwnerHandoff.py",

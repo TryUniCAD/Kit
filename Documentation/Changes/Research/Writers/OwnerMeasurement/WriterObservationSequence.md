@@ -14,6 +14,8 @@ The selector cannot discover omitted work. It regenerates the phase inputs
 in temporary storage and checks the supplied observations, process order
 and worker files. Keep the output private because it contains request paths.
 
+For decisions retained between calls, [pin the observation history](WriterDecisionHistory.md) before the first observation. Keep each digest outside the observation directory.
+
 1. Supply `ControlBefore`, `EditControl`, `CandidateGenerated` and `ControlAfter`.
 2. At `prepare_reopen_input`, use `PrepareWriterReopenInput.py`. Include
    `--reopen-input DIRECTORY --reopen-sha256 REOPEN_INPUT_SHA256` on subsequent calls.
