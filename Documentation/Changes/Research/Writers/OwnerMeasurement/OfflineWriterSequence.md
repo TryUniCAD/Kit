@@ -11,3 +11,5 @@ Use a trusted adapter and stable clock. These checks cannot authenticate an adap
 ## Process evidence
 
 Run `python -IB re/tooling/sw2026/CheckWriterPackingEvidence.py --root CHECKOUT`. The Windows synthetic process exercise completed all six roles, checked eight decision hashes, rejected missing custody and copied stale timestamps, propagated interruption and refused reuse of both interrupted and completed directories. Separate handoff checks refused reordered predecessors. Legacy packing stayed held with no measurement envelope. No native application ran.
+
+Retain all decisions for [rebuild and packing replay](RetainedWriterReplay.md).
