@@ -5,15 +5,38 @@ from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import mkdtemp
 from types import SimpleNamespace
+from uuid import uuid4
 
-from PrepareWriterReopenInput import EXPECTATION_LIMIT, check_directories, prepare_reopen, read_pinned
+from PrepareWriterReopenInput import (
+    EXPECTATION_LIMIT,
+    RECORD_LIMIT,
+    ReadBytes,
+    canonical_json,
+    check_directories,
+    digest as sha256_bytes,
+    prepare_reopen,
+    read_pinned,
+    read_record,
+    sync_directory,
+)
+from ApplicationWorkers.ApplicationProtocol import write_new
 from SelectWriterPhase import ORDER, sequence
 from VerifyWriterWorkerCustody import timestamp
-from PrepareWriterReopenInput import ReadBytes, read_record, digest as sha256_bytes
 
 
-def run_sequence(phase_inputs, phase_sha256, output, execute):
-    """Run a fresh sequence; execute returns a record path and independent digest."""
+def content_pin(raw):
+    return {"sha256": sha256_bytes(raw), "bytes": len(raw)}
+
+
+def retained_record(pin):
+    raw, current = read_pinned(Path(pin["path"]), pin["sha256"], EXPECTATION_LIMIT, "retained decision")
+    if current != pin:
+        raise ValueError("retained decision changed")
+    return read_record(raw)
+
+
+def run_sequence(phase_inputs, phase_sha256, output, execute, *, journal=False):
+    """Run a fresh sequence with optional parent dispatch evidence."""
     phase_inputs = Path(phase_inputs).resolve(strict=True)
     output = Path(output).absolute()
     if output.exists() or output.is_symlink():
@@ -22,6 +45,28 @@ def run_sequence(phase_inputs, phase_sha256, output, execute):
     output.mkdir()
     history = []
     worker_files = []
+    journal_pins = []
+    dispatches = []
+    if journal:
+        journal_directory = output / "DispatchJournal"
+        journal_directory.mkdir()
+        sync_directory(output)
+        sync_directory(output.parent)
+        attempt_id = uuid4().hex
+
+    def publish_event(name, event, **fields):
+        path = journal_directory / name
+        check_directories(path)
+        raw = canonical_json({
+            "schema": "kit.sw2026.writer-dispatch-journal.v1",
+            "event": event,
+            "attempt_id": attempt_id,
+            **fields,
+        })
+        write_new(path, raw)
+        pin = {"path": str(path), **content_pin(raw)}
+        journal_pins.append(pin)
+        return pin
 
     def check_history():
         for path, digest in worker_files:
@@ -30,6 +75,10 @@ def run_sequence(phase_inputs, phase_sha256, output, execute):
             _, current = read_pinned(Path(pin["path"]), pin["sha256"], EXPECTATION_LIMIT, "retained decision")
             if current != pin:
                 raise ValueError("retained decision changed")
+        for pin in journal_pins:
+            _, current = read_pinned(Path(pin["path"]), pin["sha256"], EXPECTATION_LIMIT, "dispatch journal")
+            if current != pin:
+                raise ValueError("retained dispatch journal changed")
 
     entries = []
     previous = None
@@ -67,9 +116,19 @@ def run_sequence(phase_inputs, phase_sha256, output, execute):
         if decision.get("status") != "phase_ready" or decision.get("next_phase") != role:
             raise ValueError("selector did not return the expected next phase")
         target = Path(mkdtemp(prefix=role + "-", dir=output))
-        started = timestamp(datetime.now(timezone.utc).isoformat())
+        started_utc = datetime.now(timezone.utc).isoformat()
+        started = timestamp(started_utc)
+        if journal:
+            ordinal = index + 1
+            request_pin = content_pin(canonical_json(decision["request"]))
+            start_pin = publish_event(
+                f"{ordinal:02d}-Started.json", "dispatch_started",
+                ordinal=ordinal, role=role, target=str(target), decision=previous,
+                request=request_pin, started_utc=started_utc,
+            )
         record, digest = execute(role, decision["request"], target)
-        ended = timestamp(datetime.now(timezone.utc).isoformat())
+        completed_utc = datetime.now(timezone.utc).isoformat()
+        ended = timestamp(completed_utc)
         if not isinstance(record, (str, Path)) or not isinstance(digest, str):
             raise ValueError("adapter must return a record and independent digest")
         expected = target / "Record.json"
@@ -84,10 +143,38 @@ def run_sequence(phase_inputs, phase_sha256, output, execute):
         worker_files.append((custody_path, sha256_bytes(raw)))
         entries.append((role, str(expected), digest))
         decision = decide()
+        if journal:
+            accepted = retained_record(previous)["observations"][-1]
+            custody_pin = {"path": str(custody_path), **content_pin(raw)}
+            if (
+                accepted["role"] != role
+                or accepted["record"]["path"] != str(expected)
+                or accepted["record"]["sha256"] != digest
+                or accepted["custody"] != custody_pin
+                or content_pin(canonical_json(accepted["request"])) != request_pin
+            ):
+                raise ValueError("accepted observation differs from dispatch")
+            log_path = target / "Worker.log"
+            log_pin = {"path": str(log_path), **content_pin(ReadBytes(log_path, RECORD_LIMIT))}
+            if log_pin["sha256"] != custody["worker_log_sha256"]:
+                raise ValueError("worker log changed after observation acceptance")
+            dispatches.append(publish_event(
+                f"{ordinal:02d}-Completed.json", "dispatch_completed",
+                ordinal=ordinal, role=role, start=start_pin, completed_utc=completed_utc,
+                accepting_decision=previous, record=accepted["record"], log=log_pin, custody=custody_pin,
+            ))
     if decision.get("status") != "observations_complete_pending_owner_review":
         raise ValueError("sequence did not finish in pending owner review")
-    return {
+    result = {
         "decision": previous, "history": history, "status": decision["status"],
         "reopen_input": str(reopen), "reopen_sha256": reopen_sha,
         "observations": entries, "write_verification": "pending", "capture_authorized": False,
     }
+    if journal:
+        check_history()
+        result["dispatch_journal"] = publish_event(
+            "SequenceCompleted.json", "sequence_completed",
+            decision=previous, dispatches=dispatches, status=result["status"],
+            write_verification=result["write_verification"], capture_authorized=result["capture_authorized"],
+        )
+    return result
