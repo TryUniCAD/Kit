@@ -1,6 +1,6 @@
 # Bind qualified field reads to completed validation
 
-Run the [independent rule gate](DisjointRuleValidation.md) with a fresh
+Run the [independent rule gate](../DisjointRuleValidation.md) with a fresh
 baseline. At the end of verification, the owner commits a digest of the
 canonical JSON report in the same SQLite transaction as the successful
 case markers. The digest covers the baseline, snapshot, source pins,
