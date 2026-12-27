@@ -1,4 +1,4 @@
-﻿# Sealed field-batch replay
+# Sealed field-batch replay
 
 The paired field batch now requires observation-version 1 validation reports and checks the independent verifier's completed report seal, slot state, training inventory and projection history before replay and again before publishing. Replay compares the provenance, measured observations and build in each validation file entry as well as the projected fields and native digest.
 
@@ -9,5 +9,7 @@ A synthetic subprocess smoke runs `python -B re/automation/InferenceGrid/Authori
 The batch checks all selected slots before reading the supervisor guard or
 following snapshot paths. The synthetic process check rejected an unsealed
 batch before resolving a missing snapshot. Streaming currently supports
-collision, learning and diameter workers. Other workers hold before replay.
+collision, learning and diameter workers. Other registered workers use the independent verifier projection command twice for each save and must return identical fields under the pinned rule.
 Recipe comparisons remove the switch prefix while ownership keeps the exact slot.
+
+A separate synthetic process run replayed six validation saves and matched six training saves through the registered switch worker. It rejected an out-of-domain code, an unsealed report, changed source bytes, withdrawn exposure and a changed frozen receipt. This checks switch dispatch only. Other registered routes still need their own evidence.

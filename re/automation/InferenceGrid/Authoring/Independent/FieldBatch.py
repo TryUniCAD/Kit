@@ -4,10 +4,13 @@ import argparse,base64,json,sqlite3,subprocess,sys
 from contextlib import closing,ExitStack
 from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from QualifiedRead import Candidates,CaseEvidence,CheckFrozen,CheckOwners,Clean,LoadProof,ReadBytes,Require,ROOT,SourceKey,digest
 from CaseEvidence import CompareNative,CaseToken
 from SelectQualified import Shape,Training
-from VerifyRules import OBSERVATION_VERSION,CheckQualification
+from VerifyRules import OBSERVATION_VERSION,CheckQualification,ProjectCase
+
+STREAM_WORKERS = ("collision", "learning", "diameter")
 
 def pinned(path,expected):
     raw=ReadBytes(path)
@@ -43,6 +46,13 @@ def projectors(stack,root,sdk,worker,rule):
         return a["fields"]
     return project
 
+def registered_projector(stack,record,slot):
+    directory=Path(stack.enter_context(TemporaryDirectory()))
+    def project(sample):
+        Require(sha256(sample["raw"]).hexdigest()==sample["source"],"changed source")
+        return ProjectCase(record,slot,sample,directory)
+    return project
+
 def run(args,db):
     coverage=pinned(args.coverage,args.coverage_sha256)
     validation=pinned(args.validation,coverage["validation_sha256"])
@@ -57,8 +67,6 @@ def run(args,db):
     for slot in slots:
         CheckQualification(db,validation,slot)
     record=LoadProof(db,baseline,slots[0])
-    Require(all(record["registry"]["rules"][slot]["worker"] in ("collision","learning","diameter")
-                for slot in slots),"unsupported batch projection worker")
     Require(set(slots).isdisjoint(validation["held"]) and
             set(slots)|set(validation["held"])==set(record["registry"]["rules"]),"partial registry")
     settings=CheckFrozen(record)
@@ -86,11 +94,9 @@ def run(args,db):
         CheckQualification(db,validation,slot)
         item=record["registry"]["rules"][slot]
         worker=item["worker"]
-        spec=settings["workers"][worker]
+        spec=settings["tangent"] if worker=="tangent" else settings["workers"][worker]
         root=Path(spec["root"])
         Clean(root,item["revision"])
-        rule=json.loads(ReadBytes(Path(spec["receipts"])/"Enabled.json"))[slot]["rule"]
-        Require(digest(rule)==item["rule"],"wrong rule")
         seed=seeds[slot]
         anchor=pinned(receipts[seed["receipt"]],seed["receipt"])
         proof=validation["qualified"][slot]
@@ -101,7 +107,12 @@ def run(args,db):
         used=set()
         found=False
         with ExitStack() as stack:
-            project=projectors(stack,root,sdk,worker,rule)
+            if worker in STREAM_WORKERS:
+                rule=json.loads(ReadBytes(Path(spec["receipts"])/"Enabled.json"))[slot]["rule"]
+                Require(digest(rule)==item["rule"],"wrong rule")
+                project=projectors(stack,root,sdk,worker,rule)
+            else:
+                project=registered_projector(stack,record,slot)
             for evidence in proof["evidence"]:
                 case=CaseEvidence(controls[tuple(evidence["source"])],provenance=True)
                 Require(used.isdisjoint(case["tokens"]) and CaseToken(case["case"])==evidence["case"]
