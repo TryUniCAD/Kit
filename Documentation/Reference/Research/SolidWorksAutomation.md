@@ -15,6 +15,9 @@ The [workflow diagram](SolidWorksAutomation.mmd) shows the complete process.
 
 ## Status on 27 December 2026
 
+The automation team tracks **SW-AUTO-PIPELINE** in [PR #902](https://github.com/TryUniCAD/Kit/pull/902).
+The [evidence dashboard](../../Changes/Research/Automation/AutomationEvidenceDashboard.md) links the implementation and verification records.
+
 **Next milestone — validate a second feature family on unseen cases and retry the original files.**
 Ten of seventeen roadmap milestones have evidence. That count tracks delivery steps.
 It does not measure how much of a part Kit can convert.

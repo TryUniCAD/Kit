@@ -2,8 +2,6 @@
 
 ## Status and ownership
 
-**SW-AUTO-PIPELINE** remains in progress. The automation team tracks the [part workflow](SolidWorksAutomation.md) and its [diagram](SolidWorksAutomation.mmd) on `codex/automation-evidence-dashboard`. The current milestone requires independent measurements on unseen cases and a before-and-after comparison on the same original files. The [offline checks](../../Changes/Research/Automation/AutomationEvidenceDashboard.md) cover preparation and recovery only.
-
 Task `A08-ReaderClaimRecovery` is active, owned by the Codex implementation worker on `t3/reader-claim-recovery`.
 Consolidation continues in [PR #611](https://github.com/TryUniCAD/Kit/pull/611), superseding [PR #602](https://github.com/TryUniCAD/Kit/pull/602), retaining PR #575's history and evidence.
 [PR #603](https://github.com/TryUniCAD/Kit/pull/603) also includes the exact source tip for its separate capture recovery scope.
