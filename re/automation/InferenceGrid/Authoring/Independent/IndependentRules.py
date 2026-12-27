@@ -40,6 +40,11 @@ def Main():
     output = args.output.absolute()
     if not output.name or (hasattr(os.path, "isreserved") and os.path.isreserved(output.name)):
         parser.error("use a valid unused report path")
+    store_dir = args.store.resolve(strict=True)
+    if output.parent.samefile(store_dir) and output.name.casefold() in {
+        "exposure.sqlite3" + suffix for suffix in ("", "-wal", "-shm", "-journal")
+    }:
+        parser.error("report path is reserved for the exposure database")
     temporary = None
     probe = None
     try:
@@ -53,9 +58,9 @@ def Main():
             probe = None
             if output.exists() or output.is_symlink():
                 raise FileExistsError(str(output))
-            with closing(ExposureStore(args.store.resolve() / "Exposure.sqlite3")) as store:
+            with closing(ExposureStore(store_dir / "Exposure.sqlite3")) as store:
                 result = (FreezeRules(args.config, store) if args.command == "freeze" else
-                          VerifyRules(store, args.baseline, args.snapshot, args.store.resolve()))
+                          VerifyRules(store, args.baseline, args.snapshot, store_dir))
             with os.fdopen(fd, "w", encoding="utf-8") as target:
                 fd = None
                 json.dump(result, target, indent=2, sort_keys=True, allow_nan=False)
