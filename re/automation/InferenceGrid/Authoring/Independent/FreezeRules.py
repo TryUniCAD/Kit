@@ -19,6 +19,7 @@ from ResearchRules import Index
 from RetainedCycle import Checkpoints, Clean
 from RuleRoster import RuleRoster
 from TrainingTokens import TrainingTokens
+from TrainingInventory import CheckTraining, CumulativeTraining, TrainingPin
 
 
 # every consulted input is pinned so mutable rosters cannot change the freeze
@@ -153,16 +154,16 @@ def FreezeRules(config, store):
             print(f"frozen {worker}: {len(tokens)} identities", file=sys.stderr, flush=True)
         except (OSError, ValueError, KeyError, TypeError) as error:
             held[worker] = "incomplete worker exposure: " + str(error)
+    exposures = CumulativeTraining(store.db, exposures)
     record = dict(control_exposure_version=2, registry=registry, fields=fields, gate=gate,
                   supervisor=str(supervisor), runner=str(runner),
                   reader=str(reader), reader_revision=worker_config["pins"]["reader"],
                   manifests=manifests, pins=pins, held=held,
-                  exposures={worker: dict(count=len(tokens), sha256=sha256(
-                      json.dumps(tokens, separators=(",", ":")).encode("utf-8")).hexdigest())
-                      for worker, tokens in exposures.items()}, native_acceptance="not_established")
+                  exposures={worker: TrainingPin(tokens) for worker, tokens in exposures.items()}, native_acceptance="not_established")
     Require(Index(settings, supervisor.parent) == registry, "registry changed during freeze")
     for path, expected in (pins | gate).items():
         Require(sha256(ReadBytes(Path(path))).hexdigest() == expected, "freeze input changed")
     baseline = store.Freeze(record, exposures)
+    CheckTraining(store.db, record)
     return dict(baseline=baseline, rules=registry["rules"], held=held, status="held",
                 reason="new disjoint native validation cases required", native_acceptance="not_established")

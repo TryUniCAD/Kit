@@ -20,6 +20,7 @@ from ReplayRetained import Candidates, ReadBytes, SourceKey
 from ResearchRules import Index
 from RetainedCycle import Clean
 from Records import digest
+from TrainingInventory import CheckTraining
 
 OBSERVATION_VERSION = 1
 
@@ -85,6 +86,7 @@ def CompareCase(record, slot, case, directory, *, provenance=False):
 # consumed validation evidence cannot become unseen again after failure or refitting
 def VerifyRules(store, baseline, snapshot, workspace):
     record = store.Frozen(baseline)
+    CheckTraining(store.db, record)
     settings = CheckFrozen(record)
     readers = {str(Path(Load(Path(record["supervisor"]).parent / spec["config"])["reader"]).resolve())
                for name, spec in settings["workers"].items()
@@ -143,5 +145,6 @@ def VerifyRules(store, baseline, snapshot, workspace):
     Require(ReadBytes(snapshot) == raw, "validation snapshot changed")
     _, _, final_pins = Candidates(json.loads(raw), None)
     Require(source_pins == final_pins, "validation results changed")
+    CheckTraining(store.db, record)
     report["status"] = "held" if report["held"] else "qualified"
     return report

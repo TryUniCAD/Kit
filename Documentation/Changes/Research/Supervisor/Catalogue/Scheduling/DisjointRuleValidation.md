@@ -33,6 +33,12 @@ Replace `BASELINE` with the digest in `FREEZE.json`. Use unused report paths.
 `SNAPSHOT.json` must name retained catalogue cohorts with accepted controller
 capture receipts, archives and fresh-process native measurements.
 
+## Check restored training evidence
+
+Use the [training inventory procedure](FrozenTrainingInventory.md) before
+refill or verification after recovery. Keep the full database across
+freezes. Added training evidence requires a new baseline.
+
 ## Qualification boundary
 
 The gate tracks normalized cases, controller sources, native checkpoints,
