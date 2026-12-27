@@ -358,6 +358,31 @@ assert len(result["history"]) == 8 and result["history"][-1] == result["decision
 assert all(gethash(Path(pin["path"])) == pin["sha256"] for pin in result["history"])
 assert [row[0] for row in result["observations"]] == list(order_expected)
 assert gethash(Path(result["reopen_input"]) / "ReopenInput.json") == result["reopen_sha256"]
+decisions = result["history"]
+intermediate = [arg for step in decisions[1:-1] for arg in ("--sequence-predecessor", step["path"])]
+runner_observations = {role: (path, sha) for role, path, sha in result["observations"]}
+run(
+    "PrepareWriterOwnerHandoff.py",
+    "--reopen-input", result["reopen_input"], "--reopen-input-sha256", result["reopen_sha256"],
+    "--candidate-reopen", *runner_observations["CandidateReopen"],
+    "--final-control", *runner_observations["FinalControl"],
+    "--expectations", expect, "--expectations-sha256", expect_pin["sha256"],
+    "--sequence-root-decision", decisions[0]["path"], "--sequence-root-sha256", decisions[0]["sha256"],
+    "--sequence-decision", decisions[-1]["path"], "--sequence-sha256", decisions[-1]["sha256"],
+    *intermediate, "--output", case / "RunnerOwner",
+)
+owner_file = case / "RunnerOwner/OwnerHandoff.json"
+owner_args = ["--handoff", owner_file, "--handoff-sha256", gethash(owner_file)]
+offline_stage("VerifyWriterRebuilds.py", *owner_args, *intermediate, "--output", case / "RunnerBuild")
+build_file = case / "RunnerBuild/RebuildEvidence.json"
+offline_stage(
+    "PrepareWriterPackingEvidence.py", *owner_args, *intermediate, "--rebuild", build_file,
+    "--rebuild-sha256", gethash(build_file), "--output", case / "RunnerPack",
+)
+packed = json.loads((case / "RunnerPack/PackingEvidence.json").read_bytes())
+assert packed["stage"] == "packing_held" and packed["write_verification"] == {"status": "pending"}
+assert packed["sequence_root_decision"] == decisions[0] and packed["sequence_decision"] == decisions[-1]
+print("runner anchors preserved through owner handoff, rebuilds and packing hold", flush=True)
 try:
     run_sequence(phases, gethash(phase_file), case / "Runner", adapter)
     raise AssertionError("reused history accepted")
