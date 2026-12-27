@@ -26,3 +26,9 @@ The command returned 3 with eight unqualified rules and no refused training
 reads. The retained batch supports learning, diameter and collision workers
 on a single measured build. Training comparisons do not extend qualification,
 verify complete models or establish conversion acceptance.
+
+## Identify matching originals
+
+Use the [original field identity report](OriginalFieldIdentity.md) to
+compare this summary with a pinned intake roster and ranking. Check the
+source hash before relating a projection to any gap on an original part.
