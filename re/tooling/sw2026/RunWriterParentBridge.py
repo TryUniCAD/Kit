@@ -19,9 +19,13 @@ class Dispatch:
     decision: Mapping[str, str | int]
 
 
-def run_parent_sequence(phase_inputs, phase_sha256, output, *, root, admit):
+def run_parent_sequence(phase_inputs, phase_sha256, output, *, root, admit, observe=None):
     if not callable(admit):
         raise TypeError("a caller-owned dispatch admission context is required")
+    if observe is None:
+        observe = run_phase
+    elif not callable(observe):
+        raise TypeError("observer must be callable")
     root = Path(root).resolve(strict=True)
 
     if root != Path(__file__).resolve().parents[3]:
@@ -70,7 +74,7 @@ def run_parent_sequence(phase_inputs, phase_sha256, output, *, root, admit):
             recheck_stop = getattr(admit, "recheck_stop", None)
             if recheck_stop is not None:
                 recheck_stop()
-            outcome = run_phase(args, target, worker_role, supplied, precreated=True)
+            outcome = observe(args, target, worker_role, supplied, precreated=True)
             if outcome.get("passed") is not True:
                 raise ValueError(f"observer failed for {role}: {outcome.get('error', 'missing success')}")
             yield target / "Record.json", outcome["record_sha256"]
