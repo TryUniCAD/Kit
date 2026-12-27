@@ -97,13 +97,14 @@ def Admitted(guard, raw):
 
 
 # the scope binds the owner config guard host reader and capture checkout
-def Scope(config):
+def Scope(config, *, existing=False):
     settings = Load(config)
     guard_path = Path(settings["guard"]).resolve(strict=True)
     guard = Load(guard_path, settings["guard_sha256"])
     Require(guard.get("registry_qualification_capture_authorized") is True, "registry capture not authorized")
     output = Path(settings["output"])
-    output.mkdir(parents=True, exist_ok=True)
+    if not existing:
+        output.mkdir(parents=True, exist_ok=True)
     raw = (guard_path.parent / "Status.json").read_bytes()
     scope = dict(settings=settings, config=config, config_raw=config.read_bytes(), guard_path=guard_path,
                  guard=guard, status_raw=raw, output=output.resolve(strict=True),
@@ -1719,6 +1720,7 @@ def Summary(scope, plans, results, state):
         Publish(folder / "ScalarRunner.json", profile)
         Publish(scope["output"] / "ScalarRunner.json", profile)
     Publish(scope["output"] / "Summary.json", dict(
+        **({"experiment_drain": scope["experiment_drain"]} if state == "drained" and "experiment_drain" in scope else {}),
         state=state, pid=os.getpid(), updated=time.time(), revision=scope["revision"], recipes=len(plans),
         pending=len(plans) - len(results), counts=counts, native_acceptance="not_established",
         results={k: {f: v.get(f) for f in ("status", "stage", "reason")} for k, v in results.items()}))
@@ -1778,6 +1780,48 @@ def Progress(db, scope, plans, held, crashes, state, tickets=True):
         Tickets(db, scope, plans, results)
 
 
+def DrainBoundary(db, scope, held):
+    charges = db.execute("select recipe, role, request, status, charged from charge order by recipe, role").fetchall()
+    return dict(config_sha256=sha256(scope["config_raw"]).hexdigest(), tools=scope["tools"],
+                charges_sha256=Digest(charges), held=sorted(held), preflight_held=sorted(scope["preflight_held"]))
+
+
+def ExperimentWake(config):
+    """Advise a scheduler only. Every launch must still enter Run through the normal owner."""
+    scope = Scope(config, existing=True)
+    idle = dict(wake=False, capture_authorized=False)
+    if scope["settings"].get("experiments") is None:
+        return idle
+    stop = scope["output"] / "Stop.json"
+    summary = scope["output"] / "Summary.json"
+    state = Load(summary)
+    if stop.exists() or state["state"] != "drained":
+        return idle
+    Require(state["revision"] == scope["revision"], "stale registry summary")
+    boundary = state["experiment_drain"]
+    scope["tools"] = Tools()
+    scope["preflight_held"] = dict.fromkeys(boundary["preflight_held"], "held at registry drain")
+    held = dict.fromkeys(boundary["held"])
+    path = scope["guard_path"].parent / "ProgressCapture" / "RegistryQualification.sqlite3"
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
+        db.execute("begin")
+        Require(boundary == DrainBoundary(db, scope, held), "registry drain inputs changed")
+        Require(not db.execute("select 1 from charge where status='charged' limit 1").fetchone()
+                and not db.execute("select 1 from pending_receipt limit 1").fetchone(), "registry settlement pending")
+        requests = Experiments(scope)
+        batch = NextExperiments(db, scope, requests, held)
+        if not batch:
+            return idle
+        labels = {label for label, _, _ in batch}
+        selected = sorted(name for name in requests if Label(name) in labels)
+        Require(not UnwantedExperiments(scope, batch, selected), "request changed during experiment wake check")
+        Check(scope)
+        Require(not stop.exists() and Load(summary) == state, "registry changed during experiment wake check")
+        cases = {name: Digest(requests[name]['cases']) for name in selected}
+        return dict(wake=True, capture_authorized=False,
+                    key=Digest([boundary, cases, [(name, role) for name, role, _ in batch]]))
+
+
 # batches run until the plan or allowance is exhausted then results are learned
 def Run(config, preflight=None, api_docs=None, swconst=None):
     scope = Scope(config)
@@ -1807,6 +1851,8 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
             ReportExperiments(scope, experiments, held)
             ReportWithdrawn(db, scope, experiments)
             if not batch:
+                if scope["settings"].get("experiments") is not None:
+                    scope["experiment_drain"] = DrainBoundary(db, scope, held)
                 break
             Check(scope)
             try:
@@ -1855,6 +1901,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     parser.add_argument("--preflight", nargs="?", const="warn", choices=("warn", "hold"))
+    parser.add_argument("--experiment-wake", action="store_true", help="report pending experiment work without capturing")
     add_reference_options(parser)
     args = parser.parse_args()
-    Run(args.config.resolve(strict=True), args.preflight, args.api_docs, args.swconst)
+    if args.experiment_wake:
+        print(json.dumps(ExperimentWake(args.config.resolve(strict=True)), sort_keys=True))
+    else:
+        Run(args.config.resolve(strict=True), args.preflight, args.api_docs, args.swconst)
