@@ -51,7 +51,6 @@ def ReadSupport(Document: CadDocument) -> NativeModel | None:
         return None
     if not Model.configurations:
         return None
-    # compare the same archived property scopes that the ordinary reader publishes
     Fresh = ReplaceValue(Document, configurations=Configurations(Model, None))
     if WithPartProps(Fresh, Archive).configurations != Document.configurations:
         return None

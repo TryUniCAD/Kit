@@ -1583,14 +1583,13 @@ def BuildNativeList(
         Owned = ScalarOwner.get(Feature.object_id, ())
         NamedScalars = InchByOwner.get(Feature.object_id, {})
         Measures = tuple(Semantic(Feature.kind, tuple(Feature.dimensions)))
-        # face rims need geometric corroboration before a rounded display can acquire a driver
         RimMarkers = (
             ParseMarkers(Resolved, Record.offset, EndsValue[Record.offset])
             if Feature.kind == "Sketch"
             and Record
             and Display
             and Display.UnitName == "mm"
-            and any(Item.kind == "diameter" for Item in Measures)
+            and any(Measure.kind == "diameter" for Measure in Measures)
             else ()
         )
         FaceRim = bool(RimMarkers) and IsFaceRim(RimMarkers, RimMarkers[-1])
@@ -3235,7 +3234,6 @@ def DecodeSketch(
     ProfileValues, ProfileMarkers, Dimensions = DecodeProfiles(
         Markers, Feature.dimensions
     )
-    # keep the native support marker and its construction role for face-attached circles
     if not ProfileValues and not (Markers and IsFaceRim(tuple(Markers), Markers[-1])):
         Diameter = CountedArc(
             DataValue, Start, EndValue, Markers, Dimensions, OwnedScalars, Units

@@ -47,12 +47,12 @@ def RoundedDiameter(
         return None
     with localcontext(Context(prec=34, rounding=ROUND_HALF_UP)):
         Millimetres = Decimal(str(Scalar.value)) * 1000
-        Step = Decimal(1).scaleb(-Display.Decimals)
+        DisplayStep = Decimal(1).scaleb(-Display.Decimals)
         Shown = Decimal(str(Label[0]))
-        # conversion noise can displace a lower half-up tie by a few binary steps
         Noise = Decimal(str(4 * UnitStep(Scalar.value))) * 1000
-        if Millimetres.quantize(Step) != Shown and not (
-            Noise < Step / 1000 and abs(Millimetres - (Shown - Step / 2)) <= Noise
+        if Millimetres.quantize(DisplayStep) != Shown and not (
+            Noise < DisplayStep / 1000
+            and abs(Millimetres - (Shown - DisplayStep / 2)) <= Noise
         ):
             return None
     return Replace(
