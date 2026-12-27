@@ -182,35 +182,48 @@ def join(batch, roster, ranking, pins):
                 native_acceptance="not_established", portable_complete=False)
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Join pinned intake and FieldBatch metadata by exact source SHA-256.",
-                                     allow_abbrev=False)
-    labels = ("field_batch", "roster", "ranking")
+def pinned_arguments(parser, labels):
     for label in labels:
         option = "--" + label.replace("_", "-")
         parser.add_argument(option, required=True, type=Path)
         parser.add_argument(option + "-sha256", required=True)
     parser.add_argument("--output", required=True, type=Path)
-    args = parser.parse_args()
+
+
+def read_inputs(args, labels):
     require(args.output.suffix.lower() == ".json" and not os.path.lexists(args.output),
             "use an unused JSON output path")
 
     paths = {label: getattr(args, label) for label in labels}
     pins = {label: getattr(args, label + "_sha256") for label in labels}
     raw = {label: read_pinned(label, paths[label], pins[label]) for label in labels}
-    data = [json.loads(raw[label], object_pairs_hook=unique_keys, parse_float=finite_number,
-                       parse_constant=finite_number) for label in labels]
-    report = join(*data, pins)
-    with tempfile.TemporaryDirectory(prefix=".field-join-", dir=args.output.parent) as temp:
+    data = {label: json.loads(raw[label], object_pairs_hook=unique_keys, parse_float=finite_number,
+                             parse_constant=finite_number) for label in labels}
+    return paths, pins, raw, data
+
+
+def publish_report(output, report, paths, pins, raw):
+    with tempfile.TemporaryDirectory(prefix=".field-report-", dir=output.parent) as temp:
         staged = Path(temp) / "report.json"
         with staged.open("x", encoding="utf-8") as file:
             json.dump(report, file, indent=2, sort_keys=True, allow_nan=False)
             file.write("\n")
-        for label in labels:
-            require(read_pinned(label, paths[label], pins[label]) == raw[label], f"{label} changed during join")
-        os.link(staged, args.output)
+        for label in paths:
+            require(read_pinned(label, paths[label], pins[label]) == raw[label], f"{label} changed during report")
+        os.link(staged, output)
 
-    return 3 if data[0]["held"] or report["field_batch"]["unqualified"] or any(
+
+def main():
+    parser = argparse.ArgumentParser(description="Join pinned intake and FieldBatch metadata by exact source SHA-256.",
+                                     allow_abbrev=False)
+    labels = ("field_batch", "roster", "ranking")
+    pinned_arguments(parser, labels)
+    args = parser.parse_args()
+    paths, pins, raw, data = read_inputs(args, labels)
+    report = join(data["field_batch"], data["roster"], data["ranking"], pins)
+    publish_report(args.output, report, paths, pins, raw)
+
+    return 3 if data["field_batch"]["held"] or report["field_batch"]["unqualified"] or any(
         row["status"] != "source_identity_match" for row in report["originals"]
     ) else 0
 
