@@ -1,5 +1,7 @@
 # Offline decision worker
 
+Before retrying a blocked job, [compare its recorded tool hashes](FolderDiagnostics/DecisionProgramComparison.md) with the proposed revision. A changed file alone cannot authorize a retry.
+
 `DecisionWorker.py` answers the four gap decisions that had no worker in
 `GapProgress.py`: `design_decision`, `identify_class`, `incomplete_controls` and
 `missing_primitive`. It works offline with a pinned, read-only reader. It keeps
