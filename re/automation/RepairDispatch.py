@@ -291,6 +291,11 @@ class ProviderDeferred(Exception):
     pass
 
 
+# losing a shared slot should preserve the attempt without delaying unrelated providers
+class AllowanceDeferred(Exception):
+    """The recipe must wait for allowance before the agent can run."""
+
+
 def ResourceHold(args):
     from WindowsResources import host_resources
 
@@ -305,8 +310,7 @@ def ResourceHold(args):
     return None
 
 
-# Gap workers may spend the last shared slot during baseline replay. Reserve under
-# their lock only when the process exists and is ready to leave suspension.
+# gap workers can spend the final shared slot during baseline replay
 def Launch(args, process, usage, recipes):
     repairs = usage.repairs
     with RunLock(repairs):
@@ -314,7 +318,7 @@ def Launch(args, process, usage, recipes):
             runs = RecipeRuns(repairs)
             held = HeldRecipes(repairs, runs, args.recipe_runs)
             if held.intersection(recipes) or not recipes.keys() <= runs.keys():
-                raise ValueError("recipe allowance changed before launch")
+                raise AllowanceDeferred("recipe allowance changed before launch")
         if reason := ResourceHold(args):
             raise MemoryError(reason)
         usage.Start()
@@ -588,6 +592,7 @@ def DispatchState(repairs):
         raise
 
 
+# concurrent launches must share ticket attempts and restore them when admission is deferred
 def Dispatch(args):
     repairs = args.output / "Repairs"
     with Lock(repairs / "Dispatch.lock"), ThreadPoolExecutor(max_workers=args.agents) as pool, \
@@ -699,7 +704,7 @@ def Dispatch(args):
             for task in completed:
                 try:
                     task.result()
-                except (MemoryError, ProviderDeferred) as exc:
+                except (MemoryError, ProviderDeferred, AllowanceDeferred) as exc:
                     if isinstance(exc, ProviderDeferred):
                         Publish(retry_path, dict(after=time.time() + 1800))
                     identity = running[task]["id"]

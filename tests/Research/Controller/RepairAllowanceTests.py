@@ -136,7 +136,16 @@ def CheckRunStart(TmpPath: FilePath, Fault: str, Expected: int) -> None:
         Patch("sys.argv", Command),
     ):
         Dispatcher.Main()
-    assert Dispatcher.RecipeRuns(Repairs)["part"]["runs"] == Expected
-    assert Process.wait.call_count == int(Fault in ("defer", "failed"))
-    (Repairs / "RecipeRuns.json").unlink()
-    assert Dispatcher.RecipeRuns(Repairs).get("part", {}).get("runs", 0) == Expected
+        assert Dispatcher.RecipeRuns(Repairs)["part"]["runs"] == Expected
+        assert Process.wait.call_count == int(Fault in ("defer", "failed"))
+        (Repairs / "RecipeRuns.json").unlink()
+        assert Dispatcher.RecipeRuns(Repairs).get("part", {}).get("runs", 0) == Expected
+        if Fault == "gap":
+            Process.resume.assert_not_called()
+            assert Dispatcher.Read(Repairs / "DispatchState.json") == {Ticket["id"]: 0}
+            assert not (Repairs / "ProviderRetry.json").exists()
+            Dispatcher.Publish(Repairs / "RecipeRuns.json", {})
+            Dispatcher.Main()
+            Process.resume.assert_called_once()
+            assert Dispatcher.Read(Repairs / "DispatchState.json") == {Ticket["id"]: 1}
+            assert Dispatcher.RecipeRuns(Repairs)["part"]["runs"] == 1
