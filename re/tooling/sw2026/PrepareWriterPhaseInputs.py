@@ -123,9 +123,9 @@ def prepare_phases(bundle, request_sha256, expectations, expectations_sha256, ex
     original = pinned_control("original control", expected["control"], bundle)
     edited = pinned_control("edited control", expected["edited_control"], bundle)
     if executable.suffix.casefold() != ".exe" or executable.is_relative_to(bundle):
-        raise ValueError("supply a separate observer executable path")
+        raise ValueError("supply a separate SOLIDWORKS executable path")
     check_directories(executable)
-    verify(ReadBytes(executable, NATIVE_LIMIT), executable_sha256, "observer executable")
+    verify(ReadBytes(executable, NATIVE_LIMIT), executable_sha256, "SOLIDWORKS executable")
     observer_sha256 = digest(ReadBytes(Path(__file__).with_name("ObserveEncoderRoundTrip.py"), EXPECTATION_LIMIT))
     candidate_pin = request["preparation"]["candidate"]
     candidate = {**candidate_pin, "path": str(candidate_path)}
@@ -187,7 +187,7 @@ def main(argv=None):
     parser.add_argument("--request-sha256", required=True)
     parser.add_argument("--expectations", type=Path, required=True)
     parser.add_argument("--expectations-sha256", required=True)
-    parser.add_argument("--executable", type=Path, required=True)
+    parser.add_argument("--executable", type=Path, required=True, help="path to the SOLIDWORKS executable")
     parser.add_argument("--executable-sha256", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)

@@ -69,14 +69,14 @@ in a trusted Windows checkout with the SDK dependencies.
 Keep the owner bundle and the original expectations file in separate locations.
 Use the request SHA-256 printed by the preparation adapter and the independently supplied SHA-256 of the expectations file.
 Both control files must be present at their pinned Windows locators.
-Supply the intended observer executable and its independently recorded SHA-256.
+Supply the SOLIDWORKS executable and its independently recorded SHA-256.
 Choose a fresh output directory with an existing parent outside the bundle and source tree.
 
 ```powershell
 python -B re/tooling/sw2026/PrepareWriterPhaseInputs.py `
   --bundle OwnerBundle --request-sha256 $RequestSha256 `
   --expectations Expectations.json --expectations-sha256 $ExpectationsSha256 `
-  --executable $ObserverExecutable --executable-sha256 $ObserverSha256 `
+  --executable $SolidWorksExecutable --executable-sha256 $SolidWorksSha256 `
   --output PhaseInputs
 ```
 
@@ -96,6 +96,71 @@ when deciding which native procedure can use these inputs.
 The connector performs no native operations.
 The custody record, regenerated candidate and pinned controls are evidence of offline preparation.
 Native write verification remains pending until separate observation and comparison establish the required results.
+
+## Prepare a fresh candidate reopen offline
+
+Use the phase preparation directory and its separately retained `PhaseInputs.json` SHA-256.
+Supply the four raw JSON records from the observer's `phase` command.
+Run the phases in this order.
+
+1. `ControlBefore`
+2. `EditControl`
+3. `CandidateGenerated`
+4. `ControlAfter`
+
+Wait for each owned SOLIDWORKS process to exit before starting the next phase.
+Use the SHA-256 values independently recorded for those outputs.
+Keep `Edited.SLDPRT` beside the `CandidateGenerated` observation JSON.
+Choose a fresh output directory with an existing parent outside the phase inputs, owner bundle and source tree.
+
+```powershell
+python -B re/tooling/sw2026/PrepareWriterReopenInput.py `
+  --phase-inputs PhaseInputs --phase-inputs-sha256 $PhaseInputsSha256 `
+  --control-before Before/Record.json $BeforeSha256 `
+  --edit-control EditControl/Record.json $EditControlSha256 `
+  --candidate-generated Candidate/Record.json $CandidateSha256 `
+  --control-after After/Record.json $AfterSha256 `
+  --output ReopenInput
+```
+
+[The handoff command](../../../../re/tooling/sw2026/PrepareWriterReopenInput.py) checks the phase requests against custody.
+Each observation must match its phase and source digest, and report a normal exit for a distinct owned SOLIDWORKS process.
+The command requires each recorded process exit time to precede the next process start time.
+The command checks the edited depth and the derivative digest from the candidate's save record.
+It publishes `CandidateReopen.json`, with no edit, and `ReopenInput.json`, which pins the evidence and request.
+The record stays at `awaiting_fresh_reopen` with write verification pending.
+If evidence is missing or inconsistent, the command reports a hold and publishes neither file.
+
+This command launches no phase.
+The owner still needs a fresh process for the reopen and independent measurement comparisons for native acceptance.
+
+## Compare the five owner observations offline
+
+Use the [owner handoff command](../../../../re/tooling/sw2026/PrepareWriterOwnerHandoff.py) after the owner has recorded the fresh reopen.
+Keep the phase inputs, owner bundle, source files, and observations at the recorded Windows paths.
+Use the retained `ReopenInput.json` digest and the independently recorded digest of the fresh reopen record.
+Supply the original expectations file and its independent digest. Choose a fresh output directory with an existing parent.
+
+```powershell
+python -B re/tooling/sw2026/PrepareWriterOwnerHandoff.py `
+  --reopen-input ReopenInput --reopen-input-sha256 $ReopenInputSha256 `
+  --candidate-reopen Reopened/Record.json $ReopenedSha256 `
+  --expectations Expectations.json --expectations-sha256 $ExpectationsSha256 `
+  --output OwnerHandoff
+```
+
+The comparison uses the pinned neutral line loop and independent depth and control expectations.
+It covers a forward blind boss with the original round-trip observer's default feature names and density contract.
+It checks five distinct owned process lifetimes, the saved derivative, and agreement across the controls and candidate states.
+If evidence fails these checks, the command reports a hold and publishes no directory.
+
+`OwnerHandoff.json` records the pins and comparison counts with write verification pending.
+Check `control_after_reopen` to see whether the trailing control followed the reopen.
+The ordinary four-phase preparation collects ControlAfter before issuing the
+reopen request. To check a fresh control after that reopen, supply
+[`--final-control RECORD SHA256`](../../../Changes/Research/Writers/OwnerMeasurement/WriterFinalControl.md).
+The resulting handoff retains the original control too.
+The [round-trip packer input note](../../../Gotchas/Research/Writers/RoundTripPackerRequiresMeasureRun.md) describes the separate packaging requirements.
 
 ## Assemble a request offline
 
