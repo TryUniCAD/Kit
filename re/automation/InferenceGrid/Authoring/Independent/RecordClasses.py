@@ -54,7 +54,14 @@ def read(raw):
     if (part.stop or {}).get('reason') == 'no typed walk: unsupported SOLIDWORKS body class moSMAndFPFeatIdPair schema 1':
         try:
             from ManagerPairReplay import diagnose
-            part.stop['manager_pair'] = diagnose(raw, _walk)
+            trials = []
+            def trial_walk(raw, manager):
+                result = _walk(raw, manager)
+                trials.append(result)
+                return result
+            evidence = diagnose(raw, trial_walk)
+            evidence['configuration_trial'] = trials[0].configuration_trial
+            part.stop['manager_pair'] = evidence
         except (*READ_ERRORS, ImportError, RuntimeError) as error:
             part.stop['manager_pair'] = dict(status='held', reason=str(error)[:240])
     return part
@@ -64,7 +71,7 @@ def _walk(raw, manager=None):
     archive = Identity.SldprtArchive.from_bytes(raw)
     data = archive.require(Identity.STREAM)
     part = SimpleNamespace(data=data, model=Identity.NativePartModel(archive, None), defined=definitions(data),
-                           inherited=definitions(archive.require(Identity.CONFIG)), base=None, index={}, roots=[], configuration_stop=None, stop=None)
+                           inherited=definitions(archive.require(Identity.CONFIG)), base=None, index={}, roots=[], configuration_stop=None, configuration_trial=None, stop=None)
     if (archive.format_version != 4 or Identity.ContainerMo(archive.streams) != 19000
             or Identity.KitResolvedStream in archive.streams):
         part.stop = dict(reason='unsupported archive generation', root=None, offset=None)
@@ -73,6 +80,12 @@ def _walk(raw, manager=None):
     base = cursor.ReadUnsigned(4)
     try:
         snapshot, link, part.configuration_stop = configuration(archive, base, manager)
+        if manager is not None and part.configuration_stop == 'unsupported SOLIDWORKS body class moLengthParameter_c schema 1':
+            try:
+                from ConfigLengthReplay import diagnose
+                part.configuration_trial = diagnose(archive, base)
+            except (*READ_ERRORS, ImportError, RuntimeError) as error:
+                part.configuration_trial = dict(status='held', reason=str(error)[:240])
         context = Identity.MakeResolvedCtx(19000, snapshot, link, None, ReadSource=link['cmgr_f658'] == 1)
         count, cursor.OffsetValue = Identity.ReadCount(data, cursor.OffsetValue)
     except READ_ERRORS as error:
