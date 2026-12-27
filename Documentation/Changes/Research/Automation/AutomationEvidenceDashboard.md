@@ -12,4 +12,12 @@ The [part plan](../../../Reference/Research/SolidWorksAutomation.md) and [Mermai
 - [Original replay comparison](https://github.com/TryUniCAD/Kit/pull/908) checks for regressions across the intake. [Field binding](https://github.com/TryUniCAD/Kit/pull/909) still needs independent evidence for each feature.
 - [Owner dispatch](https://github.com/TryUniCAD/Kit/pull/915) and [journal preflight](https://github.com/TryUniCAD/Kit/pull/914) exercised six simulated workers and 278 numeric checks. Native write verification remains pending.
 
+## Latest process exercises
+
+- [Training freeze](https://github.com/TryUniCAD/Kit/pull/930) checks the exact roster and prior exposure store. [Supervisor publication](https://github.com/TryUniCAD/Kit/pull/931) rechecks the evidence when publishing a field receipt.
+- [Job manifests](https://github.com/TryUniCAD/Kit/pull/929) support [decision comparisons](https://github.com/TryUniCAD/Kit/pull/927). Two synthetic attempts retained the same finding. No repair was credited.
+- [Typed midplane selectors](https://github.com/TryUniCAD/Kit/pull/932) bind generated changes to a recorded template and rule. The exercise used a synthetic reader.
+- [Ledger reconciliation](https://github.com/TryUniCAD/Kit/pull/928) and [combined preflight](https://github.com/TryUniCAD/Kit/pull/933) match six simulated charges with their journal. Neither grants capture authority.
+- [Paired recovery](https://github.com/TryUniCAD/Kit/pull/921) stages a matching checkpoint in isolation. Deployment and rollback remain open.
+
 The refreshed diagram rendered locally with 45 nodes. The embedded source matched the diagram and mouse and keyboard zoom both worked. The milestone count remains unchanged until an independent cohort and the original files have been evaluated.

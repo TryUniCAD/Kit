@@ -33,10 +33,11 @@ The ordinary reader still stops. The diagnostic does not establish one cause for
 
 See the [dashboard change record](../../Changes/Research/Automation/AutomationEvidenceDashboard.md) for the scope of these checks.
 
-- **Independent checks.** The readiness command checks all six cohort file hashes and the result hash. Synthetic runs rejected missing training records and interrupted comparisons. A private cohort still needs independent measurements and owner authorization.
-- **Original files.** Six synthetic files matched their field reports by source hash. A rename kept the match. Duplicate names for identical bytes blocked the join. A shared hash alone cannot show that a projected field repairs a particular gap.
-- **Writer.** The offline exercise checked six observations, eight decisions, two builds and 278 numeric comparisons. It issued no measurement receipt. The native run and owner review remain outstanding.
-- **Recovery.** A synthetic backup preserved 32 database rows, including a committed change from the write-ahead log. A restored copy missing a completion marker failed verification. Recovery still needs an independent record of later changes.
+- **Independent checks.** The owner exercise matched 618 input paths. A linked freeze rejected unlisted reports, receipts and checkpoints. The supervisor withheld eligibility when retained evidence changed. A real run still needs a trusted training inventory, a current exposure store and permission for independent capture.
+- **Original files.** Six synthetic originals matched by source hash. The scheduler recorded two worker versions and skipped an unchanged retry. The comparison found no improvement. No original repair has earned credit from this exercise.
+- **Reader generation.** The midplane generator emitted a patch for a synthetic reader. One supported example changed both projections. Five out-of-scope examples retained their previous codes. The rule remains based on disclosed inputs.
+- **Writer.** Offline checks covered six dispatches, eight decisions, two builds and 278 numeric comparisons. The accounting check matched all six charges to the journal. Native measurement, write verification and owner review remain outstanding.
+- **Recovery.** The rehearsal staged a configuration and exposure backup from one checkpoint. A separately valid substitute failed the pairing check. Live recovery still needs reconciliation of later changes.
 
 ### Progress by stage
 

@@ -25,14 +25,14 @@ flowchart TD
     O --> Q["Generate the part without donor data"]
     Q --> WCheck["Check writer evidence<br/>Edit, rebuild, reopen and final control"]
     P --> Private["Check private capture receipts<br/>and paired measurements"]
-    Private --> Frozen["Check frozen inputs and training history<br/>Reserve fresh cases before comparison"]
+    Private --> Frozen["Check the training inventory and missing files<br/>Reserve fresh cases before comparison"]
     Frozen --> R{"Do unseen cases and<br/>regressions pass?"}
-    WCheck --> Attest["Replay six phases and both builds<br/>Require independent native evidence"]
+    WCheck --> Attest["Match six dispatches to charges and replay both builds<br/>Require independent native evidence"]
     Attest --> R
     R -->|No| S["Save the counterexample<br/>Reserve new blind cases"]
     R -->|Yes| T["Apply the verified rule<br/>within its reviewed scope"]
     S --> U["Checkpoint outcome, evidence and next action"]
-    T --> Match["Match original hashes to ranked gaps<br/>Keep ambiguous and reserved inputs on hold"]
+    T --> Match["Match originals and compare worker decisions<br/>Keep ambiguous and reserved inputs on hold"]
     Match --> Retry["Retry the original files<br/>Compare fields, history and links"]
     Retry --> Proof{"Did the original gap close<br/>without regressions?"}
     Proof -->|Yes| U
@@ -45,7 +45,7 @@ flowchart TD
     SelectNext -->|No| WaitForChange["Record blockers and wait for<br/>new evidence or access"]
     WaitForChange -->|Changed| A
     Resume["Restart"] --> Reconcile["Reconcile attempts, holds and operator controls"]
-    Reconcile --> Backup["Inspect the exposure backup<br/>Reconcile later reservations before reuse"]
+    Reconcile --> Backup["Rehearse paired configuration and exposure recovery<br/>Reconcile later reservations before reuse"]
     Backup --> U
 
     subgraph Policy["At every stage"]
