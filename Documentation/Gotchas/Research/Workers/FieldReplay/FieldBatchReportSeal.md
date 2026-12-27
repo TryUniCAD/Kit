@@ -10,4 +10,4 @@ The verifier records a completed seal for the exact report and separate projecti
 
 ## Workaround
 
-Keep the report and matching exposure store together. Check the verifier's qualification before replay and before publishing, and compare the complete observation entry. The [field batch change](../../../Changes/Research/Supervisor/Catalogue/Integration/SealedFieldBatchReplay.md) records synthetic verification and its limits.
+Keep the report and matching exposure store together. Check the verifier's qualification before replay and before publishing, and compare the complete observation entry. The [field batch change](../../../../Changes/Research/Supervisor/Catalogue/Integration/SealedFieldBatchReplay.md) records synthetic verification and its limits.

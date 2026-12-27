@@ -16,6 +16,6 @@ A separate synthetic process run replayed six validation saves and matched six t
 
 ## Publication
 
-Use an existing writable SQLite exposure store and an unused report path on a filesystem that supports hard links. The command needs a brief writer reservation at publication, without changing ledger rows. Keep report paths separate from SQLite files and their companions. See [withdrawal during publication](../../../../../Gotchas/Research/Workers/FieldBatchPublication.md).
+Use an existing writable SQLite exposure store and an unused report path on a filesystem that supports hard links. The command needs a brief writer reservation at publication, without changing ledger rows. Keep report paths separate from SQLite files and their companions. See [withdrawal during publication](../../../../../Gotchas/Research/Workers/FieldReplay/FieldBatchPublication.md).
 
 Eighteen synthetic Windows process scenarios exercised publication, including withdrawal during rechecks, a competing publisher and reserved companion paths. This does not establish power-loss durability or freshness after publication.
