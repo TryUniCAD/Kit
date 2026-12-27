@@ -57,6 +57,7 @@ def run_parent_sequence(phase_inputs, phase_sha256, output, *, root, admit):
                 raise ValueError("current decision differs from the dispatch")
 
         check_dispatch()
+        completed = False
         with admit(dispatch) as authorized:
             if authorized is not dispatch:
                 raise PermissionError(f"dispatch admission refused {role}")
@@ -72,5 +73,8 @@ def run_parent_sequence(phase_inputs, phase_sha256, output, *, root, admit):
                 raise ValueError(f"observer failed for {role}: {outcome.get('error', 'missing success')}")
             yield target / "Record.json", outcome["record_sha256"]
             check_dispatch()
+            completed = True
+        if not completed:
+            raise ValueError("admission suppressed a dispatch failure")
 
     return run_sequence(phase_inputs, phase_sha256, output, execute, journal=True, pass_dispatch_pins=True)
