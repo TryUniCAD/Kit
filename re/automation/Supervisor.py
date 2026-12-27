@@ -32,6 +32,7 @@ from ResourceOccupancy import claim_occupancy
 from Runners import Registry
 from Sessions import Session, read_bounded, write_private
 from SingleClaim import clear_claim_stages
+from LeaseWatch import LeaseWatch
 
 # installed launchers must recognize graceful console cancellation before admitting windows supervisor commands
 KWindowsCliProtocol = 1
@@ -1063,7 +1064,14 @@ class Supervisor:
         if self.windows_claims:
             self.adapter.warm_claims = True
         try:
-            return self.run_sessions(idle_seconds, max_seconds)
+            try:
+                return self.run_sessions(idle_seconds, max_seconds)
+            finally:
+                watch = getattr(self, "lease_watch", None)
+                if watch is not None:
+                    watch.close()
+                    if watch.error is not None:
+                        self.report("lease_watch_unavailable", None, {"error_type": watch.error})
         finally:
             if self.capacity is not None:
                 self.capacity.retire()
@@ -1084,6 +1092,8 @@ class Supervisor:
         if sys.platform == "win32" and KWindowsCliProtocol == 1:
             signal.signal(signal.SIGBREAK, self.shutdown)
         self.acquire()
+        self.lease_watch = LeaseWatch(self.state / "lease-watch.jsonl")
+        self.lease_watch.start()
         self.capacity = CapacitySnapshot(
             self.config, self.registry.configuration_sha256
         )
@@ -1099,6 +1109,7 @@ class Supervisor:
         catalogue_paused = False
         handoffs_started = False
         while True:
+            self.lease_watch.progress()
             now = time.time()
             self.capacity.begin_pass()
             paused = self.pauses()
