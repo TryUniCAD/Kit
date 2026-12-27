@@ -75,7 +75,7 @@ def run(manifest_path, manifest_hash, live, destination):
     if pin(raw) != manifest_hash:
         raise ValueError('manifest pin mismatch')
     manifest = parse(raw)
-    if set(manifest) != {'supervisor', 'files'} or not isinstance(manifest['files'], list):
+    if set(manifest) not in ({'supervisor', 'files'}, {'supervisor', 'files', 'registry_binding'}) or not isinstance(manifest['files'], list):
         raise ValueError('invalid manifest')
     rows = manifest['files']
     if not 1 <= len(rows) <= 256:
@@ -84,6 +84,7 @@ def run(manifest_path, manifest_hash, live, destination):
     if destination == backup or destination.is_relative_to(backup) or backup.is_relative_to(destination):
         raise ValueError('destination overlaps backup')
     files = {}
+    backup_names = set()
     for row in rows:
         if not isinstance(row, dict) or set(row) != {'original', 'backup', 'sha256'}:
             raise ValueError('invalid file entry')
@@ -91,6 +92,9 @@ def run(manifest_path, manifest_hash, live, destination):
         relative = Path(row['backup'])
         if relative.is_absolute() or len(relative.parts) != 1 or relative.name in ('.', '..'):
             raise ValueError('backup file must be a simple filename')
+        if relative.name.casefold() in backup_names or relative.name.casefold() == manifest_path.name.casefold():
+            raise ValueError('duplicate or reserved backup filename')
+        backup_names.add(relative.name.casefold())
         source = backup / relative
         if source.resolve(strict=True).parent != backup or not hex_pin(row['sha256']):
             raise ValueError('invalid backup path or pin')
@@ -132,7 +136,16 @@ def run(manifest_path, manifest_hash, live, destination):
         raise ValueError('invalid gap configuration binding')
     if absolute(repair['gap_config']).resolve() != gap_path:
         raise ValueError('repair gap binding differs')
-    registry = child(repair['registry_config'], repair['registry_sha256'])
+    binding = manifest.get('registry_binding')
+    repair_pin = repair.get('registry_sha256')
+    if binding is not None:
+        if (not isinstance(binding, dict) or set(binding) != {'path', 'sha256'}
+                or absolute(binding['path']).resolve() != absolute(repair['registry_config']).resolve()
+                or not hex_pin(binding['sha256'])
+                or (repair_pin is not None and repair_pin != binding['sha256'])):
+            raise ValueError('registry binding differs from repair configuration')
+        repair_pin = binding['sha256']
+    registry = child(repair['registry_config'], repair_pin)
     if registry['reader_revision'] != gap['intake']['reader']['revision']:
         raise ValueError('registry reader revision differs')
     if 'owner_repo' in registry:
@@ -149,7 +162,7 @@ def run(manifest_path, manifest_hash, live, destination):
         if pin(read_regular(target)) != pin(content):
             raise ValueError('restored file differs')
         inventory.append({'original': str(original), 'restored': name, 'sha256': pin(content)})
-    result = {'status': 'verified', 'manifest_sha256': manifest_hash, 'files': inventory}
+    result = {'status': 'config_only_verified', 'manifest_sha256': manifest_hash, 'files': inventory}
     with (destination / 'Inventory.json').open('x', encoding='utf-8') as stream:
         json.dump(result, stream, indent=2)
         stream.write('\n')
