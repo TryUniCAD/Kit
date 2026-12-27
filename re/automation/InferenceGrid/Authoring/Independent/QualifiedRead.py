@@ -15,7 +15,7 @@ from OperationFields import Require
 from ReplayRetained import Candidates, ReadBytes, SourceKey
 from Records import digest
 from RetainedCycle import ROOT, Clean, Pin
-from VerifyRules import OBSERVATION_VERSION, CheckFrozen, CompareCase, ProjectCase
+from VerifyRules import OBSERVATION_VERSION, CheckQualification, CheckFrozen, CompareCase, ProjectCase
 
 
 def LoadProof(db, baseline, slot):
@@ -58,6 +58,7 @@ def _Project(args, db, verified):
     slot = args.slot
     Require(report["baseline"] == args.baseline and slot in report["qualified"] and slot not in report["held"],
             "rule is not independently qualified")
+    CheckQualification(db, report, slot)
     revision = Pin(ROOT)
     Clean(ROOT,revision)
     record = LoadProof(db,args.baseline,slot)
@@ -107,6 +108,7 @@ def _Project(args, db, verified):
     CheckFrozen(record)
     Require(LoadProof(db,args.baseline,slot) == record, "validation withdrawn")
     CheckOwners(db,item["worker"],owners)
+    CheckQualification(db, report, slot)
     verified.update(pending)
     return dict(revision=revision,source=source,build=args.build,slot=slot,rule=item["rule"],fields=fields,
                 baseline=args.baseline,validation_sha256=sha256(raw).hexdigest(),independent_cases=len(owners),

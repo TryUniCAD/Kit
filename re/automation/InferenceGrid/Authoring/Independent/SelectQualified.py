@@ -8,7 +8,7 @@ from CaseEvidence import CaseEvidence
 from OperationFields import Require
 from ReplayRetained import Candidates, ReadBytes
 from Records import digest
-from VerifyRules import CheckFrozen
+from VerifyRules import CheckFrozen, CheckQualification
 
 
 def Shape(data):
@@ -61,6 +61,8 @@ def Select(args,db):
     qualified, held = set(report["qualified"]),set(report["held"])
     Require(qualified and qualified.isdisjoint(held) and qualified | held == set(rules),
             "incomplete or conflicting rule roster")
+    for slot in qualified:
+        CheckQualification(db, report, slot)
     CheckFrozen(record)
     sys.path.insert(0,str(Path(record["reader"])/"src"))
     source = ReadBytes(args.source,256*1024*1024)
