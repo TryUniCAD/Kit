@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Expand a pinned supervised field roster over its complete retained training set."""
-import argparse,base64,json,os,sqlite3,subprocess,sys,tempfile
+import argparse,base64,json,sqlite3,subprocess,sys,tempfile
 from contextlib import closing,ExitStack
 from hashlib import sha256
 from pathlib import Path
@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from QualifiedRead import Candidates,CaseEvidence,CheckFrozen,CheckOwners,Clean,LoadProof,ReadBytes,Require,ROOT,SourceKey,digest
 from CaseEvidence import CompareNative,CaseToken
 from SelectQualified import Shape,Training
+from FieldPublication import output_path, publish
 from VerifyRules import OBSERVATION_VERSION,CheckQualification,ProjectCase
 
 STREAM_WORKERS = ("collision", "learning", "diameter")
@@ -16,17 +17,6 @@ def pinned(path,expected):
     raw=ReadBytes(path)
     Require(sha256(raw).hexdigest()==expected,"changed "+str(path))
     return json.loads(raw)
-
-def output_path(output,path):
-    output=output.parent.resolve(strict=True)/output.name
-    name=output.name
-    if os.name=="nt":
-        name=name.split(":",1)[0].rstrip(" .")
-    reserved={os.path.normcase(path.name+suffix) for suffix in ("","-journal","-wal","-shm")}
-    Require(not (os.path.normcase(name) in reserved and output.parent.samefile(path.parent)),
-            "output is reserved for the exposure store")
-    Require(not os.path.lexists(output),"occupied output")
-    return output
 
 def stop(p):
     p.stdin.close()
@@ -190,13 +180,7 @@ def run(args,db):
             for worker,owner,tokens in owners:CheckOwners(db,worker,[(owner,tokens)])
         finally:
             db.execute("ROLLBACK")
-        # A writer cannot commit between confirming the snapshot and publishing the closed file.
-        db.execute("BEGIN IMMEDIATE")
-        try:
-            Require(db.execute("PRAGMA data_version").fetchone()==version,"exposure store changed during publication")
-            os.link(staged,args.output)
-        finally:
-            db.execute("ROLLBACK")
+        publish(db,version,staged,args.output)
     return 3 if held or coverage["unqualified"] else 0
 
 if __name__=="__main__":

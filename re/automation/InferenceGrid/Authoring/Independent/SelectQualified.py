@@ -79,5 +79,8 @@ def Select(args,db):
         if shape in signatures:
             matches.append(slot)
     Require(len(matches)==1,"no unique qualified feature structure")
+    # A unique route depends on every candidate's qualification, including nonmatches.
+    for slot in sorted(qualified):
+        CheckQualification(db, report, slot)
     return matches[0],dict(shape=shape,training=proofs,source=sha256(source).hexdigest(),
                            validation_sha256=sha256(raw).hexdigest())
