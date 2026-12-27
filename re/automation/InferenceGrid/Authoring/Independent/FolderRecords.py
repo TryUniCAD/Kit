@@ -63,6 +63,8 @@ def leaves(value, path=''):
     if hasattr(value, 'FieldsValue'):
         yield path, (value.ClassValue.NameValue, label(value) if owned(value) else None)
     elif isinstance(value, Mapping):
+        if not value:
+            yield path, {}
         for key, child in value.items():
             yield from leaves(child, path + '.' + str(key) if path else str(key))
     elif isinstance(value, (list, tuple)) and value:

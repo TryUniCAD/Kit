@@ -405,6 +405,17 @@ def folder_contents(args):
         altered = FolderRecords.record(part, 8)
         require(altered.carried or not altered.known, f'a changed {key} was not seen')
         target[key] = kept
+    require('extra' not in fields, 'the unused folder already has an extra field')
+    for value, key in (({}, 'extra'), ({'child': {}}, 'extra.child'), ([{}], 'extra[0]')):
+        fields['extra'] = value
+        try:
+            altered = FolderRecords.record(part, 8)
+            require(altered.carried == {key: {}}, 'a new empty mapping was not retained')
+            _, outcome, _ = DecisionWorker.folder(None, [('test', None, 8, altered)], {}, None, None)
+            require(outcome == 'unresolved', 'an empty mapping was set aside')
+        finally:
+            del fields['extra']
+    require(not FolderRecords.record(part, 8).carried, 'a removed extra field was retained')
     kept = fields.pop('f370')
     require(FolderRecords.record(part, 8).carried == {'f370': 'absent'}, 'a lost field was not seen')
     fields['f370'] = kept
