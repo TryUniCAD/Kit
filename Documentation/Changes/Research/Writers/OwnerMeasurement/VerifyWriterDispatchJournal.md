@@ -1,5 +1,7 @@
 # Offline dispatch journal verification
 
+Use the [journal preflight option](WriterJournalPreflight.md) to compare the journal with the history retained by both builds.
+
 Use this read-only command to check a completed [dispatch journal](WriterDispatchJournal.md) from `run_sequence(..., journal=True)`. The command checks the 13 expected event files and replays all eight decision files against independently retained root and final digests. It binds each dispatch to the retained decision that enabled it, the decision that accepted it, and the request, observation, log and custody of the same worker. Every worker interval must fall inside its dispatch interval, and the six dispatches must be ordered.
 
 The six roles are `ControlBefore`, `EditControl`, `CandidateGenerated`, `ControlAfter`, `CandidateReopen` and `FinalControl`. The accepting decision for `ControlAfter` records that reopen preparation is required. The next decision enables `CandidateReopen`. The final control repeats the `ControlAfter` request in its own worker directory and time interval.
