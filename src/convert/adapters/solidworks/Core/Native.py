@@ -33,6 +33,11 @@ from convert.adapters.solidworks.Core.NativeOperand import (
     NativeOperand as NativeOperand,
 )
 from convert.adapters.solidworks.Core.Dimensions.BindCounts import BindCounts
+from convert.adapters.solidworks.Core.Dimensions.LinkThickness import (
+    KThicknessName,
+    LinkThickness,
+)
+from convert.adapters.solidworks.Core.Dimensions.TailLength import TailLength
 from convert.adapters.solidworks.Core.Dimensions.PatternPairs import PatternPairs
 from convert.adapters.solidworks.Core.Dimensions.ReadPairLength import ReadPairLength
 from convert.adapters.solidworks.Core.Dimensions.ReadSketchLen import ReadSketchLen
@@ -1719,6 +1724,17 @@ def BuildNativeList(
             )
         )
         NativeFeatures[-1] = BindFinish(NativeFeatures[-1], Owned, Display)
+        if Record is not None and not Dimensions:
+            NativeFeatures[-1] = Replace(
+                NativeFeatures[-1],
+                dimensions=TailLength(
+                    NativeFeatures[-1].class_name,
+                    NativeFeatures[-1].data,
+                    Record.offset,
+                    len(Resolved),
+                    ResolvedStream,
+                ),
+            )
     return (RecordById, ScalarOwner, NativeFeatures, InchByOwner)
 
 
@@ -1991,6 +2007,30 @@ def RebindDimsMut(
     return FeatureIndexes
 
 
+# only a document with one shown thickness can own the single linked configuration value
+def LinkThickMut(
+    Features: list[NativeFeature],
+    ConfigData: bytes,
+    ConfigStream: str,
+    Display: LinearDisplay,
+) -> None:
+    Owners = [
+        (Index, Position)
+        for Index, Feature in enumerate(Features)
+        for Position, Dimension in enumerate(Feature.dimensions)
+        if Dimension.name == KThicknessName
+    ]
+    if len(Owners) != 1:
+        return
+    ((Index, Position),) = Owners
+    Dimensions = list(Features[Index].dimensions)
+    if Dimensions[Position].native_offset is None:
+        Dimensions[Position] = LinkThickness(
+            Dimensions[Position], ConfigData, ConfigStream, Display
+        )
+        Features[Index] = Replace(Features[Index], dimensions=tuple(Dimensions))
+
+
 # feature ordering exists because author history follows resolved stream offsets
 def FeatureOffset(Feature: NativeFeature) -> int:
     return Feature.native_offset or 0
@@ -2161,6 +2201,8 @@ def DecodeNative(
     )
     BindAxesMut(NativeFeatures, Classes)
     FeatureIndexes = RebindDimsMut(NativeFeatures, ScalarOwner, InchByOwner, Display)
+    if ConfigStream and Display is not None:
+        LinkThickMut(NativeFeatures, ConfigData, ConfigStream, Display)
     StateData, Author, Planes, UnframedPlanes = CreateState(
         Resolved,
         ResolvedStream,
@@ -2757,7 +2799,12 @@ def Semantic(
     }.get(FeatureType)
     if Semantic is None or not Dimensions:
         return Dimensions
-    Selected = Primary(Dimensions)
+    Named = [
+        Index
+        for Index, Dimension in enumerate(Dimensions)
+        if FeatureType == "fillet" and Dimension.name.casefold() == "d1"
+    ]
+    Selected = Named[0] if len(Named) == 1 else Primary(Dimensions)
     return tuple(
         (
             (
