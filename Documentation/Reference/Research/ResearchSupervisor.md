@@ -2,6 +2,8 @@
 
 ## Qualified field publication
 
+Check [ranked field binding metadata](../../Changes/Research/Supervisor/Catalogue/Integration/RankedFieldBinding.md) before comparing a projection with a gap. Matching the same source does not establish that the same feature or value was measured.
+
 Configure [field reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/QualifiedFieldPublication.md)
 to project registered fields from a pinned part after independent verification.
 Check each worker separately for held evidence.
