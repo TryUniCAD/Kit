@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Apply reviewed read bindings inside the isolated working reader."""
+
 from contextlib import ExitStack, contextmanager
 from hashlib import sha256
 import json
@@ -16,64 +17,75 @@ from SourceConditions import survey, mismatch
 
 
 def roster(reader):
-    path = Path(reader['reviewed_rules'])
-    require(path.is_absolute() and (path / 'Knowledge.sqlite3').is_file(), 'missing reviewed rule store')
-    return freeze(path, Path(reader['root']).resolve(strict=True), reader['revision'])
+    path = Path(reader["reviewed_rules"])
+    require(
+        path.is_absolute() and (path / "Knowledge.sqlite3").is_file(),
+        "missing reviewed rule store",
+    )
+    return freeze(path, Path(reader["root"]).resolve(strict=True), reader["revision"])
 
 
 @contextmanager
 def current(reader, expected):
     with ExitStack() as stack:
-        store = Store(Path(reader['reviewed_rules']))
+        store = Store(Path(reader["reviewed_rules"]))
         stack.callback(store.db.close)
         store.steady()
-        locked = set()
-
-        def lock(identity):
-            if identity in locked:
-                return
-            locked.add(identity)
-            rule = store.object(identity)
-            stack.callback(still(store, rule['rule_id']).close)
-            for dependency in rule.get('dependencies', []):
-                lock(dependency['knowledge_sha256'])
-
-        for item in expected['rules']:
-            lock(item['knowledge_sha256'])
-        require(roster(reader) == expected, 'reviewed rules changed during working read')
+        for (rule_id,) in store.db.execute(
+            "SELECT rule_id FROM gates ORDER BY rule_id"
+        ):
+            stack.callback(still(store, rule_id).close)
+        require(
+            roster(reader) == expected, "reviewed rules changed during working read"
+        )
         yield store
 
 
 def enrich(doc, source, pin, directory, revision, digest):
     reader = dict(root=str(Path.cwd()), revision=revision, reviewed_rules=directory)
     selected = roster(reader)
-    require(selected['sha256'] == digest, 'reviewed rule roster changed before read')
+    require(selected["sha256"] == digest, "reviewed rule roster changed before read")
     original = doc.to_json(indent=None)
-    evidence = dict(roster_sha256=digest, baseline_sha256=sha256(original.encode()).hexdigest(),
-                    source_sha256=pin, applications=[], native_acceptance='not_established')
-    if not selected['rules']:
+    evidence = dict(
+        roster_sha256=digest,
+        baseline_sha256=sha256(original.encode()).hexdigest(),
+        source_sha256=pin,
+        applications=[],
+        native_acceptance="not_established",
+    )
+    if not selected["rules"]:
         return doc, evidence
-    part, = survey(reader['root'], [[str(source.resolve()), pin]])
-    require('reason' not in part, 'cannot establish source conditions')
+    (part,) = survey(reader["root"], [[str(source.resolve()), pin]])
+    require("reason" not in part, "cannot establish source conditions")
     staged = json.loads(original)
     targets = set()
     with current(reader, selected) as store:
-        for item in selected['rules']:
-            identity = item['knowledge_sha256']
+        for item in selected["rules"]:
+            identity = item["knowledge_sha256"]
             rule = store.object(identity)
-            if mismatch(rule['conditions'], part):
+            if mismatch(rule["conditions"], part):
                 continue
-            require(set(rule['conditions']) == CONDITIONS, 'rule requires additional source conditions')
+            require(
+                set(rule["conditions"]) == CONDITIONS,
+                "rule requires additional source conditions",
+            )
             binding, binding_hash = bound(rule)
-            require(binding_hash == item['binding_sha256'], 'reviewed binding changed')
+            require(binding_hash == item["binding_sha256"], "reviewed binding changed")
             staged, rows, conflicts = apply_fields(rule, binding, source, pin, staged)
-            require(not conflicts, 'reviewed rule conflicts with the reader')
+            require(not conflicts, "reviewed rule conflicts with the reader")
             for row in rows:
-                require(row['path'] not in targets, 'overlapping reviewed rule targets')
-                targets.add(row['path'])
-            evidence['applications'].append(dict(rule=item, fields=rows))
-        if any(row['state'] == 'added' for app in evidence['applications'] for row in app['fields']):
+                require(row["path"] not in targets, "overlapping reviewed rule targets")
+                targets.add(row["path"])
+            evidence["applications"].append(dict(rule=item, fields=rows))
+        if any(
+            row["state"] == "added"
+            for app in evidence["applications"]
+            for row in app["fields"]
+        ):
             doc = type(doc).from_dict(staged)
             doc.assert_valid()
-            require(json.loads(doc.to_json(indent=None)) == staged, 'reviewed fields did not round trip')
+            require(
+                json.loads(doc.to_json(indent=None)) == staged,
+                "reviewed fields did not round trip",
+            )
     return doc, evidence
