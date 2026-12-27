@@ -8,6 +8,10 @@ allowances.
 
 ## Prepare a private plan
 
+For an already approved owner configuration, use the
+[offline profile builder](DirectionOfflineProfileBuilder.md) to prepare and inspect both files.
+The manual procedure below remains available to the owner.
+
 Use the existing independently frozen direction split and its full Git
 revision. Keep the owner workspace separate from training and the checkout.
 The owner alone should have access to requests, native saves, reports and
