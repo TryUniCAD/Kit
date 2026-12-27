@@ -134,6 +134,34 @@ If evidence is missing or inconsistent, the command reports a hold and publishes
 This command launches no phase.
 The owner still needs a fresh process for the reopen and independent measurement comparisons for native acceptance.
 
+## Compare the five owner observations offline
+
+Use the [owner handoff command](../../../../re/tooling/sw2026/PrepareWriterOwnerHandoff.py) after the owner has recorded the fresh reopen.
+Keep the phase inputs, owner bundle, source files, and observations at the recorded Windows paths.
+Use the retained `ReopenInput.json` digest and the independently recorded digest of the fresh reopen record.
+Supply the original expectations file and its independent digest. Choose a fresh output directory with an existing parent.
+
+```powershell
+python -B re/tooling/sw2026/PrepareWriterOwnerHandoff.py `
+  --reopen-input ReopenInput --reopen-input-sha256 $ReopenInputSha256 `
+  --candidate-reopen Reopened/Record.json $ReopenedSha256 `
+  --expectations Expectations.json --expectations-sha256 $ExpectationsSha256 `
+  --output OwnerHandoff
+```
+
+The comparison uses the pinned neutral line loop and independent depth and control expectations.
+It covers a forward blind boss with the original round-trip observer's default feature names and density contract.
+It checks five distinct owned process lifetimes, the saved derivative, and agreement across the controls and candidate states.
+If evidence fails these checks, the command reports a hold and publishes no directory.
+
+`OwnerHandoff.json` records the pins and comparison counts with write verification pending.
+Check `control_after_reopen` to see whether the trailing control followed the reopen.
+The ordinary four-phase preparation collects ControlAfter before issuing the
+reopen request. To check a fresh control after that reopen, supply
+[`--final-control RECORD SHA256`](../../../Changes/Research/Writers/OwnerMeasurement/WriterFinalControl.md).
+The resulting handoff retains the original control too.
+The [round-trip packer input note](../../../Gotchas/Research/Writers/RoundTripPackerRequiresMeasureRun.md) describes the separate packaging requirements.
+
 ## Assemble a request offline
 
 Use the opt-in builder to prepare a public `.sldprt` request for `codec-patch`.
