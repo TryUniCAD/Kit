@@ -27,10 +27,16 @@ def WriteResolMut(
     LinkContext: Mapping[str, int],
     *,
     UsageValue: BodyUsage | None = None,
+    PartRelations: bool = False,
     WriteSource: bool = False,
 ) -> tuple[bytes, ResolvedGraph]:
     ContextValue = MakeResolvedCtx(
-        VersionValue, SeedValue, LinkContext, UsageValue, ReadSource=WriteSource
+        VersionValue,
+        SeedValue,
+        LinkContext,
+        UsageValue,
+        PartRelations=PartRelations,
+        ReadSource=WriteSource,
     )
     if ContextValue.FlagsValue["cmgr_f658"] != int(WriteSource):
         raise BodyUnsupported(
