@@ -7,6 +7,8 @@ It writes the existing `CadDocument` JSON and a separate research receipt.
 Use the [step register](AutomationSteps.md) for current implementation and qualification status.
 For bounded saved-file owners and unresolved semantics, see the [structure reference](SolidworksSavedFileStructure.md) and [missing-field inventory](SolidworksMissingFieldInventory.md).
 
+The independent class worker records a [manager pair replay](../../Changes/Research/Working/Rules/ManagerPairReplay.md) when a sheet-metal pair prevents setup.
+
 The command preserves what the reader returns.
 It does not establish complete portable semantics, fix mappings or qualify a native conversion.
 It never launches CAD applications or models.
