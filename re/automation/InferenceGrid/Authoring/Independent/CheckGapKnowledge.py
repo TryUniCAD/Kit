@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[5]
 HERE = Path(__file__).resolve().parent
 TOOL = HERE / 'GapKnowledge.py'
 READER_REV = '1a79a30326a9d241f4a913b9d3ac23ccf77114a8'
+DISCLOSED = ('--evidence-level', 'disclosed_disjoint')
 
 
 def sha(path):
@@ -26,7 +27,7 @@ def save(path, value):
 
 
 def pin(path, role=None):
-    value = {'path': str(path), 'sha256': sha(path if path.is_absolute() else ROOT / path)}
+    value = {'path': str(path) if path.is_absolute() else path.as_posix(), 'sha256': sha(path if path.is_absolute() else ROOT / path)}
     if role:
         value['role'] = role
     return value
@@ -66,7 +67,7 @@ def main():
     implementation = [pin(p.relative_to(ROOT)) for p in sorted(files)]
     reader_file = Path('src/convert/adapters/solidworks/Container/Container.py')
     reader_pin = {'path': str(reader_file), 'sha256': sha(args.reader_root / reader_file)}
-    def qualified(rule, level='blind'):
+    def qualified(rule, level='disclosed_disjoint'):
         """Give a synthetic rule its own complete evidence, so the real gate decides its verdict."""
         folder = out / ('Evidence-' + rule['rule_id'])
         folder.mkdir()
@@ -85,7 +86,7 @@ def main():
                 value['validation_evidence'] = level
             pins.append(pin(save(folder / (role + '.json'), value), role))
         return dict(rule, evaluations=pins)
-    def approve(rule, identity, level='blind'):
+    def approve(rule, identity, level='disclosed_disjoint'):
         return {'schema_version': 1, 'rule_id': rule['rule_id'], 'knowledge_sha256': identity, 'verdict': 'validated',
                 'reasons': ['SYNTHETIC plumbing demonstration, not a RuleGate result'], 'evaluations': rule['evaluations'],
                 'write_rule': False, 'evidence_level': level}
@@ -104,7 +105,7 @@ def main():
             'conditions': {'container_version': doc['source']['container_version'], 'generation': doc['metadata']['solidworks.part_text_properties']['archive_version'], 'native_class': 'unresolved', 'schema': 'unresolved'},
             'implementation': implementation, 'reader_revision': READER_REV, 'reader_root': str(args.reader_root.resolve()), 'reader_files': [reader_pin],
             'evaluations': evaluations, 'counterexamples': [], 'uncertainty': ['Disclosed controls are training, not independent validation; native class and schema unresolved.'], 'write_rule': False,
-            'dependencies': [], 'entry_point': {'path': str((HERE / 'RetainedExtrusion.py').relative_to(ROOT)), 'function': 'predict', 'arguments': ['$document', 'reader', None]}}
+            'dependencies': [], 'entry_point': {'path': (HERE / 'RetainedExtrusion.py').relative_to(ROOT).as_posix(), 'function': 'predict', 'arguments': ['$document', 'reader', None]}}
     candidate = save(out / 'Candidate.json', base)
     store = out / 'Store'
     identity = command(store, 'add', candidate)['sha256']
@@ -153,32 +154,34 @@ def main():
     command(unresolved_store, 'lookup', base['family'], conditions, expected=1, contains='candidate not validated')
     synthetic_conditions = save(out / 'SyntheticConditions.json', synthetic['conditions'])
     verdict_file = save(out / 'SYNTHETIC-Verdict.json', verdict)
-    for name in ('held', 'false-match', 'no-training'):
-        forged = qualified(dict(synthetic, rule_id='forged-' + name, family='forged-' + name))
+    for name in ('held', 'false-match', 'no-training', 'unsealed-blind'):
+        level = 'blind' if name == 'unsealed-blind' else 'disclosed_disjoint'
+        reason = 'missing verifier binding' if name == 'unsealed-blind' else 'gate checks refuse this rule'
+        forged = qualified(dict(synthetic, rule_id='forged-' + name, family='forged-' + name), level)
         ref = forged['evaluations'][1]
         value = json.loads(Path(ref['path']).read_bytes())
         if name == 'held':
             value['rows'][0].update(matched=None, reason='no accepted measurement')
         elif name == 'false-match':
             value['rows'][0]['predicted'] = 9
-        else:
+        elif name == 'no-training':
             forged['evaluations'].pop(0)
         ref['sha256'] = sha(save(Path(ref['path']), value))
         forged_hash = command(store, 'add', save(out / (name + '.json'), forged))['sha256']
-        command(store, 'apply', save(out / (name + '-Verdict.json'), approve(forged, forged_hash)), expected=1, contains='gate checks refuse this rule')
+        command(store, 'apply', save(out / (name + '-Verdict.json'), approve(forged, forged_hash, level)), expected=1, contains=reason)
         command(store, 'lookup', forged['family'], synthetic_conditions, expected=1, contains='candidate not validated')
         # Stores written before the gate was enforced may already hold such a verdict.
         legacy = (out / (name + '-Verdict.json')).read_bytes()
         with sqlite3.connect(store / 'Knowledge.sqlite3') as db:
             db.execute('INSERT INTO objects VALUES (?, ?)', (hashlib.sha256(legacy).hexdigest(), legacy))
             db.execute('INSERT INTO verdicts VALUES (?, ?, ?)', (hashlib.sha256(legacy).hexdigest(), forged_hash, 'validated'))
-        command(store, 'lookup', forged['family'], synthetic_conditions, expected=1, contains='gate checks refuse this rule')
+        command(store, 'lookup', forged['family'], synthetic_conditions, *DISCLOSED, expected=1, contains=reason)
     approved(synthetic, synthetic_file, 'SYNTHETIC-GateVerdict.json')
-    command(store, 'lookup', synthetic['family'], synthetic_conditions)
-    result = command(store, 'use', synthetic['family'], read, '--feature-id', anchor['id'])
+    command(store, 'lookup', synthetic['family'], synthetic_conditions, *DISCLOSED)
+    result = command(store, 'use', synthetic['family'], read, '--feature-id', anchor['id'], *DISCLOSED)
     assert result['result']['features'] and result['write_rule'] is False
     print('synthetic use: pinned comparator returned prediction; NOT validation', flush=True)
-    command(store, 'use', synthetic['family'], read, '--feature-id', extrusion['id'], expected=1, contains='native class/schema unresolved')
+    command(store, 'use', synthetic['family'], read, '--feature-id', extrusion['id'], *DISCLOSED, expected=1, contains='native class/schema unresolved')
     bad = dict(synthetic['conditions'], generation=synthetic['conditions']['generation'] + 1)
     command(store, 'lookup', synthetic['family'], save(out / 'Unsupported.json', bad), expected=1, contains='unsupported conditions')
     invalid = dict(verdict, write_rule=True)
@@ -207,30 +210,30 @@ def main():
     leaf = qualified(dict(synthetic, rule_id='synthetic-leaf', family='synthetic-leaf', dependencies=[{'rule_id': dependent['rule_id'], 'knowledge_sha256': dep_hash}]))
     leaf_hash = command(store, 'add', save(out / 'Leaf.json', leaf))['sha256']
     leaf_gate = approved(leaf, out / 'Leaf.json', 'LeafVerdict.json')
-    command(store, 'lookup', leaf['family'], synthetic_conditions)
+    command(store, 'lookup', leaf['family'], synthetic_conditions, *DISCLOSED)
     incompatible = qualified(dict(dependent, rule_id='incompatible-dependent', family='incompatible-dependent', conditions=dict(synthetic['conditions'], native_class='moFavoriteFolder_c')))
     incompatible_hash = command(store, 'add', save(out / 'Incompatible.json', incompatible))['sha256']
     approved(incompatible, out / 'Incompatible.json', 'IncompatibleVerdict.json')
     incompatible_conditions = save(out / 'IncompatibleConditions.json', incompatible['conditions'])
     with sqlite3.connect(store / 'Knowledge.sqlite3') as db:
         db.execute('DELETE FROM gates WHERE rule_id=?', (leaf['rule_id'],))
-    command(store, 'lookup', leaf['family'], synthetic_conditions, expected=1, contains='no recorded gate history')
+    command(store, 'lookup', leaf['family'], synthetic_conditions, *DISCLOSED, expected=1, contains='no recorded gate history')
     command(store, 'apply', out / 'LeafVerdict.json', '--gate-store', leaf_gate)
-    command(store, 'lookup', leaf['family'], synthetic_conditions)
-    command(store, 'lookup', incompatible['family'], incompatible_conditions, expected=1, contains='dependency condition differs: native_class')
+    command(store, 'lookup', leaf['family'], synthetic_conditions, *DISCLOSED)
+    command(store, 'lookup', incompatible['family'], incompatible_conditions, *DISCLOSED, expected=1, contains='dependency condition differs: native_class')
     later = subprocess.run([sys.executable, '-B', str(HERE / 'RuleGate.py'), 'evaluate', '--record', str(out / 'Incompatible.json'),
                             '--store', str(out / 'Gate-incompatible-dependent'), '--baseline', str(save(out / 'BadRanking.json', {})),
                             '--candidate', str(out / 'BadRanking.json')], capture_output=True, text=True)
     assert later.returncode == 3, later.stdout + later.stderr
     command(store, 'apply', out / 'IncompatibleVerdict.json', '--gate-store', out / 'Gate-incompatible-dependent', expected=1, contains='not the latest gate result')
-    command(store, 'lookup', incompatible['family'], incompatible_conditions, expected=1, contains='not the latest gate result')
+    command(store, 'lookup', incompatible['family'], incompatible_conditions, *DISCLOSED, expected=1, contains='not the latest gate result')
     evidence.write_text('changed\n')
-    command(store, 'lookup', leaf['family'], synthetic_conditions, expected=1, contains='dependency synthetic-dependent invalid: dependency synthetic-extrusion invalid: verdict evaluation changed')
+    command(store, 'lookup', leaf['family'], synthetic_conditions, *DISCLOSED, expected=1, contains='dependency synthetic-dependent invalid: dependency synthetic-extrusion invalid: verdict evaluation changed')
     save(evidence, evidence_value)
     contradicted = dict(verdict, verdict='contradicted', reasons=['synthetic contradiction'], evaluations=[], evidence_level='none')
     command(store, 'apply', save(out / 'Contradicted.json', contradicted))
     evidence.unlink()
-    command(store, 'lookup', leaf['family'], synthetic_conditions, expected=1, contains='dependency synthetic-dependent invalid: dependency synthetic-extrusion invalid: contradicted rule')
+    command(store, 'lookup', leaf['family'], synthetic_conditions, *DISCLOSED, expected=1, contains='dependency synthetic-dependent invalid: dependency synthetic-extrusion invalid: contradicted rule')
     conflicting = dict(synthetic, statement='A conflicting synthetic record')
     command(store, 'add', save(out / 'Conflict.json', conflicting))
     command(store, 'lookup', synthetic['family'], synthetic_conditions, expected=1, contains='contradictory records for rule_id')
@@ -253,10 +256,10 @@ def main():
     record_file = save(out / 'Chain.json', chained)
     chain_store = out / 'ChainStore'
     chain = [sys.executable, '-B', str(HERE / 'RunRuleChain.py'), '--record', str(record_file),
-             '--evaluations', str(out / 'Evidence-synthetic-chain'), '--store', str(chain_store)]
+             '--evaluations', str(out / 'Evidence-synthetic-chain'), '--store', str(chain_store), *DISCLOSED]
     first = subprocess.run(chain, capture_output=True, text=True)
     assert first.returncode == 0, first.stdout + first.stderr
-    command(chain_store / 'Knowledge', 'lookup', chained['family'], synthetic_conditions)
+    command(chain_store / 'Knowledge', 'lookup', chained['family'], synthetic_conditions, *DISCLOSED)
     ranking = save(out / 'EmptyRanking.json', {})
     marker = out / 'ChainBarrier'
     process = subprocess.Popen([*chain, '--before', str(ranking), '--after', str(ranking)], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
@@ -273,7 +276,7 @@ def main():
     command(chain_store / 'Knowledge', 'lookup', chained['family'], synthetic_conditions, expected=1, contains='held rule')
     orphaned = qualified(dict(synthetic, rule_id='synthetic-orphan', family='synthetic-orphan'))
     argv = [sys.executable, '-B', str(HERE / 'RunRuleChain.py'), '--record', str(save(out / 'Orphan.json', orphaned)),
-            '--evaluations', str(out / 'Evidence-synthetic-orphan'), '--store', str(chain_store)]
+            '--evaluations', str(out / 'Evidence-synthetic-orphan'), '--store', str(chain_store), *DISCLOSED]
     marker = out / 'orphan-gate'
     process = subprocess.Popen(argv, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, RULE_GATE_TEST_BEFORE_PUBLISH=str(marker)))
     deadline = time.monotonic() + 120
@@ -291,16 +294,16 @@ def main():
         assert len(json.loads(db.execute('SELECT state FROM history').fetchone()[0])['versions']) == 1, 'the cohort was evaluated twice'
     print('a gate that outlived its killed chain: its approval was used once', flush=True)
     rival = qualified(dict(synthetic, rule_id='synthetic-rival', family='synthetic-orphan'))
-    rival_argv = [*argv[:4], str(save(out / 'Rival.json', rival)), '--evaluations', str(out / 'Evidence-synthetic-rival'), '--store', str(chain_store)]
+    rival_argv = [*argv[:4], str(save(out / 'Rival.json', rival)), '--evaluations', str(out / 'Evidence-synthetic-rival'), '--store', str(chain_store), *DISCLOSED]
     damaged = json.loads((out / 'Evidence-synthetic-rival/validation.json').read_bytes())
     damaged['rows'][0].update(matched=None, reason='unresolved')
     pinned = pin(save(out / 'Evidence-synthetic-rival/validation.json', damaged), 'validation')
     rival['evaluations'] = [pinned if e['role'] == 'validation' else e for e in rival['evaluations']]
     save(out / 'Rival.json', rival)
     assert subprocess.run(rival_argv, capture_output=True).returncode == 3, 'the rival should be held'
-    command(chain_store / 'Knowledge', 'lookup', orphaned['family'], save(out / 'OrphanConditions.json', orphaned['conditions']))
+    command(chain_store / 'Knowledge', 'lookup', orphaned['family'], save(out / 'OrphanConditions.json', orphaned['conditions']), *DISCLOSED)
     second = qualified(dict(synthetic, rule_id='synthetic-second', family='synthetic-orphan'))
-    second_argv = [*argv[:4], str(save(out / 'Second.json', second)), '--evaluations', str(out / 'Evidence-synthetic-second'), '--store', str(chain_store)]
+    second_argv = [*argv[:4], str(save(out / 'Second.json', second)), '--evaluations', str(out / 'Evidence-synthetic-second'), '--store', str(chain_store), *DISCLOSED]
     assert json.loads(subprocess.run(second_argv, capture_output=True, text=True).stdout)['verdict']['verdict'] == 'validated', 'the second rule should pass its gate'
     command(chain_store / 'Knowledge', 'lookup', orphaned['family'], out / 'OrphanConditions.json', expected=1, contains='ambiguous matching rules')
     with sqlite3.connect(chain_store / 'Knowledge/Knowledge.sqlite3') as db:
@@ -320,7 +323,7 @@ def main():
                 other.rollback()
         return verify(*values, **options)
     watched.verify = interleaved
-    watched.lookup(orphaned['family'], orphaned['conditions'])
+    watched.lookup(orphaned['family'], orphaned['conditions'], evidence_level='disclosed_disjoint')
     watched.db.close()
     assert writer == ['database is locked'], 'a withdrawal slipped into a lookup: ' + str(writer)
     print('a withdrawal cannot slip into a lookup', flush=True)

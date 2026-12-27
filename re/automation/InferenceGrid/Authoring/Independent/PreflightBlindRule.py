@@ -9,16 +9,16 @@ import subprocess
 import sys
 import tarfile
 
-from RuleContract import HEX, evaluation, load, pinned_bytes, require
+from RuleContract import DIRECTION_RULE, HEX, evaluation, load, pinned_bytes, require
 from SubmitBlindRule import ROOT, blind_record
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[2])]
 
 from CaseEvidence import CompareNative, Observe
-from OperationFields import VerifiedObservations
+from VerifierObservations import VerifiedObservations
 from Records import digest
-from BlindAdmission import check_report, sealed_report
+from BlindAdmission import DIRECTION_ATTESTATION, report_reservation, verify_direction
 from VerifyRules import OBSERVATION_VERSION
 
 
@@ -87,13 +87,20 @@ def observations(proof, units):
 
 
 def preflight(args, *, reader=None):
-    report = check_report(args)
+    with report_reservation(args) as report:
+        return check_candidate(args, report, reader=reader)
+
+
+def check_candidate(args, report, *, reader=None):
     directory = args.evaluations.resolve(strict=True)
     rule = blind_record(args.record, args.record_sha256, directory)
     if reader is not None:
         require(rule["reader_revision"] == reader["revision"]
                 and Path(rule["reader_root"]).resolve(strict=True) == Path(reader["root"]).resolve(strict=True),
                 "blind candidate targets another intake reader")
+    if report.get("kind") == DIRECTION_ATTESTATION:
+        return verify_direction(args, rule, report)
+    require(rule["rule_id"] != DIRECTION_RULE, "blind direction validation requires owner settlement")
     require(report.get("observation_version") == OBSERVATION_VERSION, "verifier report lacks row-level observation pins")
     require(report["native_acceptance"] == "not_established" and report["reader_revision"] == rule["reader_revision"],
             "verifier report names another reader or acceptance scope")
@@ -148,8 +155,7 @@ def main():
     args = parser.parse_args()
     try:
         result = preflight(args)
-        with sealed_report(args):
-            print(json.dumps(result, sort_keys=True))
+        print(json.dumps(result, sort_keys=True))
     except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error,
             subprocess.SubprocessError, tarfile.TarError, OverflowError, RecursionError) as error:
         print(json.dumps(dict(status="held", reasons=[str(error) or type(error).__name__])))

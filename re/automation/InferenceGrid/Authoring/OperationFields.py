@@ -18,7 +18,7 @@ def Require(condition, reason):
         raise ValueError(reason)
 
 
-def Retained(row, repair=False, observer=None, *, provenance=False):
+def Retained(row, repair=False, observer=None):
     run, identity, sample, history = row
     store = run / "Store"
     result = Result(store, history["jobs"][0], "capture.catalogue.solidworks.batch")
@@ -46,12 +46,7 @@ def Retained(row, repair=False, observer=None, *, provenance=False):
     Require(sha256(raw).hexdigest() == record["files"][name], "measurement digest changed")
     measurements = json.loads(raw)
     Require(measurements["configured_case"] == proof["case"], "wrong measured case")
-    rows = Examples(measurements, sources, digest(record), repair, observer)
-    if provenance:
-        for sample in rows:
-            sample["measurement"] = dict(path=str(path), sha256=record["files"][name])
-            sample["bundle"] = dict(sha256=descriptor["sha256"], member=sample["file"])
-    return rows
+    return Examples(measurements, sources, digest(record), repair, observer)
 
 
 def RefineAngle(source, step, parameter):
@@ -252,7 +247,7 @@ def OwnerInputs(source, document, step, repair):
     return dict(signature=signature, values=values, owner=step.id)
 
 
-def VerifiedObservations(measurements, names):
+def Examples(measurements, sources, checkpoint, repair=False, observer=None):
     obs = measurements["observations"]
     before, after = (obs["healthy_control_" + k] for k in ("before", "after"))
     Require(measurements["application"] == "SOLIDWORKS 2026" and not measurements["errors"]
@@ -264,15 +259,10 @@ def VerifiedObservations(measurements, names):
             and math.dist(before["center_of_mass_mm"], after["center_of_mass_mm"]) < 1e-7,
             "independent reopen or stock control missing")
     saves = measurements["saves"]
-    Require(len(saves) == len(names) and set(names) == {s["file"] for s in saves}
+    Require(len(saves) == len(sources) and set(sources) == {s["file"] for s in saves}
             == set(obs["reopened_files"]), "incomplete operation roster")
-    return obs
-
-
-def Examples(measurements, sources, checkpoint, repair=False, observer=None):
-    obs = VerifiedObservations(measurements, sources)
     rows = []
-    for saved in measurements["saves"]:
+    for saved in saves:
         name = saved["file"]
         raw = sources[name]
         reopened = obs["reopened_files"][name]
