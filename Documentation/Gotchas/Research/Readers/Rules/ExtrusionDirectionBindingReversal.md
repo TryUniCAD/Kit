@@ -13,6 +13,6 @@ Source inspection confirmed the two sign operations. A synthetic process smoke c
 
 ## Workaround
 
-[Shared read rule application](../../../../Changes/Research/Working/SharedReadRuleApplication.md) requires the source proof to report `reversed: false` for an extrusion direction binding.
+[Shared read rule application](../../../../Changes/Research/Working/Rules/SharedReadRuleApplication.md) requires the source proof to report `reversed: false` for an extrusion direction binding.
 It also requires the neutral reversal flag to be false, its default when omitted.
 A true, unknown, or invalid reversal at either boundary prevents application.

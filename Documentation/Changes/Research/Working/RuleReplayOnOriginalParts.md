@@ -40,7 +40,7 @@ python -B re/automation/InferenceGrid/Authoring/Independent/CheckRuleReplay.py -
 
 Exit `0` is applied, `2` contradicted, `1` refused.
 
-For reuse by another research caller, see [shared read rule application](SharedReadRuleApplication.md).
+For reuse by another research caller, see [shared read rule application](Rules/SharedReadRuleApplication.md).
 
 ## Evidence
 
