@@ -155,7 +155,8 @@ def process_order(records):
         "candidate observations are out of order",
     )
     if "FinalControl" in intervals:
-        require(max(reopen[1], after[1]) < intervals["FinalControl"][0], "final control must follow all five observations")
+        require(after[1] < reopen[0], "intermediate control must exit before candidate reopen")
+        require(reopen[1] < intervals["FinalControl"][0], "final control must follow all five observations")
         return True
     return reopen[1] < after[0]
 

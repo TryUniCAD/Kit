@@ -20,3 +20,5 @@ The selector checks the previous requests, records and worker custody against th
 
 Run `python -IB re/tooling/sw2026/CheckWriterPackingEvidence.py --root CHECKOUT` with Python 3.14. The synthetic exercise advanced through all six roles, checked the terminal decision and refused a skipped prefix. It used no native application.
 The legacy selection accepted a replacement log with matching replacement custody. The pinned sequence refused that change. Packing stayed held and no measurement envelope was emitted.
+
+The six-observation handoff also checks [intermediate control order](../../../../Gotchas/Research/Encoder/IntermediateWriterControl.md) before either rebuild. A synthetic swapped pair was refused at handoff.
