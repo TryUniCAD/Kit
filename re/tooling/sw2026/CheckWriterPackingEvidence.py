@@ -55,13 +55,27 @@ def gethash(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def run(program, *args, failure=None):
+read_only_guard = """
+import os, sys
+
+def refuse_writes(event, args):
+    mutations = {"os.mkdir", "os.remove", "os.rename", "os.rmdir", "os.link", "os.symlink", "os.chmod", "os.truncate"}
+    if event in mutations or event == "open" and args[2] & (
+        os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND
+    ):
+        raise RuntimeError(f"read-only command tried {event}")
+
+sys.addaudithook(refuse_writes)
+"""
+
+
+def run(program, *args, failure=None, read_only=False):
     result = subprocess.run(
         [
             sys.executable,
             "-B",
             "-c",
-            guard,
+            read_only_guard + guard if read_only else guard,
             (tools / program).as_posix(),
             *map(str, args),
         ],
@@ -379,10 +393,76 @@ offline_stage(
     "PrepareWriterPackingEvidence.py", *owner_args, *intermediate, "--rebuild", build_file,
     "--rebuild-sha256", gethash(build_file), "--output", case / "RunnerPack",
 )
-packed = json.loads((case / "RunnerPack/PackingEvidence.json").read_bytes())
+runner_pack = case / "RunnerPack/PackingEvidence.json"
+packed = json.loads(runner_pack.read_bytes())
 assert packed["stage"] == "packing_held" and packed["write_verification"] == {"status": "pending"}
 assert packed["sequence_root_decision"] == decisions[0] and packed["sequence_decision"] == decisions[-1]
 print("runner anchors preserved through owner handoff, rebuilds and packing hold", flush=True)
+
+
+def preflight(path, *args, pin=None, failure=None):
+    return run(
+        "CheckWriterAttestationPrerequisites.py",
+        "--packing", path, "--packing-sha256", pin or gethash(path), *args,
+        failure=failure, read_only=True,
+    )
+
+
+decision_digests = ("--sequence-root-sha256", decisions[0]["sha256"], "--sequence-sha256", decisions[-1]["sha256"])
+report = preflight(runner_pack, *decision_digests, *intermediate)
+assert report["stage"] == "packing_held" and report["write_verification"] == {"status": "pending"}
+assert report["capture_authorized"] is False
+assert report["packing_holds"] == packed["holds"]
+assert report["offline_checks"]["phase_order"] == list(order_expected)
+assert report["offline_checks"]["total_numeric_checks"] == packed["numeric_checks"]
+assert report["offline_checks"]["retained_builds"] == ["BuildA", "BuildB"]
+assert report["offline_checks"]["decision_anchors_replayed"] is True
+assert report["offline_checks"]["independent_decision_digests_matched"] is True
+assert {row["code"] for row in report["outstanding"]} == {
+    "known_oracle_identity_missing", "independent_native_capture_missing",
+    "six_phase_attestation_route_missing", "owner_attestation_review_pending",
+}
+missing = preflight(runner_pack)
+assert {row["code"] for row in missing["outstanding"]} - {row["code"] for row in report["outstanding"]} == {
+    "independent_decision_digests_missing", "decision_predecessors_missing",
+}
+assert missing["offline_checks"]["decision_anchors_replayed"] is False
+packing_bound = preflight(runner_pack, *intermediate)
+assert packing_bound["offline_checks"]["decision_anchors_replayed"] is True
+assert packing_bound["offline_checks"]["independent_decision_digests_matched"] is False
+preflight(runner_pack, *decision_digests, *intermediate, pin="0" * 64, failure="packing evidence")
+preflight(runner_pack, *decision_digests, *intermediate[2:], failure="sequence predecessor pin")
+preflight(runner_pack, "--sequence-root-sha256", decisions[-1]["sha256"],
+          "--sequence-sha256", decisions[0]["sha256"], *intermediate, failure="independent decision digests")
+preflight(runner_pack, *decision_digests, *intermediate[2:4], *intermediate[:2], *intermediate[4:],
+          failure="sequence predecessor pin")
+
+tampered_dir = case / "TamperedPack"
+tampered_dir.mkdir()
+tampered_pack = tampered_dir / "PackingEvidence.json"
+write(tampered_pack, {**packed, "holds": [*packed["holds"], "additional owner hold"]})
+assert preflight(tampered_pack)["packing_holds"] == [*packed["holds"], "additional owner hold"]
+write(tampered_pack, {**packed, "numeric_checks": packed["numeric_checks"] + 1})
+preflight(tampered_pack, *decision_digests, *intermediate, failure="packing numeric check total")
+write(tampered_pack, {**packed, "phase_order": list(reversed(packed["phase_order"]))})
+preflight(tampered_pack, failure="packing phase order")
+tampered_rows = {**packed["phases"], "FinalControl": {
+    **packed["phases"]["FinalControl"], "observer_role": "FinalControl",
+}}
+write(tampered_pack, {**packed, "phases": tampered_rows})
+preflight(tampered_pack, *decision_digests, *intermediate, failure="FinalControl packing row")
+
+for retained, detail in (
+    (Path(runner_observations["FinalControl"][0]).with_name("Worker.log"), "worker custody files"),
+    (build_file.parent / "BuildB" / "Candidate.json", "BuildB/Candidate.json"),
+):
+    original = retained.read_bytes()
+    try:
+        retained.write_bytes(original + b"\n")
+        preflight(runner_pack, *decision_digests, *intermediate, failure=detail)
+    finally:
+        retained.write_bytes(original)
+print(f"preflight replayed six roles and {packed['numeric_checks']} checks; synthetic evidence held", flush=True)
 try:
     run_sequence(phases, gethash(phase_file), case / "Runner", adapter)
     raise AssertionError("reused history accepted")
@@ -599,6 +679,9 @@ assert packing["numeric_checks"] == sum(
     sum(row["numeric_checks"].values()) for row in packing["phases"].values()
 )
 assert packing["stage"] == "packing_held", packing
+unanchored = preflight(case / "Packed/PackingEvidence.json")
+assert unanchored["offline_checks"]["decision_anchors_replayed"] is False
+assert "decision_anchors_missing" in {row["code"] for row in unanchored["outstanding"]}
 assert not list(case.rglob("Measurement.json")), "unexpected Measurement.json"
 print("packing_held; no Measurement.json", flush=True)
 temporary.cleanup()

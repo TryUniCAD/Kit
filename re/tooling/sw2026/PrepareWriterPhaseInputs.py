@@ -104,21 +104,13 @@ def pinned_control(role, expected, bundle):
     return {"path": str(control), "sha256": expected["sha256"], "bytes": len(raw)}
 
 
-def prepare_phases(bundle, request_sha256, expectations, expectations_sha256, executable, executable_sha256, output):
+def phase_material(bundle, request_sha256, expectations, expectations_sha256, executable, executable_sha256):
     if os.name != "nt":
         raise ValueError("phase preparation requires the Windows paths used by the observer")
-    bundle, expectations, executable, output = (
-        Path(os.path.abspath(path)) for path in (bundle, expectations, executable, output)
+    bundle, expectations, executable = (
+        Path(os.path.abspath(path)) for path in (bundle, expectations, executable)
     )
-    if exists(output):
-        raise FileExistsError("phase output already exists")
-    if output.is_relative_to(ROOT / "src") or output.is_relative_to(bundle):
-        raise ValueError("phase output must be outside the source tree and owner bundle")
-    check_directories(output)
     request, candidate_path = verify_bundle(bundle, request_sha256, expectations, expectations_sha256)
-    if Path(request["native_locator"]).is_relative_to(output):
-        raise ValueError("phase output must exclude the encoded candidate locator")
-
     expected = request["expectations"]
     original = pinned_control("original control", expected["control"], bundle)
     edited = pinned_control("edited control", expected["edited_control"], bundle)
@@ -136,44 +128,67 @@ def prepare_phases(bundle, request_sha256, expectations, expectations_sha256, ex
         ("CandidateGenerated", candidate, edit_depth_m),
         ("ControlAfter", original, None),
     )
+    payloads = {}
+    for role, source, edit in phases:
+        phase = {
+            "role": role,
+            "operation": "measure",
+            "source": source["path"],
+            "source_sha256": source["sha256"],
+            "edit_depth_m": edit,
+            "executable": str(executable),
+            "executable_sha256": executable_sha256,
+        }
+        payloads[role] = canonical_json(phase)
+    record = {
+        "schema": "kit.sw2026.owner-measurement-phase-inputs.v1",
+        "stage": "awaiting_native_measurement",
+        "custody": {
+            "bundle": str(bundle),
+            "request_sha256": request_sha256,
+            "preparation": request["preparation"],
+            "expectations_path": str(expectations),
+            "expectations_sha256": expectations_sha256,
+            "observer_sha256": observer_sha256,
+        },
+        "candidate": {
+            **candidate,
+            "native_locator": request["native_locator"],
+            "written_at": request["written_at"],
+            "offline_regeneration": "byte_identical",
+        },
+        "controls": {"original": original, "edited": edited},
+        "expected_depths_mm": {"initial": expected["initial_depth_mm"], "edited": expected["edit"]["value_mm"]},
+        "phase_requests": {
+            role: {"path": role + ".json", "sha256": digest(payload), "bytes": len(payload)}
+            for role, payload in payloads.items()
+        },
+        "write_verification": {"status": "pending", "candidate_reopen": "awaiting_saved_derivative"},
+    }
+    return record, payloads
+
+
+def prepare_phases(bundle, request_sha256, expectations, expectations_sha256, executable, executable_sha256, output):
+    if os.name != "nt":
+        raise ValueError("phase preparation requires the Windows paths used by the observer")
+    bundle, expectations, executable, output = (
+        Path(os.path.abspath(path)) for path in (bundle, expectations, executable, output)
+    )
+    if exists(output):
+        raise FileExistsError("phase output already exists")
+    if output.is_relative_to(ROOT / "src") or output.is_relative_to(bundle):
+        raise ValueError("phase output must be outside the source tree and owner bundle")
+    check_directories(output)
+    record, payloads = phase_material(
+        bundle, request_sha256, expectations, expectations_sha256, executable, executable_sha256,
+    )
+    if Path(record["candidate"]["native_locator"]).is_relative_to(output):
+        raise ValueError("phase output must exclude the encoded candidate locator")
     with TemporaryDirectory(prefix=".writer-phases-", dir=output.parent) as temp:
         staging = Path(temp) / "phases"
         staging.mkdir()
-        phase_pins = {}
-        for role, source, edit in phases:
-            phase = {
-                "role": role,
-                "operation": "measure",
-                "source": source["path"],
-                "source_sha256": source["sha256"],
-                "edit_depth_m": edit,
-                "executable": str(executable),
-                "executable_sha256": executable_sha256,
-            }
-            phase_pins[role] = write_artifact(staging, role + ".json", canonical_json(phase))
-
-        record = {
-            "schema": "kit.sw2026.owner-measurement-phase-inputs.v1",
-            "stage": "awaiting_native_measurement",
-            "custody": {
-                "bundle": str(bundle),
-                "request_sha256": request_sha256,
-                "preparation": request["preparation"],
-                "expectations_path": str(expectations),
-                "expectations_sha256": expectations_sha256,
-                "observer_sha256": observer_sha256,
-            },
-            "candidate": {
-                **candidate,
-                "native_locator": request["native_locator"],
-                "written_at": request["written_at"],
-                "offline_regeneration": "byte_identical",
-            },
-            "controls": {"original": original, "edited": edited},
-            "expected_depths_mm": {"initial": expected["initial_depth_mm"], "edited": expected["edit"]["value_mm"]},
-            "phase_requests": phase_pins,
-            "write_verification": {"status": "pending", "candidate_reopen": "awaiting_saved_derivative"},
-        }
+        for role, payload in payloads.items():
+            write_artifact(staging, role + ".json", payload)
         pin = write_artifact(staging, "PhaseInputs.json", canonical_json(record))
         sync_directory(staging)
         exclusive_rename(staging, output)
