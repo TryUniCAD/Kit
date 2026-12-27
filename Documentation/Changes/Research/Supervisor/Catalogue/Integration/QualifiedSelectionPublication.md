@@ -11,3 +11,5 @@ An unrelated database commit during a single read can conservatively block publi
 Sixteen synthetic selector cases passed with the real qualification gate and a second SQLite connection. They included withdrawal of a nonmatching rule and its training exposure during selection. Eighteen synthetic field batch scenarios passed after extracting the publication helper. These process exercises used synthetic shapes and evidence. They establish neither unseen validation nor original-part closure.
 
 See [withdrawn selection](../../../../../Gotchas/Research/Workers/WithdrawnSelection.md) and [batch publication](SealedFieldBatchReplay.md).
+
+A Windows process replay of QualifiedRead.Main with synthetic evidence published the explicit and automatic controls. It refused withdrawal after projection and after source confirmation, and refused all three SQLite companion destinations.
