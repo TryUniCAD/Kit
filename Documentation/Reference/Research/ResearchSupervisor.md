@@ -495,6 +495,11 @@ Field replay requires a sealed observation-version 1 validation report and reche
 its qualification before replay and before publishing the summary. Regenerate older
 reports with the independent verifier; keep the matching exposure store.
 
+When both original rankings are available, use the
+[offline original ranking comparison](../../Changes/Research/Supervisor/Catalogue/Integration/OriginalRetryRankingComparison.md).
+The report records closures, movements, new gaps, and regressions across the original cohort,
+including parts without a field match. It refuses reserved splits and grants zero repair credit.
+
 For held rules with no independent cases, [prepare disjoint challenges](../../Changes/Research/Supervisor/Catalogue/Integration/DisjointChallenges.md)
 to check native variation and replay proposed inputs offline. A successful
 plan leaves capture holds, exposure and budgets unchanged.
