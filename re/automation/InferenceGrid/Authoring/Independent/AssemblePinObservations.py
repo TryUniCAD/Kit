@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 
 from argparse import ArgumentParser
+from hashlib import sha256
 import ctypes
 import json
 import os
@@ -18,8 +19,8 @@ AUTHORING = AUTOMATION / "InferenceGrid" / "Authoring"
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(AUTHORING / "Independent"), str(AUTHORING), str(AUTOMATION)]
 
-from FrozenReadiness import PathKey, PinMap, Require
-from NativeAcceptance.Records import FileHash
+from FrozenReadiness import IsDigest, PathKey, PinMap, Require
+from NativeAcceptance.Records import FileHash, ReadBytes
 
 
 # Check the Windows spelling before any filesystem operation can normalize it.
@@ -53,6 +54,25 @@ def InputIdentity(path):
             f"expected a standalone regular file: {path}")
     Require(path.resolve(strict=True) == path, f"expected a canonical path: {path}")
     return identity.st_dev, identity.st_ino
+
+
+# Verify the caller's independent pin over the same stable bytes that supply the pairs.
+def ReadPinManifest(name, expected):
+    Require(IsDigest(expected), "invalid manifest SHA-256")
+    path = LocalPath(name)
+    InputIdentity(path)
+    raw = ReadBytes(path, limit=16 * 1024 * 1024)
+    Require(sha256(raw).hexdigest() == expected, "manifest SHA-256 differs")
+    try:
+        pairs = json.loads(raw.decode("utf-8"))
+    except RecursionError as error:
+        raise ValueError("pin manifest is too deeply nested") from error
+    Require(isinstance(pairs, list) and pairs, "expected a nonempty pin manifest array")
+    for pair in pairs:
+        Require(isinstance(pair, list) and len(pair) == 2 and
+                all(isinstance(value, str) for value in pair),
+                "expected [PATH, SHA256] pairs in pin manifest")
+    return pairs
 
 
 # Stage complete JSON before exclusively publishing the final directory entry.
@@ -103,16 +123,23 @@ def Assemble(pairs, output_name):
 # Provide a local command with nonzero exits for all input and publication refusals.
 def Main():
     parser = ArgumentParser(allow_abbrev=False, description="Verify explicit files and assemble readiness pin observations.")
-    parser.add_argument("--pin", action="append", nargs=2, required=True, metavar=("PATH", "SHA256"))
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--pin", action="append", nargs=2, metavar=("PATH", "SHA256"))
+    inputs.add_argument("--pin-manifest", action="append", nargs=2, metavar=("PATH", "SHA256"),
+                        help="read one independently pinned UTF-8 JSON array of [PATH, SHA256] pairs")
     parser.add_argument("--output", required=True, metavar="PATH")
     args = parser.parse_args()
     if sys.platform != "win32" or sys.version_info < (3, 14):
         parser.error("use Windows Python 3.14 or newer")
     try:
-        Assemble(args.pin, args.output)
+        pairs = args.pin
+        if args.pin_manifest is not None:
+            Require(len(args.pin_manifest) == 1, "supply exactly one --pin-manifest")
+            pairs = ReadPinManifest(*args.pin_manifest[0])
+        Assemble(pairs, args.output)
     except (OSError, ValueError) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
-    print(f"Published {len(args.pin)} verified pin observation(s).")
+    print(f"Published {len(pairs)} verified pin observation(s).")
 
 
 if __name__ == "__main__":

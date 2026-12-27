@@ -20,6 +20,7 @@ from ReplayRetained import Candidates, ReadBytes, SourceKey
 from ResearchRules import Index
 from RetainedCycle import Clean
 from Records import digest
+from TrainingCustodyReplay import CheckTrainingCustody
 from TrainingInventory import CheckTraining
 
 OBSERVATION_VERSION = 1
@@ -28,8 +29,10 @@ OBSERVATION_VERSION = 1
 # qualification expires when its frozen worker or any source evidence changes
 def CheckFrozen(record):
     Require(record.get("control_exposure_version") == 2, "baseline lacks edit exposure, freeze again before validation")
+    custody_files = CheckTrainingCustody(record)
     for path, expected in (record["pins"] | record["gate"]).items():
-        Require(sha256(ReadBytes(Path(path))).hexdigest() == expected, "frozen exposure input changed")
+        if custody_files.get(path) != expected:
+            Require(sha256(ReadBytes(Path(path))).hexdigest() == expected, "frozen exposure input changed")
     supervisor = Path(record["supervisor"])
     settings = Load(supervisor)
     Clean(Path(record["runner"]), settings["revision"])
@@ -165,8 +168,8 @@ def VerifyRules(store, baseline, snapshot, workspace):
     record = store.Frozen(baseline)
     Require(not any(slot.startswith("@projection/") for slot in record["registry"]["rules"]),
             "reserved projection slot")
-    CheckTraining(store.db, record)
     settings = CheckFrozen(record)
+    CheckTraining(store.db, record)
     readers = {str(Path(Load(Path(record["supervisor"]).parent / spec["config"])["reader"]).resolve())
                for name, spec in settings["workers"].items()
                if name in {r["worker"] for r in record["registry"]["rules"].values()}}

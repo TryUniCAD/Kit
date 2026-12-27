@@ -25,17 +25,6 @@ from VerifyRules import CheckFrozen
 def RunRefill(args):
     Require(not args.output.exists() and not args.output.is_symlink(), "use an unused output directory")
     store = args.store.resolve(strict=True)
-    raw = args.supervisor.read_bytes()
-    supervisor = json.loads(raw)
-    snapshot = args.supervisor.parent / "Status.json"
-    state_raw = snapshot.read_bytes()
-    Require(sha256(state_raw).hexdigest() == supervisor["snapshot"], "owner snapshot changed")
-    revision = subprocess.check_output(["git", "-C", str(KRoot), "rev-parse", "HEAD"], text=True).strip()
-    catalogue = ReadCatalogue(KRoot / "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json", None)
-    reserved = set()
-    for path in args.reserved:
-        prior = json.loads(path.read_bytes())
-        reserved.update(t for b in prior["batches"].values() for c in b.values() for t in c["tokens"])
     with closing(sqlite3.connect(store.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
         db.execute("BEGIN")
         row = db.execute("SELECT payload FROM frozen WHERE identity=?", (args.baseline,)).fetchone()
@@ -44,8 +33,18 @@ def RunRefill(args):
         Require(digest(record) == args.baseline, "frozen baseline changed")
         Require(Path(record["supervisor"]).resolve() == args.supervisor.resolve(), "wrong supervisor")
         print("checking frozen input pins", file=sys.stderr, flush=True)
-        CheckFrozen(record)
+        supervisor = CheckFrozen(record)
         CheckTraining(db, record)
+        raw = args.supervisor.read_bytes()
+        snapshot = args.supervisor.parent / "Status.json"
+        state_raw = snapshot.read_bytes()
+        Require(sha256(state_raw).hexdigest() == supervisor["snapshot"], "owner snapshot changed")
+        revision = subprocess.check_output(["git", "-C", str(KRoot), "rev-parse", "HEAD"], text=True).strip()
+        catalogue = ReadCatalogue(KRoot / "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json", None)
+        reserved = set()
+        for path in args.reserved:
+            prior = json.loads(path.read_bytes())
+            reserved.update(t for b in prior["batches"].values() for c in b.values() for t in c["tokens"])
         exposure = {row[0] for row in db.execute("SELECT DISTINCT token FROM exposure")}
         refused = {row[0] for row in db.execute("SELECT DISTINCT slot FROM refused")}
         print("selecting independent authoring inputs", file=sys.stderr, flush=True)
