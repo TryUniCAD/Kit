@@ -327,6 +327,82 @@ for j, (role, obs) in enumerate(
             worker_log_sha256=gethash(folder / "Worker.log"),
         ),
     )
+
+sys.path.insert(0, str(tools))
+from RunWriterSequence import run_sequence
+fixture_paths = {**observations, "CandidateReopen": observation, "FinalControl": final}
+seen = []
+def adapter(role, request, output):
+    seen.append(role)
+    target = output
+    start = datetime.now(timezone.utc)
+    code = "import shutil,sys;shutil.copytree(sys.argv[1],sys.argv[2], dirs_exist_ok=True)"
+    subprocess.run([sys.executable, "-B", "-c", code, str(fixture_paths[role].parent), str(target)], check=True)
+    write(target / "Request.json", request)
+    custody = json.loads((target / "Custody.json").read_bytes())
+    from VerifyWriterWorkerCustody import timestamp
+    end = datetime.now(timezone.utc)
+    custody.update(worker_started_utc=start.isoformat(), worker_ended_utc=end.isoformat())
+    payload = json.loads((target / "Record.json").read_bytes())
+    payload["exit"]["started"] = payload["oracle_identity"]["started"] = f"windows:{timestamp(start.isoformat())}"
+    payload["exit"]["exit_filetime"] = timestamp(end.isoformat())
+    custody["record_sha256"] = write(target / "Record.json", payload)["sha256"]
+    custody["request_sha256"] = gethash(target / "Request.json")
+    write(target / "Custody.json", custody)
+    record = target / "Record.json"
+    return record, gethash(record)
+result = run_sequence(phases, gethash(phase_file), case / "Runner", adapter)
+assert seen == list(order_expected := ("ControlBefore", "EditControl", "CandidateGenerated", "ControlAfter", "CandidateReopen", "FinalControl"))
+assert result["write_verification"] == "pending" and result["capture_authorized"] is False
+assert len(result["history"]) == 8 and result["history"][-1] == result["decision"]
+assert all(gethash(Path(pin["path"])) == pin["sha256"] for pin in result["history"])
+assert [row[0] for row in result["observations"]] == list(order_expected)
+assert gethash(Path(result["reopen_input"]) / "ReopenInput.json") == result["reopen_sha256"]
+try:
+    run_sequence(phases, gethash(phase_file), case / "Runner", adapter)
+    raise AssertionError("reused history accepted")
+except FileExistsError:
+    pass
+
+bad_seen = []
+def missing_custody(role, request, output):
+    bad_seen.append(role)
+    record, pin = adapter(role, request, output)
+    (record.parent / "Custody.json").unlink()
+    return record, pin
+try:
+    run_sequence(phases, gethash(phase_file), case / "MissingCustody", missing_custody)
+    raise AssertionError("missing custody accepted")
+except (OSError, ValueError):
+    pass
+assert bad_seen == ["ControlBefore"]
+def interrupt(role, request, output):
+    raise InterruptedError("synthetic phase interruption")
+try:
+    run_sequence(phases, gethash(phase_file), case / "Interrupted", interrupt)
+except InterruptedError:
+    pass
+else:
+    raise AssertionError("interruption ignored")
+try:
+    run_sequence(phases, gethash(phase_file), case / "Interrupted", adapter)
+except FileExistsError:
+    pass
+else:
+    raise AssertionError("interrupted directory reused")
+
+def stale(role, request, target):
+    import shutil
+    shutil.copytree(fixture_paths[role].parent, target, dirs_exist_ok=True)
+    return target / "Record.json", gethash(target / "Record.json")
+try:
+    run_sequence(phases, gethash(phase_file), case / "Stale", stale)
+except ValueError as error:
+    assert "outside current phase" in str(error), error
+else:
+    raise AssertionError("stale worker accepted")
+print("runner synthetic subprocess order, stale custody and interrupted history refusal passed", flush=True)
+
 selector = tools / "SelectWriterPhase.py"
 order = (
     "ControlBefore",
