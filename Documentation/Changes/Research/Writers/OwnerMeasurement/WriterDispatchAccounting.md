@@ -41,3 +41,5 @@ The smoke creates and removes its own temporary ledgers. It covers exact dispatc
 The Windows Python 3.14 smoke passed using temporary SQLite stores and synthetic processes. The observations were simulated. See [the bridge](WriterParentBridge.md) for the execution boundary.
 
 [Derive the expected dispatch](WriterOwnerExpectations.md) from the frozen input and retained decisions.
+
+When the frozen phase-input digest is the owner plan identity, [reconcile all six charges](WriterChargeReconciliation.md) against the completed journal before review.
