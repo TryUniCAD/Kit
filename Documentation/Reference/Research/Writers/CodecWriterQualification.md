@@ -147,6 +147,10 @@ If evidence fails these checks, the command reports a hold and publishes no dire
 
 `OwnerHandoff.json` records the pins and comparison counts with write verification pending.
 Check `control_after_reopen` to see whether the trailing control followed the reopen.
+The ordinary four-phase preparation collects ControlAfter before issuing the
+reopen request. To check a fresh control after that reopen, supply
+[`--final-control RECORD SHA256`](../../../Changes/Research/Writers/OwnerMeasurement/WriterFinalControl.md).
+The resulting handoff retains the original control too.
 The [round-trip packer input note](../../../Gotchas/Research/Writers/RoundTripPackerRequiresMeasureRun.md) describes the separate packaging requirements.
 
 ## Assemble a request offline
