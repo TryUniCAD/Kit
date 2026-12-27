@@ -15,9 +15,13 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def build(config_path, config_digest, snapshot, destination):
+def build(config_path, config_digest, snapshot, destination, *, diagnostic=None):
+    if diagnostic is None:
+        diagnostic = {}
+    diagnostic['reason'] = 'input'
     require(re.fullmatch(r'[0-9a-f]{64}', config_digest) and re.fullmatch(r'[0-9a-f]{64}', snapshot),
             'invalid caller digest')
+    diagnostic['reason'] = 'config'
     config = Path(config_path)
     require(config.is_absolute() and config.resolve(strict=True) == config, 'invalid configuration path')
     raw_config = config.read_bytes()
@@ -37,24 +41,32 @@ def build(config_path, config_digest, snapshot, destination):
     require(isinstance(allowance, dict) and set(allowance) == set(keys), 'invalid approved allowance')
     profile = {key: allowance[key] for key in keys}
     profile.update(config=str(config), sha256=config_digest)
+    diagnostic['reason'] = 'destination'
     destination = Path(destination)
     require(destination.is_absolute() and destination.name not in ('', '.', '..'), 'invalid destination')
     parent = owned.Canonical(destination.parent)
     root = Direction.Capture.ROOT
     output = owned.Canonical(profile['directory'])
     require(not parent.is_relative_to(root) and not parent.is_relative_to(config.parent)
-            and not parent.is_relative_to(output) and not destination.exists(), 'invalid private destination')
+            and not parent.is_relative_to(output), 'invalid private destination')
+    exists = destination.exists()
+    if exists:
+        diagnostic['reason'] = 'output_exists'
+    require(not exists, 'invalid private destination')
+    diagnostic['reason'] = 'plan'
     raw, _ = Direction.plan(profile['split'], profile['split_sha256'], profile['frozen_revision'])
     require(sha256(raw).hexdigest() == profile['plan_sha256'], 'approved plan digest differs')
     profile_raw = owned.Record(profile)
     with TemporaryDirectory(prefix='.direction-profile-', dir=parent) as temporary:
         candidate = Path(temporary) / 'DirectionPlan.json'
         owned.WriteNew(candidate, raw)
+        diagnostic['reason'] = 'inspection'
         result = Direction.Dispatch(profile, candidate, profile['plan_sha256'], snapshot, live=False)
         require(result.get('status') == 'eligible' and result.get('budget') == Direction.BUDGET,
                 'offline inspection refused')
         require(owned.Read(config, config_digest) == settings and candidate.read_bytes() == raw,
                 'inputs changed during inspection')
+        diagnostic['reason'] = 'publication'
         destination.mkdir(mode=0o700)
         created = []
         try:
@@ -77,10 +89,12 @@ def main():
     parser.add_argument('--snapshot', required=True)
     parser.add_argument('--destination', required=True, type=Path)
     args = parser.parse_args()
+    diagnostic = {}
     try:
-        result = build(args.config, args.config_sha256, args.snapshot, args.destination)
+        result = build(args.config, args.config_sha256, args.snapshot, args.destination, diagnostic=diagnostic)
     except Exception:
-        print('{"status":"held","capture_authorized":false}')
+        print(json.dumps({'status': 'held', 'capture_authorized': False,
+                          'reason': diagnostic.get('reason', 'unknown')}, sort_keys=True))
         return 1
     print(json.dumps(result, sort_keys=True))
     return 0

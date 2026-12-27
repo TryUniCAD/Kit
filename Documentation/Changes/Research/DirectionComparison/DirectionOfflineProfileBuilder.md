@@ -23,6 +23,13 @@ destinations are never reused. The owner must protect the private parent
 directory and investigate refusals through the existing inspection workflow.
 Eligibility can change after inspection and does not permit a native run.
 
+On refusal, `capture_authorized` stays false. The `reason` identifies the stage
+(`input`, `config`, `destination`, `plan`, `inspection`, or `publication`).
+An existing destination returns `output_exists`. An inspection hold can
+cover a stop, a stale snapshot, or an owner restriction. Check the private
+owner records for the cause. The command omits paths and exception details.
+
 A synthetic subprocess smoke used stub owner dependencies. It checked the
-eligible and held paths and refusal to reuse a destination. It did not use
+eligible and held paths, malformed and mismatched pins, suppression of
+private exception text and refusal to reuse a destination. It did not use
 an approved owner configuration, run a vendor application, or validate a CAD case.

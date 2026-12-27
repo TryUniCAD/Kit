@@ -45,6 +45,7 @@ BUDGET = 12
 def plan(*args): return b'synthetic plan', []
 def Dispatch(profile, path, digest, snapshot, *, live=False):
  if live: raise ValueError()
+ if snapshot == '2' * 64: raise ValueError('sensitive owner detail')
  if snapshot == '0' * 64: return {'status': 'held'}
  return {'status': 'eligible', 'budget': 12}
 ''')
@@ -67,8 +68,17 @@ def Dispatch(profile, path, digest, snapshot, *, live=False):
         held_target = root / 'held'
         held = subprocess.run([*command, '0' * 64, '--destination', str(held_target)], capture_output=True, text=True)
         assert held.returncode == 1 and json.loads(held.stdout)['status'] == 'held' and not held_target.exists()
+        assert json.loads(held.stdout)['reason'] == 'inspection'
+        for snapshot, digest, reason in [('2' * 64, pin, 'inspection'), ('1' * 64, '0' * 64, 'config'),
+                                         ('invalid', pin, 'input')]:
+            probe = command.copy()
+            probe[probe.index(pin)] = digest
+            refused = subprocess.run([*probe, snapshot, '--destination', str(held_target)], capture_output=True, text=True)
+            assert refused.returncode == 1 and not refused.stderr and not held_target.exists()
+            assert json.loads(refused.stdout) == {'status': 'held', 'capture_authorized': False, 'reason': reason}
         repeat = subprocess.run([*command, '1' * 64, '--destination', str(target)], capture_output=True, text=True)
         assert repeat.returncode == 1 and json.loads(repeat.stdout)['status'] == 'held'
+        assert json.loads(repeat.stdout)['reason'] == 'output_exists'
     print('synthetic process smoke passed: eligible, held and existing destination')
 
 
