@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from WorkerTypes import ReviewSettings
 
 
-# live comment ownership and current write authority must precede hosted review dispatch
+# signed authors may request reassessment without granting outsiders access to other requests
 async def ReadComment(
     Settings: ReviewSettings,
     Event: dict[str, object],
@@ -52,14 +52,14 @@ async def ReadComment(
     Login = CommentUser.get("login")
     if not isinstance(Login, str) or not 1 <= len(Login) <= 39:
         return None
-    Permission = ReadObject(
-        await GithubCall(
-            Token,
-            f"repos/{Repository}/collaborators/{quote(Login, safe='')}/permission",
-        )
-    )
-    if Permission.get("permission") not in ("write", "maintain", "admin") or ReadObject(
-        Permission.get("user", {})
-    ).get("id") != CommentUser.get("id"):
+    UserIdent = CommentUser.get("id")
+    if type(UserIdent) is not int or UserIdent < 1:
         return None
+    Author = ReadObject(ReadObject(Event["issue"]).get("user", {}))
+    if Author.get("id") != UserIdent:
+        Membership = await GithubCall(
+            Token, f"repos/{Repository}/collaborators/{quote(Login, safe='')}"
+        )
+        if Membership is not None:
+            return None
     return Created

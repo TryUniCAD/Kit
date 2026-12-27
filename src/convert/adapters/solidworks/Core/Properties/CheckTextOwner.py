@@ -1,5 +1,6 @@
 from struct import error as StructError
 
+from convert.adapters.solidworks.Container.Format import KResolvedFeaturesStream
 from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
 from convert.adapters.solidworks.Archive.Config.Link.ReadModelHead import ReadModelHead
 from convert.adapters.solidworks.Archive.Config.ReadPartConfig import ReadPartConfig
@@ -57,9 +58,7 @@ def CheckCutOwner(
         ):
             raise Failure
         Config = ReadCutConfig(Archive.require("Contents/Config-0"), KConfigGen)
-        Links = ReadCutLinks(
-            Archive.require("Contents/Config-0-ResolvedFeatures"), Config
-        )
+        Links = ReadCutLinks(Archive.require(KResolvedFeaturesStream), Config)
         _ = ReadCutProof(Links, Config)
     except (ArchiveError, StructError):
         raise Failure from None

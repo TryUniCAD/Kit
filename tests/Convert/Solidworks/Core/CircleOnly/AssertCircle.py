@@ -7,7 +7,6 @@
 # to you under it immediately and permanently.
 
 from interchange.document.Models.DocumentModel import CadDocument
-from interchange.Enums.EnumDocument import Severity
 from interchange.geometry.Models.GeometryCurves import CircleGeometry, PointGeometry
 from interchange.geometry.Models.VectorPlane import PlaneVector
 from tests.Convert.Solidworks.Core.CircleOnly.AssertSupport import AssertSupport
@@ -19,13 +18,16 @@ def AssertCircle(
 ) -> None:
     Document.assert_valid()
     assert Document.bodies == () and Document.brep is None
-    (PropertyInfo,) = Document.diagnostics
-    assert PropertyInfo.code == "solidworks.part_text_properties_unavailable"
-    assert PropertyInfo.severity == Severity.INFO
-    assert (
-        PropertyInfo.message
-        == "part properties require an empty compatible native manager"
-    )
+    assert Document.diagnostics == ()
+    assert Document.metadata["solidworks.part_text_properties"] == {
+        "status": "complete",
+        "archive_version": 19000,
+        "profile": "compatible_literal_text",
+        "configuration_ids": (0,),
+        "binary_configuration_values": "non_authoritative_cache",
+        "advanced_property_owners": False,
+    }
+    assert Document.metadata["custom_properties"] == {}
     assert Document.metadata["source_display_units"] == DisplayUnit
     (SketchValue,) = Document.sketches
     Circle, Origin = SketchValue.entities

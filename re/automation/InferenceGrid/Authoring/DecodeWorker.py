@@ -9,7 +9,9 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
+from os import getpid
 from sys import path
+from time import monotonic_ns
 
 path[:0] = [
     str(Path(__file__).resolve().parents[2]),
@@ -34,6 +36,7 @@ def RunDecode(SessionPath, ResultPath=None):
         raise ValueError("invalid catalogue sample decoding job")
     Sources = ReadNative(SessionPath, PacketValue)
     RecordsValue, Artifacts = [], {}
+    Started = monotonic_ns()
     for IndexValue, (NameValue, Content) in enumerate(sorted(Sources.items())):
         ReportValue, Neutral = DecodeCapture(
             Content, JobValue["options"]["application"], NameValue
@@ -65,6 +68,7 @@ def RunDecode(SessionPath, ResultPath=None):
                 ),
                 "samples": RecordsValue,
                 "execution": Execution,
+                "decoder_execution": {"pid": getpid(), "started_monotonic_ns": Started, "finished_monotonic_ns": monotonic_ns()},
                 "portable_complete": False,
             },
             "artifacts": Artifacts,

@@ -865,8 +865,9 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "val_g3",
                 "u16",
-                BodyValue=(
-                    NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 val_g3"),
+                BodyValue=SavedBodyRules(
+                    (NativeField("Node", "d", "sgArcLenDist"),),
+                    (NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 val_g3"),),
                 ),
                 CountValue="ng3",
             ),
@@ -942,9 +943,13 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "circular_patterns",
                 "u16",
-                BodyValue=(
-                    NativeField(
-                        "Fail", "alternate sk.sgSketch.FUN_4c5a0f00 circular_patterns"
+                BodyValue=SavedBodyRules(
+                    (NativeField("Embed", "d", "sgCircularPattern"),),
+                    (
+                        NativeField(
+                            "Fail",
+                            "alternate sk.sgSketch.FUN_4c5a0f00 circular_patterns",
+                        ),
                     ),
                 ),
                 CountValue="ncircpatt",
@@ -953,9 +958,13 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "circular_patt_cons",
                 "u16",
-                BodyValue=(
-                    NativeField(
-                        "Fail", "alternate sk.sgSketch.FUN_4c5a0f00 circular_patt_cons"
+                BodyValue=SavedBodyRules(
+                    (NativeField("Embed", "d", "sgCircularPattCon"),),
+                    (
+                        NativeField(
+                            "Fail",
+                            "alternate sk.sgSketch.FUN_4c5a0f00 circular_patt_cons",
+                        ),
                     ),
                 ),
                 CountValue="ncirccon",
@@ -1013,9 +1022,15 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "slots",
                 "i32",
-                BodyValue=(
-                    NativeField(
-                        "Fail", "alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots"
+                BodyValue=SavedBodyRules(
+                    (
+                        NativeField("Scalar", "key", "i32"),
+                        NativeField("Node", "slot", "sgSlot_c"),
+                    ),
+                    (
+                        NativeField(
+                            "Fail", "alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots"
+                        ),
                     ),
                 ),
                 CountValue="n",

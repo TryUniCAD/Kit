@@ -9,8 +9,8 @@ from pathlib import Path
 def ScopedReplay() -> None:
     if SysTools.argv[1] in ("exec", "stop"):
         raise SystemExit(1 if SysTools.argv[1] == "exec" else 0)
-    CheckTransport()
     Context = JsonTools.loads(Path("ReviewInput/Context.json").read_text())
+    CheckTransport("medium" if Context["review_scope"]["high_risk"] else "low")
     CaseName = OsTools.environ["KIT_SCOPED_CASE"]
     if CaseName in (
         "provider",
@@ -38,11 +38,12 @@ def ScopedReplay() -> None:
 
 
 # the fake provider verifies the real child process disables expensive transports and context extensions
-def CheckTransport() -> None:
+def CheckTransport(EffortName: str) -> None:
     assert "mcp_servers.review_source.enabled=false" in SysTools.argv
     assert "mcp_servers.review_source.required=false" in SysTools.argv
     assert "resume" not in SysTools.argv
-    assert 'model_reasoning_effort="low"' in SysTools.argv
+    assert SysTools.argv[SysTools.argv.index("--model") + 1] == "gpt-6.1-terra"
+    assert f'model_reasoning_effort="{EffortName}"' in SysTools.argv
     assert 'service_tier="default"' in SysTools.argv
     assert 'model_provider="scoped"' in SysTools.argv
     Provider = next(
@@ -118,6 +119,18 @@ def FailAttempt(CaseName: str) -> None:
 
 # fixture report files and process exits exercise finalization without exposing a live account
 def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
+    if CaseName == "http_failure":
+        print(
+            JsonTools.dumps({"type": "error", "message": "fixture credential"}),
+            flush=True,
+        )
+        print(
+            JsonTools.dumps(
+                {"type": "turn.failed", "error": {"message": "fixture credential"}}
+            ),
+            flush=True,
+        )
+        raise SystemExit(1)
     if CaseName == "blocking":
         Report["summary"] = "The write path bypasses the permission check."
         Report["findings"] = [
@@ -131,6 +144,31 @@ def EmitScopedMut(Report: dict[str, object], CaseName: str) -> None:
         ]
     if CaseName == "timeout":
         TimeTools.sleep(2)
+    if CaseName in ("category", "event_category", "malicious_category"):
+        ErrorCode = (
+            "model_not_found"
+            if CaseName != "malicious_category"
+            else "model_not_found fixture credential"
+        )
+        print(
+            JsonTools.dumps(
+                {
+                    "type": "error",
+                    "error": {"code": ErrorCode, "message": "fixture credential"},
+                }
+            ),
+            flush=True,
+        )
+        print(
+            (
+                "model_not_found fixture credential"
+                if CaseName == "category"
+                else "fixture credential"
+            ),
+            file=SysTools.stderr,
+            flush=True,
+        )
+        raise SystemExit(1)
     if CaseName == "partial":
         Report["complete"] = False
         Report["summary"] = "Could not verify the permission check in the caller."
