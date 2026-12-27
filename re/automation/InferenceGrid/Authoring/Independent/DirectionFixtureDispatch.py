@@ -99,6 +99,7 @@ def Scope(profile, snapshot):
             'direction phases require the fresh desktop owner')
     for key in ('executable', 'interop_assembly'):
         require(Owned.Canonical(native[key]).is_file(), 'missing native host input')
+    split_claim(profile)
     scope = config, host, native, output, claims, revision
     Check(profile, snapshot, scope)
     return scope
@@ -129,10 +130,23 @@ def CheckCapacity(profile):
     require(not split_claim(profile).exists(), 'split already claimed by a capture owner')
 
 
+def machine_claims():
+    require(sys.platform == 'win32', 'direction capture requires a Windows owner')
+    import ctypes
+    from ctypes import wintypes
+
+    common = ctypes.create_unicode_buffer(260)
+    lookup = ctypes.WinDLL('shell32', winmode=0x800).SHGetFolderPathW
+    lookup.argtypes = [wintypes.HWND, ctypes.c_int, wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR]
+    lookup.restype = ctypes.c_long
+    require(lookup(None, 0x23, None, 0, common) == 0, 'machine application data unavailable')
+    return Path(common.value) / 'TryUniCAD' / 'Kit' / 'DirectionClaims'
+
+
 def split_claim(profile):
     settings = Owned.Read(Owned.Canonical(profile['config']), profile['sha256'])
     directory = Owned.Canonical(settings['direction_claims'])
-    require(directory.is_dir() and not directory.is_relative_to(Capture.ROOT)
+    require(directory == machine_claims() and directory.is_dir() and not directory.is_relative_to(Capture.ROOT)
             and not directory.is_relative_to(Path(profile['directory'])), 'invalid direction claims directory')
     return directory / (profile['split_sha256'] + '.claim')
 
