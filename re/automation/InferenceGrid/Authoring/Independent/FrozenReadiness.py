@@ -7,6 +7,9 @@ from pathlib import PurePosixPath, PureWindowsPath
 import re
 import sqlite3
 import stat
+import time
+
+from ExposureSchema import CheckSchema
 
 from NativeAcceptance.Records import ReadBytes
 from Records import digest
@@ -117,11 +120,19 @@ def FrozenInputs(db, baseline):
     return record, pins | gate
 
 
-def InspectStore(path, baseline, report):
+def InspectStore(path, baseline, report, backup_pin):
     before = StoreState(path)
-    with closing(OpenCopy(path)) as db:
+    if backup_pin is not None:
+        from InspectExposureBackup import pinned_snapshot
+        report["expected_backup_sha256"] = backup_pin
+        inspection = pinned_snapshot(path, backup_pin, time.monotonic() + 30)
+    else:
+        inspection = closing(OpenCopy(path))
+    with inspection as db:
         db.execute("PRAGMA trusted_schema=OFF")
         db.execute("PRAGMA query_only=ON")
+        if backup_pin is None:
+            CheckSchema(db)
         record, pins = FrozenInputs(db, baseline)
         for slot, rule in record["registry"]["rules"].items():
             refused = db.execute("SELECT 1 FROM refused WHERE baseline=? AND slot=?",
@@ -207,7 +218,7 @@ def Readiness(args):
                   ])
     frozen, declared = {}, {}
     try:
-        frozen = InspectStore(args.store.absolute() / "Exposure.sqlite3", args.baseline, report)
+        frozen = InspectStore(args.store.absolute() / "Exposure.sqlite3", args.baseline, report, args.backup_sha256)
     except (OSError, sqlite3.Error, ValueError, KeyError, TypeError, RecursionError) as error:
         report["training_inventory"] = "not_established"
         report["issues"].append({"check": "frozen_store", "reason": str(error)})

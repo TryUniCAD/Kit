@@ -8,8 +8,9 @@ database file copied without its WAL.
 For [frozen rule readiness](../../../Changes/Research/Supervisor/Catalogue/Scheduling/FrozenRuleReadiness.md),
 supply an existing trusted standalone export in rollback mode. Prepare that
 export separately under the store owner's control using a consistent SQLite
-backup or export. If journal-mode conversion is necessary, apply it to the
-standalone export and close all writers before using the copy. Readiness
+backup or export. For a standalone backup retaining a WAL header, supply the independently
+retained backup file digest with `--backup-sha256`. Keep writers closed.
+A new hash of a main file copied in isolation cannot establish completeness. Readiness
 checks the file header and sidecar layout before opening SQLite in immutable
 read-only mode.
 
