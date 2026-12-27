@@ -182,7 +182,8 @@ override-dependencies = [
     "opentelemetry-instrumentation-threading==0.66b2",
     "pywin32==312 ; sys_platform == 'win32'",
     "nltk @ git+https://github.com/nltk/nltk.git@ba6b259aa94a85168c031ad60e4072538c30b513",
+    "policy-sentry==0.17.0",
     "protobuf>=5.29.6,<6",
     "soupsieve>=4.0.0",
-    "wcmatch>=11.2,<12",
+    "wcmatch>=13,<14",
 ]

@@ -1,7 +1,7 @@
 from typing import cast as CastValue
 
 
-# live permission and app receipts must change independently from the originally admitted request
+# author requests and live collaborator membership must stay independent of check receipts
 def CreateRoutes(CaseName: str, Settings: dict[str, object]) -> dict[str, object]:
     Comment: dict[str, object] = {
         "id": 27,
@@ -13,14 +13,20 @@ def CreateRoutes(CaseName: str, Settings: dict[str, object]) -> dict[str, object
         "user": {"id": 1, "login": "review-user", "type": "User"},
         "issue_url": "https://api.github.com/repos/TryUniCAD/Kit/issues/415",
     }
+    Author = {"id": 1 if CaseName == "author" else 2}
     Routes: dict[str, object] = {
-        "repos/TryUniCAD/Kit/issues/415": {"state": "open", "pull_request": {}},
-        "repos/TryUniCAD/Kit/collaborators/review-user/permission": {
-            "permission": "read" if CaseName == "unauthorized" else "write"
+        "repos/TryUniCAD/Kit/issues/415": {
+            "state": "open",
+            "pull_request": {},
+            "user": Author,
         },
         "repos/TryUniCAD/Kit/pulls/415": {
             "state": "open",
-            "head": {"sha": "a" * 40, "repo": {"full_name": "TryUniCAD/Kit"}},
+            "user": Author,
+            "head": {
+                "sha": "a" * 40,
+                "repo": {"full_name": "Contributor/Kit", "id": 2},
+            },
             "base": {"ref": "main", "repo": {"full_name": "TryUniCAD/Kit", "id": 1}},
         },
         "repos/TryUniCAD/Kit/git/ref/heads/main": {"object": {"sha": "b" * 40}},
@@ -44,4 +50,6 @@ def CreateRoutes(CaseName: str, Settings: dict[str, object]) -> dict[str, object
     }
     if CaseName != "deleted":
         Routes["repos/TryUniCAD/Kit/issues/comments/27"] = Comment
+    if CaseName not in ("author", "unauthorized"):
+        Routes["repos/TryUniCAD/Kit/collaborators/review-user"] = None
     return Routes

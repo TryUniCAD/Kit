@@ -64,9 +64,10 @@ catches removed CLI options before enrollment; candidate security scans remain r
 
 Load every entry in `Reviewers` from
 [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json).
-Review is mention only. When a PR is nearly ready, needs approval, or is being prepared for merge,
-post one complete `AccountReview.MentionCommands` entry as a new PR comment.
-Opening or updating the PR does not request review; never invoke removed reviewer slash commands.
+Opening a PR starts a review of its opening revision. Check the current head for an existing request.
+For reassessment, post one complete `AccountReview.MentionCommands` entry as a new PR comment.
+Pushing, editing, reopening and marking ready do not request another review.
+Merge privileges have no bearing on the review decision.
 Every configured reviewer must pass its
 native reports and submit an actual `APPROVED` review on the current head.
 Fix or answer blocking P1 and P2 findings with evidence; P3 suggestions remain advisory.
@@ -154,8 +155,10 @@ GitHub removes the failing entry. See [queue job failure detection](Documentatio
 The expensive jobs run on `merge_group.checks_requested` and the existing
 explicit audit branch or a manual source audit. PR success establishes eligibility for queue enrollment.
 
-The `Scorecard` job uses the checksum-pinned OpenSSF Scorecard CLI instead of
-`ossf/scorecard-action`, which rejects `merge_group` events. It runs the complete
+The `Scorecard` job builds the OpenSSF CLI from a pinned commit with a
+[checksum-verified compatibility patch](Documentation/Changes/Ci/Security/ReviewerQueueDependencies.md).
+The job reads repository check suites through REST when a third-party app's IP restriction
+interrupts the GraphQL query. It rejects incomplete responses. It runs the full
 default repository scan and then the commit-compatible checks against the exact
 `merge_group.head_sha`. The second scan supplements the repository scan because
 commit-specific mode omits checks that cannot evaluate arbitrary commits. Both
@@ -201,6 +204,8 @@ See [Enterprise runtime activation](Documentation/Changes/Ci/Scheduling/Enterpri
 The count cap takes precedence if it requires more shards.
 Platform shards use platform-specific duration histories from the shared plan instead of count-based modulo selection.
 See [runtime scheduling](Documentation/Changes/Ci/QueueRuntimeScheduling.md).
+Linux shards [fetch the complete candidate and history](Documentation/Changes/Ci/Testing/BoundedShardCheckout.md) before checkout.
+If checkout stalls, inspect the fetch and checkout timestamps in the shard log before requeuing.
 Each `Test suite / Shard (n)` job runs only its planned node IDs.
 The shard runs them [in parallel on every CPU](Documentation/Changes/ParallelTestShards.md) with pytest-xdist.
 The plan orders each shard so that a fast test follows each slow test.
@@ -213,6 +218,8 @@ The trusted-base `CI Agg` of the first sharded candidate still requires that nam
 The CI allowlist matches shard check names by pattern because the shard count changes with the suite.
 
 Fusion archive and CLI process compatibility run in this complete suite.
+The [reader replay fixture](Documentation/Changes/Ci/Testing/ReaderReplaySourceCopy.md) omits Python cache directories when copying sources from a shared checkout.
+For a [supervisor outcome failure](Documentation/Changes/Ci/Testing/SupervisorOutcomeLeases.md), inspect each attempt in the shard report before attributing an extra start to a lease expiry.
 The planner verifies native schema provenance before collecting tests from `tests/`.
 The normal shards execute these cases with the other collected tests.
 The existing completeness report and acceptance gate cover their results.
@@ -288,12 +295,12 @@ checks as completed acceptance.
    Never use an override to merge directly while queue acceptance is deferred,
    pending, or failing.
 
-Only repository administrators can authorize agents to enroll PRs, enable
-auto-merge, or merge. Verify the requesting user's identity and current `admin`
-permission with the collaborator-permission endpoint; the tool account's
+Users with verified repository merge permission can authorize agents to enroll
+PRs, enable auto-merge, or merge. Verify the requesting user's identity and current
+`write`, `maintain`, or `admin` permission with the collaborator-permission endpoint; the tool account's
 permission alone does not identify the person requesting the merge. A coding
 request, PR creation, skill invocation, or green CI grants no merge authority.
-Absent an explicit administrator merge request, finish the PR's available CI
+Absent an explicit merge request from such a user, finish the PR's available CI
 and configured reviewer follow-up and leave it open with acceptance clearly deferred.
 
 GitHub runs repository settings and queue management outside the PR, so report

@@ -231,3 +231,6 @@ flowchart LR
   A08c-FinishExtentOwnership["A08c-FinishExtentOwnership: Decode owned SOLIDWORKS finish dimensions"]
   A08 --> A08c-FinishExtentOwnership
   ReviewerVerdictReasons["ReviewerVerdictReasons: Harden review execution and explain every verdict"]
+  ReviewerOpening["ReviewerOpening: Review new pull requests independently of merge authority"]
+  ReviewerTenSlots["ReviewerTenSlots: Prepare ten independent reviewer slots and verify assessment outcomes"]
+  ReviewerConcurrency --> ReviewerTenSlots
