@@ -186,30 +186,39 @@ def produce(args):
                 raise ValueError("generated artifact already exists: " + path)
             target = tree / path
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(text, encoding="utf-8")
+            target.write_text(text, encoding="utf-8", newline="\n")
         git(tree, "add", "--", *modules, *additions)
-        patch = git(tree, "diff", "--no-ext-diff", "--no-textconv", "--cached", "--full-index", base_tree, stdout=subprocess.PIPE).stdout
         replay_report = {}
         if replay:
-            contract_bytes = git(tree, "show", f":{contract_path}", stdout=subprocess.PIPE).stdout
+            proposed_tree = git(tree, "write-tree", stdout=subprocess.PIPE).stdout.decode().strip()
+            contract_bytes = git(tree, "cat-file", "blob", f"{proposed_tree}:{contract_path}", stdout=subprocess.PIPE).stdout
+            if contract_bytes != additions[contract_path].encode("utf-8"):
+                raise ValueError("staged contract differs from the qualified contract")
             generated = parse_metadata(contract_bytes)
             validate(generated, sources)
-            if generated != contract:
-                raise ValueError("staged contract differs from the qualified contract")
+            replay_tree = work / "replay"
+            snapshot(replay_tree, base)
             for path in modules:
-                staged_source = git(tree, "show", f":{path}", stdout=subprocess.PIPE).stdout
-                if staged_source != (tree / path).read_bytes():
-                    raise ValueError("staged source differs from the qualified candidate: " + path)
-            (tree / ".git").rename(work / "index.git")
+                staged_source = git(tree, "cat-file", "blob", f"{proposed_tree}:{path}", stdout=subprocess.PIPE).stdout
+                if staged_source != candidate[path].encode("utf-8"):
+                    raise ValueError("staged source differs from the supplied candidate: " + path)
+                target = replay_tree / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(staged_source)
             for (sample, _), case in zip(inputs, generated["cases"], strict=True):
-                if not observe(tree, sample, generated, case, args.image, reference):
+                if not observe(replay_tree, sample, generated, case, args.image, reference):
                     raise ValueError("generated contract failed sandboxed replay: " + case["file"])
+            patch = git(tree, "diff", "--no-ext-diff", "--no-textconv", "--binary", base_tree, proposed_tree,
+                        stdout=subprocess.PIPE).stdout
             replay_report = {"replay": {
                 "passed": len(inputs), "image": args.image,
                 "request_sha256": hashlib.sha256(request_bytes).hexdigest(),
                 "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
                 "contract_sha256": hashlib.sha256(contract_bytes).hexdigest(),
             }}
+        else:
+            patch = git(tree, "diff", "--no-ext-diff", "--no-textconv", "--cached", "--full-index", base_tree,
+                        stdout=subprocess.PIPE).stdout
         if revision() != base or evidence(args.store, args.job, args.receipt) != (discovery_finding, sources):
             raise ValueError("checkout or receipt changed during qualification")
         with TemporaryDirectory(dir=args.output.parent) as publish:

@@ -91,9 +91,12 @@ Replay mode requires that file and accepts only measured public SOLIDWORKS part
 contracts. It uses the existing receipt and discovery checks.
 
 The command observes the base and candidate against the pinned cases. It then
-reads the generated contract from the Git index and replays its cases through the
-same restricted container and pinned reference decoder. A failed qualification,
-failed replay, unavailable image, or existing destination prevents publication.
+records a Git tree and checks its contract and module bytes against the originals
+supplied to staging. It rebuilds the replay checkout from the pinned base and
+the verified module blobs. Replay uses the same restricted container and pinned
+reference decoder. The patch comes from the same Git tree after replay passes.
+A stage mismatch, failed qualification, failed replay, unavailable image, or
+existing destination prevents publication. See [the replay tree gotcha](../../../Gotchas/Research/Encoder/WriterReplayNeedsPinnedPatchTree.md).
 The JSON result binds the patch to its base and receipt and reports the replay
 case count, image ID, and SHA-256 digests of the request, candidate and staged
 contract. The command produces a patch for review without applying it.
