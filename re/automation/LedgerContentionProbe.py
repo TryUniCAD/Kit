@@ -193,6 +193,12 @@ def check_expiry(root, directory):
 
     directory.mkdir(parents=True, exist_ok=False)
     host = SessionHost(directory, {'decode': 1}, {'fixture.decode': 'decode'})
+    # the Windows virtual environment redirector has a different pid from the worker it launches
+    if sys.platform == 'win32':
+        registry = directory / 'Runners.json'
+        runners = json.loads(registry.read_text(encoding='utf-8'))
+        runners['runners']['fixture.decode']['argv'][0] = sys._base_executable
+        registry.write_text(json.dumps(runners), encoding='utf-8')
     seconds = 6
     host.SubmitJobs([FixtureJob('held:first', 'fixture.decode', lease_seconds=seconds,
                                 options={'mode': 'sleep-first'})])
