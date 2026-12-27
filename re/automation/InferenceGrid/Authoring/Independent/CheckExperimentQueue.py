@@ -396,6 +396,17 @@ def returned(root, args, ok):
     path = next((root / 'queue/Returned').glob('*.json'))
     raw = path.read_bytes()
     before = ExperimentQueue.signal(read(config))
+    require(ExperimentQueue.signal(read(config)) == before, 'an unchanged training return caused another wake')
+    for dependency in (unchanged, receipt_path):
+        saved_dependency = dependency.read_bytes()
+        dependency.write_bytes(saved_dependency + b' ')
+        require(ExperimentQueue.signal(read(config)) != before, f'an edited {dependency.name} did not wake the supervisor')
+        dependency.unlink()
+        require(ExperimentQueue.signal(read(config)) != before, f'a missing {dependency.name} did not wake the supervisor')
+        dependency.write_bytes(saved_dependency)
+        require(ExperimentQueue.signal(read(config)) == before, f'a restored {dependency.name} did not restore the signal')
+    require(not reserved & set(opened), 'the wake check opened a reserved save')
+    ok('changed and missing requests or training receipts wake the supervisor; repeated checks stay stable')
     for change in (dict(qualification=True), dict(training_only=False), dict(gap='0' * 16),
                    dict(request='1' * 64), dict(roster=read(path)['roster'][1:])):
         write(path, dict(json.loads(raw), **change))

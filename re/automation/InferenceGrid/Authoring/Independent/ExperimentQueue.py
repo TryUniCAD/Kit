@@ -2,6 +2,7 @@
 """Design controlled saves for gaps that wait for evidence, queue them for the capture registry and return the results. Never captures."""
 import argparse
 from hashlib import sha256
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -120,23 +121,93 @@ def returned(cfg):
     return found
 
 
+@lru_cache(maxsize=512)
+def receipt_digest(path, identity):
+    with open(path, 'rb') as stream:
+        raw = stream.read(4 * 1024 * 1024 + 1)
+    if len(raw) > 4 * 1024 * 1024:
+        return ('oversize', identity)
+    return sha256(raw).hexdigest()
+
+
 def signal(cfg):
-    """A digest that changes when the registry reports on a request, so a drained supervisor wakes."""
+    """Wake on changes to current reports, returns, requests and their training receipts."""
     chosen = settings(cfg)
     if chosen is None:
         return None
-    def files(folder):
+
+    def bounded(root, *parts):
+        path = root.joinpath(*parts)
+        try:
+            if path.resolve() != path or not path.is_file():
+                return None
+            with path.open('rb') as stream:
+                raw = stream.read(4 * 1024 * 1024 + 1)
+            if len(raw) > 4 * 1024 * 1024:
+                info = path.stat()
+                return ('oversize', info.st_size, info.st_mtime_ns)
+            return raw
+        except (OSError, RuntimeError):
+            return None
+
+    def files(root, folder):
+        directory = root / folder
+        try:
+            if directory.resolve() != directory:
+                return [[folder, None]]
+        except (OSError, RuntimeError):
+            return [[folder, None]]
         rows = []
-        for path in sorted(folder.glob('*.json')):
-            try:
-                rows.append([path.name, sha256(content(path)).hexdigest()])
-            except OSError:
-                rows.append([path.name, None])
+        for path in sorted(directory.glob('*.json')):
+            raw = bounded(root, folder, path.name)
+            rows.append([path.name, sha256(raw).hexdigest() if isinstance(raw, bytes) else raw])
         return rows
 
-    rows = files(Path(chosen['registry']['output']) / 'Experiments')
-    returns = files(Path(chosen['queue']) / 'Returned')
-    return digest([rows, returns, sha256(content(chosen['reserved'])).hexdigest()])
+    queue = Path(chosen['queue']).resolve()
+    registry = Path(chosen['registry']['output']).resolve()
+    rows = files(registry, 'Experiments')
+    returns = files(queue, 'Returned')
+    dependencies = []
+    for filename, _ in rows:
+        name = Path(filename).stem
+        if not re.fullmatch('[a-f0-9]{64}', name) or filename != name + '.json':
+            continue
+        active = bounded(queue, 'Requests', filename)
+        stale = bounded(queue, 'Stale', filename)
+        dependencies.append([name, sha256(active).hexdigest() if isinstance(active, bytes) else active,
+                             sha256(stale).hexdigest() if isinstance(stale, bytes) else stale])
+        raw = active if active is not None else stale
+        report_raw = bounded(registry, 'Experiments', filename)
+        if not isinstance(raw, bytes) or not isinstance(report_raw, bytes):
+            continue
+        try:
+            request, report = json.loads(raw), json.loads(report_raw)
+            if (request['id'] != name or digest({k: v for k, v in request.items() if k != 'id'}) != name
+                    or report['request'] != name or report['state'] != 'captured'):
+                continue
+            for experiment in request['experiments']:
+                recipe = experiment['recipe']
+                if not isinstance(recipe, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._+-]{0,127}', recipe):
+                    continue
+                role = recipe + '-training'
+                if role not in report['roles']:
+                    continue
+                path = registry / 'Captures' / ('experiment-' + name[:24]) / (role + '.json')
+                try:
+                    if path.resolve() != path or not path.is_file():
+                        raise OSError('receipt is not a regular file in the capture folder')
+                    stat = path.stat()
+                    identity = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+                    receipt = receipt_digest(str(path), identity)
+                    after = path.stat()
+                    if (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns) != identity:
+                        receipt = None
+                except (OSError, RuntimeError):
+                    receipt = None
+                dependencies.append([name, role, receipt])
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return digest([rows, returns, sha256(content(chosen['reserved'])).hexdigest(), dependencies])
 
 
 def root_of(identity):
