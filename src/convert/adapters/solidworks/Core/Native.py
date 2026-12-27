@@ -1580,6 +1580,42 @@ def BindFaceDims(
     )
 
 
+# rim diameters need ownership evidence before generic scalar or rounded cell binding
+def BindMeasures(
+    Feature: XmlFeature,
+    Record: NativeName | None,
+    Resolved: bytes,
+    EndsValue: Mapping[int, int],
+    Owned: tuple[NativeScalar, ...],
+    NamedScalars: Mapping[str, tuple[NativeScalar, ...]],
+    Display: LinearDisplay | None,
+) -> tuple[NativeDimension, ...]:
+    Cells = (
+        CellValues(Resolved, Record.offset, EndsValue[Record.offset])
+        if Record is not None
+        else ()
+    )
+    Measures = tuple(Semantic(Feature.kind, tuple(Feature.dimensions)))
+    RimMarkers = (
+        ParseMarkers(Resolved, Record.offset, EndsValue[Record.offset])
+        if Feature.kind == "Sketch"
+        and Record
+        and Display
+        and Display.UnitName == "mm"
+        and any(Measure.kind == "diameter" for Measure in Measures)
+        else ()
+    )
+    FaceRim = bool(RimMarkers) and IsFaceRim(RimMarkers, RimMarkers[-1])
+    BoundMeasures: list[NativeDimension] = []
+    for ItemValue in Measures:
+        if FaceRim and ItemValue.kind == "diameter":
+            BoundMeasures.append(ItemValue)
+        else:
+            Bound = BindDimension(ItemValue, Owned, Display, NamedScalars)
+            BoundMeasures.append(RoundedCell(Bound, Cells, Display) or Bound)
+    return tuple(BoundMeasures)
+
+
 # native feature construction owns scalar binding and stream span recovery
 def BuildNativeList(
     XmlFeatures: list[XmlFeature],
@@ -1628,38 +1664,8 @@ def BuildNativeList(
             NameValue = f"{Feature.kind or Feature.xml_tag} {Feature.object_id}"
         Owned = ScalarOwner.get(Feature.object_id, ())
         NamedScalars = InchByOwner.get(Feature.object_id, {})
-        Cells = (
-            CellValues(Resolved, Record.offset, EndsValue[Record.offset])
-            if Record is not None
-            else ()
-        )
-        Measures = tuple(Semantic(Feature.kind, tuple(Feature.dimensions)))
-        RimMarkers = (
-            ParseMarkers(Resolved, Record.offset, EndsValue[Record.offset])
-            if Feature.kind == "Sketch"
-            and Record
-            and Display
-            and Display.UnitName == "mm"
-            and any(Measure.kind == "diameter" for Measure in Measures)
-            else ()
-        )
-        FaceRim = bool(RimMarkers) and IsFaceRim(RimMarkers, RimMarkers[-1])
-        Dimensions = tuple(
-            (
-                ItemValue
-                if FaceRim and ItemValue.kind == "diameter"
-                else BindDimension(ItemValue, Owned, Display, NamedScalars)
-            )
-            for ItemValue in Measures
-        )
-        # a rim diameter needs its driving scalar and geometry verified together by BindRim
-        Dimensions = tuple(
-            (
-                Bound
-                if FaceRim and Bound.kind == "diameter"
-                else RoundedCell(Bound, Cells, Display) or Bound
-            )
-            for Bound in Dimensions
+        Dimensions = BindMeasures(
+            Feature, Record, Resolved, EndsValue, Owned, NamedScalars, Display
         )
         Dimensions = BindSketchDims(
             Feature,
