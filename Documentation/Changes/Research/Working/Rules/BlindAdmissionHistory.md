@@ -12,10 +12,11 @@ by the report. It does not reconstruct the resolved streams or edited
 control tokens. The owner remains responsible for complete exposure history,
 the freshness of the database and blind custody.
 
-[Supervisor intake](BlindIntake.md) rechecks the report in an immediate
-SQLite transaction before creating its claim. The transaction excludes
-competing writers through submission. Direct verifier-backed submissions
-take the same reservation. Standalone preflight is a point-in-time check.
+[Supervisor intake](BlindIntake.md) checks the report before its claim.
+The [publishing process](BlindVerdictReservation.md) takes the exposure
+reservation after acquiring the chain lock. It repeats preflight before
+applying a verdict, including on cached replay. Direct verifier-backed
+submissions take the same reservation. Standalone preflight is a point-in-time check.
 A busy database holds admission. Preserve receipts and claims for recovery.
 A corrected database path changes the request identity. An existing record
 claim still prevents automatic resubmission.

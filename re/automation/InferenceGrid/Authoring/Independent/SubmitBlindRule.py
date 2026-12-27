@@ -43,13 +43,21 @@ def submit(args, report):
     report.update(rule_id=rule['rule_id'], family=rule['family'], reader_revision=rule['reader_revision'],
                   stage='chain')
     store = args.store.resolve()
-    run = subprocess.run(
-        [sys.executable, '-B', str(HERE / 'RunRuleChain.py'), '--record', str(source),
-         '--record-sha256', identity, '--evaluations', str(directory), '--store', str(store),
-         '--evidence-level', 'blind'],
-        capture_output=True, encoding='utf-8', errors='replace',
-    )
-    require(run.returncode in (0, 2, 3), run.stderr.strip() or 'rule chain exited ' + str(run.returncode))
+    command = [sys.executable, '-B', str(HERE / 'RunRuleChain.py'), '--record', str(source),
+               '--record-sha256', identity, '--evaluations', str(directory), '--store', str(store),
+               '--evidence-level', 'blind']
+    sealed = getattr(args, 'exposure_store', None) is not None
+    if sealed:
+        from BlindAdmission import EXPOSURE_BUSY, ExposureBusy
+
+        for name in ('exposure_store', 'report', 'report_sha256', 'slot', 'admission_config', 'admission_revision'):
+            if getattr(args, name, None) is None: continue
+            command += ['--' + name.replace('_', '-'), str(getattr(args, name))]
+    run = subprocess.run(command, capture_output=True, encoding='utf-8', errors='replace')
+    if sealed and run.returncode == EXPOSURE_BUSY:
+        raise ExposureBusy('exposure ledger is busy')
+    require(run.returncode in (0, 2, 3) and run.stdout.strip(),
+            run.stderr.strip() or 'rule chain returned no verdict, exit ' + str(run.returncode))
     result = load(run.stdout)
     decision = verdict(result['verdict'])
     require(result['input_knowledge_sha256'] == result['knowledge_sha256'] == decision['knowledge_sha256'] == identity
@@ -97,10 +105,9 @@ def main():
         inputs = (args.report, args.report_sha256, args.slot, args.exposure_store)
         if bindings or any(value is not None for value in inputs):
             require(all(inputs), 'verifier-backed submission requires report, report digest, slot and exposure store')
-            from PreflightBlindRule import preflight, sealed_report
+            from PreflightBlindRule import preflight
             report['verification'] = preflight(args)
-            with sealed_report(args, hold_writers=True):
-                code = submit(args, report)
+            code = submit(args, report)
         else:
             code = submit(args, report)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error,

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Run a pinned rule gate, knowledge apply and research lookup, with crash recovery."""
 import argparse
+from contextlib import ExitStack
 import hashlib
 import json
 import os
@@ -93,7 +94,16 @@ def main():
     parser.add_argument('--prepare', action='store_true', help='create a pinned candidate from a producer record without altering input')
     parser.add_argument('--reader-root', type=Path)
     parser.add_argument('--evidence-level', choices=('blind', 'disclosed_disjoint'), default='blind')
+    for name in ('exposure-store', 'report', 'admission-config'):
+        parser.add_argument('--' + name, type=Path)
+    for name in ('report-sha256', 'slot', 'admission-revision'):
+        parser.add_argument('--' + name)
     args = parser.parse_args()
+    admission = (args.exposure_store, args.report, args.report_sha256, args.slot)
+    if (args.admission_config is None) != (args.admission_revision is None) or (args.admission_config and not all(admission)):
+        raise ValueError('incomplete supervisor admission pins')
+    if any(value is not None for value in admission) and (not all(admission) or args.prepare):
+        raise ValueError('use every sealed admission pin with an unmodified record')
     if bool(args.before) != bool(args.after):
         raise ValueError('both rankings must be supplied together')
     original = args.record.resolve()
@@ -106,22 +116,47 @@ def main():
     raw = prepare(original_raw, evidence_dir, args.reader_root) if args.prepare else original_raw
     source = save_prepared(args.store, raw).resolve() if args.prepare else original
     rule = record(load(raw))
+    from RuleContract import pinned_bytes
     for ref in rule['evaluations']:
         path = Path(ref['path'])
         path = path if path.is_absolute() else ROOT / path
         if path.resolve().parent != evidence_dir:
             raise ValueError('evaluation reference is outside the supplied directory: ' + ref['path'])
+        if ref['role'] == 'validation' and 'verifier' in load(pinned_bytes(path, ref['sha256'], ROOT)) and not all(admission):
+            raise ValueError('verifier-backed evaluation requires sealed admission')
     # The operation identity includes exact candidate and optional ranking bytes.
     request = {'record_path': str(source), 'record_sha256': hashlib.sha256(raw).hexdigest(),
                'evaluations': str(evidence_dir),
                'rankings': [{'path': str(p.resolve()), 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()}
                             for p in (args.before, args.after) if p]}
+    if all(admission):
+        request['admission'] = dict(report=str(args.report.resolve(strict=True)), report_sha256=args.report_sha256,
+                                    slot=args.slot, exposure_store=str(args.exposure_store))
     key = hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()
-    lock = sqlite3.connect(args.store / 'ChainLock.sqlite3', timeout=3600, isolation_level=None)
-    try:
+    with ExitStack() as locks:
+        lock = sqlite3.connect(args.store / 'ChainLock.sqlite3', timeout=3600, isolation_level=None)
+        locks.callback(lock.close)
         lock.execute('PRAGMA synchronous=FULL')
         lock.execute('CREATE TABLE IF NOT EXISTS chain_lock (id INTEGER PRIMARY KEY)')
         lock.execute('BEGIN IMMEDIATE')
+        if all(admission):
+            from BlindAdmission import EXPOSURE_BUSY, ExposureBusy, sealed_report
+            from GapProgress import read
+            from Records import digest
+
+            # This process owns both the exposure reservation and publication to Knowledge.
+            try:
+                locks.enter_context(sealed_report(args, hold_writers=True))
+            except ExposureBusy:
+                return EXPOSURE_BUSY
+            sys.path.insert(0, str(HERE))
+            from PreflightBlindRule import preflight
+            from BlindAdmission import authorized
+            config = read(args.admission_config) if args.admission_config else None
+            if config is not None and (digest(config) != args.admission_revision or Path(config['stop_marker']).exists()):
+                raise ValueError('stopped or changed before sealed rule chain')
+            checked = preflight(args, reader=config['intake']['reader'] if config is not None else None)
+            locks.enter_context(authorized(original_hash, checked['verifier'], request['admission']))
         store = Store(args.store / 'Knowledge')
         try:
             store.suspend(rule['rule_id'], key)
@@ -151,10 +186,20 @@ def main():
             cmd = [sys.executable, '-B', str(HERE / 'RuleGate.py'), 'evaluate', '--record', str(source), '--store', str(gate), '--operation-key', key, '--related', str(gate.parent)]
             if args.before:
                 cmd += ['--baseline', str(args.before.resolve()), '--candidate', str(args.after.resolve())]
-            result = subprocess.run(cmd, capture_output=True, text=True)
-            if result.returncode not in (0, 2, 3):
-                raise ValueError('gate failed: ' + result.stderr.strip())
-            current = json.loads(result.stdout)
+            if all(admission):
+                from contextlib import redirect_stdout
+                from io import StringIO
+                from RuleGate import run
+                output = StringIO()
+                with redirect_stdout(output):
+                    run(source, args.before.resolve() if args.before else None, args.after.resolve() if args.after else None,
+                        gate, key, gate.parent)
+                current = json.loads(output.getvalue())
+            else:
+                result = subprocess.run(cmd, capture_output=True, text=True)
+                if result.returncode not in (0, 2, 3):
+                    raise ValueError('gate failed: ' + result.stderr.strip())
+                current = json.loads(result.stdout)
         if source.read_bytes() != raw or original.read_bytes() != original_raw:
             raise ValueError('knowledge record changed during chain')
         exchange = current.get('exchange')
@@ -168,6 +213,11 @@ def main():
         if exchange['knowledge_sha256'] != request['record_sha256'] or exchange['rule_id'] != rule['rule_id']:
             raise ValueError('gate history names different knowledge')
         pause('gate')
+        if all(admission):
+            if config is not None and (read(args.admission_config) != config or Path(config['stop_marker']).exists()):
+                raise ValueError('stopped or changed before verdict application')
+            if preflight(args) != checked:
+                raise ValueError('verifier evidence changed before verdict application')
         store = Store(args.store / 'Knowledge')
         try:
             identity = store.put(raw, 'candidate')
@@ -185,8 +235,6 @@ def main():
         if exchange['verdict'] == 'validated' and lookup['status'] != 'validated':
             return 3
         return {'validated': 0, 'contradicted': 2, 'held': 3}[exchange['verdict']]
-    finally:
-        lock.close()
 
 
 if __name__ == '__main__':

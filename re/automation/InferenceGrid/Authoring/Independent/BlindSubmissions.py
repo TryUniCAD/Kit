@@ -61,8 +61,9 @@ def consume(config, revision, identity):
     from GapProgress import atomic, read
     from Records import digest
     from GapIntake import ROOT
-    from PreflightBlindRule import preflight, sealed_report
-    from SubmitBlindRule import blind_record, submit
+    from BlindAdmission import ExposureBusy
+    from PreflightBlindRule import preflight
+    from SubmitBlindRule import submit
     from WorkingResume import Runner
 
     expected = read(config)
@@ -78,7 +79,8 @@ def consume(config, revision, identity):
     knowledge = Path(reader['reviewed_rules'])
     if knowledge.resolve(strict=True) != knowledge or not (knowledge / 'Knowledge.sqlite3').is_file():
         raise ValueError('blind submission requires an existing direct knowledge store')
-    args = Namespace(**row, store=knowledge.parent, exposure_store=Path(intake['blind_exposure_store']))
+    args = Namespace(**row, store=knowledge.parent, exposure_store=Path(intake['blind_exposure_store']),
+                     admission_config=config.resolve(strict=True), admission_revision=revision)
     for name in ('record', 'evaluations', 'report'):
         setattr(args, name, Path(getattr(args, name)))
     log = dict(status='interrupted', stage='preflight', input_knowledge_sha256=args.record_sha256,
@@ -96,29 +98,28 @@ def consume(config, revision, identity):
             os.fsync(stream.fileno())
     except FileExistsError:
         return
+    claim = receipt.with_name(args.record_sha256 + '.claim')
+    claimed = False
     try:
         Runner(ROOT, intake['revision'])
         Runner(Path(reader['root']), reader['revision'])
-        rule = blind_record(args.record, args.record_sha256, args.evaluations.resolve(strict=True))
-        if (rule['reader_revision'] != reader['revision']
-                or Path(rule['reader_root']).resolve(strict=True) != Path(reader['root']).resolve(strict=True)):
-            raise ValueError('blind candidate targets another intake reader')
-        log['verification'] = preflight(args)
+        log['verification'] = preflight(args, reader=reader)
         if marker.exists() or read(config) != expected:
             raise ValueError('stopped or changed during verifier preflight')
-        log['stage'] = 'qualification'
-        with sealed_report(args, hold_writers=True):
-            if marker.exists() or read(config) != expected:
-                raise ValueError('stopped or changed before claiming submission')
-            claim = receipt.with_name(args.record_sha256 + '.claim')
-            with claim.open('x', encoding='utf-8') as stream:
-                stream.write(receipt.name)
-                stream.flush()
-                os.fsync(stream.fileno())
-            if marker.exists() or read(config) != expected:
-                raise ValueError('stopped or changed before rule chain')
-            log.update(status='held')
-            submit(args, log)
+        with claim.open('x', encoding='utf-8') as stream:
+            claimed = True
+            stream.write(receipt.name)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if marker.exists() or read(config) != expected:
+            raise ValueError('stopped or changed before rule chain')
+        log.update(status='held')
+        submit(args, log)
+    except ExposureBusy:
+        if claimed:
+            claim.unlink()
+        receipt.unlink()
+        return
     except Exception as error:
         log.update(status='held', reasons=[str(error)[:320] or type(error).__name__])
     atomic(receipt, log)
