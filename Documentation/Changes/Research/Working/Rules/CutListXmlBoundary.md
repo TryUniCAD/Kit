@@ -25,3 +25,16 @@ refused in the same exercise.
 These are observed offsets for these saves only. The predicate and XML
 behavior remain hypotheses. Neither the folder tail nor a complete resolved
 map, unseen validation or native acceptance has been established.
+
+## Inherited folder fields
+
+A separate version-19000 walk checks the owner, schema, shared XML layout
+and folder layout. Static inspection found a save-only Quantity update.
+The walk tries the shared load path, checks its return against the first
+trace, and requires an unsupported tail immediately after two signed fields.
+The result includes folder_fields with half-open byte spans and derived_stop.
+
+Two more guarded runs on both sources above produced identical reports.
+XML returned at 2368, f360 read 1 at [2368, 2372) and f370 read 0 at
+[2372, 2376). Both walks stopped at 2376. The original stop stayed at
+2203. Field meanings and the rest of the payload remain unresolved.
