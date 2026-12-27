@@ -60,7 +60,7 @@ def TestSupportGate(
     _ = SourcePath.write_text(Document.to_json(), encoding="utf-8")
     Document = OpenDocument(SourcePath)
     ErrorText = (
-        "SOLIDWORKS part text properties are unavailable for writing"
+        "native-only feature definitions cannot be exported"
         if SupportSources == (KArchiveSupport,) and not IsNested and not RelabelSource
         else "unqualified SOLIDWORKS sketch support"
     )
@@ -71,12 +71,4 @@ def TestSupportGate(
     with RaisesError(ValueError, match=ErrorText):
         _ = ConvertFile(SourcePath, TargetPath, overwrite=True)
     assert TargetPath.read_bytes() == b"existing public destination"
-    RejectWrites(
-        Document,
-        TmpPath,
-        (
-            "native-only feature definitions cannot be exported"
-            if ErrorText.startswith("SOLIDWORKS part text")
-            else ErrorText
-        ),
-    )
+    RejectWrites(Document, TmpPath, ErrorText)
