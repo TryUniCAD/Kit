@@ -408,7 +408,8 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
         if resume and repair is not None:
             original = plan.get("codex_repair") or {}
             if (not original or any(original[key] != repair[key] for key in ("image", "guidance", "modules"))
-                    or original.get("share_failure_evidence", False) != repair.get("share_failure_evidence", False)):
+                    or original.get("share_failure_evidence", False) != repair.get("share_failure_evidence", False)
+                    or original.get("level_three") != repair.get("level_three")):
                 raise ValueError("only the call limit may change when resuming an authorized repair programme")
             write_private(directory / "CodexRepairBudget.json", {"plan_sha256": plan_hash, "max_calls": repair["max_calls"]})
         budget_path = directory / "CodexRepairBudget.json"
