@@ -13,7 +13,7 @@ The worker result pins the report and the evidence collected for each replay.
 Completion applies to the ranked usable sources at the recorded reader revision.
 The original's strict reread and the frozen rule still require their existing evidence checks.
 
-See the [unattended gap configuration](UnattendedGapCycle.md#configuration) and the [individual replay command](RuleReplayOnOriginalParts.md).
+See the [unattended gap configuration](../UnattendedGapCycle.md#configuration) and the [individual replay command](../RuleReplayOnOriginalParts.md).
 
 ## Verification
 

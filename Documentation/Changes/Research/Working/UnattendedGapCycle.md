@@ -17,14 +17,23 @@ All paths are absolute.
     "folder": "/research/Parts",
     "state": "/research/Intake",
     "revision": "<commit of this checkout>",
-    "reader": {"root": "/research/Reader", "revision": "<reader commit>"},
+    "reader": { "root": "/research/Reader", "revision": "<reader commit>" },
     "rank_arguments": []
   },
   "store": "/research/GapStore",
   "stop_marker": "/research/Guard/Stop.json",
   "timeout_seconds": 1800,
-  "workers": {"retained_controls": ["/trusted/python", "-B", ".../RetainedWorker.py", "..."]},
-  "rule_workers": {"extrude-midplane": ["/trusted/python", "-B", ".../RuleWorker.py", "..."]}
+  "workers": {
+    "retained_controls": [
+      "/trusted/python",
+      "-B",
+      ".../RetainedWorker.py",
+      "..."
+    ]
+  },
+  "rule_workers": {
+    "extrude-midplane": ["/trusted/python", "-B", ".../RuleWorker.py", "..."]
+  }
 }
 ```
 
@@ -60,7 +69,7 @@ The intake holds results to the exact bytes they came from:
   until then the rule is held with that reason.
 - A finished result whose evidence changed is repeated, at most three times, and then
   held with that reason. A rule job completes when replay closes the selected gap on every ranked usable original.
-  The worker tries up to five originals and records their results. See [original replay coverage](RuleReplayOriginalCoverage.md).
+  The worker tries up to five originals and records their results. See [original replay coverage](Rules/RuleReplayOriginalCoverage.md).
 - Jobs of earlier rankings that never ran are forgotten. Finished ones are forgotten
   oldest first above 8000, because the ledger refuses more than 10000. Their attempt
   folders stay on disk.
