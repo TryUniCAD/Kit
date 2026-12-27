@@ -21,3 +21,13 @@ training selection, pins, reservations and guard checks were retained.
 This is partial training evidence, not a general reader rule or native
 acceptance. No unseen inputs or original parts were tested. It does not change
 production code or establish feature IDs.
+
+## Combined training replay
+
+The diagnostic from revision 499ce82582 combined cleanly with the manager
+appearance change cf2195ba1b. On the two cross-break originals, the complete
+configuration map counter was 113 with slot 71 referencing 72. Both flat-pattern
+originals instead had counter 116 with slot 72 referencing 73. All four
+configuration streams had zero remaining bytes and the counter matched the
+feature stream base. The resolved walk still stopped at the cut-list folder.
+This combined diagnostic does not establish a complete resolved map.
