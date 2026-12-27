@@ -202,7 +202,7 @@ def check_cohorts(scope, files, directories):
 
 
 # Match the supplied registry projection and supervisor worker settings without running Index or RuleRoster.
-def check_workers(settings, guard, scope, supplements, roster, files, directories, checkouts, field_output):
+def check_workers(settings, guard, scope, supplements, roster, files, directories, checkouts, field_output, field_sdk):
     workers = mapping(settings["workers"], "supervisor workers")
     registered = scope["registered_workers"]
     Require(isinstance(registered, list) and registered and all(isinstance(w, str) and w for w in registered),
@@ -232,7 +232,7 @@ def check_workers(settings, guard, scope, supplements, roster, files, directorie
                     file_pin(files, path, f"{name} progress")
                 else:
                     optional_file(files, path, f"{name} {key}")
-    readers, roots = set(), set()
+    readers, roots = {field_sdk}, set()
     for name in sorted(names):
         spec = workers[name]
         Require("progress" in spec, f"missing {name} progress configuration")
@@ -307,7 +307,7 @@ def precheck(args):
     fields = metadata(fields_path, file_pin(files, fields_path, "field cycle"), "field cycle")
     field_output = location(fields["output"], "field output")
     field_reader = location(fields["reader"], "field reader checkout")
-    checkout(checkouts, field_reader, fields["pins"]["reader"], "field reader")
+    field_sdk = checkout(checkouts, field_reader, fields["pins"]["reader"], "field reader")
     checkout(checkouts, location(selection["runner"], "runner checkout"), settings["revision"], "runner")
     capture = path_pins(scope["capture_checkouts"], 40, "capture checkout")
     Require(capture, "missing capture checkout in custody scope")
@@ -324,7 +324,7 @@ def precheck(args):
     roster = mapping(inventory["report_roots"], "report root roster")
     supplements = mapping(selection["exposure_roots"], "supplemental exposure roots")
     names, roots = check_workers(settings, guard, scope, supplements, roster, files, directories,
-                                 checkouts, field_output)
+                                 checkouts, field_output, field_sdk)
     check_report_roots(roots)
     return {"status": "locations_matched", "producer_revision": PRODUCER,
             "inventory_sha256": inventory_pin, "workers": sorted(names),

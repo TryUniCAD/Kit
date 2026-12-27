@@ -57,3 +57,5 @@ See [Windows file timestamps](../../../../../../Gotchas/Research/Automation/Wind
 A training projection must name at least one cohort. For each collision proof, include the request in the parent directory under `Challenges/<proof name before first dot>/ProgressCaptureRequest.json`. The process exercise rejected an empty projection and a missing challenge request, then accepted the complete synthetic location set.
 
 This pre-freeze check cannot identify a supplemental root omitted from both declarations. The training roster is supplied by the custodian. Check the completed validation snapshot separately with [frozen readiness](FrozenRuleReadiness.md).
+
+The field cycle and registered workers must use one SDK checkout and revision. The synthetic process smoke rejected a separate field checkout at the same revision as the workers.
