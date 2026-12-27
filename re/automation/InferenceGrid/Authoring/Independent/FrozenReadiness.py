@@ -201,17 +201,59 @@ def InspectSnapshot(path, expected, baseline, report):
 
 
 def ComparePins(frozen, observed, report, origin):
-    count = 0
-    for key in sorted(frozen.keys() & observed.keys(), key=str):
-        count += 1
+    shared = frozen.keys() & observed.keys()
+    count = len(shared)
+    mismatches = 0
+    for key in sorted(shared, key=str):
         if frozen[key] != observed[key]:
+            mismatches += 1
             report["issues"].append({"check": "pin_change", "origin": origin, "key": str(key),
                                      "frozen_sha256": frozen[key], "observed_sha256": observed[key]})
     report["pin_comparisons"][origin] = count
+    return count - mismatches
+
+
+def InspectObservations(args, frozen, report, owner_mode):
+    coverage = report["pin_observation_coverage"]
+    expected = getattr(args, "pin_observations_sha256", None)
+    if owner_mode or expected is not None:
+        report["expected_pin_observations_sha256"] = expected
+        Require(owner_mode, "--pin-observations-sha256 requires --owner-mode")
+        Require(IsDigest(expected), "owner mode requires a separate lowercase --pin-observations-sha256")
+        Require(args.pin_observations is not None, "owner mode requires --pin-observations")
+    if args.pin_observations is None:
+        return
+
+    raw = ReadBytes(args.pin_observations)
+    actual = sha256(raw).hexdigest()
+    report["pin_observations_sha256"] = actual
+    if owner_mode:
+        coverage["digest_matches"] = actual == expected
+        Require(coverage["digest_matches"], "pin observations SHA-256 differs")
+
+    observed = PinMap(Metadata(raw))
+    coverage["observed_paths"] = len(observed)
+    if frozen:
+        coverage["covered_paths"] = len(frozen.keys() & observed.keys())
+        coverage["missing_paths"] = len(frozen.keys() - observed.keys())
+        coverage["unexpected_paths"] = len(observed.keys() - frozen.keys())
+    Require(observed, "pin observations are empty")
+    if not frozen:
+        Require(not owner_mode, "frozen pin map unavailable for owner mode")
+        return
+    coverage["matching_paths"] = ComparePins(frozen, observed, report, "supplied_observations")
+    Require(coverage["unexpected_paths"] == 0, "observations contain keys outside the frozen pin map")
+    if owner_mode:
+        Require(coverage["missing_paths"] == 0, "observations do not cover every frozen pin path")
 
 
 def Readiness(args):
+    owner_mode = getattr(args, "owner_mode", False)
     report = dict(baseline=args.baseline, expected_snapshot_sha256=args.snapshot_sha256,
+                  mode="owner" if owner_mode else "metadata",
+                  pin_observation_coverage=dict(frozen_paths=None, observed_paths=None, covered_paths=0,
+                                                matching_paths=0, missing_paths=None, unexpected_paths=None,
+                                                digest_matches=None),
                   eligibility="not_established", authorization="not_established",
                   native_acceptance="not_established", training_inventory="not_established",
                   returned_cohorts=0, declared_verified_cases=0, held_slots={}, pin_comparisons={},
@@ -231,16 +273,12 @@ def Readiness(args):
     except (OSError, ValueError, KeyError, TypeError, RecursionError) as error:
         report["issues"].append({"check": "snapshot", "reason": str(error)})
     ComparePins(frozen, declared, report, "snapshot_metadata")
-    if args.pin_observations is not None:
-        try:
-            raw = ReadBytes(args.pin_observations)
-            report["pin_observations_sha256"] = sha256(raw).hexdigest()
-            observed = PinMap(Metadata(raw))
-            Require(observed, "pin observations are empty")
-            if frozen:
-                Require(observed.keys() <= frozen.keys(), "observations contain keys outside the frozen pin map")
-                ComparePins(frozen, observed, report, "supplied_observations")
-        except (OSError, ValueError, KeyError, TypeError, RecursionError) as error:
-            report["issues"].append({"check": "pin_observations", "reason": str(error)})
+    if frozen:
+        report["pin_observation_coverage"]["frozen_paths"] = len(frozen)
+        report["pin_observation_coverage"]["missing_paths"] = len(frozen)
+    try:
+        InspectObservations(args, frozen, report, owner_mode)
+    except (OSError, ValueError, KeyError, TypeError, RecursionError) as error:
+        report["issues"].append({"check": "pin_observations", "reason": str(error)})
     report["status"] = "held" if report["issues"] else "metadata_checked"
     return report
