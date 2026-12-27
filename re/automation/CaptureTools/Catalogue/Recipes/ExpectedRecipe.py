@@ -115,7 +115,15 @@ def ExpectedRecipe(CaseValue):
         method=Operation["method"]
         if method=="curve":
             added=36*pi; volume=8000+added; center=[20,(80000+added*5)/volume,(40000+added*11.5)/volume]
-            return {"body_count":1,"surface_body_count":0,"volume_mm3":volume,"center_of_mass_mm":center,"bounds_mm":[[0,0,0],[40,20,13]],"semantic":{"operation_kind":"guided_pattern","method":method}}
+            expected = {"body_count":1,"surface_body_count":0,"volume_mm3":volume,"center_of_mass_mm":center,"bounds_mm":[[0,0,0],[40,20,13]],"semantic":{"operation_kind":"guided_pattern","method":method}}
+            if "direction_sketch" in Operation:
+                from CaptureTools.Catalogue.Recipes.GuidedPatternProgram import GuidedSketchCurveCenters
+                centers = GuidedSketchCurveCenters()
+                boss = 12*pi
+                center[0] = (160000+boss*sum(x for x, _ in centers))/volume
+                center[1] = (80000+boss*sum(y for _, y in centers))/volume
+                expected["instance_centers_mm"] = centers
+            return expected
         removed=60*pi; volume=8000-removed
         center=[20,10,(40000-removed*7.5)/volume] if method=="sketch" else [(160000-20*pi*45)/volume,(80000-20*pi*20)/volume,(40000-removed*7.5)/volume]
         return {"body_count":1,"surface_body_count":0,"volume_mm3":volume,"center_of_mass_mm":center,"bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"guided_pattern","method":method}}
