@@ -10,6 +10,7 @@ from convert.adapters.solidworks.Archive.Counts.ReadCount import ReadCount
 from convert.adapters.solidworks.Archive.Reading.BinaryReader import BinaryReader
 from convert.adapters.solidworks.Archive.Reading.ReadNativeText import ReadTextMut
 from convert.adapters.solidworks.Archive.Tags.ReadTag import ReadTag
+from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Native import NativeModel
 
 
@@ -45,16 +46,20 @@ def ReadParentSlots(DataValue: bytes, NameEnd: int) -> tuple[int, ...]:
     return ReadAliasesMut(Cursor)
 
 
-# only unspecialized features need alias recovery from their saved prefixes
+# concept probes need archive bounds and the identities of earlier features
 def FindCandidates(
-    Model: NativeModel,
-) -> tuple[dict[int, int], dict[int, tuple[int, tuple[int, ...]]]]:
-    SpecializedIds = {Operation.object_id for Operation in Model.operations}
-    SpecializedIds.update(Sketch.object_id for Sketch in Model.sketches)
-    SpecializedIds.update(Plane.object_id for Plane in Model.planes)
-    Names = {NameValue.offset: NameValue for NameValue in Model.names}
+    Model: NativeModel, Archive: SldprtArchive, SpecializedIds: set[int]
+) -> tuple[dict[int, int], dict[int, tuple[int, int, tuple[int, ...]]]]:
+    SurfaceIds = {
+        Operation.object_id
+        for Operation in Model.operations
+        if Operation.kind == "surface"
+    }
+    OrdinaryIds = SpecializedIds - SurfaceIds
+    HasSheetRefs = any(b"moConstSurfRef_w" in Record.data for Record in Archive.records)
+    Names = {ItemValue.offset: ItemValue for ItemValue in Model.names}
     FeatureIds: dict[int, int] = {}
-    Candidates: dict[int, tuple[int, tuple[int, ...]]] = {}
+    Candidates: dict[int, tuple[int, int, tuple[int, ...]]] = {}
     for Feature in Model.features:
         Offset = Feature.native_offset
         NameValue = Names.get(Offset) if Offset is not None else None
@@ -65,12 +70,17 @@ def FindCandidates(
         ):
             continue
         FeatureIds[Offset] = Feature.object_id
-        if Feature.object_id in SpecializedIds:
+        if Feature.object_id in OrdinaryIds:
             continue
         try:
             Slots = ReadParentSlots(Feature.data, NameValue.text_end - Offset)
         except ValueError:
-            continue
-        if Slots:
-            Candidates[Offset] = (Feature.object_id, Slots)
+            Slots = ()
+        EndOffset = (
+            Offset + len(Feature.data)
+            if HasSheetRefs and Feature.object_id not in SpecializedIds
+            else Offset
+        )
+        if Slots or EndOffset > Offset:
+            Candidates[Offset] = (Feature.object_id, EndOffset, Slots)
     return FeatureIds, Candidates
