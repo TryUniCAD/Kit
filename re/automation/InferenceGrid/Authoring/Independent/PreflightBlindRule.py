@@ -2,12 +2,15 @@
 """Check that an owner-pinned blind evaluation agrees with an independent verifier report."""
 
 import argparse
+from contextlib import closing, contextmanager
 import json
 from pathlib import Path
+import sqlite3
+import subprocess
 import sys
 import tarfile
 
-from RuleContract import HEX, evaluation, load, pinned_bytes, require, sha
+from RuleContract import HEX, evaluation, load, pinned_bytes, require
 from SubmitBlindRule import ROOT, blind_record
 
 HERE = Path(__file__).resolve().parent
@@ -16,7 +19,7 @@ sys.path[:0] = [str(HERE.parent), str(HERE.parents[2])]
 from CaseEvidence import CompareNative, Observe
 from OperationFields import VerifiedObservations
 from Records import digest
-from VerifyRules import OBSERVATION_VERSION
+from VerifyRules import CheckQualification, OBSERVATION_VERSION
 
 
 def exact(left, right):
@@ -83,17 +86,49 @@ def observations(proof, units):
     return rows
 
 
+def check_exposure_rows(db, report, slot):
+    proof = report["qualified"][slot]
+    for case in proof["evidence"]:
+        owner = digest(dict(baseline=report["baseline"], slot=slot, source=case["source"]))
+        tokens = {case["case"], "source:" + digest(case["source"])}
+        for sample in case["files"]:
+            tokens.update(("checkpoint:" + sample["checkpoint"], "archive:" + sample["source"]))
+        for token in tokens:
+            row = db.execute("SELECT owner FROM exposure WHERE worker=? AND token=?",
+                             (proof["worker"], token)).fetchone()
+            require(row == (owner,), "validation exposure missing or reassigned")
+
+
+@contextmanager
+def sealed_report(args, *, hold_writers=False):
+    """Check the exact owner-pinned report against the independently configured ledger."""
+    path = args.exposure_store
+    require(path.is_absolute() and path.resolve(strict=True) == path and path.is_file(),
+            "use an existing absolute, direct exposure database")
+    report = load(pinned_bytes(args.report.resolve(strict=True), args.report_sha256, ROOT))
+    mode = "rw" if hold_writers else "ro"
+    with closing(sqlite3.connect(path.as_uri() + "?mode=" + mode, uri=True,
+                                 timeout=0, isolation_level=None)) as db:
+        # The supervisor reserves the WAL writer through admission. A read snapshot would allow replay.
+        db.execute("BEGIN IMMEDIATE" if hold_writers else "BEGIN")
+        db.execute("PRAGMA query_only=ON")
+        CheckQualification(db, report, args.slot)
+        check_exposure_rows(db, report, args.slot)
+        yield report
+
+
 def preflight(args):
     directory = args.evaluations.resolve(strict=True)
     rule = blind_record(args.record, args.record_sha256, directory)
-    raw = pinned_bytes(args.report.resolve(strict=True), args.report_sha256, ROOT)
-    report = load(raw)
-    require(report.get("observation_version") == OBSERVATION_VERSION, "verifier report lacks row-level observation pins")
-    require(report["native_acceptance"] == "not_established" and report["reader_revision"] == rule["reader_revision"],
-            "verifier report names another reader or acceptance scope")
-    require(HEX.fullmatch(report["baseline"]) and HEX.fullmatch(report["snapshot_sha256"]), "missing verifier input pins")
-    require(args.slot in report["qualified"] and args.slot not in report["held"], "verifier slot is held or missing")
-    proof = report["qualified"][args.slot]
+    with sealed_report(args) as report:
+        require(report.get("observation_version") == OBSERVATION_VERSION,
+                "verifier report lacks row-level observation pins")
+        require(report["native_acceptance"] == "not_established" and report["reader_revision"] == rule["reader_revision"],
+                "verifier report names another reader or acceptance scope")
+        require(HEX.fullmatch(report["baseline"]) and HEX.fullmatch(report["snapshot_sha256"]),
+                "missing verifier input pins")
+        require(args.slot in report["qualified"] and args.slot not in report["held"], "verifier slot is held or missing")
+        proof = report["qualified"][args.slot]
     for item in (report, proof):
         require(item.get("validation_evidence", "blind") == "blind", "verifier evidence was disclosed")
     require(HEX.fullmatch(proof["rule"]), "missing frozen rule identity")
@@ -136,18 +171,19 @@ def preflight(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    for name in ("record", "evaluations", "report"):
+    for name in ("record", "evaluations", "report", "exposure-store"):
         parser.add_argument("--" + name, required=True, type=Path)
     for name in ("record-sha256", "report-sha256", "slot"):
         parser.add_argument("--" + name, required=True)
     args = parser.parse_args()
     try:
         result = preflight(args)
-    except (OSError, ValueError, KeyError, TypeError, AttributeError, tarfile.TarError,
-            OverflowError, RecursionError) as error:
+        with sealed_report(args):
+            print(json.dumps(result, sort_keys=True))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error,
+            subprocess.SubprocessError, tarfile.TarError, OverflowError, RecursionError) as error:
         print(json.dumps(dict(status="held", reasons=[str(error) or type(error).__name__])))
         return 3
-    print(json.dumps(result, sort_keys=True))
     return 0
 
 

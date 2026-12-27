@@ -2,7 +2,7 @@
 
 The independent verifier records each save's source hash, bundle hash and member, and measurement file pin.
 It records the field values from the independent native reopen alongside the verifier's projection.
-Earlier reports continue to work for qualified reads, subject to the existing frozen inputs.
+The [completion check](BlindAdmissionHistory.md) requires a sealed report and current exposure history.
 
 The [owner preflight](../../../../../re/automation/InferenceGrid/Authoring/Independent/PreflightBlindRule.py)
 checks an existing blind evaluation against a pinned verifier report.

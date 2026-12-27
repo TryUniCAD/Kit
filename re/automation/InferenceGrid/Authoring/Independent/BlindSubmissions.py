@@ -14,6 +14,9 @@ KEYS = {'record', 'record_sha256', 'evaluations', 'report', 'report_sha256', 'sl
 def validate(intake):
     rows = intake['blind_submissions']
     knowledge = Path(intake['reader'].get('reviewed_rules', ''))
+    exposure_store = intake.get('blind_exposure_store')
+    if not isinstance(exposure_store, str) or not Path(exposure_store).is_absolute():
+        raise ValueError('blind submissions require an absolute blind_exposure_store database')
     if (not knowledge.is_absolute() or knowledge.name != 'Knowledge'
             or not isinstance(rows, list) or not 1 <= len(rows) <= 64):
         raise ValueError('blind submissions require 1 to 64 pinned rows and the chain Knowledge directory')
@@ -32,7 +35,8 @@ def next_row(intake):
     validate(intake)
     folder = Path(intake['reader']['reviewed_rules']).parent / 'BlindSubmissions'
     for row in intake['blind_submissions']:
-        key = sha256(json.dumps(row, sort_keys=True).encode()).hexdigest()
+        request = dict(row, exposure_store=intake['blind_exposure_store'])
+        key = sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()
         receipt = folder / (key + '.json')
         if not receipt.exists() and not (folder / (row['record_sha256'] + '.claim')).exists():
             return row, receipt
@@ -57,7 +61,7 @@ def consume(config, revision, identity):
     from GapProgress import atomic, read
     from Records import digest
     from GapIntake import ROOT
-    from PreflightBlindRule import preflight
+    from PreflightBlindRule import preflight, sealed_report
     from SubmitBlindRule import blind_record, submit
     from WorkingResume import Runner
 
@@ -74,11 +78,12 @@ def consume(config, revision, identity):
     knowledge = Path(reader['reviewed_rules'])
     if knowledge.resolve(strict=True) != knowledge or not (knowledge / 'Knowledge.sqlite3').is_file():
         raise ValueError('blind submission requires an existing direct knowledge store')
-    args = Namespace(**row, store=knowledge.parent)
+    args = Namespace(**row, store=knowledge.parent, exposure_store=Path(intake['blind_exposure_store']))
     for name in ('record', 'evaluations', 'report'):
         setattr(args, name, Path(getattr(args, name)))
     log = dict(status='interrupted', stage='preflight', input_knowledge_sha256=args.record_sha256,
-               report_sha256=args.report_sha256, slot=args.slot, revision=intake['revision'])
+               report_sha256=args.report_sha256, slot=args.slot, revision=intake['revision'],
+               exposure_store=str(args.exposure_store))
     receipt.parent.mkdir(exist_ok=True)
     if receipt.parent.resolve(strict=True) != receipt.parent:
         raise ValueError('redirected blind submission directory')
@@ -101,15 +106,19 @@ def consume(config, revision, identity):
         log['verification'] = preflight(args)
         if marker.exists() or read(config) != expected:
             raise ValueError('stopped or changed during verifier preflight')
-        claim = receipt.with_name(args.record_sha256 + '.claim')
-        with claim.open('x', encoding='utf-8') as stream:
-            stream.write(receipt.name)
-            stream.flush()
-            os.fsync(stream.fileno())
-        if marker.exists() or read(config) != expected:
-            raise ValueError('stopped or changed before rule chain')
-        log.update(status='held')
-        submit(args, log)
+        log['stage'] = 'qualification'
+        with sealed_report(args, hold_writers=True):
+            if marker.exists() or read(config) != expected:
+                raise ValueError('stopped or changed before claiming submission')
+            claim = receipt.with_name(args.record_sha256 + '.claim')
+            with claim.open('x', encoding='utf-8') as stream:
+                stream.write(receipt.name)
+                stream.flush()
+                os.fsync(stream.fileno())
+            if marker.exists() or read(config) != expected:
+                raise ValueError('stopped or changed before rule chain')
+            log.update(status='held')
+            submit(args, log)
     except Exception as error:
         log.update(status='held', reasons=[str(error)[:320] or type(error).__name__])
     atomic(receipt, log)
