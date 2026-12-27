@@ -5,7 +5,7 @@ to the absolute directory containing the existing `Knowledge.sqlite3`. Omit the
 setting for the original reader. Manifest-only runs refuse the setting.
 
 The [roster](ReviewedRuleRoster.md) checks each candidate with the blind evidence
-policy. The working reader runs the [same binding](../SharedReadRuleApplication.md)
+policy. The working reader runs the [same binding](../Rules/SharedReadRuleApplication.md)
 as replay against matching parts. Unknown source conditions, ambiguous owners,
 overlapping targets and conflicting fields prevent publication of a strict result
 for that part. A fallback remains partial. Only absent fields can change. Added
