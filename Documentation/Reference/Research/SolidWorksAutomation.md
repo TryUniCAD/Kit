@@ -22,9 +22,22 @@ It does not measure how much of a part Kit can convert.
 At the 26 December 23:58 UTC handoff the Windows supervisor tracked **33 parts**.
 It had completed **52 investigations** and was waiting for evidence on **27**.
 Twenty of those stopped on the same body record, `moCompSolidBody_c` schema 1.
-A completed investigation can explain a failure while the file remains unresolved.
+All 20 folder jobs include the same four training saves in their source lists.
+A separate diagnostic reached byte 2380 of the resolved features stream on those four saves.
+The ordinary reader still stops. The diagnostic does not establish one cause for every job.
 
-| Stage | Evidence at handoff | Work remaining |
+### Offline evidence added on 27 December
+
+See the [dashboard change record](../../Changes/Research/Automation/AutomationEvidenceDashboard.md) for the scope of these checks.
+
+- **Independent checks.** The readiness command checks all six cohort file hashes and the result hash. Synthetic runs rejected missing training records and interrupted comparisons. A private cohort still needs independent measurements and owner authorization.
+- **Original files.** Six synthetic files matched their field reports by source hash. A rename kept the match. Duplicate names for identical bytes blocked the join. A shared hash alone cannot show that a projected field repairs a particular gap.
+- **Writer.** The offline exercise checked six observations, eight decisions, two builds and 278 numeric comparisons. It issued no measurement receipt. The native run and owner review remain outstanding.
+- **Recovery.** A synthetic backup preserved 32 database rows, including a committed change from the write-ahead log. A restored copy missing a completion marker failed verification. Recovery still needs an independent record of later changes.
+
+### Progress by stage
+
+| Stage | Evidence | Work remaining |
 | --- | --- | --- |
 | Intake and scheduling | The scheduled operator ran 18 offline investigations in three windows. Restart recovery and selection are live. | Demonstrate the full sequence across a restart. |
 | Experiments | The supervisor designs and queues experiments. The shared capture owner has separate controls. | Route a real request through capture and return. Keep reserved cases separate from training. |
@@ -32,7 +45,7 @@ A completed investigation can explain a failure while the file remains unresolve
 | Model repairs | One Terra call settled. The proposed repair made no change and earned no credit. Two calls remain reserved for an interrupted attempt. | Reconcile the reservation. Cost estimates use reference rates. Actual billing is unknown. |
 | Reader | Two reviewed bindings passed synthetic application and withdrawal checks. The P03 training read responded to a changed rule store. | Deploy the integrated reader and demonstrate a real improvement on identical original bytes. |
 | Independent checks | Four reserved projected-curve designs passed earlier. The new direction check covers six signed axes at two depths in simulation. | Verify a private cohort with real measurements and rerun regressions. |
-| Writer | Research tools prepare inputs and compare an edited part, a fresh reopen and an optional final control. The handoff passed synthetic checks. | Generate the full supported part from proven rules and measure real edits and reopens in SOLIDWORKS. |
+| Writer | The six-phase research path requires a final control after the fresh reopen. The earlier five-phase packer cannot attest to this sequence. | Generate the full supported part from proven rules and measure real edits and reopens in SOLIDWORKS. |
 
 The diagram uses green borders for built steps, including work in open pull requests.
 Dashed amber borders mean partly built. Thin grey borders mean work has yet to start or the outcome remains unproven.
@@ -64,6 +77,10 @@ Use these pull requests to locate work. Check each current head and its dependen
 | Experiment controls and reader diagnostics | #822, #839, #844 to #848, #850, #851, #855, #858 |
 | Independent evidence and direction checks | #832, #833, #841, #843, #849, #852, #856, #859, #861, #863 |
 | Writer preparation, comparison and replay | #826, #834, #842, #853, #854, #857, #860, #862, #864 |
+| Frozen training history, qualification and report publication | #880 to #883, #888, #889, #896 to #898, #901 |
+| Exposure backups and configuration rehearsal | #865, #871, #884, #887, #890 |
+| Training diagnostics and original source matching | #875 to #877, #886, #892, #900 |
+| Writer custody, rebuilds and preflight | #867, #869, #872, #874, #879, #885, #891, #893, #895, #899 |
 
 Direction preflight in #863 requires both the settlement exporter in #856 and the capture handoff in #861.
 For the writer, #860 collects the first four observations before issuing the reopen request.
