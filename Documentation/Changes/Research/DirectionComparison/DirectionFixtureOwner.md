@@ -16,7 +16,8 @@ Use the existing independently frozen direction split and its full Git
 revision. Keep the owner workspace separate from training and the checkout.
 The owner alone should have access to requests, native saves, reports and
 phase logs. Use the same private claims directory for every owner that can
-receive this split.
+receive this split. Follow the [machine claim rollout](DirectionMachineClaims.md)
+before changing the configuration or running an updated owner.
 
 Create a JSON profile with absolute `split`, its `split_sha256` and
 `frozen_revision`. Use a new plan filename outside the output directory.
