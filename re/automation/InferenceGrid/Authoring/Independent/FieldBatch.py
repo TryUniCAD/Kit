@@ -54,7 +54,11 @@ def run(args,db):
     Require(not coverage["held"] and coverage["requested"]==len(coverage["matched"])==len(slots)
             and sorted(seeds)==slots and slots and validation["baseline"]==baseline
             and sorted(validation["held"])==coverage["unqualified"],"incomplete supervised seeds")
+    for slot in slots:
+        CheckQualification(db,validation,slot)
     record=LoadProof(db,baseline,slots[0])
+    Require(all(record["registry"]["rules"][slot]["worker"] in ("collision","learning","diameter")
+                for slot in slots),"unsupported batch projection worker")
     Require(set(slots).isdisjoint(validation["held"]) and
             set(slots)|set(validation["held"])==set(record["registry"]["rules"]),"partial registry")
     settings=CheckFrozen(record)
@@ -101,7 +105,7 @@ def run(args,db):
             for evidence in proof["evidence"]:
                 case=CaseEvidence(controls[tuple(evidence["source"])],provenance=True)
                 Require(used.isdisjoint(case["tokens"]) and CaseToken(case["case"])==evidence["case"]
-                    and case["case"]["recipe"]==slot,"overlapping validation")
+                    and case["case"]["recipe"]==slot.removeprefix("switch/"),"overlapping validation")
                 used.update(case["tokens"])
                 owner=digest(dict(baseline=baseline,slot=slot,source=case["source"]))
                 CheckOwners(db,worker,[(owner,case["tokens"])])
@@ -117,7 +121,7 @@ def run(args,db):
                     CompareNative(worker,fields,sample["native"])
             for group in groups.values():
                 for row in group:
-                    if row[2]["case"]["recipe"]!=slot:continue
+                    if row[2]["case"]["recipe"]!=slot.removeprefix("switch/"):continue
                     case=CaseEvidence(row)
                     Require(used.isdisjoint(case["tokens"]),"validation leakage")
                     CheckOwners(db,worker,[("training",case["tokens"])])

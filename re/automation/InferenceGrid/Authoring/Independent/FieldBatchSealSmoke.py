@@ -52,6 +52,23 @@ def child():
     else:
         raise AssertionError("unsealed report accepted")
 
+    from tempfile import TemporaryDirectory
+    from types import SimpleNamespace
+    from hashlib import sha256
+    with TemporaryDirectory() as folder:
+        validation = Path(folder) / "validation.json"
+        coverage = Path(folder) / "coverage.json"
+        validation.write_text(json.dumps(report), encoding="utf-8")
+        coverage.write_text(json.dumps(dict(validation_sha256=sha256(validation.read_bytes()).hexdigest(),
+            baseline=baseline, matched=[dict(slot="slot")], held=[], requested=1, unqualified=[])), encoding="utf-8")
+        try:
+            FieldBatch.run(SimpleNamespace(coverage=coverage, validation=validation,
+                coverage_sha256=sha256(coverage.read_bytes()).hexdigest()), db)
+        except ValueError as error:
+            assert "unsealed validation report" in str(error), error
+        else:
+            raise AssertionError("unsealed batch reached the missing snapshot")
+
     fields = {"depth": {"value": 2.0, "unit": "m"}}
     sample = {"source": "source", "checkpoint": "checkpoint", "native": {"n": 1},
               "measurement": "measurement", "bundle": "bundle", "build": "build"}
