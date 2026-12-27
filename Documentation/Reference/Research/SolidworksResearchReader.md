@@ -8,6 +8,7 @@ Use the [step register](AutomationSteps.md) for current implementation and quali
 For bounded saved-file owners and unresolved semantics, see the [structure reference](SolidworksSavedFileStructure.md) and [missing-field inventory](SolidworksMissingFieldInventory.md).
 
 The independent class worker records a [manager pair replay](../../Changes/Research/Working/Rules/ManagerPairReplay.md) when a sheet-metal pair prevents setup.
+A [single appearance row](../../Changes/Research/Working/Rules/ManagerAppearance.md) can also be inspected on the isolated path.
 
 The command preserves what the reader returns.
 It does not establish complete portable semantics, fix mappings or qualify a native conversion.
