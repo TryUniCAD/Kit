@@ -280,7 +280,7 @@ def check_report_roots(roots):
 
 
 # Bind selection and configuration coverage to one independently fingerprinted custody inventory.
-def precheck(args):
+def training_scope(args):
     inventory_path = location(args.inventory, "inventory")
     inventory_pin = pin(args.inventory_sha256, 64, "inventory")
     inventory = metadata(inventory_path, inventory_pin, "inventory")
@@ -326,9 +326,24 @@ def precheck(args):
     names, roots = check_workers(settings, guard, scope, supplements, roster, files, directories,
                                  checkouts, field_output, field_sdk)
     check_report_roots(roots)
-    return {"status": "locations_matched", "producer_revision": PRODUCER,
-            "inventory_sha256": inventory_pin, "workers": sorted(names),
-            "report_root_count": len(roots), "custodian_cohort_count": cohorts}
+    summary = {"status": "locations_matched", "producer_revision": PRODUCER,
+               "inventory_sha256": inventory_pin, "selection_sha256": files[selection_path],
+               "workers": sorted(names), "report_root_count": len(roots), "custodian_cohort_count": cohorts}
+    runs = {Path(run): item["authoring_plan_sha256"] for run, item in scope["cohorts"].items()}
+    catalogue_results = {run / "CatalogueResult.json" for run in runs}
+    checkpoint_roots = {run / "NativeCheckpoints" for run in runs}
+    optional_worker_files = {Path(spec[key]) for spec in settings["workers"].values()
+                             for key in ("progress", "parent") if key in spec}
+    absent = ({guard / "Stop.json"} | (catalogue_results | optional_worker_files) - files.keys()
+              | checkpoint_roots - directories)
+    return dict(summary=summary, inventory=inventory_path, selection=selection_path, files=files,
+                cohorts=runs, receipts={name: {Path(path) for path in scope["receipt_files"][name]} for name in names},
+                report_roots=roots, checkpoint_roots=checkpoint_roots & directories, absent=absent,
+                directories=directories, checkouts=checkouts, evidence_database=evidence / "Exposure.sqlite3")
+
+
+def precheck(args):
+    return training_scope(args)["summary"]
 
 
 # Emit a local comparison result only, with distinct exit codes for a hold and bad CLI syntax.
