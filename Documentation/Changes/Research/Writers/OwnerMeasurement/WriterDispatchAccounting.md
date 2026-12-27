@@ -28,7 +28,7 @@ admit = make_admission(
 
 The context matches the dispatch against the independent expectations and commits the role claim and allowance charge before yielding the original dispatch object. A normally returned role allows the next role in the same caller session. An interrupted or failed context keeps its charge and blocks continuation. The same plan digest cannot start in a different directory once its first charge commits. `AdmissionRefused` reports a failed gate. The ledger’s `returned` field records normal exit from the admission context. CAD acceptance requires the caller’s separate measured evidence.
 
-The final stop and freshness checks cover the admission decision immediately before its commit. The caller owns any revocation check required at native invocation time.
+The admission checks stop state and freshness before committing the charge. The [parent bridge checks stop state again](WriterInvocationStop.md) just before calling the observer. The caller still owns native revocation.
 
 ## Synthetic subprocess smoke
 

@@ -211,4 +211,10 @@ def make_admission(
             if updated.rowcount != 1:
                 raise AdmissionRefused("committed charge missing at context exit")
 
+    # the bridge calls this after its final dispatch checks and immediately before the observer
+    def recheck_stop():
+        if stop_requested() is not False:
+            raise AdmissionRefused("owner stop is active or unknown at invocation")
+
+    admit.recheck_stop = recheck_stop
     return admit

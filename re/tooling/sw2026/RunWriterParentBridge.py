@@ -67,6 +67,9 @@ def run_parent_sequence(phase_inputs, phase_sha256, output, *, root, admit):
             if supplied["role"] != worker_role or str(executable.resolve(strict=True)) != supplied["executable"]:
                 raise ValueError("observer arguments differ from the admitted request")
             args = SimpleNamespace(root=root, executable=executable, executable_sha256=supplied["executable_sha256"])
+            recheck_stop = getattr(admit, "recheck_stop", None)
+            if recheck_stop is not None:
+                recheck_stop()
             outcome = run_phase(args, target, worker_role, supplied, precreated=True)
             if outcome.get("passed") is not True:
                 raise ValueError(f"observer failed for {role}: {outcome.get('error', 'missing success')}")
