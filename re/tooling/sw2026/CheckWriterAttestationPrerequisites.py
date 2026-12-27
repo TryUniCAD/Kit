@@ -18,6 +18,7 @@ from PrepareWriterReopenInput import (
     read_artifact, read_pinned, read_record, require_sha256,
 )
 from VerifyWriterDecisionHistory import read_step, verify_history
+from VerifyWriterDispatchJournal import verify_dispatch_journal
 from VerifyWriterRebuilds import SEQUENCE_ANCHORS, retained_sequence
 
 
@@ -121,7 +122,13 @@ def check_history(handoff, packed, phase_pin, pins, workers, requests, predecess
     return verified, holds
 
 
-def preflight(path, sha256, *, predecessors=(), root_sha256=None, final_sha256=None):
+def preflight(
+    path, sha256, *, predecessors=(), root_sha256=None, final_sha256=None, journal=None, journal_sha256=None,
+):
+    if (journal is None) != (journal_sha256 is None):
+        raise ValueError("supply both the dispatch journal and its independently retained SHA-256 digest")
+    if journal is not None and (root_sha256 is None or final_sha256 is None):
+        raise ValueError("dispatch journal requires both independently retained decision digests")
     if os.name != "nt":
         raise ValueError("packing preflight requires the original Windows evidence paths")
     if path.name != "PackingEvidence.json":
@@ -192,6 +199,22 @@ def preflight(path, sha256, *, predecessors=(), root_sha256=None, final_sha256=N
     same(packed["candidate_sha256"], custody["candidate"]["sha256"], "packing candidate")
     same(packed["derivative"], derivative, "packing derivative")
 
+    if journal is None:
+        journal_report = {"status": "not_supplied"}
+        holds.append({"code": "dispatch_journal_missing", "detail": (
+            "Supply the terminal dispatch journal and its independently retained SHA-256 digest for journal replay."
+        )})
+    else:
+        if not decisions:
+            raise ValueError("dispatch journal requires complete baseline decision history")
+        journal_report = verify_dispatch_journal(
+            journal, journal_sha256, root_sha256=root_sha256, final_sha256=final_sha256,
+        )
+        same(
+            (journal_report["root_decision"], journal_report["final_decision"]),
+            decisions, "dispatch journal decision endpoints",
+        )
+
     identity = records["ControlBefore"]["oracle_identity"]
     product = ORACLES.get((identity["build"], identity["sha256"]))
     if product is None:
@@ -221,6 +244,7 @@ def preflight(path, sha256, *, predecessors=(), root_sha256=None, final_sha256=N
             "retained_builds": builds, "decision_anchors_replayed": bool(decisions),
             "independent_decision_digests_matched": bool(decisions) and root_sha256 is not None,
             "known_oracle_product": product,
+            "dispatch_journal": journal_report,
         },
         "packing_holds": packed["holds"],
         "outstanding": holds,
@@ -231,6 +255,8 @@ def main(argv=None):
     parser = ArgumentParser(description="Diagnose prerequisites for retained six-phase writer evidence offline")
     parser.add_argument("--packing", required=True, type=Path)
     parser.add_argument("--packing-sha256", required=True)
+    parser.add_argument("--journal", type=Path, help="path to DispatchJournal/SequenceCompleted.json")
+    parser.add_argument("--journal-sha256", help="independently retained terminal journal digest")
     parser.add_argument("--sequence-root-sha256", help="independently retained root decision hash")
     parser.add_argument("--sequence-sha256", help="independently retained final decision hash")
     parser.add_argument("--sequence-predecessor", type=Path, action="append", default=[],
@@ -241,6 +267,8 @@ def main(argv=None):
             absolute(args.packing), args.packing_sha256,
             predecessors=tuple(absolute(path) for path in args.sequence_predecessor),
             root_sha256=args.sequence_root_sha256, final_sha256=args.sequence_sha256,
+            journal=absolute(args.journal) if args.journal is not None else None,
+            journal_sha256=args.journal_sha256,
         )
     except (OSError, ValueError, TypeError, KeyError, ArithmeticError, RuntimeError, AttributeError) as error:
         parser.exit(1, f"{parser.prog}: held: {error}\n")
