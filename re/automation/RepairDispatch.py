@@ -627,7 +627,8 @@ def Dispatch(args):
                     identity = running[task]["id"]
                     attempts[identity] -= 1
                     Publish(repairs / "DispatchState.json", attempts)
-                    Charge(repairs, RecipeRuns(repairs), running[task]["recipes"], -1)
+                    with RunLock(repairs):
+                        Charge(repairs, RecipeRuns(repairs), running[task]["recipes"], -1)
                 del running[task]
 
 
