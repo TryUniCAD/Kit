@@ -24,6 +24,13 @@ authorize writing or establish native acceptance.
 
 ## Verification
 
+A separate Windows process at 2db9739503 exercised a nonempty roster
+using synthetic source observations and a synthetic document. The gate
+admitted one direction rule. The working read added the vector (1, 0, 0)
+and published the terminal index. Suspending the rule invalidated that
+roster and blocked a second publication. A fresh read applied zero rules.
+This checks withdrawal behavior without claiming a real blind evaluation.
+
 A Windows process read the tracked P03 baseline with reader `1a79a30326` and
 resumed both the default and empty-store configurations. All four strict results
 matched, including the document hash and empty hold set. Separate synthetic
