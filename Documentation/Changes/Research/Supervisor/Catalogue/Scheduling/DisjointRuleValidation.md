@@ -51,6 +51,10 @@ Keep the [report and projection history](QualifiedProjectionHistory.md)
 together. The reader checks the completed report against the same exposure
 store before accepting a qualified field.
 
+## Preserve exposure history
+
+Use the [checked SQLite backup](ExposureStoreBackup.md) to retain training membership, reservations, refusals and completed comparisons together. Reconcile later exposures before using a restored copy.
+
 ## Qualification boundary
 
 The gate tracks normalized cases, controller sources, native checkpoints,
