@@ -44,14 +44,14 @@ def require(ok, message):
         raise AssertionError(message)
 
 
-def build(folder, template):
+def build(folder, template, level='disclosed_disjoint'):
     folder.mkdir()
     record = copy.deepcopy(load(template / 'Knowledge.json'))
     record['conditions'] = {'container_version': 4, 'generation': 19000, 'native_class': 'moExtrusion_c', 'schema': [64, 192]}
     train = copy.deepcopy(load(template / 'Training.json'))
     val = copy.deepcopy(train)
     val['role'], val['lineage'] = 'validation', 'independent-validation'
-    val['validation_evidence'] = 'blind'
+    val['validation_evidence'] = level
     remap = {}
     evidence = []
     evidence_paths = {}
@@ -257,14 +257,14 @@ def main():
     require(actual.returncode == 0, 'valid fixture: ' + actual.stdout + actual.stderr)
     current = gate_history(valid / 'store')['versions'][-1]
     require(len(current['credited_repairs']) == 1 and current['acceptance'] == dict(field='validated', feature='not_established', recipe='not_established', document='not_established', product='not_established'), 'acceptance levels or repair credit wrong')
-    require(current['exchange']['knowledge_sha256'] == sha(valid / 'record.json') and current['exchange']['evidence_level'] == 'blind', 'exchange verdict does not pin exact candidate bytes or evidence level')
-    print('complete copied fixture: validated field only, exact-byte exchange verdict')
-    disclosed = out / 'disclosed'
-    build(disclosed, templates[0])
-    val = load(disclosed / 'validation.json'); val['validation_evidence'] = 'disclosed_disjoint'; save(disclosed / 'validation.json', val); repin(disclosed, 'validation')
-    require(run(disclosed).returncode == 0, 'disclosed-disjoint fixture did not validate')
-    require(gate_history(disclosed / 'store')['versions'][-1]['exchange']['evidence_level'] == 'disclosed_disjoint', 'disclosed evidence was mislabeled')
-    print('disclosed-disjoint evidence: explicitly labeled')
+    require(current['exchange']['knowledge_sha256'] == sha(valid / 'record.json') and current['exchange']['evidence_level'] == 'disclosed_disjoint', 'exchange verdict does not pin exact candidate bytes or evidence level')
+    print('complete copied fixture: validated field only, disclosed-disjoint exact-byte exchange verdict')
+    unsealed = out / 'unsealed-blind'
+    build(unsealed, templates[0], 'blind')
+    refused = run(unsealed)
+    require(refused.returncode == 3 and 'missing sealed verifier admission' in refused.stdout,
+            'blind validation without sealed admission must hold: ' + refused.stdout + refused.stderr)
+    print('unsealed blind fixture: held')
     expected_reasons = ['missing validation evaluation', 'empty or invalid roster', 'roster source without a row', 'dropped field control',
                         'implementation:', 'changed evidence or implementation hash', 'evidence:', 'training and validation source overlap',
                         'training and validation lineage overlap', 'missing negative evaluation', 'negative hypothesis was not rejected',

@@ -8,4 +8,4 @@ records readable. Reservations then admitted both deleted identities.
 Compare the active workers' sorted training sets to their frozen counts
 and digests before selecting or verifying new cases. Restore a trusted
 complete store after any discrepancy. See the
-[training inventory procedure](../../../Changes/Research/Supervisor/Catalogue/Scheduling/FrozenTrainingInventory.md).
+[training inventory procedure](../../../Changes/Research/Supervisor/Catalogue/Scheduling/Validation/FrozenTrainingInventory.md).
