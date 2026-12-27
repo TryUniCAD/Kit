@@ -7,6 +7,7 @@ from pathlib import Path
 from QualifiedRead import Candidates,CaseEvidence,CheckFrozen,CheckOwners,Clean,LoadProof,ReadBytes,Require,ROOT,SourceKey,digest
 from CaseEvidence import CompareNative,CaseToken
 from SelectQualified import Shape,Training
+from VerifyRules import OBSERVATION_VERSION,CheckQualification
 
 def pinned(path,expected):
     raw=ReadBytes(path)
@@ -45,6 +46,8 @@ def projectors(stack,root,sdk,worker,rule):
 def run(args,db):
     coverage=pinned(args.coverage,args.coverage_sha256)
     validation=pinned(args.validation,coverage["validation_sha256"])
+    Require(type(validation.get("observation_version")) is int and
+            validation["observation_version"]==OBSERVATION_VERSION==1,"unsupported observation report")
     baseline=coverage["baseline"]
     slots=sorted(validation["qualified"])
     seeds={x["slot"]:x for x in coverage["matched"]}
@@ -76,6 +79,7 @@ def run(args,db):
     seen=set()
     for slot in slots:
         Require(LoadProof(db,baseline,slot)==record,"changed registry")
+        CheckQualification(db,validation,slot)
         item=record["registry"]["rules"][slot]
         worker=item["worker"]
         spec=settings["workers"][worker]
@@ -95,7 +99,7 @@ def run(args,db):
         with ExitStack() as stack:
             project=projectors(stack,root,sdk,worker,rule)
             for evidence in proof["evidence"]:
-                case=CaseEvidence(controls[tuple(evidence["source"])])
+                case=CaseEvidence(controls[tuple(evidence["source"])],provenance=True)
                 Require(used.isdisjoint(case["tokens"]) and CaseToken(case["case"])==evidence["case"]
                     and case["case"]["recipe"]==slot,"overlapping validation")
                 used.update(case["tokens"])
@@ -104,9 +108,12 @@ def run(args,db):
                 owners.append((worker,owner,case["tokens"]))
                 for sample,file in zip(case["samples"],evidence["files"],strict=True):
                     fields=project(sample)
+                    measured=CompareNative(worker,fields,sample["native"],observations=True)
                     Require(sample["build"]==build and sorted(fields)==record["fields"][slot] and
                         file==dict(source=sample["source"],checkpoint=sample["checkpoint"],
-                            native=digest(sample["native"]),fields=fields),"independent replay changed")
+                            native=digest(sample["native"]),fields=fields,measurement=sample["measurement"],
+                            bundle=sample["bundle"],measured=measured,build=sample["build"]),
+                        "independent replay changed")
                     CompareNative(worker,fields,sample["native"])
             for group in groups.values():
                 for row in group:
@@ -141,7 +148,9 @@ def run(args,db):
             and pinned(args.coverage,args.coverage_sha256)==coverage
             and pinned(args.validation,coverage["validation_sha256"])==validation,"changed evidence")
     CheckFrozen(record)
-    for slot in slots:Require(LoadProof(db,baseline,slot)==record,"withdrawn qualification")
+    for slot in slots:
+        Require(LoadProof(db,baseline,slot)==record,"withdrawn qualification")
+        CheckQualification(db,validation,slot)
     for worker,owner,tokens in owners:CheckOwners(db,worker,[(owner,tokens)])
     Clean(ROOT,args.revision)
     summary=dict(revision=args.revision,coverage_sha256=args.coverage_sha256,baseline=baseline,build=build,

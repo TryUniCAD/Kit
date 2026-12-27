@@ -489,6 +489,9 @@ and unqualified rules before interpreting the result.
 After the default supervised run, use [paired field replay](../../Changes/Research/Supervisor/Catalogue/Integration/PairedFieldBatch.md)
 to check every retained training save against the same independently validated
 rules. Preserve the original coverage hash and field receipts together.
+Field replay requires a sealed observation-version 1 validation report and rechecks
+its qualification before replay and before publishing the summary. Regenerate older
+reports with the independent verifier; keep the matching exposure store.
 
 For held rules with no independent cases, [prepare disjoint challenges](../../Changes/Research/Supervisor/Catalogue/Integration/DisjointChallenges.md)
 to check native variation and replay proposed inputs offline. A successful
