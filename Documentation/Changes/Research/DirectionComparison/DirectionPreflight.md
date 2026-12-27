@@ -35,3 +35,5 @@ checkout. Simulated native phases and an inert observer exercised twelve rows
 through the CLI. Disclosure, changed direction, a dropped row, a stop marker
 and missing settlement each held. No actual blind data, admission, CAD
 execution or original-part repair was established.
+
+For submission, keep the same exposure database available to the [verdict publisher](DirectionVerdictReservation.md). Both new and cached evaluations must pass the owner settlement checks.
