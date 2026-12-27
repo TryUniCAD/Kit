@@ -27,6 +27,7 @@ OFFLINE = frozenset({'retained_controls', 'investigate_reader', 'repair_tool', '
 # A frozen rule can be evaluated on retained evidence while the capture for the same gap still waits for its owner.
 RULE = 'offline_rule'
 CAPTURE = frozenset({'executable', 'exposure_held'})
+CLAIM_WORKER = 'gap-progress'
 RERUNS = 3
 # The shared ledger refuses more than 10000 jobs.
 KEPT_JOBS = 8000
@@ -323,12 +324,31 @@ def repeats(ledger, item):
     return row[0] if row else 0
 
 
-def repeat_changed(ledger, items):
+CHANGED_INPUTS = 'selection, ranking, reader or settings changed during the attempt'
+
+
+def stale_reader(ledger, item, row):
+    if (item['decision'] != 'investigate_reader' or row['state'] != 'waiting_evidence'
+            or row['reason'] != 'result invalidated: ' + CHANGED_INPUTS):
+        return False
+    session = ledger.db.execute('SELECT phase, pin, result FROM gap_sessions WHERE job=?', (item['id'],)).fetchone()
+    if not session or session['phase'] not in ('settled', 'published') or not session['result']:
+        return False
+    old = json.loads(session['pin'])
+    expected = dict(job=item['id'], outcome='waiting_evidence', reason=row['reason'], evidence=[])
+    if json.loads(session['result']) != expected or old.get('reader_revision') != item['pins']['reader_revision']:
+        return False
+    return any(old[key] != item['pins'][key + '_sha256'] for key in ('selection', 'ranking'))
+
+
+def repeat_changed(ledger, items, workers):
     """Give a finished attempt a new, bounded one when the evidence it relied on has changed since."""
     changed = False
     for item in items:
-        row = ledger.db.execute("SELECT * FROM jobs WHERE id=? AND state='completed'", (item['id'],)).fetchone()
-        if row is None or repeats(ledger, item) >= RERUNS or intact(ledger, row):
+        row = ledger.db.execute("SELECT * FROM jobs WHERE id=?", (item['id'],)).fetchone()
+        if row is None or repeats(ledger, item) >= RERUNS:
+            continue
+        if not (item["decision"] in workers and stale_reader(ledger, item, row)) and (row['state'] != 'completed' or intact(ledger, row)):
             continue
         ledger.db.execute('INSERT INTO gap_reruns VALUES (?,1,1) ON CONFLICT(base) DO UPDATE SET count=count+1,repeats=repeats+1', (item['base'],))
         changed = True
@@ -397,7 +417,7 @@ def settle(ledger, session, pin, custody, reader=None):
     if result is not None:
         try:
             if json.loads(session['pin']) != pin:
-                raise ValueError('selection, ranking, reader or settings changed during the attempt')
+                raise ValueError(CHANGED_INPUTS)
             ledger.verify_object(pin['selection'])
             ledger.verify_object(pin['ranking'])
             verify_result(result, session['job'])
@@ -420,6 +440,24 @@ def settle(ledger, session, pin, custody, reader=None):
     return custody_error
 
 
+def recover_claims_without_sessions(ledger):
+    rows = ledger.db.execute("""
+        SELECT j.* FROM jobs j
+        JOIN gap_items item ON item.id=j.id
+        LEFT JOIN gap_sessions session ON session.job=j.id
+        WHERE j.state='running' AND j.worker=? AND j.active_attempt IS NOT NULL
+          AND j.kind='gap.' || substr(j.id, 5, 32) || '.' || item.decision
+          AND session.job IS NULL
+        """, (CLAIM_WORKER,)).fetchall()
+    for row in rows:
+        reason = 'interrupted before the gap session was recorded; inspect the attempt before retry'
+        receipt = ledger.revoke(row, 'waiting_evidence')
+        ledger.db.execute("UPDATE jobs SET state='waiting_evidence',parked=1,receipt=?,result=NULL,reason=? WHERE id=?",
+                          (receipt, reason, row['id']))
+        ledger.enqueue_children(row['id'])
+        ledger.event(row['id'], 'gap_claim_recovered', {'reason': reason, 'receipt': receipt})
+
+
 def recover(store, pin, reader=None):
     with ExitStack() as custody, Ledger(store) as ledger:
         rows = ledger.db.execute("SELECT * FROM gap_sessions WHERE phase<>'published'").fetchall()
@@ -436,6 +474,7 @@ def recover(store, pin, reader=None):
                     elif sys.platform != 'win32' and group_running(pid):
                         raise OSError('orphan group remains but its leader identity cannot be verified')
                 settle(ledger, session, pin, custody, reader)
+        recover_claims_without_sessions(ledger)
     return None
 
 
@@ -491,6 +530,13 @@ def status(store, items, workers, stop_marker, busy=None):
                     else:
                         entry['reason'] = f'completed evidence changed again after {RERUNS} repeats; inspect what changes it'
                     blocked.append(entry)
+            elif row and item['decision'] in workers and stale_reader(ledger, item, row):
+                if repeats(ledger, item) < RERUNS:
+                    entry['reason'] = 'ranking changed during reader investigation; the next wake retries it'
+                    repeat = repeat or entry
+                else:
+                    entry['reason'] = f'input changes exhausted {RERUNS} repeats; inspect the ranking'
+                blocked.append(entry)
             elif why:
                 entry['reason'] = why
                 blocked.append(entry)
@@ -614,7 +660,7 @@ def advance(config_path, checkpoint_dir=None):
     if busy or paths['stop_marker'].exists():
         return publish(store, items, cfg['workers'], paths['stop_marker'], busy)
     with Ledger(store) as ledger:
-        changed = repeat_changed(ledger, items)
+        changed = repeat_changed(ledger, items, cfg["workers"])
     if changed:
         items = inputs(config_path)[2]
         with Ledger(store) as ledger:
@@ -637,8 +683,8 @@ def advance(config_path, checkpoint_dir=None):
             if chosen is None:
                 claim = None
             else:
-                ledger.pool('gap-progress', [chosen['kind']])
-                claim = ledger.claim('gap-progress', 'gap-progress')
+                ledger.pool(CLAIM_WORKER, [chosen['kind']])
+                claim = ledger.claim(CLAIM_WORKER, CLAIM_WORKER)
                 if claim['job'] is None:
                     busy = {'condition': 'controller: ' + claim['reason'],
                             'resume': 'wake after controller capacity or job prerequisites change'}
