@@ -3,6 +3,10 @@ from math import isclose
 import os
 from pathlib import Path, PureWindowsPath
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+
+from SelectWriterPhase import ORDER, select
+from VerifyWriterDecisionHistory import verify_history
 
 from PrepareWriterReopenInput import (
     EXPECTATION_LIMIT,
@@ -161,7 +165,29 @@ def process_order(records):
     return reopen[1] < after[0]
 
 
-def prepare_handoff(reopen_input, reopen_input_sha256, candidate_reopen, expectations, expectations_sha256, output, final_control=None):
+def validate_sequence(history, root_sha256, final_sha256, phase_path, phase_pin, reopen_input, reopen_input_sha256, pins, worker_custody):
+    require(set(pins) == set(ORDER) and set(worker_custody) == set(ORDER), "sequence requires six observations and custody pins")
+    args = SimpleNamespace(phase_inputs=str(phase_path.parent), phase_sha256=phase_pin["sha256"],
+                           reopen_input=str(reopen_input), reopen_sha256=reopen_input_sha256,
+                           record=[(role, pins[role]["path"], pins[role]["sha256"]) for role in ORDER])
+    _, actual_phase, actual_pins, actual_custody, requests = select(args, include_evidence=True)
+    require(canonical_json((actual_phase, actual_pins, actual_custody)) ==
+            canonical_json((phase_pin, pins, worker_custody)), "final sequence evidence differs")
+    rows = [{"role": role, "request": requests["ControlAfter" if role == "FinalControl" else role],
+             "record": pins[role], "custody": worker_custody[role]} for role in ORDER]
+    return verify_history(history, root_sha256, final_sha256, phase_pin, rows, requests)
+
+
+def prepare_handoff(
+    reopen_input, reopen_input_sha256, candidate_reopen, expectations, expectations_sha256,
+    output, final_control=None, sequence_path=None, sequence_sha256=None, *,
+    sequence_root=None, sequence_root_sha256=None, sequence_predecessors=(),
+):
+    anchors = (sequence_root, sequence_root_sha256, sequence_path, sequence_sha256)
+    history = ()
+    if any(anchor is not None for anchor in anchors) or sequence_predecessors:
+        require(all(anchors), "sequence history requires independent root and final paths and digests")
+        history = (sequence_root, *sequence_predecessors, sequence_path)
     if os.name != "nt":
         raise ValueError("owner handoff requires the Windows paths used by the observer")
     if exists(output):
@@ -216,6 +242,11 @@ def prepare_handoff(reopen_input, reopen_input_sha256, candidate_reopen, expecta
         pins["FinalControl"] = final_pin
     control_after_reopen = process_order(records)
     worker_custody = verify_workers(records, pins, {**requests, "CandidateReopen": request})
+    sequence_pins = None
+    if history:
+        history_args = (history, sequence_root_sha256, sequence_sha256, phase_path, phase_pin,
+                        reopen_input, reopen_input_sha256, pins, worker_custody)
+        sequence_pins = validate_sequence(*history_args)
     points, initial, edited = expected_profile(custody, expectations, expectations_sha256)
     checks = compare_states(records, points, initial, edited)
     report = {
@@ -232,24 +263,34 @@ def prepare_handoff(reopen_input, reopen_input_sha256, candidate_reopen, expecta
         "numeric_checks": checks,
         "write_verification": {"status": "pending"},
     }
+    if sequence_pins is not None:
+        report["sequence_root_decision"], report["sequence_decision"] = sequence_pins
     with TemporaryDirectory(prefix=".writer-owner-", dir=output.parent) as temp:
         staging = Path(temp) / "handoff"
         staging.mkdir()
         pin = write_artifact(staging, "OwnerHandoff.json", canonical_json(report))
         sync_directory(staging)
+        if sequence_pins is not None:
+            require(validate_sequence(*history_args) == sequence_pins, "sequence evidence changed during publication")
         exclusive_rename(staging, output)
         sync_directory(output.parent)
     return pin
 
 
 def main(argv=None):
-    parser = ArgumentParser(description="Compare five pinned SOLIDWORKS observations offline for owner review")
+    parser = ArgumentParser(description="Compare five or six pinned SOLIDWORKS observations offline for owner review")
     parser.add_argument("--reopen-input", type=Path, required=True)
     parser.add_argument("--reopen-input-sha256", required=True)
     parser.add_argument("--candidate-reopen", nargs=2, metavar=("RECORD", "SHA256"), required=True)
     parser.add_argument("--final-control", nargs=2, metavar=("RECORD", "SHA256"))
     parser.add_argument("--expectations", type=Path, required=True)
     parser.add_argument("--expectations-sha256", required=True)
+    parser.add_argument("--sequence-decision", type=Path)
+    parser.add_argument("--sequence-sha256")
+    parser.add_argument("--sequence-root-decision", type=Path)
+    parser.add_argument("--sequence-root-sha256")
+    parser.add_argument("--sequence-predecessor", type=Path, action="append", default=[],
+                        help="intermediate Decision.json file, in order from root to final")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
@@ -258,6 +299,10 @@ def main(argv=None):
             absolute(args.reopen_input), args.reopen_input_sha256, (absolute(record_path), record_sha256),
             absolute(args.expectations), args.expectations_sha256, absolute(args.output),
             (absolute(args.final_control[0]), args.final_control[1]) if args.final_control else None,
+            absolute(args.sequence_decision) if args.sequence_decision else None, args.sequence_sha256,
+            sequence_root=absolute(args.sequence_root_decision) if args.sequence_root_decision else None,
+            sequence_root_sha256=args.sequence_root_sha256,
+            sequence_predecessors=tuple(absolute(path) for path in args.sequence_predecessor),
         )
     except (OSError, ValueError, TypeError, KeyError, ArithmeticError, RuntimeError) as error:
         parser.exit(1, f"{parser.prog}: held: {error}\n")

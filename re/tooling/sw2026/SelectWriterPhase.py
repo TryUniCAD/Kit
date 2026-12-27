@@ -126,23 +126,26 @@ def select(args, include_evidence=False):
     ]
     if any(left[1] >= right[0] for left, right in zip(intervals, intervals[1:])):
         raise ValueError("process phases are overlapping or out of order")
-    next_role = ORDER[len(entries)] if len(entries) < len(ORDER) else None
-    if next_role == "CandidateReopen" and not args.reopen_input:
-        result = {
+    result = phase_decision(len(entries), requests, reopen_ready=args.reopen_input is not None)
+    return (result, phase_pin, pins, custody_pins, requests) if include_evidence else result
+
+
+def phase_decision(count, requests, *, reopen_ready):
+    completed = list(ORDER[:count])
+    next_role = ORDER[count] if count < len(ORDER) else None
+    if next_role == "CandidateReopen" and not reopen_ready:
+        return {
             "status": "prepare_reopen_input",
-            "completed": list(ORDER[: len(entries)]),
+            "completed": completed,
             "write_verification": "pending",
         }
-        return (result, phase_pin, pins, custody_pins, requests) if include_evidence else result
-    request = requests.get("ControlAfter" if next_role == "FinalControl" else next_role)
-    result = {
+    return {
         "status": "phase_ready" if next_role else "observations_complete_pending_owner_review",
-        "completed": list(ORDER[: len(entries)]),
+        "completed": completed,
         "next_phase": next_role,
-        "request": request,
+        "request": requests.get("ControlAfter" if next_role == "FinalControl" else next_role),
         "write_verification": "pending",
     }
-    return (result, phase_pin, pins, custody_pins, requests) if include_evidence else result
 
 
 def sequence(args):

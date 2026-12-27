@@ -16,6 +16,8 @@ Advance by one requested observation or recheck the same prefix. When the fourth
 
 The selector checks the previous requests, records and worker custody against the independently pinned decision. It repeats selection before exclusive publication. The owner must serialize calls and retain the current digest. Independent output directories can contain competing histories. A stale digest, legacy invocation without these options or a downstream tool that skips the check cannot establish freshness. No decision authorizes capture or establishes write verification.
 
+Use the [anchored history check](WriterDecisionHistoryVerification.md) when handing the final decision to the owner.
+
 ## Process check
 
 Run `python -IB re/tooling/sw2026/CheckWriterPackingEvidence.py --root CHECKOUT` with Python 3.14. The synthetic exercise advanced through all six roles, checked the terminal decision and refused a skipped prefix. It used no native application.
