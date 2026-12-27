@@ -84,6 +84,8 @@ def batch_rows(batch):
                 require(isinstance(row.get("reason"), str), "missing FieldBatch hold reason")
                 result[source] = dict(status=status, slot=slot, reason=row["reason"])
     require(bool(result), "empty FieldBatch source roster")
+    matched = {row["slot"] for row in batch["matched"]}
+    require(all(row["slot"] in matched for row in batch["held"]), "held slot without a matched anchor")
     return result
 
 
@@ -127,7 +129,7 @@ def original_rows(roster, ranking):
         require(staged_name.lower() == source + ".sldprt", "stale ranked path metadata")
         require(part.get("split") in ("discovery", "unregistered", "holdout", "quarantine"),
                 "unknown ranked split metadata")
-    require(all(text(reason) for reason in unavailable.values()), "missing unavailable source reason")
+    require(all(isinstance(reason, str) and reason for reason in unavailable.values()), "missing unavailable source reason")
     ranked = ranking.get("ranked")
     require(isinstance(ranked, list), "missing ranked gap inventory")
     by_source = {source: set() for source in parts}
@@ -139,6 +141,8 @@ def original_rows(roster, ranking):
         sources = gap.get("sources")
         require(isinstance(sources, dict) and sources and sources.keys() <= parts.keys(),
                 "invalid ranked gap sources")
+        usable = sorted(source for source in sources if parts[source]["split"] in ("discovery", "unregistered"))
+        require(gap.get("usable_sources") == usable, "ranked usable sources differ from source splits")
         for source in sources:
             by_source[source].add(gap["gap"])
     for source, part in parts.items():

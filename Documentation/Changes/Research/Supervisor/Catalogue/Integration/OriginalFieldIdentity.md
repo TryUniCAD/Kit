@@ -54,7 +54,8 @@ gap closure, unseen validation, source provenance nor native acceptance.
 
 The `gaps_by_source` index includes only discovery and unregistered parts.
 Every part's gap list must agree with the source membership in the ranked
-groups. A field and a gap sharing a source do not establish that the field
+groups. The usable list must match the splits. Each held slot needs at least
+one matched observation in the batch, as required by the producer. A field and a gap sharing a source do not establish that the field
 resolves the gap. `repair_credit` stays false.
 
 Use an unused report destination supporting hard links. Each input must
@@ -63,7 +64,7 @@ contains original names, source hashes and hold reasons.
 
 ## Verification
 
-A Windows Python 3.14 smoke produced six synthetic reports and rejected 22
+A Windows Python 3.14 smoke produced six synthetic reports and rejected 25
 invalid inputs, including a duplicate gap, a foreign source and missing gap
 membership. The process smoke builds synthetic JSON on disk, invokes the adapter through
 its CLI, and checks output content, exit codes, and absence of publication on
