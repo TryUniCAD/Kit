@@ -8,4 +8,4 @@ Repair or replace the invalid evidence under the existing provenance process;
 the hold does not authorize a new capture. Global exposure holds still apply.
 
 The synthetic offline process smoke is described in
-[retained control preflight holds](../../../Changes/Research/Working/RetainedControlPreflightHolds.md).
+[retained control preflight holds](../../../Changes/Research/Working/Rules/RetainedControlPreflightHolds.md).
