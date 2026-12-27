@@ -36,15 +36,17 @@ def prepare(handoff_path, handoff_sha256, rebuild_path, rebuild_sha256, output):
         raise ValueError("output must be separate from source and evidence directories")
     with TemporaryDirectory(prefix=".writer-packing-", dir=output.parent) as temp:
         scratch = Path(temp)
-        replay = scratch / "owner"
-        prepare_handoff(
-            reopen.parent, handoff["reopen_input"]["sha256"],
-            (pinned_path(observations["CandidateReopen"], "reopen"), observations["CandidateReopen"]["sha256"]),
-            expectations, handoff["independent_expectations"]["sha256"], replay,
-            (pinned_path(observations["FinalControl"], "final control"), observations["FinalControl"]["sha256"]),
-        )
-        if ReadBytes(replay / "OwnerHandoff.json", EXPECTATION_LIMIT) != handoff_raw:
-            raise ValueError("owner comparison replay differs from the pinned handoff")
+        def compare_owner(replay):
+            prepare_handoff(
+                reopen.parent, handoff["reopen_input"]["sha256"],
+                (pinned_path(observations["CandidateReopen"], "reopen"), observations["CandidateReopen"]["sha256"]),
+                expectations, handoff["independent_expectations"]["sha256"], replay,
+                (pinned_path(observations["FinalControl"], "final control"), observations["FinalControl"]["sha256"]),
+            )
+            if ReadBytes(replay / "OwnerHandoff.json", EXPECTATION_LIMIT) != handoff_raw:
+                raise ValueError("owner comparison replay differs from the pinned handoff")
+
+        compare_owner(scratch / "before")
         regenerated = scratch / "rebuild"
         verify(handoff_path, handoff_sha256, regenerated)
         if ReadBytes(regenerated / "RebuildEvidence.json", EXPECTATION_LIMIT) != rebuild_raw:
@@ -57,20 +59,30 @@ def prepare(handoff_path, handoff_sha256, rebuild_path, rebuild_sha256, output):
                 repeated = ReadBytes(regenerated / build["directory"] / filename, limit)
                 if original != repeated or digest(original) != build[key]:
                     raise ValueError(f"retained {build['directory']}/{filename} differs from regeneration")
+        compare_owner(scratch / "after")
         phases = {}
+        starts = {}
+        check_count = 0
         for role, pin in observations.items():
             raw, actual = read_pinned(pinned_path(pin, role), pin["sha256"], RECORD_LIMIT, role)
             if actual != pin:
                 raise ValueError(f"{role} observation pin differs")
             row = read_record(raw)
-            phases[role] = {"observation": pin, "worker_custody": handoff["worker_custody"][role],
+            starts[role] = int(row["oracle_identity"]["started"].removeprefix("windows:"))
+            check_count += sum(handoff["numeric_checks"][role].values())
+            phases[role] = {"observation": pin, "observer_role": row["role"],
+                            "oracle_identity": row["oracle_identity"], "exit": row["exit"], "worker_custody": handoff["worker_custody"][role],
                             "source_sha256": row["source_sha256"], "states": row["states"],
                             "numeric_checks": handoff["numeric_checks"][role]}
+        ordered = sorted(phases, key=starts.__getitem__)
+        if ordered != ["ControlBefore", "EditControl", "CandidateGenerated", "ControlAfter", "CandidateReopen", "FinalControl"]:
+            raise ValueError("the intermediate control must precede the fresh reopen and the final control must follow it")
         result = {
             "schema": "kit.sw2026.owner-measurement-packing-evidence.v1",
             "stage": "packing_held", "owner_handoff": handoff_pin, "rebuild_evidence": rebuild_pin,
             "candidate_sha256": rebuild["builds"][0]["candidate_sha256"],
             "derivative": handoff["derivative"], "phases": phases,
+            "phase_order": ordered, "numeric_checks": check_count,
             "holds": ["legacy packer requires its own five-phase observer result and custody layout; "
                       "six-phase owner evidence is not that attestation"],
             "write_verification": {"status": "pending"},

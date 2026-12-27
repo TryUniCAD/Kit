@@ -12,6 +12,17 @@ for the command inputs. The legacy packer expects a five-phase observer result
 and its own custody layout. The intermediate records this hold and does not
 claim a successful measurement, produce a receipt, or alter the packer.
 
-Verification: the command's help and a synthetic incomplete-evidence refusal
-were exercised as separate Python processes. No CAD application or held-out
-part was used. Full packing and native acceptance remain unverified.
+## Synthetic process exercise
+
+On Windows run `python -IB re/tooling/sw2026/CheckWriterPackingEvidence.py --root .`
+from a checkout with the writer and plain-document fixture available. The exercise
+generates a candidate, supplies synthetic observations in a temporary directory,
+runs both isolated rebuilds and checks that normalization preserves the six
+ordered phases, the numeric check total and the pending verdict. It requires no
+CAD application and must never produce a measurement receipt.
+
+On Python 3.14 the synthetic run retained 278 numeric checks. Changing the final
+worker log during regeneration in a separate process exercise prevented output
+publication. The comparison is repeated after regeneration. These checks do not
+authenticate the observer or exclude changes after the final check. No held-out
+parts or native controls were exercised.

@@ -202,6 +202,11 @@ SHA-256 pins of `OwnerHandoff.json` and `RebuildEvidence.json`, and a fresh outp
 directory outside the inputs and source tree. Use `--handoff`, `--handoff-sha256`,
 `--rebuild`, `--rebuild-sha256`, and `--output` respectively.
 
+The [offline exercise](../../../Changes/Research/Writers/OwnerMeasurement/WriterPackingEvidence.md#synthetic-process-exercise)
+checks the handoff using synthetic worker records. Use `phase_order` for chronology.
+The intermediate control precedes the fresh reopen. A separate final control
+follows it. The report retains the original observer role for each phase.
+
 The command replays the six-phase owner comparison, repeats both isolated guarded
 rebuilds, and compares the retained rebuild files with the repeated output. It
 publishes normalized phase states, observation and worker custody pins, numeric
