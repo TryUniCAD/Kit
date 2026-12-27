@@ -30,12 +30,34 @@ KShapeFields = MappingProxyType(
         "moIntegerParameter_c": (
             NativeField("Base", "dm.moParameter_c.FUN_4c17a330"),
             NativeField("Scalar", "value", "i32"),
-            NativeField("Scalar", "f60", "u8"),
             NativeField(
                 "Branch",
-                "f60",
-                BodyValue=(NativeField("Scalar", "f5c", "i32"),),
-                ModeValue="Nonzero",
+                "",
+                OtherValue=(
+                    NativeField("Scalar", "f60", "u8"),
+                    NativeField(
+                        "Branch",
+                        "f60",
+                        BodyValue=(NativeField("Scalar", "f5c", "i32"),),
+                        ModeValue="Nonzero",
+                    ),
+                ),
+                ModeValue="Expression",
+                ExpressionValue=(
+                    "compare",
+                    ("NotEq",),
+                    (
+                        "BitAnd",
+                        (
+                            "lookup_or",
+                            ("context",),
+                            ("literal", "conditions"),
+                            ("literal", 0),
+                        ),
+                        ("literal", 128),
+                    ),
+                    ("literal", 0),
+                ),
             ),
         ),
         "moSkDimHandleCircularPattCnt_c": (
