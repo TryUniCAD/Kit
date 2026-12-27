@@ -21,6 +21,7 @@ The owner supplies a pinned JSON object with these fields.
 | `exposure`, `exposure_sha256` | Complete GapExposure history and SHA-256 |
 | `snapshot` | Owner snapshot named by that history |
 | `capture_roots`, `archive_roots`, `selections` | Complete history directories and prior selection paths supplied to GapExposure.Gather |
+| `fixture` | Required for actual saves, omitted for simulations. Use the [capture evidence handoff](DirectionCaptureEvidence.md). |
 | `read_roots` | Nonempty list covering prior reader output directories |
 
 Use absolute paths. The owner must attest the history and its scope.
@@ -51,6 +52,10 @@ an omitted external disclosure, authenticate an operator, or turn the
 comparison into a blind verdict. The normal rule gate, family history
 and independent original replay are still required. No runtime, model,
 rule publication or production acceptance is authorized here.
+
+## Collecting the twelve saves
+
+Use the [direction fixture owner](DirectionFixtureOwner.md) for a separately authorized private cohort. Keep its process receipts with the owner. Never mix them into the binder folder.
 
 ## Process checks
 

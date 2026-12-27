@@ -115,18 +115,23 @@ def measured_cases(split, binding, split_path, captures):
     return cases
 
 
-def compare(split_path, split_sha256, frozen_revision, binding_path, binding_sha256, captures, reader, *, before_observe=None):
-    split_path = Capture.checked_path(split_path)
-    captures = Capture.checked_path(captures)
+def checked_reader(reader):
     reader = Capture.checked_path(reader, reserved=False)
-    split, binding = frozen_inputs(split_path, split_sha256, frozen_revision, binding_path, binding_sha256)
-    Capture.require(binding['synthetic'] or before_observe is not None, 'use the one-shot owner check for actual saves')
-    cases = measured_cases(split, binding, split_path, captures)
     Capture.require(Path(os.fsdecode(git(reader, 'rev-parse', '--show-toplevel').strip())) == reader
                     and git(reader, 'rev-parse', 'HEAD').strip().decode('ascii') == READER_REV
                     and not git(reader, 'status', '--porcelain', '--untracked-files=no')
                     and not git(reader, 'status', '--porcelain', '--untracked-files=all', '--ignored=matching', '--', 'src'),
                     'reader source checkout differs from the pinned revision')
+    return reader
+
+
+def compare(split_path, split_sha256, frozen_revision, binding_path, binding_sha256, captures, reader, *, before_observe=None):
+    split_path = Capture.checked_path(split_path)
+    captures = Capture.checked_path(captures)
+    split, binding = frozen_inputs(split_path, split_sha256, frozen_revision, binding_path, binding_sha256)
+    Capture.require(binding['synthetic'] or before_observe is not None, 'use the one-shot owner check for actual saves')
+    cases = measured_cases(split, binding, split_path, captures)
+    reader = checked_reader(reader)
     reader_src = Capture.checked_path(reader / 'src', reserved=False)
     sys.path.insert(0, str(reader_src))
     try:

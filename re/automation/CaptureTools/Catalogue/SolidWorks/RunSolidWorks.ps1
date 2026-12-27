@@ -12,7 +12,7 @@ param(
     [Parameter(Mandatory)] [string]$OutputDirectory,
     [Parameter(Mandatory)] [string]$InteropAssembly,
     [Parameter(Mandatory)] [string]$ExecutablePath,
-    [Parameter(Mandatory)] [ValidateSet('first', 'second', 'annular-restore', 'annular-reopen', 'sketch-identity', 'tangent-author', 'tangent-reopen')] [string]$Phase,
+    [Parameter(Mandatory)] [ValidateSet('first', 'second', 'annular-restore', 'annular-reopen', 'sketch-identity', 'tangent-author', 'tangent-reopen', 'direction-author', 'direction-reopen')] [string]$Phase,
     [switch]$CompileOnly,
     [switch]$Batch,
     [string]$QueueDirectory,
@@ -51,7 +51,8 @@ Add-Type -Path (@((Join-Path $PSScriptRoot '../../SolidWorksAuthoring/SolidWorks
     (Join-Path $PSScriptRoot 'ConfiguredCapture.cs'),
     (Join-Path $PSScriptRoot 'SolidOwner.cs')) + $ProgramSources + @((Join-Path $PSScriptRoot 'Reference/ReferenceBuild.cs'), (Join-Path $PSScriptRoot 'Reference/ReferenceRead.cs'))) -ReferencedAssemblies @($Interop.FullName,$Constants, 'System.Core.dll','System.Numerics.dll', $WebExtensions)
 $Annular = $Phase -in @('annular-restore', 'annular-reopen')
-$Tangent = $Phase -in @('tangent-author', 'tangent-reopen')
+$Direction = $Phase -in @('direction-author', 'direction-reopen')
+$Fixture = $Direction -or $Phase -in @('tangent-author', 'tangent-reopen')
 if ($Annular -and ($Batch -or $QueueDirectory)) {
     throw 'The annular continuation requires its own single-case native phases.'
 }
@@ -59,11 +60,12 @@ if ($Phase -eq 'sketch-identity') {
     if ($Batch -or $QueueDirectory) { throw 'Sketch identity requires its own fresh process.' }
     [SolidWorksCapture]::CheckSketchIdentity($CaseFile)
 }
-elseif ($Tangent) {
-    if ($Batch -or $QueueDirectory) { throw 'Tangent fixture requires separately owned author and reopen processes.' }
-    [void][SolidWorksCapture]::PrepareTangentFilletFixture($CaseFile)
+elseif ($Fixture) {
+    if ($Batch -or $QueueDirectory) { throw 'Fixture requires separately owned author and reopen processes.' }
+    if ($Direction) { [SolidWorksCapture]::CheckDirectionRequest($CaseFile) }
+    else { [void][SolidWorksCapture]::PrepareTangentFilletFixture($CaseFile) }
     if (-not $CompileOnly -and (-not $FixturePython -or -not [IO.Path]::IsPathRooted($FixturePython))) {
-        throw 'Tangent fixture requires its charged owner gate.'
+        throw 'Fixture requires its charged owner gate.'
     }
 }
 elseif ($Annular) { [SolidWorksCapture]::CheckAnnularConfiguration($CaseFile) }
@@ -103,16 +105,30 @@ try {
         $OracleBusy = $true
         throw 'Routine capture requires an idle SOLIDWORKS desktop.'
     }
-    $TangentGate = $null
-    if ($Tangent) {
-        if ($ExistingProcesses.Count -gt 0) { throw 'Tangent fixture requires an idle native desktop.' }
+    $FixtureGate = $null
+    if ($Fixture) {
+        if ($ExistingProcesses.Count -gt 0) {
+            if ($Direction) { $OracleBusy = $true }
+            throw 'Fixture requires an idle native desktop.'
+        }
         $GateScript = Join-Path $Repository 're/automation/InferenceGrid/Authoring/Independent/TangentFixtureDispatch.py'
+        if ($Direction) {
+            $Admission = Get-Content -LiteralPath (Join-Path $Destination 'DirectionAdmission.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+            $ProfilePin = (Get-FileHash -LiteralPath $Admission.profile.config -Algorithm SHA256).Hash
+            if ($ProfilePin -ine $Admission.profile.sha256) { throw 'Direction owner settings changed.' }
+            $Settings = Get-Content -LiteralPath $Admission.profile.config -Raw -Encoding UTF8 | ConvertFrom-Json
+            if ($Settings.direction_python -ine $FixturePython -or
+                (Get-FileHash -LiteralPath $FixturePython -Algorithm SHA256).Hash -ine $Settings.direction_python_sha256) {
+                throw 'Direction owner interpreter changed.'
+            }
+            $GateScript = Join-Path $Repository 're/automation/InferenceGrid/Authoring/Independent/DirectionFixtureDispatch.py'
+        }
         $GateJson = & $FixturePython -I -B $GateScript --phase $Phase --output $Destination --request $CaseFile `
             --executable $Executable.FullName --interop $Interop.FullName
-        if ($LASTEXITCODE -ne 0) { throw 'Tangent fixture owner gate refused the native phase.' }
-        $TangentGate = $GateJson | ConvertFrom-Json
-        if ($TangentGate.status -cne 'charged_owner' -or $TangentGate.phase -cne $Phase) {
-            throw 'Tangent fixture owner gate resolved a different phase or host.'
+        if ($LASTEXITCODE -ne 0) { throw 'Fixture owner gate refused the native phase.' }
+        $FixtureGate = $GateJson | ConvertFrom-Json
+        if ($FixtureGate.status -cne 'charged_owner' -or $FixtureGate.phase -cne $Phase) {
+            throw 'Fixture owner gate resolved a different phase or host.'
         }
     }
     $Native = Start-OwnedSolid -Executable $Executable -Destination $Destination -Phase $Phase
@@ -134,9 +150,13 @@ try {
         if ($Batch) {
             [SolidOwner]::RunBatch($Native, $Executable.FullName, $Repository, $Destination, $CaseFile, $Phase)
         }
-        elseif ($Tangent) {
+        elseif ($Direction) {
+            [SolidOwner]::RunDirectionFixture($Native, $Executable.FullName, $Repository, $Destination, $CaseFile, $Phase, `
+                $FixtureGate.request_sha256, $FixtureGate.author_sha256)
+        }
+        elseif ($Fixture) {
             [SolidOwner]::RunTangentFixture($Native, $Executable.FullName, $Repository, $Destination, $CaseFile, $Phase, `
-                $TangentGate.request_sha256, $TangentGate.author_sha256)
+                $FixtureGate.request_sha256, $FixtureGate.author_sha256)
         }
         else { [SolidOwner]::RunOwned($Native, $Executable.FullName, $Repository, $Destination, $CaseFile, $Phase) }
         $Receipt = Get-Content -LiteralPath (Join-Path $Destination ($Phase + '-native.json')) -Raw | ConvertFrom-Json

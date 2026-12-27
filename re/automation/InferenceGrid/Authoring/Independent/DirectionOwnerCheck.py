@@ -64,6 +64,13 @@ def run(plan, identity):
 
     claimed = set()
 
+    def native_receipts():
+        if not binding['synthetic']:
+            from DirectionFixtureEvidence import verify as check_capture
+            check_capture(request, binding)
+        else:
+            require('fixture' not in request, 'synthetic input cannot claim native custody')
+
     def verify():
         require(not (directory / 'Stop.json').exists() and read() == request, 'stopped or changed')
         require(not target.exists() and os.path.samestat(original, Capture.checked_path(ledger).stat()), 'owner output changed')
@@ -80,6 +87,7 @@ def run(plan, identity):
     verify()
     with closing(sqlite3.connect(ledger.as_uri() + '?mode=rw', uri=True, timeout=1)) as db:
         def before_observe(cases):
+            native_receipts()
             verify()
             reserve(db, history, tokens, identity)
             claimed.update(tokens)
@@ -106,6 +114,7 @@ def run(plan, identity):
         require(frozen_inputs(split_path, split_pin, revision, binding_path, binding_pin) == (split, binding),
                 'changed frozen inputs')
         measured_cases(split, binding, split_path, captures)
+        native_receipts()
         verify()
         reserve(db, history, (), identity, tokens)
         result['owner_request_sha256'] = identity
