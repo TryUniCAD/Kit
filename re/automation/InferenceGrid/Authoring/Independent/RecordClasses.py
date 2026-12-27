@@ -54,14 +54,7 @@ def read(raw):
     if (part.stop or {}).get('reason') == 'no typed walk: unsupported SOLIDWORKS body class moSMAndFPFeatIdPair schema 1':
         try:
             from ManagerPairReplay import diagnose
-            trials = []
-            def trial_walk(raw, manager):
-                result = _walk(raw, manager)
-                trials.append(result)
-                return result
-            evidence = diagnose(raw, trial_walk)
-            evidence['configuration_trial'] = trials[0].configuration_trial
-            part.stop['manager_pair'] = evidence
+            part.stop['manager_pair'] = diagnose(raw, _walk)
         except (*READ_ERRORS, ImportError, RuntimeError) as error:
             part.stop['manager_pair'] = dict(status='held', reason=str(error)[:240])
     return part

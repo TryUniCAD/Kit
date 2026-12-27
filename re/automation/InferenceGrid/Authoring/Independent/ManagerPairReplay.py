@@ -58,4 +58,5 @@ def diagnose(raw, walk):
     return dict(status='diagnostic_only', source_sha256=sha256(raw).hexdigest(),
                 manager_sha256=sha256(data).hexdigest(), manager_end=len(data), pairs=pairs,
                 completed_roots=len(trial.roots), configuration_stop=trial.configuration_stop,
+                configuration_trial=trial.configuration_trial,
                 next_stop=trial.stop, native_acceptance='not_established')
