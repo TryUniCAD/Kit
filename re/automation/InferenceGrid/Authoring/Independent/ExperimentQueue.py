@@ -2,6 +2,7 @@
 """Design controlled saves for gaps that wait for evidence, queue them for the capture registry and return the results. Never captures."""
 import argparse
 from hashlib import sha256
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -83,27 +84,169 @@ def returned(cfg):
     if not paths:
         return {}
     from ReaderStopWorker import NAMES
-    tools, excluded, found = tools_of(chosen), set(json.loads(content(chosen['reserved']))), {}
+    queue = Path(chosen['queue'])
+    registry = Path(chosen['registry']['output'])
+    reserved = content(chosen['reserved'])
+    tools, excluded, found = tools_of(chosen), set(json.loads(reserved)), {}
     for path in paths:
-        raw = content(path)
-        value = json.loads(raw)
-        if value['capture_tools'] == tools and not any(row['recipe'] in excluded or NAMES.search(row['recipe']) for row in value['roster']):
-            found[value['root']] = str(path), sha256(raw).hexdigest()
+        try:
+            raw = content(path)
+            value = json.loads(raw)
+            name = value['request']
+            require(re.fullmatch('[a-f0-9]{64}', name), 'invalid experiment request id')
+            source = queue / 'Requests' / (name + '.json')
+            if not source.exists():
+                source = queue / 'Stale' / source.name
+            request_raw = content(source)
+            request = json.loads(request_raw)
+            require(name == request['id'] == digest({k: v for k, v in request.items() if k != 'id'}),
+                    'experiment request changed')
+            require(request['capture_tools'] == tools and path.name == request['root'][:24] + '.json',
+                    'different tools or return location')
+            if any(row['recipe'] in excluded or NAMES.search(row['recipe']) for row in request['experiments']):
+                continue
+            report = registry / 'Experiments' / source.name
+            status_raw = content(report)
+            status = json.loads(status_raw)
+            require(status['state'] == 'captured' and status['request'] == name and status['capture_tools'] == tools,
+                    'capture no longer current')
+            expected = training_return(request, roster(request, status, registry))
+            require(digest(value) == digest(expected) and content(report) == status_raw
+                    and content(path) == raw and content(source) == request_raw,
+                    'returned training evidence changed')
+            found[request['root']] = str(path), sha256(raw).hexdigest()
+        except (ValueError, KeyError, TypeError, AttributeError, OSError):
+            continue
+    require(content(chosen['reserved']) == reserved, 'reservations changed while checking returned training saves')
     return found
 
 
+# cache only pinned training locations so repeated polling avoids rereading receipts
+@lru_cache(maxsize=512)
+def ReceiptInputs(path, identity, ExpectedHash):
+    with open(path, 'rb') as stream:
+        raw = stream.read(4 * 1024 * 1024 + 1)
+    if len(raw) > 4 * 1024 * 1024:
+        return ('oversize', identity), ()
+    ActualHash = sha256(raw).hexdigest()
+    if ActualHash != ExpectedHash:
+        return ActualHash, ()
+    try:
+        return ActualHash, tuple((Entry['file'], Entry['path']) for Entry in json.loads(raw)['archives'])
+    except (ValueError, KeyError, TypeError):
+        return ActualHash, ()
+
+
+# only training evidence under the configured registry can affect the wake signal
+def EvidenceStamp(Batches, FilePath):
+    try:
+        if not FilePath.is_relative_to(Batches) or FilePath.resolve(strict=True) != FilePath or not FilePath.is_file():
+            return None
+        Details = FilePath.stat()
+        return (Details.st_dev, Details.st_ino, Details.st_size, Details.st_mtime_ns, Details.st_ctime_ns)
+    except (OSError, RuntimeError, ValueError):
+        return None
+
+
+# detect changes to the same saves that roster verification consumes without opening their contents
+def TrainingStamps(Registry, Recipe, Training, Locations):
+    Batches = Registry / 'Batches'
+    Archives = {state_of(Path(Label).stem.removeprefix(Recipe + '-solidworks-')): (Label, Path(Location))
+                for Label, Location in Locations}
+    Stamps = []
+    for Entry in Training['saves']:
+        Label, Source = Archives[state_of(Entry['save'])]
+        if Source.name == Label and Source.is_absolute():
+            Stamps.append((EvidenceStamp(Batches, Source), EvidenceStamp(Batches, Source.with_name('measurements.json'))))
+    return Stamps
+
+
+# a drained supervisor must revisit returns when any training dependency changes
 def signal(cfg):
-    """A digest that changes when the registry reports on a request, so a drained supervisor wakes."""
+    """Wake on changes to current reports, returns, requests and training evidence."""
     chosen = settings(cfg)
     if chosen is None:
         return None
-    rows = []
-    for path in sorted((Path(chosen['registry']['output']) / 'Experiments').glob('*.json')):
+
+    def bounded(root, *parts):
+        path = root.joinpath(*parts)
         try:
-            rows.append([path.name, sha256(content(path)).hexdigest()])
-        except OSError:
-            rows.append([path.name, None])
-    return digest(rows)
+            if path.resolve() != path or not path.is_file():
+                return None
+            with path.open('rb') as stream:
+                raw = stream.read(4 * 1024 * 1024 + 1)
+            if len(raw) > 4 * 1024 * 1024:
+                info = path.stat()
+                return ('oversize', info.st_size, info.st_mtime_ns)
+            return raw
+        except (OSError, RuntimeError):
+            return None
+
+    def files(root, folder):
+        directory = root / folder
+        try:
+            if directory.resolve() != directory:
+                return [[folder, None]]
+        except (OSError, RuntimeError):
+            return [[folder, None]]
+        rows = []
+        for path in sorted(directory.glob('*.json')):
+            raw = bounded(root, folder, path.name)
+            rows.append([path.name, sha256(raw).hexdigest() if isinstance(raw, bytes) else raw])
+        return rows
+
+    queue = Path(chosen['queue']).resolve()
+    registry = Path(chosen['registry']['output']).resolve()
+    from ReaderStopWorker import NAMES
+    Reservations = content(chosen['reserved'])
+    Excluded = set(json.loads(Reservations))
+    rows = files(registry, 'Experiments')
+    returns = files(queue, 'Returned')
+    dependencies = []
+    for filename, _ in rows:
+        name = Path(filename).stem
+        if not re.fullmatch('[a-f0-9]{64}', name) or filename != name + '.json':
+            continue
+        active = bounded(queue, 'Requests', filename)
+        stale = bounded(queue, 'Stale', filename)
+        dependencies.append([name, sha256(active).hexdigest() if isinstance(active, bytes) else active,
+                             sha256(stale).hexdigest() if isinstance(stale, bytes) else stale])
+        raw = active if active is not None else stale
+        report_raw = bounded(registry, 'Experiments', filename)
+        if not isinstance(raw, bytes) or not isinstance(report_raw, bytes):
+            continue
+        try:
+            request, report = json.loads(raw), json.loads(report_raw)
+            if (request['id'] != name or digest({k: v for k, v in request.items() if k != 'id'}) != name
+                    or report['request'] != name or report['state'] != 'captured'):
+                continue
+            for experiment in request['experiments']:
+                recipe = experiment['recipe']
+                if not isinstance(recipe, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._+-]{0,127}', recipe):
+                    continue
+                if recipe in Excluded or NAMES.search(recipe):
+                    continue
+                role = recipe + '-training'
+                if role not in report['roles']:
+                    continue
+                path = registry / 'Captures' / ('experiment-' + name[:24]) / (role + '.json')
+                try:
+                    if path.resolve() != path or not path.is_file():
+                        raise OSError('receipt is not a regular file in the capture folder')
+                    stat = path.stat()
+                    identity = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+                    receipt, Locations = ReceiptInputs(str(path), identity, report['roles'][role].get('receipt_sha256'))
+                    after = path.stat()
+                    if (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns) != identity:
+                        receipt = None
+                except (OSError, RuntimeError):
+                    receipt = None
+                dependencies.append([name, role, receipt])
+                if isinstance(receipt, str) and Locations:
+                    dependencies.append(TrainingStamps(registry, recipe, experiment['training'], Locations))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return digest([rows, returns, sha256(Reservations).hexdigest(), dependencies])
 
 
 def root_of(identity):
@@ -291,6 +434,11 @@ def pins_of(chosen):
     return {'capture_tools': tools_of(chosen), 'designer_sha256': sha256(content(__file__)).hexdigest(), 'reserved_sha256': sha256(content(chosen['reserved'])).hexdigest()}
 
 
+def training_return(request, rows):
+    return {'root': request['root'], 'gap': request['gap'], 'request': request['id'],
+            'capture_tools': request['capture_tools'], 'training_only': True, 'qualification': False, 'roster': rows}
+
+
 def collect(cfg):
     """Turn verified registry results into a training roster for the exact gap state that asked for them."""
     from GapProgress import atomic
@@ -301,7 +449,7 @@ def collect(cfg):
     back, pins = returned(cfg), pins_of(chosen)
     for name, request in records(queue / 'Requests').items():
         path = registry / 'Experiments' / (name + '.json')
-        if request['root'] in back:
+        if request['root'] in back and json.loads(pinned(*back[request['root']]))['request'] == name:
             outcomes[name] = 'returned', 'the verified training saves are part of the gap record'
             continue
         if any(request[k] != v for k, v in pins.items()):
@@ -316,13 +464,14 @@ def collect(cfg):
                 outcomes[name] = ('queued' if status['state'] == 'pending' else 'result_refused'), 'registry: ' + status['reason']
                 continue
             require(status['request'] == name, 'the registry report belongs to another request')
+            require(status['capture_tools'] == request['capture_tools'], 'registry reports other capture tools')
             rows = roster(request, status, registry)
         except (ValueError, KeyError, TypeError, AttributeError, FileNotFoundError) as error:
             outcomes[name] = 'result_refused', (str(error) if isinstance(error, (Refused, FileNotFoundError)) else 'malformed registry result: ' + repr(error))[:600]
             continue
         (queue / 'Returned').mkdir(parents=True, exist_ok=True)
         atomic(queue / 'Returned' / (request['root'][:24] + '.json'),
-               {'root': request['root'], 'gap': request['gap'], 'request': name, 'capture_tools': request['capture_tools'], 'training_only': True, 'qualification': False, 'roster': rows})
+               training_return(request, rows))
         outcomes[name] = 'returned', 'the verified training saves are part of the gap record'
     return outcomes
 

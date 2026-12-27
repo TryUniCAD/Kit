@@ -273,6 +273,32 @@ def outdated(base, args):
     return 'another reader, other evidence and a new reservation each withdrew the old request'
 
 
+# a stable receipt alone cannot establish that the referenced training evidence survived
+def CheckWakeFiles(Config, Archive, Receipt, Opened):
+    Before = ExperimentQueue.signal(Config)
+    for Target in (Archive, Archive.with_name("measurements.json")):
+        Original = Target.read_bytes()
+        Target.write_bytes(Original + b" ")
+        Changed = ExperimentQueue.signal(Config)
+        require(Changed != Before, f"edited {Target.name} did not wake the supervisor")
+        Target.unlink()
+        Missing = ExperimentQueue.signal(Config)
+        require(Missing not in (Before, Changed), f"missing {Target.name} did not wake the supervisor")
+        Target.write_bytes(Original)
+        Before = ExperimentQueue.signal(Config)
+        require(Before != Missing and ExperimentQueue.signal(Config) == Before, "restored evidence failed to settle")
+    ReservedPath = Path(Config["experiments"]["reserved"])
+    Original = ReservedPath.read_bytes()
+    write(ReservedPath, [*read(ReservedPath), Receipt.stem.removesuffix("-training")])
+    ExperimentQueue.ReceiptInputs.cache_clear()
+    StartIndex = len(Opened)
+    require(ExperimentQueue.signal(Config) != Before, "reservation did not wake the supervisor")
+    require(str(Receipt.resolve()).lower() not in Opened[StartIndex:], "a newly reserved receipt was opened")
+    ReservedPath.write_bytes(Original)
+    require(ExperimentQueue.signal(Config) == Before, "lifting the reservation did not restore the wake signal")
+
+
+# returned evidence should remain usable only while registry and training inputs agree
 def returned(root, args, ok):
     config = fixture(root, args)
     drain(config)
@@ -395,6 +421,31 @@ def returned(root, args, ok):
 
     path = next((root / 'queue/Returned').glob('*.json'))
     raw = path.read_bytes()
+    CheckWakeFiles(read(config), edited, receipt_path, opened)
+    before = ExperimentQueue.signal(read(config))
+    require(ExperimentQueue.signal(read(config)) == before, 'an unchanged training return caused another wake')
+    for dependency in (unchanged, receipt_path):
+        saved_dependency = dependency.read_bytes()
+        dependency.write_bytes(saved_dependency + b' ')
+        require(ExperimentQueue.signal(read(config)) != before, f'an edited {dependency.name} did not wake the supervisor')
+        dependency.unlink()
+        require(ExperimentQueue.signal(read(config)) != before, f'a missing {dependency.name} did not wake the supervisor')
+        dependency.write_bytes(saved_dependency)
+        require(ExperimentQueue.signal(read(config)) == before, f'a restored {dependency.name} did not restore the signal')
+    require(not reserved & set(opened), 'the wake check opened a reserved save')
+    ok('changed and missing requests or training receipts wake the supervisor; repeated checks stay stable')
+    for change in (dict(qualification=True), dict(training_only=False), dict(gap='0' * 16),
+                   dict(request='1' * 64), dict(roster=read(path)['roster'][1:])):
+        write(path, dict(json.loads(raw), **change))
+        require(not ExperimentQueue.returned(read(config)), 'a substituted training return stayed with the gap')
+        require(ExperimentQueue.signal(read(config)) != before, 'a substituted return did not wake the supervisor')
+    path.write_bytes(raw)
+    write(status, dict(read(status), state='withdrawn'))
+    require(not ExperimentQueue.returned(read(config)), 'a withdrawn registry report stayed with the gap')
+    status.write_bytes(saved[status])
+    require(list(ExperimentQueue.returned(read(config))) == [body['root']], 'the restored report was not read')
+    require(not reserved & set(opened), 'a reserved save was opened during recheck')
+    ok('substituted rosters and a withdrawn registry report invalidated the return')
     write(path, dict(read(path), capture_tools='f' * 40))
     require(not ExperimentQueue.returned(read(config)), 'saves of other capture tools stayed with the gap')
     path.write_bytes(raw)

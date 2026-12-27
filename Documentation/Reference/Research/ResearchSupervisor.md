@@ -826,3 +826,5 @@ reader and Python checker. Inspect SweepCompatibility.jsonl in the repair
 scratch directory for channel evidence. A failed comparison blocks the
 repair. A pass still requires the regular retained replay and native
 qualification. See [recovery evidence](../../Changes/Research/ProjectionRecovery/RecoveryEvidence.md).
+
+The [training return wake signal](../../Changes/Research/Working/Offline/Experiments/TrainingReturnWake.md) also watches the current request and training receipts. The full custody check still runs before reuse.

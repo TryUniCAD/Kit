@@ -83,3 +83,5 @@ remaining integer needs a third recipe. No SOLIDWORKS process was started.
 - Nothing evaluates the reserved cases yet.
 - `RegistryQualification.py` exits when it has no work left. Someone must start it
   again after a request arrives.
+
+See [training return custody](Experiments/TrainingReturnCustody.md) for reuse after publication.
