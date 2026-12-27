@@ -45,6 +45,7 @@ def run_sequence(phase_inputs, phase_sha256, output, execute, *, journal=False):
     output.mkdir()
     history = []
     worker_files = []
+    worker_logs = []
     journal_pins = []
     dispatches = []
     if journal:
@@ -71,6 +72,12 @@ def run_sequence(phase_inputs, phase_sha256, output, execute, *, journal=False):
     def check_history():
         for path, digest in worker_files:
             read_pinned(path, digest, EXPECTATION_LIMIT, "worker custody")
+        for pin in worker_logs:
+            log = Path(pin["path"])
+            check_directories(log)
+            current = {"path": str(log), **content_pin(ReadBytes(log, RECORD_LIMIT))}
+            if current != pin:
+                raise ValueError("retained worker log changed")
         for pin in history:
             _, current = read_pinned(Path(pin["path"]), pin["sha256"], EXPECTATION_LIMIT, "retained decision")
             if current != pin:
@@ -158,6 +165,7 @@ def run_sequence(phase_inputs, phase_sha256, output, execute, *, journal=False):
             log_pin = {"path": str(log_path), **content_pin(ReadBytes(log_path, RECORD_LIMIT))}
             if log_pin["sha256"] != custody["worker_log_sha256"]:
                 raise ValueError("worker log changed after observation acceptance")
+            worker_logs.append(log_pin)
             dispatches.append(publish_event(
                 f"{ordinal:02d}-Completed.json", "dispatch_completed",
                 ordinal=ordinal, role=role, start=start_pin, completed_utc=completed_utc,

@@ -65,3 +65,7 @@ after the second worker wrote its synthetic files left one complete dispatch and
 one unmatched start. The runner refused to reuse that directory. A wrong record
 digest, an altered worker log, and an altered start each prevented completion.
 A fresh attempt completed with a distinct ID.
+
+## Log continuity
+
+The journal rechecks the length and digest of each earlier worker log with the retained history. Successful workers can leave an empty log. The process exercise replaces the first log during the second and sixth callbacks. Both changes prevent terminal publication, and a fresh sequence with unchanged empty logs completes.
