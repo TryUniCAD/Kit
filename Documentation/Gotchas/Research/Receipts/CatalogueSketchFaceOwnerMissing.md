@@ -12,7 +12,7 @@ Keep the typed selection provisional and the native face-owner status
 unestablished. A source-bound native semantic receipt that records both the
 sketch support face's `GetFeature` result and the relevant feature identities
 could support a separate comparison. The existing
-[`SolidWorksSemantics.Support`](../../../re/automation/NativeAcceptance/SolidWorksSemantics.py)
+[`SolidWorksSemantics.Support`](../../../../re/automation/NativeAcceptance/SolidWorksSemantics.py)
 collector contains that query, but the catalogue receipt inspected here does not
 contain its result. Do not start a native session solely to fill this gap
 without the applicable capture authorization.

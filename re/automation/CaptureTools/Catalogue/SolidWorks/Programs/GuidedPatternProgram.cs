@@ -52,7 +52,7 @@ public sealed partial class SolidWorksCapture
             var Edge=ReferenceEdge(Document,new[]{0.0,0.0,.010},new[]{.040,0.0,.010});
             var Start=(double[])NativeCast<IVertex>(Edge.GetStartVertex()).GetPoint();
             Document.ClearSelection2(true); ReferenceSelect(Document,Edge,false,1); Check(Source.Select2(true,4),"Select curve pattern source feature");
-            var Data=Document.FeatureManager.CreateDefinition(103) as ICurveDrivenPatternFeatureData; Check(Data!=null,"Create curve pattern definition");
+            var Data=NativeAs<ICurveDrivenPatternFeatureData>(Document.FeatureManager.CreateDefinition(103)); Check(Data!=null,"Create curve pattern definition");
             Data.D1InstanceCount=3; Data.D1IsEqualSpaced=false; Data.D1Spacing=.015; Data.D1ReverseDirection=Start[0]>.020;
             Data.D1CurveMethod=0; Data.D1AlignmentMethod=1; Data.Dir2Specified=false; Data.D2InstanceCount=1;
             Data.GeometryPattern=false; Data.BodyPattern=false; Data.VarySketch=false;
@@ -67,7 +67,7 @@ public sealed partial class SolidWorksCapture
             }
             var Locations=EndSketch(Document,Sketch,"PatternLocations"); Document.ClearSelection2(true);
             Check(Source.Select2(false,4) && Locations.Select2(true,64),"Select sketch pattern source and locations");
-            var Data=Document.FeatureManager.CreateDefinition(104) as ISketchPatternFeatureData; Check(Data!=null,"Create sketch pattern definition");
+            var Data=NativeAs<ISketchPatternFeatureData>(Document.FeatureManager.CreateDefinition(104)); Check(Data!=null,"Create sketch pattern definition");
             Data.UseCentroid=true; Data.GeometryPattern=false; Data.BodyPattern=false;
             Created=Document.FeatureManager.CreateFeature(Data) as IFeature;
             if(Created==null) throw new InvalidOperationException("Create typed sketch pattern");
@@ -79,7 +79,7 @@ public sealed partial class SolidWorksCapture
             Document.ClearSelection2(true); ReferenceSelect(Document,ReferenceVertex(Document,0,0,0),false,1); ReferenceSelect(Document,XEdge,true,2); ReferenceSelect(Document,ZEdge,true,8);
             var Csys=Document.FeatureManager.InsertCoordinateSystem(XFlip,false,ZFlip); Check(Csys!=null && Csys.GetTypeName2()=="CoordSys","Create pattern coordinate system"); Csys.Name="PatternCoordinateSystem";
             Document.ClearSelection2(true); Check(Source.Select2(false,4) && Csys.Select2(true,16),"Select table pattern source and coordinate system");
-            var Data=Document.FeatureManager.CreateDefinition(106) as ITablePatternFeatureData; Check(Data!=null,"Create table pattern definition");
+            var Data=NativeAs<ITablePatternFeatureData>(Document.FeatureManager.CreateDefinition(106)); Check(Data!=null,"Create table pattern definition");
             Data.UseCentroid=true; Data.PointArray=new[]{.015,.005,0.0,.025,.010,0.0}; Data.GeometryPattern=false;
             Created=Document.FeatureManager.CreateFeature(Data) as IFeature;
             if(Created==null) throw new InvalidOperationException("Create typed table pattern");
@@ -100,14 +100,14 @@ public sealed partial class SolidWorksCapture
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
         string Method=TextValue(MapValue(Program["operation"]),"method"); var Owner=GuidedPatternOwner(Tree,"GuidedPatternFeature",Feature=>Feature.GetTypeName2()==(Method=="curve"?"CurvePattern":Method=="sketch"?"SketchPattern":"TablePattern")); var Seed=GuidedPatternOwner(Tree,"PatternSeedFeature",Feature=>Feature.GetDefinition() is IExtrudeFeatureData2);
         var SeedProfile=GuidedPatternOwner(Tree,"PatternSeedProfile",Feature=>Feature.GetSpecificFeature2() is ISketch); var SeedSketch=NativeCast<ISketch>(SeedProfile.GetSpecificFeature2());
-        var SeedData=Seed.GetDefinition() as IExtrudeFeatureData2; Check(SeedData!=null && SeedData.AccessSelections(Document,null),"Access patterned seed feature");
+        var SeedData=NativeAs<IExtrudeFeatureData2>(Seed.GetDefinition()); Check(SeedData!=null && SeedData.AccessSelections(Document,null),"Access patterned seed feature");
         try { Reading["pattern_seed"]=Row("type",Seed.GetTypeName2()=="ICE"?Seed.GetTypeName():Seed.GetTypeName2(),"depth_m",SeedData.GetDepth(true),"end_condition",SeedData.GetEndCondition(true),
             "profile_fully_defined",SeedSketch.GetConstrainedStatus()==3,"profile",Array(SeedSketch.GetSketchSegments()).Select(RelationEntity).ToArray()); }
         finally { SeedData.ReleaseSelectionAccess(); }
         if(Method=="curve") {
-            var Data=Owner.GetDefinition() as ICurveDrivenPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access curve pattern sources");
+            var Data=NativeAs<ICurveDrivenPatternFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access curve pattern sources");
             try {
-                var Edge=Data.D1Direction as IEdge; Check(Edge!=null,"Curve pattern direction edge missing"); var Sources=Array(Data.PatternFeatureArray).Cast<IFeature>().ToArray();
+                var Edge=NativeAs<IEdge>(Data.D1Direction); Check(Edge!=null,"Curve pattern direction edge missing"); var Sources=Array(Data.PatternFeatureArray).Cast<IFeature>().ToArray();
                 var Exact=ReferenceEdge(Document,new[]{0.0,0.0,.010},new[]{.040,0.0,.010});
                 Reading["pattern"]=Row("kind","curve","source_equalities",Sources.Select(Item=>app.IsSame(Item,Seed)).ToArray(),"source_count",Data.GetPatternFeatureCount(),
                     "edge_equality",app.IsSame(Edge,Exact),"edge_endpoints_mm",FilletEndpoints(Edge).Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray(),
@@ -116,9 +116,9 @@ public sealed partial class SolidWorksCapture
             } finally { Data.ReleaseSelectionAccess(); }
         } else if(Method=="sketch") {
             var Locations=GuidedPatternOwner(Tree,"PatternLocations",Feature=>Feature.GetSpecificFeature2() is ISketch); var Sketch=NativeCast<ISketch>(Locations.GetSpecificFeature2());
-            var Data=Owner.GetDefinition() as ISketchPatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access sketch pattern sources");
+            var Data=NativeAs<ISketchPatternFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access sketch pattern sources");
             try {
-                var Sources=Array(Data.PatternFeatureArray).Cast<IFeature>().ToArray(); int SupportType=0; var Face=Sketch.GetReferenceEntity(ref SupportType) as IFace2;
+                var Sources=Array(Data.PatternFeatureArray).Cast<IFeature>().ToArray(); int SupportType=0; var Face=NativeAs<IFace2>(Sketch.GetReferenceEntity(ref SupportType));
                 Check(Face!=null,"Pattern locations support missing"); var Block=GuidedPatternOwner(Tree,"SeedFeature",Feature=>Feature.GetDefinition() is IExtrudeFeatureData2);
                 Reading["pattern"]=Row("kind","sketch","source_equalities",Sources.Select(Item=>app.IsSame(Item,Seed)).ToArray(),"source_count",Data.GetPatternFeatureCount(),
                     "sketch_equalities",new[]{app.IsSame(Data.Sketch,Locations),app.IsSame(Data.Sketch,Sketch)},"centroid",Data.UseCentroid,"geometry_pattern",Data.GeometryPattern,"body_pattern",Data.BodyPattern,
@@ -126,10 +126,10 @@ public sealed partial class SolidWorksCapture
                     "support",Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,"plane_params_m",NativeCast<ISurface>(Face.GetSurface()).PlaneParams,"owner_equality",app.IsSame(Face.GetFeature(),Block)));
             } finally { Data.ReleaseSelectionAccess(); }
         } else {
-            var Csys=GuidedPatternOwner(Tree,"PatternCoordinateSystem",Feature=>Feature.GetDefinition() is ICoordinateSystemFeatureData); var CsysData=Csys.GetDefinition() as ICoordinateSystemFeatureData;
+            var Csys=GuidedPatternOwner(Tree,"PatternCoordinateSystem",Feature=>Feature.GetDefinition() is ICoordinateSystemFeatureData); var CsysData=NativeAs<ICoordinateSystemFeatureData>(Csys.GetDefinition());
             Check(CsysData!=null && CsysData.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access pattern coordinate system"); Dictionary<string,object> Frame;
             try { Frame=ReferenceTransform(CsysData.Transform); } finally { CsysData.ReleaseSelectionAccess(); }
-            var Data=Owner.GetDefinition() as ITablePatternFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access table pattern sources");
+            var Data=NativeAs<ITablePatternFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access table pattern sources");
             try {
                 var Sources=Array(Data.PatternFeatureArray).Cast<IFeature>().ToArray();
                 Reading["pattern"]=Row("kind","table","source_equalities",Sources.Select(Item=>app.IsSame(Item,Seed)).ToArray(),"source_count",Data.GetPatternFeatureCount(),

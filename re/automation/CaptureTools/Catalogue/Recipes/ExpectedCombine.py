@@ -8,7 +8,7 @@
 
 
 def ExpectedCombine(case):
-    method = case["options"]["program"]["operation"]["method"]
+    method = ("add", "subtract", "common")[int(case["options"]["program"]["operation"]["operation_code"])]
     left, right = {"add": (0, 60), "subtract": (0, 20), "common": (20, 40)}[method]
     return {"body_count": 1, "volume_mm3": (right-left)*20*10,
             "center_of_mass_mm": [(left+right)/2, 10, 5],

@@ -26,7 +26,7 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null
             && TextValue(Program,"recipe_sha256")== (Instances?"5d5e13e0f2fd9bc9f010989ded7473b9c1fe6ef5dc7bf1b368ddf5d21b73791e":"6d18b17862b1aead39a0a4a8e7b32663aeb9c31c116baba8264d59e377a360af")
-            && Profile.Count==3 && TextValue(Profile,"kind")=="block_rectangle" && NumberValue(Profile,"width_mm")==10 && NumberValue(Profile,"height_mm")==5
+            && Profile.Count==3 && TextValue(Profile,"kind")=="block_rectangle" && NumberValue(Profile,"width_mm").Equals(10) && NumberValue(Profile,"height_mm").Equals(5)
             && Op.Count==4 && TextValue(Op,"kind")=="sketch_block" && TextValue(Op,"mode")== (Instances?"instances":"definition")
             && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="Tab" && MapValue(Program["bindings"]).Count==0
             && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid sketch block contract");
@@ -40,7 +40,7 @@ public sealed partial class SolidWorksCapture
         var AtOrigin=new[]{0.0,0.0,0.0};
         var Origin=NativeCast<MathPoint>(math.CreatePoint(AtOrigin));
         var Definition=RunSketchCommand(Document,Edges,"MakeSketchBlockFromSelected",()=>Manager.MakeSketchBlockFromSelected(Origin),
-            Result=>Result!=null,(object)AtOrigin);
+            Result=>Result!=null,new object[]{AtOrigin});
         var Definitions=Array(Manager.GetSketchBlockDefinitions());
         Check(Definitions.Length==1 && Manager.GetSketchBlockDefinitionCount()==1 && app.IsSame(Definitions[0],Definition)==1
             && Definition.GetFeature()!=null,"Expected one native block definition before insertion");
@@ -61,9 +61,7 @@ public sealed partial class SolidWorksCapture
         var Instance=RunSketchCommand(Document,"InsertSketchBlockInstance",
             ()=>Document.SketchManager.InsertSketchBlockInstance(Definition,Position,1,0),
             Result=>Result!=null,null,Definition.GetFeature().Name,Position.ArrayData,1.0,0.0);
-        Check(Instance.Select(false,null),"Select inserted block instance "+Instance.Name);
-        Document.SketchAddConstraints("sgFIXED");
-        Document.ClearSelection2(true);
+        FixSketchBlock(Document,NativeCast<ISketch>(Document.SketchManager.ActiveSketch),Instance);
     }
 
     Dictionary<string,object> SketchBlockMeasure(IModelDoc2 Document,string Label)
@@ -81,7 +79,7 @@ public sealed partial class SolidWorksCapture
         Check(Instances.Length==Definition.GetInstanceCount() && Instances.Length==HostSketch.GetSketchBlockInstanceCount(),"Block instance roster differs");
         Reading["block"]=Row("name",Definition.GetFeature().Name,"type",Definition.GetFeature().GetTypeName2(),"linked",Definition.LinkToFile,
             "insertion_point_mm",Scale((double[])Definition.InsertionPoint.ArrayData,1000),"line_count",Definition.GetLineCount(),
-            "segments",Segments.Select(Segment=> { var Line=Segment as ISketchLine; Check(Line!=null,"Block definition must contain only lines");
+            "segments",Segments.Select(Segment=> { var Line=NativeAs<ISketchLine>(Segment); Check(Line!=null,"Block definition must contain only lines");
                 return Row("construction",Segment.ConstructionGeometry,"start_mm",RelationPosition(HostSketch,V(Line.IGetStartPoint2())),"end_mm",RelationPosition(HostSketch,V(Line.IGetEndPoint2()))); }).ToArray(),
             "instances",Instances.Select(Instance=> { var Position=(double[])Instance.InstancePosition.ArrayData; var TransformValue=Instance.BlockToSketchTransform;
                 Check(TransformValue!=null,"Block instance transform missing");

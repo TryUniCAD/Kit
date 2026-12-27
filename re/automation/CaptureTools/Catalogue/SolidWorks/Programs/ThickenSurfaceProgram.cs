@@ -26,14 +26,14 @@ public sealed partial class SolidWorksCapture
         Check(Distance>=2 && Distance<=3 && Program["schema"] is int && (int)Program["schema"]==1
             && TextValue(Program,"recipe_sha256")=="c161cbde6f9d65d0174863b9fde679ecc3d15f945ca7b450c31299b1ddceca5c"
             && Seed.Count==2 && TextValue(Seed,"kind")=="surface" && TextValue(Seed,"source_sha256")=="f9c04e866725bb469511ba3d2648f66933e3c07590ee8d0a96124d2d32f2a164"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==4 && TextValue(Op,"kind")=="thicken_surface" && NumberValue(Op,"thickness_mm")==Distance
+            && Profile.Count==3 && TextValue(Profile,"kind")=="rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
+            && Op.Count==4 && TextValue(Op,"kind")=="thicken_surface" && NumberValue(Op,"thickness_mm").Equals(Distance)
             && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="ThickenFeature"
             && Bindings.Count==1 && Binding.Count==2 && TextValue(Binding,"owner")=="ThickenFeature" && TextValue(Binding,"field")=="surface.thickness","Invalid thicken surface contract");
         if(!Complete) return;
         var Edits=Array(Program["edits"]); Check(Edits.Length==1 && Array(Program["variants"]).Length==0,"Invalid thicken surface edit roster");
         var Edit=MapValue(Edits[0]); double Other=NumberValue(Edit,"value"); var Params=MapValue(Edit["parameters"]);
-        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="thickness_mm" && Params.Count==1 && NumberValue(Params,"thickness_mm")==Other && Other>=2 && Other<=3 && Other!=Distance,"Invalid thicken surface distance edit");
+        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="thickness_mm" && Params.Count==1 && NumberValue(Params,"thickness_mm").Equals(Other) && Other>=2 && Other<=3 && !Other.Equals(Distance),"Invalid thicken surface distance edit");
         CheckThickenSurfaceProgram(MapValue(Edit["program"]),Other,false);
     }
     static void CheckThickenSurfaceCase(Dictionary<string,object> Case)
@@ -81,9 +81,9 @@ public sealed partial class SolidWorksCapture
         var Seed=Tree.Single(Feature=>Feature.Name=="SeedSurface"); var Owner=Tree.Single(Feature=>Feature.Name=="ThickenFeature");
         var Profile=Tree.Single(Feature=>Feature.Name=="SeedProfile"); var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
         Reading["seed_profile"]=Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray());
-        var Data=Owner.GetDefinition() as IThickenFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access thicken source");
+        var Data=NativeAs<IThickenFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access thicken source");
         try {
-            var Source=Data.Surface as IBody2; Check(Source!=null,"Thicken source sheet body missing"); var Faces=Array(Source.GetFaces()).Cast<IFace2>().ToArray();
+            var Source=NativeAs<IBody2>(Data.Surface); Check(Source!=null,"Thicken source sheet body missing"); var Faces=Array(Source.GetFaces()).Cast<IFace2>().ToArray();
             Check(Faces.Length==1,"Thicken source must have one face"); var Face=Faces[0]; var Plane=NativeCast<ISurface>(Face.GetSurface()); Check(Plane.IsPlane(),"Thicken source must be planar");
             Reading["thicken_surface"]=Row("thickness_m",Data.Thickness,"side",Data.ThicknessSide,"boss",Data.IsBossFeature(),"fill_volume",Data.FillVolume,
                 "source",Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,"bounds_mm",MirrorBounds(Source),"plane_params_m",Plane.PlaneParams,

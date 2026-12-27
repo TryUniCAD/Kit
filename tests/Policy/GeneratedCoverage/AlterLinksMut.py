@@ -6,16 +6,16 @@ from pathlib import Path
 def AlterLinksMut(TempPath: Path, CaseName: str) -> None:
     LinkPath = TempPath / "Documentation/Planning/Links.json"
     LinkData = JsonTools.loads(LinkPath.read_text())
+    TaskData = LinkData["ExtraTasks"][0]
     if CaseName != "baseline":
-        LinkData["ExtraTasks"][0][
-            "Blocker"
-        ] += " Coverage process boundary verification"
+        TaskData["Blocker"] = (
+            TaskData.get("Blocker", "") + " Coverage process boundary verification"
+        )
     if CaseName == "oversize":
-        LinkData["ExtraTasks"][0]["Exit"] += "x" * 160001
+        TaskData["Exit"] += "x" * 160001
     if CaseName == "budget":
-        LinkData["ExtraTasks"][0]["Exit"] += " Coverage process budget boundary"
+        TaskData["Exit"] += " Coverage process budget boundary"
     if CaseName.startswith("view"):
-        TaskData = LinkData["ExtraTasks"][0]
         TaskData["Status"] = "active" if TaskData["Status"] == "blocked" else "blocked"
     Content = JsonTools.dumps(LinkData)
     if CaseName in ("budget", "oversized"):
