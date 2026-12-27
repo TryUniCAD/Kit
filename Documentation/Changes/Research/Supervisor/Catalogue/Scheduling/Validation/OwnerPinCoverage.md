@@ -15,3 +15,5 @@ Exit 0 means the supplied metadata passed. Exit 3 means the report contains outs
 ## Verification
 
 Run `python -B CheckOwnerPinCoverage.py`. The Windows Python 3.14 exercise passed 18 synthetic cases and preserved 14 inputs. It covered complete, partial, excessive, changed and missing records, baseline failure, duplicate aliases and the default mode. No unseen cases were used.
+
+[Issue an offline readiness receipt](OwnerReadinessReceipt.md) after collecting the independent digests.
