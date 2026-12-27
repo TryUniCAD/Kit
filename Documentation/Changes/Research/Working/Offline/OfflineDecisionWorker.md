@@ -132,3 +132,5 @@ python -X utf8 -B re/automation/InferenceGrid/Authoring/Independent/CheckDecisio
   validation before a reader or writer rule may use it.
 - None of the 16 queued gaps needed a draft. Drafts were exercised only with an altered
   owner record.
+
+[Compare two retained decisions](FolderDiagnostics/CompareDecisionPair.md) after a worker change. A diagnostic change alone cannot establish closure.
