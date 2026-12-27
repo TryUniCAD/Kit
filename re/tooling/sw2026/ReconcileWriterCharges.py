@@ -167,7 +167,8 @@ def ledger_rows(raw, plan, output):
         budget = db.execute("SELECT singleton, version, allowance FROM ledger").fetchall()
         require(len(budget) == 1 and budget[0][:2] == (1, 1)
                 and type(budget[0][2]) is int and budget[0][2] > 0, "invalid owner ledger")
-        charged = db.execute("SELECT count(*) FROM charges").fetchone()[0]
+        charged, identified = db.execute("SELECT count(*), count(plan_sha256) FROM charges").fetchone()
+        require(charged == identified, "owner charge lacks a plan identity")
         require(charged <= budget[0][2], "ledger contains charges beyond its allowance")
         rows = db.execute(
             """SELECT ordinal, session_id, output, role, target, request_sha256,
