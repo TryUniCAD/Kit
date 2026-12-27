@@ -19,7 +19,7 @@ sys.dont_write_bytecode = True
 sys.path[:0] = [str(AUTHORING / "Independent"), str(AUTHORING), str(AUTOMATION)]
 
 from FrozenReadiness import PathKey, PinMap, Require
-from NativeAcceptance.Records import FileHash
+from hashlib import file_digest
 
 
 # Check the Windows spelling before any filesystem operation can normalize it.
@@ -52,11 +52,23 @@ def InputIdentity(path):
             and not identity.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT,
             f"expected a standalone regular file: {path}")
     Require(path.resolve(strict=True) == path, f"expected a canonical path: {path}")
-    return identity.st_dev, identity.st_ino
+    return Stamp(identity)
+
+
+def Stamp(info):
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_nlink
+
+
+def VerifyFile(path, identity, expected):
+    with path.open("rb") as stream:
+        Require(Stamp(os.fstat(stream.fileno())) == identity, f"input replaced before hashing: {path}")
+        actual = file_digest(stream, "sha256").hexdigest()
+        Require(Stamp(os.fstat(stream.fileno())) == identity, f"input changed during hashing: {path}")
+    Require(actual == expected, f"SHA-256 differs: {path}")
 
 
 # Stage complete JSON before exclusively publishing the final directory entry.
-def Publish(path, observations):
+def Publish(path, observations, retained):
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n",
@@ -67,6 +79,8 @@ def Publish(path, observations):
             target.write("\n")
             target.flush()
             os.fsync(target.fileno())
+        for source, identity in retained:
+            Require(InputIdentity(source) == identity, f"input replaced before publication: {source}")
         os.link(temporary, path)
     finally:
         if temporary is not None:
@@ -88,16 +102,18 @@ def Assemble(pairs, output_name):
     Require(output.suffix.lower() == ".json", "use a JSON destination")
     Require(not output.exists(follow_symlinks=False), "output already exists")
 
+    retained = []
     identities = set()
     for path, _ in inputs:
         identity = InputIdentity(path)
-        Require(identity not in identities, f"duplicate observation file: {path}")
-        identities.add(identity)
+        Require(identity[:2] not in identities, f"duplicate observation file: {path}")
+        identities.add(identity[:2])
+        retained.append((path, identity))
 
-    for path, expected in inputs:
-        Require(FileHash(path) == expected, f"SHA-256 differs: {path}")
+    for (path, identity), (_, expected) in zip(retained, inputs, strict=True):
+        VerifyFile(path, identity, expected)
 
-    Publish(output, observations)
+    Publish(output, observations, retained)
 
 
 # Provide a local command with nonzero exits for all input and publication refusals.
