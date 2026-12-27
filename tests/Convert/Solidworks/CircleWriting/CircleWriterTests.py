@@ -6,8 +6,8 @@ from typing import cast as CastValue
 from tests.Convert.Solidworks.PlainWriting.MeasurePlainDoc import KMeasureRoot
 
 
-# a fresh process keeps the real writer, reader and receipt gate inside one audited boundary
-def TestCircleWriter() -> None:
+# a fresh process keeps the real writer reader and receipt gate inside one audited boundary
+def TestCircleWrite() -> None:
     Outcome = RunProcess(
         (
             PythonExec,

@@ -36,13 +36,13 @@ def ReadParents(NodeValue: ArchiveNode) -> tuple[ArchiveNode, ...]:
 
 
 # the common concept list can refer to earlier feature roots without reopening their bodies
-def ReadAliasList(Cursor: BinaryReader) -> tuple[int, ...]:
+def ReadAliasMut(Cursor: BinaryReader) -> tuple[int, ...]:
     Count, Cursor.OffsetValue = ReadCount(
         Cursor.BytesValue, Cursor.OffsetValue, LimitValue=Cursor.LimitValue
     )
     if Count > (Cursor.GetRemaining() - 4) // 2:
         raise ValueError("truncated concept reference list")
-    Slots = []
+    Slots: list[int] = []
     for _ in range(Count):
         TagValue, Cursor.OffsetValue = ReadTag(
             Cursor.BytesValue, Cursor.OffsetValue, LimitValue=Cursor.LimitValue
@@ -50,25 +50,25 @@ def ReadAliasList(Cursor: BinaryReader) -> tuple[int, ...]:
         if TagValue.KindValue != "ObjectRef" or TagValue.IndexValue is None:
             raise ValueError("concept reference is not an existing object alias")
         Slots.append(TagValue.IndexValue)
-    Cursor.TakeBytes(4)
+    _ = Cursor.TakeBytes(4)
     return tuple(Slots)
 
 
 # the shared prefix precedes feature specific fields that may lack a typed body reader
 def ReadParentSlots(DataValue: bytes, NameEnd: int) -> tuple[int, ...]:
     Cursor = BinaryReader(DataValue, NameEnd)
-    Cursor.TakeBytes(16)
-    ReadTextMut(Cursor)
+    _ = Cursor.TakeBytes(16)
+    _ = ReadTextMut(Cursor)
     if Cursor.ReadUnsigned(4):
-        ReadAliasList(Cursor)
+        _ = ReadAliasMut(Cursor)
     TagValue, Cursor.OffsetValue = ReadTag(DataValue, Cursor.OffsetValue)
     if TagValue.KindValue not in {"Null", "ObjectRef"}:
         return ()
-    return ReadAliasList(Cursor)
+    return ReadAliasMut(Cursor)
 
 
 # archive slots must resolve to the same earlier named roots as the public feature timeline
-def ObserveConcept(
+def ObserveParMut(
     Candidates: Mapping[int, tuple[int, tuple[int, ...]]],
     FeatureIds: Mapping[int, int],
     Parents: dict[int, tuple[int, ...]],
@@ -89,9 +89,9 @@ def ObserveConcept(
         != RuntimeClass("moNodeName_c", 1)
     ):
         return
-    Inputs = []
-    for Slot in Slots:
-        Parent = FindObject(Reader.MapValue, Slot)
+    Inputs: list[int] = []
+    for SlotValue in Slots:
+        Parent = FindObject(Reader.MapValue, SlotValue)
         if not isinstance(Parent, ArchiveNode) or Parent.EndOffset is None:
             return
         NameValue = Parent.FieldsValue.get("f18")
@@ -109,12 +109,14 @@ def ObserveConcept(
         Parents[Owner] = tuple(Inputs)
 
 
-# fallback timeline readers need authored dependencies alongside topology ownership
-def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
+# candidate offsets isolate fallback dependencies from specialized feature readers
+def ParentChoices(
+    Model: NativeModel,
+) -> tuple[dict[int, int], dict[int, tuple[int, tuple[int, ...]]]]:
     SpecializedIds = {Operation.object_id for Operation in Model.operations}
     SpecializedIds.update(Sketch.object_id for Sketch in Model.sketches)
     SpecializedIds.update(Plane.object_id for Plane in Model.planes)
-    Names = {Name.offset: Name for Name in Model.names}
+    Names = {NameValue.offset: NameValue for NameValue in Model.names}
     FeatureIds: dict[int, int] = {}
     Candidates: dict[int, tuple[int, tuple[int, ...]]] = {}
     for Feature in Model.features:
@@ -135,15 +137,21 @@ def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeMode
             continue
         if Slots:
             Candidates[Offset] = (Feature.object_id, Slots)
+    return FeatureIds, Candidates
+
+
+# fallback timeline readers need authored dependencies alongside topology ownership
+def WithParents(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
+    FeatureIds, Candidates = ParentChoices(Model)
     if not Candidates:
         return Model
     Parents: dict[int, tuple[int, ...]] = {}
     try:
-        ReadNativeLink(
+        _ = ReadNativeLink(
             Archive,
             Model.active_configuration_id,
             ReadSource=None,
-            ObserveBody=PartialValue(ObserveConcept, Candidates, FeatureIds, Parents),
+            ObserveBody=PartialValue(ObserveParMut, Candidates, FeatureIds, Parents),
         )
     except BodyUnsupported:
         pass
