@@ -3,17 +3,15 @@ from dataclasses import replace as Replace
 from functools import partial as PartialValue
 
 from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
-from convert.adapters.solidworks.Archive.Counts.ReadCount import ReadCount
 from convert.adapters.solidworks.Archive.Maps.FindClass import FindClass
 from convert.adapters.solidworks.Archive.Maps.FindObject import FindObject
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Objects.RuntimeClass import RuntimeClass
-from convert.adapters.solidworks.Archive.Reading.BinaryReader import BinaryReader
 from convert.adapters.solidworks.Archive.Reading.GraphReader import GraphReader
-from convert.adapters.solidworks.Archive.Reading.ReadNativeText import ReadTextMut
 from convert.adapters.solidworks.Archive.Tags.ReadTag import ReadTag
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Native import NativeModel
+from convert.adapters.solidworks.Core.TypedResolved.FindCandidates import FindCandidates
 from convert.adapters.solidworks.Core.TypedResolved.NativeNodeId import NativeNodeId
 from convert.adapters.solidworks.Core.TypedResolved.NativeRecord import NativeRecord
 from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
@@ -35,40 +33,8 @@ def ReadParents(NodeValue: ArchiveNode) -> tuple[ArchiveNode, ...]:
     return ParentsValue
 
 
-# the common concept list can refer to earlier feature roots without reopening their bodies
-def ReadAliasList(Cursor: BinaryReader) -> tuple[int, ...]:
-    Count, Cursor.OffsetValue = ReadCount(
-        Cursor.BytesValue, Cursor.OffsetValue, LimitValue=Cursor.LimitValue
-    )
-    if Count > (Cursor.GetRemaining() - 4) // 2:
-        raise ValueError("truncated concept reference list")
-    Slots = []
-    for _ in range(Count):
-        TagValue, Cursor.OffsetValue = ReadTag(
-            Cursor.BytesValue, Cursor.OffsetValue, LimitValue=Cursor.LimitValue
-        )
-        if TagValue.KindValue != "ObjectRef" or TagValue.IndexValue is None:
-            raise ValueError("concept reference is not an existing object alias")
-        Slots.append(TagValue.IndexValue)
-    Cursor.TakeBytes(4)
-    return tuple(Slots)
-
-
-# the shared prefix precedes feature specific fields that may lack a typed body reader
-def ReadParentSlots(DataValue: bytes, NameEnd: int) -> tuple[int, ...]:
-    Cursor = BinaryReader(DataValue, NameEnd)
-    Cursor.TakeBytes(16)
-    ReadTextMut(Cursor)
-    if Cursor.ReadUnsigned(4):
-        ReadAliasList(Cursor)
-    TagValue, Cursor.OffsetValue = ReadTag(DataValue, Cursor.OffsetValue)
-    if TagValue.KindValue not in {"Null", "ObjectRef"}:
-        return ()
-    return ReadAliasList(Cursor)
-
-
 # archive slots must resolve to the same earlier named roots as the public feature timeline
-def ObserveConcept(
+def ObserveAliasMut(
     Candidates: Mapping[int, tuple[int, tuple[int, ...]]],
     FeatureIds: Mapping[int, int],
     Parents: dict[int, tuple[int, ...]],
@@ -89,9 +55,9 @@ def ObserveConcept(
         != RuntimeClass("moNodeName_c", 1)
     ):
         return
-    Inputs = []
-    for Slot in Slots:
-        Parent = FindObject(Reader.MapValue, Slot)
+    Inputs: list[int] = []
+    for SlotValue in Slots:
+        Parent = FindObject(Reader.MapValue, SlotValue)
         if not isinstance(Parent, ArchiveNode) or Parent.EndOffset is None:
             return
         NameValue = Parent.FieldsValue.get("f18")
@@ -110,40 +76,17 @@ def ObserveConcept(
 
 
 # fallback timeline readers need authored dependencies alongside topology ownership
-def WithConceptParents(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
-    SpecializedIds = {Operation.object_id for Operation in Model.operations}
-    SpecializedIds.update(Sketch.object_id for Sketch in Model.sketches)
-    SpecializedIds.update(Plane.object_id for Plane in Model.planes)
-    Names = {Name.offset: Name for Name in Model.names}
-    FeatureIds: dict[int, int] = {}
-    Candidates: dict[int, tuple[int, tuple[int, ...]]] = {}
-    for Feature in Model.features:
-        Offset = Feature.native_offset
-        NameValue = Names.get(Offset) if Offset is not None else None
-        if (
-            Offset is None
-            or NameValue is None
-            or NameValue.object_id != Feature.object_id
-        ):
-            continue
-        FeatureIds[Offset] = Feature.object_id
-        if Feature.object_id in SpecializedIds:
-            continue
-        try:
-            Slots = ReadParentSlots(Feature.data, NameValue.text_end - Offset)
-        except ValueError:
-            continue
-        if Slots:
-            Candidates[Offset] = (Feature.object_id, Slots)
+def WithParents(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
+    FeatureIds, Candidates = FindCandidates(Model)
     if not Candidates:
         return Model
     Parents: dict[int, tuple[int, ...]] = {}
     try:
-        ReadNativeLink(
+        _ = ReadNativeLink(
             Archive,
             Model.active_configuration_id,
             ReadSource=None,
-            ObserveBody=PartialValue(ObserveConcept, Candidates, FeatureIds, Parents),
+            ObserveBody=PartialValue(ObserveAliasMut, Candidates, FeatureIds, Parents),
         )
     except BodyUnsupported:
         pass
