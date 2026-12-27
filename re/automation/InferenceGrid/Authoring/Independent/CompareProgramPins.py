@@ -18,10 +18,6 @@ INDEPENDENT = AUTOMATION / 'InferenceGrid/Authoring/Independent'
 CAPTURE = AUTOMATION / 'CaptureTools'
 API = PurePosixPath('re/solidworks/PlannerCatalog/Sources/ApiSnapshot.json')
 ENTRY = INDEPENDENT / 'DecisionWorker.py'
-REPORT_TOOLS = frozenset({API, *(INDEPENDENT / name for name in (
-    'DecisionWorker.py', 'RecordClasses.py', 'ManagerPairReplay.py', 'ManagerAppearance.py',
-    'ConfigLengthReplay.py', 'CutListBoundary.py', 'ClassIdentity.py', 'FolderRecords.py',
-))})
 DECISIONS = {'design_decision', 'identify_class', 'incomplete_controls', 'missing_primitive', 'read_folder_record'}
 STATIC_JSON = frozenset({API, AUTOMATION / 'FeatureRecipeSpecs.json', AUTOMATION / 'PairSpecs.json'})
 PROGRAM_DIRS = {CAPTURE / 'Catalogue/Recipes', CAPTURE / 'Catalogue/SolidWorks/Programs'}
@@ -180,7 +176,7 @@ def compare(data, history_sha, kind, candidate, proposed):
     recorded = set()
     for name, old in sorted(data.get('tools', {}).items()):
         path = PurePosixPath(name)
-        if path.as_posix() != name or path not in proposed.keys() | REPORT_TOOLS or path in candidate.nonregular:
+        if path.as_posix() != name or '..' in path.parts or '\\' in name or not source_path(path) or path in candidate.nonregular:
             unverified_pins += 1
             continue
         recorded.add(path)

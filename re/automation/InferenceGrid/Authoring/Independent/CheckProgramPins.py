@@ -70,6 +70,7 @@ def smoke(home):
         unchanged: record,
         BASE + 'GapProgress.py': b'raise RuntimeError("queue source omitted by pin logic")\n',
         BASE + 'ConfigLengthReplay.py': b'answer = 12\n',
+        BASE + 'FormerPeer.py': b'was previously imported',
         unrelated: b'answer = 4\n',
         direct_program: b'answer = 5\n',
         script_program: b'class LocalProgram {}\n',
@@ -96,6 +97,10 @@ def smoke(home):
         BASE + 'DecisionWorker.py': '0' * 64,
         unchanged: sha256(record).hexdigest(),
         vanished: '1' * 64,
+        CAPTURE + 'DeletedTool.cs': 'b' * 64,
+        BASE + 'FormerImport.py': '8' * 64,
+        CAPTURE + '../Outside.py': '9' * 64,
+        BASE + 'FormerPeer.py': '0' * 64,
         archived_link: '2' * 64,
         out_of_scope[0]: '3' * 64,
         out_of_scope[1]: '4' * 64,
@@ -115,12 +120,15 @@ def smoke(home):
     assert results['history_sha256'] == sha256(history.read_bytes()).hexdigest()
     changes = {row['path']: row for row in results['tool_comparison']}
     assert {path: row['status'] for path, row in changes.items()} == {
+        CAPTURE + 'DeletedTool.cs': 'absent_at_candidate',
+        BASE + 'FormerImport.py': 'absent_at_candidate',
+        BASE + 'FormerPeer.py': 'changed',
         BASE + 'DecisionWorker.py': 'changed', unchanged: 'unchanged', vanished: 'absent_at_candidate', API: 'changed',
     }
     assert changes[BASE + 'DecisionWorker.py']['candidate_sha256'] == sha256(files[BASE + 'DecisionWorker.py']).hexdigest()
     assert changes[vanished]['candidate_sha256'] is None
     assert changes[API]['candidate_sha256'] == sha256(files[API]).hexdigest()
-    assert results['unverifiable']['historical_tool_pins_outside_comparison'] == 4
+    assert results['unverifiable']['historical_tool_pins_outside_comparison'] == 5
     assert opaque['unverifiable']['historical_worker_pin'] == 'aggregate only'
     assert opaque['tool_comparison'] == []
     assert set(results['candidate_program_paths_without_historical_pins']) == {
