@@ -6,6 +6,7 @@ import json
 import math
 import os
 from pathlib import Path
+import stat
 import subprocess
 import sys
 import time
@@ -276,8 +277,20 @@ def phase(root, request, output):
     return 0 if result["passed"] else 1
 
 
-def run_phase(args, phase_dir, label, request):
-    phase_dir.mkdir()
+def run_phase(args, phase_dir, label, request, *, precreated=False):
+    if precreated:
+        require(phase_dir.is_absolute(), "precreated phase directory must be absolute")
+        for directory in (*reversed(phase_dir.parents), phase_dir):
+            info = directory.lstat()
+            require(
+                stat.S_ISDIR(info.st_mode)
+                and not (getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT),
+                f"expected a phase directory without links or reparse points: {directory}",
+            )
+        require(phase_dir.resolve(strict=True) == phase_dir, "precreated phase directory is redirected")
+        require(next(phase_dir.iterdir(), None) is None, "precreated phase directory must be empty")
+    else:
+        phase_dir.mkdir()
     supplied = {
         **request, "role": label, "executable": str(args.executable.resolve(strict=True)),
         "executable_sha256": args.executable_sha256,

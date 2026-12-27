@@ -1,5 +1,7 @@
 # Offline writer dispatch journal
 
+The [observer target option](PrecreatedWriterTarget.md) lets an admitted owner use the fresh directory reserved by the sequence runner.
+
 Use this option to distinguish a callback that started from one that returned an accepted observation.
 
 ## Use
