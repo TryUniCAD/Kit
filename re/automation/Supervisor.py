@@ -1067,6 +1067,9 @@ class Supervisor:
             try:
                 return self.run_sessions(idle_seconds, max_seconds)
             finally:
+                for session in self.running.values():
+                    if session.lease_guard is not None:
+                        session.lease_guard.abort()
                 watch = getattr(self, "lease_watch", None)
                 if watch is not None:
                     watch.close()
