@@ -13,3 +13,5 @@ Each field read uses a staging file. The supervisor reserves the exposure databa
 Keep inputs under exclusive owner control throughout inspection. File checks cannot prevent replacement after the last read. Historical selectors must support the current evidence contract. A failed check is a hold. See [cached evidence changes](../../../../../../Gotchas/Research/Automation/CachedCohortPublication.md).
 
 Windows synthetic subprocess exercises covered owner contention, a delayed advice worker, stop and cleanup, cooldown, changed ledger state under WAL, field publication and replay after withdrawal. The exercises used synthetic inputs and substituted workers. They establish no native acceptance, unseen validation or retry of original parts.
+
+See [Recheck training inventory before supervisor publication](CheckCachedRoster.md).

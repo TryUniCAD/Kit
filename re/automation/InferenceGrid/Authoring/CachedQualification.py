@@ -86,6 +86,7 @@ def CopyPinnedSources(root, revision, subtree, destination):
         raise ValueError("pinned checkout lacks required source")
     payload = b"".join(identity + b"\n" for _, identity, _ in entries)
     limit = size + sum(len(identity) + 32 for _, identity, _ in entries)
+    created_parents = {}
     with BytesIO(Git(root, "cat-file", "--batch", payload=payload, limit=limit)) as objects:
         for path, identity, length in entries:
             if objects.readline() != b"%s blob %d\n" % (identity, length):
@@ -93,9 +94,13 @@ def CopyPinnedSources(root, revision, subtree, destination):
             data = objects.read(length)
             if len(data) != length or objects.read(1) != b"\n":
                 raise ValueError("incomplete pinned source object")
-            target = destination.joinpath(*path.parts)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            with target.open("xb") as file:
+            parent = path.parent
+            target_dir = created_parents.get(parent)
+            if target_dir is None:
+                target_dir = destination.joinpath(*parent.parts)
+                target_dir.mkdir(parents=True, exist_ok=True)
+                created_parents[parent] = target_dir
+            with (target_dir / path.name).open("xb") as file:
                 file.write(data)
 
 
@@ -175,16 +180,19 @@ def CheckFrozenInputs(db, baseline, evidence):
     from FrozenReadiness import FrozenInputs
     from OperationFields import Require
     from TrainingInventory import CheckTraining
-    from VerifyRules import CheckFrozen
+    import VerifyRules
 
     record, pins = FrozenInputs(db, baseline)
+    if "training_custody" in record or "training_custody_roster" in record:
+        Require(callable(getattr(VerifyRules, "CheckTrainingCustody", None)),
+                "pinned selector cannot verify linked training custody")
     CheckTraining(db, record)
     for name, expected in pins.items():
         try:
             evidence.Read(Path(name), ARCHIVE_LIMIT, expected)
         except ValueError as error:
             raise ValueError(f"frozen exposure input changed: {error}") from error
-    CheckFrozen(record)
+    VerifyRules.CheckFrozen(record)
     return record
 
 
@@ -450,11 +458,20 @@ def CheckCachedReport(db, baseline, output, workspace):
     CheckFrozen(record)
     pins.Recheck()
     passed, blocked = sorted(qualified), sorted(held)
+    roster = record.get("training_custody_roster")
+    locations = None
+    absences = set(pins.missing)
+    if roster is not None:
+        locations = {key: value for key, value in roster.items() if key != "files"}
+        for name in roster["files"]:
+            if Path(name).name.casefold() == "ledger.sqlite3":
+                absences.update(Path(name + suffix) for suffix in ("-wal", "-shm", "-journal"))
     return dict(
         state="held" if blocked else "research",
         summary=f"validation reports {len(passed)} qualified rules, {len(blocked)} held",
         qualified=passed, held=blocked, detail=str(result), validation_sha256=sha256(raw).hexdigest(),
-        frozen_pins=pins.files, expected_absences=sorted(map(str, pins.missing)),
+        frozen_pins=pins.files, expected_absences=sorted(map(str, absences)),
+        training_custody_locations=locations,
     )
 
 
@@ -537,6 +554,7 @@ def Main():
     if not args.include_frozen_pins:
         state.pop("frozen_pins")
         state.pop("expected_absences")
+        state.pop("training_custody_locations")
     payload = json.dumps(state, allow_nan=False, ensure_ascii=False)
     if len(payload.encode("utf-8")) + 1 > REPLY_LIMIT:
         parser.exit(1, "cached qualification: result exceeded its byte limit\n")

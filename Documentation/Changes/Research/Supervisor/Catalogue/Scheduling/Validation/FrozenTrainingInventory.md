@@ -25,3 +25,5 @@ of overlapping training sets reached the synthetic comparison. Removing,
 substituting or reassigning a training token and adding later training
 blocked comparison. Deletion during projection blocked the final result.
 No native application, original part or unseen validation case was used.
+
+Before a new freeze, [check declared training locations](TrainingScopePrecheck.md) against the owner inventory.

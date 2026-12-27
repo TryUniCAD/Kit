@@ -1,5 +1,7 @@
 # Inspect frozen rule verification prerequisites
 
+Use [owner mode](OwnerPinCoverage.md) when independently supplied observations must cover every frozen input.
+
 Run the independent rule CLI against an existing, trusted standalone copy of
 the evidence store. Supply the baseline digest from the freeze and the
 expected SHA-256 of the completed cohort snapshot.
