@@ -1,5 +1,7 @@
 # Inspect the recorded verdict when resuming a sealed cohort
 
+For unattended use, see [current supervisor qualification](CurrentCachedQualification.md).
+
 Use the existing supervisor resume mode with the original configuration and output directory. The owner takes its normal lock. When the snapshot status is `returned` or `held`, it skips host initialization, selection, native capture and verifier launch. It checks the saved plans, catalogue returns, snapshot, verifier completion log and exact report seal in the configured exposure database. The database is opened read-only.
 
 A verified historical result reports `status=historical_verdict`, the recorded status and lists of previously qualified and held slots. Exit 0 means the saved verdict qualified every reported slot. Exit 3 preserves a prior hold. Both leave current eligibility and native acceptance unestablished. A downstream consumer must independently recheck current ownership and qualification.
