@@ -29,3 +29,5 @@ commit a withdrawal while the empty reviewed pointer is being published.
 Execution of that added case is pending.
 The smoke establishes intake behavior only. Native CAD acceptance requires
 separate measured evidence.
+
+[Unchanged wakes preserve the intake pointer](StableIntakePointer.md).

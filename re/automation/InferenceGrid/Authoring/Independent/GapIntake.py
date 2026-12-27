@@ -501,7 +501,18 @@ def original_replay(state, batch, now, atomic):
             ):
                 raise ValueError("originals require strict, unrestricted evidence")
         comparison = Compare(before, after)
-        for part in comparison["parts"].values():
+        for pin, part in comparison["parts"].items():
+            earlier = before["parts"][pin]["reviewed_fields"]
+            later = after["parts"][pin]["reviewed_fields"]
+            if earlier["before"] != later["before"]:
+                raise ValueError(
+                    "original feature timeline changed before reviewed rules"
+                )
+            part["reviewed_fields"] = dict(
+                previous=earlier,
+                current=later,
+                timeline_changed=earlier["after"] != later["after"],
+            )
             part["disappeared"] = part.pop("closed")
         comparison["disappeared"] = comparison.pop("closed")
         report = dict(
@@ -532,6 +543,18 @@ def original_replay(state, batch, now, atomic):
     )
 
 
+def publish_current(state, atomic, **record):
+    # Repair custody watches this file during dispatch. Unchanged wakes must not impersonate new inputs.
+    path = state / "Current.json"
+    if path.is_file() and not path.is_symlink() and not path.is_junction():
+        try:
+            if digest(load(path)) == digest(record):
+                return
+        except ValueError:
+            pass
+    atomic(path, record)
+
+
 def refresh(value, atomic):
     """Read and rank when content or pins changed. The caller holds owner(state)."""
     _, state = settings(value)
@@ -552,11 +575,14 @@ def refresh(value, atomic):
     reviewed = {ROSTER_PIN: now[ROSTER_PIN]} if ROSTER_PIN in now else {}
     if not files:
         with reviewed_custody(value["reader"], reviewed):
-            atomic(
-                state / "Current.json",
-                dict(
-                    batch=None, key=now["key"], files={}, held=now["held"], **reviewed
-                ),
+            publish_current(
+                state,
+                atomic,
+                batch=None,
+                key=now["key"],
+                files={},
+                held=now["held"],
+                **reviewed,
             )
         for path in store.iterdir():
             path.unlink(missing_ok=True)
@@ -646,16 +672,15 @@ def refresh(value, atomic):
             if partial is not None:
                 os.replace(partial, batch)
             replay = original_replay(state, batch, now, atomic) if reviewed else {}
-            atomic(
-                state / "Current.json",
-                dict(
-                    batch=now["key"],
-                    key=now["key"],
-                    files=files,
-                    held=now["held"],
-                    **reviewed,
-                    **replay,
-                ),
+            publish_current(
+                state,
+                atomic,
+                batch=now["key"],
+                key=now["key"],
+                files=files,
+                held=now["held"],
+                **reviewed,
+                **replay,
             )
     except (IntakeHeld, OSError) as error:
         failed = load(state / "Failure.json")
