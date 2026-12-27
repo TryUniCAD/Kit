@@ -13,10 +13,11 @@ import sys
 import time
 
 from CheckGapRepairLink import RECIPE, fixture, link_argv, listing, progress, progress_argv
-from GapModelRepair import charge_recipe, dispatch, settings
+from GapModelRepair import basis, charge_recipe, dispatch, settings
 from GapProgress import AUTOMATION, atomic, hash_file, read
 from Processes import process_start, start_process, stop_orphan
 from RepairTickets import Publish, Read
+from Records import digest
 
 HERE = Path(__file__).resolve().parent
 SELF = Path(__file__).resolve()
@@ -108,7 +109,7 @@ def template(home, reader_root):
 
 
 class Case:
-    def __init__(self, args, name, mode, budget=20, timeout=600, intake=None):
+    def __init__(self, args, name, mode, budget=20, timeout=600, intake=None, decision='repair_tool'):
         self.home, self.mode = args.output / name, mode
         self.home.mkdir()
         reader, owner = self.home / 'reader', self.home / 'owner'
@@ -125,7 +126,7 @@ class Case:
         Publish(receipt, dict(read(receipt), archives=archives))
         Publish(self.settings, dict(output=str(self.registry), reader=str(reader), reader_revision=revision))
         Publish(self.registry / 'Summary.json', dict(revision=git(owner, 'rev-parse', 'HEAD'), state='drained'))
-        self.gap, self.job = progress(self.home / 'gap', revision, pin, source, intake=intake)
+        self.gap, self.job = progress(self.home / 'gap', revision, pin, source, intake=intake, decision=decision)
         self.pin = pin
         self.store, self.starts = self.gap.parent / 'store', self.home / 'starts.txt'
         self.target = self.store / 'gap-repairs' / self.job[:24]
@@ -155,6 +156,27 @@ class Case:
 
     def records(self):
         return [read(p) for p in sorted((self.target / 'Repairs' / 'Usage').glob('*.json'))]
+
+
+def reader_wait(args):
+    case = Case(args, 'reader_wait', 'success', decision='investigate_reader')
+    gap = read(case.gap)
+    given = basis(case.policy, gap, Path(gap['ranking']), case.registry)
+    prior = {digest([case.job, given]): 'investigate_reader requires a finished report naming a reader cause'}
+    Publish(case.store / 'GapRepairs.json', dict(refusals=prior))
+    report, row = case.step()
+    require(row['status'] == 'waiting' and not report['refusals'] and case.count() == 0
+            and not (case.store / 'GapRepairClaims.json').exists()
+            and not (case.store / 'GapRepairBudget.json').exists(), json.dumps(report))
+    run(progress_argv(case.gap, 'wake'))
+    require(basis(case.policy, gap, Path(gap['ranking']), case.registry) == given, 'fixture cache inputs changed')
+    Publish(case.store / 'GapRepairs.json', dict(refusals=prior))
+    report, row = case.step()
+    require(row['status'] == 'repair_proposed_replay_needed' and case.count() == 1 and not report['refusals']
+            and report['budget']['charged'] == 1, json.dumps(report))
+    case.step()
+    require(case.count() == 1, 'reader result dispatched twice')
+    return 'unfinished reader skipped without a claim and dispatched once after completion'
 
 
 def success(args):
@@ -517,7 +539,7 @@ def supervised(args):
     return 'off without configuration or budget; when on, the supervisor runs both attempts and stops'
 
 
-CASES = dict(success=success, supervised=supervised, unavailable=unavailable, rejected=rejected, killed=interrupted, blocked=blocked,
+CASES = dict(reader_wait=reader_wait, success=success, supervised=supervised, unavailable=unavailable, rejected=rejected, killed=interrupted, blocked=blocked,
              timeout=timeout, silent=silent, budget=budget, intake=intake, missing_tools=missing_tools, manifest_release=manifest_release, stopped=stopped, withdrawn=withdrawn, failed_proof=failed_proof, shared=shared)
 
 
