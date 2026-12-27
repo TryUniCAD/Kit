@@ -36,9 +36,8 @@ def Publish(path, data):
 
 
 def Clean(root, revision):
-    if Pin(root) != revision or subprocess.check_output(
-        ["git", "-C", str(root), "status", "--porcelain", "--untracked-files=all", "--", "re/automation"]
-    ):
+    # Check SDK and automation changes together so a cycle cannot mix two status snapshots.
+    if Pin(root, "re/automation") != revision:
         raise ValueError(f"untrusted or changed revision at {root}")
 
 
