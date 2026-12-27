@@ -3,19 +3,19 @@ from types import MappingProxyType
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Curves.HelixFields import (
     KHelixFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.CurveSchemas import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Curves.CurveSchemas import (
     KCurveSchemas,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.CurveVirtuals import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Curves.CurveVirtuals import (
     KCurveVirtuals,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.DatumRefFields import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Datums.DatumRefFields import (
     KDatumRefFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.DatumSchemas import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Datums.DatumSchemas import (
     KDatumSchemas,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.DatumVirtuals import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Datums.DatumVirtuals import (
     KDatumVirtuals,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.HoleSchemas import (
@@ -23,6 +23,9 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.HoleSchem
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.HoleVirtuals import (
     KHoleVirtuals,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedArcLength import (
+    KSavedArcLength,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedCurveFields import (
     KSavedCurveFields,
@@ -39,6 +42,12 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedFace
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedHoleFields import (
     KSavedHoleFields,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedPatternFields import (
+    KSavedPatternFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedSlotFields import (
+    KSavedSlotFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SharedLayouts import (
     KSharedLayouts,
     KSharedSchemas,
@@ -52,6 +61,12 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Shapes.Sh
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Shapes.ShapeVirtuals import (
     KShapeVirtuals,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SketchSchemas import (
+    KSketchSchemas,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SketchVirtuals import (
+    KSketchVirtuals,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidSchemas import (
     KSolidSchemas,
@@ -86,6 +101,9 @@ KSavedLayouts = MappingProxyType(
         **KHelixFields,
         **KSavedExtrudeFields,
         **KShapeFields,
+        **KSavedArcLength,
+        **KSavedPatternFields,
+        **KSavedSlotFields,
         **KSavedThreadFields,
     }
 )
@@ -100,6 +118,7 @@ KSavedSchemas = MappingProxyType(
         **KSolidSchemas,
         **KShapeSchemas,
         **KThreadSchemas,
+        **KSketchSchemas,
     }
 )
 
@@ -113,5 +132,6 @@ KSavedVirtuals = MappingProxyType(
         **KSolidVirtuals,
         **KShapeVirtuals,
         **KThreadVirtuals,
+        **KSketchVirtuals,
     }
 )

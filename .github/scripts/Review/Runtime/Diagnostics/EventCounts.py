@@ -22,6 +22,12 @@ def EventCounts() -> dict[str, int]:
             "unknown_events",
             "oversized_lines",
             "truncated_lines",
+            "failure_event_model_unavailable",
+            "failure_event_rate_limited",
+            "failure_event_authentication",
+            "failure_event_invalid_request",
+            "failure_event_server",
+            "failure_event_unknown",
         ),
         0,
     )

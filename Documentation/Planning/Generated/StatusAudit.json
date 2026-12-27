@@ -94,35 +94,6 @@
     513,
     515,
     516,
-    525,
-    531,
-    536,
-    537,
-    538,
-    539,
-    540,
-    541,
-    542,
-    543,
-    544,
-    545,
-    546,
-    547,
-    548,
-    549,
-    550,
-    551,
-    552,
-    553,
-    554,
-    555,
-    556,
-    557,
-    558,
-    559,
-    560,
-    605,
-    612,
     589,
     590,
     591,
@@ -132,68 +103,37 @@
     595,
     600,
     611,
+    612,
     749,
-    750,
     751,
-    752,
-    753,
-    754,
     755,
     756,
     757,
     758,
-    759,
-    760
+    762,
+    763,
+    764,
+    785,
+    784,
+    783,
+    782,
+    781,
+    779,
+    778,
+    776,
+    775,
+    774,
+    773,
+    772,
+    771,
+    770,
+    769,
+    768,
+    767,
+    766,
+    786
   ],
   "ExplicitActiveScopeLinks": [
-    {
-      "ScopeId": "sw:family:document:document-properties",
-      "TaskId": "A08c-CutEmptyProps",
-      "Boundary": "Empty owners on typed P04 cuts",
-      "Stages": {
-        "decode": {
-          "Status": "checking",
-          "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:document:document-properties",
-      "TaskId": "B04-SW2026-SKETCH-PROPS",
-      "Boundary": "Explicit null cut list owner in version 19000 empty sketch property managers",
-      "Stages": {
-        "decode": {
-          "Status": "checking",
-          "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:sketchconics:circle",
-      "TaskId": "A08c-CircleDiameterPrecision",
-      "Boundary": "Standalone saved diameter and circular profile",
-      "Stages": {
-        "decode": {
-          "Status": "checking",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/617",
-          "Revision": "6e6de85af6f0dac842b4b5fcda8f15d63df6dd0e"
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:prismatic:shell",
-      "TaskId": "A08c-FinishExtentOwnership",
-      "Boundary": "Feature-owned thickness",
-      "Stages": {}
-    },
-    {
-      "ScopeId": "sw:family:chamfer:angle-distance-chamfer",
-      "TaskId": "A08c-FinishExtentOwnership",
-      "Boundary": "Feature-owned distance and angle",
-      "Stages": {}
-    },
     {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "PR373",
@@ -1233,6 +1173,54 @@
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "A08-Retry",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "A08c-CutEmptyProps",
+      "Boundary": "Empty owners on typed P04 cuts",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "B04-SW2026-SKETCH-PROPS",
+      "Boundary": "Explicit null cut list owner in version 19000 empty sketch property managers",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "A08c-CircleDiameterPrecision",
+      "Boundary": "Standalone saved diameter and circular profile",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/617",
+          "Revision": "6e6de85af6f0dac842b4b5fcda8f15d63df6dd0e"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned thickness",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:chamfer:angle-distance-chamfer",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned distance and angle",
       "Stages": {}
     },
     {

@@ -881,8 +881,9 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "val_g3",
                 "u16",
-                BodyValue=(
-                    NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 val_g3"),
+                BodyValue=SavedBodyRules(
+                    (NativeField("Node", "d", "sgArcLenDist"),),
+                    (NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 val_g3"),),
                 ),
                 CountValue="ng3",
             ),
@@ -1038,9 +1039,15 @@ KSketchFields = MappingProxyType(
                 "Array",
                 "slots",
                 "i32",
-                BodyValue=(
-                    NativeField(
-                        "Fail", "alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots"
+                BodyValue=SavedBodyRules(
+                    (
+                        NativeField("Scalar", "key", "i32"),
+                        NativeField("Node", "slot", "sgSlot_c"),
+                    ),
+                    (
+                        NativeField(
+                            "Fail", "alternate sk.sgSlotManager_c.FUN_4c59a5f0 slots"
+                        ),
                     ),
                 ),
                 CountValue="n",

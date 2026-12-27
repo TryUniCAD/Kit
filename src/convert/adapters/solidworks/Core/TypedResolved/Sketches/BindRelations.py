@@ -82,22 +82,23 @@ def ReadPattern(
     Fields: Mapping[str, object],
     Markers: Sequence[NativeMarker],
 ) -> SketchPattern:
-    CountNode = PatternValue.get("count")
-    if not isinstance(CountNode, ArchiveNode) or PatternValue.get("had_point") != 1:
+    CountNode = PatternValue.get("cnt_dim")
+    if (
+        not isinstance(CountNode, ArchiveNode)
+        or PatternValue.get("had_centre_point") != 1
+    ):
         raise ValueError("a circular pattern lacks its count or centre point")
     Parameter = CountNode.FieldsValue.get("f28")
     RelationType = CountNode.FieldsValue.get("f80")
     CountValue = (
-        Parameter.FieldsValue.get("value")
-        if isinstance(Parameter, ArchiveNode)
-        else None
+        Parameter.FieldsValue.get("f58") if isinstance(Parameter, ArchiveNode) else None
     )
     if not isinstance(CountValue, int) or not isinstance(RelationType, int):
         raise ValueError("a circular pattern count is not an integer")
     return SketchPattern(
         RelationType,
         CountValue,
-        ReadHandle(PatternValue.get("point"), Fields, Markers),
+        ReadHandle(PatternValue.get("centre_point"), Fields, Markers),
     )
 
 
