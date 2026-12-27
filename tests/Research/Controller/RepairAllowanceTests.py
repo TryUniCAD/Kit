@@ -23,8 +23,8 @@ def LoadDispatcher() -> ModuleType:
         return ImportModule("RepairDispatch")
 
 
-# legacy refusals can precede a concurrent ticket's terminal log record
-def CheckImportedDeferrals(TmpPath: FilePath) -> None:
+# legacy refusals can precede the final log record of a concurrent ticket
+def CheckDeferrals(TmpPath: FilePath) -> None:
     Dispatcher = LoadDispatcher()
     Notice = "provider unavailable, retaining attempt for later"
     Dispatcher.Log(TmpPath, "running attempt 1 gpt-test recipes=other")
@@ -42,9 +42,24 @@ def CheckImportedDeferrals(TmpPath: FilePath) -> None:
         {"task": "third", "attempt": 1, "outcome": "provider_unavailable"},
     )
     assert Dispatcher.RecipeRuns(TmpPath) == {
-        Name: {"stage": None, "runs": 1}
-        for Name in ("other", "first", "second", "fourth")
+        Recipe: {"stage": None, "runs": 1}
+        for Recipe in ("other", "first", "second", "fourth")
     }
+
+
+# creation and resume failures must be distinguishable from a completed provider run
+def ProcessPair(Fault: str) -> tuple[TestDouble, TestDouble]:
+    Process = TestDouble(
+        wait=TestDouble(return_value=75 if Fault == "defer" else 1),
+        resume=TestDouble(
+            side_effect=OSError("release failed") if Fault == "resume" else None
+        ),
+    )
+    Factory = TestDouble(
+        return_value=Process,
+        side_effect=OSError("creation failed") if Fault == "launch" else None,
+    )
+    return TestDouble(WindowsProcess=Factory), Process
 
 
 # the command must persist only actual starts even when setup or the provider fails
@@ -62,7 +77,7 @@ def CheckImportedDeferrals(TmpPath: FilePath) -> None:
         ("failed", 1),
     ),
 )
-def CheckRunBoundary(TmpPath: FilePath, Fault: str, Expected: int) -> None:
+def CheckRunStart(TmpPath: FilePath, Fault: str, Expected: int) -> None:
     Dispatcher = LoadDispatcher()
     Repairs = TmpPath / "Repairs"
     Ticket = {
@@ -73,31 +88,33 @@ def CheckRunBoundary(TmpPath: FilePath, Fault: str, Expected: int) -> None:
     }
     Dispatcher.Publish(Repairs / "Classes.json", {"tickets": {"part": Ticket["id"]}})
     Dispatcher.Publish(Repairs / "part/Ticket.json", Ticket)
-    Windows = TestDouble()
-    Process = Windows.WindowsProcess.return_value
-    Process.wait.return_value = 75 if Fault == "defer" else 1
-    if Fault == "launch":
-        Windows.WindowsProcess.side_effect = OSError("creation failed")
-    if Fault == "resume":
-        Process.resume.side_effect = OSError("release failed")
-    Tree = TestDouble(return_value=LocalScope(TmpPath))
-    if Fault == "worktree":
-        Tree.side_effect = OSError("worktree failed")
-    Replay = TestDouble()
-    if Fault == "baseline":
-        Replay.side_effect = ValueError("baseline failed")
+    Windows, Process = ProcessPair(Fault)
+    Worktree = TestDouble(
+        return_value=LocalScope(TmpPath),
+        side_effect=OSError("worktree failed") if Fault == "worktree" else None,
+    )
 
     # another dispatcher may consume the last shared slot during baseline replay
-    def SpendGapAllowance(*Inputs: object) -> None:
+    def SpendSlot(*Inputs: object) -> None:
         assert Inputs
         Dispatcher.Publish(Repairs / "GapRuns.json", {"part": 16})
 
-    if Fault == "gap":
-        Replay.side_effect = SpendGapAllowance
-    Resources = TestDouble(return_value=None)
-    if Fault == "resources":
-        Resources.side_effect = [None, None, "memory reserve", "memory reserve"]
-    Cli = [
+    Replay = TestDouble(
+        side_effect=(
+            SpendSlot
+            if Fault == "gap"
+            else ValueError("baseline failed") if Fault == "baseline" else None
+        )
+    )
+    Resources = TestDouble(
+        return_value=None,
+        side_effect=(
+            [None, None, "memory reserve", "memory reserve"]
+            if Fault == "resources"
+            else None
+        ),
+    )
+    Command = [
         Arguments[0],
         "--output",
         str(TmpPath),
@@ -113,10 +130,10 @@ def CheckRunBoundary(TmpPath: FilePath, Fault: str, Expected: int) -> None:
         Patch.dict(Modules, WindowsProcess=Windows),
         Patch.object(Dispatcher, "Lock", LocalScope),
         Patch.object(Dispatcher, "ResourceHold", Resources),
-        Patch.object(Dispatcher, "Worktree", Tree),
+        Patch.object(Dispatcher, "Worktree", Worktree),
         Patch.object(Dispatcher, "Snapshot", return_value=int(Fault != "snapshot")),
         Patch.object(Dispatcher, "Replay", Replay),
-        Patch("sys.argv", Cli),
+        Patch("sys.argv", Command),
     ):
         Dispatcher.Main()
     assert Dispatcher.RecipeRuns(Repairs)["part"]["runs"] == Expected
