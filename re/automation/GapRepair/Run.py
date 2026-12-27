@@ -31,7 +31,9 @@ def read_profile(path):
 
 
 def validate_profile(profile):
-    if set(profile) - {"share_failure_evidence"} != {"image", "modules", "guidance", "max_calls"}:
+    if not isinstance(profile, dict) or set(profile) - {"share_failure_evidence", "level_three"} != {
+        "image", "modules", "guidance", "max_calls"
+    }:
         raise ValueError("repair profile requires image, modules, guidance and max_calls")
     if type(profile.get("share_failure_evidence", False)) is not bool:
         raise ValueError("share_failure_evidence must be a boolean")
@@ -48,7 +50,23 @@ def validate_profile(profile):
         raise ValueError("supply bounded approved format guidance")
     if type(profile["max_calls"]) is not int or not 1 <= profile["max_calls"] <= 100:
         raise ValueError("max_calls must be between 1 and 100")
+    if "level_three" in profile:
+        selection = profile["level_three"]
+        if not isinstance(selection, dict) or set(selection) != {"catalogue_sha256", "group_keys"}:
+            raise ValueError("level_three requires a pinned catalogue_sha256 and exact group_keys")
+        digest = selection["catalogue_sha256"]
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError("level_three catalogue_sha256 must be a lowercase SHA-256 digest")
+        keys = selection["group_keys"]
+        if (not isinstance(keys, list) or not keys or
+                not all(isinstance(key, str) and re.fullmatch(r"[0-9a-f]{64}", key) for key in keys) or
+                len(set(keys)) != len(keys)):
+            raise ValueError("level_three group_keys must be distinct exact lowercase SHA-256 keys")
     return profile
+
+
+def accounting_profile(profile):
+    return {key: value for key, value in profile.items() if key not in {"max_calls", "level_three"}}
 
 
 def approved_sources(root, base, profile):
@@ -66,10 +84,11 @@ def approved_sources(root, base, profile):
     return originals
 
 
-def candidate(originals, finding, profile, folder, model, effort):
+def candidate(originals, finding, profile, folder, model, effort, *, allow_level_three=False):
     options = AdviceOptions("codex", "login", model, 1)
     answer = propose(finding, profile["guidance"], originals, environment=provider_env(options),
-                     model=model, effort=effort, dispatch_receipt=folder / "ProviderDispatch.json")
+                     model=model, effort=effort, dispatch_receipt=folder / "ProviderDispatch.json",
+                     allow_level_three=allow_level_three)
     if answer == originals:
         return {"status": "needs_evidence"}
     sources = replacements(answer, originals)
@@ -87,7 +106,7 @@ def process(root, catalogue, report_hash, profile, directory, base, stop, *, sto
     directory.mkdir(mode=0o700, exist_ok=True)
     ownership = directory / "ScopeOwners"
     ownership.mkdir(mode=0o700, exist_ok=True)
-    owner_key = sha256(json_bytes([base, {key: value for key, value in profile.items() if key != "max_calls"}, report_hash]))
+    owner_key = sha256(json_bytes([base, accounting_profile(profile), report_hash]))
     descriptor = lock(CheckComponents(ownership / (owner_key + ".lock")))
     try:
         if guard is not None:
@@ -148,7 +167,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
         reader = sha256(json_bytes({"revision": base}))
     cache = directory / "Baseline" / reader
     groups, cases = collect(report, store, directory / "Grouping" / reader, baseline_cache=cache, decoder=reader)
-    scope = CheckComponents(directory / sha256(json_bytes([base, {k: v for k, v in profile.items() if k != "max_calls"}])))
+    scope = CheckComponents(directory / sha256(json_bytes([base, accounting_profile(profile)])))
     scope.mkdir(mode=0o700, exist_ok=True)
     counts = {}
     originals = approved_sources(root, base, profile) if groups else {}
@@ -182,7 +201,7 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
             }} for key, group in groups.items()}
         except (OSError, ValueError, TypeError, KeyError):
             pass
-    routing = routes(discovery)
+    routing = routes(discovery, catalogue_sha256=report_hash, level_three=profile.get("level_three"))
     guard = Lock()
     cancelled = Event()
 
@@ -254,7 +273,8 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                 if not public_cases:
                     return "discovery_evidence_required"
                 model, effort = routing[key]
-                basis = ("reader_refusal" if group["rule"]["reason"] == "reader_refusal" else
+                basis = ("owner_level_three" if effort == "high" else
+                         "reader_refusal" if group["rule"]["reason"] == "reader_refusal" else
                          "multiple_measured_fields_in_one_file" if model == "gpt-6.2-sol" else "routine_rule")
                 finding = public_finding(group["rule"], public_cases)
                 if not profile.get("share_failure_evidence"):
@@ -268,7 +288,8 @@ def run_locked(root, catalogue, report_hash, profile, directory, base, stop, sto
                 calls = reserved
             started = monotonic()
             try:
-                proposal = candidate(originals, finding, profile, attempt, model, effort)
+                route_permission = {"allow_level_three": True} if effort == "high" else {}
+                proposal = candidate(originals, finding, profile, attempt, model, effort, **route_permission)
             except (OSError, ValueError, SyntaxError, subprocess.SubprocessError) as error:
                 proposal = {"status": "provider_failed", "error": str(error)[:2048]}
             proposal["elapsed_seconds"] = round(monotonic() - started, 3)

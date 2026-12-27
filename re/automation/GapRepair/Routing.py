@@ -1,7 +1,7 @@
 from collections import defaultdict
 
 
-def routes(groups):
+def routes(groups, *, catalogue_sha256=None, level_three=None):
     measured = defaultdict(set)
     for key, group in groups.items():
         rule = group["rule"]
@@ -10,6 +10,8 @@ def routes(groups):
         for case, files in group["cases"].items():
             for saved in files:
                 measured[(case, saved["file"], saved["sha256"])].add(tuple(rule["field"]))
+    selected = (set(level_three["group_keys"])
+                if level_three and level_three["catalogue_sha256"] == catalogue_sha256 else set())
     result = {}
     for key, group in groups.items():
         reason = group["rule"]["reason"]
@@ -17,5 +19,8 @@ def routes(groups):
             len(measured[(case, saved["file"], saved["sha256"])]) > 1
             for case, files in group["cases"].items() for saved in files
         )
-        result[key] = ("gpt-6.2-sol", "medium") if reason == "reader_refusal" or complex_mismatch else ("gpt-6.1-terra", "low")
+        if reason == "reader_refusal" or complex_mismatch:
+            result[key] = ("gpt-6.2-sol", "high" if key in selected else "medium")
+        else:
+            result[key] = ("gpt-6.1-terra", "low")
     return result

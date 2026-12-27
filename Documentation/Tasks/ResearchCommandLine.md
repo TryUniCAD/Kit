@@ -586,6 +586,7 @@ Use `image` for the immutable image ID and `modules` for the tracked SOLIDWORKS 
 Use `guidance` for approved format evidence and `max_calls` for the permitted number of Codex requests.
 Include only guidance and source modules that you can send to the provider.
 To give Codex the expected and actual measurements for the saved failures, add `"share_failure_evidence": true`. The request receives up to eight distinct examples per gap with units, comparison scope, status and tolerance where available. Archive names, design names, raw bytes and local paths stay on the host. Existing profiles keep measurements local.
+For selected complex saved-file repairs, an owner can [pin the catalogue and exact groups](../Changes/Research/Readers/Catalogue/SelectedRepairEffort.md) in `level_three`. This raises Sol effort for eligible groups within the existing call limit. A saved plan fixes the selection on creation.
 To reuse the profile for new catalogue runs, set the SOLIDWORKS preset option
 `--codex-repair` to its absolute path. The programme saves the profile with its run plan.
 

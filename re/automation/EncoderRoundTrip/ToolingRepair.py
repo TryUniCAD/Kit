@@ -14,7 +14,7 @@ from CodecPatch import git, snapshot
 from CodecPromotion.Candidate import propose, replacements
 from CodexAdvice.AdviceOptions import AdviceOptions
 from CodexAdvice.ProviderEnv import provider_env
-from GapRepair.Run import qualification_image, reserve_profile
+from GapRepair.Run import accounting_profile, qualification_image, reserve_profile
 from InferenceInputs import parse_metadata, read_file
 from Sessions import write_private
 from Supervisor import lock
@@ -61,7 +61,7 @@ def repair_locked(root, source, digest, store, profile, state, native_base, stop
     from EncoderRoundTrip.CatalogueProgramme import revision
 
     base = revision(root)
-    scope = state / sha256(json_bytes([native_base, {key: value for key, value in profile.items() if key != "max_calls"}]))
+    scope = state / sha256(json_bytes([native_base, accounting_profile(profile)]))
     scope.mkdir(exist_ok=True)
     folder = scope / ("Tooling-" + sha256(json_bytes([base, digest])))
     folder.mkdir(exist_ok=True)

@@ -15,8 +15,11 @@ from tempfile import TemporaryDirectory
 from InferenceInputs import parse_metadata, read_file
 
 
-def propose(finding, rule, originals, *, environment=None, model="gpt-6.2-sol", effort="medium", purpose="cad", dispatch_receipt=None):
-    if (model, effort) not in {("gpt-6.2-sol", "medium"), ("gpt-6.1-terra", "low")}:
+def propose(finding, rule, originals, *, environment=None, model="gpt-6.2-sol", effort="medium",
+            purpose="cad", dispatch_receipt=None, allow_level_three=False):
+    standard_routes = {("gpt-6.2-sol", "medium"), ("gpt-6.1-terra", "low")}
+    owner_route = allow_level_three is True and purpose == "cad" and (model, effort) == ("gpt-6.2-sol", "high")
+    if (model, effort) not in standard_routes and not owner_route:
         raise ValueError("unsupported candidate model and effort")
     schema = {
         "type": "object", "additionalProperties": False, "required": list(originals),
