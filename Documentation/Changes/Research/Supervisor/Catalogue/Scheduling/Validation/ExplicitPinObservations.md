@@ -13,7 +13,7 @@ python -E -s -B IndependentRules.py $storeCopy --output $report readiness $basel
 ```
 
 The first command hashes only files explicitly named on its command line.
-It never expands a manifest or searches for files. Select permitted inputs
+For large inventories, opt into a [separately pinned manifest](LargeObservationManifest.md). The command never searches for files. Select permitted inputs
 separately. Keep paths and bytes stable during collection. The command
 checks each file in sequence and cannot establish simultaneous freshness.
 It rejects duplicate identities, redirects, mismatched hashes and existing
