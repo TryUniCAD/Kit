@@ -37,6 +37,10 @@ def Main():
     readiness.add_argument("--backup-sha256", help="independently retained SQLite backup digest")
     readiness.add_argument("--pin-observations", type=Path,
                            help="compare separately supplied path-to-SHA-256 metadata")
+    readiness.add_argument("--owner-mode", action="store_true",
+                           help="require digest-verified observations covering every frozen pin path")
+    readiness.add_argument("--pin-observations-sha256",
+                           help="independently retained digest of the exact observation file bytes, required in owner mode")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if not args.store.is_dir() or args.output.exists() or args.output.is_symlink():
