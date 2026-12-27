@@ -1,6 +1,7 @@
 from collections.abc import Callable
 from dataclasses import replace as Replace
 
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.DesignZip import ReadDesignZip
 from convert.Formats.Fusion.HistoryPart import HistoryPart
 from convert.Formats.Fusion.HistoryProjection import ProjectHistory
@@ -24,9 +25,7 @@ def ReadZipHistory(
 def ReadBulkHistory(
     BulkData: bytes, Spans: tuple[RecordSpan, ...]
 ) -> tuple[tuple[HistoryPart, ...], tuple[Parameter, ...], tuple[Diagnostic, ...]]:
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     Params, ParamIssues = ReadBulkParams(BulkData, Spans)
     ParamIds: dict[int, list[str]] = {}
     for ParamValue in Params:

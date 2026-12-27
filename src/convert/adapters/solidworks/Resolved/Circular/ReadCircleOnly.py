@@ -11,6 +11,7 @@ from convert.adapters.solidworks.Container.Archive import KClassRefKind, KDefini
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 from convert.adapters.solidworks.Resolved.Circular.CircleOnly import CircleOnly
 from convert.adapters.solidworks.Resolved.Circular.CircleOnlyTail import ReadOnlyTail
+from convert.adapters.solidworks.Resolved.Circular.CircleScene import ReadCircleScene
 from convert.adapters.solidworks.Resolved.Circular.Profile import ReadRoundRegion
 from convert.adapters.solidworks.Resolved.Circular.Records import CircularSupport
 from convert.adapters.solidworks.Resolved.ContourChain import ReadChainState
@@ -91,4 +92,5 @@ def ReadCircleOnly(ConfigData: bytes, Resolved: bytes, Generation: int) -> Circl
         Reference,
         StateWord,
         Cursor.Offset,
+        ReadCircleScene(ConfigData, MapWalk["pointers"], System),
     )

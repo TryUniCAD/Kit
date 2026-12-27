@@ -4,10 +4,10 @@ from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 from convert.adapters.solidworks.Core.Cut.FaceProjection import KFaceSupportSource
 from convert.adapters.solidworks.Core.Cut.LinkedRectangle import SeedLinkedRect
 from convert.adapters.solidworks.Core.OrdinaryRead import KArchiveSupport
-from convert.adapters.solidworks.Core.RectBindings import BindRectangle
-from convert.adapters.solidworks.Core.RectProjection import BuildRect
-from convert.adapters.solidworks.Core.RectRelations import ProjectAxes
-from convert.adapters.solidworks.Core.RectSource import RectSource
+from convert.adapters.solidworks.Core.Rectangle.RectBindings import BindRectangle
+from convert.adapters.solidworks.Core.Rectangle.RectProjection import BuildRect
+from convert.adapters.solidworks.Core.Rectangle.RectRelations import ProjectAxes
+from convert.adapters.solidworks.Core.Rectangle.RectSource import RectSource
 from convert.adapters.solidworks.Resolved.ProfileSketch import ProfileSketch
 from convert.adapters.solidworks.Resolved.RectanglePart import RectanglePart
 from convert.adapters.solidworks.Resolved.Scope.Profile import ScopeProfile

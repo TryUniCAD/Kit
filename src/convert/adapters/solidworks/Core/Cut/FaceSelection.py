@@ -1,7 +1,7 @@
 from dataclasses import replace as Replace
 
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
-from convert.adapters.solidworks.Core.RectSource import RectSource
+from convert.adapters.solidworks.Core.Rectangle.RectSource import RectSource
 from convert.adapters.solidworks.Resolved.FaceIdentity import SurfaceKey
 from convert.adapters.solidworks.Resolved.Support.SupportPlane import SupportPlane
 from convert.adapters.solidworks.Sketch.MemberSpans import MemberSpan
