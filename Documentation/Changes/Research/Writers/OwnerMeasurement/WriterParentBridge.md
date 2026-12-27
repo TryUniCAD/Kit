@@ -11,3 +11,5 @@ An unmatched start can indicate refusal, interruption or worker failure. Reconci
 ## Verification
 
 A synthetic Windows subprocess exercise used six fixture workers and the real parent custody checks. Each context saw its completed journal record before exit. A different existing checkout root was rejected before output creation. Denied and stale grants, changed decisions and starts, occupied directories and worker failure stopped the sequence. No CAD application ran.
+
+The bridge requires its final decision check to finish even if the admission context handles an exception. A synthetic context suppressed a forced failure in that check. The bridge stopped before launching another worker. A completion journal entry alone cannot establish that the sequence returned successfully.
