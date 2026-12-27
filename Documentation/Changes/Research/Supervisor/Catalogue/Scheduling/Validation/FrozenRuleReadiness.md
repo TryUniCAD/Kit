@@ -11,17 +11,17 @@ python -B IndependentRules.py STORE_COPY --output READINESS.json readiness BASEL
 Use a new report path outside the supplied store. The flag attests that the
 copy has no writers. The command accepts a regular rollback-mode
 `STORE_COPY/Exposure.sqlite3` with no SQLite sidecars. See the
-[standalone copy procedure](../../../../../Gotchas/Research/Automation/StandaloneExposureStoreCopy.md).
+[standalone copy procedure](../../../../../../Gotchas/Research/Automation/StandaloneExposureStoreCopy.md).
 
 The command recomputes the frozen baseline digest and checks that every
 active worker's training rows match its frozen inventory. It reports frozen
 worker holds and stored slot refusals. It checks the snapshot's exact bytes,
-baseline, completed cohort metadata, and declared plan and result hashes.
+baseline, completed cohort metadata, and all six cohort hashes and the result hash.
 Two declared verified cases are a minimum for the later verifier. These
 counts give no assurance about any individual slot.
 
 Matching cohort paths let the command compare snapshot declarations with
-the frozen plan and result pins. Supply `--pin-observations HASHES.json` to
+all overlapping frozen file pins. Supply `--pin-observations HASHES.json` to
 compare additional observations. Use a JSON object whose keys are frozen
 absolute path strings and whose values are lowercase SHA-256 values from an
 independent, authorized record. The report states how many pins it compared
@@ -35,7 +35,7 @@ authorization, and native acceptance remain `not_established` in both
 reports. Independent verification still requires current frozen files,
 registry and manifest rosters, authenticated controller evidence, eligible
 disjoint cases, and owner authorization. The
-[verification guide](DisjointRuleValidation.md) describes the separate gate.
+[verification guide](../DisjointRuleValidation.md) describes the separate gate.
 
 Run this diagnostic from a separate checkout when inspecting an existing
 freeze. A frozen gate can pin the original `IndependentRules.py`.
@@ -53,9 +53,9 @@ The destination directory must support hard links.
 
 ## Verification
 
-Twenty synthetic CLI cases exercised the combined readiness and publication
+Twenty-one synthetic CLI cases exercised the combined readiness and publication
 changes on Windows with Python 3.14, including a pinned WAL-header database
-and an incorrect backup hash. Ten additional publication checks with
+and an incorrect backup hash. A second 20-case CLI exercise checked all six producer declarations and result pins, including an overlapping supervisor pin. Ten additional publication checks with
 stand-in gate processes covered interrupted writes and competing destinations
 for both freeze and verify.
 The smoke detected missing and reassigned training rows, changed frozen and

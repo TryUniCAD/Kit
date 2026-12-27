@@ -35,31 +35,31 @@ capture receipts, archives and fresh-process native measurements.
 
 ## Inspect frozen verification metadata
 
-Use the [readiness command](FrozenRuleReadiness.md) to check a standalone
+Use the [readiness command](Validation/FrozenRuleReadiness.md) to check a standalone
 store copy, completed snapshot metadata, and supplied pin observations before
 asking the owner to run verification.
 
 ## Check restored training evidence
 
-Use the [training inventory procedure](FrozenTrainingInventory.md) before
+Use the [training inventory procedure](Validation/FrozenTrainingInventory.md) before
 refill or verification after recovery. Keep the full database across
 freezes. Added training evidence requires a new baseline.
 
 ## Resume after interruption
 
-Keep [projection markers](InterruptedRuleProjections.md) with the store.
+Keep [projection markers](Validation/InterruptedRuleProjections.md) with the store.
 An unfinished or unmarked comparison cannot count on retry. Supply fresh
 cases and keep all existing reservations.
 
 ## Replay a qualified field
 
-Keep the [report and projection history](QualifiedProjectionHistory.md)
+Keep the [report and projection history](Validation/QualifiedProjectionHistory.md)
 together. The reader checks the completed report against the same exposure
 store before accepting a qualified field.
 
 ## Preserve exposure history
 
-Use the [checked SQLite backup](ExposureStoreBackup.md) to retain training membership, reservations, refusals and completed comparisons together. Reconcile later exposures before using a restored copy.
+Use the [checked SQLite backup](Validation/ExposureStoreBackup.md) to retain training membership, reservations, refusals and completed comparisons together. Reconcile later exposures before using a restored copy.
 
 ## Qualification boundary
 

@@ -10,4 +10,4 @@ SQLite immutable mode assumes the database file cannot change and ignores its wr
 
 ## Workaround
 
-Create a checked standalone snapshot with [the backup procedure](../../../Changes/Research/Supervisor/Catalogue/Scheduling/ExposureStoreBackup.md). Retain independent file and inventory fingerprints. Inspect only that snapshot with [the offline inspector](../../../Changes/Research/Supervisor/Catalogue/Scheduling/InspectExposureBackup.md), and reconcile later exposure before use.
+Create a checked standalone snapshot with [the backup procedure](../../../Changes/Research/Supervisor/Catalogue/Scheduling/Validation/ExposureStoreBackup.md). Retain independent file and inventory fingerprints. Inspect only that snapshot with [the offline inspector](../../../Changes/Research/Supervisor/Catalogue/Scheduling/Validation/InspectExposureBackup.md), and reconcile later exposure before use.

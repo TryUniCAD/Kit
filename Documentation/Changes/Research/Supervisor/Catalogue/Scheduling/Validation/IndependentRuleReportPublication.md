@@ -6,7 +6,7 @@ The probe cannot guarantee later publication. A competing destination, storage f
 
 A Windows Python 3.14 private process smoke used synthetic responses from substitute gate components. It passed held and qualified output, existing-path refusal, gate failure, missing parent and temporary cleanup. It did not exercise the real exposure database or native validation. No new rule qualification or CAD acceptance is established.
 
-[Reserved SQLite names](../../../../../Gotchas/Research/IndependentReportSqliteNames.md)
+[Reserved SQLite names](../../../../../../Gotchas/Research/RuleReports/IndependentReportSqliteNames.md)
 are rejected in the store directory, including case variants. A synthetic
 freeze with a real SQLite store and substitute freeze result refused five
 reserved destinations before creating a ledger. A normal report survived

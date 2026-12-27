@@ -181,14 +181,18 @@ def InspectSnapshot(path, expected, baseline, report):
             Require(all(type(value) is int for value in (completed, cases, verified))
                     and completed > 0 and cases > 0 and 0 <= verified <= cases,
                     "missing or inconsistent completion and verification counts")
-            plan, result = entry["hashes"]["AuthoringPlan.json"], entry["result_sha256"]
-            Require(IsDigest(plan) and IsDigest(result), "missing plan or result SHA-256")
+            required = {"AuthoringPlan.json", "AuthoringRun.json", "Supervisor.json",
+                        "Registry.json", "SolidWorksHost.json", "AuthoringSubmissions.json"}
+            hashes, result = entry["hashes"], entry["result_sha256"]
+            Require(isinstance(hashes, dict) and set(hashes) == required
+                    and all(IsDigest(value) for value in hashes.values()) and IsDigest(result),
+                    "missing or invalid cohort file hashes or result SHA-256")
         except (ValueError, KeyError, TypeError) as error:
             report["issues"].append({"check": "snapshot_cohort", "cohort": index, "reason": str(error)})
             continue
         report["returned_cohorts"] += 1
         report["declared_verified_cases"] += verified
-        declared[run / "AuthoringPlan.json"] = plan
+        declared.update({run / filename: value for filename, value in hashes.items()})
         declared[run / "CatalogueResult.json"] = result
     if report["declared_verified_cases"] < 2:
         report["issues"].append({"check": "snapshot_roster",

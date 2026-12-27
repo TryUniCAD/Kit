@@ -5,7 +5,7 @@ closes and the sidecars disappear. A synthetic closed WAL database showed
 this layout. Sidecar absence alone cannot distinguish it from a main
 database file copied without its WAL.
 
-For [frozen rule readiness](../../../Changes/Research/Supervisor/Catalogue/Scheduling/FrozenRuleReadiness.md),
+For [frozen rule readiness](../../../Changes/Research/Supervisor/Catalogue/Scheduling/Validation/FrozenRuleReadiness.md),
 supply an existing trusted standalone export in rollback mode. Prepare that
 export separately under the store owner's control using a consistent SQLite
 backup or export. For a standalone backup retaining a WAL header, supply the independently
