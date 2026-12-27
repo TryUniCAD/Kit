@@ -3,6 +3,7 @@ from collections.abc import Sequence
 from math import isfinite as Finite
 from struct import unpack_from as UnpackFrom
 
+from convert.adapters.solidworks.Container.Format import KSerializedStringMarker
 from convert.adapters.solidworks.Container.Archive import ArchiveError
 from convert.adapters.solidworks.Container.ArchiveCursor import ArchiveCursor
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker
@@ -124,7 +125,7 @@ def ProxyPoints(
 # variable length proxy labels must terminate at the measured planar member boundary
 def HasProxyLabel(StreamData: bytes, EntryValue: NativeMarker, BodyStart: int) -> bool:
     RawData = EntryValue.data
-    Label = RawData.find(bytes.fromhex("fffeff"), 37, BodyStart)
+    Label = RawData.find(KSerializedStringMarker, 37, BodyStart)
     if Label < 0 or Label + 4 + 2 * RawData[Label + 3] != BodyStart:
         return False
     try:

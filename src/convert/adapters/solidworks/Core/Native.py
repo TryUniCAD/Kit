@@ -5470,7 +5470,7 @@ def ProxyFrame(
     Resolved: bytes, Marker: NativeMarker
 ) -> tuple[int, bool, int, int, str, str] | None:
     MarkerData = Marker.data
-    Label = MarkerData.find(bytes.fromhex("fffeff"), 37)
+    Label = MarkerData.find(SerializedStringMarker, 37)
     if Label not in (212, 236, 244) or MarkerData[Label - 10 : Label] != bytes(10):
         return None
     ClassTags: tuple[int, int, int, int] = Struct.unpack_from("<4H", MarkerData, 35)
