@@ -20,7 +20,7 @@ public sealed partial class SolidWorksCapture
     {
         Check(Case.Count==5 && new[]{"recipe","document_kind","parameters","prerequisites","options"}.All(Case.ContainsKey),"Invalid document case fields");
         string Kind=TextValue(Case,"document_kind"), Recipe=TextValue(Case,"recipe");
-        Check((Kind=="assembly" && (Recipe=="assembly-demonstrator" || Recipe=="assembly-component-state" || Recipe=="assembly-parallel-face-qualification" || Recipe=="assembly-coincident-face-qualification" || Recipe=="assembly-concentric-face-qualification" || Recipe=="assembly-perpendicular-face-qualification")) || (Kind=="drawing" && Recipe=="drawing-demonstrator"),"Unsupported document case");
+        Check(Kind=="assembly"?new[]{"assembly-demonstrator","assembly-component-state","assembly-parallel-face-qualification","assembly-coincident-face-qualification","assembly-concentric-face-qualification","assembly-perpendicular-face-qualification"}.Contains(Recipe):Kind=="drawing" && Recipe=="drawing-demonstrator","Unsupported document case");
         var Parameters=MapValue(Case["parameters"]); var Options=MapValue(Case["options"]);
         Check(Options.Count==1 && Options.ContainsKey("program"),"Invalid document options");
         var Program=MapValue(Options["program"]);

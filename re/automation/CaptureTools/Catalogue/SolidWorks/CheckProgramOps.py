@@ -77,7 +77,7 @@ def CheckProgramOps(CaseValue, Observed):
     Expected = {
         "reverse_direction": (CaseValue["options"]["direction"] == -1)
         != (FrameFlip and End["kind"] != "midplane"),
-        "merge": Operation["effect"] == "join"
+        "merge": (Operation["effect"] == "join" and Operation.get("merge_result", 1) == 1)
         or (IsCut and Operation["kind"] == "revolve"),
         "thin": Operation["thin"] is not None,
     }

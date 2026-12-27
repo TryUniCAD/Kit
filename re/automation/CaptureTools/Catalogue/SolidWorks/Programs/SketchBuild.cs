@@ -41,8 +41,7 @@ public sealed partial class SolidWorksCapture
             var Start=new[]{Three?-.020:.020,0,0}; var End=new[]{Three?.020:0,Three?0:.020,0};
             Check(Arc!=null && ReferenceNear(V(Arc.IGetCenterPoint2()),new[]{0.0,0,0})
                 && Math.Abs(Arc.GetRadius()-.020)<1e-8
-                && ((ReferenceNear(V(Arc.IGetStartPoint2()),Start) && ReferenceNear(V(Arc.IGetEndPoint2()),End))
-                    || (ReferenceNear(V(Arc.IGetStartPoint2()),End) && ReferenceNear(V(Arc.IGetEndPoint2()),Start)))
+                && SketchArcSpans(Arc,Start,End)
                 && ReferenceNear(SketchArcMidpoint(Spine[0],Arc),Three?new[]{0.0,.020,0}:new[]{Diagonal,Diagonal,0}),
                 "Slot spine center, endpoints or through-point differs: "+Call);
         }
@@ -178,10 +177,10 @@ public sealed partial class SolidWorksCapture
                 SketchRelation(Document,"sgCOINCIDENT",A.IGetEndPoint2(),B.IGetStartPoint2());
                 SketchRelation(Document,"sgCOINCIDENT",B.IGetEndPoint2(),C.IGetStartPoint2());
                 SketchRelation(Document,"sgCOINCIDENT",C.IGetEndPoint2(),A.IGetStartPoint2());
-                SketchRelation(Document,"sgHORIZONTAL",(ISketchSegment)A);
-                SketchRelation(Document,"sgVERTICAL",(ISketchSegment)C);
-                EdgeDimension(Document,(ISketchSegment)A,"base_mm",Base);
-                EdgeDimension(Document,(ISketchSegment)C,"height_mm",Height);
+                SketchRelation(Document,"sgHORIZONTAL",NativeCast<ISketchSegment>(A));
+                SketchRelation(Document,"sgVERTICAL",NativeCast<ISketchSegment>(C));
+                EdgeDimension(Document,NativeCast<ISketchSegment>(A),"base_mm",Base);
+                EdgeDimension(Document,NativeCast<ISketchSegment>(C),"height_mm",Height);
             } else if(Recipe=="sk-segment") {
                 var Source=SketchLine(Document,0,0,30,0);
                 Manager.AddToDB=false;
@@ -212,14 +211,7 @@ public sealed partial class SolidWorksCapture
                 var Axis=SketchLine(Document,0,-10,0,20,true);
                 ISketchSegment Source;
                 if(Recipe=="sk-dynamic-mirror") {
-                    SetSketchDynamicMirror(Document,Axis,true);
-                    try { Source=SketchLine(Document,5,0,15,10); }
-                    catch {
-                        try { SetSketchDynamicMirror(Document,null,false); }
-                        catch(InvalidOperationException) {}
-                        throw;
-                    }
-                    SetSketchDynamicMirror(Document,null,false);
+                    Source=DrawDynamicMirror(Document,Axis,()=>SketchLine(Document,5,0,15,10));
                 } else {
                     Source=SketchLine(Document,5,0,15,10);
                     Document.ClearSelection2(true);
@@ -233,19 +225,20 @@ public sealed partial class SolidWorksCapture
                 Manager.AddToDB=false;
                 var Edges=Rectangle(Document,Sketch,"XY",0,0,.030,.020,0);
                 if(Recipe=="sk-path") {
-                    MakeVerifiedSketchPath(Document,Edges);
+                    // a segment that already belongs to a sketch path silently refuses a fixed relation
                     foreach(var EdgeValue in Edges) SketchRelation(Document,"sgFIXED",EdgeValue);
+                    MakeVerifiedSketchPath(Document,Edges);
                 } else {
                     Document.ClearSelection2(true);
                     if(Recipe=="sk-chamfer") {
                         Select(Corner(Sketch,"XY",.030,.020,0));
-                        const int Equal=(int)swSketchChamferType_e.swSketchChamfer_DistanceEqual;
+                        // the DistanceEqual type disconnects SOLIDWORKS, so two equal distances define the same chamfer
+                        const int TwoDistances=(int)swSketchChamferType_e.swSketchChamfer_DistanceDistance;
                         const double Distance=.005;
-                        RunSketchCommand(Document,"CreateChamfer",()=>Manager.CreateChamfer(Equal,Distance,0),Result=>Result!=null,null,Equal,Distance,0.0);
-                        foreach(var Segment in Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()) SketchRelation(Document,"sgFIXED",Segment);
+                        RunSketchCommand(Document,"CreateChamfer",()=>Manager.CreateChamfer(TwoDistances,Distance,Distance),Result=>Result!=null,null,TwoDistances,Distance,Distance);
                     } else {
-                        Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.030,.018,0,false,0,null,0),"Select right corner edge");
-                        Check(Document.Extension.SelectByID2("","SKETCHSEGMENT",.028,.020,0,true,0,null,0),"Select top corner edge");
+                        // a coordinate pick has a tolerance in pixels, so a zoomed-out view would select every edge at once
+                        Select(Edge(Sketch,Edges,"XY",0,.030),true); Select(Edge(Sketch,Edges,"XY",1,.020),true);
                         double FilletRadius=Millimetres(Params,"radius_mm");
                         const int Corners=(int)swConstrainedCornerAction_e.swConstrainedCornerKeepGeometry;
                         var EditedCorner=RunSketchCommand(Document,"CreateFillet",()=>Manager.CreateFillet(FilletRadius,Corners),Result=>Result!=null,2,FilletRadius,Corners);
@@ -546,10 +539,10 @@ public sealed partial class SolidWorksCapture
                 SketchRelation(Document,"sgCOINCIDENT",B.IGetEndPoint2(),C.IGetStartPoint2());
                 SketchRelation(Document,"sgCOINCIDENT",C.IGetEndPoint2(),D.IGetStartPoint2());
                 SketchRelation(Document,"sgCOINCIDENT",D.IGetEndPoint2(),A.IGetStartPoint2());
-                SketchRelation(Document,"sgHORIZONTAL",(ISketchSegment)A);
-                SketchRelation(Document,"sgHORIZONTAL",(ISketchSegment)C);
-                SketchRelation(Document,"sgPARALLEL",(ISketchSegment)B,(ISketchSegment)D);
-                EdgeDimension(Document,(ISketchSegment)A,"width_mm",Width);
+                SketchRelation(Document,"sgHORIZONTAL",NativeCast<ISketchSegment>(A));
+                SketchRelation(Document,"sgHORIZONTAL",NativeCast<ISketchSegment>(C));
+                SketchRelation(Document,"sgPARALLEL",NativeCast<ISketchSegment>(B),NativeCast<ISketchSegment>(D));
+                EdgeDimension(Document,NativeCast<ISketchSegment>(A),"width_mm",Width);
             } else {
                 Check(Recipe=="parallelogram","Unbound native sketch recipe");
                 SketchChain(Document,new[]{new[]{0.0,0.0},new[]{30.0,0.0},new[]{40.0,20.0},new[]{10.0,20.0}},true);

@@ -41,17 +41,15 @@ public sealed partial class SolidWorksCapture
 
     object RevolveAxisSelection(IModelDoc2 Document,IRevolveFeatureData2 Definition)
     {
-        var Axis=Definition.Axis as ISketchSegment;
+        var Axis=NativeAs<ISketchSegment>(Definition.Axis);
         if(Axis==null || !Axis.ConstructionGeometry || Axis.GetType()!=0)
             return Row("status","held","reason","axis is not a construction line");
         var Matches=new List<IFeature>();
         foreach(var Feature in Features(Document).Where(Item=>Item.GetTypeName2()=="ProfileFeature")) {
-            var Sketch=Feature.GetSpecificFeature2() as ISketch;
+            var Sketch=NativeAs<ISketch>(Feature.GetSpecificFeature2());
             if(Sketch==null) continue;
-            foreach(var Item in Array(Sketch.GetSketchSegments())) {
-                var Segment=Item as ISketchSegment;
-                if(Segment!=null && app.IsSame(Axis,Segment)==1) Matches.Add(Feature);
-            }
+            Matches.AddRange(Array(Sketch.GetSketchSegments()).OfType<ISketchSegment>()
+                .Where(Segment=>app.IsSame(Axis,Segment)==1).Select(Segment=>Feature));
         }
         if(Matches.Count!=1 || String.IsNullOrEmpty(Matches[0].Name))
             return Row("status","held","reason","axis sketch identity is ambiguous");

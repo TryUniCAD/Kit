@@ -22,6 +22,7 @@ public sealed partial class SolidWorksCapture
             ProgramSeed(Document,Row("kind","block","width_mm",40,"depth_mm",20,"height_mm",10),"XY");
             Document.ClearSelection2(true);
             Check(Document.Extension.SelectByID2("Right Plane","PLANE",0,0,0,false,0,null,0),"Select split reference plane");
+            Check(NumberValue(MapValue(Program["operation"]),"consume_bodies").Equals(0),"Split is built with its bodies kept");
             var Plane=Document.FeatureManager.InsertRefPlane(8,NumberValue(MapValue(Program["profile"]),"split_x_mm")*.001,0,0,0,0) as IFeature;
             if(Plane==null) throw new InvalidOperationException("Create split plane");
             Check(Plane.GetTypeName2()=="RefPlane","Create split plane");
@@ -40,7 +41,7 @@ public sealed partial class SolidWorksCapture
             var Bodies=TwoBlockSeed(Document);
             Document.ClearSelection2(true);
             Check(Bodies[1].Select2(false,null),"Select exact BodyB for deletion");
-            Feature=Document.FeatureManager.InsertDeleteBody2(false) as IFeature;
+            Feature=Document.FeatureManager.InsertDeleteBody2(NumberValue(MapValue(Program["operation"]),"keep_bodies").Equals(1)) as IFeature;
             if(Feature==null) throw new InvalidOperationException("Create typed delete-body feature");
             Check(Feature.GetTypeName2()=="DeleteBody" && Feature.GetDefinition() is IDeleteBodyFeatureData,"Create typed delete-body feature");
         } else {
@@ -72,7 +73,8 @@ public sealed partial class SolidWorksCapture
         string Method=TextValue(MapValue(Program["operation"]),"method");
         var Bodies=Array(((IPartDoc)Document).GetBodies2(0,false)).Cast<IBody2>().ToArray();
         int Surfaces=Array(((IPartDoc)Document).GetBodies2(1,false)).Length;
-        Check(Bodies.Length==(Method=="delete"?1:2) && Surfaces==0,"Body operation result roster differs for "+Method+": "+Bodies.Length+" solids "+Surfaces+" surfaces");
+        bool Consumed=Method=="split" && NumberValue(MapValue(Program["operation"]),"consume_bodies").Equals(1);
+        Check(Bodies.Length==(Consumed?0:Method=="delete"?1:2) && Surfaces==0,"Body operation result roster differs for "+Method+": "+Bodies.Length+" solids "+Surfaces+" surfaces");
         Reading["result_bodies"]=Bodies.Select(Body=>MirrorBodyWitness(Body,MirrorMass(Body))).ToArray();
         Reading["surface_body_count"]=0;
         var Tree=Features(Document);
@@ -83,7 +85,7 @@ public sealed partial class SolidWorksCapture
         }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="RecipeFeature");
         if(Method=="split") {
-            var Data=Owner.GetDefinition() as ISplitBodyFeatureData;
+            var Data=NativeAs<ISplitBodyFeatureData>(Owner.GetDefinition());
             var Plane=Tree.Single(Feature=>Feature.Name=="SplitPlane");
             Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access split tool references");
             try {
@@ -92,9 +94,10 @@ public sealed partial class SolidWorksCapture
                     "tool_is_split_plane",Tools.Length==1 && (app.IsSame(Tools[0],Plane)==1 || app.IsSame(Tools[0],Plane.GetSpecificFeature2())==1),"result_count",Data.GetSplitBodiesCount());
             } finally { Data.ReleaseSelectionAccess(); }
             var Driver=Dimensions(Plane).Single(Dimension=>Dimension.Name=="split_x_mm");
-            Reading["parameter_bindings"]=Row("split_x_mm",Row("owner","SplitPlane","field","split_x_mm","value",Driver.SystemValue*1000,"driven_state",Driver.DrivenState));
+            Reading["parameter_bindings"]=Row("split_x_mm",Row("owner","SplitPlane","field","split_x_mm","value",Driver.SystemValue*1000,"driven_state",Driver.DrivenState),
+                "consume_bodies",Row("owner","RecipeFeature","field","split.consume","value",ControlValue(Data,"split.consume")));
         } else if(Method=="delete") {
-            var Data=Owner.GetDefinition() as IDeleteBodyFeatureData;
+            var Data=NativeAs<IDeleteBodyFeatureData>(Owner.GetDefinition());
             Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access delete-body source references");
             try {
                 var Sources=Array(Data.Bodies).Cast<IBody2>().ToArray();
@@ -103,7 +106,7 @@ public sealed partial class SolidWorksCapture
                     "sources",Sources.Select(Body=>MirrorBodyWitness(Body,MirrorMass(Body))).ToArray());
             } finally { Data.ReleaseSelectionAccess(); }
         } else {
-            var Data=Owner.GetDefinition() as IMoveCopyBodyFeatureData;
+            var Data=NativeAs<IMoveCopyBodyFeatureData>(Owner.GetDefinition());
             Check(Data!=null,"Copy feature data is unavailable");
             Reading["body_operation"]=MoveReading(Document,Data);
         }

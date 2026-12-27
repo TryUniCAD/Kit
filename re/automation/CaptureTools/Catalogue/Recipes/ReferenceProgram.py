@@ -5,7 +5,7 @@ from CaptureTools.Catalogue.SolidWorks.Reference.ReferenceCases import CheckRefe
 def ReferenceCase(CaseValue):
     recipe = CaseValue['recipe']
     params = {'seed_radius_mm': 10, 'seed_height_mm': 10} if recipe in ('plane-tangent', 'plane-projected') else {'seed_width_mm': 40, 'seed_depth_mm': 20, 'seed_height_mm': 10}
-    params.update(CaseValue['parameters'])
+    params.update({name: value for name, value in CaseValue['parameters'].items() if name != 'reference_choice'})
     name = 'seed_radius_mm' if recipe in ('plane-tangent', 'plane-projected') else 'seed_height_mm'
     return CheckReference({'id': 'catalogue', 'recipe': recipe, 'parameters': params, 'edit': {'parameter': name, 'value': 11}, 'split': 'discovery'})
 
