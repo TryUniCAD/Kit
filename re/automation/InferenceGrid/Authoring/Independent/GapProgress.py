@@ -134,12 +134,29 @@ def job_directory(parent, job, *, create=False, fresh=False):
     return short
 
 
-def worker_pins(cfg):
+def record_decision_identity(folder, job, basis, worker_inputs):
+    fingerprint, dependencies = worker_inputs
+    manifest = {'job': job, 'basis': basis, 'fingerprint': fingerprint, 'dependencies': dependencies}
+    if 'gap-' + digest(basis) != job or digest(worker_inputs) != basis['worker']:
+        raise ValueError('scheduled decision does not match the worker inputs')
+    path = folder / 'DecisionManifest.json'
+    if path.exists() or path.is_symlink():
+        if path.is_symlink() or read(path) != manifest:
+            raise ValueError(f'attempt identity differs from the scheduled decision: {path}')
+        return
+    atomic(path, manifest)
+
+
+def worker_pins(cfg, *, worker_inputs=None):
     """A changed command, script or argument file is different work, even for the same gap."""
     named = [(k, v) for k, v in cfg['workers'].items()] + [((RULE, k), v) for k, v in cfg.get('rule_workers', {}).items()]
     # Decisions share one command, and reading every retained save takes seconds.
-    known = {command: digest([GapIntake.fingerprint(command, folders=False), GapIntake.dependencies(command)]) for command in {tuple(v) for _, v in named}}
-    pins = {k: known[tuple(v)] for k, v in named}
+    known = {command: [GapIntake.fingerprint(command, folders=False), GapIntake.dependencies(command)]
+             for command in {tuple(v) for _, v in named}}
+    if worker_inputs is not None:
+        worker_inputs.update(known)
+    by_command = {command: digest(parts) for command, parts in known.items()}
+    pins = {k: by_command[tuple(v)] for k, v in named}
     if cfg.get('experiments'):
         import ExperimentQueue
         state = ExperimentQueue.signal(cfg)
@@ -166,7 +183,7 @@ def reported(config_path):
     return result
 
 
-def inputs(config_path):
+def inputs(config_path, *, worker_inputs=None):
     config_path = Path(config_path).resolve(strict=True)
     cfg = read(config_path)
     required = {'store', 'stop_marker', 'workers'}
@@ -194,7 +211,7 @@ def inputs(config_path):
             raise ValueError('each configured worker must be a nonempty argv')
         if not Path(argv[0]).is_absolute():
             raise ValueError('worker executable must be an absolute path')
-    pins = worker_pins(cfg)
+    pins = worker_pins(cfg, worker_inputs=worker_inputs)
     timeout = cfg.get('timeout_seconds', 300)
     if type(timeout) is not int or not 1 <= timeout <= 3600:
         raise ValueError('timeout_seconds must be between 1 and 3600')
@@ -579,7 +596,8 @@ def prepare(store, paths, items, pin):
 
 
 def advance(config_path, checkpoint_dir=None):
-    cfg, paths, items, pin, config_path = inputs(config_path)
+    worker_inputs = {}
+    cfg, paths, items, pin, config_path = inputs(config_path, worker_inputs=worker_inputs)
     store = paths['store']
     busy = prepare(store, paths, items, pin)
     if busy or paths['stop_marker'].exists():
@@ -587,7 +605,8 @@ def advance(config_path, checkpoint_dir=None):
     with Ledger(store) as ledger:
         changed = repeat_changed(ledger, items)
     if changed:
-        items = inputs(config_path)[2]
+        worker_inputs.clear()
+        items = inputs(config_path, worker_inputs=worker_inputs)[2]
         with Ledger(store) as ledger:
             initialize(ledger, items)
     publish(store, items, cfg['workers'], paths['stop_marker'])
@@ -642,6 +661,10 @@ def advance(config_path, checkpoint_dir=None):
     started = None
     ended_by = None
     try:
+        if item['identity']['phase'] is None and any(
+                path.is_absolute() and path.suffix == '.py' and path.resolve().name == 'DecisionWorker.py'
+                for path in map(Path, argv)):
+            record_decision_identity(folder, job, item['identity'], worker_inputs[tuple(argv)])
         if paths['stop_marker'].exists():
             raise ValueError('stop marker appeared before worker launch')
         with (folder / 'worker.log').open('ab') as log:

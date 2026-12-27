@@ -7,3 +7,5 @@ The manifest carries the scheduler's `job`, exact `basis`, and the two SHA-256 s
 The report records changed findings, tools, capture references and refusals. It reads no archive or embedded path and cannot establish execution, current eligibility or a repair. An earlier failure with no decision cannot be compared.
 
 A synthetic process exercise covered changed findings, a dependency-only change, a mismatched dependency, altered sources, a wrong digest and exclusive output. Two synthetic attempts produced by the scheduler with different worker revisions compared as unresolved with unchanged findings. An unchanged wake created no third attempt. The exercise used a substitute folder reader and established no native acceptance.
+
+The scheduler now retains [DecisionManifest.json](DecisionAttemptManifest.md) for new decision attempts. Keep its digest independently alongside the result and decision digests.
