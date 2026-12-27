@@ -2,7 +2,9 @@
 
 Set `intake.reader.reviewed_rules` to an existing absolute chain
 `Knowledge` directory. Add `intake.blind_submissions` to the trusted
-gap configuration and refresh its supervisor pin. Supply an ordered list
+gap configuration together with `intake.blind_exposure_store`, the absolute
+path to the verifier's existing SQLite database. Refresh the supervisor pin.
+See [completion and ownership checks](BlindAdmissionHistory.md). Supply an ordered list
 of 1 to 64 owner-approved objects. Each contains the absolute paths
 `record`, `report`, `evaluations`, the lowercase digests
 `record_sha256`, `report_sha256` and the verifier `slot`. Use one row
@@ -18,7 +20,7 @@ Without this option the wake skips submission.
 ## Recovery
 
 The chain's `BlindSubmissions` directory holds one JSON receipt per
-request. The filename hashes the sorted JSON row. A failed preflight
+request. The filename hashes the sorted JSON row extended with the configured exposure store path under `exposure_store`. A failed preflight
 leaves other rows eligible. Correcting a path or a pin creates a new
 request. Before calling the chain the owner exclusively creates a
 second file named after the record digest with suffix `.claim`.

@@ -48,11 +48,15 @@ python -B re/automation/InferenceGrid/Authoring/Independent/PreflightBlindRule.p
   --evaluations /path/to/owner/evaluations \
   --report /path/to/owner/Verifier.json \
   --report-sha256 "$OWNER_VERIFIER_SHA256" \
+  --exposure-store /path/to/owner/Exposure.sqlite3 \
   --slot "$OWNER_RULE_SLOT"
 ```
 
 Exit 0 reports `ready_for_submission` for the pinned inputs.
-Use the existing submission command to run the chain and roster gates.
+For verifier-backed evaluations, also supply `--report`, `--report-sha256`,
+`--slot` and `--exposure-store` to the submission command.
+It repeats the [completion check](BlindAdmissionHistory.md) before calling the chain.
+Evaluations without verifier bindings retain their existing command.
 Exit 3 reports `held` and gives the reason.
 Resolve missing or changed evidence with the evidence owner before submission.
 Keep the report and preflight output private because they can identify evidence.

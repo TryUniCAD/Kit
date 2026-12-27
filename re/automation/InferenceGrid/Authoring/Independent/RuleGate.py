@@ -304,6 +304,9 @@ def assess(record_path, baseline_path, candidate_path, previous, on_sources, rec
             if not text(ev['lineage']):
                 problem(role + ': missing lineage')
             if role == 'validation':
+                if 'verifier' in ev and record_bytes is None:
+                    from BlindAdmission import current as current_admission
+                    current_admission(tracked[record_path], ev['verifier'])
                 level = ev.get('validation_evidence')
                 if level not in ('blind', 'disclosed_disjoint'):
                     problem('validation: missing or invalid evidence level')

@@ -4,10 +4,12 @@
 import argparse
 import json
 from pathlib import Path
+import sqlite3
+import subprocess
 import sys
 import tarfile
 
-from RuleContract import HEX, evaluation, load, pinned_bytes, require, sha
+from RuleContract import HEX, evaluation, load, pinned_bytes, require
 from SubmitBlindRule import ROOT, blind_record
 
 HERE = Path(__file__).resolve().parent
@@ -16,6 +18,7 @@ sys.path[:0] = [str(HERE.parent), str(HERE.parents[2])]
 from CaseEvidence import CompareNative, Observe
 from OperationFields import VerifiedObservations
 from Records import digest
+from BlindAdmission import check_report, sealed_report
 from VerifyRules import OBSERVATION_VERSION
 
 
@@ -83,16 +86,18 @@ def observations(proof, units):
     return rows
 
 
-def preflight(args):
+def preflight(args, *, reader=None):
+    report = check_report(args)
     directory = args.evaluations.resolve(strict=True)
     rule = blind_record(args.record, args.record_sha256, directory)
-    raw = pinned_bytes(args.report.resolve(strict=True), args.report_sha256, ROOT)
-    report = load(raw)
+    if reader is not None:
+        require(rule["reader_revision"] == reader["revision"]
+                and Path(rule["reader_root"]).resolve(strict=True) == Path(reader["root"]).resolve(strict=True),
+                "blind candidate targets another intake reader")
     require(report.get("observation_version") == OBSERVATION_VERSION, "verifier report lacks row-level observation pins")
     require(report["native_acceptance"] == "not_established" and report["reader_revision"] == rule["reader_revision"],
             "verifier report names another reader or acceptance scope")
     require(HEX.fullmatch(report["baseline"]) and HEX.fullmatch(report["snapshot_sha256"]), "missing verifier input pins")
-    require(args.slot in report["qualified"] and args.slot not in report["held"], "verifier slot is held or missing")
     proof = report["qualified"][args.slot]
     for item in (report, proof):
         require(item.get("validation_evidence", "blind") == "blind", "verifier evidence was disclosed")
@@ -136,18 +141,19 @@ def preflight(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    for name in ("record", "evaluations", "report"):
+    for name in ("record", "evaluations", "report", "exposure-store"):
         parser.add_argument("--" + name, required=True, type=Path)
     for name in ("record-sha256", "report-sha256", "slot"):
         parser.add_argument("--" + name, required=True)
     args = parser.parse_args()
     try:
         result = preflight(args)
-    except (OSError, ValueError, KeyError, TypeError, AttributeError, tarfile.TarError,
-            OverflowError, RecursionError) as error:
+        with sealed_report(args):
+            print(json.dumps(result, sort_keys=True))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error,
+            subprocess.SubprocessError, tarfile.TarError, OverflowError, RecursionError) as error:
         print(json.dumps(dict(status="held", reasons=[str(error) or type(error).__name__])))
         return 3
-    print(json.dumps(result, sort_keys=True))
     return 0
 
 

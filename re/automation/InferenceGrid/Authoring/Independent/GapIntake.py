@@ -31,7 +31,8 @@ class IntakeHeld(ValueError):
 
 
 def settings(value):
-    if (not isinstance(value, dict) or not FIELDS <= value.keys() or value.keys() - FIELDS - {'rank_arguments', 'timeout_seconds', 'blind_submissions'}
+    if (not isinstance(value, dict) or not FIELDS <= value.keys()
+            or value.keys() - FIELDS - {'rank_arguments', 'timeout_seconds', 'blind_submissions', 'blind_exposure_store'}
             or any(not isinstance(value[k], str) or not Path(value[k]).is_absolute() for k in ('folder', 'state'))
             or not isinstance(value['reader'], dict)
             or not {'root', 'revision'} <= value['reader'].keys()
@@ -42,6 +43,8 @@ def settings(value):
         directory = value['reader']['reviewed_rules']
         if not isinstance(directory, str) or not Path(directory).is_absolute():
             raise ValueError('intake reviewed rule store must be an absolute path')
+    if ('blind_submissions' in value) != ('blind_exposure_store' in value):
+        raise ValueError('blind submissions require an absolute blind_exposure_store database and a submission list')
     if 'blind_submissions' in value:
         from BlindSubmissions import validate
         validate(value)

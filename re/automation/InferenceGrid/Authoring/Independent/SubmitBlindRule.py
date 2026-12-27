@@ -13,7 +13,7 @@ from RuleContract import HEX, evaluation, load, record, require, rule_hashes, sh
 from RunRuleChain import HERE, ROOT
 
 
-def blind_record(path, identity, directory):
+def blind_record(path, identity, directory, *, bindings=None):
     raw = path.read_bytes()
     require(HEX.fullmatch(identity) and sha(raw) == identity, 'owner record SHA-256 differs')
     rule = record(load(raw))
@@ -26,6 +26,8 @@ def blind_record(path, identity, directory):
         raw = evidence_path.read_bytes()
         require(sha(raw) == ref['sha256'], 'validation evaluation SHA-256 differs')
         evidence = evaluation(load(raw))
+        if bindings is not None and 'verifier' in evidence:
+            bindings.append(evidence['verifier'])
         require(evidence['role'] == 'validation' and evidence['validation_evidence'] == 'blind',
                 'every validation evaluation must declare blind evidence')
         require(all(evidence[key] == rule[key] for key in ('rule_id', 'family', 'implementation', 'reader_revision'))
@@ -41,13 +43,21 @@ def submit(args, report):
     report.update(rule_id=rule['rule_id'], family=rule['family'], reader_revision=rule['reader_revision'],
                   stage='chain')
     store = args.store.resolve()
-    run = subprocess.run(
-        [sys.executable, '-B', str(HERE / 'RunRuleChain.py'), '--record', str(source),
-         '--record-sha256', identity, '--evaluations', str(directory), '--store', str(store),
-         '--evidence-level', 'blind'],
-        capture_output=True, encoding='utf-8', errors='replace',
-    )
-    require(run.returncode in (0, 2, 3), run.stderr.strip() or 'rule chain exited ' + str(run.returncode))
+    command = [sys.executable, '-B', str(HERE / 'RunRuleChain.py'), '--record', str(source),
+               '--record-sha256', identity, '--evaluations', str(directory), '--store', str(store),
+               '--evidence-level', 'blind']
+    sealed = getattr(args, 'exposure_store', None) is not None
+    if sealed:
+        from BlindAdmission import EXPOSURE_BUSY, ExposureBusy
+
+        for name in ('exposure_store', 'report', 'report_sha256', 'slot', 'admission_config', 'admission_revision'):
+            if getattr(args, name, None) is None: continue
+            command += ['--' + name.replace('_', '-'), str(getattr(args, name))]
+    run = subprocess.run(command, capture_output=True, encoding='utf-8', errors='replace')
+    if sealed and run.returncode == EXPOSURE_BUSY:
+        raise ExposureBusy('exposure ledger is busy')
+    require(run.returncode in (0, 2, 3) and run.stdout.strip(),
+            run.stderr.strip() or 'rule chain returned no verdict, exit ' + str(run.returncode))
     result = load(run.stdout)
     decision = verdict(result['verdict'])
     require(result['input_knowledge_sha256'] == result['knowledge_sha256'] == decision['knowledge_sha256'] == identity
@@ -83,10 +93,23 @@ def main():
     parser.add_argument('--record-sha256', required=True)
     parser.add_argument('--evaluations', required=True, type=Path)
     parser.add_argument('--store', required=True, type=Path, help='reuse this durable rule-chain location across attempts')
+    parser.add_argument('--report', type=Path)
+    parser.add_argument('--report-sha256')
+    parser.add_argument('--slot')
+    parser.add_argument('--exposure-store', type=Path)
     args = parser.parse_args()
     report = dict(status='held', stage='preflight', input_knowledge_sha256=args.record_sha256)
     try:
-        code = submit(args, report)
+        bindings = []
+        blind_record(args.record, args.record_sha256, args.evaluations.resolve(strict=True), bindings=bindings)
+        inputs = (args.report, args.report_sha256, args.slot, args.exposure_store)
+        if bindings or any(value is not None for value in inputs):
+            require(all(inputs), 'verifier-backed submission requires report, report digest, slot and exposure store')
+            from PreflightBlindRule import preflight
+            report['verification'] = preflight(args)
+            code = submit(args, report)
+        else:
+            code = submit(args, report)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error,
             tarfile.TarError, OverflowError, RecursionError, subprocess.SubprocessError) as error:
         report.update(status='held', reasons=[str(error) or type(error).__name__])

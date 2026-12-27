@@ -52,6 +52,7 @@ def check_pins(items, base, label):
 
 
 def check_evaluations(items, evidence_level):
+    bindings = []
     levels = set()
     for item in items:
         path = path_for(ROOT, item['path'])
@@ -66,12 +67,15 @@ def check_evaluations(items, evidence_level):
         require(ev['role'] == item['role'], 'verdict evaluation role differs')
         if ev['role'] == 'validation':
             levels.add(ev['validation_evidence'])
+            if 'verifier' in ev:
+                bindings.append(ev['verifier'])
         for row in ev['rows']:
             pinned_bytes(row['source_path'], row['source_sha256'], ROOT)
             if row['measurement_path'] is not None:
                 pinned_bytes(row['measurement_path'], row['measurement_sha256'], ROOT)
     require(levels, 'validated verdict lacks validation evidence')
     require(evidence_level != 'blind' or levels == {'blind'}, 'blind verdict conflicts with disclosed validation')
+    return bindings
 
 
 
@@ -86,6 +90,7 @@ class Store:
             CREATE TABLE IF NOT EXISTS candidates (hash TEXT PRIMARY KEY REFERENCES objects(hash), rule_id TEXT NOT NULL, family TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS verdicts (hash TEXT PRIMARY KEY REFERENCES objects(hash), knowledge_hash TEXT NOT NULL REFERENCES candidates(hash), decision TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS pending (rule_id TEXT PRIMARY KEY, operation TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS admissions (knowledge_hash TEXT PRIMARY KEY, evidence TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS gates (rule_id TEXT PRIMARY KEY, history TEXT NOT NULL);''')
 
     def suspend(self, rule_id, operation):
@@ -104,7 +109,11 @@ class Store:
                     candidate = self.object(data['knowledge_sha256'])
                     required = {(e['path'], e['sha256'], e['role']) for e in candidate['evaluations']}
                     require(required <= {(e['path'], e['sha256'], e['role']) for e in data['evaluations']}, 'verdict omits candidate evaluation')
-                    check_evaluations(data['evaluations'], data['evidence_level'])
+                    for binding in check_evaluations(data['evaluations'], data['evidence_level']):
+                        from BlindAdmission import current
+                        admission = current(data['knowledge_sha256'], binding)
+                        self.db.execute('INSERT OR REPLACE INTO admissions VALUES (?, ?)',
+                                        (data['knowledge_sha256'], json.dumps(admission, sort_keys=True)))
                     enforce_gate(self.raw(data['knowledge_sha256']), data)
                     history = str((gate / 'GateHistory.sqlite3').resolve()) if gate else None
                     enforce_current(history, data)
@@ -159,7 +168,18 @@ class Store:
         for v in decisions:
             required = {(e['path'], e['sha256'], e['role']) for e in rule['evaluations']}
             require(required <= {(e['path'], e['sha256'], e['role']) for e in v['evaluations']}, 'verdict omits candidate evaluation')
-            check_evaluations(v['evaluations'], v['evidence_level'])
+            bindings = check_evaluations(v['evaluations'], v['evidence_level'])
+            if bindings:
+                from argparse import Namespace
+                from BlindAdmission import check_report
+                row = self.db.execute('SELECT evidence FROM admissions WHERE knowledge_hash=?', (identity,)).fetchone()
+                require(row is not None, 'missing verifier admission history')
+                pins = load(row[0])
+                report = check_report(Namespace(report=Path(pins['report']), report_sha256=pins['report_sha256'],
+                                                slot=pins['slot'], exposure_store=Path(pins['exposure_store'])))
+                expected = dict(report_sha256=pins['report_sha256'], slot=pins['slot'],
+                                rule=report['qualified'][pins['slot']]['rule'])
+                require(all(binding == expected for binding in bindings), 'verifier admission differs')
         require(not rule['counterexamples'], 'recorded counterexamples for rule: ' + rule['rule_id'])
         for key, value in rule['conditions'].items():
             require(not unresolved(value), 'unresolved condition: ' + key)
