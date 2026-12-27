@@ -21,7 +21,7 @@ class LeaseGuard:
         self.session = session
         self.done = threading.Event()
         self.error = None
-        self.lock = threading.Lock()
+        self.lock = threading.RLock()
         self.thread = threading.Thread(target=self.monitor, name="lease-guard", daemon=True)
         self.margin = min(session.renew_every / 2, 1.0)
         self.confirm(session.lease_until)
@@ -100,6 +100,16 @@ class LeaseGuard:
         self.confirm(min(limits))
         return True
 
+    # explicit cancellation permits cooperative cleanup only inside the confirmed lease window
+    def stop_refused(self):
+        with self.lock:
+            if self.done.is_set():
+                return
+            self.session.begin_stop("stale_lease", time.time())
+            grace = min(self.remaining(), self.session.kill_at - time.time())
+        if grace > 0:
+            self.done.wait(grace)
+
     def monitor(self):
         try:
             self.service()
@@ -117,6 +127,7 @@ class LeaseGuard:
                 break
             try:
                 if not self.renew(min(budget, 2.0)):
+                    self.stop_refused()
                     break
             except StaleOwner:
                 self.error = "controller owner replaced"
