@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from contextlib import suppress as Suppress
 from dataclasses import replace as Replace
 from functools import partial as PartialValue
 
@@ -156,14 +157,13 @@ def WithSketchRefs(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         **{NameValue: [] for NameValue in KSettingClasses},
     }
     try:
-        _ = ReadNativeLink(
-            Archive,
-            Model.active_configuration_id,
-            ReadSource=None,
-            ObserveBody=PartialValue(KeepSketchMut, NodesMut),
-        )
-    except BodyUnsupported:
-        pass
+        with Suppress(BodyUnsupported):
+            _ = ReadNativeLink(
+                Archive,
+                Model.active_configuration_id,
+                ReadSource=None,
+                ObserveBody=PartialValue(KeepSketchMut, NodesMut),
+            )
     except (KeyError, TypeError, ValueError):
         return Model
     Tables = NodesMut["sgSketch"]

@@ -1,4 +1,5 @@
 from collections.abc import Mapping
+from contextlib import suppress as Suppress
 from dataclasses import replace as Replace
 from functools import partial as PartialValue
 
@@ -147,14 +148,15 @@ def WithParents(Model: NativeModel, Archive: SldprtArchive) -> NativeModel:
         return Model
     Parents: dict[int, tuple[int, ...]] = {}
     try:
-        _ = ReadNativeLink(
-            Archive,
-            Model.active_configuration_id,
-            ReadSource=None,
-            ObserveBody=PartialValue(ObserveParMut, Candidates, FeatureIds, Parents),
-        )
-    except BodyUnsupported:
-        pass
+        with Suppress(BodyUnsupported):
+            _ = ReadNativeLink(
+                Archive,
+                Model.active_configuration_id,
+                ReadSource=None,
+                ObserveBody=PartialValue(
+                    ObserveParMut, Candidates, FeatureIds, Parents
+                ),
+            )
     except (KeyError, TypeError, ValueError):
         return Model
     if not Parents:
