@@ -3070,13 +3070,11 @@ def SketchMarkers(
             or Marker.OriginOwner is not None
             or Marker.ProxyMetres is not None
             else (
-                "native"
-                if Marker.ProjectedHandles is not None and Index not in DatumIndices
-                else (
-                    "line"
-                    if Index in DatumIndices or Marker.CountedConstruction
-                    else MarkerCurve(Marker)
-                )
+                "line"
+                if Index in DatumIndices
+                or Marker.ProjectedHandles is not None
+                or Marker.CountedConstruction
+                else MarkerCurve(Marker)
             )
         )
         for Index, Marker in enumerate(Sketch.markers)

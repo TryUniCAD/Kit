@@ -17,3 +17,12 @@ all 152 inventories and all 3,952 selected field checks. Verifier
 `0d857f80f051900a37f9c37b4c2cc327dcc5e4db` required both results.
 All four first boss operation integration checks passed. Scene payload
 semantics and complete native qualification remain open.
+
+The archive comparison for the P03 control now matches 56 nodes and
+reports 183 unresolved issues, including 24 native-only records. The
+rectangle sketch keeps its native owner ID, source span and constraints.
+The neutral rectangle mapping report changes only its unresolved timeline
+inventory for four P03 variants. Both results reflect the scene order and
+the transfer of the unnamed exploded views entry to document metadata.
+[The queue run](https://github.com/TryUniCAD/Kit/actions/runs/52168882008)
+identified the expectations that still used the previous inventory.

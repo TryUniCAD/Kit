@@ -33,6 +33,11 @@ controls and the remaining semantic evidence.
 The [decimal midpoint check](CircleDiameterDisplayTies.md) also handles
 positive values that round up exactly halfway between two display values.
 
+The [retained observations](../../../../../../re/automation/Acceptance/CircleDiameterPrecision/Observations.json)
+group the three reopen receipts together. Each receipt retains its source,
+measurement and decoder digests. The circle precision and sketch reader
+integration suites passed all 81 cases with the grouped receipts.
+
 - [Record layout and source evidence](../../../../../../re/solidworks/records/CircularSketchOnly.md)
 - [Standalone circle reader](../StandaloneCircleSketch.md)
 - [Rounded keyword gotcha](../../../../../Gotchas/Research/Readers/SolidWorks/RoundedCircleKeyword.md)
