@@ -35,7 +35,7 @@ capture receipts, archives and fresh-process native measurements.
 
 ## Check restored training evidence
 
-Use the [training inventory procedure](FrozenTrainingInventory.md) before
+Use the [training inventory procedure](Validation/FrozenTrainingInventory.md) before
 refill or verification after recovery. Keep the full database across
 freezes. Added training evidence requires a new baseline.
 
