@@ -160,7 +160,9 @@ def Decide(gap, experiments, catalogue, reserved):
     if gap["category"] == "infrastructure":
         return dict(base, decision="retry_infrastructure", next="restore the host or input and read the source again")
     if gap["category"] == "housekeeping":
-        return dict(base, decision="deferred", next="no design intent is carried by this folder record")
+        if not gap["usable_sources"]:
+            return dict(base, decision="reserved_evidence", next="only reserved parts hold this folder record")
+        return dict(base, decision="read_folder_record", next="read every field of this folder record before it is set aside")
     reserved_only = dict(base, decision="reserved_evidence",
                          next="only reserved parts show this, obtain an independent part before mapping it")
     if gap["stage"] not in STAGES:

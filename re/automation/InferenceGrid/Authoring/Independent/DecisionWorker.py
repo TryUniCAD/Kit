@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Answer one offline gap that needs a class, a deciding field, a missing control or a recipe. Never captures or accepts."""
+"""Answer one offline gap that needs a class, a deciding field, a missing control, a recipe or a full folder read. Never captures or accepts."""
 import argparse
 from itertools import combinations
 import json
@@ -29,10 +29,13 @@ SCOPES = ('parent_audit', 'training_audit')
 BASELINES = ('baseline-a', 'baseline-b')
 UNIT = 'units-inch'
 TITLES = {'design_decision': 'Which field selects the recipe', 'identify_class': 'Which class the record has',
-          'incomplete_controls': 'Which controls are missing', 'missing_primitive': 'Which recipe can author the record'}
+          'incomplete_controls': 'Which controls are missing', 'missing_primitive': 'Which recipe can author the record',
+          'read_folder_record': 'What the folder record stores'}
 VALUE_TYPES = {2: 'short', 3: 'long', 4: 'float', 5: 'double', 8: 'string', 11: 'boolean', 22: 'int', 29: 'enumeration'}
 LIMIT = ('This report reads retained parts only. It does not change the reader, does not close the gap, authorizes no capture '
          'and establishes no native acceptance.')
+SET_ASIDE = ('This gap needs no owner while its parts stay the same. The records are not decoded and nothing is published from them. '
+             'This report reads retained parts only. It does not change the reader, authorizes no capture and establishes no native acceptance.')
 FAILURES = (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, RuntimeError, ImportError, subprocess.SubprocessError)
 
 
@@ -580,10 +583,14 @@ def draft(owner, api):
     return dict(body, request_sha256=digest(body))
 
 
-# ---- the four decisions
+# ---- the decisions
 
 def live_records(gate, decision, gap, ranking, refused):
-    import RecordClasses
+    reading_folder = decision.get('decision') == 'read_folder_record'
+    if reading_folder:
+        import FolderRecords as Records
+    else:
+        import RecordClasses as Records
     for pin in sorted(set(decision['usable_sources'])):
         listed = ranking['parts'].get(pin) or {}
         if listed.get('split') in ('holdout', 'quarantine'):
@@ -593,11 +600,25 @@ def live_records(gate, decision, gap, ranking, refused):
         accepted, held = gate.check([(pin, next((p for p in (locate(name, gate.intake) for name in names) if p is not None), None))])
         refused += held
         for _, path in accepted:
-            raw = path.read_bytes()
-            require(TypedStops.digest(raw) == pin, 'source changed after admission')
-            part = RecordClasses.read(raw)
-            for feature in gap['sources'][pin]['features']:
-                yield pin, path, feature, RecordClasses.record(part, int(feature.rsplit(':', 1)[1]))
+            feature = None
+            found = []
+            try:
+                raw = path.read_bytes()
+                require(TypedStops.digest(raw) == pin, 'source changed after admission')
+                part = Records.read(raw)
+                features = gap['sources'][pin]['features']
+                if reading_folder:
+                    require(features, 'no folder records listed for the source')
+                for feature in features:
+                    found.append((pin, path, feature, Records.record(part, int(feature.rsplit(':', 1)[1]))))
+            except Exception as error:
+                if not reading_folder:
+                    raise
+                kind = type(error).__name__[:80]
+                reason = ' '.join(str(error)[:400].split()) or kind
+                refused.append(dict(sha256=pin, reason=reason, error=kind, feature=feature and feature[:160]))
+                continue
+            yield from found
 
 
 def identify(gate, records, decision, args, api):
@@ -740,11 +761,31 @@ def primitive(gate, records, decision, args, api):
     return finding, 'resolved', reason + (f"; {len(lacking)} of {len(candidates)} lack controls" if lacking else '; all controls are retained')
 
 
-DECISIONS = {'design_decision': decide, 'identify_class': identify, 'incomplete_controls': complete, 'missing_primitive': primitive}
+def folder(gate, records, decision, args, api, refused=()):
+    rows = [dict(sha256=pin, feature=feature, native_class=found.native_class, name=found.name, stream=found.stream, start=found.start,
+                 known=found.known, value=found.carried) for pin, _, feature, found in records]
+    finding = {'records': rows}
+    if refused or not rows:
+        finding['refused'] = list(refused)
+        return finding, 'unresolved', (f'{len(refused)} of {len(set(decision["usable_sources"]))} usable source(s) could not be read in full. '
+                                       f'{len(rows)} record(s) were read from the remaining sources. Complete source reads are required to decide this gap')
+    shown = f"{len(rows)} record(s) of {', '.join(sorted({row['native_class'] for row in rows}))} in {len({row['sha256'] for row in rows})} part(s)"
+    carrying = [row for row in rows if row['value'] or not row['known']]
+    if not carrying:
+        return finding, 'unused', (f'all {shown} were read to the last byte and equal an unused folder: default name, empty lists and '
+                                   'the same constants as every other save; only the id and save stamps differ')
+    first = carrying[0]
+    stored = '; '.join(f'{path}={json.dumps(value)}' for path, value in first['value'].items())
+    return finding, 'unresolved', (f"{len(carrying)} of {shown} store values the reader does not publish, for example {first['name'] or first['feature']}: "
+                                   f'{stored[:900]}; the reader must publish them, which needs controls that change each value')
+
+
+DECISIONS = {'design_decision': decide, 'identify_class': identify, 'incomplete_controls': complete, 'missing_primitive': primitive,
+             'read_folder_record': folder}
 
 
 def markdown(report):
-    lines = ['# ' + TITLES[report['decision']], '', f"- Gap: `{report['gap']}` ({report['decision']}), still open", f"- Result: {report['status']}",
+    lines = ['# ' + TITLES[report['decision']], '', f"- Gap: `{report['gap']}` ({report['decision']}), {'still open' if report['gap_status'] == 'open' else 'no owner needed'}", f"- Result: {report['status']}",
              f"- Finding: {report['summary']}", f"- Reader: `{report['reader_revision']}`", '']
     finding = report['finding']
     if finding.get('records'):
@@ -760,8 +801,13 @@ def markdown(report):
     for request in requests:
         lines += ['## Capture request, not run', '', '```json', json.dumps(request, indent=2, sort_keys=True, ensure_ascii=False), '```', '']
     if report['refused']:
-        lines += ['## Refused parts', ''] + [f"- `{(r.get('sha256') or r.get('recipe', ''))[:16]}`: {r['reason']}" for r in report['refused']] + ['']
-    return '\n'.join(lines + ['## Limits', '', LIMIT, ''])
+        lines += ['## Refused parts', '']
+        for row in report['refused']:
+            source = (row.get('sha256') or row.get('recipe', ''))[:16]
+            feature = f" `{row['feature']}`" if row.get('feature') else ''
+            lines.append(f"- `{source}`{feature}: {row['reason']}")
+        lines.append('')
+    return '\n'.join(lines + ['## Limits', '', report['limits'], ''])
 
 
 def named_for(gate):
@@ -812,15 +858,18 @@ def execute(args, job, index, selection_path, ranking_path):
     import convert
     require(Path(convert.__file__).resolve().is_relative_to(args.reader_root.resolve()), 'the pinned reader was not imported')
     records = list(live_records(gate, decision, gap, ranking, refused))
-    if refused or not records:
+    if decision['decision'] == 'read_folder_record' and (refused or not records):
+        finding, status, summary = folder(gate, records, decision, args, None, refused=refused)
+    elif refused or not records:
         return 'waiting_evidence', f"{len(refused)} usable source(s) of gap {gap['gap']} could not be read: " + '; '.join(
             f"{r['sha256'][:16]} {r['reason']}" for r in refused)[:1400] + '. The gap stays open. ' + LIMIT, []
-    finding, status, summary = DECISIONS[decision['decision']](gate, records, decision, args, documented())
-    report = {'schema_version': 1, 'gap': gap['gap'], 'gap_status': 'open', 'decision': decision['decision'], 'stage': gap['stage'], 'owner': gap['owner'],
+    else:
+        finding, status, summary = DECISIONS[decision['decision']](gate, records, decision, args, documented())
+    report = {'schema_version': 1, 'gap': gap['gap'], 'gap_status': 'set_aside' if status == 'unused' else 'open', 'decision': decision['decision'], 'stage': gap['stage'], 'owner': gap['owner'],
               'status': status, 'summary': summary, 'finding': finding, 'reader_revision': args.reader_revision,
               'sources': sorted({pin for pin, _, _, _ in records}), 'refused': finding.pop('refused', []),
-              'captures': sorted(gate.pins.values()), 'tools': {relative(p): Hash(p) for p in (Path(__file__), HERE / 'RecordClasses.py', HERE / 'ClassIdentity.py', API)},
-              'capture_authorized': False, 'native_acceptance': 'not_established', 'limits': LIMIT}
+              'captures': sorted(gate.pins.values()), 'tools': {relative(p): Hash(p) for p in (Path(__file__), HERE / 'RecordClasses.py', HERE / 'ClassIdentity.py', HERE / 'FolderRecords.py', API)},
+              'capture_authorized': False, 'native_acceptance': 'not_established', 'limits': SET_ASIDE if status == 'unused' else LIMIT}
     with staged(args.output, job) as (output, final):
         atomic(output / 'Decision.json', report)
         (output / 'Decision.md').write_text(markdown(report), encoding='utf-8', newline='\n')
@@ -832,7 +881,7 @@ def execute(args, job, index, selection_path, ranking_path):
     paths = {str(path): pin for pin, path, _, _ in records} | gate.pins
     evidence += [{'path': path, 'sha256': pin} for path, pin in sorted(paths.items())]
     return ('waiting_evidence' if status == 'unresolved' else 'completed',
-            f"{decision['decision']} {status} for gap {gap['gap']}: {summary[:1500]}. The gap stays open. {LIMIT}", evidence)
+            f"{decision['decision']} {status} for gap {gap['gap']}: {summary[:1500]}. {SET_ASIDE if status == 'unused' else 'The gap stays open. ' + LIMIT}", evidence)
 
 
 def main():

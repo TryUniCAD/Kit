@@ -6,6 +6,8 @@
 every gap open, authorizes no capture, claims no native acceptance and never calls
 a model.
 
+A fifth decision, `read_folder_record`, is described in [folder record outcome](FolderRecordOutcome.md).
+
 ## Behavior
 
 - `design_decision` compares the retained saves of every candidate recipe. It names
@@ -96,6 +98,11 @@ only read, and deletes it again. The queue used to take that for a change.
 
 If any usable part of a gap is refused, reserved or missing, the gap waits. It is never decided
 from the remaining parts.
+
+For `read_folder_record`, the worker continues in source hash order after an admitted source fails.
+The report keeps records from fully read sources and lists failures under `refused`.
+The gap stays open as `waiting_evidence` until every usable source can be read in full.
+See [folder source read diagnostics](FolderDiagnostics/FolderSourceReadDiagnostics.md).
 
 ## Verification
 
