@@ -433,7 +433,7 @@ select(2, bad=True, proof=[*history[1], "--sequence-output", str(case / "Substit
 assert not (case / "Substitution").exists()
 custody_file.write_bytes(original_custody)
 log.write_bytes(original_log)
-run(
+handoff_args = (
     "PrepareWriterOwnerHandoff.py",
     "--reopen-input",
     reopen,
@@ -445,11 +445,24 @@ run(
     expect,
     "--expectations-sha256",
     expect_pin["sha256"],
-    "--output",
-    case / "Final",
     "--final-control",
     *option(final),
 )
+anchors = [
+    "--sequence-root-decision", history[0][1], "--sequence-root-sha256", history[0][3],
+    "--sequence-decision", history[-1][1], "--sequence-sha256", history[-1][3],
+]
+for step in history[1:-1]:
+    anchors.extend(("--sequence-predecessor", step[1]))
+run(*handoff_args, "--output", case / "Pinned", *anchors)
+pinned = json.loads((case / "Pinned/OwnerHandoff.json").read_bytes())
+assert pinned["sequence_root_decision"]["sha256"] == history[0][3]
+assert pinned["sequence_decision"]["sha256"] == history[-1][3]
+assert pinned["write_verification"] == {"status": "pending"}
+anchors[-1], anchors[-3] = anchors[-3], anchors[-1]
+run(*handoff_args, "--output", case / "Reordered", *anchors, failure="sequence predecessor pin")
+assert not (case / "Reordered").exists()
+run(*handoff_args, "--output", case / "Final")
 h = case / "Final/OwnerHandoff.json"
 offline_stage(
     "VerifyWriterRebuilds.py",
