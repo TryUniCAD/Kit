@@ -12,6 +12,7 @@ import signal
 import subprocess
 import sys
 import time
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -249,6 +250,10 @@ def altered_controls(args, root):
     require(seeded['edits_of_other_features'] and seeded['missing'] == ['one driving edit']
             and not any('seed_width' in save['save'] for save in seeded['request']['saves']),
             'an edit of the seed sketch counted as an edit of the mirror: ' + json.dumps(seeded)[:600])
+    owned = SimpleNamespace(save=gate.save, measurement=lambda row: {'configured_case': {'options': {'program': {
+        'operation': {}, 'bindings': {'size': {'owner': row['owner']}}}}}})
+    edits = [{'recipe': 'one', 'file': 'one-solidworks-edit-size-2.SLDPRT', 'owner': owner} for owner in ('RecipeFeature', 'SeedFeature')]
+    require([DecisionWorker.driven(owned, row, None) for row in edits] == [True, False], 'one save took its edit owner from another save of that name')
     return recipe, len(trials)
 
 
@@ -399,6 +404,30 @@ def pinned_tools(root):
     return len(names)
 
 
+# a returned roster must extend the verified worker inputs without replacing them
+def CheckReturnGate(Folder):
+    Retained = Folder / "RetainedGate.json"
+    Returned = Folder / "ReturnedGate.json"
+    Options = SimpleNamespace(exposure_store=None, intake=None, captures=[Retained])
+    for Target in (Retained, Returned):
+        Entry = dict(recipe="holdout", file=str(Target.with_suffix(".SLDPRT")), sha256="d" * 64,
+                     measurement="a" * 64, role="training", scope="training_audit")
+        write(Target, dict(training_only=True, qualification=False, roster=[Entry]))
+    Identity = {"returned": DecisionWorker.Hash(Returned)}
+    Original = DecisionWorker.DecisionGate(Options, None, {})
+    Combined = DecisionWorker.DecisionGate(Options, Returned, Identity)
+    require(len(Original.frozen) == 1 and len(Combined.frozen) == 2, "worker lost a roster")
+    require(Original.frozen.items() <= Combined.frozen.items(), "the original refusal changed")
+    Returned.write_bytes(Returned.read_bytes() + b" ")
+    try:
+        DecisionWorker.DecisionGate(Options, Returned, Identity)
+    except ValueError as Error:
+        require("returned roster changed" in str(Error), "wrong reason for rejecting the changed roster")
+    else:
+        raise ValueError("the worker accepted a changed returned roster")
+
+
+# the integration check exercises the worker through its queue and publication boundaries
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--reader-root', type=Path, required=True)
@@ -411,6 +440,7 @@ def main():
     args = parser.parse_args()
     root, args.intake = args.output.resolve(), args.intake.resolve(strict=True)
     root.mkdir(parents=True, exist_ok=False)
+    CheckReturnGate(root)
     chosen, lone = fixture(root, read(args.ranking), read(args.selection), args.intake)
     store, reserved = root / 'store', sorted(chosen[1][1]['usable_sources'])
     exposure = ExposureStore(str(root / 'Exposure.sqlite3'))
