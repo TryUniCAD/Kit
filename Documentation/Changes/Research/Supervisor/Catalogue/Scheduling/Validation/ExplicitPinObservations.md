@@ -31,3 +31,7 @@ orders and produced identical bytes. The readiness command compared both
 hashes without opening metadata-named files. Twenty-one refusal scenarios
 preserved the destination, and two competing publishers produced one
 complete file.
+
+Each digest now comes from a handle checked against the original file identity before and after the read. The assembler checks all named identities once more before publication. Keep the inputs under exclusive custody through handoff. A change after the final check remains possible.
+
+The process smoke again passed 21 refusals and concurrent publication. Replacing an input with a byte-identical copy before hashing or before publication also prevented output.

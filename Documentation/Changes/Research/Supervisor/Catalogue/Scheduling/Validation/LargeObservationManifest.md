@@ -34,3 +34,5 @@ The assembler reads only the explicit manifest and its listed inputs. The publis
 Windows Python 3.14.6 failed to start the original 107,792-character command with error 206. The 404-character manifest invocation published all 618 synthetic entries. Reordering the pairs preserved the output bytes. All 25 refusal cases passed. Two concurrent publishers produced one complete output and one refusal.
 
 See [the Windows command length limit](../../../../../../Gotchas/Research/Automation/LargeObservationArguments.md). This procedure does not establish private cohort eligibility or authorize a capture.
+
+The assembler rechecks the manifest identity after reading and again before publication, alongside each observed file. With the file identity checks integrated, the Windows process exercise matched all 618 synthetic paths, held an incomplete set and rejected changed inputs and observations. Keep the files under exclusive custody through handoff.
