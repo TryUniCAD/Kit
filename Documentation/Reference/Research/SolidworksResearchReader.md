@@ -7,6 +7,8 @@ It writes the existing `CadDocument` JSON and a separate research receipt.
 Use the [step register](AutomationSteps.md) for current implementation and qualification status.
 For bounded saved-file owners and unresolved semantics, see the [structure reference](SolidworksSavedFileStructure.md) and [missing-field inventory](SolidworksMissingFieldInventory.md).
 
+The separate working-file pipeline can also report [single blind boss switches](../../Changes/Research/Working/Rules/BlindIceBoss.md).
+
 The command preserves what the reader returns.
 It does not establish complete portable semantics, fix mappings or qualify a native conversion.
 It never launches CAD applications or models.
