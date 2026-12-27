@@ -52,6 +52,7 @@ def InputIdentity(path):
             and not identity.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT,
             f"expected a standalone regular file: {path}")
     Require(path.resolve(strict=True) == path, f"expected a canonical path: {path}")
+    Require(identity.st_size <= 256 * 1024 * 1024, f"input exceeds 256 MiB: {path}")
     return Stamp(identity)
 
 
