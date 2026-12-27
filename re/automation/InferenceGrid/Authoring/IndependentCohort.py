@@ -131,9 +131,9 @@ def Run(config, output, live, resume=False, expected=None):
         if resume:
             snapshot_hash = Hash(output/"Snapshot.json")
             snapshot = Read(output/"Snapshot.json", snapshot_hash)
-            Require(snapshot["baseline"] == settings["baseline"] and snapshot["status"] in ("preparing","prepared","returned"),
+            Require(snapshot["baseline"] == settings["baseline"] and snapshot["status"] in ("preparing","prepared","returned","held"),
                     "unrecoverable cohort; owner review required")
-            sealed = snapshot["status"] == "returned"
+            sealed = snapshot["status"] in ("returned","held")
             verification = [ArtifactPresent(output/name) for name in ("Verify.log", "Validation.json")]
             if sealed:
                 Require(all(verification), "sealed snapshot has incomplete verifier evidence; owner review required")
@@ -209,7 +209,7 @@ def Run(config, output, live, resume=False, expected=None):
         last = previous_runs[-1]["before"] if previous_runs else state["last_refill_completed"]
         if not resume:
             snapshot = dict(cohorts=[], baseline=settings["baseline"], status="preparing", native_acceptance="not_established")
-        if resume and snapshot["status"]=="returned":
+        if sealed:
             Require(snapshot["cohorts"][:len(previous_runs)]==previous_runs,"different qualification history")
             snapshot["cohorts"]=snapshot["cohorts"][len(previous_runs):]
         prior = {e["mode"]:e for e in snapshot["cohorts"]}
@@ -217,6 +217,13 @@ def Run(config, output, live, resume=False, expected=None):
         if snapshot["status"] == "returned":
             Require(set(prior) == set(report["batches"]) and all(e["status"] == "returned" for e in prior.values()),
                     "final snapshot has an unfinished cohort")
+        elif sealed:
+            expected_modes = [mode for mode in ("qualification","holdout") if report["batches"].get(mode)]
+            rows = snapshot["cohorts"]
+            Require(rows and list(prior) == expected_modes[:len(rows)]
+                    and all(e["status"] == "returned" for e in rows[:-1])
+                    and rows[-1]["status"] == "held" and "result_sha256" not in rows[-1],
+                    "invalid held cohort history")
         def Check(samples):
             Read(config,config_hash)
             Read(supervisor,report["supervisor_sha256"])
@@ -244,6 +251,8 @@ def Run(config, output, live, resume=False, expected=None):
                         and all(Hash(folder/name)==h for name,h in previous["hashes"].items()),
                         "saved cohort changed")
                 CheckPlan(folder, state["source_pin"], mode, samples, previous["hashes"]["AuthoringPlan.json"])
+                if sealed and previous["status"] == "held":
+                    break
                 if previous["status"] in ("incomplete", "returned"):
                     Require(type(previous.get("exit_code")) is int, "prior admission requires owner review")
                     CheckReturn(previous)
@@ -331,7 +340,7 @@ def Run(config, output, live, resume=False, expected=None):
         if sealed:
             Read(config, config_hash)
             Read(supervisor, report["supervisor_sha256"])
-            return ResumeVerification(settings, output, snapshot_hash)
+            return ResumeVerification(settings, output, snapshot_hash, snapshot["status"] == "held")
         snapshot["status"]=("held" if any(e["status"]=="held" for e in snapshot["cohorts"]) else "returned") if live else "prepared"
         if live:
             snapshot["cohorts"] = previous_runs + snapshot["cohorts"]
@@ -351,7 +360,7 @@ def ExposurePath(settings):
 
 
 # The gate commits its report seal before publishing Validation.json.
-def ResumeVerification(settings, output, snapshot_hash):
+def ResumeVerification(settings, output, snapshot_hash, capture_held=False):
     try:
         snapshot = output/"Snapshot.json"
         log = output/"Verify.log"
@@ -380,10 +389,12 @@ def ResumeVerification(settings, output, snapshot_hash):
     result = dict(status="historical_verdict", recorded_status=status,
                   recorded_qualified=sorted(qualified), recorded_held=sorted(held),
                   current_eligibility="not_established", native_acceptance="not_established")
-    if held:
+    if capture_held:
+        result["capture_held"] = True
+    if capture_held or held:
         result["owner_review_required"] = True
     print(json.dumps(result))
-    return 3 if held else 0
+    return 3 if capture_held or held else 0
 
 
 def Verify(settings, output):
