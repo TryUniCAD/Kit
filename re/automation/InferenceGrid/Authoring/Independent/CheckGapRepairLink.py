@@ -498,11 +498,103 @@ def main(home, pinned):
     print('passed: source recorded in another checkout, reserved, untracked, held, every copied archive pin, and finished reader investigation; original pin unchanged')
 
 
+def synthetic_export(home):
+    repo = home / 'repo'
+    repo.mkdir()
+    git(repo, 'init', '--quiet')
+    source = repo / 'sample.SLDPRT'
+    source.write_bytes(b'synthetic archive payload')
+    git(repo, 'add', source.name)
+    git(repo, '-c', 'user.name=Smoke Fixture', '-c', 'user.email=smoke@example.invalid',
+        'commit', '--quiet', '--no-gpg-sign', '-m', 'add synthetic source')
+    revision = git(repo, 'rev-parse', 'HEAD')
+    pin = hash_file(source)
+    registry = home / 'registry'
+    archive = registry / 'Batches' / source.name
+    archive.parent.mkdir(parents=True)
+    shutil.copyfile(source, archive)
+    case = {'recipe': RECIPE}
+    Publish(registry / 'Summary.json', {'state': 'drained', 'revision': revision})
+    plan = registry / 'Plans' / (RECIPE + '.json')
+    Publish(plan, {'recipe': RECIPE, 'cases': {'structure': case}})
+    receipt = registry / 'Captures' / RECIPE / 'structure.json'
+    recorded = {'case': ValidateSolid(case), 'capture_tools': git(repo, 'rev-parse', 'HEAD^{tree}'),
+                'archives': [{'path': str(archive), 'file': source.name, 'sha256': pin}]}
+    Publish(receipt, recorded)
+    classes = registry / 'Repairs' / 'Classes.json'
+    settings = home / 'registry.json'
+    Publish(settings, {'output': str(registry), 'reader': str(repo), 'reader_revision': revision})
+    corpus = home / 'corpus.json'
+    Publish(corpus, {'assets': []})
+    names = home / 'names.json'
+    Publish(names, [])
+
+    def exercise(label, change, refusal=None, *, rule=False):
+        cfg, job = progress(home / label, revision, pin, source, rule=rule)
+        store = cfg.parent / 'store'
+        folder = job_directory(store / 'gap-attempts', job, create=True)
+        target = store / 'gap-repairs' / job[:24]
+        binding_path = folder / 'repair-ticket.json'
+        check = cfg.parent / 'check'
+        command = [*PYTHON, str(SELF), '--synthetic-link', str(corpus), '--reserved', str(names),
+                   *link_argv(settings, repo, cfg, job, 'export')[3:]]
+        paused = [*command[:-2], '--checkpoint-dir', str(check), *command[-2:]]
+        with subprocess.Popen(paused, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as process:
+            try:
+                marker = check / 'ticket'
+                until = time.monotonic() + 30
+                while not marker.exists() and process.poll() is None and time.monotonic() < until:
+                    time.sleep(.05)
+                require(marker.exists(), 'ticket staging did not finish')
+                require(not target.exists() and not binding_path.exists(), 'ticket published during staging')
+                run(progress_argv(cfg, 'status'), timeout=5)
+                require(process.poll() is None, 'export exited before its checkpoint was released')
+                run(command, 'lock', timeout=5)
+                change(cfg)
+                (check / 'ticket.continue').touch()
+                stdout, stderr = process.communicate(timeout=30)
+            finally:
+                if process.poll() is None:
+                    process.kill()
+                    process.communicate(timeout=10)
+        require(not target.with_name('.' + target.name).exists(), 'staged directory leaked')
+        if refusal:
+            require(process.returncode != 0 and refusal in stderr and not target.exists() and not binding_path.exists(),
+                    stderr or 'expected refusal without publication: ' + refusal)
+        else:
+            require(process.returncode == 0 and json.loads(stdout) == read(binding_path), stderr or 'missing binding')
+            require(json.loads(run(command)) == read(binding_path)
+                    and hash_file(target / 'Batches' / source.name) == pin, 'repeat export or copy differed')
+
+    exercise('unchanged', lambda cfg: None)
+    exercise('snapshot', lambda cfg: Publish(cfg, dict(read(cfg), timeout_seconds=301)), 'gap snapshot changed')
+    exercise('stop', lambda cfg: (cfg.parent / 'stop.json').touch(), 'stop marker')
+    exercise('replay', lambda cfg: run(progress_argv(cfg, 'wake'), timeout=15), 'already closed', rule=True)
+    exercise('receipt', lambda cfg: Publish(receipt, dict(recorded, note='changed')), 'registry evidence changed')
+    Publish(receipt, recorded)
+    exercise('archive', lambda cfg: archive.write_bytes(b'changed archive payload'), 'registry source hash changed')
+    shutil.copyfile(source, archive)
+    exercise('owner-hold', lambda cfg: Publish(classes, {'owner_holds': {RECIPE: {}}}), 'held by its owner')
+    Publish(classes, {})
+    exercise('reservation', lambda cfg: Publish(names, [RECIPE]), 'reserved list changed')
+    print('passed: concurrent ledger status, same-job exclusion, publication and repeat, and seven late refusals')
+
+
 if __name__ == '__main__':
     if sys.argv[1:2] == ['--worker']:
         worker(sys.argv[2])
     elif sys.argv[1:2] == ['--agent']:
         fake_agent(Path(sys.argv[2]))
+    elif sys.argv[1:2] == ['--synthetic-link']:
+        import TypedStops
+        from GapRepairLink import main as link
+
+        TypedStops.MANIFEST = Path(sys.argv[2])
+        del sys.argv[1:3]
+        sys.exit(link())
+    elif sys.argv[1:] == ['--synthetic-export']:
+        with TemporaryDirectory(prefix='grl-') as temporary:
+            synthetic_export(Path(temporary).resolve())
     else:
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument('--reader-root', type=Path, required=True)
