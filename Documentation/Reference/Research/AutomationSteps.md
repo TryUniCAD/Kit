@@ -3230,6 +3230,15 @@ Guided-pattern owner selection reports same-name typed candidates on ambiguity; 
 
 The pipeline owner continues [PR #749](https://github.com/TryUniCAD/Kit/pull/749) under the existing registry guard and pinned reader. [Capture readback](../../Changes/Research/Capture/SolidWorks/NativeCaptureReadback.md) covers boundary cuts, sweep cuts, reference curves and partial ellipses. Exit requires fresh controlled captures and independent verification on unseen inputs. The project remains In Progress.
 
+
 ### SW-AUTO-PIPELINE offline backup inspection
 
 Codex owns the separate offline inspection scope on `codex/inspect-exposure-backup`, dependent on PR #884. It checks a retained standalone backup against independent file, frozen baseline and inventory fingerprints. Delivery is the scoped PR targeting `codex/exposure-backup`. Exit requires synthetic process verification and review; recovery, freshness, unseen validation and native acceptance remain unverified. The project remains In Progress.
+
+### SW-AUTO-PIPELINE independent report publication
+
+Codex owns `codex/independent-rules-publication` above [PR #843](https://github.com/TryUniCAD/Kit/pull/843). The scope is exclusive, staged publication of independent-rule reports. It depends on the existing exposure store and gate. Delivery is the scoped PR from this branch. Exit requires process-boundary verification and current-head review and CI; unseen-case validation and complete CAD acceptance remain open. The [change entry](../../Changes/Research/Supervisor/Catalogue/Scheduling/Validation/IndependentRuleReportPublication.md) records the synthetic smoke and limitations.
+
+### SW-AUTO-PIPELINE frozen metadata readiness
+
+Codex owns the [offline readiness check](../../Changes/Research/Supervisor/Catalogue/Scheduling/Validation/FrozenRuleReadiness.md) on `codex/verify-metadata-readiness` above [#890](https://github.com/TryUniCAD/Kit/pull/890) with [#881](https://github.com/TryUniCAD/Kit/pull/881) publication. This scope ends with a checked inventory of declared metadata and synthetic process checks. Owner verification and original-part retries remain open.

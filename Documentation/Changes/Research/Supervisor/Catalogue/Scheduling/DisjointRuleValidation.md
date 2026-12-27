@@ -33,6 +33,12 @@ Replace `BASELINE` with the digest in `FREEZE.json`. Use unused report paths.
 `SNAPSHOT.json` must name retained catalogue cohorts with accepted controller
 capture receipts, archives and fresh-process native measurements.
 
+## Inspect frozen verification metadata
+
+Use the [readiness command](Validation/FrozenRuleReadiness.md) to check a standalone
+store copy, completed snapshot metadata, and supplied pin observations before
+asking the owner to run verification.
+
 ## Check restored training evidence
 
 Use the [training inventory procedure](Validation/FrozenTrainingInventory.md) before
