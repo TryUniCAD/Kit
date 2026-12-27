@@ -19,7 +19,7 @@ DIRECTION_RULE = "principal-boss-direction-4"
 
 def requires_admission(rule_id, evidence):
     return ("verifier" in evidence or "owner_request_sha256" in evidence
-            or (rule_id == DIRECTION_RULE and evidence.get("validation_evidence") == "blind"))
+            or evidence.get("validation_evidence") == "blind")
 
 
 def require(ok, message):

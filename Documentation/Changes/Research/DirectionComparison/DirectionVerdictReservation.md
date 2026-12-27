@@ -29,3 +29,9 @@ fresh and cached verdicts, a separate lookup, and refusal after loss of
 settlement. The scalar exercise uses two simulated cases and six observations
 with the real report seal and ledger. This evidence covers publication and
 replay mechanics only. Unseen CAD cases and original-part retries remain open.
+
+## Legacy and renamed rules
+
+Every blind evaluation needs a verifier binding and current admission. A historical blind record without one is held during lookup. Missing provenance cannot lower the checks while retaining a blind verdict. Disclosed evidence without a verifier can still use the disclosed path.
+
+A synthetic command-line exercise removed verifier metadata from scalar and direction submissions and also changed the direction rule name. Both the gate and chain refused these blind submissions. The unbound disclosed control remained disclosed. See [stripped provenance](../../../Gotchas/Research/Automation/StrippedBlindProvenance.md).
