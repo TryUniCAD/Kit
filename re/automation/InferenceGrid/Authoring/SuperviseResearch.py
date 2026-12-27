@@ -365,14 +365,21 @@ class CachedCohortCheck:
         return versions, journals, data_version
 
     def fresh(self, *, owner_reserved=False):
-        return (self.version(owner_reserved=owner_reserved) == self.before
+        if not (self.version(owner_reserved=owner_reserved) == self.before
                 and sha256(ReadBytes(self.inputs[0])).hexdigest() == self.request[0]["sha256"]
                 and CachedCohortEvidence(self.path, self.baseline) == self.evidence
                 and all(Path(name).resolve(strict=True) == Path(name)
                         and sha256(ReadBytes(Path(name), 256 * 1024 * 1024)).hexdigest() == expected
                         for name, expected in self.frozen_pins.items())
-                and all(CachedFileVersion(Path(name), optional=True) is None for name in self.absences)
-                and self.version(owner_reserved=owner_reserved) == self.before)
+                and all(CachedFileVersion(Path(name), optional=True) is None for name in self.absences)):
+            return False
+        if self.custody_locations is not None:
+            try:
+                from Independent.TrainingCustodyReplay import CheckTrainingCustodyLocations
+            except ImportError as error:
+                raise ValueError("linked training custody recheck is unavailable") from error
+            CheckTrainingCustodyLocations(self.custody_locations)
+        return self.version(owner_reserved=owner_reserved) == self.before
 
     def inspect(self, source, spec, policy, path, owner, defer_recheck):
         from Processes import finish_process, start_process
@@ -410,7 +417,10 @@ class CachedCohortCheck:
                     and checked.get("validation_sha256") == validation
                     and checked.get("qualified") == qualified and checked.get("held") == held,
                     "cached verifier result does not match the inspected evidence")
-            self.absences = checked.get("expected_absences", [])
+            Require("training_custody_locations" in checked and "expected_absences" in checked,
+                    "cached verifier lacks training inventory metadata")
+            self.custody_locations = checked["training_custody_locations"]
+            self.absences = checked["expected_absences"]
             Require(isinstance(self.absences, list) and all(isinstance(name, str) and Path(name).is_absolute()
                     for name in self.absences), "invalid missing evidence paths")
             self.frozen_pins = checked.get("frozen_pins")

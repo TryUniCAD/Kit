@@ -4,7 +4,10 @@ import os
 from pathlib import Path
 import stat
 
-from TrainingScopePrecheck import Require, path_info, stamp
+if __package__:
+    from .TrainingScopePrecheck import Require, path_info, stamp
+else:
+    from TrainingScopePrecheck import Require, path_info, stamp
 
 
 def CheckRoster(root, expected, actual):
@@ -44,15 +47,10 @@ def Checkpoints(root):
     return paths
 
 
-def CheckTrainingCustody(record):
-    if "training_custody" not in record and "training_custody_roster" not in record:
-        return {}
-    roster = record.get("training_custody_roster")
-    Require("training_custody" in record and isinstance(roster, dict) and type(roster.get("version")) is int
-            and roster["version"] == 1,
+def CheckTrainingCustodyLocations(roster):
+    Require(isinstance(roster, dict) and type(roster.get("version")) is int and roster["version"] == 1,
             "baseline lacks training custody roster, freeze again before validation")
 
-    # Complete the location checks before opening even the pinned evidence.
     for name in roster["absent"]:
         path = Path(name)
         Require(path_info(path, "training custody absence", optional=True) is None,
@@ -68,6 +66,14 @@ def CheckTrainingCustody(record):
     for name, expected in roster["reports"].items():
         root = Path(name)
         CheckRoster(root, expected, Reports(root))
+
+
+def CheckTrainingCustody(record):
+    if "training_custody" not in record and "training_custody_roster" not in record:
+        return {}
+    Require("training_custody" in record, "baseline lacks training custody link")
+    roster = record.get("training_custody_roster")
+    CheckTrainingCustodyLocations(roster)
     files = roster["files"]
     Require(all(record["pins"].get(name) == expected for name, expected in files.items()),
             "training custody pins disagree with the frozen pins")
