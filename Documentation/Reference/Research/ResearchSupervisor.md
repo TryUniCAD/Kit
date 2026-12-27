@@ -481,6 +481,8 @@ and compare projected values against the original reopened observations.
 
 ## Frozen field coverage
 
+[Qualified selection and publication](../../Changes/Research/Supervisor/Catalogue/Integration/QualifiedSelectionPublication.md) requires a writable exposure store and hard-link support for command output. Keep the validation report and original source stable throughout the read.
+
 Use the [field roster command](../../Changes/Research/Supervisor/Catalogue/Integration/FieldRoster.md)
 to select retained sources, supervise automatic rule and build selection, and
 reconcile each receipt with native measurements. Inspect both held requests

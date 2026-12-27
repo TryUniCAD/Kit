@@ -123,10 +123,12 @@ def Main():
     parser.add_argument("--baseline",required=True)
     parser.add_argument("--build",default="auto")
     args = parser.parse_args()
-    Require(not args.output.exists() and not args.output.is_symlink(),"output already exists")
+    from FieldPublication import output_path, publish
     path = args.store.resolve(strict=True)/"Exposure.sqlite3"
     Require(path.resolve(strict=True)==path,"redirected evidence store")
-    with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,isolation_level=None)) as db:
+    args.output = output_path(args.output, path)
+    with closing(sqlite3.connect(path.as_uri()+"?mode=rw",uri=True,isolation_level=None)) as db:
+        version = db.execute("PRAGMA data_version").fetchone()
         retained = None
         if args.build=="auto":
             from MeasuredSource import FrozenSource, ConfirmSource
@@ -143,9 +145,13 @@ def Main():
             projection["selection"] = route
         if retained is not None:
             ConfirmSource(args,db,retained,projection)
-    payload = json.dumps(projection,sort_keys=True,allow_nan=False,indent=2)
-    with args.output.open("x",encoding="utf-8") as stream:
-        stream.write(payload+"\n")
+        with TemporaryDirectory(prefix=".qualified-read-", dir=args.output.parent) as scratch:
+            staged = Path(scratch) / "report.partial"
+            staged.write_text(json.dumps(projection,sort_keys=True,allow_nan=False,indent=2)+"\n",encoding="utf-8")
+            Require(sha256(ReadBytes(args.validation)).hexdigest()==projection["validation_sha256"]
+                    and sha256(ReadBytes(args.source,256*1024*1024)).hexdigest()==projection["source"],
+                    "inputs changed before publication")
+            publish(db, version, staged, args.output)
 
 
 if __name__ == "__main__":
