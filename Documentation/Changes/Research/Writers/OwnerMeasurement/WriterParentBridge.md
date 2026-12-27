@@ -11,3 +11,5 @@ An unmatched start can indicate refusal, interruption or worker failure. Reconci
 ## Verification
 
 A synthetic Windows subprocess exercise used six fixture workers and the real parent custody checks. Each context saw its completed journal record before exit. A different existing checkout root was rejected before output creation. Denied and stale grants, changed decisions and starts, occupied directories and worker failure stopped the sequence. No CAD application ran.
+
+See [durable dispatch accounting](WriterDispatchAccounting.md) for the shared ledger and callback contract.
