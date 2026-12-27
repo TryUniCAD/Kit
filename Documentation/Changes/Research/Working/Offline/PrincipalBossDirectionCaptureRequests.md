@@ -2,7 +2,7 @@
 
 `DirectionCaptureRequests.py` freezes requests for 12 new parts that could decide
 the held `principal-boss-direction-4` rule, and binds the returned parts once. It
-runs no capture, no reader and no rule. The rule stays held.
+runs no capture, no reader and no rule.
 
 The frozen set is in
 `re/automation/Acceptance/PrincipalBossDirectionCapture/`: six off-origin,
@@ -37,6 +37,6 @@ synthetic records.
 
 ## Limitations
 
-No part has been captured. No existing capture program accepts the full request,
-so the capture is manual. The histories supplied to the binder limit what it can
+The 12 parts were later [made through the SOLIDWORKS API and scored](PrincipalBossDirectionCaptures.md).
+No capture program in the repository accepts the full request. The histories supplied to the binder limit what it can
 detect; Git does not show when a part was made.
