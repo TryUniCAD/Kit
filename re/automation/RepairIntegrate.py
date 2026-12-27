@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 import RepairReader
 from RepairTickets import Identity, Publish, Read
-from RepairVerification import (API_DOCS, COAUTHOR, INSERT_RECIPES, OWNER, REQUIRED_DOCUMENTS, ROOT, WORKTREES,
+from RepairVerification import (API_DOCS, INSERT_RECIPES, OWNER, REQUIRED_DOCUMENTS, ROOT, WORKTREES,
                                 Compare, Compile, CoverageAdded, CoverageAllowed, CoverageChecks,
                                 CoverageRecipes, Git, Lock, Log, ReaderAllowed, Replay, Sha, Snapshot,
                                 ValidateDiff, Worktree)
@@ -80,7 +80,13 @@ def ApplyCoverage(tree, owner, base, commit, row):
     return recipes
 
 
-def IntegrateOwner(args, path, owner, pending, ready, reader):
+def Deferred(repairs, key, message, seen):
+    if seen.get(key) != message:
+        Log(repairs, message)
+        seen[key] = message
+
+
+def IntegrateOwner(args, path, owner, pending, ready, reader, seen):
     repairs = path.parent
     paths = ()
     if (all(row.get("kind") != "coverage" for row in pending.values())
@@ -118,9 +124,7 @@ def IntegrateOwner(args, path, owner, pending, ready, reader):
                 replay = Replay(tree, snapshot, scratch / "Candidate.jsonl")
                 Compare(baseline, replay, row["recipes"], count, coverage=row.get("kind") == "coverage")
                 message = Git(tree, "show", "-s", "--format=%B", commit).stdout.strip()
-                if message.endswith(COAUTHOR):
-                    message = message[:-len(COAUTHOR)].rstrip()
-                Git(tree, "commit", "-m", message, "-m", f"(cherry picked from commit {commit})", "-m", COAUTHOR)
+                Git(tree, "commit", "-m", message, "-m", f"(cherry picked from commit {commit})")
                 revision = Sha(Git(tree, "rev-parse", "HEAD").stdout.strip())
                 Git(tree, "push", "--no-verify", args.remote, revision + ":refs/heads/" + OWNER)
             except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
@@ -130,8 +134,9 @@ def IntegrateOwner(args, path, owner, pending, ready, reader):
                             dict(ticket=identity, owner=owner, candidate=row, paths=unresolved.rstrip("\0").split("\0")))
                 Git(tree, "cherry-pick", "--abort", check=False)
                 Git(tree, "reset", "--hard", owner)
-                Log(repairs, f"{identity} integration deferred: {error} {getattr(error, 'stderr', '') or ''}")
+                Deferred(repairs, ("owner", identity), f"{identity} integration deferred: {error} {getattr(error, 'stderr', '') or ''}", seen)
                 continue
+            seen.pop(("owner", identity), None)
             owner, baseline = revision, replay
             ready[identity] = {**row, "commit": owner, "repair_commit": commit}
             Ready(path, owner, ready, reader)
@@ -141,7 +146,9 @@ def IntegrateOwner(args, path, owner, pending, ready, reader):
     return owner
 
 
-def Integrate(args):
+def Integrate(args, seen=None):
+    if seen is None:
+        seen = {}
     repairs = args.output / "Repairs"
     with Lock(repairs / "Integrate.lock"):
         accepted = Read(repairs / "Accepted.json", {})
@@ -157,15 +164,16 @@ def Integrate(args):
         owner_pending = {key: row for key, row in owner_pending.items()
                          if not (repairs / "Conflicts" / (Identity([key, owner, row]) + ".json")).exists()}
         if owner_pending:
-            owner = IntegrateOwner(args, path, owner, owner_pending, ready, reader)
+            owner = IntegrateOwner(args, path, owner, owner_pending, ready, reader, seen)
         for identity, row in pending.items():
             if not row.get("reader_sha"):
                 continue
             try:
                 reader = IntegrateReader(args, owner, row)
             except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
-                Log(repairs, f"{identity} reader integration deferred: {error} {getattr(error, 'stderr', '') or ''}")
+                Deferred(repairs, ("reader", identity), f"{identity} reader integration deferred: {error} {getattr(error, 'stderr', '') or ''}", seen)
                 continue
+            seen.pop(("reader", identity), None)
             ready[identity] = {**row, **reader}
             Ready(path, owner, ready, reader)
             Log(repairs, f"{identity} integrated reader {reader['reader_sha']} replayed={row['measurements']}")
@@ -195,14 +203,16 @@ def Main():
         return
     if args.poll_seconds <= 0:
         parser.error("poll interval must be positive")
+    seen = {}
     while True:
         if (args.output / "PauseRepairs.json").exists():
             time.sleep(args.poll_seconds)
             continue
         try:
-            Integrate(args)
+            Integrate(args, seen)
+            seen.pop(("pass",), None)
         except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
-            Log(args.output / "Repairs", f"integration pass failed: {error} {getattr(error, 'stderr', '') or ''}")
+            Deferred(args.output / "Repairs", ("pass",), f"integration pass failed: {error} {getattr(error, 'stderr', '') or ''}", seen)
         time.sleep(args.poll_seconds)
 
 
