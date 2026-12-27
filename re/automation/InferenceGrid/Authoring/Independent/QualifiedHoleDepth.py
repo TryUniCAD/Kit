@@ -17,10 +17,12 @@ import HoleDepthOwner as Owner
 from OperationFields import Decode,ReadBytes,Require
 from ProgressCapture import Read,Worktree
 from Records import digest
+from TypedHoleDepthPath import ModelDepthPath
 
 ERRORS=(ValueError,TypeError,KeyError,OSError,RuntimeError,ImportError,AttributeError,sqlite3.Error,subprocess.SubprocessError)
 
 def Worker(reader,targets,model,excluded):
+    source_path=ModelDepthPath(model)
     root=Path(reader["root"]).resolve(strict=True);Worktree(root,reader["revision"])
     manifest=ReadBytes(root/"re/automation/Corpus.json");Require(sha256(manifest).hexdigest()==reader["manifest_sha256"],"working reader manifest changed")
     sys.path.insert(0,str(root/"src"));import convert
@@ -33,7 +35,7 @@ def Worker(reader,targets,model,excluded):
             path=Path(target["path"]).absolute();raw=ReadBytes(path);Require(sha256(raw).hexdigest()==pin,"working source changed")
             resolved=SldprtArchive.from_bytes(raw).streams["Contents/Config-0-ResolvedFeatures"]
             Require("archive:"+pin not in excluded and "resolved:"+sha256(resolved).hexdigest() not in excluded,"working source overlaps qualification controls")
-            row=Inputs(raw);Require(row["owner"]==target["owner"],"working hole owner differs")
+            row=Inputs(raw,source_path=source_path);Require(row["owner"]==target["owner"],"working hole owner differs")
             row["build"]=model["build"];fields=Decode(model,row)
             Require(set(fields)=={"depth_m"},"qualified model has unexpected fields")
             scalar=fields["depth_m"]
@@ -68,6 +70,7 @@ def Project(profile,prepared,working_reader,targets):
                 and validation.get("publication") is False and validation.get("native_acceptance")=="not_established"
                 and model.get("recipe")=="hole-depth-qualification" and model.get("build")==prepared["build"]
                 and set(model.get("bindings",{}))=={"depth_m"},"depth model is not qualified")
+        ModelDepthPath(model)
         proof_raw=ReadBytes(proof_path);proof_pin=sha256(proof_raw).hexdigest()
         excluded=set(frozen["training_tokens"])|set(validation["validation_tokens"]);attestations={};held={}
         for pin,target in targets.items():
