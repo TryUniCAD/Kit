@@ -2,6 +2,8 @@ import argparse
 import json
 import os
 import re
+import shutil
+import tempfile
 import subprocess
 import sys
 import time
@@ -9,17 +11,21 @@ from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from pathlib import Path
+from secrets import token_bytes
 from tempfile import TemporaryDirectory
 
+import RepairBaseline
 import RepairReader
+import RepairUsage
 from RepairTickets import Identity, Publish, Read
-from RepairVerification import (API_DOCS, CAPTURE, COAUTHOR, ROOT, WORKTREES, CapturePython,
+from RepairVerification import (API_DOCS, CAPTURE, ROOT, WORKTREES, CapturePython,
                                 Compare, Compile, CoverageAllowed, CoverageChecks, CoverageRecipes,
                                 Git, Lock, Log, ReaderAllowed, Replay, Sha, Snapshot, Stage, Worktree)
 
 CODEX = Path(r"C:\Users\jdhar\AppData\Local\Programs\OpenAI\Codex\bin\codex.exe")
 MODELS = ("gpt-6.1-terra", "gpt-6.1-sol")
 REBASES = 2
+BASELINE_KEY = token_bytes(32)
 STAGES = ("charge", "capture", "read", "structure", "learn")
 BRIEF = """Repair the shared failure mechanism described in the ticket below. Read AGENTS.md,
 especially the per-class repair rule in CAD success criteria and reverse engineering.
@@ -187,19 +193,38 @@ def RecipeRuns(repairs):
     return runs
 
 
+@contextmanager
+def RunLock(repairs):
+    until = time.monotonic() + 30
+    while True:
+        lock = Lock(repairs / "RecipeRuns.lock")
+        try:
+            lock.__enter__()
+            break
+        except OSError:
+            if time.monotonic() >= until:
+                raise
+            time.sleep(0.05)
+    try:
+        yield
+    finally:
+        lock.__exit__(None, None, None)
+
+
+# repairs sent from offline gaps count in GapRuns.json, and both kinds share one limit
 def HeldRecipes(repairs, runs, limit):
-    held = set()
+    held, gaps = set(), Read(repairs / "GapRuns.json", {})
     for recipe, identity in Read(repairs / "Classes.json", {}).get("tickets", {}).items():
         ticket = Read(repairs / recipe / "Ticket.json")
         if not ticket or ticket["id"] != identity:
             continue
         stage = STAGES.index(ticket["stage"]) if ticket["stage"] in STAGES else 0
-        row = runs.setdefault(recipe, dict(stage=stage, runs=0))
+        row = runs.setdefault(recipe, dict(stage=stage, runs=0, gap_runs=gaps.get(recipe, 0)))
         if row["stage"] is None:
             row["stage"] = stage
         elif stage > row["stage"]:
-            row.update(stage=stage, runs=0)
-        if row["runs"] >= limit:
+            row.update(stage=stage, runs=0, gap_runs=gaps.get(recipe, 0))
+        if row["runs"] + gaps.get(recipe, 0) - row.get("gap_runs", 0) >= limit:
             held.add(recipe)
     return held
 
@@ -215,12 +240,24 @@ class ProviderDeferred(Exception):
     pass
 
 
-def Agent(args, root, evidence, log, model):
-    from WindowsProcess import WindowsProcess
+def ResourceHold(args):
     from WindowsResources import host_resources
 
     if host_resources()["available_memory_bytes"] < 6 * 1024**3:
-        raise MemoryError("free physical memory fell below 6 GiB before agent launch")
+        return "free physical memory below 6 GiB"
+    for path in (args.output, args.repo, args.worktrees, Path.home(), Path(tempfile.gettempdir())):
+        try:
+            if shutil.disk_usage(path).free < 10 * 1024**3:
+                return f"free disk space below 10 GiB at {path}"
+        except OSError as error:
+            return f"disk space unavailable at {path}: {error}"
+    return None
+
+
+def Agent(args, root, evidence, log, model, usage):
+    from WindowsProcess import WindowsProcess
+    if reason := ResourceHold(args):
+        raise MemoryError(reason)
     argv = args.agent_command or [
         str(CODEX), "--ask-for-approval", "never", "exec", "--sandbox", "workspace-write",
         "--no-subagents", "--ephemeral", "-m", model,
@@ -234,16 +271,24 @@ def Agent(args, root, evidence, log, model):
                                       "USERPROFILE", "WINDIR"}}
     environment["KIT_REPAIR_MODEL"] = model
     with evidence.open("rb") as prompt, log.open("wb") as stream:
+        usage.Start()
+        outcome = "agent_failed"
         process = WindowsProcess([str(arg) for arg in argv], root, environment,
                                  stream.fileno(), stream.fileno(), stdin=prompt.fileno())
         try:
             status = process.wait(args.timeout)
             process.finish()
             if status == 75 and args.agent_command:
+                outcome = "provider_unavailable"
                 raise ProviderDeferred()
             if status:
                 raise ValueError(f"agent exited {status}")
+            outcome = "rejected"
+        except subprocess.TimeoutExpired:
+            outcome = "timeout"
+            raise
         finally:
+            usage.Stop(outcome)
             process.close()
 
 
@@ -261,7 +306,7 @@ def CommitMessage(log, ticket):
         subject = f"fix(capture): repair {ticket['class']} for {', '.join(sorted(ticket['recipes']))}"
         body = ""
     trailers = (f"Ticket: {ticket['id']}\nRecipes: {', '.join(sorted(ticket['recipes']))}\n"
-                f"Failure-Class: {ticket['class']}\n{COAUTHOR}")
+                f"Failure-Class: {ticket['class']}")
     return "\n\n".join(part for part in (subject, body, trailers) if part)
 
 
@@ -281,13 +326,13 @@ def Commit(tree, staged, message):
     return Git(tree, "rev-parse", "HEAD").stdout.strip()
 
 
-def OwnerAttempt(args, scratch, tree, ticket, log, model):
+def OwnerAttempt(args, scratch, tree, ticket, log, model, usage):
     snapshot = scratch / "Measurements.jsonl"
     count = Snapshot(args.output, snapshot)
     if not count:
         raise ValueError("owner repair requires retained measurements before agent launch")
     baseline = Replay(tree, snapshot, scratch / "Baseline.jsonl")
-    Agent(args, tree, Prompt(scratch, ticket, BRIEF), log, model)
+    Agent(args, tree, Prompt(scratch, ticket, BRIEF), log, model, usage)
     Stage(tree, ticket["owner_commit"], recipes=ticket["recipes"])
     staged = Git(tree, "write-tree").stdout.strip()
     Compile(tree, scratch, args.interop)
@@ -296,8 +341,8 @@ def OwnerAttempt(args, scratch, tree, ticket, log, model):
     return Commit(tree, staged, CommitMessage(log, ticket)), dict(measurements=count, passed=passed, reader_changed=False)
 
 
-def CoverageAttempt(args, scratch, tree, ticket, log, model):
-    Agent(args, tree, Prompt(scratch, ticket, COVERAGE_BRIEF), log, model)
+def CoverageAttempt(args, scratch, tree, ticket, log, model, usage):
+    Agent(args, tree, Prompt(scratch, ticket, COVERAGE_BRIEF), log, model, usage)
     base = ticket["owner_commit"]
     Stage(tree, base, allowed=CoverageAllowed)
     recipes = dict.fromkeys(CoverageRecipes(tree, base, ticket["features"]), ticket["id"])
@@ -308,23 +353,32 @@ def CoverageAttempt(args, scratch, tree, ticket, log, model):
                         recipes=recipes, measurements=0, passed=0, coverage_checks=checks, reader_changed=False)
 
 
-def ReaderAttempt(args, scratch, tree, pin, ticket, log, model):
+def ReaderAttempt(args, scratch, tree, pin, ticket, log, model, usage):
     with Worktree(args.repo, args.worktrees, ticket["id"] + "-owner", ticket["owner_commit"]) as owner:
         if Git(pin, "--no-optional-locks", "status", "--porcelain").stdout:
             raise ValueError("configured reader pin is dirty")
         snapshot = scratch / "Registry"
+        started = time.monotonic()
         RepairReader.Freeze(args.output, snapshot)
+        frozen = time.monotonic()
         baseline_path = scratch / "ReaderBaseline.json"
-        baseline = RepairReader.Replay(owner, pin, snapshot, baseline_path)
+        repairs = args.output / "Repairs"
+        baseline, stats = RepairBaseline.Replay(
+            owner, pin, snapshot, baseline_path, repairs / "ReaderBaselineCache.sqlite3",
+            BASELINE_KEY, ticket["reader_commit"], ticket["owner_commit"],
+        )
         if Git(pin, "rev-parse", "HEAD").stdout.strip() != ticket["reader_commit"] or Git(
             pin, "--no-optional-locks", "status", "--porcelain"
         ).stdout:
             raise ValueError("configured reader changed during baseline replay")
+        Log(repairs, f"{ticket['id']} reader baseline freeze={frozen - started:.1f}s "
+            f"replay={time.monotonic() - frozen:.1f}s hits={stats['hits']}/{stats['checks']} "
+            f"workers={stats['workers']}")
         run = [sys.executable, "-IB", RepairReader.__file__]
         replay = subprocess.list2cmdline([*run, "replay", str(owner), ".", str(snapshot), "ReaderCandidate.json"])
         diff = subprocess.list2cmdline([*run, "diff", str(baseline_path), "ReaderCandidate.json", "ReaderDiff.json"])
         brief = READER_BRIEF + f"\nPinned reader: {pin}\n{replay}\n{diff}\n"
-        Agent(args, tree, Prompt(scratch, ticket, brief), log, model)
+        Agent(args, tree, Prompt(scratch, ticket, brief), log, model, usage)
         explanation = tree / RepairReader.EXPLANATIONS
         if explanation.is_symlink() or explanation.resolve() != explanation.absolute():
             raise ValueError("redirected reader explanation")
@@ -349,6 +403,7 @@ def Attempt(args, repairs, ticket, number):
     runs = repairs / "Attempts" / identity
     runs.mkdir(parents=True, exist_ok=True)
     log = runs / f"{number}.log"
+    usage = RepairUsage.Run(repairs, ticket, number, model, log, args.prices)
     Log(repairs, f"{identity} attempt {number} {model} recipes={','.join(ticket['recipes'])}")
     try:
         reader = ticket["class"] == RepairReader.READER_CLASS
@@ -362,18 +417,21 @@ def Attempt(args, repairs, ticket, number):
         ) as tree:
             scratch = Path(work)
             if reader:
-                commit, evidence = ReaderAttempt(args, scratch, tree, repo, ticket, log, model)
+                commit, evidence = ReaderAttempt(args, scratch, tree, repo, ticket, log, model, usage)
             elif ticket.get("kind") == "coverage":
-                commit, evidence = CoverageAttempt(args, scratch, tree, ticket, log, model)
+                commit, evidence = CoverageAttempt(args, scratch, tree, ticket, log, model, usage)
             else:
-                commit, evidence = OwnerAttempt(args, scratch, tree, ticket, log, model)
+                commit, evidence = OwnerAttempt(args, scratch, tree, ticket, log, model, usage)
             accepted = {**dict(commit=commit, base=base, recipes=ticket["recipes"],
                                model=model, attempt=number), **evidence}
             Publish(runs / "Verified.json", accepted)
+            usage.Verify()
             return accepted
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         Log(repairs, f"{identity} attempt {number} failed: {error} {getattr(error, 'stderr', '') or ''}")
         return None
+    finally:
+        usage.Finish()
 
 
 # an accepted owner repair that no longer applies to the advanced owner is withdrawn and attempted again on it
@@ -451,21 +509,28 @@ def DispatchState(repairs):
 
 
 def Dispatch(args):
-    from WindowsResources import host_resources
-
     repairs = args.output / "Repairs"
     with Lock(repairs / "Dispatch.lock"), ThreadPoolExecutor(max_workers=args.agents) as pool, \
             ThreadPoolExecutor(max_workers=1) as discovery, DispatchState(repairs) as (running, attempts):
+        RepairUsage.Recover(repairs, args.prices)
         accepted = Read(repairs / "Accepted.json", {})
         census_task, census_owner, coverage, census_retry = None, None, [], 0
         retry_path = repairs / "ProviderRetry.json"
         held = set()
+        resource_hold = None
         while True:
             if (args.output / "PauseRepairs.json").exists() or Read(retry_path, {}).get("after", 0) > time.time():
                 if args.once:
                     return
                 time.sleep(args.poll_seconds)
                 continue
+            reason = ResourceHold(args)
+            if reason != resource_hold:
+                if reason:
+                    Log(repairs, f"repair admission held: {reason}")
+                elif resource_hold:
+                    Log(repairs, "repair admission resumed")
+                resource_hold = reason
             paths = (repairs / "Attempts").glob("*/Verified.json")
             for path in paths:
                 identity = path.parent.name
@@ -482,42 +547,43 @@ def Dispatch(args):
                 Log(repairs, f"{identity} accepted {verified['commit']} replayed={verified['measurements']} passed={verified['passed']}")
             rebase = Rebase(args, repairs, accepted, attempts)
             active = {recipe for ticket in running.values() for recipe in ticket["recipes"]}
-            runs = RecipeRuns(repairs)
-            holding = HeldRecipes(repairs, runs, args.recipe_runs)
-            Publish(repairs / "RecipeRuns.json", runs)
-            for recipe in sorted(holding - held):
-                Log(repairs, f"{recipe} held after {runs[recipe]['runs']} repair runs without reaching a later stage")
-            held = holding
-            pending = [{**ticket, "owner_commit": rebase[ticket["id"]]["owner"]} if ticket["id"] in rebase else ticket
-                       for ticket in Pending(repairs, accepted, held)]
-            reader_running = any(ticket["class"] == RepairReader.READER_CLASS for ticket in running.values())
-            reader_pin = None
-            if any(ticket["class"] == RepairReader.READER_CLASS for ticket in pending):
-                try:
-                    _, reader_pin = RepairReader.ReaderPin(args)
-                except (OSError, ValueError, KeyError):
-                    pass
-            reader_waiting = any(row.get("reader_sha") and row["base"] == reader_pin for row in accepted.values())
-            for ticket in pending:
-                identity = ticket["id"]
-                if len(running) >= args.agents:
-                    break
-                if ticket["recipes"].keys() & active or attempts.get(identity, 0) >= args.attempts:
-                    continue
-                reader = ticket["class"] == RepairReader.READER_CLASS
-                if reader and (reader_running or reader_waiting or reader_pin is not None
-                               and ticket["reader_commit"] != reader_pin):
-                    continue
-                if host_resources()["available_memory_bytes"] < 6 * 1024**3:
-                    break
-                number = attempts.get(identity, 0) + 1
-                attempts[identity] = number
-                Publish(repairs / "DispatchState.json", attempts)
-                Charge(repairs, runs, ticket["recipes"], 1)
-                task = pool.submit(Attempt, args, repairs, ticket, number)
-                running[task] = ticket
-                active.update(ticket["recipes"])
-                reader_running |= reader
+            with RunLock(repairs):
+                runs = RecipeRuns(repairs)
+                holding = HeldRecipes(repairs, runs, args.recipe_runs)
+                Publish(repairs / "RecipeRuns.json", runs)
+                for recipe in sorted(holding - held):
+                    Log(repairs, f"{recipe} held after {runs[recipe]['runs']} repair runs without reaching a later stage")
+                held = holding
+                pending = [{**ticket, "owner_commit": rebase[ticket["id"]]["owner"]} if ticket["id"] in rebase else ticket
+                           for ticket in Pending(repairs, accepted, held)]
+                reader_running = any(ticket["class"] == RepairReader.READER_CLASS for ticket in running.values())
+                reader_pin = None
+                if any(ticket["class"] == RepairReader.READER_CLASS for ticket in pending):
+                    try:
+                        _, reader_pin = RepairReader.ReaderPin(args)
+                    except (OSError, ValueError, KeyError):
+                        pass
+                reader_waiting = any(row.get("reader_sha") and row["base"] == reader_pin for row in accepted.values())
+                for ticket in pending:
+                    identity = ticket["id"]
+                    if len(running) >= args.agents:
+                        break
+                    if ticket["recipes"].keys() & active or attempts.get(identity, 0) >= args.attempts:
+                        continue
+                    reader = ticket["class"] == RepairReader.READER_CLASS
+                    if reader and (reader_running or reader_waiting or reader_pin is not None
+                                   and ticket["reader_commit"] != reader_pin):
+                        continue
+                    if reason:
+                        break
+                    number = attempts.get(identity, 0) + 1
+                    attempts[identity] = number
+                    Publish(repairs / "DispatchState.json", attempts)
+                    Charge(repairs, runs, ticket["recipes"], 1)
+                    task = pool.submit(Attempt, args, repairs, ticket, number)
+                    running[task] = ticket
+                    active.update(ticket["recipes"])
+                    reader_running |= reader
             if len(running) < args.agents:
                 summary = Read(args.output / "Summary.json", {})
                 owner = summary.get("revision")
@@ -529,12 +595,12 @@ def Dispatch(args):
                         census_retry = time.monotonic() + 60
                     census_task = None
                 retry = census_retry and not args.once and time.monotonic() >= census_retry
-                if owner and (owner != census_owner or retry) and census_task is None:
+                if not reason and owner and (owner != census_owner or retry) and census_task is None:
                     census_owner, coverage, census_retry = owner, [], 0
                     census_task = discovery.submit(CoverageCensus, args, owner)
                 if owner == census_owner:
                     for ticket in CoveragePending(coverage, repairs, running, attempts, accepted, args.attempts):
-                        if len(running) >= args.agents or host_resources()["available_memory_bytes"] < 6 * 1024**3:
+                        if len(running) >= args.agents or reason:
                             break
                         identity = ticket["id"]
                         number = attempts.get(identity, 0) + 1
@@ -577,6 +643,7 @@ def Main():
     parser.add_argument("--attempts", type=int, default=2)
     parser.add_argument("--recipe-runs", type=int, default=16)
     parser.add_argument("--timeout", type=int, default=1800)
+    parser.add_argument("--prices", type=Path, help="price file for usage records")
     parser.add_argument("--poll-seconds", type=float, default=5)
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--agent-command", nargs=argparse.REMAINDER)
@@ -587,6 +654,7 @@ def Main():
     args.repo = args.repo.resolve(strict=True)
     args.worktrees = args.worktrees.resolve()
     args.api_docs = args.api_docs.resolve()
+    args.prices = json.loads(args.prices.read_bytes()) if args.prices else None
     if args.interop:
         args.interop = args.interop.resolve()
     args.worktrees.mkdir(parents=True, exist_ok=True)
