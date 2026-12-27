@@ -55,8 +55,17 @@ def diagnose(raw, walk):
     data = archive.require('Contents/CMgr')
     graph, pairs = manager(data)
     trial = walk(raw, graph)
-    return dict(status='diagnostic_only', source_sha256=sha256(raw).hexdigest(),
+    evidence = dict(status='diagnostic_only', source_sha256=sha256(raw).hexdigest(),
                 manager_sha256=sha256(data).hexdigest(), manager_end=len(data), pairs=pairs,
                 completed_roots=len(trial.roots), configuration_stop=trial.configuration_stop,
                 configuration_trial=trial.configuration_trial,
                 next_stop=trial.stop, native_acceptance='not_established')
+
+    if (trial.stop or {}).get('reason') == 'unsupported SOLIDWORKS body class moCutListFolder_c schema 1':
+        try:
+            from CutListBoundary import diagnose_boundary
+            evidence['cut_list_boundary'] = diagnose_boundary(raw, graph, trial, walk)
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError, ImportError, RuntimeError,
+                identity.StructError, OverflowError) as error:
+            evidence['cut_list_boundary'] = dict(status='held', reason=str(error)[:240])
+    return evidence
