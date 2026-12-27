@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import shutil
 import sqlite3
+import stat
 import subprocess
 import sys
 import time
@@ -11,6 +12,9 @@ import time
 from ProgressCapture import Guard, PreviouslyPlanned, Read, Worktree, Write, CaseKey
 from OperationFields import Require
 from RetainedCycle import ROOT, Publish
+
+
+CATALOGUE_EXIT = {"completed": 0, "paused": 0, "coverage_incomplete": 2, "failed": 1}
 
 
 def Hash(path):
@@ -23,6 +27,61 @@ def Completed(entry):
     Require(ledger.resolve(strict=True) == ledger, "redirected ledger")
     with closing(sqlite3.connect(ledger.as_uri()+"?mode=ro", uri=True)) as db:
         return db.execute("select count(*) from jobs where state='completed'").fetchone()[0]
+
+
+def ResultHash(path):
+    try:
+        mode = path.lstat().st_mode
+    except FileNotFoundError:
+        return None
+    Require(stat.S_ISREG(mode), "invalid catalogue result file")
+    return Hash(path)
+
+
+def IsDigest(value):
+    return isinstance(value, str) and len(value) == 64 and all(c in "0123456789abcdef" for c in value)
+
+
+def CheckPlan(folder, source_pin, mode, samples, expected=None):
+    plan = Read(folder / "AuthoringPlan.json", expected)
+    Require(plan["source_revision"] == source_pin and plan["mode"] == mode and
+            plan["samples"] == {k:v["selection"] for k,v in samples.items()}, "native plan changed")
+
+
+def ReturnEvidence(entry, digest):
+    folder = Path(entry["run"])
+    before = entry.get("pre_admission_result_sha256")
+    Require("pre_admission_result_sha256" in entry and (before is None or IsDigest(before))
+            and type(entry.get("completed_at_admission")) is int and entry["completed_at_admission"] == 0,
+            "missing or invalid admission evidence; owner review required")
+    Require(digest != before, "catalogue result unchanged since admission")
+    result = Read(folder / "CatalogueResult.json", digest)
+    status = result.get("status") if isinstance(result, dict) else None
+    code = entry.get("exit_code")
+    Require(isinstance(status, str) and status in CATALOGUE_EXIT and type(code) is int
+            and code == CATALOGUE_EXIT[status], "catalogue result status disagrees with producer exit")
+    plan = Read(folder / "AuthoringPlan.json", entry["hashes"]["AuthoringPlan.json"])
+    samples = result.get("samples")
+    Require(result.get("plan_sha256") == plan["inputs_sha256"] and isinstance(samples, dict)
+            and isinstance(plan["samples"], dict) and samples.keys() == plan["samples"].keys()
+            and type(entry.get("cases")) is int and entry["cases"] == len(samples),
+            "native result roster changed")
+    Require(all(isinstance(row, dict) and type(row.get("native_verified")) is bool for row in samples.values()),
+            "invalid native verification flag")
+    return dict(result_sha256=digest, result_status=status,
+                verified=sum(row["native_verified"] for row in samples.values()))
+
+
+def CheckReturn(entry):
+    digest = entry.get("result_sha256")
+    verified = entry.get("verified")
+    Require(IsDigest(digest) and type(verified) is int,
+            "missing or invalid return evidence; owner review required")
+    Require(type(entry.get("completed")) is int and entry["completed"] == Completed(entry) > 0,
+            "completed-job count changed")
+    evidence = ReturnEvidence(entry, digest)
+    Require(evidence["result_status"] == entry.get("result_status"), "catalogue result status changed")
+    Require(evidence["verified"] == verified, "verification count changed")
 
 
 def Execute(command, root, path):
@@ -91,10 +150,9 @@ def Run(config, output, live, resume=False, expected=None):
                 if entry in previous_runs:
                     continue
                 Require(directory.parent == root and entry["status"]=="returned"
-                        and entry["completed"]==Completed(entry)>0
-                        and Hash(directory/"CatalogueResult.json")==entry["result_sha256"]
                         and all(Hash(directory/key)==value for key,value in entry["hashes"].items()),
                         "prior admission or capture result changed")
+                CheckReturn(entry)
                 previous_runs.append(entry)
         if previous_runs:
             Require(requested,"no eligible independent refill")
@@ -133,6 +191,9 @@ def Run(config, output, live, resume=False, expected=None):
             snapshot["cohorts"]=snapshot["cohorts"][len(previous_runs):]
         prior = {e["mode"]:e for e in snapshot["cohorts"]}
         Require(len(prior)==len(snapshot["cohorts"]) and set(prior)<=set(report["batches"]), "unexpected saved cohort")
+        if snapshot["status"] == "returned":
+            Require(set(prior) == set(report["batches"]) and all(e["status"] == "returned" for e in prior.values()),
+                    "final snapshot has an unfinished cohort")
         def Check(samples):
             Read(config,config_hash)
             Read(supervisor,report["supervisor_sha256"])
@@ -159,10 +220,13 @@ def Run(config, output, live, resume=False, expected=None):
                         and folder.resolve(strict=True)==folder
                         and all(Hash(folder/name)==h for name,h in previous["hashes"].items()),
                         "saved cohort changed")
-                if previous["status"]=="returned":
-                    Require(previous["completed"]==Completed(previous)>0
-                            and Hash(folder/"CatalogueResult.json")==previous["result_sha256"],
-                            "prior return changed")
+                CheckPlan(folder, state["source_pin"], mode, samples, previous["hashes"]["AuthoringPlan.json"])
+                if previous["status"] in ("incomplete", "returned"):
+                    Require(type(previous.get("exit_code")) is int, "prior admission requires owner review")
+                    CheckReturn(previous)
+                    if previous["status"] == "incomplete":
+                        previous["status"] = "returned"
+                        Publish(output/"Snapshot.json",snapshot)
                     entries.append(previous)
                     last=previous["before"]
                     continue
@@ -182,9 +246,7 @@ def Run(config, output, live, resume=False, expected=None):
             if not previous:
                 code = Execute(args,capture,output/(mode+".prepare.log"))
                 Require(code in (0,1,2), "cohort preparation failed")
-            plan = Read(folder/"AuthoringPlan.json")
-            Require(plan["source_revision"] == state["source_pin"] and plan["mode"] == mode and
-                    plan["samples"] == {k:v["selection"] for k,v in samples.items()}, "native plan changed")
+                CheckPlan(folder, state["source_pin"], mode, samples)
             files = ("AuthoringPlan.json","AuthoringRun.json","Supervisor.json","Registry.json",
                      "SolidWorksHost.json","AuthoringSubmissions.json")
             submissions = Read(folder/"AuthoringSubmissions.json")["submissions"]
@@ -219,26 +281,29 @@ def Run(config, output, live, resume=False, expected=None):
             Check(samples)
             Require(not HasCapturePause([entry]) and all(Hash(folder/name)==h for name,h in entry["hashes"].items()),
                     "cohort changed or paused")
+            completed_at_admission = Completed(entry)
+            Require(completed_at_admission == 0, "preparation executed jobs")
+            result_path = folder / "CatalogueResult.json"
+            pre_admission_result = ResultHash(result_path)
             for sample in samples.values():
                 case = sample["selection"]["case"]
                 key = sha256(json.dumps(CaseKey(case),sort_keys=True).encode()).hexdigest()
                 Write(claims/(key+".json"),dict(normalized=case,folder=str(folder),revision=state["source_pin"],
                                                baseline=report["baseline"],mode=mode))
-            entry["status"]="admitted"
+            entry.update(status="admitted", pre_admission_result_sha256=pre_admission_result,
+                         completed_at_admission=completed_at_admission)
             Publish(output/"Snapshot.json",snapshot)
             code = Execute([*common,"--resume","--native-ready","--max-seconds","86400"],capture,output/(mode+".native.log"))
-            entry.update(exit_code=code,completed=Completed(entry),status="returned")
-            Publish(output/"Snapshot.json",snapshot)
+            entry.update(exit_code=code,completed=Completed(entry))
             last = completed
             entries.append(entry)
-            if not entry["completed"] or not (folder/"CatalogueResult.json").is_file():
+            result_hash = ResultHash(result_path) if entry["completed"] else None
+            if result_hash is None:
                 entry["status"]="held"
                 break
-            result = Read(folder/"CatalogueResult.json")
-            Require(result["plan_sha256"] == plan["inputs_sha256"] and set(result["samples"]) == set(samples),
-                    "native result roster changed")
-            entry["verified"] = sum(x["native_verified"] is True for x in result["samples"].values())
-            entry["result_sha256"] = Hash(folder/"CatalogueResult.json")
+            entry.update(ReturnEvidence(entry, result_hash), status="incomplete")
+            Publish(output/"Snapshot.json",snapshot)
+            entry["status"] = "returned"
             Publish(output/"Snapshot.json",snapshot)
         snapshot["status"]=("held" if any(e["status"]=="held" for e in snapshot["cohorts"]) else "returned") if live else "prepared"
         if live:
@@ -260,8 +325,8 @@ def Verify(settings, output):
     Require(snapshot["baseline"] == settings["baseline"] and snapshot["status"] in ("held","returned"),
             "unexpected verification input")
     for entry in snapshot["cohorts"]:
-        if entry.get("result_sha256"):
-            Require(Hash(Path(entry["run"])/"CatalogueResult.json")==entry["result_sha256"], "changed capture outcome")
+        if entry["status"] == "returned":
+            CheckReturn(entry)
     gate = selector/"re/automation/InferenceGrid/Authoring/Independent/IndependentRules.py"
     args = [gate,evidence.parent,"--output",output/"Validation.json","verify",settings["baseline"],output/"Snapshot.json"]
     code = Execute(args,selector,output/"Verify.log")

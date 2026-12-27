@@ -16,6 +16,8 @@ object with the absolute path `config`, the file's `sha256`, a new absolute
 Preparation seals real controller stores without granting native availability.
 Capture admits fresh native batches. Resume checks the saved plans, selection
 and completed results before continuing an unattempted sealed batch.
+See [recovery after a catalogue return](Validation/CohortReturnCheckpoint.md)
+for required admission evidence and interruption handling.
 
 The pinned owner configuration is a JSON object with these fields.
 
