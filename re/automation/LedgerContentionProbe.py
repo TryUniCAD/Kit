@@ -1,5 +1,6 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -158,6 +159,68 @@ def check_supervisor(root, directory, seconds):
     print(json.dumps(report), flush=True)
 
 
+# a published session may still be behind the launch gate until its worker signals entry
+def hold_past_expiry(host, child, seconds):
+    from Processes import process_start
+    from tests.Research.Supervisor.WaitWorkerEntry import WaitWorkerEntry
+
+    session = host.WaitSession('held:first')
+    pid = session['pid']
+    WaitWorkerEntry(host.RootPath, session['session'], pid, 'sleep-first')
+    with closing(sqlite3.connect(host.StorePath / 'ledger.sqlite3', isolation_level=None)) as blocker:
+        blocker.execute('BEGIN IMMEDIATE')
+        started = time.monotonic()
+        expiry, attempt = blocker.execute(
+            "SELECT lease_until, attempts FROM jobs WHERE id='held:first' AND state='running'"
+        ).fetchone()
+        assert attempt == 1 and process_start(pid, live=True) == session['process_start']
+        while time.time() < expiry and process_start(pid, live=True) is not None:
+            time.sleep(.1)
+        stopped = time.time()
+        assert stopped < expiry, 'original worker survived its lease during SQLite contention'
+        time.sleep(max(0, started + seconds + .25 - time.monotonic()))
+        assert child.poll() is None and time.time() > expiry
+        assert process_start(pid, live=True) is None
+        released = time.time()
+        blocker.execute('ROLLBACK')
+    return pid, stopped, expiry, released
+
+
+# a stalled heartbeat must fence the first process before another attempt can run
+def check_expiry(root, directory):
+    sys.path[:0] = [str(root), str(root / 're/automation')]
+    from tests.Research.SupervisorClient import SessionHost, FixtureJob
+
+    directory.mkdir(parents=True, exist_ok=False)
+    host = SessionHost(directory, {'decode': 1}, {'fixture.decode': 'decode'})
+    seconds = 6
+    host.SubmitJobs([FixtureJob('held:first', 'fixture.decode', lease_seconds=seconds,
+                                options={'mode': 'sleep-first'})])
+    child = host.StartRun('--idle-seconds', '3', '--max-seconds', '45')
+    try:
+        pid, stopped, expiry, released = hold_past_expiry(host, child, seconds)
+        output, errors = child.communicate(timeout=60)
+        assert child.returncode == 0, errors
+    finally:
+        if child.poll() is None:
+            child.terminate()
+            child.communicate(timeout=20)
+    events = [json.loads(line) for line in output.splitlines()]
+    started = [item for item in events if item.get('event') == 'started']
+    finished = [item for item in events if item.get('event') == 'finished']
+    assert [item['attempt'] for item in started] == [1, 2], events
+    assert [item['outcome'] for item in finished] == [None, 'completed'], events
+    assert finished[0]['receipt']['stop_reason'] == 'stale_lease', events
+    assert started[0]['pid'] == finished[0]['receipt']['pid'] == pid
+    assert stopped < expiry < released <= started[1]['at']
+    job = host.ReadJob('held:first')
+    assert job['state'] == 'completed' and job['attempts'] == 2, job
+    report = {'passed': True, 'worker_stopped_by': stopped, 'lease_until': expiry,
+              'writer_released_at': released, 'replacement_started_at': started[1]['at']}
+    (directory / 'Report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    print(json.dumps(report), flush=True)
+
+
 # damaged stores must retain their real sqlite diagnosis without a contention retry
 def check_invalid(root, directory):
     directory.mkdir(parents=True, exist_ok=False)
@@ -182,6 +245,7 @@ if __name__ == '__main__':
     parser.add_argument('--commit-child', action='store_true')
     parser.add_argument('--commit', action='store_true')
     parser.add_argument('--supervisor', action='store_true')
+    parser.add_argument('--expiry', action='store_true')
     parser.add_argument('--invalid', action='store_true')
     args = parser.parse_args()
     if args.commit_child:
@@ -190,6 +254,8 @@ if __name__ == '__main__':
         check_commit(args.root.resolve(), args.directory.resolve(), args.seconds)
     elif args.supervisor:
         check_supervisor(args.root.resolve(), args.directory.resolve(), args.seconds)
+    elif args.expiry:
+        check_expiry(args.root.resolve(), args.directory.resolve())
     elif args.invalid:
         check_invalid(args.root.resolve(), args.directory.resolve())
     else:
