@@ -46,3 +46,5 @@ It validates a manifest pin's syntax, not the complete isolated manifest. It doe
 File stamps detect some concurrent changes, but the scan is not an atomic snapshot or a lock.
 A clear result is point-in-time evidence, not authorization to deploy, a deployment, or a rollback test.
 See [guard deployment snapshot](../../../Gotchas/Research/Workers/SolidWorks/Operations/GuardDeploymentSnapshot.md) for running guard ownership.
+
+For an offline configuration backup check, see [gap configuration recovery rehearsal](GapRecoveryRehearsal.md).
