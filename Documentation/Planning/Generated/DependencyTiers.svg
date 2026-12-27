@@ -1,28 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 5495" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 5531" role="img" aria-labelledby="title description">
 <title id="title">Kit dependency Gantt</title>
 <desc id="description">Ordinal dependency tiers, not elapsed time or promised delivery dates. Every bar is one task, not a duration. Status and ownership are dated register observations.</desc>
-<rect width="1200" height="5495" fill="#faf9f6"/>
+<rect width="1200" height="5531" fill="#faf9f6"/>
 <g font-family="sans-serif" font-size="12" fill="#242321">
 <text x="16" y="24" font-size="17">Dependency Gantt — no calendar estimates assigned</text>
 <text x="16" y="45">Register observations; source gates and evidence still apply · red blocked · ochre active/checking · green recorded complete</text>
 <text x="610.0" y="70">Tier 0</text>
-<path d="M610.0 80V5495" stroke="#dedbd5"/>
+<path d="M610.0 80V5531" stroke="#dedbd5"/>
 <text x="672.2" y="70">Tier 1</text>
-<path d="M672.2 80V5495" stroke="#dedbd5"/>
+<path d="M672.2 80V5531" stroke="#dedbd5"/>
 <text x="734.4" y="70">Tier 2</text>
-<path d="M734.4 80V5495" stroke="#dedbd5"/>
+<path d="M734.4 80V5531" stroke="#dedbd5"/>
 <text x="796.7" y="70">Tier 3</text>
-<path d="M796.7 80V5495" stroke="#dedbd5"/>
+<path d="M796.7 80V5531" stroke="#dedbd5"/>
 <text x="858.9" y="70">Tier 4</text>
-<path d="M858.9 80V5495" stroke="#dedbd5"/>
+<path d="M858.9 80V5531" stroke="#dedbd5"/>
 <text x="921.1" y="70">Tier 5</text>
-<path d="M921.1 80V5495" stroke="#dedbd5"/>
+<path d="M921.1 80V5531" stroke="#dedbd5"/>
 <text x="983.3" y="70">Tier 6</text>
-<path d="M983.3 80V5495" stroke="#dedbd5"/>
+<path d="M983.3 80V5531" stroke="#dedbd5"/>
 <text x="1045.6" y="70">Tier 7</text>
-<path d="M1045.6 80V5495" stroke="#dedbd5"/>
+<path d="M1045.6 80V5531" stroke="#dedbd5"/>
 <text x="1107.8" y="70">Tier 8</text>
-<path d="M1107.8 80V5495" stroke="#dedbd5"/>
+<path d="M1107.8 80V5531" stroke="#dedbd5"/>
 <text x="16" y="100">B01 · Supported version, feature and route matrix</text>
 <text x="16" y="114" fill="#66615b" font-size="10">active · Codex B01 matrix worker; scoped delivery below</text>
 <rect x="610.0" y="89" width="54.2" height="22" rx="2" fill="#9b773f"><title>B01: Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.</title></rect>
@@ -356,121 +356,124 @@
 <text x="16" y="4060">SavedEditReaderRepair · Repair native saved blind prism reader</text>
 <text x="16" y="4074" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="796.7" y="4049" width="54.2" height="22" rx="2" fill="#9b773f"><title>SavedEditReaderRepair: Full contract and unresolved scope retained in History</title></rect>
-<text x="16" y="4096">DecodingResearchCi · Research artifact checks with full candidate acceptance</text>
+<text x="16" y="4096">DecodingDataCi · Streamline decoding data checks and shard PR and queue CI</text>
 <text x="16" y="4110" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="610.0" y="4085" width="54.2" height="22" rx="2" fill="#9b773f"><title>DecodingResearchCi: Trusted complete candidate classification adds artifact and diff plus history secret checks for research; all product platform security and SBOM gates remain required apart from the explicit conditional PR CodeQL policy; real process coverage and current-head CI and configured review</title></rect>
-<text x="16" y="4132">CadCampaign20261204 · Multi-family SOLIDWORKS and Fusion deterministic deco…</text>
+<rect x="672.2" y="4085" width="54.2" height="22" rx="2" fill="#9b773f"><title>DecodingDataCi: Trusted data-only checks, parallel PR and queue validation, complete test and scanner coverage for full candidates.</title></rect>
+<text x="16" y="4132">DecodingResearchCi · Research artifact checks with full candidate acceptance</text>
 <text x="16" y="4146" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="796.7" y="4121" width="54.2" height="22" rx="2" fill="#9b773f"><title>CadCampaign20261204: Select non-overlapping qualified feature boundary, record independent discovery and holdout cases, fully decode and verify every selected case with native controls, then publish decoded data with current-head approved PR</title></rect>
-<text x="16" y="4168">CadCampaignFusionBuilders · Eight selected Fusion capture builders and veri…</text>
+<rect x="610.0" y="4121" width="54.2" height="22" rx="2" fill="#9b773f"><title>DecodingResearchCi: Trusted research classification, artifact checks, secret scans and full candidate gates.</title></rect>
+<text x="16" y="4168">CadCampaign20261204 · Multi-family SOLIDWORKS and Fusion deterministic deco…</text>
 <text x="16" y="4182" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="796.7" y="4157" width="54.2" height="22" rx="2" fill="#9b773f"><title>CadCampaignFusionBuilders: Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit</title></rect>
-<text x="16" y="4204">CadCampaignReferenceBuilders · Sixteen selected SOLIDWORKS reference and pl…</text>
+<rect x="796.7" y="4157" width="54.2" height="22" rx="2" fill="#9b773f"><title>CadCampaign20261204: Select non-overlapping qualified feature boundary, record independent discovery and holdout cases, fully decode and verify every selected case with native controls, then publish decoded data with current-head approved PR</title></rect>
+<text x="16" y="4204">CadCampaignFusionBuilders · Eight selected Fusion capture builders and veri…</text>
 <text x="16" y="4218" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="796.7" y="4193" width="54.2" height="22" rx="2" fill="#9b773f"><title>CadCampaignReferenceBuilders: Original exit and evidence remain in Details</title></rect>
-<text x="16" y="4240">A08-NativePendingContention · Retain pending native work during sqlite cont…</text>
-<text x="16" y="4254" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="610.0" y="4229" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-NativePendingContention: Original exit and evidence remain in Details</title></rect>
-<text x="16" y="4276">PR491ConflictRepair · Integrate reserved recipe status planning with main</text>
-<text x="16" y="4290" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="672.2" y="4265" width="54.2" height="22" rx="2" fill="#9b773f"><title>PR491ConflictRepair: Reconstructed planning and current-head CI and configured review preserve the bounded recipe classification; all native requirements remain separate</title></rect>
-<text x="16" y="4312">PR472ConflictRepair · Integrate selected extrusion dimension with current main</text>
+<rect x="796.7" y="4193" width="54.2" height="22" rx="2" fill="#9b773f"><title>CadCampaignFusionBuilders: Working native builders and independent expectation/readback verifiers with process checks and root-executed native capture/decode evidence; all unverified states remain explicit</title></rect>
+<text x="16" y="4240">CadCampaignReferenceBuilders · Sixteen selected SOLIDWORKS reference and pl…</text>
+<text x="16" y="4254" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="796.7" y="4229" width="54.2" height="22" rx="2" fill="#9b773f"><title>CadCampaignReferenceBuilders: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4276">A08-NativePendingContention · Retain pending native work during sqlite cont…</text>
+<text x="16" y="4290" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="610.0" y="4265" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-NativePendingContention: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4312">PR491ConflictRepair · Integrate reserved recipe status planning with main</text>
 <text x="16" y="4326" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="734.4" y="4301" width="54.2" height="22" rx="2" fill="#9b773f"><title>PR472ConflictRepair: Original exit and evidence remain in Details</title></rect>
-<text x="16" y="4348">SolidWorksDesktopReaderWriterBatch · Batch native builds and fresh reopens</text>
-<text x="16" y="4362" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="858.9" y="4337" width="54.2" height="22" rx="2" fill="#9b773f"><title>SolidWorksDesktopReaderWriterBatch: Matched timings, edit receipts and owned exits</title></rect>
-<text x="16" y="4384">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
-<text x="16" y="4398" fill="#66615b" font-size="10">active · jdharcourt</text>
-<rect x="672.2" y="4373" width="54.2" height="22" rx="2" fill="#9b773f"><title>DecodingPrCodeql: Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification</title></rect>
-<text x="16" y="4420">A08c-MoveBody · Move</text>
-<text x="16" y="4434" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="610.0" y="4409" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: See source</title></rect>
-<text x="16" y="4456">A10-CatalogueGapReplay · Group SOLIDWORKS reader gaps for Codex and offline…</text>
-<text x="16" y="4470" fill="#66615b" font-size="10">active · Codex</text>
-<rect x="983.3" y="4445" width="54.2" height="22" rx="2" fill="#9b773f"><title>A10-CatalogueGapReplay: Original exit and evidence remain in Details</title></rect>
-<text x="16" y="4492">A04-MidplaneTermination · Preserve midplane reader intent</text>
-<text x="16" y="4506" fill="#66615b" font-size="10">checking · Codex</text>
-<rect x="734.4" y="4481" width="54.2" height="22" rx="2" fill="#9b773f"><title>A04-MidplaneTermination: Original exit and evidence remain in Details</title></rect>
-<text x="16" y="4528">A08-ProgrammeRecoveryComposition · Integrate checkpoint-safe programme reco…</text>
-<text x="16" y="4542" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="734.4" y="4517" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-ProgrammeRecoveryComposition: Original exit and evidence remain in Details</title></rect>
-<text x="16" y="4564">A08-FinalProgrammeCandidate · Compose final explicitly rooted programme run…</text>
+<rect x="672.2" y="4301" width="54.2" height="22" rx="2" fill="#9b773f"><title>PR491ConflictRepair: Reconstructed planning and current-head CI and configured review preserve the bounded recipe classification; all native requirements remain separate</title></rect>
+<text x="16" y="4348">PR472ConflictRepair · Integrate selected extrusion dimension with current main</text>
+<text x="16" y="4362" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="734.4" y="4337" width="54.2" height="22" rx="2" fill="#9b773f"><title>PR472ConflictRepair: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4384">SolidWorksDesktopReaderWriterBatch · Batch native builds and fresh reopens</text>
+<text x="16" y="4398" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="858.9" y="4373" width="54.2" height="22" rx="2" fill="#9b773f"><title>SolidWorksDesktopReaderWriterBatch: Matched timings, edit receipts and owned exits</title></rect>
+<text x="16" y="4420">DecodingPrCodeql · Selective CodeQL scanning for decoding pull requests</text>
+<text x="16" y="4434" fill="#66615b" font-size="10">active · jdharcourt</text>
+<rect x="672.2" y="4409" width="54.2" height="22" rx="2" fill="#9b773f"><title>DecodingPrCodeql: Separate trusted CodeQL decoding policy includes production decoders and related companions while the queue research policy remains narrower; other PRs retain five language analyses before enrollment; queue and post-merge pushes skip duplicate CodeQL; explicit manual audits and other queue scanners retain their policy; managed replacement activated only after merged workflow verification</title></rect>
+<text x="16" y="4456">A08c-MoveBody · Move</text>
+<text x="16" y="4470" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="610.0" y="4445" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBody: See source</title></rect>
+<text x="16" y="4492">A10-CatalogueGapReplay · Group SOLIDWORKS reader gaps for Codex and offline…</text>
+<text x="16" y="4506" fill="#66615b" font-size="10">active · Codex</text>
+<rect x="983.3" y="4481" width="54.2" height="22" rx="2" fill="#9b773f"><title>A10-CatalogueGapReplay: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4528">A04-MidplaneTermination · Preserve midplane reader intent</text>
+<text x="16" y="4542" fill="#66615b" font-size="10">checking · Codex</text>
+<rect x="734.4" y="4517" width="54.2" height="22" rx="2" fill="#9b773f"><title>A04-MidplaneTermination: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4564">A08-ProgrammeRecoveryComposition · Integrate checkpoint-safe programme reco…</text>
 <text x="16" y="4578" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="796.7" y="4553" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-FinalProgrammeCandidate: Original exit and evidence remain in Details</title></rect>
-<text x="16" y="4600">A08-CATALOGUE-FAILURE-CACHE · Cache unresolved catalogue stages and batch s…</text>
+<rect x="734.4" y="4553" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-ProgrammeRecoveryComposition: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4600">A08-FinalProgrammeCandidate · Compose final explicitly rooted programme run…</text>
 <text x="16" y="4614" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="734.4" y="4589" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-CATALOGUE-FAILURE-CACHE: Original exit and evidence remain in Details</title></rect>
-<text x="16" y="4636">A08-DecoderRootCauses · Repair fabricated chamfer termination metadata</text>
+<rect x="796.7" y="4589" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-FinalProgrammeCandidate: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4636">A08-CATALOGUE-FAILURE-CACHE · Cache unresolved catalogue stages and batch s…</text>
 <text x="16" y="4650" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="858.9" y="4625" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-DecoderRootCauses: Original exit and evidence remain in Details</title></rect>
-<text x="16" y="4672">A08-SimpleHoleDecoder · Investigate preserved simple-hole decoder findings</text>
+<rect x="734.4" y="4625" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-CATALOGUE-FAILURE-CACHE: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4672">A08-DecoderRootCauses · Repair fabricated chamfer termination metadata</text>
 <text x="16" y="4686" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="921.1" y="4661" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-SimpleHoleDecoder: Original exit and evidence remain in Details</title></rect>
-<text x="16" y="4708">A08c-MoveBodyDecode · Recover exact rounded metric move coordinate binding</text>
-<text x="16" y="4722" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="610.0" y="4697" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBodyDecode: Original exit and evidence remain in Details</title></rect>
-<text x="16" y="4744">A08-RemainingResearch · Consolidate remaining SOLIDWORKS research deliveries</text>
+<rect x="858.9" y="4661" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-DecoderRootCauses: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4708">A08-SimpleHoleDecoder · Investigate preserved simple-hole decoder findings</text>
+<text x="16" y="4722" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="921.1" y="4697" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-SimpleHoleDecoder: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4744">A08c-MoveBodyDecode · Recover exact rounded metric move coordinate binding</text>
 <text x="16" y="4758" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="672.2" y="4733" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-RemainingResearch: Verified source inclusion and supersession; combined CI and review remain required</title></rect>
-<text x="16" y="4780">A08-CapturePriority · Keep native evidence capture ahead of AI repairs</text>
-<text x="16" y="4794" fill="#66615b" font-size="10">checking · Codex /root</text>
-<rect x="734.4" y="4769" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-CapturePriority: Public process overlap, resume and cumulative budget evidence; current-head CI and configured review; honest native controller deployment evidence</title></rect>
-<text x="16" y="4816">A08-ReaderRecovery · Recover bounded native reports and route reader toolin…</text>
+<rect x="610.0" y="4733" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-MoveBodyDecode: Original exit and evidence remain in Details</title></rect>
+<text x="16" y="4780">A08-RemainingResearch · Consolidate remaining SOLIDWORKS research deliveries</text>
+<text x="16" y="4794" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="672.2" y="4769" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-RemainingResearch: Verified source inclusion and supersession; combined CI and review remain required</title></rect>
+<text x="16" y="4816">A08-CapturePriority · Keep native evidence capture ahead of AI repairs</text>
 <text x="16" y="4830" fill="#66615b" font-size="10">checking · Codex /root</text>
-<rect x="796.7" y="4805" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-ReaderRecovery: Process guard and automatic repair verification plus retained capture replay and current head CI and review</title></rect>
-<text x="16" y="4852">A08-SharedRepairWait · Wait for shared repair state instead of failing inde…</text>
+<rect x="734.4" y="4805" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-CapturePriority: Public process overlap, resume and cumulative budget evidence; current-head CI and configured review; honest native controller deployment evidence</title></rect>
+<text x="16" y="4852">A08-ReaderRecovery · Recover bounded native reports and route reader toolin…</text>
 <text x="16" y="4866" fill="#66615b" font-size="10">checking · Codex /root</text>
-<rect x="858.9" y="4841" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-SharedRepairWait: Real lock process release and pause evidence plus current head CI and review</title></rect>
-<text x="16" y="4888">A08-ResearchInvestigator · Persistent typed tool research investigator</text>
-<text x="16" y="4902" fill="#66615b" font-size="10">checking · Codex implementation child; verified publishing account Stephen316</text>
-<rect x="921.1" y="4877" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-ResearchInvestigator: Revision bound process checks and actual model tool execution with preserved cumulative ledger; current head CI and configured approval</title></rect>
-<text x="16" y="4924">A08-LocalLoaderEvidence · Local authenticated loader capability</text>
-<text x="16" y="4938" fill="#66615b" font-size="10">checking · Codex local loader implementation child</text>
-<rect x="610.0" y="4913" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-LocalLoaderEvidence: Real pinned loader queries and retained private snapshot/project; source-bound process evidence; independent P1/P2 check and normal scoped PR</title></rect>
-<text x="16" y="4960">A08-InvestigatorLoader · Authenticated investigator loader query integration</text>
-<text x="16" y="4974" fill="#66615b" font-size="10">checking · Codex /root</text>
-<rect x="983.3" y="4949" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-InvestigatorLoader: Revision-bound host and CLI process evidence, independently authenticated real loader query and actual model-selected tool; current-head CI and configured approval</title></rect>
-<text x="16" y="4996">A08-RetainedOwnerOperator · Read only retained investigator owner evidence</text>
-<text x="16" y="5010" fill="#66615b" font-size="10">checking · Codex implementation agent</text>
-<rect x="1045.6" y="4985" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-RetainedOwnerOperator: Authenticated process evidence and unchanged original attempt plus current head CI and configured approval</title></rect>
-<text x="16" y="5032">A08-InvestigatorLifecycle · Durable investigator progress and checked objec…</text>
-<text x="16" y="5046" fill="#66615b" font-size="10">checking · Codex implementation child</text>
-<rect x="1107.8" y="5021" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-InvestigatorLifecycle: Real CLI migration and history privacy plus checkout and charge preservation evidence; current head CI and actual configured approval</title></rect>
-<text x="16" y="5068">A08-OwnedAttachRecovery · Owned attachment recovery</text>
-<text x="16" y="5082" fill="#66615b" font-size="10">checking · Codex implementation worker</text>
-<rect x="672.2" y="5057" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-OwnedAttachRecovery: Process recovery, refusal, CI and review</title></rect>
-<text x="16" y="5104">A08-StartupRetryProfile · Startup retry policy and profile</text>
-<text x="16" y="5118" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="672.2" y="5093" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-StartupRetryProfile: Process evidence, review and scheduled native acceptance</title></rect>
-<text x="16" y="5140">A08c-OwnerTrace · Bounded local serializer owner tracing</text>
-<text x="16" y="5154" fill="#66615b" font-size="10">checking · Codex serializer owner-chain implementation session</text>
-<rect x="610.0" y="5129" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-OwnerTrace: Source-bound real process refusals and actual current-target field evidence with an exact unresolved owner edge</title></rect>
-<text x="16" y="5176">A08c-CircleDriving · Exact fractional circle authoring</text>
-<text x="16" y="5190" fill="#66615b" font-size="10">checking · circle repair implementation agent</text>
-<rect x="672.2" y="5165" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-CircleDriving: Local process and installed compiler verification, current-head configured review and fresh native replay of the exact fractional circle cases</title></rect>
-<text x="16" y="5212">B13-SW-COMBINED-PIN-20261210 · Combined shutdown and circle capture deployment</text>
-<text x="16" y="5226" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="734.4" y="5201" width="54.2" height="22" rx="2" fill="#9b773f"><title>B13-SW-COMBINED-PIN-20261210: Local Windows regression gate, immutable combined pin, supported successor replacement, clean first native settlement, strict circle measurement and sealed receipt</title></rect>
-<text x="16" y="5248">CaptureQueue20261209 · Sustain SOLIDWORKS capture with owned shutdown recovery</text>
+<rect x="796.7" y="4841" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-ReaderRecovery: Process guard and automatic repair verification plus retained capture replay and current head CI and review</title></rect>
+<text x="16" y="4888">A08-SharedRepairWait · Wait for shared repair state instead of failing inde…</text>
+<text x="16" y="4902" fill="#66615b" font-size="10">checking · Codex /root</text>
+<rect x="858.9" y="4877" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-SharedRepairWait: Real lock process release and pause evidence plus current head CI and review</title></rect>
+<text x="16" y="4924">A08-ResearchInvestigator · Persistent typed tool research investigator</text>
+<text x="16" y="4938" fill="#66615b" font-size="10">checking · Codex implementation child; verified publishing account Stephen316</text>
+<rect x="921.1" y="4913" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-ResearchInvestigator: Revision bound process checks and actual model tool execution with preserved cumulative ledger; current head CI and configured approval</title></rect>
+<text x="16" y="4960">A08-LocalLoaderEvidence · Local authenticated loader capability</text>
+<text x="16" y="4974" fill="#66615b" font-size="10">checking · Codex local loader implementation child</text>
+<rect x="610.0" y="4949" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-LocalLoaderEvidence: Real pinned loader queries and retained private snapshot/project; source-bound process evidence; independent P1/P2 check and normal scoped PR</title></rect>
+<text x="16" y="4996">A08-InvestigatorLoader · Authenticated investigator loader query integration</text>
+<text x="16" y="5010" fill="#66615b" font-size="10">checking · Codex /root</text>
+<rect x="983.3" y="4985" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-InvestigatorLoader: Revision-bound host and CLI process evidence, independently authenticated real loader query and actual model-selected tool; current-head CI and configured approval</title></rect>
+<text x="16" y="5032">A08-RetainedOwnerOperator · Read only retained investigator owner evidence</text>
+<text x="16" y="5046" fill="#66615b" font-size="10">checking · Codex implementation agent</text>
+<rect x="1045.6" y="5021" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-RetainedOwnerOperator: Authenticated process evidence and unchanged original attempt plus current head CI and configured approval</title></rect>
+<text x="16" y="5068">A08-InvestigatorLifecycle · Durable investigator progress and checked objec…</text>
+<text x="16" y="5082" fill="#66615b" font-size="10">checking · Codex implementation child</text>
+<rect x="1107.8" y="5057" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-InvestigatorLifecycle: Real CLI migration and history privacy plus checkout and charge preservation evidence; current head CI and actual configured approval</title></rect>
+<text x="16" y="5104">A08-OwnedAttachRecovery · Owned attachment recovery</text>
+<text x="16" y="5118" fill="#66615b" font-size="10">checking · Codex implementation worker</text>
+<rect x="672.2" y="5093" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-OwnedAttachRecovery: Process recovery, refusal, CI and review</title></rect>
+<text x="16" y="5140">A08-StartupRetryProfile · Startup retry policy and profile</text>
+<text x="16" y="5154" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="672.2" y="5129" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08-StartupRetryProfile: Process evidence, review and scheduled native acceptance</title></rect>
+<text x="16" y="5176">A08c-OwnerTrace · Bounded local serializer owner tracing</text>
+<text x="16" y="5190" fill="#66615b" font-size="10">checking · Codex serializer owner-chain implementation session</text>
+<rect x="610.0" y="5165" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-OwnerTrace: Source-bound real process refusals and actual current-target field evidence with an exact unresolved owner edge</title></rect>
+<text x="16" y="5212">A08c-CircleDriving · Exact fractional circle authoring</text>
+<text x="16" y="5226" fill="#66615b" font-size="10">checking · circle repair implementation agent</text>
+<rect x="672.2" y="5201" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-CircleDriving: Local process and installed compiler verification, current-head configured review and fresh native replay of the exact fractional circle cases</title></rect>
+<text x="16" y="5248">B13-SW-COMBINED-PIN-20261210 · Combined shutdown and circle capture deployment</text>
 <text x="16" y="5262" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="734.4" y="5237" width="54.2" height="22" rx="2" fill="#9b773f"><title>CaptureQueue20261209: Windows process regression and relevant local integrations pass; a new pinned checkout exits its idle native owner normally, completes its first capture, and maintains a verified successor queue under the no-progress rule</title></rect>
-<text x="16" y="5284">B13-SW-GUARD-RESTORE-20261210 · Restore combined capture guard around live …</text>
+<rect x="734.4" y="5237" width="54.2" height="22" rx="2" fill="#9b773f"><title>B13-SW-COMBINED-PIN-20261210: Local Windows regression gate, immutable combined pin, supported successor replacement, clean first native settlement, strict circle measurement and sealed receipt</title></rect>
+<text x="16" y="5284">CaptureQueue20261209 · Sustain SOLIDWORKS capture with owned shutdown recovery</text>
 <text x="16" y="5298" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="921.1" y="5273" width="54.2" height="22" rx="2" fill="#9b773f"><title>B13-SW-GUARD-RESTORE-20261210: Fresh identity-bound live Run07 adoption, advancing status after reader contention, and sealed Run08 registered next; remote delivery checks and configured approval remain separate</title></rect>
-<text x="16" y="5320">A08c-SketchIdentityCorrelation · Offline sketch correlation</text>
-<text x="16" y="5334" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="734.4" y="5309" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-SketchIdentityCorrelation: Source-bound diagnostic and review</title></rect>
-<text x="16" y="5356">A08c-NativeSketchOwnerScope · Direct native sketch owner-feature metadata</text>
-<text x="16" y="5370" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="796.7" y="5345" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-NativeSketchOwnerScope: Exact interop compile, shared process coverage, source pins and requested configured review; native qualification remains parent-owned</title></rect>
-<text x="16" y="5392">A08c-SketchCreationOrder · Independent sketch creation-order authoring cont…</text>
-<text x="16" y="5406" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="734.4" y="5381" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-SketchCreationOrder: Separate registered recipe with source pins compile and shared process evidence plus configured approval; native identity qualification remains separate</title></rect>
-<text x="16" y="5428">A08c-SketchIdentityInventory · Retained discovery native sketch identity in…</text>
+<rect x="734.4" y="5273" width="54.2" height="22" rx="2" fill="#9b773f"><title>CaptureQueue20261209: Windows process regression and relevant local integrations pass; a new pinned checkout exits its idle native owner normally, completes its first capture, and maintains a verified successor queue under the no-progress rule</title></rect>
+<text x="16" y="5320">B13-SW-GUARD-RESTORE-20261210 · Restore combined capture guard around live …</text>
+<text x="16" y="5334" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="921.1" y="5309" width="54.2" height="22" rx="2" fill="#9b773f"><title>B13-SW-GUARD-RESTORE-20261210: Fresh identity-bound live Run07 adoption, advancing status after reader contention, and sealed Run08 registered next; remote delivery checks and configured approval remain separate</title></rect>
+<text x="16" y="5356">A08c-SketchIdentityCorrelation · Offline sketch correlation</text>
+<text x="16" y="5370" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="734.4" y="5345" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-SketchIdentityCorrelation: Source-bound diagnostic and review</title></rect>
+<text x="16" y="5392">A08c-NativeSketchOwnerScope · Direct native sketch owner-feature metadata</text>
+<text x="16" y="5406" fill="#66615b" font-size="10">checking · Stephen316</text>
+<rect x="796.7" y="5381" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-NativeSketchOwnerScope: Exact interop compile, shared process coverage, source pins and requested configured review; native qualification remains parent-owned</title></rect>
+<text x="16" y="5428">A08c-SketchCreationOrder · Independent sketch creation-order authoring cont…</text>
 <text x="16" y="5442" fill="#66615b" font-size="10">active · Stephen316</text>
-<rect x="672.2" y="5417" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-SketchIdentityInventory: Source-pinned executable registration, compile/process checks and configured approval; archive identity bijection and native qualification remain separate</title></rect>
-<text x="16" y="5464">ReviewerVerdictReasons · Harden review execution and explain every verdict</text>
-<text x="16" y="5478" fill="#66615b" font-size="10">checking · jdharcourt</text>
-<rect x="610.0" y="5453" width="54.2" height="22" rx="2" fill="#9b773f"><title>ReviewerVerdictReasons: Verify real process outcomes, private error classification, approvals, unscored failures and retained findings without public spending notices. Confirm live assessment after protected rollout.</title></rect>
+<rect x="734.4" y="5417" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-SketchCreationOrder: Separate registered recipe with source pins compile and shared process evidence plus configured approval; native identity qualification remains separate</title></rect>
+<text x="16" y="5464">A08c-SketchIdentityInventory · Retained discovery native sketch identity in…</text>
+<text x="16" y="5478" fill="#66615b" font-size="10">active · Stephen316</text>
+<rect x="672.2" y="5453" width="54.2" height="22" rx="2" fill="#9b773f"><title>A08c-SketchIdentityInventory: Source-pinned executable registration, compile/process checks and configured approval; archive identity bijection and native qualification remain separate</title></rect>
+<text x="16" y="5500">ReviewerVerdictReasons · Harden review execution and explain every verdict</text>
+<text x="16" y="5514" fill="#66615b" font-size="10">checking · jdharcourt</text>
+<rect x="610.0" y="5489" width="54.2" height="22" rx="2" fill="#9b773f"><title>ReviewerVerdictReasons: Verify real process outcomes, private error classification, approvals, unscored failures and retained findings without public spending notices. Confirm live assessment after protected rollout.</title></rect>
 </g></svg>

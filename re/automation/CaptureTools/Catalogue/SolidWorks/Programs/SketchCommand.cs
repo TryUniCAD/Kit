@@ -81,15 +81,17 @@ public sealed partial class SolidWorksCapture
         bool Previous=Manager.AddToDB;
         var View=Document.IActiveView;
         bool Graphics=View!=null && View.EnableGraphicsUpdate;
-        var Selection=(ISelectionMgr)Document.SelectionManager;
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Picks=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1)).Select(Index=>new {
             mark=Selection.GetSelectedObjectMark(Index),
-            type=(swSelectType_e)Selection.GetSelectedObjectType3(Index,-1)
+            type=Selection.GetSelectedObjectType3(Index,-1)
         }).ToArray();
-        var Sketch=Manager.ActiveSketch as ISketch;
+        var Sketch=NativeAs<ISketch>(Manager.ActiveSketch);
         string Result="not called";
         object FinalRoster=null;
+        T Value=default(T);
         try {
+            var Failure=NativeAttempt(()=> {
             Check(Sketch!=null,"Sketch is not active");
             Check(app.UserControl && app.Visible && Document.Visible
                 && Object.ReferenceEquals(app.IActiveDoc2,Document) && View!=null,
@@ -102,7 +104,7 @@ public sealed partial class SolidWorksCapture
             if(Previous) Manager.AddToDB=false;
             if(UnmarkedSegments.HasValue) {
                 Check(Picks.Length==UnmarkedSegments.Value && Picks.All(Pick=>
-                    Pick.type==swSelectType_e.swSelSKETCHSEGS),"Unexpected sketch segment selection");
+                    Pick.type==(int)swSelectType_e.swSelSKETCHSEGS),"Unexpected sketch segment selection");
                 for(int Index=1;Index<=Picks.Length;Index++) {
                     if(Selection.GetSelectedObjectMark(Index)!=0)
                         Check(Selection.SetSelectedObjectMark(Index,0,(int)swSelectionMarkAction_e.swSelectionMarkSet),
@@ -111,7 +113,7 @@ public sealed partial class SolidWorksCapture
                 }
             }
             if(VerifyRoster!=null) FinalRoster=VerifyRoster();
-            var Value=Invoke();
+            Value=Invoke();
             object Returned=Value;
             Result=Returned==null?"null":Returned is bool?Returned.ToString():
                 Returned is System.Array?("array["+((System.Array)Returned).Length+"]"):"object returned";
@@ -125,17 +127,17 @@ public sealed partial class SolidWorksCapture
                 Result+="; native command return="+Value;
             }
             Check(Accepted(Value),"Command returned a rejected result");
-            return Value;
-        } catch(Exception Failure) {
+            });
+            if(Failure==null) return Value;
             string Segments="unavailable";
             try {
                 if(Sketch!=null) Segments=Json.Serialize(Array(Sketch.GetSketchSegments()).Cast<ISketchSegment>()
-                    .Select(Segment=>Row("id",Segment.GetID(),"type",(swSketchSegments_e)Segment.GetType(),
+                    .Select(Segment=>Row("id",Segment.GetID(),"type",Enum.ToObject(typeof(swSketchSegments_e),Segment.GetType()),
                         "construction",Segment.ConstructionGeometry)).ToArray());
-            } catch(System.Runtime.InteropServices.COMException) {}
+            } catch(System.Runtime.InteropServices.COMException Error) { Segments="unavailable: "+Error.GetType().Name; }
             throw new InvalidOperationException(Member+" arguments="+Json.Serialize(Arguments)+
                 " active sketch="+(Sketch!=null)+" selection="+Json.Serialize(Picks.Select(Pick=>
-                    Row("mark",Pick.mark,"type",Pick.type.ToString(),"type_code",(int)Pick.type)).ToArray())+
+                    Row("mark",Pick.mark,"type",Enum.ToObject(typeof(swSelectType_e),Pick.type).ToString(),"type_code",Pick.type)).ToArray())+
                 (FinalRoster==null?"":" final roster="+Json.Serialize(FinalRoster))+
                 " return="+Result+" segments="+Segments+" HRESULT=0x"+Failure.HResult.ToString("X8")+" reason="+Failure.Message,Failure);
         } finally {
@@ -147,33 +149,41 @@ public sealed partial class SolidWorksCapture
     void RunVerifiedSketchAction(IModelDoc2 Document,ISketchSegment[] Segments,string Member,int CommandId,
         Func<bool> Invoke,Func<bool> Completed,Func<bool> Unchanged,params object[] Arguments)
     {
+        Check(!Completed(),Member+" requested state already exists");
         Func<bool,bool> Accepted=Result=> {
             if(!Result) return false;
             Check(Completed(),Member+" native command did not produce the requested state");
             return true;
         };
+        // MakeSketchChain can return false after making the path, so the native state decides
+        Func<bool> Verified=()=>Invoke() || Completed();
         Func<bool> Alternate=()=> {
             Check(app.IsCommandEnabled(CommandId),Member+" native command is disabled: "+CommandId);
             return Document.Extension.RunCommand(CommandId,"");
         };
         if(Segments==null)
-            RunSketchCommandCore(Document,Member,Invoke,Accepted,null,null,Arguments,Alternate,Unchanged);
+            RunSketchCommandCore(Document,Member,Verified,Accepted,null,null,Arguments,Alternate,Unchanged);
         else
-            RunSelectedSketchCommand(Document,Segments,Member,Invoke,Accepted,Arguments,Alternate,Unchanged);
+            RunSelectedSketchCommand(Document,Segments,Member,Verified,Accepted,Arguments,Alternate,Unchanged);
     }
 
-    void SetSketchDynamicMirror(IModelDoc2 Document,ISketchSegment Axis,bool Enabled)
+    // SetDynamicMirror and GetDynamicMirror report false even while mirroring, so the mirrored copy is the evidence
+    ISketchSegment DrawDynamicMirror(IModelDoc2 Document,ISketchSegment Axis,Func<ISketchSegment> Draw)
     {
-        const int DynamicMirrorEntities=529;
-        var Manager=Document.SketchManager;
-        bool WasEnabled=Manager.GetDynamicMirror();
-        if(!Enabled && !WasEnabled) return;
-        Check(!Enabled || !WasEnabled,"Disable dynamic mirror before selecting a new axis");
-        Check(!Enabled || Axis!=null && OptionalSketchInterface<ISketchLine>(Axis)!=null,
-            "Enabling dynamic mirror requires a selected line");
-        RunVerifiedSketchAction(Document,Enabled?new[]{Axis}:null,"SetDynamicMirror",DynamicMirrorEntities,
-            ()=>Manager.SetDynamicMirror(Enabled),()=>Manager.GetDynamicMirror()==Enabled,
-            ()=>Manager.GetDynamicMirror()==WasEnabled,Enabled);
+        var Manager=Document.SketchManager; var Sketch=NativeCast<ISketch>(Manager.ActiveSketch);
+        Check(OptionalSketchInterface<ISketchLine>(Axis)!=null,"Dynamic mirror requires a line axis");
+        Func<int> Symmetric=()=>Array(Sketch.RelationManager.GetRelations(0)).Cast<ISketchRelation>()
+            .Count(Relation=>Relation.GetRelationType()==(int)swConstraintType_e.swConstraintType_SYMMETRIC);
+        int Segments=Array(Sketch.GetSketchSegments()).Length, Relations=Symmetric();
+        ISketchSegment Source;
+        SelectSketchSegments(Document,new[]{Axis});
+        Manager.SetDynamicMirror(true);
+        try { Source=Draw(); }
+        finally { Manager.SetDynamicMirror(false); }
+        int AddedSegments=Array(Sketch.GetSketchSegments()).Length-Segments, AddedRelations=Symmetric()-Relations;
+        Check(AddedSegments==2 && AddedRelations>0,"Dynamic mirror did not copy the drawn segment: added segments="+AddedSegments
+            +" symmetric relations="+AddedRelations);
+        return Source;
     }
 
     static string SketchPathMembership(ISketchSegment[] Segments)
@@ -197,27 +207,27 @@ public sealed partial class SolidWorksCapture
     {
         const int SketchCreateChain=617;
         var Manager=Document.SketchManager;
-        var Sketch=Manager.ActiveSketch as ISketch;
+        var Sketch=NativeAs<ISketch>(Manager.ActiveSketch);
         Check(Sketch!=null && !Sketch.Is3D() && Segments.Length>0,"Sketch paths require selected entities in an active planar sketch");
         var Before=SketchPathMemberships(Sketch);
         var Expected=Before.Concat(new[]{SketchPathMembership(Segments)}).OrderBy(Membership=>Membership,StringComparer.Ordinal).ToArray();
         RunVerifiedSketchAction(Document,Segments,"MakeSketchChain",SketchCreateChain,
-            ()=>Manager.MakeSketchChain(),()=>SketchPathMemberships((ISketch)Manager.ActiveSketch).SequenceEqual(Expected),
-            ()=>SketchPathMemberships((ISketch)Manager.ActiveSketch).SequenceEqual(Before));
+            ()=>Manager.MakeSketchChain(),()=>SketchPathMemberships(NativeCast<ISketch>(Manager.ActiveSketch)).SequenceEqual(Expected),
+            ()=>SketchPathMemberships(NativeCast<ISketch>(Manager.ActiveSketch)).SequenceEqual(Before));
     }
 
     object VerifySketchCommandRoster(IModelDoc2 Document,SketchCommandRoster Roster)
     {
         Check(Object.ReferenceEquals(app.IActiveDoc2,Document),"Active document differs before sketch command");
-        var Sketch=Document.SketchManager.ActiveSketch as ISketch;
+        var Sketch=NativeAs<ISketch>(Document.SketchManager.ActiveSketch);
         int Same=(int)swObjectEquality.swObjectSame;
         Check(Sketch!=null && app.IsSame(NativeCast<IFeature>(Sketch),Roster.Owner)==Same,
             "Active sketch differs before sketch command");
 
-        var Selection=(ISelectionMgr)Document.SelectionManager;
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         var Actual=Enumerable.Range(1,Selection.GetSelectedObjectCount2(-1)).Select(Index=> {
-            var Segment=Selection.GetSelectedObject6(Index,-1) as ISketchSegment;
-            var Owner=Segment==null?null:Segment.GetSketch() as ISketch;
+            var Segment=NativeAs<ISketchSegment>(Selection.GetSelectedObject6(Index,-1));
+            var Owner=Segment==null?null:NativeAs<ISketch>(Segment.GetSketch());
             var Feature=Owner==null?null:NativeCast<IFeature>(Owner);
             return new {
                 index=Index,
@@ -270,7 +280,7 @@ public sealed partial class SolidWorksCapture
                 "Invalid sketch line endpoints: "+Segment.GetName());
             return Start.Zip(End,(A,B)=>A+(B-A)/2).ToArray();
         }
-        var Curve=Segment.GetCurve() as ICurve;
+        var Curve=NativeAs<ICurve>(Segment.GetCurve());
         if(Curve==null) return null;
         double Lower,Upper; bool Closed,Periodic;
         Check(Curve.GetEndParams(out Lower,out Upper,out Closed,out Periodic)
@@ -281,7 +291,7 @@ public sealed partial class SolidWorksCapture
     SketchCommandRoster SelectSketchSegments(IModelDoc2 Document,ISketchSegment[] Segments)
     {
         var Manager=Document.SketchManager;
-        var Sketch=Manager.ActiveSketch as ISketch;
+        var Sketch=NativeAs<ISketch>(Manager.ActiveSketch);
         Check(Sketch!=null,"Sketch segment selection requires an active sketch");
         var Identities=Segments.Select(Segment=>new SketchCommandSegment(Segment)).ToArray();
         string SketchName=NativeCast<IFeature>(Sketch).Name;
@@ -293,7 +303,7 @@ public sealed partial class SolidWorksCapture
                 "Select sketch for command edit session");
             Document.EditSketch();
         }
-        var Current=Manager.ActiveSketch as ISketch;
+        var Current=NativeAs<ISketch>(Manager.ActiveSketch);
         Check(Current!=null && NativeCast<IFeature>(Current).Name==SketchName,
             "Sketch segment selection changed owning sketch");
         var Available=Array(Current.GetSketchSegments()).Cast<ISketchSegment>().ToArray();
@@ -312,7 +322,7 @@ public sealed partial class SolidWorksCapture
         Document.ClearSelection2(true);
         Document.ViewZoomtofit2();
         View.GraphicsRedraw(new int[0]);
-        var Selection=(ISelectionMgr)Document.SelectionManager;
+        var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager);
         for(int Index=0;Index<Resolved.Length;Index++)
             Identities[Index].PickPoint=SketchSegmentPickPoint(Resolved[Index]);
         var ModelPoints=Identities.Select(Identity=>Identity.PickPoint==null?null:Current.Is3D()?Identity.PickPoint:
@@ -367,7 +377,7 @@ public sealed partial class SolidWorksCapture
     {
         if(Selection.GetSelectedObjectCount2(-1)!=Index || Selection.GetSelectedObjectMark(Index)!=0
             || Selection.GetSelectedObjectType3(Index,-1)!=(int)swSelectType_e.swSelSKETCHSEGS) return false;
-        var Selected=Selection.GetSelectedObject6(Index,-1) as ISketchSegment;
+        var Selected=NativeAs<ISketchSegment>(Selection.GetSelectedObject6(Index,-1));
         return Selected!=null && Selected.GetType()==Identity.Type
             && Json.Serialize(Selected.GetID())==Identity.Id
             && NativeCast<IFeature>(Selected.GetSketch()).Name==SketchName;

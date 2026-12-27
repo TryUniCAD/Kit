@@ -5,6 +5,7 @@ import json
 import itertools
 import math
 import os
+import re
 import sqlite3
 import subprocess
 import sys
@@ -19,6 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 ROLES = ("training_a", "training_b", "validation_a", "validation_b")
+EXPERIMENT = re.compile("[0-9a-f]{64}")
+RESERVED = re.compile("holdout|canary|v8|p05|revol", re.IGNORECASE)
 ADMISSION = "no eligible progress-qualified successor cohort"
 
 
@@ -58,6 +61,17 @@ def Publish(path, value):
         except PermissionError:
             time.sleep(0.5)
     os.replace(temporary, path)
+
+
+# another process may hold a shared queue file for a moment
+def ReadShared(path):
+    for attempt in range(20):
+        try:
+            return path.read_bytes()
+        except PermissionError:
+            if attempt == 19:
+                raise
+            time.sleep(0.05)
 
 
 # a checkout is trusted only at its pinned clean revision
@@ -124,7 +138,8 @@ def Value(builder, name, seed, index, position):
 
 # validation values must be unseen by training for every continuous control
 def Separated(builder, cases):
-    for name, unit in builder["units"].items():
+    for name in builder["domains"]:
+        unit = builder["units"][name]
         seen = [cases[role]["parameters"][name] for role in ROLES]
         if unit == "count":
             Require(len(set(seen)) >= 2, "count control does not vary")
@@ -264,6 +279,8 @@ def Ledger(scope):
                "digest text, outcome text, primary key(recipe,role))")
     db.execute("create table if not exists void(recipe text, role text, request text, batch text, reason text, "
                "voided real)")
+    db.execute("create table if not exists void_released(recipe text, role text, request text, batch text, "
+               "reason text, voided real, released real)")
     return db
 
 
@@ -365,6 +382,10 @@ def Retire(db, scope, plans=None):
             db.execute("insert into retired select *, ? from charge where recipe=?", (time.time(), recipe))
             db.execute("delete from charge where recipe=?", (recipe,))
             db.executemany("insert into repair_retry values(?,?)", [(ticket, recipe) for ticket in tickets])
+            # Voids from before a repair cannot hold the repaired recipe, or no accepted repair would ever be captured.
+            if tickets:
+                db.execute("insert into void_released select *, ? from void where recipe=?", (time.time(), recipe))
+                db.execute("delete from void where recipe=?", (recipe,))
         retry.add(recipe)
     return retry
 
@@ -394,6 +415,145 @@ def Next(db, scope, plans, held):
         if roles and len(batch) + len(roles) <= min(remaining, scope["settings"]["batch"]):
             batch += [(recipe, role, plan["cases"][role]) for role in roles]
     return batch
+
+
+# requests are read again before every batch so a withdrawn one starts nothing more
+def Experiments(scope):
+    from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    from Records import digest
+    settings = scope["settings"].get("experiments")
+    if settings is None:
+        return {}
+    Require(isinstance(settings, dict) and set(settings) == {"queue", "budget"} and isinstance(settings["queue"], str)
+            and Path(settings["queue"]).is_absolute() and type(settings["budget"]) is int and settings["budget"] > 0,
+            "invalid experiment settings")
+    requests = {}
+    for path in sorted((Path(settings["queue"]) / "Requests").glob("*.json")):
+        if not EXPERIMENT.fullmatch(path.stem):
+            continue
+        cases = {}
+        try:
+            request = json.loads(ReadShared(path))
+            Require(request["id"] == path.stem == digest({k: v for k, v in request.items() if k != "id"}),
+                    "request differs from its identity")
+            Require(request["schema_version"] == 1 and request["kind"] == "gap-experiment"
+                    and request["capture_authorized"] is False, "unknown request form")
+            Require(request["capture_tools"] == scope["tools"], "request was compiled with other capture tools")
+            for row in request["experiments"]:
+                recipe = row["recipe"]
+                Require("solidworks" in KRecipeBuilders[recipe].get("applications", ("solidworks",)),
+                        "recipe is not a SOLIDWORKS recipe: " + recipe)
+                Require(not RESERVED.search(recipe), "recipe is reserved: " + recipe)
+                Require(recipe not in scope["preflight_held"], scope["preflight_held"].get(recipe, ""))
+                for part in ("training", "reserved"):
+                    case = row[part]["case"]
+                    Require(case["recipe"] == recipe and Digest(ValidateSolid(case)) == row[part]["case_sha256"],
+                            "case differs from its compiled hash: " + recipe)
+                    Require(recipe + "-" + part not in cases, "request repeats a recipe: " + recipe)
+                    cases[recipe + "-" + part] = case
+            Require(cases and len(cases) == request["planned_captures"], "request plans another number of captures")
+            Require(len({Digest(ValidateSolid(case)) for case in cases.values()}) == len(cases), "request repeats a case")
+        except (FileNotFoundError, PermissionError):
+            # A withdrawn or held file starts nothing now. The next round reads it again.
+            continue
+        except (KeyError, TypeError, AttributeError, ValueError) as exc:
+            requests[path.stem] = dict(cases={}, error=type(exc).__name__ + ": " + str(exc))
+            continue
+        requests[path.stem] = dict(cases=cases)
+    return requests
+
+
+def Label(name):
+    return "experiment-" + name[:24]
+
+
+# capacity can take hours to return, so a request must still ask for exactly these cases when the batch starts
+def Wanted(scope, batch):
+    if not any(name.startswith("experiment-") for name, _, _ in batch):
+        return True
+    asked = {(Label(name), role): case for name, request in Experiments(scope).items() for role, case in request["cases"].items()}
+    return all(asked.get((name, role)) == case for name, role, case in batch)
+
+
+# requests spend their own budget inside the registry allowance and never start when they cannot finish
+def NextExperiments(db, scope, requests, held):
+    charged = {(r, k) for r, k in db.execute("select recipe, role from charge").fetchall()}
+    if not requests:
+        return []
+    from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+    spent = sum(r.startswith("experiment-") for r, _ in charged)
+    remaining = min(scope["budget"] - len(charged), scope["settings"]["experiments"]["budget"] - spent)
+    batch, pins = [], set()
+    for name, request in requests.items():
+        rows = [(Label(name), role, case) for role, case in request["cases"].items() if (Label(name), role) not in charged]
+        if not rows or Label(name) in held:
+            continue
+        holds = sorted({case["recipe"] for case in request["cases"].values()} & held.keys())
+        if holds:
+            request["waiting"] = "the registry holds " + ", ".join(holds)
+            continue
+        if len(rows) > remaining:
+            request["waiting"] = f"the experiment needs {len(rows)} captures and {max(remaining, 0)} are left"
+            continue
+        remaining -= len(rows)
+        for row in rows:
+            pin = Digest(ValidateSolid(row[2]))
+            if pin not in pins and len(batch) < scope["settings"]["batch"]:
+                pins.add(pin)
+                batch.append(row)
+    return batch
+
+
+# the report names outcomes and hashes only so no reader of it learns a reserved result
+def ReportExperiments(scope, requests, held):
+    for name, request in requests.items():
+        roles = {}
+        for role, case in request["cases"].items():
+            path = scope["output"] / "Captures" / Label(name) / (role + ".json")
+            if path.exists():
+                from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
+                raw = path.read_bytes()
+                roles[role] = dict(case_sha256=Digest(ValidateSolid(case)), receipt_sha256=sha256(raw).hexdigest(),
+                                   outcome="rejected" if "native_rejection" in json.loads(raw) else "reported")
+        rejected = sorted(role for role, row in roles.items() if row["outcome"] == "rejected")
+        if "error" in request:
+            state, reason = "refused", request["error"]
+        elif rejected:
+            state, reason = "rejected", "native capture rejected " + ", ".join(rejected)
+        elif len(roles) == len(request["cases"]):
+            state, reason = "captured", "every case has a receipt"
+        elif Label(name) in held:
+            state, reason = "held", held[Label(name)]
+        else:
+            state, reason = "pending", request.get("waiting", "waiting for a capture batch")
+        PublishExperiment(scope, name, state, reason, roles=roles)
+
+
+def PublishExperiment(scope, name, state, reason, **facts):
+    report = dict(request=name, state=state, reason=reason, revision=scope["revision"],
+                  capture_tools=scope["tools"], native_acceptance="not_established", **facts)
+    path = scope["output"] / "Experiments" / (name + ".json")
+    path.parent.mkdir(exist_ok=True)
+    try:
+        if not path.exists() or json.loads(ReadShared(path)) != report:
+            Publish(path, report)
+    except PermissionError as exc:
+        # The next round or owner start publishes it again.
+        print(f"Experiment report delayed: {exc}", file=sys.stderr, flush=True)
+
+
+# no batch runs here, so the ledger holds every capture that a withdrawn request will ever use
+def ReportWithdrawn(db, scope, requests):
+    settings = scope["settings"].get("experiments")
+    if settings is None:
+        return
+    queue = Path(settings["queue"])
+    for path in sorted((queue / "Stale").glob("*.json")):
+        if not EXPERIMENT.fullmatch(path.stem) or path.stem in requests or (queue / "Requests" / path.name).exists():
+            continue
+        charged, = db.execute("select count(*) from charge where recipe=?", (Label(path.stem),)).fetchone()
+        PublishExperiment(scope, path.stem, "withdrawn", "the queue withdrew this request", roles={}, charged=charged)
 
 
 def AwaitCapacity(scope, batch, stop):
@@ -525,11 +685,13 @@ def Capture(db, scope, batch):
 
 
 # reader scalars normalized to recipe units by owner and name
-def Scalars(raw, typed=None):
+def Scalars(raw, typed=None, *, reading=None, references=None, reference_choices=()):
     from InferenceGrid.Authoring.Independent.TypedScalars import NormalizeScalar
     from convert import open_document
     document = open_document(raw, source_format="solidworks.sldprt", strict=True,
                              include_brep=False, include_tessellation=False)
+    if reference_choices:
+        references.update(ReferenceRows(document, reading, reference_choices))
     if typed is not None:
         try:
             from InferenceGrid.Authoring.Independent.TypedScalars import TypedScalars
@@ -617,8 +779,75 @@ def Truth(recipe, reading):
         CheckControls(recipe, reading, values)
         return values
     units = KRecipeBuilders[recipe]["units"]
-    return {row["name"]: row["system_value"] * (180 / math.pi if units[row["name"]] == "deg" else 1000)
-            for row in bindings if row.get("name") in units and row.get("driven_state") == 2}
+    return {row["name"]: row["value"] if units[row["name"]] == "choice"
+            else row["system_value"] * (180 / math.pi if units[row["name"]] == "deg" else 1000)
+            for row in bindings if row.get("name") in units and (units[row["name"]] == "choice" or row.get("driven_state") == 2)}
+
+
+def ReferenceRows(document, reading, choices):
+    bindings = reading.get("parameter_bindings")
+    if not isinstance(bindings, dict):
+        return {}
+    tree = reading.get("feature_tree", ())
+    by_name = {}
+    for feature in tree:
+        by_name.setdefault(feature["name"], []).append(feature)
+    timeline = document.FeatureTimeline
+    by_id = {}
+    native_ids = {}
+    for feature in timeline:
+        by_id.setdefault(feature.EntityId, []).append(feature)
+        native_ids.setdefault(feature.Attributes.get("native_object_id"), []).append(feature)
+
+    # Native readback and file metadata use different spellings for these feature types.
+    aliases = {"ProfileFeature": "Sketch", "PlanarSurface": "Surface-Plane",
+               "3DProfileFeature": "3D Sketch", "RefPlane": "Plane"}
+
+    def feature_named(name):
+        matches = by_name.get(name, ())
+        Require(len(matches) == 1, "native feature name is missing or ambiguous: " + name)
+        return matches[0]
+
+    def identity(feature):
+        return feature["type"], feature["name"]
+
+    def decode(feature):
+        native_type, name = identity(feature)
+        matches = [step for step in timeline if step.EntityName == name
+                   and step.Attributes.get("native_type") == aliases.get(native_type, native_type)]
+        Require(len(matches) == 1, "decoded feature identity is missing or ambiguous: " + name)
+        step = matches[0]
+        native_id = step.Attributes.get("native_object_id")
+        Require(type(native_id) is int and len(native_ids[native_id]) == len(by_id[step.EntityId]) == 1,
+                "decoded native feature identity is missing or duplicated: " + name)
+        return step
+
+    def direct_parents(owner):
+        parents = owner["parents"]
+        Require(len(set(parents)) == len(parents), "duplicate native parent reference")
+        inherited = {name for parent in parents for name in feature_named(parent)["parents"]}
+        return tuple(identity(feature_named(name)) for name in parents if name not in inherited)
+
+    rows = {}
+    for name in choices:
+        binding = bindings.get(name, {})
+        owner_name = binding.get("owner")
+        if not isinstance(owner_name, str) or owner_name not in by_name:
+            continue
+        try:
+            owner = feature_named(owner_name)
+            expected = direct_parents(owner)
+        except (KeyError, ValueError):
+            continue
+        try:
+            decoded = decode(owner)
+            wanted = tuple(decode(feature_named(parent)).EntityId for _, parent in expected)
+            actual = decoded.InputFeatureIds
+            matches = len(set(actual)) == len(actual) and tuple(actual) == wanted
+        except (KeyError, ValueError):
+            matches = False
+        rows[name] = (identity(owner), expected, matches)
+    return rows
 
 
 # binding rows pair native truth with reader scalars for each authored file
@@ -629,7 +858,7 @@ def CaptureOnly(report):
     return case["recipe"] in KChamferStudyPairs or operation.get("capture_only") is True
 
 
-def Rows(report, snapshot, *, include_variants=False):
+def Rows(report, snapshot, *, include_variants=False, reference_choices=()):
     Require(not CaptureOnly(report), "capture-only study requires independent ownership evidence")
     rows = []
     reopened = report["measurements"]["observations"]["reopened_files"]
@@ -648,8 +877,11 @@ def Rows(report, snapshot, *, include_variants=False):
         raw = snapshot[id(report)][name]
         Require(sha256(raw).hexdigest() == archive["sha256"], "native archive changed")
         truth = Truth(report["case"]["recipe"], reopened[name])
-        typed = []
-        rows.append(dict(file=name, source=archive["sha256"], truth=truth, values=Scalars(raw, typed), typed=typed))
+        typed, references = [], {}
+        values = Scalars(raw, typed, reading=reopened[name], references=references,
+                         reference_choices=reference_choices)
+        rows.append(dict(file=name, source=archive["sha256"], truth=truth, values=values,
+                         typed=typed, references=references))
     Require(rows, "no authored files")
     return rows
 
@@ -659,12 +891,17 @@ def Close(left, right):
     return math.isclose(left, right, rel_tol=1e-9, abs_tol=1e-7)
 
 
+class NoScalarBinding(ValueError):
+    pass
+
+
 # a control binds only to the one scalar that tracks it in every training file
 def Bind(rows, name):
     Require(len({r["truth"][name] for r in rows}) >= 2, "control does not vary in training")
     keys = [k for k in rows[0]["values"]
             if all(k in r["values"] and Close(r["values"][k], r["truth"][name]) for r in rows)]
-    Require(keys, "no reader scalar tracks the control")
+    if not keys:
+        raise NoScalarBinding("no reader scalar tracks the control")
     Require(len(keys) == 1, "ambiguous reader scalars " + ",".join(keys))
     return keys[0]
 
@@ -677,10 +914,39 @@ def Validate(rows, name, key):
     return len(rows)
 
 
+def ReferenceField(training, validation, name):
+    observations = [row["references"].get(name) for row in training]
+    if not all(observations):
+        return None
+    owner = observations[0][0]
+    targets = {}
+    for row, (found_owner, parents, _) in zip(training, observations, strict=True):
+        if found_owner != owner or not parents:
+            return None
+        choice = row["truth"][name]
+        if targets.setdefault(choice, parents) != parents:
+            return None
+    if len(targets) < 2 or len(set(targets.values())) != len(targets):
+        return None
+    for row in training + validation:
+        observed = row["references"].get(name)
+        parents = targets.get(row["truth"][name])
+        Require(parents is not None and observed == (owner, parents, True),
+                "reader references differ from the native choice in " + row["file"])
+    return dict(status="qualified", key="/".join((*owner, "parents")), kind="reference",
+                training=len(training), validation=len(validation))
+
+
 # per field learning keeps partial progress visible
-def Field(training, validation, name):
+def Field(training, validation, name, unit):
     try:
-        key = Bind(training, name)
+        try:
+            key = Bind(training, name)
+        except NoScalarBinding:
+            reference = ReferenceField(training, validation, name) if unit == "choice" else None
+            if reference is not None:
+                return reference
+            raise
         return dict(status="qualified", key=key, training=len(training), validation=Validate(validation, name, key))
     except (ValueError, KeyError) as exc:
         return dict(status="held", reason=str(exc), traceback=traceback.format_exc())
@@ -710,10 +976,14 @@ def Learn(scope, recipe, reports, snapshot, roles=ROLES):
     rejected = {role: r["native_rejection"] for role, r in reports.items() if "native_rejection" in r}
     if rejected:
         return dict(status="held", stage="capture", reason=sorted(set(map(str, rejected.values())))[0], roles=rejected)
+    from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
+    units = KRecipeBuilders[recipe]["units"]
+    choices = tuple(name for name, unit in units.items() if unit == "choice")
     try:
-        training_rows = {role: Rows(reports[role], snapshot) for role in roles[:len(roles) // 2]}
+        training_rows = {role: Rows(reports[role], snapshot, reference_choices=choices)
+                         for role in roles[:len(roles) // 2]}
         training = [row for group in training_rows.values() for row in group]
-        validation = [row for role in roles[len(roles) // 2:] for row in Rows(reports[role], snapshot)]
+        validation = [row for role in roles[len(roles) // 2:] for row in Rows(reports[role], snapshot, reference_choices=choices)]
     except (ValueError, KeyError, OSError) as exc:
         return dict(status="held", stage="read", reason=str(exc), traceback=traceback.format_exc())
     names = sorted(training[0]["truth"])
@@ -723,7 +993,7 @@ def Learn(scope, recipe, reports, snapshot, roles=ROLES):
             "inconsistent control roster across native saves")
     Require({row["source"] for row in training}.isdisjoint(row["source"] for row in validation),
             "validation overlaps a training archive")
-    fields = {name: Field(training, validation, name) for name in names}
+    fields = {name: Field(training, validation, name, units.get(name)) for name in names}
     measured = any("parameter_bindings" not in reading and "face_edit" not in reading
                    for report in reports.values()
                    for reading in report["measurements"]["observations"]["reopened_files"].values())
@@ -742,9 +1012,8 @@ def Learn(scope, recipe, reports, snapshot, roles=ROLES):
             return structure
     done = all(f["status"] == "qualified" for f in fields.values())
     if done:
-        from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
         for name, result in fields.items():
-            selector = Selector(training, validation, name, KRecipeBuilders[recipe]["units"].get(name))
+            selector = Selector(training, validation, name, units.get(name))
             if selector:
                 result["selector"] = selector
     contrast = {}
@@ -757,10 +1026,11 @@ def Learn(scope, recipe, reports, snapshot, roles=ROLES):
                 validation_sources=sorted({row["source"] for row in validation}),
                 **({"structure": structure} if measured else {}))
     if recipe == "sk-linear-pattern":
-        fields["sketch.pattern_relation"] = PatternRelationHold()
-        result["status"] = "partial"
-        if done:
-            result["reason"] = fields["sketch.pattern_relation"]["reason"]
+        relation = fields["sketch.pattern_relation"] = LinearPatternRelation(reports.values(), snapshot)
+        if relation["status"] != "read":
+            result["status"] = "partial"
+            if done:
+                result["reason"] = relation["reason"]
     return result
 
 
@@ -878,6 +1148,7 @@ def Spline(geometry):
 
 # The portable arc uses a dimensionless parameter along the perpendicular axis.
 def Parabola(native, entity):
+    from CaptureTools.Catalogue.SolidWorks.CheckSketch import MatchParabolaLength
     if entity.kind.value != "arc_parabola" or entity.construction is not native.get("construction"):
         return False
     try:
@@ -910,7 +1181,7 @@ def Parabola(native, entity):
             return t * math.hypot(1, t) + math.asinh(t)
 
         measured = focal * (primitive(last) - primitive(first))
-        return abs(measured - length) <= 1e-6
+        return abs(measured - length) <= 1e-6 or MatchParabolaLength(native, dict(length_mm=measured))
     except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
         return False
 
@@ -974,8 +1245,34 @@ def Entity(native, decoded):
     return sum(map(same, decoded)) == 1
 
 
+# spatial reader lines in millimetres, or None when a spatial sketch holds a curve the reader leaves undecoded
+def SpatialLines(document):
+    result = {}
+    for sketch in document.sketches:
+        native = [e for e in sketch.entities if e.kind.value == "native"]
+        lines = [(e.construction, [[v * 1000 for v in end] for end in e.geometry.data["line_metres_3d"]])
+                 for e in native if "line_metres_3d" in e.geometry.data]
+        placed = [e for e in native if "line_metres_3d" in e.geometry.data or "point_metres_3d" in e.geometry.data
+                  or e.geometry.entity_type in ("plane", "helper")]
+        result[sketch.name] = lines if len(placed) == len(sketch.entities) else None
+    return result
+
+
+# a spatial native line takes one unused reader line with its construction state and both ends in model space
+def TakeSpatialLine(native, lines):
+    def near(a, b):
+        return len(a) == len(b) == 3 and all(abs(x - y) <= 1e-7 for x, y in zip(a, b))
+    want = native["start_mm"], native["end_mm"]
+    for index, (construction, ends) in enumerate(lines):
+        if construction is native["construction"] and (
+                near(ends[0], want[0]) and near(ends[1], want[1]) or near(ends[0], want[1]) and near(ends[1], want[0])):
+            del lines[index]
+            return True
+    return False
+
+
 # every native sketch entity must decode once and the reader must invent no extra curves
-def SketchFields(native, decoded, tree):
+def SketchFields(native, decoded, tree, spatial):
     fields = {}
     for sketch in native:
         name = sketch["name"]
@@ -995,6 +1292,16 @@ def SketchFields(native, decoded, tree):
             planar = False
         transform = frame if frame is not None else [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
         got = decoded.get(name, [])
+        lines = spatial.get(name)
+        if (owners == ["3DProfileFeature"] and sketch.get("is_3d") is True and frame is None and lines is not None
+                and sketch["entities"] and all(e.get("kind") == "line" for e in sketch["entities"])):
+            left = list(lines)
+            for index, entity in enumerate(sketch["entities"]):
+                fields["sketch." + name + "." + str(index) + ".line"] = dict(status="read") if TakeSpatialLine(entity, left) else dict(
+                    status="held", reason="reader does not decode the native spatial line")
+            if len(lines) != len(sketch["entities"]):
+                fields["sketch." + name + ".count"] = dict(status="held", reason="reader curve count %d differs from native %d" % (len(lines), len(sketch["entities"])))
+            continue
         reason = "spatial or unclassified sketch cannot be verified with planar geometry"
         if not planar and not sketch["entities"]:
             fields["sketch." + name + ".dimension"] = dict(status="held", reason=reason)
@@ -1061,6 +1368,7 @@ def Graph(pairs, snapshot):
 
 # Keep variant selection identical when reading the archive and comparing its measurements.
 SKETCH_VARIANTS = (
+    "sk-linear-pattern",
     "partial-ellipse", "partial-ellipse-major", "partial-ellipse-seam",
     "parabola", "parabola-focus-3", "parabola-focus-7",
     "sk-rectangle-circles-independent", "sk-rectangle-circles-lines", "sk-circular-pattern",
@@ -1069,6 +1377,101 @@ SKETCH_VARIANTS = (
 
 def PatternRelationHold():
     return dict(status="held", reason="pattern subtype and decoded operand bindings are unverified")
+
+
+def LinearPatternRelation(reports, snapshot):
+    count = 0
+    try:
+        for report in reports:
+            for filename, reading in report["measurements"]["observations"]["reopened_files"].items():
+                Require(filename in snapshot[id(report)], "no saved bytes to compare for " + filename)
+                document = SketchDocument(snapshot[id(report)][filename])
+                for native in reading["sketches"]:
+                    sketch, = [s for s in document.sketches if s.name == native["name"]]
+                    relations = [r for r in native["relations"] if r["type"] == 57]
+                    decoded = [c for c in sketch.constraints if c.attributes.get("native_code") == 57]
+                    Require(len(decoded) == len(relations) > 0,
+                            f"reader carries {len(decoded)} of {len(relations)} native pattern relations in {filename}")
+                    curves = {(tuple(e["id"]), e["type"]): Local(e, native["model_to_sketch_transform"]) for e in native["entities"]}
+                    entities = {e.id: e for e in sketch.entities}
+                    pending = list(decoded)
+                    for relation in relations:
+                        operands = [curves[tuple(e["id"]), e["segment_type"]] for e in relation["entities"]]
+                        Require(len(operands) == 2 and all(o and o["kind"] == "circle" for o in operands),
+                                "native pattern operands are not two sketch circles in " + filename)
+                        matches = [c for c in pending if len(c.references) == 2
+                                   and all(Entity(o, [entities[ref.entity_id]]) for o, ref in zip(operands, c.references))]
+                        Require(len(matches) == 1, "decoded pattern operands differ from native operands in " + filename)
+                        pattern = matches[0].attributes["native_pattern"]
+                        Require(pattern["subtype"] == "linear", "decoded pattern is not linear in " + filename)
+                        Require(len(pattern["direction"]) == 3 and all(len(o["center_mm"]) == 3 for o in operands),
+                                "pattern direction or native centres are not three dimensional in " + filename)
+                        shift = [b - a for a, b in zip(*(o["center_mm"] for o in operands))]
+                        Require(all(abs(pattern["multiplier"] * pattern["step_mm"] * axis - moved) <= 1e-7
+                                    for axis, moved in zip(pattern["direction"], shift)),
+                                "decoded pattern step does not place the native instance in " + filename)
+                        pending.remove(matches[0])
+                    count += len(relations)
+    except (AttributeError, KeyError, TypeError, ValueError) as exc:
+        return dict(status="held", reason=str(exc), traceback=traceback.format_exc())
+    if not count:
+        return PatternRelationHold()
+    return dict(status="read", relations=count)
+
+
+# the complete decoded relation list must equal the native one, so a pattern can be neither missed nor invented;
+# a circular pattern also needs its count, and one step about its centre must carry its members onto each other
+def PatternRelation(native, document):
+    if not native or any("relations" not in sketch for sketch in native):
+        return dict(status="held", reason="native report carries no sketch relation list")
+    by_name = {sketch.name: sketch for sketch in document.sketches}
+    patterns = 0
+    for sketch in native:
+        decoded = by_name.get(sketch["name"])
+        if decoded is None or "native_relations" not in decoded.attributes:
+            return dict(status="held", reason="reader publishes no complete relation inventory")
+        entities = {e.id: e for e in decoded.entities}
+        curves = {(int(e["kind"] != "line"), *e["id"]): e for e in sketch["entities"]}
+        left = [(r["type"], [entities[i] for i in r["entity_ids"]]) for r in decoded.attributes["native_relations"]]
+        circular = decoded.attributes["native_circular_patterns"]
+        kinds = [p["type"] for p in circular]
+        counts = []
+        for relation in sketch["relations"]:
+            operands = [curves.get((e.get("segment_type"), *e["id"])) for e in relation["entities"]]
+            if None in operands:
+                return dict(status="held", reason="native relation names an entity outside the measured curves")
+            if relation["type"] in kinds:
+                counts.append((relation["type"], operands))
+                continue
+            match = next((row for row in left if row[0] == relation["type"] and len(row[1]) == len(operands) and any(
+                all(Entity(n, [e]) for n, e in zip(operands, order)) for order in (row[1], row[1][::-1]))), None)
+            if match is None:
+                return dict(status="held", reason="reader does not decode native relation type %d" % relation["type"])
+            left.remove(match)
+        if left or sorted(kind for kind, _ in counts) != sorted(kinds):
+            return dict(status="held", reason="reader relations differ from the native inventory")
+        if len(circular) > 1:
+            return dict(status="held", reason="members of several circular patterns are unverified")
+        for pattern in circular:
+            pairs = [r for r in decoded.attributes["native_relations"] if len(r["entity_ids"]) == 2]
+            # the native count relation names the seed and one of its copies
+            seed = next((r["type"] for r in pairs if len(counts[0][1]) == 2 and any(
+                all(Entity(n, [entities[i]]) for n, i in zip(counts[0][1], order)) for order in (r["entity_ids"], r["entity_ids"][::-1]))), None)
+            if seed is None:
+                return dict(status="held", reason="native pattern count names circles that the reader does not link")
+            linked = [set(r["entity_ids"]) for r in pairs if r["type"] == seed]
+            members = {i: entities[i].geometry for i in set().union(*linked)}
+            if len(members) != pattern["count"] or any(entities[i].kind.value != "circle" for i in members):
+                return dict(status="held", reason="reader pattern count differs from its linked circles")
+            x, y = pattern["centre_mm"]
+            c, s = math.cos(math.tau / pattern["count"]), math.sin(math.tau / pattern["count"])
+            for g in members.values():
+                dx, dy = g.center.x - x, g.center.y - y
+                turned = x + c * dx - s * dy, y + s * dx + c * dy
+                if sum(math.dist(turned, (h.center.x, h.center.y)) <= 1e-7 and abs(g.radius - h.radius) <= 1e-7 for h in members.values()) != 1:
+                    return dict(status="held", reason="reader pattern centre does not carry its circles onto each other")
+            patterns += 1
+    return dict(status="read", patterns=patterns)
 
 
 # a structural recipe reads when every native operation fact is decoded in every authored file
@@ -1085,13 +1488,20 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
         rows = [dict(row, facts=Facts(report["measurements"]["observations"]["reopened_files"][row["file"]])) for report, row in pairs]
     except (ValueError, KeyError, OSError) as exc:
         return dict(status="held", stage="read", reason=str(exc), traceback=traceback.format_exc())
+    from PatternControls import NEGATIVE_CONTROLS
+    expected_patterns = {"sk-circular-pattern": 1, **dict.fromkeys(NEGATIVE_CONTROLS, 0)}
     fields = {}
     for report, row in pairs:
         reading = report["measurements"]["observations"]["reopened_files"][row["file"]]
         raw = snapshot[id(report)][row["file"]]
         document = SketchDocument(raw)
-        measured = SketchFields(reading.get("sketches") or [], SketchEntities(document), reading.get("feature_tree") or [])
+        measured = SketchFields(reading.get("sketches") or [], SketchEntities(document), reading.get("feature_tree") or [], SpatialLines(document))
         measured.update(ProjectionLinks(report["case"], reading, document))
+        if recipe in expected_patterns:
+            relation = PatternRelation(reading.get("sketches") or [], document)
+            if relation.pop("patterns", expected_patterns[recipe]) != expected_patterns[recipe]:
+                relation = dict(status="held", reason="reader pattern inventory contradicts the recipe")
+            measured["sketch.pattern_relation"] = relation
         for key, value in measured.items():
             if fields.get(key, dict(status="read"))["status"] == "read":
                 fields[key] = value
@@ -1099,13 +1509,8 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
         keys = [k for k in rows[0]["values"] if all(k in r["values"] and name in r["facts"]
                                                      and Close(r["values"][k], r["facts"][name]) for r in rows)]
         fields[name] = dict(status="read", keys=keys) if keys else dict(status="held", reason="no reader scalar carries the native fact")
-    # The current curve projection carries neither pattern operands nor a complete relation inventory.
-    from PatternControls import NEGATIVE_CONTROLS
-    if recipe in ("sk-circular-pattern", "sk-linear-pattern"):
-        fields["sketch.pattern_relation"] = PatternRelationHold()
-    elif recipe in NEGATIVE_CONTROLS:
-        fields["sketch.pattern_relation"] = dict(
-            status="held", reason="absence of a decoded pattern requires a complete relation inventory")
+    if recipe == "sk-linear-pattern":
+        fields["sketch.pattern_relation"] = LinearPatternRelation(reports, snapshot)
     if not fields:
         fields = Graph(pairs, snapshot)
     if not fields:
@@ -1117,7 +1522,7 @@ def Structure(scope, recipe, reports, snapshot, names=("structure",)):
 # owner-side learning code and registry descriptors determine the result independently of capture builders
 def ResultSources():
     folder = ROOT / "re/automation/CaptureTools/Catalogue/Recipes"
-    paths = [folder.parent / "SolidWorks/CheckFeatureInsert.py", ROOT / "re/automation/PatternControls.py", folder.parent / "SolidWorks/SketchControlMeasures.py", Path(__file__), Path(__file__).with_name("ScalarExposure.py"), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), Path(__file__).with_name("SketchEllipse.py"), Path(__file__).with_name("ChamferCorrelation.py"), folder.parent / "SolidWorks/CheckFixedChamfer.py", folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
+    paths = [folder.parent / "SolidWorks/CheckFeatureInsert.py", folder.parent / "SolidWorks/CheckSketch.py", ROOT / "re/automation/PatternControls.py", folder.parent / "SolidWorks/SketchControlMeasures.py", Path(__file__), Path(__file__).with_name("ScalarExposure.py"), Path(__file__).with_name("TrainingContrast.py"), Path(__file__).with_name("TypedScalars.py"), Path(__file__).with_name("SketchEllipse.py"), Path(__file__).with_name("ChamferCorrelation.py"), folder.parent / "SolidWorks/CheckFixedChamfer.py", folder / "RelationPins.py"] + sorted(folder.glob("*Registry.py"))
     return Digest([(str(p.relative_to(ROOT)), sha256(p.read_bytes()).hexdigest()) for p in paths])
 
 
@@ -1362,7 +1767,13 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
         held, crashes = Orphans(db, scope), {}
         Progress(db, scope, plans, held, crashes, "capturing", tickets=False)
         stop = scope["output"] / "Stop.json"
-        while not stop.exists() and (batch := Next(db, scope, plans, held)):
+        while not stop.exists():
+            experiments = Experiments(scope)
+            batch = Next(db, scope, plans, held) or NextExperiments(db, scope, experiments, held)
+            ReportExperiments(scope, experiments, held)
+            ReportWithdrawn(db, scope, experiments)
+            if not batch:
+                break
             Check(scope)
             try:
                 if not AwaitCapacity(scope, batch, stop):
@@ -1370,6 +1781,8 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
                 Check(scope)
                 if stop.exists():
                     break
+                if not Wanted(scope, batch):
+                    continue
                 Capture(db, scope, batch)
             except Exception as exc:
                 from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery, UNSAFE_NATIVE_EXIT
@@ -1380,6 +1793,8 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
                 for recipe, role, case in batch:
                     if not (scope["output"] / "Captures" / recipe / (role + ".json")).exists():
                         held[recipe] = str(exc)
+                        if recipe not in plans:
+                            continue
                         crash = crashes.setdefault(recipe, dict(status="crashed", stage="capture", reason=str(exc),
                                                                  traceback=stack, roles={}))
                         crash["roles"][role] = case

@@ -129,8 +129,9 @@ def ExpectedRecipe(CaseValue):
                 "center_of_mass_mm":[20,10,(40000-Removed*(10-8/(3*pi)))/Volume],
                 "bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"cut_sweep"}}
     if Operation["kind"] == "thin_sweep":
-        return {"body_count":1,"surface_body_count":0,"volume_mm3":300,"center_of_mass_mm":[15,5,.5],
-                "bounds_mm":[[0,0,0],[30,10,1]],"semantic":{"operation_kind":"thin_sweep"}}
+        from math import pi
+        return {"body_count":1,"surface_body_count":0,"volume_mm3":210*pi,"center_of_mass_mm":[15,0,0],
+                "bounds_mm":[[0,-4,-4],[30,4,4]],"semantic":{"operation_kind":"thin_sweep"}}
     if Operation["kind"] == "surface_sweep":
         return {"body_count":0,"surface_body_count":1,"volume_mm3":None,"center_of_mass_mm":None,
                 "bounds_mm":[[0,0,0],[30,10,0]],"surface_area_mm2":300,"semantic":{"operation_kind":"surface_sweep"}}
@@ -159,9 +160,9 @@ def ExpectedRecipe(CaseValue):
         return {"body_count":0,"surface_body_count":2,"volume_mm3":None,"center_of_mass_mm":None,
                 "bounds_mm":[[0,0,0],[40,20,Distance]],"surface_area_mm2":1600,"semantic":{"operation_kind":"offset_surface"}}
     if Operation["kind"] == "planar_surface":
-        Width=Normal["parameters"]["width_mm"]
+        Width,Height=(30,12) if Operation["boundary_choice"] else (Normal["parameters"]["width_mm"],20)
         return {"body_count":0,"surface_body_count":1,"volume_mm3":None,"center_of_mass_mm":None,
-                "bounds_mm":[[0,0,0],[Width,20,0]],"surface_area_mm2":Width*20,"semantic":{"operation_kind":"planar_surface"}}
+                "bounds_mm":[[0,0,0],[Width,Height,0]],"surface_area_mm2":Width*Height,"semantic":{"operation_kind":"planar_surface"}}
     if Operation["kind"] == "convert_face_edges":
         return {"body_count":1,"surface_body_count":0,"volume_mm3":8000,"center_of_mass_mm":[20,10,5],
                 "bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"convert_face_edges"}}
@@ -169,7 +170,7 @@ def ExpectedRecipe(CaseValue):
         return {"body_count":1,"surface_body_count":0,"volume_mm3":8000,"center_of_mass_mm":[20,10,5],
                 "bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"face_sketch"}}
     if Operation["kind"] == "face_delete":
-        Delete=Operation["mode"]=="delete"
+        Delete=Operation["face_option"]==0
         return {"body_count":0 if Delete else 1,"surface_body_count":1 if Delete else 0,
                 "volume_mm3":None if Delete else 8000,"center_of_mass_mm":None if Delete else [20,10,5],
                 "bounds_mm":[[0,0,0],[40,20,10]],"semantic":{"operation_kind":"face_delete","mode":Operation["mode"]}}
@@ -195,7 +196,7 @@ def ExpectedRecipe(CaseValue):
         from CaptureTools.Catalogue.Recipes.ReferenceProgram import ReferenceCase
         from CaptureTools.Catalogue.SolidWorks.Reference.ReferenceExpect import ReferenceExpect
 
-        return ReferenceExpect(ReferenceCase(Normal))
+        return ReferenceExpect(ReferenceCase(Normal), choice=Normal["parameters"].get("reference_choice", 0))
     if Operation["kind"] == "sketch_relation":
         from CaptureTools.Catalogue.Recipes.ExpectedRelation import ExpectedRelation
 

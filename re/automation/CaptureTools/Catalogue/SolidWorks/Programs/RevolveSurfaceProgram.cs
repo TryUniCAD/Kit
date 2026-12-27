@@ -25,8 +25,8 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null
             && TextValue(Program,"recipe_sha256")=="60fcafbc291baaf34831b1e5985ebdbf4ea3406f36e8fec228182c382c0edbb5"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="radial_line" && NumberValue(Profile,"radius_mm")==10 && NumberValue(Profile,"height_mm")==10
-            && Op.Count==4 && TextValue(Op,"kind")=="revolve_surface" && NumberValue(Op,"angle_deg")==360
+            && Profile.Count==3 && TextValue(Profile,"kind")=="radial_line" && NumberValue(Profile,"radius_mm").Equals(10) && NumberValue(Profile,"height_mm").Equals(10)
+            && Op.Count==4 && TextValue(Op,"kind")=="revolve_surface" && NumberValue(Op,"angle_deg").Equals(360)
             && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="RevolvedSurfaceFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid revolved surface contract");
     }
@@ -68,7 +68,7 @@ public sealed partial class SolidWorksCapture
                 return Row("center_mm",Circle.Take(3).Select(Value=>Value*1000).ToArray(),"axis",Circle.Skip(3).Take(3).ToArray(),"radius_mm",Circle[6]*1000,"coedge_count",Array(Item.Edge.GetCoEdges()).Length);
             }).ToArray(),
             "profile",Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray()));
-        var Data=Owner.GetDefinition() as ISurfRevolveFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access surface revolution definition");
+        var Data=NativeAs<ISurfRevolveFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access surface revolution definition");
         try { Reading["surface_revolution"]=Row("angle_rad",Data.GetRevolutionAngle(true),"type",Data.Type,"reverse",Data.ReverseDirection); }
         finally { Data.ReleaseSelectionAccess(); }
         return Reading;

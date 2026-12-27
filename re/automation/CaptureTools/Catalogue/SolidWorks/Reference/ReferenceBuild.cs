@@ -26,7 +26,7 @@ public sealed partial class SolidWorksCapture
         var Added=Features(Document).Where(Feature=>!Before.Contains(Feature.Name) && Feature.GetTypeName2()=="RefPlane").ToArray();
         Check(Returned!=null && Added.Length==1 && Added[0].GetSpecificFeature2() is IRefPlane,
             "Reference plane returned "+(Returned==null?"null":"an object")+", new plane count "+Added.Length+": "+Trace);
-        var Data=Added[0].GetDefinition() as IRefPlaneFeatureData;
+        var Data=NativeAs<IRefPlaneFeatureData>(Added[0].GetDefinition());
         Check(Data!=null && Data.AccessSelections(Document,null),"Access created plane definition: "+Trace);
         try { Check(Data.GetSelectionsCount()==Marks.Length,"Reference plane definition selection count differs: "+Trace); }
         finally { Data.ReleaseSelectionAccess(); }
@@ -41,7 +41,7 @@ public sealed partial class SolidWorksCapture
         foreach(int SecondOption in Options) foreach(int FirstOption in Options) {
             Select();
             var Plane=ReferencePlane(Document,First^FirstOption,0,Second^SecondOption,0,0,0);
-            var Frame=ReferenceTransform(((IRefPlane)Plane.GetSpecificFeature2()).Transform);
+            var Frame=ReferenceTransform(NativeCast<IRefPlane>(Plane.GetSpecificFeature2()).Transform);
             var Normal=(double[])Frame["normal"]; var Origin=(double[])Frame["origin_mm"];
             if(Math.Abs(Math.Abs(Normal[0])-1)<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Normal[2])<1e-8
                 && Math.Abs(Origin[0]-X*1000)<1e-6) return Plane;
@@ -55,7 +55,7 @@ public sealed partial class SolidWorksCapture
 
     void VerifyReferencePlaneLocation(IFeature Feature,double X)
     {
-        var Frame=ReferenceTransform(((IRefPlane)Feature.GetSpecificFeature2()).Transform);
+        var Frame=ReferenceTransform(NativeCast<IRefPlane>(Feature.GetSpecificFeature2()).Transform);
         var Normal=(double[])Frame["normal"]; var Origin=(double[])Frame["origin_mm"];
         Check(Math.Abs(Math.Abs(Normal[0])-1)<1e-8 && Math.Abs(Normal[1])<1e-8 && Math.Abs(Normal[2])<1e-8
             && Math.Abs(Origin[0]-X*1000)<1e-6,
@@ -75,12 +75,23 @@ public sealed partial class SolidWorksCapture
     // a face named by its normal is the outermost one along that normal, so cut floors sharing the normal do not compete
     static IFace2 ReferenceFace(IModelDoc2 Document,double[] Normal)
     {
+        return ReferenceFaces(Document,Normal).Single();
+    }
+
+    // unfolding leaves the base, bend and flange faces separate on one plane, so the feature that made the face picks it
+    static IFace2 ReferenceFace(IModelDoc2 Document,double[] Normal,string Owner)
+    {
+        return ReferenceFaces(Document,Normal).Single(Face=> { var Feature=Face.GetFeature() as IFeature; return Feature!=null && Feature.Name==Owner; });
+    }
+
+    static IFace2[] ReferenceFaces(IModelDoc2 Document,double[] Normal)
+    {
         var Matches=Array(ReferenceBody(Document).GetFaces()).Cast<IFace2>()
             .Where(Face=>Face.Normal is double[] && ReferenceNear((double[])Face.Normal,Normal)).ToArray();
-        if(Matches.Length<2) return Matches.Single();
-        Func<IFace2,double> Offset=Face=> { var Plane=((ISurface)Face.GetSurface()).PlaneParams as double[]; return Plane==null?double.NaN:Plane[3]*Normal[0]+Plane[4]*Normal[1]+Plane[5]*Normal[2]; };
+        if(Matches.Length<2) return Matches;
+        Func<IFace2,double> Offset=Face=> { var Plane=NativeCast<ISurface>(Face.GetSurface()).PlaneParams as double[]; return Plane==null?double.NaN:Plane[3]*Normal[0]+Plane[4]*Normal[1]+Plane[5]*Normal[2]; };
         double Outer=Matches.Max(Offset);
-        return Matches.Single(Face=>Math.Abs(Offset(Face)-Outer)<1e-9);
+        return Matches.Where(Face=>Math.Abs(Offset(Face)-Outer)<1e-9).ToArray();
     }
 
     static IVertex ReferenceVertex(IModelDoc2 Document,double X,double Y,double Z)
@@ -217,7 +228,7 @@ public sealed partial class SolidWorksCapture
                     const double MidpointPercent=50;
                     referenceCalls.Add(Row("method","IFeatureManager.IInsertReferencePoint","arguments",new object[]{PointType,AlongCurveType,MidpointPercent,1}));
                     var Midpoint=Document.FeatureManager.IInsertReferencePoint(PointType,AlongCurveType,MidpointPercent,1);
-                    var PointFeature=Midpoint==null?null:Midpoint.GetSpecificFeature2() as IRefPoint;
+                    var PointFeature=Midpoint==null?null:NativeAs<IRefPoint>(Midpoint.GetSpecificFeature2());
                     Check(Midpoint!=null && Midpoint.GetTypeName2()=="RefPoint" && PointFeature!=null
                         && ReferenceNear((double[])PointFeature.GetRefPoint().ArrayData,new[]{Width/2,0,0}),
                         "Edge reference point is not at the live midpoint: "+Json.Serialize(referenceCalls.Last()));
@@ -249,6 +260,11 @@ public sealed partial class SolidWorksCapture
                         var Point=Document.SketchManager.CreatePoint(Millimetres(Params,"seed_radius_mm")*3,0,Height/2);
                         Check(Point!=null,"Create projection source point");
                         ReferenceSelect(Document,Point,false,0); Document.SketchAddConstraints("sgFIXED");
+                        if(Params.ContainsKey("reference_choice")) {
+                            var Second=Document.SketchManager.CreatePoint(0,Millimetres(Params,"seed_radius_mm")*3,Height/2);
+                            Check(Second!=null,"Create second projection source point");
+                            ReferenceSelect(Document,Second,false,0); Document.SketchAddConstraints("sgFIXED");
+                        }
                         Document.ClearSelection2(true); Document.SketchManager.Insert3DSketch(true);
                         ((IFeature)Active).Name="ProjectionPoint";
                         ReferenceSelect(Document,Point,false,0); ReferenceSelect(Document,Side,true,1);

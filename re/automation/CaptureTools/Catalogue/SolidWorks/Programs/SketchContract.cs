@@ -157,7 +157,7 @@ public sealed partial class SolidWorksCapture
         double? ExpectedFocus=Recipe=="parabola-focus-3"?3.0:Recipe=="parabola-focus-7"?7.0:(double?)null;
         Check(Profile.ContainsKey("fixed_focus_mm")==ExpectedFocus.HasValue,"Unexpected or missing fixed parabola focus");
         if(ExpectedFocus.HasValue)
-            Check(NumberValue(Profile,"fixed_focus_mm")==ExpectedFocus.Value,"Invalid fixed parabola focus");
+            Check(NumberValue(Profile,"fixed_focus_mm").Equals(ExpectedFocus.Value),"Invalid fixed parabola focus");
         Check(Operation.Count==3 && TextValue(Operation,"kind")=="sketch" && TextValue(Operation,"effect")=="none"
             && TextValue(Operation,"feature_name")=="RecipeProfile","Invalid standalone sketch operation");
         var Params=MapValue(Profile["parameters"]); var Bindings=MapValue(Program["bindings"]);

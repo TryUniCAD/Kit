@@ -49,10 +49,11 @@ async function SelectBudget(Github, Context, Logger) {
     if (ErrorInfo.status !== 404) throw ErrorInfo;
   }
   const Expanded =
-    Enabled && (await ReadExpansion(Github, Context.repo, Logger));
-  const RuntimeEnabled = Enterprise || Expanded;
+    Enabled &&
+    !Enterprise &&
+    (await ReadExpansion(Github, Context.repo, Logger));
   const AuditRuns = Expanded && (await ReadAuditRuns(Github, Context.repo));
-  const Count = Enterprise ? 8 : Expanded && !AuditRuns ? 5 : 4;
+  const Count = Enterprise ? 12 : Expanded && !AuditRuns ? 5 : 4;
   Logger.setOutput(
     "native",
     JSON.stringify(
@@ -63,8 +64,11 @@ async function SelectBudget(Github, Context, Logger) {
     ),
   );
   Logger.setOutput("count", String(Count));
-  Logger.setOutput("max-tests", RuntimeEnabled ? "500" : "1200");
-  Logger.setOutput("runtime-target", RuntimeEnabled ? "600" : "0");
+  Logger.setOutput("max-tests", Enterprise ? "250" : Expanded ? "500" : "1200");
+  Logger.setOutput(
+    "runtime-target",
+    Enterprise ? "300" : Expanded ? "600" : "0",
+  );
   Logger.info(
     `Native shards: ${Count}; GitHub hosted scheduling; trusted budget active: ${Enabled}`,
   );

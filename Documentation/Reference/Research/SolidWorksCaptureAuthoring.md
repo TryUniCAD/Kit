@@ -198,6 +198,10 @@ cleanup still stops the owner. See [checker isolation](../../Changes/Research/Su
 Registry qualification caches results by reader, learning sources, receipts, and
 referenced archive bytes; see [result input caching](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegistryDelivery/RegistryResultInputs.md).
 
+Choices can also qualify against the saved feature graph when the native
+capture identifies the control owner and its selected parents. See
+[reference choice qualification](../../Changes/Research/Capture/SolidWorks/RegistryReferenceChoices.md).
+
 ### Registry coverage census
 
 Run `python re/automation/CaptureTools/FeatureCoverage.py --api-docs PATH`

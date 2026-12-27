@@ -54,12 +54,13 @@ public sealed partial class SolidWorksCapture
         Check(Seed.Keys.OrderBy(Name=>Name).SequenceEqual(SeedNames.OrderBy(Name=>Name)),"Invalid reference seed fields");
         foreach(string Name in SeedNames) Check(NumberValue(Seed,Name).Equals(Name=="seed_width_mm"?40.0:Name=="seed_depth_mm"?20.0:10.0),"Reference seed differs from written recipe");
         var Params=MapValue(Profile["parameters"]); var Bindings=MapValue(Program["bindings"]);
-        var Names=Recipe=="plane-offset"?new[]{"offset_mm"}:Recipe=="plane-angle"?new[]{"angle_deg"}:new string[0];
+        var Names=Recipe=="plane-offset"?new[]{"offset_mm"}:Recipe=="plane-angle"?new[]{"angle_deg"}:ControlCount(Recipe)==1?new[]{RecipeControls[Recipe].Parameter}:new string[0];
         Check(Params.Keys.OrderBy(Name=>Name).SequenceEqual(Names) && Bindings.Keys.OrderBy(Name=>Name).SequenceEqual(Names),"Invalid reference driving control roster");
         foreach(string Name in Names) {
             double Value=NumberValue(Params,Name); var Binding=MapValue(Bindings[Name]);
-            Check(Value>=(Name=="offset_mm"?.0001:.01) && Value<=(Name=="offset_mm"?1000:179.99),"Reference driver outside bounded domain");
-            Check(Binding.Count==2 && TextValue(Binding,"owner")=="RecipeFeature" && TextValue(Binding,"field")=="reference."+Name,"Invalid reference driving owner");
+            Check(ControlCount(Recipe)==1?RecipeControls[Recipe].Allows(Value):Value>=(Name=="offset_mm"?.0001:.01) && Value<=(Name=="offset_mm"?1000:179.99),"Reference driver outside bounded domain");
+            Check(Binding.Count==2 && TextValue(Binding,"owner")=="RecipeFeature"
+                && TextValue(Binding,"field")==(ControlCount(Recipe)==1?RecipeControls[Recipe].Field:"reference."+Name),"Invalid reference driving owner");
         }
         if(!Full) return;
         var Edits=Array(Program["edits"]).Select(MapValue).ToArray();

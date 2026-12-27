@@ -69,11 +69,12 @@ public sealed partial class SolidWorksCapture
         var Types=Array(EntityTypes);
         return Array(Current).Select((Entity,Index)=> {
             if(Entity==null) return null;
-            try { return RelationEntity(Entity); }
-            catch(Exception Error) {
+            object Measured=null;
+            var Error=NativeAttempt(()=>Measured=RelationEntity(Entity));
+            if(Error!=null)
                 throw new InvalidOperationException("Relation operand measurement failed: relation_type="+Relation.GetRelationType()+
                     ", operand_index="+Index+", entity_type="+(Index<Types.Length?Convert.ToString(Types[Index]):"unavailable"),Error);
-            }
+            return Measured;
         }).ToArray();
     }
 }
