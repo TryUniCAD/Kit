@@ -70,6 +70,38 @@ def main():
         assert report['capture_authorized'] is False and report['native_acceptance'] == 'not_established'
         checks.append('changed captures and diagnostic, distinct jobs, no credit, no mutation')
 
+        def folder_pair(name, refusals):
+            changes = {}
+            for side, original in records.items():
+                sample = json.loads(json.dumps(original))
+                manifest = sample['manifest']
+                manifest['basis']['decision'] = 'read_folder_record'
+                manifest['job'] = sample['result']['job'] = 'gap-' + digest(manifest['basis'])
+                record = sample['decision']
+                record.update(decision='read_folder_record', finding={'records': [{'sha256': source}]})
+                if side == 'before':
+                    record.update(sources=[], finding={'records': []}, refused=refusals)
+                for kind in ('decision', 'manifest', 'result'):
+                    path = root / name / side / (kind + '.json')
+                    pin = put(path, sample[kind])
+                    changes[side + '-' + kind] = (path, pin)
+                    if kind == 'decision':
+                        sample['result']['evidence'][0]['sha256'] = pin
+            return invoke(name, changes)
+
+        refusal = dict(sha256=source, reason='read stopped', error='ValueError', feature=None)
+        proc, out = folder_pair('retry', [refusal])
+        assert proc.returncode == 0, proc.stderr
+        compared = json.loads(out.read_bytes())
+        assert compared['observed']['sources'] == [[], [source]]
+        assert compared['observed']['refused'] == [[refusal], []]
+        assert compared['repair_credit'] is False and compared['closure_established'] is False
+        for index, invalid in enumerate(([], [refusal, refusal], [dict(refusal, sha256=digest('other'))],
+                                         [dict(sha256=source, reason='no admission')])):
+            proc, out = folder_pair('invalid-folder-' + str(index), invalid)
+            assert proc.returncode == 2 and not out.exists(), proc.stderr
+        checks.append('failed folder read compared, incomplete or invalid rosters refused')
+
         manifest = json.loads(json.dumps(records['before']['manifest']))
         manifest['dependencies'] = digest('changed dependency only')
         manifest['basis']['worker'] = digest([manifest['fingerprint'], manifest['dependencies']])

@@ -46,6 +46,30 @@ def load(path, pin):
     )
 
 
+def check_sources(decision, expected):
+    sources = decision.get("sources")
+    if decision["decision"] != "read_folder_record":
+        require(sources == expected, "decision source roster mismatch")
+        return
+
+    require(isinstance(sources, list) and sources == sorted(set(sources)), "invalid folder sources")
+    records = decision["finding"].get("records")
+    require(isinstance(records, list) and all(isinstance(row, dict) for row in records)
+            and {row.get("sha256") for row in records} == set(sources),
+            "folder records disagree with contributing sources")
+    refused = decision["refused"]
+    if refused:
+        require(decision["status"] == "unresolved", "partial folder decision must stay unresolved")
+    missing = []
+    for row in refused:
+        require(isinstance(row, dict) and isinstance(row.get("reason"), str) and row["reason"].strip(),
+                "invalid folder refusal")
+        missing.append(row.get("sha256"))
+    require(sources or any(isinstance(row.get("error"), str) and row["error"].strip() for row in refused),
+            "folder decision lacks a read or a reader failure")
+    require(sorted(sources + missing) == expected, "incomplete or overlapping folder source roster")
+
+
 def validate(decision, manifest, result, decision_pin):
     require(
         isinstance(decision, dict) and isinstance(manifest, dict) and isinstance(result, dict),
@@ -137,8 +161,7 @@ def validate(decision, manifest, result, decision_pin):
         "not diagnostic decision",
     )
     require(
-        all(decision.get(k) == basis[k] for k in ("gap", "decision", "reader_revision"))
-        and decision.get("sources") == basis["sources"],
+        all(decision.get(k) == basis[k] for k in ("gap", "decision", "reader_revision")),
         "decision identity or source roster mismatch",
     )
     require(
@@ -158,6 +181,7 @@ def validate(decision, manifest, result, decision_pin):
         result["outcome"] == ("waiting_evidence" if decision["status"] == "unresolved" else "completed"),
         "worker outcome inconsistent",
     )
+    check_sources(decision, basis["sources"])
     return basis
 
 
@@ -206,6 +230,7 @@ def main():
             "gap_status": [a["gap_status"], b["gap_status"]],
             "finding_changed": digest(a["finding"]) != digest(b["finding"]),
             "finding_sha256": [digest(a["finding"]), digest(b["finding"])],
+            "sources": [a["sources"], b["sources"]],
             "refused": [a["refused"], b["refused"]],
             "captures": [a["captures"], b["captures"]],
             "captures_changed": a["captures"] != b["captures"],

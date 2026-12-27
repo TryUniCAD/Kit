@@ -9,3 +9,5 @@ The report records changed findings, tools, capture references and refusals. It 
 A synthetic process exercise covered changed findings, a dependency-only change, a mismatched dependency, altered sources, a wrong digest and exclusive output. Two synthetic attempts produced by the scheduler with different worker revisions compared as unresolved with unchanged findings. An unchanged wake created no third attempt. The exercise used a substitute folder reader and established no native acceptance.
 
 See [Exercise the decision comparison command](CheckDecisionComparison.md).
+
+See [Compare folder reads across a retry](CompareFolderRefusals.md).
