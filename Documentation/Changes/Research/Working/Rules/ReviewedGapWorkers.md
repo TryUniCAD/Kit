@@ -31,6 +31,8 @@ the real gate and filled a missing field. Suspension blocked publication
 with the prior roster. These checks do not prove blind CAD accuracy,
 live model behavior or native acceptance.
 
+See [original part replay](ReviewedOriginalReplay.md) for before and after reports.
+
 `CheckGapIntake.py` includes a process case that changes the roster after
 the final input check and checks that the controller ledger holds the stale
 result. Execution of that added case is pending.

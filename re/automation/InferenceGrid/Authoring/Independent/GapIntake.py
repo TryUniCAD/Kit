@@ -438,6 +438,128 @@ def stop_tree(process):
         ) from error
 
 
+def original_replay(state, batch, now, atomic):
+    from GapRanking import Compare
+
+    pointer = load(state / "Current.json")
+    raw = (batch / "Ranking.json").read_bytes()
+    after = json.loads(raw)
+    basis = digest(
+        dict(
+            runner=now["runner"],
+            rank=now["rank"],
+            sources=sorted(set(now["files"].values())),
+        )
+    )
+    pins = dict(ranking_sha256=sha256(raw).hexdigest(), replay_basis=basis)
+    if pointer.get("batch") == now["key"]:
+        if (
+            pointer.get("ranking_sha256", pins["ranking_sha256"])
+            != pins["ranking_sha256"]
+        ):
+            raise IntakeHeld("reviewed ranking changed after publication")
+        if "original_replay" in pointer:
+            replay = pointer["original_replay"]
+            if replay.get("status") == "compared":
+                name = replay.get("file", "")
+                if (
+                    not name.startswith("OriginalReplay-")
+                    or Path(name).name != name
+                    or not (batch / name).is_file()
+                    or sha256((batch / name).read_bytes()).hexdigest()
+                    != replay.get("sha256")
+                ):
+                    replay = dict(
+                        status="held",
+                        reason="original replay evidence changed",
+                        repair_credit=False,
+                    )
+            pins["original_replay"] = replay
+        return pins
+    if not pointer.get(ROSTER_PIN) or pointer[ROSTER_PIN] == now[ROSTER_PIN]:
+        return pins
+    try:
+        if now["held"] or pointer.get("held") or pointer.get("replay_basis") != basis:
+            raise ValueError("incomplete sources or different replay inputs")
+        old = current(state)
+        if old is None:
+            raise ValueError("previous batch missing")
+        prior = (old / "Ranking.json").read_bytes()
+        if sha256(prior).hexdigest() != pointer.get("ranking_sha256"):
+            raise ValueError("previous ranking changed after publication")
+        before = json.loads(prior)
+        if (
+            before.get(ROSTER_PIN) != pointer[ROSTER_PIN]
+            or after.get(ROSTER_PIN) != now[ROSTER_PIN]
+        ):
+            raise ValueError("reviewed roster mismatch")
+        for ranking in (before, after):
+            if (
+                set(ranking["parts"]) != set(now["files"].values())
+                or ranking["reader_revision"] != now["runner"]["reader"]["revision"]
+            ):
+                raise ValueError("originals or reader changed")
+            if any(
+                part.get("strict") is not True
+                or part.get("split") in ("holdout", "quarantine")
+                for part in ranking["parts"].values()
+            ):
+                raise ValueError("originals require strict, unrestricted evidence")
+        comparison = Compare(before, after)
+        for pin, part in comparison["parts"].items():
+            earlier = before["parts"][pin]["reviewed_fields"]
+            later = after["parts"][pin]["reviewed_fields"]
+            if earlier["before"] != later["before"]:
+                raise ValueError(
+                    "original feature timeline changed before reviewed rules"
+                )
+            part["reviewed_fields"] = dict(
+                previous=earlier,
+                current=later,
+                timeline_changed=earlier["after"] != later["after"],
+            )
+            part["disappeared"] = part.pop("closed")
+        comparison["disappeared"] = comparison.pop("closed")
+        report = dict(
+            before=pointer["ranking_sha256"],
+            after=pins["ranking_sha256"],
+            previous_roster=pointer[ROSTER_PIN],
+            current_roster=now[ROSTER_PIN],
+            comparison=comparison,
+            repair_credit=False,
+            scope="research_only",
+        )
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        return dict(
+            pins,
+            original_replay=dict(status="held", reason=str(error), repair_credit=False),
+        )
+    path = batch / ("OriginalReplay-" + digest(report) + ".json")
+    atomic(path, report)
+    return dict(
+        pins,
+        original_replay=dict(
+            status="compared",
+            file=path.name,
+            repair_credit=False,
+            sha256=sha256(path.read_bytes()).hexdigest(),
+            **{k: comparison[k] for k in ("disappeared", "moved", "added", "refused")},
+        ),
+    )
+
+
+def publish_current(state, atomic, **record):
+    # Repair custody watches this file during dispatch. Unchanged wakes must not impersonate new inputs.
+    path = state / "Current.json"
+    if path.is_file() and not path.is_symlink() and not path.is_junction():
+        try:
+            if digest(load(path)) == digest(record):
+                return
+        except ValueError:
+            pass
+    atomic(path, record)
+
+
 def refresh(value, atomic):
     """Read and rank when content or pins changed. The caller holds owner(state)."""
     _, state = settings(value)
@@ -458,11 +580,14 @@ def refresh(value, atomic):
     reviewed = {ROSTER_PIN: now[ROSTER_PIN]} if ROSTER_PIN in now else {}
     if not files:
         with reviewed_custody(value["reader"], reviewed):
-            atomic(
-                state / "Current.json",
-                dict(
-                    batch=None, key=now["key"], files={}, held=now["held"], **reviewed
-                ),
+            publish_current(
+                state,
+                atomic,
+                batch=None,
+                key=now["key"],
+                files={},
+                held=now["held"],
+                **reviewed,
             )
         for path in store.iterdir():
             path.unlink(missing_ok=True)
@@ -551,15 +676,16 @@ def refresh(value, atomic):
                         )
             if partial is not None:
                 os.replace(partial, batch)
-            atomic(
-                state / "Current.json",
-                dict(
-                    batch=now["key"],
-                    key=now["key"],
-                    files=files,
-                    held=now["held"],
-                    **reviewed,
-                ),
+            replay = original_replay(state, batch, now, atomic) if reviewed else {}
+            publish_current(
+                state,
+                atomic,
+                batch=now["key"],
+                key=now["key"],
+                files=files,
+                held=now["held"],
+                **reviewed,
+                **replay,
             )
     except (IntakeHeld, OSError) as error:
         failed = load(state / "Failure.json")
