@@ -1,6 +1,6 @@
 # Qualify a measured SOLIDWORKS part writer case
 
-The [offline dispatch journal](../../../Changes/Research/Writers/OwnerMeasurement/WriterDispatchJournal.md) records each callback before execution and retains accepted evidence after return. Preserve the completion digest separately. An unmatched start requires investigation before another attempt.
+The [offline dispatch journal](../../../Changes/Research/Writers/OwnerMeasurement/WriterDispatchJournal.md) records each callback before execution and retains accepted evidence after return. Preserve the completion digest and both decision endpoint hashes separately for [offline replay](../../../Changes/Research/Writers/OwnerMeasurement/VerifyWriterDispatchJournal.md). An unmatched start requires investigation before another attempt.
 
 Use this procedure for a public `.sldprt` writer contract in research codec promotion.
 Run the measured cases in a POSIX environment. The qualification container already provides this environment.

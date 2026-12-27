@@ -36,6 +36,7 @@ import PrepareWriterPhaseInputs as phase_inputs
 from PrepareWriterReopenInput import canonical_json
 from RunWriterSequence import run_sequence
 from SelectWriterPhase import ORDER
+from VerifyWriterDispatchJournal import verify_dispatch_journal
 from VerifyWriterWorkerCustody import timestamp
 
 
@@ -245,10 +246,49 @@ def smoke(case):
         assert [p.name for p in (output / "DispatchJournal").iterdir()] == ["01-Started.json"]
     print("wrong record digest, altered log and altered start refused completion", flush=True)
 
+    for change_at in (2, 6):
+        prior = []
+        def change_prior_log(role, request, target):
+            result = checked_adapter(role, request, target)
+            prior.append(target / "Worker.log")
+            if len(prior) == change_at:
+                prior[0].write_bytes(b"later callback replaced the log")
+            return result
+        output = case / f"ChangedAt{change_at}"
+        try:
+            run_sequence(phases, phase_hash, output, change_prior_log, journal=True)
+        except ValueError as error:
+            assert "worker log" in str(error), error
+        else:
+            raise AssertionError("changed earlier log accepted")
+        assert len(prior) == change_at
+        assert not (output / "DispatchJournal" / "SequenceCompleted.json").exists()
+    print("earlier worker log replacement at dispatch two and six refused completion", flush=True)
+
     fresh_output = case / "Fresh"
     result = run_sequence(phases, phase_hash, fresh_output, checked_adapter, journal=True)
     attempt_id = verify_complete(fresh_output, result)
     assert attempt_id != partial_start["attempt_id"]
+    terminal = result["dispatch_journal"]
+    def verify():
+        return verify_dispatch_journal(
+            Path(terminal["path"]), terminal["sha256"],
+            root_sha256=result["history"][0]["sha256"], final_sha256=result["decision"]["sha256"],
+        )
+    proof = verify()
+    assert proof["attempt_id"] == attempt_id and proof["capture_authorized"] is False
+    assert proof["write_verification"] == "pending" and proof["status"] == "dispatch_journal_verified"
+    first_event = fresh_output / "DispatchJournal" / "01-Started.json"
+    original = first_event.read_bytes()
+    first_event.write_bytes(original + b" ")
+    try:
+        verify()
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("altered dispatch journal passed replay")
+    first_event.write_bytes(original)
+    assert verify() == proof
     print("fresh attempt passed all six selector phases, verified 13 journal entries and stayed pending owner review")
 
 
