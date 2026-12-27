@@ -19,7 +19,15 @@ Put the backed-up JSON files in one directory with a manifest. Each file entry h
 }
 ```
 
-The manifest must include the supervisor, each worker config, gap progress and repair configs, the repair registry config, and its pinned guard config when `owner_repo` is present. Their existing pins and the repair-to-gap binding must match. Extra entries, missing entries, malformed JSON, duplicate keys and pin mismatches block the rehearsal. It verifies this defined configuration set; it does not discover arbitrary external dependencies or authenticate the separately supplied manifest digest.
+The manifest must include the supervisor, each worker config, gap progress and repair configs, the repair registry config, and its pinned guard config when `owner_repo` is present. Their existing pins and the repair-to-gap binding must match. For a legacy repair config without `registry_sha256`, independently establish the registry digest and add `"registry_binding": {"path": "<absolute registry path>", "sha256": "<digest>"}` to the manifest. The path must resolve to the repair config's `registry_config`; if the repair config also has a pin, both pins must agree. Never derive the trusted digest merely from the bytes being backed up. Extra entries, missing entries, malformed JSON, duplicate keys and pin mismatches block the rehearsal. It verifies this defined configuration set; it does not discover arbitrary external dependencies or authenticate the separately supplied manifest digest.
+
+Create the backup from the pinned manifest and the exact original files with:
+
+```text
+python -IB re/automation/InferenceGrid/Authoring/Independent/GapRecoveryBackup.py --manifest <absolute-manifest> --manifest-sha256 <digest> --live-root <absolute-installation> --destination <absolute-new-backup-directory>
+```
+
+The command checks the complete set with the rehearsal, rechecks source and backup bytes, then publishes the private directory. It preserves the manifest and configuration bytes without modifying the installation. Keep source files stable until publication and retain the independent manifest digest outside the backup. A failure leaves no published backup; a process interruption can leave a private temporary directory in the destination parent.
 
 ## Run
 
@@ -29,4 +37,4 @@ Choose a trusted, access-controlled parent outside both the backup and installat
 python -IB re/automation/InferenceGrid/Authoring/Independent/GapRecoveryRehearsal.py --manifest <absolute-manifest> --manifest-sha256 <digest> --live-root <absolute-installation> --destination <absolute-new-directory>
 ```
 
-Exit 0 reports the verified files and creates `Inventory.json` with their original paths, restored names and hashes. Exit 2 reports a blocker. An interrupted or failed write can leave an incomplete private directory; inspect and remove it manually before retrying with a fresh name. The files retain their original bytes and can still contain live paths. Do not execute them from the rehearsal directory. This is an offline configuration recovery check, not a deployment, rollback, restored ledger, native acceptance or proof of recovery for unlisted dependencies. Use the [rollout preflight](GapRolloutPreflight.md) separately before any deployment decision.
+Exit 0 reports `config_only_verified` and creates `Inventory.json` with the original paths, restored names and hashes. This status does not mean rollout preflight passed. Exit 2 reports a blocker. An interrupted or failed write can leave an incomplete private directory; inspect and remove it manually before retrying with a fresh name. The files retain their original bytes and can still contain live paths. Do not execute them from the rehearsal directory. This is an offline configuration recovery check, not a deployment, rollback, restored ledger, native acceptance or proof of recovery for unlisted dependencies. Use the [rollout preflight](GapRolloutPreflight.md) separately before any deployment decision.
