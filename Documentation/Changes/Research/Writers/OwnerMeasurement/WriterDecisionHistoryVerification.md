@@ -37,3 +37,5 @@ The smoke did not run SOLIDWORKS or establish CAD acceptance.
 
 - [Retain a writer decision between observations](WriterDecisionHistory.md)
 - [Keep both decision pins for handoff verification](../../../../Gotchas/Research/Encoder/FinalWriterDecisionNeedsAnchoredHistory.md)
+
+The [offline sequence runner](OfflineWriterSequence.md) returns the ordered decision pins for this handoff.
