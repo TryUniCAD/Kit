@@ -1,6 +1,8 @@
-﻿# Training custody location precheck
+# Training custody location precheck
 
 This offline command compares an explicitly supplied training-only custody inventory with the freeze selection and configuration for `IndependentRules.py freeze` at `5f23e121926e6915d2e0801024ef7b7d2a641dc5`. It prints one local JSON result. `locations_matched` exits `0`, `held` exits `3`, and command-line syntax errors exit `2`.
+
+For a new baseline tied to this inventory, continue with [the inventory-linked freeze](InventoryLinkedFreeze.md).
 
 ## Run
 

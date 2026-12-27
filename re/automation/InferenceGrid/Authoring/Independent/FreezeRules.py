@@ -6,13 +6,13 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from functools import partial
 from hashlib import sha256
 import json
 from pathlib import Path
 import sys
 
 from CaseEvidence import ControlTokens
-from CycleContext import Load
 from OperationFields import Require
 from ReplayRetained import Candidates, ReadBytes
 from ResearchRules import Index
@@ -26,42 +26,52 @@ from TrainingInventory import CheckTraining, CumulativeTraining, TrainingPin
 def Pinned(path, pins):
     path = path.resolve(strict=True)
     raw = ReadBytes(path)
-    pins[str(path)] = sha256(raw).hexdigest()
+    identity = sha256(raw).hexdigest()
+    Require(pins.setdefault(str(path), identity) == identity, f"freeze input changed: {path}")
     return json.loads(raw)
 
 
 # worker exposure includes planned cases and external experiments even when they failed
-def WorkerExposure(config, worker, settings, pins, cache):
+def WorkerExposure(config, worker, settings, read, pins, cache, membership=None):
     spec = settings["workers"][worker]
-    worker_config = Pinned(config.parent / spec["config"], pins)
-    Require(pins[str((config.parent / spec["config"]).resolve())] == spec["config_sha256"],
-            "worker configuration changed")
+    config_path = config.parent / spec["config"]
+    worker_config = read(config_path)
+    config_pin = pins[str(config_path.resolve())] if membership is None else membership.Pin(config_path)
+    Require(config_pin == spec["config_sha256"], "worker configuration changed")
     Clean(Path(spec["root"]), spec["revision"])
     guard = config.parent
-    snapshot = Pinned(guard / "Status.json", pins)
-    fields = Pinned(guard / "FieldCycle.json", pins)
+    snapshot = read(guard / "Status.json")
+    fields = read(guard / "FieldCycle.json")
     tokens = set()
     for cohort in snapshot["cohorts"]:
         path = Path(cohort["run"]) / "AuthoringPlan.json"
-        plan = Pinned(path, pins)
-        Require(pins[str(path.resolve())] == cohort["hashes"]["AuthoringPlan.json"], "changed authoring plan")
+        plan = read(path)
+        plan_pin = pins[str(path.resolve())] if membership is None else membership.Pin(path)
+        Require(plan_pin == cohort["hashes"]["AuthoringPlan.json"], "changed authoring plan")
         for sample in plan["samples"].values():
             if sample["application"] == "solidworks":
                 tokens.update(ControlTokens(sample["case"]))
-    groups, _, sources = Candidates(snapshot, None)
-    for cohort in snapshot["cohorts"]:
-        path = Path(cohort["run"]) / "CatalogueResult.json"
-        if path.exists():
-            Pinned(path, pins)
-            Require(pins[str(path.resolve())] == sources[path.parent.name], "catalogue changed during freeze")
+    if membership is None:
+        groups, _, sources = Candidates(snapshot, None)
+        for cohort in snapshot["cohorts"]:
+            path = Path(cohort["run"]) / "CatalogueResult.json"
+            if path.exists():
+                read(path)
+                Require(pins[str(path.resolve())] == sources[path.parent.name], "catalogue changed during freeze")
+    else:
+        groups, _, _ = membership.Candidates(snapshot)
     for rows in groups.values():
         for row in rows:
             identity = tuple(job["result"] for job in row[3]["jobs"]) + (row[1],)
+            if membership is not None:
+                identity = (row[0], *identity)
             if identity not in cache:
                 run = str(row[0])
                 if run not in cache:
-                    cache[run] = Checkpoints(row[0])
-                cache[identity] = TrainingTokens(row, cache[run])
+                    checkpoints = Checkpoints if membership is None else membership.Checkpoints
+                    cache[run] = checkpoints(row[0])
+                training = TrainingTokens if membership is None else membership.Tokens
+                cache[identity] = training(row, cache[run])
                 if sum(isinstance(k, tuple) for k in cache) % 100 == 0:
                     print(f"inventoried {sum(isinstance(k, tuple) for k in cache)} native cases",
                           file=sys.stderr, flush=True)
@@ -76,21 +86,28 @@ def WorkerExposure(config, worker, settings, pins, cache):
 
 
 # challenge reports remain exposure even when no rule accepted their measurements
-def ReportExposure(roots, pins):
+def ReportExposure(roots, read, custody_reports=None, read_archive=None):
     from convert.adapters.solidworks import SldprtArchive
 
     tokens, manifests = set(), {}
     for root in sorted(roots):
-        Require(root.is_dir(), "missing worker exposure directory")
-        paths = sorted(root.rglob("Report.json"))
-        manifests[str(root)] = [str(p.resolve(strict=True)) for p in paths]
+        if custody_reports is None:
+            Require(root.is_dir(), "missing worker exposure directory")
+            paths = sorted(root.rglob("Report.json"))
+            manifests[str(root)] = [str(p.resolve(strict=True)) for p in paths]
+        else:
+            paths = custody_reports[root]
+            manifests[str(root)] = list(map(str, paths))
         for path in paths:
-            report = Pinned(path, pins)
+            report = read(path)
             Require("case" in report, "unclassified worker report exposure")
             tokens.update(ControlTokens(report["case"]))
             for archive in report.get("archives", []):
-                source = Path(archive["path"]).resolve(strict=True)
-                raw = ReadBytes(source)
+                source = Path(archive["path"])
+                if read_archive is None:
+                    raw = ReadBytes(source.resolve(strict=True))
+                else:
+                    raw = read_archive(source, identity=archive["sha256"])
                 Require(sha256(raw).hexdigest() == archive["sha256"], "changed exposed archive")
                 tokens.add("archive:" + archive["sha256"])
                 streams = SldprtArchive.from_bytes(raw).streams
@@ -100,9 +117,20 @@ def ReportExposure(roots, pins):
 
 
 # legacy holdout counts never establish an independent baseline on their own
-def FreezeRules(config, store):
+def FreezeRules(config, store, *, custody=None):
     config = config.resolve(strict=True)
     pins = {}
+    membership = None
+    read = partial(Pinned, pins=pins)
+    index = Index
+    roster = RuleRoster
+    if custody is not None:
+        from FreezeMembership import FreezeMembership
+
+        Require(config == custody["selection"],
+                "freeze selection differs from the training custody precheck")
+        membership = FreezeMembership(custody, pins)
+        read, index, roster = membership.Json, membership.Index, membership.RuleRoster
     gate = {str(p.resolve(strict=True)): sha256(ReadBytes(p)).hexdigest()
             for p in Path(__file__).parent.glob("*.py")}
     automation = Path(__file__).resolve().parents[3]
@@ -112,27 +140,42 @@ def FreezeRules(config, store):
                     automation / "FeatureRecipeSpecs.json", automation / "Records.py"]
     gate.update({str(p.resolve(strict=True)): sha256(ReadBytes(p)).hexdigest()
                  for p in dependencies})
-    selection = Pinned(config, pins)
-    supervisor = Path(selection["supervisor"]).resolve(strict=True)
-    settings = Pinned(supervisor, pins)
-    registry = Index(settings, supervisor.parent)
+    selection = read(config)
+    supervisor = Path(selection["supervisor"])
+    if membership is None:
+        supervisor = supervisor.resolve(strict=True)
+    settings = read(supervisor)
+    if custody is not None:
+        snapshot = read(supervisor.parent / "Status.json")
+        cohorts = [(Path(row["run"]), row["hashes"]["AuthoringPlan.json"]) for row in snapshot["cohorts"]]
+        Require(len(cohorts) == len(custody["cohorts"]) and dict(cohorts) == custody["cohorts"],
+                "actual freeze cohorts differ from training custody scope")
+        read(supervisor.parent / "FieldCycle.json")
+        membership.CheckReceipts(settings)
+        for spec in settings["workers"].values():
+            membership.CheckWorkerInputs(spec)
+    registry = index(settings, supervisor.parent)
     workers = {r["worker"] for r in registry["rules"].values()}
     Require(workers and set(selection["exposure_roots"]) == workers,
             "every registered worker needs an exposure roster")
-    fields = RuleRoster(settings, registry)
+    if custody is not None:
+        Require(workers == set(custody["summary"]["workers"]),
+                "actual freeze workers differ from training custody scope")
+    fields = roster(settings, registry)
     runner = Path(selection["runner"]).resolve(strict=True)
     Clean(runner, settings["revision"])
     for name, spec in settings["workers"].items():
         for key in ("progress", "parent"):
             if key in spec and Path(spec[key]).exists():
-                Pinned(Path(spec[key]), pins)
+                read(Path(spec[key]))
         folder = Path(spec["receipts"])
-        if name in workers and folder.is_dir():
-            for path in folder.glob("*.json"):
-                Pinned(path, pins)
+        if name in workers:
+            receipts = set(folder.glob("*.json")) if membership is None else custody["receipts"][name]
+            for path in sorted(receipts):
+                read(path)
     reader = None
     for worker in workers:
-        worker_config = Load(supervisor.parent / settings["workers"][worker]["config"])
+        worker_config = read(supervisor.parent / settings["workers"][worker]["config"])
         root = Path(worker_config["reader"]).resolve(strict=True)
         Require(reader is None or reader == root, "independent verification requires one pinned sdk")
         reader = root
@@ -145,25 +188,43 @@ def FreezeRules(config, store):
     for worker in sorted(workers):
         print("freezing exposure: " + worker, file=sys.stderr, flush=True)
         try:
-            tokens, roots = WorkerExposure(supervisor, worker, settings, pins, cache)
-            roots.update(Path(p).resolve(strict=True) for p in selection["exposure_roots"][worker])
-            report_tokens, reports = ReportExposure(roots, pins)
+            tokens, roots = WorkerExposure(supervisor, worker, settings, read, pins, cache, membership)
+            if membership is None:
+                roots.update(Path(p).resolve(strict=True) for p in selection["exposure_roots"][worker])
+                report_tokens, reports = ReportExposure(roots, read)
+            else:
+                roots.update(Path(p) for p in selection["exposure_roots"][worker])
+                report_tokens, reports = ReportExposure(roots, read, membership.Reports(worker, roots),
+                                                        membership.Archive)
             tokens.update(report_tokens)
             manifests.update(reports)
             exposures[worker] = sorted(tokens)
             print(f"frozen {worker}: {len(tokens)} identities", file=sys.stderr, flush=True)
         except (OSError, ValueError, KeyError, TypeError) as error:
+            if membership is not None:
+                raise ValueError(f"incomplete training custody for {worker}: {error}") from error
             held[worker] = "incomplete worker exposure: " + str(error)
+    Require(index(settings, supervisor.parent) == registry, "registry changed during freeze")
+    if membership is None:
+        for path, expected in pins.items():
+            Require(sha256(ReadBytes(Path(path))).hexdigest() == expected, "freeze input changed")
+    for path, expected in gate.items():
+        Require(sha256(ReadBytes(Path(path))).hexdigest() == expected, "freeze input changed")
+    if membership is not None:
+        membership.Finish(settings)
     exposures = CumulativeTraining(store.db, exposures)
     record = dict(control_exposure_version=2, registry=registry, fields=fields, gate=gate,
                   supervisor=str(supervisor), runner=str(runner),
                   reader=str(reader), reader_revision=worker_config["pins"]["reader"],
                   manifests=manifests, pins=pins, held=held,
                   exposures={worker: TrainingPin(tokens) for worker, tokens in exposures.items()}, native_acceptance="not_established")
-    Require(Index(settings, supervisor.parent) == registry, "registry changed during freeze")
-    for path, expected in (pins | gate).items():
-        Require(sha256(ReadBytes(Path(path))).hexdigest() == expected, "freeze input changed")
+    if custody is not None:
+        from TrainingCustodyReplay import PersistTrainingCustody
+        PersistTrainingCustody(record, custody)
     baseline = store.Freeze(record, exposures)
     CheckTraining(store.db, record)
-    return dict(baseline=baseline, rules=registry["rules"], held=held, status="held",
-                reason="new disjoint native validation cases required", native_acceptance="not_established")
+    result = dict(baseline=baseline, rules=registry["rules"], held=held, status="held",
+                  reason="new disjoint native validation cases required", native_acceptance="not_established")
+    if custody is not None:
+        result["training_custody"] = record["training_custody"]
+    return result

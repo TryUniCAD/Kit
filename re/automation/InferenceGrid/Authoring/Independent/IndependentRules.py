@@ -6,7 +6,7 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
-from argparse import ArgumentParser
+from argparse import ArgumentParser, Namespace
 from contextlib import closing
 import json
 import os
@@ -25,6 +25,11 @@ def Main():
     commands = parser.add_subparsers(dest="command", required=True)
     freeze = commands.add_parser("freeze", allow_abbrev=False)
     freeze.add_argument("config", type=Path)
+    freeze.add_argument("--training-inventory", help="custodian training-only inventory on a private store copy")
+    freeze.add_argument("--training-inventory-sha256", help="independently retained inventory digest")
+    freeze.add_argument("--training-baseline", type=Path, help="independently retained prior baseline JSON")
+    freeze.add_argument("--training-baseline-sha256", help="independent prior baseline fingerprint")
+    freeze.add_argument("--training-store-sha256", help="independent logical exposure store fingerprint")
     verify = commands.add_parser("verify", allow_abbrev=False)
     verify.add_argument("baseline")
     verify.add_argument("snapshot", type=Path)
@@ -43,6 +48,14 @@ def Main():
                            help="independently retained digest of the exact observation file bytes, required in owner mode")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.command == "freeze" and ((args.training_inventory is None) !=
+                                     (args.training_inventory_sha256 is None)):
+        parser.error("provide both training inventory options")
+    if args.command == "freeze":
+        evidence = (args.training_inventory, args.training_inventory_sha256, args.training_baseline,
+                    args.training_baseline_sha256, args.training_store_sha256)
+        if any(value is not None for value in evidence) and not all(value is not None for value in evidence):
+            parser.error("provide all training custody and independent history options")
     if not args.store.is_dir() or args.output.exists() or args.output.is_symlink():
         parser.error("use an existing evidence store and an unused report path")
     if args.command == "readiness":
@@ -80,8 +93,35 @@ def Main():
                 from FreezeRules import FreezeRules
                 from VerifyRules import VerifyRules
 
-                with closing(ExposureStore(store_dir / "Exposure.sqlite3")) as store:
-                    result = (FreezeRules(args.config, store) if args.command == "freeze" else
+                database = store_dir / "Exposure.sqlite3"
+                custody = None
+                if args.command == "freeze" and args.training_inventory is not None:
+                    from time import monotonic
+                    import sqlite3
+                    from InspectExposureBackup import inspect, pinned_snapshot
+                    from TrainingScopePrecheck import training_scope
+
+                    try:
+                        custody = training_scope(Namespace(inventory=args.training_inventory,
+                                                          inventory_sha256=args.training_inventory_sha256,
+                                                          selection=str(args.config), evidence_dir=str(args.store)))
+                        file_pin = custody["files"][database]
+                        inspect(database, file_pin, args.training_baseline, args.training_baseline_sha256,
+                                args.training_store_sha256, 30)
+                        with pinned_snapshot(database, file_pin, monotonic() + 30) as checked:
+                            row = checked.execute("SELECT payload FROM frozen WHERE identity=?",
+                                                  (args.training_baseline_sha256,)).fetchone()
+                            prior = json.loads(row[0])
+                            workers = set(custody["summary"]["workers"])
+                            active = {rule["worker"] for rule in prior["registry"]["rules"].values()} - set(prior["held"])
+                            retained = {row[0] for row in checked.execute(
+                                "SELECT DISTINCT worker FROM exposure WHERE owner='training'")}
+                            if active != workers or not retained <= active:
+                                raise ValueError("training history continuity is unverified for the custody roster")
+                    except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, RecursionError, TimeoutError) as error:
+                        parser.exit(1, f"training custody precheck refused: {error}\n")
+                with closing(ExposureStore(database)) as store:
+                    result = (FreezeRules(args.config, store, custody=custody) if args.command == "freeze" else
                               VerifyRules(store, args.baseline, args.snapshot, store_dir))
             with os.fdopen(fd, "w", encoding="utf-8") as target:
                 fd = None
