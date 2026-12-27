@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Run one offline writer sequence using an explicitly supplied execution adapter."""
 
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import mkdtemp
@@ -35,8 +36,10 @@ def retained_record(pin):
     return read_record(raw)
 
 
-def run_sequence(phase_inputs, phase_sha256, output, execute, *, journal=False):
+def run_sequence(phase_inputs, phase_sha256, output, execute, *, journal=False, pass_dispatch_pins=False):
     """Run a fresh sequence with optional parent dispatch evidence."""
+    if pass_dispatch_pins and not journal:
+        raise ValueError("dispatch pins require journaling")
     phase_inputs = Path(phase_inputs).resolve(strict=True)
     output = Path(output).absolute()
     if output.exists() or output.is_symlink():
@@ -126,43 +129,53 @@ def run_sequence(phase_inputs, phase_sha256, output, execute, *, journal=False):
                 ordinal=ordinal, role=role, target=str(target), decision=previous,
                 request=request_pin, started_utc=started_utc,
             )
-        record, digest = execute(role, decision["request"], target)
-        completed_utc = datetime.now(timezone.utc).isoformat()
-        ended = timestamp(completed_utc)
-        if not isinstance(record, (str, Path)) or not isinstance(digest, str):
-            raise ValueError("adapter must return a record and independent digest")
-        expected = target / "Record.json"
-        if Path(record) != expected or expected.resolve(strict=True) != expected:
-            raise ValueError("record must belong to this fresh phase directory")
-        check_directories(expected)
-        custody_path = target / "Custody.json"
-        raw = ReadBytes(custody_path, EXPECTATION_LIMIT)
-        custody = read_record(raw)
-        if not started <= timestamp(custody["worker_started_utc"]) < timestamp(custody["worker_ended_utc"]) <= ended:
-            raise ValueError("worker lifetime outside current phase")
-        worker_files.append((custody_path, sha256_bytes(raw)))
-        entries.append((role, str(expected), digest))
-        decision = decide()
-        if journal:
-            accepted = retained_record(previous)["observations"][-1]
-            custody_pin = {"path": str(custody_path), **content_pin(raw)}
-            if (
-                accepted["role"] != role
-                or accepted["record"]["path"] != str(expected)
-                or accepted["record"]["sha256"] != digest
-                or accepted["custody"] != custody_pin
-                or content_pin(canonical_json(accepted["request"])) != request_pin
-            ):
-                raise ValueError("accepted observation differs from dispatch")
-            log_path = target / "Worker.log"
-            log_pin = {"path": str(log_path), **content_pin(ReadBytes(log_path, RECORD_LIMIT))}
-            if log_pin["sha256"] != custody["worker_log_sha256"]:
-                raise ValueError("worker log changed after observation acceptance")
-            dispatches.append(publish_event(
-                f"{ordinal:02d}-Completed.json", "dispatch_completed",
-                ordinal=ordinal, role=role, start=start_pin, completed_utc=completed_utc,
-                accepting_decision=previous, record=accepted["record"], log=log_pin, custody=custody_pin,
-            ))
+        if pass_dispatch_pins:
+            scope = execute(
+                role, decision["request"], target, decision_pin=previous.copy(), start_pin=start_pin.copy(),
+            )
+        else:
+            scope = nullcontext(execute(role, decision["request"], target))
+        accepted_phase = False
+        with scope as (record, digest):
+            completed_utc = datetime.now(timezone.utc).isoformat()
+            ended = timestamp(completed_utc)
+            if not isinstance(record, (str, Path)) or not isinstance(digest, str):
+                raise ValueError("adapter must return a record and independent digest")
+            expected = target / "Record.json"
+            if Path(record) != expected or expected.resolve(strict=True) != expected:
+                raise ValueError("record must belong to this fresh phase directory")
+            check_directories(expected)
+            custody_path = target / "Custody.json"
+            raw = ReadBytes(custody_path, EXPECTATION_LIMIT)
+            custody = read_record(raw)
+            if not started <= timestamp(custody["worker_started_utc"]) < timestamp(custody["worker_ended_utc"]) <= ended:
+                raise ValueError("worker lifetime outside current phase")
+            worker_files.append((custody_path, sha256_bytes(raw)))
+            entries.append((role, str(expected), digest))
+            decision = decide()
+            if journal:
+                accepted = retained_record(previous)["observations"][-1]
+                custody_pin = {"path": str(custody_path), **content_pin(raw)}
+                if (
+                    accepted["role"] != role
+                    or accepted["record"]["path"] != str(expected)
+                    or accepted["record"]["sha256"] != digest
+                    or accepted["custody"] != custody_pin
+                    or content_pin(canonical_json(accepted["request"])) != request_pin
+                ):
+                    raise ValueError("accepted observation differs from dispatch")
+                log_path = target / "Worker.log"
+                log_pin = {"path": str(log_path), **content_pin(ReadBytes(log_path, RECORD_LIMIT))}
+                if log_pin["sha256"] != custody["worker_log_sha256"]:
+                    raise ValueError("worker log changed after observation acceptance")
+                dispatches.append(publish_event(
+                    f"{ordinal:02d}-Completed.json", "dispatch_completed",
+                    ordinal=ordinal, role=role, start=start_pin, completed_utc=completed_utc,
+                    accepting_decision=previous, record=accepted["record"], log=log_pin, custody=custody_pin,
+                ))
+            accepted_phase = True
+        if not accepted_phase:
+            raise ValueError("admission suppressed a failed dispatch")
     if decision.get("status") != "observations_complete_pending_owner_review":
         raise ValueError("sequence did not finish in pending owner review")
     result = {
