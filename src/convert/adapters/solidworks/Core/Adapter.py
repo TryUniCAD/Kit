@@ -2408,13 +2408,15 @@ def NativePartModel(Archive: SldprtArchive, Requested: str | None) -> NativeMode
         Generation,
         Archive.get(ConfigStream + "-ModelHeader"),
     )
-    Decoded = WithSketchRefs(
-        ReadCutArchive(
-            Ordinary, ConfigData, Resolved, Generation, ConfigStream, SelectedStream
+    Decoded = WithParents(
+        WithSketchRefs(
+            ReadCutArchive(
+                Ordinary, ConfigData, Resolved, Generation, ConfigStream, SelectedStream
+            ),
+            Archive,
         ),
         Archive,
     )
-    Decoded = WithParents(Decoded, Archive)
     if Decoded.cut_source is not None or not HasTwoBodyScope(
         ConfigData, Resolved, Generation
     ):
