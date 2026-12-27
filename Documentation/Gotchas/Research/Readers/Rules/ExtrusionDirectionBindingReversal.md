@@ -6,8 +6,8 @@ A read rule's direction vector can appear ready to store in the neutral extrusio
 
 ## Actual behavior
 
-[PrincipalBossDirection](../../../../re/automation/InferenceGrid/Authoring/Independent/PrincipalBossDirection.py) returns an effective vector that already includes the source reversal.
-[SolidWorksProjection](../../../../re/automation/NativeAcceptance/SolidWorksProjection.py) applies the neutral `reversed` flag to the stored vector when it computes the effective direction.
+[PrincipalBossDirection](../../../../../re/automation/InferenceGrid/Authoring/Independent/PrincipalBossDirection.py) returns an effective vector that already includes the source reversal.
+[SolidWorksProjection](../../../../../re/automation/NativeAcceptance/SolidWorksProjection.py) applies the neutral `reversed` flag to the stored vector when it computes the effective direction.
 A reversed source can therefore be flipped twice if replay stores the effective vector and the neutral flag also records reversal.
 Source inspection confirmed the two sign operations. A synthetic process smoke check verified the refusal.
 
