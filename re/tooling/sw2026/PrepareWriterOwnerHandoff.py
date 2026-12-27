@@ -26,6 +26,7 @@ from PrepareWriterReopenInput import (
 )
 from EncoderRoundTrip.Artifacts import DOCUMENT_LIMIT
 from PrepareWriterMeasurementRequest import read_expectations
+from VerifyWriterWorkerCustody import verify_workers
 from ObserveEncoderRoundTrip import compare_observation, require
 from PackEncoderRoundTrip import PHASES, state_row
 from EncoderRoundTrip.Solidworks import prepare_generation_input
@@ -213,6 +214,7 @@ def prepare_handoff(reopen_input, reopen_input_sha256, candidate_reopen, expecta
         records["FinalControl"] = final
         pins["FinalControl"] = final_pin
     control_after_reopen = process_order(records)
+    worker_custody = verify_workers(records, pins, {**requests, "CandidateReopen": request})
     points, initial, edited = expected_profile(custody, expectations, expectations_sha256)
     checks = compare_states(records, points, initial, edited)
     report = {
@@ -222,6 +224,7 @@ def prepare_handoff(reopen_input, reopen_input_sha256, candidate_reopen, expecta
         "phase_inputs": phase_pin,
         "independent_expectations": {"path": str(expectations), "sha256": expectations_sha256},
         "observations": pins,
+        "worker_custody": worker_custody,
         "derivative": derivative,
         "distinct_owned_processes": len(lifetimes),
         "control_after_reopen": control_after_reopen,
