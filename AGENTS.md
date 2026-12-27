@@ -109,6 +109,13 @@ Maintained documentation lives in `Documentation/`. Follow
 [the publishing guide](Documentation/Publishing.md) for generated imports and GitHub wiki
 updates; generated docs must be reviewed and must not overwrite manual entries.
 
+## Licensing accuracy
+
+Verify license statements against the governing license and applicable
+third-party terms. Preserve required license notices and attribution. Resolve
+conflicting historical notices before changing them; do not infer third-party
+terms from the repository license alone.
+
 ## Repository workflow
 
 Agents MUST activate [standard-pr-practice](.agents/skills/standard-pr-practice/SKILL.md)

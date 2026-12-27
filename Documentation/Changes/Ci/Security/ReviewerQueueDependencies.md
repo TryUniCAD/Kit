@@ -8,16 +8,18 @@ could not read the app metadata for its CI and SAST checks.
 
 ## Development dependencies
 
-The [uv overrides](../../../../pyproject.toml) select Policy Sentry 0.17.0 for Checkov's
-Cloudsplaining dependency and wcmatch 13.x for Semgrep. Policy Sentry now reads IAM data
-with [meteorjson](https://github.com/trailofbits/meteorjson/blob/main/CHANGELOG.md).
+The [uv overrides](../../../../pyproject.toml) select wcmatch 13.x for Semgrep.
+Checkov's Cloudsplaining dependency uses the
+[vendored Policy Sentry fork](../../Dependencies/PolicySentryBackport.md), which reads IAM data
+with a strict standard-library decoder. It replaces the Policy Sentry 0.17.0 override
+that this change first used, because one environment cannot install both versions.
 The [lock](../../../../uv.lock) removes orjson and resolves wcmatch 13.0.1 with bracex 3.3.
 The seven-day release delay and the runtime dependencies stay in place.
 
-Both overrides exceed the parent packages' declared ranges. When updating the lock,
+The wcmatch override exceeds Semgrep's declared range. When updating the lock,
 run the existing Semgrep path check and the Checkov IAM fixture in the
 [queue workflow](../../../../.github/workflows/MergeQueue.yml). Keep the repository scans enabled.
-Remove each override when the parent accepts a compatible fixed release.
+Remove the override or the fork when its parent accepts a compatible fixed release.
 See [scanner dependency constraints](../../../Gotchas/Ci/Security/ScannerDependencyConstraints.md).
 
 ## Scorecard
@@ -35,7 +37,7 @@ against the [restricted app case](../../../Gotchas/Ci/Security/ScorecardSuiteMet
 
 ## Verification
 
-Pinned uv 0.12.5 verified the 205-package lock. A frozen Python 3.11.15 environment ran
+With the original 0.17.0 override, pinned uv 0.12.5 verified the 205-package lock. A frozen Python 3.11.15 environment ran
 Checkov 3.4.11 on two temporary Terraform policy documents. CKV_AWS_111 passed the single-object
 write and flagged the unrestricted write with no parsing errors. Semgrep 1.187.0 passed both
 the command-line and rule-level include and exclude checks.

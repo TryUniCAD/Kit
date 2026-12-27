@@ -298,6 +298,10 @@ try {
       "approved",
       "partial",
       "provider",
+      "category",
+      "event_category",
+      "malicious_category",
+      "http_failure",
       "authentication",
       "connection",
       "limited",
@@ -407,6 +411,49 @@ try {
       );
       assert.equal(usage.status, "completed");
       assert.equal(usage.attempts.length, 1);
+      if (
+        ["category", "event_category", "malicious_category"].includes(scenario)
+      ) {
+        const diagnostics = fs.readFileSync(
+          path.join(root, "ReviewOutput/Diagnostics.json"),
+          "utf8",
+        );
+        const retained =
+          JSON.stringify(report) + JSON.stringify(usage) + diagnostics;
+        assert.equal(retained.includes("fixture credential"), false);
+        assert.equal(usage.execution_status, "failed");
+        assert.equal(report.scope_matches, false);
+        assert.equal(
+          usage.failure_category,
+          scenario === "malicious_category" ? "unknown" : "model_unavailable",
+        );
+        assert.equal(
+          JSON.parse(diagnostics).events[
+            scenario === "malicious_category"
+              ? "failure_event_unknown"
+              : "failure_event_model_unavailable"
+          ],
+          1,
+        );
+      }
+
+      if (scenario === "http_failure") {
+        const diagnostics = fs.readFileSync(
+          path.join(root, "ReviewOutput/Diagnostics.json"),
+          "utf8",
+        );
+        assert.equal(
+          (
+            JSON.stringify(report) +
+            JSON.stringify(usage) +
+            diagnostics
+          ).includes("fixture credential"),
+          false,
+        );
+        assert.equal(usage.execution_status, "failed");
+        assert.equal(usage.failure_category, "unknown");
+        assert.equal(report.scope_matches, false);
+      }
       const diagnostics = JSON.parse(
         fs.readFileSync(path.join(root, "ReviewOutput/Diagnostics.json")),
       );
@@ -480,7 +527,10 @@ try {
         ),
       );
       if (diagnostics.events["turn.failed"]) {
-        assert.equal(diagnostics.events["turn.started"], 1);
+        assert.equal(
+          diagnostics.events["turn.started"],
+          scenario === "http_failure" ? 0 : 1,
+        );
         assert.equal(diagnostics.events["turn.failed"], 1);
         assert.equal(diagnostics.events["turn.completed"], 0);
         assert.equal(diagnostics.events.agent_messages, 0);
@@ -488,9 +538,12 @@ try {
         assert.equal(usage.usage_complete, false);
         assert.equal(
           usage.completion_reason,
-          { provider: "failed", service: "unavailable", denied: "access" }[
-            scenario
-          ] || scenario,
+          {
+            provider: "failed",
+            http_failure: "failed",
+            service: "unavailable",
+            denied: "access",
+          }[scenario] || scenario,
         );
       }
       assert.match(
@@ -498,6 +551,10 @@ try {
         {
           budget: /stopped before the assessment/,
           token: /stopped before the assessment/,
+          category: /model is unavailable/,
+          event_category: /failed before returning an assessment/,
+          malicious_category: /failed before returning an assessment/,
+          http_failure: /failed before returning an assessment/,
           provider: /failed before returning an assessment/,
           authentication: /could not sign in/,
           connection: /connection to the service/,
