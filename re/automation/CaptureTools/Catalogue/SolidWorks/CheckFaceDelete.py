@@ -8,13 +8,14 @@
 
 from math import sqrt
 
+from CaptureTools.Catalogue.SolidWorks.CheckControls import CheckControls
 from CaptureTools.Catalogue.SolidWorks.CheckCombine import CheckBody, Near, Vector
 
 
 def CheckFaceDelete(case, observed):
     mode=case["options"]["program"]["operation"]["mode"]
-    expected_option={"delete":0,"patch":1,"fill":2}[mode]
-    delete=mode=="delete"; patch=mode=="patch"
+    expected_option=case["parameters"]["face_option"]
+    delete=expected_option==0; patch=mode=="patch"; cut=delete and patch
     if observed["body_count"]!=(0 if delete else 1) or observed["surface_body_count"]!=(1 if delete else 0):
         raise ValueError("face delete body kind differs")
     if delete and (observed["volume_mm3"] is not None or observed["center_of_mass_mm"] is not None):
@@ -29,7 +30,7 @@ def CheckFaceDelete(case, observed):
             raise ValueError("written chamfer feature or parent is missing")
     owner=next(f for f in features if f["name"]=="RecipeFeature"); native=observed["face_delete"]
     result=observed["face_result"]
-    filled_with_default_readback=(mode=="fill" and native["options"]==0
+    filled_with_default_readback=(expected_option==2 and native["options"]==0
             and observed["body_count"]==1 and observed["surface_body_count"]==0
             and result["boundary_edge_count"]==0)
     if (owner["type"]!="DelFace" or ("PatchChamfer" if patch else "SeedFeature") not in owner["parents"]
@@ -48,13 +49,13 @@ def CheckFaceDelete(case, observed):
                 or not ((Vector(selected[0][0],[40,20,0]) and Vector(selected[0][1],[40,20,10]))
                      or (Vector(selected[0][1],[40,20,0]) and Vector(selected[0][0],[40,20,10])))):
             raise ValueError("patch source chamfer differs")
-    if (not Vector(result["bounds_mm"],[0,0,0,40,20,10]) or result["face_count"]!=(5 if delete else 6)
-            or result["edge_count"]!=12 or result["boundary_edge_count"]!=(4 if delete else 0)
-            or not Near(result["surface_area_mm2"],2000 if delete else 2800)):
+    if (not Vector(result["bounds_mm"],[0,0,0,40,20,10]) or result["face_count"]!=(5 if delete and not patch else 6)
+            or result["edge_count"]!=(15 if cut else 12) or result["boundary_edge_count"]!=(4 if delete else 0)
+            or not Near(result["surface_area_mm2"],2756 if cut else 2000 if delete else 2800)):
         raise ValueError("face delete topology or surface geometry differs")
-    normals=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,-1]] + ([] if delete else [[0,0,1]])
+    normals=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,-1]] + ([] if delete and not patch else [[0,0,1]])
     if len(result["face_normals"])!=len(normals) or any(sum(Vector(actual,n) for actual in result["face_normals"])!=1 for n in normals):
         raise ValueError("face delete result face orientation differs")
     if not delete and not CheckBody(result["solid"],None,[0,0,0,40,20,10],[20,10,5],8000):
         raise ValueError("face fill solid differs")
-    if observed["units_code"]!=5: raise ValueError("face delete display units differ")
+    CheckControls(case, observed)

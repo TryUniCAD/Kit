@@ -41,7 +41,8 @@ OPERATION_TYPES = {
 RECIPE_TYPES = {
     "boundary-cut": "NetBlendCut", "boundary-surface": "NetBlend", "surface-filled": "FillRefSurface",
     "copy-body": "MoveCopyBody", "delete-body": "DeleteBody", "split-body": "Split",
-    "curve-composite": "CompositeCurve", "curve-helix": "Helix", "curve-spiral": "Helix",
+    "curve-composite": "CompositeCurve", "curve-helix": "Helix", "curve-helix-revolution": "Helix",
+    "curve-spiral": "Helix",
     "curve-ref-points": "3DSplineCurve", "curve-xyz": "CurveInFile",
     "extrude-thin": "BossThin", "loft-boss": "Blend", "loft-cut": "BlendCut", "loft-surface": "BlendRefSurface",
     "pattern-circular": "CirPattern", "pattern-curve": "CurvePattern", "pattern-linear": "LPattern",

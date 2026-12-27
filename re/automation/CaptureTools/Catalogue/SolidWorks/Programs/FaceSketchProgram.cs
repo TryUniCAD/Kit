@@ -49,7 +49,7 @@ public sealed partial class SolidWorksCapture
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="FaceSketch"); var Seed=Tree.Single(Feature=>Feature.Name=="SeedFeature");
-        var Sketch=NativeCast<ISketch>(Owner.GetSpecificFeature2()); int RefType=0; var Face=Sketch.GetReferenceEntity(ref RefType) as IFace2;
+        var Sketch=NativeCast<ISketch>(Owner.GetSpecificFeature2()); int RefType=0; var Face=NativeAs<IFace2>(Sketch.GetReferenceEntity(ref RefType));
         Check(Face!=null,"Sketch support face missing"); var Surface=NativeCast<ISurface>(Face.GetSurface()); Check(Surface.IsPlane(),"Sketch support must be planar");
         var TransformValue=Sketch.ModelToSketchTransform;
         Reading["face_sketch"]=Row("fully_defined",Sketch.GetConstrainedStatus()==3,"is_3d",Sketch.Is3D(),"reference_type",RefType,

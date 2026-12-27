@@ -35,7 +35,7 @@ public sealed partial class SolidWorksCapture
             if(IsCurveProgram(Program)) { CurveBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsGuidedPatternProgram(Program)) { GuidedPatternBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsCutSweepProgram(Program)) { CutSweepBuild(Document); Rebuild(Document); return Document; }
-            if(IsThinSweepProgram(Program)) { ThinSweepBuild(Document); Rebuild(Document); return Document; }
+            if(IsThinSweepProgram(Program)) { ThinSweepBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsSurfaceSweepProgram(Program)) { SurfaceSweepBuild(Document); Rebuild(Document); return Document; }
             if(IsBossSweepProgram(Program)) { BossSweepBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsRevolveSurfaceProgram(Program)) { RevolveSurfaceBuild(Document); Rebuild(Document); return Document; }
@@ -47,7 +47,7 @@ public sealed partial class SolidWorksCapture
             if(IsConvertFaceEdgesProgram(Program)) { ConvertFaceEdgesBuild(Document); Rebuild(Document); return Document; }
             if(IsMassReferenceProgram(Program)) { MassReferenceBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsFaceSketchProgram(Program)) { FaceSketchBuild(Document); Rebuild(Document); return Document; }
-            if(IsSheetJogProgram(Program)) { SheetJogBuild(Document); Rebuild(Document); return Document; }
+            if(IsSheetJogProgram(Program)) { SheetJogBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsSheetSketchedBendProgram(Program)) { SheetSketchedBendBuild(Document); Rebuild(Document); return Document; }
             if(IsSheetBreakCornerProgram(Program)) { SheetBreakCornerBuild(Document,Program); Rebuild(Document); return Document; }
             if(IsSheetCrossBreakProgram(Program)) { SheetCrossBreakBuild(Document); Rebuild(Document); return Document; }
@@ -121,10 +121,11 @@ public sealed partial class SolidWorksCapture
         bool PartVisible=app.GetDocumentVisible(Part);
         bool Background=app.UserControlBackground;
         bool UserControl=app.UserControl;
-        var Frame=app.Frame() as IFrame;
+        var Frame=NativeAs<IFrame>(app.Frame());
         Check(Frame!=null,"Visible part operation requires a main application frame");
         bool KeepInvisible=Frame.KeepInvisible;
         int FrameState=app.FrameState;
+        var Hidden=OpenDocuments().Where(Open=>!Open.Visible).Select(Open=>Open.GetTitle()).ToArray();
         try {
             Frame.KeepInvisible=false;
             app.UserControlBackground=false;
@@ -138,6 +139,8 @@ public sealed partial class SolidWorksCapture
             try { app.DocumentVisible(PartVisible,Part); }
             finally {
                 try {
+                    // showing the application also shows documents opened while it was hidden, and one shown document keeps it from hiding again
+                    foreach(var Shown in OpenDocuments().Where(Open=>Open.Visible && Hidden.Contains(Open.GetTitle()))) Shown.Visible=false;
                     if(app.FrameState!=FrameState) app.FrameState=FrameState;
                     if(!ApplicationVisible && app.Visible) {
                         if(app.UserControl) app.UserControl=false;
@@ -266,6 +269,7 @@ public sealed partial class SolidWorksCapture
         Check(Profile.Select2(false,0),"Select typed extrusion profile");
         if(EndPlane!=null) Check(EndPlane.Select2(true,1),"Select live extrusion end reference");
         bool Single=EndKind!="two_direction", Merge=TextValue(Operation,"effect")=="join";
+        Check(!Operation.ContainsKey("merge_result") || NumberValue(Operation,"merge_result").Equals(1),"Joined extrusion is built merged");
         int StartCode=TextValue(Start,"kind")=="offset"?3:0;
         double FirstDepth=Millimetres(End,"depth1_mm"), SecondDepth=Millimetres(End,"depth2_mm");
         double Offset=Millimetres(Start,"offset_mm");

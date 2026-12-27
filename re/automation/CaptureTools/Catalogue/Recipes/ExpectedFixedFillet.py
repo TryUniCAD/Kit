@@ -11,11 +11,11 @@ from math import pi
 
 def ExpectedFixedFillet(case):
     method=case["options"]["program"]["operation"]["method"]
-    k=(5/6-pi/4)/(1-pi/4)
+    k=(5/6-pi/4)/(1-pi/4); radius=case["parameters"].get("radius_mm")
     if method=="asymmetric":
-        removed=8*(1-pi/4)*10; center=[40-2*k,20-4*k,5]
+        removed=4*radius*(1-pi/4)*10; center=[40-radius*k,20-4*k,5]
     elif method=="face":
-        removed=4*(1-pi/4)*40; center=[20,20-2*k,10-2*k]
+        removed=radius**2*(1-pi/4)*40; center=[20,20-radius*k,10-radius*k]
     elif method=="full-round":
         area=50-12.5*pi; removed=area*20
         center=[(50*37.5-12.5*pi*(35+20/(3*pi)))/area,10,5]

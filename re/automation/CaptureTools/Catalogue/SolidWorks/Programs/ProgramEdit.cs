@@ -20,6 +20,8 @@ public sealed partial class SolidWorksCapture
         var Extrude=Definition as IExtrudeFeatureData2;
         var Revolve=Definition as IRevolveFeatureData2;
         var Fillet=Definition as ISimpleFilletFeatureData2;
+        double Controlled=ControlValue(Definition,FieldPath);
+        if(!double.IsNaN(Controlled)) return Controlled;
         if(FieldPath=="face_chamfer.distance" && Fillet!=null) return Fillet.DefaultRadius*1000;
         if(FieldPath=="corner.distance" && Definition is IBreakCornerFeatureData) return ((IBreakCornerFeatureData)Definition).Distance*1000;
         if(FieldPath=="sheet.thickness") {
@@ -68,20 +70,20 @@ public sealed partial class SolidWorksCapture
         var Candidates=new List<IDimension>(); var Named=new List<IDimension>(); var Seen=new List<string>(); var Linked=new List<IDimension>();
         for(object Item=Owner.GetFirstDisplayDimension();Item!=null;Item=Owner.GetNextDisplayDimension(Item)) {
             var Display=(IDisplayDimension)Item; string Text=Display.IsLinked?Display.GetLinkedText():null;
-            Seen.Add(((IDimension)Display.GetDimension2(0)).Name+"/"+Display.IsLinked+"/"+Text);
+            Seen.Add(NativeCast<IDimension>(Display.GetDimension2(0)).Name+"/"+Display.IsLinked+"/"+Text);
             // linked values can come back qualified, so the shared name is matched as a prefix
             if(!Display.IsLinked || Text==null || !Text.StartsWith("SharedSketchLength")) continue;
-            Linked.Add((IDimension)Display.GetDimension2(0));
-            if(((IDimension)Display.GetDimension2(0)).Name==Parameter) Named.Add((IDimension)Display.GetDimension2(0));
-            var Annotation=Display.GetAnnotation() as IAnnotation;
+            Linked.Add(NativeCast<IDimension>(Display.GetDimension2(0)));
+            if(NativeCast<IDimension>(Display.GetDimension2(0)).Name==Parameter) Named.Add(NativeCast<IDimension>(Display.GetDimension2(0)));
+            var Annotation=NativeAs<IAnnotation>(Display.GetAnnotation());
             if(Annotation==null) continue;
             var Segments=Array(Annotation.GetAttachedEntities3()).Select(Value=>Value as ISketchSegment).Where(Value=>Value!=null).ToArray();
             if(Segments.Length!=1) continue;
-            var Line=Segments[0] as ISketchLine;
+            var Line=NativeAs<ISketchLine>(Segments[0]);
             if(Line==null) continue;
             var Start=Line.IGetStartPoint2(); var End=Line.IGetEndPoint2();
             if((Math.Abs(Start.X)<1e-8 && Math.Abs(Start.Y)<1e-8) || (Math.Abs(End.X)<1e-8 && Math.Abs(End.Y)<1e-8))
-                Candidates.Add((IDimension)Display.GetDimension2(0));
+                Candidates.Add(NativeCast<IDimension>(Display.GetDimension2(0)));
         }
         if(Candidates.Count!=1 && Named.Count==1) return Named[0];
         // SOLIDWORKS renames linked dimensions to their shared name and either one drives the one shared value
@@ -92,7 +94,7 @@ public sealed partial class SolidWorksCapture
 
     void ProgramEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
-        if(IsFixedChamferProgram(Program)) { FixedChamferEdit(Document,Program,Parameter,Value); return; }
+        if(IsControlProgram(Program) || AddedControl(Program,Parameter)!=null) { ControlEdit(Document,Program,Parameter,Value); return; }
         if(IsFeatureInsertProgram(Program)) { FeatureInsertEdit(Document,Program,Parameter,Value); return; }
         if(IsBossSweepProgram(Program)) { BossSweepEdit(Document,Parameter,Value); return; }
         if(IsThickenSurfaceProgram(Program)) { ThickenSurfaceEdit(Document,Parameter,Value); return; }
