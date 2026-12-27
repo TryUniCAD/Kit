@@ -13,3 +13,5 @@ Thirteen isolated synthetic Python processes exercised a depth of 0.00625 m and 
 A new freeze includes the path reader in its gate inventory. Qualification explicitly requires that module and rechecks frozen inputs before reading control receipts. Missing or changed module pins were rejected in a synthetic gate exercise.
 
 A separate process exercised the real SDK archive node, runtime class, native row and scalar readers using an artificial graph, disabled file entry points and a local assertion helper. It accepted one valid scalar and rejected 15 mismatches. This establishes behavior on constructed nodes only.
+
+The [compiled walker](CompiledDepthWalker.md) now reuses the reviewed selectors across observations and checks the end of the scalar span before indexing the stream.

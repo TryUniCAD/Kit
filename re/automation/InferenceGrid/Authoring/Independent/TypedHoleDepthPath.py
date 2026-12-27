@@ -32,27 +32,39 @@ def ModelDepthPath(model):
     return RequireDepthPath(paths["depth_m"])
 
 
-def ResolveDepthPath(root, path, read_node, read_rows):
+def CompileDepthPath(path):
+    """Lower the reviewed descriptor into a walker with immutable selectors."""
     path = RequireDepthPath(path)
-    spec = path["root"]
-    owners = [read_node(root, spec["record_class"], spec["schema"])]
-    for step in path["steps"]:
-        parent = owners[-1]
-        value = parent.FieldsValue.get(step["field"])
-        if "row_field" in step:
-            rows = read_rows(value)
-            if len(rows) != 1:
-                raise ValueError("blind sketch-hole depth does not own one display handle")
-            value = rows[0].get(step["row_field"])
-        child = read_node(value, step["record_class"], step["schema"])
-        if not parent.StartOffset < child.StartOffset < child.EndOffset <= parent.EndOffset:
-            raise ValueError("sketch-hole depth ownership escapes its typed local end record")
-        if any(child.FieldsValue.get(field) is not None for field in step.get("null_fields", ())):
-            raise ValueError("blind sketch-hole depth handle is outside the local branch")
-        owners.append(child)
-    scalar = path["scalar"]
-    branch = scalar["branch"]
-    value = owners[-1].FieldsValue.get(branch["field"])
-    if type(value) is not int or value != branch["value"]:
-        raise ValueError("alternate sketch-hole depth parameter branch")
-    return owners, owners[-1].FieldsValue.get(scalar["field"])
+    root_class = path["root"]["record_class"]
+    root_schema = path["root"]["schema"]
+    steps = tuple(
+        (step["field"], step.get("row_field"), step["record_class"], step["schema"],
+         tuple(step.get("null_fields", ())))
+        for step in path["steps"]
+    )
+    scalar_field = path["scalar"]["field"]
+    branch_field = path["scalar"]["branch"]["field"]
+    branch_value = path["scalar"]["branch"]["value"]
+
+    def resolve(root, read_node, read_rows):
+        owners = [read_node(root, root_class, root_schema)]
+        for field, row_field, record_class, schema, null_fields in steps:
+            parent = owners[-1]
+            value = parent.FieldsValue.get(field)
+            if row_field is not None:
+                rows = read_rows(value)
+                if len(rows) != 1:
+                    raise ValueError("blind sketch-hole depth does not own one display handle")
+                value = rows[0].get(row_field)
+            child = read_node(value, record_class, schema)
+            if not parent.StartOffset < child.StartOffset < child.EndOffset <= parent.EndOffset:
+                raise ValueError("sketch-hole depth ownership escapes its typed local end record")
+            if any(child.FieldsValue.get(field) is not None for field in null_fields):
+                raise ValueError("blind sketch-hole depth handle is outside the local branch")
+            owners.append(child)
+        value = owners[-1].FieldsValue.get(branch_field)
+        if type(value) is not int or value != branch_value:
+            raise ValueError("alternate sketch-hole depth parameter branch")
+        return owners, owners[-1].FieldsValue.get(scalar_field)
+
+    return resolve
