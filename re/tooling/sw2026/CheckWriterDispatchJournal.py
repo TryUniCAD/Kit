@@ -246,6 +246,25 @@ def smoke(case):
         assert [p.name for p in (output / "DispatchJournal").iterdir()] == ["01-Started.json"]
     print("wrong record digest, altered log and altered start refused completion", flush=True)
 
+    for change_at in (2, 6):
+        prior = []
+        def change_prior_log(role, request, target):
+            result = checked_adapter(role, request, target)
+            prior.append(target / "Worker.log")
+            if len(prior) == change_at:
+                prior[0].write_bytes(b"later callback replaced the log")
+            return result
+        output = case / f"ChangedAt{change_at}"
+        try:
+            run_sequence(phases, phase_hash, output, change_prior_log, journal=True)
+        except ValueError as error:
+            assert "worker log" in str(error), error
+        else:
+            raise AssertionError("changed earlier log accepted")
+        assert len(prior) == change_at
+        assert not (output / "DispatchJournal" / "SequenceCompleted.json").exists()
+    print("earlier worker log replacement at dispatch two and six refused completion", flush=True)
+
     fresh_output = case / "Fresh"
     result = run_sequence(phases, phase_hash, fresh_output, checked_adapter, journal=True)
     attempt_id = verify_complete(fresh_output, result)
