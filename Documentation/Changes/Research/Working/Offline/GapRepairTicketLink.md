@@ -9,8 +9,10 @@ system, starts no dispatcher and closes no gap.
 - `export` writes an isolated repair folder for one gap fingerprint, holding the
   plan, its capture receipts, the allowed native archives and the ticket. The
   original registry is not changed. Repeating it returns the same binding.
-- It refuses reserved, untracked or changed sources, a held or closed gap, a
+- It refuses reserved, unproven or changed sources, a held or closed gap, a
   different reader pin, and archives outside the gap's sources.
+- A part that the configured intake pinned counts as a proven source, as a tracked
+  file does. See [pinned intake sources](PinnedIntakeRepairSources.md).
 - A ranking may record source paths from another checkout. They are matched to the
   same tracked path here, and the file hash must still agree.
 - `collect` reports `repair_pending`, `repair_failed`, `repair_exhausted` or

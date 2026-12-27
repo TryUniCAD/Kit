@@ -6,12 +6,13 @@ from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import time
 
-from CheckGapRepairLink import RECIPE, fixture, link_argv, progress, progress_argv
+from CheckGapRepairLink import RECIPE, fixture, link_argv, listing, progress, progress_argv
 from GapModelRepair import charge_recipe, dispatch, settings
 from GapProgress import AUTOMATION, atomic, hash_file, read
 from Processes import process_start, start_process, stop_orphan
@@ -107,7 +108,7 @@ def template(home, reader_root):
 
 
 class Case:
-    def __init__(self, args, name, mode, budget=20, timeout=600):
+    def __init__(self, args, name, mode, budget=20, timeout=600, intake=None):
         self.home, self.mode = args.output / name, mode
         self.home.mkdir()
         reader, owner = self.home / 'reader', self.home / 'owner'
@@ -124,7 +125,8 @@ class Case:
         Publish(receipt, dict(read(receipt), archives=archives))
         Publish(self.settings, dict(output=str(self.registry), reader=str(reader), reader_revision=revision))
         Publish(self.registry / 'Summary.json', dict(revision=git(owner, 'rev-parse', 'HEAD'), state='drained'))
-        self.gap, self.job = progress(self.home / 'gap', revision, pin, source)
+        self.gap, self.job = progress(self.home / 'gap', revision, pin, source, intake=intake)
+        self.pin = pin
         self.store, self.starts = self.gap.parent / 'store', self.home / 'starts.txt'
         self.target = self.store / 'gap-repairs' / self.job[:24]
         prices, reserved = self.home / 'prices.json', self.home / 'reserved.json'
@@ -284,6 +286,40 @@ def stopped(args):
     return 'a stop marker ends the dispatcher and the model below it before the pass reports'
 
 
+def failed_proof(args):
+    case = Case(args, 'failed_proof', 'hang')
+    names = Path(case.policy['reserved'])
+    with ThreadPoolExecutor(1) as pool:
+        step = pool.submit(case.step)
+        until(lambda: case.count() == 1, 'the fake model did not start')
+        model = int(case.starts.read_text().split()[1])
+        Publish(names, [None])
+        try:
+            report, row = step.result(timeout=25)
+        finally:
+            Publish(names, [RECIPE])
+    require(process_start(model, live=True) is None and row['status'] == 'held' and 'invalid reserved list' in row['reason'], json.dumps(report))
+    require(case.step()[1]['status'] == 'not_eligible' and case.count() == 1, 'the held repair restarted on a reserved part')
+    return 'a failed export stops the running model without a grace period and a later reservation prevents redispatch'
+
+
+def withdrawn(args):
+    case = Case(args, 'withdrawn', 'hang')
+    names = Path(case.policy['reserved'])
+    with ThreadPoolExecutor(1) as pool:
+        step = pool.submit(case.step)
+        until(lambda: case.count() == 1, 'the fake model did not start')
+        model = int(case.starts.read_text().split()[1])
+        Publish(names, ['parabola-focus-7', 'another-recipe'])
+        time.sleep(15)
+        require(process_start(model, live=True), 'an unrelated reservation ended the repair')
+        Publish(names, ['parabola-focus-7', RECIPE])
+        report, row = step.result(timeout=120)
+    require(process_start(model, live=True) is None and row['status'] == 'held' and 'reserved source' in row['reason'], json.dumps(report))
+    require(case.step()[1]['status'] == 'not_eligible' and case.count() == 1, 'a reserved ticket was sent again')
+    return 'a source reserved during a repair ends the model, and its ticket is not sent again'
+
+
 def shared(args):
     case = Case(args, 'shared', 'reject')
     repairs = case.registry / 'Repairs'
@@ -350,12 +386,80 @@ def blocked(args):
     binding = json.loads(run(link_argv(case.settings, case.policy['repo'], case.gap, case.job, 'export')))
     usage.write_text('blocks every usage record')
     dispatch(settings(case.config), binding, 1,
-             case.gap.parent / 'stop.json', case.home / 'dispatch.log')
+             case.gap.parent / 'stop.json', case.home / 'dispatch.log', lambda: None)
     verified, = (case.target / 'Repairs/Attempts').glob('*/Verified.json')
     require(read(verified)['reader_changed'] and case.count() == 1, 'a failed usage record lost the repair')
     usage.unlink()
     require(case.step()[1]['status'] == 'repair_proposed_replay_needed' and case.count() == 1, 'a failed usage record repeated the repair')
     return 'reserved recipes and the recipe limit are refused; a failed usage record neither loses nor repeats a repair'
+
+
+def missing_tools(args):
+    case = Case(args, 'missing_tools', 'success', intake='ordinary.SLDPRT')
+    receipt = case.registry / 'Captures' / RECIPE / 'structure.json'
+    original = read(receipt)
+    legacy = dict(original)
+    del legacy['capture_tools']
+    for name in ('A01', 'Z99'):
+        Publish(case.registry / 'Plans' / (name + '.json'),
+                dict(recipe=name, kind='structure', cases=dict(structure=dict(recipe=name))))
+        Publish(case.registry / 'Captures' / name / 'structure.json', legacy)
+    Publish(receipt, legacy)
+    report, row = case.step()
+    require(row['status'] == 'not_eligible' and 'without recorded capture tools' in row['reason'] and case.count() == 0, json.dumps(report))
+    Publish(receipt, original)
+    report, row = case.step()
+    require(row['status'] == 'repair_proposed_replay_needed' and case.count() == 1 and not report['refusals'], json.dumps(report))
+    return 'legacy matches on both sides of the unique complete recipe do not block dispatch, but alone remain ineligible'
+
+
+def manifest_release(args):
+    case = Case(args, 'manifest_release', 'success', intake='ordinary.SLDPRT')
+    # Change only a private corpus manifest, leaving the real holdout roster untouched.
+    clone = case.home / 'link'
+    git(case.home, 'clone', '--quiet', '--shared', '--no-checkout', '--', AUTOMATION.parents[1], clone)
+    local = clone / 're/automation'
+    for pattern in ('*.py', 'FailureRecovery/Schema.sql', 'CaptureTools/Catalogue/Recipes/*.json'):
+        for source in AUTOMATION.rglob(pattern):
+            target = local / source.relative_to(AUTOMATION)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+    manifest = local / 'Corpus.json'
+    roster = read(AUTOMATION / 'Corpus.json')
+    held = dict(path='fixture.SLDPRT', sha256=case.pin, split='holdout')
+    Publish(manifest, dict(roster, assets=[*roster['assets'], held]))
+    argv = case.argv()
+    argv[argv.index(str(HERE / 'GapModelRepair.py'))] = str(local / HERE.relative_to(AUTOMATION) / 'GapModelRepair.py')
+    for _ in range(2):
+        report = json.loads(run(argv))
+        require(len(report['refusals']) == 1 and 'reserved source' in report['gaps'][0]['reason'] and case.count() == 0, json.dumps(report))
+    Publish(manifest, roster)
+    report = json.loads(run(argv))
+    require(report['gaps'][0]['status'] == 'repair_proposed_replay_needed' and case.count() == 1 and not report['refusals'], json.dumps(report))
+    return 'a manifest-only release expires the cached refusal and dispatches once'
+
+
+def intake(args):
+    case = Case(args, 'intake', 'success', intake='canary.SLDPRT')
+    for _ in range(2):
+        report, row = case.step()
+        require(row['status'] == 'not_eligible' and 'reserved source' in row['reason'] and len(report['refusals']) == 1 and case.count() == 0, json.dumps(report))
+    listing(case.gap.parent, {'Operator/private-part.SLDPRT': case.pin})
+    ranked, shared = (case.gap.parent / 'intake' / place / 'Parts' / (case.pin + '.SLDPRT') for place in ('Reads-fixture', '.'))
+    receipt = case.registry / 'Captures' / RECIPE / 'structure.json'
+    # Each fault is repaired without a change to the ranking or a listing, so the next reason shows that the link was asked again.
+    for path, damage, refusal, kept in ((shared, b' ', 'differ from the intake hash', 0), (ranked, b' ', 'source hash changed', 0),
+                                        (shared, None, 'cannot find|No such file', 0), (receipt, None, 'exactly one recorded recipe', 1)):
+        raw = path.read_bytes()
+        path.write_bytes(raw + damage) if damage else path.unlink()
+        for _ in range(1 + kept):
+            report, row = case.step()
+            require(row['status'] == 'not_eligible' and re.search(refusal, row['reason']) and len(report['refusals']) == kept and case.count() == 0,
+                    f'{refusal}: {json.dumps(report)}')
+        path.write_bytes(raw)
+    report, row = case.step()
+    require(row['status'] == 'repair_proposed_replay_needed' and case.count() == 1 and not report['refusals'], json.dumps(report))
+    return 'a pinned intake source reaches the dispatcher once a reserved name, damaged or missing copies and a missing receipt are repaired'
 
 
 @contextmanager
@@ -414,7 +518,7 @@ def supervised(args):
 
 
 CASES = dict(success=success, supervised=supervised, unavailable=unavailable, rejected=rejected, killed=interrupted, blocked=blocked,
-             timeout=timeout, silent=silent, budget=budget, stopped=stopped, shared=shared)
+             timeout=timeout, silent=silent, budget=budget, intake=intake, missing_tools=missing_tools, manifest_release=manifest_release, stopped=stopped, withdrawn=withdrawn, failed_proof=failed_proof, shared=shared)
 
 
 def main():
