@@ -7,6 +7,7 @@ from math import (
 )
 from struct import unpack_from as UnpackFrom
 
+from convert.adapters.solidworks.Container.Format import KSerializedStringMarker
 from interchange.geometry.Models.GeometryCurves import LineGeometry
 
 
@@ -27,9 +28,10 @@ def AngleCode(DataValue: bytes, EndOffset: int) -> int | None:
         BodyStart += 2
     else:
         return None
-    if BodyStart + 6 > EndOffset or DataValue[
-        BodyStart + 2 : BodyStart + 5
-    ] != bytes.fromhex("fffeff"):
+    if (
+        BodyStart + 6 > EndOffset
+        or DataValue[BodyStart + 2 : BodyStart + 5] != KSerializedStringMarker
+    ):
         return None
     Scalar = BodyStart + 6 + 2 * DataValue[BodyStart + 5] + 22
     if Scalar + 77 > EndOffset or DataValue[Scalar - 6 : Scalar] != bytes.fromhex(

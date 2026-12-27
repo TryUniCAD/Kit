@@ -9,6 +9,7 @@
 from dataclasses import replace as Replace
 from math import isclose as IsClose
 
+from convert.adapters.solidworks.Container.Format import KResolvedFeaturesStream
 from convert.adapters.solidworks.Archive.Maps.MapSnapshot import MapSnapshot
 from convert.adapters.solidworks.Container.Archive import ArchiveError
 from convert.adapters.solidworks.Container.Container import SldprtArchive
@@ -193,7 +194,7 @@ def BindHole(
     Model: NativeModel, Archive: SldprtArchive, Resolved: bytes, StreamName: str
 ) -> NativeModel:
     if (
-        StreamName != "Contents/Config-0-ResolvedFeatures"
+        StreamName != KResolvedFeaturesStream
         or Model.linear_display is None
         or Model.linear_display.UnitName not in {"mm", "in"}
         or not any(ItemValue.kind == "hole" for ItemValue in Model.operations)

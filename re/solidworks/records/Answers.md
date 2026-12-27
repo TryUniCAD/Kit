@@ -246,8 +246,8 @@ signatures is removed. Status: confirmed, 184 of 184 real files.**
 | signatures | `0x3cf5b3e0`    | `0x567be0`                          | 12000 bytes | three `u32`, **big-endian**   |
 
 Both have exactly **1000** entries and the arrays are parallel: entry `i` of the id array pairs
-with entry `i` of the signature array. The initialiser `FUN_3cc4e200` (decompiled in
-`out/SldmfcuSigtableRefs.txt`, the only function that references either array) walks them once and
+with entry `i` of the signature array. The initialiser `FUN_3cc4e200` (documented in
+`../../data/Serialization/SldmfcuSigtableRefs.txt`, the only function that references either array) walks them once and
 builds a red-black-tree map keyed by the id:
 
 ```c

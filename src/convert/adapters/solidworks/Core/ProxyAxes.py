@@ -2,6 +2,7 @@ from collections.abc import Mapping, Sequence
 from math import isfinite as Finite
 from struct import unpack_from as ReadFields
 
+from convert.adapters.solidworks.Container.Format import KSerializedStringMarker
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker
 
 # the same six doubles describe an axis across inline and reused wrapper declarations
@@ -36,7 +37,7 @@ def ProxyAxes(
         RawData = Marker.data
         Inline = Marker.offset + 37 == Index
         After = 37 + len(KDeclaration) if Inline else 39
-        Label = RawData.find(bytes.fromhex("fffeff"), 37)
+        Label = RawData.find(KSerializedStringMarker, 37)
         if Label < After + 187:
             continue
         if not IsAxisLayout(StreamData, Marker, Inline, After, Label, EndIndex):
