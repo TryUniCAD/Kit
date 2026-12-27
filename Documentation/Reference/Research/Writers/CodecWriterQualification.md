@@ -166,6 +166,29 @@ reopen request. To check a fresh control after that reopen, supply
 The resulting handoff retains the original control too.
 The [round-trip packer input note](../../../Gotchas/Research/Writers/RoundTripPackerRequiresMeasureRun.md) describes the separate packaging requirements.
 
+## Verify two independent rebuilds offline
+
+After the six-observation handoff, run the [rebuild verifier](../../../../re/tooling/sw2026/VerifyWriterRebuilds.py)
+in the trusted Windows checkout. Keep the owner bundle, phase inputs, independent
+expectations and all observation and worker custody files at their recorded paths.
+Supply the independently retained SHA-256 of `OwnerHandoff.json` and a fresh output
+directory with an existing parent outside those inputs and the source tree.
+
+```powershell
+python -B re/tooling/sw2026/VerifyWriterRebuilds.py `
+  --handoff OwnerHandoff/OwnerHandoff.json --handoff-sha256 $HandoffSha256 `
+  --output RebuildEvidence
+```
+
+The verifier requires the final control after the reopen. It rechecks the phase
+requests, observation and worker custody pins and regenerates the candidate in two
+fresh Python processes under the existing generation guard. Each build must match
+the measured candidate and preparation manifest byte for byte, including its
+neutral digest, exact native locator and epoch. The output retains both build
+directories and `RebuildEvidence.json`; a mismatch publishes no output directory.
+This verifies one packing prerequisite only. It creates no measurement receipt and
+leaves native write verification pending.
+
 ## Assemble a request offline
 
 Use the opt-in builder to prepare a public `.sldprt` request for `codec-patch`.
