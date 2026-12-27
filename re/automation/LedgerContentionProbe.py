@@ -64,7 +64,13 @@ def run(root, directory, seconds, expected):
 def commit_child(root, directory):
     sys.path.insert(0, str(root / 're/automation'))
     from Ledger import Ledger
-    with Ledger(directory / 'Store') as ledger:
+    from SqliteControl import LOCK_WAIT_SECONDS
+    from unittest.mock import patch
+
+    # advance the transaction age without holding the test reader for ninety seconds
+    clock = time.monotonic
+    age = 0
+    with patch.object(time, 'monotonic', lambda: clock() + age), Ledger(directory / 'Store') as ledger:
         ledger.event(None, 'contention_commit_probe', {'once': True})
         (directory / 'Ready').touch()
         until = time.monotonic() + 100
@@ -72,6 +78,7 @@ def commit_child(root, directory):
             if time.monotonic() > until:
                 raise TimeoutError('commit peer was not released')
             time.sleep(.02)
+        age = LOCK_WAIT_SECONDS + 1
 
 
 # an independent reader must delay a genuine ledger commit without losing its mutation
@@ -96,7 +103,8 @@ def check_commit(root, directory, seconds):
         reader.close()
         stdout, stderr = child.communicate(timeout=110)
         assert child.returncode == 0, stderr
-        assert 'controller_sqlite_busy' in stderr and 'COMMIT' in stderr, stderr
+        events = [json.loads(line) for line in stderr.splitlines() if 'controller_sqlite_busy' in line]
+        assert any(event['statement'] == 'COMMIT' and not event['exhausted'] for event in events), stderr
         with sqlite3.connect(store / 'ledger.sqlite3') as database:
             assert database.execute("SELECT COUNT(*) FROM events WHERE action='contention_commit_probe'").fetchone()[0] == 1
         database.close()
