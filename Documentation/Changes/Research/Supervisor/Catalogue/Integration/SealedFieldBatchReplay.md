@@ -13,3 +13,9 @@ collision, learning and diameter workers. Other registered workers use the indep
 Recipe comparisons remove the switch prefix while ownership keeps the exact slot.
 
 A separate synthetic process run replayed six validation saves and matched six training saves through the registered switch worker. It rejected an out-of-domain code, an unsealed report, changed source bytes, withdrawn exposure and a changed frozen receipt. This checks switch dispatch only. Other registered routes still need their own evidence.
+
+## Publication
+
+Use an existing writable SQLite exposure store and an unused report path on a filesystem that supports hard links. The command needs a brief writer reservation at publication, without changing ledger rows. Keep report paths separate from SQLite files and their companions. See [withdrawal during publication](../../../../../Gotchas/Research/Workers/FieldBatchPublication.md).
+
+Eighteen synthetic Windows process scenarios exercised publication, including withdrawal during rechecks, a competing publisher and reserved companion paths. This does not establish power-loss durability or freshness after publication.

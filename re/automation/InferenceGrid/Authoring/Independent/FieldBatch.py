@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Expand a pinned supervised field roster over its complete retained training set."""
-import argparse,base64,json,sqlite3,subprocess,sys
+import argparse,base64,json,os,sqlite3,subprocess,sys,tempfile
 from contextlib import closing,ExitStack
 from hashlib import sha256
 from pathlib import Path
@@ -16,6 +16,17 @@ def pinned(path,expected):
     raw=ReadBytes(path)
     Require(sha256(raw).hexdigest()==expected,"changed "+str(path))
     return json.loads(raw)
+
+def output_path(output,path):
+    output=output.parent.resolve(strict=True)/output.name
+    name=output.name
+    if os.name=="nt":
+        name=name.split(":",1)[0].rstrip(" .")
+    reserved={os.path.normcase(path.name+suffix) for suffix in ("","-journal","-wal","-shm")}
+    Require(not (os.path.normcase(name) in reserved and output.parent.samefile(path.parent)),
+            "output is reserved for the exposure store")
+    Require(not os.path.lexists(output),"occupied output")
+    return output
 
 def stop(p):
     p.stdin.close()
@@ -158,19 +169,34 @@ def run(args,db):
         Require(found,"missing supervised anchor")
         Clean(root,item["revision"])
         print(slot,len(results),len(held),flush=True)
-    Require(ReadBytes(guard)==frozen and Candidates(json.loads(frozen),None)[2]==pins
-            and Candidates(pinned(snapshot,validation["snapshot_sha256"]),None)[2]==proofpins
-            and pinned(args.coverage,args.coverage_sha256)==coverage
-            and pinned(args.validation,coverage["validation_sha256"])==validation,"changed evidence")
     CheckFrozen(record)
-    for slot in slots:
-        Require(LoadProof(db,baseline,slot)==record,"withdrawn qualification")
-        CheckQualification(db,validation,slot)
-    for worker,owner,tokens in owners:CheckOwners(db,worker,[(owner,tokens)])
     Clean(ROOT,args.revision)
     summary=dict(revision=args.revision,coverage_sha256=args.coverage_sha256,baseline=baseline,build=build,
         matched=results,held=held,unqualified=coverage["unqualified"],portable_complete=False,native_acceptance="not_established")
-    with args.output.open("x",encoding="utf-8") as f:json.dump(summary,f,sort_keys=True,allow_nan=False)
+    with tempfile.TemporaryDirectory(prefix=".field-batch-",dir=args.output.parent) as directory:
+        staged=Path(directory)/"report.partial"
+        with staged.open("x",encoding="utf-8") as f:json.dump(summary,f,sort_keys=True,allow_nan=False)
+        Require(ReadBytes(guard)==frozen and Candidates(json.loads(frozen),None)[2]==pins
+                and Candidates(pinned(snapshot,validation["snapshot_sha256"]),None)[2]==proofpins
+                and pinned(args.coverage,args.coverage_sha256)==coverage
+                and pinned(args.validation,coverage["validation_sha256"])==validation,"changed evidence")
+        # Recheck under a WAL snapshot so the owner scans do not reserve the writer.
+        version=db.execute("PRAGMA data_version").fetchone()
+        db.execute("BEGIN")
+        try:
+            for slot in slots:
+                Require(LoadProof(db,baseline,slot)==record,"withdrawn qualification")
+                CheckQualification(db,validation,slot)
+            for worker,owner,tokens in owners:CheckOwners(db,worker,[(owner,tokens)])
+        finally:
+            db.execute("ROLLBACK")
+        # A writer cannot commit between confirming the snapshot and publishing the closed file.
+        db.execute("BEGIN IMMEDIATE")
+        try:
+            Require(db.execute("PRAGMA data_version").fetchone()==version,"exposure store changed during publication")
+            os.link(staged,args.output)
+        finally:
+            db.execute("ROLLBACK")
     return 3 if held or coverage["unqualified"] else 0
 
 if __name__=="__main__":
@@ -181,6 +207,7 @@ if __name__=="__main__":
     args=parser.parse_args()
     Clean(ROOT,args.revision)
     path=args.store.resolve(strict=True)/"Exposure.sqlite3"
-    Require(path.resolve(strict=True)==path and not args.output.exists(),"invalid store or occupied output")
-    with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,isolation_level=None)) as db:
+    Require(path.resolve(strict=True)==path,"invalid store")
+    args.output=output_path(args.output,path)
+    with closing(sqlite3.connect(path.as_uri()+"?mode=rw",uri=True,isolation_level=None)) as db:
         sys.exit(run(args,db))
