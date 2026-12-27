@@ -13,31 +13,30 @@ Each new feature should require less handwritten code.
 
 The [workflow diagram](SolidWorksAutomation.mmd) shows the complete process.
 
-## Status on 26 December 2026
+## Status on 27 December 2026
 
-This section is a dated snapshot. The [step register](AutomationSteps.md) records the status of individual steps.
+**Next milestone — validate a second feature family on unseen cases and retry the original files.**
+Ten of seventeen roadmap milestones have evidence. That count tracks delivery steps.
+It does not measure how much of a part Kit can convert.
 
-The complete process has not run from start to finish.
-No result has native SOLIDWORKS acceptance.
+At the 26 December 23:58 UTC handoff the Windows supervisor tracked **33 parts**.
+It had completed **52 investigations** and was waiting for evidence on **27**.
+Twenty of those stopped on the same body record, `moCompSolidBody_c` schema 1.
+A completed investigation can explain a failure while the file remains unresolved.
 
-| Part of the plan | Evidence | Missing |
+| Stage | Evidence at handoff | Work remaining |
 | --- | --- | --- |
-| Run unattended on Windows | A scheduled task runs the offline gap supervisor. It started again without help after a computer restart on 25 December. | A run that crosses all stages |
-| Rank gaps in unseen parts | The supervisor ranks gaps from an intake folder. It holds 60 gaps from 32 exposed training parts. | An unseen part |
-| Design and queue experiments | A worker designs experiments for waiting gaps, and the registry can capture them. The checks pass. | Deployment. The path is not enabled. |
-| Capture measurements | 203 recipes ran and none is held. | Captures that the waiting gaps ask for |
-| Learn rules | 70 recipes passed scoped learning checks. | Three partial recipes, and general rules for most features |
-| Use models | The capture pipeline diagnoses and repairs failures with models. A link sends gaps through the same dispatcher within a call budget and records level, calls and cost. | Deployment of the link and the records, and a level 3 route |
-| Generate reader changes | A tool turns a proven rule into a checked reader patch. | It accepts one rule, which the reader already has |
-| Generate writer changes | None | Write rules, constructors and acceptance |
-| Validate on unseen cases | Projected-curve parent links passed on four reserved designs, after an earlier reserved test failed. | A second feature family, and a retry of an original unseen part |
-| Prove part conversion | None | Reader and writer acceptance |
-| Demonstrate the complete process | None | All items above |
+| Intake and scheduling | The scheduled operator ran 18 offline investigations in three windows. Restart recovery and selection are live. | Demonstrate the full sequence across a restart. |
+| Experiments | The supervisor designs and queues experiments. The shared capture owner has separate controls. | Route a real request through capture and return. Keep reserved cases separate from training. |
+| Registry | Of 203 recipes, 72 qualified for scoped learning, 129 reached structural reading and 2 reached capture only. Zero remained partial. | Generalize the rules and check references as well as numbers. |
+| Model repairs | One Terra call settled. The proposed repair made no change and earned no credit. Two calls remain reserved for an interrupted attempt. | Reconcile the reservation. Cost estimates use reference rates. Actual billing is unknown. |
+| Reader | Two reviewed bindings passed synthetic application and withdrawal checks. The P03 training read responded to a changed rule store. | Deploy the integrated reader and demonstrate a real improvement on identical original bytes. |
+| Independent checks | Four reserved projected-curve designs passed earlier. The new direction check covers six signed axes at two depths in simulation. | Verify a private cohort with real measurements and rerun regressions. |
+| Writer | Research tools prepare inputs and compare an edited part, a fresh reopen and an optional final control. The handoff passed synthetic checks. | Generate the full supported part from proven rules and measure real edits and reopens in SOLIDWORKS. |
 
-The registry outcomes are 70 learned, 128 read, 3 partial, none held and 2 captured for study.
-These outcomes measure different depths. Do not add them to report a percentage of automation or conversion.
-
-`sk-linear-pattern` waits for #801. `surface-planar` needs a check that compares references. The reader does not list all parents of `surface-cut`.
+The diagram labels installed steps **live** and capabilities checked in research pull requests **built**.
+**Partial** marks a missing connection or limited coverage. **Open** requires further proof.
+No complete part conversion has earned native acceptance. See the [step register](AutomationSteps.md) for individual steps.
 
 ### Differences between the plan and current practice
 
@@ -48,9 +47,9 @@ These outcomes measure different depths. Do not add them to report a percentage 
 
 ### Delivery
 
-The automation is not on `main`. These pull requests contain it.
+Use these pull requests to locate work. Check each current head and its dependencies before release.
 
-| Content | Pull requests, in merge order |
+| Content | Delivery references |
 | --- | --- |
 | Research automation and capture pipeline | #766 to #772, #600, #773 to #776, #749 |
 | Pattern relation check | #801, after #749 |
@@ -59,6 +58,15 @@ The automation is not on `main`. These pull requests contain it.
 | Experiment design, model link and rule to reader patch | #791, #795, #793, after the gap supervisor |
 | Reader changes | #764, #612, #751, #787, #797, #802, #799, #804, #806 and separately #756 |
 | Capture process identity | #755 |
+| Gap repair, accounting and recovery | #812, #815, #816, #818 to #820, #823, #825, #831, #836 to #838 |
+| Reviewed rules and original replay | #821, #824, #827 to #830, #835, #840 |
+| Experiment controls and reader diagnostics | #822, #839, #844 to #848, #850, #851, #855, #858 |
+| Independent evidence and direction checks | #832, #833, #841, #843, #849, #852, #856, #859, #861, #863 |
+| Writer preparation, comparison and replay | #826, #834, #842, #853, #854, #857, #860, #862, #864 |
+
+Direction preflight in #863 requires both the settlement exporter in #856 and the capture handoff in #861.
+For the writer, #860 collects the first four observations before issuing the reopen request.
+Use #864 to check a separate control after the reopen. Keep write verification pending until native acceptance.
 
 ## Who does what
 
@@ -149,20 +157,16 @@ An operator can release a recipe after new evidence.
 
 ## Next steps
 
-Complete these steps in order. Continue independent work when a step waits for access or review.
+1. **Validate unseen cases.** Freeze the rule and reader, reserve private cases before exposure and keep measurements with the independent owner. Check the exact receipts and regression controls. A failed or interrupted observation consumes its reservation.
+2. **Retry the originals.** Reread the same source hashes with the admitted rule. Compare feature history, parameters and links. Reject apparent improvements caused by missing evidence or regressions.
+3. **Resolve remaining gaps.** Start with the shared folder record. Establish its owning stream and return boundary before extending the reader. Continue independent work on other gaps.
+4. **Finish the part writer.** Generate every byte from the model and proven rules. Check actual controls before and after the edit and fresh reopen.
+5. **Prove lossless parametric conversion.** Verify the whole part against the CAD success criteria.
+6. **Exercise deployment and recovery.** Restore matching configuration and revision pins without losing charges, claims or exposure history.
+7. **Deliver the reviewed changes.** Follow the protected merge queue when authorized. Research can proceed on pinned branches before merge.
+8. **Demonstrate the full unattended process.** Follow one original from intake to successful retry and show continued progress through holds and restart.
 
-1. **Deliver.** Merge the pull requests listed above, so that both systems start from one reviewed base.
-2. **Close the partial recipes.** Compare references as well as numbers, and deploy the pattern relation check.
-3. **Enable experiments.** Deploy the experiment design and intake. Capture what the waiting gaps ask for and return each result to its gap record.
-4. **Enable model repairs for gaps.** Deploy the link with a call budget. Record level, calls and cost for each task.
-5. **Extend rule to reader patches.** State the typed source path of each rule as data, so that rules for lengths and directions can be written.
-6. **Repeat the cycle on a second family.** Use reserved cases and no hand edits between stages.
-7. **Validate an unseen part.** Start from one intake file and finish with a retry of that file.
-8. **Measure executors.** Report verified outcomes, calls and cost for each level. Then revise the target shares.
-9. **Write parts.** Build the generative writer from proven rules and qualify it in SOLIDWORKS.
-10. **Prove unattended operation.** Run all stages across several task boundaries and a computer restart without duplicate attempts.
-
-Fusion conversion, assemblies and drawings follow part reading and writing.
+Fusion, assemblies and drawings remain deferred.
 
 ## What counts as progress
 
