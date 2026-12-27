@@ -6,15 +6,17 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
-from contextlib import closing
+from contextlib import ExitStack, closing, contextmanager
 from hashlib import sha256
 from html import escape
 import json
 import os
 from pathlib import Path
 import sqlite3
+import stat
 import subprocess
 import sys
+from tempfile import TemporaryFile
 import time
 
 from CycleContext import Load
@@ -24,6 +26,10 @@ from Records import digest
 
 GAP_RECHECK_SECONDS = 30
 GAP_REPAIR_SECONDS = 1800
+CACHED_COHORT = "cached_qualification"
+CACHED_COHORT_SECONDS = 120
+CACHED_COHORT_RECHECK_SECONDS = 60
+PENDING_WORK = ("starting", "running", "waiting for native owner")
 
 
 def Busy(path):
@@ -268,7 +274,196 @@ def Replay(config, settings, output, children, attempts):
     return dict(state="starting", summary="comparing retained archives")
 
 
-def Qualification(config, settings, output, children, attempts):
+def CachedFileVersion(path, optional=False):
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        if optional:
+            return None
+        raise
+    Require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+            and not getattr(info, "st_file_attributes", 0) & 0x400
+            and path.resolve(strict=True) == path, "redirected qualification input: " + str(path))
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
+def CachedCohortEvidence(path, baseline):
+    result, snapshot, log = (path / name for name in ("Validation.json", "Snapshot.json", "Verify.log"))
+    raw = ReadBytes(result)
+    verdict = json.loads(raw)
+    returned = ReadBytes(snapshot)
+    saved = json.loads(returned)
+    qualified, held = verdict["qualified"], verdict["held"]
+    Require(isinstance(qualified, dict) and isinstance(held, dict)
+            and (qualified or held) and not qualified.keys() & held.keys(), "invalid qualification roster")
+    status = "held" if held else "qualified"
+    Require(verdict["status"] == status and verdict["baseline"] == saved["baseline"] == baseline
+            and saved["status"] in ("held", "returned") and verdict["snapshot"] == str(snapshot)
+            and verdict["snapshot_sha256"] == sha256(returned).hexdigest(),
+            "verdict does not match the returned snapshot")
+    logged = ReadBytes(log, 16 * 1024 * 1024)
+    completion = logged[:-1].rsplit(b"\n", 1)[-1]
+    Require(logged.endswith(b"\n") and completion.strip()
+            and json.loads(completion) == dict(status=status, baseline=baseline),
+            "missing verifier completion log")
+    return (sha256(raw).hexdigest(), sha256(returned).hexdigest(), sha256(logged).hexdigest(),
+            status, sorted(qualified), sorted(held))
+
+
+class CachedCohortCheck:
+    def __init__(self, children):
+        self.children = children
+        self.resources = ExitStack()
+        self.request = None
+        self.accepted = False
+        self.observed = False
+        self.recheck_at = 0
+
+    def reset(self):
+        self.accepted = False
+        self.request = None
+        self.resources.close()
+
+    def discard(self):
+        from Processes import KILL_SIGNAL, finish_process, signal_group
+
+        try:
+            child = self.children.get(CACHED_COHORT)
+            if child is not None:
+                if not child.discarded:
+                    signal_group(child.pid, KILL_SIGNAL)
+                    child.discarded = True
+                if finish_process(child) is not None:
+                    self.release(child)
+        finally:
+            self.reset()
+
+    def close(self):
+        try:
+            self.discard()
+            child = self.children.get(CACHED_COHORT)
+            if child is not None:
+                try:
+                    child.wait(timeout=5)
+                finally:
+                    self.release(child)
+        finally:
+            self.reset()
+
+    def release(self, child):
+        self.children.pop(CACHED_COHORT)
+        if sys.platform == "win32":
+            child.close()
+
+    def version(self, *, owner_reserved=False):
+        Require(owner_reserved or not Busy(self.owner), "native owner changed during cached inspection")
+        # A connection kept across the child lifetime sees commits in WAL mode as well.
+        data_version = self.db.execute("PRAGMA data_version").fetchone()[0]
+        versions = tuple(CachedFileVersion(path) for path in self.inputs)
+        journals = tuple(CachedFileVersion(self.store.with_name(self.store.name + suffix), optional=True)
+                         for suffix in ("-wal", "-journal"))
+        return versions, journals, data_version
+
+    def fresh(self, *, owner_reserved=False):
+        return (self.version(owner_reserved=owner_reserved) == self.before
+                and sha256(ReadBytes(self.inputs[0])).hexdigest() == self.request[0]["sha256"]
+                and CachedCohortEvidence(self.path, self.baseline) == self.evidence
+                and all(Path(name).resolve(strict=True) == Path(name)
+                        and sha256(ReadBytes(Path(name), 256 * 1024 * 1024)).hexdigest() == expected
+                        for name, expected in self.frozen_pins.items())
+                and all(CachedFileVersion(Path(name), optional=True) is None for name in self.absences)
+                and self.version(owner_reserved=owner_reserved) == self.before)
+
+    def inspect(self, source, spec, policy, path, owner, defer_recheck):
+        from Processes import finish_process, start_process
+
+        child = self.children.get(CACHED_COHORT)
+        if child is not None and child.discarded:
+            if finish_process(child) is None:
+                return dict(state="running", summary="discarding superseded qualification inspection")
+            self.release(child)
+            child = None
+        if child is not None:
+            if self.request != (spec, policy) or self.version() != self.before:
+                self.discard()
+                return dict(state="running", summary="qualification inputs changed; checking again")
+            if finish_process(child) is None:
+                Require(time.monotonic() < self.deadline, "cached qualification check timed out")
+                return dict(state="running", pid=child.pid, summary="checking cached qualification")
+            self.release(child)
+            self.recheck_at = time.monotonic() + CACHED_COHORT_RECHECK_SECONDS
+            validation, _, _, status, qualified, held = self.evidence
+            history = dict(recorded_status=status, current_eligibility="not_established")
+            if child.returncode != 0:
+                self.stderr.seek(0)
+                detail = self.stderr.read(4096).decode("utf-8", "replace").strip()
+                self.reset()
+                return dict(history, state="held", summary="cached qualification was not verified",
+                            detail=detail.splitlines()[-1][:160] if detail else "verifier exited " + str(child.returncode))
+            self.stdout.seek(0)
+            limit = 5 * 1024 * 1024
+            payload = self.stdout.read(limit + 1)
+            Require(len(payload) <= limit, "cached verifier result exceeded its byte limit")
+            checked = json.loads(payload)
+            Require(isinstance(checked, dict) and checked.get("state") == ("held" if held else "research")
+                    and checked.get("detail") == str(path / "Validation.json")
+                    and checked.get("validation_sha256") == validation
+                    and checked.get("qualified") == qualified and checked.get("held") == held,
+                    "cached verifier result does not match the inspected evidence")
+            self.absences = checked.get("expected_absences", [])
+            Require(isinstance(self.absences, list) and all(isinstance(name, str) and Path(name).is_absolute()
+                    for name in self.absences), "invalid missing evidence paths")
+            self.frozen_pins = checked.get("frozen_pins")
+            Require(isinstance(self.frozen_pins, dict) and self.frozen_pins,
+                    "cached verifier lacks frozen evidence pins")
+            Require(self.fresh(), "qualification evidence changed during cached inspection")
+            self.accepted = True
+            return dict(state=checked["state"], summary=f"validation reports {len(qualified)} qualified rules, {len(held)} held",
+                        qualified=qualified, held=held, detail=checked["detail"], validation_sha256=validation,
+                        recorded_status=status, current_eligibility="verified")
+
+        self.reset()
+        now = time.monotonic()
+        if defer_recheck and now < self.recheck_at:
+            return dict(state="running", summary="waiting to recheck cached qualification",
+                        current_eligibility="not_established")
+        self.recheck_at = now + CACHED_COHORT_RECHECK_SECONDS
+        self.owner, self.path, self.baseline = owner, path, policy["baseline"]
+        self.store = Path(policy["store"])
+        script = Path(__file__).resolve().with_name("CachedQualification.py")
+        Require(self.store.name == "Exposure.sqlite3" and path.resolve(strict=True) == path,
+                "invalid cached qualification paths")
+        self.inputs = (source, script, owner, self.store, path / "Validation.json",
+                       path / "Snapshot.json", path / "Verify.log")
+        versions = tuple(CachedFileVersion(item) for item in self.inputs)
+        self.db = self.resources.enter_context(closing(sqlite3.connect(
+            self.store.as_uri() + "?mode=ro", uri=True, timeout=0, isolation_level=None)))
+        self.before = self.version()
+        Require(self.before[0] == versions, "qualification inputs changed at inspection start")
+        self.evidence = CachedCohortEvidence(path, self.baseline)
+        self.request = (spec, policy)
+        Require(sha256(ReadBytes(source)).hexdigest() == spec["sha256"]
+                and self.version() == self.before, "qualification inputs changed at inspection start")
+        self.stdout = self.resources.enter_context(TemporaryFile("w+b"))
+        self.stderr = self.resources.enter_context(TemporaryFile("w+b"))
+        command = [sys.executable, "-I", "-S", "-B", "-X", "utf8", script,
+                   "--selector", policy["selector"], "--revision", policy["selector_revision"],
+                   "--store", self.store, "--baseline", self.baseline, "--output", path, "--include-frozen-pins"]
+        child, gate = start_process(command, str(ROOT), dict(os.environ), self.stdout, self.stderr)
+        child.discarded = False
+        self.children[CACHED_COHORT] = child
+        self.deadline = time.monotonic() + CACHED_COHORT_SECONDS
+        if sys.platform == "win32":
+            child.resume()
+        else:
+            try:
+                os.write(gate, b"x")
+            finally:
+                os.close(gate)
+        return dict(state="starting", pid=child.pid, summary="checking cached qualification")
+
+
+def Qualification(config, settings, output, children, attempts, cached, *, defer_recheck=False):
     name = "independent_cohort"
     child = children.get(name)
     if child is not None and child.poll() is None:
@@ -286,25 +481,27 @@ def Qualification(config, settings, output, children, attempts):
     path = Path(spec["output"])
     Require(path.is_absolute() and path.parent.resolve(strict=True) == path.parent,
             "invalid independent evidence directory")
-    result = path / "Validation.json"
-    if result.exists():
-        raw = ReadBytes(result)
-        verdict = json.loads(raw)
-        Require(verdict["baseline"] == policy["baseline"]
-                and verdict["snapshot_sha256"] == sha256(ReadBytes(path / "Snapshot.json")).hexdigest()
-                and Path(verdict["snapshot"]).resolve(strict=True) == path / "Snapshot.json",
-                "different qualification evidence")
-        passed = sorted(verdict["qualified"])
-        held = sorted(verdict["held"])
-        Require(not set(passed).intersection(held) and (passed or held), "invalid qualification roster")
-        return dict(state="held" if held else "research", summary=f"validation reports {len(passed)} qualified rules, {len(held)} held",
-                    qualified=passed, held=held, detail=str(result), validation_sha256=sha256(raw).hexdigest())
+    owner = config.parent / "ProgressCapture" / "Owner.sqlite3"
+    if Busy(owner):
+        cached.discard()
+        return dict(state="waiting for native owner", summary="independent capture owner busy")
+    result, log = path / "Validation.json", path / "Verify.log"
     snapshot = path / "Snapshot.json"
-    if mode == "prepare" and snapshot.exists():
+    if any(item.exists() or item.is_symlink() for item in (result, log)):
+        cached.observed = True
+        return cached.inspect(source, spec, policy, path, owner, defer_recheck)
+    if cached.observed:
+        cached.discard()
+        raise ValueError("cached qualification evidence disappeared")
+    if snapshot.exists() or snapshot.is_symlink():
         prior = Load(snapshot)
+        if prior["status"] in ("returned", "held"):
+            cached.observed = True
+        Require(prior["status"] not in ("returned", "held"), "missing completed independent verifier evidence")
+    if mode == "prepare" and snapshot.exists():
         Require(prior["baseline"] == policy["baseline"] and prior["status"] == "prepared", "incomplete preparation")
         return dict(state="research", summary="independent cases prepared", detail=str(snapshot))
-    if Busy(config.parent / "ProgressCapture" / "Owner.sqlite3"):
+    if Busy(owner):
         return dict(state="waiting for native owner", summary="independent capture owner busy")
     marker = digest(dict(spec=spec, snapshot=settings["snapshot"]))
     if attempts.get(name) == marker or (path.exists() and mode != "resume"):
@@ -320,7 +517,68 @@ def Qualification(config, settings, output, children, attempts):
     return dict(state="starting", summary="checking independent native evidence")
 
 
-def FieldRead(name, spec, settings, output, children, attempts, finished, cohort):
+def WithdrawCachedCohort(settings, workers, reason):
+    withdrawn = dict(state="running", summary=reason, current_eligibility="not_established")
+    prior = workers["independent_cohort"].get("recorded_status")
+    if prior:
+        withdrawn["recorded_status"] = prior
+    workers["independent_cohort"] = withdrawn
+    if "field_expansion" in settings:
+        workers["field_expansion"] = dict(state="running", summary="waiting for independent verification")
+    for number, request in enumerate(settings.get("field_reads", [])):
+        if "validation" not in request:
+            workers["qualified_read_" + str(number)] = dict(state="running", summary="waiting for independent verification")
+
+
+class FieldPublication:
+    def __init__(self, config, settings, cleanup):
+        self.config = config
+        self.settings = settings
+        self.cleanup = cleanup
+        self.checks = {}
+
+    def watch(self, name, token, store):
+        identity = CachedFileVersion(store)[:2]
+        # Keep the connection across child execution and replay to detect committed withdrawals.
+        with ExitStack() as opening:
+            db = opening.enter_context(closing(sqlite3.connect(
+                store.as_uri() + "?mode=rw", uri=True, timeout=0, isolation_level=None)))
+            version = db.execute("PRAGMA data_version").fetchone()
+            Require(CachedFileVersion(store)[:2] == identity, "field exposure store replaced")
+            self.cleanup.enter_context(opening.pop_all())
+        self.checks[name] = (token, store, identity, db, version)
+
+    @contextmanager
+    def reserve(self, name, token, store, cached, validation, proof, report):
+        watched_token, watched_store, identity, db, version = self.checks[name]
+        Require((watched_token, watched_store) == (token, store), "field qualification inputs changed")
+        with ExitStack() as locks:
+            if cached is not None:
+                owner = locks.enter_context(closing(sqlite3.connect(
+                    cached.owner.as_uri() + "?mode=rw", uri=True, timeout=0, isolation_level=None)))
+                owner.execute("BEGIN EXCLUSIVE")
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                Require(CachedFileVersion(store)[:2] == identity
+                        and db.execute("PRAGMA data_version").fetchone() == version,
+                        "field exposure changed after verification started")
+                guard = self.config.parent
+                Require(not (guard / "Stop.json").exists()
+                        and sha256(ReadBytes(guard / "Status.json")).hexdigest() == self.settings["snapshot"]
+                        and Load(self.config) == self.settings, "supervisor authorization changed")
+                Require(ReadBytes(validation) == proof, "validation changed before field publication")
+                if cached is None:
+                    Require(sha256(ReadBytes(Path(report["snapshot"]))).hexdigest() == report["snapshot_sha256"],
+                            "qualification snapshot changed before field publication")
+                else:
+                    Require(cached.accepted and cached.fresh(owner_reserved=True),
+                            "cohort qualification changed before field publication")
+                yield
+            finally:
+                db.execute("ROLLBACK")
+
+
+def FieldRead(name, spec, settings, output, children, attempts, finished, cohort, cached, publication):
     child = children.get(name)
     if child is not None and child.poll() is None:
         return dict(state="running", pid=child.pid, summary="rechecking independent field evidence")
@@ -331,13 +589,17 @@ def FieldRead(name, spec, settings, output, children, attempts, finished, cohort
     Require(sha256(raw).hexdigest() == spec["source_sha256"], "changed part source")
     slot = spec.get("slot","auto")
     build = spec.get("build","auto")
+    store = Path(spec["store"]).resolve(strict=True) / "Exposure.sqlite3"
     if "validation" in spec:
+        cached = None
         validation = Path(spec["validation"]).resolve(strict=True)
         binding = spec["validation_sha256"]
     else:
         policy = settings["independent_cohort"]
         validation = Path(policy["output"]) / "Validation.json"
-        Require(cohort.get("detail") == str(validation) and cohort.get("qualified")
+        Require(cached is not None and cached.accepted and cohort.get("current_eligibility") == "verified"
+                and cached.store == store and cached.baseline == spec["baseline"]
+                and cohort.get("detail") == str(validation) and cohort.get("qualified")
                 and (slot=="auto" or slot in cohort["qualified"]),
                 "current supervisor has no verified cohort for this field")
         binding = cohort["validation_sha256"]
@@ -350,9 +612,10 @@ def FieldRead(name, spec, settings, output, children, attempts, finished, cohort
     token = digest(dict(spec=spec, proof=binding, supervisor=digest(settings)))
     if name in finished:
         prior = finished[name]
-        Require(prior["token"] == token and sha256(ReadBytes(Path(prior["detail"]))).hexdigest()==prior["sha256"],
-                "completed field receipt changed")
-        return prior
+        with publication.reserve(name, token, store, cached, validation, proof, report):
+            Require(prior["token"] == token and sha256(ReadBytes(Path(prior["detail"]))).hexdigest()==prior["sha256"],
+                    "completed field receipt changed")
+            return prior
     destination = output / ("Field-" + token + ".json")
     temporary = output / ("Checking-" + token + ".json")
     if child is None:
@@ -360,17 +623,19 @@ def FieldRead(name, spec, settings, output, children, attempts, finished, cohort
             return dict(state='running',summary='waiting for previous independent read')
         if attempts.get(name) == token or temporary.exists():
             return dict(state="held", summary="unchanged failed or interrupted field read")
+        publication.watch(name, token, store)
         attempts[name] = token
         Publish(output / "Attempts.json", attempts)
         script = root/"re/automation/InferenceGrid/Authoring/Independent/QualifiedRead.py"
         with (output / ("Field-" + token + ".log")).open("ab") as log:
-            children[name] = subprocess.Popen([sys.executable, "-B", script, "--store", spec["store"],
+            children[name] = subprocess.Popen([sys.executable, "-B", script, "--store", store.parent,
                 "--validation", validation, "--baseline", spec["baseline"], "--slot", slot,
                 "--build", build, "--source", source, "--output", temporary], cwd=root,
                 stdout=log, stderr=subprocess.STDOUT, creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         return dict(state="starting", summary="verifying " + slot)
     Require(child.returncode==0 and attempts.get(name)==token, "field verification failed or evidence changed")
-    value = Load(temporary)
+    receipt = ReadBytes(temporary)
+    value = json.loads(receipt)
     if slot=="auto":
         route = value["selection"]
         profiles = route["training"]
@@ -397,16 +662,20 @@ def FieldRead(name, spec, settings, output, children, attempts, finished, cohort
             and value["validation_sha256"]==binding and value["rule"]==report["qualified"][slot]["rule"]
             and value["portable_complete"] is False and value["native_acceptance"]=="not_established"
             and value["fields"] and value["independent_cases"]>=2, "invalid field projection")
-    if destination.exists():
-        Require(ReadBytes(destination)==ReadBytes(temporary),"changed repeated projection")
-        temporary.unlink()
-    else:
-        temporary.rename(destination)
-    attempts.pop(name)
-    Publish(output/"Attempts.json",attempts)
-    finished[name] = dict(state="research",summary=f"{slot}: {len(value['fields'])} independently checked fields",
-                          token=token,detail=str(destination),sha256=sha256(ReadBytes(destination)).hexdigest())
-    return finished[name]
+    with publication.reserve(name, token, store, cached, validation, proof, report):
+        Require(ReadBytes(temporary) == receipt, "field projection changed before publication")
+        if destination.exists():
+            Require(ReadBytes(destination) == receipt, "changed repeated projection")
+            temporary.unlink()
+        else:
+            temporary.rename(destination)
+        remaining = attempts.copy()
+        remaining.pop(name)
+        Publish(output / "Attempts.json", remaining)
+        attempts.pop(name)
+        finished[name] = dict(state="research",summary=f"{slot}: {len(value['fields'])} independently checked fields",
+                              token=token,detail=str(destination),sha256=sha256(receipt).hexdigest())
+        return finished[name]
 
 
 def Parts(config, settings, output, children, attempts):
@@ -813,19 +1082,25 @@ def Supervise(config, approved=None):
         live=Load(output/"Supervisor.json")
         Require(live["config"]==digest(settings) and live["snapshot"]==snapshot, "different active supervisor")
         return
-    from contextlib import ExitStack
     with closing(sqlite3.connect(output / "Supervisor.sqlite3", timeout=0)) as owner, ExitStack() as cleanup:
         owner.execute("BEGIN EXCLUSIVE")
         saved = output / "Attempts.json"
         attempts = Load(saved) if saved.exists() else {}
         children = {}
         rechecks = {}
+        cached = None
+        if settings.get("independent_cohort"):
+            Require(CACHED_COHORT not in settings["workers"], "reserved cached qualification worker name")
+            cached = CachedCohortCheck(children)
         cleanup.callback(DrainAdvice, children)
         if "gap_progress" in settings:
             cleanup.callback(GapStop, children, attempts)
         if "gap_repairs" in settings:
             cleanup.callback(GapRepairStop, children)
+        if cached is not None:
+            cleanup.callback(cached.close)
         finished = {}
+        field_publication = FieldPublication(config, settings, cleanup)
         observed = set()
         prior_run = output / "Supervisor.json"
         if prior_run.exists():
@@ -840,7 +1115,8 @@ def Supervise(config, approved=None):
         while True:
             if ((guard / "Stop.json").exists() or ReadBytes(guard / "Status.json") != raw
                     or Load(config) != settings):
-                DrainAdvice(children)
+                if settings.get("independent_cohort") and cached.accepted:
+                    WithdrawCachedCohort(settings, state["workers"], "supervisor authorization changed")
                 state["status"] = "stopped"
                 Publish(prior_run, state)
                 return
@@ -906,30 +1182,6 @@ def Supervise(config, approved=None):
                         workers["retained_replay"] = Replay(config, settings, output, children, attempts)
                     except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
                         workers["retained_replay"] = dict(state="held", summary=str(exc)[:160])
-            if settings.get("independent_cohort"):
-                workers = state["workers"]
-                if not any(workers[k]["state"] in ("running", "starting", "waiting for native owner")
-                           for k in settings["workers"]):
-                    try:
-                        workers["independent_cohort"] = Qualification(config, settings, output, children, attempts)
-                    except (KeyError, ValueError, TypeError, RuntimeError, OSError, sqlite3.Error) as exc:
-                        workers["independent_cohort"] = dict(state="held", summary=str(exc)[:160])
-            if "field_expansion" in settings:
-                from ExpandFields import Expand
-                try:
-                    state["workers"]["field_expansion"] = Expand(settings, output, children, attempts,
-                        state["workers"].get("independent_cohort", {}))
-                except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
-                    state["workers"]["field_expansion"] = dict(state="held", summary=str(exc)[:180])
-            for number, request in enumerate(settings.get("field_reads", [])):
-                label = "qualified_read_" + str(number)
-                if "validation" not in request and state["workers"].get("independent_cohort",{}).get("state") in (
-                        "running","starting","waiting for native owner"):
-                    continue
-                try:
-                    state["workers"][label] = FieldRead(label,request,settings,output,children,attempts,finished, state["workers"].get("independent_cohort", {}))
-                except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
-                    state["workers"][label] = dict(state="held",summary=str(exc)[:160])
             if "part_reads" in settings:
                 try:
                     state["workers"]["part_reads"] = Parts(config,settings,output,children,attempts)
@@ -948,6 +1200,53 @@ def Supervise(config, approved=None):
                         config, settings, approved, output, children, attempts)
                 except (KeyError, ValueError, TypeError, RuntimeError, OSError) as exc:
                     state["workers"]["projection_advice"] = dict(state="held", summary=str(exc)[:160])
+            if settings.get("independent_cohort"):
+                workers = state["workers"]
+                if not any(workers[k]["state"] in PENDING_WORK for k in settings["workers"]):
+                    try:
+                        # Current independent work keeps the loop alive. Prior cohort rows do not.
+                        defer_recheck = "gap_progress" in settings or any(
+                            info["state"] in PENDING_WORK for key, info in workers.items()
+                            if key not in ("independent_cohort", "field_expansion")
+                            and not key.startswith("qualified_read_")
+                        ) or any(
+                            child.poll() is None for key, child in children.items()
+                            if key in ("field_roster", "field_batch") or key.startswith("qualified_read_")
+                        )
+                        workers["independent_cohort"] = Qualification(
+                            config, settings, output, children, attempts, cached, defer_recheck=defer_recheck)
+                    except (KeyError, ValueError, TypeError, RuntimeError, OSError, sqlite3.Error, subprocess.SubprocessError) as exc:
+                        cached.discard()
+                        workers["independent_cohort"] = dict(state="held", summary=str(exc)[:160])
+                else:
+                    cached.discard()
+                    workers["independent_cohort"] = dict(state="running",
+                        summary="waiting for prerequisite workers", current_eligibility="not_established")
+            if "field_expansion" in settings:
+                from ExpandFields import Expand
+                try:
+                    state["workers"]["field_expansion"] = Expand(settings, output, children, attempts,
+                        state["workers"].get("independent_cohort", {}))
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
+                    state["workers"]["field_expansion"] = dict(state="held", summary=str(exc)[:180])
+            for number, request in enumerate(settings.get("field_reads", [])):
+                label = "qualified_read_" + str(number)
+                if "validation" not in request and state["workers"].get("independent_cohort",{}).get("state") in (
+                        "running","starting","waiting for native owner"):
+                    state["workers"][label] = dict(state="running", summary="waiting for independent verification")
+                    continue
+                try:
+                    state["workers"][label] = FieldRead(label, request, settings, output, children, attempts, finished,
+                        state["workers"].get("independent_cohort", {}), cached, field_publication)
+                except sqlite3.Error as exc:
+                    if exc.sqlite_errorcode in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                        state["workers"][label] = dict(state="running", summary="waiting for field publication reservation")
+                    else:
+                        finished.pop(label, None)
+                        state["workers"][label] = dict(state="held", summary=str(exc)[:160])
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+                    finished.pop(label, None)
+                    state["workers"][label] = dict(state="held",summary=str(exc)[:160])
             advice = guard / "ResearchAdvice.sqlite3"
             calls = 0
             if advice.exists():
@@ -955,8 +1254,7 @@ def Supervise(config, approved=None):
                     calls = db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
             state["workers"]["advice"] = dict(state="gated", summary=f"{calls} runtime requests")
             state["updated"] = time.time()
-            if not any(w["state"] in ("starting", "running", "waiting for native owner")
-                       for w in state["workers"].values()):
+            if not any(w["state"] in PENDING_WORK for w in state["workers"].values()):
                 if "part_reads" in settings and "assembly_reads" in settings:
                     try:
                         Require("detail" in state["workers"]["part_reads"], "no verified part roster")
@@ -975,6 +1273,8 @@ def Supervise(config, approved=None):
                     report=collect(settings,state["workers"],output)
                     Clean(ROOT,settings["revision"])
                     if (guard/"Stop.json").exists() or ReadBytes(guard/"Status.json")!=raw or Load(config)!=settings:
+                        if settings.get("independent_cohort") and cached.accepted:
+                            WithdrawCachedCohort(settings, state["workers"], "supervisor authorization changed")
                         state["status"]="stopped"
                         Publish(prior_run,state)
                         return
@@ -983,6 +1283,20 @@ def Supervise(config, approved=None):
                     state["workers"]["document_index"]=dict(state=report["state"],detail=str(index),
                         sha256=Hash(index),summary=f"{len(report['documents'])} paired documents, {len(report['holds'])} holds")
                 state["status"] = "settled"
+            if settings.get("independent_cohort") and cached.accepted:
+                try:
+                    if ((guard / "Stop.json").exists() or ReadBytes(guard / "Status.json") != raw
+                            or Load(config) != settings):
+                        WithdrawCachedCohort(settings, state["workers"], "supervisor authorization changed")
+                        cached.discard()
+                        state["status"] = "stopped"
+                        Publish(prior_run, state)
+                        return
+                    Require(cached.fresh(), "qualification evidence changed before status publication")
+                except (KeyError, ValueError, TypeError, RuntimeError, OSError, sqlite3.Error) as exc:
+                    cached.discard()
+                    WithdrawCachedCohort(settings, state["workers"], str(exc)[:160])
+                    state["status"] = "running"
             Publish(prior_run, state)
             Dashboard(output, state)
             if state["status"] == "settled" and "gap_progress" not in settings:
