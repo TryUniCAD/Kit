@@ -97,13 +97,14 @@ def Admitted(guard, raw):
 
 
 # the scope binds the owner config guard host reader and capture checkout
-def Scope(config):
+def Scope(config, *, existing=False):
     settings = Load(config)
     guard_path = Path(settings["guard"]).resolve(strict=True)
     guard = Load(guard_path, settings["guard_sha256"])
     Require(guard.get("registry_qualification_capture_authorized") is True, "registry capture not authorized")
     output = Path(settings["output"])
-    output.mkdir(parents=True, exist_ok=True)
+    if not existing:
+        output.mkdir(parents=True, exist_ok=True)
     raw = (guard_path.parent / "Status.json").read_bytes()
     scope = dict(settings=settings, config=config, config_raw=config.read_bytes(), guard_path=guard_path,
                  guard=guard, status_raw=raw, output=output.resolve(strict=True),
@@ -418,7 +419,7 @@ def Next(db, scope, plans, held):
 
 
 # requests are read again before every batch so a withdrawn one starts nothing more
-def Experiments(scope):
+def Experiments(scope, identities=None):
     from CaptureTools.Catalogue.Recipes.RecipeRegistry import KRecipeBuilders
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
     from Records import digest
@@ -429,7 +430,9 @@ def Experiments(scope):
             and Path(settings["queue"]).is_absolute() and type(settings["budget"]) is int and settings["budget"] > 0,
             "invalid experiment settings")
     requests = {}
-    for path in sorted((Path(settings["queue"]) / "Requests").glob("*.json")):
+    folder = Path(settings["queue"]) / "Requests"
+    paths = folder.glob("*.json") if identities is None else (folder / (name + ".json") for name in identities)
+    for path in sorted(paths):
         if not EXPERIMENT.fullmatch(path.stem):
             continue
         cases = {}
@@ -468,12 +471,16 @@ def Label(name):
     return "experiment-" + name[:24]
 
 
-# capacity can take hours to return, so a request must still ask for exactly these cases when the batch starts
-def Wanted(scope, batch):
-    if not any(name.startswith("experiment-") for name, _, _ in batch):
-        return True
-    asked = {(Label(name), role): case for name, request in Experiments(scope).items() for role, case in request["cases"].items()}
-    return all(asked.get((name, role)) == case for name, role, case in batch)
+# the full queued identity, not its short ledger label, must still ask for each case
+def UnwantedExperiments(scope, batch, selected):
+    labels = {name for name, _, _ in batch if name.startswith("experiment-")}
+    if not labels:
+        return set()
+    identities = {label: [name for name in selected if Label(name) == label] for label in labels}
+    current = Experiments(scope, [names[0] for names in identities.values() if len(names) == 1])
+    asked = {label: current.get(names[0], {}).get("cases", {})
+             for label, names in identities.items() if len(names) == 1}
+    return {name for name, role, case in batch if name in labels and asked.get(name, {}).get(role) != case}
 
 
 # requests spend their own budget inside the registry allowance and never start when they cannot finish
@@ -589,11 +596,30 @@ def Charge(db, scope, batch):
         db.execute("begin immediate")
         used = db.execute("select count(*) from charge").fetchone()[0]
         Require(used + len(batch) <= scope["budget"], "registry allowance exhausted")
+        charged = time.time()
         for recipe, role, case in batch:
-            db.execute("insert into charge values(?,?,?,?,?)", (recipe, role, Digest(case), "charged", time.time()))
+            db.execute("insert into charge values(?,?,?,?,?)", (recipe, role, Digest(case), "charged", charged))
             db.execute("delete from pending_receipt where recipe=? and role=?", (recipe, role))
         Publish(scope["output"] / "ScalarExposurePending.json",
                 dict(owner=scope["revision"], pid=os.getpid(), generation=os.urandom(16).hex()))
+    return charged
+
+
+# the oracle has not launched, so only this batch's provisional charges can be released
+def ReleaseUnlaunched(db, batch, charged):
+    with db:
+        db.execute("begin immediate")
+        for recipe, role, case in batch:
+            removed = db.execute("delete from charge where recipe=? and role=? and request=? and charged=? "
+                                 "and status='charged' and not exists (select 1 from pending_receipt "
+                                 "where recipe=? and role=?)", (recipe, role, Digest(case), charged, recipe, role))
+            Require(removed.rowcount == 1, "unlaunched batch charge changed")
+
+
+class ExperimentAdmissionHold(Exception):
+    def __init__(self, missing):
+        super().__init__("experiment request unavailable before native launch")
+        self.missing = missing
 
 
 def SettleReceipt(db, scope, recipe, role, request, charged, digest, outcome):
@@ -640,19 +666,28 @@ def CommitReceipt(db, scope, recipe, role, case, report):
 
 
 # one parallel native batch with per case receipts
-def Capture(db, scope, batch):
+def Capture(db, scope, batch, selected):
     from CaptureTools.Catalogue.SolidWorks.RunSolidBatch import RunSolidBatch
     from CaptureTools.Catalogue.SolidWorks.ValidateSolid import ValidateSolid
     pins = [Digest(ValidateSolid(case)) for _, _, case in batch]
     Require(len(set(pins)) == len(pins), "batch repeats a configured case")
     if (scope["output"] / "Stop.json").exists():
         return
-    Charge(db, scope, batch)
+    charged = Charge(db, scope, batch)
     folder = scope["output"] / "Batches" / Digest([[b[:2] for b in batch], scope["tools"], time.time()])[:16]
     folder.mkdir(parents=True, exist_ok=True)
+    # the desktop oracle calls this while waiting and again under its mutex before launch
+    def check_admission():
+        Check(scope)
+        if missing := UnwantedExperiments(scope, batch, selected):
+            raise ExperimentAdmissionHold(missing)
+
     try:
         reports = RunSolidBatch([b[2] for b in batch], folder / "Native", scope["host"], Revision=scope["revision"],
-                                WaitCheck=lambda: Check(scope), RepairEvidence=True)
+                                WaitCheck=check_admission, RepairEvidence=True)
+    except ExperimentAdmissionHold as exc:
+        ReleaseUnlaunched(db, batch, charged)
+        return dict.fromkeys(exc.missing, str(exc))
     except Exception as exc:
         from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery, UNSAFE_NATIVE_EXIT
         stack = traceback.format_exc()
@@ -1685,6 +1720,7 @@ def Summary(scope, plans, results, state):
         Publish(folder / "ScalarRunner.json", profile)
         Publish(scope["output"] / "ScalarRunner.json", profile)
     Publish(scope["output"] / "Summary.json", dict(
+        **({"experiment_drain": scope["experiment_drain"]} if state == "drained" and "experiment_drain" in scope else {}),
         state=state, pid=os.getpid(), updated=time.time(), revision=scope["revision"], recipes=len(plans),
         pending=len(plans) - len(results), counts=counts, native_acceptance="not_established",
         results={k: {f: v.get(f) for f in ("status", "stage", "reason")} for k, v in results.items()}))
@@ -1744,6 +1780,48 @@ def Progress(db, scope, plans, held, crashes, state, tickets=True):
         Tickets(db, scope, plans, results)
 
 
+def DrainBoundary(db, scope, held):
+    charges = db.execute("select recipe, role, request, status, charged from charge order by recipe, role").fetchall()
+    return dict(config_sha256=sha256(scope["config_raw"]).hexdigest(), tools=scope["tools"],
+                charges_sha256=Digest(charges), held=sorted(held), preflight_held=sorted(scope["preflight_held"]))
+
+
+def ExperimentWake(config):
+    """Advise a scheduler only. Every launch must still enter Run through the normal owner."""
+    scope = Scope(config, existing=True)
+    idle = dict(wake=False, capture_authorized=False)
+    if scope["settings"].get("experiments") is None:
+        return idle
+    stop = scope["output"] / "Stop.json"
+    summary = scope["output"] / "Summary.json"
+    state = Load(summary)
+    if stop.exists() or state["state"] != "drained":
+        return idle
+    Require(state["revision"] == scope["revision"], "stale registry summary")
+    boundary = state["experiment_drain"]
+    scope["tools"] = Tools()
+    scope["preflight_held"] = dict.fromkeys(boundary["preflight_held"], "held at registry drain")
+    held = dict.fromkeys(boundary["held"])
+    path = scope["guard_path"].parent / "ProgressCapture" / "RegistryQualification.sqlite3"
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
+        db.execute("begin")
+        Require(boundary == DrainBoundary(db, scope, held), "registry drain inputs changed")
+        Require(not db.execute("select 1 from charge where status='charged' limit 1").fetchone()
+                and not db.execute("select 1 from pending_receipt limit 1").fetchone(), "registry settlement pending")
+        requests = Experiments(scope)
+        batch = NextExperiments(db, scope, requests, held)
+        if not batch:
+            return idle
+        labels = {label for label, _, _ in batch}
+        selected = sorted(name for name in requests if Label(name) in labels)
+        Require(not UnwantedExperiments(scope, batch, selected), "request changed during experiment wake check")
+        Check(scope)
+        Require(not stop.exists() and Load(summary) == state, "registry changed during experiment wake check")
+        cases = {name: Digest(requests[name]['cases']) for name in selected}
+        return dict(wake=True, capture_authorized=False,
+                    key=Digest([boundary, cases, [(name, role) for name, role, _ in batch]]))
+
+
 # batches run until the plan or allowance is exhausted then results are learned
 def Run(config, preflight=None, api_docs=None, swconst=None):
     scope = Scope(config)
@@ -1773,6 +1851,8 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
             ReportExperiments(scope, experiments, held)
             ReportWithdrawn(db, scope, experiments)
             if not batch:
+                if scope["settings"].get("experiments") is not None:
+                    scope["experiment_drain"] = DrainBoundary(db, scope, held)
                 break
             Check(scope)
             try:
@@ -1781,9 +1861,9 @@ def Run(config, preflight=None, api_docs=None, swconst=None):
                 Check(scope)
                 if stop.exists():
                     break
-                if not Wanted(scope, batch):
+                if UnwantedExperiments(scope, batch, experiments):
                     continue
-                Capture(db, scope, batch)
+                held.update(Capture(db, scope, batch, experiments) or {})
             except Exception as exc:
                 from CaptureTools.Catalogue.SolidWorks.SolidRecovery import SolidRecovery, UNSAFE_NATIVE_EXIT
                 if isinstance(exc, SolidRecovery) and exc.status == UNSAFE_NATIVE_EXIT:
@@ -1821,6 +1901,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
     parser.add_argument("--preflight", nargs="?", const="warn", choices=("warn", "hold"))
+    parser.add_argument("--experiment-wake", action="store_true", help="report pending experiment work without capturing")
     add_reference_options(parser)
     args = parser.parse_args()
-    Run(args.config.resolve(strict=True), args.preflight, args.api_docs, args.swconst)
+    if args.experiment_wake:
+        print(json.dumps(ExperimentWake(args.config.resolve(strict=True)), sort_keys=True))
+    else:
+        Run(args.config.resolve(strict=True), args.preflight, args.api_docs, args.swconst)
