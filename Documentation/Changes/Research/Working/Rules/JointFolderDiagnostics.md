@@ -16,3 +16,9 @@ Two fresh processes used reader `4e408c4ebe49f6057fd63ee7dd2276daee17b94b` and b
 Each diagnostic completed eight roots and reached the cut-list payload at 2203. XML returned at 2368. The inherited folder fields read 1 and 0 before the mandatory stop at 2376. Ordinary class indexes stayed empty. All 36 negative checks refused invalid schemas, keys, lengths, payload positions or appearance conditions.
 
 The derived payload and field meanings remain unresolved. These training diagnostics do not establish original gap closure, unseen validation or native acceptance.
+
+## Separate atom-folder probe
+
+For the exact recorded root, schema, version and condition profile, the diagnostic now opens a separate four-byte window after the inherited folder stop. A different profile or a short window holds this probe. The main diagnostic still stops at 2376.
+
+Two more runs on the same four admitted training saves read zero at [2376, 2380). The wire comparison agreed and 60 negative checks passed. Both reports had SHA-256 `305037cf29931df67b508e3582b3d5b91c5cf96934b2c3ebdc1e62b5a4dec79d`. The tested Windows module matches the committed source after line-ending normalization. The loader evidence supports a four-byte read into member +0x374 from version 0xa39 onward. These all-zero observations establish neither signedness nor meaning. No exposure ledger was configured for this training worker. The probe does not qualify unseen evidence.
