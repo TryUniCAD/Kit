@@ -30,6 +30,7 @@ def MakeResolvedCtx(
     LinkContext: Mapping[str, int],
     UsageValue: BodyUsage | None,
     *,
+    EllipseScope: bool = False,
     ReadSource: bool = False,
 ) -> BodyContext:
     UsageValue = NewBodyUsage(VersionValue, UsageValue)
@@ -51,7 +52,10 @@ def MakeResolvedCtx(
             "resolved context does not match the inherited ordinary model"
         )
     SuffixValue = LinkContext["cmgr_f658"]
-    if SuffixValue not in (0, 1) or (SuffixValue and not ReadSource):
+    if (EllipseScope and (ReadSource or SuffixValue != 1)) or (
+        not EllipseScope
+        and (SuffixValue not in (0, 1) or (SuffixValue and not ReadSource))
+    ):
         raise BodyUnsupported(
             "ordinary resolved graph has an unsupported manager suffix"
         )
@@ -65,6 +69,10 @@ def MakeResolvedCtx(
             else KResolvedSchemas
         ),
         UsageValue,
-        FlagsValue={**LinkContext, "resolved_saved_layout": int(ReadSource)},
+        FlagsValue=(
+            dict(LinkContext)
+            if EllipseScope
+            else {**LinkContext, "resolved_saved_layout": int(ReadSource)}
+        ),
         PartRootValue=OwnerValue,
     )
