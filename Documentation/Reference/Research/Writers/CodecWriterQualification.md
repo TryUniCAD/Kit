@@ -189,6 +189,13 @@ directories and `RebuildEvidence.json`; a mismatch publishes no output directory
 This verifies one packing prerequisite only. It creates no measurement receipt and
 leaves native write verification pending.
 
+## Select the next owner observation
+
+Use the [offline phase selector](../../../Changes/Research/Writers/OwnerMeasurement/WriterObservationSequence.md)
+to check the complete recorded history before preparing another observation.
+After the fresh reopen, supply a separate final control. The owner retains
+all launch decisions and must check for omitted or interrupted work.
+
 ## Normalize owner evidence for packing
 
 Task `A12-OwnerPackingEvidence` is owned by Codex on

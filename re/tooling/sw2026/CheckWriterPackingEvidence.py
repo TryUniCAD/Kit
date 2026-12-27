@@ -11,7 +11,9 @@ from tempfile import TemporaryDirectory
 
 if not __debug__:
     raise RuntimeError("run the exercise without Python optimization")
-parser = argparse.ArgumentParser(description="Exercise offline writer evidence using synthetic process records")
+parser = argparse.ArgumentParser(
+    description="Exercise offline writer evidence using synthetic process records"
+)
 parser.add_argument("--root", type=Path, required=True)
 root = parser.parse_args().root.resolve()
 tools = root / "re/tooling/sw2026"
@@ -40,7 +42,11 @@ runpy.run_path(sys.argv[0], run_name="__main__")
 
 
 def write(path, value):
-    data = value if type(value) is bytes else (json.dumps(value, allow_nan=False) + "\n").encode()
+    data = (
+        value
+        if type(value) is bytes
+        else (json.dumps(value, allow_nan=False) + "\n").encode()
+    )
     path.write_bytes(data)
     return {"path": path.name, "sha256": sha256(data).hexdigest(), "bytes": len(data)}
 
@@ -51,7 +57,14 @@ def gethash(path):
 
 def run(program, *args, failure=None):
     result = subprocess.run(
-        [sys.executable, "-B", "-c", guard, (tools / program).as_posix(), *map(str, args)],
+        [
+            sys.executable,
+            "-B",
+            "-c",
+            guard,
+            (tools / program).as_posix(),
+            *map(str, args),
+        ],
         env=env,
         text=True,
         capture_output=True,
@@ -83,7 +96,10 @@ locator = case / "Unpublished" / "Smoke.SLDPRT"
 control = case / "Control.SLDPRT"
 edit_control = case / "EditControl.SLDPRT"
 
-control_pin = {"native_locator": str(control), "sha256": write(control, b"synthetic control marker")["sha256"]}
+control_pin = {
+    "native_locator": str(control),
+    "sha256": write(control, b"synthetic control marker")["sha256"],
+}
 edit_pin = {
     "native_locator": str(edit_control),
     "sha256": write(edit_control, b"synthetic edited control marker")["sha256"],
@@ -195,7 +211,13 @@ def state(depth):
         "vertices": 8,
         "sketch_relations": 0,
         "tree": [
-            {"name": name, "type": kind, "suppressed": False, "status": 0, "warning": False}
+            {
+                "name": name,
+                "type": kind,
+                "suppressed": False,
+                "status": 0,
+                "warning": False,
+            }
             for name, kind in zip(names, types, strict=True)
         ],
         "sketch_segments": [
@@ -213,7 +235,12 @@ def observe(role, source_sha, order, depth):
         "source_sha256": source_sha,
         "open_errors": 0,
         "open_warnings": 0,
-        "oracle_identity": {**lifetime, "sha256": exe_sha, "build": "synthetic", "revision": "synthetic"},
+        "oracle_identity": {
+            **lifetime,
+            "sha256": exe_sha,
+            "build": "synthetic",
+            "revision": "synthetic",
+        },
         "exit": {
             **lifetime,
             "observation": "windows_process_exit_handle",
@@ -272,10 +299,14 @@ write(final, observe("ControlAfter", control_pin["sha256"], 6, 0.004))
 
 
 def stamp(n):
-    return (datetime(1601, 1, 1, tzinfo=timezone.utc) + timedelta(microseconds=n)).isoformat()
+    return (
+        datetime(1601, 1, 1, tzinfo=timezone.utc) + timedelta(microseconds=n)
+    ).isoformat()
 
 
-for j, (role, obs) in enumerate({**observations, "CandidateReopen": observation, "FinalControl": final}.items(), 1):
+for j, (role, obs) in enumerate(
+    {**observations, "CandidateReopen": observation, "FinalControl": final}.items(), 1
+):
     label = "ControlAfter" if role == "FinalControl" else role
     req = (reopen if role == "CandidateReopen" else phases) / (label + ".json")
     folder = obs.parent
@@ -296,6 +327,93 @@ for j, (role, obs) in enumerate({**observations, "CandidateReopen": observation,
             worker_log_sha256=gethash(folder / "Worker.log"),
         ),
     )
+selector = tools / "SelectWriterPhase.py"
+order = (
+    "ControlBefore",
+    "EditControl",
+    "CandidateGenerated",
+    "ControlAfter",
+    "CandidateReopen",
+    "FinalControl",
+)
+paths = {**observations, "CandidateReopen": observation, "FinalControl": final}
+
+
+def select(n, extra=(), bad=False):
+    cmd = [
+        sys.executable,
+        "-B",
+        "-c",
+        guard,
+        selector.as_posix(),
+        "--phase-inputs",
+        str(phases),
+        "--phase-sha256",
+        gethash(phase_file),
+    ]
+    for role in order[:n]:
+        cmd += ["--record", role, str(paths[role]), gethash(paths[role])]
+    if n >= 4 and not extra:
+        cmd += ["--reopen-input", str(reopen), "--reopen-sha256", prepared["sha256"]]
+    cmd += list(extra)
+    result = subprocess.run(cmd, env=env, text=True, capture_output=True, timeout=160)
+    if bad:
+        assert result.returncode == 1, (result.stdout, result.stderr)
+        print("held:", result.stderr.strip(), flush=True)
+        return
+    assert result.returncode == 0, (result.stdout, result.stderr)
+    data = json.loads(result.stdout)
+    assert (
+        data["write_verification"] == "pending" and data["capture_authorized"] is False
+    )
+    assert data["next_phase"] == (order[n] if n < 6 else None)
+    print(n, data["status"], data["next_phase"], flush=True)
+
+
+for n in range(7):
+    select(n)
+select(
+    0,
+    [
+        "--record",
+        "EditControl",
+        str(paths["EditControl"]),
+        gethash(paths["EditControl"]),
+    ],
+    bad=True,
+)
+cmd = [
+    sys.executable,
+    "-B",
+    "-c",
+    guard,
+    selector.as_posix(),
+    "--phase-inputs",
+    str(phases),
+    "--phase-sha256",
+    gethash(phase_file),
+]
+for role in order[:4]:
+    cmd += ["--record", role, str(paths[role]), gethash(paths[role])]
+result = subprocess.run(cmd, env=env, text=True, capture_output=True, timeout=160)
+assert (
+    result.returncode == 0
+    and json.loads(result.stdout)["status"] == "prepare_reopen_input"
+), (result.stdout, result.stderr)
+print("held for reopen input", flush=True)
+old_control = control.read_bytes()
+control.write_bytes(b"stale control")
+select(0, bad=True)
+control.write_bytes(old_control)
+original_request = (phases / "EditControl.json").read_bytes()
+(phases / "EditControl.json").write_bytes(b"{}")
+select(0, bad=True)
+(phases / "EditControl.json").write_bytes(original_request)
+log = paths["ControlBefore"].parent / "Worker.log"
+original_log = log.read_bytes()
+log.write_bytes(b"tampered")
+select(1, bad=True)
+log.write_bytes(original_log)
 run(
     "PrepareWriterOwnerHandoff.py",
     "--reopen-input",
@@ -315,7 +433,13 @@ run(
 )
 h = case / "Final/OwnerHandoff.json"
 offline_stage(
-    "VerifyWriterRebuilds.py", "--handoff", h, "--handoff-sha256", gethash(h), "--output", case / "Rebuild"
+    "VerifyWriterRebuilds.py",
+    "--handoff",
+    h,
+    "--handoff-sha256",
+    gethash(h),
+    "--output",
+    case / "Rebuild",
 )
 r = case / "Rebuild/RebuildEvidence.json"
 offline_stage(
@@ -332,10 +456,15 @@ offline_stage(
     case / "Packed",
 )
 packing = json.loads((case / "Packed/PackingEvidence.json").read_bytes())
-assert packing["phase_order"] == [role for role, *_ in sources] + ["CandidateReopen", "FinalControl"]
+assert packing["phase_order"] == [role for role, *_ in sources] + [
+    "CandidateReopen",
+    "FinalControl",
+]
 assert packing["phases"]["FinalControl"]["observer_role"] == "ControlAfter"
 assert packing["write_verification"] == {"status": "pending"}
-assert packing["numeric_checks"] == sum(sum(row["numeric_checks"].values()) for row in packing["phases"].values())
+assert packing["numeric_checks"] == sum(
+    sum(row["numeric_checks"].values()) for row in packing["phases"].values()
+)
 assert packing["stage"] == "packing_held", packing
 assert not list(case.rglob("Measurement.json")), "unexpected Measurement.json"
 print("packing_held; no Measurement.json", flush=True)
