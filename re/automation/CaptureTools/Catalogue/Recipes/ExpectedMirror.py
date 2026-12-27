@@ -11,5 +11,5 @@
 def ExpectedMirror(Program):
     Seed = Program["seed"]
     Width, Depth, Height = (Seed[Name] for Name in ("width_mm", "depth_mm", "height_mm"))
-    return {"body_count":2,"volume_mm3":2*Width*Depth*Height,
+    return {"body_count":1 if Program["operation"]["merge_result"] else 2,"volume_mm3":2*Width*Depth*Height,
         "center_of_mass_mm":[0.0,Depth/2,Height/2],"bounds_mm":[[-Width,0.0,0.0],[Width,Depth,Height]]}

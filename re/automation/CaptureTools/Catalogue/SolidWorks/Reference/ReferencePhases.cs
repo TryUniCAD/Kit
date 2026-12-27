@@ -34,7 +34,7 @@ public sealed partial class SolidWorksCapture
                     Check((Name=="offset_mm"?Math.Abs(Number):Number)>=Lower && (Name=="offset_mm"?Math.Abs(Number):Number)<=Upper,"Reference input outside bounded domain");
                 }
             }
-            Check(NumberValue(Params,Edited)!=NumberValue(Edit,"value"),"Reference edit did not change input");
+            Check(!NumberValue(Params,Edited).Equals(NumberValue(Edit,"value")),"Reference edit did not change input");
             if(Edited=="offset_mm") Check(NumberValue(Params,Edited)*NumberValue(Edit,"value")>0,"Reference offset sign edit is unsupported");
         }
     }
@@ -110,7 +110,7 @@ public sealed partial class SolidWorksCapture
         ReferenceRehash(DirectoryName,Saves);
         string Binary;
         using(var Owner=System.Diagnostics.Process.GetProcessById(app.GetProcessID()))
-            Binary=System.Diagnostics.FileVersionInfo.GetVersionInfo(SolidOwner.ReadImage(Owner)).FileVersion;
+            Binary=Owner.MainModule.FileVersionInfo.FileVersion;
         Write(SketchOutputPaths.Child(DirectoryName,"measurements.json"),Row("case",Case,"manifest_sha256",ManifestPin,"observations",Observations,"saves",Saves,
             "api_calls",First["api_calls"],"authoring_process_id",First["authoring_process_id"],"reopen_process_id",app.GetProcessID(),"application_build",app.RevisionNumber(),
             "executable_file_version",Binary));

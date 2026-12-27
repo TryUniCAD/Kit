@@ -2,6 +2,11 @@
   "Version": 1,
   "Prefixes": [
     "re/Decoding/",
+    "re/data/",
+    "re/solidworks/v2026/corpus/",
+    "re/solidworks/Fixtures/",
+    "re/Fusion/Reconstruction/CorpusSemantics/",
+    "re/CadCampaign20261204/FusionAttributes/Corpus/",
     "re/OfflinePartCorpusReplay/",
     "re/solidworks/records/",
     "re/solidworks/features/",
@@ -21,7 +26,7 @@
     "Documentation/Reference/Research/",
     "Documentation/Gotchas/Research/"
   ],
-  "Files": ["re/solidworks/UnresolvedDecodes.md"],
+  "Files": ["re/solidworks/UnresolvedDecodes.md", "re/automation/Corpus.json"],
   "CompanionFiles": [
     "Documentation/Planning/Links.json",
     "Documentation/Planning/PullRequests.json",

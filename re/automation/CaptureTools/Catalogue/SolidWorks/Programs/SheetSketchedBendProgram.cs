@@ -26,8 +26,8 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")=="2308007bf2be0333daa8ba7d1f2ef23a47f789cfeed6632342030806de662874"
             && Seed.Count==2 && TextValue(Seed,"kind")=="sheet" && TextValue(Seed,"source_sha256")=="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==5 && TextValue(Op,"kind")=="sheet_sketched_bend" && NumberValue(Op,"angle_deg")==90 && NumberValue(Op,"radius_mm")==1
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
+            && Op.Count==5 && TextValue(Op,"kind")=="sheet_sketched_bend" && NumberValue(Op,"angle_deg").Equals(90) && NumberValue(Op,"radius_mm").Equals(1)
             && TextValue(Op,"effect")=="adds" && TextValue(Op,"feature_name")=="SketchedBendFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid sketched bend contract");
     }
@@ -53,9 +53,9 @@ public sealed partial class SolidWorksCapture
         var Owner=Tree.Single(Item=>Item.Name=="SketchedBendFeature"); var Profile=Tree.Single(Item=>Item.Name=="BendProfile");
         var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
         Reading["bend_profile"]=Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray());
-        var Data=Owner.GetDefinition() as ISketchedBendFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access sketched bend references");
+        var Data=NativeAs<ISketchedBendFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access sketched bend references");
         try {
-            double X=0,Y=0,Z=0; var Face=Data.GetFixedFace(out X,out Y,out Z) as IFace2;
+            double X=0,Y=0,Z=0; var Face=NativeAs<IFace2>(Data.GetFixedFace(out X,out Y,out Z));
             Check(Face!=null,"Sketched bend fixed face missing"); var Surface=NativeCast<ISurface>(Face.GetSurface()); Check(Surface.IsPlane(),"Fixed face must be planar");
             var Parent=Face.GetFeature() as IFeature;
             Reading["sketched_bend"]=Row("angle_rad",Data.BendAngle,"position_type",Data.PositionType,"reverse",Data.ReverseDirection,

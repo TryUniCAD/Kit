@@ -334,6 +334,25 @@ def CheckPatternCircles(Sketch):
         raise ValueError("sketch pattern relation does not bind every circle")
 
 
+def CheckChamferRelations(Sketch):
+    def Ids(Relation):
+        return [dumps(Entity["id"], sort_keys=True) for Entity in Relation["entities"] if "point_local_mm" in Entity]
+
+    Cuts = [
+        Entity for Entity in Sketch["entities"]
+        if not Near(Entity["start_mm"][0], Entity["end_mm"][0]) and not Near(Entity["start_mm"][1], Entity["end_mm"][1])
+    ]
+    if len(Cuts) != 1:
+        raise ValueError("sketch chamfer line is missing or repeated")
+    Ends = {dumps(Cuts[0][Side + "_id"], sort_keys=True) for Side in ("start", "end")}
+    Fixed = {Id for Relation in Sketch["relations"] if Relation["type"] == 17 for Id in Ids(Relation)}
+    Distances = [set(Ids(Relation)) for Relation in Sketch["relations"] if Relation["type"] == 1]
+    Corners = set.intersection(*Distances) if len(Distances) == 2 else set()
+    if (len(Ends) != 2 or len(Corners) != 1 or not Corners <= Fixed or Corners & Ends
+            or any(len(Pair) != 2 for Pair in Distances) or set.union(*Distances) - Corners != Ends):
+        raise ValueError("sketch chamfer distances do not bind its ends to the fixed corner")
+
+
 def CheckSketch(CaseValue, Observed):
     from CaptureTools.Catalogue.SolidWorks.SketchControlMeasures import CheckControls
     CheckControls(CaseValue["recipe"], Observed, CaseValue["parameters"])
@@ -408,7 +427,7 @@ def CheckSketch(CaseValue, Observed):
         CheckSpatialEndpoints(Sketch)
     elif (
         not CaseValue["parameters"]
-        and CaseValue["recipe"] not in ("tangent-arc", "dim-tolerance", "dim-ordinate", "sk-mirror", "sk-dynamic-mirror", "sk-circular-pattern")
+        and CaseValue["recipe"] not in ("tangent-arc", "dim-tolerance", "dim-ordinate", "sk-mirror", "sk-dynamic-mirror", "sk-circular-pattern", "sk-chamfer")
         and not {dumps(E["id"], sort_keys=True) for E in Sketch["entities"]}
         <= {dumps(E["id"], sort_keys=True) for R in Sketch["relations"] if R["type"] == 17 for E in R["entities"]}
     ):
@@ -438,6 +457,8 @@ def CheckSketch(CaseValue, Observed):
                 and len(R["entities"]) == 3]
             if len(Matches) != 1:
                 raise ValueError("mirror relation does not bind the exact endpoints and axis")
+    if CaseValue["recipe"] == "sk-chamfer":
+        CheckChamferRelations(Sketch)
     if CaseValue["recipe"] == "tangent-arc":
         CheckTangentJoin(Sketch)
     Bindings = Observed["parameter_bindings"]

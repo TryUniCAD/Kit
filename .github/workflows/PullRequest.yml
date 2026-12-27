@@ -28,6 +28,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout: .github/scripts
           ref: ${{ github.event_name == 'merge_group' && github.event.merge_group.base_sha || github.sha }}
 
       - name: Verify package version authorization from the base branch

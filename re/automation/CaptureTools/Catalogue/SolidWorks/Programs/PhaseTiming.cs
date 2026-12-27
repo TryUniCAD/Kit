@@ -11,6 +11,22 @@ public sealed partial class SolidWorksCapture
     readonly Stopwatch StageClock=new Stopwatch();
     string StageName;
 
+    static readonly SortedDictionary<string,int> NativeRefusals=new SortedDictionary<string,int>(StringComparer.Ordinal);
+
+    static void RecordRefusal(Exception error)
+    {
+        string key=error.GetType().Name+" 0x"+error.HResult.ToString("X8");
+        int count;
+        NativeRefusals.TryGetValue(key,out count);
+        NativeRefusals[key]=count+1;
+    }
+
+    static void ReportRefusals(string phase)
+    {
+        foreach(var refusal in NativeRefusals) Console.WriteLine("Native refusals during "+phase+": "+refusal.Key+" count "+refusal.Value);
+        NativeRefusals.Clear();
+    }
+
     void MarkStage(string name)
     {
         if(StageName!=null) StageTimings.Add(Row("stage",StageName,"seconds",StageClock.Elapsed.TotalSeconds));
@@ -22,9 +38,10 @@ public sealed partial class SolidWorksCapture
     {
         string failedStage=completed?null:StageName;
         MarkStage(null);
+        ReportRefusals(phase);
         var Receipt=Row("phase",phase,"completed",completed,
             "pid",processId,"stages",StageTimings,"failed_stage",failedStage,
-            "failure",failure==null?null:(failure.TargetSite!=null&&failure.TargetSite.Name=="Check"?"":"after step "+LastStep+": ")+failure.ToString(),
+            "failure",failure==null?null:(failure.TargetSite!=null&&failure.TargetSite.Name=="Check"?"":"after step "+LastStep+": ")+failure,
             "document_cleanup_failures",failure==null?null:failure.Data["document_cleanup_failures"],
             "revolution_probe",failure==null?null:failure.Data["revolution_probe"]);
         if(failure!=null && failure.Data.Contains("curve_geometry_failure"))

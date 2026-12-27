@@ -38,13 +38,13 @@ public sealed partial class SolidWorksCapture
             && Seed.Count==2 && TextValue(Seed,"kind")=="block" && TextValue(Seed,"source_sha256")=="f08a4a1dea51c0b61ca84e11ff28d1d058eac440fcfaa4d9b27fb9dc25b546dd"
             && Profile.Count==2 && TextValue(Profile,"kind")=="face_seed" && TextValue(Profile,"recipe")==Recipe
             && Op.Count==5 && TextValue(Op,"kind")=="face_edit" && TextValue(Op,"method")== (Move?"translate":"offset")
-            && NumberValue(Op,"value_mm")==Value && TextValue(Op,"effect")=="adds" && TextValue(Op,"feature_name")=="RecipeFeature", "Invalid face edit identity");
+            && NumberValue(Op,"value_mm").Equals(Value) && TextValue(Op,"effect")=="adds" && TextValue(Op,"feature_name")=="RecipeFeature", "Invalid face edit identity");
         var Binding=MapValue(Bindings[Name]);
         Check(Bindings.Count==1 && Binding.Count==2 && TextValue(Binding,"owner")=="RecipeFeature" && TextValue(Binding,"field")=="face.distance","Invalid face edit binding");
         if(!Complete) return;
         var Edits=Array(Program["edits"]); Check(Edits.Length==1 && Array(Program["variants"]).Length==0,"Invalid face edits");
         var Edit=MapValue(Edits[0]); double Other=NumberValue(Edit,"value"); var Params=MapValue(Edit["parameters"]);
-        Check(Edit.Count==4 && TextValue(Edit,"parameter")==Name && Params.Count==1 && NumberValue(Params,Name)==Other && Other>=1 && Other<=10 && Other!=Value,"Invalid face edit challenge");
+        Check(Edit.Count==4 && TextValue(Edit,"parameter")==Name && Params.Count==1 && NumberValue(Params,Name).Equals(Other) && Other>=1 && Other<=10 && !Other.Equals(Value),"Invalid face edit challenge");
         CheckFaceEditProgram(MapValue(Edit["program"]),Recipe,Other,false);
     }
     static void CheckFaceEditCase(Dictionary<string,object> Case)
@@ -64,10 +64,7 @@ public sealed partial class SolidWorksCapture
         Check(NativeCast<IEntity>(Face).Select4(false,Selection),"Select exact seed face");
         if(Rotate) {
             var Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(0,false)).Cast<IBody2>().Single();
-            var Edges=Array(Body.GetEdges()).Cast<IEdge>().Where(Edge=> {
-                var Ends=FilletEndpoints(Edge); return Ends!=null && ((FilletPoint(Ends[0],new[]{.040,0.0,0.0}) && FilletPoint(Ends[1],new[]{.040,.020,0.0})) ||
-                    (FilletPoint(Ends[1],new[]{.040,0.0,0.0}) && FilletPoint(Ends[0],new[]{.040,.020,0.0})));
-            }).ToArray();
+            var Edges=Array(Body.GetEdges()).Cast<IEdge>().Where(Edge=>FilletEdgeSpans(Edge,new[]{.040,0.0,0.0},new[]{.040,.020,0.0})).ToArray();
             Check(Edges.Length==1,"Select unique bottom rotation edge"); var Axis=NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData(); Axis.Mark=4;
             Check(NativeCast<IEntity>(Edges[0]).Select4(true,Axis),"Select exact face rotation axis");
         }
@@ -77,24 +74,30 @@ public sealed partial class SolidWorksCapture
         Check(Feature.GetTypeName2()=="MoveFace" && Feature.GetDefinition() is IMoveFaceFeatureData,"Create typed native face edit");
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
     }
+    static bool FilletEdgeSpans(IEdge Edge,double[] First,double[] Last)
+    {
+        var Ends=FilletEndpoints(Edge);
+        if(Ends==null) return false;
+        return (FilletPoint(Ends[0],First) && FilletPoint(Ends[1],Last)) || (FilletPoint(Ends[1],First) && FilletPoint(Ends[0],Last));
+    }
     void FaceEditEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Value)
     {
         bool Move=TextValue(MapValue(Program["operation"]),"method")=="translate";
         Check(Parameter==(Move?"dx_mm":"distance_mm") && Value>=1 && Value<=10,"Face edit outside supported domain");
         var Feature=Features(Document).Single(Item=>Item.Name=="RecipeFeature");
         if(!Move) {
-            var Driver=Feature.Parameter("D1") as IDimension; Check(Driver!=null,"Face offset driver missing");
+            var Driver=NativeAs<IDimension>(Feature.Parameter("D1")); Check(Driver!=null,"Face offset driver missing");
             SetDrivingDimension(Document,Driver,"Set face offset driver",Value*.001);
-            var Applied=Feature.GetDefinition() as IMoveFaceFeatureData;
+            var Applied=NativeAs<IMoveFaceFeatureData>(Feature.GetDefinition());
             Check(Applied!=null && Math.Abs(Applied.Distance-Value*.001)<1e-12,"Face offset driver not applied"); return;
         }
         var translation=new[]{Value*.001,0.0,0.0};
         EditDefinition<IMoveFaceFeatureData>(Document,Feature,"Modify native face edit",
             (Data,Doc,Component)=>Data.AccessSelections(NativeCast<ModelDoc2>(Doc),(Component2)Component),Data=>Data.ReleaseSelectionAccess(),
             Data=>{
-                Check(Data.MoveType==(Move?1:0) && !Data.ReverseDirection,"Face edit mode differs");
-                if(Move) Data.TriadTranslationParameters=translation; else Data.Distance=Value*.001;
-            },Data=>new object[]{Move ? Data.TriadTranslationParameters : (object)Data.Distance},new object[]{Move ? translation : (object)(Value*.001)});
+                Check(Data.MoveType==1 && !Data.ReverseDirection,"Face edit mode differs");
+                Data.TriadTranslationParameters=translation;
+            },Data=>new object[]{Data.TriadTranslationParameters},new object[]{translation});
     }
     Dictionary<string,object> FaceEditMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
     {
@@ -105,10 +108,10 @@ public sealed partial class SolidWorksCapture
             return Row("name",Feature.Name,"type",Feature.GetTypeName2(),"suppressed",Feature.IsSuppressed(),"error_code",Error,"warning",Warning,
                 "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray()); }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="RecipeFeature"); var Seed=Tree.Single(Feature=>Feature.Name=="SeedFeature");
-        var Data=Owner.GetDefinition() as IMoveFaceFeatureData; Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access native face edit source");
+        var Data=NativeAs<IMoveFaceFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(NativeCast<ModelDoc2>(Document),null),"Access native face edit source");
         try {
             var Faces=Array(Data.Faces).Cast<IFace2>().ToArray(); Check(Faces.Length==Data.GetFacesCount(),"Face edit source count differs");
-            int DirectionType=0; var Axis=Data.MoveType==2?Data.GetDirectionReference(out DirectionType) as IEdge:null;
+            int DirectionType=0; var Axis=Data.MoveType==2?NativeAs<IEdge>(Data.GetDirectionReference(out DirectionType)):null;
             Reading["face_edit"]=Row("move_type",Data.MoveType,"reverse",Data.ReverseDirection,"distance_m",Data.Distance,"translation_m",Data.TriadTranslationParameters,
                 "rotation",Data.MoveType==2?Data.TriadRotationParameters:null,"axis_endpoints_mm",Axis==null?null:FilletEndpoints(Axis).Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray(),
                 "faces",Faces.Select(Face=>Row("normal",Face.Normal,"area_mm2",Face.GetArea()*1e6,"plane_params_m",NativeCast<ISurface>(Face.GetSurface()).PlaneParams,

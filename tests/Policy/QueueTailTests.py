@@ -12,7 +12,16 @@ from tests.Policy.Shards.FindTestShell import FindTestShell
 
 # the real gate command must retain its direct completeness dependencies without serializing an identical compatibility verdict
 @TestMark.parametrize(
-    "CheckName", ("admission", "test-plan", "test-shard", "test-report", "analyze")
+    "CheckName",
+    (
+        "admission",
+        "test-plan",
+        "test-shard",
+        "test-report",
+        "gitleaks-shard",
+        "trufflehog-shard",
+        "analyze",
+    ),
 )
 @TestMark.parametrize(
     "Verdict", ("success", "failure", "cancelled", "skipped", "timed_out", "pending")
@@ -50,14 +59,14 @@ def ExecuteGate(
     Outcomes: dict[str, dict[str, str]],
     TempRoot: FilePath,
     IsPassing: bool,
-    ResearchOnly: bool = False,
+    ResearchScope: str = "full",
 ) -> None:
     Outcome = RunProcess(
         [FindTestShell(), ScriptPath.as_posix()],
         env={
             **KEnvironment,
             "EVENT_NAME": "merge_group",
-            "RESEARCH_ONLY": str(ResearchOnly).lower(),
+            "RESEARCH_SCOPE": ResearchScope,
             "JOB_RESULTS": DumpJson(Outcomes),
             "GITHUB_STEP_SUMMARY": (TempRoot / "Summary.md").as_posix(),
         },
