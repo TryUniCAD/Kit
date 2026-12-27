@@ -39,3 +39,5 @@ python -B "re/tooling/sw2026/CheckWriterAdmission.py"
 The smoke creates and removes its own temporary ledgers. It covers exact dispatch binding, missing-ledger refusal, stop and freshness failures, six ordered roles, same-plan races across output directories, last-slot races across plans, and charge retention after both a context failure and a hard process exit.
 
 The Windows Python 3.14 smoke passed using temporary SQLite stores and synthetic processes. The observations were simulated. See [the bridge](WriterParentBridge.md) for the execution boundary.
+
+[Derive the expected dispatch](WriterOwnerExpectations.md) from the frozen input and retained decisions.
