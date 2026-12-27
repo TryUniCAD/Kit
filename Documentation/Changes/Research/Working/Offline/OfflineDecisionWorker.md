@@ -90,6 +90,11 @@ repeats these jobs. Other workers still ignore recipe changes.
 If any usable part of a gap is refused, reserved or missing, the gap waits. It is never decided
 from the remaining parts.
 
+For `read_folder_record`, the worker continues in source hash order after an admitted source fails.
+The report keeps records from fully read sources and lists failures under `refused`.
+The gap stays open as `waiting_evidence` until every usable source can be read in full.
+See [folder source read diagnostics](FolderDiagnostics/FolderSourceReadDiagnostics.md).
+
 ## Verification
 
 On Windows with reader `1a79a30326a9d241f4a913b9d3ac23ccf77114a8`:
