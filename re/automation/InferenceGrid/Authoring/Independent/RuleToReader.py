@@ -34,20 +34,19 @@ READER = 'src/convert/adapters/solidworks'
 DIGEST = 'solidworks_source_semantic_sha256'
 # Where the reader keeps each structured condition of a rule, once a patch makes an operation carry it.
 CARRIED = {'container_version': 'source_container_version', 'generation': 'source_generation', 'native_class': 'source_class'}
-# The one restriction text that has generated code. The scope module repeats the checks of the rule that states this text.
+# Match the restriction in existing knowledge records before using its reviewed typed paths.
 RESTRICTIONS = 'single join, ordinary midplane end and complete typed owner graph'
-RESTRICTED = {'source_joins': [1], 'source_owner_graph': [True], 'source_midplane_end': [True]}
 SCOPE = 'Core/TypedResolved/ReadMidplaneScope.py'
 IMPORT = '''from convert.adapters.solidworks.Core.TypedResolved.ReadMidplaneScope import (
     ReadMidplaneScope,
 )
 '''
-CARRY = '''    ClassNames = {Feature.object_id: Feature.class_name for Feature in Model.features}
-    Scopes = {
+CARRY = '''    ClassNames = {{Feature.object_id: Feature.class_name for Feature in Model.features}}
+    Scopes = {{
         Operation.object_id: ReadMidplaneScope(Archive, Model, Operation)
         for Operation in Model.operations
-    }
-    Joins = sum(Operation.kind == "join" for Operation in Model.operations)
+    }}
+    Joins = sum(Operation.kind == {join_kind} for Operation in Model.operations)
     Model = Replace(
         Model,
         operations=tuple(
@@ -327,15 +326,35 @@ def insert(root, name, values, codes):
     return places
 
 
-def carry(root):
-    """Make each decoded operation state the archive and class it came from, so the new code can test every structured condition."""
+# the generator needs the reviewed selectors before any reader or part is opened
+def source_paths(scope):
+    (value,) = (node.value for node in ast.parse(scope).body if isinstance(node, ast.Assign)
+                and any(isinstance(target, ast.Name) and target.id == 'KMidplaneSourcePaths' for target in node.targets))
+    require(isinstance(value, ast.Call) and isinstance(value.func, ast.Name)
+            and value.func.id == 'MidplaneSourcePaths' and not value.args, 'invalid midplane source paths')
+    types = dict.fromkeys(('join_kind', 'owner_class', 'profile_class', 'end_field', 'end_class', 'end_mode_field',
+                           'depth_field', 'depth_value_field'), str) | dict.fromkeys(('join_count', 'end_mode'), int)
+    require(len(value.keywords) == len(types) and {keyword.arg for keyword in value.keywords} == types.keys(),
+            'invalid midplane source path fields')
+    paths = {keyword.arg: ast.literal_eval(keyword.value) for keyword in value.keywords}
+    require(all(type(paths[key]) is kind for key, kind in types.items()), 'invalid midplane source path types')
+    require(paths['join_kind'] == 'join' and paths['join_count'] == 1, 'source paths must describe the proven single join')
+    return paths
+
+
+def carry(root, wanted, paths):
+    """Carry the reviewed archive, class, join and typed scope conditions on each decoded operation."""
     places = []
-    scope, wanted = root / READER / SCOPE, (HERE / 'ReaderRules' / Path(SCOPE).name).read_bytes()
+    scope = root / READER / SCOPE
     require(not scope.exists() or scope.read_bytes() == wanted, SCOPE + ' exists in another form')
     if not scope.exists():
         scope.write_bytes(wanted)
         places.append(dict(file=scope.relative_to(root).as_posix(), line=1, carrier='source conditions', codes=[]))
-    for relative, kind, name, text in ((READER + '/Core/Native.py', ast.ClassDef, 'NativeOperation', FIELDS), (READER + '/Core/Adapter.py', ast.FunctionDef, 'NativePartModel', CARRY)):
+    carry_text = CARRY.format(join_kind=json.dumps(paths['join_kind']))
+    for relative, kind, name, text in (
+        (READER + '/Core/Native.py', ast.ClassDef, 'NativeOperation', FIELDS),
+        (READER + '/Core/Adapter.py', ast.FunctionDef, 'NativePartModel', carry_text),
+    ):
         path = root / relative
         source = path.read_bytes().decode()
         if text in source:
@@ -393,17 +412,22 @@ def both(workers, function, *rows):
         return list(pool.map(lambda row: function(*row), rows))
 
 
-def build(args, rule, binding, work):
+def build(args, rule, binding, work, scope, paths):
     """Return a patch and its evidence, or no patch when the reader applies the rule already."""
     conditions = rule['conditions']
     require(set(conditions) == {'schema', 'restrictions', *CARRIED} and conditions['restrictions'] == RESTRICTIONS,
             f"unenforced condition: no generated code tests {({k: v for k, v in conditions.items() if k not in {'schema', *CARRIED}} or 'missing restrictions')}")
-    base = checkout(args.repo, work / 'Base', args.reader_revision)
-    proven = originals(rule, binding['fields'], work / 'Originals')
-    sources = {pin: str(v['path']) for pin, v in proven.items()}
+    require((rule['rule_id'], rule['family']) == ('source-owned-midplane', 'midplane-extrusion'),
+            'no reviewed typed source paths for this rule')
+    listed = {key: value if isinstance(value, list) else [value] for key, value in conditions.items()}
+    require(listed['native_class'] == [paths['owner_class']], 'the source path does not match the proven owner class')
     enums = {f: s for f, s in binding['fields'].items() if 'enum' in s}
     require(len(enums) == 1, 'only a rule with one coded field can be written')
     (field, spec), = enums.items()
+    require(set(spec['values']) == {str(paths['end_mode'])}, 'the source path does not match the proven end mode')
+    base = checkout(args.repo, work / 'Base', args.reader_revision)
+    proven = originals(rule, binding['fields'], work / 'Originals')
+    sources = {pin: str(v['path']) for pin, v in proven.items()}
     name = spec['target']
     pause('DURING')
     before = read(base, sources, work / 'ProvenBefore.json', name, work / 'Before')
@@ -437,13 +461,14 @@ def build(args, rule, binding, work):
             else [rule['conditions']['schema']]) and len(codes['family_code']) == len(codes['operation_code']) == 1, 'the proven originals do not share one kind of native operation')
     shown = {str(v['fields'][field]) for v in proven.values()}
     require(shown == set(spec['values']), 'the binding lists a code that no proven original shows')
-    listed = {k: v if isinstance(v, list) else [v] for k, v in rule['conditions'].items()}
     codes['schema_code'] = listed['schema']
-    codes = RESTRICTED | {CARRIED[k]: sorted(listed[k] if k == 'native_class' else map(int, listed[k])) for k in CARRIED} | {c: sorted(v) for c, v in codes.items()}
+    restrictions = dict(source_joins=[paths['join_count']], source_owner_graph=[True], source_midplane_end=[True])
+    codes = restrictions | {CARRIED[k]: sorted(listed[k] if k == 'native_class' else map(int, listed[k])) for k in CARRIED} | {c: sorted(v) for c, v in codes.items()}
 
     candidate = checkout(args.repo, work / 'Candidate', args.reader_revision)
-    carried = carry(candidate)
-    places = insert(candidate, name, {int(k): v for k, v in spec['values'].items()}, codes)
+    carried = carry(candidate, scope, paths)
+    mode = paths['end_mode']
+    places = insert(candidate, name, {mode: spec['values'][str(mode)]}, codes)
     require(places, 'the reader has no place that carries this native code; its typed source path is missing')
     places += carried
     files, recipes, left = freeze(args.registry, work / 'Registry', args.reserved, args.recipes)
@@ -500,11 +525,15 @@ def generate(args):
             return record
         rule = current()
         binding, binding_hash = bound(rule)
-        patch, result = build(args, rule, binding, work)
+        scope_file = HERE / 'ReaderRules' / Path(SCOPE).name
+        scope = scope_file.read_bytes()
+        paths = source_paths(scope)
+        patch, result = build(args, rule, binding, work, scope, paths)
         receipt = dict(result, schema_version=1, rule_id=args.rule_id, family=family, knowledge_sha256=identity, binding_sha256=binding_hash,
                        implementation=rule['implementation'], evaluations=rule['evaluations'], evidence_level=args.evidence_level,
                        proven_on_reader=rule['reader_revision'], reader_revision=args.reader_revision,
-                       generator_sha256=sha256(Path(__file__).read_bytes()).hexdigest(), scope_sha256=sha256((HERE / 'ReaderRules' / Path(SCOPE).name).read_bytes()).hexdigest(),
+                       generator_sha256=sha256(Path(__file__).read_bytes()).hexdigest(), scope_sha256=sha256(scope).hexdigest(),
+                       source_paths=paths, source_paths_sha256=sha256(json.dumps(paths, sort_keys=True, separators=(',', ':')).encode()).hexdigest(),
                        patch_sha256=sha256(patch).hexdigest() if patch else None, write_rule=False, native_acceptance='not_established')
         store.steady()
         gate = still(store, args.rule_id)
@@ -517,6 +546,8 @@ def generate(args):
             (ready / 'Change.patch').write_bytes(patch)
             atomic(ready / 'Receipt.json', receipt)
             pause('BEFORE_PUBLISH')
+        require(scope_file.read_bytes() == scope, 'the typed source scope changed during the work')
+        if patch:
             folder.parent.mkdir(exist_ok=True)
             os.replace(ready, folder)
         return dict(receipt, folder=str(folder) if patch else None)

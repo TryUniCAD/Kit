@@ -1,5 +1,6 @@
 from math import isfinite as IsFinite
 from struct import Struct, error as StructError
+from typing import NamedTuple
 
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
@@ -28,14 +29,45 @@ from convert.adapters.solidworks.Core.TypedResolved.RequireNative import Require
 KEndHead = Struct("<HiiiHii")
 
 
+# the generator binds these typed selectors to the same scope code that follows them
+class MidplaneSourcePaths(NamedTuple):
+    join_kind: str
+    join_count: int
+    owner_class: str
+    profile_class: str
+    end_field: str
+    end_class: str
+    end_mode_field: str
+    end_mode: int
+    depth_field: str
+    depth_value_field: str
+
+
+# the published scope and the generator use the same reviewed native path
+KMidplaneSourcePaths = MidplaneSourcePaths(
+    join_kind="join",
+    join_count=1,
+    owner_class="moExtrusion_c",
+    profile_class="moProfileFeature_c",
+    end_field="f818",
+    end_class="moEndSpec_c",
+    end_mode_field="f0c",
+    end_mode=6,
+    depth_field="f18",
+    depth_value_field="f58",
+)
+
+
 # a midplane value is proven only for one join whose owner graph and end specification were read in full
 def ReadMidplaneScope(
     Archive: SldprtArchive, Model: NativeModel, Operation: NativeOperation
 ) -> tuple[bool, bool]:
+    Paths = KMidplaneSourcePaths
     if (
-        Operation.kind != "join"
-        or Operation.termination_code != 6
-        or sum(Value.kind == "join" for Value in Model.operations) != 1
+        Operation.kind != Paths.join_kind
+        or Operation.termination_code != Paths.end_mode
+        or sum(Value.kind == Paths.join_kind for Value in Model.operations)
+        != Paths.join_count
     ):
         return False, False
     try:
@@ -65,6 +97,7 @@ def ReadMidplaneOwner(
     Operation: NativeOperation,
     LinkValue: NativeLink,
 ) -> tuple[NativeFeature, ArchiveNode]:
+    Paths = KMidplaneSourcePaths
     if any(
         not Report.get("completed")
         or Report.get("missing_schemas")
@@ -79,15 +112,15 @@ def ReadMidplaneOwner(
         Value
         for Value in Model.features
         if Value.object_id == Operation.object_id
-        and Value.class_name == "moExtrusion_c"
+        and Value.class_name == Paths.owner_class
     )
     Nodes = IndexFeatures(LinkValue)
-    Boss = RequireNative(Nodes[Operation.object_id], "moExtrusion_c")
+    Boss = RequireNative(Nodes[Operation.object_id], Paths.owner_class)
     BossStart, BossEnd = NodeSpan(Boss)
     (Parent,) = ReadParents(Boss)
-    Profile = RequireNative(Parent, "moProfileFeature_c")
+    Profile = RequireNative(Parent, Paths.profile_class)
     ProfileId = NativeNodeId(Profile)
-    EndValue = RequireNative(Boss.FieldsValue.get("f818"), "moEndSpec_c")
+    EndValue = RequireNative(Boss.FieldsValue.get(Paths.end_field), Paths.end_class)
     EndStart, EndStop = NodeSpan(EndValue)
     DataValue = Archive.require(LinkValue.StreamName)
     if (
@@ -119,6 +152,7 @@ def CheckMidplaneEnd(
     EndValue: ArchiveNode,
     LinkValue: NativeLink,
 ) -> None:
+    Paths = KMidplaneSourcePaths
     EndStart, EndStop = NodeSpan(EndValue)
     Header = EndStart + ReadTag(DataValue, EndStart).size
     Words = KEndHead.unpack_from(DataValue, Header)
@@ -127,10 +161,12 @@ def CheckMidplaneEnd(
     if (
         Header + KEndHead.size > EndStop
         or Reverse not in (0, 1)
-        or Words != (0, 1, 0, Reverse, 0, 6, 0)
+        or Words != (0, 1, 0, Reverse, 0, Paths.end_mode, 0)
         or Operation.direction_code not in (None, Reverse)
-        or tuple(Fields[Name] for Name in ("f08", "f88", "f8c", "f0c", "f10"))
-        != (1, 0, Reverse, 6, 0)
+        or tuple(
+            Fields[Name] for Name in ("f08", "f88", "f8c", Paths.end_mode_field, "f10")
+        )
+        != (1, 0, Reverse, Paths.end_mode, 0)
         or any(
             Fields[Name] is not None for Name in ("f20", "f138", "f90", "fc8", "fd0")
         )
@@ -157,7 +193,7 @@ def CheckMidplaneEnd(
             raise ValueError("midplane end owns an additional reference")
         if NativeRows(ListValue["items"]):
             raise ValueError("midplane end reference list is incomplete")
-    Depth = ReadDepthOwner(LinkValue, RequireNative(Fields["f18"]))
+    Depth = ReadDepthOwner(LinkValue, RequireNative(Fields[Paths.depth_field]))
     Spans = tuple(
         NodeSpan(Value)
         for Value in (
@@ -168,7 +204,7 @@ def CheckMidplaneEnd(
         )
     )
     ParameterStart, ParameterEnd = Spans[-1]
-    Value = RequireScalar(Depth.Parameter.FieldsValue["f58"])
+    Value = RequireScalar(Depth.Parameter.FieldsValue[Paths.depth_value_field])
     if (
         any(
             not Outer[0] < Inner[0] < Inner[1] <= Outer[1]
