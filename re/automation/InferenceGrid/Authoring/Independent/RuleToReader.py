@@ -346,7 +346,7 @@ def carry(root, wanted, paths):
     """Carry the reviewed archive, class, join and typed scope conditions on each decoded operation."""
     places = []
     scope = root / READER / SCOPE
-    require(not scope.exists() or scope.read_bytes() == wanted, SCOPE + ' exists in another form')
+    require(not scope.exists() or scope.read_bytes().replace(b'\r\n', b'\n') == wanted.replace(b'\r\n', b'\n'), SCOPE + ' exists in another form')
     if not scope.exists():
         scope.write_bytes(wanted)
         places.append(dict(file=scope.relative_to(root).as_posix(), line=1, carrier='source conditions', codes=[]))
@@ -533,7 +533,7 @@ def generate(args):
                        implementation=rule['implementation'], evaluations=rule['evaluations'], evidence_level=args.evidence_level,
                        proven_on_reader=rule['reader_revision'], reader_revision=args.reader_revision,
                        generator_sha256=sha256(Path(__file__).read_bytes()).hexdigest(), scope_sha256=sha256(scope).hexdigest(),
-                       source_paths=paths, source_paths_sha256=sha256(json.dumps(paths, sort_keys=True, separators=(',', ':')).encode()).hexdigest(),
+                       scope_lf_sha256=sha256(scope.replace(b'\r\n', b'\n')).hexdigest(), source_paths=paths, source_paths_sha256=sha256(json.dumps(paths, sort_keys=True, separators=(',', ':')).encode()).hexdigest(),
                        patch_sha256=sha256(patch).hexdigest() if patch else None, write_rule=False, native_acceptance='not_established')
         store.steady()
         gate = still(store, args.rule_id)
