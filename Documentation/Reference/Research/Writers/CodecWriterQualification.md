@@ -189,6 +189,32 @@ directories and `RebuildEvidence.json`; a mismatch publishes no output directory
 This verifies one packing prerequisite only. It creates no measurement receipt and
 leaves native write verification pending.
 
+## Normalize owner evidence for packing
+
+Task `A12-OwnerPackingEvidence` is owned by Codex on
+`codex/offline-measurement-connector`, depending on PRs #867, #869 and #872.
+Its scoped exit is a verified offline transformation with explicit packing holds;
+native receipt and conversion acceptance remain open. Project item mapping was
+not established for this task.
+
+Run `PrepareWriterPackingEvidence.py` with the independently retained paths and
+SHA-256 pins of `OwnerHandoff.json` and `RebuildEvidence.json`, and a fresh output
+directory outside the inputs and source tree. Use `--handoff`, `--handoff-sha256`,
+`--rebuild`, `--rebuild-sha256`, and `--output` respectively.
+
+The [offline exercise](../../../Changes/Research/Writers/OwnerMeasurement/WriterPackingEvidence.md#synthetic-process-exercise)
+checks the handoff using synthetic worker records. Use `phase_order` for chronology.
+The intermediate control precedes the fresh reopen. A separate final control
+follows it. The report retains the original observer role for each phase.
+
+The command replays the six-phase owner comparison, repeats both isolated guarded
+rebuilds, and compares the retained rebuild files with the repeated output. It
+publishes normalized phase states, observation and worker custody pins, numeric
+checks, and the derivative pin only after those checks pass. The result remains
+`packing_held`: the legacy packer requires its own five-phase observer result and
+custody layout. This intermediate is not a measurement receipt, and it does not
+replace or bypass the packer's checks. Native write verification stays pending.
+
 ## Assemble a request offline
 
 Use the opt-in builder to prepare a public `.sldprt` request for `codec-patch`.
