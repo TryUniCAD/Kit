@@ -47,6 +47,10 @@ That failure must not be conflated with the live reopen process's repeated missi
 
 ## New instrumentation
 
+The collector, its runner hook and its process check are delivered in a separate pull request.
+They list windows, desktops and ROT names through Windows system calls that the C# scan reports.
+This section and the verification below describe that delivery, not a collector in this tree.
+
 Startup or licence dialogs, desktop isolation, and a moniker-name mismatch remain unproven.
 The historical failed worker directory contains only `Lifetime.json` and `Worker.log`.
 No historical window inventory or ROT name inventory was retained there.

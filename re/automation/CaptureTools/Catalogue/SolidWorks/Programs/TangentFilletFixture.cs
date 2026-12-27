@@ -119,10 +119,10 @@ public sealed partial class SolidWorksCapture
                 var Segment = Index==2 ? Manager.Create3PointArc(Start[0],Start[1],0,End[0],End[1],0,Mid[0],Mid[1],0)
                     : Manager.CreateLine(Start[0],Start[1],0,End[0],End[1],0);
                 Check(Segment!=null,"Create authored tangent fixture contour");
-                Segments.Add((ISketchSegment)Segment);
+                Segments.Add(NativeCast<ISketchSegment>(Segment));
             }
         } finally { Manager.AddToDB = Prior; }
-        var Arc = (ISketchArc)Segments[2];
+        var Arc = NativeCast<ISketchArc>(Segments[2]);
         Check(Math.Abs(Arc.GetRadius()-Plan.Corner)<=1e-9,"Authored tangent seed arc radius changed");
         foreach(var Segment in Segments) {
             Document.ClearSelection2(true);
@@ -145,7 +145,7 @@ public sealed partial class SolidWorksCapture
 
     static double[][] TangentActualEndpoints(IEdge Edge)
     {
-        var Start=Edge.GetStartVertex() as IVertex; var End=Edge.GetEndVertex() as IVertex;
+        var Start=NativeAs<IVertex>(Edge.GetStartVertex()); var End=NativeAs<IVertex>(Edge.GetEndVertex());
         return Start==null || End==null ? null : new[]{(double[])Start.GetPoint(),(double[])End.GetPoint()};
     }
 
@@ -156,7 +156,7 @@ public sealed partial class SolidWorksCapture
         int Selected=TangentFilletEdgeIndex(Straight,new[]{Plan.Top(1),Plan.Top(2)});
         TangentFilletEdgeIndex(Straight,new[]{Plan.Top(3),Plan.Top(4)});
         var Arc=Edges.Single(E=>TangentSameEdge(TangentActualEndpoints(E),Plan.Top(2),Plan.Top(3)));
-        var Curve=(ICurve)Arc.GetCurve();
+        var Curve=NativeCast<ICurve>(Arc.GetCurve());
         var Circle=Curve.IsCircle() ? Curve.CircleParams as double[] : null;
         Check(Circle!=null && Circle.Length>=7 && FilletPoint(Circle.Take(3).ToArray(),Plan.ArcCenter(Plan.Depth))
             && Math.Abs(Math.Abs(Circle[5])-1)<1e-10 && Math.Abs(Circle[6]-Plan.Corner)<1e-9,
@@ -171,7 +171,7 @@ public sealed partial class SolidWorksCapture
         try {
             Units(Document,5);
             var Profile=BuildTangentFixtureProfile(Document,Plan);
-            Extrusion(Document,Profile,"TangentSeed",IsFrameFlip((ISketch)Profile.GetSpecificFeature2(),"XY"),Plan.Depth,false,false);
+            Extrusion(Document,Profile,"TangentSeed",IsFrameFlip(NativeCast<ISketch>(Profile.GetSpecificFeature2()),"XY"),Plan.Depth,false,false);
             Rebuild(Document);
             var Body=TangentBody(Document);
             var Seed=Measure(Document,"tangent seed",false);
@@ -179,10 +179,10 @@ public sealed partial class SolidWorksCapture
             var Edge=TangentSeedEdge(Body,Plan);
             if(Propagate.HasValue) {
                 Document.ClearSelection2(true);
-                var Selection=((ISelectionMgr)Document.SelectionManager).CreateSelectData();
+                var Selection=NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData();
                 Selection.Mark=1;
-                Check(((IEntity)Edge).Select4(false,Selection),"Select the proved top tangent seed edge");
-                var Definition=Document.FeatureManager.CreateDefinition(FilletDefinitionId) as ISimpleFilletFeatureData2;
+                Check(NativeCast<IEntity>(Edge).Select4(false,Selection),"Select the proved top tangent seed edge");
+                var Definition=NativeAs<ISimpleFilletFeatureData2>(Document.FeatureManager.CreateDefinition(FilletDefinitionId));
                 Check(Definition!=null && Definition.Initialize(ConstantRadiusFilletType),"Initialize tangent fixture fillet");
                 Definition.ConicTypeForCrossSectionProfile=CircularFilletProfile;
                 Definition.AsymmetricFillet=false;
@@ -205,7 +205,7 @@ public sealed partial class SolidWorksCapture
 
     static string TangentSurface(IFace2 Face,TangentFixturePlan Plan)
     {
-        var Surface=(ISurface)Face.GetSurface();
+        var Surface=NativeCast<ISurface>(Face.GetSurface());
         if(Surface.IsTorus()) return Plan.IsBoundary && TangentBoundaryCorner(Face.GetBox() as double[],Plan) ? "corner-torus" : "torus";
         if(!Surface.IsCylinder()) return Surface.IsPlane()?"plane":"other";
         var Cylinder=Surface.CylinderParams as double[];
@@ -230,7 +230,7 @@ public sealed partial class SolidWorksCapture
         Read["surface_witnesses"]=Faces.Select((Face,Index)=>{
             var Witness=Row("kind",Surfaces[Index],"area_mm2",Face.GetArea()*1e6,"bounds_m",Face.GetBox());
             if(Plan.IsBoundary) {
-                var Surface=(ISurface)Face.GetSurface();
+                var Surface=NativeCast<ISurface>(Face.GetSurface());
                 if(Surface.IsCylinder()) Witness["cylinder_m"]=((double[])Surface.CylinderParams).Take(7).ToArray();
             }
             return Witness;
@@ -253,7 +253,7 @@ public sealed partial class SolidWorksCapture
             "Fresh fixture fillet owner changed");
         bool Warning=false;
         Check(Fillets[0].GetErrorCode2(out Warning)==0 && !Warning,"Fresh fixture fillet has an operation warning");
-        var Definition=Fillets[0].GetDefinition() as ISimpleFilletFeatureData2;
+        var Definition=NativeAs<ISimpleFilletFeatureData2>(Fillets[0].GetDefinition());
         Check(Definition!=null && Definition.Type==ConstantRadiusFilletType && Definition.PropagateToTangentFaces==Expected.Value
             && Math.Abs(Definition.DefaultRadius-Plan.Radius)<1e-9,"Fresh fillet switch or radius changed");
         Check(Definition.AccessSelections(Document,null),"Read native fillet seed selection");

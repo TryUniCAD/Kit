@@ -26,14 +26,14 @@ public sealed partial class SolidWorksCapture
         Check(Distance>=10 && Distance<=20 && Program["schema"] is int && (int)Program["schema"]==1
             && TextValue(Program,"recipe_sha256")=="eb7c7e67af2e4e8d1e014c944698721496f0faf0965a9256699320d20048cd42"
             && Seed.Count==2 && TextValue(Seed,"kind")=="surface" && TextValue(Seed,"source_sha256")=="f9c04e866725bb469511ba3d2648f66933e3c07590ee8d0a96124d2d32f2a164"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==4 && TextValue(Op,"kind")=="extend_surface" && NumberValue(Op,"distance_mm")==Distance
+            && Profile.Count==3 && TextValue(Profile,"kind")=="rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
+            && Op.Count==4 && TextValue(Op,"kind")=="extend_surface" && NumberValue(Op,"distance_mm").Equals(Distance)
             && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="ExtendSurfaceFeature"
             && Bindings.Count==1 && Binding.Count==2 && TextValue(Binding,"owner")=="ExtendSurfaceFeature" && TextValue(Binding,"field")=="surface.distance","Invalid surface extension contract");
         if(!Complete) return;
         var Edits=Array(Program["edits"]); Check(Edits.Length==1 && Array(Program["variants"]).Length==0,"Invalid surface extension edit roster");
         var Edit=MapValue(Edits[0]); double Other=NumberValue(Edit,"value"); var Params=MapValue(Edit["parameters"]);
-        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="distance_mm" && Params.Count==1 && NumberValue(Params,"distance_mm")==Other && Other>=10 && Other<=20 && Other!=Distance,"Invalid surface extension distance edit");
+        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="distance_mm" && Params.Count==1 && NumberValue(Params,"distance_mm").Equals(Other) && Other>=10 && Other<=20 && !Other.Equals(Distance),"Invalid surface extension distance edit");
         CheckExtendSurfaceProgram(MapValue(Edit["program"]),Other,false);
     }
     static void CheckExtendSurfaceCase(Dictionary<string,object> Case)
@@ -49,10 +49,7 @@ public sealed partial class SolidWorksCapture
         var Seed=Features(Document).Single(Item=>Item.Name=="PlanarSurfaceFeature"); Seed.Name="SeedSurface";
         var Profile=Features(Document).Single(Item=>Item.Name=="SurfaceProfile"); Profile.Name="SeedProfile";
         var Body=Array(NativeCast<IPartDoc>(Document).GetBodies2(1,false)).Cast<IBody2>().Single();
-        var Edges=Array(Body.GetEdges()).Cast<IEdge>().Where(Edge=> {
-            var Ends=FilletEndpoints(Edge); return Ends!=null && ((FilletPoint(Ends[0],new[]{.040,0.0,0.0}) && FilletPoint(Ends[1],new[]{.040,.020,0.0})) ||
-                (FilletPoint(Ends[1],new[]{.040,0.0,0.0}) && FilletPoint(Ends[0],new[]{.040,.020,0.0})));
-        }).ToArray();
+        var Edges=Array(Body.GetEdges()).Cast<IEdge>().Where(Edge=>FilletEdgeSpans(Edge,new[]{.040,0.0,0.0},new[]{.040,.020,0.0})).ToArray();
         Check(Edges.Length==1,"Select unique x=40 seed edge"); var Before=new HashSet<string>(Features(Document).Select(Item=>Item.Name)); Document.ClearSelection2(true);
         Check(NativeCast<IEntity>(Edges[0]).Select4(false,null),"Select exact seed surface edge");
         Document.InsertExtendSurface(false,0,NumberValue(MapValue(Program["operation"]),"distance_mm")*.001); Rebuild(Document);
@@ -87,7 +84,7 @@ public sealed partial class SolidWorksCapture
             "edges",Edges.Select(Edge=>Row("endpoints_mm",FilletEndpoints(Edge).Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray(),"coedge_count",Array(Edge.GetCoEdges()).Length)).ToArray());
         var Profile=Tree.Single(FeatureItem=>FeatureItem.Name=="SeedProfile"); var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
         Reading["seed_profile"]=Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray());
-        var Data=Owner.GetDefinition() as ISurfaceExtendFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access surface extension source");
+        var Data=NativeAs<ISurfaceExtendFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access surface extension source");
         try {
             var Items=Array(Data.Items); Check(Items.Length==Data.GetItemsCount(),"Extension source count differs");
             Reading["extend_surface"]=Row("distance_m",Data.Distance,"type",Data.Type,"end_condition",Data.EndCondition,"items",Items.Select(Item=> {

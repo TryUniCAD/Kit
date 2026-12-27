@@ -25,14 +25,14 @@ public sealed partial class SolidWorksCapture
         var Profile=MapValue(Program["profile"]); var Op=MapValue(Program["operation"]); var Bindings=MapValue(Program["bindings"]); var Binding=MapValue(Bindings["thickness_mm"]);
         Check(Thickness>=1 && Thickness<=2 && Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null
             && TextValue(Program,"recipe_sha256")=="0049551d57efc49770364e1cdd4a46aac6cd2975b65788507a474b43f62a9bb2"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==6 && TextValue(Op,"kind")=="sheet_base" && NumberValue(Op,"thickness_mm")==Thickness && NumberValue(Op,"radius_mm")==1
-            && NumberValue(Op,"k_factor")==.5 && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="RecipeFeature"
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
+            && Op.Count==6 && TextValue(Op,"kind")=="sheet_base" && NumberValue(Op,"thickness_mm").Equals(Thickness) && NumberValue(Op,"radius_mm").Equals(1)
+            && NumberValue(Op,"k_factor").Equals(.5) && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="RecipeFeature"
             && Bindings.Count==1 && Binding.Count==2 && TextValue(Binding,"owner")=="RecipeFeature" && TextValue(Binding,"field")=="sheet.thickness","Invalid sheet base contract");
         if(!Complete) return;
         var Edits=Array(Program["edits"]); Check(Edits.Length==1 && Array(Program["variants"]).Length==0,"Invalid sheet edit roster");
         var Edit=MapValue(Edits[0]); double Other=NumberValue(Edit,"value"); var Params=MapValue(Edit["parameters"]);
-        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="thickness_mm" && Params.Count==1 && NumberValue(Params,"thickness_mm")==Other && Other>=1 && Other<=2 && Other!=Thickness,"Invalid sheet edit");
+        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="thickness_mm" && Params.Count==1 && NumberValue(Params,"thickness_mm").Equals(Other) && Other>=1 && Other<=2 && !Other.Equals(Thickness),"Invalid sheet edit");
         CheckSheetBaseProgram(MapValue(Edit["program"]),Other,false);
     }
     static void CheckSheetBaseCase(Dictionary<string,object> Case)
@@ -61,7 +61,7 @@ public sealed partial class SolidWorksCapture
         Check(Feature!=null && Feature.GetTypeName2()=="SMBaseFlange","Create typed sheet base flange");
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
 
-        var Data=Feature.GetDefinition() as IBaseFlangeFeatureData;
+        var Data=NativeAs<IBaseFlangeFeatureData>(Feature.GetDefinition());
         Check(Data!=null,"Read typed sheet base flange definition");
         var Bounds=SheetBaseBounds(Document);
         bool InitialThickness=Data.ReverseThickness, InitialDirection=Data.ReverseDirection;
@@ -71,7 +71,7 @@ public sealed partial class SolidWorksCapture
             new { Thickness=!InitialThickness, Direction=!InitialDirection },
             new { Thickness=InitialThickness, Direction=!InitialDirection }
         }) {
-            if(!(Bounds[2]<-Tolerance)) break;
+            if(Bounds[2]>=-Tolerance) break;
             EditDefinition<IBaseFlangeFeatureData>(Document,Feature,"Set sheet base flange side",
                 (DataToEdit,Doc,Component)=>DataToEdit.AccessSelections(Doc,Component),DataToEdit=>DataToEdit.ReleaseSelectionAccess(),
                 DataToEdit=>{ DataToEdit.ReverseThickness=Flags.Thickness; DataToEdit.ReverseDirection=Flags.Direction; },
@@ -116,7 +116,10 @@ public sealed partial class SolidWorksCapture
     }
     static void EditSheetThickness(IModelDoc2 Document,IFeature Sheet,IFeature Owner,Func<double> Read,double Requested)
     {
-        EditDefinitionDimension(Document,new[]{Sheet,Owner},"Set sheet thickness",
+        // a definition write to a sheet without a base flange is accepted and dropped; the sheet metal folder owns the driving thickness
+        var Folder=NativeAs<ISheetMetalFolder>(Document.FeatureManager.GetSheetMetalFolder());
+        var Owners=Folder==null?new[]{Sheet,Owner}:new[]{Sheet,Owner,NativeCast<IFeature>(Folder.GetFeature())};
+        EditDefinitionDimension(Document,Owners,"Set sheet thickness",
             Read,Requested,
             "Thickness",()=>{
                 if(Owner.GetDefinition() is IBaseFlangeFeatureData) {
@@ -160,7 +163,7 @@ public sealed partial class SolidWorksCapture
         Reading["profile"]=Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray());
         var Sheet=Tree.Where(Feature=>Feature.GetTypeName2()=="SheetMetal").ToArray();
         Check(Sheet.Length==1,"Sheet parameter owner must be unique");
-        var Base=Owner.GetDefinition() as IBaseFlangeFeatureData; var Params=Sheet[0].GetDefinition() as ISheetMetalFeatureData;
+        var Base=NativeAs<IBaseFlangeFeatureData>(Owner.GetDefinition()); var Params=NativeAs<ISheetMetalFeatureData>(Sheet[0].GetDefinition());
         Check(Base!=null && Params!=null,"Read typed base and sheet parameters");
         var Allowance=Params.GetCustomBendAllowance(); Check(Allowance!=null,"Read sheet bend allowance");
         var Faces=Array(Bodies[0].GetFaces()).Cast<IFace2>().ToArray();

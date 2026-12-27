@@ -28,7 +28,7 @@ def GridCandidates(CaseValue, ParamName):
         CaseValue["recipe"]
     )
     Bounds = (
-        Descriptor["domains"][ParamName]
+        {**Descriptor["domains"], **Descriptor.get("edit_domains", {})}[ParamName]
         if Descriptor is not None
         else (0.0, max(abs(Current), 1.0) * 2)
     )

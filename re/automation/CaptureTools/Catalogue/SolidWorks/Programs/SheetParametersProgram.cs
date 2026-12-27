@@ -27,14 +27,14 @@ public sealed partial class SolidWorksCapture
         Check(Thickness>=1 && Thickness<=2 && Program["schema"] is int && (int)Program["schema"]==1
             && TextValue(Program,"recipe_sha256")=="5c61dddb2a083dc59d0749969b3f15115435a6e0dcce1985002c976ac9b75111"
             && Seed.Count==2 && TextValue(Seed,"kind")=="sheet" && TextValue(Seed,"source_sha256")=="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==6 && TextValue(Op,"kind")=="sheet_parameters" && NumberValue(Op,"thickness_mm")==Thickness && NumberValue(Op,"radius_mm")==2
-            && NumberValue(Op,"k_factor")==.4 && TextValue(Op,"effect")=="keeps" && TextValue(Op,"feature_name")=="RecipeSheetParameters"
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
+            && Op.Count==6 && TextValue(Op,"kind")=="sheet_parameters" && NumberValue(Op,"thickness_mm").Equals(Thickness) && NumberValue(Op,"radius_mm").Equals(2)
+            && NumberValue(Op,"k_factor").Equals(.4) && TextValue(Op,"effect")=="keeps" && TextValue(Op,"feature_name")=="RecipeSheetParameters"
             && Bindings.Count==1 && Binding.Count==2 && TextValue(Binding,"owner")=="RecipeSheetParameters" && TextValue(Binding,"field")=="sheet.thickness","Invalid sheet parameter contract");
         if(!Complete) return;
         var Edits=Array(Program["edits"]); Check(Edits.Length==1 && Array(Program["variants"]).Length==0,"Invalid sheet parameter edits");
         var Edit=MapValue(Edits[0]); double Other=NumberValue(Edit,"value"); var Params=MapValue(Edit["parameters"]);
-        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="thickness_mm" && Params.Count==1 && NumberValue(Params,"thickness_mm")==Other && Other>=1 && Other<=2 && Other!=Thickness,"Invalid sheet parameter edit");
+        Check(Edit.Count==4 && TextValue(Edit,"parameter")=="thickness_mm" && Params.Count==1 && NumberValue(Params,"thickness_mm").Equals(Other) && Other>=1 && Other<=2 && !Other.Equals(Thickness),"Invalid sheet parameter edit");
         CheckSheetParametersProgram(MapValue(Edit["program"]),Other,false);
     }
     static void CheckSheetParametersCase(Dictionary<string,object> Case)

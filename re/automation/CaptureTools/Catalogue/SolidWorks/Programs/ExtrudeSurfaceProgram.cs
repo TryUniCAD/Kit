@@ -25,8 +25,8 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && Program["seed"]==null
             && TextValue(Program,"recipe_sha256")=="9cd7fbe98369ebd0a8635b226509a0d11fdb386eee11ed1628b7493d0962d020"
-            && Profile.Count==2 && TextValue(Profile,"kind")=="open_line" && NumberValue(Profile,"length_mm")==40
-            && Op.Count==4 && TextValue(Op,"kind")=="extrude_surface" && NumberValue(Op,"depth_mm")==10
+            && Profile.Count==2 && TextValue(Profile,"kind")=="open_line" && NumberValue(Profile,"length_mm").Equals(40)
+            && Op.Count==4 && TextValue(Op,"kind")=="extrude_surface" && NumberValue(Op,"depth_mm").Equals(10)
             && TextValue(Op,"effect")=="none" && TextValue(Op,"feature_name")=="ExtrudedSurfaceFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid extruded surface contract");
     }
@@ -62,7 +62,7 @@ public sealed partial class SolidWorksCapture
             "normal",Face.Normal,"plane_params_m",Plane.PlaneParams,"face_owner_equality",app.IsSame(Face.GetFeature(),Owner),
             "edges",Edges.Select(Edge=>Row("endpoints_mm",FilletEndpoints(Edge).Select(Point=>Point.Select(Value=>Value*1000).ToArray()).ToArray(),"coedge_count",Array(Edge.GetCoEdges()).Length)).ToArray(),
             "profile",Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray(),"frame_flip",IsFrameFlip(Sketch,"XY")));
-        var Data=Owner.GetDefinition() as ISurfExtrudeFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access surface extrusion definition");
+        var Data=NativeAs<ISurfExtrudeFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access surface extrusion definition");
         try { Reading["surface_extrusion"]=Row("depth_m",Data.GetDepth(true),"end_condition",Data.GetEndCondition(true),"reverse",Data.ReverseDirection,
             "both_directions",Data.BothDirections,"draft1",Data.D1DraftOn,"draft2",Data.D2DraftOn,"cap1",Data.D1CapEnd,"cap2",Data.D2CapEnd); }
         finally { Data.ReleaseSelectionAccess(); }

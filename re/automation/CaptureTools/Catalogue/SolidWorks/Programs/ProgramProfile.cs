@@ -54,7 +54,7 @@ public sealed partial class SolidWorksCapture
                 Circle=Manager.CreateCircleByRadius(Centre[0],Centre[1],0,Diameter/2);
             } finally { Manager.AddToDB=PreviousAddToDB; }
             Check(Circle!=null,"Create recipe circle");
-            var Arc=Circle as ISketchArc;
+            var Arc=NativeAs<ISketchArc>(Circle);
             Check(Arc!=null,"Created recipe circle must expose arc geometry");
             double CreatedDiameter=Arc.GetRadius()*2;
             Console.WriteLine("Recipe circle "+BasisName+" requested "+Diameter.ToString("R")+" created "+CreatedDiameter.ToString("R"));

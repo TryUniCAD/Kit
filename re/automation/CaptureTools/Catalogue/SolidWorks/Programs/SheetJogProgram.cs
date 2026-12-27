@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 public sealed partial class SolidWorksCapture
 {
@@ -26,13 +27,14 @@ public sealed partial class SolidWorksCapture
             && Program.Keys.OrderBy(Key=>Key).SequenceEqual(new[]{"bindings","edits","operation","profile","recipe_sha256","schema","seed","variants"})
             && Program["schema"] is int && (int)Program["schema"]==1 && TextValue(Program,"recipe_sha256")=="bdcb6ed021934c7f193d2193867f4ee7c248ce9bd41624c79af96a7d7b53a2fb"
             && Seed.Count==2 && TextValue(Seed,"kind")=="sheet" && TextValue(Seed,"source_sha256")=="1890d8ea4e4ea79b698fecdd53f99a51e73cbf0ad6b13beb3fcfe50376c72bad"
-            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm")==40 && NumberValue(Profile,"height_mm")==20
-            && Op.Count==5 && TextValue(Op,"kind")=="sheet_jog" && NumberValue(Op,"angle_deg")==90 && NumberValue(Op,"offset_mm")==5
+            && Profile.Count==3 && TextValue(Profile,"kind")=="sheet_rectangle" && NumberValue(Profile,"width_mm").Equals(40) && NumberValue(Profile,"height_mm").Equals(20)
+            && Op.Count==5 && TextValue(Op,"kind")=="sheet_jog" && NumberValue(Op,"angle_deg").Equals(90) && NumberValue(Op,"offset_mm").Equals(5)
             && TextValue(Op,"effect")=="adds" && TextValue(Op,"feature_name")=="JogFeature"
             && MapValue(Program["bindings"]).Count==0 && Array(Program["edits"]).Length==0 && Array(Program["variants"]).Length==0,"Invalid jog contract");
     }
-    void SheetJogBuild(IModelDoc2 Document)
+    void SheetJogBuild(IModelDoc2 Document,Dictionary<string,object> Program)
     {
+        var Op=MapValue(Program["operation"]);
         SheetBaseBuild(Document,Row("operation",Row("thickness_mm",1)));
         var Sheet=Features(Document).Single(Item=>Item.GetTypeName2()=="SheetMetal");
         SetRectangularSheetRelief(Document,Sheet);
@@ -43,7 +45,10 @@ public sealed partial class SolidWorksCapture
         var Profile=EndSketch(Document,Sketch,"BendProfile"); Document.ClearSelection2(true);
         Check(Profile.Select2(false,0),"Select exact bend line sketch");
         Check(Document.Extension.SelectByRay(.010,.010,.010,0,0,-1,.00001,2,true,0,0),"Select fixed sheet side at x less than bend line");
-        Document.InsertSheetMetalJog(Math.PI/2,.001,.005,false,false,3,1);
+        // this method takes degrees and its own position codes, where 1 is the outside offset that the definition reports as 2,
+        // and an unflipped jog leaves the sheet against the fixed face normal
+        const short OutsideOffset=1, BendCenterline=(short)swJogPositionType_e.swJogPositionBendCenterline-1;
+        Document.InsertSheetMetalJog(NumberValue(Op,"angle_deg"),.001,NumberValue(Op,"offset_mm")*.001,true,false,OutsideOffset,BendCenterline);
         var Jogs=Features(Document).Where(Item=>Item.GetTypeName2()=="Jog").ToArray();
         Check(Jogs.Length==1 && Jogs[0].GetDefinition() is IJogFeatureData,"Create unique typed jog");
         Jogs[0].Name="JogFeature"; Document.ClearSelection2(true); Rebuild(Document);
@@ -54,9 +59,9 @@ public sealed partial class SolidWorksCapture
         var Owner=Tree.Single(Item=>Item.Name=="JogFeature"); var Profile=Tree.Single(Item=>Item.Name=="BendProfile");
         var Sketch=NativeCast<ISketch>(Profile.GetSpecificFeature2());
         Reading["bend_profile"]=Row("fully_defined",Sketch.GetConstrainedStatus()==3,"entities",Array(Sketch.GetSketchSegments()).Select(RelationEntity).ToArray());
-        var Data=Owner.GetDefinition() as IJogFeatureData; Check(Data!=null && Data.AccessSelections(Document,null),"Access jog references");
+        var Data=NativeAs<IJogFeatureData>(Owner.GetDefinition()); Check(Data!=null && Data.AccessSelections(Document,null),"Access jog references");
         try {
-            var Face=Data.FixedFace as IFace2; Check(Face!=null,"Jog fixed face missing"); var Surface=NativeCast<ISurface>(Face.GetSurface()); Check(Surface.IsPlane(),"Fixed face must be planar");
+            var Face=NativeAs<IFace2>(Data.FixedFace); Check(Face!=null,"Jog fixed face missing"); var Surface=NativeCast<ISurface>(Face.GetSurface()); Check(Surface.IsPlane(),"Fixed face must be planar");
             var Parent=Face.GetFeature() as IFeature; var Point=Data.FixedPoint as double[]; Check(Point!=null && Point.Length==3,"Jog fixed point missing");
             Reading["jog"]=Row("angle_rad",Data.JogAngle,"position_type",Data.JogPositionType,"reverse",Data.ReverseDirection,
                 "default_radius",Data.UseDefaultBendRadius,"radius_m",Data.BendRadius,"default_allowance",Data.UseDefaultBendAllowance,

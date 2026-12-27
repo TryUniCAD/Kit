@@ -46,14 +46,14 @@ public sealed partial class SolidWorksCapture
                 var Vertices=Array(Bodies[0].GetVertices()).Cast<IVertex>().Where(Vertex=>FilletPoint((double[])Vertex.GetPoint(),new[]{.040,.020,.010})).ToArray();
                 Check(Vertices.Length==1,"Vertex chamfer source must be unique");
                 Check(NativeCast<IEntity>(Vertices[0]).Select4(false,Selection),"Select exact seed vertex");
-                Feature=InsertDirectChamfer(Document,swChamferType_e.swChamferVertex,.002,.002,.002);
+                Feature=InsertDirectChamfer(Document,swChamferType_e.swChamferVertex,Millimetres(MapValue(Program["operation"]),"distance1_mm"),.002,.002);
             } else {
                 var Edge=FilletSelection(Array(Bodies[0].GetEdges()).Cast<IEdge>(),Row("width_mm",40,"depth_mm",20,"height_mm",10));
                 Check(NativeCast<IEntity>(Edge).Select4(false,Selection),"Select exact seed edge");
                 var Op=MapValue(Program["operation"]);
                 object StudyDistancesValue;
                 bool HasStudyDistances=Op.TryGetValue("study_distances_mm",out StudyDistancesValue);
-                var Pair=HasStudyDistances?Array(StudyDistancesValue):new object[]{3.0,2.0};
+                var Pair=HasStudyDistances?Array(StudyDistancesValue):new object[]{NumberValue(Op,"distance1_mm"),2.0};
                 Feature=InsertDirectChamfer(Document,swChamferType_e.swChamferDistanceDistance,Convert.ToDouble(Pair[0])*.001,Convert.ToDouble(Pair[1])*.001,0,HasStudyDistances);
             }
         } else {
@@ -67,7 +67,7 @@ public sealed partial class SolidWorksCapture
                 var Second=NativeCast<ISelectionMgr>(Document.SelectionManager).CreateSelectData(); Second.Mark=4;
                 Check(NativeCast<IEntity>(FixedChamferFace(Bodies[0],1,.020)).Select4(true,Second),"Select seed side face");
             }
-            var Data=Document.FeatureManager.CreateDefinition(1) as ISimpleFilletFeatureData2;
+            var Data=NativeAs<ISimpleFilletFeatureData2>(Document.FeatureManager.CreateDefinition(1));
             Check(Data!=null && Data.Initialize(Method=="offset-face"?0:2),"Initialize native face chamfer");
             Data.ConicTypeForCrossSectionProfile=3; Data.AsymmetricFillet=false; Data.DefaultRadius=Millimetres(MapValue(Program["operation"]),"distance_mm");
             Data.PropagateToTangentFaces=false; Data.OverflowType=0;
@@ -77,18 +77,6 @@ public sealed partial class SolidWorksCapture
         }
         if(Feature==null) throw new InvalidOperationException("Missing native RecipeFeature");
         Feature.Name="RecipeFeature"; Document.ClearSelection2(true); Rebuild(Document);
-    }
-
-    void FixedChamferEdit(IModelDoc2 Document,Dictionary<string,object> Program,string Parameter,double Distance)
-    {
-        string Method=TextValue(MapValue(Program["operation"]),"method");
-        Check((Method=="face-face" || Method=="offset-face") && Parameter=="distance_mm" && Distance>=.5 && Distance<=4,"Invalid face chamfer edit");
-        var Owner=Features(Document).Single(Feature=>Feature.Name=="RecipeFeature");
-        EditDefinition<ISimpleFilletFeatureData2>(Document,Owner,"Modify face chamfer distance",
-            (Data,Doc,Component)=>Data.AccessSelections(Doc,Component),Data=>Data.ReleaseSelectionAccess(),
-            Data=>Data.DefaultRadius=Distance*.001,Data=>new object[]{Data.DefaultRadius},new object[]{Distance*.001},
-            editDriver:()=>EditDefinitionDimension(Document,new[]{Owner},"Modify face chamfer distance",
-                ()=>NativeCast<ISimpleFilletFeatureData2>(Owner.GetDefinition()).DefaultRadius,Distance*.001));
     }
 
     Dictionary<string,object> FixedChamferMeasure(IModelDoc2 Document,string Label,Dictionary<string,object> Program)
@@ -105,18 +93,18 @@ public sealed partial class SolidWorksCapture
         }).ToArray();
         var Owner=Tree.Single(Feature=>Feature.Name=="RecipeFeature"); string Method=TextValue(MapValue(Program["operation"]),"method");
         if(Method=="distance-distance") {
-            var Data=Owner.GetDefinition() as IChamferFeatureData2; Check(Data!=null,"Missing distance chamfer data");
+            var Data=NativeAs<IChamferFeatureData2>(Owner.GetDefinition()); Check(Data!=null,"Missing distance chamfer data");
             Reading["chamfer"]=ChamferReading(Document,Data);
         } else if(Method=="vertex") {
-            var Data=Owner.GetDefinition() as IChamferFeatureData2;
+            var Data=NativeAs<IChamferFeatureData2>(Owner.GetDefinition());
             Check(Data!=null && Data.AccessSelections(Document,null),"Access vertex chamfer source");
             try {
-                var Vertex=Data.Vertex as IVertex; Check(Vertex!=null,"Missing vertex chamfer source");
+                var Vertex=NativeAs<IVertex>(Data.Vertex); Check(Vertex!=null,"Missing vertex chamfer source");
                 Reading["chamfer"]=Row("kind","vertex","type",Data.Type,"vertex_mm",((double[])Vertex.GetPoint()).Select(Value=>Value*1000).ToArray(),
-                    "distance1_m",Data.GetVertexChamferDistance(0),"distance2_m",Data.GetVertexChamferDistance(1),"equal_distance",Data.EqualDistance);
+                    "distance1_m",Data.GetVertexChamferDistance(0),"distance2_m",Data.GetVertexChamferDistance(1),"distance3_m",Data.GetVertexChamferDistance(2),"equal_distance",Data.EqualDistance);
             } finally { Data.ReleaseSelectionAccess(); }
         } else {
-            var Data=Owner.GetDefinition() as ISimpleFilletFeatureData2;
+            var Data=NativeAs<ISimpleFilletFeatureData2>(Owner.GetDefinition());
             Check(Data!=null && Data.AccessSelections(Document,null),"Access face chamfer sources");
             try {
                 var Seed=Tree.Single(Feature=>Feature.Name=="SeedFeature");

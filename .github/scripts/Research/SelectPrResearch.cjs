@@ -1,3 +1,4 @@
+const { IsDataScope } = require("./SelectResearch.cjs");
 const { IsDecodeScope } = require("./IsDecodeScope.cjs");
 const { ReadPolicy } = require("./ReadPolicy.cjs");
 
@@ -33,7 +34,18 @@ async function IsResearchPr(Github, Context, PolicySha) {
     Comparison.files.length >= 300
   )
     return false;
-  return IsDecodeScope(Comparison.files, Policy);
+  if (IsDecodeScope(Comparison.files, Policy)) return true;
+  const Research = await ReadPolicy(Github, Context, PolicySha ?? BaseSha);
+  return (
+    !!Research &&
+    IsDataScope(Comparison.files, {
+      ...Research,
+      DeniedPrefixes: [
+        ...(Research.DeniedPrefixes ?? []),
+        ...(Policy.DeniedPrefixes ?? []),
+      ],
+    })
+  );
 }
 
 module.exports = { IsResearchPr };
