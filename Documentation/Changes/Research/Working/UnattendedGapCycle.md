@@ -59,8 +59,8 @@ The intake holds results to the exact bytes they came from:
   record for each rule id, so changed rule code also needs a new id or a new store;
   until then the rule is held with that reason.
 - A finished result whose evidence changed is repeated, at most three times, and then
-  held with that reason. A rule attempt counts as completed only when its replay closed
-  the gap it was selected for; up to five usable originals are tried.
+  held with that reason. A rule job completes when replay closes the selected gap on every ranked usable original.
+  The worker tries up to five originals and records their results. See [original replay coverage](RuleReplayOriginalCoverage.md).
 - Jobs of earlier rankings that never ran are forgotten. Finished ones are forgotten
   oldest first above 8000, because the ledger refuses more than 10000. Their attempt
   folders stay on disk.
