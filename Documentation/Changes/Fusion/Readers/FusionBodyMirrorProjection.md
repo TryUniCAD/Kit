@@ -47,3 +47,23 @@ The independent ownership and neutral geometry repairs remain required by this i
 The source-bound replay uses the actual task checkout as both root and reader root.
 The historical overlay receipts remain separate.
 No unused holdout or native output acceptance is established by this integration.
+
+## Edited archive comparison
+
+Two runs at `ce28e90930c1a806c78315506be55e2f2f554184` produced an identical [seven-archive report](../../../../re/CadMirrorStrict20261205/Evidence/EditedAct/Report.json).
+The [seed roster](../../../../re/CadCampaign20261204/FusionSeedSemantics/InputScope.json) supplies three baselines and four edits.
+For each archive the comparison ran [ACT record inspection](../../../../re/CadCampaign20261204/FusionActTail/AuditAct.py) and [owner resolution](../../../../re/CadCampaign20261204/FusionActTail/OwnerBoundary/VerifyOwners.py) and checked every indexed stream after re-emission.
+The existing fixed-roster commands cannot select just these seven files. The comparison used their underlying functions without changing either reference roster.
+
+| Feature         | Edit              | Baseline typed end | Edited typed end | ACT bulk bytes |
+| --------------- | ----------------- | -----------------: | ---------------: | -------------: |
+| Body mirror     | Seed width        |              3,652 |            3,650 |          3,652 |
+| Blind hole      | Diameter or depth |              3,224 |            3,222 |          3,224 |
+| Top-face offset | Distance          |              3,224 |            3,222 |          3,224 |
+
+All 72 records retained their typed boundaries. Each edit shortened a name by one UTF-16 code unit while the bulk length stayed fixed.
+The two remaining bytes never matched the prior suffix. The final typed owner was a body in every archive.
+That identifies the last record only. Keep all four edited files rejected until the save operation and independent controls establish how Fusion owns and writes the remaining bytes.
+
+After the tracking compatibility repair, the integrated reader at `4b5483ed5d6292c0a3543683516c882b964547c8` passed 139 selected hole, offset, mirror, form and tracking cases.
+See the [roster limitation](../../../Gotchas/Conversion/Fusion/Records/Storage/ActRosterDoesNotCoverEveryEdit.md) before repeating the comparison.

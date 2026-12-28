@@ -30,6 +30,16 @@
     "sha256": "d4c22c0fa6ad7582a4cd9e9dc1760b2f784e51b024cd164bdb3777a0289dccfa"
   },
   {
+    "path": "re/CadMirrorStrict20261205/Evidence/EditedAct/Receipt.json",
+    "bytes": 268,
+    "sha256": "9401bfc4a3681d23dbff656575ca1a6d50cfaa81db632270bf15928ddcdb41f9"
+  },
+  {
+    "path": "re/CadMirrorStrict20261205/Evidence/EditedAct/Report.json",
+    "bytes": 24173,
+    "sha256": "2fb5b3b5e592edf451fb94fd969d22312280a14dcf7b93750ea1d2c10543f523"
+  },
+  {
     "path": "re/CadMirrorStrict20261205/Evidence/FieldCensus.json.xz",
     "bytes": 7480,
     "sha256": "fbc55ef8c36116ac027f2555f0512a8d8d2ec9c954fe02bc4133e93d64fcb728"
@@ -156,8 +166,8 @@
   },
   {
     "path": "re/CadMirrorStrict20261205/Register.json",
-    "bytes": 7214,
-    "sha256": "16fff982c7dd6b6955e6a252cedf6d61d417e737cd34fa1dc4a8ecd4adcefd29"
+    "bytes": 7428,
+    "sha256": "0150ea783aecdd866cf40be0609b4635f24d6db6135759b2c10422cc8ec8e3bd"
   },
   {
     "path": "re/CadMirrorStrict20261205/ReplayStrict.py",
