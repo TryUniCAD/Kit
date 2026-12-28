@@ -27,7 +27,7 @@ The assembler reads only the explicit manifest and its listed inputs. The publis
 - The manifest has a 16 MiB byte ceiling and the existing per-input stable read has a 256 MiB byte ceiling.
 - The manifest and listed files must be standalone regular files on real directories of a local fixed drive. Existing checks refuse redirects, hard links and duplicate input names or identities. Paths are absolute, and the original path spelling is preserved in the resulting JSON keys.
 - Choose an unused `.json` destination in an existing local directory outside the source checkout. Publication creates one complete file using the existing exclusive output operation. A refusal exits with status 2.
-- The Windows snapshot check verifies file state across the read, and SHA-256 verifies the actual bytes consumed. An idle writable handle can coexist with a successful snapshot. The command provides neither a simultaneous snapshot of the whole roster nor a lock on the files after verification.
+- The Windows snapshot check verifies file state across the read, and SHA-256 verifies the actual bytes consumed. Close writable handles before running the assembler. It retains a Windows read handle for the manifest and each input through publication. A conflicting open writer causes a refusal. The command provides neither a simultaneous snapshot of the whole roster nor a lock on the files after verification.
 
 ## Evidence
 
@@ -36,3 +36,5 @@ Windows Python 3.14.6 failed to start the original 107,792-character command wit
 See [the Windows command length limit](../../../../../../Gotchas/Research/Automation/LargeObservationArguments.md). This procedure does not establish private cohort eligibility or authorize a capture.
 
 The assembler rechecks the manifest identity after reading and again before publication, alongside each observed file. With the file identity checks integrated, the Windows process exercise matched all 618 synthetic paths, held an incomplete set and rejected changed inputs and observations. Keep the files under exclusive custody through handoff.
+
+Run the [observation boundary exercise](ObservationBoundary.md) to verify the inclusive 256 MiB file limit for both input routes.
