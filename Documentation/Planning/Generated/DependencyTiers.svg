@@ -423,10 +423,10 @@
 <text x="16" y="4888">CadCircularPatternStrict20261205 · Fusion circular pattern</text>
 <text x="16" y="4902" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="960.0" y="4877" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadCircularPatternStrict20261205: Checked source/SDK/CLI; qualification remains open</title></rect>
-<text x="16" y="4924">CadOffsetFaceStrict20261205 · Fusion offset</text>
-<text x="16" y="4938" fill="#66615b" font-size="10">active · jdharcourt</text>
+<text x="16" y="4924">CadOffsetFaceStrict20261205 · Fusion top-face offset</text>
+<text x="16" y="4938" fill="#66615b" font-size="10">checking · jdharcourt</text>
 <rect x="960.0" y="4913" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadOffsetFaceStrict20261205: checked strict projection of the bounded positive top-face offset profile; independent native unused holdout qualification remains pending</title></rect>
-<text x="16" y="4960">CadHoleStrict20261205 · Hole</text>
-<text x="16" y="4974" fill="#66615b" font-size="10">active · jdharcourt</text>
+<text x="16" y="4960">CadHoleStrict20261205 · Fusion blind hole</text>
+<text x="16" y="4974" fill="#66615b" font-size="10">checking · jdharcourt</text>
 <rect x="1030.0" y="4949" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadHoleStrict20261205: Complete checked strict simple blind flat hole projection; source-bound SDK/CLI and contradiction evidence; unused same-family holdouts before qualification</title></rect>
 </g></svg>

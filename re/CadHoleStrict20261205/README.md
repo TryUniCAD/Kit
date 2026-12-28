@@ -7,6 +7,8 @@ The parent owns `fusion:api:adsk.fusion.HoleFeature` as In Progress and synchron
 Root retains sole CAD/native resource ownership.
 This child made zero native calls and did not access credentials or Stephen316's work.
 
+[PR #513](https://github.com/TryUniCAD/Kit/pull/513) merged into [#510](https://github.com/TryUniCAD/Kit/pull/510) at `a3f1cbf674`. The [register](Register.json) retains the original branch and tracks delivery through #510.
+
 ## Reproduction
 
 Use Python 3.14 and the pinned repository environment.

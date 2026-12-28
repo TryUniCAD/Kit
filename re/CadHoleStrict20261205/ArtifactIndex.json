@@ -142,8 +142,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 6906,
-      "sha256": "1f66737177ce500c05e517c62980a0039018786ba48a80274684fee24728eaed"
+      "bytes": 7131,
+      "sha256": "0b8d74c362c68a44e6e467304c363fc0da535fe51dce5b42efda301a2e48a789"
     },
     {
       "file": "ReaderPins.json.xz",
@@ -152,8 +152,8 @@
     },
     {
       "file": "Register.json",
-      "bytes": 10900,
-      "sha256": "5414e0adc97743cdbc83a86e14c964db3e9686b1d0f60be3de3610c4218c3ed9"
+      "bytes": 11306,
+      "sha256": "7975ad38eaa27fb9917af9618cb32cdd86f93cfc25d4be0f9f388f3432b01f66"
     },
     {
       "file": "ReplayStrict.py",

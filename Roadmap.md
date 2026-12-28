@@ -15,7 +15,7 @@ Use the [automation register](Documentation/Reference/Research/AutomationSteps.m
 
 ## Current position
 
-This snapshot covers [main at d8feb8edf3](https://github.com/TryUniCAD/Kit/tree/d8feb8edf3b923258895c010bc3280dd974adf25) on 2026-12-28.
+This snapshot covers [main at 7034e58a55](https://github.com/TryUniCAD/Kit/tree/7034e58a5500b78d31d88c7cb1ba30f018397d9e) on 2026-12-28.
 The [support matrix](Documentation/Reference/Operations/SupportMatrix.md) records file types, version gaps and directional evidence.
 Open PR work is listed separately in the backlog.
 The previous 22/100 estimate is retired because it counted historical capabilities that no longer describe the production adapter.
@@ -91,7 +91,7 @@ Label each release with its actual supported matrix and remaining roadmap gaps.
 
 ## Next actions
 
-1. Integrate the [Fusion reader changes](Documentation/Maintenance/ConversionBacklog.md#fusion-reader-delivery) in dependency order. Land tracking and form reports (#508), combined top-face offset and blind hole (#510), then body mirror (#515). #513 merged into #510 at `a3f1cbf674`. Each remaining PR needs current CI and approval. The merge queue verifies candidate acceptance separately.
+1. [Tracking and form reports](https://github.com/TryUniCAD/Kit/pull/508) merged at `2d869bc6f9`. Integrate the [remaining Fusion readers](Documentation/Maintenance/ConversionBacklog.md#fusion-reader-delivery) in dependency order. Land top-face offset and blind hole together in #510, then body mirror in #515. #513 merged into #510 at `a3f1cbf674`. Each delivery still needs approval and merge-group acceptance.
 2. Keep the edited offset, hole and mirror saves rejected until the trailing ACT data has a proven meaning. Check the rules on independent files before expanding the supported profiles. The [Move pilot](https://github.com/TryUniCAD/Kit/pull/508) used a single exposed edit.
 3. For **B02**, compare the pinned P01–P04 source files with independent measurements from both applications. Resolve sketch constraints, boss directions and cut selections. Keep P05 unused until the rules are fixed. The [automation register](Documentation/Reference/Research/AutomationSteps.md) records the remaining A02d, A04c and A05c evidence.
 4. For **B03–B05**, compare qualified graphs and prove the field rules. Generate each target from portable features. Verify edits, restoration, rebuild, save and fresh reopen in both directions.

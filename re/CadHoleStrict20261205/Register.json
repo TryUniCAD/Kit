@@ -1,10 +1,12 @@
 {
   "Id": "CadHoleStrict20261205",
   "Owner": "jdharcourt",
-  "Agent": "Codex /root/hole_strict under /root",
+  "PreviousAgent": "Codex /root/hole_strict under /root",
+  "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
   "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
   "Status": "In Progress. Offline checks, CI and review remain separate from native qualification.",
-  "Branch": "feat/fusion-hole-strict-20261205",
+  "OriginalBranch": "feat/fusion-hole-strict-20261205",
+  "Branch": "feat/fusion-offset-face-strict-20261205",
   "Parent": "CadCampaignCompletion20261205",
   "Dependencies": [
     "CadCampaignCompletion20261205",
@@ -14,7 +16,9 @@
   "Exit": "Complete checked strict simple blind flat hole projection; source-bound SDK/CLI and contradiction evidence; unused same-family holdouts before qualification",
   "NativeCalls": 0,
   "CompletedFeatures": 0,
-  "PR": 513,
+  "OriginalPR": 513,
+  "PR": 510,
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510",
   "Checks": {
     "ArchiveSdkCli": {
       "Passed": 68,
@@ -149,7 +153,7 @@
   ],
   "PriorAgent": "Codex /root/hole_strict",
   "Runner": "OpenAI",
-  "DependencyRevision": "67dafcfefb76b37bbc2201fd451922f6860e40be",
+  "DependencyRevision": "2e32328c6302fbdd018eb2d9d8463f1377854268",
   "OffsetDeliveryDependency": "https://github.com/TryUniCAD/Kit/pull/510",
   "IndependentReview": {
     "fixed_p2": 3,
@@ -162,8 +166,13 @@
   },
   "PriorTestedCodeRevision": "e92c173601c4e213017ba7adadc5e1712e222d68",
   "Publication": {
+    "ObservedAt": "2026-12-28T18:45:16Z",
+    "ObservedHead": "0df35bbf7e3177250599f41bcd3cef5fa795c151",
+    "MergedAt": "2026-12-28T18:19:45Z",
+    "MergeCommit": "a3f1cbf6740d7a7a96a187d9982ea150870ff733",
+    "OriginalParentRevision": "4c43eaad7fc2a0b95c4b19d195939d7d8e4a85d7",
     "URL": "https://github.com/TryUniCAD/Kit/pull/513",
-    "Status": "offset-parent stack verified; awaiting final policy propagation and current-head review",
+    "Status": "Merged into #510. Delivery to main remains open.",
     "HeadAtCreation": "6049aba2b8d892665ef63056214fe50981ecc923",
     "Base": "feat/fusion-offset-face-strict-20261205",
     "BaseRevisionAtCreation": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
@@ -172,11 +181,11 @@
       508
     ],
     "ReadyToMerge": false,
-    "NativeProjectSync": "root will synchronize accepted publication head; EditedSnapshots/HandoffReadback.json confirms existing task and feature In Progress",
-    "Remaining": "current-head CI, configured approval and dependency readiness; original ACT and inertia refusals, unused same-family/native qualification remain open",
+    "NativeProjectSync": "Previous readback in EditedSnapshots/HandoffReadback.json. Delivery update awaits project access.",
+    "Remaining": "Follow #510 for integration. The ACT and inertia refusals and unused holdout qualification remain open.",
     "PreparedSourceRevision": "4d9df0a6694965bbedf052354f39852dcafa40bd",
     "PriorRemoteHead": "146ea6af2a32e52e573b7ad787e775a8e4458ce3",
-    "AcceptedParentRevision": "4c43eaad7fc2a0b95c4b19d195939d7d8e4a85d7"
+    "AcceptedParentRevision": "2e32328c6302fbdd018eb2d9d8463f1377854268"
   },
   "HistoricalTestedCodeRevisions": [
     "8f6895d12306f86527d4c4a3dd02de7b09401ed0",

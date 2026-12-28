@@ -89,9 +89,7 @@
     258,
     259,
     261,
-    508,
     510,
-    513,
     515,
     589,
     590,
@@ -1410,10 +1408,14 @@
       "TaskId": "CadOffsetFaceStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
         },
         "semantics": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
         }
       }
     },
@@ -1422,10 +1424,14 @@
       "TaskId": "CadHoleStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
         },
         "semantics": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
         }
       }
     }
