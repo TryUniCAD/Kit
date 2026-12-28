@@ -1,0 +1,27 @@
+# Bounded strict top-face offset decoder
+
+Owner: jdharcourt, `/root/offset_face_strict`, OpenAI. Parent: `CadCampaign20261205`, existing scope `fusion:api:adsk.fusion.OffsetFacesFeature`. No native resource is owned by this child.
+
+Implementation revision: `9a473d5cde33d4500a0d0a2d901c6e088e34b272`. `SourcePins.json.xz` seals every Python, JSON and XZ source dependency under `src/`. `Verification.json` records the real executed source-bound replay and process results. `DecodedOffset.json.xz` is the byte-exact compressed neutral document, including its complete typed native state; `Compression.json` binds compressed and uncompressed bytes.
+
+The exposed positive top-face baseline projects three ordered features, six live parameters, three sketch constraints and one solid. The offset owns its live distance binding and selects the historical input face by complete tagged perimeter, component, body UUID and predecessor journal state. Final volume is 9600 mm³, area is 3040 mm², center is `(20,10,6)` mm and bounds are `(0,0,0)` to `(40,20,12)` mm. The independent saved native observation matches feature names, volume and center. Current journal topology and all four snapshot roles are independently checked.
+
+Twenty-five real archive cases pass: baseline/repeat/state preservation/writer refusal, fifteen framed semantic contradictions, the edited ACT-tail refusal, and eight typed snapshot contradictions. Complete Design, ACT and Browser bulk streams re-emit byte-identically. The copied SDK CLI returns strict neutral output for the baseline and refuses the edited archive with `Native Offset strict projection retains unqualified bulk stream slack`. Only the copied SDK dispatcher was changed for this process check; the task checkout's central dispatcher remains untouched.
+
+Root integration requires importing `ProjectOffset` from `convert.adapters.Fusion.Native.Offsets.ProjectOffset`, then dispatching `DcOffsetFacesFeature` before the generic prism route in `ProjectVendor`. Root owns that edit and its integrated public CLI verification.
+
+Run the verifier with Python 3.14 and an unused external directory:
+
+```sh
+python re/CadOffsetFaceStrict20261205/VerifyOffset.py --root /absolute/task/checkout --output /unused/external/output
+```
+
+This child does not complete the full feature family. The baseline was already exposed to research. Unused same-family native qualification remains absent, the edited ACT tail remains unexplained, other face/distance/history branches remain refused, and no writer or native output acceptance is claimed. Native CAD calls made by this child: zero.
+
+## Retained sheet repair
+
+The current repair is owned by `/root/chamfer_strict` under root, on the same task and draft PR510. Four active snapshot roles remain checked; one additional passive allocation is accepted only as a complete disjoint typed graph duplicate of the independently checked sketch. See [the source and process packet](RetainedSheet/Rules.json) and [change entry](../../Documentation/Changes/Fusion/History/FusionOffsetRetainedSheetClosure.md). The genuine edited archive remains ACT-tail refused. No push is authorized before root independent re-review.
+
+## Stacked publication
+
+Independent read-only review by `/root/hole_strict` found no P1/P2 defects and passed 15 new public process cases. Its [receipt](Publication/IndependentReview.json) is retained separately from the 42 case proof for source `025b52c24`. Publication merges exact accepted parent `261d642eb7fd291b7dcbf45cd3d1ed90f4d2a65b` and targets PR508 as its base. Full original task crosslinks remain in `Register.json` under `PlanningLinkDetails`; the concise planning entries retain both checking stages and their source register. Parent metadata compaction remains unchanged. Current-head CI and configured review remain separate, and root coordinates the review request after final base confirmation.

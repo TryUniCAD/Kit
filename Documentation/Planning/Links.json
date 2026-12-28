@@ -1194,6 +1194,18 @@
       "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
       "TaskId": "CadCircularPatternStrict20261205",
       "Stages": {}
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadOffsetFaceStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        },
+        "semantics": {
+          "Status": "checking"
+        }
+      }
     }
   ],
   "Schedules": [],
@@ -3056,6 +3068,20 @@
       "Dependencies": ["CadCampaignCompletion20261205"],
       "Exit": "Checked source/SDK/CLI; qualification remains open",
       "Details": "re/CadCircularPatternStrict20261205/Register.json#LinksDetails"
+    },
+    {
+      "Id": "CadOffsetFaceStrict20261205",
+      "Name": "Fusion offset",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadOffsetFaceStrict20261205/Register.json",
+      "Dependencies": ["CadCampaignCompletion20261205"],
+      "Exit": "checked strict projection of the bounded positive top-face offset profile; independent native unused holdout qualification remains pending",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Branch": "feat/fusion-offset-face-strict-20261205",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
     }
   ],
   "Dependencies": {

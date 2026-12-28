@@ -1406,6 +1406,18 @@
       "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
       "TaskId": "CadCircularPatternStrict20261205",
       "Stages": {}
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadOffsetFaceStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        },
+        "semantics": {
+          "Status": "checking"
+        }
+      }
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"
