@@ -62,6 +62,19 @@ def ProcessPair(Fault: str) -> tuple[TestDouble, TestDouble]:
     return TestDouble(WindowsProcess=Factory), Process
 
 
+# single tickets rely on the dispatcher to supply the recipe mapping used for scheduling
+def PublishTicket(Dispatcher: ModuleType, Repairs: FilePath) -> dict[str, str]:
+    Ticket = {
+        "id": "a" * 24,
+        "class": "capture",
+        "stage": "read",
+        "owner_commit": "b" * 40,
+    }
+    Dispatcher.Publish(Repairs / "Classes.json", {"tickets": {"part": Ticket["id"]}})
+    Dispatcher.Publish(Repairs / "part/Ticket.json", Ticket)
+    return Ticket
+
+
 # the command must persist only actual starts even when setup or the provider fails
 @TestMark.parametrize(
     "Fault,Expected",
@@ -80,14 +93,10 @@ def ProcessPair(Fault: str) -> tuple[TestDouble, TestDouble]:
 def CheckRunStart(TmpPath: FilePath, Fault: str, Expected: int) -> None:
     Dispatcher = LoadDispatcher()
     Repairs = TmpPath / "Repairs"
-    Ticket = {
-        "id": "a" * 24,
-        "class": "capture",
-        "stage": "read",
-        "owner_commit": "b" * 40,
-    }
-    Dispatcher.Publish(Repairs / "Classes.json", {"tickets": {"part": Ticket["id"]}})
-    Dispatcher.Publish(Repairs / "part/Ticket.json", Ticket)
+    Ticket = PublishTicket(Dispatcher, Repairs)
+    assert Dispatcher.Pending(Repairs, {}, set()) == [
+        {**Ticket, "recipes": {"part": Ticket["id"]}}
+    ]
     Windows, Process = ProcessPair(Fault)
     Worktree = TestDouble(
         return_value=LocalScope(TmpPath),
