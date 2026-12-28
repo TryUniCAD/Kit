@@ -33,6 +33,10 @@ def Main():
     verify = commands.add_parser("verify", allow_abbrev=False)
     verify.add_argument("baseline")
     verify.add_argument("snapshot", type=Path)
+    for command in (freeze, verify):
+        for field in ("scalar-store", "scalar-seal"):
+            command.add_argument("--" + field, type=Path, action="append")
+            command.add_argument("--" + field + "-sha256", action="append")
     readiness = commands.add_parser("readiness", allow_abbrev=False)
     readiness.add_argument("baseline")
     readiness.add_argument("snapshot", type=Path)
@@ -48,6 +52,32 @@ def Main():
                            help="independently retained digest of the exact observation file bytes, required in owner mode")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    scalar = None
+    if args.command in ("verify", "freeze"):
+        fields = (args.scalar_store, args.scalar_store_sha256, args.scalar_seal, args.scalar_seal_sha256)
+        if any(fields):
+            if not all(v and len(v) == 1 for v in fields):
+                parser.error("supply exactly one scalar store, seal and each independent digest")
+            from VerifyRules import ScalarExclusion, CheckScalar, ScalarSnapshotError
+            scalar = ScalarExclusion(*(v[0] for v in fields))
+            import sqlite3
+            def checked_sources():
+                try:
+                    return CheckScalar(scalar)
+                except ScalarSnapshotError:
+                    parser.exit(1, "scalar exposure snapshot refused\n")
+            if not scalar.database.is_absolute() or not scalar.seal.is_absolute():
+                parser.error("absolute snapshot paths required")
+            database = args.store.resolve() / "Exposure.sqlite3"
+            reserved = {Path(str(path) + suffix).resolve() for path in (database, scalar.database, scalar.seal)
+                        for suffix in ("", "-wal", "-shm", "-journal")}
+            live = [Path(str(database) + s) for s in ("", "-wal", "-shm", "-journal")]
+            if args.output.resolve() in reserved or any(
+                    p.resolve() == q.resolve() or (p.exists() and q.exists() and p.samefile(q))
+                    for p in (scalar.database, scalar.seal) for q in live):
+                parser.error("overlapping scalar inputs or publication")
+            exclusions = checked_sources()
+
     if args.command == "freeze" and ((args.training_inventory is None) !=
                                      (args.training_inventory_sha256 is None)):
         parser.error("provide both training inventory options")
@@ -121,14 +151,33 @@ def Main():
                     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, RecursionError, TimeoutError) as error:
                         parser.exit(1, f"training custody precheck refused: {error}\n")
                 with closing(ExposureStore(database)) as store:
-                    result = (FreezeRules(args.config, store, custody=custody) if args.command == "freeze" else
-                              VerifyRules(store, args.baseline, args.snapshot, store_dir))
+                    if args.command == "freeze":
+                        if scalar is None:
+                            result = FreezeRules(args.config, store, custody=custody)
+                        else:
+                            try:
+                                result = FreezeRules(args.config, store, custody=custody, scalar_exclusion=scalar)
+                            except ScalarSnapshotError:
+                                parser.exit(1, "scalar exposure snapshot refused\n")
+                    elif scalar is None:
+                        result = VerifyRules(store, args.baseline, args.snapshot, store_dir)
+                    else:
+                        try:
+                            result = VerifyRules(store, args.baseline, args.snapshot, store_dir,
+                                                 scalar_exclusion=scalar)
+                        except ScalarSnapshotError:
+                            parser.exit(1, "scalar exposure snapshot refused\n")
+                        except (OSError, sqlite3.Error, TypeError, ValueError, RecursionError,
+                                TimeoutError, KeyError, RuntimeError, IndexError):
+                            parser.exit(1, "guarded validation evidence refused\n")
             with os.fdopen(fd, "w", encoding="utf-8") as target:
                 fd = None
                 json.dump(result, target, indent=2, sort_keys=True, allow_nan=False)
                 target.write("\n")
                 target.flush()
                 os.fsync(target.fileno())
+            if scalar is not None and checked_sources() != exclusions:
+                parser.exit(1, "scalar exclusions changed before publication\n")
             os.link(temporary, output)
         finally:
             if fd is not None:
