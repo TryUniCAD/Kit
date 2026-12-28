@@ -1,8 +1,8 @@
 from convert.api.ApiContext import GetRegistry
-from convert.api.ApiOpen import OpenDocument
 from convert.api.ApiWrite import WriteDocument
 from convert.Commands.CliOptions import CliOptions
 from convert.Commands.Qualified.PlanConversion import PlanConversion
+from convert.Commands.Qualified.ReadConversion import ReadConversion
 from convert.Commands.WriteReport import WriteReport
 from convert.Formats.SourceFormat import ResolveFormat
 
@@ -32,13 +32,8 @@ def ConvertFile(Options: CliOptions) -> dict[str, object]:
         if Options.SourceFormat
         else Registry.PickReader(Options.Source)
     )
-    Document = OpenDocument(
-        Options.Source,
-        SourceFormat=Reader.info.FormatId,
-        Configuration=Options.Configuration,
-        StrictMode=True,
-    )
     Writer = Registry.GetWriter(DestFormat)
+    Document = ReadConversion(Options.Source, Reader, Writer, Options.Configuration)
     Document, Values = PlanConversion(
         Document,
         Reader,

@@ -3,6 +3,7 @@ from hashlib import sha256 as CalcSha
 from io import BytesIO
 from json import loads as LoadJson
 from pathlib import Path as FilePath
+from sys import platform as PlatformName
 
 from pytest import mark as MarkTests
 
@@ -14,6 +15,7 @@ from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
 )
 from convert.Commands.Qualified.RestorePart import RestorePart
 from interchange.Features.FeatureExtrude import ExtrudeFeature
+from tests.Convert.Solidworks.PlainWriting.VerifyEditCli import VerifyEditCli
 from tests.Convert.Solidworks.PlainWriting.MakeEditSource import (
     KEditRoot,
     MakeEditSource,
@@ -69,3 +71,5 @@ def TestEditedJson(TmpPath: FilePath, Profile: str) -> None:
         OpenDocument(Stream.getvalue(), SourceFormat=KPartFormatId).parameters[0].value
         == Length
     )
+    if PlatformName == "win32":
+        VerifyEditCli(Target, KEditRoot / Changed, Destination, Stream.getvalue())

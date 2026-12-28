@@ -28,10 +28,11 @@ def SetPartDepth(Document: CadDocument, Depth: float) -> CadDocument:
             "Measured part JSON requires matching positive millimetre lengths"
         )
     Changed = ReplaceValue(Length, value=Depth)
+    Extent = ReplaceValue(Definition.length, value=Depth)
     return ReplaceValue(
         Document,
         parameters=(ReplaceValue(Driver, value=Changed),),
         feature_timeline=(
-            ReplaceValue(Feature, definition=ReplaceValue(Definition, length=Changed)),
+            ReplaceValue(Feature, definition=ReplaceValue(Definition, length=Extent)),
         ),
     )

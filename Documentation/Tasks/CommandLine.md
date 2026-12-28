@@ -98,6 +98,7 @@ kit convert Model.json 'sdk factory skew.SLDPRT' --native-measurement Measuremen
 This example uses the measured Skew profile on a non-Windows host with the matching compression runtime.
 On Windows use its exact measured output path.
 The JSON file carries no native archive. Without a source measurement, native-only history still blocks export.
+Preserve the fields and types in the exported document when editing the driving depth. Duplicate receipt keys and ambiguous model fields prevent measured publication.
 
 Expected result: the output file and a conversion report, or a nonzero exit with an error.
 The report includes usability claims, transfers, dropped capabilities, external requirements, and writer diagnostics.

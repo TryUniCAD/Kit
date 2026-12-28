@@ -5553,16 +5553,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/940",
       "author": "fyoz",
       "headBranch": "codex/solidworks-interchange-01a2bd93",
-      "headSha": "69093ea662cdded7af61e593fd97884b4def527e",
+      "headSha": "74708b418ba85f71cebe0ee3bef00731add7a278",
       "baseBranch": "main",
       "baseSha": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-28T17:09:24Z"
+      "updatedAt": "2026-12-28T17:26:25Z"
     }
   ],
-  "ObservedAt": "2026-12-28T17:09:44Z",
+  "ObservedAt": "2026-12-28T17:30:02Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 508, 510, 513, 515,
