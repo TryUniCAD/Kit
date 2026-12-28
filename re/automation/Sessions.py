@@ -51,6 +51,7 @@ class Session:
         self.pid = None
         self.started = time.time()
         self.deadline = claim["deadline"]
+        self.lease_until = claim.get("lease_until")
         self.stop_at = self.deadline - min(supervisor.grace + 2, self.spec["timeout_seconds"] / 2)
         self.renew_every = self.spec["lease_seconds"] / 3
         self.next_renew = self.started + self.renew_every
@@ -126,6 +127,7 @@ class Session:
                 raise OSError("invalid or stale lease response before runner release")
             if any(not isinstance(item, dict) or type(item.get("stale")) is not bool or item["stale"] or any(type(item.get(key)) not in (int, float) or not math.isfinite(item[key]) or item[key] <= now for key in ("deadline", "lease_until")) for item in members) or now >= self.stop_at:
                 raise OSError("lease or execution deadline expired before runner release")
+            self.lease_until = min(item["lease_until"] for item in members)
             self.next_renew = now + self.renew_every
             if release is not None:
                 if os.write(release, b"x") != 1:
@@ -190,6 +192,8 @@ class Session:
         return None
 
     def renew(self, now):
+        renewal_started = time.time()
+        renewal_clock = time.monotonic()
         try:
             if hasattr(self, "members"):
                 lease = self.supervisor.adapter.RenewGroup(self.claim_path)
@@ -203,7 +207,18 @@ class Session:
             self.next_renew = now + min(1, self.renew_every)
         else:
             if lease["stale"]:
+                if not hasattr(self, "members"):
+                    self.supervisor.report("lease_renewal_refused", self, {
+                        "renew_started_at": renewal_started,
+                        "renew_finished_at": time.time(),
+                        "renew_seconds": time.monotonic() - renewal_clock,
+                        "previous_lease_until": self.lease_until,
+                        "execution_deadline": self.deadline,
+                        "controller_refusal": lease.get("controller_refusal"),
+                    })
                 self.begin_stop("stale_lease", now)
+            elif "lease_until" in lease:
+                self.lease_until = lease["lease_until"]
             self.next_renew = now + self.renew_every
 
     def exit_receipt(self, exit_info):

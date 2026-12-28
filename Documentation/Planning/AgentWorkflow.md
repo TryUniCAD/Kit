@@ -76,10 +76,12 @@ Set native **Status** to **Done only after the claimed scope's exit evidence is
 recorded**. Keep `Recorded status` and the owning register aligned. If the scope is
 blocked, record the blocker explicitly and retain the owner disposition. A completed
 bounded child does not make its parent feature or every vendor version Done.
-The importer maps source-recorded complete tasks to Done and active/checking/open
-work to In Progress when the project status is empty. It preserves existing Done and In Progress states; Todo may be promoted from
-explicit source records. Audit stale disagreements rather than overwriting an agent's
-newer progress from an old repo snapshot.
+The importer maps source-recorded complete tasks to Done, checking work to Verification and open deliveries to In Review.
+Proposed inventory uses Planned, blocked work uses Blocked, and unfinished parent milestones use Tracking.
+Unconfirmed historical active claims use Needs Triage.
+Existing Done and newer manual categories remain preserved.
+The [decoder category guide](DecoderStatuses.md) describes automatic catalogue updates and failed-publication recovery.
+Audit stale disagreements instead of overwriting newer progress from an old snapshot.
 
 ## Regenerate and publish
 
