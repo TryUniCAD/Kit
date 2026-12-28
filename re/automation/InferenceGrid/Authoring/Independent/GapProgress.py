@@ -183,14 +183,40 @@ def reported(config_path):
     return result
 
 
-def inputs(config_path, *, worker_inputs=None):
+def check_folder_command(argv):
+    args = argv[1:]
+    while args and args[0] in ('-B', '-I', '-IB', '-X'):
+        if args[:2] == ['-X', 'utf8']:
+            args = args[2:]
+        elif args[0] == '-X':
+            raise ValueError('unsupported folder worker interpreter option')
+        else:
+            args = args[1:]
+    if not args or not Path(args[0]).is_absolute() or Path(args[0]).suffix != '.py' or not Path(args[0]).is_file():
+        raise ValueError('folder plan requires an absolute Python script path')
+    for index, value in enumerate(args[1:], 1):
+        if value in ('--reader-root', '--output', '--intake', '--captures', '--exposure-store'):
+            if index + 1 == len(args) or not Path(args[index + 1]).is_absolute():
+                raise ValueError('folder worker paths must be absolute')
+        if value.startswith('--') and '=' in value:
+            raise ValueError('supply folder worker option values as separate arguments')
+
+
+def inputs(config_path, *, worker_inputs=None, folder_only=False):
     config_path = Path(config_path).resolve(strict=True)
-    cfg = read(config_path)
+    config_bytes = config_path.read_bytes()
+    cfg = json.loads(config_bytes)
     required = {'store', 'stop_marker', 'workers'}
     sources = {'intake'} if isinstance(cfg, dict) and 'intake' in cfg else {'selection', 'ranking'}
     if (not isinstance(cfg, dict) or not required | sources <= cfg.keys()
             or cfg.keys() - required - sources - {'timeout_seconds', 'rule_workers', 'experiments'}):
         raise ValueError('invalid gap progress configuration')
+    workers = cfg['workers']
+    if not isinstance(workers, dict) or not set(workers) <= OFFLINE:
+        raise ValueError('workers must name offline decisions only')
+    if folder_only and (set(workers) != {'read_folder_record'}
+                        or {'intake', 'experiments', 'rule_workers'} & cfg.keys()):
+        raise ValueError('use a fixed selection and ranking with only the folder worker')
     given = ('store', 'stop_marker') + (() if 'intake' in cfg else ('selection', 'ranking'))
     if any(not isinstance(cfg[k], str) or not Path(cfg[k]).is_absolute() for k in given):
         raise ValueError('all configured paths must be absolute')
@@ -200,9 +226,6 @@ def inputs(config_path, *, worker_inputs=None):
         if batch is None:
             raise EmptyIntake('intake has no ranked batch yet')
         paths.update(selection=batch / 'Selection.json', ranking=batch / 'Ranking.json')
-    workers = cfg['workers']
-    if not isinstance(workers, dict) or not set(workers) <= OFFLINE:
-        raise ValueError('workers must name offline decisions only')
     rules = cfg.get('rule_workers', {})
     if not isinstance(rules, dict) or any(not isinstance(k, str) or not k for k in rules):
         raise ValueError('rule_workers must map a recipe or stage to an offline command')
@@ -211,6 +234,8 @@ def inputs(config_path, *, worker_inputs=None):
             raise ValueError('each configured worker must be a nonempty argv')
         if not Path(argv[0]).is_absolute():
             raise ValueError('worker executable must be an absolute path')
+        if folder_only:
+            check_folder_command(argv)
     pins = worker_pins(cfg, worker_inputs=worker_inputs)
     timeout = cfg.get('timeout_seconds', 300)
     if type(timeout) is not int or not 1 <= timeout <= 3600:
@@ -274,7 +299,7 @@ def inputs(config_path, *, worker_inputs=None):
                           'decision': kind, 'next': following, 'snapshot': snapshot, 'identity': basis, 'returned': saves,
                           'pins': {'ranking_sha256': ranking_hash, 'selection_sha256': selection_hash, 'reader_revision': revision}})
     pin = {'selection': selection_hash, 'ranking': ranking_hash,
-           'config': hash_file(config_path), 'reader_revision': revision}
+           'config': sha256(config_bytes).hexdigest(), 'reader_revision': revision}
     return cfg, paths, items, pin, config_path
 
 
@@ -411,7 +436,17 @@ def settle(ledger, session, pin):
                       (canonical(result), session['job']))
 
 
-def recover(store, pin):
+def settlement_pin(session, loaded):
+    _, _, items, pin, _ = loaded
+    if 'folder_plan_sha256' in json.loads(session['pin']):
+        # A different wake can recover this job. Bind its original target, not the new caller's.
+        original = next((item for item in items if item['id'] == session['job']), None)
+        if original and sum(item['gap'] == original['gap'] for item in items) == 1:
+            return dict(pin, folder_plan_sha256=folder_plan(original['gap'], loaded)['plan_sha256'])
+    return pin
+
+
+def recover(store, loaded):
     with Ledger(store) as ledger:
         rows = ledger.db.execute("SELECT * FROM gap_sessions WHERE phase<>'published'").fetchall()
         for session in rows:
@@ -426,7 +461,7 @@ def recover(store, pin):
                             raise OSError('orphan worker could not be stopped')
                     elif sys.platform != 'win32' and group_running(pid):
                         raise OSError('orphan group remains but its leader identity cannot be verified')
-                settle(ledger, session, pin)
+                settle(ledger, session, settlement_pin(session, loaded))
     return None
 
 
@@ -534,14 +569,15 @@ def wake(config_path, checkpoint_dir=None):
     try:
         with GapIntake.owner(state):
             try:
-                cfg, paths, items, pin, _ = inputs(config_path)
+                loaded = inputs(config_path)
+                cfg, paths, items, pin, _ = loaded
             except EmptyIntake:
                 items = []
                 with Ledger(store, create=True, max_running=1) as ledger:
                     initialize(ledger, items)
             else:
                 # Settle an interrupted attempt against the batch it used before a new batch replaces it.
-                busy = prepare(store, paths, items, pin)
+                busy = prepare(store, loaded)
                 if busy:
                     return publish(store, items, cfg['workers'], marker, busy)
             if marker.exists():
@@ -586,31 +622,53 @@ def experiment(config_path, checkpoint_dir=None):
     return report
 
 
-def prepare(store, paths, items, pin):
+def prepare(store, loaded):
+    _, paths, items, pin, _ = loaded
     with Ledger(store, create=True, max_running=1) as ledger:
         for name in ('selection', 'ranking'):
             if ledger.objects.put_file(paths[name]) != pin[name]:
                 raise ValueError(name + ' changed during import')
         initialize(ledger, items)
-    return recover(store, pin)
+    return recover(store, loaded)
 
 
-def advance(config_path, checkpoint_dir=None):
+def folder_plan(gap, loaded):
+    _, paths, items, pin, config = loaded
+    targets = [item for item in items if item['gap'] == gap]
+    if len(targets) != 1 or targets[0]['decision'] != 'read_folder_record':
+        raise ValueError('expected one matching offline folder decision')
+    target = targets[0]
+    plan = dict(gap=gap, rank=target['rank'], job=target['id'], worker_sha256=target['identity']['worker'],
+                selection_sha256=pin['selection'], ranking_sha256=pin['ranking'], config_sha256=pin['config'],
+                reader_revision=pin['reader_revision'], capture_authorized=False)
+    binding = dict(plan=plan, config=str(config), store=str(paths['store']), stop_marker=str(paths['stop_marker']))
+    return dict(plan, plan_sha256=digest(binding))
+
+
+def advance(config_path, checkpoint_dir=None, *, target=None):
+    def checked(worker_inputs=None):
+        loaded = inputs(config_path, worker_inputs=worker_inputs, folder_only=target is not None)
+        if target is not None:
+            if folder_plan(target['gap'], loaded) != target:
+                raise ValueError('folder plan changed before dispatch')
+        return loaded
+
     worker_inputs = {}
-    cfg, paths, items, pin, config_path = inputs(config_path, worker_inputs=worker_inputs)
+    loaded = checked(worker_inputs)
+    cfg, paths, items, pin, config_path = loaded
     store = paths['store']
-    busy = prepare(store, paths, items, pin)
+    busy = prepare(store, loaded)
     if busy or paths['stop_marker'].exists():
         return publish(store, items, cfg['workers'], paths['stop_marker'], busy)
     with Ledger(store) as ledger:
-        changed = repeat_changed(ledger, items)
+        changed = target is None and repeat_changed(ledger, items)
     if changed:
         worker_inputs.clear()
         items = inputs(config_path, worker_inputs=worker_inputs)[2]
         with Ledger(store) as ledger:
             initialize(ledger, items)
     publish(store, items, cfg['workers'], paths['stop_marker'])
-    if inputs(config_path)[3] != pin:
+    if checked()[3] != pin:
         raise ValueError('selection, ranking or settings changed before admission; wake again')
     with Ledger(store) as ledger:
         active = ledger.db.execute("SELECT 1 FROM gap_sessions WHERE phase<>'published'").fetchone()
@@ -622,7 +680,8 @@ def advance(config_path, checkpoint_dir=None):
             rows = {row['id']: row for row in ledger.db.execute(
                 "SELECT id,kind,state FROM jobs WHERE kind LIKE 'gap.%'")}
             chosen = next((rows[item['id']] for item in items
-                           if (item['decision'] in cfg['workers'] or item['decision'] == RULE) and item['id'] in rows
+                           if (target is None or item['id'] == target['job'])
+                           and (item['decision'] in cfg['workers'] or item['decision'] == RULE) and item['id'] in rows
                            and rows[item['id']]['state'] == 'queued'), None)
             if chosen is None:
                 claim = None
@@ -634,12 +693,15 @@ def advance(config_path, checkpoint_dir=None):
                             'resume': 'wake after controller capacity or job prerequisites change'}
                     claim = None
             if claim is not None:
+                if target is not None and claim['job']['id'] != target['job']:
+                    raise ValueError('controller claimed a different folder job')
                 started = process_start(os.getpid(), live=True)
                 if not started:
                     raise ValueError('cannot establish wake process identity')
+                attempt_pin = dict(pin, folder_plan_sha256=target['plan_sha256']) if target else pin
                 ledger.db.execute('INSERT OR REPLACE INTO gap_sessions '
                                   '(job,owner_pid,owner_start,token,phase,pin) VALUES (?,?,?,?,?,?)',
-                                  (claim['job']['id'], os.getpid(), started, claim['lease_token'], 'claimed', canonical(pin)))
+                                  (claim['job']['id'], os.getpid(), started, claim['lease_token'], 'claimed', canonical(attempt_pin)))
     if claim is None:
         return publish(store, items, cfg['workers'], paths['stop_marker'], busy)
     checkpoint(checkpoint_dir, 'claim')
@@ -675,7 +737,7 @@ def advance(config_path, checkpoint_dir=None):
             with Ledger(store) as ledger:
                 ledger.db.execute('UPDATE gap_sessions SET pid=?,process_start=?,job_object=? WHERE job=?',
                                   (process.pid, started, getattr(process, 'job_name', None), job))
-            if inputs(config_path)[3] != pin or paths['stop_marker'].exists():
+            if checked()[3] != pin or paths['stop_marker'].exists():
                 raise ValueError('selection, ranking, settings or stop marker changed before launch')
             if sys.platform == 'win32':
                 process.resume()
@@ -718,10 +780,11 @@ def advance(config_path, checkpoint_dir=None):
     with Ledger(store) as ledger:
         ledger.db.execute("UPDATE gap_sessions SET phase='result',result=? WHERE job=?", (canonical(result), job))
     checkpoint(checkpoint_dir, 'result')
-    current_cfg, current_paths, current_items, current, _ = inputs(config_path)
+    latest = inputs(config_path, folder_only=target is not None)
+    current_cfg, current_paths, current_items, _, _ = latest
     with Ledger(store) as ledger:
         session = ledger.db.execute('SELECT * FROM gap_sessions WHERE job=?', (job,)).fetchone()
-        settle(ledger, session, current)
+        settle(ledger, session, settlement_pin(session, latest))
         if current_paths['store'] == store:
             initialize(ledger, current_items)
     checkpoint(checkpoint_dir, 'settlement')
@@ -734,10 +797,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--config', required=True, type=Path)
     parser.add_argument('--checkpoint-dir', type=Path, help=argparse.SUPPRESS)
-    parser.add_argument('command', choices=('wake', 'status'))
+    parser.add_argument('command', choices=('wake', 'status', 'plan-folder', 'wake-folder'))
+    parser.add_argument('--gap', action='append')
+    parser.add_argument('--plan-sha256', action='append')
     args = parser.parse_args()
     try:
-        if args.command == 'wake':
+        if args.command in ('plan-folder', 'wake-folder'):
+            if len(args.gap or []) != 1 or len(args.plan_sha256 or []) != int(args.command == 'wake-folder'):
+                raise ValueError('supply one --gap and, only for wake-folder, one --plan-sha256')
+            report = folder_plan(args.gap[0], inputs(args.config, folder_only=True))
+            if args.command == 'wake-folder':
+                if report['plan_sha256'] != args.plan_sha256[0]:
+                    raise ValueError('folder plan does not match the reviewed pin')
+                report = advance(args.config, args.checkpoint_dir, target=report)
+        elif args.gap or args.plan_sha256:
+            raise ValueError('folder options require plan-folder or wake-folder')
+        elif args.command == 'wake':
             report = experiment(args.config, args.checkpoint_dir)
         else:
             why = None
