@@ -34,7 +34,7 @@ def main(argv=None):
     batch.add_argument("--retry-sha256", help="expected SHA-256 of that campaign's terminal BatchResult.json")
     batch.add_argument("--record-recovery", action="store_true", help="record a pinned plan and native attempt evidence for a later selective retry")
     batch.add_argument("--batch-size", type=int, help="trials per wave (up to 64)")
-    batch.add_argument("--workers", type=int, help="maximum simultaneous working native instances (up to 32)")
+    batch.add_argument("--workers", type=int, help="maximum simultaneous working native instances (default: 32, subject to resource admission)")
     batch.add_argument(
         "--builder-workers", type=int, help="maximum simultaneous native builders (1–32, capped by --workers)"
     )
