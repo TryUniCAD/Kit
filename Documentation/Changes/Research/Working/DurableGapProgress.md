@@ -35,6 +35,10 @@ python -B re/automation/InferenceGrid/Authoring/Independent/GapProgress.py --con
 python -B re/automation/InferenceGrid/Authoring/Independent/GapProgress.py --config /research/GapProgressConfig.json status
 ```
 
+For one reviewed folder job in a fixed ranking, use the
+[scoped folder attempt](Offline/FolderDiagnostics/ScopedFolderAttempt.md).
+Several gaps can [share one worker](../../../Gotchas/Research/Planning/FolderWorkerSelection.md).
+
 Each wake runs at most one configured command without a shell. The worker
 receives `GAP_JOB`, `GAP_INDEX`, `GAP_SELECTION`, `GAP_RANKING` and
 `GAP_RESULT` in its environment. `GAP_INDEX` selects the matching decision
