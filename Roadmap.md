@@ -103,6 +103,12 @@ The independent **B01 support-matrix audit** is active on `feat/project-next-ste
 Its [matrix](Documentation/Reference/Operations/SupportMatrix.md) preserves missing native and version evidence explicitly.
 It must reuse current adapter facts and PR ownership rather than create a second research plan.
 
+### B02 evidence order
+
+1. Replay the [original P04 cut receipt](Documentation/Changes/Research/Controller/Admission/SealedCutReadback.md) with its private plan and measurements. Check all eleven variants against both saved archive sets.
+2. Combine the independently sealed SOLIDWORKS and [Fusion](Documentation/Changes/Research/Controller/Admission/RecoveredFusionEvidence.md) observations. Resolve sketch constraints, operand order, feature history and cut support before declaring semantic equivalence.
+3. Evaluate the frozen rules on P02. Keep P05 unseen until holdout evaluation. A06b still needs independently observed equal, different and ambiguous pairs.
+
 ## Maintenance
 
 Update the backlog whenever a task is claimed, changes scope, becomes blocked, opens a PR or gains completion evidence.
