@@ -588,7 +588,7 @@ def draft(owner, api):
 
 # ---- the decisions
 
-def live_records(gate, decision, gap, ranking, refused):
+def live_records(gate, decision, gap, ranking, refused, *, diagnose_folder_manager=False):
     reading_folder = decision.get('decision') == 'read_folder_record'
     if reading_folder:
         import FolderRecords as Records
@@ -606,8 +606,12 @@ def live_records(gate, decision, gap, ranking, refused):
             raw = path.read_bytes()
             require(TypedStops.digest(raw) == pin, 'source changed after admission')
             feature = None
+            diagnostics = {}
             try:
-                part = Records.read(raw)
+                if reading_folder and diagnose_folder_manager:
+                    part = Records.read_source(raw, diagnostics=diagnostics)
+                else:
+                    part = Records.read(raw)
                 features = gap['sources'][pin]['features']
                 if reading_folder:
                     require(part.stop is None, f'the typed walk stopped at: {part.stop}')
@@ -623,7 +627,7 @@ def live_records(gate, decision, gap, ranking, refused):
                     raise
                 kind = type(error).__name__[:80]
                 reason = ' '.join(str(error)[:400].split()) or kind
-                refused.append(dict(sha256=pin, reason=reason, error=kind,
+                refused.append(dict(sha256=pin, reason=reason, error=kind, **diagnostics,
                                     feature=feature[:160] if isinstance(feature, str) else None))
                 continue
             yield from found
@@ -841,6 +845,11 @@ def markdown(report):
             source = (row.get('sha256') or row.get('recipe', ''))[:16]
             feature = f" `{row['feature']}`" if row.get('feature') else ''
             lines.append(f"- `{source}`{feature}: {row['reason']}")
+            if 'manager_pair' in row:
+                replay = row['manager_pair']
+                detail = (f"{len(replay['pairs'])} pair(s), manager end {replay['manager_end']}"
+                          if replay['status'] == 'diagnostic_only' else replay['reason'])
+                lines.append(f"  - Manager replay ({replay['status']}): {detail}. The source remains refused.")
         lines.append('')
     return '\n'.join(lines + ['## Limits', '', report['limits'], ''])
 
@@ -880,7 +889,8 @@ def execute(args, job, index, selection_path, ranking_path):
     sys.path.insert(0, str(args.reader_root / 'src'))
     import convert
     require(Path(convert.__file__).resolve().is_relative_to(args.reader_root.resolve()), 'the pinned reader was not imported')
-    records = list(live_records(gate, decision, gap, ranking, refused))
+    records = list(live_records(gate, decision, gap, ranking, refused,
+                                diagnose_folder_manager=args.diagnose_folder_manager))
     # Reader failures carry an exception type only after the source passes custody and byte checks.
     folder_diagnostics = decision['decision'] == 'read_folder_record' and (records or any('error' in row for row in refused))
     if folder_diagnostics and refused:
@@ -918,6 +928,8 @@ def main():
     parser.add_argument('--captures', type=Path, action='append', default=[], help='training-only capture roster that names retained recipe saves')
     parser.add_argument('--exposure-store', type=Path, help='exposure store whose validation reservations are refused')
     parser.add_argument('--saves', type=int, default=8, help='retained saves compared for each recipe')
+    parser.add_argument('--diagnose-folder-manager', action='store_true',
+                        help='record a separate manager replay on supported folder read refusals')
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding='utf-8')
     require(all(p is None or p.is_absolute() for p in (args.reader_root, args.output, args.intake, args.exposure_store, *args.captures)), 'paths must be absolute')

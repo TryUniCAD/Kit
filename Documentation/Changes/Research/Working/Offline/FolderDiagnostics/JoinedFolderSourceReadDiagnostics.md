@@ -1,5 +1,8 @@
 # Folder source read diagnostics
 
+For unsupported manager pairs and component bodies, the optional
+[folder manager diagnostic](FolderManagerStops.md) records the trial under the refused source.
+
 Run the existing `DecisionWorker.py` command under `read_folder_record`. For each admitted source,
 the worker checks the source hash again, then reads every requested folder record. If the typed
 walk stops or a requested record fails, the worker discards that source's record batch and

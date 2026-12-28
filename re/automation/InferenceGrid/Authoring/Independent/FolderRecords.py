@@ -91,10 +91,20 @@ def reached(value):
 @lru_cache(maxsize=2)
 def read(raw):
     """Keep every feature node that the typed walk reached. A node it left unfinished lacks fields, which record() reports."""
+    return read_source(raw)
+
+
+def read_source(raw, *, diagnostics=None):
     archive = SldprtArchive.from_bytes(raw)
     if archive.format_version != 4 or ContainerMo(archive.streams) != 19000 or KitResolvedStream in archive.streams:
         raise ValueError('unsupported archive generation')
-    manager = ReadCmgrMut(archive.require('Contents/CMgr'), 19000)
+    data = archive.require('Contents/CMgr')
+    try:
+        manager = ReadCmgrMut(data, 19000)
+    except BodyUnsupported as error:
+        if diagnostics is not None:
+            observe_manager(data, str(error), diagnostics)
+        raise
     saved = manager.RootValue.FieldsValue['f658'] == 1
     config = ReadConfigMut(archive.require(CONFIG), 19000, ReadHeaderGraph(archive.require(CONFIG + '-ModelHeader'), 19000), ReadSource=saved)
     part = SimpleNamespace(found={}, stop=None)
@@ -108,6 +118,26 @@ def read(raw):
         if owned(node):
             part.found.setdefault(node.FieldsValue['f08'], []).append((stream, node))
     return part
+
+
+def observe_manager(data, reason, diagnostics):
+    from hashlib import sha256
+    from struct import error as StructError
+
+    appearance = reason == 'unsupported SOLIDWORKS body class moCompSolidBody_c schema 1'
+    if not appearance and reason != 'unsupported SOLIDWORKS body class moSMAndFPFeatIdPair schema 1':
+        return
+    result = dict(status='held', manager_sha256=sha256(data).hexdigest(), native_acceptance='not_established')
+    try:
+        from ManagerPairReplay import manager
+        graph, pairs = manager(data, appearance)
+        if appearance:
+            result['appearance'] = graph.appearance
+        result.update(status='diagnostic_only', manager_end=len(data), pairs=pairs)
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError, ImportError, RuntimeError,
+            StructError, OverflowError, OSError) as error:
+        result['reason'] = ' '.join(str(error)[:240].split()) or type(error).__name__
+    diagnostics['manager_pair'] = result
 
 
 def record(part, native_id):
