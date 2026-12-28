@@ -118,10 +118,34 @@ def check_commit(root, directory, seconds):
             child.communicate(timeout=15)
 
 
+# A transient controller timeout must remain visible only until a confirmed renewal.
+def check_renewal_retry():
+    from types import SimpleNamespace
+    from unittest.mock import Mock, patch
+    from LeaseGuard import LeaseGuard
+
+    expiry = time.time() + 60
+    timeout = subprocess.TimeoutExpired('heartbeat', 1)
+    reply = dict(stale=False, lease_until=expiry, deadline=expiry)
+    for responses in ([timeout], [timeout, reply]):
+        adapter = SimpleNamespace(RenewLease=Mock(side_effect=responses))
+        session = SimpleNamespace(supervisor=SimpleNamespace(adapter=adapter), claim_path='fixture',
+                                  lease_until=expiry, deadline=expiry, renew_every=1)
+        guard = LeaseGuard(session)
+        with patch.object(guard.done, 'wait', side_effect=[False] * len(responses) + [True]):
+            guard.service()
+        assert adapter.RenewLease.call_count == len(responses)
+        if len(responses) == 1:
+            assert guard.error and 'TimeoutExpired' in guard.error
+        else:
+            assert guard.error is None, guard.error
+
+
 # lease servicing and settlement must survive the same lock in the real supervisor
 def check_supervisor(root, directory, seconds):
     sys.path[:0] = [str(root), str(root / 're/automation')]
     from tests.Research.SupervisorClient import SessionHost, FixtureJob
+    check_renewal_retry()
     directory.mkdir(parents=True, exist_ok=False)
     host = SessionHost(directory, {'authoring': 1, 'inference': 8}, {'fixture.capture': 'authoring', 'fixture.decode': 'inference'})
     registry_path = directory / 'Runners.json'

@@ -136,4 +136,5 @@ class LeaseGuard:
                 self.error = f"{type(error).__name__}: {error}"[:2048]
                 delay = min(0.1, self.session.renew_every / 4)
             else:
+                self.error = None
                 delay = self.session.renew_every
