@@ -85,8 +85,8 @@ def FinishPhase(
         if Outcome == "validation":
             Unforced = dict(Lifetime)
             _ = Unforced.pop("forced_stop")
-            for Code in (0, 1):
-                Unforced["exit_code"] = Code
+            for ExitCode in (0, 1):
+                Unforced["exit_code"] = ExitCode
                 assert (
                     Classifier.DesktopRetryKind(Unforced, Process.stderr.decode())
                     is None
