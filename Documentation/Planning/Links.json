@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-28",
-  "MainRevision": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
+  "MainRevision": "d8feb8edf3b923258895c010bc3280dd974adf25",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:document:part-document",
@@ -1093,16 +1093,21 @@
       "Source": "Documentation/Maintenance/ConversionBacklog.md#b10-measuredpartjson",
       "Exit": "Measured source to archive-free Kit JSON to independently regenerated exact part after source removal, with process refusals and destination safety",
       "Area": "CLI",
-      "Branch": "codex/solidworks-interchange-01a2bd93",
+      "Branch": "codex/solidworks-edit-proof-01a2bd93",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/940",
       "OpeningHead": "69093ea662cdded7af61e593fd97884b4def527e",
-      "ReviewedRevision": "74708b418ba85f71cebe0ee3bef00731add7a278",
-      "ReviewEvidence": "https://github.com/TryUniCAD/Kit/pull/940#pullrequestreview-6533956485",
-      "RemainingParentRequirements": "Verify source and edit round trips on the Windows roster. Catalogue and vendor qualification remain open.",
+      "ReviewedRevision": "cad20f3a46fb20621286de5d882df999c2531c7b",
+      "ReviewEvidence": "https://github.com/TryUniCAD/Kit/pull/940#pullrequestreview-6534079314",
+      "RemainingParentRequirements": "Prove each edited CLI publication and restoration separately from compression refusals. Catalogue semantics and native qualification remain open.",
       "OpeningBase": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
       "ExternalResource": "Offline only, no native lease",
       "Blocker": "Missing project permission blocks live ownership verification, status, assignments and delivery synchronization. No project update succeeded.",
-      "SourceDependencies": "B10 CLI, existing measured cold part writer, qualified controls and exact receipts"
+      "SourceDependencies": "B10 CLI, existing measured cold part writer, qualified controls and exact receipts",
+      "ImplementationBranch": "codex/solidworks-interchange-01a2bd93",
+      "MergeRevision": "d8feb8edf3b923258895c010bc3280dd974adf25",
+      "QueueEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52349673521",
+      "ProcessEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52349673690",
+      "FollowUp": "Offline process verification for the same two edit profiles. Delivery pending."
     },
     {
       "Id": "AccountReviewerFailureCategories",
