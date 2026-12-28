@@ -1206,6 +1206,18 @@
           "Status": "checking"
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadHoleStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        },
+        "semantics": {
+          "Status": "checking"
+        }
+      }
     }
   ],
   "Schedules": [],
@@ -3082,6 +3094,24 @@
       "Runner": "OpenAI",
       "Branch": "feat/fusion-offset-face-strict-20261205",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
+    },
+    {
+      "Id": "CadHoleStrict20261205",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadHoleStrict20261205/Register.json",
+      "Dependencies": [
+        "CadCampaignCompletion20261205",
+        "CadOffsetFaceStrict20261205"
+      ],
+      "Name": "Hole",
+      "Exit": "Complete checked strict simple blind flat hole projection; source-bound SDK/CLI and contradiction evidence; unused same-family holdouts before qualification",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Scope": "See source",
+      "Runner": "OpenAI",
+      "Branch": "feat/fusion-hole-strict-20261205",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/513"
     }
   ],
   "Dependencies": {
