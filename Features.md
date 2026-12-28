@@ -1,6 +1,6 @@
 # Kit feature progress
 
-Updated 2026-12-09 12:36 UTC
+Updated 2026-12-28 20:44 UTC
 
 Source: https://github.com/orgs/TryUniCAD/projects/1
 
@@ -10,7 +10,7 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 
 ## SOLIDWORKS
 
-### Not completed (539)
+### Not completed (585)
 
 - sw:family:advancedmate:limit-angle-mate · Advanced mates / Limit angle mate
 - sw:family:advancedmate:limit-distance-mate · Advanced mates / Limit distance mate
@@ -48,6 +48,7 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - sw:family:assembly:flexible-subassembly · Assembly hierarchy / Flexible subassembly
 - sw:family:assembly:floating-component · Assembly hierarchy / Floating component
 - sw:family:assembly:referenced-configuration · Assembly hierarchy / Referenced configuration
+- sw:family:assembly:subassembly · Assembly hierarchy / Subassembly
 - sw:family:assembly:virtual-component · Assembly hierarchy / Virtual component
 - sw:family:assemblyfeatures:assembly-chamfer · Assembly features and evaluation / Assembly chamfer
 - sw:family:assemblyfeatures:assembly-cut · Assembly features and evaluation / Assembly cut
@@ -102,12 +103,17 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - sw:family:bodytransform:insert-part · Body transforms and derivation / Insert part
 - sw:family:bodytransform:mirror-body · Body transforms and derivation / Mirror body
 - sw:family:bodytransform:mirror-part · Body transforms and derivation / Mirror part
+- sw:family:bodytransform:move-bodies · Body transforms and derivation / Move bodies
+- sw:family:bodytransform:scale · Body transforms and derivation / Scale
 - sw:family:boundary:boundary-boss-base · Boundary family / Boundary boss base
 - sw:family:boundary:boundary-cut · Boundary family / Boundary cut
 - sw:family:boundary:boundary-surface · Boundary family / Boundary surface
+- sw:family:chamfer:angle-distance-chamfer · Chamfer family / Angle distance chamfer
+- sw:family:chamfer:distance-distance-chamfer · Chamfer family / Distance distance chamfer
 - sw:family:chamfer:face-face-chamfer · Chamfer family / Face face chamfer
 - sw:family:chamfer:offset-face-chamfer · Chamfer family / Offset face chamfer
 - sw:family:chamfer:vertex-chamfer · Chamfer family / Vertex chamfer
+- sw:family:configuration:configuration · Configurations and equations / Configuration
 - sw:family:configuration:configuration-specific-parameter · Configurations and equations / Configuration specific parameter
 - sw:family:configuration:configuration-specific-suppression · Configurations and equations / Configuration specific suppression
 - sw:family:configuration:configuration-table · Configurations and equations / Configuration table
@@ -115,6 +121,7 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - sw:family:configuration:design-study · Configurations and equations / Design study
 - sw:family:configuration:design-table · Configurations and equations / Design table
 - sw:family:configuration:dimension-link · Configurations and equations / Dimension link
+- sw:family:configuration:equation · Configurations and equations / Equation
 - sw:family:configuration:global-variable · Configurations and equations / Global variable
 - sw:family:curves:composite-curve · Reference curves / Composite curve
 - sw:family:curves:curve-through-reference-points · Reference curves / Curve through reference points
@@ -144,6 +151,7 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - sw:family:document:document-units · Document foundations / Document units
 - sw:family:document:drawing-document · Document foundations / Drawing document
 - sw:family:document:origin-and-primary-planes · Document foundations / Origin and primary planes
+- sw:family:document:part-document · Document foundations / Part document
 - sw:family:document:persistent-identity · Document foundations / Persistent identity
 - sw:family:drawing:detached-drawing · Drawing document and sheets / Detached drawing
 - sw:family:drawing:detailing-mode · Drawing document and sheets / Detailing mode
@@ -166,7 +174,14 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - sw:family:extended:sustainability · Extended product and add in boundaries / Sustainability
 - sw:family:extended:toolbox · Extended product and add in boundaries / Toolbox
 - sw:family:extended:utilities · Extended product and add in boundaries / Utilities
+- sw:family:extrude:boss-base-extrude · Extrusion family / Boss base extrude
+- sw:family:extrude:cut-extrude · Extrusion family / Cut extrude
+- sw:family:extrude:midplane-extrude · Extrusion family / Midplane extrude
+- sw:family:extrude:offset-start-extrude · Extrusion family / Offset start extrude
 - sw:family:extrude:surface-extrude · Extrusion family / Surface extrude
+- sw:family:extrude:thin-extrude · Extrusion family / Thin extrude
+- sw:family:extrude:two-direction-extrude · Extrusion family / Two direction extrude
+- sw:family:extrude:up-to-geometry-extrude · Extrusion family / Up to geometry extrude
 - sw:family:faceedit:delete-and-fill-face · Direct face editing / Delete and fill face
 - sw:family:faceedit:delete-and-patch-face · Direct face editing / Delete and patch face
 - sw:family:faceedit:delete-face · Direct face editing / Delete face
@@ -177,6 +192,7 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - sw:family:faceedit:replace-face · Direct face editing / Replace face
 - sw:family:faceedit:rotate-face · Direct face editing / Rotate face
 - sw:family:fillet:asymmetric-fillet · Fillet family / Asymmetric fillet
+- sw:family:fillet:constant-radius-fillet · Fillet family / Constant radius fillet
 - sw:family:fillet:face-fillet · Fillet family / Face fillet
 - sw:family:fillet:filletxpert · Fillet family / FilletXpert
 - sw:family:fillet:full-round-fillet · Fillet family / Full round fillet
@@ -263,14 +279,25 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - sw:family:pattern:circular-pattern · Part feature and body patterns / Circular pattern
 - sw:family:pattern:curve-driven-pattern · Part feature and body patterns / Curve driven pattern
 - sw:family:pattern:fill-pattern · Part feature and body patterns / Fill pattern
+- sw:family:pattern:linear-pattern · Part feature and body patterns / Linear pattern
 - sw:family:pattern:mirror-feature · Part feature and body patterns / Mirror feature
 - sw:family:pattern:sketch-driven-pattern · Part feature and body patterns / Sketch driven pattern
 - sw:family:pattern:table-driven-pattern · Part feature and body patterns / Table driven pattern
 - sw:family:pattern:variable-pattern · Part feature and body patterns / Variable pattern
+- sw:family:planes:angled-plane · Plane definitions / Angled plane
+- sw:family:planes:coincident-plane · Plane definitions / Coincident plane
+- sw:family:planes:mid-plane · Plane definitions / Mid plane
+- sw:family:planes:offset-plane · Plane definitions / Offset plane
+- sw:family:planes:parallel-plane · Plane definitions / Parallel plane
+- sw:family:planes:perpendicular-plane · Plane definitions / Perpendicular plane
+- sw:family:planes:projected-plane · Plane definitions / Projected plane
+- sw:family:planes:tangent-plane · Plane definitions / Tangent plane
+- sw:family:planes:view-parallel-plane · Plane definitions / View parallel plane
 - sw:family:prismatic:draftxpert · Rib shell and draft / DraftXpert
 - sw:family:prismatic:neutral-plane-draft · Rib shell and draft / Neutral plane draft
 - sw:family:prismatic:parting-line-draft · Rib shell and draft / Parting line draft
 - sw:family:prismatic:rib · Rib shell and draft / Rib
+- sw:family:prismatic:shell · Rib shell and draft / Shell
 - sw:family:prismatic:step-draft · Rib shell and draft / Step draft
 - sw:family:properties:attribute · Materials and document data / Attribute
 - sw:family:properties:body-material · Materials and document data / Body material
@@ -279,8 +306,21 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - sw:family:properties:density · Materials and document data / Density
 - sw:family:properties:linked-property · Materials and document data / Linked property
 - sw:family:properties:mass-override · Materials and document data / Mass override
+- sw:family:properties:part-material · Materials and document data / Part material
 - sw:family:properties:sensor · Materials and document data / Sensor
+- sw:family:reference:bounding-box · Reference geometry / Bounding box
+- sw:family:reference:center-of-mass-reference · Reference geometry / Center of mass reference
+- sw:family:reference:coordinate-system · Reference geometry / Coordinate system
+- sw:family:reference:mate-reference · Reference geometry / Mate reference
+- sw:family:reference:reference-axis · Reference geometry / Reference axis
+- sw:family:reference:reference-plane · Reference geometry / Reference plane
+- sw:family:reference:reference-point · Reference geometry / Reference point
+- sw:family:revolve:boss-base-revolve · Revolution family / Boss base revolve
+- sw:family:revolve:cut-revolve · Revolution family / Cut revolve
+- sw:family:revolve:midplane-revolve · Revolution family / Midplane revolve
 - sw:family:revolve:surface-revolve · Revolution family / Surface revolve
+- sw:family:revolve:thin-revolve · Revolution family / Thin revolve
+- sw:family:revolve:two-direction-revolve · Revolution family / Two direction revolve
 - sw:family:routing:cable-route · Routing / Cable route
 - sw:family:routing:cable-tray-route · Routing / Cable tray route
 - sw:family:routing:conduit-route · Routing / Conduit route
@@ -374,6 +414,7 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - sw:family:sketch:three-dimensional-sketch · Sketch ownership and support / Three dimensional sketch
 - sw:family:sketch:three-dimensional-sketch-on-plane · Sketch ownership and support / Three dimensional sketch on plane
 - sw:family:sketchconics:centerpoint-arc · Sketch conics / Centerpoint arc
+- sw:family:sketchconics:circle · Sketch conics / Circle
 - sw:family:sketchconics:conic · Sketch conics / Conic
 - sw:family:sketchconics:ellipse · Sketch conics / Ellipse
 - sw:family:sketchconics:parabola · Sketch conics / Parabola
@@ -383,8 +424,11 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - sw:family:sketchconics:three-point-arc · Sketch conics / Three point arc
 - sw:family:sketchdimensions:angular-dimension · Sketch dimensions / Angular dimension
 - sw:family:sketchdimensions:arc-length-dimension · Sketch dimensions / Arc length dimension
+- sw:family:sketchdimensions:diameter-dimension · Sketch dimensions / Diameter dimension
 - sw:family:sketchdimensions:dimension-tolerance · Sketch dimensions / Dimension tolerance
 - sw:family:sketchdimensions:driven-reference-dimension · Sketch dimensions / Driven reference dimension
+- sw:family:sketchdimensions:driving-dimension · Sketch dimensions / Driving dimension
+- sw:family:sketchdimensions:linear-dimension · Sketch dimensions / Linear dimension
 - sw:family:sketchdimensions:linked-dimension · Sketch dimensions / Linked dimension
 - sw:family:sketchdimensions:ordinate-dimension · Sketch dimensions / Ordinate dimension
 - sw:family:sketchdimensions:radius-dimension · Sketch dimensions / Radius dimension
@@ -409,6 +453,7 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - sw:family:sketchedit:trim-entities · Sketch transformations and tools / Trim entities
 - sw:family:sketchlines:center-rectangle · Sketch linear geometry / Center rectangle
 - sw:family:sketchlines:centerline · Sketch linear geometry / Centerline
+- sw:family:sketchlines:corner-rectangle · Sketch linear geometry / Corner rectangle
 - sw:family:sketchlines:line · Sketch linear geometry / Line
 - sw:family:sketchlines:midpoint-line · Sketch linear geometry / Midpoint line
 - sw:family:sketchlines:parallelogram · Sketch linear geometry / Parallelogram
@@ -497,6 +542,7 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - sw:family:surfaces:radiate-surface · Surface creation / Radiate surface
 - sw:family:surfaces:ruled-surface · Surface creation / Ruled surface
 - sw:family:surfaces:surface-from-mesh · Surface creation / Surface from mesh
+- sw:family:sweep:boss-base-sweep · Sweep family / Boss base sweep
 - sw:family:sweep:circular-profile-sweep · Sweep family / Circular profile sweep
 - sw:family:sweep:cut-sweep · Sweep family / Cut sweep
 - sw:family:sweep:solid-profile-sweep · Sweep family / Solid profile sweep
@@ -552,61 +598,15 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - sw:family:weldment:weld-bead · Weldment framework / Weld bead
 - sw:family:weldment:weldment-feature · Weldment framework / Weldment feature
 
-### Complete (46)
+### Complete (0)
 
-- sw:family:assembly:subassembly · Assembly hierarchy / Subassembly
-- sw:family:bodytransform:move-bodies · Body transforms and derivation / Move bodies
-- sw:family:bodytransform:scale · Body transforms and derivation / Scale
-- sw:family:chamfer:angle-distance-chamfer · Chamfer family / Angle distance chamfer
-- sw:family:chamfer:distance-distance-chamfer · Chamfer family / Distance distance chamfer
-- sw:family:configuration:configuration · Configurations and equations / Configuration
-- sw:family:configuration:equation · Configurations and equations / Equation
-- sw:family:document:part-document · Document foundations / Part document
-- sw:family:extrude:boss-base-extrude · Extrusion family / Boss base extrude
-- sw:family:extrude:cut-extrude · Extrusion family / Cut extrude
-- sw:family:extrude:midplane-extrude · Extrusion family / Midplane extrude
-- sw:family:extrude:offset-start-extrude · Extrusion family / Offset start extrude
-- sw:family:extrude:thin-extrude · Extrusion family / Thin extrude
-- sw:family:extrude:two-direction-extrude · Extrusion family / Two direction extrude
-- sw:family:extrude:up-to-geometry-extrude · Extrusion family / Up to geometry extrude
-- sw:family:fillet:constant-radius-fillet · Fillet family / Constant radius fillet
-- sw:family:pattern:linear-pattern · Part feature and body patterns / Linear pattern
-- sw:family:planes:angled-plane · Plane definitions / Angled plane
-- sw:family:planes:coincident-plane · Plane definitions / Coincident plane
-- sw:family:planes:mid-plane · Plane definitions / Mid plane
-- sw:family:planes:offset-plane · Plane definitions / Offset plane
-- sw:family:planes:parallel-plane · Plane definitions / Parallel plane
-- sw:family:planes:perpendicular-plane · Plane definitions / Perpendicular plane
-- sw:family:planes:projected-plane · Plane definitions / Projected plane
-- sw:family:planes:tangent-plane · Plane definitions / Tangent plane
-- sw:family:planes:view-parallel-plane · Plane definitions / View parallel plane
-- sw:family:prismatic:shell · Rib shell and draft / Shell
-- sw:family:properties:part-material · Materials and document data / Part material
-- sw:family:reference:bounding-box · Reference geometry / Bounding box
-- sw:family:reference:center-of-mass-reference · Reference geometry / Center of mass reference
-- sw:family:reference:coordinate-system · Reference geometry / Coordinate system
-- sw:family:reference:mate-reference · Reference geometry / Mate reference
-- sw:family:reference:reference-axis · Reference geometry / Reference axis
-- sw:family:reference:reference-plane · Reference geometry / Reference plane
-- sw:family:reference:reference-point · Reference geometry / Reference point
-- sw:family:revolve:boss-base-revolve · Revolution family / Boss base revolve
-- sw:family:revolve:cut-revolve · Revolution family / Cut revolve
-- sw:family:revolve:midplane-revolve · Revolution family / Midplane revolve
-- sw:family:revolve:thin-revolve · Revolution family / Thin revolve
-- sw:family:revolve:two-direction-revolve · Revolution family / Two direction revolve
-- sw:family:sketchconics:circle · Sketch conics / Circle
-- sw:family:sketchdimensions:diameter-dimension · Sketch dimensions / Diameter dimension
-- sw:family:sketchdimensions:driving-dimension · Sketch dimensions / Driving dimension
-- sw:family:sketchdimensions:linear-dimension · Sketch dimensions / Linear dimension
-- sw:family:sketchlines:corner-rectangle · Sketch linear geometry / Corner rectangle
-- sw:family:sweep:boss-base-sweep · Sweep family / Boss base sweep
 
 ### Verified (0)
 
 
 ## Fusion
 
-### Not completed (655)
+### Not completed (666)
 
 - fusion:api:adsk.cam.AdditiveFEAAnalysisType · API feature declarations / AdditiveFEAAnalysisType
 - fusion:api:adsk.cam.AdditiveFEACard · API feature declarations / AdditiveFEACard
@@ -862,6 +862,7 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - fusion:api:adsk.core.ActiveSelectionEventArgs · API feature declarations / ActiveSelectionEventArgs
 - fusion:api:adsk.core.ActiveSelectionEventHandler · API feature declarations / ActiveSelectionEventHandler
 - fusion:api:adsk.core.AngleValueCommandInput · API feature declarations / AngleValueCommandInput
+- fusion:api:adsk.core.Appearance · API feature declarations / Appearance
 - fusion:api:adsk.core.AppearanceSourceTypes · API feature declarations / AppearanceSourceTypes
 - fusion:api:adsk.core.AppearanceSurfaceTypes · API feature declarations / AppearanceSurfaceTypes
 - fusion:api:adsk.core.AppearanceTexture · API feature declarations / AppearanceTexture
@@ -1194,6 +1195,8 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - fusion:api:adsk.fusion.BossFeature · API feature declarations / BossFeature
 - fusion:api:adsk.fusion.BoundaryFillFeature · API feature declarations / BoundaryFillFeature
 - fusion:api:adsk.fusion.BoxFeature · API feature declarations / BoxFeature
+- fusion:api:adsk.fusion.ChamferFeature · API feature declarations / ChamferFeature
+- fusion:api:adsk.fusion.CircularPatternFeature · API feature declarations / CircularPatternFeature
 - fusion:api:adsk.fusion.CoilFeature · API feature declarations / CoilFeature
 - fusion:api:adsk.fusion.CombineFeature · API feature declarations / CombineFeature
 - fusion:api:adsk.fusion.CopyPasteBody · API feature declarations / CopyPasteBody
@@ -1207,6 +1210,7 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - fusion:api:adsk.fusion.DraftFeature · API feature declarations / DraftFeature
 - fusion:api:adsk.fusion.EmbossFeature · API feature declarations / EmbossFeature
 - fusion:api:adsk.fusion.ExtendFeature · API type declarations / ExtendFeature
+- fusion:api:adsk.fusion.ExtrudeFeature · API type declarations / ExtrudeFeature
 - fusion:api:adsk.fusion.Feature · API type declarations / Feature
 - fusion:api:adsk.fusion.FilletFeature · API type declarations / FilletFeature
 - fusion:api:adsk.fusion.FlangeFeature · API type declarations / FlangeFeature
@@ -1214,6 +1218,7 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - fusion:api:adsk.fusion.FoldFeature · API type declarations / FoldFeature
 - fusion:api:adsk.fusion.FormFeature · API type declarations / FormFeature
 - fusion:api:adsk.fusion.HemFeature · API type declarations / HemFeature
+- fusion:api:adsk.fusion.HoleFeature · API type declarations / HoleFeature
 - fusion:api:adsk.fusion.JoinByBendFeature · API type declarations / JoinByBendFeature
 - fusion:api:adsk.fusion.LoftFeature · API type declarations / LoftFeature
 - fusion:api:adsk.fusion.LoftedFlangeFeature · API type declarations / LoftedFlangeFeature
@@ -1230,17 +1235,23 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - fusion:api:adsk.fusion.MeshSeparateFeature · API type declarations / MeshSeparateFeature
 - fusion:api:adsk.fusion.MeshShellFeature · API type declarations / MeshShellFeature
 - fusion:api:adsk.fusion.MeshSmoothFeature · API type declarations / MeshSmoothFeature
+- fusion:api:adsk.fusion.MirrorFeature · API type declarations / MirrorFeature
+- fusion:api:adsk.fusion.MoveFeature · API type declarations / MoveFeature
+- fusion:api:adsk.fusion.OffsetFacesFeature · API type declarations / OffsetFacesFeature
 - fusion:api:adsk.fusion.OffsetFeature · API type declarations / OffsetFeature
 - fusion:api:adsk.fusion.PatchFeature · API type declarations / PatchFeature
 - fusion:api:adsk.fusion.PathPatternFeature · API type declarations / PathPatternFeature
 - fusion:api:adsk.fusion.PipeFeature · API type declarations / PipeFeature
+- fusion:api:adsk.fusion.RectangularPatternFeature · API type declarations / RectangularPatternFeature
 - fusion:api:adsk.fusion.RefoldFeature · API type declarations / RefoldFeature
 - fusion:api:adsk.fusion.RemoveFeature · API type declarations / RemoveFeature
 - fusion:api:adsk.fusion.ReplaceFaceFeature · API type declarations / ReplaceFaceFeature
 - fusion:api:adsk.fusion.ReverseNormalFeature · API type declarations / ReverseNormalFeature
+- fusion:api:adsk.fusion.RevolveFeature · API type declarations / RevolveFeature
 - fusion:api:adsk.fusion.RibFeature · API type declarations / RibFeature
 - fusion:api:adsk.fusion.RipFeature · API type declarations / RipFeature
 - fusion:api:adsk.fusion.RuledSurfaceFeature · API type declarations / RuledSurfaceFeature
+- fusion:api:adsk.fusion.ScaleFeature · API type declarations / ScaleFeature
 - fusion:api:adsk.fusion.SheetMetalChamferFeature · API type declarations / SheetMetalChamferFeature
 - fusion:api:adsk.fusion.SheetMetalFilletFeature · API type declarations / SheetMetalFilletFeature
 - fusion:api:adsk.fusion.ShellFeature · API type declarations / ShellFeature
@@ -1264,19 +1275,8 @@ Counts cover tracked project feature scopes, not every vendor version or univers
 - fusion:api:adsk.fusion.VolumetricModelToMeshFeature · API type declarations / VolumetricModelToMeshFeature
 - fusion:api:adsk.fusion.WebFeature · API type declarations / WebFeature
 
-### Complete (11)
+### Complete (0)
 
-- fusion:api:adsk.core.Appearance · API feature declarations / Appearance
-- fusion:api:adsk.fusion.ChamferFeature · API feature declarations / ChamferFeature
-- fusion:api:adsk.fusion.CircularPatternFeature · API feature declarations / CircularPatternFeature
-- fusion:api:adsk.fusion.ExtrudeFeature · API type declarations / ExtrudeFeature
-- fusion:api:adsk.fusion.HoleFeature · API type declarations / HoleFeature
-- fusion:api:adsk.fusion.MirrorFeature · API type declarations / MirrorFeature
-- fusion:api:adsk.fusion.MoveFeature · API type declarations / MoveFeature
-- fusion:api:adsk.fusion.OffsetFacesFeature · API type declarations / OffsetFacesFeature
-- fusion:api:adsk.fusion.RectangularPatternFeature · API type declarations / RectangularPatternFeature
-- fusion:api:adsk.fusion.RevolveFeature · API type declarations / RevolveFeature
-- fusion:api:adsk.fusion.ScaleFeature · API type declarations / ScaleFeature
 
 ### Verified (0)
 
