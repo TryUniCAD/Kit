@@ -85,7 +85,6 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
-  B01-FormatVerification["B01-FormatVerification: Check installed format reports against public discovery and the support matrix"]
   B10-MeasuredPartJson["B10-MeasuredPartJson: Measured SOLIDWORKS part interchange through Kit JSON"]
   AccountReviewerFailureCategories["AccountReviewerFailureCategories: Safe review runtime failure categories"]
   ReviewerCoverage --> AccountReviewerFailureCategories
@@ -250,6 +249,7 @@ flowchart LR
   CadCampaign20261204 --> CadCampaignCaptureDelivery
   CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Fusion circular pattern"]
   CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
+  B01-FormatVerification["B01-FormatVerification: Check installed format reports against public discovery and the support matrix"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

@@ -851,6 +851,8 @@ At `21704e4adbf5da29a439df837a9ecaa7e594309f`, all 16 installed CLI invocations 
 The [conversion contract job](https://github.com/TryUniCAD/Kit/actions/runs/52370680610/job/161985869475) ran both new checks among 83 passing cases.
 See the [verification record](../Changes/Commands/Discovery/FormatInventory.md#evidence-and-limits) for the read-only assembly result and collection evidence.
 The project readback confirmed the owner, session, runner and verification evidence after access was restored.
+At `cf9e3e0c5c57dfe05224c0ce829ae07430d5c8c3`, the [83 compatibility cases](https://github.com/TryUniCAD/Kit/actions/runs/52372764790/job/161993039160) passed again.
+The [review budget fixture](https://github.com/TryUniCAD/Kit/actions/runs/52372764790/job/161993039189) requires the [original first planning task](../Gotchas/Ci/Testing/PlanningBudgetFirstTask.md). The new task now follows all existing entries.
 Current-head CI and configured approval remain delivery gates. Queue acceptance is separate.
 
 ## B10-FormatDiscovery: focused CLI format lookup
