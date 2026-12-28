@@ -130,7 +130,7 @@ def CheckAssembly(TmpPath: FilePath, FileName: str, MateCount: int) -> None:
         + FileName
     )
     First = TmpPath / "First"
-    Second = TmpPath / "Second"
+    Second = TmpPath / "Réplica[2]+" / "Second"
     for Target in (First, Second):
         Result = DirectReader(
             TmpPath, "SolidworksReader.py", "--asset", Asset, "--output", str(Target)

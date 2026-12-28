@@ -99,6 +99,12 @@ Label each release with its actual supported matrix and remaining roadmap gaps.
 In parallel, **B01** needs explicit version and file-type commitments. **B10** and **B11** still need representative users to try installation, conversion and recovery with supported files. **B12** and **B14** depend on the qualified routes and release scope.
 The [support matrix](Documentation/Reference/Operations/SupportMatrix.md) records the current limits.
 
+### B02 evidence order
+
+1. Replay the [original P04 cut receipt](Documentation/Changes/Research/Controller/Admission/SealedCutReadback.md) with its private plan and measurements. Check all eleven variants against both saved archive sets.
+2. Combine the independently sealed SOLIDWORKS and [Fusion](Documentation/Changes/Research/Controller/Admission/RecoveredFusionEvidence.md) observations. Resolve sketch constraints, operand order, feature history and cut support before declaring semantic equivalence.
+3. Evaluate the frozen rules on P02. Keep P05 unseen until holdout evaluation. A06b still needs independently observed equal, different and ambiguous pairs.
+
 ## Maintenance
 
 Update the backlog whenever a task is claimed, changes scope, becomes blocked, opens a PR or gains completion evidence.

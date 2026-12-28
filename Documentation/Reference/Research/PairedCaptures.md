@@ -23,7 +23,11 @@ Use the [sealed supplemental-evidence preflight](../../Changes/Research/Controll
 Its manifest binds both application lanes, requested P01–P04 recipes, source revisions, specifications and normalized report digests.
 The public SOLIDWORKS lanes replay their original raw receipt chains before comparing report digests and native archive identities.
 Normalized JSON alone is insufficient.
-Missing Fusion or original P04 verifier handoffs remain explicit dependencies.
+For a [SOLIDWORKS P04 cut replay](../../Changes/Research/Controller/Admission/SealedCutReadback.md), supply the private readback receipt, plan and measurements.
+Use the [version 1 replay fields](../../Changes/Research/Controller/PairedEvidenceManifest.md#solidworks-p04-replay) and the digests for the same run.
+The preflight checks all eleven SOLIDWORKS and eleven Fusion archives at both selected Git revisions.
+Keep the separate Fusion record in the manifest.
+Legacy handoff-only entries remain pending even when the source commits are available.
 The command preserves original captures and frozen rules, evaluates no qualification, and returns exit code `2` while admission is blocked.
 Keep P05 reserved for its independent holdout evaluation.
 Use the A02 owner's [explicit supplemental baseline reservation](../../Changes/Research/Controller/SupplementalEvidenceBaseline.md) when sealing the coordinated manifest.
