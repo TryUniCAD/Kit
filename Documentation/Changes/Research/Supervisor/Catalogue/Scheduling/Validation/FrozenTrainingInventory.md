@@ -27,3 +27,6 @@ blocked comparison. Deletion during projection blocked the final result.
 No native application, original part or unseen validation case was used.
 
 Before a new freeze, [check declared training locations](TrainingScopePrecheck.md) against the owner inventory.
+To check the overlap with a separately published scalar ledger, use the
+[offline aggregate comparison](CompareScalarTraining.md) and review
+[how later training affects counts](../../../../../../Gotchas/Research/Automation/ScalarOverlapAfterFreeze.md).
