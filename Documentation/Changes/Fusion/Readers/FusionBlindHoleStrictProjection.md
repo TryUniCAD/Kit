@@ -3,6 +3,7 @@
 The new projector checks the recorded simple blind hole before it supplies a current neutral solid.
 The profile uses one historical planar support, one nonassociative point and a flat tip.
 The drilling direction opposes the selected positive Z support normal.
+The [seed sketch](../../Ci/Testing/Refusals/OffsetHoleDiagnostics.md) requires one coincidence and two driving dimensions. An additional placement sketch remains unsupported.
 
 ## Behavior
 

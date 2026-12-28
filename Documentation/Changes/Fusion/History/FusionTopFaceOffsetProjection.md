@@ -1,6 +1,6 @@
 # Checked top-face offset projection
 
-The bounded decoder projects a positive planar top-face offset after an XY rectangular sketch and one untapered extrusion. `FaceOffset` retains the source body, a resolved face selection and the live distance parameter. The selection records the predecessor feature and journal state. The preceding extrusion and modifying offset both identify the same design body.
+The bounded decoder projects a positive planar top-face offset after an XY rectangular sketch and one untapered extrusion. The [seed sketch](../../Ci/Testing/Refusals/OffsetHoleDiagnostics.md) requires one coincidence and two driving dimensions. `FaceOffset` retains the source body, a resolved face selection and the live distance parameter. The selection records the predecessor feature and journal state. The preceding extrusion and modifying offset both identify the same design body.
 
 `ProjectOffset` checks complete feature ordering, reciprocal parameter bindings, compute dependencies, selected component/body ownership, the bounded face recipe and its complete perimeter. The final body is derived from the source sketch, extrusion height and offset distance. Its topology, physical face and edge names, mass cache and inertia must agree with the saved current journal. All four snapshot roles are checked separately: historical selected face, extrusion tool, selected region and sketch sheet. Graphics, configuration ownership, source plane caches and API attributes retain their existing checks.
 
