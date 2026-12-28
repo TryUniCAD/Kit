@@ -31,6 +31,17 @@ def Retained(row, repair=False, observer=None, *, provenance=False):
     descriptor = result["output_artifacts"][role]
     data = Object(store, descriptor["sha256"], 256 * 1024 * 1024)
     sources = ReadBundle(data, proof["archives"])
+    measurements, path, record, name = RetainedMeasurements(run, proof, key)
+    rows = Examples(measurements, sources, digest(record), repair, observer)
+    if provenance:
+        for sample in rows:
+            sample["measurement"] = dict(path=str(path), sha256=record["files"][name])
+            sample["bundle"] = dict(sha256=descriptor["sha256"], member=sample["file"])
+    return rows
+
+
+# compare checkpoint metadata before opening a bundle for scalar-screened projection
+def RetainedMeasurements(run, proof, key):
     import json
     candidates = []
     for path in run.glob("NativeCheckpoints/*/*.json"):
@@ -46,12 +57,7 @@ def Retained(row, repair=False, observer=None, *, provenance=False):
     Require(sha256(raw).hexdigest() == record["files"][name], "measurement digest changed")
     measurements = json.loads(raw)
     Require(measurements["configured_case"] == proof["case"], "wrong measured case")
-    rows = Examples(measurements, sources, digest(record), repair, observer)
-    if provenance:
-        for sample in rows:
-            sample["measurement"] = dict(path=str(path), sha256=record["files"][name])
-            sample["bundle"] = dict(sha256=descriptor["sha256"], member=sample["file"])
-    return rows
+    return measurements, path, record, name
 
 
 def RefineAngle(source, step, parameter):

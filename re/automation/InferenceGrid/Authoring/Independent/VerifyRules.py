@@ -8,15 +8,18 @@
 
 from hashlib import sha256
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from re import fullmatch
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from time import monotonic
+from typing import NamedTuple
 
 from CaseEvidence import CaseEvidence, CaseToken, ControlTokens, CompareNative
 from CycleContext import Load
 from OperationFields import Require
-from ReplayRetained import Candidates, ReadBytes, SourceKey
+from ReplayRetained import Candidates, ReadBytes, Result, SourceKey
 from ResearchRules import Index
 from RetainedCycle import Clean
 from Records import digest
@@ -121,7 +124,12 @@ def ReportMarker(report):
 
 
 # check the exact report before following any of its evidence paths
-def CheckQualification(db, report, slot):
+def CheckQualification(db, report, slot, *, scalar_exclusion=None):
+    if "scalar_exclusions" in report or scalar_exclusion is not None:
+        Require(isinstance(scalar_exclusion, ScalarExclusion) and report.get("scalar_exclusions") ==
+                dict(store_sha256=scalar_exclusion.database_sha256, seal_sha256=scalar_exclusion.seal_sha256),
+                "matching scalar exclusions required")
+        CheckScalar(scalar_exclusion)
     baseline = report["baseline"]
     def state(key):
         return db.execute("SELECT reason FROM refused WHERE baseline=? AND slot=?", (baseline, key)).fetchone()
@@ -133,6 +141,7 @@ def CheckQualification(db, report, slot):
     Require(row is not None, "missing frozen baseline")
     record = json.loads(row[0])
     Require(digest(record) == baseline, "frozen baseline changed")
+    CheckScalarBinding(record, scalar_exclusion)
     CheckTraining(db, record)
     owners = {digest(dict(baseline=baseline, slot=slot, source=evidence["source"]))
               for evidence in report["qualified"][slot]["evidence"]}
@@ -141,7 +150,7 @@ def CheckQualification(db, report, slot):
 
 
 # keep the write transaction short while sealing only successfully compared evidence
-def CompleteProjections(store, record, baseline, owners, markers, report):
+def CompleteProjections(store, record, baseline, owners, markers, report, *, scalar_exclusion=None):
     db = store.db
     seal = ReportMarker(report)
     db.execute("BEGIN IMMEDIATE")
@@ -151,6 +160,8 @@ def CompleteProjections(store, record, baseline, owners, markers, report):
             Require(store.Refusal(baseline, slot) is None, "validation slot was refused during comparison")
         for worker, tokens, owner in owners:
             store.CheckOwner(worker, tokens, owner)
+        if scalar_exclusion is not None:
+            CheckScalar(scalar_exclusion)
         for marker in markers:
             changed = db.execute("UPDATE refused SET reason='complete' WHERE baseline=? AND slot=? AND reason='pending'",
                                  (baseline, marker)).rowcount
@@ -163,9 +174,102 @@ def CompleteProjections(store, record, baseline, owners, markers, report):
         raise
 
 
+# both external pins are needed to distinguish a checked snapshot from an arbitrary digest list
+class ScalarExclusion(NamedTuple):
+    database: Path
+    database_sha256: str
+    seal: Path
+    seal_sha256: str
+
+
+# every candidate must use the same verified scalar history
+class ScalarSnapshotError(ValueError):
+    pass
+
+
+def ScalarPins(exclusion):
+    return dict(store_sha256=exclusion.database_sha256, seal_sha256=exclusion.seal_sha256)
+
+
+def CheckScalarBinding(record, exclusion):
+    if exclusion is None and "scalar_exclusions" not in record:
+        return
+    Require(isinstance(exclusion, ScalarExclusion) and record.get("scalar_exclusions") == ScalarPins(exclusion),
+            "scalar history does not match frozen baseline")
+    directory = Path(__file__).resolve().parent
+    for name in ("IndependentRules.py", "VerifyRules.py", "FreezeRules.py", "CompareScalarTraining.py",
+                 "ScalarExposure.py", "InspectExposureBackup.py", "../OperationFields.py"):
+        path = (directory / name).resolve(strict=True)
+        Require(record["gate"].get(str(path)) == sha256(ReadBytes(path)).hexdigest(),
+                "executing scalar gate is not frozen")
+
+
+def CheckScalar(exclusion):
+    import sqlite3
+
+    try:
+        return ReadScalar(exclusion)
+    except (OSError, sqlite3.Error, TypeError, ValueError, RecursionError, TimeoutError, KeyError) as error:
+        raise ScalarSnapshotError("scalar exposure snapshot refused") from error
+
+
+def ReadScalar(exclusion):
+    from CompareScalarTraining import read_seal, scalar_sources
+    from InspectExposureBackup import pinned_database
+
+    Require(isinstance(exclusion, ScalarExclusion) and exclusion.database.is_absolute()
+            and exclusion.seal.is_absolute(), "invalid scalar exclusion")
+    seal = read_seal(exclusion.seal, exclusion.seal_sha256)
+    with pinned_database(exclusion.database, exclusion.database_sha256, monotonic() + 60) as database:
+        sources = frozenset(scalar_sources(database, seal))
+    Require(read_seal(exclusion.seal, exclusion.seal_sha256) == seal, "scalar seal changed")
+    return sources
+
+
+# the bundle digest alone cannot identify an exposed edit or variant
+def DeclaredSaves(row):
+    from CompareScalarTraining import digest as IsDigest
+
+    run, identity, sample, history = row
+    capture = Result(run / "Store", history["jobs"][0], "capture.catalogue.solidworks.batch")
+    records = capture["result"]["records"]
+    proof = records["cases"][identity]
+    key = digest(proof["case"])[:16]
+    Require(capture["session_version"] == 1 and records["application"] == "solidworks"
+            and proof["native_verified"] is True and proof["verification_mode"] == "fresh_process"
+            and identity == "solidworks:" + key and sample["case"] == dict(proof["case"], id=key),
+            "wrong native proof")
+    role = proof["bundle_artifact"]
+    Require(fullmatch(r"bundle\.(0|[1-9][0-9]*)", role), "invalid native bundle role")
+    descriptor = capture["output_artifacts"][role]
+    Require(IsDigest(descriptor["sha256"]) and type(descriptor["size_bytes"]) is int
+            and 0 < descriptor["size_bytes"] <= 256 * 1024 * 1024, "invalid native bundle descriptor")
+    members = proof["archives"]
+    Require(isinstance(members, dict) and 3 <= len(members) <= 48
+            and members == records["bundles"][role], "native archive roster mismatch")
+    from OperationFields import RetainedMeasurements
+    measurements, _, _, _ = RetainedMeasurements(run, proof, digest(proof["case"]))
+    saved = measurements["saves"]
+    Require(isinstance(saved, list) and len(saved) == len(members)
+            and {entry["file"]: entry["sha256"] for entry in saved}
+            == {name: member["sha256"] for name, member in members.items()},
+            "scalar archive list differs from checkpoint")
+    saves, total = set(), 0
+    for name, member in members.items():
+        Require(name not in ("", ".", "..") and PurePosixPath(name).name == name and "\\" not in name
+                and isinstance(member, dict) and set(member) == {"sha256", "size_bytes"}
+                and IsDigest(member["sha256"]) and type(member["size_bytes"]) is int
+                and 0 <= member["size_bytes"] <= 64 * 1024 * 1024, "invalid native archive member")
+        saves.add(member["sha256"])
+        total += member["size_bytes"]
+    Require(len(saves) == len(members) and total <= descriptor["size_bytes"], "invalid native save roster")
+    return saves
+
+
 # consumed validation evidence cannot become unseen again after failure or refitting
-def VerifyRules(store, baseline, snapshot, workspace):
+def VerifyRules(store, baseline, snapshot, workspace, *, scalar_exclusion: ScalarExclusion | None = None):
     record = store.Frozen(baseline)
+    CheckScalarBinding(record, scalar_exclusion)
     Require(not any(slot.startswith("@projection/") for slot in record["registry"]["rules"]),
             "reserved projection slot")
     settings = CheckFrozen(record)
@@ -178,6 +282,7 @@ def VerifyRules(store, baseline, snapshot, workspace):
     raw = ReadBytes(snapshot)
     groups, _, source_pins = Candidates(json.loads(raw), None)
     rows = [r for group in groups.values() for r in group]
+    excluded = CheckScalar(scalar_exclusion) if scalar_exclusion is not None else None
     report = dict(observation_version=OBSERVATION_VERSION, reader_revision=record["reader_revision"],
                   baseline=baseline, snapshot=str(snapshot.resolve(strict=True)),
                   snapshot_sha256=sha256(raw).hexdigest(), source_pins=source_pins,
@@ -196,6 +301,12 @@ def VerifyRules(store, baseline, snapshot, workspace):
                 continue
             owner = digest(dict(baseline=baseline, slot=slot, source=list(SourceKey(row))))
             initial = [*sorted(ControlTokens(row[2]["case"])), "source:" + digest(list(SourceKey(row)))]
+            if excluded is not None:
+                saves = DeclaredSaves(row)
+                Require(CheckScalar(scalar_exclusion) == excluded, "scalar exclusions changed")
+                if not excluded.isdisjoint(saves):
+                    overlaps += 1
+                    continue
             marker = ClaimProjection(store, baseline, worker, initial, owner)
             if marker is None:
                 overlaps += 1
@@ -206,6 +317,8 @@ def VerifyRules(store, baseline, snapshot, workspace):
                 if key not in cache:
                     cache[key] = CaseEvidence(row, provenance=True)
                 case = cache[key]
+                if excluded is not None and saves != {s["source"] for s in case["samples"]}:
+                    raise RuntimeError("scalar archive roster changed")
                 if store.Reserve(worker, case["tokens"], owner):
                     overlaps += 1
                     continue
@@ -228,6 +341,8 @@ def VerifyRules(store, baseline, snapshot, workspace):
     Require(ReadBytes(snapshot) == raw, "validation snapshot changed")
     _, _, final_pins = Candidates(json.loads(raw), None)
     Require(source_pins == final_pins, "validation results changed")
+    if scalar_exclusion is not None:
+        report["scalar_exclusions"] = ScalarPins(scalar_exclusion)
     report["status"] = "held" if report["held"] else "qualified"
-    CompleteProjections(store, record, baseline, owners, markers, report)
+    CompleteProjections(store, record, baseline, owners, markers, report, scalar_exclusion=scalar_exclusion)
     return report

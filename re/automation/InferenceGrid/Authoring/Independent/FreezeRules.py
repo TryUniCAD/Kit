@@ -117,7 +117,7 @@ def ReportExposure(roots, read, custody_reports=None, read_archive=None):
 
 
 # legacy holdout counts never establish an independent baseline on their own
-def FreezeRules(config, store, *, custody=None):
+def FreezeRules(config, store, *, custody=None, scalar_exclusion=None):
     config = config.resolve(strict=True)
     pins = {}
     membership = None
@@ -221,10 +221,16 @@ def FreezeRules(config, store, *, custody=None):
     if custody is not None:
         from TrainingCustodyReplay import PersistTrainingCustody
         PersistTrainingCustody(record, custody)
+    if scalar_exclusion is not None:
+        from VerifyRules import CheckScalar, ScalarPins
+        CheckScalar(scalar_exclusion)
+        record["scalar_exclusions"] = ScalarPins(scalar_exclusion)
     baseline = store.Freeze(record, exposures)
     CheckTraining(store.db, record)
     result = dict(baseline=baseline, rules=registry["rules"], held=held, status="held",
                   reason="new disjoint native validation cases required", native_acceptance="not_established")
     if custody is not None:
         result["training_custody"] = record["training_custody"]
+    if scalar_exclusion is not None:
+        result["scalar_exclusions"] = record["scalar_exclusions"]
     return result
