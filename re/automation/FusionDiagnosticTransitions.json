@@ -688,6 +688,291 @@
         "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
       },
       "path": "re/Fusion/Study/tools-fda3948848f4/Hole.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "8fd2e8f4f631531ab1f1d1acb3a99da442de54e1",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-405fbd002680/mirror_xy.f3d",
+        "reader_mode": "partial",
+        "sha256": "60f48b42dc0bee35a46f84c790752fb1a10000226533dd84bd107fa3796d07b5",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "8fd2e8f4f631531ab1f1d1acb3a99da442de54e1",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-405fbd002680/mirror_xy.f3d",
+        "reader_mode": "partial",
+        "sha256": "60f48b42dc0bee35a46f84c790752fb1a10000226533dd84bd107fa3796d07b5",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/bodymodes-405fbd002680/mirror_xy.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "ccfe769e54683225d44e1d720aef411be63a2a7a",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-405fbd002680/mirror_xz.f3d",
+        "reader_mode": "partial",
+        "sha256": "3de32b9e4a7a7370cdb20cf2653593218c78e1e1e4af3ca835b706e0fb62ddaa",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "ccfe769e54683225d44e1d720aef411be63a2a7a",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-405fbd002680/mirror_xz.f3d",
+        "reader_mode": "partial",
+        "sha256": "3de32b9e4a7a7370cdb20cf2653593218c78e1e1e4af3ca835b706e0fb62ddaa",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/bodymodes-405fbd002680/mirror_xz.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "7572cfd0eb4667972ac88f6fa13899ed9d39c3a5",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-405fbd002680/mirror_yz.f3d",
+        "reader_mode": "partial",
+        "sha256": "af4ca2b001a1f8a539d74e8d3d1762976a40b27eb5479fb6f5d084db67570050",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "7572cfd0eb4667972ac88f6fa13899ed9d39c3a5",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-405fbd002680/mirror_yz.f3d",
+        "reader_mode": "partial",
+        "sha256": "af4ca2b001a1f8a539d74e8d3d1762976a40b27eb5479fb6f5d084db67570050",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/bodymodes-405fbd002680/mirror_yz.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "c9f89b5071a42f2dc545ec1fd420333384cd950e",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-d696a14d5f0b/mirror_xy_combine.f3d",
+        "reader_mode": "partial",
+        "sha256": "eee36d35b55c85be6011d4ee0c1d5268c927a779bbe67a23d8cd0e09c458b8ba",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "c9f89b5071a42f2dc545ec1fd420333384cd950e",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-d696a14d5f0b/mirror_xy_combine.f3d",
+        "reader_mode": "partial",
+        "sha256": "eee36d35b55c85be6011d4ee0c1d5268c927a779bbe67a23d8cd0e09c458b8ba",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/bodymodes-d696a14d5f0b/mirror_xy_combine.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "fa06d2bc6cded73c8a99414b2b7d902dfdde42f4",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-df9b7113539f/mirror_xy.f3d",
+        "reader_mode": "partial",
+        "sha256": "1d94a831b0e48e89ccc752ab82910d3c488804b657dc678c32df4d44a7ffc2c2",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "fa06d2bc6cded73c8a99414b2b7d902dfdde42f4",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-df9b7113539f/mirror_xy.f3d",
+        "reader_mode": "partial",
+        "sha256": "1d94a831b0e48e89ccc752ab82910d3c488804b657dc678c32df4d44a7ffc2c2",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/bodymodes-df9b7113539f/mirror_xy.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "a63c466a16601ccabc7c20dea1bdc700dbbc9380",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-df9b7113539f/mirror_xz.f3d",
+        "reader_mode": "partial",
+        "sha256": "ef22f88eaef1c8699e46fdffdf5b46dfb56fc416f7b71dc04e0e0d7b3e38f138",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "a63c466a16601ccabc7c20dea1bdc700dbbc9380",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-df9b7113539f/mirror_xz.f3d",
+        "reader_mode": "partial",
+        "sha256": "ef22f88eaef1c8699e46fdffdf5b46dfb56fc416f7b71dc04e0e0d7b3e38f138",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/bodymodes-df9b7113539f/mirror_xz.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "256ce84197fa5b8397849a23673ce28a93c2052f",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-df9b7113539f/mirror_yz.f3d",
+        "reader_mode": "partial",
+        "sha256": "b15bcd065cc14f4ca106cd44a56a9cdc7efa02d32583210993af05b86e446cc3",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "256ce84197fa5b8397849a23673ce28a93c2052f",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodymodes-df9b7113539f/mirror_yz.f3d",
+        "reader_mode": "partial",
+        "sha256": "b15bcd065cc14f4ca106cd44a56a9cdc7efa02d32583210993af05b86e446cc3",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/bodymodes-df9b7113539f/mirror_yz.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "411738758bf8a5d067ee873c3632edc3e18e6599",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodyselections-62e42366c722/mirror_two_bodies_plane.f3d",
+        "reader_mode": "partial",
+        "sha256": "f6ead5f5b69cc313a3af6f318655d2c036f19045585060ab9e591939e7e2e17e",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "411738758bf8a5d067ee873c3632edc3e18e6599",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/bodyselections-62e42366c722/mirror_two_bodies_plane.f3d",
+        "reader_mode": "partial",
+        "sha256": "f6ead5f5b69cc313a3af6f318655d2c036f19045585060ab9e591939e7e2e17e",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/bodyselections-62e42366c722/mirror_two_bodies_plane.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "32fb67dfd84a14ad0e5e52d09364992e787492f9",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/body_brep_face_plane.f3d",
+        "reader_mode": "partial",
+        "sha256": "b72a387e28fee597471ce99b2ff9740596079f92f394fc7f53cd95ee0ccad255",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "32fb67dfd84a14ad0e5e52d09364992e787492f9",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/body_brep_face_plane.f3d",
+        "reader_mode": "partial",
+        "sha256": "b72a387e28fee597471ce99b2ff9740596079f92f394fc7f53cd95ee0ccad255",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/body_brep_face_plane.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "0c3ded7e784fca63fb9479b466bbc057dd84ed94",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_adjust.f3d",
+        "reader_mode": "partial",
+        "sha256": "b89c6038c4f0dbadf5792a3baeadd2d1a288e60a0f69a08b9f766a895be3e82a",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "0c3ded7e784fca63fb9479b466bbc057dd84ed94",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_adjust.f3d",
+        "reader_mode": "partial",
+        "sha256": "b89c6038c4f0dbadf5792a3baeadd2d1a288e60a0f69a08b9f766a895be3e82a",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_adjust.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "656dfb74ae7ecbe2e1a79c573f5d53bd6fbc09fa",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_identical.f3d",
+        "reader_mode": "partial",
+        "sha256": "2a27f2f51777916994c88d96bb06a0914cf6554e07219d66dd1dd637ab3e833b",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "656dfb74ae7ecbe2e1a79c573f5d53bd6fbc09fa",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_identical.f3d",
+        "reader_mode": "partial",
+        "sha256": "2a27f2f51777916994c88d96bb06a0914cf6554e07219d66dd1dd637ab3e833b",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_identical.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "492af892b481948269f2e89f82b9c7d84dc2cfcd",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_optimized.f3d",
+        "reader_mode": "partial",
+        "sha256": "89fb3ac91fa4ca8a1f04eadc4d8203b7d432f5e705159dbae28f7c3f13ac3d04",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "492af892b481948269f2e89f82b9c7d84dc2cfcd",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_optimized.f3d",
+        "reader_mode": "partial",
+        "sha256": "89fb3ac91fa4ca8a1f04eadc4d8203b7d432f5e705159dbae28f7c3f13ac3d04",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_optimized.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "20ae6d55209bc139025c7657986f0c6d922ac618",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/remainingbodyinputs-7b3357274e85/mirror_boss_faces.f3d",
+        "reader_mode": "partial",
+        "sha256": "aa8987beec83596e153d980b6120ab1fccd14277b63af6bcce5dcf4bc13ca237",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "20ae6d55209bc139025c7657986f0c6d922ac618",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/remainingbodyinputs-7b3357274e85/mirror_boss_faces.f3d",
+        "reader_mode": "partial",
+        "sha256": "aa8987beec83596e153d980b6120ab1fccd14277b63af6bcce5dcf4bc13ca237",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/remainingbodyinputs-7b3357274e85/mirror_boss_faces.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "7b3b5d46338354272ae0be320640f1d2a4563414",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/remainingbodyinputs-7b3357274e85/mirror_two_features.f3d",
+        "reader_mode": "partial",
+        "sha256": "3cf39c08f0a00ee66205ed1ac6b31d5f73b471b60ea5002e43d92e2867efc587",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "7b3b5d46338354272ae0be320640f1d2a4563414",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/remainingbodyinputs-7b3357274e85/mirror_two_features.f3d",
+        "reader_mode": "partial",
+        "sha256": "3cf39c08f0a00ee66205ed1ac6b31d5f73b471b60ea5002e43d92e2867efc587",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/remainingbodyinputs-7b3357274e85/mirror_two_features.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "af5c53ddac1c861b999db9ac3e6311f6a3ec1524",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/tools-fda3948848f4/Mirror.f3d",
+        "reader_mode": "partial",
+        "sha256": "44d074b0dfc76a27081f0c24fc5fa0e35c8bc8111b77b2edf0a76ecd8e6d9274",
+        "strict_rejection": "Native Mirror schema is outside its exact documented version"
+      },
+      "expected": {
+        "git_blob": "af5c53ddac1c861b999db9ac3e6311f6a3ec1524",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/tools-fda3948848f4/Mirror.f3d",
+        "reader_mode": "partial",
+        "sha256": "44d074b0dfc76a27081f0c24fc5fa0e35c8bc8111b77b2edf0a76ecd8e6d9274",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/tools-fda3948848f4/Mirror.f3d"
     }
   ],
   "tracking_evidence": {
@@ -707,5 +992,32 @@
       "Hole": 10
     },
     "extra_sketch_refusals": 2
+  },
+  "mirror_evidence": {
+    "observed_revision": "03048294ca879f88706d7504eb48610cd5cbd2fd",
+    "corpus_revision": "74a0bc353421c25f7a6c539897baadf593a05766",
+    "schema_refusals": 15,
+    "saved_and_required_versions": {
+      "BaseOccurrencePathValue": [
+        4,
+        5
+      ],
+      "ComponentBaseInstance": [
+        10,
+        11
+      ],
+      "DRMatrix": [
+        15,
+        16
+      ],
+      "PMISettings": [
+        2,
+        4
+      ],
+      "Parameter": [
+        9,
+        10
+      ]
+    }
   }
 }
