@@ -34,7 +34,7 @@ def AddConvertMut(Parser: ArgumentParser) -> None:
         dest="NativeMeasurePath",
         type=FilePath,
         metavar="RECEIPT",
-        help="Trusted offline measurement receipt for an exact SOLIDWORKS or Fusion part",
+        help="Trusted exact receipt for SOLIDWORKS or Fusion part output or measured SOLIDWORKS part export to Kit JSON",
     )
     _ = Parser.add_argument(
         "--json",
