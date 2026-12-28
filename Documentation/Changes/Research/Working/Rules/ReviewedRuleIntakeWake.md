@@ -10,6 +10,9 @@ when the part files and ranking inputs are unchanged. `Current.json`
 records the digest in `reviewed_roster_sha256`. Profiles that omit
 `reviewed_rules` retain their existing keys and pointer fields.
 
+To add an existing owner-evaluated candidate, use [blind rule submission](BlindRuleSubmission.md).
+Set `reviewed_rules` to the `Knowledge` subdirectory of the rule-chain store.
+
 Before ranking, intake requires the digest in
 `Output/Documents.json` to match the digest it surveyed. Before publishing
 or reusing a batch, intake freezes the roster from the locked knowledge
