@@ -63,6 +63,7 @@ def main():
         assert proc.returncode == 0, (proc.stdout, proc.stderr)
         report = json.loads(output.read_text(encoding='utf-8'))
         assert report['observed']['status'] == ['unresolved', 'resolved']
+        assert 'refusal_diagnostic_changes' not in report['observed']
         assert report['observed']['finding_changed'] and report['observed']['captures_changed']
         assert report['observed']['captures'] == [records[s]['decision']['captures'] for s in ('before', 'after')]
         assert len(set(report['job_ids'])) == 2
@@ -70,7 +71,7 @@ def main():
         assert report['capture_authorized'] is False and report['native_acceptance'] == 'not_established'
         checks.append('changed captures and diagnostic, distinct jobs, no credit, no mutation')
 
-        def folder_pair(name, refusals):
+        def folder_pair(name, refusals, after_refusals=None):
             changes = {}
             for side, original in records.items():
                 sample = json.loads(json.dumps(original))
@@ -79,8 +80,10 @@ def main():
                 manifest['job'] = sample['result']['job'] = 'gap-' + digest(manifest['basis'])
                 record = sample['decision']
                 record.update(decision='read_folder_record', finding={'records': [{'sha256': source}]})
-                if side == 'before':
-                    record.update(sources=[], finding={'records': []}, refused=refusals)
+                if side == 'before' or after_refusals is not None:
+                    record.update(sources=[], finding={'records': []}, status='unresolved',
+                                  refused=refusals if side == 'before' else after_refusals)
+                    sample['result']['outcome'] = 'waiting_evidence'
                 for kind in ('decision', 'manifest', 'result'):
                     path = root / name / side / (kind + '.json')
                     pin = put(path, sample[kind])
@@ -95,7 +98,21 @@ def main():
         compared = json.loads(out.read_bytes())
         assert compared['observed']['sources'] == [[], [source]]
         assert compared['observed']['refused'] == [[refusal], []]
+        assert compared['observed']['refusal_diagnostic_changes'] == {
+            source: {'before_sha256': digest(refusal), 'after_sha256': None}}
         assert compared['repair_credit'] is False and compared['closure_established'] is False
+        replay = dict(refusal, manager_pair={'status': 'diagnostic_only', 'manager_end': 1562})
+        for label, after in [('unchanged', refusal), ('replayed', replay)]:
+            proc, out = folder_pair(label, [refusal], [after])
+            assert proc.returncode == 0, proc.stderr
+            compared = json.loads(out.read_bytes())
+            observed = compared['observed']
+            assert observed['finding_changed'] is False
+            assert observed['refusal_diagnostics_changed'] is (after != refusal)
+            delta = {source: {'before_sha256': digest(refusal), 'after_sha256': digest(after)}}
+            assert observed['refusal_diagnostic_changes'] == (delta if after != refusal else {})
+            assert compared['repair_credit'] is False and compared['closure_established'] is False
+        checks.append('unchanged, updated and cleared folder refusals distinguished by source')
         for index, invalid in enumerate(([], [refusal, refusal], [dict(refusal, sha256=digest('other'))],
                                          [dict(sha256=source, reason='no admission')])):
             proc, out = folder_pair('invalid-folder-' + str(index), invalid)
