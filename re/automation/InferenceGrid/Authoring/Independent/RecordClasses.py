@@ -28,9 +28,13 @@ def definitions(data):
     return found
 
 
-def configuration(archive, base, manager=None):
+def configuration(archive, base, manager=None, *, setup=None):
     """Read the inherited map as far as the reader can. A later reference to a missing entry stops the walk."""
+    if setup is None:
+        setup = {}
+    setup['stage'] = 'header'
     header = Identity.ReadHeaderGraph(archive.require(Identity.CONFIG + '-ModelHeader'), 19000)
+    setup['stage'] = 'configuration'
     reader = Identity.GraphReader(Identity.BinaryReader(archive.require(Identity.CONFIG)), Identity.ArchiveMaps(1),
                                   partial(ReadCfgBodyMut, MakeConfigCtx(19000, header, None)))
     stop = None
@@ -40,10 +44,17 @@ def configuration(archive, base, manager=None):
             raise ValueError('inherited map counter differs from the feature stream')
     except READ_ERRORS as error:
         stop = str(error)
+        setup['configuration_error'] = type(error).__name__
+    setup.update(stage='part_root', configuration_stop=stop, configuration_counter=reader.MapValue.CounterValue,
+                 configuration_offset=reader.Cursor.GetOffset())
     entries = tuple(e for e in reader.MapValue.EntryMap.values() if e.IndexValue < base)
     root, = [e.EntryValue for e in entries if getattr(getattr(e.EntryValue, 'ClassValue', None), 'NameValue', None) == 'moPart_c']
-    link = Identity.MakeLinkContext(SimpleNamespace(VersionValue=19000, RootValue=root),
-                                    manager if manager is not None else Identity.ReadCmgrMut(archive.require('Contents/CMgr'), 19000))
+    if manager is None:
+        setup['stage'] = 'manager'
+        manager = Identity.ReadCmgrMut(archive.require('Contents/CMgr'), 19000)
+    setup['stage'] = 'link'
+    link = Identity.MakeLinkContext(SimpleNamespace(VersionValue=19000, RootValue=root), manager)
+    setup['stage'] = 'snapshot'
     return MapSnapshot(base, entries), link, stop
 
 
@@ -73,18 +84,22 @@ def _walk(raw, manager=None, *, trial_body=None):
         return part
     cursor = Identity.BinaryReader(data)
     base = cursor.ReadUnsigned(4)
+    setup = dict(expected_counter=base)
     try:
-        snapshot, link, part.configuration_stop = configuration(archive, base, manager)
+        snapshot, link, part.configuration_stop = configuration(archive, base, manager, setup=setup)
         if manager is not None and part.configuration_stop == 'unsupported SOLIDWORKS body class moLengthParameter_c schema 1':
             try:
                 from ConfigLengthReplay import diagnose
                 part.configuration_trial = diagnose(archive, base)
             except (*READ_ERRORS, ImportError, RuntimeError) as error:
                 part.configuration_trial = dict(status='held', reason=str(error)[:240])
+        setup['stage'] = 'resolved_context'
         context = Identity.MakeResolvedCtx(19000, snapshot, link, None, ReadSource=link['cmgr_f658'] == 1)
+        setup['stage'] = 'resolved_count'
         count, cursor.OffsetValue = Identity.ReadCount(data, cursor.OffsetValue)
     except READ_ERRORS as error:
-        part.stop = dict(reason='no typed walk: ' + str(error), root=None, offset=None)
+        setup['error'] = type(error).__name__
+        part.stop = dict(reason='no typed walk: ' + str(error), root=None, offset=None, setup=setup)
         return part
     part.base = base
     reader = Identity.GraphReader(cursor, Identity.ArchiveMaps(base, snapshot), partial(trial_body or Identity.ReadBodyMut, context))

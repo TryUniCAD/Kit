@@ -16,7 +16,8 @@ A fifth decision, `read_folder_record`, is described in [folder record outcome](
   the field, offset and values that separate them, or the evidence that is missing.
 - `identify_class` checks the tag and definition against the typed owner of every
   record. Without [a common class and schema](TypedClassAgreement.md) the decision
-  stays unresolved.
+  stays unresolved. Check the [setup stages](ClassSetupStops.md) for an earlier
+  configuration failure if the walk stopped before its first root.
 - `incomplete_controls` lists the retained saves and writes a request for the missing
   driving edit and unit change. The request is identified by a hash of its content.
   Only an edit that the target feature itself owns counts as its driving edit. Edits of
