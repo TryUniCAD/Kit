@@ -35,6 +35,11 @@ def CheckActReplay(TmpPath: FilePath) -> None:
     assert Receipt["expected_verified"] is True
     assert Receipt["report_sha256"] == DigestBytes(Report).hexdigest()
     assert Receipt["traces_sha256"] == DigestBytes(Traces).hexdigest()
+    Schema = "src/convert/Formats/Fusion/ContainerCodec/Assembly/ActClasses.json"
+    assert (
+        Receipt["fusion_resources"][Schema]
+        == DigestBytes((KStudy.parents[2] / Schema).read_bytes()).hexdigest()
+    )
     Summary = LoadJson(Report)
     assert LoadJson(Result.stdout) == Summary["totals"]
     Details = LoadJson(Traces)

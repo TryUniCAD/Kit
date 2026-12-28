@@ -33,6 +33,12 @@ def sources():
     return {
         "revision": git(ROOT, "rev-parse", "HEAD").decode().strip(),
         "sdk_sources_sha256": sha256(json.dumps(source_digests(ROOT), sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+        "fusion_resources": {
+            path.relative_to(ROOT).as_posix(): sha256(path.read_bytes()).hexdigest()
+            for package in ("Formats", "adapters")
+            for path in (ROOT / "src/convert" / package / "Fusion").rglob("*")
+            if path.suffix in (".json", ".xz") and path.is_file()
+        },
         "tools": {p.relative_to(ROOT).as_posix(): sha256(p.read_bytes()).hexdigest() for p in tools},
     }
 
