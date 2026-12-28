@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-28",
-  "MainRevision": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
+  "MainRevision": "d8feb8edf3b923258895c010bc3280dd974adf25",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:document:part-document",
@@ -1076,6 +1076,123 @@
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "A08-Retry",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MoveFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.RectangularPatternFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ScaleFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCircularPatternStrict20261205",
       "Stages": {}
     }
   ],
@@ -2658,7 +2775,7 @@
       "Source": "re/CadCampaign20261204/Task.json",
       "Branch": "feat/cad-capture-controller-20261204",
       "Exit": "Select non-overlapping qualified feature boundary, record independent discovery and holdout cases, fully decode and verify every selected case with native controls, then publish decoded data with current-head approved PR",
-      "Blocker": "16 bounded reader changes; 268 original SOLIDWORKS archives with measured intent/body evidence; 2 strict Fusion baselines and 16 strict refusals; partial-only Hole intent in3 files; live OffsetPlane intent in3 originals; 0 complete feature families. PR476 semantic and PR477 capture open; current-head CI and configured reviews pending. All native authorization withdrawn; other-batch mutex last observed21:42:49UTC. Full domains, heldouts, writers and native output acceptance remain open.",
+      "Blocker": "Complete feature domains, unused holdouts, ACT tail meanings, writers and native output acceptance remain open",
       "ExternalResource": "No native experiments authorized. Root withdrew all native dispatch; another batch held the shared oracle mutex at21:42:49UTC. Native history is retained; no additional native experiment is implied by these PRs.",
       "CompletedFeatures": 0,
       "NewRules": 0,
@@ -2894,6 +3011,51 @@
       "Exit": "Verify ten distinct slot locks and credential selections, keep one-slot recovery, shorten serialized accounting and expose failed assessments after publication. Live capacity needs ten independent verified sessions.",
       "Blocker": "Replay passed on e36bf4b8. CheckOutcomes saw seven starts instead of six. Its repair needs review, CI and queue acceptance. GitHub denied assignment and project access.",
       "Verification": "19 process and planning checks passed at 7dc70e67e49ef11a2af222b4d4397afc9362d9c8. Three hosted review jobs overlapped at c987608ce0323c24e62552434e93b109dfd39fe1 with capacity ten. See Source for run links."
+    },
+    {
+      "Id": "CadCampaignCompletion20261205",
+      "Name": "CAD decoding",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Source": "re/CadCampaign20261205/Register.json",
+      "Dependencies": ["CadCampaign20261204"],
+      "Scope": "Same 35 claims",
+      "Exit": "Each selected scope has complete source grammar and feature/parameter/constraint/reference/body meanings, deterministic independent replays, counterexample refusals, unused holdout qualification and all applicable CAD success criteria; no partial output or inferred broader acceptance",
+      "Area": "Research",
+      "Details": "re/CadCampaign20261205/Register.json#LinksDetails/Pr515Merge",
+      "Branch": "feat/cad-scope-completion-20261205",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/508"
+    },
+    {
+      "Id": "CadCampaignCaptureDelivery",
+      "Name": "Capture",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/CadCaptureDelivery20261204/Register.json",
+      "Dependencies": ["CadCampaign20261204"],
+      "Scope": "Capture controller source",
+      "Exit": "All gates in Source",
+      "Evidence": "re/CadCampaign20261205/PlanningBudget/Pr477Merged.json",
+      "Details": "re/CadCaptureDelivery20261204/Register.json#LinksDetails/Pr515Merge",
+      "AcceptedRevision": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805"
+    },
+    {
+      "Id": "CadCircularPatternStrict20261205",
+      "Name": "Fusion circular pattern",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/mirror_strict",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/CadCircularPatternStrict20261205/Register.json",
+      "Dependencies": ["CadCampaignCompletion20261205"],
+      "Exit": "Checked source/SDK/CLI; qualification remains open",
+      "Details": "re/CadCircularPatternStrict20261205/Register.json#LinksDetails"
     }
   ],
   "Dependencies": {
