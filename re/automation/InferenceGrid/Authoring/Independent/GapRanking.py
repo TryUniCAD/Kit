@@ -352,6 +352,13 @@ def Splits():
     return {a["sha256"]: a["split"] for a in manifest["assets"] if a["kind"] == "native"}
 
 
+def timeline_pin(document):
+    timeline = document["feature_timeline"]
+    if not is_tuple(timeline):
+        raise ValueError("reviewed replay requires a feature timeline")
+    return sha256(json.dumps(timeline, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+
 def relationship_evidence(entry):
     comparison = entry.get("relationships")
     if not isinstance(comparison, dict) or comparison.get("status") != "research_candidates":
@@ -398,15 +405,29 @@ def ReadPart(path, entry, folder, revision, digest_file, identity_cache=None):
     for gap in gaps.values():
         gap["blocked"] = len(set().union(*(reach[f] for f in gap["features"]))) if gap["features"] else 0
         gap["features"] = sorted(gap["features"])
-    return dict(design=design(document, identities), strict=entry["strict"], relationship_evidence=relationship_evidence(entry),
+    return dict(timeline_after=timeline_pin(document) if entry.get("reviewed_read") else None,
+                design=design(document, identities), strict=entry["strict"], relationship_evidence=relationship_evidence(entry),
                 gaps=gaps, coverage=coverage(document, representations),
                 representations=representations, class_identities=identities,
                 roster=sorted([s["id"], (s.get("attributes") or {}).get("native_type")] for s in steps
                               if not housekeeping(signature(s))))
 
 
-def Rank(documents, holds, output, revision, digest_file):
+def Rank(documents, holds, output, revision, digest_file, reviewed_roster_sha256=None):
     """Group facts by cause. Identical bytes count once and similar structures share one design."""
+    if reviewed_roster_sha256 is not None:
+        if not isinstance(reviewed_roster_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", reviewed_roster_sha256):
+            raise ValueError("invalid reviewed rule roster pin")
+        for path, entry in documents.items():
+            if not path.lower().endswith(".sldprt"):
+                continue
+            if type(entry.get("strict")) is not bool:
+                raise ValueError("part strict-read status is invalid")
+            if entry["strict"]:
+                receipt = entry.get("reviewed_read")
+                if (not isinstance(receipt, dict) or receipt.get("roster_sha256") != reviewed_roster_sha256
+                        or receipt.get("source_sha256") != entry.get("sha256")):
+                    raise ValueError("strict part reviewed read receipt does not match roster and source")
     parts, unavailable, paths, identity_cache = {}, {}, {}, {}
     for path, entry in sorted(documents.items(), key=lambda pair: (pair[1]["sha256"], pair[0])):
         if not path.lower().endswith(".sldprt"):
@@ -415,7 +436,17 @@ def Rank(documents, holds, output, revision, digest_file):
         paths.setdefault(pin, []).append(path)
         try:
             part = ReadPart(path, entry, output, revision, digest_file, identity_cache)
+            if reviewed_roster_sha256 is not None and entry['strict']:
+                receipt = entry['reviewed_read']
+                if not re.fullmatch('[a-f0-9]{64}', receipt['timeline_before']):
+                    raise ValueError('invalid original feature timeline pin')
+                fields = [dict(knowledge_sha256=app['rule']['knowledge_sha256'], owner=row['owner'],
+                               path=row['path'], state=row['state'], value_sha256=digest(row['value']))
+                          for app in receipt['applications'] for row in app['fields']]
+                part['reviewed_fields'] = dict(before=receipt['timeline_before'], after=part['timeline_after'], fields=fields)
             known = parts.setdefault(pin, part)
+            if known.get('reviewed_fields') != part.get('reviewed_fields'):
+                raise ValueError('identical sources produced different reviewed fields')
             if {k: v["occurrences"] for k, v in known["gaps"].items()} != {
                     k: v["occurrences"] for k, v in part["gaps"].items()}:
                 raise ValueError("identical sources produced different findings")
@@ -457,15 +488,19 @@ def Rank(documents, holds, output, revision, digest_file):
     order = {"exact_class": 0, "typed_owner": 1, "message_only": 2}
     ranked = sorted(groups.values(), key=lambda r: (CATEGORIES.index(r["category"]), r["stage"] == "retained_record_bytes", -r["designs"], -r["blocked"],
                                                     -r["files"], order[r["confidence"]], r["gap"]))
-    return dict(schema_version=1, scope="research_only", capture_authorized=False, native_acceptance="not_established",
+    result = dict(schema_version=1, scope="research_only", capture_authorized=False, native_acceptance="not_established",
                 reader_revision=revision, rule_sha256=sha256(b"".join(Path(p).read_bytes() for p in (__file__, Path(__file__).with_name("ClassIdentity.py"), AUTOMATION / "ReaderEvidence.py"))).hexdigest(),
                 parts={pin: dict(paths=sorted(paths[pin]), design=p["design"], strict=p["strict"],
                                  split=splits.get(pin, "unregistered"), coverage=p["coverage"], roster=p["roster"],
                                  relationship_evidence=p.get("relationship_evidence", False),
                                  representations=p.get("representations", {}), class_identities=p.get("class_identities", {}),
-                                 gaps=sorted(g[:16] for g in p["gaps"]))
+                                 gaps=sorted(g[:16] for g in p["gaps"]),
+                                 **({'reviewed_fields': p['reviewed_fields']} if 'reviewed_fields' in p else {}))
                        for pin, p in sorted(parts.items())},
                 designs=len({p["design"] for p in parts.values()}), unavailable=unavailable, ranked=ranked)
+    if reviewed_roster_sha256 is not None:
+        result["reviewed_roster_sha256"] = reviewed_roster_sha256
+    return result
 
 
 def Compare(before, after):

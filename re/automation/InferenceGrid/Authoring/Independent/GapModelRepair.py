@@ -85,7 +85,10 @@ def link(cfg, command, job):
 
 def evidence_state(item):
     """A replaced worker or a repeated attempt gives a gap a new job, but not new evidence."""
-    return digest({k: item['identity'].get(k) for k in ('gap', 'reader_revision', 'sources', 'evidence')})
+    state = {k: item['identity'].get(k) for k in ('gap', 'reader_revision', 'sources', 'evidence')}
+    if 'reviewed_roster_sha256' in item['identity']:
+        state['reviewed_roster_sha256'] = item['identity']['reviewed_roster_sha256']
+    return digest(state)
 
 
 def basis(cfg, gap, ranking, registry):
@@ -176,9 +179,18 @@ def custody(cfg, gap, ranking, job):
     def evidence():
         return [(str(path), hash_file(path) if path.is_file() else None) for path in watched_registry(cfg)]
     seen = stamps(), evidence()
+    reader = gap.get('intake', {}).get('reader', {})
+    reviewed = read(ranking).get('reviewed_roster_sha256') if 'reviewed_rules' in reader else None
 
     def check():
         nonlocal seen
+        if 'reviewed_rules' in reader:
+            from ReviewedRead import roster
+            try:
+                if roster(reader)['sha256'] != reviewed:
+                    raise ValueError('reviewed rules changed during dispatch')
+            except (OSError, sqlite3.Error, TypeError, KeyError) as error:
+                raise ValueError('reviewed rules unavailable during dispatch') from error
         found = stamps(), evidence()
         if found != seen:
             # A failed proof must unwind dispatch and stop its process tree before any retry.
