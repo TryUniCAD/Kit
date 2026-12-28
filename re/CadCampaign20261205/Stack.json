@@ -21,6 +21,6 @@
   ],
   "closed_dependency": "PR #516 closed without merging. Its reviewer changes are excluded.",
   "merge_policy": "one PR at a time; current-head configured approval, applicable CI, conflict-free state and successful native merge-queue candidate required before each merge",
-  "merge_authorized": false,
+  "merge_authorized": true,
   "completed_full_scopes": 0
 }

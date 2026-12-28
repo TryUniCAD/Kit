@@ -10,12 +10,12 @@ Use [repository planning](Documentation/Planning/README.md) for the scheduled sc
 board, dependency Gantt, complete recorded feature inventory and agent claims.
 Forecast investigation windows do not replace the acceptance criteria below.
 That register is the entry point for available work.
-[PR #158](https://github.com/TryUniCAD/Kit/pull/158) supersedes PR #94 and maintains the research step register.
-Read the linked PR and its current head before claiming a task.
+The merged [PR #158](https://github.com/TryUniCAD/Kit/pull/158) superseded PR #94.
+Use the [automation register](Documentation/Reference/Research/AutomationSteps.md) and check live ownership before starting work.
 
 ## Current position
 
-This snapshot describes main `1619f00bf532caad262d1557bd69281179e5c497`, inspected on 2026-11-27.
+This snapshot covers [main at d8feb8edf3](https://github.com/TryUniCAD/Kit/tree/d8feb8edf3b923258895c010bc3280dd974adf25) on 2026-12-28.
 The [support matrix](Documentation/Reference/Operations/SupportMatrix.md) records file types, version gaps and directional evidence.
 Open PR work is listed separately in the backlog.
 The previous 22/100 estimate is retired because it counted historical capabilities that no longer describe the production adapter.
@@ -43,14 +43,14 @@ The [measured SOLIDWORKS part requirements](Documentation/Changes/Solidworks/Con
 [Measured Kit JSON interchange](Documentation/Changes/Commands/Parts/SolidworksMeasuredJson.md) uses that gate for eligible Kit-generated sources and native destinations. Broader vendor-authored part and assembly interchange remains open.
 
 [PR #397](https://github.com/TryUniCAD/Kit/pull/397) adds bounded reversed cold-part reading and generative candidate preparation.
-Its exact native publication gate remains enforced; new reversed native acceptance is unavailable while the CAD API is down.
+Reversed native publication still requires independent application measurements.
 The subsequent measured cold-part CLI parity fix reaches the already-qualified SDK route for exact regenerated source/output pairs; it adds no new native qualification.
 Fusion independent-side geometry comparisons remain separate from complete strict projection and writer acceptance.
 The subsequent independent draft reader adds bounded strict SDK/CLI inspection after full live/snapshot and parameter validation.
 Its source-qualified principal XZ extension preserves measured world placement and the separate local sketch sheet.
 Its read-only output remains outside native writer and cross-format acceptance.
 The circular top-rim fillet extension adds strict SDK/CLI source inspection, explicit radius/weight/edge bindings and exact analytic geometry; native fillet output and target acceptance remain unqualified.
-These pending changes do not close M2 or establish full decoded-feature conversion support.
+These merged readers leave M2 and full editable conversion open.
 
 ## Destination
 
@@ -76,7 +76,7 @@ Choosing that matrix is backlog task B01, not permission to discard required sou
 | Milestone                                 | Work and dependencies                                                                                                | Evidence required to finish                                                                                                               |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | M0: establish the baseline                | B01 records file types, versions, features, fixtures and directional routes. Maintain this roadmap and PR ownership. | Every family and intended route has a supported, unsupported or unverified entry with evidence and an owner.                              |
-| M1: qualify the first paired designs      | B02 qualifies the paired designs using independent source evidence on PR #158.                                       | Qualified initial sketches, bosses and cuts preserve every required relation. Reserved holdouts remain independent.                       |
+| M1: qualify the first paired designs      | B02 qualifies the paired designs using independent source evidence in the automation register.                       | Qualified initial sketches, bosses and cuts preserve every required relation. Reserved holdouts remain independent.                       |
 | M2: deliver the first editable conversion | B03–B05 compare graphs, prove field rules, build portable writers and validate both directions.                      | SOLIDWORKS → neutral → Fusion and Fusion → neutral → SOLIDWORKS pass the public SDK and all applicable CAD criteria.                      |
 | M3: cover ordinary part histories         | B06 expands sketches, references, operations, geometry and historical schemas. Integrate B08's existing format work. | Each feature/version extension has held-out, editable target acceptance. No required native semantics remain opaque on a supported route. |
 | M4: cover complete documents              | B07 adds assemblies, mates, configurations, external references and drawings.                                        | Component resolution, placements, constraints, variants, dimensions and model links survive conversion and edits.                         |
@@ -89,19 +89,15 @@ M5 still depends on complete-document acceptance for every promised route.
 Do not delay narrow qualified releases until every family is complete.
 Label each release with its actual supported matrix and remaining roadmap gaps.
 
-## Next action
+## Next actions
 
-Continue **B02** using the [step register on PR #158](https://github.com/TryUniCAD/Kit/blob/8509332301a665bf0e618f00089e185c8c3c7cd3/Documentation/Reference/Research/AutomationSteps.md).
-PR #94 reported native Fusion observations for P01–P04.
-The bounded [rim-fillet snapshot transport repair](Documentation/Changes/Fusion/Serialization/FusionNarrowSnapshotTransport.md) has typed/native evidence on PR #301; neutral fillet projection and editable cross-format conversion remain unfinished.
+1. Integrate the [four Fusion reader PRs](Documentation/Maintenance/ConversionBacklog.md#fusion-reader-delivery) in dependency order. Check tracking and form reports first, then top-face offset, blind hole and body mirror. Each PR requires its own CI and approval. The merge queue verifies candidate acceptance separately.
+2. Keep the edited offset, hole and mirror saves rejected until the trailing ACT data has a proven meaning. Check the rules on independent files before expanding the supported profiles. The [Move pilot](https://github.com/TryUniCAD/Kit/pull/508) used a single exposed edit.
+3. For **B02**, compare the pinned P01–P04 source files with independent measurements from both applications. Resolve sketch constraints, boss directions and cut selections. Keep P05 unused until the rules are fixed. The [automation register](Documentation/Reference/Research/AutomationSteps.md) records the remaining A02d, A04c and A05c evidence.
+4. For **B03–B05**, compare qualified graphs and prove the field rules. Generate each target from portable features. Verify edits, restoration, rebuild, save and fresh reopen in both directions.
 
-Check those observations against the pinned source captures before accepting them as independent evidence for A02d.
-Use the accepted evidence to qualify the sketches, bosses and cuts in A04c and A05c before comparing graphs in A06.
-Keep P05 reserved for independent validation.
-
-The independent **B01 support-matrix audit** is active on `feat/project-next-steps-20261127`.
-Its [matrix](Documentation/Reference/Operations/SupportMatrix.md) preserves missing native and version evidence explicitly.
-It must reuse current adapter facts and PR ownership rather than create a second research plan.
+In parallel, **B01** needs explicit version and file-type commitments. **B10** and **B11** still need representative users to try installation, conversion and recovery with supported files. **B12** and **B14** depend on the qualified routes and release scope.
+The [support matrix](Documentation/Reference/Operations/SupportMatrix.md) records the current limits.
 
 ## Maintenance
 

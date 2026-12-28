@@ -383,6 +383,10 @@
     "Parent": "d8feb8edf3b923258895c010bc3280dd974adf25",
     "Main": "d8feb8edf3b923258895c010bc3280dd974adf25",
     "Scope": "Offline stack repair only. No change to native qualification or feature coverage.",
-    "ProjectSync": "Pending project access for status, assignee, agent and delivery evidence."
+    "ProjectSync": "Pending project access for status, assignee, agent and delivery evidence.",
+    "TestedRevision": "81e1a7b79a31cb6bf705cfb6f9bf295e5b145f6d",
+    "OfflineCases": 118,
+    "PlanningViewsReproduced": 19,
+    "NativeCalls": 0
   }
 }
