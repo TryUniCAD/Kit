@@ -1,6 +1,8 @@
 # README feature progress
 
-The README shows one three-part bar for SOLIDWORKS and one for Fusion.
+The README leads with a dated [offline reader replay](../Changes/Planning/ReadmeCorpusEvidence.md). Refresh the table only after rerunning the scoreboard and checking the input identities. Record any corpus changes before comparing runs. The scheduled job updates only the project charts.
+
+Expand **Project status** for one three-part bar per format.
 The cyan `#6FE2FF` comes from the [UniCAD organization logo](https://avatars.githubusercontent.com/u/345442090?v=4).
 Neutral grey means not completed. Patterned pale cyan means complete. Solid cyan means verified.
 Every segment also has a label, count and percentage.

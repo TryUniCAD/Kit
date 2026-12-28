@@ -9,20 +9,32 @@ Readers build a neutral `CadDocument`; writers generate target files and report 
 
 ## Feature progress
 
+On **28 December 2026**, Kit attempted to read 778 pinned files offline. Each file has one outcome.
+
+| Reader     | Files |     Strict | Partial only | Refused |
+| ---------- | ----: | ---------: | -----------: | ------: |
+| SOLIDWORKS |    64 | 61 (95.3%) |            2 |       1 |
+| Fusion     |   714 |  22 (3.1%) |          675 |      17 |
+
+Strict reads use no partial fallback. All 61 strict SOLIDWORKS reads still had unresolved geometry or feature data. The 22 strict Fusion reads had no gaps reported by the reader. These rates measure this sample only.
+
+- **SOLIDWORKS** read all 58 parts and 3 of 6 assemblies in strict mode. In a separate study of 797 saves, the parser could account for every byte of the feature stream in 270 saves, up from 226.
+- **Fusion** gained six strict extrusion reads on the same corpus, up from 16 to 22. In a separate set of 18 controls, the reader handled a blind hole, a face offset, a body move and a scale in strict mode. The edited versions still needed partial reads.
+
+Native tests also recorded successful edits and reopens for two generated SOLIDWORKS parts and six Fusion examples. [See the cases, limits and reproduction steps](Documentation/Changes/Planning/ReadmeCorpusEvidence.md).
+
+<details>
+<summary>Project status and feature lists</summary>
+
+The December 9 charts counted 46 SOLIDWORKS and 11 Fusion scopes marked **In Progress** as complete. The [December 28 snapshot](https://github.com/TryUniCAD/Kit/blob/a9f7b9fb1968415ed1bb8872f735cc4a94c55079/Progress.json) counted only explicit completion records. Neither format had one. A feature can have working examples while its full scope remains open.
+
 [![SOLIDWORKS feature progress](https://raw.githubusercontent.com/TryUniCAD/Kit/progress-live/Solidworks.svg)](https://github.com/TryUniCAD/Kit/blob/progress-live/Features.md#solidworks)
 
 [![Fusion feature progress](https://raw.githubusercontent.com/TryUniCAD/Kit/progress-live/Fusion.svg)](https://github.com/TryUniCAD/Kit/blob/progress-live/Features.md#fusion)
 
-The [28 December 2026 snapshot](https://github.com/TryUniCAD/Kit/blob/a9f7b9fb1968415ed1bb8872f735cc4a94c55079/Progress.json) recorded 25 SOLIDWORKS scopes in progress and 18 blocked. Fusion had 8 blocked scopes and none in progress.
-Recent work includes [measured SOLIDWORKS part interchange](https://github.com/TryUniCAD/Kit/pull/940) and [Fusion face offsets and blind holes](https://github.com/TryUniCAD/Kit/pull/510).
+Select a bar for its feature list. Check the timestamp because a failed [refresh](https://github.com/TryUniCAD/Kit/actions/workflows/ReadmeProgress.yml) leaves the previous figures visible. See [progress tracking](Documentation/Planning/ReadmeProgress.md) for the counting and verification rules.
 
-**Not completed** includes work in progress and features with no recorded result.
-**Complete** means the project explicitly marks the feature as implemented.
-**Verified** requires evidence for the entire feature at a specific revision.
-
-Select a bar to see the feature list. Check its timestamp because a failed [refresh](https://github.com/TryUniCAD/Kit/actions/workflows/ReadmeProgress.yml) leaves the previous figures visible.
-Counts cover tracked scopes, not every vendor version or conversion route.
-See [progress tracking](Documentation/Planning/ReadmeProgress.md) for the counting rules.
+</details>
 
 ## Quick start
 

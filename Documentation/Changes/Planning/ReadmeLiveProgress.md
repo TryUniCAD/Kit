@@ -17,7 +17,8 @@ GitHub scheduling and image caches can delay freshness; each bar displays its su
 ## 28 December 2026 refresh
 
 The [live export at 20:44 UTC](https://github.com/TryUniCAD/Kit/tree/a9f7b9fb1968415ed1bb8872f735cc4a94c55079) used the classifier from [main](https://github.com/TryUniCAD/Kit/tree/ee8f304e29e6ce2247515595f522b4470f054c26/re/automation/Planning/Progress).
-The earlier figures counted workflow activity as completion. The corrected figures reflect a change in counting rules.
+The earlier figures counted workflow activity as completion. All 57 entries previously labeled Complete had workflow status In Progress.
+The README now leads with [measured reader results](ReadmeCorpusEvidence.md). Expand Project status to see the charts.
 
 | Format     | Tracked | Planned | In Progress | Blocked | Complete | Verified |
 | ---------- | ------: | ------: | ----------: | ------: | -------: | -------: |
