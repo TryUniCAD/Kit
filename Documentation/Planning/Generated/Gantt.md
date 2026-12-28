@@ -243,6 +243,12 @@ flowchart LR
   ReviewerOpening["ReviewerOpening: Review new pull requests independently of merge authority"]
   ReviewerTenSlots["ReviewerTenSlots: Prepare ten independent reviewer slots and verify assessment outcomes"]
   ReviewerConcurrency --> ReviewerTenSlots
+  CadCampaignCompletion20261205["CadCampaignCompletion20261205: CAD decoding"]
+  CadCampaign20261204 --> CadCampaignCompletion20261205
+  CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Capture"]
+  CadCampaign20261204 --> CadCampaignCaptureDelivery
+  CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Fusion circular pattern"]
+  CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
   A08c-CutEmptyProps["A08c-CutEmptyProps: Check empty property owners on centered cuts"]
   B04-SW2026-SKETCH-PROPS --> A08c-CutEmptyProps
   B04-SW2026-SKETCH-PROPS["B04-SW2026-SKETCH-PROPS: Qualify absent cut list property ownership"]

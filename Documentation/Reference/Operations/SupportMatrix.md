@@ -2,7 +2,7 @@
 
 ## Scope and revision
 
-This matrix records production source at `1619f00bf532caad262d1557bd69281179e5c497`, inspected on 2026-11-27.
+This matrix records production source at `d8feb8edf3b923258895c010bc3280dd974adf25`, inspected on 2026-12-28.
 It consolidates existing contracts rather than introducing another planner or capability API.
 The [backlog](../../Maintenance/ConversionBacklog.md) owns implementation tasks and dependencies.
 The [roadmap](../../../Roadmap.md) owns milestone order.
@@ -42,7 +42,7 @@ Unsupported families remain required development work.
 | AutoCAD    | Intended native drawing types/version contract unresolved; no standalone production identifier | Unverified                                                                                | Unsupported as a standalone family; Fusion drawing codecs are separate                                               | Define drawing/version scope and portable semantics, then implement and qualify standalone routes                                                                                                                                                                                                                                                                                                                               |
 | Kit JSON   | `.json`; `interchange.json`                                                                    | Current neutral model/codec at the pinned revision; no CAD vendor version applies         | Typed `CadDocument` JSON; developer decode reports are a different envelope                                          | Neutral serialization, not native CAD acceptance. Retained native state remains subject to each destination's admission checks. [JSON contract](../Adapters/Json.md)                                                                                                                                                                                                                                                            |
 
-The [production adapter directory](https://github.com/TryUniCAD/Kit/tree/1619f00bf532caad262d1557bd69281179e5c497/src/convert/adapters) establishes the absent families at this revision.
+The [production adapter directory](https://github.com/TryUniCAD/Kit/tree/d8feb8edf3b923258895c010bc3280dd974adf25/src/convert/adapters) establishes the absent families at this revision.
 Intended extensions for those families must be chosen explicitly; none are invented here.
 Version gaps remain B01 follow-up work until compatibility evidence defines the release promise.
 
@@ -98,16 +98,9 @@ All unassigned release-version gaps remain visible under B01 rather than becomin
 
 ## Open work and coordination
 
-Remote state was refreshed on 2026-11-27.
-These observations are ownership records, not current-head review or acceptance verdicts.
-
-| Delivery                                             | Observed head                              | Scope retained by that delivery                                                                              |
-| ---------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| [PR #368](https://github.com/TryUniCAD/Kit/pull/368) | `f52ab1f00c2106bfb0e85ed0f3f2a1c0e9b5e9d2` | Open SOLIDWORKS feature/version census; reuse its table after accepted integration instead of duplicating it |
-| [PR #366](https://github.com/TryUniCAD/Kit/pull/366) | `461272beaf3416f187821b817477395e1063cc01` | Open blind-boss offline preparation; does not supply the wider native milestone                              |
-| [PR #299](https://github.com/TryUniCAD/Kit/pull/299) | `43b2a10c4bd3f02832b98404878be8c738ec1625` | Open saved-cuboid reader work; not production support at this baseline                                       |
-| [PR #335](https://github.com/TryUniCAD/Kit/pull/335) | `fe88dd7b7ad4a16d4a1f00a7f4645920bea0107e` | Open P03 public-admission evidence; refusal evidence does not qualify a route                                |
-| [PR #121](https://github.com/TryUniCAD/Kit/pull/121) | `6cf4d8a9ec216fdb82a873f5fffd3f2aa48d586b` | Open generative SOLIDWORKS research; preserve its reader/writer ownership                                    |
+On 2026-12-28, [#368](https://github.com/TryUniCAD/Kit/pull/368), [#366](https://github.com/TryUniCAD/Kit/pull/366), [#299](https://github.com/TryUniCAD/Kit/pull/299) and [#335](https://github.com/TryUniCAD/Kit/pull/335) had merged into their respective bases.
+The [SOLIDWORKS writer work](https://github.com/TryUniCAD/Kit/pull/121) remains separate from the measured Kit JSON route.
+The [Fusion reader stack](../../Maintenance/ConversionBacklog.md#fusion-reader-delivery) remains open. Its tracking, top-face offset, blind-hole and mirror checks do not change the production route matrix.
 
 Historical [PR #115](https://github.com/TryUniCAD/Kit/pull/115), [PR #116](https://github.com/TryUniCAD/Kit/pull/116) and [PR #117](https://github.com/TryUniCAD/Kit/pull/117) are closed without merge.
 They are not active production adapter deliveries.

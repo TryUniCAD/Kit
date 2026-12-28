@@ -1,11 +1,28 @@
 # Conversion completion backlog
 
-`A08c-SolidWorksFailureDiagnostics` is checking in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
+The original `A08c-SolidWorksFailureDiagnostics` delivery closed without merge in [PR #478](https://github.com/TryUniCAD/Kit/pull/478).
 The [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership) owns its configured capture diagnostic scope and remaining native evidence.
 The production conversion boundary is unchanged.
 
 `A08c-SolidWorksOpenRetry` is checking in the [automation register](../Reference/Research/AutomationSteps.md#status-and-ownership).
 It adds bounded native startup recovery and stage measurements to the continuous capture dependency in PR #288.
+
+## Fusion reader delivery
+
+On 2026-12-28, main `d8feb8edf3` included [source decoding](https://github.com/TryUniCAD/Kit/pull/476), [capture recovery](https://github.com/TryUniCAD/Kit/pull/477) and [measured SOLIDWORKS part interchange](https://github.com/TryUniCAD/Kit/pull/940).
+The [edit and restore checks](https://github.com/TryUniCAD/Kit/pull/941) are a separate delivery.
+The following deliveries belong to `jdharcourt`. [PR #516](https://github.com/TryUniCAD/Kit/pull/516) closed without merging. Its reviewer changes are outside this stack.
+
+| PR                                                | Base | Scope and remaining work                                                                                            | Offline verification revision                             |
+| ------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [#508](https://github.com/TryUniCAD/Kit/pull/508) | main | Reproduce body tracking and restore 19 form records. Verify the four saved controls against independent files.      | `81e1a7b79a` · 118 cases and four deterministic replays   |
+| [#510](https://github.com/TryUniCAD/Kit/pull/510) | #508 | Read the positive planar top-face offset. Explain the edited file's two trailing ACT bytes.                         | `b40d6152a8` · 42 cases                                   |
+| [#513](https://github.com/TryUniCAD/Kit/pull/513) | #510 | Merged into #510 at `a3f1cbf674`. Read a flat-bottom blind hole. Preserve refusal of both unexplained edited saves. | `32732f08e9` · 82 cases                                   |
+| [#515](https://github.com/TryUniCAD/Kit/pull/515) | #510 | Read a separate mirrored body about the YZ plane. Verify the edited save and unused controls.                       | `f56f47aeb3` · 164 cases including registry compatibility |
+
+The suites overlap. The [first #508 candidate](https://github.com/TryUniCAD/Kit/actions/runs/52356846848) exposed five changed Fusion fingerprints. The [repair](../Gotchas/Research/Readers/State/DesignTrackingLeaksIntoAuxiliaryProfiles.md) scopes tracking to design profiles. Each revision reproduced all 19 planning views against the unchanged main generator.
+The [campaign register](../../re/CadCampaign20261205/Register.json) retains the prior evidence and unfinished exits. Project status synchronization awaits project access.
+These checks cover offline reading only. Native edits, writing and bidirectional acceptance remain open. Check each PR for current CI and review.
 
 ## Purpose and authority
 
@@ -22,17 +39,17 @@ This register does not authorize a merge or assign new work to a person.
 The [SOLIDWORKS reader and writer plan](SolidworksReaderWriterPlan.md) gives the feature order and native checks for same-format round trips.
 The [encoder child steps](../Reference/Research/AutomationSteps.md#deterministic-encoder-work) track the first deterministic SOLIDWORKS and Fusion round trips.
 
-The baseline is main `e04e7b78699d3f567409937007b00b567620078a`, inspected on 2026-11-15.
-The open PR inventory below was read from GitHub on that date.
+The historical baseline is main `e04e7b78699d3f567409937007b00b567620078a`, inspected on 2026-11-15.
+The November inventory below preserves its original observations. Use the [current Fusion delivery](#fusion-reader-delivery) and refresh live PRs before claiming work.
 PR head links pin the observations. They do not establish current review or CI readiness.
 Refresh the inventory before claiming work.
 
 [PR #94's step register](https://github.com/Stephen316/Kit/blob/25d9104cebfa2106e0f950cc01c49b9b61d0c879/Documentation/Reference/Research/AutomationSteps.md)
-owns its A01–A16 status and individual claims.
+records the original A01–A16 claims. Use the [current register](../Reference/Research/AutomationSteps.md) after the merge of PR #158.
 Its [plan](https://github.com/Stephen316/Kit/blob/25d9104cebfa2106e0f950cc01c49b9b61d0c879/Documentation/Reference/Research/AutomationPlan.md)
 keeps programme implementation on that PR, including later feature and format expansion.
 The broad plan does not mean that every later gap is actively being implemented.
-Record a child claim there before starting overlapping work.
+Record child claims in the current register before starting overlapping work.
 Existing separate PRs retain their own delivery boundaries.
 
 ## Status and ownership rules
@@ -698,10 +715,9 @@ The installed comparison command and unified folder are separate work in [PR #27
 The production writer snapshot records the measured [.SLDPRT part scope](../Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md). The cross-format milestones remain open.
 [B10-MeasuredPartJson](#b10-measuredpartjson) tracks [CLI transport](../Changes/Commands/Parts/SolidworksMeasuredJson.md) within that existing profile. Catalogue qualification is unchanged.
 
-The next critical-path task is B02: fresh native Fusion readback and paired semantic qualification on PR #94.
-The inspected register names that missing evidence before A06 can qualify its graph comparisons.
-Check that register again before running or claiming anything.
-The next independent available task is B01, followed by B10/B11 work that can use already qualified examples.
+B02 requires admission of both independent P01–P04 source inventories before A06 can qualify graph comparisons.
+Use the [automation register](../Reference/Research/AutomationSteps.md) from merged PR #158. Keep P05 reserved.
+B01 version commitments and B10/B11 user evaluations remain open after the initial matrix, format lookup and first-use guides merged.
 No new research implementation, application run, user evaluation or conversion qualification is claimed by this planning change.
 
 ## Prepared encoder input replay

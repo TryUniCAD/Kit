@@ -2792,12 +2792,12 @@
       "author": "jdharcourt",
       "headBranch": "feat/cad-scope-completion-20261205",
       "headSha": "510ef71633ffedb3edd980e179d0835b143d6d75",
-      "baseBranch": "fix/reviewer-source-completeness-20261205",
-      "baseSha": "41417bb019dbfdaffeac957c3e140d7f678ea69e",
+      "baseBranch": "main",
+      "baseSha": "d8feb8edf3b923258895c010bc3280dd974adf25",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-05T17:16:00Z"
+      "updatedAt": "2026-12-28T18:04:57Z"
     },
     {
       "number": 510,
@@ -5346,10 +5346,12 @@
       "headSha": "e9e505c3d94ba50089c4ab5b341287034c4f1a01",
       "baseBranch": "codex/blind-verifier-bridge",
       "baseSha": "2fad74d9590084001e6017cfabec635b5b1c3fbd",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-27T22:03:36Z"
+      "updatedAt": "2026-12-28T18:02:58Z",
+      "mergedAt": "2026-12-28T18:02:53Z",
+      "mergeCommit": "4d956d373814ee56037ca26f3c9c14c24e1cd3c4"
     },
     {
       "number": 841,
@@ -5374,10 +5376,12 @@
       "headSha": "b88a10a2425fd4b68e1901999275f6727494cd96",
       "baseBranch": "codex/writer-qualification-inputs",
       "baseSha": "c57beae7e3f751eadc7ab284d40109e544674c1c",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-27T22:03:13Z"
+      "updatedAt": "2026-12-28T18:03:06Z",
+      "mergedAt": "2026-12-28T18:03:02Z",
+      "mergeCommit": "ddc06b7d95e1cb706bfa51e16cc65af752c1304c"
     },
     {
       "number": 833,
@@ -5553,13 +5557,29 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/940",
       "author": "fyoz",
       "headBranch": "codex/solidworks-interchange-01a2bd93",
-      "headSha": "74708b418ba85f71cebe0ee3bef00731add7a278",
+      "headSha": "cad20f3a46fb20621286de5d882df999c2531c7b",
       "baseBranch": "main",
       "baseSha": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
+      "state": "merged",
+      "isDraft": false,
+      "observedOn": "2026-12-28",
+      "updatedAt": "2026-12-28T17:58:54Z",
+      "mergedAt": "2026-12-28T17:58:52Z",
+      "mergeCommit": "d8feb8edf3b923258895c010bc3280dd974adf25"
+    },
+    {
+      "number": 941,
+      "title": "test(cli): prove measured SOLIDWORKS edit and restore outcomes",
+      "url": "https://github.com/TryUniCAD/Kit/pull/941",
+      "author": "fyoz",
+      "headBranch": "codex/solidworks-edit-proof-01a2bd93",
+      "headSha": "3e80bd50a3cf3cbc6422baf57ace8a94cf5c6e09",
+      "baseBranch": "main",
+      "baseSha": "d8feb8edf3b923258895c010bc3280dd974adf25",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-28T17:26:25Z"
+      "updatedAt": "2026-12-28T18:04:24Z"
     },
     {
       "author": "Stephen316",
