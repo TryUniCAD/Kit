@@ -140,6 +140,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | CadCircularPatternStrict20261205 | Fusion circular pattern | active | jdharcourt | CadCampaignCompletion20261205; See source | Checked source/SDK/CLI; qualification remains open ([source](../../../re/CadCircularPatternStrict20261205/Register.json)) |
 | CadOffsetFaceStrict20261205 | Fusion top-face offset | checking | jdharcourt | CadCampaignCompletion20261205; See source | checked strict projection of the bounded positive top-face offset profile; independent native unused holdout qualification remains pending ([source](../../../re/CadOffsetFaceStrict20261205/Register.json)) |
 | CadHoleStrict20261205 | Fusion blind hole | checking | jdharcourt | CadCampaignCompletion20261205, CadOffsetFaceStrict20261205; See source | Complete checked strict simple blind flat hole projection; source-bound SDK/CLI and contradiction evidence; unused same-family holdouts before qualification ([source](../../../re/CadHoleStrict20261205/Register.json)) |
+| ReadmeProgressRefresh | Refresh README feature counts and recent project deliveries | checking | jdharcourt | ; Live project access and the classifier merged in #611. No native resource. | Check both format counts against the live project and verify recent delivery updates without promoting feature qualification. ([source](../../../Documentation/Changes/Planning/ReadmeLiveProgress.md)) |
 
 ## Detailed research rows
 

@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-28",
-  "MainRevision": "d8feb8edf3b923258895c010bc3280dd974adf25",
+  "MainRevision": "ee8f304e29e6ce2247515595f522b4470f054c26",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:document:part-document",
@@ -1250,8 +1250,9 @@
       "RemainingParentRequirements": "Verify source and edit round trips on the Windows roster. Catalogue and vendor qualification remain open.",
       "OpeningBase": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
       "ExternalResource": "Offline only, no native lease",
-      "Blocker": "Missing project permission blocks live ownership verification, status, assignments and delivery synchronization. No project update succeeded.",
-      "SourceDependencies": "B10 CLI, existing measured cold part writer, qualified controls and exact receipts"
+      "SourceDependencies": "B10 CLI, existing measured cold part writer, qualified controls and exact receipts",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV8ZVw",
+      "MergeRevision": "d8feb8edf3b923258895c010bc3280dd974adf25"
     },
     {
       "Id": "AccountReviewerFailureCategories",
@@ -2968,11 +2969,11 @@
       "Branch": "t3/readme-progress-banner",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhP2ZVE",
       "Exit": "Project backed cyan progress images and concise accurate README with valid guide links; refresh independently of README commits; process checks and current revision review",
-      "Blocker": "Initial review dispatch returned HTTP 422 while Actions was disabled; current-head review and PROGRESS_PROJECT_TOKEN configuration remain unverified; initial live images published and hash verified",
+      "Blocker": "The scheduled refresh on 2026-12-28 failed without PROGRESS_PROJECT_TOKEN. See run 52294051773.",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/611",
       "SupersededPR": "https://github.com/TryUniCAD/Kit/pull/607",
       "Evidence": "Documentation/Changes/Planning/ReadmeLiveProgress.md",
-      "Details": "PR #607 classification repair requires explicit feature progress; six generator and publisher process scenarios passed locally. Current-head CI and review, the project credential, and a live refresh remain outstanding."
+      "Details": "PR #611 merged at 252021fb29b19f36dd1c1ba315269c9d6677cae3. ReadmeProgressRefresh tracks the manual export separately."
     },
     {
       "Id": "PolicySentryStdlibBackport",
@@ -3120,6 +3121,23 @@
       "Runner": "OpenAI",
       "Branch": "feat/fusion-offset-face-strict-20261205",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
+    },
+    {
+      "Id": "ReadmeProgressRefresh",
+      "Name": "Refresh README feature counts and recent project deliveries",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root 01a2be53-a5c2-7890-bf44-53c5973c621b gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Area": "Project",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Planning/ReadmeLiveProgress.md",
+      "Branch": "fix/readme-progress-20261228-ee8f304",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV8WeI",
+      "SourceDependencies": "Live project access and the classifier merged in #611. No native resource.",
+      "Exit": "Check both format counts against the live project and verify recent delivery updates without promoting feature qualification.",
+      "Evidence": "https://github.com/TryUniCAD/Kit/tree/a9f7b9fb1968415ed1bb8872f735cc4a94c55079",
+      "Verification": "Live export at 2026-12-28 20:44 UTC. All four public files matched. The scheduled job still needs its own credential."
     }
   ],
   "Dependencies": {

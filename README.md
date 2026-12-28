@@ -13,11 +13,16 @@ Readers build a neutral `CadDocument`; writers generate target files and report 
 
 [![Fusion feature progress](https://raw.githubusercontent.com/TryUniCAD/Kit/progress-live/Fusion.svg)](https://github.com/TryUniCAD/Kit/blob/progress-live/Features.md#fusion)
 
-**Not completed**: implementation remains unfinished. **Complete**: marked In Progress or complete in Projects, awaiting full verification. **Verified**: full feature qualification has revision-bound evidence.
+The [28 December 2026 snapshot](https://github.com/TryUniCAD/Kit/blob/a9f7b9fb1968415ed1bb8872f735cc4a94c55079/Progress.json) recorded 25 SOLIDWORKS scopes in progress and 18 blocked. Fusion had 8 blocked scopes and none in progress.
+Recent work includes [measured SOLIDWORKS part interchange](https://github.com/TryUniCAD/Kit/pull/940) and [Fusion face offsets and blind holes](https://github.com/TryUniCAD/Kit/pull/510).
 
-Select a bar for its feature lists. Counts cover tracked scopes, not every vendor version or conversion route.
-The configured refresh interval is 15 minutes; scheduling and image caching can delay updates. Check each image's timestamp.
-See [progress tracking](Documentation/Planning/ReadmeProgress.md) for status rules, setup requirements, and refresh blockers.
+**Not completed** includes work in progress and features with no recorded result.
+**Complete** means the project explicitly marks the feature as implemented.
+**Verified** requires evidence for the entire feature at a specific revision.
+
+Select a bar to see the feature list. Check its timestamp because a failed [refresh](https://github.com/TryUniCAD/Kit/actions/workflows/ReadmeProgress.yml) leaves the previous figures visible.
+Counts cover tracked scopes, not every vendor version or conversion route.
+See [progress tracking](Documentation/Planning/ReadmeProgress.md) for the counting rules.
 
 ## Quick start
 

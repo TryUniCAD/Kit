@@ -14,6 +14,24 @@ Explicit feature verification requires revision-pinned evidence. Bounded childre
 Counts cover tracked scopes, with equal weighting, and can change when the project inventory changes.
 GitHub scheduling and image caches can delay freshness; each bar displays its successful fetch time.
 
+## 28 December 2026 refresh
+
+The [live export at 20:44 UTC](https://github.com/TryUniCAD/Kit/tree/a9f7b9fb1968415ed1bb8872f735cc4a94c55079) used the classifier from [main](https://github.com/TryUniCAD/Kit/tree/ee8f304e29e6ce2247515595f522b4470f054c26/re/automation/Planning/Progress).
+The earlier figures counted workflow activity as completion. The corrected figures reflect a change in counting rules.
+
+| Format     | Tracked | Planned | In Progress | Blocked | Complete | Verified |
+| ---------- | ------: | ------: | ----------: | ------: | -------: | -------: |
+| SOLIDWORKS |     585 |     542 |          25 |      18 |        0 |        0 |
+| Fusion     |     666 |     658 |           0 |       8 |        0 |        0 |
+
+Planned, In Progress and Blocked are workflow states. Complete and Verified come from the separate feature field.
+All 1,251 scopes remained in the Not completed segment. Two live reads agreed on scope identities, workflow states and feature classifications.
+
+`ReadmeProgressRefresh` reconciled the ten December 27–28 deliveries to main through [#510](https://github.com/TryUniCAD/Kit/pull/510) and the related #513, #515 and #516 records.
+The project readback confirmed eleven merged deliveries, one open delivery and one closed without merge.
+The offset, hole and measured part CLI tasks are in Verification. Their parent features retain their own qualification requirements.
+The [scheduled workflow](https://github.com/TryUniCAD/Kit/actions/runs/52294051773) still needs a project credential.
+
 ## README navigation
 
 The README now groups installation, inspection, conversion, SDK use and research into one short entry point.

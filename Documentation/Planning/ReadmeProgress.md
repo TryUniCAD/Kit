@@ -34,7 +34,7 @@ Bounded completed children do not complete their parent feature.
 
 ## Refresh and hosting
 
-The `README feature progress` workflow runs every 15 minutes and supports manual dispatch.
+The [README feature progress workflow](https://github.com/TryUniCAD/Kit/actions/workflows/ReadmeProgress.yml) is scheduled every 15 minutes and supports manual dispatch.
 It reads every project item page before generating either bar.
 It publishes only four data files to the separate `progress-live` branch.
 The README embeds fixed raw image URLs, so refreshes do not change main or open PRs.
@@ -49,16 +49,15 @@ Each scope has equal weight. Percentages do not measure implementation effort or
 ## Configure automation
 
 GitHub Actions must be enabled for the repository.
-The initial delivery found Actions disabled; workflow dispatch returned HTTP 422.
-Later pull request checks have run, but this does not establish that the progress
-workflow or its project credential is configured. Verify a refresh after merge.
+The [December 28 run](https://github.com/TryUniCAD/Kit/actions/runs/52294051773) stopped before reading the project because the project credential was missing.
+A manual export uses the operator's access and does not restore scheduled updates.
 
 Add the repository Actions secret `PROGRESS_PROJECT_TOKEN` with read access to the organization project.
 A classic token needs `read:project`; grant only additional permissions needed for the project's visibility.
 The workflow's normal repository token writes the data branch; the project credential does not publish code.
 Do not store a credential in repository files or a remote URL.
 
-After the implementation merges, run `README feature progress` once and inspect the published image timestamps.
+After configuring the secret, run `README feature progress` from `main` and inspect both published image timestamps.
 No Pages site, separate hosting service or README update PR is required for subsequent refreshes.
 
 For a local live export with an already authenticated project-reading `gh` session:
