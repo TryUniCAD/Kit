@@ -83,7 +83,7 @@ Availability is a dated observation, not a permanent reservation.
 | B08 | Integrate existing native-format and evidence work     | Active    | Each existing PR below owns its scoped delivery       | Each PR's implementation and gates           | Accepted implementations are integrated without reviving donor writers. Their exact capability limits enter B01 and B12.                              |
 | B09 | Remaining CAD family adapters                          | Planned   | PR #94 register: A16 child claims                     | B01, B05 and family-specific grammar         | All nine roadmap families have qualified native reads and independent writes for their declared version scope.                                        |
 | B10 | CLI workflow and error usability                       | Available | Unassigned; separate scoped PR                        | Existing CLI and documented supported cases  | Representative users install, select formats, convert, inspect results and recover from refusal without undocumented assistance.                      |
-| B11 | Documentation accuracy, accessibility and evaluation   | Available | Unassigned; separate scoped PR                        | Current public contracts                     | Task guides match source and support limits. Rendered/narrow-view and representative-user findings are resolved or recorded explicitly.               |
+| B11 | Documentation accuracy, accessibility and evaluation   | Active    | jdharcourt for first-use verification only            | Current public contracts                     | Task guides match source and support limits. Rendered/narrow-view and representative-user findings are resolved or recorded explicitly.               |
 | B12 | Directional conversion acceptance matrix               | Planned   | Unassigned release owner; reuse PR #94's A13 evidence | B01 and each supported route                 | Every promised direction/version passes all CAD criteria on independent cases. Unsupported combinations refuse before output mutation.                |
 | B13 | Unattended research and operating evidence             | Planned   | PR #94 register: A15                                  | A07, A08b and A14; A10 only when enabled     | The two-week pilot records recovery, parked jobs, interventions and independently accepted documents unlocked.                                        |
 | B14 | Release, runtime and security qualification            | Planned   | Unassigned release owner; separate scoped PRs         | Qualified release subset, B10–B12            | Clean supported installations, runtime isolation, bounded inputs, destination safety, required security gates and reproducible release evidence pass. |
@@ -868,6 +868,20 @@ Delivery: [PR #377](https://github.com/TryUniCAD/Kit/pull/377).
 See the [first-use change entry](https://github.com/TryUniCAD/Kit/blob/8c2a2affc/Documentation/Changes/Guides/FirstUseWorkflow.md) on that delivery branch.
 Exit: source-backed corrections, link/render evidence where available, current-head CI and configured approval.
 Representative-user evaluation and the broader B11 exit remain open.
+
+## B11-FirstUseVerification
+
+Task `B11-FirstUseVerification` is active. The owner is `jdharcourt` on `feat/b11-installed-first-use-20261228-68d13714`.
+The runner is OpenAI, T3 Code Codex session `mcp:launch:1ddfb731f2ae46910f9258eab89c926ea592adf17fca0e38ef78a407bf1623ea`.
+The installed package check depends on [PR #377](https://github.com/TryUniCAD/Kit/pull/377), merged at `18b41b98c96fd123a11d1ae0d1cda29b9d9746ed`, and the existing SDK and CLI.
+On 2026-12-28, the 145 open PRs showed no competing first-use check against main `7034e58a5500b78d31d88c7cb1ba30f018397d9e`.
+The user authorized this unscheduled child now. It needs no native resource. A separate PR is pending.
+
+The exit requires the installed public import, console command, Kit JSON operation and independent readback outside the checkout.
+Record the tested revision, guide corrections, PR checks and configured review separately.
+Representative-user, narrow-view and accessibility evaluation remain open. No native CAD acceptance is claimed.
+The [project](https://github.com/orgs/TryUniCAD/projects/1) denied access without project scope. No remote project update succeeded.
+Live ownership, Status, Assignees, Agent, Runner, branch, delivery and evidence synchronization and readback are pending.
 
 ## A08h-FusionUnequalAxis20261127 research evidence
 

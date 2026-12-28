@@ -3056,6 +3056,22 @@
       "Dependencies": ["CadCampaignCompletion20261205"],
       "Exit": "Checked source/SDK/CLI; qualification remains open",
       "Details": "re/CadCircularPatternStrict20261205/Register.json#LinksDetails"
+    },
+    {
+      "Id": "B11-FirstUseVerification",
+      "Name": "Verify first use of the installed Kit package",
+      "ParentTask": "B11",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Runner": "OpenAI",
+      "Agent": "T3 Code Codex mcp:launch:1ddfb731f2ae46910f9258eab89c926ea592adf17fca0e38ef78a407bf1623ea",
+      "Area": "Project",
+      "Branch": "feat/b11-installed-first-use-20261228-68d13714",
+      "Source": "Documentation/Maintenance/ConversionBacklog.md#b11-firstuseverification",
+      "Dependencies": [],
+      "SourceDependencies": "Merged #377 and current public SDK and CLI",
+      "Exit": "Installed public import, console command and Kit JSON readback outside the checkout with revision evidence",
+      "Blocker": "Project scope unavailable. Ownership and progress sync pending."
     }
   ],
   "Dependencies": {

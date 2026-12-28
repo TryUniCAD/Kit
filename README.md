@@ -33,7 +33,7 @@ kit formats
 
 Python 3.14 enables the documented Fusion inspection and research paths. The package minimum is Python 3.11.
 For a published release containing the CLI, use `uv tool install --python 3.14 unicad-kit`.
-For repository development, follow [environment setup](Documentation/Tasks/Install.md) and use `uv run --frozen kit`.
+For repository development, follow [environment setup](Documentation/Tasks/Install.md) and use `uv run --frozen --no-default-groups kit`.
 
 ## Formats and limits
 
@@ -71,6 +71,7 @@ Back up existing files before using `--overwrite`; conversion can also replace m
 ## Use the Python SDK
 
 In your application project, install a published release with `uv add unicad-kit`.
+To check the installation without a CAD file, [try the Kit JSON example](Documentation/GettingStarted.md#try-kit-json-without-a-cad-file).
 Call `convert(source, destination)` with a real source and an unused destination.
 This example requests FreeCAD output; unsupported source features can cause rejection.
 

@@ -249,6 +249,7 @@ flowchart LR
   CadCampaign20261204 --> CadCampaignCaptureDelivery
   CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Fusion circular pattern"]
   CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
+  B11-FirstUseVerification["B11-FirstUseVerification: Verify first use of the installed Kit package"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
