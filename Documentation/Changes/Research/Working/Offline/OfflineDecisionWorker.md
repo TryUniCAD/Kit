@@ -135,3 +135,6 @@ python -X utf8 -B re/automation/InferenceGrid/Authoring/Independent/CheckDecisio
   validation before a reader or writer rule may use it.
 - None of the 16 queued gaps needed a draft. Drafts were exercised only with an altered
   owner record.
+
+For folder record inspection, see the
+[offline folder body probe](FolderDiagnostics/FolderBodyStopDiagnostics.md).

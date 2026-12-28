@@ -21,6 +21,8 @@ from ResearchRules import Index
 from RetainedCycle import Clean
 from Records import digest
 
+OBSERVATION_VERSION = 1
+
 
 # qualification expires when its frozen worker or any source evidence changes
 def CheckFrozen(record):
@@ -55,9 +57,9 @@ def ProjectCase(record, slot, sample, directory):
 
 
 # every save and every projected field must match an independent native owner
-def CompareCase(record, slot, case, directory):
+def CompareCase(record, slot, case, directory, *, provenance=False):
     worker = record["registry"]["rules"][slot]["worker"]
-    values, results = {}, []
+    values, measurements, results = {}, {}, []
     for sample in case["samples"]:
         fields = ProjectCase(record, slot, sample, directory)
         Require(sorted(fields) == record["fields"][slot], "incomplete registered field roster")
@@ -65,9 +67,18 @@ def CompareCase(record, slot, case, directory):
         Require(not values or set(values) == set(compared), "partial field coverage")
         for key, value in compared.items():
             values.setdefault(key, set()).add(value)
-        results.append(dict(source=sample["source"], checkpoint=sample["checkpoint"], fields=fields,
-                            native=digest(sample["native"])))
+        result = dict(source=sample["source"], checkpoint=sample["checkpoint"], fields=fields,
+                      native=digest(sample["native"]))
+        if provenance:
+            observed = CompareNative(worker, fields, sample["native"], observations=True)
+            for key, value in observed.items():
+                measurements.setdefault(key, set()).add(value)
+            result.update(measurement=sample["measurement"], bundle=sample["bundle"],
+                          measured=observed, build=sample["build"])
+        results.append(result)
     Require(values and all(len(v) >= 2 for v in values.values()), "case lacks independent field edits")
+    if provenance:
+        Require(all(len(v) >= 2 for v in measurements.values()), "native observations lack independent field edits")
     return dict(source=case["source"], case=CaseToken(case["case"]), files=results)
 
 
@@ -83,7 +94,8 @@ def VerifyRules(store, baseline, snapshot, workspace):
     raw = ReadBytes(snapshot)
     groups, _, source_pins = Candidates(json.loads(raw), None)
     rows = [r for group in groups.values() for r in group]
-    report = dict(baseline=baseline, snapshot=str(snapshot.resolve(strict=True)),
+    report = dict(observation_version=OBSERVATION_VERSION, reader_revision=record["reader_revision"],
+                  baseline=baseline, snapshot=str(snapshot.resolve(strict=True)),
                   snapshot_sha256=sha256(raw).hexdigest(), source_pins=source_pins,
                   qualified={}, held={}, native_acceptance="not_established")
     cache, owners = {}, []
@@ -106,14 +118,14 @@ def VerifyRules(store, baseline, snapshot, workspace):
             try:
                 key = tuple(SourceKey(row))
                 if key not in cache:
-                    cache[key] = CaseEvidence(row)
+                    cache[key] = CaseEvidence(row, provenance=True)
                 case = cache[key]
                 if store.Reserve(worker, case["tokens"], owner):
                     overlaps += 1
                     continue
                 owners.append((worker, case["tokens"], owner))
                 with TemporaryDirectory(dir=workspace) as directory:
-                    proof = CompareCase(record, slot, case, Path(directory))
+                    proof = CompareCase(record, slot, case, Path(directory), provenance=True)
                 checked.append(proof)
             except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
                 failures.append(dict(source=list(SourceKey(row)), reason=str(error)))

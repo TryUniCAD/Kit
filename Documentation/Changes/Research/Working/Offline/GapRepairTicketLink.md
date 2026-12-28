@@ -4,13 +4,21 @@
 `RepairDispatch.py` already accepts, and collects the result. It adds no repair
 system, starts no dispatcher and closes no gap.
 
+For a separate registry compiler, follow [the pinning procedure](PinnedGapCompiler.md).
+
+See [export staging](GapRepairExportLock.md) for the ledger lock scope and publication checks.
+
+See [reader stop evidence](ReaderStopTicketEvidence.md) for the observation and frozen source hashes passed to the repair agent.
+
 ## Behavior
 
 - `export` writes an isolated repair folder for one gap fingerprint, holding the
   plan, its capture receipts, the allowed native archives and the ticket. The
   original registry is not changed. Repeating it returns the same binding.
-- It refuses reserved, untracked or changed sources, a held or closed gap, a
+- It refuses reserved, unproven or changed sources, a held or closed gap, a
   different reader pin, and archives outside the gap's sources.
+- A part that the configured intake pinned counts as a proven source, as a tracked
+  file does. See [pinned intake sources](PinnedIntakeRepairSources.md).
 - A ranking may record source paths from another checkout. They are matched to the
   same tracked path here, and the file hash must still agree.
 - `collect` reports `repair_pending`, `repair_failed`, `repair_exhausted` or
@@ -27,6 +35,8 @@ python -B re/automation/InferenceGrid/Authoring/Independent/GapRepairLink.py \
 Give the returned `output` and `registry_config` to `RepairDispatch.py`, then run
 the same command with `collect` and the original registry configuration.
 
+[The gap supervisor can run these steps](GapModelRepairs.md) within a call budget.
+
 ## Verification
 
 `CheckGapRepairLink.py` passed on macOS. It ran the real dispatcher and baseline
@@ -37,7 +47,7 @@ replaced by stand-ins.
 
 ## Limitations
 
-- It has not run on Windows or with a real repair agent.
+- It has not run with a real repair agent.
 - `RepairDispatch.py` does not record the hash of the ticket and inputs it froze.
   The link therefore cannot prove that a concurrent edit did not change them
   while the dispatcher was starting.

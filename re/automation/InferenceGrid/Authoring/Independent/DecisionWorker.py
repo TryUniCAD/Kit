@@ -45,11 +45,10 @@ class Changed(Exception):
 
 class Captures(Gate):
     """Admit training saves listed by a capture roster, next to the intake copies the inherited gate admits."""
-    def __init__(self, store, intake, rosters):
+    def __init__(self, store, intake, rosters, returned=None):
         super().__init__(store, intake)
-        self.rows, self.refused, self.pins, self.kept, self.held, self.sizes = {}, [], {}, {}, {}, None
-        self.frozen = None
-        for path in rosters:
+        self.rows, self.refused, self.pins, self.kept, self.held, self.given, self.sizes, self.frozen = {}, [], {}, {}, {}, set(), None, None
+        for path in (*rosters, *([returned] if returned else [])):
             raw = path.read_bytes()
             self.pins[str(path)] = TypedStops.digest(raw)
             roster = json.loads(raw)
@@ -57,6 +56,8 @@ class Captures(Gate):
             for row in roster['roster']:
                 if row['scope'] in SCOPES:
                     self.rows.setdefault(row['recipe'], []).append(row)
+                    if path is returned:
+                        self.given.add(id(row))
         for recipe, rows in self.rows.items():
             rows.sort(key=lambda row: (row['role'], self.save(row), row['sha256']))
 
@@ -86,10 +87,10 @@ class Captures(Gate):
         return self.sizes
 
     def freeze(self):
-        """Fix what this gate decides for every listed save, and return the digest that is part of the job identity."""
-        states = self.states()
-        self.frozen = {tuple(state[:4]): state[4:] for state in states}
-        return digest(states)
+        """Fix what this gate decides for every listed save. Return one digest for the configured and one for the returned saves."""
+        states = self.states(), self.states(given=True)
+        self.frozen = {tuple(state[:4]): state[4:] for part in states for state in part}
+        return tuple(map(digest, states))
 
     def agree(self, row, place, found):
         """End the run when a save reads differently than before, even if its first state returns later."""
@@ -199,11 +200,13 @@ class Captures(Gate):
         self.agree(row, 1, authored is not None)
         return authored
 
-    def states(self):
-        """State what this gate gives a decision for every listed save. Verified bytes are already named by the roster hash."""
+    def states(self, given=False):
+        """State what this gate gives a decision for every configured or every returned save. Verified bytes are already named by the roster hash."""
         found = []
         for recipe, rows in sorted(self.rows.items()):
             for row in rows:
+                if (id(row) in self.given) is not given:
+                    continue
                 try:
                     self.capture(row)
                     refusal = None
@@ -812,11 +815,12 @@ def markdown(report):
 
 def named_for(gate):
     """Require that the queue named this job for the command, files and saves that this run reads."""
-    saves, worker = gate.freeze(), os.environ.get('GAP_WORKER')
+    (saves, given), worker = gate.freeze(), os.environ.get('GAP_WORKER')
     if worker:
         command = json.loads(os.environ['GAP_COMMAND'])
         require(worker == digest([fingerprint(command, folders=False), dependencies(command, saves)]),
                 'the command, a file it reads or a retained save changed after this job was named')
+    return given
 
 
 # returned evidence has its own identity and must not change the original worker fingerprint
@@ -825,10 +829,10 @@ def DecisionGate(Options, Returned, Identity):
     named_for(Retained)
     if Returned is None:
         return Retained
-    Combined = Captures(Options.exposure_store, Options.intake, Options.captures + [Returned])
-    require(Combined.pins[str(Returned)] == Identity["returned"], "returned roster changed after this job was named")
+    Combined = Captures(Options.exposure_store, Options.intake, Options.captures, Returned)
+    Given = named_for(Combined)
+    require(digest([Combined.pins[str(Returned)], Given]) == Identity["returned"], "a returned save changed after this job was named")
     require(Retained.pins.items() <= Combined.pins.items(), "retained roster changed during return")
-    Combined.freeze()
     require(Retained.frozen.items() <= Combined.frozen.items(), "retained saves changed during return")
     return Combined
 
@@ -849,8 +853,8 @@ def execute(args, job, index, selection_path, ranking_path):
     require(ranking['reader_revision'] == args.reader_revision, 'reader revision differs from ranking')
     returned = Path(os.environ['GAP_RETURNED']) if os.environ.get('GAP_RETURNED') else None
     basis = gap_identity(decision, ranking, selection.get('experiments'), worker=os.environ.get('GAP_WORKER') or None, rerun=os.environ.get('GAP_RERUN') or None,
-                         returned=returned and Hash(returned))
-    require(job == 'gap-' + digest(basis), 'job identity does not match selected decision')
+                         returned=os.environ.get('GAP_RETURNED_PIN') or None)
+    require(job == 'gap-' + digest(basis) and bool(returned) == ('returned' in basis), 'job identity does not match selected decision')
     gate, refused = DecisionGate(args, returned, basis), []
     reader = {'root': str(args.reader_root), 'revision': args.reader_revision}
     CheckedReader(reader)

@@ -200,6 +200,41 @@ def changed_saves(args, root):
     return len(raw) * 2 + 1
 
 
+def returned_saves(args, root, item, direct, queued):
+    """Hand one job a returned roster next to the configured ones. The name must hold it once, with the state of its saves."""
+    folder = root / 'given'
+    folder.mkdir()
+    gate = roster_gate(args, root)
+    good = next(row for rows in gate.rows.values() for row in rows if gate.measurement(row) and 'revolve' not in row['file'])
+    save, roster = folder / Path(good['file']).name, folder / 'Returned.json'
+    raw = Path(good['file']).read_bytes()
+    save.write_bytes(raw)
+    save.with_name('measurements.json').write_bytes(Path(good['file']).with_name('measurements.json').read_bytes())
+    write(roster, {'training_only': True, 'qualification': False, 'roster': [dict(good, file=str(save))]})
+    def named():
+        pin = digest([sha256(roster.read_bytes()).hexdigest(), GapIntake.retained(queued, roster)])
+        return ('gap-' + digest(dict(item['identity'], returned=pin)), queued, item['identity']['worker']), pin
+    configured, (name, pin) = GapIntake.retained(queued), named()
+    save.write_bytes(raw[::-1])
+    require(named() != (name, pin) and GapIntake.retained(queued) == configured, 'a returned save is not named, or is named with the configured saves')
+    given = {'GAP_RETURNED': str(roster), 'GAP_RETURNED_PIN': pin}
+    output = lambda label: command(args, folder / label, exposure=root / 'Exposure.sqlite3')
+    changed = direct(2, 'given/changed.json', output('changed'), name, **given)
+    save.write_bytes(raw)
+    require(named() == (name, pin), 'a restored returned save kept another name')
+    trials = {'changed': (changed, 'a returned save changed after this job was named'),
+              'unnamed': (direct(2, 'given/unnamed.json', output('unnamed'), GAP_RETURNED=str(roster), GAP_RETURNED_PIN=''), 'job identity does not match'),
+              'lost': (direct(2, 'given/lost.json', output('lost'), name, GAP_RETURNED='', GAP_RETURNED_PIN=pin), 'job identity does not match')}
+    for label, (run, why) in trials.items():
+        result = read(folder / (label + '.json'))
+        require(run.returncode == 0 and result['outcome'] == 'waiting_evidence' and why in result['reason'] and not (folder / label).exists(),
+                f'{label}: ' + result['reason'])
+    run = direct(2, 'given/kept.json', output('kept'), name, **given)
+    require(run.returncode == 0 and (folder / 'kept' / name[0][:24]).is_dir(), 'the job refused its returned saves: ' + run.stderr[-800:] + read(folder / 'kept.json')['reason'])
+    report = read(folder / 'kept' / name[0][:24] / 'Decision.json')
+    require(sorted(report['captures']) == sorted(sha256(path.read_bytes()).hexdigest() for path in (*args.captures, roster)), 'the report does not list each roster once')
+
+
 def read_store(root):
     """Reading the exposure store beside the queue must keep a job's name. A new reservation must change it, even before it is merged."""
     path = root / 'Read.sqlite3'
@@ -490,7 +525,7 @@ def CheckReturnGate(Folder):
         Entry = dict(recipe="holdout", file=str(Target.with_suffix(".SLDPRT")), sha256="d" * 64,
                      measurement="a" * 64, role="training", scope="training_audit")
         write(Target, dict(training_only=True, qualification=False, roster=[Entry]))
-    Identity = {"returned": DecisionWorker.Hash(Returned)}
+    Identity = {"returned": digest([DecisionWorker.Hash(Returned), GapIntake.retained([], Returned)])}
     Original = DecisionWorker.DecisionGate(Options, None, {})
     Combined = DecisionWorker.DecisionGate(Options, Returned, Identity)
     require(len(Original.frozen) == 1 and len(Combined.frozen) == 2, "worker lost a roster")
@@ -499,7 +534,7 @@ def CheckReturnGate(Folder):
     try:
         DecisionWorker.DecisionGate(Options, Returned, Identity)
     except ValueError as Error:
-        require("returned roster changed" in str(Error), "wrong reason for rejecting the changed roster")
+        require("a returned save changed" in str(Error), "wrong reason for rejecting the changed roster")
     else:
         raise ValueError("the worker accepted a changed returned roster")
 
@@ -550,11 +585,11 @@ def main():
         """The queue's name for the same gap under another command."""
         worker = digest([GapIntake.fingerprint(command_line, folders=False), GapIntake.dependencies(command_line)])
         return 'gap-' + digest(dict(items[index]['identity'], worker=worker)), command_line, worker
-    def direct(index, result, argv, name=None):
+    def direct(index, result, argv, name=None, **given):
         item = items[index]
         job, named, worker = name or (item['id'], queued, item['identity']['worker'])
         env = dict(os.environ, GAP_JOB=job, GAP_COMMAND=json.dumps(named), GAP_INDEX=str(item['rank']), GAP_PHASE='', GAP_WORKER=worker, GAP_RULE_KEY='',
-                   GAP_RERUN='', GAP_SELECTION=str(root / 'Selection.json'), GAP_RANKING=str(root / 'Ranking.json'), GAP_RESULT=str(root / result))
+                   GAP_RERUN='', GAP_SELECTION=str(root / 'Selection.json'), GAP_RANKING=str(root / 'Ranking.json'), GAP_RESULT=str(root / result), **given)
         return subprocess.run(argv, env=env, capture_output=True, encoding='utf-8', timeout=1200)
     def interrupted():
         return (direct(2, 'interrupted.json', command(args, root / 'interrupted', 'interrupt', exposure=held)), sorted((root / 'interrupted').glob('gap-*')),
@@ -632,6 +667,8 @@ def main():
     require(result['outcome'] == 'waiting_evidence' and 'changed after this job was named' in result['reason'] and not (root / 'late/reports').exists(),
             'a job used a save that arrived after it was named: ' + result['reason'])
     ok(f'a save that arrived after its job was named gave no report, and {changed_saves(args, root)} changes during a run each ended it')
+    returned_saves(args, root, items[2], direct, queued)
+    ok('a returned save changed only the name of its own job; a changed save, an unnamed roster and a lost roster each gave no report')
     partial_evidence(args, root)
     ok('a field missing from one record proved nothing, and a gap with one unmatched record stayed undecided')
     read_store(root)

@@ -31,6 +31,12 @@ results back to the same gap. It starts no capture and calls no model.
   of the request. Only then does the gap get a new job identity with the training
   saves. One gap state gets one experiment, so a gap that stays open is not captured
   again and again.
+- The job identity names the returned roster once. The worker pin covers the configured
+  rosters only, so an answer for one gap does not repeat the others. The field `returned`
+  covers the hash of the returned roster and what the worker's gate gives for each of its
+  saves. The queue passes that value in `GAP_RETURNED_PIN`, and the worker works it out
+  again before it decides and before it publishes. A returned save that changed ends the
+  run. If it changed after the gap was answered, only that gap is new work.
 - Returned saves lapse when their recipe is reserved later or the capture tools
   change. The gap goes back to its earlier state, and no worker reads them.
 - A later change of the designer or of an unrelated reservation does not withdraw

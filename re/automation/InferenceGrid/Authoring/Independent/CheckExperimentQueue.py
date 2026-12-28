@@ -19,6 +19,7 @@ from CheckGapProgress import command, write
 from GapProgress import gap_identity, inputs
 from Records import digest
 import ExperimentQueue
+import GapIntake
 
 
 def require(value, message):
@@ -36,7 +37,9 @@ def worker(folder):
     selection, ranking, given = read(os.environ['GAP_SELECTION']), read(os.environ['GAP_RANKING']), os.environ['GAP_RETURNED']
     decision, job = selection['decisions'][index], os.environ['GAP_JOB']
     basis = gap_identity(decision, ranking, selection['experiments'], worker=os.environ['GAP_WORKER'], rerun=os.environ['GAP_RERUN'] or None,
-                         returned=given and sha256(Path(given).read_bytes()).hexdigest())
+                         returned=os.environ['GAP_RETURNED_PIN'] or None)
+    require(not given or os.environ['GAP_RETURNED_PIN'] == digest([sha256(Path(given).read_bytes()).hexdigest(), GapIntake.retained(json.loads(os.environ['GAP_COMMAND']), Path(given))]),
+            'the returned pin does not name the returned saves')
     require(job == 'gap-' + digest(basis), 'the job identity does not name the returned saves')
     with (folder / 'runs.txt').open('a', encoding='utf-8') as log:
         log.write(json.dumps([decision['gap'], [row['id'] for row in read(given)['roster']] if given else None]) + '\n')
@@ -418,6 +421,15 @@ def returned(root, args, ok):
     drain(config)
     require(len(runs(root)) == 6 and len(requests(root)) == 1, 'the answered gap was repeated')
     ok('good captures went back to their gap only; it was retried once with the training saves, and no reserved save was opened')
+
+    names = lambda: {item['gap'][0]: item['id'] for item in inputs(config)[2]}
+    first = names()
+    edited.write_bytes(b'other bytes')
+    other = names()
+    require([gap for gap in first if other[gap] != first[gap]] == ['1'], 'a changed returned save must rename the job of its own gap only')
+    edited.write_bytes(saved[edited])
+    require(names() == first, 'a restored returned save kept another name')
+    ok('a returned save that changed later renamed the job of its own gap only')
 
     path = next((root / 'queue/Returned').glob('*.json'))
     raw = path.read_bytes()

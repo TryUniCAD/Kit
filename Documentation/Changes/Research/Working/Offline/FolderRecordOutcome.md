@@ -52,6 +52,11 @@ of the gap configuration. Use the same arguments as
 [the other four keys](OfflineDecisionWorker.md#use). Without the key these gaps show
 `waiting_configuration`.
 
+The worker needs a reader whose `ReadConfigMut` accepts `ReadSource`. Reader
+`1a79a30326a9d241f4a913b9d3ac23ccf77114a8` does not, so every folder gap is held there.
+Readers `439623a7d7`, `446cca2663` and `bdc3710858` do. The folder sections of
+`CheckDecisions.py` need such a reader and a ranking made with it.
+
 ## Evidence
 
 - All fields other than the stamps have one value in the 32 live parts.

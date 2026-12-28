@@ -4,14 +4,18 @@
 Import this only after the pinned reader is on the path.
 """
 from collections.abc import Mapping
+from dataclasses import dataclass
 from functools import lru_cache
 from types import SimpleNamespace
 
 from convert.adapters.solidworks.Archive.Bodies.BodyUnsupported import BodyUnsupported
+from convert.adapters.solidworks.Archive.Bodies.ReadBodyMut import ReadBodyMut
+from convert.adapters.solidworks.Archive.Bodies.Reading.ReadSectionMut import ReadSectionMut
 from convert.adapters.solidworks.Archive.Cmgr.ReadCmgrMut import ReadCmgrMut
 from convert.adapters.solidworks.Archive.Config.MakeLinkContext import MakeLinkContext
 from convert.adapters.solidworks.Archive.Config.ReadConfigMut import ReadConfigMut
 from convert.adapters.solidworks.Archive.Header.ReadNativeHeader import ReadHeaderGraph
+from convert.adapters.solidworks.Archive.Reading.BinaryReader import BinaryReader
 from convert.adapters.solidworks.Archive.Resolved.ReadResolvedMut import ReadResolvedMut
 from convert.adapters.solidworks.Container.Archive import ContainerMo
 from convert.adapters.solidworks.Container.Container import SldprtArchive
@@ -19,6 +23,8 @@ from convert.adapters.solidworks.Container.Format import KitResolvedStream
 
 CONFIG = 'Contents/Config-0'
 FEATURES = CONFIG + '-ResolvedFeatures'
+MANAGER = 'Contents/CMgr'
+HEADER = CONFIG + '-ModelHeader'
 NOTES = 'moNotesAreaFtrFolder_c'
 STAMPS = frozenset({'f1e0', 'f29c', 'f2a0', 'f2a4', 'f2b0', 'f2b4', 'f2b8', 'f2bc', 'f300', 'f301'})
 FEATURE = {'f0c': 0, 'f1f4': 0, 'f1f8': '', 'f20': '', 'f208': 0, 'f258': None, 'f28': 1 << 30, 'f28c': 0, 'f298': 0, 'f2a8': 0,
@@ -90,22 +96,93 @@ def reached(value):
             pending += value
 
 
+@dataclass(frozen=True)
+class ReadStop:
+    stream: str
+    reason: str
+    profile: str | None
+    cmgr_f658: int | None
+    owner: str | None
+    schema: int | None
+    start: int | None
+    offset: int | None
+
+    def __str__(self):
+        context = f'{self.stream}, profile={self.profile}, CMgr.f658={self.cmgr_f658}'
+        if self.owner is not None:
+            context += f', owner={self.owner} schema {self.schema}'
+        if self.start is not None:
+            context += f', owner_start={self.start}'
+        if self.offset is not None:
+            context += f', offset={self.offset}'
+        return f'{context}: {self.reason}'
+
+
+def describe_stop(error, stream, data, profile, cmgr_f658):
+    owner = cursor = section = None
+    trace = error.__traceback__
+    while trace is not None:
+        frame = trace.tb_frame
+        local = frame.f_locals
+        if frame.f_code is ReadBodyMut.__code__:
+            owner = local['NodeValue']
+            cursor = local['ReaderValue'].Cursor
+        if frame.f_code is ReadSectionMut.__code__ and isinstance(local.get('Section'), BinaryReader):
+            section = local['Section']
+        trace = trace.tb_next
+    # A section restores the outer cursor when it unwinds. Its retained cursor uses absolute member offsets.
+    cursor = section if section is not None else cursor
+    offset = None
+    if cursor is not None and cursor.BytesValue is data and 0 <= cursor.OffsetValue <= cursor.GetEnd():
+        offset = cursor.OffsetValue
+    cls = owner.ClassValue if owner is not None else None
+    start = owner.StartOffset if owner is not None else None
+    if start is not None and (offset is None or not 0 <= start <= offset):
+        start = None
+    return ReadStop(stream, str(error), profile, cmgr_f658, getattr(cls, 'NameValue', None),
+                    getattr(cls, 'SchemaValue', None), start, offset)
+
+
 @lru_cache(maxsize=2)
 def read(raw):
-    """Keep every feature node that the typed walk reached. A node it left unfinished lacks fields, which record() reports."""
+    """Keep feature nodes reached by the existing typed reader and record its first unsupported body."""
     archive = SldprtArchive.from_bytes(raw)
-    if archive.format_version != 4 or ContainerMo(archive.streams) != 19000 or KitResolvedStream in archive.streams:
+    generation = ContainerMo(archive.streams)
+    if archive.format_version != 4 or generation != 19000 or KitResolvedStream in archive.streams:
         raise ValueError('unsupported archive generation')
-    manager = ReadCmgrMut(archive.require('Contents/CMgr'), 19000)
-    saved = manager.RootValue.FieldsValue['f658'] == 1
-    config = ReadConfigMut(archive.require(CONFIG), 19000, ReadHeaderGraph(archive.require(CONFIG + '-ModelHeader'), 19000), ReadSource=saved)
     part = SimpleNamespace(found={}, stop=None)
+
+    def walk(stream, reader, profile=None, cmgr_f658=None):
+        data = archive.require(stream)
+        try:
+            return reader(data)
+        except BodyUnsupported as error:
+            part.stop = describe_stop(error, stream, data, profile, cmgr_f658)
+            return None
+
+    manager = walk(MANAGER, lambda data: ReadCmgrMut(data, generation))
+    if manager is None:
+        return part
+    cmgr_f658 = manager.RootValue.FieldsValue['f658']
+    if type(cmgr_f658) is not int:
+        raise ValueError('SOLIDWORKS manager body mapping context is not an integer')
+    saved = cmgr_f658 == 1
+    profile = 'saved' if saved else 'ordinary'
+    header = walk(HEADER, lambda data: ReadHeaderGraph(data, generation), None, cmgr_f658)
+    if header is None:
+        return part
+    config = walk(CONFIG, lambda data: ReadConfigMut(data, generation, header, ReadSource=saved), profile, cmgr_f658)
+    if config is None:
+        return part
+
     nodes = [(CONFIG, node) for node in reached(config.RootValue)]
-    try:
-        ReadResolvedMut(archive.require(FEATURES), 19000, config.MapValue, MakeLinkContext(config, manager), ReadSource=saved,
-                        ObserveBody=lambda _, node: nodes.append((FEATURES, node)))
-    except BodyUnsupported as error:
-        part.stop = str(error)
+    link = MakeLinkContext(config, manager)
+
+    def resolved(data):
+        return ReadResolvedMut(data, generation, config.MapValue, link, ReadSource=saved,
+                               ObserveBody=lambda _, node: nodes.append((FEATURES, node)))
+
+    walk(FEATURES, resolved, profile, cmgr_f658)
     for stream, node in nodes:
         if owned(node):
             part.found.setdefault(node.FieldsValue['f08'], []).append((stream, node))
@@ -114,9 +191,12 @@ def read(raw):
 
 def record(part, native_id):
     found = part.found.get(native_id, [])
+    stop = f'; the walk stopped at: {part.stop}' if part.stop is not None else ''
     if len(found) != 1:
-        raise ValueError(f'native object {native_id} has {len(found)} records in the typed walk' + (f'; the walk stopped at: {part.stop}' if part.stop else ''))
+        raise ValueError(f'native object {native_id} has {len(found)} records in the typed walk{stop}')
     (stream, node), = found
+    if node.EndOffset is None:
+        raise ValueError(f'native object {native_id} has an incomplete body in {stream}{stop}')
     name = label(node)
     stored = {path: value for path, value in leaves({k: v for k, v in node.FieldsValue.items() if k not in STAMPS | {'f08', 'f18'}})}
     unused = UNUSED.get((node.ClassValue.NameValue, name))
