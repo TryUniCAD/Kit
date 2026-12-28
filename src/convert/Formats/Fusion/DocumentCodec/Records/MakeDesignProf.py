@@ -23,7 +23,7 @@ def MakeDesignProf(
     Tracking = ReadVocabulary(
         Path(__file__).parents[1] / "Vocabulary" / "TrackedClasses.json"
     )
-    Catalog = DocumentCatalog(Schemas + tuple(Row.Value for Row in Tracking))
+    Catalog = DocumentCatalog(Schemas + tuple(Entry.Value for Entry in Tracking))
     Selected = SelectClasses(Classes, Catalog, True)
     Profile = EntityProfile(
         KNativeRoot,
