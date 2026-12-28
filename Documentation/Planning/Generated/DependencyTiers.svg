@@ -424,6 +424,6 @@
 <text x="16" y="4902" fill="#66615b" font-size="10">active · jdharcourt</text>
 <rect x="960.0" y="4877" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadCircularPatternStrict20261205: Checked source/SDK/CLI; qualification remains open</title></rect>
 <text x="16" y="4924">B11-FirstUseVerification · Verify first use of the installed Kit package</text>
-<text x="16" y="4938" fill="#66615b" font-size="10">active · jdharcourt</text>
+<text x="16" y="4938" fill="#66615b" font-size="10">checking · jdharcourt</text>
 <rect x="610.0" y="4913" width="62.0" height="22" rx="2" fill="#9b773f"><title>B11-FirstUseVerification: Installed public import, console command and Kit JSON readback outside the checkout with revision evidence</title></rect>
 </g></svg>

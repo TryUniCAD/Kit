@@ -19,9 +19,11 @@ Only the example is copied into the working directory. No guide text runs as cod
 The check verifies package origin, the public import, console version and format, file size, transfer modes, source digest and decoded document.
 It also verifies that inspection leaves the saved file unchanged.
 
-Local checks exercised the wheel on Python 3.11 and 3.14.
-The minimal checkout procedure on Python 3.14 printed `Width 25.0 mm` and both JSON documents agreed.
-The byte count is measured on each run.
+At [the tested revision](https://github.com/TryUniCAD/Kit/commit/2b9b026d9b46656a8a868102941f3a82f9afcc54), all 11 focused first-use, API metadata and CLI version checks passed on both Python 3.11.15 and 3.14.6 on macOS.
+The minimal checkout procedure and a separate application project using the local wheel printed `Width 25.0 mm` on Python 3.14.6.
+The saved document and the inspection report agreed. The check measures the byte count on each run.
+The application project produced 1,748 bytes with SHA-256 `f9108af8648b07aae76e88a11b753d96d92aa49ce7e0c3383949033eaf980a7a`.
+See [PR #951](https://github.com/TryUniCAD/Kit/pull/951) for CI and review evidence by revision.
 
 ## Limits
 

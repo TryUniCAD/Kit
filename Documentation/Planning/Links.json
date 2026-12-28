@@ -3061,7 +3061,7 @@
       "Id": "B11-FirstUseVerification",
       "Name": "Verify first use of the installed Kit package",
       "ParentTask": "B11",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "jdharcourt",
       "Runner": "OpenAI",
       "Agent": "T3 Code Codex mcp:launch:1ddfb731f2ae46910f9258eab89c926ea592adf17fca0e38ef78a407bf1623ea",
@@ -3071,7 +3071,16 @@
       "Dependencies": [],
       "SourceDependencies": "Merged #377 and current public SDK and CLI",
       "Exit": "Installed public import, console command and Kit JSON readback outside the checkout with revision evidence",
-      "Blocker": "Project scope unavailable. Ownership and progress sync pending."
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/951",
+      "OpeningHead": "2b9b026d9b46656a8a868102941f3a82f9afcc54",
+      "OpeningBase": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+      "TestedRevision": "2b9b026d9b46656a8a868102941f3a82f9afcc54",
+      "Evidence": "Documentation/Changes/Guides/InstalledFirstUse.md#verification",
+      "CiEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52371884139/job/161989922203",
+      "ReviewedRevision": "2b9b026d9b46656a8a868102941f3a82f9afcc54",
+      "ReviewEvidence": "https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6535627184",
+      "RemainingParentRequirements": "Representative-user, narrow-view and accessibility evaluation remain open.",
+      "Blocker": "Project scope unavailable. No project update succeeded. PR assignment denied with HTTP 403."
     }
   ],
   "Dependencies": {

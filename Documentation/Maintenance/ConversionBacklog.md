@@ -871,17 +871,22 @@ Representative-user evaluation and the broader B11 exit remain open.
 
 ## B11-FirstUseVerification
 
-Task `B11-FirstUseVerification` is active. The owner is `jdharcourt` on `feat/b11-installed-first-use-20261228-68d13714`.
+Task `B11-FirstUseVerification` is checking. The owner is `jdharcourt` on `feat/b11-installed-first-use-20261228-68d13714`.
 The runner is OpenAI, T3 Code Codex session `mcp:launch:1ddfb731f2ae46910f9258eab89c926ea592adf17fca0e38ef78a407bf1623ea`.
 The installed package check depends on [PR #377](https://github.com/TryUniCAD/Kit/pull/377), merged at `18b41b98c96fd123a11d1ae0d1cda29b9d9746ed`, and the existing SDK and CLI.
 On 2026-12-28, the 145 open PRs showed no competing first-use check against main `7034e58a5500b78d31d88c7cb1ba30f018397d9e`.
-The user authorized this unscheduled child now. It needs no native resource. A separate PR is pending.
+The user authorized this unscheduled child on 2026-12-28. It needs no native resource.
+[PR #951](https://github.com/TryUniCAD/Kit/pull/951) opened from [2b9b026d9b](https://github.com/TryUniCAD/Kit/commit/2b9b026d9b46656a8a868102941f3a82f9afcc54) against that main revision.
 
 The exit requires the installed public import, console command, Kit JSON operation and independent readback outside the checkout.
-Record the tested revision, guide corrections, PR checks and configured review separately.
+At `2b9b026d9b46656a8a868102941f3a82f9afcc54`, 11 focused checks passed on each of Python 3.11.15 and 3.14.6 on macOS.
+The [verification record](../Changes/Guides/InstalledFirstUse.md) covers the guide corrections and the 25 mm length read back through the installed SDK and CLI.
+[PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52371884139/job/161989922203) and the [scoped review](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6535627184) passed on that opening revision.
+Later revisions require fresh CI and review. Merge-group acceptance is separate.
 Representative-user, narrow-view and accessibility evaluation remain open. No native CAD acceptance is claimed.
 The [project](https://github.com/orgs/TryUniCAD/projects/1) denied access without project scope. No remote project update succeeded.
 Live ownership, Status, Assignees, Agent, Runner, branch, delivery and evidence synchronization and readback are pending.
+The GitHub integration denied PR assignment with HTTP 403. The assignee list was empty on readback.
 
 ## A08h-FusionUnequalAxis20261127 research evidence
 

@@ -138,7 +138,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | CadCampaignCompletion20261205 | CAD decoding | active | jdharcourt | CadCampaign20261204; See source | Each selected scope has complete source grammar and feature/parameter/constraint/reference/body meanings, deterministic independent replays, counterexample refusals, unused holdout qualification and all applicable CAD success criteria; no partial output or inferred broader acceptance ([source](../../../re/CadCampaign20261205/Register.json)) |
 | CadCampaignCaptureDelivery | Capture | complete | jdharcourt | CadCampaign20261204; See source | All gates in Source ([source](../../../re/CadCaptureDelivery20261204/Register.json)) |
 | CadCircularPatternStrict20261205 | Fusion circular pattern | active | jdharcourt | CadCampaignCompletion20261205; See source | Checked source/SDK/CLI; qualification remains open ([source](../../../re/CadCircularPatternStrict20261205/Register.json)) |
-| B11-FirstUseVerification | Verify first use of the installed Kit package | active | jdharcourt | ; Merged #377 and current public SDK and CLI | Installed public import, console command and Kit JSON readback outside the checkout with revision evidence ([source](../../../Documentation/Maintenance/ConversionBacklog.md#b11-firstuseverification)) |
+| B11-FirstUseVerification | Verify first use of the installed Kit package | checking | jdharcourt | ; Merged #377 and current public SDK and CLI | Installed public import, console command and Kit JSON readback outside the checkout with revision evidence ([source](../../../Documentation/Maintenance/ConversionBacklog.md#b11-firstuseverification)) |
 
 ## Detailed research rows
 

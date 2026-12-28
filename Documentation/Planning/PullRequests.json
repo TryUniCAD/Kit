@@ -5580,6 +5580,20 @@
       "isDraft": false,
       "observedOn": "2026-12-28",
       "updatedAt": "2026-12-28T18:04:24Z"
+    },
+    {
+      "number": 951,
+      "title": "test(packaging): verify first use from an installed Kit wheel",
+      "url": "https://github.com/TryUniCAD/Kit/pull/951",
+      "author": "jdharcourt",
+      "headBranch": "feat/b11-installed-first-use-20261228-68d13714",
+      "headSha": "2b9b026d9b46656a8a868102941f3a82f9afcc54",
+      "baseBranch": "main",
+      "baseSha": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-28",
+      "updatedAt": "2026-12-28T19:49:43Z"
     }
   ],
   "ObservedAt": "2026-12-28T17:30:02Z",
