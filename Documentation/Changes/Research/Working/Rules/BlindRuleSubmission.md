@@ -33,9 +33,39 @@ Readiness describes the roster at the time of the check.
 Intake rechecks the roster through its [existing opt-in configuration](ReviewedRuleIntakeWake.md).
 Reader application, gap repair, and native acceptance require separate evidence.
 
+## Check a verifier-backed evaluation
+
+Retain an observation-version 1 report from `IndependentRules.py verify`.
+Use an owner evaluation with reviewed blind custody and the same reader revision, field names, and units.
+In each validation evaluation, add a `verifier` object.
+Set `report_sha256` to the exact report hash, `slot` to the qualified slot, and `rule` to its frozen rule hash.
+Pin the resulting evaluation bytes in the owner record.
+
+```sh
+python -B re/automation/InferenceGrid/Authoring/Independent/PreflightBlindRule.py \
+  --record /path/to/owner/Knowledge.json \
+  --record-sha256 "$OWNER_KNOWLEDGE_SHA256" \
+  --evaluations /path/to/owner/evaluations \
+  --report /path/to/owner/Verifier.json \
+  --report-sha256 "$OWNER_VERIFIER_SHA256" \
+  --slot "$OWNER_RULE_SLOT"
+```
+
+Exit 0 reports `ready_for_submission` for the pinned inputs.
+Use the existing submission command to run the chain and roster gates.
+Exit 3 reports `held` and gives the reason.
+Resolve missing or changed evidence with the evidence owner before submission.
+Keep the report and preflight output private because they can identify evidence.
+
+The verifier's disjointness checks cover its frozen worker.
+The owner must establish blind custody and the candidate's relationship to that frozen rule.
+The preflight emits a readiness result without writing evaluations or opening the rule-chain store.
+
 ## Verification
 
 A Windows Python 3.14 process smoke exercised the real chain, gate, store, and roster with temporary synthetic evidence.
 The source-condition reader used synthetic observations.
 The smoke verified readiness for the exact identity, stable retry, a missing reviewed binding, and explicit gate holds and contradictions.
 It also verified that a wrong record pin, training-only evidence, disclosed evidence, mixed validation, and changed evaluation bytes left the store unopened.
+
+For unattended submission of owner-pinned rows, see [blind intake](BlindIntake.md).

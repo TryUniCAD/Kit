@@ -24,6 +24,7 @@ from InferenceGrid.Authoring.ProgressCapture import Guard, Read, Worktree
 FEATURE = "family:fillet:constant-radius-fillet"
 RECIPE = "fillet-constant"
 SCHEMA = "kit-solidworks-tangent-fillet-fixture/1"
+BUDGET = 1
 PHASES = ("tangent-author", "tangent-reopen")
 FILES = ("Seed.SLDPRT", "PropagationOff.SLDPRT", "PropagationOn.SLDPRT")
 REQUEST = "FixtureRequest.json"
@@ -145,24 +146,25 @@ def Ledger(claims):
     return claims / "TangentFixture.sqlite3"
 
 
-def Charge(profile, snapshot, request_sha256, raw, scope):
+def Charge(profile, snapshot, request_sha256, raw, scope, *, fixture=None):
+    fixture = sys.modules[__name__] if fixture is None else fixture
     _, _, _, output, claims, revision = scope
-    Require(not Ledger(claims).exists() and not any(output.iterdir()),
-            "tangent fixture allowance was already charged or the owner directory is occupied")
+    Require(not fixture.Ledger(claims).exists() and not any(output.iterdir()),
+            "fixture allowance was already charged or the owner directory is occupied")
     pid = getpid()
     started = process_start(pid)
-    Require(started is not None, "could not identify the tangent fixture owner")
-    admission = dict(schema=SCHEMA, profile=profile, snapshot=snapshot, revision=revision,
-                     request_sha256=request_sha256, pid=pid, started=started, budget=1)
+    Require(started is not None, "could not identify the fixture owner")
+    admission = dict(schema=fixture.SCHEMA, profile=profile, snapshot=snapshot, revision=revision,
+                     request_sha256=request_sha256, pid=pid, started=started, budget=fixture.BUDGET)
     frozen = Record(admission)
-    with closing(OwnerDb(Ledger(claims), create=True)) as db, db:
+    with closing(OwnerDb(fixture.Ledger(claims), create=True)) as db, db:
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE fixture (id INTEGER PRIMARY KEY CHECK(id=1), admission TEXT NOT NULL, report TEXT)")
         db.execute("CREATE TABLE phases (phase TEXT PRIMARY KEY, status TEXT NOT NULL, receipt TEXT)")
         db.execute("INSERT INTO fixture VALUES (1, ?, NULL)", (sha256(frozen).hexdigest(),))
-        db.execute("INSERT INTO phases VALUES (?, 'charged', NULL)", (PHASES[0],))
-    WriteNew(output / REQUEST, raw)
-    WriteNew(output / ADMISSION, frozen)
+        db.execute("INSERT INTO phases VALUES (?, 'charged', NULL)", (fixture.PHASES[0],))
+    WriteNew(output / fixture.REQUEST, raw)
+    WriteNew(output / fixture.ADMISSION, frozen)
     return admission
 
 
@@ -226,115 +228,144 @@ def ReopenSeal(output, request_sha256, author):
     return dict(receipt_sha256=pin, owner=owner, status=reopen["status"], reason=reopen["reason"])
 
 
-def PhaseGate(phase, output, request, executable_path, interop_path):
+def PhaseGate(phase, output, request, executable_path, interop_path, *, fixture=None):
+    custom = fixture is not None
+    fixture = sys.modules[__name__] if fixture is None else fixture
+    Require(phase in fixture.PHASES, "unexpected fixture phase")
     output = Canonical(output)
-    Require(Canonical(request) == output / REQUEST, "tangent fixture owner request path changed")
-    admission_path = output / ADMISSION
+    Require(Canonical(request) == output / fixture.REQUEST, "fixture owner request path changed")
+    admission_path = output / fixture.ADMISSION
     CheckFile(admission_path)
     admission_pin = Pin(admission_path)
     admission = Read(admission_path, admission_pin)
     profile, snapshot = admission["profile"], admission["snapshot"]
-    Require(admission["schema"] == SCHEMA and admission["budget"] == 1
-            and peer_matches(admission["pid"], admission["started"]), "tangent fixture owner is not live")
-    scope = Scope(profile, snapshot)
+    Require(admission["schema"] == fixture.SCHEMA and admission["budget"] == fixture.BUDGET
+            and peer_matches(admission["pid"], admission["started"]), "fixture owner is not live")
+    scope = fixture.Scope(profile, snapshot)
     _, _, host, owned_output, claims, revision = scope
     Require(output == owned_output and admission["revision"] == revision
             and Pin(request) == admission["request_sha256"]
             and Path(executable_path).resolve(strict=True) == Path(host["executable"]).resolve(strict=True)
             and Path(interop_path).resolve(strict=True) == Path(host["interop_assembly"]).resolve(strict=True),
-            "tangent fixture request, revision or native host changed")
+            "fixture request, revision or native host changed")
     ReopenOwnerLock(claims / "Owner.sqlite3")
-    with closing(OwnerDb(Ledger(claims))) as db, db:
+    with closing(OwnerDb(fixture.Ledger(claims))) as db, db:
         db.execute("BEGIN IMMEDIATE")
         Require(db.execute("SELECT admission,report FROM fixture WHERE id=1").fetchone() == (admission_pin, None),
-                "tangent fixture phase lacks its durable owner charge")
+                "fixture phase lacks its durable owner charge")
         author_pin = None
-        if phase == PHASES[1]:
-            author = AuthorSeal(output, admission["request_sha256"])
+        if phase == fixture.PHASES[1]:
+            author = fixture.AuthorSeal(output, admission["request_sha256"])
             receipt = sha256(Record(author)).hexdigest()
-            Require(db.execute("SELECT status,receipt FROM phases WHERE phase=?", (PHASES[0],)).fetchone()
-                    == ("complete", receipt), "tangent fixture reopen requires a sealed owned author phase")
+            Require(db.execute("SELECT status,receipt FROM phases WHERE phase=?", (fixture.PHASES[0],)).fetchone()
+                    == ("complete", receipt), "fixture reopen requires a sealed owned author phase")
             author_pin = author["receipt_sha256"]
-        Check(profile, snapshot, scope)
+        fixture.Check(profile, snapshot, scope)
+        if custom:
+            Require(db.execute("SELECT status FROM phases WHERE phase=?", (phase,)).fetchone() == ("charged",),
+                    "fixture phase has no pending reservation")
+            fixture.BeforeLaunch(profile, request.read_bytes(), phase)
+            fixture.Check(profile, snapshot, scope)
+            Require(Pin(request) == admission["request_sha256"] and Pin(admission_path) == admission_pin,
+                    "direction plan or admission changed before launch")
         Require(db.execute("UPDATE phases SET status='running' WHERE phase=? AND status='charged'", (phase,)).rowcount == 1,
-                "tangent fixture phase is uncharged or already consumed")
+                "fixture phase is uncharged or already consumed")
     return dict(status="charged_owner", phase=phase, request_sha256=admission["request_sha256"], author_sha256=author_pin)
 
 
-def Existing(claims, output, profile, snapshot, request_sha256):
-    with closing(OwnerDb(Ledger(claims), read_only=True)) as db:
+def Existing(claims, output, profile, snapshot, request_sha256, *, fixture=None):
+    fixture = sys.modules[__name__] if fixture is None else fixture
+    with closing(OwnerDb(fixture.Ledger(claims), read_only=True)) as db:
         row = db.execute("SELECT admission,report FROM fixture WHERE id=1").fetchone()
-        Require(row is not None, "tangent fixture allowance was interrupted")
+        Require(row is not None, "fixture allowance was interrupted")
         admission_pin, report_pin = row
-        Require((output / ADMISSION).is_file(), "tangent fixture allowance was already charged to another owner")
-        admission = Read(output / ADMISSION, admission_pin)
+        Require((output / fixture.ADMISSION).is_file(), "fixture allowance was already charged to another owner")
+        admission = Read(output / fixture.ADMISSION, admission_pin)
         Require(admission["profile"] == profile and admission["snapshot"] == snapshot
-                and admission["request_sha256"] == request_sha256 and Pin(output / REQUEST) == request_sha256,
-                "tangent fixture allowance was already charged to another request")
-        Require(report_pin is not None, "tangent fixture allowance already charged without sealed completion")
-        result = Read(output / REPORT, report_pin)
-        author = AuthorSeal(output, request_sha256)
-        reopen = ReopenSeal(output, request_sha256, author)
+                and admission["request_sha256"] == request_sha256 and Pin(output / fixture.REQUEST) == request_sha256,
+                "fixture allowance was already charged to another request")
+        Require(report_pin is not None, "fixture allowance already charged without sealed completion")
+        result = Read(output / fixture.REPORT, report_pin)
+        author = fixture.AuthorSeal(output, request_sha256)
+        reopen = fixture.ReopenSeal(output, request_sha256, author)
         expected = {(phase, "complete", sha256(Record(receipt)).hexdigest())
-                    for phase, receipt in zip(PHASES, (author, reopen), strict=True)}
+                    for phase, receipt in zip(fixture.PHASES, (author, reopen), strict=True)}
         Require(result["author"] == author and result["reopen"] == reopen
                 and result["status"] == reopen["status"] and result["reason"] == reopen["reason"]
                 and set(db.execute("SELECT phase,status,receipt FROM phases")) == expected,
-                "sealed tangent fixture completion changed")
+                "sealed fixture completion changed")
     return dict(result, report_sha256=report_pin, replayed=True)
 
 
-def Dispatch(profile, request_path, request_sha256, snapshot, *, live=False):
-    """Inspect eligibility by default. A live call can spend only the frozen allowance."""
+def Dispatch(profile, request_path, request_sha256, snapshot, *, live=False, fixture=None):
+    custom = fixture is not None
+    fixture = sys.modules[__name__] if fixture is None else fixture
     result = dict(status="held", capture_authorized=False, native_acceptance="not_established")
     try:
-        Require(type(live) is bool, "invalid tangent fixture dispatch mode")
+        Require(type(live) is bool, "invalid fixture dispatch mode")
         raw = Canonical(request_path).read_bytes()
-        Require(sha256(raw).hexdigest() == request_sha256, "tangent fixture request pin changed")
-        ValidateRequest(raw)
-        scope = Scope(profile, snapshot)
+        Require(sha256(raw).hexdigest() == request_sha256, "fixture request pin changed")
+        if custom:
+            fixture.CheckPlan(profile, raw)
+        fixture.ValidateRequest(raw)
+        scope = fixture.Scope(profile, snapshot)
         _, _, native, output, claims, revision = scope
-        if Ledger(claims).exists():
-            return Existing(claims, output, profile, snapshot, request_sha256)
-        Require(not any(output.iterdir()), "tangent fixture owner directory is occupied")
+        if fixture.Ledger(claims).exists():
+            return Existing(claims, output, profile, snapshot, request_sha256, fixture=fixture)
+        Require(not any(output.iterdir()), "fixture owner directory is occupied")
+        if custom:
+            fixture.CheckCapacity(profile)
         if not live:
-            return dict(result, status="eligible", budget=1, phases=PHASES, request_sha256=request_sha256)
+            return dict(result, status="eligible", budget=fixture.BUDGET, phases=fixture.PHASES, request_sha256=request_sha256)
 
         def CheckInputs():
-            Check(profile, snapshot, scope)
-            Require(Pin(output / REQUEST) == request_sha256, "tangent fixture owner request changed")
+            fixture.Check(profile, snapshot, scope)
+            Require(Pin(output / fixture.REQUEST) == request_sha256, "fixture owner request changed")
+            if custom:
+                Require(Pin(request_path) == request_sha256 and Pin(output / fixture.ADMISSION)
+                        == sha256(Record(admission)).hexdigest(), "fixture submission or owner admission changed")
 
         with closing(OwnerDb(claims / "Owner.sqlite3")) as owner:
             owner.execute("BEGIN EXCLUSIVE")
-            Check(profile, snapshot, scope)
-            Charge(profile, snapshot, request_sha256, raw, scope)
-            result["allowance_charged"] = 1
-            with closing(OwnerDb(Ledger(claims))) as db:
-                for phase in PHASES:
+            fixture.Check(profile, snapshot, scope)
+            if custom:
+                fixture.BeforeCharge(profile, raw)
+                fixture.Check(profile, snapshot, scope)
+                Require(Pin(request_path) == request_sha256, "fixture submission changed before charge")
+            admission = Charge(profile, snapshot, request_sha256, raw, scope, fixture=fixture)
+            result["allowance_charged"] = fixture.BUDGET
+            with closing(OwnerDb(fixture.Ledger(claims))) as db:
+                for phase in fixture.PHASES:
                     CheckInputs()
                     Require(db.execute("SELECT status FROM phases WHERE phase=?", (phase,)).fetchone() == ("charged",),
-                            "tangent fixture phase does not have a durable charge")
-                    RunSolidPhase(output / REQUEST, output, native, phase, WaitCheck=CheckInputs)
+                            "fixture phase does not have a durable charge")
+                    try:
+                        RunSolidPhase(output / fixture.REQUEST, output, native, phase, WaitCheck=CheckInputs)
+                    except Exception as error:
+                        if custom and phase == fixture.PHASES[0]:
+                            fixture.RefusedBeforeLaunch(db, error, profile, output, claims, admission)
+                        raise
                     CheckInputs()
                     Worktree(ROOT, revision)
-                    author = AuthorSeal(output, request_sha256)
-                    if phase == PHASES[1]:
-                        Require(db.execute("SELECT receipt FROM phases WHERE phase=?", (PHASES[0],)).fetchone()
-                                == (sha256(Record(author)).hexdigest(),), "tangent fixture author seal changed during reopen")
-                    receipt = author if phase == PHASES[0] else ReopenSeal(output, request_sha256, author)
+                    author = fixture.AuthorSeal(output, request_sha256)
+                    if phase == fixture.PHASES[1]:
+                        Require(db.execute("SELECT receipt FROM phases WHERE phase=?", (fixture.PHASES[0],)).fetchone()
+                                == (sha256(Record(author)).hexdigest(),), "fixture author seal changed during reopen")
+                    receipt = author if phase == fixture.PHASES[0] else fixture.ReopenSeal(output, request_sha256, author)
                     with db:
                         db.execute("BEGIN IMMEDIATE")
                         Require(db.execute("UPDATE phases SET status='complete',receipt=? WHERE phase=? AND status='running'",
                                            (sha256(Record(receipt)).hexdigest(), phase)).rowcount == 1,
-                                "tangent fixture phase ran without its charged owner gate")
-                        if phase == PHASES[0]:
-                            db.execute("INSERT INTO phases VALUES (?, 'charged', NULL)", (PHASES[1],))
+                                "fixture phase ran without its charged owner gate")
+                        if phase == fixture.PHASES[0]:
+                            db.execute("INSERT INTO phases VALUES (?, 'charged', NULL)", (fixture.PHASES[1],))
                 result.update(status=receipt["status"], reason=receipt["reason"], author=author, reopen=receipt)
+                CheckInputs()
                 final = Record(result)
-                WriteNew(output / REPORT, final)
+                WriteNew(output / fixture.REPORT, final)
                 report_pin = sha256(final).hexdigest()
                 Require(db.execute("UPDATE fixture SET report=? WHERE id=1 AND report IS NULL", (report_pin,)).rowcount == 1,
-                        "tangent fixture completion conflicted")
+                        "fixture completion conflicted")
         return dict(result, report_sha256=report_pin, replayed=False)
     except ERRORS as error:
         return dict(result, status="held", reason=str(error)[:300])
