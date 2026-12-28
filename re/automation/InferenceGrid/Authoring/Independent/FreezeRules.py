@@ -117,7 +117,7 @@ def ReportExposure(roots, read, custody_reports=None, read_archive=None):
 
 
 # legacy holdout counts never establish an independent baseline on their own
-def FreezeRules(config, store, *, custody=None):
+def TrainingInputs(config, custody):
     config = config.resolve(strict=True)
     pins = {}
     membership = None
@@ -212,18 +212,43 @@ def FreezeRules(config, store, *, custody=None):
         Require(sha256(ReadBytes(Path(path))).hexdigest() == expected, "freeze input changed")
     if membership is not None:
         membership.Finish(settings)
-    exposures = CumulativeTraining(store.db, exposures)
     record = dict(control_exposure_version=2, registry=registry, fields=fields, gate=gate,
                   supervisor=str(supervisor), runner=str(runner),
                   reader=str(reader), reader_revision=worker_config["pins"]["reader"],
                   manifests=manifests, pins=pins, held=held,
-                  exposures={worker: TrainingPin(tokens) for worker, tokens in exposures.items()}, native_acceptance="not_established")
+                  native_acceptance="not_established")
     if custody is not None:
         from TrainingCustodyReplay import PersistTrainingCustody
         PersistTrainingCustody(record, custody)
+    return record, exposures
+
+
+def PreviewTraining(db, record, proposed):
+    Require("training_custody" in record and not record["held"], "incomplete training preview")
+    exposures = CumulativeTraining(db, proposed)
+    existing = added = displaced = 0
+    for worker, tokens in exposures.items():
+        owners = dict(db.execute("SELECT token, owner FROM exposure WHERE worker=?", (worker,)))
+        for token in tokens:
+            if token not in owners:
+                added += 1
+            elif owners[token] == "training":
+                existing += 1
+            else:
+                displaced += 1
+    return dict(status="held", preview=True, baseline=None, workers=len(exposures),
+                existing=existing, added=added, displaced=displaced,
+                training_growth=added + displaced, freeze_committed=False,
+                eligibility="not_assessed", capture_authorized=False, native_acceptance="not_established")
+
+
+def FreezeRules(config, store, *, custody=None):
+    record, proposed = TrainingInputs(config, custody)
+    exposures = CumulativeTraining(store.db, proposed)
+    record["exposures"] = {worker: TrainingPin(tokens) for worker, tokens in exposures.items()}
     baseline = store.Freeze(record, exposures)
     CheckTraining(store.db, record)
-    result = dict(baseline=baseline, rules=registry["rules"], held=held, status="held",
+    result = dict(baseline=baseline, rules=record["registry"]["rules"], held=record["held"], status="held",
                   reason="new disjoint native validation cases required", native_acceptance="not_established")
     if custody is not None:
         result["training_custody"] = record["training_custody"]

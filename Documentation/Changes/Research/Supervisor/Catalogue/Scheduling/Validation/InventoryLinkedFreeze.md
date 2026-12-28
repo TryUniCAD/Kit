@@ -8,6 +8,8 @@ From the independent authoring directory run the following command with absolute
 python -B IndependentRules.py $Store --output $Report freeze $Selection --training-inventory $Inventory --training-inventory-sha256 $InventoryPin --training-baseline $PriorBaseline --training-baseline-sha256 $BaselinePin --training-store-sha256 $StorePin
 ```
 
+To inspect the effect on prior reservations first, append [`--preview-training`](PreviewTraining.md) and choose a report path outside the inventoried directories. A preview never publishes a baseline.
+
 Supply all five options together. Without them the existing freeze interface remains available. The linked route checks schema, integrity, prior worker coverage and training ownership before opening the store for writes. Each training file must be listed and match its digest. Include receipts, reports, referenced archives, checkpoints and enabled controller objects. A replayable catalogue requires replay permission. Use a standalone controller ledger without companion files.
 
 The baseline records file digests, directories, expected absences and exact receipt, report and checkpoint rosters. Verification and refill recheck this evidence. The writable exposure database has its own history checks and is excluded from immutable input pins. [File digests alone miss new entries](../../../../../../Gotchas/Research/Automation/FrozenRosterAdditions.md).
