@@ -4,6 +4,7 @@ from pathlib import Path
 from ObjectMap import ObjectMap
 from Runtime.RunAttempt import RunAttempt
 from Runtime.Scoped.FinishScoped import FinishScoped
+from Runtime.Scoped.SafeCategory import SafeCategory
 from Runtime.Scoped.ReviewFailures import KReviewFailures
 from Runtime.Scoped.ScopedArguments import ScopedArguments
 
@@ -18,13 +19,15 @@ def RunScoped(
         return FinishScoped(Context, "context_bound")
     if len(Prompt.encode()) > int(str(Budget["prompt_limit_bytes"])):
         return FinishScoped(Context, "preflight_mismatch")
+    Category = None
     try:
         Current = ScopedArguments(Runtime, int(str(Budget["run_units"])))
         _ = RunAttempt(Current, Prompt, Timeout, None, Counts)
         Reason = "model_returned"
     except TimeoutError:
-        return FinishScoped(Context, "timeout")
-    except Exception:
+        return FinishScoped(Context, "timeout", "timeout")
+    except Exception as ErrorInfo:
+        Category = SafeCategory(ErrorInfo, Counts)
         Reason = "failed"
     return FinishScoped(
         Context,
@@ -36,4 +39,5 @@ def RunScoped(
             ),
             Reason,
         ),
+        Category,
     )
