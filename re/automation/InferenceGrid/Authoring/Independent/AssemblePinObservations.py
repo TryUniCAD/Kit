@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT
 
 from argparse import ArgumentParser
+from contextlib import ExitStack, contextmanager, suppress
+from ctypes import wintypes
 from hashlib import sha256
 import ctypes
 import json
@@ -21,8 +23,6 @@ sys.path[:0] = [str(AUTHORING / "Independent"), str(AUTHORING), str(AUTOMATION)]
 
 from FrozenReadiness import IsDigest, PathKey, PinMap, Require
 from NativeAcceptance.Records import ReadBytes
-from hashlib import file_digest
-
 
 
 # Check the Windows spelling before any filesystem operation can normalize it.
@@ -55,6 +55,7 @@ def InputIdentity(path):
             and not identity.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT,
             f"expected a standalone regular file: {path}")
     Require(path.resolve(strict=True) == path, f"expected a canonical path: {path}")
+    Require(identity.st_size <= 256 * 1024 * 1024, f"input exceeds 256 MiB: {path}")
     return Stamp(identity)
 
 
@@ -62,19 +63,50 @@ def Stamp(info):
     return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_nlink
 
 
+@contextmanager
+def RetainInput(path, identity):
+    # Keep one kernel handle per input without exhausting the CRT stream table.
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    create = kernel.CreateFileW
+    create.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, wintypes.LPVOID,
+                       wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    create.restype = wintypes.HANDLE
+    close = kernel.CloseHandle
+    close.argtypes = [wintypes.HANDLE]
+    close.restype = wintypes.BOOL
+    # GENERIC_READ, FILE_SHARE_READ, OPEN_EXISTING and FILE_FLAG_OPEN_REPARSE_POINT.
+    handle = create(str(path), 0x80000000, 1, None, 3, 0x00200000, None)
+    if handle == wintypes.HANDLE(-1).value:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        Require(InputIdentity(path) == identity, f"input replaced before retention: {path}")
+        yield
+    finally:
+        if not close(handle):
+            CleanupWarning("CloseHandle", ctypes.WinError(ctypes.get_last_error()))
+
+
 def VerifyFile(path, identity, expected):
-    with path.open("rb") as stream:
+    with path.open("rb", buffering=0) as stream:
         Require(Stamp(os.fstat(stream.fileno())) == identity, f"input replaced before hashing: {path}")
-        actual = file_digest(stream, "sha256").hexdigest()
+        remaining = identity[2]
+        digest = sha256()
+        while remaining:
+            block = stream.read(min(remaining, 1024 * 1024))
+            Require(block, f"input truncated during hashing: {path}")
+            digest.update(block)
+            remaining -= len(block)
+        actual = digest.hexdigest()
         Require(Stamp(os.fstat(stream.fileno())) == identity, f"input changed during hashing: {path}")
     Require(actual == expected, f"SHA-256 differs: {path}")
 
 
 # Verify the caller's independent pin over the same stable bytes that supply the pairs.
-def ReadPinManifest(name, expected):
+def ReadPinManifest(name, expected, handles):
     Require(IsDigest(expected), "invalid manifest SHA-256")
     path = LocalPath(name)
     identity = InputIdentity(path)
+    handles.enter_context(RetainInput(path, identity))
     raw = ReadBytes(path, limit=16 * 1024 * 1024)
     Require(sha256(raw).hexdigest() == expected, "manifest SHA-256 differs")
     try:
@@ -107,11 +139,25 @@ def Publish(path, observations, retained):
         os.link(temporary, path)
     finally:
         if temporary is not None:
-            temporary.unlink(missing_ok=True)
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError as error:
+                CleanupWarning("temporary file removal", error)
+
+
+def CleanupWarning(operation, error):
+    # A cleanup error must not change the result of the exclusive publication.
+    with suppress(OSError, ValueError):
+        print(f"warning: {operation} failed: {error}", file=sys.stderr)
 
 
 # Publish only after every explicit input has passed readiness and byte checks.
 def Assemble(pairs, output_name, manifest=None):
+    with ExitStack() as handles:
+        Collect(pairs, output_name, manifest, handles)
+
+
+def Collect(pairs, output_name, manifest, handles):
     observations = dict(pairs)
     Require(len(observations) == len(pairs), "duplicate observation path")
     PinMap(observations)
@@ -130,6 +176,7 @@ def Assemble(pairs, output_name, manifest=None):
     for path, _ in inputs:
         identity = InputIdentity(path)
         Require(identity[:2] not in identities, f"duplicate observation file: {path}")
+        handles.enter_context(RetainInput(path, identity))
         identities.add(identity[:2])
         retained.append((path, identity))
 
@@ -153,12 +200,13 @@ def Main():
     if sys.platform != "win32" or sys.version_info < (3, 14):
         parser.error("use Windows Python 3.14 or newer")
     try:
-        manifest = None
-        pairs = args.pin
-        if args.pin_manifest is not None:
-            Require(len(args.pin_manifest) == 1, "supply exactly one --pin-manifest")
-            pairs, manifest = ReadPinManifest(*args.pin_manifest[0])
-        Assemble(pairs, args.output, manifest)
+        with ExitStack() as handles:
+            manifest = None
+            pairs = args.pin
+            if args.pin_manifest is not None:
+                Require(len(args.pin_manifest) == 1, "supply exactly one --pin-manifest")
+                pairs, manifest = ReadPinManifest(*args.pin_manifest[0], handles)
+            Assemble(pairs, args.output, manifest)
     except (OSError, ValueError) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
     print(f"Published {len(pairs)} verified pin observation(s).")
