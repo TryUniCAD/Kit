@@ -93,11 +93,14 @@ def registry(folder, budget):
         # a request withdrawn while the registry waits for memory must not start
         asked, away = folder / 'queue/Requests', folder / 'queue/Away'
         asked.rename(away)
-        gone = not R.Wanted(scope, rows)
-        away.rename(asked)
-        assert gone and R.Wanted(scope, rows), 'a withdrawn batch was still wanted'
+        try:
+            unwanted = R.UnwantedExperiments(scope, rows, requests)
+        finally:
+            away.rename(asked)
+        require(unwanted == {name for name, _, _ in rows}, 'a withdrawn batch was still wanted')
+        require(not R.UnwantedExperiments(scope, rows, requests), 'a restored batch was rejected')
         batches.append([row[1] for row in rows])
-        R.Capture(db, scope, rows)
+        R.Capture(db, scope, rows, requests)
     print(json.dumps({'batches': batches, 'charges': db.execute('select count(*) from charge').fetchone()[0]}))
     db.close()
 
