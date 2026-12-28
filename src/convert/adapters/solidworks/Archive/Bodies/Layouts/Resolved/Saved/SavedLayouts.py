@@ -1,6 +1,3 @@
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SketchSchemas import (
-    KSavedSketchSchemas,
-)
 from types import MappingProxyType
 
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.Part.PartLayouts import (
@@ -24,6 +21,9 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.PlaneSour
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.PlaneSourceSchemas import (
     KSavedPlaneSchemas,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedArcLength import (
+    KSavedArcLength,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedAuxFields import (
     KSavedAuxFields,
 )
@@ -33,11 +33,23 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedCurv
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedDimFields import (
     KSavedDimFields,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedPatternFields import (
+    KSavedPatternFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedPickFields import (
     KSavedPickFields,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedRefFields import (
     KSavedRefFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedSlotFields import (
+    KSavedSlotFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SketchSchemas import (
+    KSketchSchemas,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SketchVirtuals import (
+    KSketchVirtuals,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.ThinSchemas import (
     KThinSchemas,
@@ -48,13 +60,16 @@ from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 KSavedLayouts = MappingProxyType(
     {
         **KSavedAnchor,
+        **KSavedArcLength,
         **KSavedAuxFields,
         **KSavedCurves,
         **KSavedDimFields,
+        **KSavedPatternFields,
         **KSavedPickFields,
         **KSavedPlaneFields,
         **KSavedPointDistances,
         **KSavedRefFields,
+        **KSavedSlotFields,
         **KFileRefFields,
         "moExtruThin_c": (
             NativeField("Base", "moExtrusion_c"),
@@ -91,8 +106,8 @@ KSavedLayouts = MappingProxyType(
 # only schema versions measured on this saved source path are admitted
 KSavedSchemas = MappingProxyType(
     {
-        **KSavedSketchSchemas,
         **KThinSchemas,
+        **KSketchSchemas,
         **KSavedPlaneSchemas,
         "moBBoxCenterData_c": (1,),
         "moCStringHandle_c": (1,),
@@ -113,7 +128,6 @@ KSavedSchemas = MappingProxyType(
         "moSketchChain_c": (1,),
         "moSketchExtRef_w": (1,),
         "moSketchRegion_c": (1,),
-        "sgExtEnt_c": (1,),
     }
 )
 
@@ -125,6 +139,7 @@ KSavedAuxTypes = MappingProxyType(
 # saved radial displays and history resolve their own inherited slots
 KSavedVirtuals = MappingProxyType(
     {
+        **KSketchVirtuals,
         ("moDisplayRadialDim_c", 2216): 0,
         ("moDisplayRadialDim_c", 2264): 1,
         ("moDisplayRadialDim_c", 2680): 1,

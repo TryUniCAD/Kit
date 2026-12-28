@@ -4,7 +4,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 
 | Format | Family / wave | Scope ID | Feature | Linked tasks |
 | --- | --- | --- | --- | --- |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | OfflinePartCorpusReplay, Replay20261204, A08-Retry, A08-OwnedAttachRecovery |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry, A08-OwnedAttachRecovery |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:assembly-document | Assembly document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | Unmapped — check current claims |
@@ -135,7 +135,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-block-instance | Sketch block instance | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-text | Sketch text | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-picture | Sketch picture | Unmapped — check current claims |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | PR366, PR314, SwarmSolidworksClosure, A12-ReverseBlindBoss20261127, A12-ColdCliParity20261127, A08c-OwnerTrace |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | B10-MeasuredPartJson, PR366, PR314, SwarmSolidworksClosure, A12-ReverseBlindBoss20261127, A12-ColdCliParity20261127, A08c-OwnerTrace |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:cut-extrude | Cut extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:thin-extrude | Thin extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:surface-extrude | Surface extrude | Unmapped — check current claims |
@@ -199,7 +199,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:keep-body | Keep body | Unmapped — check current claims |
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:save-bodies | Save bodies | Unmapped — check current claims |
 | SOLIDWORKS | Multibody operations / solid | sw:family:bodyboolean:join | Join | Unmapped — check current claims |
-| SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:move-bodies | Move bodies | A08c-MoveBodyDecode, A08c-MoveBody |
+| SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:move-bodies | Move bodies | A08c-MoveBody, A08c-MoveBodyDecode |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:copy-bodies | Copy bodies | Unmapped — check current claims |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:scale | Scale | A08c-ScaleBody |
 | SOLIDWORKS | Body transforms and derivation / solid | sw:family:bodytransform:mirror-body | Mirror body | Unmapped — check current claims |
