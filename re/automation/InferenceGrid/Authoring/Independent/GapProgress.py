@@ -2,6 +2,7 @@
 """One supervisor wake of revision-bound, offline gap work."""
 import argparse
 from collections import Counter
+from contextlib import ExitStack
 from hashlib import sha256
 import json
 import os
@@ -22,16 +23,17 @@ import GapIntake
 
 OFFLINE = frozenset({'retained_controls', 'investigate_reader', 'repair_tool', 'identify_class',
                      'design_decision', 'missing_primitive', 'incomplete_controls', 'irrelevant_contrast',
-                     'retry_infrastructure'})
+                     'retry_infrastructure', 'read_folder_record'})
 # A frozen rule can be evaluated on retained evidence while the capture for the same gap still waits for its owner.
 RULE = 'offline_rule'
 CAPTURE = frozenset({'executable', 'exposure_held'})
+CLAIM_WORKER = 'gap-progress'
 RERUNS = 3
 # The shared ledger refuses more than 10000 jobs.
 KEPT_JOBS = 8000
 
 
-def gap_identity(decision, ranking, experiments, phase=None, worker=None, rule_key=None, rerun=None):
+def gap_identity(decision, ranking, experiments, phase=None, worker=None, rule_key=None, rerun=None, returned=None):
     """Identify work by what it depends on, so an unrelated new part does not repeat finished attempts."""
     recipe = decision.get('recipe')
     result = {'gap': decision['gap'], 'decision': decision['decision'], 'recipe': recipe, 'phase': phase,
@@ -44,6 +46,8 @@ def gap_identity(decision, ranking, experiments, phase=None, worker=None, rule_k
         result['rule_key'] = rule_key
     if rerun:
         result['rerun'] = int(rerun)
+    if returned:
+        result['returned'] = returned
     return result
 
 
@@ -137,7 +141,14 @@ def job_directory(parent, job, *, create=False, fresh=False):
 def worker_pins(cfg):
     """A changed command, script or argument file is different work, even for the same gap."""
     named = [(k, v) for k, v in cfg['workers'].items()] + [((RULE, k), v) for k, v in cfg.get('rule_workers', {}).items()]
-    return {k: digest([GapIntake.fingerprint(v, folders=False), GapIntake.dependencies(v)]) for k, v in named}
+    # Decisions share one command, and reading every retained save takes seconds.
+    known = {command: digest([GapIntake.fingerprint(command, folders=False), GapIntake.dependencies(command)]) for command in {tuple(v) for _, v in named}}
+    pins = {k: known[tuple(v)] for k, v in named}
+    if cfg.get('experiments'):
+        import ExperimentQueue
+        state = ExperimentQueue.signal(cfg)
+        return pins | ({'experiments': state} if state else {})
+    return pins
 
 
 def rule_worker(decision, rules):
@@ -165,7 +176,7 @@ def inputs(config_path):
     required = {'store', 'stop_marker', 'workers'}
     sources = {'intake'} if isinstance(cfg, dict) and 'intake' in cfg else {'selection', 'ranking'}
     if (not isinstance(cfg, dict) or not required | sources <= cfg.keys()
-            or cfg.keys() - required - sources - {'timeout_seconds', 'rule_workers'}):
+            or cfg.keys() - required - sources - {'timeout_seconds', 'rule_workers', 'experiments'}):
         raise ValueError('invalid gap progress configuration')
     given = ('store', 'stop_marker') + (() if 'intake' in cfg else ('selection', 'ranking'))
     if any(not isinstance(cfg[k], str) or not Path(cfg[k]).is_absolute() for k in given):
@@ -228,7 +239,10 @@ def inputs(config_path):
         raise ValueError('selection and ranking lengths differ')
     items = []
     seen = set()
-    repeated = reruns(paths['store'])
+    repeated, returned = reruns(paths['store']), {}
+    if cfg.get('experiments'):
+        import ExperimentQueue
+        returned = ExperimentQueue.returned(cfg)
     for index, (decision, gap) in enumerate(zip(decisions, ranked, strict=True)):
         sources = decision['sources']
         if (decision.get('capture_authorized') is not False or decision['gap'] != gap['gap']
@@ -248,14 +262,20 @@ def inputs(config_path):
         for phase, kind, following, worker in phases:
             basis = gap_identity(decision, ranking, selection.get('experiments'), phase, worker, rule_key)
             base = digest(basis)
+            saves, pinned = returned.get(base, (None, None))
+            if pinned:
+                # The worker pin covers the configured rosters only, so the returned one is named here, with the state of its saves.
+                pinned = digest([pinned, GapIntake.retained(rules[rule_key] if phase else workers[decision['decision']], Path(saves))])
+                basis = gap_identity(decision, ranking, selection.get('experiments'), phase, worker, rule_key, returned=pinned)
+                base = digest(basis)
             if repeated.get(base):
-                basis = gap_identity(decision, ranking, selection.get('experiments'), phase, worker, rule_key, repeated[base])
+                basis = gap_identity(decision, ranking, selection.get('experiments'), phase, worker, rule_key, repeated[base], pinned)
             identity = digest(basis)
             if identity in seen:
                 raise ValueError('duplicate gap identity')
             seen.add(identity)
             items.append({'id': 'gap-' + identity, 'base': base, 'rank': index, 'gap': decision['gap'], 'recipe': decision.get('recipe'),
-                          'decision': kind, 'next': following, 'snapshot': snapshot, 'identity': basis,
+                          'decision': kind, 'next': following, 'snapshot': snapshot, 'identity': basis, 'returned': saves,
                           'pins': {**reviewed, 'ranking_sha256': ranking_hash, 'selection_sha256': selection_hash, 'reader_revision': revision}})
     pin = {**reviewed, 'selection': selection_hash, 'ranking': ranking_hash,
            'config': hash_file(config_path), 'reader_revision': revision}
@@ -304,12 +324,31 @@ def repeats(ledger, item):
     return row[0] if row else 0
 
 
-def repeat_changed(ledger, items):
+CHANGED_INPUTS = 'selection, ranking, reader or settings changed during the attempt'
+
+
+def stale_reader(ledger, item, row):
+    if (item['decision'] != 'investigate_reader' or row['state'] != 'waiting_evidence'
+            or row['reason'] != 'result invalidated: ' + CHANGED_INPUTS):
+        return False
+    session = ledger.db.execute('SELECT phase, pin, result FROM gap_sessions WHERE job=?', (item['id'],)).fetchone()
+    if not session or session['phase'] not in ('settled', 'published') or not session['result']:
+        return False
+    old = json.loads(session['pin'])
+    expected = dict(job=item['id'], outcome='waiting_evidence', reason=row['reason'], evidence=[])
+    if json.loads(session['result']) != expected or old.get('reader_revision') != item['pins']['reader_revision']:
+        return False
+    return any(old[key] != item['pins'][key + '_sha256'] for key in ('selection', 'ranking'))
+
+
+def repeat_changed(ledger, items, workers):
     """Give a finished attempt a new, bounded one when the evidence it relied on has changed since."""
     changed = False
     for item in items:
-        row = ledger.db.execute("SELECT * FROM jobs WHERE id=? AND state='completed'", (item['id'],)).fetchone()
-        if row is None or repeats(ledger, item) >= RERUNS or intact(ledger, row):
+        row = ledger.db.execute("SELECT * FROM jobs WHERE id=?", (item['id'],)).fetchone()
+        if row is None or repeats(ledger, item) >= RERUNS:
+            continue
+        if not (item["decision"] in workers and stale_reader(ledger, item, row)) and (row['state'] != 'completed' or intact(ledger, row)):
             continue
         ledger.db.execute('INSERT INTO gap_reruns VALUES (?,1,1) ON CONFLICT(base) DO UPDATE SET count=count+1,repeats=repeats+1', (item['base'],))
         changed = True
@@ -372,16 +411,21 @@ def checkpoint(folder, stage):
             time.sleep(.05)
 
 
-def settle(ledger, session, pin):
+def settle(ledger, session, pin, custody, reader=None):
+    custody_error = None
     result = json.loads(session['result']) if session['result'] else None
     if result is not None:
         try:
             if json.loads(session['pin']) != pin:
-                raise ValueError('selection, ranking, reader or settings changed during the attempt')
+                raise ValueError(CHANGED_INPUTS)
             ledger.verify_object(pin['selection'])
             ledger.verify_object(pin['ranking'])
             verify_result(result, session['job'])
+            if GapIntake.ROSTER_PIN in pin:
+                custody.enter_context(GapIntake.reviewed_custody(reader, pin))
         except (ValueError, OSError, TypeError, KeyError) as error:
+            if isinstance(error, GapIntake.IntakeHeld):
+                custody_error = str(error)
             result = {'job': session['job'], 'outcome': 'waiting_evidence',
                       'reason': 'result invalidated: ' + str(error)[:1900], 'evidence': []}
     else:
@@ -393,10 +437,29 @@ def settle(ledger, session, pin):
         ledger.refresh()
     ledger.db.execute("UPDATE gap_sessions SET phase='settled',result=?,token='' WHERE job=?",
                       (canonical(result), session['job']))
+    return custody_error
 
 
-def recover(store, pin):
-    with Ledger(store) as ledger:
+def recover_claims_without_sessions(ledger):
+    rows = ledger.db.execute("""
+        SELECT j.* FROM jobs j
+        JOIN gap_items item ON item.id=j.id
+        LEFT JOIN gap_sessions session ON session.job=j.id
+        WHERE j.state='running' AND j.worker=? AND j.active_attempt IS NOT NULL
+          AND j.kind='gap.' || substr(j.id, 5, 32) || '.' || item.decision
+          AND session.job IS NULL
+        """, (CLAIM_WORKER,)).fetchall()
+    for row in rows:
+        reason = 'interrupted before the gap session was recorded; inspect the attempt before retry'
+        receipt = ledger.revoke(row, 'waiting_evidence')
+        ledger.db.execute("UPDATE jobs SET state='waiting_evidence',parked=1,receipt=?,result=NULL,reason=? WHERE id=?",
+                          (receipt, reason, row['id']))
+        ledger.enqueue_children(row['id'])
+        ledger.event(row['id'], 'gap_claim_recovered', {'reason': reason, 'receipt': receipt})
+
+
+def recover(store, pin, reader=None):
+    with ExitStack() as custody, Ledger(store) as ledger:
         rows = ledger.db.execute("SELECT * FROM gap_sessions WHERE phase<>'published'").fetchall()
         for session in rows:
             if session['phase'] != 'settled':
@@ -410,7 +473,8 @@ def recover(store, pin):
                             raise OSError('orphan worker could not be stopped')
                     elif sys.platform != 'win32' and group_running(pid):
                         raise OSError('orphan group remains but its leader identity cannot be verified')
-                settle(ledger, session, pin)
+                settle(ledger, session, pin, custody, reader)
+        recover_claims_without_sessions(ledger)
     return None
 
 
@@ -441,7 +505,7 @@ def status(store, items, workers, stop_marker, busy=None):
             if row and row['state'] == 'queued' and why:
                 state = 'waiting_configuration'
             counts[item['decision']] += 1
-            entry = dict({k: v for k, v in item.items() if k not in ('identity', 'pins', 'base')},
+            entry = dict({k: v for k, v in item.items() if k not in ('identity', 'pins', 'base', 'returned')},
                          state=state, attempts=row['attempts'] if row else 0)
             attempt_dir = job_directory(Path(store) / 'gap-attempts', item['id'])
             entry['evidence_paths'] = [str(p) for p in (attempt_dir / 'worker.log', attempt_dir / 'result.json') if p.is_file()]
@@ -466,6 +530,13 @@ def status(store, items, workers, stop_marker, busy=None):
                     else:
                         entry['reason'] = f'completed evidence changed again after {RERUNS} repeats; inspect what changes it'
                     blocked.append(entry)
+            elif row and item['decision'] in workers and stale_reader(ledger, item, row):
+                if repeats(ledger, item) < RERUNS:
+                    entry['reason'] = 'ranking changed during reader investigation; the next wake retries it'
+                    repeat = repeat or entry
+                else:
+                    entry['reason'] = f'input changes exhausted {RERUNS} repeats; inspect the ranking'
+                blocked.append(entry)
             elif why:
                 entry['reason'] = why
                 blocked.append(entry)
@@ -528,7 +599,7 @@ def wake(config_path, checkpoint_dir=None):
                     return publish(store, items, raw['workers'], marker, busy)
             else:
                 # Settle an interrupted attempt against the batch it used before a new batch replaces it.
-                busy = prepare(store, paths, items, pin)
+                busy = prepare(store, paths, items, pin, cfg)
                 if busy:
                     return publish(store, items, cfg['workers'], marker, busy)
             if marker.exists():
@@ -555,23 +626,52 @@ def wake(config_path, checkpoint_dir=None):
         raise ValueError(str(error)) from error
 
 
-def prepare(store, paths, items, pin):
+def experiment(config_path, checkpoint_dir=None):
+    """One wake, with verified captures given to their gap before it and new requests written after it."""
+    cfg = read(config_path)
+    if not isinstance(cfg, dict) or not cfg.get('experiments'):
+        return wake(config_path, checkpoint_dir)
+    import ExperimentQueue
+    chosen = ExperimentQueue.settings(cfg)
+    if chosen is None or Path(cfg['stop_marker']).exists():
+        return wake(config_path, checkpoint_dir)
+    with GapIntake.owner(Path(chosen['queue'])):
+        fault, outcomes = None, None
+        try:
+            outcomes = ExperimentQueue.collect(cfg)
+        except (OSError, ValueError) as error:
+            fault = error
+        report = wake(config_path, checkpoint_dir)
+        if fault is None and not report['running'] and not Path(cfg['stop_marker']).exists():
+            try:
+                ExperimentQueue.advance(config_path, report, outcomes, checkpoint_dir and (lambda stage: checkpoint(checkpoint_dir, stage)))
+            except EmptyIntake:
+                pass
+            except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+                fault = error
+    # Other gaps go on. Once they are done, the failed wake makes the supervisor try again.
+    if fault is not None and not report['next_action']:
+        raise ValueError('experiment queue: ' + str(fault)) from fault
+    return report
+
+
+def prepare(store, paths, items, pin, cfg):
     with Ledger(store, create=True, max_running=1) as ledger:
         for name in ('selection', 'ranking'):
             if ledger.objects.put_file(paths[name]) != pin[name]:
                 raise ValueError(name + ' changed during import')
         initialize(ledger, items)
-    return recover(store, pin)
+    return recover(store, pin, cfg.get('intake', {}).get('reader'))
 
 
 def advance(config_path, checkpoint_dir=None):
     cfg, paths, items, pin, config_path = inputs(config_path)
     store = paths['store']
-    busy = prepare(store, paths, items, pin)
+    busy = prepare(store, paths, items, pin, cfg)
     if busy or paths['stop_marker'].exists():
         return publish(store, items, cfg['workers'], paths['stop_marker'], busy)
     with Ledger(store) as ledger:
-        changed = repeat_changed(ledger, items)
+        changed = repeat_changed(ledger, items, cfg["workers"])
     if changed:
         items = inputs(config_path)[2]
         with Ledger(store) as ledger:
@@ -594,8 +694,8 @@ def advance(config_path, checkpoint_dir=None):
             if chosen is None:
                 claim = None
             else:
-                ledger.pool('gap-progress', [chosen['kind']])
-                claim = ledger.claim('gap-progress', 'gap-progress')
+                ledger.pool(CLAIM_WORKER, [chosen['kind']])
+                claim = ledger.claim(CLAIM_WORKER, CLAIM_WORKER)
                 if claim['job'] is None:
                     busy = {'condition': 'controller: ' + claim['reason'],
                             'resume': 'wake after controller capacity or job prerequisites change'}
@@ -620,6 +720,7 @@ def advance(config_path, checkpoint_dir=None):
     from Artifacts import Artifacts
     objects = Artifacts(store)
     env = dict(os.environ, PYTHONUTF8='1', GAP_JOB=job, GAP_COMMAND=json.dumps(argv), GAP_INDEX=str(item['rank']), GAP_PHASE=item['identity']['phase'] or '', GAP_WORKER=item['identity']['worker'] or '', GAP_RULE_KEY=rule_key or '', GAP_RERUN=str(item['identity'].get('rerun') or ''),
+               GAP_RETURNED=item['returned'] or '', GAP_RETURNED_PIN=item['identity'].get('returned') or '',
                GAP_SELECTION=str(objects.path(pin['selection'])), GAP_RANKING=str(objects.path(pin['ranking'])),
                GAP_RESULT=str(result_path))
     env.pop('GAP_REVIEWED_RULES', None)
@@ -688,18 +789,23 @@ def advance(config_path, checkpoint_dir=None):
     try:
         current_cfg, current_paths, current_items, current, _ = inputs(config_path)
     except EmptyIntake:
-        with Ledger(store) as ledger:
+        with ExitStack() as custody, Ledger(store) as ledger:
             session = ledger.db.execute('SELECT * FROM gap_sessions WHERE job=?', (job,)).fetchone()
-            settle(ledger, session, {})
+            settle(ledger, session, {}, custody)
         raise
-    with Ledger(store) as ledger:
+    if GapIntake.ROSTER_PIN in current:
+        checkpoint(checkpoint_dir, 'reviewed-settlement')
+    with ExitStack() as custody, Ledger(store) as ledger:
         session = ledger.db.execute('SELECT * FROM gap_sessions WHERE job=?', (job,)).fetchone()
-        settle(ledger, session, current)
+        custody_error = settle(ledger, session, current, custody, current_cfg.get('intake', {}).get('reader'))
         if current_paths['store'] == store:
             initialize(ledger, current_items)
     checkpoint(checkpoint_dir, 'settlement')
     if current_paths['store'] != store:
         raise ValueError('controller store changed during the attempt; inspect the previous store')
+    if custody_error is not None:
+        return publish(store, [], current_cfg['workers'], current_paths['stop_marker'],
+                       {'condition': 'result invalidated: ' + custody_error, 'resume': 'wake again'})
     return publish(store, current_items, current_cfg['workers'], current_paths['stop_marker'])
 
 
@@ -711,7 +817,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == 'wake':
-            report = wake(args.config, args.checkpoint_dir)
+            report = experiment(args.config, args.checkpoint_dir)
         else:
             why = None
             try:

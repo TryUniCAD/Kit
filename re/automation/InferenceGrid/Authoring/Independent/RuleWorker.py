@@ -85,6 +85,33 @@ def evidence_for(record, directory, runner, chain_report):
     return [{'path': path, 'sha256': value} for path, value in sorted(pins.items())]
 
 
+def select_originals(source, usable_sources, parts):
+    rows = {pin: {'source_sha256': pin, 'status': 'unavailable'} for pin in sorted(set(usable_sources))}
+    originals = {}
+    candidates = ((None, source),) if source else (
+        (pin, Path(path)) for pin in rows for path in parts[pin]['paths']
+    )
+    for expected, path in candidates:
+        if len(originals) == SOURCES:
+            break
+        try:
+            if not path.is_file() or path.is_symlink():
+                continue
+            pin = Hash(path)
+            if pin in rows and (expected is None or pin == expected) and pin not in originals:
+                originals[pin] = path.resolve(strict=True)
+        except OSError:
+            continue
+    for pin, row in rows.items():
+        if pin in originals:
+            row.update(status='selected', source=str(originals[pin]))
+        elif source:
+            row['status'] = 'outside_explicit_scope'
+        elif len(originals) == SOURCES:
+            row['status'] = 'not_selected'
+    return originals, rows
+
+
 def execute(args, job, index, selection_path, ranking_path):
     selection_raw, ranking_raw = selection_path.read_bytes(), ranking_path.read_bytes()
     selection, ranking = json.loads(selection_raw), json.loads(ranking_raw)
@@ -111,12 +138,7 @@ def execute(args, job, index, selection_path, ranking_path):
         require(len(matches) == 1, 'no unique frozen rule is configured for this gap')
         chosen, = matches
     require(revision == args.reader_revision, 'reader revision differs from ranking')
-    candidates = [args.source] if args.source else [Path(p) for pin in sorted(decision['usable_sources'])
-                                                    for p in ranking['parts'][pin]['paths']]
-    originals = {}
-    for p in candidates:
-        if len(originals) < SOURCES and p.is_file() and not p.is_symlink() and (pin := Hash(p)) in decision['usable_sources'] and pin not in originals:
-            originals[pin] = p.resolve()
+    originals, rows = select_originals(args.source, decision['usable_sources'], ranking['parts'])
     require(originals, 'no unchanged original source of the selected gap is available')
     CheckedReader(reader)
     output = job_directory(args.output, job, create=True, fresh=True)
@@ -151,20 +173,33 @@ def execute(args, job, index, selection_path, ranking_path):
         detail = '; '.join(verdict.get('reasons', [])) or chain['lookup'].get('reason', 'lookup refused')
         return 'waiting_evidence', 'The independent rule gate or lookup held the candidate: ' + detail[:1200] + '. ' + LIMIT, [{'path': str(chain_path), 'sha256': Hash(chain_path)}]
     evidence = common_evidence(args, record, frozen, runner, chain, chain_path)
-    # A rule may refuse one original for a reason another does not share, so the next one is tried before the gap is held.
-    refused = []
+    selection_scope = 'explicit_source' if args.source else 'ranked_usable_sources'
     for source_hash, source in originals.items():
+        row = rows[source_hash]
+        found = []
+        folder = output / source_hash[:16]
         try:
-            closed, found = attempt(args, output / source_hash[:16], source, source_hash, record, chain, decision['gap'], reader)
-        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
-            refused.append(source_hash[:16] + ': ' + (str(exc)[:300] or type(exc).__name__))
-            continue
-        require(selection_path.read_bytes() == selection_raw and ranking_path.read_bytes() == ranking_raw, 'inputs changed during attempt')
-        CheckedReader(reader)
-        return ('completed', f'Rule validated at disclosed_disjoint level; replay on original {source_hash[:16]} closed the selected gap there '
-                f'({closed} in total). The gap has {len(decision["sources"])} sources; the others were not replayed. ' + LIMIT, evidence + found)
-    return ('waiting_evidence', f'Rule validated at disclosed_disjoint level; no replay closed the selected gap on {len(refused)} of '
-            f'{len(decision["usable_sources"])} usable originals: ' + '; '.join(refused)[:1400] + '. ' + LIMIT, evidence)
+            closed = attempt(args, folder, source, source_hash, record, chain, reader, found)
+            row.update(status='closed' if decision['gap'] in closed else 'open', closed_gaps=closed)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as exc:
+            row.update(status='held', reason=str(exc)[:400] or type(exc).__name__)
+        row['evidence'] = found
+        evidence.extend(found)
+
+    report_path = output / 'OriginalReplays.json'
+    save(report_path, {'schema_version': 1, 'gap': decision['gap'], 'reader_revision': revision,
+                       'knowledge_sha256': chain['knowledge_sha256'], 'scope': selection_scope,
+                       'source_limit': SOURCES, 'ranked_sources': sorted(set(decision['sources'])),
+                       'originals': list(rows.values())})
+    evidence.append(pinned(report_path))
+    require(selection_path.read_bytes() == selection_raw and ranking_path.read_bytes() == ranking_raw, 'inputs changed during attempt')
+    CheckedReader(reader)
+    closed_count = sum(row['status'] == 'closed' for row in rows.values())
+    outcome = 'completed' if closed_count == len(rows) else 'waiting_evidence'
+    reason = (f'Rule validated at disclosed_disjoint level. Replay closed the selected gap on {closed_count} of '
+              f'{len(rows)} ranked usable originals ({len(originals)} attempted, {len(set(decision["sources"]))} ranked sources). '
+              'See OriginalReplays.json for per-source scope and outcomes. ' + LIMIT)
+    return outcome, reason, evidence
 
 
 def common_evidence(args, record, frozen, runner, chain, chain_path):
@@ -207,14 +242,18 @@ def reviewed_reread(output, originals, reader, reviewed_pin):
     return 'waiting_evidence', reason, evidence
 
 
-def attempt(args, folder, source, source_hash, record, chain, gap, reader):
+def attempt(args, folder, source, source_hash, record, chain, reader, evidence):
     """Reread one original strictly and let the configured command apply the rule to that read."""
     require(args.replay_argv is not None, 'no replay command is configured, so the rule was not applied')
+    require(Hash(source) == source_hash, 'original changed before replay')
     folder.mkdir()
     reread = Run([source], folder, reader)
+    evidence.append(pinned(folder / 'Output' / 'Documents.json'))
     require(not reread['holds'] and len(reread['documents']) == 1, 'original strict reread held')
     document = reread['documents'][str(source)]
     require(document['strict'] is True and not document['errors'] and document['revision'] == args.reader_revision, 'original reread was not strict')
+    read_folder = folder / 'Output' / document['directory']
+    evidence.extend(pinned(path) for path in (read_folder / 'document.json', read_folder / 'receipt.json'))
     config = args.replay_argv.resolve(strict=True)
     raw = config.read_bytes()
     argv = json.loads(raw)
@@ -225,6 +264,8 @@ def attempt(args, folder, source, source_hash, record, chain, gap, reader):
                GAP_REPLAY_KNOWLEDGE_SHA256=chain['knowledge_sha256'], GAP_REPLAY_STORE=str(args.rule_store), GAP_REPLAY_RESULT=str(receipt),
                GAP_REPLAY_READ=str(folder / 'Output'), GAP_REPLAY_READER_ROOT=str(args.reader_root), GAP_REPLAY_READER_REVISION=args.reader_revision)
     run = subprocess.run(argv, cwd=ROOT, env=env, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if receipt.is_file() and not receipt.is_symlink():
+        evidence.append(pinned(receipt))
     require(run.returncode == 0, 'exit ' + str(run.returncode) + ': ' + (run.stderr or run.stdout)[-900:])
     result = json.loads(receipt.read_bytes())
     require(result.get('status') == 'applied' and result.get('source_sha256') == source_hash and
@@ -235,19 +276,20 @@ def attempt(args, folder, source, source_hash, record, chain, gap, reader):
         require(isinstance(ref, dict) and set(ref) == {'path', 'sha256'} and Path(ref['path']).is_absolute() and
                 Hash(Path(ref['path'])) == ref['sha256'], 'replay evidence missing or changed')
     closed = result.get('closed')
-    require(isinstance(closed, list) and gap in closed, f'the rule applied but the selected gap stays open; it closed {len(closed or [])} gaps')
+    require(isinstance(closed, list) and all(isinstance(item, str) for item in closed), 'replay closure list is invalid')
     require(config.read_bytes() == raw and Hash(source) == source_hash, 'replay inputs changed')
-    read_folder = folder / 'Output' / document['directory']
-    paths = [source, folder / 'Output' / 'Documents.json', read_folder / 'document.json', read_folder / 'receipt.json', config, receipt,
-             *(Path(a) for a in argv[1:] if Path(a).is_absolute() and Path(a).is_file())]
-    return len(closed), references + [pinned(path) for path in paths]
+    evidence.extend(references)
+    evidence.extend([{'path': str(source), 'sha256': source_hash},
+                     {'path': str(config), 'sha256': hashlib.sha256(raw).hexdigest()}])
+    evidence.extend(pinned(Path(arg)) for arg in argv[1:] if Path(arg).is_absolute() and Path(arg).is_file())
+    return closed
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--reader-root', type=Path, required=True)
     parser.add_argument('--reader-revision', required=True)
-    parser.add_argument('--source', type=Path, help='original part; default is the first usable source of the gap')
+    parser.add_argument('--source', type=Path, help='limit replay to this original; default tries up to five ranked usable originals')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--rule-store', type=Path, required=True)
     parser.add_argument('--replay-argv', type=Path, help='JSON argv for a trusted rule replay command')
