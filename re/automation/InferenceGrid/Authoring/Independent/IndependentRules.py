@@ -7,7 +7,8 @@
 # to you under it immediately and permanently.
 
 from argparse import ArgumentParser, Namespace
-from contextlib import closing
+from contextlib import closing, redirect_stderr
+from io import StringIO
 import json
 import os
 import tempfile
@@ -25,6 +26,8 @@ def Main():
     commands = parser.add_subparsers(dest="command", required=True)
     freeze = commands.add_parser("freeze", allow_abbrev=False)
     freeze.add_argument("config", type=Path)
+    freeze.add_argument("--preview-training", action="store_true",
+                        help="report proposed training ownership changes on a verified standalone copy")
     freeze.add_argument("--training-inventory", help="custodian training-only inventory on a private store copy")
     freeze.add_argument("--training-inventory-sha256", help="independently retained inventory digest")
     freeze.add_argument("--training-baseline", type=Path, help="independently retained prior baseline JSON")
@@ -48,6 +51,11 @@ def Main():
                            help="independently retained digest of the exact observation file bytes, required in owner mode")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    preview = args.command == "freeze" and args.preview_training
+    if preview and args.training_inventory is None:
+        parser.error("preview requires all training custody and independent history options")
+    if preview and args.output.resolve().is_relative_to(args.store.resolve()):
+        parser.error("write the preview report outside the input store")
     if args.command == "freeze" and ((args.training_inventory is None) !=
                                      (args.training_inventory_sha256 is None)):
         parser.error("provide both training inventory options")
@@ -118,11 +126,25 @@ def Main():
                                 "SELECT DISTINCT worker FROM exposure WHERE owner='training'")}
                             if active != workers or not retained <= active:
                                 raise ValueError("training history continuity is unverified for the custody roster")
+                        if preview:
+                            from FreezeRules import PreviewTraining, TrainingInputs
+
+                            protected = custody["directories"] | custody["report_roots"] | set(custody["checkouts"])
+                            destination = output.resolve()
+                            if destination in custody["absent"] or any(root in destination.parents for root in protected):
+                                raise ValueError("preview output would alter custody")
+                            with redirect_stderr(StringIO()):
+                                record, proposed = TrainingInputs(args.config, custody)
+                            with pinned_snapshot(database, file_pin, monotonic() + 30) as checked:
+                                result = PreviewTraining(checked, record, proposed)
                     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, RecursionError, TimeoutError) as error:
+                        if preview:
+                            parser.exit(1, "training preview refused: inventory or history could not be verified\n")
                         parser.exit(1, f"training custody precheck refused: {error}\n")
-                with closing(ExposureStore(database)) as store:
-                    result = (FreezeRules(args.config, store, custody=custody) if args.command == "freeze" else
-                              VerifyRules(store, args.baseline, args.snapshot, store_dir))
+                if not preview:
+                    with closing(ExposureStore(database)) as store:
+                        result = (FreezeRules(args.config, store, custody=custody) if args.command == "freeze" else
+                                  VerifyRules(store, args.baseline, args.snapshot, store_dir))
             with os.fdopen(fd, "w", encoding="utf-8") as target:
                 fd = None
                 json.dump(result, target, indent=2, sort_keys=True, allow_nan=False)
