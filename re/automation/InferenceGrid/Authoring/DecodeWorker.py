@@ -10,7 +10,9 @@ from argparse import ArgumentParser
 from hashlib import sha256
 from json import dumps
 from pathlib import Path
+from os import getpid
 from sys import path
+from time import monotonic_ns
 
 path[:0] = [
     str(Path(__file__).resolve().parents[2]),
@@ -76,6 +78,7 @@ def RunDecode(SessionPath, ResultPath=None):
         NativeEvidence = ReadNativeEvidence(SessionPath, PacketValue, Sources)
         Cache = DecodeCache(Path(__file__).resolve().parents[4], Recovery)
         RecordsValue, Artifacts = [], {}
+        Started = monotonic_ns()
         for IndexValue, (NameValue, Content) in enumerate(sorted(Sources.items())):
             if parts is not None or NameValue.lower().endswith((".sldasm", ".slddrw")):
                 ReportValue, Neutral = DecodeCapture(
@@ -97,7 +100,8 @@ def RunDecode(SessionPath, ResultPath=None):
                 RawValue = Neutral.encode("utf-8")
                 Role = (
                     "neutral"
-                    if ReportValue.get("portable_complete") is True
+                    if ReportValue["status"] == "read"
+                    and ReportValue.get("portable_complete") is True
                     else "research.partial-neutral"
                 )
                 if Role == "research.partial-neutral":
@@ -145,6 +149,11 @@ def RunDecode(SessionPath, ResultPath=None):
                     "samples": RecordsValue,
                     **({"edit_differentials": differentials} if pool else {}),
                     "execution": Execution,
+                    "decoder_execution": {
+                        "pid": getpid(),
+                        "started_monotonic_ns": Started,
+                        "finished_monotonic_ns": monotonic_ns(),
+                    },
                     "portable_complete": False,
                     "failure_cache": Cache.stats,
                 },
