@@ -36,7 +36,7 @@ def ProjectMirror(
 ) -> CadDocument:
     CheckMirrTypes(Model)
     Context, Feature = SelectMirror(Graph)
-    Rectangle, Shape = ReadMoveSketch(Graph, Context)
+    Rectangle, Shape = ReadMoveSketch(Graph, Context, "Mirror")
     AttributeNodes, Attributes = ReadMoveAttrs(Graph)
     CheckMirrBase(Model, Graph, Context, Feature, Rectangle, AttributeNodes)
     Proof = ReadMirrGraph(Graph, Context, Feature, Rectangle)
