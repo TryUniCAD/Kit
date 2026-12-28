@@ -1339,9 +1339,11 @@
       "headSha": "2db6a17ab3edbc61e54c760e886507f0d710a706",
       "baseBranch": "main",
       "baseSha": "1619f00bf532caad262d1557bd69281179e5c497",
-      "state": "closed",
+      "state": "merged",
       "isDraft": false,
-      "observedOn": "2026-12-04",
+      "observedOn": "2026-12-28",
+      "mergedAt": "2026-11-27T13:32:02Z",
+      "mergeCommit": "b48f5b98a135883905558f85b3d29efa2e3c4187",
       "updatedAt": "2026-11-27T13:32:04Z",
       "ObservedOn": "2026-11-29",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/375"

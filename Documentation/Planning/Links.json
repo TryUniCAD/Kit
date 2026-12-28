@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-28",
-  "MainRevision": "d8feb8edf3b923258895c010bc3280dd974adf25",
+  "MainRevision": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:document:part-document",
@@ -1198,6 +1198,21 @@
   ],
   "Schedules": [],
   "ExtraTasks": [
+    {
+      "Id": "B01-FormatVerification",
+      "Name": "Check installed format reports against public discovery and the support matrix",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex mcp:launch:524f92c391bbb5572ce935c5c7d9bfc2700e2202ff71d90def6c46e702c1792a",
+      "Runner": "OpenAI",
+      "ParentTask": "B01",
+      "Dependencies": [],
+      "Source": "Documentation/Maintenance/ConversionBacklog.md#b01-formatverification",
+      "Area": "SDK",
+      "Branch": "feat/b01-adapter-report-20261228-74314c",
+      "Exit": "Installed reports agree with registry identifiers, aliases, extensions and directions. Preserve all nine families and route limits.",
+      "Blocker": "Project synchronization needs project scope"
+    },
     {
       "Id": "B10-MeasuredPartJson",
       "Name": "Measured SOLIDWORKS part interchange through Kit JSON",

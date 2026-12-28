@@ -828,11 +828,26 @@ The existing child claim is retained while the Planning register remains a separ
 Codex owns `feat/project-next-steps-20261127`, based on main `1619f00bf532caad262d1557bd69281179e5c497`.
 Scope: the [project-wide support matrix](../Reference/Operations/SupportMatrix.md), reusing existing catalogues and acceptance records.
 Dependencies: current public contracts, production source, automation ownership and PR #368's separately owned SOLIDWORKS census.
-Delivery: [PR #375](https://github.com/TryUniCAD/Kit/pull/375).
-The scoped snapshot is published for checking; unresolved version/type choices remain follow-up work.
+The [snapshot PR #375](https://github.com/TryUniCAD/Kit/pull/375) merged at `b48f5b98a135883905558f85b3d29efa2e3c4187`.
+Unresolved version and file type choices remain open.
 Exit: every roadmap family and directional route has an explicit status, source evidence or named gap, plus current-head CI and configured approval.
 Unresolved vendor-version promises remain open; B12 acceptance and native conversion work are not completed by this register.
 See the [change entry](../Changes/Planning/SupportMatrix.md).
+
+## B01-FormatVerification
+
+Status is active. `jdharcourt` owns this offline check on `feat/b01-adapter-report-20261228-74314c` from main `7034e58a5500b78d31d88c7cb1ba30f018397d9e`.
+The runner is OpenAI. The agent is T3 Code Codex session `mcp:launch:524f92c391bbb5572ce935c5c7d9bfc2700e2202ff71d90def6c46e702c1792a`.
+The 2026-12-28 assignment permits immediate work. No dated window or native resource is required.
+The check depends on the [support matrix](../Reference/Operations/SupportMatrix.md), public registry and [installed format command](https://github.com/TryUniCAD/Kit/pull/376).
+The delivery PR is pending.
+
+The exit requires agreement on identifiers, aliases, extensions and directions across the matrix, public discovery and installed CLI reports.
+The complete suite must include the process check. Keep read-only aliases and all nine families' route limits explicit.
+B01 version commitments and B12 acceptance remain open. No capture, decoding, semantics, writing or native qualification changes.
+
+[Project synchronization](https://github.com/orgs/TryUniCAD/projects/1) awaits the missing project scope. No remote project update succeeded.
+Live ownership, In Progress status, Assignees, Agent, Runner, branch, delivery and evidence need synchronization and readback.
 
 ## B10-FormatDiscovery: focused CLI format lookup
 

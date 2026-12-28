@@ -44,9 +44,14 @@ kit formats solidworks.sldasm
 kit formats solidworks.sldasm --json
 ```
 
-The alias selects the SOLIDWORKS entry, whose primary identifier is `solidworks.sldprt`.
-Check `write_extensions` and `write_aliases` when they differ from the reader fields.
-The assembly alias does not enable assembly writing.
+Without a selection, `read` and `write` describe each primary identifier.
+With a selection, the flags apply to the exact identifier or alias you requested.
+The assembly query returns `solidworks.sldprt` as the primary identifier, with `read` true and `write` false.
+The adapter still lists `.sldprt` under `write_extensions` because it has a bounded part writer.
+The empty `write_aliases` list excludes assembly output.
+
+The [support matrix](../Reference/Operations/SupportMatrix.md#registered-readers-and-writers) lists the aliases and extensions for each direction.
+When both directions share the same lists, JSON omits the separate writer fields.
 Text output includes aliases and a reminder that registration does not qualify a conversion.
 JSON output retains its list shape, containing one entry for a matching selection.
 An unknown identifier exits with status `1` and directs you to `kit formats`.
