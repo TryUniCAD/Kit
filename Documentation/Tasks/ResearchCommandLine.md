@@ -100,6 +100,10 @@ The CLI refuses conversion of those marked documents, including marked nested co
 Keep the marker and receipt; the CLI does not promote research results into qualified conversion inputs.
 The separate receipt binds source, SDK, tools, options, hashes, and unresolved evidence.
 
+For a pinned SOLIDWORKS assembly, retain the sibling pins and linked document digests.
+Use the [engine replay procedure](../Changes/Research/Readers/Assembly/PinnedAssemblyReplay.md) to compare output across staging directories.
+Cached meshes alone do not verify a linked source.
+
 For several SOLIDWORKS parts, use a checkout with batch support.
 Add `--batch` and repeat `--asset` for up to 1000 distinct pinned parts.
 

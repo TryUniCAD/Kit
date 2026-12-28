@@ -48,3 +48,6 @@ At `d8feb8edf3b923258895c010bc3280dd974adf25`, Git showed no changes to the spec
 The verifier and its dependencies imported under Python 3.14.
 The original private readback was unavailable for this check.
 The historical measurements do not establish a successful replay through this preflight.
+
+At `4ace13ff688750e6d1043a3b2f04e6fb1470de09`, all 38 manifest cases passed on [candidate `782fc54651`](https://github.com/TryUniCAD/Kit/actions/runs/52360068556), including eight P04 cases.
+The [assembly replay gate](../../Readers/Assembly/PinnedAssemblyReplay.md) tracks a separate Windows timeout on later candidates.
