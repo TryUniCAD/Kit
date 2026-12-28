@@ -14,8 +14,9 @@ A fifth decision, `read_folder_record`, is described in [folder record outcome](
 
 - `design_decision` compares the retained saves of every candidate recipe. It names
   the field, offset and values that separate them, or the evidence that is missing.
-- `identify_class` resolves the record's own class tag and names the exact offset of
-  the tag and of the class definition. Otherwise the class stays unresolved.
+- `identify_class` checks the tag and definition against the typed owner of every
+  record. Without [a common class and schema](TypedClassAgreement.md) the decision
+  stays unresolved.
 - `incomplete_controls` lists the retained saves and writes a request for the missing
   driving edit and unit change. The request is identified by a hash of its content.
   Only an edit that the target feature itself owns counts as its driving edit. Edits of
