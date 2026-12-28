@@ -614,7 +614,10 @@ def live_records(gate, decision, gap, ranking, refused):
                     require(features, 'no folder records listed for the source')
                 found = []
                 for feature in features:
-                    found.append((pin, path, feature, Records.record(part, int(feature.rsplit(':', 1)[1]))))
+                    record = Records.record(part, int(feature.rsplit(':', 1)[1]))
+                    if decision['decision'] == 'identify_class':
+                        record.identity = typed_identity(raw, feature, record)
+                    found.append((pin, path, feature, record))
             except FAILURES as error:
                 if not reading_folder:
                     raise
@@ -626,24 +629,51 @@ def live_records(gate, decision, gap, ranking, refused):
             yield from found
 
 
+def typed_identity(raw, feature, record):
+    import ClassIdentity
+    require(feature == f'sldprt:feature:{record.id}', 'feature key differs from the native owner')
+    # The provenance span can include the following tag. RecordClasses.record trims that tag.
+    owners = [f for f in record.part.model.features if f.object_id == record.id]
+    if len(owners) != 1:
+        return dict(status='held', reason='ambiguous_native_owner')
+    owner, = owners
+    span = dict(stream=owner.native_stream, offset=record.start, length=owner.native_end - record.start)
+    return ClassIdentity.identify_class(raw, record.id, span)
+
+
 def identify(gate, records, decision, args, api):
     import RecordClasses
     rows = []
     for pin, _, feature, found in records:
         part = found.part
         walked = [start for start, _, _ in part.roots]
-        rows.append(dict(RecordClasses.own_class(found), sha256=pin, feature=feature, record=[found.start, found.end], map_base=part.base,
-                         walk_stop=part.stop, configuration_stop=part.configuration_stop, matching_roots=len(walked)))
+        tag, identity = RecordClasses.own_class(found), found.identity
+        proof = identity.get('evidence') or {}
+        row = dict(tag, sha256=pin, feature=feature, record=[found.start, found.end], map_base=part.base,
+                   walk_stop=part.stop, configuration_stop=part.configuration_stop, matching_roots=len(walked),
+                   typed_identity=identity)
+        if (part.configuration_stop is not None or identity['status'] != 'identified'
+                or not tag['native_class'] or type(tag['schema']) is not int
+                or (tag['native_class'], tag['schema']) != (identity['native_class'], identity['schema'])
+                or (tag['tag_offset'], tag['defined_at']) != (proof['tag_offset'], proof['defining_offset'])
+                or (proof['reference_index'] is not None and tag['map_index'] != proof['reference_index'])):
+            row.update(native_class=None, schema=None, observed_tag=tag,
+                       reason=identity.get('reason') or tag.get('reason') or 'typed owner and class tag do not agree')
+        rows.append(row)
     named = shared(row['native_class'] for row in rows)
-    finding = {'records': rows, 'native_class': named}
-    if named is None:
-        return finding, 'unresolved', 'the record class is not the same resolved class in every record: ' + '; '.join(
-            sorted({row.get('reason') or str(row['native_class']) for row in rows}))
+    schema = shared(row['schema'] for row in rows)
+    finding = {'records': rows, 'native_class': None}
+    if {row['sha256'] for row in rows} != set(decision['usable_sources']):
+        return finding, 'unresolved', 'some usable sources have no feature records'
+    if named is None or schema is None:
+        return finding, 'unresolved', 'no common typed class and schema across all records: ' + '; '.join(
+            sorted({row.get('reason') or f"{row['native_class']} schema {row['schema']}" for row in rows}))
+    finding.update(native_class=named, schema=schema)
     finding['recipes'] = list(Recipes(dict(decision['owner'], native_class=named)))
     first = rows[0]
     after = ('candidate recipes: ' + ', '.join(finding['recipes'])) if finding['recipes'] else 'no recipe route names this class yet'
-    return finding, 'resolved', (f"all {len(rows)} record(s) are {named} schema {first['schema']}; for example the tag at offset {first['tag_offset']} "
-                                 f"refers to map index {first['map_index']}, defined at offset {first['defined_at']}; {after}")
+    return finding, 'resolved', (f"all {len(rows)} record(s) are {named} schema {schema}; for example the tag at offset {first['tag_offset']} "
+                                 f"has its class definition at offset {first['defined_at']}; {after}")
 
 
 def decide(gate, records, decision, args, api):
