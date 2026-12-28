@@ -138,6 +138,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | CadCampaignCompletion20261205 | CAD decoding | active | jdharcourt | CadCampaign20261204; See source | Each selected scope has complete source grammar and feature/parameter/constraint/reference/body meanings, deterministic independent replays, counterexample refusals, unused holdout qualification and all applicable CAD success criteria; no partial output or inferred broader acceptance ([source](../../../re/CadCampaign20261205/Register.json)) |
 | CadCampaignCaptureDelivery | Capture | complete | jdharcourt | CadCampaign20261204; See source | All gates in Source ([source](../../../re/CadCaptureDelivery20261204/Register.json)) |
 | CadCircularPatternStrict20261205 | Fusion circular pattern | active | jdharcourt | CadCampaignCompletion20261205; See source | Checked source/SDK/CLI; qualification remains open ([source](../../../re/CadCircularPatternStrict20261205/Register.json)) |
+| B10-CliRecovery | Recover from blocked CLI conversion destinations | checking | jdharcourt | ; Existing CLI, writer discovery and compatibility suite | Preserve error contracts and file bytes on refusal, then retry successfully through a public CLI route. Require current CI and configured approval. ([source](../../../Documentation/Maintenance/ConversionBacklog.md#b10-clirecovery)) |
 
 ## Detailed research rows
 

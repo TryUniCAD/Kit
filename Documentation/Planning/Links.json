@@ -3056,6 +3056,26 @@
       "Dependencies": ["CadCampaignCompletion20261205"],
       "Exit": "Checked source/SDK/CLI; qualification remains open",
       "Details": "re/CadCircularPatternStrict20261205/Register.json#LinksDetails"
+    },
+    {
+      "Id": "B10-CliRecovery",
+      "Name": "Recover from blocked CLI conversion destinations",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "Codex T3 mcp:launch:29f20c7284a30a2f77fa04ce6259dd4c0199a89fcbd105094357bcf065aa6398",
+      "Runner": "OpenAI",
+      "ParentTask": "B10",
+      "Dependencies": [],
+      "Source": "Documentation/Maintenance/ConversionBacklog.md#b10-clirecovery",
+      "Exit": "Preserve error contracts and file bytes on refusal, then retry successfully through a public CLI route. Require current CI and configured approval.",
+      "Area": "CLI",
+      "Branch": "fix/b10-cli-destination-recovery-20261228-1928",
+      "ExternalResource": "Offline only",
+      "SourceDependencies": "Existing CLI, writer discovery and compatibility suite",
+      "Blocker": "Project access denied. Live ownership, assignment, status, delivery and evidence sync pending.",
+      "TestedRevision": "1d6ed6a2406886c87008e938acce990924973105",
+      "Evidence": "Documentation/Changes/Commands/Publication/ConversionDestinationRecovery.md#verification",
+      "OpeningBase": "7034e58a5500b78d31d88c7cb1ba30f018397d9e"
     }
   ],
   "Dependencies": {

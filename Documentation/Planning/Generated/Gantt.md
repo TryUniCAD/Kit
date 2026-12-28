@@ -249,6 +249,7 @@ flowchart LR
   CadCampaign20261204 --> CadCampaignCaptureDelivery
   CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Fusion circular pattern"]
   CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
+  B10-CliRecovery["B10-CliRecovery: Recover from blocked CLI conversion destinations"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
