@@ -1084,7 +1084,7 @@
     {
       "Id": "B10-MeasuredPartJson",
       "Name": "Measured SOLIDWORKS part interchange through Kit JSON",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "fyoz",
       "Agent": "Codex 01a2bd93-19dc-7a70-bf34-79c7f973e623",
       "Runner": "OpenAI",
@@ -1094,7 +1094,9 @@
       "Exit": "Measured source to archive-free Kit JSON to independently regenerated exact part after source removal, with process refusals and destination safety",
       "Area": "CLI",
       "Branch": "codex/solidworks-interchange-01a2bd93",
-      "DeliveryPR": "",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/940",
+      "OpeningHead": "69093ea662cdded7af61e593fd97884b4def527e",
+      "OpeningBase": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
       "ExternalResource": "Offline only, no native lease",
       "Blocker": "Missing project permission blocks live ownership verification, status, assignments and delivery synchronization. No project update succeeded.",
       "SourceDependencies": "B10 CLI, existing measured cold part writer, qualified controls and exact receipts"
