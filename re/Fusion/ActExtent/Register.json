@@ -4,7 +4,7 @@
   "Owner": "jdharcourt",
   "Agent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e",
   "Runner": "OpenAI",
-  "Status": "active",
+  "Status": "checking",
   "Branch": "feat/b08-fusion-act-extent-20261228-f0aeee",
   "Base": "main",
   "BaseAtClaim": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
@@ -31,7 +31,7 @@
   "Project": {
     "Url": "https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360423106",
     "ItemId": "PVTI_lADOFJcHKs4BtfoKzhV7nsI",
-    "Sync": "Private project access restored after INSUFFICIENT_SCOPES. Confirmed unique draft, native status, assignee, session, provider and preliminary evidence.",
+    "Sync": "Private access restored. Read back the unique draft, native status, assignee, session, provider and scoped evidence.",
     "Assignees": [
       "jdharcourt"
     ],
@@ -40,14 +40,22 @@
   "Selection": "Forge.json",
   "Stages": {
     "capture": "Existing evidence only",
-    "decode": "active",
+    "decode": "Offline extents verified. 10 record owners refused. 21 strict reader rejections.",
     "semantics": "Unresolved residual owner and values",
     "write": "Out of scope",
     "native": "No native execution or acceptance"
   },
-  "NativeStatus": "In Progress",
+  "NativeStatus": "Verification",
   "Predictions": {
     "Path": "re/Fusion/ActExtent/Predictions.json",
     "FrozenAt": "4b85529e08ad936a176f443e0b4c75ae21572a5b"
-  }
+  },
+  "Evidence": {
+    "Revision": "49eba9f13ae63234da9f811e6c272968afd9e4fa",
+    "Link": "https://github.com/TryUniCAD/Kit/blob/49eba9f13ae63234da9f811e6c272968afd9e4fa/re/Fusion/ActExtent/Evidence/Report.json",
+    "Receipt": "re/Fusion/ActExtent/Evidence/Receipt.json",
+    "Verification": "re/Fusion/ActExtent/Evidence/Verification.json",
+    "Summary": "Verified 49eba9f13ae63234da9f811e6c272968afd9e4fa. Two matching runs measured 445 records and 183 maps in 37 archives. 21 of 24 comparisons met the guards. All six reserved predictions matched. Three process checks passed. Strict reader returned 16 decodes and 21 rejections. No residual semantics or native acceptance."
+  },
+  "AutomationGap": "The scalar repeat-save comparison cannot observe a finalized archive write cursor. No native truncation trace was requested or captured."
 }

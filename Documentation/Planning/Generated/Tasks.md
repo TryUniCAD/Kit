@@ -138,7 +138,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | CadCampaignCompletion20261205 | CAD decoding | active | jdharcourt | CadCampaign20261204; See source | Each selected scope has complete source grammar and feature/parameter/constraint/reference/body meanings, deterministic independent replays, counterexample refusals, unused holdout qualification and all applicable CAD success criteria; no partial output or inferred broader acceptance ([source](../../../re/CadCampaign20261205/Register.json)) |
 | CadCampaignCaptureDelivery | Capture | complete | jdharcourt | CadCampaign20261204; See source | All gates in Source ([source](../../../re/CadCaptureDelivery20261204/Register.json)) |
 | CadCircularPatternStrict20261205 | Fusion circular pattern | active | jdharcourt | CadCampaignCompletion20261205; See source | Checked source/SDK/CLI; qualification remains open ([source](../../../re/CadCircularPatternStrict20261205/Register.json)) |
-| B08-FusionActExtent | Fusion ACT typed and retained byte extents | active | jdharcourt | B08, CadCampaignCompletion20261205; See source | Reproducible, source-pinned offline comparison with exact typed and residual byte accounting, competing predictions, counterexamples and process refusals. ([source](../../../re/Fusion/ActExtent/Register.json)) |
+| B08-FusionActExtent | Fusion ACT typed and retained byte extents | checking | jdharcourt | B08, CadCampaignCompletion20261205; See source | Reproducible, source-pinned offline comparison with exact typed and residual byte accounting, competing predictions, counterexamples and process refusals. ([source](../../../re/Fusion/ActExtent/Register.json)) |
 
 ## Detailed research rows
 

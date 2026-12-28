@@ -219,9 +219,9 @@
       "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
       "Stages": {
         "decode": {
-          "Status": "active",
-          "Evidence": "re/Fusion/ActExtent/Register.json",
-          "Revision": ""
+          "Status": "checking",
+          "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
+          "Revision": "49eba9f13ae63234da9f811e6c272968afd9e4fa"
         }
       }
     },
@@ -231,9 +231,9 @@
       "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
       "Stages": {
         "decode": {
-          "Status": "active",
-          "Evidence": "re/Fusion/ActExtent/Register.json",
-          "Revision": ""
+          "Status": "checking",
+          "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
+          "Revision": "49eba9f13ae63234da9f811e6c272968afd9e4fa"
         }
       }
     },
