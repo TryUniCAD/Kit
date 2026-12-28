@@ -71,6 +71,17 @@
     "ReviewedHead": "ec8787ef6c080695b02903cbfdf74b3c369cd324",
     "Review": "https://github.com/TryUniCAD/Kit/pull/956#pullrequestreview-6535889045",
     "Base": "ee8f304e29e6ce2247515595f522b4470f054c26",
-    "Result": "Preserved the offset and hole tasks with the ACT child. All 19 planning views reproduced and all three ACT process checks passed on the combined tree. The prior scoped approval and PR checks apply only to the preceding head."
+    "Result": "Preserved the offset and hole tasks with the ACT child. All 19 planning views reproduced and all three ACT process checks passed on the combined tree. The prior scoped approval and PR checks apply only to the preceding head.",
+    "Replay": {
+      "Revision": "99e75b47fba13e2c78fbb1dc74d95cd4572726c0",
+      "FreshRuns": 2,
+      "IdenticalJsonFilesPerRun": 36,
+      "ActReceiptSha256": "b10540baec1fb7cbf7923d6b1d5953a223ee161308c30ba90217cd484bae97d3",
+      "StrictSummarySha256": "f8360c3f727596ef298b8065141495fe6477639ec7bbdc4261c33be48a796fa2",
+      "Comparison": "All 37 outcomes, 16 decoded documents, ACT report and private traces matched the initial replay. SDK revision and source digest changed each decoded receipt fingerprint. Both strict runs exited 3 without partial fallback.",
+      "ChangedDiagnostics": ["pattern-circular", "pattern-circular/count"],
+      "Reason": "Hole intent requires exactly sketch extrusion hole history",
+      "History": ["DcSketch", "DcExtrudeFeature", "DcHoleFeature", "DcCircularPattern"]
+    }
   }
 }

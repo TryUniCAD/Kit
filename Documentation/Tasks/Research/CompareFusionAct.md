@@ -120,6 +120,7 @@ PY
 The [recorded batch](../../../re/Fusion/ActExtent/Evidence/Verification.json) exited 3 twice.
 Inspect `summary.json` and retain each document with its receipt.
 Sixteen inputs decoded strictly. Twenty-one were rejected. No partial fallback ran.
+The [hole history check](../../Gotchas/Research/Readers/Hole/CircularPatternHoleRefusal.md) changed two circular pattern diagnostics on the integrated reader.
 Every decode still lacks independent inventory and native acceptance.
 The scalar repeat-save automation cannot observe the vendor's final write position or truncation step.
 A separate authorized investigation would need that trace and independent native controls before promoting a rule.
