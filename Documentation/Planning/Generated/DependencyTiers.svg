@@ -436,6 +436,6 @@
 <text x="16" y="5046" fill="#66615b" font-size="10">checking · jdharcourt</text>
 <rect x="610.0" y="5021" width="62.0" height="22" rx="2" fill="#9b773f"><title>A02d-PairedCutAdmission: Check all eleven cuts against both archives, reject substitutions and keep zero qualified pairs.</title></rect>
 <text x="16" y="5068">A14b-PinnedAssemblyReplay · Keep pinned assembly replay within the Windows …</text>
-<text x="16" y="5082" fill="#66615b" font-size="10">active · jdharcourt</text>
+<text x="16" y="5082" fill="#66615b" font-size="10">checking · jdharcourt</text>
 <rect x="610.0" y="5057" width="62.0" height="22" rx="2" fill="#9b773f"><title>A14b-PinnedAssemblyReplay: Reproduce neutral bytes and receipt evidence, then pass the unchanged 300-second nested assembly check on the Windows merge candidate.</title></rect>
 </g></svg>

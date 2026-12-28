@@ -1960,8 +1960,11 @@ Project synchronization awaits project access.
 
 ## A14b-PinnedAssemblyReplay
 
-The status is active as of 2026-12-28. This A14b repair belongs to jdharcourt on `feat/paired-evidence-admission-20261228-d8feb8` in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
+The status is checking as of 2026-12-28. This A14b repair belongs to jdharcourt on `feat/paired-evidence-admission-20261228-d8feb8` in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
 OpenAI runs T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d (gpt-6.3-astra high).
 The [first](https://github.com/TryUniCAD/Kit/actions/runs/52361534769/job/161954625093) and [second](https://github.com/TryUniCAD/Kit/actions/runs/52363813156/job/161962389563) Windows candidates exceeded the 300-second process limit for the pinned V8 assembly.
-Retain the complete corpus input, 61 linked documents, 772 mates and all integrity checks. Require identical neutral bytes and receipt evidence apart from code identity, then verify the existing Windows check in the merge queue.
+The [repaired reader](https://github.com/TryUniCAD/Kit/blob/f188534c69108a1963d486467f70daad2a55cdba/Documentation/Changes/Research/Readers/Assembly/PinnedAssemblyReplay.md#verification) reproduced three neutral documents byte for byte at `712d63f394b77503e1658527c04c415d0ea8a284`.
+Only code identity and fingerprint fields changed in the receipts. A second run reproduced all six files exactly.
+The engine retained 61 linked documents and 772 mates. The two macOS reads took 123.79 and 123.22 seconds.
+After integration with main, 19 CLI, assembly, serialization and Fusion cases passed at `c056b4fbb49cc1937dc58394dc1f69fab2a124e9`. The Windows merge candidate must still pass the original 300-second check.
 This offline repair reserves no CAD session and adds no assembly semantics. Project synchronization awaits project access.

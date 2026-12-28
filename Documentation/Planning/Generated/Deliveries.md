@@ -151,7 +151,7 @@ Observed 2026-12-28; contacts are PR authors, not inferred owners. Refresh live 
 | [#477](https://github.com/TryUniCAD/Kit/pull/477) | Repair owned CAD capture and controller recovery with PC compile evidence | jdharcourt | feat/cad-capture-controller-20261204 → main |
 | [#478](https://github.com/TryUniCAD/Kit/pull/478) | fix: preserve solidworks phase failure diagnostics | Stephen316 | codex/catalogue-failure-diagnostics → main |
 | [#508](https://github.com/TryUniCAD/Kit/pull/508) | Decode Fusion tracking ownership and restore native form reports | jdharcourt | feat/cad-scope-completion-20261205 → main |
-| [#510](https://github.com/TryUniCAD/Kit/pull/510) | Decode checked Fusion top-face offset and blind-hole semantics | jdharcourt | feat/fusion-offset-face-strict-20261205 → feat/cad-scope-completion-20261205 (stack parent #508) |
+| [#510](https://github.com/TryUniCAD/Kit/pull/510) | Decode checked Fusion top-face offset and blind-hole semantics | jdharcourt | feat/fusion-offset-face-strict-20261205 → main |
 | [#513](https://github.com/TryUniCAD/Kit/pull/513) | Decode checked blind-hole semantics and retained sketch snapshots | jdharcourt | feat/fusion-hole-strict-20261205 → feat/fusion-offset-face-strict-20261205 (stack parent #510) |
 | [#515](https://github.com/TryUniCAD/Kit/pull/515) | Decode checked Fusion body mirror semantics | jdharcourt | feat/fusion-mirror-strict-20261205 → feat/fusion-offset-face-strict-20261205 (stack parent #510) |
 | [#516](https://github.com/TryUniCAD/Kit/pull/516) | fix(review): require complete source assessment within existing limits | jdharcourt | fix/reviewer-source-completeness-20261205 → main |

@@ -3166,7 +3166,7 @@
     {
       "Id": "A14b-PinnedAssemblyReplay",
       "Name": "Keep pinned assembly replay within the Windows process limit",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
       "Runner": "OpenAI",
@@ -3178,7 +3178,7 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/943",
       "Source": "Documentation/Reference/Research/AutomationSteps.md#a14b-pinnedassemblyreplay",
       "Exit": "Reproduce neutral bytes and receipt evidence, then pass the unchanged 300-second nested assembly check on the Windows merge candidate.",
-      "Blocker": "Two Windows candidates timed out on the 61-document engine assembly."
+      "Blocker": "Windows must verify the repaired reader under the original 300-second deadline."
     }
   ],
   "Dependencies": {

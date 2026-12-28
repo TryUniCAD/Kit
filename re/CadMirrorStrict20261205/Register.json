@@ -8,8 +8,8 @@
   "Runner": "OpenAI",
   "Status": "In Progress. Offline checks, CI and review remain separate from native qualification.",
   "Branch": "feat/fusion-mirror-strict-20261205",
-  "BaseRevision": "e8868e48431da625c10bd46cf502d793b6f21e6e",
-  "DependencyRevision": "e8868e48431da625c10bd46cf502d793b6f21e6e",
+  "BaseRevision": "dd39da96950812fc6343b27cc1044ccbcb21fe65",
+  "DependencyRevision": "dd39da96950812fc6343b27cc1044ccbcb21fe65",
   "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515",
   "Resource": "offline only; root owns all CAD native and static-PC access",
   "Dependencies": [
@@ -54,15 +54,15 @@
     }
   ],
   "Publication": {
-    "ObservedAt": "2026-12-28T19:07:30Z",
-    "ObservedHead": "4a2d8361040ff44a57df4dc4f4ede20034da12b4",
+    "ObservedAt": "2026-12-28T19:33:18Z",
+    "ObservedHead": "de5d74d36adaee23621ee9ddfad40e562711dd44",
     "OriginalBase": "feat/fusion-hole-strict-20261205",
     "OriginalBaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
     "OriginalStackedParentRevision": "3c39a33dfc1a266022ee7bda0b08c4790f68f0cf",
     "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
     "AuthenticatedPublisher": "jdharcourt",
     "Base": "feat/fusion-offset-face-strict-20261205",
-    "BaseRevision": "e8868e48431da625c10bd46cf502d793b6f21e6e",
+    "BaseRevision": "dd39da96950812fc6343b27cc1044ccbcb21fe65",
     "HeadBranch": "feat/fusion-mirror-strict-20261205",
     "RequestedState": "open",
     "DependencyPRs": [508, 510],
@@ -89,7 +89,7 @@
       "TestedRevision": "8ca8834efd7e3ae7059ff384af86a3ed02168393",
       "Evidence": "Evidence/MergeRepair/Report.json"
     },
-    "StackedParentRevision": "e8868e48431da625c10bd46cf502d793b6f21e6e",
+    "StackedParentRevision": "dd39da96950812fc6343b27cc1044ccbcb21fe65",
     "ConfiguredReview": "Scoped approval on the prior observed head. Current publication requires new review.",
     "StackedEvidence": "Evidence/StackedHole/Report.json"
   },

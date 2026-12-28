@@ -537,6 +537,8 @@ jobs:
       SelectionPatterns: |-
         ^tests/Policy/Shards/PlatformPlanTests\.py::
         ^tests/Research/Windows/
+        ^tests/Research/Controller/ControllerContentionTests\.py::
+        ^tests/Research/Supervisor/SupervisorLeaseWatchTests\.py::
         ^tests/Research/Outputs/
         ^tests/Research/Applications/ApplicationParkTests\.py::
         ^tests/Research/Applications/Acceptance/AcceptanceSupervisorTests\.py::
@@ -601,6 +603,8 @@ jobs:
             fi
             case "$Pattern" in
               '^tests/Policy/Shards/PlatformPlanTests\.py::') AuditSuite=tests/Policy/Shards/PlatformPlanTests.py ;;
+              '^tests/Research/Controller/ControllerContentionTests\.py::') AuditSuite=tests/Research/Controller/ControllerContentionTests.py ;;
+              '^tests/Research/Supervisor/SupervisorLeaseWatchTests\.py::') AuditSuite=tests/Research/Supervisor/SupervisorLeaseWatchTests.py ;;
               '^tests/Research/Inference/Authoring/Recipes/') AuditSuite=tests/Research/Inference/Authoring/Recipes ;;
               '^tests/Research/Inference/BuilderDevelopment/') AuditSuite=tests/Research/Inference/BuilderDevelopment ;;
               '^tests/Convert/Solidworks/PlainWriting/Cold') AuditSuite=tests/Convert/Solidworks/PlainWriting/ColdCliTests.py ;;
@@ -730,6 +734,7 @@ jobs:
       SelectionPatterns: |-
         ^tests/Policy/Shards/PlatformPlanTests\.py::
         ^tests/Research/Supervisor[^/]*Tests\.py::
+        ^tests/Research/Controller/ControllerContentionTests\.py::
         ^tests/Research/Supervisor/Supervisor[^/]*Tests\.py::
         ^tests/Research/Outputs/
         ^tests/Research/Applications/
