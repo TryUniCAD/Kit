@@ -851,7 +851,7 @@ Representative-user workflow evaluation and the broader B10 exit remain open.
 Task `B10-CliRecovery` is checking. `jdharcourt` owns the bounded CLI change on `fix/b10-cli-destination-recovery-20261228-1928`.
 The runner is OpenAI, with Codex in T3 session `mcp:launch:29f20c7284a30a2f77fa04ce6259dd4c0199a89fcbd105094357bcf065aa6398`.
 The 2026-12-28 assignment permits immediate offline work. It needs no dated window or native resource.
-Delivery to `main` is pending from base `7034e58a5500b78d31d88c7cb1ba30f018397d9e`.
+[PR #950](https://github.com/TryUniCAD/Kit/pull/950) opened at `3a50ccfb5628e9ad790aec9d9cacf42c2cb8ab05` against `main` at `7034e58a5500b78d31d88c7cb1ba30f018397d9e`.
 
 The scope covers recovery from an existing output, an unknown or ambiguous destination suffix and an unknown writer in `kit convert`.
 It depends on registered writers, [format discovery](#b10-formatdiscovery-focused-cli-format-lookup) and the existing CLI compatibility suite.
@@ -859,8 +859,8 @@ The exit requires process evidence of unchanged error types, JSON structure, exi
 At `1d6ed6a2406886c87008e938acce990924973105`, [27 CLI cases and a separate ambiguity check](../Changes/Commands/Publication/ConversionDestinationRecovery.md#verification) passed on macOS with Python 3.14.6.
 Current-head checks and configured approval remain required. B10 user evaluation, measured part work and native acceptance remain separate.
 
-GitHub denied [project access](../Planning/Project.json) without the `project` permission. No remote project update succeeded.
-Live ownership, Status, Assignees, Agent, Runner, delivery and evidence await synchronization and readback.
+After access was restored, the [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360419176) moved from In Progress to In Review.
+GitHub confirmed `jdharcourt` on both the item and PR and returned the session, runner, delivery and verification evidence.
 
 ## B10-MeasuredPartJson
 

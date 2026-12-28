@@ -3072,7 +3072,9 @@
       "Branch": "fix/b10-cli-destination-recovery-20261228-1928",
       "ExternalResource": "Offline only",
       "SourceDependencies": "Existing CLI, writer discovery and compatibility suite",
-      "Blocker": "Project access denied. Live ownership, assignment, status, delivery and evidence sync pending.",
+      "ProjectItem": "https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360419176",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/950",
+      "OpeningHead": "3a50ccfb5628e9ad790aec9d9cacf42c2cb8ab05",
       "TestedRevision": "1d6ed6a2406886c87008e938acce990924973105",
       "Evidence": "Documentation/Changes/Commands/Publication/ConversionDestinationRecovery.md#verification",
       "OpeningBase": "7034e58a5500b78d31d88c7cb1ba30f018397d9e"
