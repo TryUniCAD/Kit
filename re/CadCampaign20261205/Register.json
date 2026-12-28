@@ -3,7 +3,8 @@
   "Name": "Complete claimed CAD feature decoding scopes",
   "Status": "active",
   "Owner": "jdharcourt",
-  "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+  "PreviousAgent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+  "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
   "Runner": "OpenAI",
   "Branch": "feat/cad-scope-completion-20261205",
   "Source": "re/CadCampaign20261205/Register.json",
@@ -75,14 +76,16 @@
   "Evidence": "re/CadCampaign20261205/Ownership.json",
   "CurrentQuestion": "All44bounded ACT logical owners are accounted for:37historical,4production tracking controls,3research-only Form controls. This does not resolve unread tail meanings, portable full feature semantics or unused holdout qualification. Existing production aliases now require nonopaque/nonvalue typed profiles;14new Form/browser labels remain unpromoted.",
   "Publication": {
+    "ObservedAt": "2026-12-28T18:45:16Z",
+    "ObservedHead": "71daa16a8dea2a208e8aec863294058ea8833f5b",
     "PR": 508,
     "URL": "https://github.com/TryUniCAD/Kit/pull/508",
-    "Status": "Current main integration. CI and review pending.",
+    "Status": "PR checks and scoped review passed. Queued for main at the recorded observation.",
     "Base": "main",
     "BaseRevision": "d8feb8edf3b923258895c010bc3280dd974adf25",
     "DependencyPR": 476,
     "ReadyToMerge": false,
-    "Remaining": "complete current-head configured review and CI; edited semantics and unused holdout qualification remain separate unfinished feature exits",
+    "Remaining": "Merge-group acceptance, edited semantics and unused holdout qualification remain open.",
     "DependencyState": "PR476 merged at67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
     "HeadBeforeStack": "67dafcfefb76b37bbc2201fd451922f6860e40be",
     "PreviousStackPrerequisite": 516
@@ -117,7 +120,7 @@
   "DeliveryStatus": {
     "PR477": "merged at6a5e4a973b594823b7d55b70c79b07d69ebfa77f; repaired head20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805",
     "PR476": "merged at67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
-    "continuation": "source and evidence in progress; no ready PR or completed feature claim"
+    "continuation": "PR #508 carries bounded tracking and form reports. No completed feature claim."
   },
   "EvidenceByStage": {
     "typed_tracking": "TrackingGrammar/DecodedOwners.json",

@@ -47,8 +47,14 @@ Snapshots and native state are preserved; preservation alone does not qualify co
 Research decoding must retain `kit.research_read_status: unqualified`.
 All writer paths remain refused.
 
-## Current stacked composition
+## Historical hole composition
 
-The current reader composes final Hole parent `3c39a33dfc1a266022ee7bda0b08c4790f68f0cf` at source `b529c74114ac0f753a9d99242b7436c39675e2a1`. [Stacked evidence](Evidence/StackedHole/Report.json) records 162 real archive/public SDK/CLI cases, all 4988 current SDK/CLI source pins, decoded baseline data and deterministic replay. The Mirror modules remain byte-identical to their original implementation; inherited Hole and Offset checks include the new complete retained-sheet proofs. The earlier 136-case implementation evidence remains intact.
+The earlier reader used Hole parent `3c39a33dfc1a266022ee7bda0b08c4790f68f0cf` at source `b529c74114ac0f753a9d99242b7436c39675e2a1`. [Stacked evidence](Evidence/StackedHole/Report.json) records 162 real archive/public SDK/CLI cases, all 4,988 SDK/CLI source pins for that revision, decoded baseline data and deterministic replay. The Mirror modules remain byte-identical to their original implementation; inherited Hole and Offset checks include the new complete retained-sheet proofs. The earlier 136-case implementation evidence remains intact.
 
-All 19 planning outputs were rebuilt exactly before and after against both the actual accepted parent and the unchanged trusted-default generator. Every parent task/scope row remains preserved. Full original builder supplements and premerge records remain source-linked. These offline receipts do not assert current configured review approval: root holds review until final PR516 security propagation. The edited ACT tail remains refused, writing remains read-only, and research remains unqualified.
+All 19 planning outputs were rebuilt exactly before and after against both the actual accepted parent and the unchanged trusted-default generator. Every parent task/scope row remains preserved. Full original builder supplements and premerge records remain source-linked. The review hold ended when #516 closed. The edited ACT tail remains refused, writing remains read-only, and research remains unqualified.
+
+## Delivery on 2026-12-28
+
+[PR #515](https://github.com/TryUniCAD/Kit/pull/515) now targets [#510](https://github.com/TryUniCAD/Kit/pull/510), which includes the blind hole from #513.
+The [register](Register.json) records 164 checks at `f56f47aeb3` and 139 combined archive, SDK and CLI cases at `4b5483ed5d`. The suites overlap.
+The [edited archive comparison](Evidence/EditedAct/Report.json) reproduced the two-byte tail in four edits. Its meaning and independent qualification remain open.

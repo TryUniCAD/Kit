@@ -91,7 +91,6 @@
     261,
     508,
     510,
-    513,
     515,
     589,
     590,
@@ -210,7 +209,8 @@
     795,
     789,
     787,
-    941
+    941,
+    943
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -1410,10 +1410,14 @@
       "TaskId": "CadOffsetFaceStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "b40d6152a86f345e6dc20204b4611e196aaa84f6",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
         },
         "semantics": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "b40d6152a86f345e6dc20204b4611e196aaa84f6",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
         }
       }
     },
@@ -1422,10 +1426,14 @@
       "TaskId": "CadHoleStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "32732f08e9bb6381b3b984d4077c6529ab691b24",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
         },
         "semantics": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "32732f08e9bb6381b3b984d4077c6529ab691b24",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
         }
       }
     },
@@ -1434,7 +1442,9 @@
       "TaskId": "CadMirrorStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "f56f47aeb36e2b6035e92686e85b47671bd4cd7a",
+          "Evidence": "re/CadMirrorStrict20261205/Register.json"
         }
       }
     }

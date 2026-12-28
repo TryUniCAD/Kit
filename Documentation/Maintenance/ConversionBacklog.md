@@ -16,11 +16,11 @@ The following deliveries belong to `jdharcourt`. [PR #516](https://github.com/Tr
 | PR                                                | Base | Scope and remaining work                                                                                            | Offline verification revision                             |
 | ------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | [#508](https://github.com/TryUniCAD/Kit/pull/508) | main | Reproduce body tracking and restore 19 form records. Verify the four saved controls against independent files.      | `81e1a7b79a` · 118 cases and four deterministic replays   |
-| [#510](https://github.com/TryUniCAD/Kit/pull/510) | #508 | Read the positive planar top-face offset. Explain the edited file's two trailing ACT bytes.                         | `b40d6152a8` · 42 cases                                   |
+| [#510](https://github.com/TryUniCAD/Kit/pull/510) | #508 | Read the positive planar top-face offset and carry #513. Explain the edited file's two trailing ACT bytes.          | `b40d6152a8` · 42 cases                                   |
 | [#513](https://github.com/TryUniCAD/Kit/pull/513) | #510 | Merged into #510 at `a3f1cbf674`. Read a flat-bottom blind hole. Preserve refusal of both unexplained edited saves. | `32732f08e9` · 82 cases                                   |
 | [#515](https://github.com/TryUniCAD/Kit/pull/515) | #510 | Read a separate mirrored body about the YZ plane. Verify the edited save and unused controls.                       | `f56f47aeb3` · 164 cases including registry compatibility |
 
-The suites overlap. The [first #508 candidate](https://github.com/TryUniCAD/Kit/actions/runs/52356846848) exposed five changed Fusion fingerprints. The [repair](../Gotchas/Research/Readers/State/DesignTrackingLeaksIntoAuxiliaryProfiles.md) scopes tracking to design profiles. Each revision reproduced all 19 planning views against the unchanged main generator.
+The suites overlap. The [first #508 candidate](https://github.com/TryUniCAD/Kit/actions/runs/52356846848) exposed five changed Fusion fingerprints. The [repair](../Gotchas/Research/Readers/State/DesignTrackingLeaksIntoAuxiliaryProfiles.md) scopes tracking to design profiles. The repair passed 16 cases at `c1a938294b`. The combined stack passed 139 archive, SDK and CLI cases at `4b5483ed5d`. Each revision reproduced all 19 planning views against the unchanged main generator.
 The [campaign register](../../re/CadCampaign20261205/Register.json) retains the prior evidence and unfinished exits. Project status synchronization awaits project access.
 These checks cover offline reading only. Native edits, writing and bidirectional acceptance remain open. Check each PR for current CI and review.
 
@@ -692,7 +692,7 @@ The production writer snapshot records the measured [.SLDPRT part scope](../Chan
 [B10-MeasuredPartJson](#b10-measuredpartjson) tracks [CLI transport](../Changes/Commands/Parts/SolidworksMeasuredJson.md) within that existing profile. Catalogue qualification is unchanged.
 
 B02 requires admission of both independent P01–P04 source inventories before A06 can qualify graph comparisons.
-Use the [automation register](../Reference/Research/AutomationSteps.md) from merged PR #158. Keep P05 reserved.
+The [automation register](../Reference/Research/AutomationSteps.md) from merged PR #158 tracks the [sealed P04 readback](../Reference/Research/AutomationSteps.md#a02d-pairedcutadmission) in [PR #943](https://github.com/TryUniCAD/Kit/pull/943) requires the original operator records for positive replay. Zero pairs qualify. Keep P05 reserved.
 B01 version commitments and B10/B11 user evaluations remain open after the initial matrix, format lookup and first-use guides merged.
 No new research implementation, application run, user evaluation or conversion qualification is claimed by this planning change.
 

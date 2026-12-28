@@ -161,13 +161,13 @@
   },
   {
     "path": "re/CadMirrorStrict20261205/README.md",
-    "bytes": 4594,
-    "sha256": "0b0a6c57306faea08b3b83852b41f861fc2c7f8f3bb8a74fb012c6d6002fd5a7"
+    "bytes": 4998,
+    "sha256": "f7d6f13ab2a8293760b3d76e44567ef24803753a02e7d74d71bec4042b5d287a"
   },
   {
     "path": "re/CadMirrorStrict20261205/Register.json",
-    "bytes": 7428,
-    "sha256": "0150ea783aecdd866cf40be0609b4635f24d6db6135759b2c10422cc8ec8e3bd"
+    "bytes": 7788,
+    "sha256": "fce54652b24b6346927299391a7ab80b573a5fff41c062cba7128c60a3983975"
   },
   {
     "path": "re/CadMirrorStrict20261205/ReplayStrict.py",

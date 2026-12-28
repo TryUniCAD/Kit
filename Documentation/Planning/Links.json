@@ -1200,10 +1200,14 @@
       "TaskId": "CadOffsetFaceStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "b40d6152a86f345e6dc20204b4611e196aaa84f6",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
         },
         "semantics": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "b40d6152a86f345e6dc20204b4611e196aaa84f6",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
         }
       }
     },
@@ -1212,10 +1216,14 @@
       "TaskId": "CadHoleStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "32732f08e9bb6381b3b984d4077c6529ab691b24",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
         },
         "semantics": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "32732f08e9bb6381b3b984d4077c6529ab691b24",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
         }
       }
     },
@@ -1224,7 +1232,9 @@
       "TaskId": "CadMirrorStrict20261205",
       "Stages": {
         "decode": {
-          "Status": "checking"
+          "Status": "checking",
+          "Revision": "f56f47aeb36e2b6035e92686e85b47671bd4cd7a",
+          "Evidence": "re/CadMirrorStrict20261205/Register.json"
         }
       }
     }
@@ -3092,8 +3102,8 @@
     },
     {
       "Id": "CadOffsetFaceStrict20261205",
-      "Name": "Fusion offset",
-      "Status": "active",
+      "Name": "Fusion top-face offset",
+      "Status": "checking",
       "Owner": "jdharcourt",
       "Area": "Research",
       "Source": "re/CadOffsetFaceStrict20261205/Register.json",
@@ -3106,7 +3116,7 @@
     },
     {
       "Id": "CadHoleStrict20261205",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "jdharcourt",
       "Area": "Research",
       "Source": "re/CadHoleStrict20261205/Register.json",
@@ -3114,18 +3124,18 @@
         "CadCampaignCompletion20261205",
         "CadOffsetFaceStrict20261205"
       ],
-      "Name": "Hole",
+      "Name": "Fusion blind hole",
       "Exit": "Complete checked strict simple blind flat hole projection; source-bound SDK/CLI and contradiction evidence; unused same-family holdouts before qualification",
       "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
       "Scope": "See source",
       "Runner": "OpenAI",
-      "Branch": "feat/fusion-hole-strict-20261205",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/513"
+      "Branch": "feat/fusion-offset-face-strict-20261205",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
     },
     {
       "Id": "CadMirrorStrict20261205",
-      "Name": "Fusion mirror",
-      "Status": "active",
+      "Name": "Fusion body mirror",
+      "Status": "checking",
       "Owner": "jdharcourt",
       "Area": "Research",
       "Source": "re/CadMirrorStrict20261205/Register.json",
@@ -3135,6 +3145,23 @@
       "Runner": "OpenAI",
       "Branch": "feat/fusion-mirror-strict-20261205",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515"
+    },
+    {
+      "Id": "A02d-PairedCutAdmission",
+      "Name": "Sealed P04 cut readback",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Parent": "B02",
+      "Dependencies": [],
+      "SourceDependencies": "Pinned P04 archives and original operator records",
+      "Branch": "feat/paired-evidence-admission-20261228-d8feb8",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/943",
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a02d-pairedcutadmission",
+      "Exit": "Check all eleven cuts against both archives, reject substitutions and keep zero qualified pairs.",
+      "Blocker": "Positive replay requires the original sealed receipt, plan and measurements."
     }
   ],
   "Dependencies": {

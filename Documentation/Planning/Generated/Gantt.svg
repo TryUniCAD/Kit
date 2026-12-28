@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4758" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4792" role="img" aria-labelledby="title desc">
 <title id="title">Kit scope and status</title>
 <desc id="desc">Calendar Gantt of explicitly supplied windows; undated work has no duration assumption. Current open deliveries and detailed scopes are available in the scheduling board.</desc>
-<rect width="1200" height="4758" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
+<rect width="1200" height="4792" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
 <text x="16" y="26" font-size="18">Repository scope and status</text>
 <text x="16" y="48">Only explicit windows are dated · source prerequisites still bind · no assumed duration or delivery commitment</text>
 <text x="16" y="104">B01 · Supported version, feature and route matrix</text>
@@ -272,10 +272,12 @@
 <text x="610" y="4592" fill="#615c54">complete · no date asserted</text>
 <text x="16" y="4626">CadCircularPatternStrict20261205 · Fusion circular pattern</text>
 <text x="610" y="4626" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4660">CadOffsetFaceStrict20261205 · Fusion offset</text>
-<text x="610" y="4660" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4694">CadHoleStrict20261205 · Hole</text>
-<text x="610" y="4694" fill="#615c54">active · no date asserted</text>
-<text x="16" y="4728">CadMirrorStrict20261205 · Fusion mirror</text>
-<text x="610" y="4728" fill="#615c54">active · no date asserted</text>
+<text x="16" y="4660">CadOffsetFaceStrict20261205 · Fusion top-face offset</text>
+<text x="610" y="4660" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4694">CadHoleStrict20261205 · Fusion blind hole</text>
+<text x="610" y="4694" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4728">CadMirrorStrict20261205 · Fusion body mirror</text>
+<text x="610" y="4728" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4762">A02d-PairedCutAdmission · Sealed P04 cut readback</text>
+<text x="610" y="4762" fill="#615c54">checking · no date asserted</text>
 </g></svg>
