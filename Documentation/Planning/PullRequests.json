@@ -2840,15 +2840,14 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/515",
       "author": "jdharcourt",
       "headBranch": "feat/fusion-mirror-strict-20261205",
-      "headSha": "de5d74d36adaee23621ee9ddfad40e562711dd44",
+      "headSha": "83c11dcef4ec21877df4264b626ef07c8830b876",
       "baseBranch": "feat/fusion-offset-face-strict-20261205",
       "baseSha": "dd39da96950812fc6343b27cc1044ccbcb21fe65",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-28T19:11:42Z",
-      "observedAt": "2026-12-28T19:33:18Z",
-      "reportedBaseSha": "e8868e48431da625c10bd46cf502d793b6f21e6e"
+      "updatedAt": "2026-12-28T19:37:01Z",
+      "observedAt": "2026-12-28T19:52:56Z"
     },
     {
       "number": 516,
@@ -5596,14 +5595,14 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/943",
       "author": "jdharcourt",
       "headBranch": "feat/paired-evidence-admission-20261228-d8feb8",
-      "headSha": "f188534c69108a1963d486467f70daad2a55cdba",
+      "headSha": "023af8e9b82756450660960ce12a63cf63e135f7",
       "baseBranch": "main",
       "baseSha": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-28T19:32:53Z",
-      "observedAt": "2026-12-28T19:33:18Z"
+      "updatedAt": "2026-12-28T19:52:35Z",
+      "observedAt": "2026-12-28T19:52:56Z"
     }
   ],
   "ObservedAt": "2026-12-28T17:30:02Z",

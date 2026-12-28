@@ -692,7 +692,8 @@ The production writer snapshot records the measured [.SLDPRT part scope](../Chan
 [B10-MeasuredPartJson](#b10-measuredpartjson) tracks [CLI transport](../Changes/Commands/Parts/SolidworksMeasuredJson.md) within that existing profile. Catalogue qualification is unchanged.
 
 B02 requires admission of both independent P01–P04 source inventories before A06 can qualify graph comparisons.
-The [automation register](../Reference/Research/AutomationSteps.md) from merged PR #158 tracks the [sealed P04 readback](../Reference/Research/AutomationSteps.md#a02d-pairedcutadmission) in [PR #943](https://github.com/TryUniCAD/Kit/pull/943) requires the original operator records for positive replay. Zero pairs qualify. Keep P05 reserved.
+The [automation register](../Reference/Research/AutomationSteps.md) from merged PR #158 tracks the [sealed P04 readback](../Reference/Research/AutomationSteps.md#a02d-pairedcutadmission) in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
+A positive replay requires the original operator receipt, plan and measurements. Zero pairs qualify. Keep P05 reserved.
 B01 version commitments and B10/B11 user evaluations remain open after the initial matrix, format lookup and first-use guides merged.
 No new research implementation, application run, user evaluation or conversion qualification is claimed by this planning change.
 

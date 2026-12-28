@@ -54,8 +54,8 @@
     }
   ],
   "Publication": {
-    "ObservedAt": "2026-12-28T19:33:18Z",
-    "ObservedHead": "de5d74d36adaee23621ee9ddfad40e562711dd44",
+    "ObservedAt": "2026-12-28T19:52:56Z",
+    "ObservedHead": "83c11dcef4ec21877df4264b626ef07c8830b876",
     "OriginalBase": "feat/fusion-hole-strict-20261205",
     "OriginalBaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
     "OriginalStackedParentRevision": "3c39a33dfc1a266022ee7bda0b08c4790f68f0cf",

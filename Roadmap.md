@@ -91,17 +91,17 @@ Label each release with its actual supported matrix and remaining roadmap gaps.
 
 ## Next actions
 
-1. [Tracking and form reports](https://github.com/TryUniCAD/Kit/pull/508) merged at `2d869bc6f9`. Integrate the [remaining Fusion readers](Documentation/Maintenance/ConversionBacklog.md#fusion-reader-delivery) in dependency order. Land top-face offset and blind hole together in #510, then body mirror in #515. #513 merged into #510 at `a3f1cbf674`. Each delivery still needs approval and merge-group acceptance.
+1. [Tracking and form reports](https://github.com/TryUniCAD/Kit/pull/508) merged at `2d869bc6f9`. Integrate the [remaining Fusion readers](Documentation/Maintenance/ConversionBacklog.md#fusion-reader-delivery) in dependency order. Land top-face offset and blind hole together in #510, then body mirror in #515. #513 merged into #510 at `a3f1cbf674`. Verify current approval and merge-group acceptance for each delivery.
 2. Keep the [four edited offset, hole and mirror saves](re/CadMirrorStrict20261205/Evidence/EditedAct/Report.json) rejected until the two trailing ACT bytes have a proven meaning. Check the rules on independent files before expanding the supported profiles. The [Move pilot](https://github.com/TryUniCAD/Kit/pull/508) used a single exposed edit. The [mirror census](Documentation/Changes/Ci/Testing/Refusals/MirrorSchemaDiagnostics.md) identifies five older class versions that still need field evidence.
 3. For **B02**, replay the [sealed P04 cut readback](Documentation/Reference/Research/AutomationSteps.md#a02d-pairedcutadmission) with the original operator records. Compare the pinned P01–P04 source files with independent measurements from both applications. Resolve sketch constraints, boss directions and cut selections. Keep P05 unused until the rules are fixed. The [automation register](Documentation/Reference/Research/AutomationSteps.md) records the remaining A02d, A04c and A05c evidence.
 4. For **B03–B05**, compare qualified graphs and prove the field rules. Generate each target from portable features. Verify edits, restoration, rebuild, save and fresh reopen in both directions.
 
-The [work register](Documentation/Maintenance/ConversionBacklog.md#work-register) tracks all 14 roadmap items. The following work can proceed alongside B02.
+The [work register](Documentation/Maintenance/ConversionBacklog.md#work-register) tracks all 14 roadmap items. Four scoped tasks are in progress alongside B02 as of 2026-12-28.
 
-- **B01** compares the public format identifiers, aliases and read/write directions against the [support matrix](Documentation/Reference/Operations/SupportMatrix.md). Vendor version commitments still require evidence.
-- **B08** investigates the four edited Fusion archives. Keep the two unexplained bytes separate from proven field boundaries.
-- **B10** covers recovery from destination errors. The [measured part work](Documentation/Maintenance/ConversionBacklog.md#b10-measuredpartjson) has a separate owner.
-- **B11** checks first use from an installed package. The CLI and documentation still need representative users to evaluate installation, conversion and recovery.
+- **B01** · [#949](https://github.com/TryUniCAD/Kit/pull/949) checks public format identifiers, aliases and read/write directions against the [support matrix](Documentation/Reference/Operations/SupportMatrix.md). Vendor version commitments still require evidence.
+- **B08** · `B08-FusionActExtent` compares record boundaries in additional Fusion edits and controls. Keep the unexplained bytes out of the accepted reader until independent evidence establishes their meaning.
+- **B10** · [#950](https://github.com/TryUniCAD/Kit/pull/950) checks that users can retry a refused conversion without losing either file. The [measured part work](Documentation/Maintenance/ConversionBacklog.md#b10-measuredpartjson) has a separate owner.
+- **B11** · [#951](https://github.com/TryUniCAD/Kit/pull/951) installs the wheel and runs the first-use example outside the checkout. The CLI and documentation still need representative users to evaluate installation, conversion and recovery.
 
 **B06** and **B07** expand qualified routes to part histories, assemblies, configurations and drawings. **B09** adds the remaining adapter families. **B12** verifies the direction and version matrix, **B13** runs the unattended pilot and **B14** qualifies the release.
 
