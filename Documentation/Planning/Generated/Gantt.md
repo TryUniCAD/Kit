@@ -243,6 +243,12 @@ flowchart LR
   ReviewerOpening["ReviewerOpening: Review new pull requests independently of merge authority"]
   ReviewerTenSlots["ReviewerTenSlots: Prepare ten independent reviewer slots and verify assessment outcomes"]
   ReviewerConcurrency --> ReviewerTenSlots
+  CadCampaignCompletion20261205["CadCampaignCompletion20261205: CAD decoding"]
+  CadCampaign20261204 --> CadCampaignCompletion20261205
+  CadCampaignCaptureDelivery["CadCampaignCaptureDelivery: Capture"]
+  CadCampaign20261204 --> CadCampaignCaptureDelivery
+  CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Fusion circular pattern"]
+  CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
 ```
 
 Source gates and detailed child prerequisites remain binding.

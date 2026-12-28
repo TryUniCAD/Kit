@@ -1289,6 +1289,123 @@
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "A08-Retry",
       "Stages": {}
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MoveFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.RectangularPatternFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ScaleFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCircularPatternStrict20261205",
+      "Stages": {}
     }
   ],
   "Policy": "Historical task states and bounded active contributions are distinct from full feature qualification"

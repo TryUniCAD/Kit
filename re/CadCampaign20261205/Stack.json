@@ -1,0 +1,26 @@
+{
+  "order": [
+    508,
+    510,
+    513,
+    515
+  ],
+  "base": "main",
+  "head_branches": {
+    "508": "feat/cad-scope-completion-20261205",
+    "510": "feat/fusion-offset-face-strict-20261205",
+    "513": "feat/fusion-hole-strict-20261205",
+    "515": "feat/fusion-mirror-strict-20261205"
+  },
+  "previous_order": [
+    516,
+    508,
+    510,
+    513,
+    515
+  ],
+  "closed_dependency": "PR #516 closed without merging. Its reviewer changes are excluded.",
+  "merge_policy": "one PR at a time; current-head configured approval, applicable CI, conflict-free state and successful native merge-queue candidate required before each merge",
+  "merge_authorized": false,
+  "completed_full_scopes": 0
+}
