@@ -76,6 +76,7 @@ The same status applies to each file type listed for a family, subject to the na
 | Kit JSON             | U          | U      | U       | U        | X   | X    | X     | X       | S        |
 
 SOLIDWORKS **B** covers only the receipt-bound part profile above; `.SLDASM` output remains unsupported.
+The [measured CLI JSON route](../../Changes/Commands/Parts/SolidworksMeasuredJson.md) is limited to exact, reproducible Kit-generated parts within that profile. Both general JSON directions retain **U** pending independent qualification.
 Fusion **B** covers the public contract's reconstructed graphs, not all `.f3d` documents.
 The [independent circular draft reader](../../Changes/Fusion/Readers/FusionIndependentDraftReader.md)
 adds read-only XY two-sided source inspection with separate taper controls and complete live/snapshot validation.
