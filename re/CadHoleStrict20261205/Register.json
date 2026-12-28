@@ -222,7 +222,7 @@
   "IntegrationRepair20261228": {
     "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
     "Runner": "OpenAI",
-    "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/513",
+    "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510",
     "PreviousHead": "3c39a33dfc1a266022ee7bda0b08c4790f68f0cf",
     "Parent": "4c254dd24ed1e65cf929a82e44b7d92751dcf4d2",
     "Main": "d8feb8edf3b923258895c010bc3280dd974adf25",
@@ -231,6 +231,10 @@
     "TestedRevision": "32732f08e9bb6381b3b984d4077c6529ab691b24",
     "OfflineCases": 82,
     "PlanningViewsReproduced": 19,
-    "NativeCalls": 0
+    "NativeCalls": 0,
+    "OriginalDeliveryPR": "https://github.com/TryUniCAD/Kit/pull/513",
+    "MergedIntoParent": "a3f1cbf6740d7a7a96a187d9982ea150870ff733",
+    "DeliveryBranch": "feat/fusion-offset-face-strict-20261205",
+    "TrackingRepair": "a817de6b56fce406a58b455270cf445e6f4a78ad"
   }
 }

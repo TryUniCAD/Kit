@@ -91,7 +91,7 @@ Label each release with its actual supported matrix and remaining roadmap gaps.
 
 ## Next actions
 
-1. Integrate the [four Fusion reader PRs](Documentation/Maintenance/ConversionBacklog.md#fusion-reader-delivery) in dependency order. Check tracking and form reports first, then top-face offset, blind hole and body mirror. Each PR requires its own CI and approval. The merge queue verifies candidate acceptance separately.
+1. Integrate the [Fusion reader changes](Documentation/Maintenance/ConversionBacklog.md#fusion-reader-delivery) in dependency order. Land tracking and form reports (#508), combined top-face offset and blind hole (#510), then body mirror (#515). #513 merged into #510 at `a3f1cbf674`. Each remaining PR needs current CI and approval. The merge queue verifies candidate acceptance separately.
 2. Keep the edited offset, hole and mirror saves rejected until the trailing ACT data has a proven meaning. Check the rules on independent files before expanding the supported profiles. The [Move pilot](https://github.com/TryUniCAD/Kit/pull/508) used a single exposed edit.
 3. For **B02**, compare the pinned P01–P04 source files with independent measurements from both applications. Resolve sketch constraints, boss directions and cut selections. Keep P05 unused until the rules are fixed. The [automation register](Documentation/Reference/Research/AutomationSteps.md) records the remaining A02d, A04c and A05c evidence.
 4. For **B03–B05**, compare qualified graphs and prove the field rules. Generate each target from portable features. Verify edits, restoration, rebuild, save and fresh reopen in both directions.

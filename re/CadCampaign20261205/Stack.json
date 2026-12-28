@@ -2,7 +2,6 @@
   "order": [
     508,
     510,
-    513,
     515
   ],
   "base": "main",
@@ -22,5 +21,11 @@
   "closed_dependency": "PR #516 closed without merging. Its reviewer changes are excluded.",
   "merge_policy": "one PR at a time; current-head configured approval, applicable CI, conflict-free state and successful native merge-queue candidate required before each merge",
   "merge_authorized": true,
-  "completed_full_scopes": 0
+  "completed_full_scopes": 0,
+  "merged_children": {
+    "513": {
+      "base": 510,
+      "revision": "a3f1cbf6740d7a7a96a187d9982ea150870ff733"
+    }
+  }
 }
