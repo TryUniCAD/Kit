@@ -1945,7 +1945,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HemFeatureInput | HemFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HemFeatures | HemFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleEdgePositions | HoleEdgePositions | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleFeature | HoleFeature | CadCampaign20261204, CadCampaignCompletion20261205 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleFeature | HoleFeature | CadCampaign20261204, CadCampaignCompletion20261205, CadHoleStrict20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleFeatureInput | HoleFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleFeatures | HoleFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HolePositionDefinition | HolePositionDefinition | Unmapped — check current claims |
@@ -2115,7 +2115,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetConstraint | OffsetConstraint | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetConstraintInput | OffsetConstraintInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetCornerTypes | OffsetCornerTypes | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFacesFeature | OffsetFacesFeature | CadCampaign20261204, CadCampaignCompletion20261205 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFacesFeature | OffsetFacesFeature | CadCampaign20261204, CadCampaignCompletion20261205, CadOffsetFaceStrict20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFacesFeatureInput | OffsetFacesFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFacesFeatures | OffsetFacesFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFeature | OffsetFeature | Unmapped — check current claims |

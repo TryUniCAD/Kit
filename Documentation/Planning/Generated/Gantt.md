@@ -249,6 +249,11 @@ flowchart LR
   CadCampaign20261204 --> CadCampaignCaptureDelivery
   CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Fusion circular pattern"]
   CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
+  CadOffsetFaceStrict20261205["CadOffsetFaceStrict20261205: Fusion top-face offset"]
+  CadCampaignCompletion20261205 --> CadOffsetFaceStrict20261205
+  CadHoleStrict20261205["CadHoleStrict20261205: Fusion blind hole"]
+  CadCampaignCompletion20261205 --> CadHoleStrict20261205
+  CadOffsetFaceStrict20261205 --> CadHoleStrict20261205
   B08-FusionActExtent["B08-FusionActExtent: Fusion ACT typed and retained byte extents"]
   B08 --> B08-FusionActExtent
   CadCampaignCompletion20261205 --> B08-FusionActExtent

@@ -59,12 +59,18 @@
   },
   "AutomationGap": "The scalar repeat-save comparison cannot observe a finalized archive write cursor. No native truncation trace was requested or captured.",
   "OpeningHead": "8f0a7bc47421569d0d120f9620785518eaa601fe",
-  "Delivery": "Only the bounded offline measurements are complete. Current PR head, assignment, CI and review remain separate delivery evidence. The coordinator owns integration. B08, A05c, both catalogue scopes and native qualification remain open.",
+  "Delivery": "Only the bounded offline measurements are complete. The B08 owner handles PR #956 through the native queue in the coordinated order. B08, A05c, both catalogue scopes and native qualification remain open.",
   "AcceptedRevision": "49eba9f13ae63234da9f811e6c272968afd9e4fa",
   "OpeningReview": {
     "Revision": "8f0a7bc47421569d0d120f9620785518eaa601fe",
     "Url": "https://github.com/TryUniCAD/Kit/pull/956#pullrequestreview-6535799289",
     "Result": "Approved 5/5 on the selected excerpts in 8 of 30 files. Two excerpts truncated. No findings. Later revisions require separate review."
   },
-  "OpeningAssignment": "The project assignee was verified. GitHub rejected the PR assignment with HTTP 403 at publication. The live project tracks the follow-up."
+  "OpeningAssignment": "The project assignee was verified. GitHub rejected the PR assignment with HTTP 403 at publication. The subsequent readback confirmed jdharcourt on both the PR and project item.",
+  "ConflictRepair": {
+    "ReviewedHead": "ec8787ef6c080695b02903cbfdf74b3c369cd324",
+    "Review": "https://github.com/TryUniCAD/Kit/pull/956#pullrequestreview-6535889045",
+    "Base": "ee8f304e29e6ce2247515595f522b4470f054c26",
+    "Result": "Preserved the offset and hole tasks with the ACT child. All 19 planning views reproduced and all three ACT process checks passed on the combined tree. The prior scoped approval and PR checks apply only to the preceding head."
+  }
 }
