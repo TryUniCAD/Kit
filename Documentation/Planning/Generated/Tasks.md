@@ -140,6 +140,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | CadCircularPatternStrict20261205 | Fusion circular pattern | active | jdharcourt | CadCampaignCompletion20261205; See source | Checked source/SDK/CLI; qualification remains open ([source](../../../re/CadCircularPatternStrict20261205/Register.json)) |
 | CadOffsetFaceStrict20261205 | Fusion offset | active | jdharcourt | CadCampaignCompletion20261205; See source | checked strict projection of the bounded positive top-face offset profile; independent native unused holdout qualification remains pending ([source](../../../re/CadOffsetFaceStrict20261205/Register.json)) |
 | CadHoleStrict20261205 | Hole | active | jdharcourt | CadCampaignCompletion20261205, CadOffsetFaceStrict20261205; See source | Complete checked strict simple blind flat hole projection; source-bound SDK/CLI and contradiction evidence; unused same-family holdouts before qualification ([source](../../../re/CadHoleStrict20261205/Register.json)) |
+| CadMirrorStrict20261205 | Fusion mirror | active | jdharcourt | CadHoleStrict20261205; See source | Root integrates central bindings; public SDK and CLI preserve checked bounded source semantics and body geometry; deterministic framed contradictions refuse; qualify unused independent same-family native controls before any semantic qualification claim ([source](../../../re/CadMirrorStrict20261205/Register.json)) |
 
 ## Detailed research rows
 

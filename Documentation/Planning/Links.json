@@ -1218,6 +1218,15 @@
           "Status": "checking"
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadMirrorStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
     }
   ],
   "Schedules": [],
@@ -3112,6 +3121,20 @@
       "Runner": "OpenAI",
       "Branch": "feat/fusion-hole-strict-20261205",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/513"
+    },
+    {
+      "Id": "CadMirrorStrict20261205",
+      "Name": "Fusion mirror",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadMirrorStrict20261205/Register.json",
+      "Dependencies": ["CadHoleStrict20261205"],
+      "Exit": "Root integrates central bindings; public SDK and CLI preserve checked bounded source semantics and body geometry; deterministic framed contradictions refuse; qualify unused independent same-family native controls before any semantic qualification claim",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Branch": "feat/fusion-mirror-strict-20261205",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515"
     }
   ],
   "Dependencies": {
