@@ -8,8 +8,8 @@
   "Runner": "OpenAI",
   "Status": "In Progress. Offline checks, CI and review remain separate from native qualification.",
   "Branch": "feat/fusion-mirror-strict-20261205",
-  "BaseRevision": "d7c9c2092513a9fdfea9e2a2bcbd3afadf866769",
-  "DependencyRevision": "d7c9c2092513a9fdfea9e2a2bcbd3afadf866769",
+  "BaseRevision": "e8868e48431da625c10bd46cf502d793b6f21e6e",
+  "DependencyRevision": "e8868e48431da625c10bd46cf502d793b6f21e6e",
   "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515",
   "Resource": "offline only; root owns all CAD native and static-PC access",
   "Dependencies": [
@@ -54,15 +54,15 @@
     }
   ],
   "Publication": {
-    "ObservedAt": "2026-12-28T18:45:16Z",
-    "ObservedHead": "979c2f44c18d0b28ff22a24af0dad675c89783c0",
+    "ObservedAt": "2026-12-28T19:07:30Z",
+    "ObservedHead": "4a2d8361040ff44a57df4dc4f4ede20034da12b4",
     "OriginalBase": "feat/fusion-hole-strict-20261205",
     "OriginalBaseRevision": "67b81dd9fd19eef4486f3d67e381efb38a5b3d75",
     "OriginalStackedParentRevision": "3c39a33dfc1a266022ee7bda0b08c4790f68f0cf",
     "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
     "AuthenticatedPublisher": "jdharcourt",
     "Base": "feat/fusion-offset-face-strict-20261205",
-    "BaseRevision": "d7c9c2092513a9fdfea9e2a2bcbd3afadf866769",
+    "BaseRevision": "e8868e48431da625c10bd46cf502d793b6f21e6e",
     "HeadBranch": "feat/fusion-mirror-strict-20261205",
     "RequestedState": "open",
     "DependencyPRs": [508, 510],
@@ -78,7 +78,7 @@
     "Upstream": "origin/feat/fusion-mirror-strict-20261205",
     "CompatibilityRepair": "Real CI failures at a29ed9d4: exact BoundMirror registry fixtures and Links serialization boundary; decoder sources remain frozen at TestedRevision",
     "CompatibilityRepairRevision": "3a40960bfc2758ba28703b0ebf5c3254cccd3596",
-    "CompatibilityChecks": "Three committed-baseline process checks passed. PR checks passed on the observed head.",
+    "CompatibilityChecks": "Three committed-baseline process checks passed. CorpusRepair records the integrated reader replay.",
     "ConflictRepair": {
       "PreviousHead": "b0b6716e3108809c7d8f97e9793d1c31c922904d",
       "MergedMainRevision": "32d8c3821b75b0e9fafede72fca0f4ab6b4b735e",
@@ -89,8 +89,8 @@
       "TestedRevision": "8ca8834efd7e3ae7059ff384af86a3ed02168393",
       "Evidence": "Evidence/MergeRepair/Report.json"
     },
-    "StackedParentRevision": "d7c9c2092513a9fdfea9e2a2bcbd3afadf866769",
-    "ConfiguredReview": "Scoped approval on the observed head. Refresh after each push.",
+    "StackedParentRevision": "e8868e48431da625c10bd46cf502d793b6f21e6e",
+    "ConfiguredReview": "Scoped approval on the prior observed head. Current publication requires new review.",
     "StackedEvidence": "Evidence/StackedHole/Report.json"
   },
   "LinksDetails": {
@@ -134,6 +134,15 @@
     "ProjectSync": "Pending project access for status, assignee, agent and delivery evidence.",
     "TestedRevision": "f56f47aeb36e2b6035e92686e85b47671bd4cd7a",
     "OfflineCases": 164,
+    "CorpusRepair": {
+      "TestedRevision": "f0dae433ab73932e81b40a4797a5b671d5aa0d83",
+      "CensusSha256": "1f8d4dfa0c3a5bde4f6331b25692878cec0500adc986b5ff512cf5fd4906265e",
+      "Assets": 714,
+      "ExactDiagnosticTransitions": 51,
+      "OtherChanges": 0,
+      "AdditionalIntegrationCases": 219,
+      "Evidence": "Documentation/Changes/Ci/Testing/Refusals/MirrorSchemaDiagnostics.md"
+    },
     "PlanningViewsReproduced": 19,
     "NativeCalls": 0,
     "CombinedRevision": "4b5483ed5d6292c0a3543683516c882b964547c8",

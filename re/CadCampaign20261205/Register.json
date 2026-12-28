@@ -76,8 +76,8 @@
   "Evidence": "re/CadCampaign20261205/Ownership.json",
   "CurrentQuestion": "All44bounded ACT logical owners are accounted for:37historical,4production tracking controls,3research-only Form controls. This does not resolve unread tail meanings, portable full feature semantics or unused holdout qualification. Existing production aliases now require nonopaque/nonvalue typed profiles;14new Form/browser labels remain unpromoted.",
   "Publication": {
-    "ObservedAt": "2026-12-28T18:45:16Z",
-    "ObservedHead": "71daa16a8dea2a208e8aec863294058ea8833f5b",
+    "ObservedAt": "2026-12-28T19:07:30Z",
+    "ObservedHead": "6484318267dc41976ab8a5fc87613b8d637fdd71",
     "PR": 508,
     "URL": "https://github.com/TryUniCAD/Kit/pull/508",
     "Status": "PR checks and scoped review passed. Queued for main at the recorded observation.",

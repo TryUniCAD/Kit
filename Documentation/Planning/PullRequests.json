@@ -2791,14 +2791,14 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/508",
       "author": "jdharcourt",
       "headBranch": "feat/cad-scope-completion-20261205",
-      "headSha": "71daa16a8dea2a208e8aec863294058ea8833f5b",
+      "headSha": "6484318267dc41976ab8a5fc87613b8d637fdd71",
       "baseBranch": "main",
       "baseSha": "d8feb8edf3b923258895c010bc3280dd974adf25",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-28T18:36:25Z",
-      "observedAt": "2026-12-28T18:45:16Z"
+      "updatedAt": "2026-12-28T19:01:30Z",
+      "observedAt": "2026-12-28T19:07:30Z"
     },
     {
       "number": 510,
@@ -2806,14 +2806,14 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/510",
       "author": "jdharcourt",
       "headBranch": "feat/fusion-offset-face-strict-20261205",
-      "headSha": "d7c9c2092513a9fdfea9e2a2bcbd3afadf866769",
+      "headSha": "e8868e48431da625c10bd46cf502d793b6f21e6e",
       "baseBranch": "feat/cad-scope-completion-20261205",
-      "baseSha": "71daa16a8dea2a208e8aec863294058ea8833f5b",
+      "baseSha": "6484318267dc41976ab8a5fc87613b8d637fdd71",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-28T18:40:23Z",
-      "observedAt": "2026-12-28T18:45:16Z"
+      "updatedAt": "2026-12-28T19:06:36Z",
+      "observedAt": "2026-12-28T19:07:30Z"
     },
     {
       "number": 513,
@@ -2838,14 +2838,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/515",
       "author": "jdharcourt",
       "headBranch": "feat/fusion-mirror-strict-20261205",
-      "headSha": "979c2f44c18d0b28ff22a24af0dad675c89783c0",
+      "headSha": "4a2d8361040ff44a57df4dc4f4ede20034da12b4",
       "baseBranch": "feat/fusion-offset-face-strict-20261205",
-      "baseSha": "d7c9c2092513a9fdfea9e2a2bcbd3afadf866769",
+      "baseSha": "e8868e48431da625c10bd46cf502d793b6f21e6e",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-28T18:40:20Z",
-      "observedAt": "2026-12-28T18:45:16Z"
+      "updatedAt": "2026-12-28T18:53:50Z",
+      "observedAt": "2026-12-28T19:07:30Z",
+      "reportedBaseSha": "d7c9c2092513a9fdfea9e2a2bcbd3afadf866769"
     },
     {
       "number": 516,
@@ -5599,8 +5600,8 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-28T18:35:22Z",
-      "observedAt": "2026-12-28T18:45:16Z"
+      "updatedAt": "2026-12-28T18:51:32Z",
+      "observedAt": "2026-12-28T19:07:30Z"
     }
   ],
   "ObservedAt": "2026-12-28T17:30:02Z",

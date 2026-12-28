@@ -5,6 +5,7 @@
 The checked profile contains one XY rectangular sketch, one positive untapered extrusion, and one noncombined body mirror.
 The defining datum is the component YZ origin plane.
 The original and reflected solids remain separate.
+The sketch requires one coincidence and two driving dimensions. The [class versions](../../Changes/Ci/Testing/Refusals/MirrorSchemaDiagnostics.md) must match the checked profile.
 
 The mirror definition retains exact source and result identities, its plane selection, and live count and stitch-tolerance bindings.
 The source dimensions and extrusion remain in the feature history.
