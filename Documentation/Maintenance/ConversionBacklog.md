@@ -886,7 +886,8 @@ Later revisions require fresh CI and review. Merge-group acceptance is separate.
 Representative-user, narrow-view and accessibility evaluation remain open. No native CAD acceptance is claimed.
 The [project](https://github.com/orgs/TryUniCAD/projects/1) denied access without project scope. No remote project update succeeded.
 Live ownership, Status, Assignees, Agent, Runner, branch, delivery and evidence synchronization and readback are pending.
-The GitHub integration denied PR assignment with HTTP 403. The assignee list was empty on readback.
+After the integration denied assignment, the authenticated GitHub CLI assigned `jdharcourt` to PR #951.
+A separate GitHub read confirmed the PR assignee. The organization project remains unsynchronized.
 
 ## A08h-FusionUnequalAxis20261127 research evidence
 

@@ -3080,7 +3080,8 @@
       "ReviewedRevision": "2b9b026d9b46656a8a868102941f3a82f9afcc54",
       "ReviewEvidence": "https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6535627184",
       "RemainingParentRequirements": "Representative-user, narrow-view and accessibility evaluation remain open.",
-      "Blocker": "Project scope unavailable. No project update succeeded. PR assignment denied with HTTP 403."
+      "DeliveryAssignee": "jdharcourt",
+      "Blocker": "Project scope unavailable. No organization project update succeeded."
     }
   ],
   "Dependencies": {
