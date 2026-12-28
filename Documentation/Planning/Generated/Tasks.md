@@ -139,6 +139,7 @@ Generated from owning registers; recorded status can be stale. Refresh linked PR
 | CadCampaignCaptureDelivery | Capture | complete | jdharcourt | CadCampaign20261204; See source | All gates in Source ([source](../../../re/CadCaptureDelivery20261204/Register.json)) |
 | CadCircularPatternStrict20261205 | Fusion circular pattern | active | jdharcourt | CadCampaignCompletion20261205; See source | Checked source/SDK/CLI; qualification remains open ([source](../../../re/CadCircularPatternStrict20261205/Register.json)) |
 | CadOffsetFaceStrict20261205 | Fusion offset | active | jdharcourt | CadCampaignCompletion20261205; See source | checked strict projection of the bounded positive top-face offset profile; independent native unused holdout qualification remains pending ([source](../../../re/CadOffsetFaceStrict20261205/Register.json)) |
+| CadHoleStrict20261205 | Hole | active | jdharcourt | CadCampaignCompletion20261205, CadOffsetFaceStrict20261205; See source | Complete checked strict simple blind flat hole projection; source-bound SDK/CLI and contradiction evidence; unused same-family holdouts before qualification ([source](../../../re/CadHoleStrict20261205/Register.json)) |
 
 ## Detailed research rows
 
