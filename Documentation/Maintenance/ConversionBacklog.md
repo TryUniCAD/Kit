@@ -696,6 +696,7 @@ The [owning register](../Reference/Research/AutomationSteps.md#a06g-bulkdecodedc
 The [change entry](../Changes/Research/Readers/Comparison/BulkDecodedComparison.md) records the qualification limits.
 The installed comparison command and unified folder are separate work in [PR #275](https://github.com/TryUniCAD/Kit/pull/275).
 The production writer snapshot records the measured [.SLDPRT part scope](../Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md). The cross-format milestones remain open.
+[B10-MeasuredPartJson](#b10-measuredpartjson) tracks [CLI transport](../Changes/Commands/Parts/SolidworksMeasuredJson.md) within that existing profile. Catalogue qualification is unchanged.
 
 The next critical-path task is B02: fresh native Fusion readback and paired semantic qualification on PR #94.
 The inspected register names that missing evidence before A06 can qualify its graph comparisons.
@@ -852,6 +853,19 @@ Queue repair: preserve the intended text reminder and update directional CLI cov
 The directional-format file and focused CLI process cases pass locally under explicit repair authorization.
 Remote PR checks and merge-group acceptance remain distinct evidence.
 Representative-user workflow evaluation and the broader B10 exit remain open.
+
+## B10-MeasuredPartJson
+
+The independent CLI scope covers the Kit JSON leg between two already measured, Kit-generated SOLIDWORKS part controls.
+The tracked goal spans all 585 SOLIDWORKS catalogue entries. No entry gains qualification from this work.
+B10 remains available for other CLI work. Existing catalogue owners, PR #121 and the research programme retain their scope.
+
+- The offline CLI contact is `fyoz` (OpenAI, Codex session `01a2bd93-19dc-7a70-bf34-79c7f973e623`) on `codex/solidworks-interchange-01a2bd93`. [PR #940](https://github.com/TryUniCAD/Kit/pull/940) opened at [69093ea662](https://github.com/TryUniCAD/Kit/commit/69093ea662cdded7af61e593fd97884b4def527e) against `34b14ab2740bfb1e35557bac8d3d11f367a30e43`. PR assignment to `fyoz` was verified. CI and review are checking the delivery.
+- On the opening revision, the [conversion contract preflight](https://github.com/TryUniCAD/Kit/actions/runs/52344261612/job/161895283756) and [collection](https://github.com/TryUniCAD/Kit/actions/runs/52344261612/job/161895283741) passed. [Python steering](https://github.com/TryUniCAD/Kit/actions/runs/52344261725/job/161895192511) required splitting the edit test. The next revision separates source preparation and retains all assertions. The native compatibility suite is a candidate gate.
+- [Revision 74708b418b](https://github.com/TryUniCAD/Kit/commit/74708b418ba85f71cebe0ee3bef00731add7a278) passed [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52347364964/job/161905851233) and [scoped review](https://github.com/TryUniCAD/Kit/pull/940#pullrequestreview-6533956485). Source inspection then found ambiguous JSON records and missing Windows process selection. Follow-up verification covers complete wire preservation, receipt ambiguity and both CLI legs through the existing Windows platform roster. Remote source audit, merge-group execution and native acceptance are distinct.
+- The work depends on the [cold readback guard](../Changes/Commands/Parts/SolidworksColdReadParity.md), the existing measured writer and exact source and destination receipts. It needs no new schedule, native host or controller lease.
+- The exit requires process evidence for strict part import, archive-free JSON, independent reconstruction after source removal, exact measured output and refusal without destination changes. Capture, decoding, semantics, writing and native acceptance across the catalogue remain open.
+- [Project synchronization](https://github.com/orgs/TryUniCAD/projects/1) is blocked on the missing `project` permission. No remote project update succeeded. Live claim verification, Status, Assignees, Agent, Runner, branch, delivery and evidence updates and readback are pending. No existing catalogue scope or native resource is claimed.
 
 ## B11-FirstUseGuides: installation and recovery guidance
 

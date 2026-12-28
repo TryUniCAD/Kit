@@ -85,6 +85,21 @@ See the [measured part publication requirements](../Changes/Solidworks/Construct
 The [measured cold-read part route](../Changes/Commands/Parts/SolidworksColdReadParity.md) also accepts eligible `.SLDPRT` sources through complete independent regeneration, source-document equality and exact output receipt matching. Its source-native records remain subject to that writer qualification; other routes retain the generic portable guards below.
 Format registration does not establish complete feature coverage.
 
+For a Kit-generated ordinary part with an exact source measurement, use the [measured JSON workflow](../Changes/Commands/Parts/SolidworksMeasuredJson.md).
+The first command verifies the source through the part writer before exporting editable Kit JSON.
+The second command requires the measurement for the requested native output.
+Keep the original measured basename and self locator for an unchanged part.
+
+```sh
+kit convert Source.SLDPRT Model.json --native-measurement Measurement.json --json
+kit convert Model.json 'sdk factory skew.SLDPRT' --native-measurement Measurement.json --json
+```
+
+This example uses the measured Skew profile on a non-Windows host with the matching compression runtime.
+On Windows use its exact measured output path.
+The JSON file carries no native archive. Without a source measurement, native-only history still blocks export.
+Preserve the fields and types in the exported document when editing the driving depth. Duplicate receipt keys and ambiguous model fields prevent measured publication.
+
 Expected result: the output file and a conversion report, or a nonzero exit with an error.
 The report includes usability claims, transfers, dropped capabilities, external requirements, and writer diagnostics.
 The command always uses strict reading and `allow_carrier=False`.

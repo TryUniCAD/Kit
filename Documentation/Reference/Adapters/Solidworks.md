@@ -448,6 +448,12 @@ the supplied document with the corresponding regenerated readback and verifies
 the complete output digest before exposing bytes. Native saves with extra
 state remain outside this path.
 
+The [measured CLI interchange route](../../Changes/Commands/Parts/SolidworksMeasuredJson.md)
+uses this same check before exporting an editable Kit JSON constructor.
+The return command rebuilds the baseline, verifies its complete projection and requires
+the exact destination receipt. Only the paired D1 and boss length may change.
+The generic SDK JSON writer continues to reject native-only feature definitions.
+
 The same constructor can prepare a reversed blind-boss candidate from
 `ExtrudeFeature.reversed=True`. The strict reader reconstructs its signed
 interval `[-depth, 0]` while retaining positive driving depth.

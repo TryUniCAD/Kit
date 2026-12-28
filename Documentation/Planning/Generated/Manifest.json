@@ -1,12 +1,12 @@
 {
-  "MainRevision": "c987608ce0323c24e62552434e93b109dfd39fe1",
-  "ObservedOn": "2026-12-25",
+  "MainRevision": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
+  "ObservedOn": "2026-12-28",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "f6d4b3452f9eada571147d340c5e757f99b25df0f2e4b643fe691084b8048141",
-    "Documentation/Planning/PullRequests.json": "c8b079139dfade9e56975deb5d213d5a30d21998022ec19e917bc652a4ae7b83",
+    "Documentation/Planning/Links.json": "1b0350f3290ae87cf44f54461ff286a209d923d2b5352d0e47fd03aea60d09bf",
+    "Documentation/Planning/PullRequests.json": "c41917793a3ebf200e773408ad2f34d44dad1a2007e844c4513d123f775be0e6",
     "Documentation/Planning/SdkScopes.json": "7f15f5b54276724d664c5f61d353b7208641417290d9a98dc1a020a3373c3a7f",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
-    "Documentation/Maintenance/ConversionBacklog.md": "e1e741470d6d987c014af7226dfb2f058357fa02b6407564e0aff3b4372e3190",
+    "Documentation/Maintenance/ConversionBacklog.md": "9a2d6239d47589fc80cb5b57c284154019d1395808f45607030413d7eccaf1c1",
     "Documentation/Reference/Research/AutomationSteps.md": "603afd8013f034cb2622427a0b3e7fa02fed6e8cff46187232f5f0f5b84d9122",
     "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
     "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718",
@@ -20,10 +20,10 @@
     "Documentation/Planning/Generated/BoardSourceMap.json": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
     "Documentation/Planning/Generated/Board.css": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
   },
-  "ParentTasks": 136,
+  "ParentTasks": 137,
   "RegisterRows": 90,
   "Scopes": 4580,
-  "OpenPullRequests": 69,
-  "DeliveryRecords": 259,
-  "ProseClaims": 127
+  "OpenPullRequests": 150,
+  "DeliveryRecords": 349,
+  "ProseClaims": 128
 }
