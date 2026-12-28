@@ -1196,6 +1196,38 @@
       "Stages": {}
     },
     {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadOffsetFaceStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadHoleStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:document:document-properties",
       "TaskId": "A08c-CutEmptyProps",
       "Boundary": "Empty owners on typed P04 cuts",
@@ -3121,6 +3153,38 @@
       "Dependencies": ["CadCampaignCompletion20261205"],
       "Exit": "Checked source/SDK/CLI; qualification remains open",
       "Details": "re/CadCircularPatternStrict20261205/Register.json#LinksDetails"
+    },
+    {
+      "Id": "CadOffsetFaceStrict20261205",
+      "Name": "Fusion top-face offset",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadOffsetFaceStrict20261205/Register.json",
+      "Dependencies": ["CadCampaignCompletion20261205"],
+      "Exit": "checked strict projection of the bounded positive top-face offset profile; independent native unused holdout qualification remains pending",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Branch": "feat/fusion-offset-face-strict-20261205",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
+    },
+    {
+      "Id": "CadHoleStrict20261205",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadHoleStrict20261205/Register.json",
+      "Dependencies": [
+        "CadCampaignCompletion20261205",
+        "CadOffsetFaceStrict20261205"
+      ],
+      "Name": "Fusion blind hole",
+      "Exit": "Complete checked strict simple blind flat hole projection; source-bound SDK/CLI and contradiction evidence; unused same-family holdouts before qualification",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Scope": "See source",
+      "Runner": "OpenAI",
+      "Branch": "feat/fusion-offset-face-strict-20261205",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
     },
     {
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/626",

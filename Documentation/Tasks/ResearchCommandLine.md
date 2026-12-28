@@ -190,6 +190,12 @@ Kit starts fresh verification sessions automatically.
 Close existing vendor sessions before verification.
 See [automatic native reader verification](../Changes/Research/Automation/AutomaticNativeReaderVerification.md) for checks, scope, and current limitations.
 
+### Verify a pinned assembly replay
+
+Follow the [engine replay procedure](../Changes/Research/Readers/Assembly/PinnedAssemblyReplay.md) in two different staging directories.
+Keep the same interpreter, checkout and options. Compare both `document.json` and `receipt.json` byte for byte.
+Match each linked document's source path and digest to its sibling pin. Cached meshes alone do not verify a linked source.
+
 ## Manage durable research jobs
 
 The corpus and controller retain their existing commands:

@@ -1,0 +1,38 @@
+{
+  "artifacts": {
+    "PolicyChecks.json": {
+      "sha256": "a61803ab005c09536bc9e71c4deb330a0d30f401702abd6494106ada5cc0b661",
+      "bytes": 552
+    },
+    "SourcePins.json.xz": {
+      "sha256": "8397c04c402661d495f62b7e6e91c536e12700489d641da840404e98e8090d8a",
+      "bytes": 197536
+    },
+    "DecodedOffset.json.xz": {
+      "sha256": "aeab49e8279a9e5743958c6f59c2230bceb0b2480432bedc21465f24effd0a8b",
+      "bytes": 117592
+    },
+    "VerifyOffset.py": {
+      "sha256": "81b61a73124903af0b4da3dd8d1f6c8d21ec80e45ffa4774fda987fb650b04b4",
+      "bytes": 6784
+    },
+    "README.md": {
+      "sha256": "b66a2aae88383d113e8c72f40d98bae792cd27373cc10d2b61bca32c4036c7b5",
+      "bytes": 3960
+    },
+    "Compression.json": {
+      "sha256": "d8519b49398192a9ba92ebe9f7a7b190574323b242ee256ebb90838c74178dda",
+      "bytes": 316
+    },
+    "Register.json": {
+      "sha256": "543a35ef6d65f431e4fce7f31e8f34c5a3fe97b290fca3ec2c604961ee28607b",
+      "bytes": 8221
+    },
+    "Verification.json": {
+      "sha256": "9b921968a3ec5fdd34ee072a8eff9f21aa42d899c02702426d4eaef4a01a08e9",
+      "bytes": 3233
+    }
+  },
+  "vendor_software": false,
+  "completed_features": 0
+}
