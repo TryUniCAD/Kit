@@ -185,6 +185,16 @@ def validate(decision, manifest, result, decision_pin):
     return basis
 
 
+def compare_refusal_diagnostics(before, after):
+    before_pins = {row["sha256"]: digest(row) for row in before}
+    after_pins = {row["sha256"]: digest(row) for row in after}
+    return {
+        source: {"before_sha256": before_pins.get(source), "after_sha256": after_pins.get(source)}
+        for source in sorted(before_pins.keys() | after_pins.keys())
+        if before_pins.get(source) != after_pins.get(source)
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(allow_abbrev=False)
     for side in ("before", "after"):
@@ -243,6 +253,10 @@ def main():
         "native_acceptance": "not_established",
         "limitations": "Pinned metadata and caller-supplied identity attestations only; no source bytes, execution provenance, freshness, rule validity, held-out validation or native acceptance verified. A changed finding or resolved diagnostic is not gap closure.",
     }
+    if a["decision"] == "read_folder_record":
+        refusal_changes = compare_refusal_diagnostics(a["refused"], b["refused"])
+        report["observed"]["refusal_diagnostics_changed"] = bool(refusal_changes)
+        report["observed"]["refusal_diagnostic_changes"] = refusal_changes
     for side in ("before", "after"):
         for kind in ("decision", "manifest", "result"):
             load(args[side + "_" + kind], args[side + "_" + kind + "_sha256"])

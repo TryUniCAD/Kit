@@ -11,3 +11,5 @@ A synthetic process exercise covered changed findings, a dependency-only change,
 See [Exercise the decision comparison command](CheckDecisionComparison.md).
 
 See [Compare folder reads across a retry](CompareFolderRefusals.md).
+
+Check [refusal changes by source](FolderRefusalChanges.md) even when the finding stays the same.
