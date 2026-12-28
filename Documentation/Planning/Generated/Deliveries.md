@@ -348,3 +348,4 @@ Observed 2026-12-28; contacts are PR authors, not inferred owners. Refresh live 
 | [#787](https://github.com/TryUniCAD/Kit/pull/787) | feat(solidworks): read saved threads and helices and correct sketch links | Stephen316 | codex/reader-stop-fixes → codex/sketch-radius-scalars (stack parent #751) |
 | [#940](https://github.com/TryUniCAD/Kit/pull/940) | feat(cli): round trip measured SOLIDWORKS parts through Kit JSON | fyoz | codex/solidworks-interchange-01a2bd93 → main |
 | [#941](https://github.com/TryUniCAD/Kit/pull/941) | test(cli): prove measured SOLIDWORKS edit and restore outcomes | fyoz | codex/solidworks-edit-proof-01a2bd93 → main |
+| [#949](https://github.com/TryUniCAD/Kit/pull/949) | fix(cli): verify format discovery and report read-only aliases accurately | jdharcourt | feat/b01-adapter-report-20261228-74314c → main |

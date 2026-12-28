@@ -836,18 +836,22 @@ See the [change entry](../Changes/Planning/SupportMatrix.md).
 
 ## B01-FormatVerification
 
-Status is active. `jdharcourt` owns this offline check on `feat/b01-adapter-report-20261228-74314c` from main `7034e58a5500b78d31d88c7cb1ba30f018397d9e`.
+Status is checking. `jdharcourt` owns this offline check on `feat/b01-adapter-report-20261228-74314c` from main `7034e58a5500b78d31d88c7cb1ba30f018397d9e`.
 The runner is OpenAI. The agent is T3 Code Codex session `mcp:launch:524f92c391bbb5572ce935c5c7d9bfc2700e2202ff71d90def6c46e702c1792a`.
 The 2026-12-28 assignment permits immediate work. No dated window or native resource is required.
 The check depends on the [support matrix](../Reference/Operations/SupportMatrix.md), public registry and [installed format command](https://github.com/TryUniCAD/Kit/pull/376).
-The delivery PR is pending.
+[PR #949](https://github.com/TryUniCAD/Kit/pull/949) opened against main at [`21704e4ad`](https://github.com/TryUniCAD/Kit/commit/21704e4adbf5da29a439df837a9ecaa7e594309f).
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360419811) and delivery PR both list `jdharcourt` as assignee.
 
 The exit requires agreement on identifiers, aliases, extensions and directions across the matrix, public discovery and installed CLI reports.
 The complete suite must include the process check. Keep read-only aliases and all nine families' route limits explicit.
 B01 version commitments and B12 acceptance remain open. No capture, decoding, semantics, writing or native qualification changes.
 
-[Project synchronization](https://github.com/orgs/TryUniCAD/projects/1) awaits the missing project scope. No remote project update succeeded.
-Live ownership, In Progress status, Assignees, Agent, Runner, branch, delivery and evidence need synchronization and readback.
+At `21704e4adbf5da29a439df837a9ecaa7e594309f`, all 16 installed CLI invocations passed.
+The [conversion contract job](https://github.com/TryUniCAD/Kit/actions/runs/52370680610/job/161985869475) ran both new checks among 83 passing cases.
+See the [verification record](../Changes/Commands/Discovery/FormatInventory.md#evidence-and-limits) for the read-only assembly result and collection evidence.
+The project readback confirmed the owner, session, runner and verification evidence after access was restored.
+Current-head CI and configured approval remain delivery gates. Queue acceptance is separate.
 
 ## B10-FormatDiscovery: focused CLI format lookup
 

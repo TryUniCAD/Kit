@@ -3,6 +3,7 @@
 ## Scope and revision
 
 This matrix records production source at `d8feb8edf3b923258895c010bc3280dd974adf25`, inspected on 2026-12-28.
+The [registration check](../../Changes/Commands/Discovery/FormatInventory.md#evidence-and-limits) separately verified the public registry and installed CLI at `21704e4adbf5da29a439df837a9ecaa7e594309f`.
 It consolidates existing contracts rather than introducing another planner or capability API.
 The [backlog](../../Maintenance/ConversionBacklog.md) owns implementation tasks and dependencies.
 The [roadmap](../../../Roadmap.md) owns milestone order.

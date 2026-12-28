@@ -5582,6 +5582,20 @@
       "isDraft": false,
       "observedOn": "2026-12-28",
       "updatedAt": "2026-12-28T18:04:24Z"
+    },
+    {
+      "number": 949,
+      "title": "fix(cli): verify format discovery and report read-only aliases accurately",
+      "url": "https://github.com/TryUniCAD/Kit/pull/949",
+      "author": "jdharcourt",
+      "headBranch": "feat/b01-adapter-report-20261228-74314c",
+      "headSha": "21704e4adbf5da29a439df837a9ecaa7e594309f",
+      "baseBranch": "main",
+      "baseSha": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-28",
+      "updatedAt": "2026-12-28T19:47:41Z"
     }
   ],
   "ObservedAt": "2026-12-28T17:30:02Z",

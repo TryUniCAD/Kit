@@ -36,8 +36,14 @@ The conversion contract preflight runs both modules. The complete candidate suit
 
 At main `7034e58a5500b78d31d88c7cb1ba30f018397d9e`, the installed CLI listed five primary identifiers and two aliases.
 The registry refused the assembly writer, but the focused report returned `write` true.
+At [`21704e4ad`](https://github.com/TryUniCAD/Kit/commit/21704e4adbf5da29a439df837a9ecaa7e594309f), 16 installed CLI invocations succeeded from an empty directory on Python 3.14.6.
+The two catalogue reports and both reports for each of the seven names left stderr and the directory empty.
 The corrected CLI returned `read` true and `write` false for the assembly alias in both output modes.
 The part identifier and Fusion alias retained both directions.
+
+The [pytest configuration](../../../../pyproject.toml#L63-L68) collects `Check*` functions in `*Tests.py` modules.
+The [shared fixture](../../../../tests/conftest.py#L27-L41) supplies `TmpPath`.
+The [PR preflight](https://github.com/TryUniCAD/Kit/actions/runs/52370680610/job/161985869475) recorded `SupportMatrixTests.py::CheckMatrix` and `FormatInventoryTests.py::CheckInventory` as passed among 83 cases.
 
 The [B01 register](../../../Maintenance/ConversionBacklog.md#b01-formatverification) tracks the delivery and revision evidence.
 These checks do not test files, promise vendor versions or establish native opening, editing or conversion acceptance.
