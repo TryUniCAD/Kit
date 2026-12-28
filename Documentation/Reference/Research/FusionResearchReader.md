@@ -58,6 +58,7 @@ Use the [census command](../../Changes/Research/FusionReaderOutcomeCensus.md) to
 Any changed outcome requires review, including an improved outcome.
 The committed `re/automation/FusionOutcomes.json` baseline preserves the first successful remote report.
 Every later corpus check compares its full outcome roster against that baseline.
+The [guarded diagnostic changes](../../Changes/Ci/Testing/Refusals/CorpusDiagnosticTransitions.md) and [point-based Move records](../../Changes/Ci/Testing/Refusals/TrackingMoveDiagnostics.md) retain the original sources and partial modes. Every other difference requires review.
 See the [baseline provenance](../../Changes/Research/FusionReaderOutcomeCensus.md#evidence-and-limits).
 Aggregate success counts do not establish a per-file baseline or semantic qualification.
 

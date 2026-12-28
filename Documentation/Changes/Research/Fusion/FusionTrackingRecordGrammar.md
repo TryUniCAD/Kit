@@ -16,3 +16,4 @@ The [design profile](../../../../src/convert/Formats/Fusion/DocumentCodec/Record
 Sharing them with auxiliary segments changed five existing [archive fingerprints](../../../Gotchas/Research/Readers/State/DesignTrackingLeaksIntoAuxiliaryProfiles.md).
 The repair retains the original expected bytes and hashes.
 At `c1a938294bf6cc40f332f12133d8fefeff31bdfb`, all 16 selected state, archive and drawing cases passed, including the five regressions from the queue.
+The [point-based Move replay](../../Ci/Testing/Refusals/TrackingMoveDiagnostics.md) verifies the two more specific history refusals on the pinned corpus.
