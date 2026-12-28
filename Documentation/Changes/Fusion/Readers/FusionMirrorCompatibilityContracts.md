@@ -8,4 +8,4 @@ The historical overlay preparation script removes its unused `json` import. The 
 
 The [repair evidence](../../../../re/CadMirrorStrict20261205/Evidence/CompatibilityRepair/Report.json) records the failed remote checks, exact contract assertions, source preservation and committed-baseline process verification. See the [planning serialization gotcha](../../../Gotchas/Research/Planning/PlanningFixtureExpandsFormattedLinks.md).
 
-This compatibility repair does not qualify unused mirror controls, writing or native output acceptance. PR #515 remains a draft.
+This compatibility repair does not qualify unused mirror controls, writing or native output acceptance.

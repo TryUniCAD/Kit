@@ -121,9 +121,13 @@
     "Runner": "OpenAI",
     "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515",
     "PreviousHead": "0923680452c318010db13d6eaccb017e0256ec84",
-    "Parent": "32732f08e9bb6381b3b984d4077c6529ab691b24",
+    "Parent": "7add827ba1b7663c67b702070d6bb88353fb3e67",
     "Main": "d8feb8edf3b923258895c010bc3280dd974adf25",
     "Scope": "Offline stack repair only. No change to native qualification or feature coverage.",
-    "ProjectSync": "Pending project access for status, assignee, agent and delivery evidence."
+    "ProjectSync": "Pending project access for status, assignee, agent and delivery evidence.",
+    "TestedRevision": "f56f47aeb36e2b6035e92686e85b47671bd4cd7a",
+    "OfflineCases": 164,
+    "PlanningViewsReproduced": 19,
+    "NativeCalls": 0
   }
 }

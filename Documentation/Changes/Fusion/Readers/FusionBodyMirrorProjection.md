@@ -21,10 +21,9 @@ The four snapshot roles retain disjoint ownership: pattern source, extrusion too
 
 See [the bounded reader guide](../../../Reference/Research/FusionMirrorBodyRead.md) for the read procedure.
 
-Use `open_document(path)` or `kit decode path --output Decoded.json` after the central bindings are integrated.
+Use `open_document(path)` or `kit decode path --output Decoded.json` from the integrated checkout.
 The [integration patch](../../../../re/CadMirrorStrict20261205/CentralBindings.patch.xz) records the required dispatch, serialization, validation, filtering, and writer-refusal bindings.
-Verification used a copied SDK overlay with these exact bindings.
-The implementation commit leaves shared central files unchanged for the owning integrator.
+Initial verification used a copied SDK. The integrated checkout now contains these bindings.
 
 The edited native save retains its unexplained ACT tail and is refused.
 Existing source controls were exposed during research and are not unused holdouts.
@@ -43,7 +42,7 @@ The [ownership repair](FusionMirrorOwnershipClosure.md) closes later identified 
 ## Public integration
 
 The public SDK now registers this bounded mirror decoder and its neutral definition.
-The combined mirror, offset and hole archive, SDK and CLI checks pass all 136 cases.
+On `f56f47aeb3`, 162 archive, SDK and CLI cases and two registry compatibility cases passed.
 The independent ownership and neutral geometry repairs remain required by this integrated path.
 The source-bound replay uses the actual task checkout as both root and reader root.
 The historical overlay receipts remain separate.

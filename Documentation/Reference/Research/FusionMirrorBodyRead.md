@@ -12,8 +12,8 @@ The reader checks source references, dependencies, current geometry, mass caches
 
 ## Procedure
 
-The owning integrator must first apply the [central bindings](../../../re/CadMirrorStrict20261205/CentralBindings.patch.xz).
-The implementation handoff validates these bindings in a copied SDK overlay.
+Use a checkout that includes [PR #515](https://github.com/TryUniCAD/Kit/pull/515).
+The SDK includes the [central bindings](../../../re/CadMirrorStrict20261205/CentralBindings.patch.xz). Do not apply the historical patch again.
 
 For a source within the bounded profile, run:
 

@@ -152,8 +152,8 @@
     },
     {
       "file": "Register.json",
-      "bytes": 9493,
-      "sha256": "55ba2d75bfb85a1ca484aecde30d55741ee5368b5606aab71de3ed6b5d061263"
+      "bytes": 10229,
+      "sha256": "f24765b5c3114c44452b86ce18810c254fadaede0008d50c0d90d0b13fdb53b0"
     },
     {
       "file": "ReplayStrict.py",
