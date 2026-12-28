@@ -111,6 +111,13 @@ Maintained documentation lives in `Documentation/`. Follow
 [the publishing guide](Documentation/Publishing.md) for generated imports and GitHub wiki
 updates; generated docs must be reviewed and must not overwrite manual entries.
 
+## Licensing accuracy
+
+Verify license statements against the governing license and applicable
+third-party terms. Preserve required license notices and attribution. Resolve
+conflicting historical notices before changing them; do not infer third-party
+terms from the repository license alone.
+
 ## Repository workflow
 
 Agents MUST activate [standard-pr-practice](.agents/skills/standard-pr-practice/SKILL.md)
@@ -162,13 +169,16 @@ read its complete standards index and every applicable rule before coding.
 - Read every entry in `Reviewers` from
   [ReviewBot.json](.agents/skills/standard-pr-practice/ReviewBot.json), the sole
   source of reviewer identities, report names, and trigger configuration.
-  Review is mention only. Opening reopening pushing editing or marking a PR
-  ready does not itself start a model review. When the bounded work is nearly
-  ready needs approval or is being prepared for merge post one whole configured
-  `AccountReview.MentionCommands` entry as a new PR comment. Inspect an existing
-  current head request before posting to avoid duplicates. After repairs request
-  review again when the revision is ready. Code approval does not wait for CI;
-  all CI gates remain required before queue enrollment or merge.
+  Every new PR receives one opening review, including forks and drafts.
+  Reopening, pushing, editing and marking ready do not start another review.
+  The author or a repository collaborator can request reassessment by posting one
+  complete `AccountReview.MentionCommands` entry as a new PR comment.
+  Check the opening run and current requests first to avoid duplicates.
+  After repairs, request reassessment when the revision is ready.
+  Merge privileges and changes to who can authorize merging are outside review.
+  Never use them for findings, scoring, scope or code approval. Report concrete
+  implementation defects, including bypasses of enforced checks. All CI and
+  merge controls apply independently.
   A workflow dispatch retry must name an authorized unhandled comment with input
   `comment`; bare PR numbers or legacy CI run inputs do not authorize review.
   Never invoke removed reviewers or their slash commands.
@@ -202,10 +212,15 @@ read its complete standards index and every applicable rule before coding.
   identity. This designation does not grant GitHub platform permissions or bypass
   enforced protections. Other administrators require verified current GitHub
   `admin` permission.
-- Only an explicit merge request from a verified repository administrator
-  authorizes an agent to enroll a PR in the queue, enable auto-merge, or merge.
-  Verify the requester's identity and authority under the administrator rule above.
-  Implementation requests and PR creation alone do not authorize merging.
+- An explicit merge request from a user with verified repository merge permission
+  authorizes an agent to enroll the selected PRs in the queue, enable auto-merge,
+  or merge them. Verify the requester's GitHub identity and current base-repository
+  permission. The `write`, `maintain`, and `admin` roles qualify, subject to live
+  branch rules; verify effective merge capability for custom roles. Every applicable
+  check, configured review, and conflict check must pass before enrollment, and
+  merge-queue acceptance must pass before merging. The request remains valid through
+  scoped repairs. Implementation requests and PR creation alone do not authorize
+  merging.
 - Use Python for backend work, React for frontend work, and `uv` for Python
   dependencies outside `modules/`.
 - Add the mandatory rationale comment above every Python declaration, lambda,
@@ -263,11 +278,9 @@ instead. The no donor blocks standard states the current SOLIDWORKS state and th
 required direction, and this paragraph takes precedence over its preserved state
 section.
 
-An administrator's explicit merge request remains valid through repairs and
-authorizes a supported admin override when independently enforced protections
-otherwise block a fully green, conflict-free PR. It never authorizes bypassing
-pending or failed queue acceptance, changing protection settings, or bypassing
-enforced tool approvals. Follow the skill's administrator-requested merge rules.
+An explicit user merge request remains valid through repairs. It does not grant
+administrator permission or authorize an admin override. Preserve queue acceptance,
+branch protections and enforced tool approvals.
 
 The owner authorized budget-sized, diff-focused automated reviews on 2026-11-30.
 When trusted `ReviewBot.json` selects `ReviewMode: adaptive-diff`, a completed
@@ -278,7 +291,8 @@ code. Preserve actual findings, minimum score, reviewer identity, exact revision
 CI, native acceptance and merge-queue gates. Full-source review mode retains its
 existing coverage requirements. The run cap is $1.20; the shared daily cap is $100.
 Fit the scope before execution and reserve final-answer capacity. Adaptive runs
-use low reasoning effort, the default service tier and one pass without source
+use medium reasoning for high-risk changes and low reasoning otherwise.
+Use the default service tier and one pass without source
 browsing or transport retries. Finalize scoped runs with a completed outcome;
 retain valid verdicts and findings and never fabricate approval after an error.
 The daily pool may still refuse admission. On 2026-12-01 the owner further
