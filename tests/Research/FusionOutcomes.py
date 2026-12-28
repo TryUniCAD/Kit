@@ -3,7 +3,7 @@ import subprocess as Subprocess
 import sys as System
 from pathlib import Path as FilePath
 
-from tests.Research.Census.AlterOutcome import AlterOutcomeMut
+from tests.Research.Census.CheckMutations import CheckMutations
 
 
 # inventory coverage needs explicit outcome verification so partial discovery cannot appear complete
@@ -62,30 +62,6 @@ def CheckOutcomes(CensusPath: FilePath, TempPath: FilePath) -> None:
         Comparison["observed_manifest_sha256"]
         == "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c"
     )
-    FirstPath = Transitions[0]["path"]
-    Cases = [
-        (CaseName, FirstPath)
-        for CaseName in ("missing", "improved", "duplicate", "source", "corpus")
-    ]
-    Cases.extend(
-        (CaseName, AssetPath)
-        for AssetPath in (FirstPath, *MovePaths)
-        for CaseName in ("diagnostic", "bytes", "mode")
+    CheckMutations(
+        CensusPath, TempPath, CheckArgs, (Transitions[0]["path"], *MovePaths)
     )
-    for CaseName, AssetPath in Cases:
-        Changed = JsonCodec.loads(CensusPath.read_text())
-        AlterOutcomeMut(Changed, CaseName, AssetPath)
-        ChangedPath = TempPath / f"{CaseName}.json"
-        _ = ChangedPath.write_text(JsonCodec.dumps(Changed))
-        ChangedRun = Subprocess.run(
-            [*CheckArgs, str(ChangedPath)],
-            capture_output=True,
-            text=True,
-            timeout=60,
-            check=False,
-        )
-        assert ChangedRun.returncode == (
-            3
-            if CaseName in ("missing", "improved", "diagnostic", "bytes", "mode")
-            else 1
-        ), ChangedRun.stderr
