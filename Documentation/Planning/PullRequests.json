@@ -5865,9 +5865,23 @@
       "isDraft": false,
       "observedOn": "2026-12-28",
       "updatedAt": "2026-12-28T20:40:52Z"
+    },
+    {
+      "number": 960,
+      "title": "docs: refresh README feature counts and reconcile project deliveries",
+      "url": "https://github.com/TryUniCAD/Kit/pull/960",
+      "author": "jdharcourt",
+      "headBranch": "fix/readme-progress-20261228-ee8f304",
+      "headSha": "06c95140ea178be8abaa1c171a46ff3554458673",
+      "baseBranch": "main",
+      "baseSha": "ee8f304e29e6ce2247515595f522b4470f054c26",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-28",
+      "updatedAt": "2026-12-28T20:46:11Z"
     }
   ],
-  "ObservedAt": "2026-12-28T20:43:15Z",
+  "ObservedAt": "2026-12-28T20:46:41Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 515, 589, 590, 591,
@@ -5879,7 +5893,7 @@
     909, 910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923,
     924, 925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938,
     939, 941, 942, 944, 945, 946, 947, 948, 949, 950, 951, 952, 954, 956, 957,
-    958, 959
+    958, 959, 960
   ],
   "CurrentMainRevision": "ee8f304e29e6ce2247515595f522b4470f054c26",
   "IntegrationBase": "ee8f304e29e6ce2247515595f522b4470f054c26",

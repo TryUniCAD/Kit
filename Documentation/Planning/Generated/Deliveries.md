@@ -366,3 +366,4 @@ Observed 2026-12-28; contacts are PR authors, not inferred owners. Refresh live 
 | [#607](https://github.com/TryUniCAD/Kit/pull/607) | feat: consolidate readme progress and repository banner | Stephen316 | t3/readme-progress-banner → main |
 | [#558](https://github.com/TryUniCAD/Kit/pull/558) | Docs - Add UniCAD repository banner | Stephen316 | docs/unicad-repository-banner → main |
 | [#959](https://github.com/TryUniCAD/Kit/pull/959) | Chore - Compress planner research snapshot | Stephen316 | chore/compress-planner-snapshot → codex/consolidate-reader-research (stack parent #612) |
+| [#960](https://github.com/TryUniCAD/Kit/pull/960) | docs: refresh README feature counts and reconcile project deliveries | jdharcourt | fix/readme-progress-20261228-ee8f304 → main |
