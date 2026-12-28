@@ -28,7 +28,7 @@ from interchange.geometry.Models.Sketch import ConstraintRef, SketchRelation
 
 # the api seed keeps its one coincidence and two dimensions without inventing four missing axis constraints
 def ReadMoveSketch(
-    Graph: NativeGraph, Context: ExtrudeContext
+    Graph: NativeGraph, Context: ExtrudeContext, FeatureName: str = "Move"
 ) -> tuple[RectSketchProof, RectGeometry]:
     Rules = LinkedNodes(Graph, Context.Sketch, "constraints")
     Dimensions = LinkedNodes(Graph, Context.Sketch, "dimensions")
@@ -36,14 +36,14 @@ def ReadMoveSketch(
     SameNodes(Dimensions, Graph.ByClass("FusionSketchLinearDim"))
     if len(Rules) != 1 or len(Dimensions) != 2:
         raise ValueError(
-            "Native Move seed requires one coincidence and two driving dimensions"
+            f"Native {FeatureName} seed requires one coincidence and two driving dimensions"
         )
     Lines = OrderLines(Graph, Graph.ByClass("Line3D"))
     RuleValue, Anchor, Origin = ReadRectAnchor(Graph, Context, Rules, Lines)
     Bindings, Params, Relations = ReadMoveDims(Graph, Context, Dimensions, Lines)
     Normal = PointCoords(Lines[0].Fields["planeNormal"])
     if Normal not in ((0.0, 0.0, 1.0), (0.0, 0.0, -1.0)):
-        raise ValueError("Native Move seed lines are not in the XY plane")
+        raise ValueError(f"Native {FeatureName} seed lines are not in the XY plane")
     Coincidence = SketchRelation(
         RuleValue.Identity,
         ConstraintKind.KCoincident,

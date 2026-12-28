@@ -249,6 +249,11 @@ flowchart LR
   CadCampaign20261204 --> CadCampaignCaptureDelivery
   CadCircularPatternStrict20261205["CadCircularPatternStrict20261205: Fusion circular pattern"]
   CadCampaignCompletion20261205 --> CadCircularPatternStrict20261205
+  CadOffsetFaceStrict20261205["CadOffsetFaceStrict20261205: Fusion top-face offset"]
+  CadCampaignCompletion20261205 --> CadOffsetFaceStrict20261205
+  CadHoleStrict20261205["CadHoleStrict20261205: Fusion blind hole"]
+  CadCampaignCompletion20261205 --> CadHoleStrict20261205
+  CadOffsetFaceStrict20261205 --> CadHoleStrict20261205
 ```
 
 Source gates and detailed child prerequisites remain binding.
