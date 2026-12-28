@@ -48,7 +48,8 @@ def TestPlainInput(TmpPath: FilePath) -> None:
     )
     SourcePath = TmpPath / "ApiSnapshot.json"
     with OpenGzip(CatalogRoot / "Sources/ApiSnapshot.json.gz", "rb") as Stream:
-        SourcePath.write_bytes(Stream.read())
+        Content = Stream.read()
+    assert SourcePath.write_bytes(Content) == len(Content)
     OutputPath = TmpPath / "Plain"
     Result = RunCatalog(
         "BuildCatalog.py",
@@ -76,11 +77,12 @@ def TestGzipRefusal(TmpPath: FilePath, CaseName: str) -> None:
     )
     SourcePath = TmpPath / "Invalid.json.gz"
     if CaseName == "truncated":
-        SourcePath.write_bytes(b"\x1f\x8b")
+        assert SourcePath.write_bytes(b"\x1f\x8b") == 2
     else:
         with OpenGzip(SourcePath, "wb") as Stream:
             for ChunkIndex in range(129):
-                Stream.write(b" " * (1024 * 1024))
+                assert Stream.write(b" " * (1024 * 1024)) == 1024 * 1024
+                assert Stream.tell() == (ChunkIndex + 1) * 1024 * 1024
     OutputPath = TmpPath / "Rejected"
     Result = RunCatalog(
         "BuildCatalog.py",
