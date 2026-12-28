@@ -110,7 +110,11 @@ def Experiment(recipe, catalogue, reserved):
     feature, mode, sample = found
     if mode == "holdout":
         return dict(status="reserved_holdout", reason="this family is reserved and cannot train a rule")
-    retained = RetainedControls(recipe)
+    try:
+        retained = RetainedControls(recipe)
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+        return dict(status="retained_held", reason="retained controls failed preflight: " +
+                    (str(error) or type(error).__name__))
     if retained:
         return dict(status="retained_controls", reason="matched controls already exist and need no capture",
                     retained=retained, contrasts=sorted(retained["roles"]))

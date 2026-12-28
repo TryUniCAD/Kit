@@ -7,6 +7,7 @@
 # to you under it immediately and permanently.
 
 """Read public CLI observations from one case; expectations stay with the caller."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -50,7 +51,14 @@ def candidate_writer(source, target):
     target.write_bytes(payload)
 
 
-def probe(source, mode, suffix, pointers, writer_stage="public"):
+def measured_output_matches(target, inputs):
+    if target.is_symlink() or not target.is_file() or target.stat().st_size != inputs["archive_bytes"]:
+        return False
+    with target.open("rb") as archive:
+        return hashlib.file_digest(archive, "sha256").hexdigest() == inputs["archive_sha256"]
+
+
+def probe(source, mode, suffix, pointers, writer_stage="public", measurement=None):
     with TemporaryDirectory() as directory:
         output = Path(directory)
         command = [sys.executable, "-c", "from KitCli.MainEntry import MainEntry; raise SystemExit(MainEntry())"]
@@ -61,9 +69,15 @@ def probe(source, mode, suffix, pointers, writer_stage="public"):
                     raise ValueError("research candidate qualification only supports SOLIDWORKS parts")
                 candidate_writer(source, target)
             elif writer_stage == "public":
-                refusal = run_cli([*command, "convert", str(source), str(target)])
+                options = []
+                if measurement is not None:
+                    target = output / measurement["basename"]
+                    options = ["--native-measurement", measurement["envelope"]]
+                refusal = run_cli([*command, "convert", str(source), str(target), *options])
                 if refusal:
                     return refusal
+                if measurement is not None and not measured_output_matches(target, measurement):
+                    return {"refusal": "NativeMeasurementMismatch"}
             else:
                 raise ValueError("unknown writer qualification stage")
             source = target
@@ -93,4 +107,6 @@ def probe(source, mode, suffix, pointers, writer_stage="public"):
 
 
 if __name__ == "__main__":
-    print(json.dumps(probe(Path(sys.argv[1]), sys.argv[2], sys.argv[3], json.loads(sys.argv[4]), sys.argv[5] if len(sys.argv) > 5 else "public"), allow_nan=False))
+    stage = sys.argv[5] if len(sys.argv) > 5 else "public"
+    measurement = json.loads(sys.argv[6]) if len(sys.argv) > 6 else None
+    print(json.dumps(probe(Path(sys.argv[1]), sys.argv[2], sys.argv[3], json.loads(sys.argv[4]), stage, measurement), allow_nan=False))
