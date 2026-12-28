@@ -82,7 +82,7 @@ Availability is a dated observation, not a permanent reservation.
 | B07 | Complete assembly, configuration and drawing semantics | Planned   | PR #94 register: A16; coordinate drawing PRs          | B06 and independent native controls          | Supported documents preserve all occurrences, mates, variants, dependencies, drawing dimensions and links through edit/rebuild and reopen.            |
 | B08 | Integrate existing native-format and evidence work     | Active    | Each existing PR below owns its scoped delivery       | Each PR's implementation and gates           | Accepted implementations are integrated without reviving donor writers. Their exact capability limits enter B01 and B12.                              |
 | B09 | Remaining CAD family adapters                          | Planned   | PR #94 register: A16 child claims                     | B01, B05 and family-specific grammar         | All nine roadmap families have qualified native reads and independent writes for their declared version scope.                                        |
-| B10 | CLI workflow and error usability                       | Available | Unassigned; separate scoped PR                        | Existing CLI and documented supported cases  | Representative users install, select formats, convert, inspect results and recover from refusal without undocumented assistance.                      |
+| B10 | CLI workflow and error usability                       | Active    | Per-task owners below. User evaluation open.          | Existing CLI and documented supported cases  | Representative users install, select formats, convert, inspect results and recover from refusal without undocumented assistance.                      |
 | B11 | Documentation accuracy, accessibility and evaluation   | Available | Unassigned; separate scoped PR                        | Current public contracts                     | Task guides match source and support limits. Rendered/narrow-view and representative-user findings are resolved or recorded explicitly.               |
 | B12 | Directional conversion acceptance matrix               | Planned   | Unassigned release owner; reuse PR #94's A13 evidence | B01 and each supported route                 | Every promised direction/version passes all CAD criteria on independent cases. Unsupported combinations refuse before output mutation.                |
 | B13 | Unattended research and operating evidence             | Planned   | PR #94 register: A15                                  | A07, A08b and A14; A10 only when enabled     | The two-week pilot records recovery, parked jobs, interventions and independently accepted documents unlocked.                                        |
@@ -849,7 +849,8 @@ Representative-user workflow evaluation and the broader B10 exit remain open.
 ## B10-CliRecovery
 
 Task `B10-CliRecovery` is checking. `jdharcourt` owns the bounded CLI change on `fix/b10-cli-destination-recovery-20261228-1928`.
-The runner is OpenAI, with Codex in T3 session `mcp:launch:29f20c7284a30a2f77fa04ce6259dd4c0199a89fcbd105094357bcf065aa6398`.
+OpenAI ran the implementation in Codex T3 session `mcp:launch:29f20c7284a30a2f77fa04ce6259dd4c0199a89fcbd105094357bcf065aa6398`.
+OpenAI session `T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high` owns merge coordination.
 The 2026-12-28 assignment permits immediate offline work. It needs no dated window or native resource.
 [PR #950](https://github.com/TryUniCAD/Kit/pull/950) opened at `3a50ccfb5628e9ad790aec9d9cacf42c2cb8ab05` against `main` at `7034e58a5500b78d31d88c7cb1ba30f018397d9e`.
 
@@ -857,10 +858,13 @@ The scope covers recovery from an existing output, an unknown or ambiguous desti
 It depends on registered writers, [format discovery](#b10-formatdiscovery-focused-cli-format-lookup) and the existing CLI compatibility suite.
 The exit requires process evidence of unchanged error types, JSON structure, exit codes and file bytes, followed by a successful retry.
 At `1d6ed6a2406886c87008e938acce990924973105`, [27 CLI cases and a separate ambiguity check](../Changes/Commands/Publication/ConversionDestinationRecovery.md#verification) passed on macOS with Python 3.14.6.
-Current-head checks and configured approval remain required. B10 user evaluation, measured part work and native acceptance remain separate.
+All 27 CLI cases passed again at `3855140f28db1472c5b1c7ed7f581a56a10382e7`. The [scoped review](https://github.com/TryUniCAD/Kit/pull/950#pullrequestreview-6535670261) approved that revision and [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52373536785/job/161995639565) passed.
+Reconcile the shared planning inputs after [#510](https://github.com/TryUniCAD/Kit/pull/510), regenerate the views and verify approval and queue acceptance on the delivery revision.
+B10 user evaluation, measured part work and native acceptance remain separate.
 
 After access was restored, the [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360419176) moved from In Progress to In Review.
 GitHub confirmed `jdharcourt` on both the item and PR and returned the session, runner, delivery and verification evidence.
+The later review and merge handoff still need a project update and readback.
 
 ## B10-MeasuredPartJson
 

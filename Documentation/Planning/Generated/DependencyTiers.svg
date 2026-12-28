@@ -49,8 +49,8 @@
 <text x="16" y="402" fill="#66615b" font-size="10">planned · PR #94 register: A16 child claims</text>
 <rect x="890.0" y="377" width="62.0" height="22" rx="2" fill="#77716a"><title>B09: All nine roadmap families have qualified native reads and independent writes for their declared version scope.</title></rect>
 <text x="16" y="424">B10 · CLI workflow and error usability</text>
-<text x="16" y="438" fill="#66615b" font-size="10">available · Unassigned; separate scoped PR</text>
-<rect x="610.0" y="413" width="62.0" height="22" rx="2" fill="#77716a"><title>B10: Representative users install, select formats, convert, inspect results and recover from refusal without undocumented assistance.</title></rect>
+<text x="16" y="438" fill="#66615b" font-size="10">active · Per-task owners below. User evaluation open.</text>
+<rect x="610.0" y="413" width="62.0" height="22" rx="2" fill="#9b773f"><title>B10: Representative users install, select formats, convert, inspect results and recover from refusal without undocumented assistance.</title></rect>
 <text x="16" y="460">B11 · Documentation accuracy, accessibility and evaluation</text>
 <text x="16" y="474" fill="#66615b" font-size="10">available · Unassigned; separate scoped PR</text>
 <rect x="610.0" y="449" width="62.0" height="22" rx="2" fill="#77716a"><title>B11: Task guides match source and support limits. Rendered/narrow-view and representative-user findings are resolved or recorded explicitly.</title></rect>

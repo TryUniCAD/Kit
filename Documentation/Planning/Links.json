@@ -3062,7 +3062,7 @@
       "Name": "Recover from blocked CLI conversion destinations",
       "Status": "checking",
       "Owner": "jdharcourt",
-      "Agent": "Codex T3 mcp:launch:29f20c7284a30a2f77fa04ce6259dd4c0199a89fcbd105094357bcf065aa6398",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
       "Runner": "OpenAI",
       "ParentTask": "B10",
       "Dependencies": [],
@@ -3077,7 +3077,11 @@
       "OpeningHead": "3a50ccfb5628e9ad790aec9d9cacf42c2cb8ab05",
       "TestedRevision": "1d6ed6a2406886c87008e938acce990924973105",
       "Evidence": "Documentation/Changes/Commands/Publication/ConversionDestinationRecovery.md#verification",
-      "OpeningBase": "7034e58a5500b78d31d88c7cb1ba30f018397d9e"
+      "OpeningBase": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+      "PreviousAgent": "Codex T3 mcp:launch:29f20c7284a30a2f77fa04ce6259dd4c0199a89fcbd105094357bcf065aa6398",
+      "ReviewedRevision": "3855140f28db1472c5b1c7ed7f581a56a10382e7",
+      "Review": "https://github.com/TryUniCAD/Kit/pull/950#pullrequestreview-6535670261",
+      "Blocker": "Shared planning inputs conflict with the queued #510 candidate. Verify the integrated views and merge-group acceptance."
     }
   ],
   "Dependencies": {
