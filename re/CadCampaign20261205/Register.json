@@ -394,6 +394,15 @@
     "QueueRepairRevision": "c1a938294bf6cc40f332f12133d8fefeff31bdfb",
     "QueueRepairCases": 16,
     "PreviousQueueRun": "https://github.com/TryUniCAD/Kit/actions/runs/52356846848",
+    "CorpusRepair": {
+      "FailedCandidate": "847504281fa25ded1661d338cf54b916fb28a06f",
+      "TestedRevision": "ca4141c7bab38f6ffaf6ee1ea6753908c135fd43",
+      "CensusSha256": "4b6c66024abf003be0b54b30ce96032c8dfe5dad69e2ea9d87d035136463b2c3",
+      "Assets": 714,
+      "ExactDiagnosticTransitions": 20,
+      "OtherChanges": 0,
+      "Evidence": "Documentation/Changes/Ci/Testing/Refusals/TrackingMoveDiagnostics.md"
+    },
     "PlanningViewsReproduced": 19,
     "NativeCalls": 0
   },

@@ -346,6 +346,366 @@
         "strict_rejection": "Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 282"
       },
       "path": "re/Fusion/Study/tools-fda3948848f4/Scale.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "3d17bc12237734e04a05251c4c6974207ea71540",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/point_to_point.f3d",
+        "reader_mode": "partial",
+        "sha256": "f4e00edcf4112184c89f7f643a2f59a2f3344fca93b2403f2e318db35a7bb573",
+        "strict_rejection": "Native Move requires exactly sketch extrusion move history"
+      },
+      "expected": {
+        "git_blob": "3d17bc12237734e04a05251c4c6974207ea71540",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/point_to_point.f3d",
+        "reader_mode": "partial",
+        "sha256": "f4e00edcf4112184c89f7f643a2f59a2f3344fca93b2403f2e318db35a7bb573",
+        "strict_rejection": "Unknown native Fusion entity class 96CBEA21-17E0-4BCB-BA77-04EA87B47934 in segment 0, object 353"
+      },
+      "path": "re/Fusion/Study/movemodes-34cba3ced135/point_to_point.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "d3b5b6b12115e81e429c431df2c8fb10f8f14a4f",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/point_to_position.f3d",
+        "reader_mode": "partial",
+        "sha256": "aadb282d6db62cd3457fdafb7a4c3de28e5d6321fa229a4c62625386792134ee",
+        "strict_rejection": "Native Move requires exactly sketch extrusion move history"
+      },
+      "expected": {
+        "git_blob": "d3b5b6b12115e81e429c431df2c8fb10f8f14a4f",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/point_to_position.f3d",
+        "reader_mode": "partial",
+        "sha256": "aadb282d6db62cd3457fdafb7a4c3de28e5d6321fa229a4c62625386792134ee",
+        "strict_rejection": "Unknown native Fusion entity class 96CBEA21-17E0-4BCB-BA77-04EA87B47934 in segment 0, object 359"
+      },
+      "path": "re/Fusion/Study/movemodes-34cba3ced135/point_to_position.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "547f2e6221d9007da364426ae7b7aafdc711e7a8",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/faceedits-3f120cbee8d9/offset_cylinder.f3d",
+        "reader_mode": "partial",
+        "sha256": "383eeb7bd5fb037e6cc63967865a8704c6b0d725dc2a62c0bc1bef2e4fd3a9a5",
+        "strict_rejection": "Native Offset seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "547f2e6221d9007da364426ae7b7aafdc711e7a8",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/faceedits-3f120cbee8d9/offset_cylinder.f3d",
+        "reader_mode": "partial",
+        "sha256": "383eeb7bd5fb037e6cc63967865a8704c6b0d725dc2a62c0bc1bef2e4fd3a9a5",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/faceedits-3f120cbee8d9/offset_cylinder.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "1626ef4ceccf60a68185019e00db86ffe3551cd3",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/faceedits-3f120cbee8d9/offset_negative.f3d",
+        "reader_mode": "partial",
+        "sha256": "eeb7aafa6b91e03904c308ad043dff0eedc82df606a9a4695bea7889afa2089e",
+        "strict_rejection": "Native Offset seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "1626ef4ceccf60a68185019e00db86ffe3551cd3",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/faceedits-3f120cbee8d9/offset_negative.f3d",
+        "reader_mode": "partial",
+        "sha256": "eeb7aafa6b91e03904c308ad043dff0eedc82df606a9a4695bea7889afa2089e",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/faceedits-3f120cbee8d9/offset_negative.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "4ee4f4f5f0a74687eae295447ca0b03015e647da",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/faceedits-3f120cbee8d9/offset_positive.f3d",
+        "reader_mode": "partial",
+        "sha256": "28d3d051e626d6c06b5dc0e418fc1beaaa531f2d4496769f6b918a9ab35cf520",
+        "strict_rejection": "Native Offset seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "4ee4f4f5f0a74687eae295447ca0b03015e647da",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/faceedits-3f120cbee8d9/offset_positive.f3d",
+        "reader_mode": "partial",
+        "sha256": "28d3d051e626d6c06b5dc0e418fc1beaaa531f2d4496769f6b918a9ab35cf520",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/faceedits-3f120cbee8d9/offset_positive.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "748fe55086ad64c568317b0a3e500fea0b7fd959",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/faceedits-3f120cbee8d9/offset_two_faces.f3d",
+        "reader_mode": "partial",
+        "sha256": "cad33fa39854e833b0f8f2d02c481ec4904d4e81d317fa61e77f4c026187b547",
+        "strict_rejection": "Native Offset seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "748fe55086ad64c568317b0a3e500fea0b7fd959",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/faceedits-3f120cbee8d9/offset_two_faces.f3d",
+        "reader_mode": "partial",
+        "sha256": "cad33fa39854e833b0f8f2d02c481ec4904d4e81d317fa61e77f4c026187b547",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/faceedits-3f120cbee8d9/offset_two_faces.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "200300b17dd2d0d71f24bc53228e01a0f418f519",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holeplacements-04adf73afe93/center_edge.f3d",
+        "reader_mode": "partial",
+        "sha256": "9543ca32e6570d2630d209988b6a1c5fba7f5ed74a68e0e9ac28c17d3ea4d349",
+        "strict_rejection": "Native Hole seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "200300b17dd2d0d71f24bc53228e01a0f418f519",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holeplacements-04adf73afe93/center_edge.f3d",
+        "reader_mode": "partial",
+        "sha256": "9543ca32e6570d2630d209988b6a1c5fba7f5ed74a68e0e9ac28c17d3ea4d349",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/holeplacements-04adf73afe93/center_edge.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "6b413cf8d7451f3b324d24a90cd5c339a31ce728",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holeplacements-04adf73afe93/reversed_all.f3d",
+        "reader_mode": "partial",
+        "sha256": "cedcacc21b8b8568b65afedec6145e83d9e7a6ec1390b100364e37d7088e78b9",
+        "strict_rejection": "Native Hole seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "6b413cf8d7451f3b324d24a90cd5c339a31ce728",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holeplacements-04adf73afe93/reversed_all.f3d",
+        "reader_mode": "partial",
+        "sha256": "cedcacc21b8b8568b65afedec6145e83d9e7a6ec1390b100364e37d7088e78b9",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/holeplacements-04adf73afe93/reversed_all.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "227e9d8013b4ba491e82ef1b7f2e1dc7f689c129",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holeplacements-04adf73afe93/reversed_distance.f3d",
+        "reader_mode": "partial",
+        "sha256": "909a24d19ef08c9f490e482b9130c50e8028231def2cbaaf2a9bba69edb7a41c",
+        "strict_rejection": "Native Hole seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "227e9d8013b4ba491e82ef1b7f2e1dc7f689c129",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holeplacements-04adf73afe93/reversed_distance.f3d",
+        "reader_mode": "partial",
+        "sha256": "909a24d19ef08c9f490e482b9130c50e8028231def2cbaaf2a9bba69edb7a41c",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/holeplacements-04adf73afe93/reversed_distance.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "4e8be097cb60d85de1c1bd7428c44aa2ac576881",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holeplacements-04adf73afe93/sketch_point.f3d",
+        "reader_mode": "partial",
+        "sha256": "b761d8a477fbcce38d0245398c8e647c8cf1691d24d9a7052007e304860b530f",
+        "strict_rejection": "Hole intent requires exactly sketch extrusion hole history"
+      },
+      "expected": {
+        "git_blob": "4e8be097cb60d85de1c1bd7428c44aa2ac576881",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holeplacements-04adf73afe93/sketch_point.f3d",
+        "reader_mode": "partial",
+        "sha256": "b761d8a477fbcce38d0245398c8e647c8cf1691d24d9a7052007e304860b530f",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/holeplacements-04adf73afe93/sketch_point.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "37ca14fb944b30ad40c905a7993750c9ef1abff8",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holeplacements-04adf73afe93/sketch_points.f3d",
+        "reader_mode": "partial",
+        "sha256": "38637c7e1de755aa38833e5bbf71bff2fdf238d2f91af061761ce230ff2e34cb",
+        "strict_rejection": "Hole intent requires exactly sketch extrusion hole history"
+      },
+      "expected": {
+        "git_blob": "37ca14fb944b30ad40c905a7993750c9ef1abff8",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holeplacements-04adf73afe93/sketch_points.f3d",
+        "reader_mode": "partial",
+        "sha256": "38637c7e1de755aa38833e5bbf71bff2fdf238d2f91af061761ce230ff2e34cb",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/holeplacements-04adf73afe93/sketch_points.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "ab87149c2ce657946baf50294717f09023f30da8",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holes-926347c1eaa8/counterbore.f3d",
+        "reader_mode": "partial",
+        "sha256": "3d6821cca83bdf35daa0481cf20b3c9694b700ebfbf40acd39bd979e2a97e78b",
+        "strict_rejection": "Native Hole seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "ab87149c2ce657946baf50294717f09023f30da8",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holes-926347c1eaa8/counterbore.f3d",
+        "reader_mode": "partial",
+        "sha256": "3d6821cca83bdf35daa0481cf20b3c9694b700ebfbf40acd39bd979e2a97e78b",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/holes-926347c1eaa8/counterbore.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "1b4b05d18bd3da1c7783227c0d16730e3a631734",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holes-926347c1eaa8/countersink.f3d",
+        "reader_mode": "partial",
+        "sha256": "d153dabcfb044c5d4b959fc6ab16a2edcdf22e73a63a9e9c3984ed294278628b",
+        "strict_rejection": "Native Hole seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "1b4b05d18bd3da1c7783227c0d16730e3a631734",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holes-926347c1eaa8/countersink.f3d",
+        "reader_mode": "partial",
+        "sha256": "d153dabcfb044c5d4b959fc6ab16a2edcdf22e73a63a9e9c3984ed294278628b",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/holes-926347c1eaa8/countersink.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "2d6f203da229c3683aa36df7e7d29969b121dbce",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holes-926347c1eaa8/flat_tip.f3d",
+        "reader_mode": "partial",
+        "sha256": "30f670167fab80af4fc5bcfbb831047e063bbf48beec5a03b176e18cac7a57fc",
+        "strict_rejection": "Native Hole seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "2d6f203da229c3683aa36df7e7d29969b121dbce",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holes-926347c1eaa8/flat_tip.f3d",
+        "reader_mode": "partial",
+        "sha256": "30f670167fab80af4fc5bcfbb831047e063bbf48beec5a03b176e18cac7a57fc",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/holes-926347c1eaa8/flat_tip.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "4269d4c5301cb071092652dd7ad08b9ba624aea5",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holes-926347c1eaa8/simple.f3d",
+        "reader_mode": "partial",
+        "sha256": "8d972f6927e0a3f6ca980bfce544007f61b4453d46cb679f1855d22345ba42f9",
+        "strict_rejection": "Native Hole seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "4269d4c5301cb071092652dd7ad08b9ba624aea5",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holes-926347c1eaa8/simple.f3d",
+        "reader_mode": "partial",
+        "sha256": "8d972f6927e0a3f6ca980bfce544007f61b4453d46cb679f1855d22345ba42f9",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/holes-926347c1eaa8/simple.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "2b46731e3913411470736b3c4c60fbfc2840c016",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holes-926347c1eaa8/through_all.f3d",
+        "reader_mode": "partial",
+        "sha256": "262cdf232bc2706ec87b1a49e2fae07881403e0040bfa1387bcb1da27934d0f3",
+        "strict_rejection": "Native Hole seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "2b46731e3913411470736b3c4c60fbfc2840c016",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holes-926347c1eaa8/through_all.f3d",
+        "reader_mode": "partial",
+        "sha256": "262cdf232bc2706ec87b1a49e2fae07881403e0040bfa1387bcb1da27934d0f3",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/holes-926347c1eaa8/through_all.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "9c04d67fca848172915c20db0e491e4572aa4bee",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holes-926347c1eaa8/to_bottom.f3d",
+        "reader_mode": "partial",
+        "sha256": "79945778a5bc03f18d1c681fdedd5110d1601b90dd8312ffb97ca2d140708486",
+        "strict_rejection": "Native Hole seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "9c04d67fca848172915c20db0e491e4572aa4bee",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/holes-926347c1eaa8/to_bottom.f3d",
+        "reader_mode": "partial",
+        "sha256": "79945778a5bc03f18d1c681fdedd5110d1601b90dd8312ffb97ca2d140708486",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/holes-926347c1eaa8/to_bottom.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "5de867020c9e07c28496d1e93b6f716ce9a0eeaf",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/tools-fda3948848f4/Hole.f3d",
+        "reader_mode": "partial",
+        "sha256": "2e5ae7b0bbcc319906a9008bdc02165aef95e7f5ea33c060584fecb3d9c29fa1",
+        "strict_rejection": "Native Hole seed requires one coincidence and two driving dimensions"
+      },
+      "expected": {
+        "git_blob": "5de867020c9e07c28496d1e93b6f716ce9a0eeaf",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/tools-fda3948848f4/Hole.f3d",
+        "reader_mode": "partial",
+        "sha256": "2e5ae7b0bbcc319906a9008bdc02165aef95e7f5ea33c060584fecb3d9c29fa1",
+        "strict_rejection": "Native Fusion projection requires a sketch followed by one extrusion"
+      },
+      "path": "re/Fusion/Study/tools-fda3948848f4/Hole.f3d"
     }
-  ]
+  ],
+  "tracking_evidence": {
+    "reader_change_revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+    "observed_revision": "847504281fa25ded1661d338cf54b916fb28a06f",
+    "replayed_revision": "71daa16a8dea2a208e8aec863294058ea8833f5b",
+    "paths": [
+      "re/Fusion/Study/movemodes-34cba3ced135/point_to_point.f3d",
+      "re/Fusion/Study/movemodes-34cba3ced135/point_to_position.f3d"
+    ]
+  },
+  "offset_hole_evidence": {
+    "observed_revision": "7c1ac5ddca311357239be8c494816d815616249d",
+    "corpus_revision": "74a0bc353421c25f7a6c539897baadf593a05766",
+    "seed_refusals": {
+      "Offset": 4,
+      "Hole": 10
+    },
+    "extra_sketch_refusals": 2
+  }
 }

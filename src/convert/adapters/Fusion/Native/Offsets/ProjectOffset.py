@@ -28,7 +28,7 @@ def ProjectOffset(
     Model: DocumentModel, Source: CadSource, Graph: NativeGraph
 ) -> CadDocument:
     Context, OffsetValue = SelectOffset(Graph)
-    Rectangle, Shape = ReadMoveSketch(Graph, Context)
+    Rectangle, Shape = ReadMoveSketch(Graph, Context, "Offset")
     AttributeNodes, Attributes = ReadMoveAttrs(Graph)
     Proof = ReadOffsetGraph(
         Model, Graph, Context, OffsetValue, Rectangle, AttributeNodes

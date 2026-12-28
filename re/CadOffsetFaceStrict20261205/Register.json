@@ -156,6 +156,15 @@
     "ProjectSync": "Pending project access for status, assignee, agent and delivery evidence.",
     "TestedRevision": "b40d6152a86f345e6dc20204b4611e196aaa84f6",
     "OfflineCases": 42,
+    "CorpusRepair": {
+      "TestedRevision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+      "CensusSha256": "1d95026a68c5208272830ec451a3ba4ac67121f5962b25a14955664fa435d826",
+      "Assets": 714,
+      "ExactDiagnosticTransitions": 36,
+      "OtherChanges": 0,
+      "AdditionalIntegrationCases": 172,
+      "Evidence": "Documentation/Changes/Ci/Testing/Refusals/OffsetHoleDiagnostics.md"
+    },
     "PlanningViewsReproduced": 19,
     "NativeCalls": 0
   }
