@@ -267,8 +267,8 @@
     },
     {
       "file": "Register.json",
-      "sha256": "03eab3c12f3338958025df53cf58ae619938ca726314ca63db7f50c4fad4e4fd",
-      "bytes": 23397
+      "sha256": "c6b886faaf856579b79f70f5623235043e57afc3c56b9d43eab32f2fccdcf876",
+      "bytes": 23681
     },
     {
       "file": "ReviewCoverageReadback.json",
@@ -282,8 +282,8 @@
     },
     {
       "file": "Stack.json",
-      "sha256": "af30e7c479ec5471bc2051243b67445ded6758f67ed5b764b3bf95853a9f6b3c",
-      "bytes": 699
+      "sha256": "b05790b680bd0efbd21a468b0136afccf2c796b35ccc4c4be4565b1100078ca3",
+      "bytes": 817
     },
     {
       "file": "TrackingGrammar/ActOwnerClosure.json",

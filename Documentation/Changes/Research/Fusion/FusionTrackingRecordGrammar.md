@@ -9,3 +9,10 @@ Saved tracking classes require exact declared version, base, namespace, member s
 All four archives still refuse strict semantic translation. This change qualifies their typed tracking grammar and graph relationships only. It adds no writer, opaque fallback, inferred tail values, independent unused holdout qualification or completed feature family. The old holdout labels are historical; these controls were inspected during this continuation and cannot be claimed as unused holdouts for a later rule.
 
 Existing root Design aliases additionally require a matching nonopaque, nonvalue profile schema. Actual body-control recipe schemas were contradicted in 32 additional graph-boundary checks; none received a graph label. The three remaining Plane/Form control graphs close only in the [research proposal](../../../../re/CadCampaign20261205/PlaneGraph/Report.json); its thirteen Design names, browser name and browser resolution extension are not promoted. This preserves the existing production feature boundary.
+
+## Archive compatibility
+
+The [design profile](../../../../src/convert/Formats/Fusion/DocumentCodec/Records/MakeDesignProf.py) supplies tracking schemas only to the design catalog.
+Sharing them with auxiliary segments changed five existing [archive fingerprints](../../../Gotchas/Research/Readers/State/DesignTrackingLeaksIntoAuxiliaryProfiles.md).
+The repair retains the original expected bytes and hashes.
+At `c1a938294bf6cc40f332f12133d8fefeff31bdfb`, all 16 selected state, archive and drawing cases passed, including the five regressions from the queue.

@@ -11,16 +11,16 @@ It adds bounded native startup recovery and stage measurements to the continuous
 
 On 2026-12-28, main `d8feb8edf3` included [source decoding](https://github.com/TryUniCAD/Kit/pull/476), [capture recovery](https://github.com/TryUniCAD/Kit/pull/477) and [measured SOLIDWORKS part interchange](https://github.com/TryUniCAD/Kit/pull/940).
 The [edit and restore checks](https://github.com/TryUniCAD/Kit/pull/941) are a separate delivery.
-The following open PRs belong to `jdharcourt`. [PR #516](https://github.com/TryUniCAD/Kit/pull/516) closed without merging. Its reviewer changes are outside this stack.
+The following deliveries belong to `jdharcourt`. [PR #516](https://github.com/TryUniCAD/Kit/pull/516) closed without merging. Its reviewer changes are outside this stack.
 
-| PR                                                | Base | Scope and remaining work                                                                                       | Offline verification revision                             |
-| ------------------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| [#508](https://github.com/TryUniCAD/Kit/pull/508) | main | Reproduce body tracking and restore 19 form records. Verify the four saved controls against independent files. | `81e1a7b79a` · 118 cases and four deterministic replays   |
-| [#510](https://github.com/TryUniCAD/Kit/pull/510) | #508 | Read the positive planar top-face offset. Explain the edited file's two trailing ACT bytes.                    | `b40d6152a8` · 42 cases                                   |
-| [#513](https://github.com/TryUniCAD/Kit/pull/513) | #510 | Read a flat-bottom blind hole. Preserve refusal of both unexplained edited saves.                              | `32732f08e9` · 82 cases                                   |
-| [#515](https://github.com/TryUniCAD/Kit/pull/515) | #513 | Read a separate mirrored body about the YZ plane. Verify the edited save and unused controls.                  | `f56f47aeb3` · 164 cases including registry compatibility |
+| PR                                                | Base | Scope and remaining work                                                                                            | Offline verification revision                             |
+| ------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [#508](https://github.com/TryUniCAD/Kit/pull/508) | main | Reproduce body tracking and restore 19 form records. Verify the four saved controls against independent files.      | `81e1a7b79a` · 118 cases and four deterministic replays   |
+| [#510](https://github.com/TryUniCAD/Kit/pull/510) | #508 | Read the positive planar top-face offset. Explain the edited file's two trailing ACT bytes.                         | `b40d6152a8` · 42 cases                                   |
+| [#513](https://github.com/TryUniCAD/Kit/pull/513) | #510 | Merged into #510 at `a3f1cbf674`. Read a flat-bottom blind hole. Preserve refusal of both unexplained edited saves. | `32732f08e9` · 82 cases                                   |
+| [#515](https://github.com/TryUniCAD/Kit/pull/515) | #510 | Read a separate mirrored body about the YZ plane. Verify the edited save and unused controls.                       | `f56f47aeb3` · 164 cases including registry compatibility |
 
-The suites overlap. Each revision reproduced all 19 planning views against the unchanged main generator.
+The suites overlap. The [first #508 candidate](https://github.com/TryUniCAD/Kit/actions/runs/52356846848) exposed five changed Fusion fingerprints. The [repair](../Gotchas/Research/Readers/State/DesignTrackingLeaksIntoAuxiliaryProfiles.md) scopes tracking to design profiles. Each revision reproduced all 19 planning views against the unchanged main generator.
 The [campaign register](../../re/CadCampaign20261205/Register.json) retains the prior evidence and unfinished exits. Project status synchronization awaits project access.
 These checks cover offline reading only. Native edits, writing and bidirectional acceptance remain open. Check each PR for current CI and review.
 
