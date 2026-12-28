@@ -966,3 +966,10 @@ B02, B03, B05 and the production support boundary remain unchanged.
 
 PR #530 integrates lifecycle main `679457827236f2ed79ebfb46614cc16e20149c8f` with both source histories and all original evidence retained.
 The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueintegration) records process proof and current delivery gates.
+
+## Fusion ACT record extents
+
+The [B08-FusionActExtent register](../../re/Fusion/ActExtent/Register.json) assigns the offline storage comparison to jdharcourt.
+It covers additional saved edits and controls under B08.
+The [delivery observations](../../re/Fusion/ActExtent/Forge.json) separate this work from the reader stack and A05c qualification.
+The project update awaits access. Strict refusals and native acceptance requirements remain in effect.

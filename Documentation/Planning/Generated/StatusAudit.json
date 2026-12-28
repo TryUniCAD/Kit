@@ -214,6 +214,30 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8",
+      "TaskId": "B08-FusionActExtent",
+      "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "re/Fusion/ActExtent/Register.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
+      "TaskId": "B08-FusionActExtent",
+      "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "re/Fusion/ActExtent/Register.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B10-MeasuredPartJson",
       "Boundary": "Offline CLI transport of already measured standalone line-loop controls only. No feature or native claim.",

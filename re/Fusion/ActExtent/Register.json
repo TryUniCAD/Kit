@@ -1,0 +1,48 @@
+{
+  "Id": "B08-FusionActExtent",
+  "Name": "Fusion ACT typed and retained byte extents",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e",
+  "Runner": "OpenAI",
+  "Status": "active",
+  "Branch": "feat/b08-fusion-act-extent-20261228-f0aeee",
+  "Base": "main",
+  "BaseAtClaim": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+  "DeliveryPR": null,
+  "Dependencies": [
+    "B08",
+    "CadCampaignCompletion20261205"
+  ],
+  "Source": "re/Fusion/ActExtent/Register.json",
+  "ClaimedOn": "2026-12-28",
+  "Window": "Explicit offline assignment on 2026-12-28. No dated window or native lease.",
+  "ExternalResource": "None",
+  "Scope": "Measure ACT record and bulk boundaries on additional recorded native edits and disconfirming controls. Check ownership separately. Preserve refusals.",
+  "Prerequisites": [
+    "Unchanged campaign AuditAct.py and OwnerBoundary/VerifyOwners.py",
+    "Existing source-bound Fusion archives and measurement receipts",
+    "ActStorage loader facts and Move pilot from #508"
+  ],
+  "Exit": "Reproducible, source-pinned offline comparison with exact typed and residual byte accounting, competing predictions, counterexamples and process refusals.",
+  "Exclusions": [
+    "No A05c qualification, new capture, reader or writer changes",
+    "No native acceptance, tail semantics, byte generation or completed features"
+  ],
+  "Project": {
+    "Url": "https://github.com/orgs/TryUniCAD/projects/1",
+    "Sync": "Pending. GitHub returned INSUFFICIENT_SCOPES. No project update succeeded.",
+    "Pending": [
+      "Check competing claims",
+      "Set Status, Assignees, Agent and Runner",
+      "Publish delivery and verification evidence and verify readback"
+    ]
+  },
+  "Selection": "Forge.json",
+  "Stages": {
+    "capture": "Existing evidence only",
+    "decode": "active",
+    "semantics": "Unresolved residual owner and values",
+    "write": "Out of scope",
+    "native": "No native execution or acceptance"
+  }
+}

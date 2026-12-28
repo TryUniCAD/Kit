@@ -4,6 +4,30 @@
   "MainRevision": "d8feb8edf3b923258895c010bc3280dd974adf25",
   "ScopeLinks": [
     {
+      "ScopeId": "fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8",
+      "TaskId": "B08-FusionActExtent",
+      "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "re/Fusion/ActExtent/Register.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
+      "TaskId": "B08-FusionActExtent",
+      "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Evidence": "re/Fusion/ActExtent/Register.json",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B10-MeasuredPartJson",
       "Boundary": "Offline CLI transport of already measured standalone line-loop controls only. No feature or native claim.",
@@ -3056,6 +3080,24 @@
       "Dependencies": ["CadCampaignCompletion20261205"],
       "Exit": "Checked source/SDK/CLI; qualification remains open",
       "Details": "re/CadCircularPatternStrict20261205/Register.json#LinksDetails"
+    },
+    {
+      "Id": "B08-FusionActExtent",
+      "Name": "Fusion ACT typed and retained byte extents",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/Fusion/ActExtent/Register.json",
+      "Dependencies": [
+        "B08",
+        "CadCampaignCompletion20261205"
+      ],
+      "Branch": "feat/b08-fusion-act-extent-20261228-f0aeee",
+      "Scope": "Measure ACT record and bulk boundaries on additional recorded native edits and disconfirming controls. Check ownership separately. Preserve refusals.",
+      "Exit": "Reproducible, source-pinned offline comparison with exact typed and residual byte accounting, competing predictions, counterexamples and process refusals.",
+      "Blocker": "Project sync pending. No native resource."
     }
   ],
   "Dependencies": {

@@ -1,0 +1,83 @@
+{
+  "Task": "B08-FusionActExtent",
+  "ObservedOn": "2026-12-28",
+  "MainRevision": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+  "HistoricalInventory": "Documentation/Planning/PullRequests.json",
+  "OpenDeliveriesInspected": 145,
+  "Boundary": "Scoped collision check only. The dated shared inventory and other owners' claims are unchanged.",
+  "Deliveries": [
+    {
+      "number": 508,
+      "author": "jdharcourt",
+      "state": "merged",
+      "headRepo": "TryUniCAD/Kit",
+      "headBranch": "feat/cad-scope-completion-20261205",
+      "headSha": "6484318267dc41976ab8a5fc87613b8d637fdd71",
+      "baseBranch": "main",
+      "baseSha": "d8feb8edf3b923258895c010bc3280dd974adf25",
+      "mergeCommit": "2d869bc6f9a48cca51cf51a97aa38c8068ec4ba6",
+      "url": "https://github.com/TryUniCAD/Kit/pull/508"
+    },
+    {
+      "number": 510,
+      "author": "jdharcourt",
+      "state": "open",
+      "headRepo": "TryUniCAD/Kit",
+      "headBranch": "feat/fusion-offset-face-strict-20261205",
+      "headSha": "dd39da96950812fc6343b27cc1044ccbcb21fe65",
+      "baseBranch": "main",
+      "baseSha": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+      "url": "https://github.com/TryUniCAD/Kit/pull/510"
+    },
+    {
+      "number": 513,
+      "author": "jdharcourt",
+      "state": "merged",
+      "headRepo": "TryUniCAD/Kit",
+      "headBranch": "feat/fusion-hole-strict-20261205",
+      "headSha": "0df35bbf7e3177250599f41bcd3cef5fa795c151",
+      "baseBranch": "feat/fusion-offset-face-strict-20261205",
+      "baseSha": "2e32328c6302fbdd018eb2d9d8463f1377854268",
+      "mergeCommit": "a3f1cbf6740d7a7a96a187d9982ea150870ff733",
+      "url": "https://github.com/TryUniCAD/Kit/pull/513"
+    },
+    {
+      "number": 515,
+      "author": "jdharcourt",
+      "state": "open",
+      "headRepo": "TryUniCAD/Kit",
+      "headBranch": "feat/fusion-mirror-strict-20261205",
+      "headSha": "de5d74d36adaee23621ee9ddfad40e562711dd44",
+      "baseBranch": "feat/fusion-offset-face-strict-20261205",
+      "baseSha": "e8868e48431da625c10bd46cf502d793b6f21e6e",
+      "url": "https://github.com/TryUniCAD/Kit/pull/515"
+    },
+    {
+      "number": 612,
+      "author": "Stephen316",
+      "state": "open",
+      "headRepo": "TryUniCAD/Kit",
+      "headBranch": "codex/consolidate-reader-research",
+      "headSha": "17069d9ac2a3fff87f24f4e2e903c7e0926f4413",
+      "baseBranch": "main",
+      "baseSha": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+      "url": "https://github.com/TryUniCAD/Kit/pull/612"
+    },
+    {
+      "number": 943,
+      "author": "jdharcourt",
+      "state": "open",
+      "headRepo": "TryUniCAD/Kit",
+      "headBranch": "feat/paired-evidence-admission-20261228-d8feb8",
+      "headSha": "4ace13ff688750e6d1043a3b2f04e6fb1470de09",
+      "baseBranch": "main",
+      "baseSha": "d8feb8edf3b923258895c010bc3280dd974adf25",
+      "url": "https://github.com/TryUniCAD/Kit/pull/943"
+    }
+  ],
+  "PriorAudit": {
+    "revision": "de5d74d36adaee23621ee9ddfad40e562711dd44",
+    "path": "re/CadMirrorStrict20261205/Evidence/EditedAct/Report.json",
+    "sha256": "2fb5b3b5e592edf451fb94fd969d22312280a14dcf7b93750ea1d2c10543f523"
+  }
+}

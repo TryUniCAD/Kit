@@ -3895,7 +3895,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | Native decoding domains / unmapped | fusion:native:ABA79BE7-D8D2-4C17-B59B-C2035E111F77 | BodyProgenitorMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:ABBB9453-B093-4877-9077-69C4F286F76F | DcAssyConstraintOccurrenceStateValueMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:ABBF24B3-66AE-4811-87EC-F79213B1B398 | DConfigTablePartNumberPropertyColumnMetaType | Unmapped — check current claims |
-| Fusion | Native decoding domains / unmapped | fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073 | RevGUIDACTDataManyMetaType | Unmapped — check current claims |
+| Fusion | Native decoding domains / unmapped | fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073 | RevGUIDACTDataManyMetaType | B08-FusionActExtent |
 | Fusion | Native decoding domains / unmapped | fusion:native:ABCA0C23-5E06-412A-BD9F-5D712B5289C5 | ETCachedBoundedPlaneMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:AC0C1D01-DEC2-4519-A76F-2AD818A54334 | MeshPlanarSectionBrowserEntryMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:AC202226-A700-462A-BC41-13631C9E95D5 | AssyConstraintOccurrencesMetaType | Unmapped — check current claims |
@@ -4245,7 +4245,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | Native decoding domains / unmapped | fusion:native:D8CE1B48-FE5A-489F-916D-A99E4C69709F | SimGenerativeKeepTargetBrowserEntryMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:D91D429C-1BB5-4640-B49F-69AF14F463E9 | DcDoubleParameterMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:D9554B4F-2333-42C2-9495-2148D96F7437 | RenderSettingMetaType | Unmapped — check current claims |
-| Fusion | Native decoding domains / unmapped | fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8 | ACTComponentMetaType | Unmapped — check current claims |
+| Fusion | Native decoding domains / unmapped | fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8 | ACTComponentMetaType | B08-FusionActExtent |
 | Fusion | Native decoding domains / unmapped | fusion:native:D95DBAC0-238B-4429-A0AD-4AE5BEE79ADF | SketchEntityRecipeMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:D9822DC7-1E50-4DE4-8498-BE31157778CA | Rect2ValueMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:D98748CE-AC17-4E53-9507-F23AA802BCED | MotionStudyBrowserEntryMetaType | Unmapped — check current claims |
