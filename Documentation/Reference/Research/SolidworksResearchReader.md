@@ -9,6 +9,7 @@ For bounded saved-file owners and unresolved semantics, see the [structure refer
 
 The independent class worker records a [manager pair replay](../../Changes/Research/Working/Rules/ManagerPairReplay.md) when a sheet-metal pair prevents setup.
 A [single appearance row](../../Changes/Research/Working/Rules/ManagerAppearance.md) can also be inspected on the isolated path.
+For a failed folder job, add `--diagnose-folder-manager` to the scheduled worker to [inspect manager stops](../../Changes/Research/Working/Offline/FolderDiagnostics/FolderManagerStops.md) without admitting the source.
 The worker requires [typed class and schema agreement](../../Changes/Research/Working/Offline/TypedClassAgreement.md) before it names candidate recipes for a class decision.
 
 The command preserves what the reader returns.
