@@ -78,6 +78,13 @@
   "PriorAudit": {
     "revision": "de5d74d36adaee23621ee9ddfad40e562711dd44",
     "path": "re/CadMirrorStrict20261205/Evidence/EditedAct/Report.json",
-    "sha256": "2fb5b3b5e592edf451fb94fd969d22312280a14dcf7b93750ea1d2c10543f523"
-  }
+    "sha256": "2fb5b3b5e592edf451fb94fd969d22312280a14dcf7b93750ea1d2c10543f523",
+    "testedRevision": "ce28e90930c1a806c78315506be55e2f2f554184",
+    "manifest": "re/CadCampaign20261204/FusionSeedSemantics/InputScope.json",
+    "archives": 7,
+    "records": 72,
+    "sortedDigestListSha256": "e677adf9d64642ef2f2a86970d863894d48583ed8229c791db553f41ceedbbbe"
+  },
+  "HistoricalInventoryRevision": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+  "HistoricalInventorySha256": "d2d87d6f50a7183e9a3ac636644adfd56794307aaac60e7c56956d21bcc71f4c"
 }

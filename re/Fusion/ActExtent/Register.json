@@ -29,13 +29,13 @@
     "No native acceptance, tail semantics, byte generation or completed features"
   ],
   "Project": {
-    "Url": "https://github.com/orgs/TryUniCAD/projects/1",
-    "Sync": "Pending. GitHub returned INSUFFICIENT_SCOPES. No project update succeeded.",
-    "Pending": [
-      "Check competing claims",
-      "Set Status, Assignees, Agent and Runner",
-      "Publish delivery and verification evidence and verify readback"
-    ]
+    "Url": "https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360423106",
+    "ItemId": "PVTI_lADOFJcHKs4BtfoKzhV7nsI",
+    "Sync": "Private project access restored after INSUFFICIENT_SCOPES. Confirmed unique draft, native status, assignee, session, provider and preliminary evidence.",
+    "Assignees": [
+      "jdharcourt"
+    ],
+    "Eligibility": "B08 tracking. Existing Move pilot merged in #508. Broader campaign qualification remains blocked. No concurrent ACT extent claim, dates or host request. A05c stays with Stephen316."
   },
   "Selection": "Forge.json",
   "Stages": {
@@ -44,5 +44,10 @@
     "semantics": "Unresolved residual owner and values",
     "write": "Out of scope",
     "native": "No native execution or acceptance"
+  },
+  "NativeStatus": "In Progress",
+  "Predictions": {
+    "Path": "re/Fusion/ActExtent/Predictions.json",
+    "FrozenAt": "4b85529e08ad936a176f443e0b4c75ae21572a5b"
   }
 }

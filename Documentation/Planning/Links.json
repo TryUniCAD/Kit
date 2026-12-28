@@ -3090,14 +3090,11 @@
       "Runner": "OpenAI",
       "Area": "Research",
       "Source": "re/Fusion/ActExtent/Register.json",
-      "Dependencies": [
-        "B08",
-        "CadCampaignCompletion20261205"
-      ],
+      "Dependencies": ["B08", "CadCampaignCompletion20261205"],
       "Branch": "feat/b08-fusion-act-extent-20261228-f0aeee",
       "Scope": "Measure ACT record and bulk boundaries on additional recorded native edits and disconfirming controls. Check ownership separately. Preserve refusals.",
       "Exit": "Reproducible, source-pinned offline comparison with exact typed and residual byte accounting, competing predictions, counterexamples and process refusals.",
-      "Blocker": "Project sync pending. No native resource."
+      "Details": "re/Fusion/ActExtent/Register.json"
     }
   ],
   "Dependencies": {

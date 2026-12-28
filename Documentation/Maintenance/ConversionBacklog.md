@@ -972,4 +972,5 @@ The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueint
 The [B08-FusionActExtent register](../../re/Fusion/ActExtent/Register.json) assigns the offline storage comparison to jdharcourt.
 It covers additional saved edits and controls under B08.
 The [delivery observations](../../re/Fusion/ActExtent/Forge.json) separate this work from the reader stack and A05c qualification.
-The project update awaits access. Strict refusals and native acceptance requirements remain in effect.
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360423106) tracks the comparison.
+Strict refusals and native acceptance requirements remain in effect.
