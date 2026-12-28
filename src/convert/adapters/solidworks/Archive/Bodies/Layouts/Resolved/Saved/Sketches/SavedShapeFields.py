@@ -37,16 +37,10 @@ KShapeFlagRules = (
     ),
 )
 
-# ellipses and slots own inline sketch slots that no line or arc rule describes
+# ellipses own inline sketch slots that no line or arc rule describes
 KSavedShapeFields = MappingProxyType(
     {
         "sgEllipseHandle": (NativeField("Base", "sk.sgEntHandle.Serialize"),),
-        "sgSlot_c": (
-            NativeField("Base", "sk.sg2DEnt.FUN_4c583460"),
-            NativeField("Scalar", "fc0", "i32"),
-            NativeField("Scalar", "fc4", "i32"),
-            *(NativeField("Node", f"h{Index}", "sgEntHandle") for Index in range(6)),
-        ),
         "sk.sgEllipse.Serialize": (
             NativeField("Base", "sk.sgSegment.FUN_4c590920"),
             NativeField("Scalar", "fd8", "i32"),

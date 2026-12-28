@@ -12,7 +12,7 @@ import pytest as Pytest
 
 
 # the real admission process must select every independent stream and reject invalid capacity
-@Pytest.mark.parametrize("Capacity", ("", "1", "2", "15", "0", "16", "invalid"))
+@Pytest.mark.parametrize("Capacity", ("", "1", "2", "10", "15", "0", "16", "invalid"))
 def CheckSlotFlow(Capacity: str) -> None:
     RootPath = Path(__file__).resolve().parents[3]
     with TempTools.TemporaryDirectory() as TempName:
@@ -43,15 +43,15 @@ def CheckSlotFlow(Capacity: str) -> None:
                 continue
             assert Result.returncode == 0, Result.stderr
             Outputs.append(OutputPath.read_text())
-        if Outputs:
-            assert len(set(Outputs)) == int(Capacity or "1")
-            assert Outputs[0] == (
-                "secret=CODEX_AUTH_JSON"
-                + ("_01" if Capacity in ("2", "15") else "")
-                + "\ngroup=account-review-auth\n"
-            )
-            if Capacity == "15":
-                assert (
-                    Outputs[14]
-                    == "secret=CODEX_AUTH_JSON_15\ngroup=account-review-auth-15\n"
-                )
+        if Capacity in ("0", "16", "invalid"):
+            return
+        SlotCount = int(Capacity or "1")
+        Rotation = [
+            "secret=CODEX_AUTH_JSON"
+            + (f"_{Index:02d}" if SlotCount > 1 else "")
+            + "\ngroup=account-review-auth"
+            + (f"-{Index:02d}" if Index > 1 else "")
+            + "\n"
+            for Index in range(1, SlotCount + 1)
+        ]
+        assert Outputs == Rotation * (30 // SlotCount)

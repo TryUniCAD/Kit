@@ -52,7 +52,9 @@ def AlterCircleText(Source: bytes, ConflictMode: str) -> bytes:
 def CheckCircleSize(
     FixtureName: str, ReceiptName: str, DisplayText: str, ConflictMode: str
 ) -> None:
-    Evidence = ReadJson((KPrecisionCohort / f"{ReceiptName}.json").read_bytes())
+    Evidence = ReadJson((KPrecisionCohort / "Observations.json").read_bytes())[
+        ReceiptName
+    ]
     Source = (KPrecisionCohort / f"{FixtureName}.SLDPRT").read_bytes()
     assert HashBytes(Source).hexdigest() == Evidence["sha256"]
     if ConflictMode:

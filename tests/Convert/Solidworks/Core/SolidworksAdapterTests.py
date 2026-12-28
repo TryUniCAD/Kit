@@ -279,23 +279,28 @@ def TestARSFAP() -> None:
     assert CircleInfo.radius == PytestLib.approx(2.75)
 
 
-# keeps this focused behavior isolated so regressions remain immediately visible
+# projected edges and counted guides must retain distinct marker offsets alongside profile diagonals
 def TestARCGWG() -> None:
     Document = ReadSldprt(KSample, include_brep=False)
-    ExpectedLineCounts = {
-        "Sketch1": 2,
-        "Sketch2": 2,
-        "Sketch3": 6,
-        "Sketch4": 1,
-        "Sketch6": 2,
+    ExpectedOffsets = {
+        "Sketch1": (8740, 8832),
+        "Sketch2": (21655, 22604, 22696, 22788, 23314, 23840),
+        "Sketch3": (42824, 42916, 43446, 44436, 44528, 44988, 45080, 45540, 45632),
+        "Sketch4": (73610, 73702, 74232),
+        "Sketch6": (87316, 87408),
     }
+    assert {SketchA.name for SketchA in Document.sketches} == set(ExpectedOffsets)
     for SketchA in Document.sketches:
         Lines = [
-            Entity.geometry
+            Entity
             for Entity in SketchA.entities
             if Entity.construction and isinstance(Entity.geometry, LineGeometry)
         ]
-        assert len(Lines) == ExpectedLineCounts[SketchA.name]
+        Offsets: list[int] = []
+        for Entity in Lines:
+            assert Entity.provenance is not None
+            Offsets.append(Entity.provenance.spans[0].offset)
+        assert tuple(Offsets) == ExpectedOffsets[SketchA.name]
     SketchOne = Document.sketch("sldprt:sketch:26")
     Diagonals = [
         Entity.geometry

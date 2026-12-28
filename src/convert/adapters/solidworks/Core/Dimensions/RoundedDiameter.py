@@ -1,10 +1,6 @@
 from dataclasses import replace as Replace
-from math import (
-    inf as Infinity,
-    isclose as IsClose,
-    isfinite as IsFinite,
-    nextafter as NextAfter,
-)
+from decimal import Context, Decimal, ROUND_HALF_UP, localcontext
+from math import isclose as IsClose, isfinite as IsFinite, ulp as UnitStep
 
 from convert.adapters.solidworks.Core.Inch.InchDecimal import InchDecimal
 from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
@@ -26,6 +22,7 @@ def RoundedDiameter(
         or Display is None
         or Display.UnitName != "mm"
         or Display.Decimals is None
+        or not 0 <= Display.Decimals <= 12
     ):
         return None
     Label = InchDecimal(Dimension.source_text)
@@ -38,20 +35,26 @@ def RoundedDiameter(
         return None
     Scalar = Named[0]
     Exact = Scalar.value * KLengthFactors["m"]
-    HalfStep = 0.5 * 10**-Display.Decimals
-    Lower = NextAfter(NextAfter(Label[0] - HalfStep, -Infinity), -Infinity)
-    Upper = NextAfter(NextAfter(Label[0] + HalfStep, Infinity), Infinity)
     if (
         Scalar.object_id is None
         or Scalar.role != "driving"
         or len(Scalar.operands) != 1
         or not IsFinite(Exact)
-        or Exact <= 0
+        or not 0 < Exact < 1e12
         or Label[0] <= 0
         or IsClose(Exact, Label[0], rel_tol=1e-9, abs_tol=1e-9)
-        or not Lower <= Exact <= Upper
     ):
         return None
+    with localcontext(Context(prec=34, rounding=ROUND_HALF_UP)):
+        Millimetres = Decimal(str(Scalar.value)) * 1000
+        DisplayStep = Decimal(1).scaleb(-Display.Decimals)
+        Shown = Decimal(str(Label[0]))
+        Noise = Decimal(str(4 * UnitStep(Scalar.value))) * 1000
+        if Millimetres.quantize(DisplayStep) != Shown and not (
+            Noise < DisplayStep / 1000
+            and abs(Millimetres - (Shown - DisplayStep / 2)) <= Noise
+        ):
+            return None
     return Replace(
         Dimension,
         value_mm=Exact,

@@ -1,0 +1,22 @@
+{
+  "Project": "https://github.com/orgs/TryUniCAD/projects/1",
+  "Delivery": "https://github.com/TryUniCAD/Kit/pull/556",
+  "ImplementationHead": "0872d0c437a8c2b723b4a4057369884c26a7e5ed",
+  "ReviewRequest": "https://github.com/TryUniCAD/Kit/pull/556#issuecomment-7558810348",
+  "Requester": "Stephen316",
+  "VerifiedPermission": "write",
+  "ObservedOn": "2026-12-09",
+  "ActionsRunsOnImplementationHead": 0,
+  "DispatchResult": "HTTP 422: Actions has been disabled for this repository",
+  "Readiness": "Blocked on required CI and configured current-head review; no merge requested; merge-group acceptance deferred",
+  "LocalVerification": [
+    "Live category mutation and readback",
+    "Catalogue and synchronization CLI help",
+    "Planning regeneration and generated freshness",
+    "Pinned Markdown formatting",
+    "Pinned Black formatting for the new process coverage",
+    "Git whitespace checks"
+  ],
+  "ProcessCoverage": "Added to the existing complete shared test suite; not executed locally under ordinary repository policy",
+  "Activation": "Automatic lifecycle updates require invocation or resume from the changed checkout; existing running processes were not restarted"
+}

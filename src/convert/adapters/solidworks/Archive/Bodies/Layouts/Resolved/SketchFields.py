@@ -928,7 +928,7 @@ KSketchFields = MappingProxyType(
                 "val_g3",
                 "u16",
                 BodyValue=SavedBodyRules(
-                    (NativeField("Node", "d", "sgValG3Dim"),),
+                    (NativeField("Node", "d", "sgArcLenDist"),),
                     (NativeField("Fail", "alternate sk.sgSketch.FUN_4c5a0f00 val_g3"),),
                 ),
                 CountValue="ng3",

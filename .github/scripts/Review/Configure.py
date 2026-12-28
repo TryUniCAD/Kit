@@ -45,7 +45,7 @@ def ConfigureApp(AppSlug: str) -> None:
             raise ValueError(f"App permission must be {PermName}: {Access}")
     Config["Reviewers"] = [
         {
-            "Trigger": "comment",
+            "Trigger": "opened+comment",
             "Comment": f"@{AppData['slug']} review",
             "Workflow": Settings["Workflow"],
             "AppId": AppData["id"],

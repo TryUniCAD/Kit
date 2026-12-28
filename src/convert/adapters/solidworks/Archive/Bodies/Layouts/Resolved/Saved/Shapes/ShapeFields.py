@@ -24,23 +24,6 @@ KShapeFields = MappingProxyType(
             ),
             NativeField("Node", "f7a0", "moPointRef_w"),
         ),
-        "moDisplayCircularPattCntDim_c": (
-            NativeField("Base", "moDisplayDim_c.FUN_4c82c3d0"),
-        ),
-        "moIntegerParameter_c": (
-            NativeField("Base", "dm.moParameter_c.FUN_4c17a330"),
-            NativeField("Scalar", "value", "i32"),
-            NativeField("Scalar", "f60", "u8"),
-            NativeField(
-                "Branch",
-                "f60",
-                BodyValue=(NativeField("Scalar", "f5c", "i32"),),
-                ModeValue="Nonzero",
-            ),
-        ),
-        "moSkDimHandleCircularPattCnt_c": (
-            NativeField("Base", "moSkDimHandle_c.Serialize"),
-        ),
         "moSkIntersectInfo_c": (
             NativeField("Scalar", "f08", "u16"),
             NativeField("Scalar", "f0c", "i32"),
@@ -79,40 +62,6 @@ KShapeFields = MappingProxyType(
             ),
         ),
         "sg3DPlaneHandle": (NativeField("Base", "sk.sgEntHandle.Serialize"),),
-        "sgCircularPattCntDim": (
-            NativeField("Base", "sk.sgValDim.FUN_4c59ea80"),
-            NativeField("Scalar", "f130", "i32"),
-        ),
-        "sgCircularPattCon": (
-            NativeField("Base", "sk.sgLogG2Dim.FUN_4c58b970"),
-            NativeField("Scalar", "f158", "u16"),
-            NativeField("Scalar", "f164", "u16"),
-            NativeField("Scalar", "f168", "u16"),
-            NativeField("Scalar", "f16c", "u16"),
-            NativeField("Scalar", "f170", "u16"),
-            NativeField("Scalar", "f174", "u16"),
-            NativeField("Scalar", "f15c", "i32"),
-            NativeField("Scalar", "f160", "i32"),
-        ),
-        "sgCircularPattern": (
-            NativeField("Base", "sgPattern"),
-            NativeField("Scalar", "f98", "u16"),
-            NativeField("Scalar", "f9c", "u16"),
-            NativeField("Scalar", "fa0", "u16"),
-            NativeField("Scalar", "fa4", "u16"),
-            NativeField("Embed", "centre", "mgPoint_c.restore"),
-            NativeField("Node", "line0", "sgLineHandle"),
-            NativeField("Node", "line1", "sgLineHandle"),
-            NativeField("Scalar", "had_lines", "u16"),
-            NativeField("Node", "arc", "sgArcHandle"),
-            NativeField("Scalar", "had_arc", "u16"),
-            NativeField("Scalar", "after_arc", "u16"),
-            NativeField("Node", "point", "sgPointHandle"),
-            NativeField("Scalar", "had_point", "u16"),
-            NativeField("Scalar", "after_point", "u16"),
-            NativeField("Node", "f128", "moCircleRef_w"),
-            NativeField("Node", "count", "sgCircularPattCntDim"),
-        ),
         "sgLogG3Dim": (
             NativeField("Base", "sk.sgLogDim.Serialize"),
             NativeField("Node", "h1", "sgEntHandle"),
@@ -133,11 +82,5 @@ KShapeFields = MappingProxyType(
             NativeField("Scalar", "geometry_type", "u16"),
         ),
         "sgParabolaHandle": (NativeField("Base", "sk.sgEntHandle.Serialize"),),
-        "sgPattern": (
-            NativeField("Scalar", "f08", "i32"),
-            NativeField("Scalar", "f18", "i32"),
-            NativeField("Scalar", "f80", "i32"),
-            NativeField("Node", "f90", "moNotePattern_c"),
-        ),
     }
 )

@@ -49,6 +49,7 @@ jobs:
             src
             Cli
             .github
+            modules/PolicySentry
 
       - *ReadPhase
 
