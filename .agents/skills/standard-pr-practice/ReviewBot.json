@@ -1,7 +1,7 @@
 {
   "Reviewers": [
     {
-      "Trigger": "comment",
+      "Trigger": "opened+comment",
       "Comment": "@unifiedcad review",
       "Workflow": ".github/workflows/AccountReview.yml",
       "AppId": 5966452,
@@ -24,6 +24,7 @@
     "Workflow": ".github/workflows/AccountReview.yml",
     "Model": "gpt-6.1-terra",
     "ReasoningEffort": "low",
+    "HighRiskReasoningEffort": "medium",
     "ServiceTier": "default",
     "TargetSeconds": 300,
     "ExecutionSeconds": 600,
