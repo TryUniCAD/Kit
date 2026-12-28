@@ -37,7 +37,7 @@ def ProjectHole(
     Model: DocumentModel, Source: CadSource, Graph: NativeGraph
 ) -> CadDocument:
     Context, _ = SelectHole(Graph)
-    Rectangle, Stock = ReadMoveSketch(Graph, Context)
+    Rectangle, Stock = ReadMoveSketch(Graph, Context, "Hole")
     AttributeNodes, Attributes = ReadMoveAttrs(Graph)
     Proof = ReadHoleGraph(Model, Graph, Rectangle, Stock)
     CheckHoleDeps(Graph, Proof, Rectangle)
