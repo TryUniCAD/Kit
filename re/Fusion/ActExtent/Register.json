@@ -4,11 +4,11 @@
   "Owner": "jdharcourt",
   "Agent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e",
   "Runner": "OpenAI",
-  "Status": "checking",
+  "Status": "complete",
   "Branch": "feat/b08-fusion-act-extent-20261228-f0aeee",
   "Base": "main",
   "BaseAtClaim": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
-  "DeliveryPR": null,
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/956",
   "Dependencies": [
     "B08",
     "CadCampaignCompletion20261205"
@@ -45,7 +45,7 @@
     "write": "Out of scope",
     "native": "No native execution or acceptance"
   },
-  "NativeStatus": "Verification",
+  "NativeStatus": "Done",
   "Predictions": {
     "Path": "re/Fusion/ActExtent/Predictions.json",
     "FrozenAt": "4b85529e08ad936a176f443e0b4c75ae21572a5b"
@@ -57,5 +57,14 @@
     "Verification": "re/Fusion/ActExtent/Evidence/Verification.json",
     "Summary": "Verified 49eba9f13ae63234da9f811e6c272968afd9e4fa. Two matching runs measured 445 records and 183 maps in 37 archives. 21 of 24 comparisons met the guards. All six reserved predictions matched. Three process checks passed. Strict reader returned 16 decodes and 21 rejections. No residual semantics or native acceptance."
   },
-  "AutomationGap": "The scalar repeat-save comparison cannot observe a finalized archive write cursor. No native truncation trace was requested or captured."
+  "AutomationGap": "The scalar repeat-save comparison cannot observe a finalized archive write cursor. No native truncation trace was requested or captured.",
+  "OpeningHead": "8f0a7bc47421569d0d120f9620785518eaa601fe",
+  "Delivery": "Only the bounded offline measurements are complete. Current PR head, assignment, CI and review remain separate delivery evidence. The coordinator owns integration. B08, A05c, both catalogue scopes and native qualification remain open.",
+  "AcceptedRevision": "49eba9f13ae63234da9f811e6c272968afd9e4fa",
+  "OpeningReview": {
+    "Revision": "8f0a7bc47421569d0d120f9620785518eaa601fe",
+    "Url": "https://github.com/TryUniCAD/Kit/pull/956#pullrequestreview-6535799289",
+    "Result": "Approved 5/5 on the selected excerpts in 8 of 30 files. Two excerpts truncated. No findings. Later revisions require separate review."
+  },
+  "OpeningAssignment": "The project assignee was verified. GitHub rejected the PR assignment with HTTP 403 at publication. The live project tracks the follow-up."
 }

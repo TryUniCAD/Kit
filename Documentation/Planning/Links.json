@@ -3084,7 +3084,7 @@
     {
       "Id": "B08-FusionActExtent",
       "Name": "Fusion ACT typed and retained byte extents",
-      "Status": "checking",
+      "Status": "complete",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e",
       "Runner": "OpenAI",
@@ -3096,7 +3096,9 @@
       "Exit": "Reproducible, source-pinned offline comparison with exact typed and residual byte accounting, competing predictions, counterexamples and process refusals.",
       "Details": "re/Fusion/ActExtent/Register.json",
       "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
-      "Verification": "Bounded offline ACT comparison at 49eba9f13ae63234da9f811e6c272968afd9e4fa. Strict reader limits remain."
+      "Verification": "Bounded offline ACT comparison at 49eba9f13ae63234da9f811e6c272968afd9e4fa. Strict reader limits remain.",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/956",
+      "AcceptedRevision": "49eba9f13ae63234da9f811e6c272968afd9e4fa"
     }
   ],
   "Dependencies": {

@@ -970,7 +970,8 @@ The [owning register](../Reference/Research/AutomationSteps.md#a08c-catalogueint
 ## Fusion ACT record extents
 
 The [B08-FusionActExtent register](../../re/Fusion/ActExtent/Register.json) assigns the offline storage comparison to jdharcourt.
-It covers additional saved edits and controls under B08.
+[PR #956](https://github.com/TryUniCAD/Kit/pull/956) compares additional saved edits and controls under B08.
+The [bounded replay](../../re/Fusion/ActExtent/Evidence/Verification.json) records the exact implementation revision and outstanding owner refusals.
 The [delivery observations](../../re/Fusion/ActExtent/Forge.json) separate this work from the reader stack and A05c qualification.
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360423106) tracks the comparison.
 Strict refusals and native acceptance requirements remain in effect.

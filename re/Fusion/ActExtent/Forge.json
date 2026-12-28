@@ -86,5 +86,16 @@
     "sortedDigestListSha256": "e677adf9d64642ef2f2a86970d863894d48583ed8229c791db553f41ceedbbbe"
   },
   "HistoricalInventoryRevision": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
-  "HistoricalInventorySha256": "d2d87d6f50a7183e9a3ac636644adfd56794307aaac60e7c56956d21bcc71f4c"
+  "HistoricalInventorySha256": "d2d87d6f50a7183e9a3ac636644adfd56794307aaac60e7c56956d21bcc71f4c",
+  "OpeningDelivery": {
+    "number": 956,
+    "author": "jdharcourt",
+    "state": "open",
+    "headRepo": "TryUniCAD/Kit",
+    "headBranch": "feat/b08-fusion-act-extent-20261228-f0aeee",
+    "headSha": "8f0a7bc47421569d0d120f9620785518eaa601fe",
+    "baseBranch": "main",
+    "baseSha": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+    "url": "https://github.com/TryUniCAD/Kit/pull/956"
+  }
 }
