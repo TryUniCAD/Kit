@@ -202,7 +202,8 @@ def check_expiry(root, directory):
     seconds = 6
     host.SubmitJobs([FixtureJob('held:first', 'fixture.decode', lease_seconds=seconds,
                                 options={'mode': 'sleep-first'})])
-    child = host.StartRun('--idle-seconds', '3', '--max-seconds', '45')
+    # Idle time includes waiting for the writer lock, expiry processing and the first retry delay.
+    child = host.StartRun('--idle-seconds', str(2 * seconds), '--max-seconds', '45')
     try:
         pid, stopped, expiry, released = hold_past_expiry(host, child, seconds)
         output, errors = child.communicate(timeout=60)
