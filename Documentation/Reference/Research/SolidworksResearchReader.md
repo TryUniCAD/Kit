@@ -11,6 +11,7 @@ The independent class worker records a [manager pair replay](../../Changes/Resea
 A [single appearance row](../../Changes/Research/Working/Rules/ManagerAppearance.md) can also be inspected on the isolated path.
 For a failed folder job, add `--diagnose-folder-manager` to the scheduled worker to [inspect manager stops](../../Changes/Research/Working/Offline/FolderDiagnostics/FolderManagerStops.md) without admitting the source.
 The worker requires [typed class and schema agreement](../../Changes/Research/Working/Offline/TypedClassAgreement.md) before it names candidate recipes for a class decision.
+Use the [class setup report](../../Changes/Research/Working/Offline/ClassSetupStops.md) to distinguish an earlier configuration error from a later manager failure.
 
 The command preserves what the reader returns.
 It does not establish complete portable semantics, fix mappings or qualify a native conversion.
