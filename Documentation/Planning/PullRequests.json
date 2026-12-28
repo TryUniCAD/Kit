@@ -5553,16 +5553,32 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/940",
       "author": "fyoz",
       "headBranch": "codex/solidworks-interchange-01a2bd93",
-      "headSha": "74708b418ba85f71cebe0ee3bef00731add7a278",
+      "headSha": "cad20f3a46fb20621286de5d882df999c2531c7b",
       "baseBranch": "main",
       "baseSha": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
+      "state": "closed",
+      "isDraft": false,
+      "observedOn": "2026-12-28",
+      "updatedAt": "2026-12-28T17:58:54Z",
+      "mergeCommit": "d8feb8edf3b923258895c010bc3280dd974adf25",
+      "mergedAt": "2026-12-28T17:58:52Z"
+    },
+    {
+      "number": 941,
+      "title": "test(cli): prove measured SOLIDWORKS edit and restore outcomes",
+      "url": "https://github.com/TryUniCAD/Kit/pull/941",
+      "author": "fyoz",
+      "headBranch": "codex/solidworks-edit-proof-01a2bd93",
+      "headSha": "3e80bd50a3cf3cbc6422baf57ace8a94cf5c6e09",
+      "baseBranch": "main",
+      "baseSha": "d8feb8edf3b923258895c010bc3280dd974adf25",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-28T17:26:25Z"
+      "updatedAt": "2026-12-28T18:01:33Z"
     }
   ],
-  "ObservedAt": "2026-12-28T17:30:02Z",
+  "ObservedAt": "2026-12-28T18:02:14Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 508, 510, 513, 515,
@@ -5573,9 +5589,9 @@
     881, 882, 883, 884, 885, 886, 887, 888, 889, 890, 891, 892, 893, 894, 895,
     896, 897, 898, 899, 900, 901, 902, 903, 904, 905, 906, 907, 908, 909, 910,
     911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925,
-    926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940
+    926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941
   ],
-  "CurrentMainRevision": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
-  "IntegrationBase": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
-  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/34b14ab2740bfb1e35557bac8d3d11f367a30e43/Documentation/Planning/PullRequests.json"
+  "CurrentMainRevision": "d8feb8edf3b923258895c010bc3280dd974adf25",
+  "IntegrationBase": "d8feb8edf3b923258895c010bc3280dd974adf25",
+  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/d8feb8edf3b923258895c010bc3280dd974adf25/Documentation/Planning/PullRequests.json"
 }

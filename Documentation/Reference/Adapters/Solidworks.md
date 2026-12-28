@@ -451,6 +451,8 @@ uses this same check before exporting an editable Kit JSON constructor.
 The return command rebuilds the baseline, verifies its complete projection and requires
 the exact destination receipt. Only the paired D1 and boss length may change.
 The generic SDK JSON writer continues to reject native-only feature definitions.
+For a second edit, export the newly published file with its own receipt and preserve
+its new baseline metadata. See [edit and restoration evidence](../../Changes/Commands/Parts/SolidworksMeasuredEditProof.md).
 
 The same constructor can prepare a reversed blind-boss candidate from
 `ExtrudeFeature.reversed=True`. The strict reader reconstructs its signed

@@ -18,7 +18,7 @@ KEditRoot = (
 
 
 # only the compression runtime reproducing the measured source may continue to the separately measured depth edit
-def MakeEditSource(TmpPath: FilePath, Profile: str) -> FilePath | None:
+def MakeEditSource(TmpPath: FilePath, Profile: str) -> tuple[FilePath, bytes] | None:
     Initial = Profile + "Reconstruction.json"
     Requests = KEditRoot / "Requests"
     Document = OpenDocument(Requests / Initial)
@@ -56,4 +56,4 @@ def MakeEditSource(TmpPath: FilePath, Profile: str) -> FilePath | None:
         return None
     assert Outcome.returncode == 0, Outcome.stdout + Outcome.stderr
     Source.unlink()
-    return Target
+    return Target, Payload
