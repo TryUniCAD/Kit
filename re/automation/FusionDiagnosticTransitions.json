@@ -346,6 +346,53 @@
         "strict_rejection": "Unknown native Fusion entity class D45FD6C4-161B-4240-BFAC-83A7C2C97A0C in segment 0, object 282"
       },
       "path": "re/Fusion/Study/tools-fda3948848f4/Scale.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "3d17bc12237734e04a05251c4c6974207ea71540",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/point_to_point.f3d",
+        "reader_mode": "partial",
+        "sha256": "f4e00edcf4112184c89f7f643a2f59a2f3344fca93b2403f2e318db35a7bb573",
+        "strict_rejection": "Native Move requires exactly sketch extrusion move history"
+      },
+      "expected": {
+        "git_blob": "3d17bc12237734e04a05251c4c6974207ea71540",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/point_to_point.f3d",
+        "reader_mode": "partial",
+        "sha256": "f4e00edcf4112184c89f7f643a2f59a2f3344fca93b2403f2e318db35a7bb573",
+        "strict_rejection": "Unknown native Fusion entity class 96CBEA21-17E0-4BCB-BA77-04EA87B47934 in segment 0, object 353"
+      },
+      "path": "re/Fusion/Study/movemodes-34cba3ced135/point_to_point.f3d"
+    },
+    {
+      "actual": {
+        "git_blob": "d3b5b6b12115e81e429c431df2c8fb10f8f14a4f",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/point_to_position.f3d",
+        "reader_mode": "partial",
+        "sha256": "aadb282d6db62cd3457fdafb7a4c3de28e5d6321fa229a4c62625386792134ee",
+        "strict_rejection": "Native Move requires exactly sketch extrusion move history"
+      },
+      "expected": {
+        "git_blob": "d3b5b6b12115e81e429c431df2c8fb10f8f14a4f",
+        "outcome": "decoded",
+        "path": "re/Fusion/Study/movemodes-34cba3ced135/point_to_position.f3d",
+        "reader_mode": "partial",
+        "sha256": "aadb282d6db62cd3457fdafb7a4c3de28e5d6321fa229a4c62625386792134ee",
+        "strict_rejection": "Unknown native Fusion entity class 96CBEA21-17E0-4BCB-BA77-04EA87B47934 in segment 0, object 359"
+      },
+      "path": "re/Fusion/Study/movemodes-34cba3ced135/point_to_position.f3d"
     }
-  ]
+  ],
+  "tracking_evidence": {
+    "reader_change_revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+    "observed_revision": "847504281fa25ded1661d338cf54b916fb28a06f",
+    "replayed_revision": "71daa16a8dea2a208e8aec863294058ea8833f5b",
+    "paths": [
+      "re/Fusion/Study/movemodes-34cba3ced135/point_to_point.f3d",
+      "re/Fusion/Study/movemodes-34cba3ced135/point_to_position.f3d"
+    ]
+  }
 }
