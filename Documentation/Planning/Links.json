@@ -3162,6 +3162,23 @@
       "Source": "Documentation/Reference/Research/AutomationSteps.md#a02d-pairedcutadmission",
       "Exit": "Check all eleven cuts against both archives, reject substitutions and keep zero qualified pairs.",
       "Blocker": "Positive replay requires the original sealed receipt, plan and measurements."
+    },
+    {
+      "Id": "A14b-PinnedAssemblyReplay",
+      "Name": "Keep pinned assembly replay within the Windows process limit",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Parent": "A14b",
+      "Dependencies": [],
+      "SourceDependencies": "Pinned assembly corpus and the installed CLI compatibility suite",
+      "Branch": "feat/paired-evidence-admission-20261228-d8feb8",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/943",
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a14b-pinnedassemblyreplay",
+      "Exit": "Reproduce neutral bytes and receipt evidence, then pass the unchanged 300-second nested assembly check on the Windows merge candidate.",
+      "Blocker": "Two Windows candidates timed out on the 61-document engine assembly."
     }
   ],
   "Dependencies": {

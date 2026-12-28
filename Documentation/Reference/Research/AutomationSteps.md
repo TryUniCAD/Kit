@@ -1957,3 +1957,11 @@ The [sealed cut preflight](https://github.com/TryUniCAD/Kit/blob/4ace13ff688750e
 At `4ace13ff688750e6d1043a3b2f04e6fb1470de09`, the specification and both archive trees matched `89c25945f5833ad9c3a1c6c683df510b5702dd54`. PR checks passed. Merge-group acceptance remains separate. The [candidate report](https://github.com/TryUniCAD/Kit/actions/runs/52360068556) for `782fc546513ffd4e07b43c49bc006e0492d736d0` recorded 38 passing manifest cases, including all eight P04 cases. Other jobs failed on that candidate.
 The positive replay needs the original operator receipt, plan and measurements. Reject substitutions and retain legacy handoffs. A02d still requires independent admission of both sources and a frozen rule set. Zero pairs qualify and P05 stays unused.
 Project synchronization awaits project access.
+
+## A14b-PinnedAssemblyReplay
+
+The status is active as of 2026-12-28. This A14b repair belongs to jdharcourt on `feat/paired-evidence-admission-20261228-d8feb8` in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
+OpenAI runs T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d (gpt-6.3-astra high).
+The [first](https://github.com/TryUniCAD/Kit/actions/runs/52361534769/job/161954625093) and [second](https://github.com/TryUniCAD/Kit/actions/runs/52363813156/job/161962389563) Windows candidates exceeded the 300-second process limit for the pinned V8 assembly.
+Retain the complete corpus input, 61 linked documents, 772 mates and all integrity checks. Require identical neutral bytes and receipt evidence apart from code identity, then verify the existing Windows check in the merge queue.
+This offline repair reserves no CAD session and adds no assembly semantics. Project synchronization awaits project access.

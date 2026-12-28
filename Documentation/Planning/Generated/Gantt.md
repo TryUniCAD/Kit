@@ -257,6 +257,7 @@ flowchart LR
   CadMirrorStrict20261205["CadMirrorStrict20261205: Fusion body mirror"]
   CadHoleStrict20261205 --> CadMirrorStrict20261205
   A02d-PairedCutAdmission["A02d-PairedCutAdmission: Sealed P04 cut readback"]
+  A14b-PinnedAssemblyReplay["A14b-PinnedAssemblyReplay: Keep pinned assembly replay within the Windows process limit"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
