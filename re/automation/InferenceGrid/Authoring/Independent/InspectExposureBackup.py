@@ -57,7 +57,7 @@ def image(path, deadline, destination=None):
 
 
 @contextmanager
-def pinned_snapshot(path, file_pin, deadline):
+def pinned_database(path, file_pin, deadline):
     if not re.fullmatch("[0-9a-f]{64}", file_pin):
         raise ValueError("invalid file pin")
     with tempfile.TemporaryDirectory(prefix="exposure-inspect-") as directory:
@@ -72,13 +72,19 @@ def pinned_snapshot(path, file_pin, deadline):
             db.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
             db.execute("PRAGMA trusted_schema=OFF")
             db.execute("PRAGMA query_only=ON")
-            CheckSchema(db)
             yield db
     current, current_stamp = image(path, deadline)
     if current_stamp != stamp or current != file_pin:
         raise ValueError("backup changed during inspection")
     if time.monotonic() >= deadline:
         raise TimeoutError("inspection timed out")
+
+
+@contextmanager
+def pinned_snapshot(path, file_pin, deadline):
+    with pinned_database(path, file_pin, deadline) as db:
+        CheckSchema(db)
+        yield db
 
 
 def inspect(path, file_pin, baseline_path, baseline_pin, store_pin, timeout):
