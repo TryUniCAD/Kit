@@ -9,6 +9,7 @@ from types import SimpleNamespace
 here = Path(__file__).resolve().parent
 sys.path[:0] = [str(here), str(here.parent), str(here.parents[2])]
 from QualifiedRead import LoadProof, CheckFrozen, ReadBytes, Candidates, Require, digest, CheckOwners, BatchProjector
+from VerifyRules import CheckQualification, ScalarExclusion, ScalarPins
 from MeasuredSource import FrozenSource, ConfirmSource
 from CaseEvidence import CaseEvidence
 from ExtendFields import Learn, Decode
@@ -20,8 +21,22 @@ from SelectQualified import Shape, Training
 from RetainedCycle import Publish, Clean, ROOT, Pin
 
 
+def ScalarHistory(spec):
+    keys = ("scalar_store", "scalar_store_sha256", "scalar_seal", "scalar_seal_sha256")
+    if not any(key in spec for key in keys):
+        return None
+    Require(all(isinstance(spec.get(key), str) and spec[key] for key in keys),
+            "provide both scalar files and their independent hashes")
+    return ScalarExclusion(Path(spec["scalar_store"]), spec["scalar_store_sha256"],
+                           Path(spec["scalar_seal"]), spec["scalar_seal_sha256"])
+
+
 def Batch(spec, inputs, home):
     Require(inputs and len(inputs)==len({pin for source,pin in inputs}),"duplicate batch source")
+    scalar = ScalarHistory(spec)
+    if scalar is not None:
+        Require(all(not path.resolve().is_relative_to(home.resolve()) for path in (scalar.database, scalar.seal)),
+                "keep scalar history outside the rule cache")
     validation=Path(spec["validation"])
     baseline=spec["baseline"]
     revision = Pin(ROOT)
@@ -35,6 +50,11 @@ def Batch(spec, inputs, home):
         version=db.execute("PRAGMA data_version").fetchone()
         slots = [k for k,v in report["qualified"].items() if v["worker"] in ("learning","diameter","collision")]
         Require(slots, "no independent scalar evidence")
+        def CheckBatch():
+            for slot in slots:
+                CheckQualification(db, report, slot, scalar_exclusion=scalar)
+
+        CheckBatch()
         record = LoadProof(db,baseline,slots[0])
         settings = CheckFrozen(record)
         sys.path.insert(0,str(Path(record["reader"])/"src"))
@@ -52,7 +72,7 @@ def Batch(spec, inputs, home):
         results={}
         for path,pin in inputs:
             source=Path(path)
-            args=SimpleNamespace(source=source,baseline=baseline,validation=validation)
+            args=SimpleNamespace(source=source,baseline=baseline,validation=validation,scalar_exclusion=scalar)
             try:
                 raw=ReadBytes(source)
                 Require(sha256(raw).hexdigest()==pin,"working input changed")
@@ -69,6 +89,7 @@ def Batch(spec, inputs, home):
         CheckFrozen(record)
         Require(ReadBytes(guard)==frozen and ReadBytes(validation)==proof and
                 db.execute("PRAGMA data_version").fetchone()==version,"learning evidence changed during batch")
+        CheckBatch()
         return results
 
 
@@ -109,6 +130,7 @@ def One(spec,source,pin,home,args,db,proof,revision,record,settings,groups,shape
         Require(digest(rule)==item["rule"] and (rule["plan"] if angles else rule)["build"]==build, "candidate needs fresh independent evidence")
         trials = Replay(record,slot,db,rule,build,decode)
         if trials:
+            CheckQualification(db, report, slot, scalar_exclusion=args.scalar_exclusion)
             Publish(folder/"Experiments.json", dict(rule=item["rule"], results=trials, exposure="training"))
         matches = [(case, file) for case in report["qualified"][slot]["evidence"]
                    for file in case["files"] if file["source"] == pin]
@@ -143,10 +165,16 @@ def One(spec,source,pin,home,args,db,proof,revision,record,settings,groups,shape
                           validation_sha256=spec["validation_sha256"],assumed_build=build,fields=candidate,
                           status="held",reason="independent build identity required",publication=False,
                           registry_admission=False,native_acceptance="not_established")
+            CheckQualification(db, report, slot, scalar_exclusion=args.scalar_exclusion)
+            if args.scalar_exclusion is not None:
+                proposal["scalar_exclusions"] = ScalarPins(args.scalar_exclusion)
             Publish(folder/(pin+".proposal.json"),proposal)
             return proposal
         Require(decode(rule,raw,args.build)==projection["fields"],"learned and registered fields differ")
         Require(ReadBytes(args.validation)==proof and ReadBytes(source)==raw,"changed evidence")
+        CheckQualification(db, report, slot, scalar_exclusion=args.scalar_exclusion)
+        if args.scalar_exclusion is not None:
+            projection["scalar_exclusions"] = ScalarPins(args.scalar_exclusion)
         if not cache.exists():
             Publish(cache,rule)
         return dict(projection, learning=state, shape=shape, experiment_saves=len(trials))
@@ -158,4 +186,12 @@ if __name__=="__main__":
         print(json.dumps(Batch(spec,inputs,Path(home)),allow_nan=False))
         sys.exit(0)
     spec,source,pin,home,target=sys.argv[1:]
-    Publish(Path(target), Apply(json.loads(spec),Path(source),pin,Path(home)))
+    settings = json.loads(spec)
+    scalar = ScalarHistory(settings)
+    output = Path(target)
+    if scalar is not None:
+        reserved = {Path(str(path) + suffix).resolve() for path in (scalar.database, scalar.seal)
+                    for suffix in ("", "-wal", "-shm", "-journal")}
+        Require(output.resolve() not in reserved and output.with_suffix(".partial").resolve() not in reserved,
+                "reserved scalar output")
+    Publish(output, Apply(settings,Path(source),pin,Path(home)))

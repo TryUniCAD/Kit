@@ -39,9 +39,9 @@ A held report returns exit 3. Invalid inputs can stop the run without a
 report. Inspect the store before recovery. Pending claims remain consumed
 and a report seal can commit before file publication. A seal records a
 historical result. Current use requires matching scalar evidence and all
-existing eligibility checks. The automatic reader and cohort launcher
-do not yet forward these pins. Keep these reports out of legacy caches
-and unattended workflows.
+existing eligibility checks. [Automatic batch learning](ScalarBatchReplay.md)
+can supply both pins. Keep guarded reports out of legacy caches and any
+other workflow that does not supply and recheck both inputs.
 
 ## Process evidence
 

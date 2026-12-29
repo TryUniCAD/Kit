@@ -2707,6 +2707,11 @@ remain open. Delivery branch is `codex/auto-resolve` above #642.
 
 ### SW-AUTO-PIPELINE
 
+Codex owns [guarded batch replay](../../Changes/Research/Supervisor/Catalogue/Scheduling/Validation/ScalarBatchReplay.md)
+on `codex/guard-batch-history` above #961. The batch must preserve the frozen
+scalar pair through learning and reject mismatches before routing. Process
+coverage awaits queue execution. The project remains In Progress.
+
 Codex owns the combined branch `codex/sw-unified-discovery` above #702,
 including #693, #743, #661, #660 and #662. [Integration evidence](../../Changes/Research/Workers/SolidWorks/Documents/UnifiedDiscoveryValidation.md)
 records the version 2 exposure gate. Twelve rules remain held. Exit requires

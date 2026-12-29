@@ -58,7 +58,7 @@ def _Project(args, db, verified):
     slot = args.slot
     Require(report["baseline"] == args.baseline and slot in report["qualified"] and slot not in report["held"],
             "rule is not independently qualified")
-    CheckQualification(db, report, slot)
+    CheckQualification(db, report, slot, scalar_exclusion=getattr(args, "scalar_exclusion", None))
     revision = Pin(ROOT)
     Clean(ROOT,revision)
     record = LoadProof(db,args.baseline,slot)
@@ -108,7 +108,7 @@ def _Project(args, db, verified):
     CheckFrozen(record)
     Require(LoadProof(db,args.baseline,slot) == record, "validation withdrawn")
     CheckOwners(db,item["worker"],owners)
-    CheckQualification(db, report, slot)
+    CheckQualification(db, report, slot, scalar_exclusion=getattr(args, "scalar_exclusion", None))
     verified.update(pending)
     return dict(revision=revision,source=source,build=args.build,slot=slot,rule=item["rule"],fields=fields,
                 baseline=args.baseline,validation_sha256=sha256(raw).hexdigest(),independent_cases=len(owners),
