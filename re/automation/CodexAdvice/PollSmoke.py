@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from CodexAdvice.MetadataSmoke import identity, prepare, totals
 from CodexAdvice.SharedBudget import SharedBudget
 from CodexAdvice.SharedSmoke import events, settle, setup, start
+from Sessions import write_private
 
 
 # process barriers keep metadata writes outside the measured idle interval
@@ -72,8 +73,9 @@ def producer(args):
     assert idle == {"writers": 0, "mutations": 0}, idle
     assert changes == budget.db.total_changes
     assert version == budget.db.execute("PRAGMA data_version").fetchone()[0]
-    (root / ("Idle" + str(args.worker) + ".json")).write_text(
-        json.dumps({"joined": joined, "idle": idle, "polls": 1000})
+    write_private(
+        root / f"Idle{args.worker}.json",
+        {"joined": joined, "idle": idle, "polls": 1000},
     )
     wait_for(root / "AllowLeave")
     budget.db.execute("PRAGMA busy_timeout = 20000")
