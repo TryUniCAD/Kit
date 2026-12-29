@@ -6,6 +6,11 @@ This is a consolidation of bounded research and reader work, not native CAD acce
 CI, configured reviews, held-out qualification and merge-group acceptance remain outstanding.
 Source ancestry and conflict markers were checked locally; tests and CAD acceptance were deferred.
 
+The delivery is split in two so that each pull request stays below the
+[300-file scan limit](../../../../Gotchas/Ci/Analysis/LargePullRequestsReportOldFindings.md).
+PR #764 lands the reader code, its tests and self-contained records first. PR #612 is
+stacked on it with the remaining evidence, documentation and planning updates.
+
 ## Source manifest
 
 - #617: `b5513844abd67b64ada39c82d01d0b057568b173`

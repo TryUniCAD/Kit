@@ -1,0 +1,117 @@
+{
+  "previous": "8dac317ebe5839c0146d95b34134a381e2fc49ab",
+  "reader": "1efb6e0cad403894e5e0358e7c82281d02cc3418",
+  "verifier": "967d2ba37d3dfdb5f68f321d54fe45f5525ca926",
+  "baseline": "45bb1e41f156d262972dc761d37b8bd7bea0671f01c5b7372670aadec123fc93",
+  "supervisor": "4007f6049c6f78b0c94000450620e2c01c232c40",
+  "retained": {
+    "extrude-up-to": {
+      "cases": 49,
+      "saves": 343,
+      "prior": {
+        "no circle profile": 203,
+        "already matched": 140
+      }
+    },
+    "hole-simple": {
+      "cases": 17,
+      "saves": 85,
+      "prior": {
+        "no circle profile": 42,
+        "unresolved inch diameter": 17,
+        "already matched": 26
+      }
+    }
+  },
+  "source_count": 428,
+  "before_sha256": "077736bddfdbebd9a2fe335af0fa36e579e63f55ae157c5b9e576698fa3fc76a",
+  "after_sha256": "d58478806f3eb6a0cd72b2a8fe31599d15c7195043844fb9a1da9ed7d0a70cd3",
+  "challenge_sha256": "0ce89b92f9313c15256a60d9b6c1cddf2e4fcbcdcc921a1875767106d886b556",
+  "challenges": {
+    "4-in": {
+      "checkpoint": "7c4b4f7c20a2d7fe0a55be1ae590e18d5942275def63ee39657a52197629c7d6",
+      "source": "c8e413e08600b01cf1c8520479ff946867ff3e9153cbf43633ee5e93625e161d",
+      "probes": [
+        "count",
+        "seam_owner",
+        "seam_coord",
+        "arc_count",
+        "orientation",
+        "center_slot",
+        "schema",
+        "scalar",
+        "handle_class",
+        "handle_slot",
+        "second_reference",
+        "inactive_slot"
+      ]
+    },
+    "4-mm": {
+      "checkpoint": "fc4968ecadeccba19c638a251aad3bf44c8e6f6757c172d8727308140bf26d0b",
+      "source": "51c3ab86041e95884cb6497587d74ff256fb7727b284e619d5aacc9d976759fd",
+      "probes": [
+        "count",
+        "seam_owner",
+        "seam_coord",
+        "arc_count",
+        "orientation",
+        "center_slot",
+        "schema",
+        "scalar",
+        "handle_class",
+        "handle_slot",
+        "second_reference",
+        "inactive_slot"
+      ]
+    },
+    "5-mm": {
+      "checkpoint": "f5fe9bfcb1b8764271bb1f5171445960c8e2350b7d4cf0610e52b8323a946d56",
+      "source": "f3afee3277e4187f2a555afb4e8614f8196b49b50f5620a1a5f87eb512995d43",
+      "probes": [
+        "count",
+        "seam_owner",
+        "seam_coord",
+        "arc_count",
+        "orientation",
+        "center_slot",
+        "schema",
+        "scalar",
+        "handle_class",
+        "handle_slot",
+        "second_reference",
+        "inactive_slot"
+      ]
+    },
+    "5-in": {
+      "checkpoint": "f5fe9bfcb1b8764271bb1f5171445960c8e2350b7d4cf0610e52b8323a946d56",
+      "source": "c914a7c87de8efd3e8813454a9716d2215700195de247f73ad8330f7b25cf9c2",
+      "probes": [
+        "count",
+        "seam_owner",
+        "seam_coord",
+        "arc_count",
+        "orientation",
+        "center_slot",
+        "schema",
+        "scalar",
+        "handle_class",
+        "handle_slot",
+        "second_reference",
+        "inactive_slot"
+      ]
+    }
+  },
+  "part_matches": 58,
+  "assemblies": {
+    "research": 5,
+    "held": 1
+  },
+  "components": "65/65 component links match 41 standalone parts",
+  "held": "Missing ENSAMBLAJE TURBO.SLDASM",
+  "outputs": {
+    "Parts.json": "cddda1fb0318d43458d11d2656b132ac701ecedcfbd56521612596f6347c6adc",
+    "ComponentChecks.json": "dd90607ad277ffd0bb93e4af3146969f442bbccf55916a26dd6e0de7c0e93493",
+    "Supervisor.json": "fdcbb74e27147ddbde2285e8c41b513d42eba78f3c6f79074430bde00b460423"
+  },
+  "native_acceptance": "not_established"
+}

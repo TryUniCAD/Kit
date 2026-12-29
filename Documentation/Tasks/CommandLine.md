@@ -22,9 +22,9 @@ For Fusion container stream extraction or native inspection, install with `uv to
 These views require Python 3.14; container inventory remains available on older supported interpreters.
 
 For a published release containing this interface, use `uv tool install unicad-kit`.
-For repository development, follow [repository installation](Install.md), then use `uv run --frozen kit`.
-The full CLI module command is `uv run --frozen python -m KitCli`.
-`uv run --frozen python -m convert` supports SDK formats, decoding, and conversion.
+For the [minimal repository installation](Install.md), use `uv run --frozen --no-default-groups kit`.
+The full CLI module command is `uv run --frozen --no-default-groups python -m KitCli`.
+`uv run --frozen --no-default-groups python -m convert` supports SDK formats, decoding, and conversion.
 Research execution uses `kit research` or `python -m KitCli research` so process access stays outside the SDK runtime.
 All commands below assume the installed tool is on `PATH`.
 
@@ -73,7 +73,9 @@ kit convert model.f3d model.json
 
 The source reader is selected from the content and filename.
 The destination suffix selects the writer.
-Unknown or ambiguous suffixes require `--to FORMAT`; the CLI does not fall back to another output type.
+If the suffix does not identify one writer, run `kit formats` to find the intended writer.
+Choose a destination with a suffix that the writer accepts.
+If multiple writers use that suffix, supply the writer identifier with `--to FORMAT`.
 An explicit format still retains the selected writer's filename constraints; JSON output requires a `.json` pathname.
 For explicit format selection, use the registered identifiers or aliases:
 
@@ -294,10 +296,24 @@ Working-file inspection reports remain distinct from committed-input documents, 
 | CLI input exceeds 256 MiB                                       | Use the Python SDK with an appropriate resource policy                  |
 | Argument exceeds 4096 characters or contains control characters | Supply a shorter printable argument                                     |
 | Source is missing or not a regular file                         | Supply an existing file                                                 |
-| Destination already exists                                      | Select another path, or preserve a copy before using `--overwrite`      |
+| Destination already exists                                      | Choose an unused destination path                                       |
+| Unknown or ambiguous destination suffix or writer               | Check the writer and its suffixes with `kit formats`                    |
 | Format or feature is unsupported                                | Read the format reference and retain the source for implementation work |
 | Container inspection succeeds                                   | Do not infer member decoding, feature coverage, or native acceptance    |
 | Fusion stream extraction or native inspection requires 3.14     | Install with `uv tool install --python 3.14 .`                          |
+
+For example, assume `design.f3d` is a supported Fusion rectangle and `recovered.json` is unused.
+If the conversion fails because the output exists or the writer selection fails, keep both original files.
+Check that `interchange.json` lists `.json` for writing before you retry.
+
+```sh
+kit formats interchange.json
+kit convert design.f3d recovered.json --to interchange.json --json
+```
+
+Check that the report names `interchange.json` as the destination format.
+If no writer supports the intended output, stop and retain the error record.
+See [destination recovery](../Changes/Commands/Publication/ConversionDestinationRecovery.md) for the diagnostic fields and verification limits.
 
 The CLI adds no CAD application, debugger, or research runtime dependency.
 It exposes existing codecs and does not implement unresolved format semantics.
