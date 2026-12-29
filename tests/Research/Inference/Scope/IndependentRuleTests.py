@@ -139,3 +139,78 @@ def CheckHeldRead(TmpPath: FilePath) -> None:
 def CheckEditReuse() -> None:
     Output = RunAutomation("Acceptance/EditDifferentials/CheckExposure.py")
     assert "disjoint plans 12 overlap refusals" in Output
+
+
+# batch routing must verify the actual history before reading any working source
+def CheckBatchPins(TmpPath: FilePath) -> None:
+    History = TmpPath / "ScalarExposure.sqlite3"
+    Archive = "a" * 64
+    Database = OpenDatabase(History)
+    try:
+        with Database:
+            _ = Database.execute(
+                "CREATE TABLE sources (digest TEXT PRIMARY KEY, first_seen TEXT NOT NULL)"
+            )
+            _ = Database.execute(
+                "INSERT INTO sources VALUES (?, 'fixture')", (Archive,)
+            )
+    finally:
+        Database.close()
+    SealPath = TmpPath / "ScalarExposure.json"
+    _ = SealPath.write_text(
+        EncodeJson({"count": 1, "sha256": HashBytes(Archive.encode()).hexdigest()}),
+        encoding="utf-8",
+    )
+    StorePin = HashBytes(History.read_bytes()).hexdigest()
+    SealPin = HashBytes(SealPath.read_bytes()).hexdigest()
+    Evidence = TmpPath / "Validation.json"
+    _ = Evidence.write_text(
+        EncodeJson(
+            {
+                "baseline": "frozen",
+                "qualified": {"move-body": {"worker": "learning"}},
+                "scalar_exclusions": {"store_sha256": StorePin, "seal_sha256": SealPin},
+            }
+        ),
+        encoding="utf-8",
+    )
+    Database = OpenDatabase(TmpPath / "Exposure.sqlite3")
+    try:
+        _ = Database.execute(
+            "CREATE TABLE refused (baseline TEXT, slot TEXT, reason TEXT)"
+        )
+    finally:
+        Database.close()
+    Settings = {
+        "store": str(TmpPath),
+        "baseline": "frozen",
+        "validation": str(Evidence),
+        "validation_sha256": HashBytes(Evidence.read_bytes()).hexdigest(),
+    }
+    Pins = {
+        "scalar_store": str(History),
+        "scalar_store_sha256": StorePin,
+        "scalar_seal": str(SealPath),
+        "scalar_seal_sha256": SealPin,
+    }
+    for Options, Reason in (
+        ({}, "matching scalar exclusions required"),
+        ({"scalar_store": str(History)}, "provide both scalar files"),
+        (
+            Pins | {"scalar_seal_sha256": "b" * 64},
+            "matching scalar exclusions required",
+        ),
+        (Pins, "unsealed validation report"),
+    ):
+        ErrorText = RunAutomation(
+            "InferenceGrid/Authoring/Independent/LearnWorking.py",
+            EncodeJson(Settings | Options),
+            TmpPath / "Unavailable.SLDPRT",
+            Archive,
+            TmpPath / "Rules",
+            TmpPath / "Projection.json",
+            Expected=1,
+        )
+        assert Reason in ErrorText
+        assert not (TmpPath / "Rules").exists()
+        assert not (TmpPath / "Projection.json").exists()
