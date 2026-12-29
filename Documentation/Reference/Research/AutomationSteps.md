@@ -2707,6 +2707,16 @@ remain open. Delivery branch is `codex/auto-resolve` above #642.
 
 ### SW-AUTO-PIPELINE
 
+**SW-AUTO-PIPELINE-FlatOwnerExport**
+
+Codex owns diagnostic retention on `codex/flat-pattern-owner-export` above
+[PR #929](https://github.com/TryUniCAD/Kit/pull/929) at `9d5e68fd35`.
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhSOnoE)
+remains In Progress. Delivery is pending a scoped PR. The [offline check](../../Changes/Research/Inference/SheetMetal/FlatPatternOwnerExport.md) verified a synthetic
+process round trip from reopened sheet and flat-pattern owners to each bound
+comparison with historical reports unchanged. No native resource, dispatch,
+unseen validation, original retry or acceptance is claimed.
+
 Codex owns the combined branch `codex/sw-unified-discovery` above #702,
 including #693, #743, #661, #660 and #662. [Integration evidence](../../Changes/Research/Workers/SolidWorks/Documents/UnifiedDiscoveryValidation.md)
 records the version 2 exposure gate. Twelve rules remain held. Exit requires
