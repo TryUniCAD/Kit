@@ -28,12 +28,11 @@ The upstream port passed 55 existing public Fusion SDK checks and four focused p
 One SDK check appears in both selections, giving 58 distinct passing checks.
 Steering checks and deterministic planning regeneration also passed.
 The previous branch's 419-test result does not establish this port's acceptance.
-Native project synchronization is blocked because the available credential lacks `read:project`.
-Automatic approval review rejected requesting an expanded project token; no native project update succeeded.
+The initial attempt lacked project access. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505589) now records Stephen316 as the owner of the [#612 delivery](https://github.com/TryUniCAD/Kit/pull/612).
 Remote CI, configured review and merge-queue acceptance remain separate gates.
 Preserved source notices follow the user's explicit instruction; existing upstream license and notices remain unchanged.
 
-Delivery: [PR #537](https://github.com/TryUniCAD/Kit/pull/537).
+[PR #537](https://github.com/TryUniCAD/Kit/pull/537) closed as superseded. The consolidated branch retains [the exact source tip](https://github.com/TryUniCAD/Kit/commit/fe778c6d71145d98266359a9923d527823321348).
 The 58 distinct integration checks passed on implementation `72b1ec4` against upstream base `218701b09`.
 
 The standalone structure CLI confines input and new output files to the current directory or its explicit `--workspace` directory. Existing outputs and paths resolving outside that boundary are refused. Public process checks exercise the two routes, traversal, outside paths and existing outputs; symlink escape is checked when the host permits creating a symlink. This boundary does not sandbox the explicitly trusted predicate executable.

@@ -255,7 +255,7 @@ foundation on main, current review and native queue acceptance.
 
 Task `B04-SW2026-PARTPROPS-EMPTY` is checking. Stephen316 owns the bounded repair.
 The Sol 6.1 repair session uses `codex/solidworks-empty-property-owner` in its isolated worktree.
-Delivery: [PR #560](https://github.com/TryUniCAD/Kit/pull/560). The open [consolidation candidate #612](https://github.com/TryUniCAD/Kit/pull/612) retains this source and its unfinished exit; source delivery has not transferred.
+[PR #612](https://github.com/TryUniCAD/Kit/pull/612) carries the [exact source revision](https://github.com/TryUniCAD/Kit/commit/63ec843c2bf21863d2111d6f783c6582a18e51de) of [PR #560](https://github.com/TryUniCAD/Kit/pull/560), which closed as superseded.
 The tested implementation commit is `a1ae7d408802ad489126581c37453209d33cdebe`.
 Scope: admit a complete empty advanced property graph while retaining save provenance and all unsupported-owner refusals.
 Dependencies: PR #121's recorded property grammar and [PR #554's guard acquisition](https://github.com/TryUniCAD/Kit/pull/554).

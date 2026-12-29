@@ -3250,7 +3250,10 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/612",
       "ReplacementCandidatePR": "https://github.com/TryUniCAD/Kit/pull/612",
       "Exit": "Process CLI and public SDK equality evidence on the upstream port plus current-head CI and configured review; native acceptance remains unclaimed",
-      "Blocker": "No matching native project item identified by bounded searches; the original read:project request was rejected"
+      "Blocker": "The first #612 candidate failed the parallel process check. The repair needs fresh CI, configured review and merge-group acceptance. Native qualification remains open.",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV84PU",
+      "IntegrationBase": "ee8f304e29e6ce2247515595f522b4470f054c26",
+      "MergeAgent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e"
     },
     {
       "Id": "B04-SW2026-PARTPROPS-EMPTY",

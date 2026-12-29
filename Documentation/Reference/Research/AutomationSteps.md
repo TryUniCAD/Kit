@@ -1951,6 +1951,15 @@ The existing session was preserved; native acceptance remains unestablished.
 
 ## DecoderOptimisations bounded upstream port
 
+The [#612 queue candidate](https://github.com/TryUniCAD/Kit/actions/runs/52613639410/job/162810776780) failed the existing `A08b-ParallelDecoder` process check on 2026-12-29.
+For this delivery only, jdharcourt coordinates the offline repair through T3 Code Codex `mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e`.
+The repair uses `fix/pr612-parallel-decoder-20261229-f0aeee` to update `codex/consolidate-reader-research`.
+Stephen316 retains the original research scopes.
+The repair depends on the existing supervisor and controller. It needs no native host.
+The [repair](https://github.com/TryUniCAD/Kit/commit/49733a4f697c0973b2bf5abef95557343f1b6c53) passed 12 offline process checks, including positive cross-process SDK overlap with matching serial hashes and clean receipts.
+The [startup experiment](../../Changes/Research/Supervisor/DecoderOperations/ParallelRescanStartup.md) records both the failure and the repaired execution.
+Fresh CI, configured review and merge-group acceptance remain required.
+
 Delivery: [PR #612](https://github.com/TryUniCAD/Kit/pull/612). Original [PR #537](https://github.com/TryUniCAD/Kit/pull/537), implementation `72b1ec4` based on upstream `218701b09`, is closed unmerged as superseded; its exact tip and historical evidence are retained. The source branch remains intact. Configured approval and native merge-group acceptance remain required.
 
 Task `DecoderOptimisations` is checking, owned by Stephen316 through T3 Code Codex `/root` on `codex/decoding-optimisations`.
@@ -1960,7 +1969,7 @@ Dependencies are the current upstream reader and the standard-library research c
 Exit requires public process and SDK equality evidence, current-head CI and configured review.
 See the [change entry](../../Changes/Research/Readers/Decoding/DecodingOptimisations.md).
 The broader automation and native qualification parents remain unfinished.
-The original synchronization attempt lacked `read:project`, and automatic approval review rejected requesting expanded credentials. A later bounded search could not identify a matching native project item, so no task mapping is inferred.
+The original synchronization attempt lacked project access. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505589) now shows In Progress with Stephen316 assigned to the #612 delivery.
 
 ## A08c-CircleDiameterPrecision
 

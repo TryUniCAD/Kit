@@ -2998,13 +2998,14 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/612",
       "author": "Stephen316",
       "headBranch": "codex/consolidate-reader-research",
-      "headSha": "b6be0f2aee270444e851114fe1c731b7c335518a",
+      "headSha": "e89a6119e0f2d3f9ae6472af4ebe729a031f8f1b",
       "baseBranch": "main",
-      "baseSha": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
+      "baseSha": "ee8f304e29e6ce2247515595f522b4470f054c26",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-27T21:55:07Z"
+      "observedOn": "2026-12-29",
+      "updatedAt": "2026-12-28T21:12:18Z",
+      "observedAt": "2026-12-29T21:24:01Z"
     },
     {
       "number": 749,

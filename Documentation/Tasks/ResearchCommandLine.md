@@ -300,6 +300,8 @@ By default, SOLIDWORKS decode jobs execute the SDK in their own supervised worke
 They do not forward concurrent work to a shared serial decoder.
 Compatible rescans run as parallel process groups, with CPU and memory reserved for every member.
 Group width is bounded by the worker ceiling, measured headroom and eight members.
+Each process [synchronizes its first rescan](../Changes/Research/Supervisor/DecoderOperations/ParallelRescanStartup.md) before the SDK timer starts.
+A refused or unaffected member releases its peers. Later members do not wait again.
 An explicit `--workers 1` retains shared-reader reuse and grouped rescans for serial operation.
 Each worker remains subject to its process-group memory limit, controller lease and deadline.
 The run records its mode in `SolidworksReaderPool.json` when it selects independent workers.
