@@ -11,6 +11,7 @@ import math
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
+from threading import BrokenBarrierError
 from time import time
 
 from InferenceSession import check_session, read_packet
@@ -28,8 +29,11 @@ def await_rescan_peers():
     if _first_rescan is None:
         return
     barrier, stop_at = _first_rescan
+    remaining = stop_at - time()
+    if remaining <= 0:
+        barrier.abort()
+    barrier.wait(timeout=remaining)
     _first_rescan = None
-    barrier.wait(timeout=max(0, stop_at - time()))
 
 
 def group_members(session, kind):
@@ -84,13 +88,16 @@ def group_members(session, kind):
 
 
 def execute_member(worker, directory, packet):
+    if time() >= packet["stop_at"]:
+        raise TimeoutError("rescan group deadline expired")
     try:
         worker(directory, *check_session(packet))
     except (OSError, ValueError, TypeError, KeyError, ArithmeticError) as error:
         return f"{directory.name}: inference rescan refused: {str(error)[:512]}\n"
     finally:
         # A refused or no-longer-affected first member never reaches the SDK.
-        await_rescan_peers()
+        if _first_rescan is not None and not _first_rescan[0].broken:
+            await_rescan_peers()
     return None
 
 
@@ -112,6 +119,9 @@ def run_rescans(session, kind, worker, parallel=1):
     ) as pool:
         futures = [pool.submit(execute_member, worker, directory, packet) for directory, packet in members]
         for future in futures:
-            error = future.result()
+            try:
+                error = future.result()
+            except BrokenBarrierError as error:
+                raise TimeoutError("parallel rescans missed the group deadline") from error
             if error is not None:
                 sys.stderr.write(error)
