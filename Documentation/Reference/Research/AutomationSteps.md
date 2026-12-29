@@ -1961,6 +1961,9 @@ The [startup experiment](../../Changes/Research/Supervisor/DecoderOperations/Par
 The [documented repair](https://github.com/TryUniCAD/Kit/commit/afeaa7c1cb73cb4487d724ec1c0bb20a7d89a603) passed 27 process and planning checks without reuse. All four SDK pairs overlapped and all eight serial hashes matched.
 The integration base is [the accepted #951 revision](https://github.com/TryUniCAD/Kit/commit/94d88da8335b1183b82334c01ce1ef45e070ba42). Its [queue run](https://github.com/TryUniCAD/Kit/actions/runs/52622042615) passed.
 The [installed first-use check](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) is complete for the local wheel and Kit JSON readback. The B11 parent still requires representative-user, narrow-view and accessibility evaluations.
+The [review of the integrated delivery](https://github.com/TryUniCAD/Kit/pull/612#pullrequestreview-6552294666) questioned the SOLIDWORKS timestamp word order.
+The [replay](../../Changes/Research/Readers/Decoding/SolidworksFeatureTimes.md) at [`26b06a32c`](https://github.com/TryUniCAD/Kit/commit/26b06a32c87c836cd14bbf3067206bdb803590bb) checked both orders on 25 discovery archives.
+The timeline, discovery census, advice poll and parallel process checks passed. All four SDK pairs overlapped and all eight serial hashes matched.
 Fresh CI, configured review and merge-group acceptance remain required.
 
 Delivery: [PR #612](https://github.com/TryUniCAD/Kit/pull/612). Original [PR #537](https://github.com/TryUniCAD/Kit/pull/537), implementation `72b1ec4` based on upstream `218701b09`, is closed unmerged as superseded; its exact tip and historical evidence are retained. The source branch remains intact. Configured approval and native merge-group acceptance remain required.
