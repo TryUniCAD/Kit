@@ -16,4 +16,4 @@ Holding a writer reservation for six seconds during cleanup reproduced the failu
 Apply the longer [SQLite busy timeout](https://www.sqlite.org/c3ref/busy_timeout.html) only to the fixture connections after the idle measurements finish.
 Keep the four producers concurrent and let lock errors propagate.
 Check both the empty waiter table and the retained charged records after all producers exit.
-The [process verification](../../../Changes/Research/Advice/AdvicePollCleanup.md#verification) includes a lock that outlasts the new timeout.
+The [process verification](../../../../Changes/Research/Advice/AdvicePollCleanup.md#verification) includes a lock that outlasts the new timeout.
