@@ -11,8 +11,25 @@ import math
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
+from time import time
 
 from InferenceSession import check_session, read_packet
+
+_first_rescan = None
+
+
+def initialize_worker(barrier, stop_at):
+    global _first_rescan
+    _first_rescan = barrier, stop_at
+
+
+def await_rescan_peers():
+    global _first_rescan
+    if _first_rescan is None:
+        return
+    barrier, stop_at = _first_rescan
+    _first_rescan = None
+    barrier.wait(timeout=max(0, stop_at - time()))
 
 
 def group_members(session, kind):
@@ -63,7 +80,7 @@ def group_members(session, kind):
         members.append((path.parent, packet))
     if len(versions) != 1:
         raise ValueError("inference rescan groups must share rule and tool revisions")
-    return members
+    return members, group["stop_at"]
 
 
 def execute_member(worker, directory, packet):
@@ -71,18 +88,28 @@ def execute_member(worker, directory, packet):
         worker(directory, *check_session(packet))
     except (OSError, ValueError, TypeError, KeyError, ArithmeticError) as error:
         return f"{directory.name}: inference rescan refused: {str(error)[:512]}\n"
+    finally:
+        # A refused or no-longer-affected first member never reaches the SDK.
+        await_rescan_peers()
     return None
 
 
 def run_rescans(session, kind, worker, parallel=1):
-    members = group_members(session, kind)
+    members, stop_at = group_members(session, kind)
     if parallel == 1:
         for directory, packet in members:
             error = execute_member(worker, directory, packet)
             if error is not None:
                 sys.stderr.write(error)
         return
-    with ProcessPoolExecutor(max_workers=min(parallel, len(members)), mp_context=get_context("spawn")) as pool:
+    context = get_context("spawn")
+    width = min(parallel, len(members))
+    with ProcessPoolExecutor(
+        max_workers=width,
+        mp_context=context,
+        initializer=initialize_worker,
+        initargs=(context.Barrier(width), stop_at),
+    ) as pool:
         futures = [pool.submit(execute_member, worker, directory, packet) for directory, packet in members]
         for future in futures:
             error = future.result()
