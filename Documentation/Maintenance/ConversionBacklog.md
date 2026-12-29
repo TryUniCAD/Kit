@@ -852,11 +852,35 @@ The existing child claim is retained while the Planning register remains a separ
 Codex owns `feat/project-next-steps-20261127`, based on main `1619f00bf532caad262d1557bd69281179e5c497`.
 Scope: the [project-wide support matrix](../Reference/Operations/SupportMatrix.md), reusing existing catalogues and acceptance records.
 Dependencies: current public contracts, production source, automation ownership and PR #368's separately owned SOLIDWORKS census.
-Delivery: [PR #375](https://github.com/TryUniCAD/Kit/pull/375).
-The scoped snapshot is published for checking; unresolved version/type choices remain follow-up work.
+The [snapshot PR #375](https://github.com/TryUniCAD/Kit/pull/375) merged at `b48f5b98a135883905558f85b3d29efa2e3c4187`.
+Unresolved version and file type choices remain open.
 Exit: every roadmap family and directional route has an explicit status, source evidence or named gap, plus current-head CI and configured approval.
 Unresolved vendor-version promises remain open; B12 acceptance and native conversion work are not completed by this register.
 See the [change entry](../Changes/Planning/SupportMatrix.md).
+
+## B01-FormatVerification
+
+Status is checking. `jdharcourt` owns this offline check on `feat/b01-adapter-report-20261228-74314c` from main `7034e58a5500b78d31d88c7cb1ba30f018397d9e`.
+The runner is OpenAI. The agent is T3 Code Codex session `mcp:launch:524f92c391bbb5572ce935c5c7d9bfc2700e2202ff71d90def6c46e702c1792a`.
+The 2026-12-28 assignment permits immediate work. No dated window or native resource is required.
+The check depends on the [support matrix](../Reference/Operations/SupportMatrix.md), public registry and [installed format command](https://github.com/TryUniCAD/Kit/pull/376).
+[PR #949](https://github.com/TryUniCAD/Kit/pull/949) opened against main at [`21704e4ad`](https://github.com/TryUniCAD/Kit/commit/21704e4adbf5da29a439df837a9ecaa7e594309f).
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360419811) and delivery PR both list `jdharcourt` as assignee.
+
+The exit requires agreement on identifiers, aliases, extensions and directions across the matrix, public discovery and installed CLI reports.
+The complete suite must include the process check. Keep read-only aliases and all nine families' route limits explicit.
+B01 version commitments and B12 acceptance remain open. No capture, decoding, semantics, writing or native qualification changes.
+
+At `21704e4adbf5da29a439df837a9ecaa7e594309f`, all 16 installed CLI invocations passed.
+The [conversion contract job](https://github.com/TryUniCAD/Kit/actions/runs/52370680610/job/161985869475) ran both new checks among 83 passing cases.
+See the [verification record](../Changes/Commands/Discovery/FormatInventory.md#evidence-and-limits) for the read-only assembly result and collection evidence.
+The project readback confirmed the owner, session, runner and verification evidence after access was restored.
+At `cf9e3e0c5c57dfe05224c0ce829ae07430d5c8c3`, the [83 compatibility cases](https://github.com/TryUniCAD/Kit/actions/runs/52372764790/job/161993039160) passed again.
+The [review budget fixture](https://github.com/TryUniCAD/Kit/actions/runs/52372764790/job/161993039189) previously assumed the [first planning task had a blocker](../Gotchas/Ci/Testing/PlanningBudgetFirstTask.md).
+At `f220d0b1f09cc7fb4bb7679b9e330ee371477aa9`, the child followed all existing tasks and the [83 conversion contract cases](https://github.com/TryUniCAD/Kit/actions/runs/52373471856/job/161995484887) and [78 reviewer process cases](https://github.com/TryUniCAD/Kit/actions/runs/52373471856/job/161995484851) passed.
+The integration rehearsal combined that revision with the tree accepted in [#950](https://github.com/TryUniCAD/Kit/pull/950) at `20099b7e385d24e0b98c42842a4283357ba4634e`.
+Offline installs on Python 3.11.15 and 3.14.6 each returned the same 16 text and JSON reports, including the read-only assembly alias. All 81 route cells were unchanged.
+The integrated revision still requires fresh CI, configured approval and separate queue acceptance.
 
 ## B10-FormatDiscovery: focused CLI format lookup
 
@@ -872,7 +896,7 @@ Representative-user workflow evaluation and the broader B10 exit remain open.
 
 ## B10-CliRecovery
 
-Task `B10-CliRecovery` is checking. `jdharcourt` owns the bounded CLI change on `fix/b10-cli-destination-recovery-20261228-1928`.
+Task `B10-CliRecovery` is complete. `jdharcourt` owns the bounded CLI change on `fix/b10-cli-destination-recovery-20261228-1928`.
 OpenAI ran the implementation in Codex T3 session `mcp:launch:29f20c7284a30a2f77fa04ce6259dd4c0199a89fcbd105094357bcf065aa6398`.
 OpenAI session `T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high` coordinated the handoff. The implementation session resumed responsibility for this PR and its queue checks.
 The 2026-12-28 assignment permits immediate offline work. It needs no dated window or native resource.
@@ -883,12 +907,14 @@ It depends on registered writers, [format discovery](#b10-formatdiscovery-focuse
 The exit requires process evidence of unchanged error types, JSON structure, exit codes and file bytes, followed by a successful retry.
 At `1d6ed6a2406886c87008e938acce990924973105`, [27 CLI cases and a separate ambiguity check](../Changes/Commands/Publication/ConversionDestinationRecovery.md#verification) passed on macOS with Python 3.14.6.
 All 27 CLI cases passed again at `3855140f28db1472c5b1c7ed7f581a56a10382e7`. The [scoped review](https://github.com/TryUniCAD/Kit/pull/950#pullrequestreview-6535670261) approved that revision and [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52373536785/job/161995639565) passed.
-The planning records include [#951](https://github.com/TryUniCAD/Kit/pull/951) and [#612](https://github.com/TryUniCAD/Kit/pull/612) from `main` at `ef7614c84c901d04f6be8d4314deadd217ae04fc`. The integrated revision needs fresh review, PR checks and merge-group acceptance.
+The planning records include [#951](https://github.com/TryUniCAD/Kit/pull/951) and [#612](https://github.com/TryUniCAD/Kit/pull/612) from `main` at `ef7614c84c901d04f6be8d4314deadd217ae04fc`.
+At `b782a2108e59c9dbe40ca0f223e85eeccbb38e39`, all 27 CLI process checks passed on macOS with Python 3.14.6. [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52634882173/job/162882106926) passed and the [scoped review](https://github.com/TryUniCAD/Kit/pull/950#pullrequestreview-6552787488) approved excerpts from 10 of 23 files.
+The [suite report](https://github.com/TryUniCAD/Kit/actions/runs/52636056948/job/162888796880) verified 10,818 executed tests and 133 reused results. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52636056948/job/162895697944) passed on `20099b7e385d24e0b98c42842a4283357ba4634e`, which merged with the same tree as the reviewed revision.
 B10 user evaluation, measured part work and native acceptance remain separate.
 
 After access was restored, the [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360419176) moved from In Progress to In Review.
 GitHub confirmed `jdharcourt` on both the item and PR and returned the session, runner, delivery and verification evidence.
-The project item returned to In Progress for conflict resolution. Readback confirmed the implementation session, assignee, runner and verification evidence.
+The project item returned to In Progress for conflict resolution. After the merge, the owner confirmed Done for this child with the assignee, session, runner and evidence retained.
 
 ## B10-MeasuredPartJson
 

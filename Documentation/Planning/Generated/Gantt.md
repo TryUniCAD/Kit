@@ -267,6 +267,7 @@ flowchart LR
   A08c-FinishExtentOwnership["A08c-FinishExtentOwnership: Decode owned SOLIDWORKS finish dimensions"]
   A08 --> A08c-FinishExtentOwnership
   B10-CliRecovery["B10-CliRecovery: Recover from blocked CLI conversion destinations"]
+  B01-FormatVerification["B01-FormatVerification: Check installed format reports against public discovery and the support matrix"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

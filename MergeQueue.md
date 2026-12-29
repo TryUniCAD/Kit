@@ -19,7 +19,10 @@ PRs also run [early reviewer regression and Bandit checks](Documentation/Changes
 On full PRs and candidates, four CI policy shards report each collected case exactly once.
 PR reviewer and conversion checks each use four pytest workers.
 The full suite applies outside the decoding data exception.
-PRs also run [conversion contract compatibility](Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.md): complete document and Python compatibility modules, real rim SDK/JSON reads, installed-CLI conversion refusals, Fusion source-custody and publication-refusal modules, and cold SOLIDWORKS source guards. The owner explicitly authorized this permanent PR-phase check on 2026-12-02 even if its complete hosted duration exceeds the general 45-second split. The same cases remain in complete candidate acceptance; their PR outcomes do not replace candidate results.
+The [conversion contract compatibility job](Documentation/Changes/Ci/Testing/Refusals/ConversionContractPreflight.md) checks document serialization, Python compatibility, rim SDK/JSON reads and installed CLI refusals.
+It also checks Fusion source custody and publication refusals, cold SOLIDWORKS sources and [format discovery](Documentation/Changes/Commands/Discovery/FormatInventory.md).
+The owner explicitly authorized this permanent PR-phase check on 2026-12-02 even if its complete hosted duration exceeds the general 45-second split.
+The same cases remain in complete candidate acceptance. Their PR outcomes do not replace candidate results.
 
 ## Decoding research checks
 
