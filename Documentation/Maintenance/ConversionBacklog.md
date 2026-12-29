@@ -892,7 +892,9 @@ The [dependency repair](../Changes/Ci/Dependencies/PinnedNltkArchive.md) at `13a
 The [project readback](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) at 2026-12-29T06:06:35Z recorded the matching candidate `6a728aec87`.
 [Linux shard 7](https://github.com/TryUniCAD/Kit/actions/runs/52461508298/job/162291872516) passed `CheckFirstUse` on that candidate in 10.936 seconds. The [report](https://github.com/TryUniCAD/Kit/actions/runs/52461508298/artifacts/18119408175) has SHA-256 `28f54d83a71fd23abfb817825caafa3eaf43bfd6df66bcd932998aa26b48356a`.
 [Shard 12](https://github.com/TryUniCAD/Kit/actions/runs/52461508298/job/162291872490) timed out during checkout before environment setup, repeating the earlier checkout failure on shard 14.
-The [checkout retry](../Changes/Ci/Testing/ShardCheckoutRetry.md) needs fresh review, CI and merge-group acceptance.
+The [checkout retry](../Changes/Ci/Testing/ShardCheckoutRetry.md) at `bafad4f74ef4f78956a3188e0bf88e1811b7c584` passed [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52613036172/job/162807952978) and [scoped review](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6551392256).
+All 44 Linux shards checked out candidate `a46578e443` on their first attempt. [Shard 22](https://github.com/TryUniCAD/Kit/actions/runs/52614804994/job/162814897584) passed `CheckFirstUse` in 18.353 seconds. Its [report](https://github.com/TryUniCAD/Kit/actions/runs/52614804994/artifacts/18185535160) has SHA-256 `5f13447efe9b6f865b5ec605a8ad01f38552af87ab9df4a34d90f9cbbdee4bf8`.
+[Shard 20](https://github.com/TryUniCAD/Kit/actions/runs/52614804994/job/162814897338) failed during advice waiter cleanup. The [cleanup repair](../Changes/Research/Advice/AdvicePollCleanup.md) needs fresh review, PR checks and merge-group acceptance.
 
 ## A08h-FusionUnequalAxis20261127 research evidence
 
