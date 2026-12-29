@@ -20,6 +20,7 @@ from Records import StaleLease, canonical, digest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import GapIntake
 
+SCOPES = {'folder': 'read_folder_record', 'class': 'identify_class'}
 OFFLINE = frozenset({'retained_controls', 'investigate_reader', 'repair_tool', 'identify_class',
                      'design_decision', 'missing_primitive', 'incomplete_controls', 'irrelevant_contrast',
                      'retry_infrastructure', 'read_folder_record'})
@@ -183,26 +184,26 @@ def reported(config_path):
     return result
 
 
-def check_folder_command(argv):
+def check_scoped_command(argv):
     args = argv[1:]
     while args and args[0] in ('-B', '-I', '-IB', '-X'):
         if args[:2] == ['-X', 'utf8']:
             args = args[2:]
         elif args[0] == '-X':
-            raise ValueError('unsupported folder worker interpreter option')
+            raise ValueError('unsupported scoped worker interpreter option')
         else:
             args = args[1:]
     if not args or not Path(args[0]).is_absolute() or Path(args[0]).suffix != '.py' or not Path(args[0]).is_file():
-        raise ValueError('folder plan requires an absolute Python script path')
+        raise ValueError('scoped plan requires an absolute Python script path')
     for index, value in enumerate(args[1:], 1):
         if value in ('--reader-root', '--output', '--intake', '--captures', '--exposure-store'):
             if index + 1 == len(args) or not Path(args[index + 1]).is_absolute():
-                raise ValueError('folder worker paths must be absolute')
+                raise ValueError('scoped worker paths must be absolute')
         if value.startswith('--') and '=' in value:
-            raise ValueError('supply folder worker option values as separate arguments')
+            raise ValueError('supply scoped worker option values as separate arguments')
 
 
-def inputs(config_path, *, worker_inputs=None, folder_only=False):
+def inputs(config_path, *, worker_inputs=None, scope=None):
     config_path = Path(config_path).resolve(strict=True)
     config_bytes = config_path.read_bytes()
     cfg = json.loads(config_bytes)
@@ -214,9 +215,9 @@ def inputs(config_path, *, worker_inputs=None, folder_only=False):
     workers = cfg['workers']
     if not isinstance(workers, dict) or not set(workers) <= OFFLINE:
         raise ValueError('workers must name offline decisions only')
-    if folder_only and (set(workers) != {'read_folder_record'}
+    if scope and (set(workers) != {SCOPES[scope]}
                         or {'intake', 'experiments', 'rule_workers'} & cfg.keys()):
-        raise ValueError('use a fixed selection and ranking with only the folder worker')
+        raise ValueError('use a fixed selection and ranking with only the scoped worker')
     given = ('store', 'stop_marker') + (() if 'intake' in cfg else ('selection', 'ranking'))
     if any(not isinstance(cfg[k], str) or not Path(cfg[k]).is_absolute() for k in given):
         raise ValueError('all configured paths must be absolute')
@@ -234,8 +235,8 @@ def inputs(config_path, *, worker_inputs=None, folder_only=False):
             raise ValueError('each configured worker must be a nonempty argv')
         if not Path(argv[0]).is_absolute():
             raise ValueError('worker executable must be an absolute path')
-        if folder_only:
-            check_folder_command(argv)
+        if scope:
+            check_scoped_command(argv)
     pins = worker_pins(cfg, worker_inputs=worker_inputs)
     timeout = cfg.get('timeout_seconds', 300)
     if type(timeout) is not int or not 1 <= timeout <= 3600:
@@ -438,11 +439,20 @@ def settle(ledger, session, pin):
 
 def settlement_pin(session, loaded):
     _, _, items, pin, _ = loaded
-    if 'folder_plan_sha256' in json.loads(session['pin']):
+    prior = json.loads(session['pin'])
+    for scope in SCOPES:
+        key = scope + '_plan_sha256'
+        if key not in prior:
+            continue
         # A different wake can recover this job. Bind its original target, not the new caller's.
         original = next((item for item in items if item['id'] == session['job']), None)
         if original and sum(item['gap'] == original['gap'] for item in items) == 1:
-            return dict(pin, folder_plan_sha256=folder_plan(original['gap'], loaded)['plan_sha256'])
+            try:
+                current = scoped_plan(original['gap'], loaded, scope)
+            except (OSError, ValueError):
+                # An unverifiable result must settle as changed without authorizing another launch.
+                return pin
+            return {**pin, key: current['plan_sha256']}
     return pin
 
 
@@ -632,33 +642,38 @@ def prepare(store, loaded):
     return recover(store, loaded)
 
 
-def folder_plan(gap, loaded):
+def scoped_plan(gap, loaded, scope):
     cfg, paths, items, pin, config = loaded
     targets = [item for item in items if item['gap'] == gap]
-    if len(targets) != 1 or targets[0]['decision'] != 'read_folder_record':
-        raise ValueError('expected one matching offline folder decision')
+    if len(targets) != 1 or targets[0]['decision'] != SCOPES[scope]:
+        raise ValueError('expected one matching offline scoped decision')
     target = targets[0]
     plan = dict(gap=gap, rank=target['rank'], job=target['id'], worker_sha256=target['identity']['worker'],
                 selection_sha256=pin['selection'], ranking_sha256=pin['ranking'], config_sha256=pin['config'],
                 reader_revision=pin['reader_revision'], capture_authorized=False)
-    argv = cfg['workers']['read_folder_record']
+    if scope == 'class':
+        plan['decision'] = SCOPES[scope]
+    argv = cfg['workers'][SCOPES[scope]]
     if '--intake' in argv:
         if argv.count('--intake') != 1:
-            raise ValueError('expected one folder intake directory')
+            raise ValueError('expected one scoped intake directory')
         pointer = Path(argv[argv.index('--intake') + 1]) / 'Current.json'
         if pointer.resolve(strict=True) != pointer or not pointer.is_file():
-            raise ValueError('expected a canonical folder intake listing')
+            raise ValueError('expected a canonical scoped intake listing')
         plan['intake_sha256'] = hash_file(pointer)
     binding = dict(plan=plan, config=str(config), store=str(paths['store']), stop_marker=str(paths['stop_marker']))
     return dict(plan, plan_sha256=digest(binding))
 
 
-def advance(config_path, checkpoint_dir=None, *, target=None):
+def advance(config_path, checkpoint_dir=None, *, target=None, scope=None):
+    if (target is None) != (scope is None):
+        raise ValueError('scoped dispatch requires both a target and a scope')
+
     def checked(worker_inputs=None):
-        loaded = inputs(config_path, worker_inputs=worker_inputs, folder_only=target is not None)
+        loaded = inputs(config_path, worker_inputs=worker_inputs, scope=scope)
         if target is not None:
-            if folder_plan(target['gap'], loaded) != target:
-                raise ValueError('folder plan changed before dispatch')
+            if scoped_plan(target['gap'], loaded, scope) != target:
+                raise ValueError('scoped plan changed before dispatch')
         return loaded
 
     worker_inputs = {}
@@ -702,11 +717,11 @@ def advance(config_path, checkpoint_dir=None, *, target=None):
                     claim = None
             if claim is not None:
                 if target is not None and claim['job']['id'] != target['job']:
-                    raise ValueError('controller claimed a different folder job')
+                    raise ValueError('controller claimed a different scoped job')
                 started = process_start(os.getpid(), live=True)
                 if not started:
                     raise ValueError('cannot establish wake process identity')
-                attempt_pin = dict(pin, folder_plan_sha256=target['plan_sha256']) if target else pin
+                attempt_pin = {**pin, scope + '_plan_sha256': target['plan_sha256']} if target else pin
                 ledger.db.execute('INSERT OR REPLACE INTO gap_sessions '
                                   '(job,owner_pid,owner_start,token,phase,pin) VALUES (?,?,?,?,?,?)',
                                   (claim['job']['id'], os.getpid(), started, claim['lease_token'], 'claimed', canonical(attempt_pin)))
@@ -791,7 +806,7 @@ def advance(config_path, checkpoint_dir=None, *, target=None):
     with Ledger(store) as ledger:
         ledger.db.execute("UPDATE gap_sessions SET phase='result',result=? WHERE job=?", (canonical(result), job))
     checkpoint(checkpoint_dir, 'result')
-    latest = inputs(config_path, folder_only=target is not None)
+    latest = inputs(config_path, scope=scope)
     current_cfg, current_paths, current_items, _, _ = latest
     with Ledger(store) as ledger:
         session = ledger.db.execute('SELECT * FROM gap_sessions WHERE job=?', (job,)).fetchone()
@@ -808,21 +823,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--config', required=True, type=Path)
     parser.add_argument('--checkpoint-dir', type=Path, help=argparse.SUPPRESS)
-    parser.add_argument('command', choices=('wake', 'status', 'plan-folder', 'wake-folder'))
+    parser.add_argument('command', choices=('wake', 'status', 'plan-folder', 'wake-folder', 'plan-class', 'wake-class'))
     parser.add_argument('--gap', action='append')
     parser.add_argument('--plan-sha256', action='append')
     args = parser.parse_args()
     try:
-        if args.command in ('plan-folder', 'wake-folder'):
-            if len(args.gap or []) != 1 or len(args.plan_sha256 or []) != int(args.command == 'wake-folder'):
-                raise ValueError('supply one --gap and, only for wake-folder, one --plan-sha256')
-            report = folder_plan(args.gap[0], inputs(args.config, folder_only=True))
-            if args.command == 'wake-folder':
+        if '-' in args.command:
+            action, scope = args.command.split('-')
+            if len(args.gap or []) != 1 or len(args.plan_sha256 or []) != int(action == 'wake'):
+                raise ValueError('supply one --gap and, only for a scoped wake, one --plan-sha256')
+            report = scoped_plan(args.gap[0], inputs(args.config, scope=scope), scope)
+            if action == 'wake':
                 if report['plan_sha256'] != args.plan_sha256[0]:
-                    raise ValueError('folder plan does not match the reviewed pin')
-                report = advance(args.config, args.checkpoint_dir, target=report)
+                    raise ValueError('scoped plan does not match the reviewed pin')
+                report = advance(args.config, args.checkpoint_dir, target=report, scope=scope)
         elif args.gap or args.plan_sha256:
-            raise ValueError('folder options require plan-folder or wake-folder')
+            raise ValueError('gap and plan options require a scoped command')
         elif args.command == 'wake':
             report = experiment(args.config, args.checkpoint_dir)
         else:

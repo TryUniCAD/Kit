@@ -2707,6 +2707,11 @@ remain open. Delivery branch is `codex/auto-resolve` above #642.
 
 ### SW-AUTO-PIPELINE
 
+Codex owns [scoped class diagnostics](../../Changes/Research/Working/Offline/FolderDiagnostics/ScopedClassAttempt.md)
+on `codex/pin-class-diagnostic` over #954 and `bfb7f9d492`. Separate PR pending.
+Exit requires one reviewed target with stop and recovery verified. Original
+retry and unseen acceptance require separate evidence.
+
 Codex owns [scoped intake binding](../../Changes/Research/Working/Offline/FolderDiagnostics/FolderIntakeBinding.md)
 on `codex/pin-folder-intake` above [#954](https://github.com/TryUniCAD/Kit/pull/954).
 Delivery PR pending. Exit requires reviewed evidence of preserved matching

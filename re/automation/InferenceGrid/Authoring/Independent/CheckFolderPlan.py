@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Exercise a scoped folder wake against the real scheduler with a recording worker."""
+"""Exercise scoped folder and class wakes against the real scheduler with a recording worker."""
 
 from contextlib import closing
 from hashlib import sha256
@@ -15,7 +15,9 @@ def write(path, data):
     path.write_text(json.dumps(data), encoding='utf-8')
 
 
-def exercise(root):
+def exercise(root, scope, decision):
+    plan_command = 'plan-' + scope
+    wake_command = 'wake-' + scope
     tool = Path(__file__).resolve().with_name('GapProgress.py')
     config, selection, ranking, stop, store = (root / n for n in ('Config.json', 'Selection.json', 'Ranking.json', 'Stop', 'Store'))
     worker = root / 'Record.py'
@@ -38,11 +40,11 @@ Path(os.environ['GAP_RESULT']).write_text(json.dumps(result))
             for g, kind in zip(gaps, ('History', 'Comments'))]
     write(ranking, dict(schema_version=1, ranked=rows, reader_revision='c' * 40,
                         rule_sha256='d' * 64, capture_authorized=False))
-    decisions = [dict(row, decision='read_folder_record', next='inspect', capture_authorized=False) for row in rows]
+    decisions = [dict(row, decision=decision, next='inspect', capture_authorized=False) for row in rows]
     write(selection, dict(schema_version=1, capture_authorized=False, decisions=decisions,
                           ranking_sha256=sha256(ranking.read_bytes()).hexdigest()))
     write(config, dict(store=str(store), stop_marker=str(stop), selection=str(selection), ranking=str(ranking),
-                       workers={'read_folder_record': [sys.executable, '-IB', str(worker)]}))
+                       workers={decision: [sys.executable, '-IB', str(worker)]}))
 
     def command(*args, refuse=False):
         result = subprocess.run([sys.executable, '-IB', str(tool), '--config', str(config), *args],
@@ -54,24 +56,30 @@ Path(os.environ['GAP_RESULT']).write_text(json.dumps(result))
             return json.loads(result.stdout)
 
     calls = root / 'Calls'
-    legacy = command('plan-folder', '--gap', gaps[1])
+    legacy = command(plan_command, '--gap', gaps[1])
     assert 'intake_sha256' not in legacy
     cfg = json.loads(config.read_bytes())
-    cfg['workers']['read_folder_record'].extend(['--intake', str(root)])
+    cfg['workers'][decision].extend(['--intake', str(root)])
     write(config, cfg)
     pointer = root / 'Current.json'
     write(pointer, dict(files={'original.SLDPRT': gaps[1] * 4}))
-    first = command('plan-folder', '--gap', gaps[1])
+    first = command(plan_command, '--gap', gaps[1])
     assert first['intake_sha256'] == sha256(pointer.read_bytes()).hexdigest()
     write(pointer, dict(files={'renamed.SLDPRT': gaps[1] * 4}))
-    command('wake-folder', '--gap', gaps[1], '--plan-sha256', first['plan_sha256'], refuse=True)
+    command(wake_command, '--gap', gaps[1], '--plan-sha256', first['plan_sha256'], refuse=True)
     assert not calls.exists() and not store.exists()
-    command('plan-folder', '--gap', '0' * 16, refuse=True)
-    plan = command('plan-folder', '--gap', gaps[1])
+    command(plan_command, '--gap', '0' * 16, refuse=True)
+    plan = command(plan_command, '--gap', gaps[1])
+    if scope == 'class':
+        assert plan['decision'] == 'identify_class'
+        command('wake-folder', '--gap', gaps[1], '--plan-sha256', plan['plan_sha256'], refuse=True)
+    else:
+        assert 'decision' not in plan
+        command('wake-class', '--gap', gaps[1], '--plan-sha256', plan['plan_sha256'], refuse=True)
     assert plan['rank'] == 1 and plan['capture_authorized'] is False
-    wake = ['wake-folder', '--gap', gaps[1], '--plan-sha256', plan['plan_sha256']]
+    wake = [wake_command, '--gap', gaps[1], '--plan-sha256', plan['plan_sha256']]
     command('wake', '--gap', gaps[1], refuse=True)
-    command('wake-folder', '--gap', gaps[0], '--plan-sha256', plan['plan_sha256'], refuse=True)
+    command(wake_command, '--gap', gaps[0], '--plan-sha256', plan['plan_sha256'], refuse=True)
     for path in (selection, config, worker):
         raw = path.read_bytes()
         path.write_bytes(raw + b'\n')
@@ -88,7 +96,7 @@ Path(os.environ['GAP_RESULT']).write_text(json.dumps(result))
     with closing(sqlite3.connect((store / 'ledger.sqlite3').as_uri() + '?mode=ro', uri=True)) as db:
         sessions = db.execute('SELECT job,phase,pin FROM gap_sessions').fetchall()
         assert len(sessions) == 1 and sessions[0][:2] == (plan['job'], 'published')
-        assert json.loads(sessions[0][2])['folder_plan_sha256'] == plan['plan_sha256']
+        assert json.loads(sessions[0][2])[scope + '_plan_sha256'] == plan['plan_sha256']
     command('wake')
     assert [line.split()[1] for line in calls.read_text().splitlines()] == ['1', '0']
     print('scoped dispatch, pin changes, stop, unchanged repeat and ordinary wake passed')
@@ -97,5 +105,6 @@ Path(os.environ['GAP_RESULT']).write_text(json.dumps(result))
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('run without optimization')
-    with tempfile.TemporaryDirectory(prefix='folder-plan-') as name:
-        exercise(Path(name).resolve())
+    for scope, decision in [('folder', 'read_folder_record'), ('class', 'identify_class')]:
+        with tempfile.TemporaryDirectory(prefix=scope + '-plan-') as name:
+            exercise(Path(name).resolve(), scope, decision)

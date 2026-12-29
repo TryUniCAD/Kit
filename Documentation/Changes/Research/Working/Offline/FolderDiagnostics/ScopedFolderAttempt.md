@@ -1,5 +1,7 @@
 # Plan one offline folder attempt
 
+For `identify_class`, use the [class procedure](ScopedClassAttempt.md).
+
 Use this route when multiple ranked gaps share `read_folder_record`
 and an owner has selected just one of them for a diagnostic. The
 [ordinary wake](../../DurableGapProgress.md) considers the first eligible
