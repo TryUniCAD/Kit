@@ -1,0 +1,39 @@
+{
+  "implementation": "30be98786f18258ca923ec205d17c6acd8aa9b14",
+  "supervisor": "00975af0503833d031d0c862b0c08e8961f0d222",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "baseline": "8fc240b1ad6595758367e0c1e4ae1ae97761dff8",
+  "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/SOMBRERETE DE BIELA.SLDPRT",
+  "paired_hashes": {
+    "document.json": "b708db8ba55cfb0fce3ec9a00439b4d2bcc995941090fd17448318e747e0ed20",
+    "receipt.json": "3ee7bf5d87b6163f7bd8587c539e3002ad020d4ff7079d81033fe0661912c9ae"
+  },
+  "line_objects": [
+    9,
+    10
+  ],
+  "degrees": 45,
+  "unresolved": 104,
+  "exit": 3,
+  "sketch_replay": {
+    "parts": 58,
+    "constraints": 3214,
+    "angular_pairs": 53,
+    "recovered": 37,
+    "degree_counts": {
+      "45": 1,
+      "108": 1,
+      "118": 35
+    },
+    "other_sketch_changes": 0
+  },
+  "refused": [
+    "changed radians",
+    "out of range",
+    "duplicate slot",
+    "line code",
+    "class declaration",
+    "reversed order"
+  ],
+  "native_acceptance": "not_established"
+}

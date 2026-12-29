@@ -1226,6 +1226,71 @@
           "Evidence": "re/CadHoleStrict20261205/Register.json"
         }
       }
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "A08c-CutEmptyProps",
+      "Boundary": "Empty owners on typed P04 cuts",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "B04-SW2026-SKETCH-PROPS",
+      "Boundary": "Explicit null cut list owner in version 19000 empty sketch property managers",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "A08c-CircleDiameterPrecision",
+      "Boundary": "Standalone saved diameter and circular profile",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/617",
+          "Revision": "6e6de85af6f0dac842b4b5fcda8f15d63df6dd0e"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned thickness",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:chamfer:angle-distance-chamfer",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned distance and angle",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "B04-SW2026-PARTPROPS-EMPTY",
+      "Boundary": "Complete empty advanced property owners only; full family and native acceptance remain open",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/PropertyResearch/EmptyManagerAdmission.md",
+          "Revision": ""
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "",
+          "Revision": ""
+        }
+      }
     }
   ],
   "Schedules": [],
@@ -3174,6 +3239,109 @@
       "Blocker": "Review stopped when #960 merged. Verify the integrated repair with fresh review, CI and merge-group acceptance.",
       "IntegrationBase": "6368fb8249b00bf30d5e8324dbed0e0de24b6351",
       "MergeAgent": "T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47"
+    },
+    {
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/626",
+      "Id": "A08c-CutEmptyProps",
+      "Name": "Check empty property owners on centered cuts",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex cut properties",
+      "Runner": "Local Codex",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["B04-SW2026-SKETCH-PROPS"],
+      "Source": "Documentation/Maintenance/ConversionBacklog.md",
+      "Branch": "codex/cut-equation-empty-props",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSDs-o",
+      "Exit": "Prove P04 empty owners and refuse malformed streams",
+      "Blocker": "Requires PR #619 and review",
+      "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md"
+    },
+    {
+      "Id": "B04-SW2026-SKETCH-PROPS",
+      "Name": "Qualify absent cut list property ownership",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex empty sketch properties",
+      "Runner": "Local Codex",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["B04"],
+      "Source": "Documentation/Maintenance/ConversionBacklog.md",
+      "Branch": "codex/solidworks-empty-sketch-properties",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSCobs",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/619",
+      "Exit": "Strict reader admits the measured empty manager and refuses altered owners",
+      "Blocker": "Depends on PR #612 and passing current head checks and review",
+      "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md"
+    },
+    {
+      "Id": "A08c-CircleDiameterPrecision",
+      "Name": "Restore standalone circle diameter precision",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex",
+      "Runner": "Local Codex",
+      "Parent": "A08",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Research/Readers/SolidWorks/Sketch/CircleDiameterPrecision.md",
+      "Branch": "codex/circle-diameter-native-scale",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/617",
+      "Exit": "Independent retained geometry comparison and refusal regression",
+      "Blocker": "Current revision CI and configured review pending"
+    },
+    {
+      "Id": "DecoderOptimisations",
+      "Name": "Offline decoding optimisations and shared Fusion indexes",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "T3 Code Codex /root gpt-6.1-sol medium",
+      "Runner": "OpenAI",
+      "Area": "SDK",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Research/Readers/Decoding/DecodingOptimisations.md",
+      "Branch": "codex/decoding-optimisations",
+      "OriginalDeliveryPR": "https://github.com/TryUniCAD/Kit/pull/537",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/612",
+      "ReplacementCandidatePR": "https://github.com/TryUniCAD/Kit/pull/612",
+      "Exit": "Process CLI and public SDK equality evidence on the upstream port plus current-head CI and configured review; native acceptance remains unclaimed",
+      "Blocker": "#612 needs fresh CI, timestamp review and queue acceptance after the parallel process repair. Native qualification remains open.",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV84PU",
+      "IntegrationBase": "94d88da8335b1183b82334c01ce1ef45e070ba42",
+      "MergeAgent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e"
+    },
+    {
+      "Id": "B04-SW2026-PARTPROPS-EMPTY",
+      "Name": "Qualify empty advanced part property owners",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "T3 Code Codex sol 6.1 high; t3-1d7b05f1-7c295b3116ee4458",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": ["B04"],
+      "Source": "Documentation/Maintenance/ConversionBacklog.md",
+      "Branch": "codex/solidworks-empty-property-owner",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhMcU2Q",
+      "ExternalResource": "No native host owned; retained offline captures only",
+      "Exit": "All eight sealed controls preserve independent native matches and unrelated source semantics; required CI and configured review",
+      "Blocker": "Six reserved controls lack independently qualified captures; current-head CI and configured approval remain required",
+      "Evidence": "re/solidworks/PropertyResearch/EmptyManagerReplay.json",
+      "Verification": "65 affected public cases pass; 23 isolated archives resolve the guard and preserve 649 native matches; two of eight reserved cases have qualified captures",
+      "OriginalDeliveryPR": "https://github.com/TryUniCAD/Kit/pull/560",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/612",
+      "ReplacementCandidatePR": "https://github.com/TryUniCAD/Kit/pull/612",
+      "ImplementationRevision": "a1ae7d408802ad489126581c37453209d33cdebe"
+    },
+    {
+      "Id": "A08c-FinishExtentOwnership",
+      "Name": "Decode owned SOLIDWORKS finish dimensions",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Branch": "codex/solidworks-end-condition-ownership",
+      "Dependencies": ["A08"],
+      "Source": "Documentation/Changes/Research/Readers/SolidWorks/Finishes/FinishDimensionOwnership.md",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSDqwI",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/627",
+      "Exit": "Readback and refusal controls, CI and configured approval"
     }
   ],
   "Dependencies": {

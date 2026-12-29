@@ -256,6 +256,16 @@ flowchart LR
   CadOffsetFaceStrict20261205 --> CadHoleStrict20261205
   ReadmeProgressRefresh["ReadmeProgressRefresh: Report measured reader progress and reconcile recent project deliveries"]
   B11-FirstUseVerification["B11-FirstUseVerification: Verify first use of the installed Kit package"]
+  A08c-CutEmptyProps["A08c-CutEmptyProps: Check empty property owners on centered cuts"]
+  B04-SW2026-SKETCH-PROPS --> A08c-CutEmptyProps
+  B04-SW2026-SKETCH-PROPS["B04-SW2026-SKETCH-PROPS: Qualify absent cut list property ownership"]
+  B04 --> B04-SW2026-SKETCH-PROPS
+  A08c-CircleDiameterPrecision["A08c-CircleDiameterPrecision: Restore standalone circle diameter precision"]
+  DecoderOptimisations["DecoderOptimisations: Offline decoding optimisations and shared Fusion indexes"]
+  B04-SW2026-PARTPROPS-EMPTY["B04-SW2026-PARTPROPS-EMPTY: Qualify empty advanced part property owners"]
+  B04 --> B04-SW2026-PARTPROPS-EMPTY
+  A08c-FinishExtentOwnership["A08c-FinishExtentOwnership: Decode owned SOLIDWORKS finish dimensions"]
+  A08 --> A08c-FinishExtentOwnership
 ```
 
 Source gates and detailed child prerequisites remain binding.

@@ -1,0 +1,398 @@
+{
+  "platform": "macOS arm64",
+  "python": "3.14.6",
+  "python_cpu_count": 4,
+  "xdist_workers": 4,
+  "reserved_cpus": 2,
+  "scope": "p03-blind-boss.solidworks",
+  "worker_mode": "worker_processes",
+  "group_width": 2,
+  "sdk_acceptance_sha256": {
+    "re/automation/CatalogueReader/ParallelAcceptance.py": "e6926d2d53a0345bd8978a9ade208479b1842577a45b2c824fabca67d251634d",
+    "tests/CliResearch/ReaderSession/ParallelTests.py": "5c086fa26a43547d9463598607cf28157f78a3a54474b6b6ba0e8ed14d3ff999"
+  },
+  "sources": {
+    "188872f26f80a71cf784db2622255c57540f02c7db60f85c3e08d6e005491112": "e4e726ca35e44bf33782e4d8fc7c7c4cb7067b4598531bef87e9474dba0f3dea",
+    "21624e4c194c8c7efd93df680fde35819e605fd9d26a710384accea24b62f5a5": "cf53feeaa951929f346c99614596ad327c46862b0794caa2d2f1be2f68c43848",
+    "282cb1feca699fc8d51a638b474624ed9ef935ddbb56f257f33a1069fc492abd": "ba598b3f14aca59633bc9ca093d039ede0130a7c92cad861cd4f8eb4bedea574",
+    "91c38fef2d7140a42604d5800c04279c59eed18fb0e5f113a5a0832f21088c84": "3f96f83a588c58f51aed91f87322ce2bb25a12ad840a16bf5d9893068bef176a",
+    "b2b06e6d22b4cd1da5f354a63306b5990c4ffd97dc59353696d90e48ec9a6c3e": "961c3533ffb79f09dbf8a22c7553fca9b019530252be12ea9e56ebe056817691",
+    "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357": "bb909e3eee3a71830112faab0b8bb64f20c9b0fdcc52d8a3a9ad166fd4c225a1",
+    "ef0140048ad24a48cb35749083548625513064840a9b38829a3f94f1415af4c5": "0c9272fc9ec5262ba0a2b9c2d6628edb484764297761f8f10b368a7766180e49",
+    "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43": "e978cf6909b32be793f004d6f5a4912d9cf2c0c75d7bbbd251ce4e0a4e0feaa5"
+  },
+  "runs": [
+    {
+      "revision": "e89a6119e0f2d3f9ae6472af4ebe729a031f8f1b",
+      "startup_delay_seconds": 0,
+      "check_parallel": "passed",
+      "distinct_pids": 8,
+      "maximum_pair_overlap_ns": 309732500,
+      "pairs": [
+        {
+          "clean_exits": 2,
+          "overlap_ns": 309732500,
+          "decodes": [
+            {
+              "source_sha256": "188872f26f80a71cf784db2622255c57540f02c7db60f85c3e08d6e005491112",
+              "pid": 74924,
+              "started_monotonic_ns": 71855408036666,
+              "finished_monotonic_ns": 71855738170333
+            },
+            {
+              "source_sha256": "21624e4c194c8c7efd93df680fde35819e605fd9d26a710384accea24b62f5a5",
+              "pid": 74922,
+              "started_monotonic_ns": 71855407871708,
+              "finished_monotonic_ns": 71855717769166
+            }
+          ]
+        },
+        {
+          "clean_exits": 2,
+          "overlap_ns": 192543167,
+          "decodes": [
+            {
+              "source_sha256": "282cb1feca699fc8d51a638b474624ed9ef935ddbb56f257f33a1069fc492abd",
+              "pid": 76189,
+              "started_monotonic_ns": 71865877204458,
+              "finished_monotonic_ns": 71866070379041
+            },
+            {
+              "source_sha256": "91c38fef2d7140a42604d5800c04279c59eed18fb0e5f113a5a0832f21088c84",
+              "pid": 76190,
+              "started_monotonic_ns": 71865876811041,
+              "finished_monotonic_ns": 71866069747625
+            }
+          ]
+        },
+        {
+          "clean_exits": 2,
+          "overlap_ns": 91464917,
+          "decodes": [
+            {
+              "source_sha256": "b2b06e6d22b4cd1da5f354a63306b5990c4ffd97dc59353696d90e48ec9a6c3e",
+              "pid": 76521,
+              "started_monotonic_ns": 71869005616458,
+              "finished_monotonic_ns": 71869097081375
+            },
+            {
+              "source_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+              "pid": 76520,
+              "started_monotonic_ns": 71869005597000,
+              "finished_monotonic_ns": 71869098951750
+            }
+          ]
+        },
+        {
+          "clean_exits": 2,
+          "overlap_ns": 97886666,
+          "decodes": [
+            {
+              "source_sha256": "ef0140048ad24a48cb35749083548625513064840a9b38829a3f94f1415af4c5",
+              "pid": 76683,
+              "started_monotonic_ns": 71872001457750,
+              "finished_monotonic_ns": 71872105863166
+            },
+            {
+              "source_sha256": "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43",
+              "pid": 76682,
+              "started_monotonic_ns": 71872007976500,
+              "finished_monotonic_ns": 71872111628958
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "e89a6119e0f2d3f9ae6472af4ebe729a031f8f1b",
+      "startup_delay_seconds": 1,
+      "check_parallel": "failed",
+      "distinct_pids": 4,
+      "maximum_pair_overlap_ns": -1583470083,
+      "pairs": [
+        {
+          "clean_exits": 2,
+          "startup_probe": {
+            "first_pid": 81536,
+            "delayed_pid": 81535,
+            "before_ns": 71951327229541,
+            "after_ns": 71952332308750
+          },
+          "overlap_ns": 0,
+          "decodes": [
+            {
+              "source_sha256": "188872f26f80a71cf784db2622255c57540f02c7db60f85c3e08d6e005491112",
+              "pid": 81536,
+              "started_monotonic_ns": 71952103872583,
+              "finished_monotonic_ns": 71952180225500
+            },
+            {
+              "source_sha256": "21624e4c194c8c7efd93df680fde35819e605fd9d26a710384accea24b62f5a5",
+              "pid": 81536,
+              "started_monotonic_ns": 71952183533000,
+              "finished_monotonic_ns": 71952250140500
+            }
+          ]
+        },
+        {
+          "clean_exits": 2,
+          "startup_probe": {
+            "first_pid": 81547,
+            "delayed_pid": 81548,
+            "before_ns": 71953126005125,
+            "after_ns": 71954131040458
+          },
+          "overlap_ns": 0,
+          "decodes": [
+            {
+              "source_sha256": "282cb1feca699fc8d51a638b474624ed9ef935ddbb56f257f33a1069fc492abd",
+              "pid": 81547,
+              "started_monotonic_ns": 71953996645041,
+              "finished_monotonic_ns": 71954073003541
+            },
+            {
+              "source_sha256": "91c38fef2d7140a42604d5800c04279c59eed18fb0e5f113a5a0832f21088c84",
+              "pid": 81547,
+              "started_monotonic_ns": 71954076499083,
+              "finished_monotonic_ns": 71954148646875
+            }
+          ]
+        },
+        {
+          "clean_exits": 2,
+          "startup_probe": {
+            "first_pid": 81699,
+            "delayed_pid": 81700,
+            "before_ns": 71954941569333,
+            "after_ns": 71955946671083
+          },
+          "overlap_ns": 0,
+          "decodes": [
+            {
+              "source_sha256": "b2b06e6d22b4cd1da5f354a63306b5990c4ffd97dc59353696d90e48ec9a6c3e",
+              "pid": 81699,
+              "started_monotonic_ns": 71955732116958,
+              "finished_monotonic_ns": 71955806097458
+            },
+            {
+              "source_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+              "pid": 81699,
+              "started_monotonic_ns": 71955809395541,
+              "finished_monotonic_ns": 71955879092958
+            }
+          ]
+        },
+        {
+          "clean_exits": 2,
+          "startup_probe": {
+            "first_pid": 81714,
+            "delayed_pid": 81715,
+            "before_ns": 71956735929791,
+            "after_ns": 71957740665625
+          },
+          "overlap_ns": 0,
+          "decodes": [
+            {
+              "source_sha256": "ef0140048ad24a48cb35749083548625513064840a9b38829a3f94f1415af4c5",
+              "pid": 81714,
+              "started_monotonic_ns": 71957541302625,
+              "finished_monotonic_ns": 71957617151208
+            },
+            {
+              "source_sha256": "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43",
+              "pid": 81714,
+              "started_monotonic_ns": 71957620972791,
+              "finished_monotonic_ns": 71957687183666
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "49733a4f697c0973b2bf5abef95557343f1b6c53",
+      "startup_delay_seconds": 0,
+      "check_parallel": "passed",
+      "distinct_pids": 8,
+      "maximum_pair_overlap_ns": 146918667,
+      "pairs": [
+        {
+          "clean_exits": 2,
+          "overlap_ns": 81006459,
+          "decodes": [
+            {
+              "source_sha256": "188872f26f80a71cf784db2622255c57540f02c7db60f85c3e08d6e005491112",
+              "pid": 3814,
+              "started_monotonic_ns": 72350715241166,
+              "finished_monotonic_ns": 72350796268250
+            },
+            {
+              "source_sha256": "21624e4c194c8c7efd93df680fde35819e605fd9d26a710384accea24b62f5a5",
+              "pid": 3815,
+              "started_monotonic_ns": 72350715261791,
+              "finished_monotonic_ns": 72350797471333
+            }
+          ]
+        },
+        {
+          "clean_exits": 2,
+          "overlap_ns": 146918667,
+          "decodes": [
+            {
+              "source_sha256": "282cb1feca699fc8d51a638b474624ed9ef935ddbb56f257f33a1069fc492abd",
+              "pid": 3918,
+              "started_monotonic_ns": 72352906387916,
+              "finished_monotonic_ns": 72353072986625
+            },
+            {
+              "source_sha256": "91c38fef2d7140a42604d5800c04279c59eed18fb0e5f113a5a0832f21088c84",
+              "pid": 3917,
+              "started_monotonic_ns": 72352908061958,
+              "finished_monotonic_ns": 72353054980625
+            }
+          ]
+        },
+        {
+          "clean_exits": 2,
+          "overlap_ns": 102357250,
+          "decodes": [
+            {
+              "source_sha256": "b2b06e6d22b4cd1da5f354a63306b5990c4ffd97dc59353696d90e48ec9a6c3e",
+              "pid": 4061,
+              "started_monotonic_ns": 72355818004000,
+              "finished_monotonic_ns": 72355920361250
+            },
+            {
+              "source_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+              "pid": 4060,
+              "started_monotonic_ns": 72355817973083,
+              "finished_monotonic_ns": 72355920449166
+            }
+          ]
+        },
+        {
+          "clean_exits": 2,
+          "overlap_ns": 79192417,
+          "decodes": [
+            {
+              "source_sha256": "ef0140048ad24a48cb35749083548625513064840a9b38829a3f94f1415af4c5",
+              "pid": 4232,
+              "started_monotonic_ns": 72358769604083,
+              "finished_monotonic_ns": 72358848796500
+            },
+            {
+              "source_sha256": "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43",
+              "pid": 4230,
+              "started_monotonic_ns": 72358769580791,
+              "finished_monotonic_ns": 72358858022958
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "revision": "49733a4f697c0973b2bf5abef95557343f1b6c53",
+      "startup_delay_seconds": 1,
+      "check_parallel": "passed",
+      "distinct_pids": 8,
+      "maximum_pair_overlap_ns": 73518000,
+      "pairs": [
+        {
+          "clean_exits": 2,
+          "startup_probe": {
+            "first_pid": 5639,
+            "delayed_pid": 5640,
+            "before_ns": 72392387495875,
+            "after_ns": 72393388090833
+          },
+          "overlap_ns": 70192542,
+          "decodes": [
+            {
+              "source_sha256": "188872f26f80a71cf784db2622255c57540f02c7db60f85c3e08d6e005491112",
+              "pid": 5639,
+              "started_monotonic_ns": 72394091643041,
+              "finished_monotonic_ns": 72394161998958
+            },
+            {
+              "source_sha256": "21624e4c194c8c7efd93df680fde35819e605fd9d26a710384accea24b62f5a5",
+              "pid": 5640,
+              "started_monotonic_ns": 72394091617000,
+              "finished_monotonic_ns": 72394161835583
+            }
+          ]
+        },
+        {
+          "clean_exits": 2,
+          "startup_probe": {
+            "first_pid": 5656,
+            "delayed_pid": 5657,
+            "before_ns": 72394716737708,
+            "after_ns": 72395717089500
+          },
+          "overlap_ns": 70849584,
+          "decodes": [
+            {
+              "source_sha256": "282cb1feca699fc8d51a638b474624ed9ef935ddbb56f257f33a1069fc492abd",
+              "pid": 5656,
+              "started_monotonic_ns": 72396528043416,
+              "finished_monotonic_ns": 72396599284791
+            },
+            {
+              "source_sha256": "91c38fef2d7140a42604d5800c04279c59eed18fb0e5f113a5a0832f21088c84",
+              "pid": 5657,
+              "started_monotonic_ns": 72396528019416,
+              "finished_monotonic_ns": 72396598893000
+            }
+          ]
+        },
+        {
+          "clean_exits": 2,
+          "startup_probe": {
+            "first_pid": 5905,
+            "delayed_pid": 5906,
+            "before_ns": 72397004085958,
+            "after_ns": 72398009123958
+          },
+          "overlap_ns": 73518000,
+          "decodes": [
+            {
+              "source_sha256": "b2b06e6d22b4cd1da5f354a63306b5990c4ffd97dc59353696d90e48ec9a6c3e",
+              "pid": 5905,
+              "started_monotonic_ns": 72398697406916,
+              "finished_monotonic_ns": 72398771551958
+            },
+            {
+              "source_sha256": "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357",
+              "pid": 5906,
+              "started_monotonic_ns": 72398697379125,
+              "finished_monotonic_ns": 72398770924916
+            }
+          ]
+        },
+        {
+          "clean_exits": 2,
+          "startup_probe": {
+            "first_pid": 6246,
+            "delayed_pid": 6247,
+            "before_ns": 72399290644083,
+            "after_ns": 72400295722916
+          },
+          "overlap_ns": 69834625,
+          "decodes": [
+            {
+              "source_sha256": "ef0140048ad24a48cb35749083548625513064840a9b38829a3f94f1415af4c5",
+              "pid": 6246,
+              "started_monotonic_ns": 72401025949291,
+              "finished_monotonic_ns": 72401095783916
+            },
+            {
+              "source_sha256": "fbb7e64901270cb4e7e9e6906590d94cba12d0d94c13fbe3c25426513ae1df43",
+              "pid": 6247,
+              "started_monotonic_ns": 72401025923125,
+              "finished_monotonic_ns": 72401095792708
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
