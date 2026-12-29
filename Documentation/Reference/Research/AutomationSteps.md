@@ -2712,7 +2712,7 @@ remain open. Delivery branch is `codex/auto-resolve` above #642.
 Codex owns diagnostic retention on `codex/flat-pattern-owner-export` above
 [PR #929](https://github.com/TryUniCAD/Kit/pull/929) at `9d5e68fd35`.
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=PVTI_lADOFJcHKs4BtfoKzhSOnoE)
-remains In Progress. Delivery is pending a scoped PR. The [offline check](../../Changes/Research/Inference/SheetMetal/FlatPatternOwnerExport.md) verified a synthetic
+remains In Progress. [PR #967](https://github.com/TryUniCAD/Kit/pull/967) delivers the diagnostic change. The [offline check](../../Changes/Research/Inference/SheetMetal/FlatPatternOwnerExport.md) verified a synthetic
 process round trip from reopened sheet and flat-pattern owners to each bound
 comparison with historical reports unchanged. No native resource, dispatch,
 unseen validation, original retry or acceptance is claimed.
