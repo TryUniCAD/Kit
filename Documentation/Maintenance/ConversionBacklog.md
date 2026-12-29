@@ -888,7 +888,11 @@ The queue repair integrated [main at ee8f304e29](https://github.com/TryUniCAD/Ki
 At `bc5ffcccd02b5f73601d262998d6f1fb9446ed3d`, all 11 focused checks passed again on each interpreter, alongside [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52378681902/job/162013242706) and [scoped approval](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6536078293).
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) readback at 2026-12-28T22:19:16Z confirmed In Progress, assignee `jdharcourt`, the session and runner above, delivery and queue evidence.
 Two candidates stalled while fetching NLTK and another timed out during repository checkout.
-The [dependency repair](../Changes/Ci/Dependencies/PinnedNltkArchive.md) needs fresh review, CI and merge-group acceptance.
+The [dependency repair](../Changes/Ci/Dependencies/PinnedNltkArchive.md) at `13ac7f68fe42fbb0c95c706994dd21a4f3d19f0c` passed all 11 checks on both Python versions, [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52460986635/job/162289554430) and [scoped review](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6540778617).
+The [project readback](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) at 2026-12-29T06:06:35Z recorded the matching candidate `6a728aec87`.
+[Linux shard 7](https://github.com/TryUniCAD/Kit/actions/runs/52461508298/job/162291872516) passed `CheckFirstUse` on that candidate in 10.936 seconds. The [report](https://github.com/TryUniCAD/Kit/actions/runs/52461508298/artifacts/18119408175) has SHA-256 `28f54d83a71fd23abfb817825caafa3eaf43bfd6df66bcd932998aa26b48356a`.
+[Shard 12](https://github.com/TryUniCAD/Kit/actions/runs/52461508298/job/162291872490) timed out during checkout before environment setup, repeating the earlier checkout failure on shard 14.
+The [checkout retry](../Changes/Ci/Testing/ShardCheckoutRetry.md) needs fresh review, CI and merge-group acceptance.
 
 ## A08h-FusionUnequalAxis20261127 research evidence
 
