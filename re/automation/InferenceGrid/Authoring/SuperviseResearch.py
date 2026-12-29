@@ -18,6 +18,7 @@ import sys
 import time
 
 from CycleContext import Load
+from IndependentCohort import CheckCohortTraining
 from OperationFields import Require
 from RetainedCycle import Clean, Publish, ReadBytes, ROOT
 from Records import digest
@@ -303,6 +304,7 @@ def Qualification(config, settings, output, children, attempts):
     if mode == "prepare" and snapshot.exists():
         prior = Load(snapshot)
         Require(prior["baseline"] == policy["baseline"] and prior["status"] == "prepared", "incomplete preparation")
+        CheckCohortTraining(policy)
         return dict(state="research", summary="independent cases prepared", detail=str(snapshot))
     if Busy(config.parent / "ProgressCapture" / "Owner.sqlite3"):
         return dict(state="waiting for native owner", summary="independent capture owner busy")
@@ -310,6 +312,7 @@ def Qualification(config, settings, output, children, attempts):
     if attempts.get(name) == marker or (path.exists() and mode != "resume"):
         return dict(state="held", summary="inspect previous independent admission", detail=str(path))
     Require(mode != "resume" or snapshot.is_file(), "missing recovery checkpoint")
+    CheckCohortTraining(policy)
     attempts[name] = marker
     Publish(output / "Attempts.json", attempts)
     with (output / "Qualification.log").open("ab") as log:

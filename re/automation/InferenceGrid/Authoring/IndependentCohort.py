@@ -9,13 +9,32 @@ import sys
 import time
 
 from ProgressCapture import Guard, PreviouslyPlanned, Read, Worktree, Write, CaseKey
+from Independent.TrainingInventory import CheckTraining
 from OperationFields import Require
 from RetainedCycle import ROOT, Publish
+from Records import digest
 
 
 def Hash(path):
     Require(path.resolve(strict=True) == path.absolute(), "redirected input")
     return sha256(path.read_bytes()).hexdigest()
+
+
+def CheckCohortTraining(settings):
+    evidence = Path(settings["store"])
+    Require(evidence.name == "Exposure.sqlite3" and evidence.resolve(strict=True) == evidence,
+            "wrong exposure store")
+    baseline = settings["baseline"]
+    with closing(sqlite3.connect(evidence.as_uri() + "?mode=ro", uri=True, timeout=1)) as db:
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("BEGIN")
+        rows = db.execute("SELECT payload FROM frozen WHERE identity=? LIMIT 2", (baseline,)).fetchall()
+        Require(len(rows) == 1, "unknown or ambiguous frozen baseline")
+        record = json.loads(rows[0][0])
+        Require(digest(record) == baseline, "frozen cohort baseline changed")
+        Require(Path(record["supervisor"]).resolve() == Path(settings["supervisor"]).resolve(),
+                "wrong frozen cohort supervisor")
+        CheckTraining(db, record)
 
 
 def Completed(entry):
@@ -36,6 +55,7 @@ def Run(config, output, live, resume=False, expected=None):
     Require(expected is None or expected==config_hash, "supervisor authorization changed")
     settings = Read(config,config_hash)
     Worktree(ROOT, settings["revision"])
+    CheckCohortTraining(settings)
     supervisor = Path(settings["supervisor"])
     guard = supervisor.parent
     state = Read(guard / "Status.json", settings["snapshot"])
@@ -62,10 +82,11 @@ def Run(config, output, live, resume=False, expected=None):
     Require(lock.resolve(strict=True) == lock, "invalid owner")
     if resume:
         Require(output.resolve(strict=True)==output and live,"invalid recovery directory")
-    else:
-        output.mkdir(exist_ok=False)
     with closing(sqlite3.connect(lock, timeout=0)) as owner:
         owner.execute("BEGIN EXCLUSIVE")
+        CheckCohortTraining(settings)
+        if not resume:
+            output.mkdir(exist_ok=False)
         selection = output / "Selection"
         select = selector / "re/automation/InferenceGrid/Authoring/Independent/RunRefill.py"
         command = [select, "--supervisor", supervisor, "--store",settings["store"], "--baseline",settings["baseline"]]
@@ -180,6 +201,7 @@ def Run(config, output, live, resume=False, expected=None):
                     "--authoring-cases",selection/(mode+"Cases.json"),"--solidworks-host",host,
                     "--workers","2","--reserved-memory-mib","5120","--max-seconds","1"]
             if not previous:
+                CheckCohortTraining(settings)
                 code = Execute(args,capture,output/(mode+".prepare.log"))
                 Require(code in (0,1,2), "cohort preparation failed")
             plan = Read(folder/"AuthoringPlan.json")
@@ -219,6 +241,7 @@ def Run(config, output, live, resume=False, expected=None):
             Check(samples)
             Require(not HasCapturePause([entry]) and all(Hash(folder/name)==h for name,h in entry["hashes"].items()),
                     "cohort changed or paused")
+            CheckCohortTraining(settings)
             for sample in samples.values():
                 case = sample["selection"]["case"]
                 key = sha256(json.dumps(CaseKey(case),sort_keys=True).encode()).hexdigest()
@@ -245,6 +268,8 @@ def Run(config, output, live, resume=False, expected=None):
             snapshot["cohorts"] = previous_runs + snapshot["cohorts"]
             Require(len(set(Path(e["run"]).name for e in snapshot["cohorts"]))==len(snapshot["cohorts"]),
                     "duplicate native run name")
+        else:
+            CheckCohortTraining(settings)
         Publish(output/"Snapshot.json",snapshot)
 
         if live:

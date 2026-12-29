@@ -2785,6 +2785,13 @@ records the qualified subset. Exit requires fresh disjoint validation for
 every registered rule, automatic publication and complete source coverage.
 Held rules and assembly dependencies remain open.
 
+The pipeline owner is tracking the
+[cohort training admission guard](../../Changes/Research/Supervisor/Catalogue/Scheduling/Validation/CohortTrainingAdmission.md)
+on `codex/check-cohort-history` above [#961](https://github.com/TryUniCAD/Kit/pull/961).
+The SW-AUTO-PIPELINE project item remains In Progress. This slice exits
+when the delivery revision demonstrates rejection of mismatched
+training before preparation and preserves the exposure store.
+
 ## SW-AUTO-PIPELINE supervised typed replay
 
 In Progress under the pipeline owner on codex/sw-integrated-typed-replay.

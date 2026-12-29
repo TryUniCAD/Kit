@@ -10,8 +10,10 @@ from hashlib import sha256 as HashBytes
 from json import dumps as EncodeJson
 from pathlib import Path as FilePath
 from sqlite3 import connect as OpenDatabase
+from subprocess import check_output as ReadProcess
 
 from tests.Research.Inference.Scope.FeatureHandoffTests import RunAutomation
+from tests.Research.SupervisorClient import KRepoRoot
 
 
 # an empty live registry must never produce a vacuous native qualification report
@@ -74,6 +76,71 @@ def CheckBaseline(TmpPath: FilePath) -> None:
     )
     assert "unused report path" in ErrorText
     assert ReportPath.read_text(encoding="utf-8") == "retained evidence\n"
+
+
+# changed training rows must stop cohort commands before the native guard or output
+def CheckCohortGate(TmpPath: FilePath) -> None:
+    SupervisorPath = TmpPath / "CompletionSupervisor.json"
+    StorePath = TmpPath / "Exposure.sqlite3"
+    Payload = EncodeJson(
+        {
+            "supervisor": str(SupervisorPath),
+            "registry": {"rules": {"move-body": {"worker": "motion"}}},
+            "held": {},
+            "exposures": {
+                "motion": {
+                    "count": 1,
+                    "sha256": HashBytes(b'["archive:original"]').hexdigest(),
+                }
+            },
+        },
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    Baseline = HashBytes(Payload.encode("utf-8")).hexdigest()
+    Revision = ReadProcess(
+        ["git", "rev-parse", "HEAD"], cwd=KRepoRoot, text=True, timeout=30
+    ).strip()
+    ConfigPath = TmpPath / "Cohort.json"
+    _ = ConfigPath.write_text(
+        EncodeJson(
+            {
+                "revision": Revision,
+                "store": str(StorePath),
+                "baseline": Baseline,
+                "supervisor": str(SupervisorPath),
+                "snapshot": "0" * 64,
+            }
+        ),
+        encoding="utf-8",
+    )
+    with OpenDatabase(StorePath) as Database:
+        _ = Database.execute(
+            "CREATE TABLE frozen (identity TEXT PRIMARY KEY, payload TEXT NOT NULL)"
+        )
+        _ = Database.execute(
+            "CREATE TABLE exposure (worker TEXT, token TEXT, owner TEXT, PRIMARY KEY(worker, token))"
+        )
+        _ = Database.execute("INSERT INTO frozen VALUES (?, ?)", (Baseline, Payload))
+        _ = Database.execute(
+            "INSERT INTO exposure VALUES ('motion', 'archive:original', 'training')"
+        )
+    Database.close()
+    Script = "InferenceGrid/Authoring/IndependentCohort.py"
+    OutputPath = TmpPath / "Output"
+    ErrorText = RunAutomation(Script, ConfigPath, OutputPath, "--prepare", Expected=1)
+    assert "Status.json" in ErrorText
+    assert not OutputPath.exists()
+    with OpenDatabase(StorePath) as Database:
+        _ = Database.execute("UPDATE exposure SET token='archive:replacement'")
+    Database.close()
+    Before = StorePath.read_bytes()
+    for ModeFlag in ("--prepare", "--capture", "--resume"):
+        ErrorText = RunAutomation(Script, ConfigPath, OutputPath, ModeFlag, Expected=1)
+        assert "training exposure differs from frozen baseline" in ErrorText
+        assert not OutputPath.exists()
+        assert StorePath.read_bytes() == Before
 
 
 # offline preparation must preserve prior outputs before consulting any external native evidence
