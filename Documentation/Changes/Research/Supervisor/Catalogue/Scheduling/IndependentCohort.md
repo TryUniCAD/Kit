@@ -16,6 +16,9 @@ object with the absolute path `config`, the file's `sha256`, a new absolute
 Preparation seals real controller stores without granting native availability.
 Capture admits fresh native batches. Resume checks the saved plans, selection
 and completed results before continuing an unattempted sealed batch.
+The [training guard](Validation/CohortTrainingAdmission.md) compares current
+training membership with the frozen baseline before preparation, capture
+admission and prepared handoff. A mismatch holds the cohort.
 
 The pinned owner configuration is a JSON object with these fields.
 
