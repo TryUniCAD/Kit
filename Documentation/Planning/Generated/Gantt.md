@@ -254,6 +254,7 @@ flowchart LR
   CadHoleStrict20261205["CadHoleStrict20261205: Fusion blind hole"]
   CadCampaignCompletion20261205 --> CadHoleStrict20261205
   CadOffsetFaceStrict20261205 --> CadHoleStrict20261205
+  ReadmeProgressRefresh["ReadmeProgressRefresh: Report measured reader progress and reconcile recent project deliveries"]
 ```
 
 Source gates and detailed child prerequisites remain binding.
