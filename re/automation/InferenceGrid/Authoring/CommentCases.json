@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {"application": "solidworks", "feature": "family:state:comments-folder", "document_kind": "part", "parameters": {"comment_count": 0}},
+    {"application": "solidworks", "feature": "family:state:comments-folder", "document_kind": "part", "parameters": {"comment_count": 1}}
+  ]
+}

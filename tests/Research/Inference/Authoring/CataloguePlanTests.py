@@ -6,6 +6,7 @@
 # the PolyForm Strict License 1.0.0 and voids all licenses granted
 # to you under it immediately and permanently.
 
+from hashlib import sha256 as Sha256
 from json import dumps as EncodeJson, loads as DecodeJson
 from pathlib import Path as FilePath
 from subprocess import run as RunProcess
@@ -174,3 +175,51 @@ def CheckRefusal(TmpPath: FilePath) -> None:
     )
     assert ExitCode == 1 and "no executable authoring recipe" in Output
     assert not (TmpPath / "Run").exists()
+
+
+# paired training must preserve shared identities without publishing dispatchable samples
+def CheckCommentPair(TmpPath: FilePath) -> None:
+    Cases = KSourceRoot / "re/automation/InferenceGrid/Authoring/CommentCases.json"
+    Arguments = ("--author-samples", "--authoring-cases", Cases)
+    ExitCode, Output = RunCatalog(TmpPath, *Arguments, "--prepare-only")
+    assert ExitCode == 0, Output
+    Directory = TmpPath / "Run"
+    Plan = DecodeJson((Directory / "AuthoringPlan.json").read_bytes())
+    Pair = Plan["comment_pair"]
+    assert Plan["samples"] == {} and Pair["execution_available"] is False
+    assert not (Directory / "Store").exists()
+    assert not (Directory / "AuthoringRun.json").exists()
+    Intent = (Directory / "Intent.json").read_bytes()
+    assert DecodeJson(Intent) == Pair["intent"]
+    assert (
+        Sha256(Intent).hexdigest()
+        == Pair["intent_sha256"]
+        == ("7d21c54dcdfa29bae2a73215d524cc252b6f65ff495553c1ca7f3b14b68beea8")
+    )
+    Empty, One = Pair["arms"]
+    assert Empty["geometry"] == One["geometry"]
+    assert Empty["geometry"]["analytical_expectation"] == {
+        "bodies": 1,
+        "volume_mm3": 8000,
+        "centroid_mm": [20, 10, 5],
+    }
+    assert Empty["diagnostic_id"] != One["diagnostic_id"]
+    assert Empty["comment_count"] == 0 and Empty["expected_entries"] == []
+    assert One["comment_count"] == 1 and One["expected_entries"] == [
+        {
+            "feature_owner_id": Pair["intent"]["feature_owner_id"],
+            "text": "KIT COMMENTS TRAINING 29",
+        }
+    ]
+    assert not any(Pair["admission"]["allowed_by_mode"].values())
+
+
+# neither executable nor reserved plans may consume the synthetic training pair
+def CheckCommentRefusal(TmpPath: FilePath) -> None:
+    Cases = KSourceRoot / "re/automation/InferenceGrid/Authoring/CommentCases.json"
+    for Options in ((), ("--prepare-only", "--capture-mode", "holdout")):
+        ExitCode, Output = RunCatalog(
+            TmpPath, "--author-samples", "--authoring-cases", Cases, *Options
+        )
+        assert ExitCode == 1 and "catalogue run refused" in Output
+        assert not (TmpPath / "Run").exists()

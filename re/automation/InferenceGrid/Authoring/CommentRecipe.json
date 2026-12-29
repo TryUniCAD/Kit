@@ -1,0 +1,20 @@
+{
+  "id": "comments-folder-training-control",
+  "name": "Comments Folder empty and one-comment training control",
+  "entries": {"solidworks": ["family:state:comments-folder"]},
+  "seed": "block",
+  "parameters": {"comment_count": 0},
+  "build": [
+    "Use the existing SOLIDWORKS P03 baseline geometry. Bind both observations to one freshly authored part, one active configuration and one uniquely identified Comments Folder. Keep display names as descriptive context only.",
+    "Preserve a sealed empty archive for comment_count 0. For comment_count 1, use the same logical part and configuration and preserve a separate archive with exactly one comment whose exact text is KIT COMMENTS TRAINING 29. Preserve the baseline bytes. Use only a reviewed and observed route for folder acquisition, adding a comment, saving both states and resolving returned ownership.",
+    "Use separately owned fresh-process reopen evidence for each archive, after the author exits. Record the folder identity, exact count, enumeration, text and resolved owner together with the verified part and active configuration. Missing or ambiguous bindings, a mismatch between count and enumeration, or any native open or rebuild error make the pair unusable.",
+    "Record before and after stock checks, process ownership, build and locale, requested and observed values, custody, and the hashes of the source revision, recipe, configuration, receipts and both saved archives. Keep the two archives together as training evidence."
+  ],
+  "variations": ["Compare comment_count 0 and 1 while part, active configuration, feature owners, geometry and units are invariant."],
+  "expect": {
+    "bodies": 1,
+    "effect": "keeps",
+    "volume_mm3": "40*20*10",
+    "check": "Confirm matching stock controls and native geometry and feature state. Compare sealed, owner-bound archive differences and run two deterministic normal ReadNativePart reads of each archive. Check timeline publication against the independent reopen observations. Retain unexplained leaves as unresolved."
+  }
+}

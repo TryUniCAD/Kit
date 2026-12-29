@@ -48,7 +48,15 @@ def RunAuthorBatch(
     Directory = Path(Directory).resolve()
     if Directory.is_relative_to(SourceRoot):
         raise ValueError("use an authoring run directory outside the source checkout")
-    PlanValue = BuildAuthorPlan(Catalogues, Revision, CasePath, ModeValue, GridValue)
+    PlanValue = BuildAuthorPlan(
+        Catalogues, Revision, CasePath, ModeValue, GridValue, PrepareOnly=PrepareOnly
+    )
+    if "comment_pair" in PlanValue and (
+        not PrepareOnly
+        or NativeReady
+        or any(item is not None for item in (Native, HostPath, LifecyclePath))
+    ):
+        raise ValueError("comment training intent requires offline preparation only")
     _, ChunkGate = read_gate(Directory / "Store")
     if ChunkGate is not None and "solidworks_batch_size" in PlanValue:
         PlanValue["solidworks_batch_size"] = min(
@@ -79,6 +87,11 @@ def RunAuthorBatch(
     with HoldCatalogue(Directory):
         WriteRecord(Directory / "AuthoringPlan.json", PlanValue)
         if PrepareOnly:
+            if "comment_pair" in PlanValue:
+                from InferenceGrid.Authoring.CommentPair import IntentBytes
+
+                with (Directory / "Intent.json").open("xb") as Output:
+                    Output.write(IntentBytes(PlanValue["comment_pair"]["intent"]))
             ResultValue = {
                 "schema_version": 1,
                 "status": "prepared",

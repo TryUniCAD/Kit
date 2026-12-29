@@ -35,7 +35,11 @@ def NormalizeCase(Application, CaseValue):
 def ReadOverrides(CasePath, Catalogues, ModeValue):
     if CasePath is None:
         return None
-    RecordValue = read_record(CasePath)
+    return SelectOverrides(read_record(CasePath), Catalogues, ModeValue)
+
+
+# preparation and executable planning must validate the same in-memory request
+def SelectOverrides(RecordValue, Catalogues, ModeValue):
     if (
         set(RecordValue) != {"schema_version", "cases"}
         or type(RecordValue["schema_version"]) is not int

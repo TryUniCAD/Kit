@@ -360,6 +360,9 @@ Retries stop if cleanup cannot prove ownership or saved bytes change.
 Add `--author-samples` to a catalogue run to create new native samples before
 decoding them. `--authoring-cases` selects catalogue identities and validated
 parameter overrides. `--prepare-only` writes the plan without launching CAD.
+For the [paired Comments Folder control](../Changes/Research/Authoring/CommentPairIntent.md),
+use the research catalogue script directly. The plan contains synthetic training
+intent and zero executable samples. Keep the intent file with the plan.
 Discovery uses P01, P03, P04, and the five registered extrusion recipes.
 Use `--capture-mode qualification` for P02. Use `--capture-mode holdout` for P05
 and the four registered revolution recipes.

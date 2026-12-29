@@ -7,19 +7,39 @@
 # to you under it immediately and permanently.
 
 from CaptureTools.Catalogue.SolidWorks.SolidBatchSize import KSolidBatchCases
-from InferenceGrid.Authoring.ReadCases import KRecipeModes, MakeCase, ReadOverrides
+from InferenceGrid.Authoring.ReadCases import (
+    KRecipeModes,
+    MakeCase,
+    ReadOverrides,
+    SelectOverrides,
+)
 from InferenceGrid.Authoring.RecipeGrid import ExpandCaseGrid
 from InferenceGrid.Authoring.RecipeState import RecipeState
-from Records import digest
+from Records import digest, read_record
 
 
 # aliases share authored samples while distinct parameter choices retain independent native evidence
 def BuildAuthorPlan(
-    Catalogues, Revision, CasePath=None, ModeValue="discovery", GridValue="baseline"
+    Catalogues,
+    Revision,
+    CasePath=None,
+    ModeValue="discovery",
+    GridValue="baseline",
+    *,
+    PrepareOnly=False,
 ):
     if ModeValue not in KRecipeModes:
         raise ValueError("unknown catalogue capture mode")
-    Selected = ReadOverrides(CasePath, Catalogues, ModeValue)
+    if PrepareOnly and CasePath is not None:
+        from InferenceGrid.Authoring.CommentPair import CommentPlan
+
+        Request = read_record(CasePath)
+        Pair = CommentPlan(Request, Catalogues, Revision, ModeValue, GridValue)
+        if Pair is not None:
+            return Pair
+        Selected = SelectOverrides(Request, Catalogues, ModeValue)
+    else:
+        Selected = ReadOverrides(CasePath, Catalogues, ModeValue)
     if Selected is None:
         Selected = []
         for Application, Catalogue in sorted(Catalogues.items()):
