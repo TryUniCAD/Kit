@@ -7,6 +7,9 @@ from convert.adapters.solidworks.Core.Native import NativeModel
 from convert.adapters.solidworks.Core.TypedResolved.BindEmptyMaster import (
     BindEmptyMaster,
 )
+from convert.adapters.solidworks.Core.TypedResolved.BindEnvironment import (
+    BindEnvironment,
+)
 from convert.adapters.solidworks.Core.TypedResolved.BindExtrude import (
     BindDepth,
     BindExtrude,
@@ -95,6 +98,7 @@ def BindPrismIntent(
     )
     if Bound is None:
         raise ValueError("the typed profile has no ordinary closed line loop")
+    Model = BindEnvironment(Model, LinkValue, NodesValue)
     return (
         ReplaceValue(
             Model,
