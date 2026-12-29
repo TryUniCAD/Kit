@@ -34,6 +34,10 @@ The following general phase rules apply outside the data exception.
 
 ## Validation phases
 
+During `uv sync --frozen`, runners install the [pinned NLTK archive](Documentation/Changes/Ci/Dependencies/PinnedNltkArchive.md)
+when the development environment requires it. If setup times out before collection, check which checkout or
+[dependency download](Documentation/Gotchas/Ci/Dependencies/NltkGitFetchStall.md) was in progress.
+
 The [post-merge rationale audit](Documentation/Changes/Ci/PostMergeQueueAudit.md)
 runs the complete queue job set on the immutable PR #127 merge revision and any explicitly recorded repair revision.
 The historical push trigger uses `codex/rationale-merged-audit`.

@@ -21,7 +21,7 @@ overrides = [
     { name = "filelock", specifier = "==4.3.0" },
     { name = "lxml", specifier = ">=6.1.0,<7" },
     { name = "mcp", specifier = "==1.30.0" },
-    { name = "nltk", git = "https://github.com/nltk/nltk.git?rev=ba6b259aa94a85168c031ad60e4072538c30b513" },
+    { name = "nltk", url = "https://github.com/nltk/nltk/archive/ba6b259aa94a85168c031ad60e4072538c30b513.tar.gz" },
     { name = "opentelemetry-api", specifier = "==1.45.2" },
     { name = "opentelemetry-exporter-otlp-proto-http", specifier = "==1.45.2" },
     { name = "opentelemetry-instrumentation-requests", specifier = "==0.66b2" },
@@ -2322,7 +2322,7 @@ wheels = [
 [[package]]
 name = "nltk"
 version = "3.10.4"
-source = { git = "https://github.com/nltk/nltk.git?rev=ba6b259aa94a85168c031ad60e4072538c30b513#ba6b259aa94a85168c031ad60e4072538c30b513" }
+source = { url = "https://github.com/nltk/nltk/archive/ba6b259aa94a85168c031ad60e4072538c30b513.tar.gz" }
 dependencies = [
     { name = "click" },
     { name = "defusedxml" },
@@ -2330,6 +2330,33 @@ dependencies = [
     { name = "regex" },
     { name = "tqdm" },
 ]
+sdist = { hash = "sha256:669da33403fc851b91d10844d8f642caa9cbdd3fa985533c8ad4e02159ac200f" }
+
+[package.metadata]
+requires-dist = [
+    { name = "click" },
+    { name = "defusedxml" },
+    { name = "joblib" },
+    { name = "matplotlib", marker = "extra == 'all'" },
+    { name = "matplotlib", marker = "extra == 'plot'" },
+    { name = "numpy", marker = "extra == 'all'" },
+    { name = "numpy", marker = "extra == 'machine-learning'" },
+    { name = "pyparsing", marker = "extra == 'all'" },
+    { name = "pyparsing", marker = "extra == 'tgrep'" },
+    { name = "python-crfsuite", marker = "extra == 'all'" },
+    { name = "python-crfsuite", marker = "extra == 'machine-learning'" },
+    { name = "regex", specifier = ">=2021.8.3" },
+    { name = "requests", marker = "extra == 'all'" },
+    { name = "requests", marker = "extra == 'corenlp'" },
+    { name = "scikit-learn", marker = "extra == 'all'" },
+    { name = "scikit-learn", marker = "extra == 'machine-learning'" },
+    { name = "scipy", marker = "extra == 'all'" },
+    { name = "scipy", marker = "extra == 'machine-learning'" },
+    { name = "tqdm" },
+    { name = "twython", marker = "extra == 'all'" },
+    { name = "twython", marker = "extra == 'twitter'" },
+]
+provides-extras = ["machine-learning", "plot", "tgrep", "twitter", "corenlp", "all"]
 
 [[package]]
 name = "nodeenv"

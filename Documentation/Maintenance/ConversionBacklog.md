@@ -884,11 +884,11 @@ The [verification record](../Changes/Guides/InstalledFirstUse.md) covers the gui
 [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52371884139/job/161989922203) and the [scoped review](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6535627184) passed on that opening revision.
 Later revisions require fresh CI and review. Merge-group acceptance is separate.
 Representative-user, narrow-view and accessibility evaluation remain open. No native CAD acceptance is claimed.
-The [project](https://github.com/orgs/TryUniCAD/projects/1) denied access without project scope. No remote project update succeeded.
-Live ownership, Status, Assignees, Agent, Runner, branch, delivery and evidence synchronization and readback are pending.
-After the integration denied assignment, the authenticated GitHub CLI assigned `jdharcourt` to PR #951.
-A separate GitHub read confirmed the PR assignee. The organization project remains unsynchronized.
 The queue repair integrated [main at ee8f304e29](https://github.com/TryUniCAD/Kit/commit/ee8f304e29e6ce2247515595f522b4470f054c26) and regenerated the planning views.
+At `bc5ffcccd02b5f73601d262998d6f1fb9446ed3d`, all 11 focused checks passed again on each interpreter, alongside [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52378681902/job/162013242706) and [scoped approval](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6536078293).
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) readback at 2026-12-28T22:19:16Z confirmed In Progress, assignee `jdharcourt`, the session and runner above, delivery and queue evidence.
+Two candidates stalled while fetching NLTK and another timed out during repository checkout.
+The [dependency repair](../Changes/Ci/Dependencies/PinnedNltkArchive.md) needs fresh review, CI and merge-group acceptance.
 
 ## A08h-FusionUnequalAxis20261127 research evidence
 

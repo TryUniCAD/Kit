@@ -5597,15 +5597,14 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/951",
       "author": "jdharcourt",
       "headBranch": "feat/b11-installed-first-use-20261228-68d13714",
-      "headSha": "8125711bc98f4d71a97de55f51d9dd843d52b19c",
+      "headSha": "bc5ffcccd02b5f73601d262998d6f1fb9446ed3d",
       "baseBranch": "main",
       "baseSha": "ee8f304e29e6ce2247515595f522b4470f054c26",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-28T20:03:33Z",
-      "observedAt": "2026-12-28T20:24:48Z",
-      "reportedBaseSha": "7034e58a5500b78d31d88c7cb1ba30f018397d9e"
+      "observedOn": "2026-12-29",
+      "updatedAt": "2026-12-28T20:28:25Z",
+      "observedAt": "2026-12-29T00:58:07Z"
     }
   ],
   "ObservedAt": "2026-12-28T17:30:02Z",
