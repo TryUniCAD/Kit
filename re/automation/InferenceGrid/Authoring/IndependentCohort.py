@@ -2,6 +2,7 @@ from contextlib import closing
 from hashlib import sha256
 from pathlib import Path
 import json
+import os
 import shutil
 import sqlite3
 import subprocess
@@ -15,9 +16,66 @@ from RetainedCycle import ROOT, Publish
 from Records import digest
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "Independent"))
+from VerifyRules import CheckScalar, CheckScalarBinding, ScalarExclusion, ScalarPins
+
+
+def ScalarHistory(spec):
+    keys = ("scalar_store", "scalar_store_sha256", "scalar_seal", "scalar_seal_sha256")
+    if not any(key in spec for key in keys):
+        return None
+    Require(all(isinstance(spec.get(key), str) and spec[key] for key in keys),
+            "provide both scalar files and their independent hashes")
+    return ScalarExclusion(Path(spec["scalar_store"]), spec["scalar_store_sha256"],
+                           Path(spec["scalar_seal"]), spec["scalar_seal_sha256"])
+
+
+def CheckInputs(output, exclusion, *, start=False):
+    record = output / "ScalarInputs.json"
+    if exclusion is None:
+        Require(not os.path.lexists(record), "missing original scalar exclusions")
+        return
+
+    inputs = dict(store=str(exclusion.database), seal=str(exclusion.seal), **ScalarPins(exclusion))
+    if start:
+        Write(record, inputs)
+    Require(Read(record) == inputs, "scalar inputs changed")
+    CheckScalar(exclusion)
+
+
+# an absent binding is valid only for a run that began without scalar exclusions
+def CheckBinding(document, exclusion):
+    if exclusion is None:
+        Require("scalar_exclusions" not in document, "unexpected scalar exclusions")
+    else:
+        Require(document.get("scalar_exclusions") == ScalarPins(exclusion), "scalar exclusion pins changed")
+
+
 def Hash(path):
     Require(path.resolve(strict=True) == path.absolute(), "redirected input")
     return sha256(path.read_bytes()).hexdigest()
+
+
+def CheckSelector(settings, record, scalar):
+    if scalar is None:
+        CheckScalarBinding(record, None)
+        return
+    CheckBinding(record, scalar)
+    selector = Path(settings["selector"])
+    Require(selector.is_absolute() and selector.resolve(strict=True) == selector, "invalid selector checkout")
+    Worktree(selector, settings["selector_revision"])
+    directory = selector / "re/automation/InferenceGrid/Authoring/Independent"
+    if directory == Path(__file__).resolve().parent / "Independent":
+        CheckScalarBinding(record, scalar)
+        return
+    payload = dict(record=dict(gate=record["gate"], scalar_exclusions=record["scalar_exclusions"]),
+                   store=str(scalar.database), seal=str(scalar.seal), **ScalarPins(scalar))
+    check = Path(__file__).with_name("CheckOwnerScalar.py")
+    process = subprocess.run([sys.executable, "-IB", check, directory], cwd=selector,
+                             input=json.dumps(payload).encode("ascii"), capture_output=True, timeout=90)
+    Require(process.returncode == 0 and process.stdout.strip() == b"verified",
+            "selector refused scalar history")
+    Worktree(selector, settings["selector_revision"])
 
 
 def CheckCohortTraining(settings):
@@ -35,6 +93,12 @@ def CheckCohortTraining(settings):
         Require(Path(record["supervisor"]).resolve() == Path(settings["supervisor"]).resolve(),
                 "wrong frozen cohort supervisor")
         CheckTraining(db, record)
+        scalar = ScalarHistory(settings)
+        CheckSelector(settings, record, scalar)
+        if scalar is not None:
+            Require(scalar.database != evidence and scalar.seal != evidence, "overlapping scalar inputs")
+            CheckScalar(scalar)
+        return scalar
 
 
 def Completed(entry):
@@ -55,7 +119,7 @@ def Run(config, output, live, resume=False, expected=None):
     Require(expected is None or expected==config_hash, "supervisor authorization changed")
     settings = Read(config,config_hash)
     Worktree(ROOT, settings["revision"])
-    CheckCohortTraining(settings)
+    scalar = CheckCohortTraining(settings)
     supervisor = Path(settings["supervisor"])
     guard = supervisor.parent
     state = Read(guard / "Status.json", settings["snapshot"])
@@ -87,6 +151,7 @@ def Run(config, output, live, resume=False, expected=None):
         CheckCohortTraining(settings)
         if not resume:
             output.mkdir(exist_ok=False)
+        CheckInputs(output, scalar, start=not resume)
         selection = output / "Selection"
         select = selector / "re/automation/InferenceGrid/Authoring/Independent/RunRefill.py"
         command = [select, "--supervisor", supervisor, "--store",settings["store"], "--baseline",settings["baseline"]]
@@ -102,6 +167,8 @@ def Run(config, output, live, resume=False, expected=None):
             Require(prior_snapshot["baseline"] == prior_report["baseline"] == saved_selection["baseline"]
                     == settings["baseline"] and prior_snapshot["status"]=="returned",
                     "different previous qualification")
+            CheckBinding(prior_snapshot, scalar)
+            CheckBinding(prior_report, scalar)
             command.extend(["--reserved",prior_selection])
             requested.update(slot for slot in saved_selection["assigned"]
                              if prior_report["held"].get(slot,{}).get("reason")=="new disjoint native validation cases required")
@@ -124,6 +191,7 @@ def Run(config, output, live, resume=False, expected=None):
         import tempfile
         if resume:
             snapshot = Read(output/"Snapshot.json")
+            CheckBinding(snapshot, scalar)
             Require(snapshot["baseline"] == settings["baseline"] and snapshot["status"] in ("preparing","prepared","returned"),
                     "unrecoverable cohort")
             with tempfile.TemporaryDirectory(dir=output) as temp:
@@ -149,6 +217,8 @@ def Run(config, output, live, resume=False, expected=None):
         last = previous_runs[-1]["before"] if previous_runs else state["last_refill_completed"]
         if not resume:
             snapshot = dict(cohorts=[], baseline=settings["baseline"], status="preparing", native_acceptance="not_established")
+            if scalar is not None:
+                snapshot["scalar_exclusions"] = ScalarPins(scalar)
         if resume and snapshot["status"]=="returned":
             Require(snapshot["cohorts"][:len(previous_runs)]==previous_runs,"different qualification history")
             snapshot["cohorts"]=snapshot["cohorts"][len(previous_runs):]
@@ -242,6 +312,7 @@ def Run(config, output, live, resume=False, expected=None):
             Require(not HasCapturePause([entry]) and all(Hash(folder/name)==h for name,h in entry["hashes"].items()),
                     "cohort changed or paused")
             CheckCohortTraining(settings)
+            CheckInputs(output, scalar)
             for sample in samples.values():
                 case = sample["selection"]["case"]
                 key = sha256(json.dumps(CaseKey(case),sort_keys=True).encode()).hexdigest()
@@ -270,6 +341,7 @@ def Run(config, output, live, resume=False, expected=None):
                     "duplicate native run name")
         else:
             CheckCohortTraining(settings)
+        CheckInputs(output, scalar)
         Publish(output/"Snapshot.json",snapshot)
 
         if live:
@@ -277,6 +349,8 @@ def Run(config, output, live, resume=False, expected=None):
 
 
 def Verify(settings, output):
+    scalar = CheckCohortTraining(settings)
+    CheckInputs(output, scalar)
     selector = Path(settings["selector"])
     Worktree(selector, settings["selector_revision"])
     evidence = Path(settings["store"])
@@ -289,9 +363,16 @@ def Verify(settings, output):
             Require(Hash(Path(entry["run"])/"CatalogueResult.json")==entry["result_sha256"], "changed capture outcome")
     gate = selector/"re/automation/InferenceGrid/Authoring/Independent/IndependentRules.py"
     args = [gate,evidence.parent,"--output",output/"Validation.json","verify",settings["baseline"],output/"Snapshot.json"]
+    CheckBinding(snapshot, scalar)
+    if scalar is not None:
+        args.extend(["--scalar-store", scalar.database, "--scalar-store-sha256", scalar.database_sha256,
+                     "--scalar-seal", scalar.seal, "--scalar-seal-sha256", scalar.seal_sha256])
     code = Execute(args,selector,output/"Verify.log")
     Require(code in (0,3), "independent verifier failed")
     verdict = Read(output/"Validation.json")
+    CheckBinding(verdict, scalar)
+    CheckInputs(output, scalar)
+    CheckCohortTraining(settings)
     Require(verdict["baseline"]==settings["baseline"] and verdict["snapshot_sha256"]==Hash(output/"Snapshot.json"),
             "independent verification changed")
     print(json.dumps(dict(status=verdict["status"],qualified=sorted(verdict["qualified"]),held=sorted(verdict["held"]))))

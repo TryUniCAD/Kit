@@ -18,7 +18,7 @@ import sys
 import time
 
 from CycleContext import Load
-from IndependentCohort import CheckCohortTraining
+from IndependentCohort import CheckBinding, CheckCohortTraining, CheckInputs
 from OperationFields import Require
 from RetainedCycle import Clean, Publish, ReadBytes, ROOT
 from Records import digest
@@ -291,10 +291,17 @@ def Qualification(config, settings, output, children, attempts):
     if result.exists():
         raw = ReadBytes(result)
         verdict = json.loads(raw)
+        snapshot_raw = ReadBytes(path / "Snapshot.json")
         Require(verdict["baseline"] == policy["baseline"]
-                and verdict["snapshot_sha256"] == sha256(ReadBytes(path / "Snapshot.json")).hexdigest()
+                and verdict["snapshot_sha256"] == sha256(snapshot_raw).hexdigest()
                 and Path(verdict["snapshot"]).resolve(strict=True) == path / "Snapshot.json",
                 "different qualification evidence")
+        prior = json.loads(snapshot_raw)
+        Require(prior["baseline"] == policy["baseline"], "different qualification baseline")
+        scalar = CheckCohortTraining(policy)
+        CheckInputs(path, scalar)
+        CheckBinding(prior, scalar)
+        CheckBinding(verdict, scalar)
         passed = sorted(verdict["qualified"])
         held = sorted(verdict["held"])
         Require(not set(passed).intersection(held) and (passed or held), "invalid qualification roster")
@@ -304,7 +311,9 @@ def Qualification(config, settings, output, children, attempts):
     if mode == "prepare" and snapshot.exists():
         prior = Load(snapshot)
         Require(prior["baseline"] == policy["baseline"] and prior["status"] == "prepared", "incomplete preparation")
-        CheckCohortTraining(policy)
+        scalar = CheckCohortTraining(policy)
+        CheckInputs(path, scalar)
+        CheckBinding(prior, scalar)
         return dict(state="research", summary="independent cases prepared", detail=str(snapshot))
     if Busy(config.parent / "ProgressCapture" / "Owner.sqlite3"):
         return dict(state="waiting for native owner", summary="independent capture owner busy")

@@ -2707,6 +2707,12 @@ remain open. Delivery branch is `codex/auto-resolve` above #642.
 
 ### SW-AUTO-PIPELINE
 
+Codex owns the [cohort scalar handoff](../../Changes/Research/Supervisor/Catalogue/Scheduling/Validation/CohortScalarHandoff.md)
+on `codex/cohort-scalar-handoff` above [#964](https://github.com/TryUniCAD/Kit/pull/964)
+using [#961](https://github.com/TryUniCAD/Kit/pull/961) verification. Delivery PR pending.
+Exit requires reviewed checks of frozen history through admission, resume and
+supervisor status. Native qualification remains open.
+
 Codex owns the combined branch `codex/sw-unified-discovery` above #702,
 including #693, #743, #661, #660 and #662. [Integration evidence](../../Changes/Research/Workers/SolidWorks/Documents/UnifiedDiscoveryValidation.md)
 records the version 2 exposure gate. Twelve rules remain held. Exit requires

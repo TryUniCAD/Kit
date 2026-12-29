@@ -64,3 +64,8 @@ The follow-up returned 11 verified native cases.
 The cumulative independent verdict qualified hole-simple, move-body, revolve-two-direction, scale-body.
 The remaining 8 rules stay held.
 Validation.json SHA-256 is `2380e0a116ef65f4c251ea771564b8e3b07860abd95dcd049ca256802b2a06a5`.
+
+## Scalar exposure history
+
+For a baseline with scalar exclusions, follow the
+[owner configuration and resume procedure](Validation/CohortScalarHandoff.md).
