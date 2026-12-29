@@ -27,6 +27,7 @@
   "RecordedActiveTasks": [
     "B01",
     "B08",
+    "B11",
     "A11c",
     "A12a",
     "A13a",
@@ -214,8 +215,7 @@
     946,
     944,
     942,
-    959,
-    960
+    959
   ],
   "ExplicitActiveScopeLinks": [
     {

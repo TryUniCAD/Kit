@@ -255,6 +255,7 @@ flowchart LR
   CadCampaignCompletion20261205 --> CadHoleStrict20261205
   CadOffsetFaceStrict20261205 --> CadHoleStrict20261205
   ReadmeProgressRefresh["ReadmeProgressRefresh: Report measured reader progress and reconcile recent project deliveries"]
+  B11-FirstUseVerification["B11-FirstUseVerification: Verify first use of the installed Kit package"]
 ```
 
 Source gates and detailed child prerequisites remain binding.

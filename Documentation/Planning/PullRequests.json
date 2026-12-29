@@ -5644,13 +5644,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/951",
       "author": "jdharcourt",
       "headBranch": "feat/b11-installed-first-use-20261228-68d13714",
-      "headSha": "bc5ffcccd02b5f73601d262998d6f1fb9446ed3d",
+      "headSha": "5eca3c939f0b0a69c1bd3f7ddc364810ff6fb40d",
       "baseBranch": "main",
-      "baseSha": "ee8f304e29e6ce2247515595f522b4470f054c26",
+      "baseSha": "6368fb8249b00bf30d5e8324dbed0e0de24b6351",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-28T20:28:25Z"
+      "observedOn": "2026-12-29",
+      "updatedAt": "2026-12-29T21:40:09Z",
+      "observedAt": "2026-12-29T21:41:08Z",
+      "reportedBaseSha": "ee8f304e29e6ce2247515595f522b4470f054c26"
     },
     {
       "number": 957,
@@ -5868,17 +5870,20 @@
     },
     {
       "number": 960,
-      "title": "docs: refresh README feature counts and reconcile project deliveries",
+      "title": "docs: report measured CAD reader progress and reconcile project deliveries",
       "url": "https://github.com/TryUniCAD/Kit/pull/960",
       "author": "jdharcourt",
       "headBranch": "fix/readme-progress-20261228-ee8f304",
-      "headSha": "06c95140ea178be8abaa1c171a46ff3554458673",
+      "headSha": "79d924e263c7ca332d0cacd7c7aecabda82139ba",
       "baseBranch": "main",
       "baseSha": "ee8f304e29e6ce2247515595f522b4470f054c26",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
-      "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-28T20:46:11Z"
+      "observedOn": "2026-12-29",
+      "updatedAt": "2026-12-29T21:39:40Z",
+      "observedAt": "2026-12-29T21:41:08Z",
+      "mergedAt": "2026-12-29T21:39:39Z",
+      "mergeCommit": "6368fb8249b00bf30d5e8324dbed0e0de24b6351"
     }
   ],
   "ObservedAt": "2026-12-28T20:46:41Z",
@@ -5893,7 +5898,7 @@
     909, 910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923,
     924, 925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938,
     939, 941, 942, 944, 945, 946, 947, 948, 949, 950, 951, 952, 954, 956, 957,
-    958, 959, 960
+    958, 959
   ],
   "CurrentMainRevision": "ee8f304e29e6ce2247515595f522b4470f054c26",
   "IntegrationBase": "ee8f304e29e6ce2247515595f522b4470f054c26",

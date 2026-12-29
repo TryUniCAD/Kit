@@ -69,3 +69,6 @@ PY
 ## Planning check
 
 Resolving the project access blocker exposed a [fixture assumption](../../Gotchas/Ci/Testing/PlanningBudgetFirstTask.md). The reviewer compatibility fixture now accepts a missing blocker in the copied register. The oversized input and budget checks keep their existing limits and assertions.
+
+[PR #960](https://github.com/TryUniCAD/Kit/pull/960) merged at [`6368fb8249`](https://github.com/TryUniCAD/Kit/commit/6368fb8249b00bf30d5e8324dbed0e0de24b6351) on 29 December 2026 after [queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52615950045).
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360471010) records completion of this measured report. The scheduled refresh and native qualification remain separate.

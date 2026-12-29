@@ -22,9 +22,9 @@ For Fusion container stream extraction or native inspection, install with `uv to
 These views require Python 3.14; container inventory remains available on older supported interpreters.
 
 For a published release containing this interface, use `uv tool install unicad-kit`.
-For repository development, follow [repository installation](Install.md), then use `uv run --frozen kit`.
-The full CLI module command is `uv run --frozen python -m KitCli`.
-`uv run --frozen python -m convert` supports SDK formats, decoding, and conversion.
+For the [minimal repository installation](Install.md), use `uv run --frozen --no-default-groups kit`.
+The full CLI module command is `uv run --frozen --no-default-groups python -m KitCli`.
+`uv run --frozen --no-default-groups python -m convert` supports SDK formats, decoding, and conversion.
 Research execution uses `kit research` or `python -m KitCli research` so process access stays outside the SDK runtime.
 All commands below assume the installed tool is on `PATH`.
 
