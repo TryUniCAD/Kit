@@ -2707,6 +2707,12 @@ remain open. Delivery branch is `codex/auto-resolve` above #642.
 
 ### SW-AUTO-PIPELINE
 
+Codex owns [scoped intake binding](../../Changes/Research/Working/Offline/FolderDiagnostics/FolderIntakeBinding.md)
+on `codex/pin-folder-intake` above [#954](https://github.com/TryUniCAD/Kit/pull/954).
+Delivery PR pending. Exit requires reviewed evidence of preserved matching
+reads and rejection of changed aliases before part access. Historical
+custody and original retries remain open.
+
 Codex owns the combined branch `codex/sw-unified-discovery` above #702,
 including #693, #743, #661, #660 and #662. [Integration evidence](../../Changes/Research/Workers/SolidWorks/Documents/UnifiedDiscoveryValidation.md)
 records the version 2 exposure gate. Twelve rules remain held. Exit requires

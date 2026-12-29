@@ -13,6 +13,9 @@ and ranking bytes and their original row order. Supply the existing stop
 marker and only the reviewed `workers.read_folder_record` command.
 Omit the top-level `intake`, `rule_workers` and `experiments` settings.
 A worker can still use its own `--intake` argument for staged source copies.
+Review the [intake listing digest](FolderIntakeBinding.md) for that command.
+[Alias changes](../../../../../Gotchas/Research/Planning/FolderAliasChanges.md)
+can leave the ranking unchanged.
 
 Use absolute executable, script and input paths. Supported interpreter
 options before the Python script are `-B`, `-I`, `-IB` and `-X utf8`.

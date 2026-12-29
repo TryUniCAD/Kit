@@ -19,8 +19,13 @@ def exercise(root):
     tool = Path(__file__).resolve().with_name('GapProgress.py')
     config, selection, ranking, stop, store = (root / n for n in ('Config.json', 'Selection.json', 'Ranking.json', 'Stop', 'Store'))
     worker = root / 'Record.py'
-    worker.write_text("""import json, os
+    worker.write_text("""import hashlib, json, os, sys
 from pathlib import Path
+if os.environ['GAP_INDEX'] == '1':
+    listing = Path(sys.argv[sys.argv.index('--intake') + 1]) / 'Current.json'
+    assert hashlib.sha256(listing.read_bytes()).hexdigest() == os.environ['GAP_INTAKE_SHA256']
+else:
+    assert 'GAP_INTAKE_SHA256' not in os.environ
 job = os.environ['GAP_JOB']
 with Path('Calls').open('a') as f:
     print(job, os.environ['GAP_INDEX'], file=f)
@@ -49,6 +54,18 @@ Path(os.environ['GAP_RESULT']).write_text(json.dumps(result))
             return json.loads(result.stdout)
 
     calls = root / 'Calls'
+    legacy = command('plan-folder', '--gap', gaps[1])
+    assert 'intake_sha256' not in legacy
+    cfg = json.loads(config.read_bytes())
+    cfg['workers']['read_folder_record'].extend(['--intake', str(root)])
+    write(config, cfg)
+    pointer = root / 'Current.json'
+    write(pointer, dict(files={'original.SLDPRT': gaps[1] * 4}))
+    first = command('plan-folder', '--gap', gaps[1])
+    assert first['intake_sha256'] == sha256(pointer.read_bytes()).hexdigest()
+    write(pointer, dict(files={'renamed.SLDPRT': gaps[1] * 4}))
+    command('wake-folder', '--gap', gaps[1], '--plan-sha256', first['plan_sha256'], refuse=True)
+    assert not calls.exists() and not store.exists()
     command('plan-folder', '--gap', '0' * 16, refuse=True)
     plan = command('plan-folder', '--gap', gaps[1])
     assert plan['rank'] == 1 and plan['capture_authorized'] is False

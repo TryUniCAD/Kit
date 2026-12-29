@@ -633,7 +633,7 @@ def prepare(store, loaded):
 
 
 def folder_plan(gap, loaded):
-    _, paths, items, pin, config = loaded
+    cfg, paths, items, pin, config = loaded
     targets = [item for item in items if item['gap'] == gap]
     if len(targets) != 1 or targets[0]['decision'] != 'read_folder_record':
         raise ValueError('expected one matching offline folder decision')
@@ -641,6 +641,14 @@ def folder_plan(gap, loaded):
     plan = dict(gap=gap, rank=target['rank'], job=target['id'], worker_sha256=target['identity']['worker'],
                 selection_sha256=pin['selection'], ranking_sha256=pin['ranking'], config_sha256=pin['config'],
                 reader_revision=pin['reader_revision'], capture_authorized=False)
+    argv = cfg['workers']['read_folder_record']
+    if '--intake' in argv:
+        if argv.count('--intake') != 1:
+            raise ValueError('expected one folder intake directory')
+        pointer = Path(argv[argv.index('--intake') + 1]) / 'Current.json'
+        if pointer.resolve(strict=True) != pointer or not pointer.is_file():
+            raise ValueError('expected a canonical folder intake listing')
+        plan['intake_sha256'] = hash_file(pointer)
     binding = dict(plan=plan, config=str(config), store=str(paths['store']), stop_marker=str(paths['stop_marker']))
     return dict(plan, plan_sha256=digest(binding))
 
@@ -718,6 +726,9 @@ def advance(config_path, checkpoint_dir=None, *, target=None):
                GAP_RETURNED=item['returned'] or '', GAP_RETURNED_PIN=item['identity'].get('returned') or '',
                GAP_SELECTION=str(objects.path(pin['selection'])), GAP_RANKING=str(objects.path(pin['ranking'])),
                GAP_RESULT=str(result_path))
+    env.pop('GAP_INTAKE_SHA256', None)
+    if target and 'intake_sha256' in target:
+        env['GAP_INTAKE_SHA256'] = target['intake_sha256']
     process = None
     gate = None
     started = None

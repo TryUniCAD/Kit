@@ -3,7 +3,7 @@
 import argparse
 import ast
 import contextlib
-from hashlib import sha1
+from hashlib import sha1, sha256
 import io
 import json
 import os
@@ -518,7 +518,11 @@ class Gate:
         """Intake keeps exact copies named by hash. The names the parts arrived under decide whether they are reserved."""
         require(path.parent == self.intake / 'Parts' and re.fullmatch(r'[0-9a-f]{64}\.SLDPRT', path.name), 'not an intake part copy')
         require(pin is None or pin == path.stem, 'intake copy differs from the recorded hash')
-        names = [name for name, found in json.loads((self.intake / 'Current.json').read_bytes())['files'].items() if found == path.stem]
+        raw_listing = (self.intake / 'Current.json').read_bytes()
+        expected = os.environ.get('GAP_INTAKE_SHA256')
+        if expected is not None:
+            require(sha256(raw_listing).hexdigest() == expected, 'reviewed folder intake listing changed')
+        names = [name for name, found in json.loads(raw_listing)['files'].items() if found == path.stem]
         require(names, 'intake no longer lists this source')
         require(not any(NAMES.search(name) or TypedStops.excluded(name, self.reserved) for name in names), 'intake name is in a reserved set')
         self.admit_pin(path.stem)
