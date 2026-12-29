@@ -16,12 +16,12 @@ The following deliveries belong to `jdharcourt`. [PR #516](https://github.com/Tr
 | PR                                                | Base | Scope and remaining work                                                                                            | Offline verification revision                             |
 | ------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | [#508](https://github.com/TryUniCAD/Kit/pull/508) | main | Merged at `2d869bc6f9` with body tracking and 19 restored form records. Independent controls remain open.           | `81e1a7b79a` · 118 cases and four deterministic replays   |
-| [#510](https://github.com/TryUniCAD/Kit/pull/510) | main | Read the positive planar top-face offset and carry #513. Explain the edited file's two trailing ACT bytes.          | `b40d6152a8` · 42 cases                                   |
+| [#510](https://github.com/TryUniCAD/Kit/pull/510) | main | Merged at `ee8f304e29` with #513 and the top-face offset. Two trailing ACT bytes remain unexplained.                | `b40d6152a8` · 42 cases                                   |
 | [#513](https://github.com/TryUniCAD/Kit/pull/513) | #510 | Merged into #510 at `a3f1cbf674`. Read a flat-bottom blind hole. Preserve refusal of both unexplained edited saves. | `32732f08e9` · 82 cases                                   |
-| [#515](https://github.com/TryUniCAD/Kit/pull/515) | #510 | Read a separate mirrored body about the YZ plane. Verify the edited save and unused controls.                       | `f56f47aeb3` · 164 cases including registry compatibility |
+| [#515](https://github.com/TryUniCAD/Kit/pull/515) | main | Read a separate mirrored body about the YZ plane. Verify the edited save and unused controls.                       | `f56f47aeb3` · 164 cases including registry compatibility |
 
 The suites overlap. The [first #508 candidate](https://github.com/TryUniCAD/Kit/actions/runs/52356846848) exposed five changed Fusion fingerprints. The [repair](../Gotchas/Research/Readers/State/DesignTrackingLeaksIntoAuxiliaryProfiles.md) scopes tracking to design profiles. The repair passed 16 cases at `c1a938294b`. The [offset and hole census](../Changes/Ci/Testing/Refusals/OffsetHoleDiagnostics.md) preserved all 714 read modes at `fe4d23de4f`. A further 172 archive, SDK and CLI cases passed. Each revision reproduced all 19 planning views against the unchanged main generator.
-The [campaign register](../../re/CadCampaign20261205/Register.json) retains the prior evidence and unfinished exits. Project status synchronization awaits project access.
+The [campaign register](../../re/CadCampaign20261205/Register.json) retains the prior evidence and unfinished exits. The project records the offset and hole tasks in Verification.
 These checks cover offline reading only. Native edits, writing and bidirectional acceptance remain open. Check each PR for current CI and review.
 
 ## Purpose and authority
@@ -83,7 +83,7 @@ Availability is a dated observation, not a permanent reservation.
 | B08 | Integrate existing native-format and evidence work     | Active    | Each existing PR below owns its scoped delivery       | Each PR's implementation and gates           | Accepted implementations are integrated without reviving donor writers. Their exact capability limits enter B01 and B12.                              |
 | B09 | Remaining CAD family adapters                          | Planned   | PR #94 register: A16 child claims                     | B01, B05 and family-specific grammar         | All nine roadmap families have qualified native reads and independent writes for their declared version scope.                                        |
 | B10 | CLI workflow and error usability                       | Available | Unassigned; separate scoped PR                        | Existing CLI and documented supported cases  | Representative users install, select formats, convert, inspect results and recover from refusal without undocumented assistance.                      |
-| B11 | Documentation accuracy, accessibility and evaluation   | Available | Unassigned; separate scoped PR                        | Current public contracts                     | Task guides match source and support limits. Rendered/narrow-view and representative-user findings are resolved or recorded explicitly.               |
+| B11 | Documentation accuracy, accessibility and evaluation   | Active    | jdharcourt for first-use verification only            | Current public contracts                     | Task guides match source and support limits. Rendered/narrow-view and representative-user findings are resolved or recorded explicitly.               |
 | B12 | Directional conversion acceptance matrix               | Planned   | Unassigned release owner; reuse PR #94's A13 evidence | B01 and each supported route                 | Every promised direction/version passes all CAD criteria on independent cases. Unsupported combinations refuse before output mutation.                |
 | B13 | Unattended research and operating evidence             | Planned   | PR #94 register: A15                                  | A07, A08b and A14; A10 only when enabled     | The two-week pilot records recovery, parked jobs, interventions and independently accepted documents unlocked.                                        |
 | B14 | Release, runtime and security qualification            | Planned   | Unassigned release owner; separate scoped PRs         | Qualified release subset, B10–B12            | Clean supported installations, runtime isolation, bounded inputs, destination safety, required security gates and reproducible release evidence pass. |
@@ -876,12 +876,12 @@ The independent CLI scope covers the Kit JSON leg between two already measured, 
 The tracked goal spans all 585 SOLIDWORKS catalogue entries. No entry gains qualification from this work.
 B10 remains available for other CLI work. Existing catalogue owners, PR #121 and the research programme retain their scope.
 
-- The offline CLI contact is `fyoz` (OpenAI, Codex session `01a2bd93-19dc-7a70-bf34-79c7f973e623`) on `codex/solidworks-interchange-01a2bd93`. [PR #940](https://github.com/TryUniCAD/Kit/pull/940) opened at [69093ea662](https://github.com/TryUniCAD/Kit/commit/69093ea662cdded7af61e593fd97884b4def527e) against `34b14ab2740bfb1e35557bac8d3d11f367a30e43`. PR assignment to `fyoz` was verified. CI and review are checking the delivery.
+- The offline CLI contact is `fyoz` (OpenAI, Codex session `01a2bd93-19dc-7a70-bf34-79c7f973e623`) on `codex/solidworks-interchange-01a2bd93`. [PR #940](https://github.com/TryUniCAD/Kit/pull/940) opened at [69093ea662](https://github.com/TryUniCAD/Kit/commit/69093ea662cdded7af61e593fd97884b4def527e) against `34b14ab2740bfb1e35557bac8d3d11f367a30e43`. PR assignment to `fyoz` was verified.
 - On the opening revision, the [conversion contract preflight](https://github.com/TryUniCAD/Kit/actions/runs/52344261612/job/161895283756) and [collection](https://github.com/TryUniCAD/Kit/actions/runs/52344261612/job/161895283741) passed. [Python steering](https://github.com/TryUniCAD/Kit/actions/runs/52344261725/job/161895192511) required splitting the edit test. The next revision separates source preparation and retains all assertions. The native compatibility suite is a candidate gate.
 - [Revision 74708b418b](https://github.com/TryUniCAD/Kit/commit/74708b418ba85f71cebe0ee3bef00731add7a278) passed [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52347364964/job/161905851233) and [scoped review](https://github.com/TryUniCAD/Kit/pull/940#pullrequestreview-6533956485). Source inspection then found ambiguous JSON records and missing Windows process selection. Follow-up verification covers complete wire preservation, receipt ambiguity and both CLI legs through the existing Windows platform roster. Remote source audit, merge-group execution and native acceptance are distinct.
 - The work depends on the [cold readback guard](../Changes/Commands/Parts/SolidworksColdReadParity.md), the existing measured writer and exact source and destination receipts. It needs no new schedule, native host or controller lease.
 - The exit requires process evidence for strict part import, archive-free JSON, independent reconstruction after source removal, exact measured output and refusal without destination changes. Capture, decoding, semantics, writing and native acceptance across the catalogue remain open.
-- [Project synchronization](https://github.com/orgs/TryUniCAD/projects/1) is blocked on the missing `project` permission. No remote project update succeeded. Live claim verification, Status, Assignees, Agent, Runner, branch, delivery and evidence updates and readback are pending. No existing catalogue scope or native resource is claimed.
+- [PR #940](https://github.com/TryUniCAD/Kit/pull/940) merged at [d8feb8edf3](https://github.com/TryUniCAD/Kit/commit/d8feb8edf3b923258895c010bc3280dd974adf25). The [project](https://github.com/orgs/TryUniCAD/projects/1) records the CLI task in Verification, assigned to `fyoz`. Catalogue and native qualification remain open.
 
 ## B11-FirstUseGuides: installation and recovery guidance
 
@@ -892,6 +892,35 @@ Delivery: [PR #377](https://github.com/TryUniCAD/Kit/pull/377).
 See the [first-use change entry](https://github.com/TryUniCAD/Kit/blob/8c2a2affc/Documentation/Changes/Guides/FirstUseWorkflow.md) on that delivery branch.
 Exit: source-backed corrections, link/render evidence where available, current-head CI and configured approval.
 Representative-user evaluation and the broader B11 exit remain open.
+
+## B11-FirstUseVerification
+
+Task `B11-FirstUseVerification` is checking. The owner is `jdharcourt` on `feat/b11-installed-first-use-20261228-68d13714`.
+The runner is OpenAI, T3 Code Codex session `mcp:launch:1ddfb731f2ae46910f9258eab89c926ea592adf17fca0e38ef78a407bf1623ea`.
+The installed package check depends on [PR #377](https://github.com/TryUniCAD/Kit/pull/377), merged at `18b41b98c96fd123a11d1ae0d1cda29b9d9746ed`, and the existing SDK and CLI.
+On 2026-12-28, the 145 open PRs showed no competing first-use check against main `7034e58a5500b78d31d88c7cb1ba30f018397d9e`.
+The user authorized this unscheduled child on 2026-12-28. It needs no native resource.
+[PR #951](https://github.com/TryUniCAD/Kit/pull/951) opened from [2b9b026d9b](https://github.com/TryUniCAD/Kit/commit/2b9b026d9b46656a8a868102941f3a82f9afcc54) against that main revision.
+
+The exit requires the installed public import, console command, Kit JSON operation and independent readback outside the checkout.
+At `2b9b026d9b46656a8a868102941f3a82f9afcc54`, 11 focused checks passed on each of Python 3.11.15 and 3.14.6 on macOS.
+The [verification record](../Changes/Guides/InstalledFirstUse.md) covers the guide corrections and the 25 mm length read back through the installed SDK and CLI.
+[PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52371884139/job/161989922203) and the [scoped review](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6535627184) passed on that opening revision.
+Later revisions require fresh CI and review. Merge-group acceptance is separate.
+Representative-user, narrow-view and accessibility evaluation remain open. No native CAD acceptance is claimed.
+The queue repair integrated [main at ee8f304e29](https://github.com/TryUniCAD/Kit/commit/ee8f304e29e6ce2247515595f522b4470f054c26) and regenerated the planning views.
+At `bc5ffcccd02b5f73601d262998d6f1fb9446ed3d`, all 11 focused checks passed again on each interpreter, alongside [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52378681902/job/162013242706) and [scoped approval](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6536078293).
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) readback at 2026-12-28T22:19:16Z confirmed In Progress, assignee `jdharcourt`, the session and runner above, delivery and queue evidence.
+Two candidates stalled while fetching NLTK and another timed out during repository checkout.
+The [dependency repair](../Changes/Ci/Dependencies/PinnedNltkArchive.md) at `13ac7f68fe42fbb0c95c706994dd21a4f3d19f0c` passed all 11 checks on both Python versions, [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52460986635/job/162289554430) and [scoped review](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6540778617).
+The [project readback](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) at 2026-12-29T06:06:35Z recorded the matching candidate `6a728aec87`.
+[Linux shard 7](https://github.com/TryUniCAD/Kit/actions/runs/52461508298/job/162291872516) passed `CheckFirstUse` on that candidate in 10.936 seconds. The [report](https://github.com/TryUniCAD/Kit/actions/runs/52461508298/artifacts/18119408175) has SHA-256 `28f54d83a71fd23abfb817825caafa3eaf43bfd6df66bcd932998aa26b48356a`.
+[Shard 12](https://github.com/TryUniCAD/Kit/actions/runs/52461508298/job/162291872490) timed out during checkout before environment setup, repeating the earlier checkout failure on shard 14.
+The [checkout retry](../Changes/Ci/Testing/ShardCheckoutRetry.md) at `bafad4f74ef4f78956a3188e0bf88e1811b7c584` passed [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52613036172/job/162807952978) and [scoped review](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6551392256).
+All 44 Linux shards checked out candidate `a46578e443` on their first attempt. [Shard 22](https://github.com/TryUniCAD/Kit/actions/runs/52614804994/job/162814897584) passed `CheckFirstUse` in 18.353 seconds. Its [report](https://github.com/TryUniCAD/Kit/actions/runs/52614804994/artifacts/18185535160) has SHA-256 `5f13447efe9b6f865b5ec605a8ad01f38552af87ab9df4a34d90f9cbbdee4bf8`.
+[Shard 20](https://github.com/TryUniCAD/Kit/actions/runs/52614804994/job/162814897338) failed during advice waiter cleanup. The [cleanup repair](../Changes/Research/Advice/AdvicePollCleanup.md) at `6cf202fa557ae1d4841290712f4ce0477397fdd2` passed all 12 focused checks on each interpreter.
+The [path check](https://github.com/TryUniCAD/Kit/actions/runs/52619071143/job/162828614523) passed at `5eca3c939f` after the note moved to the runtime folder.
+The [review](https://github.com/TryUniCAD/Kit/actions/runs/52619180542/job/162829200367) stopped when [#960 merged](https://github.com/TryUniCAD/Kit/commit/6368fb8249b00bf30d5e8324dbed0e0de24b6351). The integrated revision needs fresh review, PR checks and merge-group acceptance.
 
 ## A08h-FusionUnequalAxis20261127 research evidence
 

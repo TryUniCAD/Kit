@@ -1958,6 +1958,9 @@ Stephen316 retains the original research scopes.
 The repair depends on the existing supervisor and controller. It needs no native host.
 The [repair](https://github.com/TryUniCAD/Kit/commit/49733a4f697c0973b2bf5abef95557343f1b6c53) passed 12 offline process checks, including positive cross-process SDK overlap with matching serial hashes and clean receipts.
 The [startup experiment](../../Changes/Research/Supervisor/DecoderOperations/ParallelRescanStartup.md) records both the failure and the repaired execution.
+The [documented repair](https://github.com/TryUniCAD/Kit/commit/afeaa7c1cb73cb4487d724ec1c0bb20a7d89a603) passed 27 process and planning checks without reuse. All four SDK pairs overlapped and all eight serial hashes matched.
+The integration base is [the accepted #951 revision](https://github.com/TryUniCAD/Kit/commit/94d88da8335b1183b82334c01ce1ef45e070ba42). Its [queue run](https://github.com/TryUniCAD/Kit/actions/runs/52622042615) passed.
+The [installed first-use check](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) is complete for the local wheel and Kit JSON readback. The B11 parent still requires representative-user, narrow-view and accessibility evaluations.
 Fresh CI, configured review and merge-group acceptance remain required.
 
 Delivery: [PR #612](https://github.com/TryUniCAD/Kit/pull/612). Original [PR #537](https://github.com/TryUniCAD/Kit/pull/537), implementation `72b1ec4` based on upstream `218701b09`, is closed unmerged as superseded; its exact tip and historical evidence are retained. The source branch remains intact. Configured approval and native merge-group acceptance remain required.

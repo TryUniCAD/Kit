@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-28",
-  "MainRevision": "d8feb8edf3b923258895c010bc3280dd974adf25",
+  "MainRevision": "ee8f304e29e6ce2247515595f522b4470f054c26",
   "ScopeLinks": [
     {
       "ScopeId": "sw:family:document:part-document",
@@ -1315,8 +1315,9 @@
       "RemainingParentRequirements": "Verify source and edit round trips on the Windows roster. Catalogue and vendor qualification remain open.",
       "OpeningBase": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
       "ExternalResource": "Offline only, no native lease",
-      "Blocker": "Missing project permission blocks live ownership verification, status, assignments and delivery synchronization. No project update succeeded.",
-      "SourceDependencies": "B10 CLI, existing measured cold part writer, qualified controls and exact receipts"
+      "SourceDependencies": "B10 CLI, existing measured cold part writer, qualified controls and exact receipts",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV8ZVw",
+      "MergeRevision": "d8feb8edf3b923258895c010bc3280dd974adf25"
     },
     {
       "Id": "AccountReviewerFailureCategories",
@@ -3033,11 +3034,11 @@
       "Branch": "t3/readme-progress-banner",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhP2ZVE",
       "Exit": "Project backed cyan progress images and concise accurate README with valid guide links; refresh independently of README commits; process checks and current revision review",
-      "Blocker": "Initial review dispatch returned HTTP 422 while Actions was disabled; current-head review and PROGRESS_PROJECT_TOKEN configuration remain unverified; initial live images published and hash verified",
+      "Blocker": "The scheduled refresh on 2026-12-28 failed without PROGRESS_PROJECT_TOKEN. See run 52294051773.",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/611",
       "SupersededPR": "https://github.com/TryUniCAD/Kit/pull/607",
       "Evidence": "Documentation/Changes/Planning/ReadmeLiveProgress.md",
-      "Details": "PR #607 classification repair requires explicit feature progress; six generator and publisher process scenarios passed locally. Current-head CI and review, the project credential, and a live refresh remain outstanding."
+      "Details": "PR #611 merged at 252021fb29b19f36dd1c1ba315269c9d6677cae3. ReadmeProgressRefresh tracks the manual export separately."
     },
     {
       "Id": "PolicySentryStdlibBackport",
@@ -3187,6 +3188,59 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
     },
     {
+      "Id": "ReadmeProgressRefresh",
+      "Name": "Report measured reader progress and reconcile recent project deliveries",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root 01a2be53-a5c2-7890-bf44-53c5973c621b gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Area": "Project",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Planning/ReadmeCorpusEvidence.md",
+      "Branch": "fix/readme-progress-20261228-ee8f304",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV8WeI",
+      "SourceDependencies": "Pinned corpus, discovery controls, recorded native checks, project access and the classifier in #611. No native resource.",
+      "Exit": "Compare reader outcomes on identical inputs, separate recorded writer checks from feature completion and reconcile project deliveries.",
+      "Evidence": "https://github.com/TryUniCAD/Kit/tree/a9f7b9fb1968415ed1bb8872f735cc4a94c55079",
+      "Verification": "576a15f4730c3205636dbb505d6d1747455a7f17 replayed 778 files and 18 separate controls. All four public files matched the 2026-12-28 20:44 UTC export. The scheduled job still needs its own credential.",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/960",
+      "AcceptedRevision": "6368fb8249b00bf30d5e8324dbed0e0de24b6351",
+      "OpeningHead": "06c95140ea178be8abaa1c171a46ff3554458673",
+      "OpeningBase": "ee8f304e29e6ce2247515595f522b4470f054c26"
+    },
+    {
+      "Id": "B11-FirstUseVerification",
+      "Name": "Verify first use of the installed Kit package",
+      "ParentTask": "B11",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Runner": "OpenAI",
+      "Agent": "T3 Code Codex mcp:launch:1ddfb731f2ae46910f9258eab89c926ea592adf17fca0e38ef78a407bf1623ea",
+      "Area": "Project",
+      "Branch": "feat/b11-installed-first-use-20261228-68d13714",
+      "Source": "Documentation/Maintenance/ConversionBacklog.md#b11-firstuseverification",
+      "Dependencies": [],
+      "SourceDependencies": "Merged #377 and current public SDK and CLI",
+      "Exit": "Installed public import, console command and Kit JSON readback outside the checkout with revision evidence",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/951",
+      "OpeningHead": "2b9b026d9b46656a8a868102941f3a82f9afcc54",
+      "OpeningBase": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+      "TestedRevision": "6cf202fa557ae1d4841290712f4ce0477397fdd2",
+      "Evidence": "Documentation/Changes/Guides/InstalledFirstUse.md#verification",
+      "CiEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52613036172/job/162807952978",
+      "ReviewedRevision": "bafad4f74ef4f78956a3188e0bf88e1811b7c584",
+      "ReviewEvidence": "https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6551392256",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV80gI",
+      "SetupEvidence": "Documentation/Changes/Ci/Dependencies/PinnedNltkArchive.md#verification",
+      "CheckoutEvidence": "Documentation/Changes/Ci/Testing/ShardCheckoutRetry.md#verification",
+      "CleanupEvidence": "Documentation/Changes/Research/Advice/AdvicePollCleanup.md#verification",
+      "RemainingParentRequirements": "Representative-user, narrow-view and accessibility evaluation remain open.",
+      "DeliveryAssignee": "jdharcourt",
+      "Blocker": "Review stopped when #960 merged. Verify the integrated repair with fresh review, CI and merge-group acceptance.",
+      "IntegrationBase": "6368fb8249b00bf30d5e8324dbed0e0de24b6351",
+      "MergeAgent": "T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47"
+    },
+    {
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/626",
       "Id": "A08c-CutEmptyProps",
       "Name": "Check empty property owners on centered cuts",
@@ -3252,7 +3306,7 @@
       "Exit": "Process CLI and public SDK equality evidence on the upstream port plus current-head CI and configured review; native acceptance remains unclaimed",
       "Blocker": "The first #612 candidate failed the parallel process check. The repair needs fresh CI, configured review and merge-group acceptance. Native qualification remains open.",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV84PU",
-      "IntegrationBase": "ee8f304e29e6ce2247515595f522b4470f054c26",
+      "IntegrationBase": "94d88da8335b1183b82334c01ce1ef45e070ba42",
       "MergeAgent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e"
     },
     {

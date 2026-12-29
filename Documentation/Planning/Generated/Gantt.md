@@ -254,6 +254,8 @@ flowchart LR
   CadHoleStrict20261205["CadHoleStrict20261205: Fusion blind hole"]
   CadCampaignCompletion20261205 --> CadHoleStrict20261205
   CadOffsetFaceStrict20261205 --> CadHoleStrict20261205
+  ReadmeProgressRefresh["ReadmeProgressRefresh: Report measured reader progress and reconcile recent project deliveries"]
+  B11-FirstUseVerification["B11-FirstUseVerification: Verify first use of the installed Kit package"]
   A08c-CutEmptyProps["A08c-CutEmptyProps: Check empty property owners on centered cuts"]
   B04-SW2026-SKETCH-PROPS --> A08c-CutEmptyProps
   B04-SW2026-SKETCH-PROPS["B04-SW2026-SKETCH-PROPS: Qualify absent cut list property ownership"]
