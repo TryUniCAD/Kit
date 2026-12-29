@@ -18,21 +18,30 @@ KCutFeature = "family:extrude:cut-extrude"
 
 
 # process boundaries cover the actual controller and feature command entry points
-def RunAutomation(Script: str, *Arguments: str | Path, Expected: int = 0) -> str:
+def RunAutomation(
+    Script: str,
+    *Arguments: str | Path,
+    Expected: int = 0,
+    BatchInput: str | None = None,
+) -> str:
     Result = subprocess.run(
         [
             sys.executable,
+            *(["-I"] if BatchInput is not None else []),
             "-B",
             str(KRepoRoot / "re/automation" / Script),
             *map(str, Arguments),
         ],
         cwd=KRepoRoot,
+        input=BatchInput,
         capture_output=True,
         text=True,
         check=False,
         timeout=150,
     )
     assert Result.returncode == Expected, Result.stderr
+    if BatchInput is not None and Expected != 0:
+        assert not Result.stdout
     return Result.stdout if Expected == 0 else Result.stderr
 
 

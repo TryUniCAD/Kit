@@ -18,5 +18,6 @@ still require independent evidence.
 
 The diff passed whitespace checks. The process case in
 `IndependentRuleTests.py` exercises missing, partial and substituted inputs
-and a matching SQLite ledger with an unsealed report. It awaits queue
-execution. No native capture or successful field qualification is claimed.
+and a matching SQLite ledger with an unsealed report. Both the single
+source command and a two-source batch must fail before cache creation.
+The batch must also leave standard output empty. Queue execution is pending. No native capture or successful field qualification is claimed.

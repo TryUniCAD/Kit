@@ -212,5 +212,18 @@ def CheckBatchPins(TmpPath: FilePath) -> None:
             Expected=1,
         )
         assert Reason in ErrorText
+        Sources = [
+            [str(TmpPath / "Unavailable.SLDPRT"), Archive],
+            [str(TmpPath / "Second.SLDPRT"), "c" * 64],
+        ]
+        ErrorText = RunAutomation(
+            "InferenceGrid/Authoring/Independent/LearnWorking.py",
+            "--batch",
+            Expected=1,
+            BatchInput=EncodeJson(
+                [Settings | Options, Sources, str(TmpPath / "Rules")]
+            ),
+        )
+        assert Reason in ErrorText
         assert not (TmpPath / "Rules").exists()
         assert not (TmpPath / "Projection.json").exists()
