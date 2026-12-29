@@ -187,20 +187,20 @@ def CheckBatchPins(TmpPath: FilePath) -> None:
         "validation": str(Evidence),
         "validation_sha256": HashBytes(Evidence.read_bytes()).hexdigest(),
     }
-    Pins = {
+    ScalarPins = {
         "scalar_store": str(History),
         "scalar_store_sha256": StorePin,
         "scalar_seal": str(SealPath),
         "scalar_seal_sha256": SealPin,
     }
     for Options, Reason in (
-        ({}, "matching scalar exclusions required"),
+        (dict[str, str](), "matching scalar exclusions required"),
         ({"scalar_store": str(History)}, "provide both scalar files"),
         (
-            Pins | {"scalar_seal_sha256": "b" * 64},
+            ScalarPins | {"scalar_seal_sha256": "b" * 64},
             "matching scalar exclusions required",
         ),
-        (Pins, "unsealed validation report"),
+        (ScalarPins, "unsealed validation report"),
     ):
         ErrorText = RunAutomation(
             "InferenceGrid/Authoring/Independent/LearnWorking.py",
