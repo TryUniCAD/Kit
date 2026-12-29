@@ -124,6 +124,11 @@ def native_source_evidence(document, bound):
             )
             if key in observed
         },
+        **(
+            {"owner_readback": observed["owner_readback"]}
+            if "owner_readback" in observed
+            else {}
+        ),
         "mass_geometry_comparison": "unavailable_design_only_reader",
         "complete_inventory_comparison": "not_established",
     }

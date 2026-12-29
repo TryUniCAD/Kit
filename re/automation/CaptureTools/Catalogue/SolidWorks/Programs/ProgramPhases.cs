@@ -100,7 +100,9 @@ public sealed partial class SolidWorksCapture
         MarkStage("baseline_reopen");
         var Document=OpenSaved(Baseline,BaselinePin,out Status,out Opened);
         try {
-            Observed["fresh_reopen"]=Row("open_status",Status,"measurements",ProgramMeasure(Document,"as opened",Program));
+            var AsOpened=ProgramMeasure(Document,"as opened",Program);
+            RecordFlatPatternOwners(Recipe,Document,AsOpened);
+            Observed["fresh_reopen"]=Row("open_status",Status,"measurements",AsOpened);
             Rebuild(Document);
             Observed["unchanged_rebuild"]=ProgramMeasure(Document,"unchanged rebuild",Program);
             Saves.Add(Save(Document,DocumentChild(DirectoryName,Filename(Recipe,"baseline-b")),true));
@@ -150,6 +152,7 @@ public sealed partial class SolidWorksCapture
             try {
                 Rebuild(Document);
                 var Reading=ProgramMeasure(Document,"reopened and rebuilt",Programs[FileName]);
+                RecordFlatPatternOwners(Recipe,Document,Reading);
                 Reading["open_status"]=Status;
                 Reopened[FileName]=Reading;
             } finally { CloseSaved(Document,SavedPath,Opened,SavedPin); }

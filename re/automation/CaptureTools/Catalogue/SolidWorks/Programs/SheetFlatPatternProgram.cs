@@ -64,6 +64,52 @@ public sealed partial class SolidWorksCapture
             Check(Sketches[0].Visible==2,"Show native bend-line sketch");
         }
     }
+    void RecordFlatPatternOwners(string Recipe,IModelDoc2 Document,Dictionary<string,object> Reading)
+    {
+        if(Recipe!="sm-flat-pattern") return;
+        var Active=Document.IGetActiveConfiguration();
+        string Configuration=TextValue(Reading,"configuration");
+        Check(Active!=null && !String.IsNullOrWhiteSpace(Configuration) && Active.Name==Configuration,
+            "Flat pattern configuration changed during readback");
+        var Seen=new Dictionary<Tuple<string,string>,IFeature>();
+        for(var Root=(IFeature)Document.FirstFeature(); Root!=null; Root=(IFeature)Root.GetNextFeature())
+            CollectFlatPatternOwners(Root,Seen);
+        var Sheet=FlatPatternOwner(Seen.Values,"SheetMetal",TextValue(MapValue(Reading["sheet"]),"parameter_owner"));
+        var Flat=FlatPatternOwner(Seen.Values,"FlatPattern","FlatPatternFeature");
+        Check(Sheet.Name!=Flat.Name && Sheet.Name!="RecipeFeature","Flat pattern owner names conflict");
+        int SheetId=Sheet.GetID();
+        int FlatId=Flat.GetID();
+        Check(SheetId>0 && FlatId>0 && SheetId!=FlatId,"Unusable flat pattern owner IDs");
+        Reading.Add("owner_readback",Row("namespace","SolidWorks.Interop.sldworks.IFeature.GetID",
+            "configuration",Configuration,"owners",new[]{
+                FlatPatternOwnerRow("sheet_metal",Sheet,SheetId),
+                FlatPatternOwnerRow("flat_pattern",Flat,FlatId)}));
+    }
+    void CollectFlatPatternOwners(IFeature Feature,Dictionary<Tuple<string,string>,IFeature> Seen)
+    {
+        var Key=Tuple.Create(Feature.Name,Feature.GetTypeName2());
+        IFeature Previous;
+        if(Seen.TryGetValue(Key,out Previous)) {
+            Check(app.IsSame(Previous,Feature)==(int)SolidWorks.Interop.swconst.swObjectEquality.swObjectSame,
+                "Ambiguous reopened feature "+Key);
+            return;
+        }
+        Seen.Add(Key,Feature);
+        for(var Child=(IFeature)Feature.GetFirstSubFeature(); Child!=null; Child=(IFeature)Child.GetNextSubFeature())
+            CollectFlatPatternOwners(Child,Seen);
+    }
+    static IFeature FlatPatternOwner(IEnumerable<IFeature> FeaturesRead,string TypeName,string Name)
+    {
+        var Matches=FeaturesRead.Where(Feature=>Feature.GetTypeName2()==TypeName).ToArray();
+        Check(Matches.Length==1 && !String.IsNullOrWhiteSpace(Name) && Matches[0].Name==Name
+            && !Matches[0].IsSuppressed(),"Missing, ambiguous or inactive reopened "+TypeName+" owner");
+        return Matches[0];
+    }
+    static Dictionary<string,object> FlatPatternOwnerRow(string Role,IFeature Feature,int Id)
+    {
+        return Row("role",Role,"name",Feature.Name,"type",Feature.GetTypeName2(),"feature_id",Id,
+            "parents",Array(Feature.GetParents()).Cast<IFeature>().Select(Parent=>Parent.Name).ToArray());
+    }
     Dictionary<string,object> SheetFlatPatternMeasure(IModelDoc2 Document,string Label)
     {
         var Reading=SheetEdgeFlangeMeasure(Document,Label); var Tree=Features(Document);
