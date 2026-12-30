@@ -1,32 +1,17 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-30",
-  "MainRevision": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+  "MainRevision": "f0e7479d621729df973d5152a059d78681606342",
   "ScopeLinks": [
-    {
-      "ScopeId": "fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8",
-      "TaskId": "B08-FusionActExtent",
-      "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
-      "Stages": {
-        "decode": {
-          "Status": "checking",
-          "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
-          "Revision": "49eba9f13ae63234da9f811e6c272968afd9e4fa"
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
-      "TaskId": "B08-FusionActExtent",
-      "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
-      "Stages": {
-        "decode": {
-          "Status": "checking",
-          "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
-          "Revision": "49eba9f13ae63234da9f811e6c272968afd9e4fa"
-        }
-      }
-    },
+    {"ScopeId":"fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:7B6C3C2D-4096-4E6D-B225-699E8C2D9355","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:7A6A3D31-BE74-4E19-9115-20642944C2E4","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:D4CBC599-0FFB-4D32-BF14-A7F0AFA25013","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:4C835764-5BAB-4421-B5D2-06015BEF6EB2","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:D572415C-6C2C-460B-8C84-265C52D89EDF","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8","TaskId":"B08-FusionActExtent","Boundary":"Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.","Stages":{"decode":{"Status":"checking","Evidence":"re/Fusion/ActExtent/Evidence/Verification.json","Revision":"49eba9f13ae63234da9f811e6c272968afd9e4fa"}}},
+    {"ScopeId":"fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073","TaskId":"B08-FusionActExtent","Boundary":"Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.","Stages":{"decode":{"Status":"checking","Evidence":"re/Fusion/ActExtent/Evidence/Verification.json","Revision":"49eba9f13ae63234da9f811e6c272968afd9e4fa"}}},
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B10-MeasuredPartJson",
@@ -3442,6 +3427,7 @@
       "AcceptedRevision": "15119cb50c03ad31915fe803594a045e0974f023",
       "QueueEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162913065796"
     },
+    {"Id":"B08-FusionActMirror","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/969","Name":"Fusion ACT storage and historical mirror fields","Status":"checking","Owner":"jdharcourt","Agent":"T3 Code Codex /root 01a2c845-cc3e-7601-86b9-65044380265f","Runner":"OpenAI","Area":"Research","Source":"re/Fusion/ActMirror/Register.json","Dependencies":["B08","B08-FusionActExtent","CadMirrorStrict20261205"],"Branch":"feat/b08-fusion-mirror-20261230-207bb5","Evidence":"re/Fusion/ActMirror/Evidence/Report.json","TestedRevision":"3b4ffe33e6e7ef702d615deecbc49dfb51eb8fd1","Exit":"Verify ACT boundaries, record owners and five older layouts offline."},
     {
       "Id": "B08-FusionActExtent",
       "Name": "Fusion ACT typed and retained byte extents",

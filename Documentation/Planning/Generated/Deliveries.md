@@ -372,11 +372,12 @@ Observed 2026-12-30; contacts are PR authors, not inferred owners. Refresh live 
 | [#559](https://github.com/TryUniCAD/Kit/pull/559) | feat(research): retain solidworks startup diagnostics | Stephen316 | codex/solidworks-startup-observability → main |
 | [#560](https://github.com/TryUniCAD/Kit/pull/560) | fix(solidworks): admit structurally empty property owners | Stephen316 | codex/solidworks-empty-property-owner → main |
 | [#605](https://github.com/TryUniCAD/Kit/pull/605) | docs(re): map the default timeline records behind the unresolved decode gap | Stephen316 | codex/default-timeline-records → main |
-| [#961](https://github.com/TryUniCAD/Kit/pull/961) | feat: bind scalar save exclusions to independent verification | Stephen316 | codex/exclude-scalar-saves → codex/compare-scalar-training (stack parent #952) |
-| [#962](https://github.com/TryUniCAD/Kit/pull/962) | Chore - Compress planner research snapshot | Stephen316 | chore/compress-planner-snapshot-main → main |
-| [#963](https://github.com/TryUniCAD/Kit/pull/963) | fix: carry frozen scalar history through automatic batch replay | Stephen316 | codex/guard-batch-history → codex/exclude-scalar-saves (stack parent #961) |
-| [#964](https://github.com/TryUniCAD/Kit/pull/964) | fix: reject changed training before cohort preparation | Stephen316 | codex/check-cohort-history → codex/exclude-scalar-saves (stack parent #961) |
-| [#965](https://github.com/TryUniCAD/Kit/pull/965) | research: verify six-role synthetic packing against stock accounting | Stephen316 | codex/verify-stock-packing → main |
-| [#966](https://github.com/TryUniCAD/Kit/pull/966) | fix(solidworks): bind inherited environment names to configuration spans | Stephen316 | t3/bind-inherited-environment → main |
-| [#967](https://github.com/TryUniCAD/Kit/pull/967) | Retain reopened sheet-metal and flat-pattern owner IDs in diagnostic exports | Stephen316 | codex/flat-pattern-owner-export → codex/retain-decision-worker-inputs (stack parent #929) |
 | [#968](https://github.com/TryUniCAD/Kit/pull/968) | docs: define supported vendor versions and file types for B01 | jdharcourt | feat/b01-version-scope-207bb54 → main |
+| [#965](https://github.com/TryUniCAD/Kit/pull/965) | research: verify six-role synthetic packing against stock accounting | Stephen316 | codex/verify-stock-packing → main |
+| [#963](https://github.com/TryUniCAD/Kit/pull/963) | fix: carry frozen scalar history through automatic batch replay | Stephen316 | codex/guard-batch-history → codex/exclude-scalar-saves (stack parent #961) |
+| [#967](https://github.com/TryUniCAD/Kit/pull/967) | Retain reopened sheet-metal and flat-pattern owner IDs in diagnostic exports | Stephen316 | codex/flat-pattern-owner-export → codex/retain-decision-worker-inputs (stack parent #929) |
+| [#966](https://github.com/TryUniCAD/Kit/pull/966) | fix(solidworks): bind inherited environment names to configuration spans | Stephen316 | t3/bind-inherited-environment → main |
+| [#964](https://github.com/TryUniCAD/Kit/pull/964) | fix: reject changed training before cohort preparation | Stephen316 | codex/check-cohort-history → codex/exclude-scalar-saves (stack parent #961) |
+| [#962](https://github.com/TryUniCAD/Kit/pull/962) | Chore - Compress planner research snapshot | Stephen316 | chore/compress-planner-snapshot-main → main |
+| [#961](https://github.com/TryUniCAD/Kit/pull/961) | feat: bind scalar save exclusions to independent verification | Stephen316 | codex/exclude-scalar-saves → codex/compare-scalar-training (stack parent #952) |
+| [#969](https://github.com/TryUniCAD/Kit/pull/969) | Trace Fusion ACT storage and validate historical mirror layouts | jdharcourt | feat/b08-fusion-mirror-20261230-207bb5 → main |

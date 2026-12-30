@@ -1116,10 +1116,20 @@ Strict refusals and native acceptance requirements remain in effect.
 
 Task B01 is complete for the version and file type definition. The owner is `jdharcourt` on `feat/b01-version-scope-207bb54` from main `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`.
 OpenAI runs `T3 Code Codex 01a2c845-2552-7c10-9c29-ae369baeaa69`. The 2026-12-30 request needs no dated window or native resource.
-[PR #968](https://github.com/TryUniCAD/Kit/pull/968) targets main. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=320614759) tracks B01.
+[PR #968](https://github.com/TryUniCAD/Kit/pull/968) merged into main at [`f0e7479d6`](https://github.com/TryUniCAD/Kit/commit/f0e7479d621729df973d5152a059d78681606342). The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=320614759) tracks B01.
 The baseline depends on merged #375 and #949, the production contracts and the current delivery inventory.
 The [version table](https://github.com/TryUniCAD/Kit/blob/57fb5bfacfe0bd1b2afde03eaeeb7d49afc385a1/Documentation/Reference/Operations/SupportMatrix.md#vendor-versions-and-file-types) at `57fb5bfacfe0bd1b2afde03eaeeb7d49afc385a1` covers all nine families, registered extensions and feature limits.
 The rendered matrix agrees with the SDK inventory on 56 unsupported routes. The other cells record 22 unverified routes, two bounded reconstructions and one neutral contract.
 The unchanged main generator reproduced all 19 planning views byte for byte on main and the opening revision.
 The [change entry](../Changes/Planning/VendorVersionScope.md) identifies the evidence and gaps.
 This exit covers the definition only. PR approval and queue acceptance remain separate. B09 retains adapter work and B12 retains native acceptance.
+
+## Fusion ACT storage and historical mirror fields
+
+The [B08-FusionActMirror register](../../re/Fusion/ActMirror/Register.json) assigns the offline investigation to jdharcourt in [PR #969](https://github.com/TryUniCAD/Kit/pull/969).
+The work uses the merged ACT comparison and mirror reader. It reserves no native host.
+[PR #515](https://github.com/TryUniCAD/Kit/pull/515) merged at [`1abb72017c`](https://github.com/TryUniCAD/Kit/commit/1abb72017cf192a5ce3bd1f97e6e63176e158bc9).
+At `3b4ffe33e6e7ef702d615deecbc49dfb51eb8fd1`, two [offline runs](../Changes/Fusion/Records/FusionActMirror.md) agreed on 140 archives.
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363248333) tracks ten resolved record owners and five historical layouts.
+The strict gate remains unchanged. Native host timeouts prevent new checks of the four edited saves.
+The residual values and general migration rules remain open.
