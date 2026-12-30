@@ -16,13 +16,14 @@ from tests.Convert.Api.SupportOwner.SupportFixture import (
 from tests.Convert.Api.SupportOwner.SupportVariants import ForgedSketches
 
 
-# the public sdk must independently qualify the support edge before reaching the part properties refusal
+# the public sdk must independently qualify the support edge before reaching the native feature refusal
 def CheckSdkSupport(Directory: FilePath) -> None:
     Target, Companion = PrepareTarget(Directory)
     Original = KSource.read_bytes()
     Document = OpenDocument(Original, source_format="solidworks.sldprt", strict=True)
+    assert Document.configurations[0].attributes["custom_properties"] == {}
     with RaisesError(
-        ValueError, match="SOLIDWORKS part text properties are unavailable for writing"
+        ValueError, match="native-only feature definitions cannot be exported"
     ):
         _ = ConvertFile(
             KSource,
@@ -34,7 +35,7 @@ def CheckSdkSupport(Directory: FilePath) -> None:
         )
     CheckTarget(Target, Companion)
     with RaisesError(
-        ValueError, match="SOLIDWORKS part text properties are unavailable for writing"
+        ValueError, match="native-only feature definitions cannot be exported"
     ):
         _ = WriteDocument(
             Document,

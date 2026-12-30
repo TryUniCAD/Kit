@@ -27,6 +27,20 @@ def IsCircleOnly(Document: CadDocument, Model: NativeModel, Stream: str) -> bool
     return (
         NativeSketch.rectangle is None
         and NativeSketch.native_stream == Stream
-        and len(Profiles) == 1
-        and isinstance(Profiles[0].geometry, CircleGeometry)
+        and (
+            (len(Profiles) == 1 and isinstance(Profiles[0].geometry, CircleGeometry))
+            or (
+                not Profiles
+                and not Neutral.closed_profile_entity_ids
+                and any(
+                    Value.id in Neutral.parameter_ids
+                    and Value.attributes.get("dimension_kind") == "diameter"
+                    for Value in Document.parameters
+                )
+                and any(
+                    isinstance(Value.geometry, CircleGeometry)
+                    for Value in Neutral.entities
+                )
+            )
+        )
     )

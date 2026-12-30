@@ -1,0 +1,201 @@
+{
+  "task": "B08-FusionActExtent",
+  "tested_revision": "49eba9f13ae63234da9f811e6c272968afd9e4fa",
+  "inputs_revision": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+  "frozen_predictions_revision": "4b85529e08ad936a176f443e0b4c75ae21572a5b",
+  "corpus": {
+    "snapshot_sha256": "15447ebe7aacc4934d527f5e068ba477a303aa59b3ccebf1edac1c06ee8a88c6",
+    "independent_check": {
+      "native_by_format": {
+        "f3d": 2630,
+        "f3z": 2,
+        "sldasm": 6,
+        "sldprt": 358
+      },
+      "evidence_files": 431,
+      "qualified_pairs": 0,
+      "native_acceptance": "not_established"
+    },
+    "exact_selected_rows": 37,
+    "manifest_sha256": "b16d877a0e97695518e856a4ef051b164fbf7712d2084c89b99a871f40a421cd"
+  },
+  "act": {
+    "fresh_processes": 2,
+    "reports_traces_and_receipts_byte_identical": true,
+    "receipt_sha256": "3358e80dff9e9247024adeb463b8c1c92f0f4464e8d22ca6a13724ef53ce6144",
+    "totals": {
+      "archives": 37,
+      "archives_with_residual": 6,
+      "bulk_bytes": 154944,
+      "comparisons": 24,
+      "graph_contradictions_refused": 72,
+      "guarded": 21,
+      "independently_counted_revision_maps": 183,
+      "prediction_matches": 21,
+      "record_owner_closed_both": 17,
+      "record_owner_refusals": 10,
+      "records": 445,
+      "reserved_matches": 6,
+      "residual_bytes": 12,
+      "same_body_verified": 16,
+      "typed_bytes": 154932
+    }
+  },
+  "strict_cli": {
+    "fresh_processes": 2,
+    "exit_codes": [
+      3,
+      3
+    ],
+    "summary_documents_and_receipts_byte_identical": true,
+    "summary_sha256": "9863e629f46578ae2a39c52ba1c4fc6c7a2d0dd9a8349595acd38d1f20103880",
+    "counts": {
+      "assets": 37,
+      "decoded": 16,
+      "partial": 0,
+      "reader_error": 0,
+      "rejected": 21,
+      "strict": 16
+    },
+    "allow_partial": false,
+    "rejected_by_reason": {
+      "Native Fusion projection requires a sketch followed by one extrusion": [
+        "pattern-circular",
+        "pattern-circular/count",
+        "UnequalAxis/baseline",
+        "UnequalAxis/edit_first",
+        "UnequalAxis/edit_second",
+        "UnequalAxis/restored",
+        "DraftV6",
+        "DraftV6/saved",
+        "StripRectangle",
+        "StripRectangle/saved"
+      ],
+      "Native Scale strict projection retains unqualified bulk stream slack": [
+        "scale-body/scale_factor"
+      ],
+      "Unsupported native Fusion DcExtrudeFeature.profileLocaltionType": [
+        "JournalFallback",
+        "JournalFallback/saved"
+      ],
+      "Unknown native Fusion entity class 78B9DEFC-DA1C-4ED0-A395-40890BDAE590 in segment 0, object 254": [
+        "AssemblyIds",
+        "AssemblyIds/saved"
+      ],
+      "Unknown native Fusion entity class 2D6E13A1-BBEF-4FB3-9277-00D99F634136 in segment 0, object 204": [
+        "R4_joint",
+        "R5_saved",
+        "R6_out_of_date",
+        "R7_updated",
+        "S0_inserted",
+        "S1_saved"
+      ]
+    },
+    "decoded": {
+      "scale-body": {
+        "fingerprint": "3aef912471cf30103b08e473b47c223679334aaca47096fce3a9f9f7e30d7e68",
+        "receipt_sha256": "96cb060f17a1ff0a8c5f0217e74ab0bef174db6097bcfb5016790498457b5bc5",
+        "document_sha256": "44b9a295798693169f0d076aea57ddc7afe99398618bc873d0df377154c5fa94"
+      },
+      "Foreign": {
+        "fingerprint": "eff12d92c87757c93a27f33da5dc0efe266aabe205e06c7b32bd961c4145640b",
+        "receipt_sha256": "1d050ff80f90858c21c07a888fc397e387a446ffb896ecdbe47ed2a5680cb0e4",
+        "document_sha256": "3bcbfbcd6991382542ef53b136ffccd6a9dd6476da8dfc919cbf8726144bc205"
+      },
+      "OffsetStart/baseline": {
+        "fingerprint": "f41425c64a551f58338286722dad3594043c3f9e82620c9a0ec46a2408186343",
+        "receipt_sha256": "be7d06cd58e9065afd69bf1d23222e1dd30179bb1d0c6982a5a38a6d1c575557",
+        "document_sha256": "209a77f09edacb33a5f0e320c407c2a377e32de81d7ae57fb24b1feac015d656"
+      },
+      "OffsetStart/edit_first": {
+        "fingerprint": "b47b5e8171a514ff2a5146a955c3a4d99fe842d71f72a6fa8f5c3fcfbd2c4f7a",
+        "receipt_sha256": "54918999df099f3b7da058265299b61e9b25f92a1409d640a3728459450cc480",
+        "document_sha256": "950701a757a732f7ea37636a43945c7a6bbdcd969277d03ecd1e6d6e7dc17c76"
+      },
+      "OffsetStart/edit_second": {
+        "fingerprint": "d75a23c20898662f09b18d2a2ce0d79a6d55ecf82ebb844d97f3e9bcd547fbb5",
+        "receipt_sha256": "39c5a0f7b1a3e1b3d666799bb7d666c429d87366f22f5c84125f8c6c67e6b8cc",
+        "document_sha256": "7910f75f19e05d5bb2ec000fa455d922a95840b171cc848bbb62ffe4486fb93b"
+      },
+      "OffsetStart/edit_offset": {
+        "fingerprint": "80c8eedbce02e180f1c9ff418ce73f2cbfee6efc74aa6204bab2f0197d65f341",
+        "receipt_sha256": "777c904b3c7ee59302cc0d5dc2f7065334ffe26861e7e5b7e1711e418ca30160",
+        "document_sha256": "82940c0a460337c44d825a19e35a36d0f4a6be2f57cb33712d41197be3a4a878"
+      },
+      "OffsetStart/restored": {
+        "fingerprint": "1bd6149497bfebc5ac494299b5e052aeab3588266dd5b89ed7e99b8b293e278f",
+        "receipt_sha256": "b2aecdb291ba3501237e6d1d197609a967c13f540b35bffca673731a60387d0c",
+        "document_sha256": "54f6589bef1780a88d8e60aabf5eb0cc9405d2ba1f7d10b40456327ce54df1d4"
+      },
+      "TwoSidedDraft/baseline": {
+        "fingerprint": "71dc0c36edd254d0c52b60df3b458b8c68bf31edc3b68713d8f83351fe6dec0d",
+        "receipt_sha256": "a149b9be1f15c76b477e13e39ce573b318f731b2e6cd5633f65ed0e7de5d7c48",
+        "document_sha256": "75415613d1e27015a2cd4da3d5e4ba158bddffcbc52b90caec1cf4d9de1e0a7a"
+      },
+      "TwoSidedDraft/edit_first": {
+        "fingerprint": "1c1e2690f56b3c216b3cb5b01911ca9e0a9f1284da9af3dbd3ca60ee5963149a",
+        "receipt_sha256": "c57aa954758f9c02fc9748c95a8aae164f7b61fab890a5841d4d7468b50acb74",
+        "document_sha256": "67ac15e411848eb8c7464bb847707dbd00143174e56e61ef72129996f9efadfb"
+      },
+      "TwoSidedDraft/edit_second": {
+        "fingerprint": "be06619bbd4997a7f3664c4368623de342828ac585e9a4a2c01a2ddb09736072",
+        "receipt_sha256": "28df7e8ec9472d7831d6b247694c4823738160a63b76c8d592859f7a682230b6",
+        "document_sha256": "4fe5b48285e69849ab5587900634af0e46a7c6050fe8783c26f612171038eb53"
+      },
+      "TwoSidedDraft/edit_draft_first": {
+        "fingerprint": "c2c77d09361252b22d83e796a46d3dc7e3fb34edc9f53956a57e650f0d1fb8dc",
+        "receipt_sha256": "f31eb5333fb9a8d9f480dd03437e80e1d40aeebd993fec1600617dbe967bedd3",
+        "document_sha256": "78c40bd00058bdf14d4824ae228dab30d567f6fa34fb7a5b5202ff042109bd54"
+      },
+      "TwoSidedDraft/edit_draft_second": {
+        "fingerprint": "63aafe9b62feee3088b83aac321da0f9ca703ace9860bf30ab0733d73ad94772",
+        "receipt_sha256": "6f54c10e9d4524a533b31c02a2a27d62c8f6be77ef2ff8179de96d33d53dd067",
+        "document_sha256": "b10f012f1136ce5b44fce806e08d401576b42eec8e5dd574d66616305fea37d6"
+      },
+      "TwoSidedDraft/restored": {
+        "fingerprint": "5afc55d2a1320cc50be9d1a3b5bf56b2b847bba28b1c06a5e16d0dbee2180fdc",
+        "receipt_sha256": "2a8291bd75ad622688be1c30a427afae73925fe28d302d6befbb7b63d9dee534",
+        "document_sha256": "b9f6a785cc20854a16b8aa7ceaddcf75e82ba4dba7de6b41104cdfe8cddaae18"
+      },
+      "circle_sketch": {
+        "fingerprint": "6dceb27ea8895705992f8fef8c51a5feb73343e0fe46764a407905dd755e65e5",
+        "receipt_sha256": "d782af77689db10c54fe04ca6106aa59f8857371893939455bd490662b3b43da",
+        "document_sha256": "f55a2799bc0c54cd8d035096e322aaed10b6685bb5bd9ba54432abf79e3cabf9"
+      },
+      "extrude_07mm": {
+        "fingerprint": "b7ac088b11f81869c0c14649b427ff17372e90643513a93986f2a20c89b35845",
+        "receipt_sha256": "cf41418218b50a1fca0c97fc3f656f05270e220008693ec0e6a03f6e797ab9c9",
+        "document_sha256": "cc08a72d64aed3a72aa7bc7cc49e570e7b5a43989d7f0305f9ab652814912d06"
+      },
+      "extrude_13mm": {
+        "fingerprint": "aac77b740b256c14d2ec560a1d5af873d139381adc538029f1629975130c6139",
+        "receipt_sha256": "73348cbd04f34b3ef4e8f8686b2eb360d04b1a63e50038c4bc6dde04ee76b466",
+        "document_sha256": "f87e65f8cbb0403175358765b7724cd7485f1792ceb91102ab2108bd3bb986ae"
+      }
+    },
+    "unresolved_in_every_decode": "independent_source_inventory_and_native_acceptance_unavailable",
+    "semantic_qualification": "unverified",
+    "portable_complete": false,
+    "native_acceptance": "not_established"
+  },
+  "focused_suite": {
+    "planner": "tools.TestShards.PlanShards",
+    "reporter": "tools.TestShards.MergeReports",
+    "plan_sha256": "46f2b41e2e3fcf2989c02121e4e12c9fb526233a5e3fe2abddb7975beec0b269",
+    "passed": [
+      "tests/Research/Archives/FusionActExtent/ExtentTests.py::CheckActReplay",
+      "tests/Research/Archives/FusionActExtent/ExtentTests.py::CheckActScale",
+      "tests/Research/Archives/FusionActExtent/ExtentTests.py::CheckActDrift"
+    ],
+    "reused": 0,
+    "remote_merge_group_run": false
+  },
+  "native_calls": 0,
+  "model_calls": 0,
+  "completed_features": 0,
+  "limits": [
+    "No native finalization trace or residual semantic owner.",
+    "Sanitized assembly controls measure widths only.",
+    "No fresh capture or feature qualification."
+  ]
+}

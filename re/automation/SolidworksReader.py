@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from dataclasses import replace
 from functools import partial
 from pathlib import Path, PurePosixPath
@@ -114,15 +115,20 @@ def load_reader(root):
 
         if siblings is not None:
             encoded = document.to_json(indent=None).encode("utf-8")
-            original = encoded
+            del document
+            paths = {}
             for path, logical in labels.items():
                 for ascii_only in (True, False):
                     physical = json.dumps(str(path), ensure_ascii=ascii_only)[1:-1].encode()
                     canonical = json.dumps(logical, ensure_ascii=ascii_only)[1:-1].encode()
-                    encoded = encoded.replace(physical, canonical)
-            if json.dumps(str(folder))[1:-1].encode() in encoded:
+                    paths[physical] = canonical
+            if paths:
+                pattern = b"|".join(re.escape(path) for path in sorted(paths, key=len, reverse=True))
+                encoded = re.sub(pattern, lambda match: paths[match[0]], encoded)
+            if any(json.dumps(str(folder), ensure_ascii=mode)[1:-1].encode() in encoded for mode in (False, True)):
                 raise ValueError("temporary dependency location escaped assembly read")
             document = CadDocument.from_json(encoded.decode("utf-8"))
+            del encoded
 
             def qualify(value, *, linked=False):
                 if linked:
@@ -157,19 +163,24 @@ def load_reader(root):
                 }))
 
             document = qualify(document)
-            del original, encoded
         document = replace(
             document,
             metadata=FreezeMapping({**document.metadata, "kit.research_read_status": "unqualified"}),
         )
         document.assert_valid()
-        encoded = document.to_json(indent=None).encode("utf-8")
+        def serialize(value):
+            if siblings is None:
+                return value.to_json(indent=None).encode("utf-8")
+            return json.dumps(value.to_dict(), sort_keys=True, ensure_ascii=False,
+                              allow_nan=False, separators=(",", ":")).encode("utf-8")
+        encoded = serialize(document)
+        del document
         limit = 256 if siblings is not None else 64
         if len(encoded) > limit * 1024 * 1024:
             raise ValueError(f"neutral artifact exceeds {limit} MiB")
         rebuilt = CadDocument.from_json(encoded.decode("utf-8"))
         rebuilt.assert_valid()
-        if rebuilt.to_json(indent=None).encode("utf-8") != encoded:
+        if serialize(rebuilt) != encoded:
             raise ValueError("neutral serialization changed after typed reconstruction")
         return archive, encoded
 
@@ -190,10 +201,11 @@ def assembly_sources(manifest, entries, process, asset, folder):
             continue
         sibling = pinned_asset(manifest, entries, item["path"])
         name = path.name
-        if (not name or name.casefold() in names or any(c in name for c in r":\/")
+        key = unicodedata.normalize("NFC", name.casefold())
+        if (not name or key in names or any(c in name for c in r":\/")
                 or name.endswith((" ", ".")) or ntpath.isreserved(name)):
             raise ValueError("unsafe or ambiguous assembly sibling")
-        names.add(name.casefold())
+        names.add(key)
         total += sibling["size_bytes"]
         if total > 1024**3 or len(names) > 256:
             raise ValueError("assembly sibling set exceeds its limit")
@@ -204,10 +216,40 @@ def assembly_sources(manifest, entries, process, asset, folder):
     return (folder, labels, {source["path"]: source for source in sources}), sources
 
 
-def native_evidence(encoded, assembly):
+def radial_source(archive):
+    from convert.adapters.solidworks.Core.Native import ParseNames, ParseScalars
+    from struct import unpack_from
+    parsed = {}
+
+    def verify(span, parameter, operand):
+        stream = span["stream"]
+        if stream not in archive.streams:
+            return False
+        data = archive.streams[stream]
+        if stream not in parsed:
+            table = {}
+            for scalar in ParseScalars(data, ParseNames(data)):
+                table.setdefault(scalar.value_offset, []).append(scalar)
+            parsed[stream] = table
+        rows = parsed[stream].get(span["offset"], ())
+        if len(rows) != 1:
+            return False
+        scalar = rows[0]
+        if (scalar.name != parameter["name"] or scalar.role != "driving" or len(scalar.operands) != 1
+                or scalar.value != parameter["attributes"]["native_value"]):
+            return False
+        cell = scalar.operands[0]
+        return (cell.offset == operand["offset"] and cell.kind_code == operand["kind_code"]
+                and cell.entity_index == operand["entity_index"] and cell.offset + 8 <= len(data)
+                and unpack_from("<HHI", data, cell.offset) == (cell.kind_code, cell.entity_index, 0xffffffff))
+
+    return verify
+
+
+def native_evidence(encoded, assembly, archive):
     document = json.loads(encoded)
     if not assembly:
-        return reader_evidence(document)
+        return reader_evidence(document, radial_source=radial_source(archive))
     mesh_arrays = []
     linked_sources = []
     pending = [(document, "", None)]
@@ -257,7 +299,7 @@ def write_asset(asset, content, identity, directory, read):
         **identity, "fingerprint": fingerprint,
         "neutral_sha256": hashlib.sha256(encoded).hexdigest(),
         "serialization": "CadDocument JSON", "validation": "model_and_reconstruction_passed",
-        "streams": sorted(archive.streams), **native_evidence(encoded, asset["format"] == "sldasm"),
+        "streams": sorted(archive.streams), **native_evidence(encoded, asset["format"] == "sldasm", archive),
     }
     receipt_bytes = (json.dumps(receipt, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
     receipt_limit = 192 if asset["format"] == "sldasm" else 32

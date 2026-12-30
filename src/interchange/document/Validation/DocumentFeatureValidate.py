@@ -1,3 +1,4 @@
+from interchange.Features.Mirrors.MirrorGraphErrs import MirrorGraphErrs
 from interchange.document.Validation.Offsets.OffsetGraphErrs import OffsetGraphErrs
 from interchange.document.Validation.Cuts.GetCutHistErrs import GetCutHistErrs
 from interchange.document.Validation.Fillets.FilletGraphErrs import FilletGraphErrs
@@ -59,6 +60,11 @@ def GetFeatureErrs(
                 IdentitySets,
                 Parameters,
                 Selections,
+            )
+        )
+        ErrorValues.extend(
+            MirrorGraphErrs(
+                FeatureValue, DocumentValue, Features, Parameters, Selections
             )
         )
         ErrorValues.extend(GetStepErrors(FeatureValue, FeatureOrders, IdentitySets))

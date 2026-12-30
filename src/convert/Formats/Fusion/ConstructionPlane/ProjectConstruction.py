@@ -1,5 +1,6 @@
 from dataclasses import replace as Replace
 
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.AnglePlane.AnglePlaneBasis import IsSameAngPlane
 from convert.Formats.Fusion.ConstructionPlane.PlaneControls import ReadPlaneParams
 from convert.Formats.Fusion.Extrudes.ExtParamLinks import BindExtRoles
@@ -85,9 +86,7 @@ def ProjectDatums(
     ByFeature = {
         str(Plane.attributes.get("fusion.feature_object_id")): Plane for Plane in Planes
     }
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     Params = {Value.id: Value for Value in Parameters}
     Result: list[FeatureStep] = []
     for StepValue in Steps:
