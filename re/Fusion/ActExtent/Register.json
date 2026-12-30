@@ -83,5 +83,17 @@
       "Reason": "Hole intent requires exactly sketch extrusion hole history",
       "History": ["DcSketch", "DcExtrudeFeature", "DcHoleFeature", "DcCircularPattern"]
     }
+  },
+  "IntegratedReplay": {
+    "Base": "15119cb50c03ad31915fe803594a045e0974f023",
+    "Revision": "2145ad449ed95191eab30bbf3e916a850959eac9",
+    "FreshRuns": 2,
+    "IdenticalJsonFilesPerRun": 36,
+    "ActReceiptSha256": "3d4d3f7b2846784c2e76cd60918ce080500b1c09a2bb106a653cdb9620007a88",
+    "StrictSummarySha256": "ee03cdb357c037c1ef43670b392f0022198ac58dcaf205b9b38f2deb27927e4f",
+    "Result": "Both strict runs exited 3. All 37 outcomes and 16 decoded documents matched the initial replay. Only the two circular pattern diagnostics recorded above differed. The 445 typed record ranges and 12 residual bytes matched the original bulk members.",
+    "ProcessChecks": "All 20 cases passed without reuse on Python 3.14.6. The suite ran three ACT checks, two format discovery checks and 15 planning coverage checks.",
+    "Planning": "The unchanged generator rebuilt all 19 views from 17 verified sources on each side. The handoff records the bounded #949 exit. B01 versions and B12 acceptance remain open.",
+    "Limits": "The offline replay does not qualify residual semantics, a storage rule or native conversion. Review and queue acceptance apply separately to the published revision."
   }
 }
