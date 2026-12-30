@@ -189,6 +189,16 @@ Track syntax, semantics, references, neutral projection, native writing and appl
 Do not use byte coverage or duplicate-heavy corpus counts as a substitute for complete-document capability.
 Keep per-version and per-feature-variant evidence visible.
 
+### Selective rule qualification and replay
+
+Start with a minimal discovery case and controlled variations. Qualify semantic prerequisites first. Run the isolated candidate against independent holdouts, then require a separate composed design with a measured dependency on a verified prerequisite. Only then expand into the affected retained corpus. See the [codec contract](../../Tasks/ResearchCommandLine.md#export-a-qualified-codec-change) and [implementation evidence](AutomationSteps.md#selective-qualification-and-replay).
+
+- Scope catalogue reads by input bytes, format, reader options, runtime, shared SDK sources and format data. Exclude only known unrelated adapters and writer paths. Keep helpers used by both reading and writing. Recheck source manifests before accepting the run.
+- Compare the verified neutral digest and deterministic report against the exact native evidence. A new decoder that produces the same result can reuse the comparison. Preserve the original decoder identity and current validation identity separately. Keep full revision, receipt and capture checks for custody.
+- For reviewed SOLIDWORKS parts, match the pinned rule roster to container version, generation, class and schema on the same record. Save applied rule identities and unresolved categories with the source hashes. Include previously unmatched records when a rule appears. Reuse a strict checkpoint only when input, reader, runner and applicable rule evidence still match.
+- Keep the full roster for publication, repair exports and incomplete evidence. Never give gap closure credit for reuse. Repeat native authoring only when the experiment or evidence changes.
+- Keep document and comparison caches separate. Before adding record or feature caches, prove immutable boundaries for references, configuration state and ordered history. Preserve the two independent determinism reads.
+
 ## Optional model investigations
 
 Models are disabled by default and no API credential is required for offline operation.
@@ -319,7 +329,6 @@ Use the pilot measurements to change that size.
 
 The A03 controller already supplies the `waiting_ci` state, fingerprint resumption and dependent invalidation.
 The [paired discovery runner](../../Changes/Research/Controller/PairedDiscoveryReplay.md) implements stage 11 for P01, P03 and P04. The [pending CI roster](../../Changes/Research/Controller/PendingCiRoster.md) freezes parked attempts and their immutable evidence. The [paired batch release](../../Changes/Research/Controller/PairedCiBatchRelease.md) applies exact authenticated hosted evidence and resumes the same discoveries. Broader candidate-family coverage, per-member failures and failure isolation remain open.
-
 
 ### Proposed fast local checks
 

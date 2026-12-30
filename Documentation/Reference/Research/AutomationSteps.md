@@ -3229,3 +3229,24 @@ Guided-pattern owner selection reports same-name typed candidates on ambiguity; 
 ## SW-AUTO-PIPELINE capture readback
 
 The pipeline owner continues [PR #749](https://github.com/TryUniCAD/Kit/pull/749) under the existing registry guard and pinned reader. [Capture readback](../../Changes/Research/Capture/SolidWorks/NativeCaptureReadback.md) covers boundary cuts, sweep cuts, reference curves and partial ellipses. Exit requires fresh controlled captures and independent verification on unseen inputs. The project remains In Progress.
+
+## Selective qualification and replay
+
+The [automation plan](AutomationPlan.md#selective-rule-qualification-and-replay) extends [catalogue recovery](#a08-catalogue-failure-cache). The work is scoped to the research automator on `codex/kit-selective-qualification`.
+
+| Step                     | Evidence on this branch                                                                                                                                                       | Remaining boundary                                                                                                 |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 4. Composed designs      | Reader and writer controls exercise a linked sketch and extrusion after two holdouts. Disconnected and suppressed inputs fail.                                                | Existing promotion requests need `composed_cases`. Docker publication and native acceptance remain separate gates. |
+| 1. Format and stage keys | Source mutation tests cover unrelated writers, format data, shared code and comparison changes.                                                                               | Recheck the allowlist of exclusions whenever reader dependencies change.                                           |
+| 2. Unchanged results     | An equivalent decode reused its comparison. Changing the measurement or comparator forced a miss.                                                                             | Decoded payloads of 900,000 bytes or more still bypass document storage.                                           |
+| 3. Affected cases        | On 74 retained parts, 3,552 record selection checks agreed with the reader, including 875 matches. A rejected candidate preserved a strict checkpoint while updating custody. | Unknown inputs and repair decisions still use wider checks. Original-part gap resolution remains open.             |
+| 5. Finer caching         | The retained replay below supports keeping document-level caching for now.                                                                                                    | Profile repeated SOLIDWORKS configuration parsing before considering reuse within one read.                        |
+
+Each configuration used three fresh stores per format, each with a cold pass and two warm passes. The inputs were 37 SOLIDWORKS variations under `re/solidworks/FeatureLadderRecovery/Cases` and 48 Fusion variations under `re/FeatureLadders2026/Cases`. Timings include cache setup and final source checks and exclude SDK import and ledger setup.
+
+| Format     | Baseline cold median at `baf7dfd4f` | Scoped cold median | Scoped warm median |
+| ---------- | ----------------------------------: | -----------------: | -----------------: |
+| SOLIDWORKS |                              5.25 s |             4.59 s |             0.94 s |
+| Fusion     |                              2.27 s |             1.91 s |             1.15 s |
+
+Both stages hit on all 510 warm reads per configuration. Within each configuration, warm reports and neutral bytes matched cold results. Host load varied. No native measurements were supplied and all 85 inputs remained unresolved. These timings establish cache behavior only. Writer construction, proof of lossless parametric conversion, deployment recovery, merging and unattended operation retain their own milestones.
