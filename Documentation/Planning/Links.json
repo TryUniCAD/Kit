@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-28",
-  "MainRevision": "ee8f304e29e6ce2247515595f522b4470f054c26",
+  "ObservedOn": "2026-12-30",
+  "MainRevision": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
   "ScopeLinks": [
     {
       "ScopeId": "fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8",
@@ -1330,6 +1330,50 @@
   ],
   "Schedules": [],
   "ExtraTasks": [
+    {
+      "Id": "B10-FirstConversion",
+      "ProjectItem": "https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363252205",
+      "Name": "Run an installed CLI conversion and recover without data loss",
+      "ParentTask": "B10",
+      "Area": "CLI",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721",
+      "Runner": "OpenAI",
+      "Status": "active",
+      "Branch": "feat/b10-b11-user-evaluation-20261230-e64d",
+      "Source": "Documentation/Maintenance/ConversionBacklog.md#b10-firstconversion",
+      "Dependencies": [
+        "B10-CliRecovery",
+        "B01-FormatVerification",
+        "B11-FirstUseVerification"
+      ],
+      "SourceDependencies": "Merged first-use, discovery and recovery work",
+      "ExternalResource": "Offline only",
+      "Exit": "Verify discovery, a real conversion, inspection, refusal and safe retry from the installed package with a reproducible input.",
+      "TestedRevision": "6a4bdc643556bae4462dc7558ef0c9dec09db376",
+      "Evidence": "Documentation/Changes/Guides/FirstConversionEvaluation.md#installed-workflow",
+      "RemainingParentRequirements": "Observe representative users completing the workflow without undocumented assistance."
+    },
+    {
+      "Id": "B11-GuideEvaluation",
+      "ProjectItem": "https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363252276",
+      "Name": "Check the rendered first-use and recovery guides",
+      "ParentTask": "B11",
+      "Area": "Documentation",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721",
+      "Runner": "OpenAI",
+      "Status": "active",
+      "Branch": "feat/b10-b11-user-evaluation-20261230-e64d",
+      "Source": "Documentation/Maintenance/ConversionBacklog.md#b11-guideevaluation",
+      "Dependencies": ["B11-FirstUseVerification", "B10-CliRecovery"],
+      "SourceDependencies": "Merged first-use, discovery and recovery work",
+      "ExternalResource": "Offline only",
+      "Exit": "Verify the task instructions against the installed commands. Check rendered navigation, keyboard access and narrow layouts. Record findings and the reader evaluation procedure.",
+      "TestedRevision": "ccddac5ebebf5b54131dc78d0e5157baa5831bfa",
+      "Evidence": "Documentation/Changes/Guides/FirstConversionEvaluation.md#rendered-review",
+      "RemainingParentRequirements": "Observe representative users completing the workflow without undocumented assistance."
+    },
     {
       "Id": "B10-MeasuredPartJson",
       "Name": "Measured SOLIDWORKS part interchange through Kit JSON",
