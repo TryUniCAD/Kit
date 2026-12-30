@@ -16,8 +16,12 @@ from CheckCircleWriter import FORMAT, OPTION, ROOT, demand, digest, refused
 from convert import open_document, write_document
 from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.solidworks.Container.Container import SldprtArchive
+from convert.adapters.base.ReadOptions import ReadOptions
+from convert.adapters.solidworks.Core.Adapter import NativePartModel, ReadNativePart, SldprtAdapter
 from convert.adapters.solidworks.Core.Preparation.PrepareNative import PrepareNative
+from convert.adapters.solidworks.Core.TypedResolved.IndexFeatures import IndexFeatures
 from convert.adapters.solidworks.Core.TypedResolved.ReadNativeLink import ReadNativeLink
+from convert.adapters.solidworks.Core.TypedResolved.StockBodies.ReadStockScope import ReadStockScope
 from interchange.Enums.EnumValues import ValueKind
 from interchange.Features.FeatureExtrude import ExtrudeEnd
 from interchange.Records.RecordParameter import ParameterValue
@@ -46,7 +50,7 @@ def check_model(payload, case):
     model = open_document(payload, source_format=FORMAT, strict=True, include_brep=False)
     steps = [row for row in model.feature_timeline if row.operation is not None]
     demand([(row.name, str(row.operation)) for row in steps] ==
-           [(case.StocksValue[0].FeatureName, "create"), (case.StocksValue[1].FeatureName, "join"),
+           [(case.StocksValue[0].FeatureName, "create"), (case.StocksValue[1].FeatureName, "create"),
             (case.CutNames[1], "cut")], f"{name}: feature order changed")
     planes = {row.id: row.name for row in model.support_planes}
     sketches = {row.id: row for row in model.sketches}
@@ -91,6 +95,93 @@ def check_graph(payload, case):
     demand((end["f0c"], end["f10"], end["f18"]) == (1, 0, None) and body["f108"] == first["f08"]
            and [row["v"] for row in body["refs"]] == [atom["f140"]], f"{name}: the cut selects another body")
     return {"end_type": end["f0c"], "cut_producer": body["f108"], "cut_body": atom["f140"]}
+
+
+def boxes(model):
+    return {row.id: [*(getattr(row.topology.bounding_box.minimum, axis) for axis in "xyz"),
+                     *(getattr(row.topology.bounding_box.maximum, axis) for axis in "xyz")] for row in model.bodies}
+
+
+def check_bodies(payload, case, native=None):
+    """Confirm both public bodies against the stored atoms and, when measured, the native boxes."""
+    name = case.NameValue
+    model = open_document(payload, source_format=FORMAT, strict=True, include_brep=False)
+    link = ReadNativeLink(SldprtArchive.from_bytes(payload), 0, ReadSource=True)
+    atoms = [row["o"].FieldsValue for row in link.ConfigValue.RootValue.FieldsValue["fd88"]["atoms"]]
+    steps = [row for row in model.feature_timeline if row.operation is not None]
+    drilled, loose, cut = steps
+    demand([row["f130"] for row in atoms] == [row.attributes["native_object_id"] for row in (drilled, loose)],
+           f"{name}: the stored atoms have other producers")
+    demand([(row.id, row.name, row.final_feature_id, row.attributes["native_body_atom_id"]) for row in model.bodies]
+           == [(f"sldprt:body:{atom['f140']}", step.name, step.id, atom["f140"])
+               for atom, step in zip(atoms, (cut, loose), strict=True)], f"{name}: a body has another identity")
+    pick, = (row for row in model.selections if row.id in cut.selection_ids)
+    demand([(row.entity_kind, row.entity_id, row.subelement) for row in pick.path] == [("feature", drilled.id, "body")],
+           f"{name}: the cut picks another body")
+    spans = [row.provenance.spans[0] for row in (*model.bodies, pick)]
+    demand(len({(row.stream, row.offset) for row in spans}) == 3, f"{name}: two records share one source object")
+    found = boxes(model)
+    if native:
+        for body, stock in zip(model.bodies, case.StocksValue, strict=True):
+            demand(all(isclose(a, b, abs_tol=1e-9) for a, b in
+                       zip(found[body.id], native[stock.FeatureName]["box_mm"], strict=True)),
+                   f"{name}: {body.id} has another box than SOLIDWORKS measured")
+    return {"boxes_mm": found, "native_boxes": "equal" if native else "pending"}
+
+
+def check_body_refusals(payload):
+    """Confirm that unproven records keep the single fallback body instead of inventing two."""
+    archive = SldprtArchive.from_bytes(payload)
+    model = NativePartModel(archive, None)
+    first, second, cut = model.operations
+    scope = model.StockBodies
+    drawn = model.sketches[2]
+
+    def tool(*circle):
+        profiles = tuple(replace(row, coordinates=circle) for row in drawn.profiles) if circle else ()
+        return replace(model, sketches=(*model.sketches[:2], replace(
+            drawn, profiles=profiles, markers=drawn.markers if circle else ())))
+
+    def count(value):
+        return len(ReadNativePart(SldprtAdapter(), archive, payload, "", ReadOptions(include_brep=False),
+                                  ModelValue=value).bodies)
+
+    demand(count(model) == 2, "the control part lost a body")
+    cases = {
+        "other_stock_picked": replace(model, StockBodies=replace(scope, PickedId=second.object_id)),
+        "no_scope": replace(model, StockBodies=None),
+        "no_tool": tool(),
+        "tool_misses_block": tool(21.0, 9.0, 8.0),
+        "tool_crosses_corner": tool(12.0, -12.0, 3.0),
+        "tool_divides_block": tool(21.0, -8.0, 4.5),
+        "touching_stocks": replace(model, sketches=(model.sketches[0], replace(
+            model.sketches[0], object_id=model.sketches[1].object_id, name=model.sketches[1].name), model.sketches[2])),
+    }
+    results = {label: count(value) for label, value in cases.items()}
+
+    def scoped(change):
+        link = ReadNativeLink(SldprtArchive.from_bytes(payload), 0, ReadSource=True)
+        nodes = IndexFeatures(link)
+        change(link.ConfigValue.RootValue.FieldsValue["fd88"], *(
+            nodes[row.object_id].FieldsValue for row in (first, second, cut)))
+        return ReadStockScope(model, link, nodes)
+
+    def body(fields):
+        return fields["f548"]["items"][0]["o"].FieldsValue
+
+    demand(scoped(lambda *_: None) == scope, "the control scope changed")
+    tampered = {
+        "unlisted_atom": lambda manager, *_: manager.update(atoms=manager["atoms"][:1]),
+        "swapped_atoms": lambda manager, *_: manager.update(atoms=manager["atoms"][::-1]),
+        "shared_atom": lambda _, one, two, __: two.update(f528=one["f528"], f498=one["f498"]),
+        "other_result_number": lambda _, one, *__: one.update(f498=[{"v": 999}]),
+        "pick_names_other_atom": lambda *rows: body(rows[3]).update(refs=[{"v": 102}]),
+        "pick_names_other_feature": lambda *rows: body(rows[3]).update(f108=second.object_id),
+        "automatic_scope": lambda *rows: rows[3].update(f544=0),
+    }
+    results.update({label: 1 if scoped(change) is None else 2 for label, change in tampered.items()})
+    demand(set(results.values()) == {1}, f"an unproven record produced two bodies: {results}")
+    return results
 
 
 def check_refusals(receipt):
@@ -157,7 +248,9 @@ def main():
         streams = SldprtArchive.from_bytes(payload).streams
         result = {"name": name, "written_at": case.WrittenAt, "bytes": len(payload), "sha256": digest(payload),
                   "streams": len(streams), "readback": check_model(payload, case),
-                  "typed": check_graph(payload, case), "native": "pending"}
+                  "typed": check_graph(payload, case), "bodies": check_bodies(
+                      payload, case, receipt["snapshots"]["initial"]["bodies"] if case is KCutCases[0] else None),
+                  "native": "pending"}
         if case is KCutCases[0]:
             demand({key: digest(value) for key, value in streams.items()}
                    == {key: row["sha256"] for key, row in review["streams"].items()},
@@ -173,6 +266,12 @@ def main():
                 demand(sink.getvalue() == payload and outcome.vendor_loadable and outcome.application_usable,
                        f"{name}: receipt did not release the measured archive")
         report["cases"].append(result)
+    measured = KCutCases[0]
+    longer = measured._replace(StocksValue=(
+        measured.StocksValue[0], measured.StocksValue[1]._replace(DepthValue=29)))
+    report["edited_bodies"] = check_bodies(
+        generate(MakeCutDoc(longer), longer), longer, receipt["snapshots"]["edited"]["bodies"])
+    report["one_body_fallbacks"] = check_body_refusals(generate(MakeCutDoc(measured), measured))
     report["refusals"] = check_refusals(receipt)
     print(json.dumps(report, indent=2))
 

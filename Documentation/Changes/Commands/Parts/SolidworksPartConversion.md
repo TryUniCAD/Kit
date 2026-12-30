@@ -19,6 +19,7 @@ Kit can now convert eight families of SOLIDWORKS parts to Kit JSON and back. Bef
 - The JSON holds the editable model only. It has no copy of the native file and no native records.
 - The route rebuilds the source from the JSON alone and compares the complete result before it writes.
 - A depth equation stays an equation. Its result follows the width.
+- The ordinary reader returns both bodies of a two-stock cut part. Each body identifier uses its stored body number, for example `sldprt:body:101`. The cut selects the body of the first stock, and both stocks have the operation `create`.
 - The JSON stores the original driving values in `solidworks.original_sizes`. It replaces `solidworks.original_depth_mm`. Export the part again if you have a JSON file with the old field.
 
 ## Edit a dimension
@@ -34,6 +35,8 @@ Then give the native measurement of the edited result. Kit does not write an edi
 - 28 parts in seven families convert to JSON and back with identical bytes. 11 of these files were measured in SOLIDWORKS. 17 are **pending**. The line loop has its own [measured JSON tests](SolidworksMeasuredJson.md).
 - Each driving dimension of each part was edited in JSON, rebuilt and read back. Kit refused to publish these edits because they have no measurement.
 - One edit has a retained native measurement. It changes the section and path of sweep `SweepArcNear`. The result is equal to the measured file `SweepArcWide`.
+- The two body boxes of the measured cut part are equal to the boxes in its native receipt, before and after the measured depth edit from 10 mm to 29 mm. Body identifiers do not change when a depth is edited.
+- Fourteen altered cut parts keep the single fallback body. Examples are a swapped body number, stocks that touch, and a tool that divides the stock.
 - Each family refuses altered metadata, a false source digest, a changed name, missing data and disagreeing values.
 
 ## Limits
@@ -42,7 +45,8 @@ Then give the native measurement of the edited result. Kit does not write an edi
 - The route accepts only parts that Kit can write again exactly. It refuses other SOLIDWORKS files.
 - Byte equality with the measured files needs stock zlib 1.3.1.
 - Kit does not calculate the solid of these families. The route does not use the kernel body.
-- The reader still reports one body for a [two-body cut part](../../../Gotchas/Conversion/Solidworks/Readers/CutPartReportsOneBody.md).
+- The reader reports two bodies for a cut part only when the stored body numbers and the sizes prove them. Otherwise it keeps [one fallback body](../../../Gotchas/Conversion/Solidworks/Readers/StoredMergeKeepsTwoBodies.md). It does not read suppression.
+- Only parts with two stocks and one round through cut were checked. Files that SOLIDWORKS saved use another reader route, and that route did not change.
 - No open shell part has a native measurement. Kit rebuilds these parts from JSON offline, but does not publish them.
 
 See the [conversion record](../../../../re/solidworks/records/PartConversion2026.md).

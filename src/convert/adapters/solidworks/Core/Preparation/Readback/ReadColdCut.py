@@ -14,19 +14,24 @@ from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumFeatures import BooleanOp
 from interchange.Features.FeatureExtrude import ExtrudeFeature
-from interchange.geometry.Models.Selection import Selection, SelectPathElem
 
 
-# the reader reports one body so the two stock owners come from the ordered feature dependencies
+# the reader names both bodies and the cut target so only their constructor order is restored
 def ReadColdCut(Document: CadDocument, NameValue: str) -> CadDocument:
     Extrudes = tuple(
         Feature
         for Feature in Document.feature_timeline
         if type(Feature.definition) is ExtrudeFeature
     )
-    if len(Extrudes) != 3 or len(Document.sketches) != 3 or len(Document.bodies) != 1:
+    if len(Extrudes) != 3 or len(Document.sketches) != 3 or len(Document.bodies) != 2:
         raise ValueError("SOLIDWORKS cold cut requires two stocks and one cut")
-    (First, Other, HoleStep), (BodyValue,) = Extrudes, Document.bodies
+    First, Other, HoleStep = Extrudes
+    ResultBody, Untouched = Document.bodies
+    Picks = tuple(
+        RowValue
+        for RowValue in Document.selections
+        if RowValue.id in HoleStep.selection_ids
+    )
     HoleShape = CastValue(ExtrudeFeature, HoleStep.definition)
     Sketchers = {
         Feature.sketch_id: Feature
@@ -50,9 +55,12 @@ def ReadColdCut(Document: CadDocument, NameValue: str) -> CadDocument:
         or len(Owned) != 2
         or len(Merges) != 1
         or Merges[0].value.value != 1
-        or Other.operation != BooleanOp.KJoin
+        or Other.operation != BooleanOp.KCreate
         or HoleStep.operation != BooleanOp.KCutOperation
-        or BodyValue.final_feature_id != HoleStep.id
+        or ResultBody.final_feature_id != HoleStep.id
+        or Untouched.final_feature_id != Other.id
+        or len(Picks) != 1
+        or Picks[0].path[0].entity_id != First.id
         or First.id not in HoleStep.input_feature_ids
         or Other.id in HoleStep.input_feature_ids
     ):
@@ -61,11 +69,7 @@ def ReadColdCut(Document: CadDocument, NameValue: str) -> CadDocument:
     OtherStep, OtherDepth = ReadColdBoss(
         ReplaceValue(Other, parameter_ids=(Depths[1].id,)), Depths[1]
     )
-    PickValue = Selection(
-        f"{HoleStep.id}:body",
-        f"{First.name} body",
-        (SelectPathElem("feature", First.id, "body"),),
-    )
+    PickValue = ReplaceValue(Picks[0], query=FreezeMapping(), provenance=None)
     Profiles = {Profile.id: Profile for Profile in Document.sketches}
     (Plane,) = (
         Plane
@@ -82,7 +86,7 @@ def ReadColdCut(Document: CadDocument, NameValue: str) -> CadDocument:
         ),
         (
             FirstStep,
-            ReplaceValue(OtherStep, order=1, operation=BooleanOp.KCreate),
+            ReplaceValue(OtherStep, order=1),
             ReplaceValue(
                 HoleStep,
                 order=2,
@@ -93,14 +97,6 @@ def ReadColdCut(Document: CadDocument, NameValue: str) -> CadDocument:
                 provenance=None,
             ),
         ),
-        (
-            ReplaceValue(
-                BodyValue,
-                id=f"{BodyValue.id}:untouched",
-                name=Other.name,
-                final_feature_id=Other.id,
-            ),
-            ReplaceValue(BodyValue, name=HoleStep.name),
-        ),
+        (Untouched, ResultBody),
         (PickValue,),
     )

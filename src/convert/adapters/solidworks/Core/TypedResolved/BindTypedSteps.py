@@ -21,6 +21,9 @@ from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
 from convert.adapters.solidworks.Core.TypedResolved.ReadDensity import ReadDensity
 from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
 from convert.adapters.solidworks.Core.TypedResolved.Shells.BindShell import BindShell
+from convert.adapters.solidworks.Core.TypedResolved.StockBodies.ReadStockScope import (
+    ReadStockScope,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Sweeps.BindSweeps import BindSweeps
 
 
@@ -44,8 +47,10 @@ def BindTypedSteps(Model: NativeModel, LinkValue: NativeLink) -> NativeModel:
         for Operation in Model.operations
     )
     Model = BindSweeps(Model, NodesValue, LinkValue)
+    Bound = ReplaceValue(Model, operations=Operations)
     return ReplaceValue(
-        Model,
+        Bound,
+        StockBodies=ReadStockScope(Bound, LinkValue, NodesValue),
         Density=ReadDensity(LinkValue),
         operations=tuple(
             (

@@ -874,7 +874,7 @@ Delivery: [PR #976](https://github.com/TryUniCAD/Kit/pull/976).
 Scope: SLDPRT to Kit JSON and back for the part families that Kit generates. It extends [B10-MeasuredPartJson](#b10-measuredpartjson) to more families and to all their driving dimensions.
 Dependencies: B10-MeasuredPartJson for the route and A12d-SharedPartFeatures for the writers.
 No native resource is claimed. All checks are offline.
-Done: 28 parts in seven families are rebuilt from JSON alone with identical bytes. Each driving dimension was edited and read back. One edit is equal to a measured part. See the [change entry](../Changes/Commands/Parts/SolidworksPartConversion.md) and the [record](../../re/solidworks/records/PartConversion2026.md).
+Done: 28 parts in seven families are rebuilt from JSON alone with identical bytes. Each driving dimension was edited and read back. One edit is equal to a measured part. The ordinary reader returns both bodies of the generated cut parts. See the [change entry](../Changes/Commands/Parts/SolidworksPartConversion.md) and the [record](../../re/solidworks/records/PartConversion2026.md).
 Exit: each family has a native measurement of a part that was edited in JSON, and unsupported input is refused.
 Open: the native measurement of 17 pending parts and of all other edited sizes. The catalogue qualification does not change.
 The live project item is not updated. This record is the only claim.

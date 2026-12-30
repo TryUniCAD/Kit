@@ -208,6 +208,9 @@ from convert.adapters.solidworks.Core.TypedResolved.ReadParents import (
 from convert.adapters.solidworks.Core.TypedResolved.Sketches.WithSketchRefs import (
     WithSketchRefs,
 )
+from convert.adapters.solidworks.Core.TypedResolved.StockBodies.ProjectStocks import (
+    ProjectStocks,
+)
 from convert.adapters.solidworks.Core.TypedResolved.TypedProvenance import (
     TypedProvenance,
 )
@@ -680,6 +683,7 @@ def ProjectPartDoc(
     Settings: ReadOptions,
 ) -> CadDoc:
     DocValue = ProjectCutDoc(DocValue, Model.cut_source)
+    DocValue = ProjectStocks(DocValue, Model.StockBodies)
     DocValue = ProjectScopeDoc(DocValue, Model, Archive, Payloads, Settings)
     DocValue = ProjectPadDoc(DocValue, Archive, Model.active_configuration_id)
     DocValue = BindBossScene(DocValue, Model, Archive)

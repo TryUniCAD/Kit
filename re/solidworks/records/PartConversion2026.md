@@ -10,6 +10,8 @@ Checker: [CheckPartConversion.py](../../tooling/sw2026/CheckPartConversion.py). 
 | A stored metre word maps to one decimal length of at most 15 digits | CONFIRMED by the edit checks. The displayed value `word / 0.001` is not always that length |
 | An ellipse stores its centre and axis end points, not its radii or its direction | CONFIRMED. A unit axis and two radii that give the same words are sufficient |
 | Section and path edits of one sweep give the independently measured second sweep | CONFIRMED by receipt `SdkStandardSweepReceipt01.json`, file `e5c7565141dac97b7a7c331a9c7317a3a1bfdfc217915319ec91af18e4f8b9da` |
+| `moAtom_c.f140` of each stock, its producer `f130`, and `moCompSolidBody_c.f108` with `refs` in the cut identify the two bodies and the cut target | CONFIRMED for generated files. Both boxes equal the native receipt before and after its depth edit. OPEN for files that SOLIDWORKS saved |
+| `MergeResult = 1` on the second stock means that the part has one body | REFUTED. The native receipt has two bodies because the stocks do not touch |
 | Other edited sizes and the 17 pending parts open and rebuild in SOLIDWORKS | OPEN. They need a native batch |
 
 ## Exact lengths

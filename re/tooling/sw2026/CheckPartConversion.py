@@ -122,6 +122,9 @@ def check_edits(family, model, receipt, locator, epoch):
         rebuilt = RestorePart(edited, locator, values_for(receipt, epoch, locator))
         again = ReadPartSizes(ProjectPartJson(rebuilt, locator, epoch))
         demand(again == wanted, f"{family}: the edited {driver} read back as {again}")
+        demand([(row.id, row.name, row.final_feature_id) for row in ProjectPartJson(rebuilt, locator, epoch).bodies]
+               == [(row.id, row.name, row.final_feature_id) for row in model.bodies]
+               and len(rebuilt.bodies) == len(model.bodies), f"{family}: an edit changed a body identity")
         payload, reason = publish(rebuilt, values_for(receipt, epoch, locator))
         demand(payload is None, f"{family}: an unmeasured edit was published")
         edits[f"{owners[driver].owner_id}/{owners[driver].name}"] = [sizes[driver], wanted[driver], reason]
@@ -180,6 +183,8 @@ def check_family(family):
         except ValueError as error:
             projected, measured, reason = ProjectPartJson(cold, locator, epoch), False, str(error)
             demand("no unique exact native measurement" in reason, f"{name}: {reason}")
+        demand({(row.id, row.final_feature_id) for row in cold.bodies}
+               == {(row.id, row.final_feature_id) for row in projected.bodies}, f"{name}: JSON renamed a body")
         text = ToJson(projected)
         demand(not any(word in text for word in HIDDEN), f"{name}: JSON carries retained native state")
         del cold, projected
