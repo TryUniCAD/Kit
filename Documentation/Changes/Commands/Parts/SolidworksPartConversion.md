@@ -19,7 +19,7 @@ Kit can now convert eight families of SOLIDWORKS parts to Kit JSON and back. Bef
 - The JSON holds the editable model only. It has no copy of the native file and no native records.
 - The route rebuilds the source from the JSON alone and compares the complete result before it writes.
 - A depth equation stays an equation. Its result follows the width.
-- The ordinary reader returns both bodies of a two-stock cut part. Each body identifier uses its stored body number, for example `sldprt:body:101`. The cut selects the body of the first stock, and both stocks have the operation `create`.
+- Use `open_document` with `include_brep=False` to read both bodies of a generated two-stock cut part. The default read stops before body projection because these files lack a readable Parasolid payload. Each body identifier uses its stored body number, for example `sldprt:body:101`. The cut selects the body of the first stock, and both stocks have the operation `create`.
 - The JSON stores the original driving values in `solidworks.original_sizes`. It replaces `solidworks.original_depth_mm`. Export the part again if you have a JSON file with the old field.
 
 ## Edit a dimension
