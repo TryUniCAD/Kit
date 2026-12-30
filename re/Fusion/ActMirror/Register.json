@@ -19,10 +19,10 @@
   "Base": "main",
   "BaseAtClaim": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
   "ClaimedOn": "2026-12-30",
-  "DeliveryPR": null,
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/969",
   "Window": "Assigned offline on 2026-12-30. No scheduled window or native lease.",
   "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhWmus0",
-  "NativeStatus": "Verification",
+  "NativeStatus": "In Review",
   "Selection": {
     "OpenDeliveries": 151,
     "ObservedOn": "2026-12-30",
@@ -107,5 +107,7 @@
     "native": "Unavailable. No new native session or acceptance."
   },
   "AutomationGap": "Offline checks isolate the typed cursor but cannot observe how Fusion finalizes or initializes the retained capacity.",
-  "Next": "Verify the final write position and independently measure original, trimmed and changed suffixes through edit, restore and reopen on an available licensed host."
+  "Next": "Verify the final write position and independently measure original, trimmed and changed suffixes through edit, restore and reopen on an available licensed host.",
+  "OpeningHead": "429a2d82db5e885d5c15ab89a1b9574450e97229",
+  "OpeningBase": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31"
 }

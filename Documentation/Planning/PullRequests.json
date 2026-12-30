@@ -6087,9 +6087,23 @@
       "isDraft": false,
       "observedOn": "2026-12-30",
       "updatedAt": "2026-12-28T21:09:39Z"
+    },
+    {
+      "number": 969,
+      "title": "Trace Fusion ACT storage and validate historical mirror layouts",
+      "url": "https://github.com/TryUniCAD/Kit/pull/969",
+      "author": "jdharcourt",
+      "headBranch": "feat/b08-fusion-mirror-20261230-207bb5",
+      "headSha": "429a2d82db5e885d5c15ab89a1b9574450e97229",
+      "baseBranch": "main",
+      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-30",
+      "updatedAt": "2026-12-30T19:02:16Z"
     }
   ],
-  "ObservedAt": "2026-12-30T18:59:30Z",
+  "ObservedAt": "2026-12-30T19:02:16Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6101,7 +6115,7 @@
     911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925,
     926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941,
     942, 944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966,
-    967, 968
+    967, 968, 969
   ],
   "CurrentMainRevision": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
   "IntegrationBase": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",

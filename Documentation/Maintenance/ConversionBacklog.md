@@ -1114,7 +1114,7 @@ Strict refusals and native acceptance requirements remain in effect.
 
 ## Fusion ACT storage and historical mirror fields
 
-The [B08-FusionActMirror register](../../re/Fusion/ActMirror/Register.json) assigns the offline investigation to jdharcourt.
+The [B08-FusionActMirror register](../../re/Fusion/ActMirror/Register.json) assigns the offline investigation to jdharcourt in [PR #969](https://github.com/TryUniCAD/Kit/pull/969).
 The work uses the merged ACT comparison and mirror reader. It reserves no native host.
 [PR #515](https://github.com/TryUniCAD/Kit/pull/515) merged at [`1abb72017c`](https://github.com/TryUniCAD/Kit/commit/1abb72017cf192a5ce3bd1f97e6e63176e158bc9).
 At `3b4ffe33e6e7ef702d615deecbc49dfb51eb8fd1`, two [offline runs](../Changes/Fusion/Records/FusionActMirror.md) agreed on 140 archives.

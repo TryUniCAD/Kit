@@ -380,3 +380,4 @@ Observed 2026-12-30; contacts are PR authors, not inferred owners. Refresh live 
 | [#964](https://github.com/TryUniCAD/Kit/pull/964) | fix: reject changed training before cohort preparation | Stephen316 | codex/check-cohort-history → codex/exclude-scalar-saves (stack parent #961) |
 | [#962](https://github.com/TryUniCAD/Kit/pull/962) | Chore - Compress planner research snapshot | Stephen316 | chore/compress-planner-snapshot-main → main |
 | [#961](https://github.com/TryUniCAD/Kit/pull/961) | feat: bind scalar save exclusions to independent verification | Stephen316 | codex/exclude-scalar-saves → codex/compare-scalar-training (stack parent #952) |
+| [#969](https://github.com/TryUniCAD/Kit/pull/969) | Trace Fusion ACT storage and validate historical mirror layouts | jdharcourt | feat/b08-fusion-mirror-20261230-207bb5 → main |

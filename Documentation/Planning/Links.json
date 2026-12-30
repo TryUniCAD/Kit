@@ -3427,7 +3427,7 @@
       "AcceptedRevision": "15119cb50c03ad31915fe803594a045e0974f023",
       "QueueEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162913065796"
     },
-    {"Id":"B08-FusionActMirror","Name":"Fusion ACT storage and historical mirror fields","Status":"checking","Owner":"jdharcourt","Agent":"T3 Code Codex /root 01a2c845-cc3e-7601-86b9-65044380265f","Runner":"OpenAI","Area":"Research","Source":"re/Fusion/ActMirror/Register.json","Dependencies":["B08","B08-FusionActExtent","CadMirrorStrict20261205"],"Branch":"feat/b08-fusion-mirror-20261230-207bb5","Evidence":"re/Fusion/ActMirror/Evidence/Report.json","TestedRevision":"3b4ffe33e6e7ef702d615deecbc49dfb51eb8fd1","Exit":"Verify ACT boundaries, record owners and five older layouts offline."},
+    {"Id":"B08-FusionActMirror","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/969","Name":"Fusion ACT storage and historical mirror fields","Status":"checking","Owner":"jdharcourt","Agent":"T3 Code Codex /root 01a2c845-cc3e-7601-86b9-65044380265f","Runner":"OpenAI","Area":"Research","Source":"re/Fusion/ActMirror/Register.json","Dependencies":["B08","B08-FusionActExtent","CadMirrorStrict20261205"],"Branch":"feat/b08-fusion-mirror-20261230-207bb5","Evidence":"re/Fusion/ActMirror/Evidence/Report.json","TestedRevision":"3b4ffe33e6e7ef702d615deecbc49dfb51eb8fd1","Exit":"Verify ACT boundaries, record owners and five older layouts offline."},
     {
       "Id": "B08-FusionActExtent",
       "Name": "Fusion ACT typed and retained byte extents",
