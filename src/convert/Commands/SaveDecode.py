@@ -20,5 +20,5 @@ def SaveDecode(Destination: FilePath, Content: str, Overwrite: bool) -> None:
             except FileExistsError as Error:
                 raise FileExistsError(
                     f"Inspection output {Destination} already exists. "
-                    "Choose an unused path with -o FILE."
+                    + "Choose an unused path with -o FILE."
                 ) from Error

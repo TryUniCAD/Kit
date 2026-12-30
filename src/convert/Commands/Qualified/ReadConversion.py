@@ -35,7 +35,7 @@ def ReadConversion(
             raise
         raise TypeError(
             f"{Error}. If you supplied a kit decode report, retry with the original "
-            "source or the Kit JSON model saved by kit convert."
+            + "source or the Kit JSON model saved by kit convert."
         ) from Error
     if Payload is not None and KPartLocator in Document.metadata:
         Original = LoadJson(Payload, object_pairs_hook=ReadPartFields)
