@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-30",
-  "MainRevision": "1bc10a1d1659dae3dc9984f2225153db6ee291ca",
+  "MainRevision": "e862a22a00e3ad46b13ddb8ce0d442c33937195e",
   "ScopeLinks": [
     {"ScopeId":"fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
     {"ScopeId":"fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
@@ -3337,24 +3337,7 @@
       "IntegrationBase": "b146317d21ebbd10c0bca80cf0bc54dc9198f9b3",
       "MergeAgent": "T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47"
     },
-    {
-      "Id": "A02d-PairedCutAdmission",
-      "Name": "Sealed P04 cut readback",
-      "Status": "checking",
-      "Owner": "jdharcourt",
-      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
-      "Runner": "OpenAI",
-      "Area": "Research",
-      "Parent": "B02",
-      "Dependencies": [],
-      "SourceDependencies": "Pinned P04 archives and original operator records",
-      "Branch": "feat/paired-evidence-admission-20261228-d8feb8",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/943",
-      "Source": "Documentation/Reference/Research/AutomationSteps.md#a02d-pairedcutadmission",
-      "Exit": "Check all eleven cuts against both archives, reject substitutions and keep zero qualified pairs.",
-      "Blocker": "Positive replay requires the original sealed receipt, plan and measurements.",
-      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV84B0"
-    },
+    {"Id":"A02d-PairedCutAdmission","Name":"Sealed P04 cut readback","Status":"blocked","Owner":"jdharcourt","Agent":"T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47","Runner":"OpenAI","Area":"Research","Parent":"B02","Dependencies":[],"SourceDependencies":"P01–P04 inputs and exclusive CAD leases","Branch":"feat/b02-paired-evidence-20261230-7b58bd94","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/971","Source":"Documentation/Reference/Research/AutomationSteps.md#a02d-pairedcutadmission","Exit":"Check eleven cuts against both rosters, reject substitutions and verify both source inventories.","Evidence":"207bb542 verified 30 SOLIDWORKS saves. b521734cd3 matched 44 faces and excluded 220 controls. fc4080cf4c compared 72 dimensions at both stages.","Blocker":"Autodesk sign-in, normal exit and recovery before Fusion capture.","ProjectItem":"PVTI_lADOFJcHKs4BtfoKzhV84B0"},
     {
       "Id": "A14b-PinnedAssemblyReplay",
       "Name": "Keep pinned assembly replay within the Windows process limit",

@@ -78,6 +78,13 @@ P02 retains its qualification reservation; replay does not fit or evaluate froze
 P05 is refused.
 The [recovery change](Admission/RecoveredFusionEvidence.md) records the evidence and remaining limits.
 
+For a [separate Windows operator run](Admission/PairedSourceReplay.md#prepare-a-separate-windows-run), add `lineage_revision` to the Fusion replay record.
+Set it to the full historical revision in `CaptureLineage.json`.
+Use the exact new operator commit for both `source_revision` and `handoff_revision`. It must be an ancestor of the target or the target itself.
+Pin `WindowsPairEvidence.py` at the verifier revision. Use the independent Phase B measurements hash and the complete Windows verification report hash.
+Use one dedicated directory for the plan, receipts, measurements and fresh archives from that run.
+This option does not change the original handoff verifier or authorize a worker to launch a native application.
+
 P01/P03 use `PrincipalReadbackEvidence.report` and its documented dispatch, plan, measurements and receipt layout.
 P02 uses `CircleReadbackEvidence.verify` and its documented plan, measurements and receipt layout.
 Each source pin, native owner, control and original archive check remains in that existing verifier.

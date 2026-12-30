@@ -25,6 +25,7 @@ FUSION_VERIFIERS = (
     "re/automation/CaptureTools/PairedCaptures/FusionRunReadbacks.py",
     "re/automation/CaptureTools/PairedCaptures/FusionSupplement.py",
 )
+WINDOWS_VERIFIER = "re/automation/WindowsPairEvidence.py"
 
 
 class Refused(ValueError):
@@ -219,6 +220,13 @@ def checked_entry(entry, recipes):
         checksum(entry["handoff_revision"], 40)
         return
     fusion_replay = entry["application"] == "fusion"
+    if fusion_replay and "lineage_revision" in entry:
+        checksum(entry["lineage_revision"], 40)
+        require(
+            entry["source_revision"] == entry.get("handoff_revision"),
+            "Windows operator revision differs",
+        )
+        common.add("lineage_revision")
     exact(
         entry,
         common | ({"handoff_revision"} if fusion_replay else set())
@@ -261,7 +269,9 @@ def checked_source(entry):
         else PUBLIC[entry["recipe"]]
     )
     historical_path = relative
-    if entry["application"] == "fusion" and not git("ls-tree", entry["verifier_revision"], "--", relative):
+    if "lineage_revision" in entry:
+        relative = historical_path = WINDOWS_VERIFIER
+    elif entry["application"] == "fusion" and not git("ls-tree", entry["verifier_revision"], "--", relative):
         historical_path = relative.replace("CaptureTools/", "", 1)
     raw = source_bytes(entry["verifier_revision"], historical_path)
     require(
@@ -270,7 +280,25 @@ def checked_source(entry):
     )
     local = ROOT / relative
     read_sealed(local, entry["verifier_sha256"], MAX_RECORD)
-    if entry["application"] == "fusion":
+    if "lineage_revision" in entry:
+        commit(entry["lineage_revision"])
+        git("merge-base", "--is-ancestor", entry["source_revision"], "HEAD")
+        for dependency in (
+            *FUSION_VERIFIERS[:2],
+            "re/automation/CaptureTools/PairedCaptures/WindowsSource.py",
+            "re/automation/CaptureHistory.py",
+            "re/automation/CaptureLineage.json",
+            "re/automation/PairedCaptureIntake.py",
+            "re/automation/PairedCaptures/FusionFreshProcess.py",
+            "re/automation/PairedCaptures/FusionBindings.py",
+            "re/automation/Corpus.py",
+            "re/automation/OutputFiles.py",
+            "re/automation/WindowsOutputFiles.py",
+            "re/automation/ApplicationWorkers/WindowsRecords.py",
+        ):
+            original = source_bytes(entry["verifier_revision"], dependency)
+            read_sealed(ROOT / dependency, hashlib.sha256(original).hexdigest(), MAX_RECORD)
+    elif entry["application"] == "fusion":
         commit(entry["handoff_revision"])
         for dependency in FUSION_VERIFIERS[1:]:
             recorded = str(PurePosixPath(historical_path).with_name(PurePosixPath(dependency).name))
@@ -406,6 +434,8 @@ def replay(entry, selected, revisions):
         ValueError,
         OverflowError,
         TypeError,
+        OverflowError,
+        RuntimeError,
         OSError,
         subprocess.SubprocessError,
     ) as error:
@@ -503,7 +533,12 @@ def preflight(manifest, root, expected):
             )
             continue
         details = {}
-        if entry["application"] == "fusion":
+        if "lineage_revision" in entry:
+            from WindowsPairEvidence import replay as replay_windows
+
+            observations, details = replay_windows(ROOT, entry, selected)
+            rosters = {"fusion": observations}
+        elif entry["application"] == "fusion":
             import PairedCaptures
             verifier_path = str(ROOT / "re/automation/CaptureTools/PairedCaptures")
             if verifier_path not in PairedCaptures.__path__:

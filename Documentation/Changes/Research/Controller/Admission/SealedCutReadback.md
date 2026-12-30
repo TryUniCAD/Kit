@@ -51,3 +51,6 @@ The historical measurements do not establish a successful replay through this pr
 
 At `4ace13ff688750e6d1043a3b2f04e6fb1470de09`, all 38 manifest cases passed on [candidate `782fc54651`](https://github.com/TryUniCAD/Kit/actions/runs/52360068556), including eight P04 cases.
 The [assembly replay gate](../../Readers/Assembly/PinnedAssemblyReplay.md) tracks a separate Windows timeout on later candidates.
+
+On 2026-12-30 the [paired source replay](PairedSourceReplay.md) verified the original-order controller run at `9fc3c9a238` against both P04 archive sets.
+Its private receipt, source and normalized report have different digests from the earlier `face264e` run.

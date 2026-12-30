@@ -46,12 +46,16 @@ def ReplayRepo(TmpPath: FilePath) -> Iterator[FilePath]:
         capture_output=True,
         timeout=30,
     )
-    SourcePaths = ["re/automation/PairedEvidenceManifest.py"] + [
+    SourcePaths = [
+        "re/automation/PairedEvidenceManifest.py",
+        "re/automation/WindowsPairEvidence.py",
+    ] + [
         f"re/automation/CaptureTools/PairedCaptures/{FileName}"
         for FileName in (
             "FusionRunEvidence.py",
             "FusionRunReadbacks.py",
             "FusionSupplement.py",
+            "WindowsSource.py",
         )
     ]
     for SourcePath in SourcePaths:

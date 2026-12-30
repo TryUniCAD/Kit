@@ -1025,7 +1025,7 @@ The [guide](SemanticComparison.md) defines its input seals, bounds and research-
 The local A06b follow-up starts from PR #158 head `5018f106b8287c83756233c677cc155e8b963357` on `codex/pr158-pair-qualification`.
 The original Fusion source handoff and corrected private run were recovered from their existing task custody.
 The [recovered admission change](../../Changes/Research/Controller/Admission/RecoveredFusionEvidence.md) records replay scope and the public verifier contract.
-The SOLIDWORKS raw chains, coordinated manifest, frozen-rule evaluation, and independent equal/different/ambiguous case adjudication remain required.
+The [source replay](#a02d-pairedcutadmission) subsequently verified the SOLIDWORKS chains. The coordinated manifest, frozen-rule evaluation and independent equal, different and ambiguous cases remain required.
 Native ambiguous evidence cannot be replaced by synthetic duplicated graph candidates.
 The source recovery and supplemental observation do not complete A06b or qualify a conversion.
 
@@ -1036,7 +1036,7 @@ The final local 151-case process sweep passed decoder/codec, role safety, radial
 The direct P03 direction comparison retains all eight loop-reference differences, signed depth and body-bound differences, and all seventy unresolved source issues.
 These are local results, not a fresh native application run or hosted acceptance.
 A06f depends on the recovered A06e evidence and existing typed decoders; its exit condition is the bounded corrections and focused local verification recorded above.
-The SOLIDWORKS raw chains remain unavailable within the searched repository, reachable-history, compressed-asset, and linked Windows CI artifact scope; this is not a claim of global nonexistence.
+The original repository, history, compressed asset and Windows CI search did not locate the SOLIDWORKS chains. The [2026-12-30 operator replay](../../Changes/Research/Controller/Admission/PairedSourceReplay.md) verified them from separate private storage.
 A06b remains blocked with zero qualified pairs, and its profile semantics, coordinated manifest, frozen-rule evaluation, genuine native ambiguity, hosted checks, target acceptance, and held-out requirements remain open.
 
 Observed graph equality does not qualify a reader, writer or native conversion.
@@ -2186,12 +2186,38 @@ measurement for every saved variation.
 
 ## A02d-PairedCutAdmission
 
-The status is checking as of 2026-12-28. This B02 child belongs to jdharcourt on `feat/paired-evidence-admission-20261228-d8feb8` in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
-OpenAI runs T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d (gpt-6.3-astra high). The offline check reserves no CAD session.
+The independent Fusion capture is blocked on Autodesk sign-in as of 2026-12-30. jdharcourt owns the recovery and replay on `feat/b02-paired-evidence-20261230-7b58bd94`.
+OpenAI runs T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505373) records the handoff.
+[PR #971](https://github.com/TryUniCAD/Kit/pull/971) opened at `a45d7c04e0214271fdd8542b864ec606a933b37b` against `1bc10a1d1659dae3dc9984f2225153db6ee291ca`.
+Check all eleven cuts against both saved rosters. Verify independent native observations for P01–P04 against their original seals.
+Keep private inputs outside Git. A new measurement needs an exclusive application lease on the operator's Windows host and a separate receipt.
+The [reserved revision](../../Changes/Research/Controller/SupplementalEvidenceBaseline.md) governs subsequent rule evaluation. Keep P05 unseen.
+
+At `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`, the [original-order controller run](../../Changes/Research/Workers/SolidWorks/FinalControlVisibility.md#original-order-queued-confirmation) reproduced the P04 comparison on Windows and macOS.
+The [two reports](../../Changes/Research/Controller/Admission/PairedSourceReplay.md) were byte-identical. All eleven cuts matched both archive rosters. The preflight refused both the receipt and report digests from the earlier `face264e` run when applied to this evidence.
+The preflight verified 30 SOLIDWORKS saves across P01–P04. Record independent Fusion observations under a separate seal with a capacity-one controller lease and a verified restart.
+Check the source inventory, including sketch references, dimension operands and the supporting face at the correct timeline stage. Preserve the historical captures and automatic worker restrictions.
+The A03 discovery run reached `waiting_ci` for 25 pairs. Both hosts prepared the same 43-input Fusion plan. The first Fusion control reached `waiting_application` before import.
+Resume only after Autodesk sign-in, a normal close and verified owner recovery. The [operator record](../../Changes/Research/Controller/Admission/PairedSourceReplay.md) separates the failed attempt from evidence.
+Windows and macOS independently prepared the same 45-input plan at `2a2874fa603cab179ca8c084ef0535645835c8b3`.
+The original control and the new plan have distinct seals. Neither supplies a Fusion measurement.
+On 2026-12-30 two independent SOLIDWORKS sessions each verified eleven read-only parts at four history stages with healthy controls and normal exit.
+The [stage replay](../../Changes/Research/Controller/Admission/PairedSourceReplay.md#check-the-cut-at-four-history-stages) at `b521734cd38ecdc569ab22c681aa09bb1b78213e` matched the selected support body in every part.
+The second session resolved 44 archived support references and distinguished 220 other boss faces. No persistent reference bytes matched.
+Compare the intact boss cap to Fusion's before-sketch support. Retain the smaller finished cap as a separate observation.
+The stage comparison belongs to this admission task. It does not claim either reader's implementation or A06b acceptance.
+
+The [attachment comparison](../../Changes/Research/Controller/Admission/PairedSourceReplay.md#check-dimension-order-across-edits) at `fc4080cf4c4e179d7b67e74d82f6af53a20f0cd2` used six reports from `2bb60bdd0361f240db581de8a7cc000448ffb18d`.
+Windows and macOS returned identical results for 25 P01, P03 and P04 designs. Across 36 sketches every width preserved endpoint order and every height reversed it before and after the SOLIDWORKS rebuild.
+All eight signed boss displacements and eleven cut centers agreed with saved Fusion evidence within the declared tolerance.
+The historical observations leave Fusion restart, import and inventory verification open. The first control remains on its original recovery hold. Keep P02 out of rule fitting and P05 unseen.
+
+On 2026-12-28, the preflight belonged to jdharcourt on `feat/paired-evidence-admission-20261228-d8feb8` in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
+OpenAI ran T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d (gpt-6.3-astra high). The offline check reserves no CAD session.
 The [sealed cut preflight](https://github.com/TryUniCAD/Kit/blob/4ace13ff688750e6d1043a3b2f04e6fb1470de09/Documentation/Changes/Research/Controller/Admission/SealedCutReadback.md#a02d-pairedcutadmission) checks eleven variants against both P04 archive rosters.
 At `4ace13ff688750e6d1043a3b2f04e6fb1470de09`, the specification and both archive trees matched `89c25945f5833ad9c3a1c6c683df510b5702dd54`. PR checks passed. [PR #943 merged](https://github.com/TryUniCAD/Kit/commit/041b73c9cd25b5c501789b8cff430aeb8cb02e63) after a later candidate passed. The [candidate report](https://github.com/TryUniCAD/Kit/actions/runs/52360068556) for `782fc546513ffd4e07b43c49bc006e0492d736d0` recorded 38 passing manifest cases, including all eight P04 cases. Other jobs failed on that candidate.
 The positive replay needs the original operator receipt, plan and measurements. Reject substitutions and retain legacy handoffs. A02d still requires independent admission of both sources and a frozen rule set. Zero pairs qualify and P05 stays unused.
-The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505373) is blocked pending the original operator evidence. The register keeps this check open.
+The original operator evidence blocked the first replay. The 2026-12-30 run above recovered the later SOLIDWORKS chain.
 
 ## A14b-PinnedAssemblyReplay
 

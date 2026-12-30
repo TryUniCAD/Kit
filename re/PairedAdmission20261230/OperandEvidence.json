@@ -1,0 +1,108 @@
+{
+  "cut_centers_world_mm": {
+    "baseline-a": [
+      20.0,
+      10.0,
+      10.0
+    ],
+    "baseline-b": [
+      20.0,
+      10.0,
+      10.0
+    ],
+    "edit-cut_depth_mm-5": [
+      20.0,
+      10.0,
+      10.0
+    ],
+    "edit-cut_height_mm-10": [
+      20.0,
+      10.0,
+      10.0
+    ],
+    "edit-cut_width_mm-12": [
+      20.0,
+      10.0,
+      10.0
+    ],
+    "edit-depth_mm-12": [
+      20.0,
+      10.0,
+      12.0
+    ],
+    "edit-height_mm-24": [
+      20.0,
+      12.0,
+      10.0
+    ],
+    "edit-width_mm-44": [
+      22.0,
+      10.0,
+      10.0
+    ],
+    "plane-yz": [
+      10.0,
+      20.0,
+      10.0
+    ],
+    "termination-through-all": [
+      20.0,
+      10.0,
+      10.0
+    ],
+    "units-inch": [
+      20.0,
+      10.0,
+      10.0
+    ]
+  },
+  "fresh_fusion": "unverified",
+  "length_tolerance_mm": 1e-06,
+  "per_stage": [
+    {
+      "count": 11,
+      "dimension": "cut_height_mm",
+      "order": "reversed"
+    },
+    {
+      "count": 11,
+      "dimension": "cut_width_mm",
+      "order": "same"
+    },
+    {
+      "count": 25,
+      "dimension": "height_mm",
+      "order": "reversed"
+    },
+    {
+      "count": 25,
+      "dimension": "width_mm",
+      "order": "same"
+    }
+  ],
+  "qualification": "not_evaluated",
+  "qualified_pairs": 0,
+  "reports_sha256": {
+    "CutHistoryEvidence": "c9a9ca61ff8db924829ee332e6b03afaeaca6de836fd1dd4620f56f96dc1a087",
+    "FusionCutCenterEvidence": "4710c3797a353177650acff289019173ad1d3a450d8eff49c54872aa6e5c6256",
+    "FusionP04RelationEvidence": "8a5ea4dfb4ee3e6dcd8b38e13a5b2049693bb799c50e955e49983aa64a7649d3",
+    "P04LicensedSketch": "18847b05335272d41b7d1286f35e0a0ec1e9bab1ebc7e0b39f2d269e96ee16f9",
+    "PrincipalReadbackEvidence": "49f1ce0ed13f2c0092d37bff80125ee0dc5072ffff630750648a8fda792980bf",
+    "RectanglePairEvidence": "0a84c3d10e83feed192c0d69f7f69477c5fa0843836376c142a72bd274fc646e"
+  },
+  "scope": "SOLIDWORKS attachments vs saved Fusion bindings and historical measurements",
+  "signed_boss_variants": [
+    "baseline-a",
+    "baseline-b",
+    "direction-negative",
+    "edit-depth_mm-12",
+    "edit-height_mm-23",
+    "edit-width_mm-41",
+    "plane-yz",
+    "units-inch"
+  ],
+  "stages": [
+    "before_rebuild",
+    "after_rebuild"
+  ]
+}

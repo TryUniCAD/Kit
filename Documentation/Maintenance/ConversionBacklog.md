@@ -718,9 +718,12 @@ The production writer snapshot records the measured [.SLDPRT part scope](../Chan
 
 B02 requires admission of both independent P01–P04 source inventories before A06 can qualify graph comparisons.
 The [automation register](../Reference/Research/AutomationSteps.md) from merged PR #158 tracks the [sealed P04 readback](../Reference/Research/AutomationSteps.md#a02d-pairedcutadmission) in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
-A positive replay requires the original operator receipt, plan and measurements. Zero pairs qualify. Keep P05 reserved.
+On 2026-12-30 the sealed SOLIDWORKS run at `9fc3c9a238` verified all eleven cuts against both rosters.
+All 30 SOLIDWORKS observations passed the preflight at `207bb542e8`. The [licensed cut replay](../Changes/Research/Controller/Admission/PairedSourceReplay.md#check-the-cut-at-four-history-stages) at `b521734cd3` verified the selected body and intact cap in two sessions.
+The [operand comparison](../Changes/Research/Controller/Admission/PairedSourceReplay.md#check-dimension-order-across-edits) in [PR #971](https://github.com/TryUniCAD/Kit/pull/971) at `fc4080cf4c` reproduced 36 matching width orders and 36 reversed height orders at each rebuild stage.
+Autodesk sign-in blocked the Fusion control before import. Independent Fusion admission and frozen-rule evaluation remain open. Zero pairs qualify. Keep P05 reserved.
 Use the [B01 baseline](#b01-version-and-file-type-baseline) for version decisions. B10 and B11 user evaluations remain open.
-No new research implementation, application run, user evaluation or conversion qualification is claimed by this planning change.
+These observations concern source evidence only. Conversion qualification remains open.
 
 ## Prepared encoder input replay
 
