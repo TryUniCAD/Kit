@@ -58,4 +58,6 @@ def MakeCircle(InputValue: CircleInput, ProfileValue: ArchiveNode) -> CircleGrap
     CreationValue = CastValue(dict[str, int], FieldsValue["f140"])
     CreationValue["f08"] = len(PointValues) + 1
     CreationValue["f10"] = len(ArcValues) + 1
-    return CircleGraph(SketchValue, ArcValue, CenterValue, MarkerValue)
+    return CircleGraph(
+        SketchValue, ArcValue, CenterValue, MarkerValue, InputValue.RadiusValue
+    )

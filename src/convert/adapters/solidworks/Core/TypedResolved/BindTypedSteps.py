@@ -19,6 +19,7 @@ from convert.adapters.solidworks.Core.TypedResolved.NativeRecord import NativeRe
 from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
 from convert.adapters.solidworks.Core.TypedResolved.ReadDensity import ReadDensity
 from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
+from convert.adapters.solidworks.Core.TypedResolved.Shells.BindShell import BindShell
 from convert.adapters.solidworks.Core.TypedResolved.Sweeps.BindSweeps import BindSweeps
 
 
@@ -34,7 +35,11 @@ def BindTypedSteps(Model: NativeModel, LinkValue: NativeLink) -> NativeModel:
         ),
     )
     Operations = tuple(
-        BindChamfer(BindThrough(Operation, NodesValue), Model, NodesValue)
+        BindShell(
+            BindChamfer(BindThrough(Operation, NodesValue), Model, NodesValue),
+            Model,
+            NodesValue,
+        )
         for Operation in Model.operations
     )
     Model = BindSweeps(Model, NodesValue, LinkValue)

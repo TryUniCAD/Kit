@@ -28,4 +28,4 @@ def TestChmfWriter() -> None:
         True,
         True,
     ]
-    assert len(CastValue(dict[str, str], Report["refusals"])) == 14
+    assert len(CastValue(dict[str, str], Report["refusals"])) == 15

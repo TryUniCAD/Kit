@@ -41,13 +41,13 @@ class SldprtWriter(PairProtocol):
                     else DocValue.sketches[0].name
                 )
                 DocValue = ColdReadInput(DocValue, NameValue)
-            PlanValue = PlanNative(DocValue)
+            _ = PlanNative(DocValue)
         except (IndexError, TypeError, ValueError):
             return False
         if PathValue is not None:
             return (
                 PathValue.suffix.casefold() == KPartSuffix
-                and PathValue.stem == PlanValue.NameValue
+                and PathValue.stem == DocValue.metadata.get("name")
                 and not PathValue.is_dir()
             )
         return IsBinaryTarget(Target)

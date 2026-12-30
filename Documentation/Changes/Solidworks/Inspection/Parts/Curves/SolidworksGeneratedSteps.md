@@ -35,3 +35,10 @@ These facts now come from the typed records:
 - The density of the part, as the body parameter `Density`.
 
 The reader does not calculate the swept solid.
+
+## Open shells
+
+The reader now shows a shell of such a part as a neutral shell. It takes the wall from the live dimension `D1`.
+It also shows the removed face as `face:0` or `face:1` of the boss that made it: the start face or the end face.
+
+This needs exactly one removed end face and the known inward mode. Other shells keep the previous result.

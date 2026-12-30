@@ -4093,7 +4093,7 @@ def Selections(Model: NativeModel) -> tuple[Selection, ...]:
         *(
             PickValue
             for Operation in Model.operations
-            for PickValue in EdgeSelections(Operation)
+            for PickValue in (*EdgeSelections(Operation), *CapSelections(Operation))
         ),
         *DirectionAxis(Model),
     )
@@ -4121,6 +4121,26 @@ def EdgeSelections(Operation: NativeOperation) -> tuple[Selection, ...]:
             ("edge", Picks.EdgePoint),
             ("distance face", Picks.FacePoint),
         )
+    )
+
+
+# a removed end face needs its number because both ends share one producing boss
+def CapSelections(Operation: NativeOperation) -> tuple[Selection, ...]:
+    CapValue = Operation.Cap
+    if CapValue is None:
+        return ()
+    return (
+        Selection(
+            id=f"sldprt:selection:{Operation.object_id}:removed-face",
+            name=f"{CapValue.ProducerName} removed face",
+            path=(
+                SelectionPathElem(
+                    entity_kind="feature",
+                    entity_id=FeatureId(CapValue.Producer),
+                    subelement=f"face:{CapValue.EndNumber}",
+                ),
+            ),
+        ),
     )
 
 
@@ -4442,7 +4462,10 @@ def TimelineOp(
             if SelectionId in SelectionIds
         )
     )
-    Selected += tuple(PickValue.id for PickValue in EdgeSelections(Operation))
+    Selected += tuple(
+        PickValue.id
+        for PickValue in (*EdgeSelections(Operation), *CapSelections(Operation))
+    )
     return (OperationValue, Selected)
 
 
@@ -4849,7 +4872,8 @@ def BuildDetail(
         )
     if Operation.kind == "shell" and Operation.length_mm is not None:
         return ShellFeature(
-            thickness=ParamValue(Operation.length_mm, ValueKind.LENGTH, "mm")
+            thickness=ParamValue(Operation.length_mm, ValueKind.LENGTH, "mm"),
+            outward=None if Operation.Cap is None else False,
         )
     return None
 

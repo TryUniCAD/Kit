@@ -16,6 +16,12 @@ from convert.adapters.solidworks.Archive.Construction.Part.PartBuildInput import
 from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import (
     PartCandidate,
 )
+from convert.adapters.solidworks.Archive.Construction.Shells.MakeShellPart import (
+    MakeShellPart,
+)
+from convert.adapters.solidworks.Archive.Construction.Shells.OpenShellPlan import (
+    OpenShellPlan,
+)
 from convert.adapters.solidworks.Core.Preparation.BindPartIntent import BindPartIntent
 from convert.adapters.solidworks.Core.Preparation.FinalPartPath import FinalPartPath
 from convert.adapters.solidworks.Core.Preparation.ReadPartLabels import ReadPartLabels
@@ -40,7 +46,7 @@ from interchange.document.Models.DocumentModel import CadDocument
 def RunPartPrep(
     DocumentValue: CadDocument,
     TargetValue: KTargetType,
-    PlanValue: KPartPlan | TwoStockPlan | ChmfPlan | SweepIntent,
+    PlanValue: KPartPlan | TwoStockPlan | ChmfPlan | OpenShellPlan | SweepIntent,
     RecipeValue: PartBuildInput,
     SettingsValue: WriteOptions,
 ) -> PartCandidate | StockCandidate | SweepPart:
@@ -60,6 +66,8 @@ def RunPartPrep(
         return BuildSweepPart(DocumentValue, InputValue, PlanValue)
     if isinstance(PlanValue, ChmfPlan):
         return MakeChmfPart(DocumentValue, InputValue, PlanValue)
+    if isinstance(PlanValue, OpenShellPlan):
+        return MakeShellPart(DocumentValue, InputValue, PlanValue)
     if isinstance(PlanValue, TwoStockPlan):
         return MakeStockPart(DocumentValue, InputValue, PlanValue)
     return MakePlannedPart(DocumentValue, InputValue, PlanValue)

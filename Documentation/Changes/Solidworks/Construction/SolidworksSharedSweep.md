@@ -33,7 +33,7 @@ A sweep in the neutral model now has `path_sketch_id`. Validation needs this ske
 - Two parts equal the files that SOLIDWORKS measured, byte for byte, with stock zlib 1.3.1.
 - Two parts with new sizes, densities and names read back correctly. Their native measurement is **pending**.
 - Each part was generated twice with the same bytes.
-- 19 refusal checks pass.
+- 20 refusal checks pass.
 
 See the [field record](../../../../re/solidworks/records/SweepWriter2026.md).
 

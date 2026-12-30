@@ -1,6 +1,6 @@
 # Native batch for the part writer
 
-The [request file](../measurements/2026/PartWriterRequests.json) lists 33 generated files that SOLIDWORKS has not measured.
+The [request file](../measurements/2026/PartWriterRequests.json) lists 47 generated files that SOLIDWORKS has not measured.
 [`RunPartRequests.py`](../../tooling/sw2026/RunPartRequests.py) prepares and measures them. **It has not been run with SOLIDWORKS.**
 
 ## Before the run
@@ -33,15 +33,15 @@ Add `--only <id>` to measure one request. Repeat it for more. Each run needs a n
 
 ## Sessions
 
-The full batch needs **101 SOLIDWORKS sessions**, one after the other:
+The full batch needs **143 SOLIDWORKS sessions**, one after the other:
 
 | Use | Sessions |
 | --- | ---: |
 | Healthy control before and after | 2 |
-| Open, rebuild, edit and save each file | 33 |
-| Open each saved edit in a fresh process | 66 |
+| Open, rebuild, edit and save each file | 47 |
+| Open each saved edit in a fresh process | 94 |
 
-An earlier circle batch needed about 34 seconds for each session. The full batch then needs about one hour.
+An earlier circle batch needed about 34 seconds for each session. The full batch then needs about 80 minutes.
 
 ## What it measures
 
@@ -66,7 +66,7 @@ A passed batch does not release a file by itself. The writer needs a reviewed re
 
 ## Checks so far
 
-- Both prepare commands made all 33 files with the requested hashes.
-- The run was simulated with replaced measurements. A correct batch passed. A wrong volume, a failed control and a busy SOLIDWORKS were reported.
+- Both prepare commands made all 47 files with the requested hashes.
+- With the first 33 files, the run was simulated with replaced measurements. A correct batch passed. A wrong volume, a failed control and a busy SOLIDWORKS were reported.
 
 The four reserved line bosses in the earlier preparation are not in this batch.

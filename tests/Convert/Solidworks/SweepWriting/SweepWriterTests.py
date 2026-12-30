@@ -28,4 +28,4 @@ def TestSweepWriter() -> None:
         True,
         True,
     ]
-    assert len(CastValue(dict[str, str], Report["refusals"])) == 19
+    assert len(CastValue(dict[str, str], Report["refusals"])) == 20

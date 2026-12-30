@@ -1,6 +1,6 @@
 """Check the circular blind-boss writer offline against its retained native receipt.
 
-Generates each measured part and one unmeasured part twice, compares typed streams with
+Generates two measured parts and three unmeasured parts twice, compares typed streams with
 the receipt, reads the result back through the strict reader and the reader's own field
 tables, publishes with the receipt, and confirms that unsupported input is refused.
 SOLIDWORKS is never started. An unmeasured part stays pending native measurement.
@@ -32,9 +32,11 @@ EPOCH = 1794974400
 RECEIPT = ROOT / "re/solidworks/measurements/2026/SdkCircleNative01.json"
 RECEIPT_SHA = "bc49ba2f4fd8215f2772c16dc7bdfc7c973f2dcacc4214b4890ef2bdb8ad6be0"
 CASES = (
-    ("SDK circle radius alpha", (-4.275, 6.825), 8.725, 12.475, False),
-    ("SDK circle diameter beta", (7.125, -5.675), 22.95, 17.825, True),
-    ("Kit circle offline gamma", (-31.4, 12.65), 14.3, 6.35, True),
+    ("SDK circle radius alpha", (-4.275, 6.825), 8.725, 12.475, False, False),
+    ("SDK circle diameter beta", (7.125, -5.675), 22.95, 17.825, True, False),
+    ("Kit circle offline gamma", (-31.4, 12.65), 14.3, 6.35, True, False),
+    ("Kit circle reversed delta", (18.35, -9.4), 6.15, 21.7, False, True),
+    ("Kit circle reversed epsilon", (-2.9, -13.75), 41.6, 4.45, True, True),
 )
 
 
@@ -60,7 +62,7 @@ def generate(document, name):
 
 def check_model(payload, case):
     """Compare every authored parameter with the strict public reader."""
-    name, center, driver, depth, is_diameter = case
+    name, center, driver, depth, is_diameter, is_reversed = case
     model = open_document(payload, source_format=FORMAT, strict=True, include_brep=False)
     sketch, = model.sketches
     circle, = sketch.entities
@@ -79,10 +81,10 @@ def check_model(payload, case):
            f"{name}: parameters read back as {actual}, expected {expected}")
     demand(str(circle.kind) == "circle" and not circle.construction
            and sketch.closed_profile_entity_ids == ((circle.id,),)
-           and str(boss.definition.end_condition) == "blind" and not boss.definition.reversed
+           and str(boss.definition.end_condition) == "blind" and boss.definition.reversed is is_reversed
            and radial.driving, f"{name}: feature semantics changed")
     support, = (row for row in model.support_planes if row.id == sketch.support_plane_id)
-    demand(support.name == "Front Plane" and model.configurations[0].name == "modeled default",
+    demand(support.name == ("Top Plane" if is_reversed else "Front Plane") and model.configurations[0].name == "modeled default",
            f"{name}: support or configuration changed")
     fixed, = (row for row in sketch.constraints if row.kind == "fixed")
     demand(str(boss.operation) == "create" and [(row.entity_id, row.point) for row in fixed.references]
@@ -95,7 +97,7 @@ def check_model(payload, case):
 
 def check_graph(payload, case):
     """Read the stored records with the reader's saved tables."""
-    name, center, driver, _, is_diameter = case
+    name, center, driver, _, is_diameter, _ = case
     link = ReadNativeLink(SldprtArchive.from_bytes(payload), 0, ReadSource=True)
     demand(link.ResolvedValue.ReportValue.get("completed"), f"{name}: typed stream did not close")
     sketch = next(row.FieldsValue["pd_f80"] for row in link.ResolvedValue.RootsValue

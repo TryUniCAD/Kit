@@ -216,6 +216,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "A12d-SharedPartFeatures",
+      "Boundary": "One inward shell that removes the end face of a Front-plane block",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/records/OpenShellWriter2026.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sweep:circular-profile-sweep",
       "TaskId": "A12d-SharedPartFeatures",
       "Boundary": "One Right-plane circle along one Front-plane quarter arc",
