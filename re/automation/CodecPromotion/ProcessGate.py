@@ -47,25 +47,35 @@ def exercise(work, store, statuses, mode, image):
     git("-c", "user.name=Process Control", "-c", "user.email=control@example.invalid", "commit", "-qm", "Seed public CLI regression")
     cases = []
     shapes = (("circle", "CircleGeometry"), ("rectangle", "PointGeometry")) if mode == "reader" else (("rectangle", "PointGeometry"), ("cuboid", "PointGeometry"))
-    for index, (shape, geometry) in enumerate(shapes):
+    for index, (shape, geometry) in enumerate((*shapes, ("cuboid","PointGeometry"))):
         height = 17.0 + index if mode == "writer" else 17.0
         sample = f"re/Fusion/LocalOracle/PublicAdapter/{shape}.authoring.json"
         if mode == "writer":
             from convert.Formats.Fusion.DocumentCodec.EmitDocument import EmitDocument
             from convert.Formats.Fusion.DocumentCodec.Model.DocumentSpec import DocumentSpec
-            sample = f"re/Fusion/LocalOracle/PublicAdapter/{shape}.control.f3d"
+            sample = f"re/Fusion/LocalOracle/PublicAdapter/{shape}{index}.control.f3d"
             (repo / sample).write_bytes(EmitDocument(DocumentSpec(shape, "height", height, ProfileKind=shape, ConstrainRectangle=True)))
             git("add", sample)
         cases.append({"file": sample, "sha256": hashlib.sha256((repo / sample).read_bytes()).hexdigest(),
                       "expect": {"/document/sketches/$tuple/0/entities/$tuple/0/geometry/$type": geometry,
                                  "/document/parameters/$tuple/0/value/value": height,
-                                 "/document/feature_timeline/$tuple/0/kind/value": "reference"}})
+                                 "/document/feature_timeline/$tuple/0/kind/value": "reference",
+                                 "/document/feature_timeline/$tuple/0/suppressed": False}})
+    Composed = cases.pop()
+    Composed["expect"].update({
+        "/document/feature_timeline/$tuple/0/id":"sketch",
+        "/document/feature_timeline/$tuple/1/id":"extrude",
+        "/document/feature_timeline/$tuple/1/kind/value":"extrusion",
+        "/document/feature_timeline/$tuple/1/suppressed":False,
+        "/document/feature_timeline/$tuple/1/input_feature_ids/$tuple/0":"sketch",
+        "/document/feature_timeline/$tuple/1/definition/$type":"DistanceExtrude",
+    })
     if mode == "writer":
         git("-c", "user.name=Process Control", "-c", "user.email=control@example.invalid", "commit", "-qm", "Pin dimension-driven native controls")
     name = "Public" + mode.title()
     request = {"name": name, "base": git("rev-parse", "HEAD"), "scope": SCOPE,
                "reference": "re/Playbook/README.md", "rule": "Restore sketch entity geometry for this seeded process control.",
-               "modules": [module], "contract": {"mode": mode, "target_suffix": "" if mode == "reader" else ".json", "cases": cases}}
+               "modules": [module], "contract": {"mode": mode, "target_suffix": "" if mode == "reader" else ".json", "cases": cases,"composed_cases":[Composed]}}
     spec = work / "request.json"
     spec.write_text(json.dumps(request))
     candidate = work / "candidate.json"
@@ -86,13 +96,13 @@ def exercise(work, store, statuses, mode, image):
         if result.returncode:
             raise RuntimeError(result.stderr)
         report = json.loads(result.stdout)
-        if (report["passed"], report["baseline_passed"], report["sha256"]) != (2, 0, hashlib.sha256(patch.read_bytes()).hexdigest()):
+        if (report["passed"], report["baseline_passed"], report["sha256"]) != (3, 0, hashlib.sha256(patch.read_bytes()).hexdigest()):
             raise RuntimeError("invalid qualification receipt")
     git("apply", "--index", "--check", str(patch))
     git("apply", "--index", str(patch))
     subprocess.run([sys.executable, "-m", "pytest", "-q", f"tests/Research/CodecPromotion/{name}Tests.py"],
                    cwd=repo, env=env, check=True)
-    print(f"{mode}: baseline 0/2, candidate 2/2, patch applied and regression replayed", flush=True)
+    print(f"{mode}: baseline 0/2, candidate 3/3, patch applied and regression replayed", flush=True)
 
 
 if __name__ == "__main__":

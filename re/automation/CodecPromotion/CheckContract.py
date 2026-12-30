@@ -22,7 +22,7 @@ def main():
     os.environ.pop("KIT_CODEC_REFERENCE", None)
     contract = json.loads(Path(sys.argv[1]).read_bytes())
     validate(contract, ())
-    for case in contract["cases"]:
+    for case in contract["cases"] + contract["composed_cases"]:
         sample = root / case["file"]
         verify_file(sample, case["sha256"])
         values = probe(sample, contract["mode"], contract["target_suffix"], list(case["expect"]), contract.get("writer_stage", "public"))

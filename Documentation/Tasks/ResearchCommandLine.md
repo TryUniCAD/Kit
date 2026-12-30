@@ -793,6 +793,7 @@ The original canonical capture, source pins and saved-file evidence must remain 
 Partial neutral exports remain research envelopes with unresolved qualification flags.
 No model repair provider is configured.
 See [cache usage and verified limits](../Changes/Research/Supervisor/Catalogue/Recovery/CatalogueFailureCache.md) for commands, layout requirements and process evidence.
+
 ## Investigate decoder deadlines
 
 Separate input preparation, source pinning, public reader execution, cache persistence and result publication when profiling a deadline stop.
@@ -815,7 +816,7 @@ Do not resize a deadline from an input-size or memory correlation alone.
 
 ## Export a qualified codec change
 
-Supply a reviewed format rule, a completed scope and at least two tracked files with independently measured semantic values. Pin the checkout to the request's full Git revision. Use a trusted local Docker image with Python 3.14 and any dependencies the selected adapter requires. Pass its immutable image ID (from `docker image inspect --format '{{.Id}}' IMAGE`).
+Supply a reviewed format rule, a completed scope and at least two tracked holdouts and a separate composed design with independently measured semantic values. Pin the checkout to the request's full Git revision. Use a trusted local Docker image with Python 3.14 and any dependencies the selected adapter requires. Pass its immutable image ID (from `docker image inspect --format '{{.Id}}' IMAGE`).
 
 The hosted promotion gate [builds its image with frozen, hash-verified SDK runtime requirements](../Changes/Ci/Testing/CodecRuntimeDependencies.md) before qualification. Dependencies installed on the host are unavailable inside a bare image. Probes retain network isolation and separate read-only candidate and reference sources.
 
@@ -842,6 +843,9 @@ A request contains these fields.
 | `modules`                                 | Explicit Python source paths under `src/convert/adapters/` or `src/convert/Formats/`                                                                          |
 | `contract.mode`, `contract.target_suffix` | `reader` with an empty suffix, or `writer` with the output extension                                                                                          |
 | `contract.cases`                          | Two to sixteen objects with tracked `file`, its `sha256`, and an `expect` mapping from decoded document JSON pointers to independently measured scalar values |
+| `contract.composed_cases`                 | One to sixteen additional pinned cases with the same fields, run only after all holdouts pass                                                                 |
+
+Use distinct source hashes across discovery, holdouts and composed designs. Measure the prerequisite’s timeline `kind/value` and `suppressed: false` on every holdout. In a composed design, check the same active kind, a later active feature of another kind, both IDs and the later feature’s `input_feature_ids/$tuple/0` (or another actual input) matching the earlier ID. Include a shared geometry or definition measurement from a holdout. Choose measurements that exercise the proposed rule. Only holdouts count toward baseline improvement. These checks establish a dependency within the controls and do not certify a whole feature family.
 
 For example, an expected value for the first circle sketch entity can be expressed as `{"/document/sketches/$tuple/0/entities/$tuple/0/geometry/$type":"CircleGeometry"}`. Each case must also check a feature-history value and a parameter value. For a writer, measure the same field on at least two controls with different expected values so a constant output cannot pass both. Select measurements specific to the proposed change. The exporter runs the repository recorded-payload scanner before qualifying a candidate.
 
@@ -913,6 +917,7 @@ For explicitly authorized memory experiments only, a desktop host may set `"desk
 For desktop SOLIDWORKS catalogue runs, the host JSON can set `desktop_oracle_wait_seconds` to an integer from zero to 1800. Omission or zero preserves immediate refusal. Waiting requires `desktop_workers` and fresh-process verification. Pause and deadline cancellation preserve controller records; resume a cancelled run with its existing command and `--native-ready` after the oracle owner releases the application. See [oracle admission behavior and evidence limits](../Changes/Research/Supervisor/Catalogue/Admission/CatalogueOracleWait.md).
 
 For `fresh_process` verification with `desktop_workers`, set `desktop_standby` to an integer from zero to four. Zero is the default and starts every process on demand. A positive value requests that many unused processes within the existing worker, startup, memory and commit limits. With one worker, the pool can refill after the phase process exits. Review standby events in `PhaseScheduling.jsonl` and the assignment fields in each phase's `Lifetime.json`. The verifier opens unique copies in the phase session directory and preserves the original archive hashes in its receipts. [Standby behavior and evidence](../Changes/Research/Supervisor/Catalogue/Scheduling/SolidWorksDesktopStandby.md)
+
 ### Group retained catalogue decode findings
 
 From the checkout, run the offline report against one or more existing authoring runs:
@@ -978,6 +983,7 @@ Change only `controller_revision`; keep decoder source, native pins, evidence, l
 The controller retains earlier source proposals and the existing native owner.
 
 Progressive execution now has separate, source-pinned checkpoint publication and investigator admissions. `EncoderRoundTrip/ProgressiveEvidence.py` publishes verified discovery groups to the existing decoder pool before a whole native batch finishes. `EncoderRoundTrip/InvestigationFeed.py` preflights the bounded caught-property guard and admits only a new semantic question to `InvestigationPool`; it preserves the original repair proposal, consent and cumulative ledger. `replay_rejection` exposes allowlisted guard facts only after unchanged neutral replay and independently verified discovery capture. Equivalent custody snapshots reuse one retry reservation. See [checkpoint publication](../Changes/Research/Investigator/ProgressiveCheckpointEvidence.md), [guard acquisition](../Changes/Research/Investigator/FirstGuardDiagnostics.md), and [independent pool](../Changes/Research/Investigator/IndependentInvestigationPool.md). These are research workflow contracts, not CAD format acceptance.
+
 ## Inspect retained mirror-body source fields
 
 Use the [retained mirror decoder](../Changes/Research/Readers/SolidWorks/Mirror/RetainedMirrorBodyDecoder.md) for the bounded offline body-mirror recipe.

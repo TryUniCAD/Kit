@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0
+# SPDX-FileCopyrightText: Copyright (c) 2026 Parashell, Odin Glynn-Martin
+#
+# This SPDX license identifier and copyright notice must not be
+# removed, altered, or obscured. Doing so is a material breach of
+# the PolyForm Strict License 1.0.0 and voids all licenses granted
+# to you under it immediately and permanently.
+
+from hashlib import sha256
+from json import dumps
+from pathlib import Path
+from subprocess import run
+from sys import executable, path
+
+from pytest import raises
+
+# replay uses the same public commands as the exported regression
+RootPath = Path(__file__).resolve().parents[3]
+path.insert(0, str(RootPath / "re/automation"))
+from CodecPromotion.Contract import validate
+
+
+# the third input must prove an actual dependency after the isolated controls
+def CheckPromotion(TmpPath: Path) -> None:
+    Cases = []
+    Prefix = "/document/feature_timeline/$tuple/"
+    for Shape in ("circle", "rectangle", "cuboid"):
+        Sample = f"re/Fusion/LocalOracle/PublicAdapter/{Shape}.authoring.json"
+        Cases.append(
+            dict(
+                file=Sample,
+                sha256=sha256((RootPath / Sample).read_bytes()).hexdigest(),
+                expect={
+                    "/document/sketches/$tuple/0/entities/$tuple/0/geometry/$type": (
+                        "CircleGeometry" if Shape == "circle" else "PointGeometry"
+                    ),
+                    Prefix + "0/kind/value": "reference",
+                    Prefix + "0/suppressed": False,
+                    "/document/parameters/$tuple/0/value/value": 17.0,
+                },
+            )
+        )
+    Checks = Cases[-1]["expect"]
+    Checks.update(
+        {
+            Prefix + "0/id": "sketch",
+            Prefix + "1/id": "extrude",
+            Prefix + "1/kind/value": "extrusion",
+            Prefix + "1/input_feature_ids/$tuple/0": "sketch",
+            Prefix + "1/suppressed": False,
+        }
+    )
+    Contract = dict(
+        mode="reader", target_suffix="", cases=Cases[:2], composed_cases=Cases[2:]
+    )
+    Request = TmpPath / "Contract.json"
+    Request.write_text(dumps(Contract))
+    Command = [
+        executable,
+        str(RootPath / "re/automation/CodecPromotion/CheckContract.py"),
+        str(Request),
+    ]
+    run(Command, check=True)
+    for Invalid in ([], Cases[:1]):
+        with raises(ValueError):
+            validate(dict(Contract, composed_cases=Invalid), ())
+    with raises(ValueError):
+        validate(Contract, [Cases[-1]["sha256"]])
+    for Field, Value in (
+        ("0/suppressed", True),
+        ("1/suppressed", True),
+        ("1/id", "sketch"),
+        ("1/input_feature_ids/$tuple/0", "other"),
+        ("0/kind/value", "datum"),
+    ):
+        Previous = Checks[Prefix + Field]
+        Checks[Prefix + Field] = Value
+        with raises(ValueError):
+            validate(Contract, ())
+        Checks[Prefix + Field] = Previous
+    Checks["/document/parameters/$tuple/0/value/value"] = 42.0
+    Request.write_text(dumps(Contract))
+    assert (
+        "codec regression for " + Cases[-1]["file"]
+        in run(Command, capture_output=True, text=True).stderr
+    )
