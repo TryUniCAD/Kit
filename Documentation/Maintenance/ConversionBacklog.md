@@ -82,8 +82,8 @@ Availability is a dated observation, not a permanent reservation.
 | B07 | Complete assembly, configuration and drawing semantics | Planned  | PR #94 register: A16; coordinate drawing PRs                  | B06 and independent native controls          | Supported documents preserve all occurrences, mates, variants, dependencies, drawing dimensions and links through edit/rebuild and reopen.            |
 | B08 | Integrate existing native-format and evidence work     | Active   | Each existing PR below owns its scoped delivery               | Each PR's implementation and gates           | Accepted implementations are integrated without reviving donor writers. Their exact capability limits enter B01 and B12.                              |
 | B09 | Remaining CAD family adapters                          | Planned  | PR #94 register: A16 child claims                             | B01, B05 and family-specific grammar         | All nine roadmap families have qualified native reads and independent writes for their declared version scope.                                        |
-| B10 | CLI workflow and error usability                       | Active   | Per-task owners below. User evaluation open.                  | Existing CLI and documented supported cases  | Representative users install, select formats, convert, inspect results and recover from refusal without undocumented assistance.                      |
-| B11 | Documentation accuracy, accessibility and evaluation   | Active   | jdharcourt for first use and guide evaluation                 | Current public contracts                     | Task guides match source and support limits. Rendered/narrow-view and representative-user findings are resolved or recorded explicitly.               |
+| B10 | CLI workflow and error usability                       | Blocked  | Per-task owners below. User evaluation open.                  | Existing CLI and documented supported cases  | Representative users install, select formats, convert, inspect results and recover from refusal without undocumented assistance.                      |
+| B11 | Documentation accuracy, accessibility and evaluation   | Blocked  | jdharcourt for first use and guide evaluation                 | Current public contracts                     | Task guides match source and support limits. Rendered/narrow-view and representative-user findings are resolved or recorded explicitly.               |
 | B12 | Directional conversion acceptance matrix               | Planned  | Unassigned release owner; reuse PR #94's A13 evidence         | B01 and each supported route                 | Every promised direction/version passes all CAD criteria on independent cases. Unsupported combinations refuse before output mutation.                |
 | B13 | Unattended research and operating evidence             | Planned  | PR #94 register: A15                                          | A07, A08b and A14; A10 only when enabled     | The two-week pilot records recovery, parked jobs, interventions and independently accepted documents unlocked.                                        |
 | B14 | Release, runtime and security qualification            | Planned  | Unassigned release owner; separate scoped PRs                 | Qualified release subset, B10–B12            | Clean supported installations, runtime isolation, bounded inputs, destination safety, required security gates and reproducible release evidence pass. |
@@ -925,7 +925,7 @@ The project item returned to In Progress for conflict resolution. After the merg
 
 ## B10-FirstConversion
 
-Task `B10-FirstConversion` is checking. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363252205) records `jdharcourt` on `feat/b10-b11-user-evaluation-20261230-e64d`.
+Task `B10-FirstConversion` is complete. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363252205) records `jdharcourt` on `feat/b10-b11-user-evaluation-20261230-e64d`.
 OpenAI runs `T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721`.
 The 2026-12-30 assignment needs no scheduled window or native host.
 The prerequisites are B10-CliRecovery, B01-FormatVerification, B11-FirstUseVerification.
@@ -940,7 +940,8 @@ The Python 3.14.6 CLI exported the Kit cuboid and read back 22.6 mm.
 The repaired product `22627f3a7a05c3a7911d182b8d7128aa2b62a36e` reproduced the same model and inspection bytes. Integration preserved its source and tests.
 Both occupied paths refused replacement. New paths yielded identical model and report bytes.
 Python 3.11.15 refused geometry validation before writing.
-The parent needs representative users. No participants or session notes were available on 2026-12-30. Native CAD acceptance remains separate.
+[Queue acceptance](../Changes/Guides/FirstConversionEvaluation.md#queue-acceptance) passed on `e862a22a00e3ad46b13ddb8ce0d442c33937195e`, which merged into main. The project records this child as Done.
+The parent is blocked pending [first-use observations](FirstUseEvaluation.md). No participants or session notes were available on 2026-12-30. Native CAD acceptance remains separate.
 
 ## B10-MeasuredPartJson
 
@@ -1006,7 +1007,7 @@ Only the installed first-use check is complete. B11 remains active for represent
 
 ## B11-GuideEvaluation
 
-Task `B11-GuideEvaluation` is checking. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363252276) records `jdharcourt` on `feat/b10-b11-user-evaluation-20261230-e64d`.
+Task `B11-GuideEvaluation` is complete. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363252276) records `jdharcourt` on `feat/b10-b11-user-evaluation-20261230-e64d`.
 OpenAI runs `T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721`.
 The 2026-12-30 assignment needs no scheduled window or native host.
 The prerequisites are B11-FirstUseVerification, B10-CliRecovery.
@@ -1020,7 +1021,8 @@ The [rendered review](../Changes/Guides/FirstConversionEvaluation.md#rendered-re
 All 280 links on 18 revised pages received visible keyboard focus at each width. The selected scan reported no remaining findings.
 The [integrated guide](../Tasks/SelectFormat.md) added two support matrix links. All 282 links passed the same checks at both widths.
 This offline review excludes hosted rendering, screen-reader verification and standards certification.
-The parent needs representative users. No participants or session notes were available on 2026-12-30. Native CAD acceptance remains separate.
+[Queue acceptance](../Changes/Guides/FirstConversionEvaluation.md#queue-acceptance) passed on `e862a22a00e3ad46b13ddb8ce0d442c33937195e`, which merged into main. The project records this child as Done.
+The parent is blocked pending [first-use observations](FirstUseEvaluation.md). No participants or session notes were available on 2026-12-30. Native CAD acceptance remains separate.
 
 ## A08h-FusionUnequalAxis20261127 research evidence
 

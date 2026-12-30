@@ -95,6 +95,17 @@ Integration retained all 110 scope links and 119 existing tasks from main. The t
 Compact JSON formatting keeps the [planning input](../../Planning/Links.json) below its [review limit](../../Gotchas/Review/Inputs/PlanningInputSizeLimit.md).
 The CLI, its conversion tests and the 18 rendered pages were unchanged by this integration.
 
+## Queue acceptance
+
+[PR #970](https://github.com/TryUniCAD/Kit/pull/970) merged into main on 2026-12-30 as [commit e862a22a00](https://github.com/TryUniCAD/Kit/commit/e862a22a00e3ad46b13ddb8ce0d442c33937195e).
+[PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52828049907/job/163530404455) and the [5/5 scoped review](https://github.com/TryUniCAD/Kit/pull/970#pullrequestreview-6565630924) covered `0803b0d15234433d50272e7dc7c80a5186470d9c`.
+The merged tree matched that revision. The trusted generator reproduced all 19 planning views on both sides of the change.
+
+The [Windows assembly check](https://github.com/TryUniCAD/Kit/actions/runs/52829336420/job/163534811249) exceeded 300 seconds on candidate `8d7f0a8e763211c27530ecb1170e638148e6d437`.
+With the same files and limit, [the retry](https://github.com/TryUniCAD/Kit/actions/runs/52831451449/job/163542046466) finished that case in 265.07 seconds. All 36 cases in the shard passed.
+The [suite report](https://github.com/TryUniCAD/Kit/actions/runs/52831451549/job/163545425567) recorded 10,480 passes, 426 skips and 133 reused results.
+[Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52831451549/job/163549759964) and [aggregate CI](https://github.com/TryUniCAD/Kit/actions/runs/52831451553/job/163541959359) passed on the merged commit.
+
 ## Outstanding evaluation
 
 No participants or existing observation notes were available.

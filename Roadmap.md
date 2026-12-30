@@ -160,13 +160,14 @@ The saved values remain unexplained. Both occurrence path layouts reproduced the
 
 ### First conversion and guide evaluation on 2026-12-30
 
-In [PR #970](https://github.com/TryUniCAD/Kit/pull/970), the [installed CLI exercise](Documentation/Changes/Guides/FirstConversionEvaluation.md#installed-workflow) preserved the 22.6 mm height and both occupied files.
+[PR #970](https://github.com/TryUniCAD/Kit/pull/970) merged at [commit e862a22a00](https://github.com/TryUniCAD/Kit/commit/e862a22a00e3ad46b13ddb8ce0d442c33937195e) after [queue acceptance](Documentation/Changes/Guides/FirstConversionEvaluation.md#queue-acceptance).
+The [installed CLI exercise](Documentation/Changes/Guides/FirstConversionEvaluation.md#installed-workflow) preserved the 22.6 mm height and both occupied files.
 The [rendered guide review](Documentation/Changes/Guides/FirstConversionEvaluation.md#rendered-review) covered 18 pages at 320 and 1280 CSS pixels.
-No representative readers or session records were available. B10 and B11 remain open. Native CAD acceptance remains separate.
+The two technical tasks are complete. B10 and B11 remain blocked because no representative readers or session records were available. Native CAD acceptance remains separate.
 
 ## Next actions
 
-1. **B10 and B11** can proceed in parallel. [Observe first use](Documentation/Maintenance/FirstUseEvaluation.md) with conversion operators and Python integrators. Record installation, format selection, conversion, inspection and recovery without undocumented assistance.
+1. For **B10 and B11**, [observe first use](Documentation/Maintenance/FirstUseEvaluation.md) with conversion operators and Python integrators. Record installation, format selection, conversion, inspection and recovery without undocumented assistance.
 2. **B08** must verify how Fusion writes the [remaining ACT bytes](re/Fusion/ActMirror/Evidence/Report.json). Keep the four edited saves rejected pending native removal and substitution checks. Verify older path and parameter migration on unused mirror controls before extending strict reads.
 3. For **B02**, replay the sealed P04 receipt with the original operator records. Compare the pinned P01–P04 sources with independent measurements from both applications. Resolve sketch constraints, boss directions and cut selections. Track [A02d, A04c and A05c](Documentation/Reference/Research/AutomationSteps.md). Keep P05 unused until the rules are fixed.
 4. For **B03–B05**, compare qualified graphs and prove the field rules. Generate each target from portable features. Verify edits, restoration, rebuild, save and fresh reopen in both directions.

@@ -6121,14 +6121,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/970",
       "author": "jdharcourt",
       "headBranch": "feat/b10-b11-user-evaluation-20261230-e64d",
-      "headSha": "2de663fe06a69a54cea5dba3dee0a7c7f79bbb44",
+      "headSha": "0803b0d15234433d50272e7dc7c80a5186470d9c",
       "baseBranch": "main",
       "baseSha": "1bc10a1d1659dae3dc9984f2225153db6ee291ca",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-30T19:32:05Z",
-      "observedAt": "2026-12-30T19:53:09Z"
+      "updatedAt": "2026-12-30T20:29:33Z",
+      "observedAt": "2026-12-30T20:42:46Z",
+      "mergedAt": "2026-12-30T20:29:32Z",
+      "mergeCommit": "e862a22a00e3ad46b13ddb8ce0d442c33937195e"
     }
   ],
   "ObservedAt": "2026-12-30T19:27:43Z",
@@ -6143,9 +6145,9 @@
     911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925,
     926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941,
     942, 944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966,
-    967, 970
+    967
   ],
-  "CurrentMainRevision": "1bc10a1d1659dae3dc9984f2225153db6ee291ca",
-  "IntegrationBase": "1bc10a1d1659dae3dc9984f2225153db6ee291ca",
-  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/1bc10a1d1659dae3dc9984f2225153db6ee291ca/Documentation/Planning/PullRequests.json"
+  "CurrentMainRevision": "e862a22a00e3ad46b13ddb8ce0d442c33937195e",
+  "IntegrationBase": "e862a22a00e3ad46b13ddb8ce0d442c33937195e",
+  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/e862a22a00e3ad46b13ddb8ce0d442c33937195e/Documentation/Planning/PullRequests.json"
 }
