@@ -1,0 +1,23 @@
+{
+  "reader": "5decffcb23581d2fcced6f03f838069eda2d6201",
+  "previous": "32033e1baeb2c699ee9eb9f06c362bf54d8bf939",
+  "supervisor": "4007f6049c6f78b0c94000450620e2c01c232c40",
+  "previous_parts_sha256": "e4ef83b2e4d574b2988e93707e52064f48e8138c936fd9bcd59a9505606156fc",
+  "report_sha256": "8769bd2a7204002066b5f69269937a1ac5577ddfd8b35e2e5fe06cb7289f5e39",
+  "outputs": {
+    "Parts.json": "d3c3f93d20d80751e21c5dad891bea8538cc34d44f51be3a75c57ad2c398b7f7",
+    "ComponentChecks.json": "d76909dbae2056ffe87c3373cfaed9e99350d6b68767ce2591d27b14848f3f30",
+    "Supervisor.json": "e3777c895e00429ca738092ed8c6cedeb7475ce55dfc42d1eb7ab2defeaad5ab"
+  },
+  "workers": {
+    "part_reads": "58/58 paired part documents, unqualified",
+    "assembly_read_5b63a0a3e62463e917ba4b59646ee9082691a2159830f959811110127b804cb9": "5 linked documents, 240 mates, unqualified",
+    "assembly_read_dcc5957d12c02792b9ca5f262dc0385bb80087b82c99d5f4a1335b9d7e47618e": "2 linked documents, 3 mates, unqualified",
+    "assembly_read_e20feb98028ab8f0db8f73d699d8b1afd8ebf6a83e0838b1de2d98a22684da29": "7 linked documents, 124 mates, unqualified",
+    "assembly_read_830b31a2a9307cb55c2c06ad3046d1261e8c85a5dfaecb14953056d984f71ddc": "45 linked documents, 772 mates, unqualified",
+    "assembly_read_5ae59787f3e4c008d068049aefa93254c4270ffa2df3b47c38bcb939e0606eda": "11 linked documents, 65 mates, unqualified",
+    "component_checks": "65/65 component links match 41 standalone parts"
+  },
+  "held": "Missing ENSAMBLAJE TURBO.SLDASM",
+  "native_acceptance": "not_established"
+}

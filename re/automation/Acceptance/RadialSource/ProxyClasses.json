@@ -1,0 +1,19 @@
+{
+  "implementation": "827746b4d4128a72d62dfbded3d5cb5ad05a95f8",
+  "supervisor": "00975af0503833d031d0c862b0c08e8961f0d222",
+  "baseline": "a0a3410270c7f32a929db7f2c1bf560b48e607df",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/Left Side Exhaust Tube.SLDPRT",
+  "paired_hashes": {
+    "document.json": "0a674f721e56971a85a289bd911563d98f6b5a026123bf3b2c4a9b2a16b367be",
+    "receipt.json": "f4d470b62818cb760bfc5c7e99741a7d79a774276cdb4a62b1a90347253df691"
+  },
+  "unresolved": 337,
+  "exit": 3,
+  "parts_compared": 58,
+  "additional_sketch_links": 9,
+  "additional_origins": 2,
+  "named_links_held": 2,
+  "mutation_refusals": 7,
+  "native_acceptance": "not_established"
+}

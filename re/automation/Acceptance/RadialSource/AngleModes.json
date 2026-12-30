@@ -1,0 +1,20 @@
+{
+  "implementation": "1f163747bf0c36a03cd30c83db319fee0e6c3367",
+  "supervisor": "00975af0503833d031d0c862b0c08e8961f0d222",
+  "baseline": "a3553a6352dfd01e2d380a68006902479f01ae21",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/TORNILLO CABEZA HEXAGONAL_RODAMIENTO.SLDPRT",
+  "paired_hashes": {
+    "document.json": "7aa3a23cf082b2d5fed1155dfd474eb6fd0a33c6236e379409a67390c6a30d83",
+    "receipt.json": "825d966a639ce1f4ca3900b3a1e8aa104e4247308f349461e911e3175aa8c4a9"
+  },
+  "unresolved": 94,
+  "exit": 3,
+  "parts_compared": 58,
+  "constraints_compared": 3174,
+  "bound_angles": 53,
+  "additional_angles": 8,
+  "mode_three": 4,
+  "mutation_refusals": 11,
+  "native_acceptance": "not_established"
+}

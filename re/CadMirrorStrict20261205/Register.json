@@ -4,12 +4,12 @@
   "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
   "Owner": "jdharcourt",
   "PreviousAgent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
-  "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+  "Agent": "T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47",
   "Runner": "OpenAI",
   "Status": "In Progress. Offline checks, CI and review remain separate from native qualification.",
   "Branch": "feat/fusion-mirror-strict-20261205",
-  "BaseRevision": "dd39da96950812fc6343b27cc1044ccbcb21fe65",
-  "DependencyRevision": "dd39da96950812fc6343b27cc1044ccbcb21fe65",
+  "BaseRevision": "b146317d21ebbd10c0bca80cf0bc54dc9198f9b3",
+  "DependencyRevision": "ee8f304e29e6ce2247515595f522b4470f054c26",
   "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515",
   "Resource": "offline only; root owns all CAD native and static-PC access",
   "Dependencies": [
@@ -37,10 +37,10 @@
     "genuinely unused independent same-family native qualification",
     "full feature-family domains",
     "current-head PR checks and configured review",
-    "merge-group acceptance after #510 reaches main"
+    "merge-group acceptance on the integrated revision"
   ],
   "TestedRevision": "b529c74114ac0f753a9d99242b7436c39675e2a1",
-  "Handoff": "Open PR515; root owns stack/base coordination and native project synchronization; no family completion or native acceptance claimed",
+  "Handoff": "The merge coordinator owns the #515 integration with main. Family qualification and native acceptance remain open.",
   "EvidenceHistory": [
     {
       "Revision": "85986b8982fa2c3ea8989ffa2f33988c9a2d2caf",
@@ -97,15 +97,16 @@
     "Task": {
       "Id": "CadMirrorStrict20261205",
       "Name": "Fusion body mirror reader",
-      "Status": "active",
+      "Status": "checking",
       "Owner": "jdharcourt",
       "Area": "Research",
       "Source": "re/CadMirrorStrict20261205/Register.json",
       "Dependencies": ["CadHoleStrict20261205"],
       "Exit": "All gates in source register",
-      "Agent": "Codex /root/chamfer_strict under root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c; bounded publication delegated by /root",
+      "Agent": "T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47",
       "Runner": "OpenAI",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515"
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOsqdw"
     },
     "Scope": {
       "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
@@ -113,8 +114,8 @@
       "Stages": {
         "decode": {
           "Status": "checking",
-          "Revision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
-          "Evidence": "re/CadMirrorStrict20261205/Evidence/Integrated/Report.json"
+          "Revision": "f0dae433ab73932e81b40a4797a5b671d5aa0d83",
+          "Evidence": "re/CadMirrorStrict20261205/Register.json"
         }
       }
     }
@@ -149,5 +150,17 @@
     "CombinedCases": 139,
     "EditedAct": "Evidence/EditedAct/Report.json",
     "EditedActRevision": "ce28e90930c1a806c78315506be55e2f2f554184"
+  },
+  "QueueIntegration": {
+    "PreviousAgent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+    "PreviousHead": "7f0f15475a55a2a05852117149af9c51d7cea86e",
+    "StackedParent": "dd39da96950812fc6343b27cc1044ccbcb21fe65",
+    "Base": "main",
+    "BaseRevision": "b146317d21ebbd10c0bca80cf0bc54dc9198f9b3",
+    "ProjectItem": "https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=330082780",
+    "ProjectReadback": "2026-12-30T00:29:29Z",
+    "VerifiedOwner": "jdharcourt",
+    "Runner": "OpenAI",
+    "Scope": "Offline delivery only. The merge rehearsal preserved the 126 source, test and research files before this register and its index were refreshed."
   }
 }

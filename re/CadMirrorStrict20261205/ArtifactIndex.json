@@ -166,8 +166,8 @@
   },
   {
     "path": "re/CadMirrorStrict20261205/Register.json",
-    "bytes": 8225,
-    "sha256": "627e906f7d813d8ed419a3f0d28a321038ccce5d567925988ce341d40b59c20f"
+    "bytes": 8865,
+    "sha256": "dbabb1c2bf4db25f500e00d1bb22771bd41293a98d74107fcb9c764c010cad5f"
   },
   {
     "path": "re/CadMirrorStrict20261205/ReplayStrict.py",
