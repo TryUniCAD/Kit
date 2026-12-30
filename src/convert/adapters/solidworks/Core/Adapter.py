@@ -4496,6 +4496,8 @@ def TimelineStatus(
         Attributes.update(OperationAttrs(Operation))
         if Operation.kind != "surface":
             PreviousOperation = Operation.object_id
+    if Feature.Sweep is not None and Feature.Sweep.MakesFirstBody:
+        OperationValue = BoolOperation.CREATE
     return Attributes, OperationValue, Selected, PreviousOperation
 
 
@@ -4576,8 +4578,6 @@ def Timeline(
         Attributes, OperationValue, Selected, PreviousOperation = TimelineStatus(
             Feature, Operation, SelectionIds, SketchById, PreviousOperation
         )
-        if Feature.Sweep is not None and Feature.Sweep.MakesFirstBody:
-            OperationValue = BoolOperation.CREATE
         Result.append(
             FeatureStep(
                 id=FeatureId(Feature.object_id),

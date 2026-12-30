@@ -59,7 +59,9 @@ def PlaceSketch(
         PlaneId = NativeRecord(Reference.FieldsValue["ff0"])["f00"]
     except (KeyError, TypeError, ValueError):
         return SketchValue
-    if not any(Plane.object_id == PlaneId for Plane in Model.planes):
+    if type(PlaneId) is not int or not any(
+        Plane.object_id == PlaneId for Plane in Model.planes
+    ):
         return SketchValue
     return ReplaceValue(
         SketchValue,
@@ -91,10 +93,10 @@ def OutlineRect(Fields: Mapping[str, object]) -> tuple[NativeProfile, ...]:
         )
         for PointValue in Points[:4]
     )
-    (Left, Lower), (Right, Upper) = Corners[0], Corners[2]
-    if Corners[1] != (Right, Lower) or Corners[3] != (Left, Upper):
+    (LeftEdge, Lower), (Right, Upper) = Corners[0], Corners[2]
+    if Corners[1] != (Right, Lower) or Corners[3] != (LeftEdge, Upper):
         return ()
-    return (NativeProfile("rectangle", (Left, Lower, Right, Upper), ()),)
+    return (NativeProfile("rectangle", (LeftEdge, Lower, Right, Upper), ()),)
 
 
 # saved tables decide the outline when the sketch has no marker or only a guessed circle

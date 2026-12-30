@@ -40,7 +40,9 @@ def CheckStockShape(PlanValue: TwoStockPlan) -> None:
         raise ValueError("the two original stocks must have positive separation")
     XValue, YValue = PlanValue.CircleValue.CenterValue
     Radius = PlanValue.CircleValue.RadiusValue
-    First, LastValue = (PlanValue.StockValues[0].VerticesValue[Slot] for Slot in (0, 2))
+    First, LastValue = (
+        PlanValue.StockValues[0].VerticesValue[Index] for Index in (0, 2)
+    )
     Crossed = tuple(
         Distance
         for Distance in (

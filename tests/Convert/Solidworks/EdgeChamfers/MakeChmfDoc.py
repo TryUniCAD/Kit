@@ -35,8 +35,8 @@ class ChmfCase(NamedTuple):
 # both measured parts used the same authored block names
 KMeasuredLabels = ("ChamferStockSketch", "ChamferStockBoss", "DistancePairEdgeChamfer")
 
-# the first two cases are natively measured and the others change every number and name
-KChmfCases = (
+# native receipts exist only for the two bevels of the measured block
+KMeasuredChmfs = (
     ChmfCase(
         "EqualDistanceEdge",
         r"C:\KitChamferPairGenerated05\Packet\Candidates",
@@ -57,6 +57,10 @@ KChmfCases = (
         ((43.875, 14.625, 9.375), (11.25, 14.625, 9.375)),
         (4.875, 8.375),
     ),
+)
+
+# unmeasured bevels prove that no number or name is tied to the measured block
+KOfflineChmfs = (
     ChmfCase(
         "EqualChamferOfflineGamma",
         r"C:\KitSdkCandidates",
@@ -79,6 +83,9 @@ KChmfCases = (
     ),
 )
 
+# the first two cases are natively measured and the others change every number and name
+KChmfCases = KMeasuredChmfs + KOfflineChmfs
+
 
 # every driving size uses the document millimetres
 def MakeLength(Value: float) -> ParameterValue:
@@ -100,16 +107,18 @@ def MakeChmfDoc(CaseValue: ChmfCase) -> CadDocument:
     )
     Edges = tuple(
         SketchEntity(
-            f"edge/{Slot}",
+            f"edge/{SlotValue}",
             GeometryKind.KLine,
-            LineGeometry(Corners[Slot], Corners[(Slot + 1) % 4]),
+            LineGeometry(Corners[SlotValue], Corners[(SlotValue + 1) % 4]),
         )
-        for Slot in range(4)
+        for SlotValue in range(4)
     )
     Setbacks = tuple(MakeLength(Value) for Value in CaseValue.SetbacksValue)
     Drivers = tuple(
-        Parameter(f"parameter/bevel/{Name}", Name, Value, owner_id="feature/bevel")
-        for Name, Value in zip(("D1", "D3"), Setbacks, strict=False)
+        Parameter(
+            f"parameter/bevel/{LabelText}", LabelText, Value, owner_id="feature/bevel"
+        )
+        for LabelText, Value in zip(("D1", "D3"), Setbacks, strict=False)
     )
     return CadDocument(
         CadSource("kit-neutral", "<authored-in-memory>", "0" * 64),
@@ -136,17 +145,17 @@ def MakeChmfDoc(CaseValue: ChmfCase) -> CadDocument:
                 SketchName,
                 "plane/front",
                 Edges,
-                closed_profile_entity_ids=(tuple(Edge.id for Edge in Edges),),
+                closed_profile_entity_ids=(tuple(EdgeValue.id for EdgeValue in Edges),),
             ),
         ),
         tuple(
             Selection(
-                f"pick/{Slot}",
+                f"pick/{SlotValue}",
                 f"{BossName} {RoleValue}",
                 (SelectPathElem("feature", "feature/boss", RoleValue),),
                 point=SpaceVector(*PointValue),
             )
-            for Slot, (RoleValue, PointValue) in enumerate(
+            for SlotValue, (RoleValue, PointValue) in enumerate(
                 zip(("edge", "distance face"), CaseValue.PicksValue, strict=True)
             )
         ),

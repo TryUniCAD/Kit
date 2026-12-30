@@ -27,12 +27,12 @@ KArcRelations = {
 # one open arc with three stored points is an exact path without any closed profile
 def ReadTypedArc(SketchNode: ArchiveNode, LinkValue: NativeLink) -> TypedArc:
     Fields = SketchNode.FieldsValue
-    Rows = NativeRows(Fields.get("arcs") or ())
-    if len(Rows) != 1 or any(
+    ArcRows = NativeRows(Fields.get("arcs") or ())
+    if len(ArcRows) != 1 or any(
         Fields.get(TableName) for TableName in (*KOtherTables, "ellipses")
     ):
         raise ValueError("typed sketch does not hold one arc")
-    ArcValue = NativeRecord(Rows[0].get("arc"))
+    ArcValue = NativeRecord(ArcRows[0].get("arc"))
     Points = tuple(
         NativeRecord(NativeRecord(RowValue.get("point")).get("pos"))
         for RowValue in NativeRows(Fields.get("points"))
@@ -43,17 +43,20 @@ def ReadTypedArc(SketchNode: ArchiveNode, LinkValue: NativeLink) -> TypedArc:
     Roles = dict(zip(Slots, ("center", "start", "end"), strict=True))
     return TypedArc(
         tuple(
-            (RequireScalar(Points[Slot].get("x")), RequireScalar(Points[Slot].get("y")))
-            for Slot in Slots
-            if isinstance(Slot, int)
+            (
+                RequireScalar(Points[SlotValue].get("x")),
+                RequireScalar(Points[SlotValue].get("y")),
+            )
+            for SlotValue in Slots
+            if isinstance(SlotValue, int)
         ),
-        ReadArcRelations(Fields, Roles),
+        ReadArcRules(Fields, Roles),
         NativeNodeSpan(LinkValue, SketchNode),
     )
 
 
 # a relation that this table cannot name keeps the whole arc on the marker reader
-def ReadArcRelations(
+def ReadArcRules(
     Fields: Mapping[str, object], Roles: Mapping[object, str]
 ) -> tuple[tuple[str, tuple[str, ...]], ...]:
     Tables = NativeRecord(Fields.get("dims"))
@@ -61,10 +64,10 @@ def ReadArcRelations(
     for TableName in ("log_g1", "log_g2"):
         for RowValue in NativeRows(Tables.get(TableName) or ()):
             Relation = NativeRecord(RowValue.get("d"))
-            Code = Relation.get("f80")
-            if not isinstance(Code, int) or Code not in KArcRelations:
+            RelationCode = Relation.get("f80")
+            if not isinstance(RelationCode, int) or RelationCode not in KArcRelations:
                 raise ValueError("typed arc has a relation without a proven meaning")
-            Owner, KindValue, Handles = KArcRelations[Code]
+            Owner, KindValue, Handles = KArcRelations[RelationCode]
             if Owner != TableName:
                 raise ValueError("typed arc relation is stored in another table")
             Result.append(

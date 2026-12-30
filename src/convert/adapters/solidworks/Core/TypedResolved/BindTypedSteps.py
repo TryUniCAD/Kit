@@ -98,11 +98,14 @@ def BindThrough(
         or any(Producer not in NodesValue for Producer in Producers)
     ):
         raise ValueError("a through cut requires its profile and its selected bodies")
+    Direction = EndValue["f8c"]
+    if type(Direction) is not int:
+        raise ValueError("a through cut requires its stored direction code")
     return ReplaceValue(
         Operation,
         length_mm=None,
         termination_code=1,
-        direction_code=EndValue["f8c"],
+        direction_code=Direction,
         dependencies=(
             *(Producer for Producer in Producers if isinstance(Producer, int)),
             Operation.profile_id,
