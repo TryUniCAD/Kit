@@ -7,9 +7,10 @@ def AlterLinksMut(TempPath: Path, CaseName: str) -> None:
     LinkPath = TempPath / "Documentation/Planning/Links.json"
     LinkData = JsonTools.loads(LinkPath.read_text())
     if CaseName != "baseline":
-        LinkData["ExtraTasks"][0][
-            "Blocker"
-        ] += " Coverage process boundary verification"
+        TaskRow = LinkData["ExtraTasks"][0]
+        TaskRow["Blocker"] = (
+            TaskRow.get("Blocker", "") + " Coverage process boundary verification"
+        )
     if CaseName == "oversize":
         LinkData["ExtraTasks"][0]["Exit"] += "x" * 160001
     if CaseName == "budget":
@@ -17,7 +18,7 @@ def AlterLinksMut(TempPath: Path, CaseName: str) -> None:
     if CaseName.startswith("view"):
         TaskData = LinkData["ExtraTasks"][0]
         TaskData["Status"] = "active" if TaskData["Status"] == "blocked" else "blocked"
-    Content = JsonTools.dumps(LinkData)
+    Content = JsonTools.dumps(LinkData, separators=(",", ":"))
     if CaseName in ("budget", "oversized"):
         Minimum = 170000 if CaseName == "budget" else 200001
         Content += " " * max(0, Minimum - len(Content.encode()))

@@ -23,8 +23,11 @@ def service_owned(supervisor, preparing=()):
             elif now >= session.next_renew and id(session) not in getattr(supervisor,'servicing_renewals',set()):
                 session.renew(now)
         if session.pid is not None and session.stop_reason is not None and not session.killed and now >= session.kill_at:
-            signal_group(session.pid, KILL_SIGNAL)
-            session.killed = True
+            if session.lease_guard is not None:
+                session.lease_guard.expire()
+            else:
+                signal_group(session.pid, KILL_SIGNAL)
+                session.killed = True
 
 
 def service_call(supervisor, operation, *arguments, preparing=(), renewing=()):

@@ -40,7 +40,7 @@ def fetch(self, sha256, target):
 A03Adapter.FetchInput = fetch
 
 
-def renew(self,path):
+def renew(self,path,**options):
     from Investigator.Storage import read
     marker=self.store.parent/'SlowClaim.json'
     if (self.store.parent/'SlowRenewMode.json').exists() and not marker.exists() and read(path)['job']['id']=='slow-decoder':
@@ -50,12 +50,12 @@ def renew(self,path):
         record(self.store.parent/'SlowClaimEnded.json',{'ended':time.time()})
     peer=self.store.parent/'PeerRenew.json'
     if (self.store.parent/'SlowPeerRenewMode.json').exists() and marker.exists() and not peer.exists() and read(path)['job']['id']=='healthy-native':
-        result=original_renew(self,path)
+        result=original_renew(self,path,**options)
         record(peer,{'started':time.time()})
         time.sleep(16)
         record(self.store.parent/'PeerRenewEnded.json',{'ended':time.time()})
         return result
-    return original_renew(self,path)
+    return original_renew(self,path,**options)
 
 
 A03Adapter.RenewLease = renew

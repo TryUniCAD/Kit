@@ -1,3 +1,4 @@
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.AnglePlane.AnglePlaneSource import AttachAngleDef
 from convert.Formats.Fusion.HistoryPart import HistoryPart
 from convert.Formats.Fusion.NativePlane import KPlaneFeature, ReadNativePlane
@@ -11,9 +12,7 @@ from interchange.Records.RecordDiagnostic import Diagnostic
 def ProjectPlanes(
     BulkData: bytes, Spans: tuple[RecordSpan, ...], History: HistoryPart
 ) -> tuple[tuple[SupportPlane, ...], tuple[Diagnostic, ...]]:
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     Planes: list[SupportPlane] = []
     Diagnostics: list[Diagnostic] = []
     for Identity in History.EntryIds:

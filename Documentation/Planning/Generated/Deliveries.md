@@ -150,10 +150,10 @@ Observed 2026-12-28; contacts are PR authors, not inferred owners. Refresh live 
 | [#476](https://github.com/TryUniCAD/Kit/pull/476) | Decode measured SolidWorks and Fusion feature semantics with native evidence | jdharcourt | feat/cad-semantic-decoding-20261204 → main |
 | [#477](https://github.com/TryUniCAD/Kit/pull/477) | Repair owned CAD capture and controller recovery with PC compile evidence | jdharcourt | feat/cad-capture-controller-20261204 → main |
 | [#478](https://github.com/TryUniCAD/Kit/pull/478) | fix: preserve solidworks phase failure diagnostics | Stephen316 | codex/catalogue-failure-diagnostics → main |
-| [#508](https://github.com/TryUniCAD/Kit/pull/508) | Decode Fusion tracking ownership and restore native form reports | jdharcourt | feat/cad-scope-completion-20261205 → fix/reviewer-source-completeness-20261205 (stack parent #516) |
-| [#510](https://github.com/TryUniCAD/Kit/pull/510) | Decode checked Fusion top face offset semantics | jdharcourt | feat/fusion-offset-face-strict-20261205 → feat/cad-scope-completion-20261205 (stack parent #508) |
+| [#508](https://github.com/TryUniCAD/Kit/pull/508) | Decode Fusion tracking ownership and restore native form reports | jdharcourt | feat/cad-scope-completion-20261205 → main |
+| [#510](https://github.com/TryUniCAD/Kit/pull/510) | Decode checked Fusion top-face offset and blind-hole semantics | jdharcourt | feat/fusion-offset-face-strict-20261205 → main |
 | [#513](https://github.com/TryUniCAD/Kit/pull/513) | Decode checked blind-hole semantics and retained sketch snapshots | jdharcourt | feat/fusion-hole-strict-20261205 → feat/fusion-offset-face-strict-20261205 (stack parent #510) |
-| [#515](https://github.com/TryUniCAD/Kit/pull/515) | Decode checked Fusion body mirror semantics | jdharcourt | feat/fusion-mirror-strict-20261205 → feat/fusion-hole-strict-20261205 (stack parent #513) |
+| [#515](https://github.com/TryUniCAD/Kit/pull/515) | Decode checked Fusion body mirror semantics | jdharcourt | feat/fusion-mirror-strict-20261205 → main |
 | [#516](https://github.com/TryUniCAD/Kit/pull/516) | fix(review): require complete source assessment within existing limits | jdharcourt | fix/reviewer-source-completeness-20261205 → main |
 | [#589](https://github.com/TryUniCAD/Kit/pull/589) | fix(deps): bump astral-sh/setup-uv from 10.4.0 to 10.4.2 | dependabot[bot] | dependabot/github_actions/astral-sh/setup-uv-10.4.2 → main |
 | [#590](https://github.com/TryUniCAD/Kit/pull/590) | fix(deps): bump github/codeql-action/upload-sarif from faaa5d804fc648d0fdb28822a8e36cf7d0a6132c to ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd | dependabot[bot] | dependabot/github_actions/github/codeql-action/upload-sarif-ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd → main |
@@ -315,29 +315,29 @@ Observed 2026-12-28; contacts are PR authors, not inferred owners. Refresh live 
 | [#884](https://github.com/TryUniCAD/Kit/pull/884) | Back up committed independent validation history with verified inventory | Stephen316 | codex/exposure-backup → codex/bind-qualified-replay (stack parent #883) |
 | [#883](https://github.com/TryUniCAD/Kit/pull/883) | fix: require completed validation reports for qualified field reads | Stephen316 | codex/bind-qualified-replay → codex/retire-interrupted-projections (stack parent #882) |
 | [#882](https://github.com/TryUniCAD/Kit/pull/882) | fix: exclude interrupted validation cases from projection retries | Stephen316 | codex/retire-interrupted-projections → codex/check-frozen-training (stack parent #880) |
-| [#881](https://github.com/TryUniCAD/Kit/pull/881) | fix: publish independent rule reports atomically | Stephen316 | codex/independent-rules-publication → codex/intake-blind-evidence (stack parent #843) |
-| [#880](https://github.com/TryUniCAD/Kit/pull/880) | fix: reject missing training exposure before independent validation | Stephen316 | codex/check-frozen-training → codex/intake-blind-evidence (stack parent #843) |
+| [#881](https://github.com/TryUniCAD/Kit/pull/881) | fix: publish independent rule reports atomically | Stephen316 | codex/independent-rules-publication → codex/gap-supervisor-live |
+| [#880](https://github.com/TryUniCAD/Kit/pull/880) | fix: reject missing training exposure before independent validation | Stephen316 | codex/check-frozen-training → codex/gap-supervisor-live |
 | [#879](https://github.com/TryUniCAD/Kit/pull/879) | feat: select the next writer observation offline | Stephen316 | codex/writer-next-phase → codex/offline-measurement-connector (stack parent #874) |
 | [#878](https://github.com/TryUniCAD/Kit/pull/878) | fix: share direction split claims across Windows owners | Stephen316 | codex/direction-machine-claim → codex/offline-direction-profile-builder (stack parent #870) |
 | [#877](https://github.com/TryUniCAD/Kit/pull/877) | feat(research): trace config length parameter trial | Stephen316 | codex/config0-molength-diagnostic → codex/manager-pair-diagnostic (stack parent #875) |
 | [#876](https://github.com/TryUniCAD/Kit/pull/876) | Trace the single appearance row before sheet-metal manager pairs | Stephen316 | codex/manager-appearance-replay → codex/manager-pair-diagnostic (stack parent #875) |
-| [#875](https://github.com/TryUniCAD/Kit/pull/875) | Trace sheet-metal manager pairs without promoting trial classes | Stephen316 | codex/manager-pair-diagnostic → codex/bind-reader-stop-evidence (stack parent #820) |
+| [#875](https://github.com/TryUniCAD/Kit/pull/875) | Trace sheet-metal manager pairs without promoting trial classes | Stephen316 | codex/manager-pair-diagnostic → codex/gap-supervisor-live |
 | [#874](https://github.com/TryUniCAD/Kit/pull/874) | feat: normalize offline writer packing evidence | Stephen316 | codex/offline-measurement-connector → codex/offline-packing-rebuild (stack parent #872) |
-| [#873](https://github.com/TryUniCAD/Kit/pull/873) | Recover single blind boss switches from the typed end in working reads | Stephen316 | codex/typed-blind-ice-boss → codex/bind-reader-stop-evidence (stack parent #820) |
+| [#873](https://github.com/TryUniCAD/Kit/pull/873) | Recover single blind boss switches from the typed end in working reads | Stephen316 | codex/typed-blind-ice-boss → codex/gap-supervisor-live |
 | [#872](https://github.com/TryUniCAD/Kit/pull/872) | feat: verify isolated writer rebuild evidence | Stephen316 | codex/offline-packing-rebuild → codex/verify-writer-custody-867 (stack parent #869) |
 | [#871](https://github.com/TryUniCAD/Kit/pull/871) | feat: create pinned gap recovery backups | Stephen316 | codex/backup-manifest-binding → t3/offline-recovery-rehearsal (stack parent #865) |
 | [#870](https://github.com/TryUniCAD/Kit/pull/870) | feat: prepare offline direction owner profiles | Stephen316 | codex/offline-direction-profile-builder → codex/direction-owner-readiness (stack parent #868) |
 | [#869](https://github.com/TryUniCAD/Kit/pull/869) | fix: verify writer worker custody offline | Stephen316 | codex/verify-writer-custody-867 → t3/connect-writer-handoff (stack parent #867) |
-| [#868](https://github.com/TryUniCAD/Kit/pull/868) | Restore the frozen direction plan and isolate verifier evidence | Stephen316 | codex/direction-owner-readiness → codex/intake-blind-evidence (stack parent #843) |
-| [#867](https://github.com/TryUniCAD/Kit/pull/867) | fix: record encoder worker custody | Stephen316 | t3/connect-writer-handoff → codex/offline-writer-request (stack parent #834) |
-| [#865](https://github.com/TryUniCAD/Kit/pull/865) | feat: rehearse offline configuration recovery | Stephen316 | t3/offline-recovery-rehearsal → codex/gap-rollout-preflight (stack parent #823) |
+| [#868](https://github.com/TryUniCAD/Kit/pull/868) | Restore the frozen direction plan and isolate verifier evidence | Stephen316 | codex/direction-owner-readiness → codex/gap-supervisor-live |
+| [#867](https://github.com/TryUniCAD/Kit/pull/867) | fix: record encoder worker custody | Stephen316 | t3/connect-writer-handoff → codex/gap-supervisor-live |
+| [#865](https://github.com/TryUniCAD/Kit/pull/865) | feat: rehearse offline configuration recovery | Stephen316 | t3/offline-recovery-rehearsal → codex/gap-supervisor-live |
 | [#843](https://github.com/TryUniCAD/Kit/pull/843) | Submit pinned blind evidence before refreshing the working reader | Stephen316 | codex/intake-blind-evidence → codex/blind-verifier-bridge (stack parent #841) |
 | [#841](https://github.com/TryUniCAD/Kit/pull/841) | feat: preflight blind rule verifier evidence | Stephen316 | codex/blind-verifier-bridge → codex/blind-rule-submission (stack parent #833) |
 | [#834](https://github.com/TryUniCAD/Kit/pull/834) | Build measured writer requests offline | Stephen316 | codex/offline-writer-request → codex/writer-qualification-inputs (stack parent #826) |
 | [#833](https://github.com/TryUniCAD/Kit/pull/833) | Submit pinned blind rules for reviewed intake | Stephen316 | codex/blind-rule-submission → codex/strict-reviewed-rules (stack parent #827) |
-| [#827](https://github.com/TryUniCAD/Kit/pull/827) | feat(research): apply reviewed read rules to strict working parts | Stephen316 | codex/strict-reviewed-rules → codex/bind-reader-stop-evidence (stack parent #820) |
+| [#827](https://github.com/TryUniCAD/Kit/pull/827) | feat(research): apply reviewed read rules to strict working parts | Stephen316 | codex/strict-reviewed-rules → codex/gap-supervisor-live |
 | [#826](https://github.com/TryUniCAD/Kit/pull/826) | feat(research): pin measured part writer qualification inputs | Stephen316 | codex/writer-qualification-inputs → codex/bind-reader-stop-evidence (stack parent #820) |
-| [#823](https://github.com/TryUniCAD/Kit/pull/823) | feat: add read-only gap rollout preflight | Stephen316 | codex/gap-rollout-preflight → codex/bind-reader-stop-evidence (stack parent #820) |
+| [#823](https://github.com/TryUniCAD/Kit/pull/823) | feat: add read-only gap rollout preflight | Stephen316 | codex/gap-rollout-preflight → codex/gap-supervisor-live |
 | [#820](https://github.com/TryUniCAD/Kit/pull/820) | feat(research): bind reader stop locations to frozen repair sources | Stephen316 | codex/bind-reader-stop-evidence → codex/gap-supervisor-live |
 | [#811](https://github.com/TryUniCAD/Kit/pull/811) | feat(solidworks): write a circle boss from the reader field definitions | Stephen316 | codex/solidworks-part-writer → main |
 | [#804](https://github.com/TryUniCAD/Kit/pull/804) | feat(solidworks): read the saved merge, consume and twist choices | Stephen316 | codex/choice-settings-reader → codex/reader-stop-fixes-two (stack parent #802) |
@@ -347,6 +347,31 @@ Observed 2026-12-28; contacts are PR authors, not inferred owners. Refresh live 
 | [#789](https://github.com/TryUniCAD/Kit/pull/789) | fix(research): repeat a failed gap wake and wait for open reports | Stephen316 | codex/supervisor-wake-retry → codex/gap-decision-workers (stack parent #785) |
 | [#787](https://github.com/TryUniCAD/Kit/pull/787) | feat(solidworks): read saved threads and helices and correct sketch links | Stephen316 | codex/reader-stop-fixes → codex/sketch-radius-scalars (stack parent #751) |
 | [#940](https://github.com/TryUniCAD/Kit/pull/940) | feat(cli): round trip measured SOLIDWORKS parts through Kit JSON | fyoz | codex/solidworks-interchange-01a2bd93 → main |
+| [#941](https://github.com/TryUniCAD/Kit/pull/941) | test(cli): prove measured SOLIDWORKS edit and restore outcomes | fyoz | codex/solidworks-edit-proof-01a2bd93 → main |
+| [#958](https://github.com/TryUniCAD/Kit/pull/958) | feat: preview training ownership changes on a verified exposure copy | Stephen316 | codex/preview-training-impact → codex/bind-custodian-to-freeze (stack parent #930) |
+| [#949](https://github.com/TryUniCAD/Kit/pull/949) | fix(cli): verify format discovery and report read-only aliases accurately | jdharcourt | feat/b01-adapter-report-20261228-74314c → main |
+| [#951](https://github.com/TryUniCAD/Kit/pull/951) | test(packaging): verify first use from an installed Kit wheel | jdharcourt | feat/b11-installed-first-use-20261228-68d13714 → main |
+| [#957](https://github.com/TryUniCAD/Kit/pull/957) | Refactor - Share body face validation | Stephen316 | refactor/share-body-face-validation → codex/consolidate-reader-research (stack parent #612) |
+| [#956](https://github.com/TryUniCAD/Kit/pull/956) | Compare typed Fusion ACT records with retained storage | jdharcourt | feat/b08-fusion-act-extent-20261228-f0aeee → main |
+| [#947](https://github.com/TryUniCAD/Kit/pull/947) | Fix - Deliver catalogue recipe and recovery dependencies with their tests | Stephen316 | repair/catalogue-recipe-dependencies → main |
+| [#954](https://github.com/TryUniCAD/Kit/pull/954) | feat: pin one offline folder job without changing its ranking | Stephen316 | codex/pin-one-folder-attempt → codex/retain-class-setup-stops (stack parent #946) |
+| [#950](https://github.com/TryUniCAD/Kit/pull/950) | fix(cli): guide safe retries after destination refusals | jdharcourt | fix/b10-cli-destination-recovery-20261228-1928 → main |
+| [#952](https://github.com/TryUniCAD/Kit/pull/952) | feat: compare scalar archive history with frozen training | Stephen316 | codex/compare-scalar-training → codex/bind-custodian-to-freeze (stack parent #930) |
+| [#948](https://github.com/TryUniCAD/Kit/pull/948) | feat: distinguish changed folder refusals from changed findings | Stephen316 | codex/report-refusal-changes → codex/compare-refused-folder-inputs (stack parent #937) |
+| [#945](https://github.com/TryUniCAD/Kit/pull/945) | feat: record optional manager diagnostics for refused folder reads | Stephen316 | codex/report-folder-manager-stops → codex/verify-record-class-agreement (stack parent #944) |
+| [#946](https://github.com/TryUniCAD/Kit/pull/946) | feat: retain the first configuration stop when class setup fails | Stephen316 | codex/retain-class-setup-stops → codex/report-folder-manager-stops (stack parent #945) |
+| [#944](https://github.com/TryUniCAD/Kit/pull/944) | fix: require typed ownership and a common schema in class decisions | Stephen316 | codex/verify-record-class-agreement → codex/retain-decision-worker-inputs (stack parent #929) |
+| [#942](https://github.com/TryUniCAD/Kit/pull/942) | fix: retain observation inputs and bound Windows pin reads | Stephen316 | codex/check-observation-boundaries → codex/assemble-pins-from-manifest (stack parent #912) |
+| [#943](https://github.com/TryUniCAD/Kit/pull/943) | feat(research): verify sealed P04 cut readbacks against paired archives | jdharcourt | feat/paired-evidence-admission-20261228-d8feb8 → main |
+| [#607](https://github.com/TryUniCAD/Kit/pull/607) | feat: consolidate readme progress and repository banner | Stephen316 | t3/readme-progress-banner → main |
+| [#558](https://github.com/TryUniCAD/Kit/pull/558) | Docs - Add UniCAD repository banner | Stephen316 | docs/unicad-repository-banner → main |
+| [#959](https://github.com/TryUniCAD/Kit/pull/959) | Chore - Compress planner research snapshot | Stephen316 | chore/compress-planner-snapshot → codex/consolidate-reader-research (stack parent #612) |
+| [#960](https://github.com/TryUniCAD/Kit/pull/960) | docs: report measured CAD reader progress and reconcile project deliveries | jdharcourt | fix/readme-progress-20261228-ee8f304 → main |
+| [#556](https://github.com/TryUniCAD/Kit/pull/556) | feat: synchronize decoder workflow categories in projects | Stephen316 | feat/project-decoder-statuses → main |
+| [#557](https://github.com/TryUniCAD/Kit/pull/557) | fix: reject incomplete decoder runtimes before dispatch | Stephen316 | fix/runtime-metadata-preflight → codex/automatic-evidence-retry (stack parent #554) |
+| [#559](https://github.com/TryUniCAD/Kit/pull/559) | feat(research): retain solidworks startup diagnostics | Stephen316 | codex/solidworks-startup-observability → main |
+| [#560](https://github.com/TryUniCAD/Kit/pull/560) | fix(solidworks): admit structurally empty property owners | Stephen316 | codex/solidworks-empty-property-owner → main |
+| [#605](https://github.com/TryUniCAD/Kit/pull/605) | docs(re): map the default timeline records behind the unresolved decode gap | Stephen316 | codex/default-timeline-records → main |
 | [#643](https://github.com/TryUniCAD/Kit/pull/643) | feat: resolve measured SOLIDWORKS decoder failures automatically | Stephen316 | codex/auto-resolve → codex/adaptive-controls |
 | [#650](https://github.com/TryUniCAD/Kit/pull/650) | feat: gate decoder rules on frozen disjoint native evidence | Stephen316 | codex/sw-disjoint-validation → codex/auto-resolve (stack parent #643) |
 | [#491](https://github.com/TryUniCAD/Kit/pull/491) | fix(research): distinguish reserved recipe capture modes | Stephen316 | codex/catalogue-semantic-clusters → main |
@@ -682,11 +707,6 @@ Observed 2026-12-28; contacts are PR authors, not inferred owners. Refresh live 
 | [#455](https://github.com/TryUniCAD/Kit/pull/455) | fix(review): prioritize important code within scoped budgets | jdharcourt | fix/adaptive-review-budget-20261203 → main |
 | [#456](https://github.com/TryUniCAD/Kit/pull/456) | fix(ci): expand native queue execution to eight balanced shards | jdharcourt | fix/ci-platform-fanout-20261203 → main |
 | [#458](https://github.com/TryUniCAD/Kit/pull/458) | docs(ci): measure pr and merge-queue timing | jdharcourt | feat/ci-timing-probe-20261203 → main |
-| [#556](https://github.com/TryUniCAD/Kit/pull/556) | feat: synchronize decoder workflow categories in projects | Stephen316 | feat/project-decoder-statuses → main |
-| [#557](https://github.com/TryUniCAD/Kit/pull/557) | fix: reject incomplete decoder runtimes before dispatch | Stephen316 | fix/runtime-metadata-preflight → codex/automatic-evidence-retry (stack parent #554) |
-| [#558](https://github.com/TryUniCAD/Kit/pull/558) | Docs - Add UniCAD repository banner | Stephen316 | docs/unicad-repository-banner → main |
-| [#559](https://github.com/TryUniCAD/Kit/pull/559) | feat(research): retain solidworks startup diagnostics | Stephen316 | codex/solidworks-startup-observability → main |
-| [#560](https://github.com/TryUniCAD/Kit/pull/560) | fix(solidworks): admit structurally empty property owners | Stephen316 | codex/solidworks-empty-property-owner → main |
 | [#561](https://github.com/TryUniCAD/Kit/pull/561) | fix(research): retain sqlite transactions through contention | Stephen316 | codex/controller-ledger-contention → codex/automatic-evidence-retry (stack parent #554) |
 | [#562](https://github.com/TryUniCAD/Kit/pull/562) | fix(research): reuse verified windows artifacts | Stephen316 | repair/catalogue-deadline-sol → main |
 | [#563](https://github.com/TryUniCAD/Kit/pull/563) | Remove vendor decompilation listing | Stephen316 | t3/remove-vendor-decompile → main |

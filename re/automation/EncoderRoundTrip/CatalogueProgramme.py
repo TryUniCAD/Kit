@@ -383,6 +383,7 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
         descriptor = lock(directory / "ProgrammeCatalogue.lock")
     try:
         if not (resume or pause or stop):
+            # Bind the host once so resume uses the saved configuration.
             if native_defaults:
                 from EncoderRoundTrip.ProgrammeNative import native_arguments
                 arguments = native_arguments(directory, arguments)

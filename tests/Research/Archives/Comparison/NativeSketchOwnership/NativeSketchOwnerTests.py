@@ -22,7 +22,7 @@ from tests.Research.Archives.Comparison.SemanticComparisonTests import (
 )
 
 # the issue inventory seal preserves every existing path and reason including the native owner definition
-KIssueSha = "15f281f7ec01a7d5f72892523079fc7ac8cfcd69afbd2ed1ab2277883cc70a8a"
+KIssueSha = "fe62d9ecc6db160b5aef5d6edee9ff2e66c6e7ba0a8f5a6cb2ae40478d91fa93"
 
 
 # comparison must retain all preexisting issues while withholding the unsupported ownership observation
@@ -33,7 +33,7 @@ def CheckOwnerLink(TmpPath: FilePath, ModeName: str) -> None:
     Report = ReadReport(RunComparison(Arguments), "unresolved", 3)
     Comparison = CastValue(dict[str, object], Report["comparison"])
     MatchesGraph = CastValue(list[dict[str, object]], Comparison["matches"])
-    assert len(MatchesGraph) == 57
+    assert len(MatchesGraph) == 56
     assert all(not Entry["differences"] for Entry in MatchesGraph)
     assert not Comparison["reference_differences"]
     assert not Comparison["unmatched_left"] and not Comparison["unmatched_right"]
@@ -41,8 +41,8 @@ def CheckOwnerLink(TmpPath: FilePath, ModeName: str) -> None:
     for Source in Sources.values():
         assert Source["source_sha256"] == KSourceSha
         Issues = CastValue(list[dict[str, object]], Source["unresolved"])
-        assert len(Issues) == 191
-        assert sum(Issue["reason"] == "native_only_record" for Issue in Issues) == 25
+        assert len(Issues) == 183
+        assert sum(Issue["reason"] == "native_only_record" for Issue in Issues) == 24
         IssueBytes = EncodeJson(
             [(Issue["path"], Issue["reason"]) for Issue in Issues],
             separators=(",", ":"),

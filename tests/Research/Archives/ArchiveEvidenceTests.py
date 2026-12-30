@@ -99,7 +99,7 @@ KPrismEvidence = "re/automation/FusionConstrainedPrismEvidence.py"
         Pytest.param(
             "re/automation/FusionNeutralRectanglePlan.py",
             (),
-            "f1b192faf06e33c952868e771d5f3981c79402a239172a21860e7384bafaae45",
+            "8aa75e4429e09d482da93ca15a7d6bfc9afad6d2e88c43679932692a971c6a49",
             id="fusion-neutral-rectangle-mapping",
         ),
         Pytest.param(

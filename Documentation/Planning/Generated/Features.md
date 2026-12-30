@@ -11,7 +11,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:origin-and-primary-planes | Origin and primary planes | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-tolerances | Document tolerances | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:persistent-identity | Persistent identity | Unmapped — check current claims |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:document-properties | Document properties | CaptureQueue20261209 |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:document-properties | Document properties | A08c-CutEmptyProps, B04-SW2026-SKETCH-PROPS, B04-SW2026-PARTPROPS-EMPTY, CaptureQueue20261209 |
 | SOLIDWORKS | Selection and topology / foundation | sw:family:selection:vertex-references | Vertex references | Unmapped — check current claims |
 | SOLIDWORKS | Selection and topology / foundation | sw:family:selection:edge-references | Edge references | Unmapped — check current claims |
 | SOLIDWORKS | Selection and topology / foundation | sw:family:selection:face-references | Face references | Unmapped — check current claims |
@@ -63,7 +63,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:three-point-center-rectangle | Three point center rectangle | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:parallelogram | Parallelogram | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:polygon | Polygon | Unmapped — check current claims |
-| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:circle | Circle | PR373 |
+| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:circle | Circle | PR373, A08c-CircleDiameterPrecision |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:perimeter-circle | Perimeter circle | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:centerpoint-arc | Centerpoint arc | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:tangent-arc | Tangent arc | Unmapped — check current claims |
@@ -179,13 +179,13 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Fillet family / alpha | sw:family:fillet:partial-edge-fillet | Partial edge fillet | Unmapped — check current claims |
 | SOLIDWORKS | Fillet family / alpha | sw:family:fillet:setback-corner | Setback corner | Unmapped — check current claims |
 | SOLIDWORKS | Fillet family / alpha | sw:family:fillet:filletxpert | FilletXpert | Unmapped — check current claims |
-| SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:angle-distance-chamfer | Angle distance chamfer | Unmapped — check current claims |
+| SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:angle-distance-chamfer | Angle distance chamfer | A08c-FinishExtentOwnership |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:distance-distance-chamfer | Distance distance chamfer | PR240 |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:vertex-chamfer | Vertex chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:offset-face-chamfer | Offset face chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:face-face-chamfer | Face face chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:rib | Rib | Unmapped — check current claims |
-| SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:shell | Shell | PR255 |
+| SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:shell | Shell | PR255, A08c-FinishExtentOwnership |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:neutral-plane-draft | Neutral plane draft | A08c-NeutralDraft |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:parting-line-draft | Parting line draft | Unmapped — check current claims |
 | SOLIDWORKS | Rib shell and draft / solid | sw:family:prismatic:step-draft | Step draft | Unmapped — check current claims |
@@ -1605,14 +1605,14 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferCornerTypes | ChamferCornerTypes | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferEdgeSet | ChamferEdgeSet | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferEdgeSets | ChamferEdgeSets | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferFeature | ChamferFeature | CadCampaign20261204 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferFeature | ChamferFeature | CadCampaign20261204, CadCampaignCompletion20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferFeatureInput | ChamferFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChamferFeatures | ChamferFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChordLengthFilletEdgeSet | ChordLengthFilletEdgeSet | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ChordLengthFilletEdgeSetInput | ChordLengthFilletEdgeSetInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternConstraint | CircularPatternConstraint | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternConstraintInput | CircularPatternConstraintInput | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternFeature | CircularPatternFeature | CadCampaign20261204 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternFeature | CircularPatternFeature | CadCampaign20261204, CadCampaignCompletion20261205, CadCircularPatternStrict20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternFeatureInput | CircularPatternFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.CircularPatternFeatures | CircularPatternFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ClearanceHoleDataQuery | ClearanceHoleDataQuery | Unmapped — check current claims |
@@ -1945,7 +1945,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HemFeatureInput | HemFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HemFeatures | HemFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleEdgePositions | HoleEdgePositions | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleFeature | HoleFeature | CadCampaign20261204 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleFeature | HoleFeature | CadCampaign20261204, CadCampaignCompletion20261205, CadHoleStrict20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleFeatureInput | HoleFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HoleFeatures | HoleFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.HolePositionDefinition | HolePositionDefinition | Unmapped — check current claims |
@@ -2086,7 +2086,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MinimumRadiusAnalyses | MinimumRadiusAnalyses | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MinimumRadiusAnalysis | MinimumRadiusAnalysis | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MinimumRadiusAnalysisInput | MinimumRadiusAnalysisInput | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MirrorFeature | MirrorFeature | CadCampaign20261204 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MirrorFeature | MirrorFeature | CadCampaign20261204, CadCampaignCompletion20261205, CadMirrorStrict20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MirrorFeatureInput | MirrorFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MirrorFeatures | MirrorFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ModelParameter | ModelParameter | Unmapped — check current claims |
@@ -2094,7 +2094,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MotionLink | MotionLink | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MotionLinkInput | MotionLinkInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MotionLinks | MotionLinks | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MoveFeature | MoveFeature | CadCampaign20261204 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MoveFeature | MoveFeature | CadCampaign20261204, CadCampaignCompletion20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MoveFeatureDefinition | MoveFeatureDefinition | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MoveFeatureFreeMoveDefinition | MoveFeatureFreeMoveDefinition | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.MoveFeatureInput | MoveFeatureInput | Unmapped — check current claims |
@@ -2115,7 +2115,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetConstraint | OffsetConstraint | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetConstraintInput | OffsetConstraintInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetCornerTypes | OffsetCornerTypes | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFacesFeature | OffsetFacesFeature | CadCampaign20261204 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFacesFeature | OffsetFacesFeature | CadCampaign20261204, CadCampaignCompletion20261205, CadOffsetFaceStrict20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFacesFeatureInput | OffsetFacesFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFacesFeatures | OffsetFacesFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.OffsetFeature | OffsetFeature | Unmapped — check current claims |
@@ -2228,7 +2228,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangleLightShape | RectangleLightShape | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangularPatternConstraint | RectangularPatternConstraint | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangularPatternConstraintInput | RectangularPatternConstraintInput | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangularPatternFeature | RectangularPatternFeature | CadCampaign20261204 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangularPatternFeature | RectangularPatternFeature | CadCampaign20261204, CadCampaignCompletion20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangularPatternFeatureInput | RectangularPatternFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RectangularPatternFeatures | RectangularPatternFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.RefoldFeature | RefoldFeature | Unmapped — check current claims |
@@ -2285,7 +2285,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.STEPExportOptions | STEPExportOptions | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.STEPFlatPatternExportOptions | STEPFlatPatternExportOptions | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.STLExportOptions | STLExportOptions | Unmapped — check current claims |
-| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ScaleFeature | ScaleFeature | CadCampaign20261204 |
+| Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ScaleFeature | ScaleFeature | CadCampaign20261204, CadCampaignCompletion20261205 |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ScaleFeatureInput | ScaleFeatureInput | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.ScaleFeatures | ScaleFeatures | Unmapped — check current claims |
 | Fusion | API type declarations / unmapped | fusion:api:adsk.fusion.SceneSettings | SceneSettings | Unmapped — check current claims |
@@ -3895,7 +3895,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | Native decoding domains / unmapped | fusion:native:ABA79BE7-D8D2-4C17-B59B-C2035E111F77 | BodyProgenitorMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:ABBB9453-B093-4877-9077-69C4F286F76F | DcAssyConstraintOccurrenceStateValueMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:ABBF24B3-66AE-4811-87EC-F79213B1B398 | DConfigTablePartNumberPropertyColumnMetaType | Unmapped — check current claims |
-| Fusion | Native decoding domains / unmapped | fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073 | RevGUIDACTDataManyMetaType | Unmapped — check current claims |
+| Fusion | Native decoding domains / unmapped | fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073 | RevGUIDACTDataManyMetaType | B08-FusionActExtent |
 | Fusion | Native decoding domains / unmapped | fusion:native:ABCA0C23-5E06-412A-BD9F-5D712B5289C5 | ETCachedBoundedPlaneMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:AC0C1D01-DEC2-4519-A76F-2AD818A54334 | MeshPlanarSectionBrowserEntryMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:AC202226-A700-462A-BC41-13631C9E95D5 | AssyConstraintOccurrencesMetaType | Unmapped — check current claims |
@@ -4245,7 +4245,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | Fusion | Native decoding domains / unmapped | fusion:native:D8CE1B48-FE5A-489F-916D-A99E4C69709F | SimGenerativeKeepTargetBrowserEntryMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:D91D429C-1BB5-4640-B49F-69AF14F463E9 | DcDoubleParameterMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:D9554B4F-2333-42C2-9495-2148D96F7437 | RenderSettingMetaType | Unmapped — check current claims |
-| Fusion | Native decoding domains / unmapped | fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8 | ACTComponentMetaType | Unmapped — check current claims |
+| Fusion | Native decoding domains / unmapped | fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8 | ACTComponentMetaType | B08-FusionActExtent |
 | Fusion | Native decoding domains / unmapped | fusion:native:D95DBAC0-238B-4429-A0AD-4AE5BEE79ADF | SketchEntityRecipeMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:D9822DC7-1E50-4DE4-8498-BE31157778CA | Rect2ValueMetaType | Unmapped — check current claims |
 | Fusion | Native decoding domains / unmapped | fusion:native:D98748CE-AC17-4E53-9507-F23AA802BCED | MotionStudyBrowserEntryMetaType | Unmapped — check current claims |
