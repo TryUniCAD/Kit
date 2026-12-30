@@ -476,6 +476,8 @@ Use the [chamfer receipt](../../../re/solidworks/measurements/2026/ChamferDistan
 It also writes one round bar: a circle that sweeps along a quarter arc.
 Use the [sweep receipt](../../../re/solidworks/measurements/2026/SdkStandardSweepReceipt01.json) in the same option. It covers two exact parts.
 [Sweep scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSweep.md)
+A part of each of these families can be read, converted to Kit JSON, edited in its driving dimensions and written again.
+[Part conversion scope and limits](../../Changes/Commands/Parts/SolidworksPartConversion.md)
 [What the reader shows for these parts](../../Changes/Solidworks/Inspection/Parts/Curves/SolidworksClosedCurveReadback.md)
 [What each other feature still needs](../Research/SolidworksWriterCoverage.md)
 

@@ -1,18 +1,23 @@
+from collections.abc import Mapping
 from dataclasses import replace as ReplaceValue
 from pathlib import PureWindowsPath
+from typing import cast as CastValue
 
 from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.registry.CheckWriteInput import CheckWriteInput
 from convert.adapters.solidworks.Core.Preparation.RequirePartPath import RequirePartPath
-from convert.adapters.solidworks.Core.Writing.Measured.ReadPartMeas import ReadPartMeas
+from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasInput import (
+    ReadMeasInput,
+)
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
-from convert.Commands.Qualified.SetPartDepth import SetPartDepth
+from convert.Commands.Qualified.SetPartSizes import SetPartSizes
 from convert.Commands.Qualified.ProjectPartJson import (
-    KPartDepth,
+    KPartSizes,
     KPartEpoch,
     KPartLocator,
     ProjectPartJson,
 )
+from convert.Commands.Qualified.ReadPartSizes import ReadPartSizes
 from convert.Commands.Qualified.RebuildPart import RebuildPart
 from interchange.document.Behavior.DocumentIo import ToJson
 from interchange.document.Models.DocumentModel import CadDocument
@@ -25,19 +30,27 @@ def RestorePart(
     CheckWriteInput(Document, SldprtWriter())
     Locator = Document.metadata.get(KPartLocator)
     Epoch = Document.metadata.get(KPartEpoch)
-    Depth = Document.metadata.get(KPartDepth)
-    if type(Locator) is not str or type(Epoch) is not int or type(Depth) is not float:
+    Recorded = Document.metadata.get(KPartSizes)
+    if (
+        type(Locator) is not str
+        or type(Epoch) is not int
+        or not isinstance(Recorded, Mapping)
+    ):
         raise ValueError(
-            "Measured part JSON lacks its original locator, epoch or depth"
+            "Measured part JSON lacks its original locator, epoch or sizes"
         )
     _ = RequirePartPath(Locator, Epoch)
-    WrittenAt, _ = ReadPartMeas(WriteOptions(values=Values))
-    Baseline = SetPartDepth(Document, Depth)
+    WrittenAt, _ = ReadMeasInput(WriteOptions(values=Values))
+    Sizes = ReadPartSizes(Document)
+    Settled = SetPartSizes(Document, Sizes)
+    if ToJson(Settled, IndentSize=None) != ToJson(Document, IndentSize=None):
+        raise ValueError("Measured part JSON has a stale derived dimension")
+    Baseline = SetPartSizes(Document, CastValue(Mapping[str, float], Recorded))
     Original = RebuildPart(Baseline, Locator, Epoch)
     Expected = ProjectPartJson(Original, Locator, Epoch)
     if ToJson(Baseline, IndentSize=None) != ToJson(Expected, IndentSize=None):
         raise ValueError("Measured part JSON differs from its regenerated source")
-    if Document.parameters[0].value.value == Depth:
+    if Sizes == Recorded:
         return Original
     Edited = RebuildPart(Document, FinalPath, WrittenAt)
     Changed = ProjectPartJson(Edited, FinalPath, WrittenAt)
@@ -49,9 +62,9 @@ def RestorePart(
             "name": PureWindowsPath(FinalPath).stem,
             KPartLocator: FinalPath,
             KPartEpoch: WrittenAt,
-            KPartDepth: Document.parameters[0].value.value,
+            KPartSizes: Sizes,
         },
     )
     if ToJson(Changed, IndentSize=None) != ToJson(Expected, IndentSize=None):
-        raise ValueError("Measured part JSON depth edit does not round trip exactly")
+        raise ValueError("Measured part JSON size edit does not round trip exactly")
     return Edited

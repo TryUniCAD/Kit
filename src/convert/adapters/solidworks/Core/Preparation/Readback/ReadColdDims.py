@@ -1,0 +1,143 @@
+from dataclasses import replace as ReplaceValue
+
+from convert.adapters.solidworks.Core.Preparation.Readback.ExactMm import ExactMm
+from interchange.Core.Common import FreezeMapping
+from interchange.Enums.EnumGeometry import GeometryKind
+from interchange.geometry.Models.GeometryCurves import LineGeometry, PointGeometry
+from interchange.geometry.Models.Sketch import (
+    ConstraintRef,
+    Sketch,
+    SketchEntity,
+    SketchRelation,
+)
+from interchange.geometry.Models.VectorPlane import PlaneVector
+from interchange.Records.RecordParameter import Parameter
+
+
+# each anchored corner coordinate is either the origin or the size that owns its axis
+def ReadColdCorner(Point: PlaneVector, Sizes: tuple[Parameter, ...]) -> PlaneVector:
+    Values: list[float] = []
+    for Coordinate, Driver in zip((Point.x, Point.y), Sizes, strict=True):
+        if Coordinate not in (0.0, Driver.value.value):
+            raise ValueError("SOLIDWORKS cold rectangle corner disagrees with its size")
+        Values.append(
+            ExactMm(Driver.attributes.get("native_value"), Coordinate)
+            if Coordinate
+            else 0.0
+        )
+    return PlaneVector(*Values)
+
+
+# the axis dimension names one edge while construction binds both of its endpoints
+def ReadColdRule(Relation: SketchRelation) -> SketchRelation:
+    References = Relation.references
+    if Relation.kind in ("distance_x", "distance_y"):
+        (EdgeRef,) = References
+        References = (
+            ConstraintRef(EdgeRef.entity_id, "start"),
+            ConstraintRef(EdgeRef.entity_id, "end"),
+        )
+    return ReplaceValue(
+        Relation,
+        kind="distance" if References is not Relation.references else Relation.kind,
+        references=References,
+        attributes=FreezeMapping(),
+        provenance=None,
+    )
+
+
+# the reader omits the origin anchor so regeneration must prove the anchored corner is genuine
+def ReadColdDims(
+    Original: Sketch, Drivers: tuple[Parameter, ...]
+) -> tuple[Sketch, tuple[Parameter, ...]]:
+    Owned = {Driver.id: Driver for Driver in Drivers}
+    Lines = tuple(
+        Entity
+        for Entity in Original.entities
+        if any(Entity.id in LoopIds for LoopIds in Original.closed_profile_entity_ids)
+    )
+    if (
+        len(Drivers) != 2
+        or len(Original.parameter_ids) != 2
+        or set(Original.parameter_ids) != set(Owned)
+        or len(Original.closed_profile_entity_ids) != 1
+        or len(Lines) != 4
+        or any(
+            Entity.geometry != PointGeometry(PlaneVector(0.0, 0.0))
+            or Entity.attributes.get("external_feature_id") is None
+            for Entity in Original.entities
+            if Entity not in Lines
+        )
+        or any(
+            Driver.attributes.get("native_unit") != "m" or Driver.value.unit != "mm"
+            for Driver in Drivers
+        )
+    ):
+        raise ValueError("SOLIDWORKS cold rectangle requires its two typed sizes")
+    Sizes = tuple(Owned[DriverId] for DriverId in Original.parameter_ids)
+    Edges: list[SketchEntity] = []
+    for Entity in Lines:
+        Geometry = Entity.geometry
+        if type(Geometry) is not LineGeometry:
+            raise ValueError("SOLIDWORKS cold rectangle requires four lines")
+        Edges.append(
+            ReplaceValue(
+                Entity,
+                geometry=LineGeometry(
+                    ReadColdCorner(Geometry.start, Sizes),
+                    ReadColdCorner(Geometry.end, Sizes),
+                ),
+                attributes=FreezeMapping(),
+                provenance=None,
+            )
+        )
+    OriginId = f"{Original.id}:origin"
+    Anchor = SketchRelation(
+        f"{OriginId}:coincident",
+        "coincident",
+        (
+            ConstraintRef(OriginId),
+            ConstraintRef(Original.closed_profile_entity_ids[0][0], "start"),
+        ),
+    )
+    return (
+        ReplaceValue(
+            Original,
+            entities=(
+                *Edges,
+                SketchEntity(
+                    OriginId,
+                    GeometryKind.KPoint,
+                    PointGeometry(PlaneVector(0.0, 0.0)),
+                    construction=True,
+                    fixed=True,
+                ),
+            ),
+            constraints=(
+                *(
+                    ReadColdRule(Relation)
+                    for Relation in Original.constraints
+                    if Relation.attributes.get("inferred") is not True
+                ),
+                Anchor,
+            ),
+            attributes=FreezeMapping(),
+            provenance=None,
+        ),
+        tuple(
+            ReplaceValue(
+                Driver,
+                owner_id=Original.id,
+                value=ReplaceValue(
+                    Driver.value,
+                    value=ExactMm(
+                        Driver.attributes.get("native_value"),
+                        float(Driver.value.value),
+                    ),
+                ),
+                attributes=FreezeMapping(),
+                provenance=None,
+            )
+            for Driver in Sizes
+        ),
+    )

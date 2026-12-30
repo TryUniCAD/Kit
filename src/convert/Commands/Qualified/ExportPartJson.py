@@ -11,7 +11,9 @@ from convert.adapters.solidworks.Core.Adapter import KSourceBytesKey
 from convert.adapters.solidworks.Container.Format import KPartFormatId
 from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import IsColdRead
 from convert.adapters.solidworks.Core.Preparation.RequirePartPath import RequirePartPath
-from convert.adapters.solidworks.Core.Writing.Measured.ReadPartMeas import ReadPartMeas
+from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasInput import (
+    ReadMeasInput,
+)
 from convert.Commands.Qualified.ProjectPartJson import ProjectPartJson
 from interchange.document.Models.DocumentModel import CadDocument
 
@@ -25,7 +27,7 @@ def ExportPartJson(Document: CadDocument, Values: dict[str, object]) -> CadDocum
         or CalcSha(Original).hexdigest() != Document.source.sha256
     ):
         raise ValueError("Measured part JSON requires a complete native part read")
-    Epoch, _ = ReadPartMeas(WriteOptions(values=Values))
+    Epoch, _ = ReadMeasInput(WriteOptions(values=Values))
     Archive = SldprtArchive.from_bytes(Original, Document.source.path)
     if ContainerMo(Archive.streams) != KHeaderVersion:
         raise ValueError("Unsupported measured part header version")

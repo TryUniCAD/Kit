@@ -1,0 +1,47 @@
+# Lossless part conversion for every Kit-written part family
+
+Kit can now convert each SOLIDWORKS part family that it writes to Kit JSON and back. Before this change, the [measured JSON route](SolidworksMeasuredJson.md) accepted only one closed line loop with one depth.
+
+| Family                                            | Driving dimensions that you can edit in JSON    |
+| ------------------------------------------------- | ----------------------------------------------- |
+| Line loop boss                                    | depth                                           |
+| [Circle boss](../../Solidworks/Construction/SolidworksSharedCircleWriter.md) | radius or diameter, depth |
+| Ellipse boss                                      | depth                                           |
+| Sized rectangle, with or without a depth equation | width, height, and depth when it has no equation |
+| Two stocks with a through cut                     | both stock depths                               |
+| Distance chamfer                                  | stock depth, one or two setbacks                |
+| Quarter-arc sweep                                 | section diameter, path radius, body density     |
+
+## Behavior
+
+- A part that Kit reads back can be written again. The new file is equal to the source, byte for byte.
+- The JSON holds the editable model only. It has no copy of the native file and no native records.
+- The route rebuilds the source from the JSON alone and compares the complete result before it writes.
+- A depth equation stays an equation. Its result follows the width.
+- The JSON stores the original driving values in `solidworks.original_sizes`. It replaces `solidworks.original_depth_mm`. Export the part again if you have a JSON file with the old field.
+
+## Edit a dimension
+
+Change every copy of the value: the parameter, the feature length and the sketch geometry. `SetPartSizes` in `convert.Commands.Qualified.SetPartSizes` does this for you.
+Kit refuses a model in which the copies disagree.
+Then give the native measurement of the edited result. Kit does not write an edited file without it.
+
+## Evidence
+
+[CheckPartConversion.py](../../../../re/tooling/sw2026/CheckPartConversion.py) runs offline and does not start SOLIDWORKS.
+
+- 21 parts in six families convert to JSON and back with identical bytes. 11 of these files were measured in SOLIDWORKS. 10 are **pending** and use sizes that no measured part has.
+- Each driving dimension of each part was edited in JSON, rebuilt and read back. Kit refused to publish these edits because they have no measurement.
+- One edit has a retained native measurement. It changes the section and path of sweep `SweepArcNear`. The result is equal to the measured file `SweepArcWide`.
+- Each family refuses altered metadata, a false source digest, a changed name, missing data and disagreeing values.
+
+## Limits
+
+- An offline readback is not native acceptance. Only a retained receipt sets `vendor_loadable` and `application_usable`.
+- The route accepts only parts that Kit can write again exactly. It refuses other SOLIDWORKS files.
+- Byte equality with the measured files needs stock zlib 1.3.1.
+- Kit does not calculate the solid of these families. The route does not use the kernel body.
+- The reader still reports one body for a [two-body cut part](../../../Gotchas/Conversion/Solidworks/Readers/CutPartReportsOneBody.md).
+- A circle size with 17 significant digits can be refused, because this writer stores the radius from rounded points.
+
+See the [conversion record](../../../../re/solidworks/records/PartConversion2026.md).

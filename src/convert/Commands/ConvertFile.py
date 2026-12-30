@@ -33,7 +33,13 @@ def ConvertFile(Options: CliOptions) -> dict[str, object]:
         else Registry.PickReader(Options.Source)
     )
     Writer = Registry.GetWriter(DestFormat)
-    Document = ReadConversion(Options.Source, Reader, Writer, Options.Configuration)
+    Document = ReadConversion(
+        Options.Source,
+        Reader,
+        Writer,
+        Options.Configuration,
+        Options.NativeMeasurePath is not None,
+    )
     Document, Values = PlanConversion(
         Document,
         Reader,

@@ -3,6 +3,7 @@ from dataclasses import replace as ReplaceValue
 
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Core.Native import (
+    KRefSupportSource,
     NativeModel,
     NativeOperation,
     NativeSketch,
@@ -64,7 +65,12 @@ def BindSupport(
     PlaneId = NativeRecord(Reference.FieldsValue.get("ff0")).get("f00")
     if type(PlaneId) is not int or PlaneId not in PlaneIds:
         raise ValueError("the typed profile has no matching public support plane")
-    Placed = ReplaceValue(SketchValue, support_plane_id=PlaneId)
+    Placed = ReplaceValue(
+        SketchValue,
+        support_plane_id=PlaneId,
+        support_source=KRefSupportSource,
+        unframed_support_plane_id=None,
+    )
     if Placed.constraints or Placed.dimensions:
         return Placed
     return BindLineLoop(Placed, Profile, LinkValue) or Placed
