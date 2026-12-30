@@ -1583,9 +1583,11 @@ def BuildNativeList(
     NativeFeatures: list[NativeFeature] = []
     for Feature in XmlFeatures:
         Record = RecordById.get(Feature.object_id)
-        NameValue = Feature.name or (Record.name if Record is not None else "")
-        if not NameValue:
-            NameValue = f"{Feature.kind or Feature.xml_tag} {Feature.object_id}"
+        NameValue = (
+            Feature.name
+            or (Record.name if Record is not None else "")
+            or f"{Feature.kind or Feature.xml_tag} {Feature.object_id}"
+        )
         Owned = ScalarOwner.get(Feature.object_id, ())
         NamedScalars = InchByOwner.get(Feature.object_id, {})
         Measures = tuple(Semantic(Feature.kind, tuple(Feature.dimensions)))
