@@ -215,22 +215,22 @@ Availability is a dated observation, not a permanent reservation.
 
 ## Work register
 
-| ID  | Deliverable                                            | Status  | Owner and delivery                                    | Depends on                                   | Exit condition                                                                                                                                        |
-| --- | ------------------------------------------------------ | ------- | ----------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| B01 | Supported version, feature and route matrix            | Active  | Codex B01 matrix worker; scoped delivery below        | Current source and PR inventory              | Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.                    |
-| B02 | Independent paired semantic qualification              | Blocked | PR #94 register: A02d, A04c, A05c                     | Licensed native readback and source evidence | Initial paired sketches, bosses and cuts have independent inventories, resolved bindings and measured controls.                                       |
-| B03 | Graph comparison and proven format rules               | Blocked | PR #94 register: A06, A07, A09                        | B02                                          | Ambiguities, field rules and counterexamples are traceable. Qualified comparisons and held-out codecs pass remote gates.                              |
-| B04 | Portable neutral-to-native writers                     | Blocked | PR #94 register: A11, A12; coordinate PR #121         | B03 and independently understood grammar     | Both writers derive every byte and required relationship from portable semantics, without donor blocks or a CAD runtime.                              |
-| B05 | First bidirectional editable conversion                | Planned | PR #94 register: A13                                  | B02–B04 and application workers              | Both initial directions pass public SDK, preservation, independent edits, restore, rebuild, save and fresh-process reopen.                            |
-| B06 | Ordinary part histories and schema coverage            | Planned | PR #94 register: A16; child owners unassigned         | B05 and feature-specific evidence            | Qualified sketches, constraints, expressions, cuts, revolutions, finishing operations, patterns and geometry pass held-out route acceptance.          |
-| B07 | Complete assembly, configuration and drawing semantics | Planned | PR #94 register: A16; coordinate drawing PRs          | B06 and independent native controls          | Supported documents preserve all occurrences, mates, variants, dependencies, drawing dimensions and links through edit/rebuild and reopen.            |
-| B08 | Integrate existing native-format and evidence work     | Active  | Each existing PR below owns its scoped delivery       | Each PR's implementation and gates           | Accepted implementations are integrated without reviving donor writers. Their exact capability limits enter B01 and B12.                              |
-| B09 | Remaining CAD family adapters                          | Planned | PR #94 register: A16 child claims                     | B01, B05 and family-specific grammar         | All nine roadmap families have qualified native reads and independent writes for their declared version scope.                                        |
-| B10 | CLI workflow and error usability                       | Active  | Per-task owners below. User evaluation open.          | Existing CLI and documented supported cases  | Representative users install, select formats, convert, inspect results and recover from refusal without undocumented assistance.                      |
-| B11 | Documentation accuracy, accessibility and evaluation   | Active  | jdharcourt for first-use verification only            | Current public contracts                     | Task guides match source and support limits. Rendered/narrow-view and representative-user findings are resolved or recorded explicitly.               |
-| B12 | Directional conversion acceptance matrix               | Planned | Unassigned release owner; reuse PR #94's A13 evidence | B01 and each supported route                 | Every promised direction/version passes all CAD criteria on independent cases. Unsupported combinations refuse before output mutation.                |
-| B13 | Unattended research and operating evidence             | Planned | PR #94 register: A15                                  | A07, A08b and A14; A10 only when enabled     | The two-week pilot records recovery, parked jobs, interventions and independently accepted documents unlocked.                                        |
-| B14 | Release, runtime and security qualification            | Planned | Unassigned release owner; separate scoped PRs         | Qualified release subset, B10–B12            | Clean supported installations, runtime isolation, bounded inputs, destination safety, required security gates and reproducible release evidence pass. |
+| ID  | Deliverable                                            | Status   | Owner and delivery                                            | Depends on                                   | Exit condition                                                                                                                                        |
+| --- | ------------------------------------------------------ | -------- | ------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B01 | Supported version, feature and route matrix            | Complete | jdharcourt, [#968](https://github.com/TryUniCAD/Kit/pull/968) | Current source and PR inventory              | Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.                    |
+| B02 | Independent paired semantic qualification              | Blocked  | PR #94 register: A02d, A04c, A05c                             | Licensed native readback and source evidence | Initial paired sketches, bosses and cuts have independent inventories, resolved bindings and measured controls.                                       |
+| B03 | Graph comparison and proven format rules               | Blocked  | PR #94 register: A06, A07, A09                                | B02                                          | Ambiguities, field rules and counterexamples are traceable. Qualified comparisons and held-out codecs pass remote gates.                              |
+| B04 | Portable neutral-to-native writers                     | Blocked  | PR #94 register: A11, A12; coordinate PR #121                 | B03 and independently understood grammar     | Both writers derive every byte and required relationship from portable semantics, without donor blocks or a CAD runtime.                              |
+| B05 | First bidirectional editable conversion                | Planned  | PR #94 register: A13                                          | B02–B04 and application workers              | Both initial directions pass public SDK, preservation, independent edits, restore, rebuild, save and fresh-process reopen.                            |
+| B06 | Ordinary part histories and schema coverage            | Planned  | PR #94 register: A16; child owners unassigned                 | B05 and feature-specific evidence            | Qualified sketches, constraints, expressions, cuts, revolutions, finishing operations, patterns and geometry pass held-out route acceptance.          |
+| B07 | Complete assembly, configuration and drawing semantics | Planned  | PR #94 register: A16; coordinate drawing PRs                  | B06 and independent native controls          | Supported documents preserve all occurrences, mates, variants, dependencies, drawing dimensions and links through edit/rebuild and reopen.            |
+| B08 | Integrate existing native-format and evidence work     | Active   | Each existing PR below owns its scoped delivery               | Each PR's implementation and gates           | Accepted implementations are integrated without reviving donor writers. Their exact capability limits enter B01 and B12.                              |
+| B09 | Remaining CAD family adapters                          | Planned  | PR #94 register: A16 child claims                             | B01, B05 and family-specific grammar         | All nine roadmap families have qualified native reads and independent writes for their declared version scope.                                        |
+| B10 | CLI workflow and error usability                       | Blocked  | Per-task owners below. User evaluation open.                  | Existing CLI and documented supported cases  | Representative users install, select formats, convert, inspect results and recover from refusal without undocumented assistance.                      |
+| B11 | Documentation accuracy, accessibility and evaluation   | Blocked  | jdharcourt for first use and guide evaluation                 | Current public contracts                     | Task guides match source and support limits. Rendered/narrow-view and representative-user findings are resolved or recorded explicitly.               |
+| B12 | Directional conversion acceptance matrix               | Planned  | Unassigned release owner; reuse PR #94's A13 evidence         | B01 and each supported route                 | Every promised direction/version passes all CAD criteria on independent cases. Unsupported combinations refuse before output mutation.                |
+| B13 | Unattended research and operating evidence             | Planned  | PR #94 register: A15                                          | A07, A08b and A14; A10 only when enabled     | The two-week pilot records recovery, parked jobs, interventions and independently accepted documents unlocked.                                        |
+| B14 | Release, runtime and security qualification            | Planned  | Unassigned release owner; separate scoped PRs                 | Qualified release subset, B10–B12            | Clean supported installations, runtime isolation, bounded inputs, destination safety, required security gates and reproducible release evidence pass. |
 
 M6 requires all promised routes, not merely the first narrow release subset.
 B14 can qualify earlier subsets while B06–B09 continue.
@@ -913,7 +913,7 @@ The production writer snapshot records the measured [.SLDPRT part scope](../Chan
 B02 requires admission of both independent P01–P04 source inventories before A06 can qualify graph comparisons.
 The [automation register](../Reference/Research/AutomationSteps.md) from merged PR #158 tracks the [sealed P04 readback](../Reference/Research/AutomationSteps.md#a02d-pairedcutadmission) in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
 A positive replay requires the original operator receipt, plan and measurements. Zero pairs qualify. Keep P05 reserved.
-B01 version commitments and B10/B11 user evaluations remain open after the initial matrix, format lookup and first-use guides merged.
+Use the [B01 baseline](#b01-version-and-file-type-baseline) for version decisions. B10 and B11 user evaluations remain open.
 No new research implementation, application run, user evaluation or conversion qualification is claimed by this planning change.
 
 ## Prepared encoder input replay
@@ -1054,9 +1054,9 @@ Codex owns `feat/project-next-steps-20261127`, based on main `1619f00bf532caad26
 Scope: the [project-wide support matrix](../Reference/Operations/SupportMatrix.md), reusing existing catalogues and acceptance records.
 Dependencies: current public contracts, production source, automation ownership and PR #368's separately owned SOLIDWORKS census.
 The [snapshot PR #375](https://github.com/TryUniCAD/Kit/pull/375) merged at `b48f5b98a135883905558f85b3d29efa2e3c4187`.
-Unresolved version and file type choices remain open.
+The [version baseline](#b01-version-and-file-type-baseline) resolves the choices left open by #375.
 Exit: every roadmap family and directional route has an explicit status, source evidence or named gap, plus current-head CI and configured approval.
-Unresolved vendor-version promises remain open; B12 acceptance and native conversion work are not completed by this register.
+B12 retains native conversion acceptance.
 See the [change entry](../Changes/Planning/SupportMatrix.md).
 
 ## B01-FormatVerification
@@ -1070,7 +1070,7 @@ The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemI
 
 The exit requires agreement on identifiers, aliases, extensions and directions across the matrix, public discovery and installed CLI reports.
 The complete suite must include the process check. Keep read-only aliases and all nine families' route limits explicit.
-B01 version commitments and B12 acceptance remain open. No capture, decoding, semantics, writing or native qualification changes.
+The version decisions follow below. This check changed no capture, decoding, semantics, writing or native qualification.
 
 At `21704e4adbf5da29a439df837a9ecaa7e594309f`, all 16 installed CLI invocations passed.
 The [conversion contract job](https://github.com/TryUniCAD/Kit/actions/runs/52370680610/job/161985869475) ran both new checks among 83 passing cases.
@@ -1121,6 +1121,26 @@ B10 user evaluation, measured part work and native acceptance remain separate.
 After access was restored, the [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360419176) moved from In Progress to In Review.
 GitHub confirmed `jdharcourt` on both the item and PR and returned the session, runner, delivery and verification evidence.
 The project item returned to In Progress for conflict resolution. After the merge, the owner confirmed Done for this child with the assignee, session, runner and evidence retained.
+
+## B10-FirstConversion
+
+Task `B10-FirstConversion` is complete. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363252205) records `jdharcourt` on `feat/b10-b11-user-evaluation-20261230-e64d`.
+OpenAI runs `T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721`.
+The 2026-12-30 assignment needs no scheduled window or native host.
+The prerequisites are B10-CliRecovery, B01-FormatVerification, B11-FirstUseVerification.
+[PR #970](https://github.com/TryUniCAD/Kit/pull/970) opened at `b9553a3fd56bc9a51509ab8e9ebf60365ca8b6da` against `main` at `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`.
+GitHub confirmed `jdharcourt` as the delivery assignee. The child returned to In Progress for [CI repairs](../Changes/Guides/FirstConversionEvaluation.md#review-and-ci-repair) and then to In Review.
+[PR #968](https://github.com/TryUniCAD/Kit/pull/968) merged at `f0e7479d621729df973d5152a059d78681606342`. The child returned to In Progress for integration and to In Review after checking `54ae7e65b1269dc1733e44e66287baf666a80651`.
+The [first queue attempt](../Changes/Guides/FirstConversionEvaluation.md#queue-conflict) ended in a conflict with #969. The child returned to In Progress for integration and to In Review against `1bc10a1d1659dae3dc9984f2225153db6ee291ca`.
+
+The exit covers installed discovery, model export, inspection and safe retry.
+The [installed workflow](../Changes/Guides/FirstConversionEvaluation.md#installed-workflow) used product `6a4bdc643556bae4462dc7558ef0c9dec09db376`.
+The Python 3.14.6 CLI exported the Kit cuboid and read back 22.6 mm.
+The repaired product `22627f3a7a05c3a7911d182b8d7128aa2b62a36e` reproduced the same model and inspection bytes. Integration preserved its source and tests.
+Both occupied paths refused replacement. New paths yielded identical model and report bytes.
+Python 3.11.15 refused geometry validation before writing.
+[Queue acceptance](../Changes/Guides/FirstConversionEvaluation.md#queue-acceptance) passed on `e862a22a00e3ad46b13ddb8ce0d442c33937195e`, which merged into main. The project records this child as Done.
+The parent is blocked pending [first-use observations](FirstUseEvaluation.md). No participants or session notes were available on 2026-12-30. Native CAD acceptance remains separate.
 
 ## B10-MeasuredPartJson
 
@@ -1183,6 +1203,25 @@ On Linux with Python 3.14.7, [`CheckFirstUse`](https://github.com/TryUniCAD/Kit/
 The reviewed tree merged at [`94d88da833`](https://github.com/TryUniCAD/Kit/commit/94d88da8335b1183b82334c01ce1ef45e070ba42) on 2026-12-29 at 22:16:24 UTC.
 At 22:21:41 UTC the [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) showed Done and `complete` with the same assignee, session and runner.
 Only the installed first-use check is complete. B11 remains active for representative-user, narrow-view and accessibility evaluation. Native CAD acceptance remains open.
+
+## B11-GuideEvaluation
+
+Task `B11-GuideEvaluation` is complete. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363252276) records `jdharcourt` on `feat/b10-b11-user-evaluation-20261230-e64d`.
+OpenAI runs `T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721`.
+The 2026-12-30 assignment needs no scheduled window or native host.
+The prerequisites are B11-FirstUseVerification, B10-CliRecovery.
+[PR #970](https://github.com/TryUniCAD/Kit/pull/970) opened at `b9553a3fd56bc9a51509ab8e9ebf60365ca8b6da` against `main` at `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`.
+GitHub confirmed `jdharcourt` as the delivery assignee. The child returned to In Progress for [CI repairs](../Changes/Guides/FirstConversionEvaluation.md#review-and-ci-repair) and then to In Review.
+[PR #968](https://github.com/TryUniCAD/Kit/pull/968) merged at `f0e7479d621729df973d5152a059d78681606342`. The child returned to In Progress for integration and to In Review after checking `54ae7e65b1269dc1733e44e66287baf666a80651`.
+The [first queue attempt](../Changes/Guides/FirstConversionEvaluation.md#queue-conflict) ended in a conflict with #969. The child returned to In Progress for integration and to In Review against `1bc10a1d1659dae3dc9984f2225153db6ee291ca`.
+
+The exit covers the first-use commands, rendered navigation, narrow layouts, keyboard access and a [reader evaluation procedure](FirstUseEvaluation.md).
+The [rendered review](../Changes/Guides/FirstConversionEvaluation.md#rendered-review) compared `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31` and `ccddac5ebebf5b54131dc78d0e5157baa5831bfa`.
+All 280 links on 18 revised pages received visible keyboard focus at each width. The selected scan reported no remaining findings.
+The [integrated guide](../Tasks/SelectFormat.md) added two support matrix links. All 282 links passed the same checks at both widths.
+This offline review excludes hosted rendering, screen-reader verification and standards certification.
+[Queue acceptance](../Changes/Guides/FirstConversionEvaluation.md#queue-acceptance) passed on `e862a22a00e3ad46b13ddb8ce0d442c33937195e`, which merged into main. The project records this child as Done.
+The parent is blocked pending [first-use observations](FirstUseEvaluation.md). No participants or session notes were available on 2026-12-30. Native CAD acceptance remains separate.
 
 ## A08h-FusionUnequalAxis20261127 research evidence
 
@@ -1429,3 +1468,25 @@ The [bounded replay](../../re/Fusion/ActExtent/Evidence/Verification.json) recor
 The [delivery observations](../../re/Fusion/ActExtent/Forge.json) separate this work from the reader stack and A05c qualification.
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360423106) tracks the comparison.
 Strict refusals and native acceptance requirements remain in effect.
+
+## B01 version and file type baseline
+
+Task B01 is complete for the version and file type definition. The owner is `jdharcourt` on `feat/b01-version-scope-207bb54` from main `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`.
+OpenAI runs `T3 Code Codex 01a2c845-2552-7c10-9c29-ae369baeaa69`. The 2026-12-30 request needs no dated window or native resource.
+[PR #968](https://github.com/TryUniCAD/Kit/pull/968) merged into main at [`f0e7479d6`](https://github.com/TryUniCAD/Kit/commit/f0e7479d621729df973d5152a059d78681606342). The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=320614759) tracks B01.
+The baseline depends on merged #375 and #949, the production contracts and the current delivery inventory.
+The [version table](https://github.com/TryUniCAD/Kit/blob/57fb5bfacfe0bd1b2afde03eaeeb7d49afc385a1/Documentation/Reference/Operations/SupportMatrix.md#vendor-versions-and-file-types) at `57fb5bfacfe0bd1b2afde03eaeeb7d49afc385a1` covers all nine families, registered extensions and feature limits.
+The rendered matrix agrees with the SDK inventory on 56 unsupported routes. The other cells record 22 unverified routes, two bounded reconstructions and one neutral contract.
+The unchanged main generator reproduced all 19 planning views byte for byte on main and the opening revision.
+The [change entry](../Changes/Planning/VendorVersionScope.md) identifies the evidence and gaps.
+This exit covers the definition only. PR approval and queue acceptance remain separate. B09 retains adapter work and B12 retains native acceptance.
+
+## Fusion ACT storage and historical mirror fields
+
+The [B08-FusionActMirror register](../../re/Fusion/ActMirror/Register.json) assigns the offline investigation to jdharcourt in [PR #969](https://github.com/TryUniCAD/Kit/pull/969).
+The work uses the merged ACT comparison and mirror reader. It reserves no native host.
+[PR #515](https://github.com/TryUniCAD/Kit/pull/515) merged at [`1abb72017c`](https://github.com/TryUniCAD/Kit/commit/1abb72017cf192a5ce3bd1f97e6e63176e158bc9).
+At `3b4ffe33e6e7ef702d615deecbc49dfb51eb8fd1`, two [offline runs](../Changes/Fusion/Records/FusionActMirror.md) agreed on 140 archives.
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363248333) tracks ten resolved record owners and five historical layouts.
+The strict gate remains unchanged. Native host timeouts prevent new checks of the four edited saves.
+The residual values and general migration rules remain open.
