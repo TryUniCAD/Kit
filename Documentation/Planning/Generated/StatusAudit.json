@@ -202,7 +202,6 @@
     787,
     941,
     958,
-    949,
     957,
     956,
     947,
@@ -216,6 +215,30 @@
     959
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8",
+      "TaskId": "B08-FusionActExtent",
+      "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
+          "Revision": "49eba9f13ae63234da9f811e6c272968afd9e4fa"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
+      "TaskId": "B08-FusionActExtent",
+      "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
+          "Revision": "49eba9f13ae63234da9f811e6c272968afd9e4fa"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B10-MeasuredPartJson",

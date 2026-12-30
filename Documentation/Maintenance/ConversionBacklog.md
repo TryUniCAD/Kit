@@ -860,10 +860,10 @@ See the [change entry](../Changes/Planning/SupportMatrix.md).
 
 ## B01-FormatVerification
 
-Status is checking. `jdharcourt` owns this offline check on `feat/b01-adapter-report-20261228-74314c` from main `7034e58a5500b78d31d88c7cb1ba30f018397d9e`.
+Status is complete. `jdharcourt` owns this offline check on `feat/b01-adapter-report-20261228-74314c` from main `7034e58a5500b78d31d88c7cb1ba30f018397d9e`.
 The runner is OpenAI. The agent is T3 Code Codex session `mcp:launch:524f92c391bbb5572ce935c5c7d9bfc2700e2202ff71d90def6c46e702c1792a`.
 The 2026-12-28 assignment permits immediate work. No dated window or native resource is required.
-The check depends on the [support matrix](../Reference/Operations/SupportMatrix.md), public registry and [installed format command](https://github.com/TryUniCAD/Kit/pull/376).
+The check depends on the [support matrix](../Reference/Operations/SupportMatrix.md) from [#375](https://github.com/TryUniCAD/Kit/pull/375), public registry and [installed format command](https://github.com/TryUniCAD/Kit/pull/376).
 [PR #949](https://github.com/TryUniCAD/Kit/pull/949) opened against main at [`21704e4ad`](https://github.com/TryUniCAD/Kit/commit/21704e4adbf5da29a439df837a9ecaa7e594309f).
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360419811) and delivery PR both list `jdharcourt` as assignee.
 
@@ -880,7 +880,12 @@ The [review budget fixture](https://github.com/TryUniCAD/Kit/actions/runs/523727
 At `f220d0b1f09cc7fb4bb7679b9e330ee371477aa9`, the child followed all existing tasks and the [83 conversion contract cases](https://github.com/TryUniCAD/Kit/actions/runs/52373471856/job/161995484887) and [78 reviewer process cases](https://github.com/TryUniCAD/Kit/actions/runs/52373471856/job/161995484851) passed.
 The integration rehearsal combined that revision with the tree accepted in [#950](https://github.com/TryUniCAD/Kit/pull/950) at `20099b7e385d24e0b98c42842a4283357ba4634e`.
 Offline installs on Python 3.11.15 and 3.14.6 each returned the same 16 text and JSON reports, including the read-only assembly alias. All 81 route cells were unchanged.
-The integrated revision still requires fresh CI, configured approval and separate queue acceptance.
+At `7adb97603f8996bfc1e531382c6c4559bf119a97`, both discovery checks passed among [83 conversion contract cases](https://github.com/TryUniCAD/Kit/actions/runs/52639845735/job/162898722279).
+Installed text and JSON reports matched the registry for five primary identifiers and two aliases. `solidworks.sldasm` remained read-only across both installs.
+The [scoped review](https://github.com/TryUniCAD/Kit/pull/949#pullrequestreview-6553118180) approved excerpts from 15 of 27 files. [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/52639960140/job/162899049500) passed.
+[Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162913065796) passed and [#949](https://github.com/TryUniCAD/Kit/pull/949) merged at `15119cb50c03ad31915fe803594a045e0974f023`.
+The queue ran [CheckInventory](https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162903270498) and [CheckMatrix](https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162903270504). Both passed without reuse.
+The project readback at 2026-12-30T00:19:36Z confirmed Done for this child with the same assignee, agent and runner. The nine roadmap families retain their existing route limits.
 
 ## B10-FormatDiscovery: focused CLI format lookup
 
@@ -1095,3 +1100,12 @@ Depends on [PR #619](https://github.com/TryUniCAD/Kit/pull/619) and the typed
 P04 reader. No live CAD host is claimed. Exit requires verified empty owners,
 refusal of changed streams, preserved geometry, CI and configured approval.
 [Evidence](../Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md).
+
+## Fusion ACT record extents
+
+The [B08-FusionActExtent register](../../re/Fusion/ActExtent/Register.json) assigns the offline storage comparison to jdharcourt.
+[PR #956](https://github.com/TryUniCAD/Kit/pull/956) compares additional saved edits and controls under B08.
+The [bounded replay](../../re/Fusion/ActExtent/Evidence/Verification.json) records the exact implementation revision and outstanding owner refusals.
+The [delivery observations](../../re/Fusion/ActExtent/Forge.json) separate this work from the reader stack and A05c qualification.
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360423106) tracks the comparison.
+Strict refusals and native acceptance requirements remain in effect.

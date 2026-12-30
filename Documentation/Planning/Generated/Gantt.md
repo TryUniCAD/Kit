@@ -268,6 +268,9 @@ flowchart LR
   A08 --> A08c-FinishExtentOwnership
   B10-CliRecovery["B10-CliRecovery: Recover from blocked CLI conversion destinations"]
   B01-FormatVerification["B01-FormatVerification: Check installed format reports against public discovery and the support matrix"]
+  B08-FusionActExtent["B08-FusionActExtent: Fusion ACT typed and retained byte extents"]
+  B08 --> B08-FusionActExtent
+  CadCampaignCompletion20261205 --> B08-FusionActExtent
 ```
 
 Source gates and detailed child prerequisites remain binding.

@@ -1,0 +1,99 @@
+{
+  "Id": "B08-FusionActExtent",
+  "Name": "Fusion ACT typed and retained byte extents",
+  "Owner": "jdharcourt",
+  "Agent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e",
+  "Runner": "OpenAI",
+  "Status": "complete",
+  "Branch": "feat/b08-fusion-act-extent-20261228-f0aeee",
+  "Base": "main",
+  "BaseAtClaim": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+  "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/956",
+  "Dependencies": [
+    "B08",
+    "CadCampaignCompletion20261205"
+  ],
+  "Source": "re/Fusion/ActExtent/Register.json",
+  "ClaimedOn": "2026-12-28",
+  "Window": "Explicit offline assignment on 2026-12-28. No dated window or native lease.",
+  "ExternalResource": "None",
+  "Scope": "Measure ACT record and bulk boundaries on additional recorded native edits and disconfirming controls. Check ownership separately. Preserve refusals.",
+  "Prerequisites": [
+    "Unchanged campaign AuditAct.py and OwnerBoundary/VerifyOwners.py",
+    "Existing source-bound Fusion archives and measurement receipts",
+    "ActStorage loader facts and Move pilot from #508"
+  ],
+  "Exit": "Reproducible, source-pinned offline comparison with exact typed and residual byte accounting, competing predictions, counterexamples and process refusals.",
+  "Exclusions": [
+    "No A05c qualification, new capture, reader or writer changes",
+    "No native acceptance, tail semantics, byte generation or completed features"
+  ],
+  "Project": {
+    "Url": "https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360423106",
+    "ItemId": "PVTI_lADOFJcHKs4BtfoKzhV7nsI",
+    "Sync": "Private access restored. Read back the unique draft, native status, assignee, session, provider and scoped evidence.",
+    "Assignees": [
+      "jdharcourt"
+    ],
+    "Eligibility": "B08 tracking. Existing Move pilot merged in #508. Broader campaign qualification remains blocked. No concurrent ACT extent claim, dates or host request. A05c stays with Stephen316."
+  },
+  "Selection": "Forge.json",
+  "Stages": {
+    "capture": "Existing evidence only",
+    "decode": "Offline extents verified. 10 record owners refused. 21 strict reader rejections.",
+    "semantics": "Unresolved residual owner and values",
+    "write": "Out of scope",
+    "native": "No native execution or acceptance"
+  },
+  "NativeStatus": "Done",
+  "Predictions": {
+    "Path": "re/Fusion/ActExtent/Predictions.json",
+    "FrozenAt": "4b85529e08ad936a176f443e0b4c75ae21572a5b"
+  },
+  "Evidence": {
+    "Revision": "49eba9f13ae63234da9f811e6c272968afd9e4fa",
+    "Link": "https://github.com/TryUniCAD/Kit/blob/49eba9f13ae63234da9f811e6c272968afd9e4fa/re/Fusion/ActExtent/Evidence/Report.json",
+    "Receipt": "re/Fusion/ActExtent/Evidence/Receipt.json",
+    "Verification": "re/Fusion/ActExtent/Evidence/Verification.json",
+    "Summary": "Verified 49eba9f13ae63234da9f811e6c272968afd9e4fa. Two matching runs measured 445 records and 183 maps in 37 archives. 21 of 24 comparisons met the guards. All six reserved predictions matched. Three process checks passed. Strict reader returned 16 decodes and 21 rejections. No residual semantics or native acceptance."
+  },
+  "AutomationGap": "The scalar repeat-save comparison cannot observe a finalized archive write cursor. No native truncation trace was requested or captured.",
+  "OpeningHead": "8f0a7bc47421569d0d120f9620785518eaa601fe",
+  "Delivery": "Only the bounded offline measurements are complete. The B08 owner handles PR #956 through the native queue in the coordinated order. B08, A05c, both catalogue scopes and native qualification remain open.",
+  "AcceptedRevision": "49eba9f13ae63234da9f811e6c272968afd9e4fa",
+  "OpeningReview": {
+    "Revision": "8f0a7bc47421569d0d120f9620785518eaa601fe",
+    "Url": "https://github.com/TryUniCAD/Kit/pull/956#pullrequestreview-6535799289",
+    "Result": "Approved 5/5 on the selected excerpts in 8 of 30 files. Two excerpts truncated. No findings. Later revisions require separate review."
+  },
+  "OpeningAssignment": "The project assignee was verified. GitHub rejected the PR assignment with HTTP 403 at publication. The subsequent readback confirmed jdharcourt on both the PR and project item.",
+  "ConflictRepair": {
+    "ReviewedHead": "ec8787ef6c080695b02903cbfdf74b3c369cd324",
+    "Review": "https://github.com/TryUniCAD/Kit/pull/956#pullrequestreview-6535889045",
+    "Base": "ee8f304e29e6ce2247515595f522b4470f054c26",
+    "Result": "Preserved the offset and hole tasks with the ACT child. All 19 planning views reproduced and all three ACT process checks passed on the combined tree. The prior scoped approval and PR checks apply only to the preceding head.",
+    "Replay": {
+      "Revision": "99e75b47fba13e2c78fbb1dc74d95cd4572726c0",
+      "FreshRuns": 2,
+      "IdenticalJsonFilesPerRun": 36,
+      "ActReceiptSha256": "b10540baec1fb7cbf7923d6b1d5953a223ee161308c30ba90217cd484bae97d3",
+      "StrictSummarySha256": "f8360c3f727596ef298b8065141495fe6477639ec7bbdc4261c33be48a796fa2",
+      "Comparison": "All 37 outcomes, 16 decoded documents, ACT report and private traces matched the initial replay. SDK revision and source digest changed each decoded receipt fingerprint. Both strict runs exited 3 without partial fallback.",
+      "ChangedDiagnostics": ["pattern-circular", "pattern-circular/count"],
+      "Reason": "Hole intent requires exactly sketch extrusion hole history",
+      "History": ["DcSketch", "DcExtrudeFeature", "DcHoleFeature", "DcCircularPattern"]
+    }
+  },
+  "IntegratedReplay": {
+    "Base": "15119cb50c03ad31915fe803594a045e0974f023",
+    "Revision": "2145ad449ed95191eab30bbf3e916a850959eac9",
+    "FreshRuns": 2,
+    "IdenticalJsonFilesPerRun": 36,
+    "ActReceiptSha256": "3d4d3f7b2846784c2e76cd60918ce080500b1c09a2bb106a653cdb9620007a88",
+    "StrictSummarySha256": "ee03cdb357c037c1ef43670b392f0022198ac58dcaf205b9b38f2deb27927e4f",
+    "Result": "Both strict runs exited 3. All 37 outcomes and 16 decoded documents matched the initial replay. Only the two circular pattern diagnostics recorded above differed. The 445 typed record ranges and 12 residual bytes matched the original bulk members.",
+    "ProcessChecks": "All 20 cases passed without reuse on Python 3.14.6. The suite ran three ACT checks, two format discovery checks and 15 planning coverage checks.",
+    "Planning": "The unchanged generator rebuilt all 19 views from 17 verified sources on each side. The handoff records the bounded #949 exit. B01 versions and B12 acceptance remain open.",
+    "Limits": "The offline replay does not qualify residual semantics, a storage rule or native conversion. Review and queue acceptance apply separately to the published revision."
+  }
+}

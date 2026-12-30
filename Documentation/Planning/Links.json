@@ -4,6 +4,30 @@
   "MainRevision": "ee8f304e29e6ce2247515595f522b4470f054c26",
   "ScopeLinks": [
     {
+      "ScopeId": "fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8",
+      "TaskId": "B08-FusionActExtent",
+      "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
+          "Revision": "49eba9f13ae63234da9f811e6c272968afd9e4fa"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
+      "TaskId": "B08-FusionActExtent",
+      "Boundary": "Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
+          "Revision": "49eba9f13ae63234da9f811e6c272968afd9e4fa"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B10-MeasuredPartJson",
       "Boundary": "Offline CLI transport of already measured standalone line-loop controls only. No feature or native claim.",
@@ -3376,7 +3400,7 @@
     {
       "Id": "B01-FormatVerification",
       "Name": "Check installed format reports against public discovery and the support matrix",
-      "Status": "checking",
+      "Status": "complete",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex mcp:launch:524f92c391bbb5572ce935c5c7d9bfc2700e2202ff71d90def6c46e702c1792a",
       "Runner": "OpenAI",
@@ -3390,11 +3414,35 @@
       "OpeningHead": "21704e4adbf5da29a439df837a9ecaa7e594309f",
       "OpeningBase": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
       "ProjectItem": "https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360419811",
-      "TestedRevision": "f220d0b1f09cc7fb4bb7679b9e330ee371477aa9",
+      "TestedRevision": "7adb97603f8996bfc1e531382c6c4559bf119a97",
       "Evidence": "Documentation/Changes/Commands/Discovery/FormatInventory.md#evidence-and-limits",
       "SourceDependencies": "Merged #375 support matrix, public registry and merged #376 format reports",
       "ExternalResource": "Offline only, no native lease",
-      "RemainingParentRequirements": "B01 version commitments and B12 acceptance remain open."
+      "RemainingParentRequirements": "B01 version commitments and B12 acceptance remain open.",
+      "ReviewedRevision": "7adb97603f8996bfc1e531382c6c4559bf119a97",
+      "ReviewEvidence": "https://github.com/TryUniCAD/Kit/pull/949#pullrequestreview-6553118180",
+      "CiEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52639960140/job/162899049500",
+      "AcceptedRevision": "15119cb50c03ad31915fe803594a045e0974f023",
+      "QueueEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162913065796"
+    },
+    {
+      "Id": "B08-FusionActExtent",
+      "Name": "Fusion ACT typed and retained byte extents",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/Fusion/ActExtent/Register.json",
+      "Dependencies": ["B08", "CadCampaignCompletion20261205"],
+      "Branch": "feat/b08-fusion-act-extent-20261228-f0aeee",
+      "Scope": "Measure ACT record and bulk boundaries on additional recorded native edits and disconfirming controls. Check ownership separately. Preserve refusals.",
+      "Exit": "Reproducible, source-pinned offline comparison with exact typed and residual byte accounting, competing predictions, counterexamples and process refusals.",
+      "Details": "re/Fusion/ActExtent/Register.json",
+      "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
+      "Verification": "Bounded offline ACT comparison at 49eba9f13ae63234da9f811e6c272968afd9e4fa. Strict reader limits remain.",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/956",
+      "AcceptedRevision": "49eba9f13ae63234da9f811e6c272968afd9e4fa"
     }
   ],
   "Dependencies": {

@@ -5635,15 +5635,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/949",
       "author": "jdharcourt",
       "headBranch": "feat/b01-adapter-report-20261228-74314c",
-      "headSha": "f220d0b1f09cc7fb4bb7679b9e330ee371477aa9",
+      "headSha": "7adb97603f8996bfc1e531382c6c4559bf119a97",
       "baseBranch": "main",
       "baseSha": "20099b7e385d24e0b98c42842a4283357ba4634e",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
-      "observedOn": "2026-12-29",
-      "updatedAt": "2026-12-28T20:30:15Z",
-      "observedAt": "2026-12-29T23:43:34Z",
-      "reportedBaseSha": "7034e58a5500b78d31d88c7cb1ba30f018397d9e"
+      "observedOn": "2026-12-30",
+      "updatedAt": "2026-12-30T00:17:00Z",
+      "observedAt": "2026-12-30T00:20:09Z",
+      "mergedAt": "2026-12-30T00:16:58Z",
+      "mergeCommit": "15119cb50c03ad31915fe803594a045e0974f023"
     },
     {
       "number": 951,
@@ -5684,11 +5685,13 @@
       "headBranch": "feat/b08-fusion-act-extent-20261228-f0aeee",
       "headSha": "ec8787ef6c080695b02903cbfdf74b3c369cd324",
       "baseBranch": "main",
-      "baseSha": "ee8f304e29e6ce2247515595f522b4470f054c26",
+      "baseSha": "15119cb50c03ad31915fe803594a045e0974f023",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-28",
-      "updatedAt": "2026-12-28T20:13:37Z"
+      "observedOn": "2026-12-30",
+      "updatedAt": "2026-12-28T20:13:37Z",
+      "observedAt": "2026-12-30T00:20:09Z",
+      "reportedBaseSha": "7034e58a5500b78d31d88c7cb1ba30f018397d9e"
     },
     {
       "number": 947,
@@ -5978,7 +5981,7 @@
     895, 896, 897, 898, 899, 900, 901, 902, 903, 904, 905, 906, 907, 908, 909,
     910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924,
     925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939,
-    941, 942, 944, 945, 946, 947, 948, 949, 952, 954, 956, 957, 958, 959
+    941, 942, 944, 945, 946, 947, 948, 952, 954, 956, 957, 958, 959
   ],
   "CurrentMainRevision": "ee8f304e29e6ce2247515595f522b4470f054c26",
   "IntegrationBase": "ee8f304e29e6ce2247515595f522b4470f054c26",
