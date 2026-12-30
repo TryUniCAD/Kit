@@ -137,7 +137,7 @@ The [integrated revision](https://github.com/TryUniCAD/Kit/commit/decbc6dba18dc9
 All 12 focused checks passed on Python 3.11.15 and 3.14.6. The [5/5 review](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6551892959) covered 27 of 42 changed files.
 [PR #951](https://github.com/TryUniCAD/Kit/pull/951) merged at [`94d88da833`](https://github.com/TryUniCAD/Kit/commit/94d88da8335b1183b82334c01ce1ef45e070ba42) after [queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52622042615/job/162850304856).
 The [installed example](https://github.com/TryUniCAD/Kit/actions/runs/52622042615/job/162839389990) and [polling check](https://github.com/TryUniCAD/Kit/actions/runs/52622042615/job/162839390104) both passed on Linux.
-The [first-use task](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) is complete for this example. B11 still requires representative users, narrow layouts and accessibility evaluation.
+The [first-use task](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) is complete for this example. The separate guide evaluation follows below.
 
 [PR #612](https://github.com/TryUniCAD/Kit/pull/612) merged at [`ef7614c84c`](https://github.com/TryUniCAD/Kit/commit/ef7614c84c901d04f6be8d4314deadd217ae04fc) after [queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162878702213).
 The [offline decoding task](Documentation/Reference/Research/AutomationSteps.md#decoderoptimisations-bounded-upstream-port) is complete. Six of eight reserved [document-property controls](Documentation/Maintenance/ConversionBacklog.md#b04-sw2026-partprops-empty) still lack independent captures.
@@ -158,9 +158,15 @@ The [B08 replay](Documentation/Changes/Fusion/Records/FusionActMirror.md) resolv
 In four edited saves, a shorter component name moved the typed end back two bytes. The physical length stayed fixed.
 The saved values remain unexplained. Both occurrence path layouts reproduced the same bytes with different fields.
 
+### First conversion and guide evaluation on 2026-12-30
+
+In [PR #970](https://github.com/TryUniCAD/Kit/pull/970), the [installed CLI exercise](Documentation/Changes/Guides/FirstConversionEvaluation.md#installed-workflow) preserved the 22.6 mm height and both occupied files.
+The [rendered guide review](Documentation/Changes/Guides/FirstConversionEvaluation.md#rendered-review) covered 18 pages at 320 and 1280 CSS pixels.
+No representative readers or session records were available. B10 and B11 remain open. Native CAD acceptance remains separate.
+
 ## Next actions
 
-1. **B10 and B11** can proceed in parallel. Observe users installing Kit, discovering formats and retrying refused conversions.
+1. **B10 and B11** can proceed in parallel. [Observe first use](Documentation/Maintenance/FirstUseEvaluation.md) with conversion operators and Python integrators. Record installation, format selection, conversion, inspection and recovery without undocumented assistance.
 2. **B08** must verify how Fusion writes the [remaining ACT bytes](re/Fusion/ActMirror/Evidence/Report.json). Keep the four edited saves rejected pending native removal and substitution checks. Verify older path and parameter migration on unused mirror controls before extending strict reads.
 3. For **B02**, replay the sealed P04 receipt with the original operator records. Compare the pinned P01–P04 sources with independent measurements from both applications. Resolve sketch constraints, boss directions and cut selections. Track [A02d, A04c and A05c](Documentation/Reference/Research/AutomationSteps.md). Keep P05 unused until the rules are fixed.
 4. For **B03–B05**, compare qualified graphs and prove the field rules. Generate each target from portable features. Verify edits, restoration, rebuild, save and fresh reopen in both directions.

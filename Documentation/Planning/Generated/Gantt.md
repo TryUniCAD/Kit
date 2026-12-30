@@ -85,6 +85,13 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B10-FirstConversion["B10-FirstConversion: CLI conversion"]
+  B10-CliRecovery --> B10-FirstConversion
+  B01-FormatVerification --> B10-FirstConversion
+  B11-FirstUseVerification --> B10-FirstConversion
+  B11-GuideEvaluation["B11-GuideEvaluation: Guide review"]
+  B11-FirstUseVerification --> B11-GuideEvaluation
+  B10-CliRecovery --> B11-GuideEvaluation
   B10-MeasuredPartJson["B10-MeasuredPartJson: Measured SOLIDWORKS part interchange through Kit JSON"]
   AccountReviewerFailureCategories["AccountReviewerFailureCategories: Safe review runtime failure categories"]
   ReviewerCoverage --> AccountReviewerFailureCategories

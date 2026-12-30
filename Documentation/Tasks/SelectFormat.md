@@ -7,7 +7,7 @@ Use explicit format identifiers when a path or stream cannot identify the intend
 
 ## Before you start
 
-- Complete the [installation procedure](Install.md).
+- Install the [CLI tool](CommandLine.md#before-you-start) or prepare the [repository environment](Install.md).
 - Identify the source file and intended output format.
 - Keep the original file unchanged.
 
@@ -16,29 +16,12 @@ It does not prove vendor acceptance for a particular file.
 
 ## Procedure
 
-1. Read the installed reader and writer catalogue.
-
-   ```sh
-   kit formats
-   kit formats --json
-   kit formats solidworks.sldasm --json
-   ```
-
-   In a repository environment, use `uv run --frozen --no-default-groups kit formats`.
-   For `solidworks.sldasm`, expect `read` to be true and `write` to be false.
-   An input suffix does not necessarily identify an available output suffix.
-
-2. Read the registered adapter metadata when integrating through Python.
-
-   ```python
-   from convert import available_adapters as ListAdapters
-
-   for AdapterData in ListAdapters():
-       print(AdapterData.format_id, AdapterData.aliases, AdapterData.extensions)
-   ```
-
-3. Match the input to a registered reader format.
-4. Match the destination to a registered writer format.
+1. Run `kit formats` to list the registered readers and writers. Use `kit formats --json` for structured output.
+   In a repository environment, replace `kit` with `uv run --frozen --no-default-groups kit`.
+2. Query the exact identifier or alias with `kit formats FORMAT --json`.
+   For example, run `kit formats solidworks.sldasm --json`. Expect `read` to be true and `write` to be false.
+3. Check `read` for your source identifier.
+4. Check `write` for your destination identifier. Use `write_extensions` when present. Otherwise, check `extensions`.
 5. Check each endpoint in the [vendor version and file type table](../Reference/Operations/SupportMatrix.md#vendor-versions-and-file-types).
 6. Check the source row and destination column in the [route matrix](../Reference/Operations/SupportMatrix.md#directional-route-matrix).
 7. Record both identifiers, file types and application builds with the request.
@@ -48,21 +31,29 @@ For an unverified version, obtain matching acceptance evidence before relying on
 For a bounded version, check the feature profile and any required measurement receipt.
 For example, a SOLIDWORKS part receipt cannot qualify assembly output.
 
+For Python integration, inspect the metadata in the environment containing the SDK.
+
+```python
+from convert import (
+    available_adapters,
+)
+
+print(available_adapters())
+```
+
 Expected result: the request identifies the intended source and destination formats.
 If more than one writer matches a stream, supply `destination_format` explicitly.
 
 ## Registered format identifiers
 
-| Identifier          | File suffix               | Reference                                                                    |
-| ------------------- | ------------------------- | ---------------------------------------------------------------------------- |
-| `solidworks.sldprt` | `.SLDPRT`                 | [SOLIDWORKS adapter](../Reference/Adapters/Solidworks.md)                    |
-| `solidworks.sldasm` | `.SLDASM`                 | [SOLIDWORKS adapter](../Reference/Adapters/Solidworks.md)                    |
-| `freecad.fcstd`     | `.FCStd`                  | [FreeCAD adapter](../Reference/Adapters/Freecad.md)                          |
-| `catia.v5`          | `.CATPart`, `.CATProduct` | [CATIA adapter](../Reference/Adapters/Catia.md)                              |
-| `fusion.f3d`        | `.f3d`                    | [Qualified Fusion adapter](../Changes/Fusion/Adapter/FusionPublicAdapter.md) |
-| `interchange.json`  | `.json`                   | [JSON adapter](../Reference/Adapters/Json.md)                                |
+- [SOLIDWORKS parts](../Reference/Adapters/Solidworks.md) use `solidworks.sldprt` and `.SLDPRT`.
+- [SOLIDWORKS assemblies](../Reference/Adapters/Solidworks.md) use `solidworks.sldasm` and `.SLDASM` for input only.
+- [FreeCAD](../Reference/Adapters/Freecad.md) uses `freecad.fcstd` and `.FCStd`.
+- [CATIA V5](../Reference/Adapters/Catia.md) uses `catia.v5` with `.CATPart` or `.CATProduct`.
+- [Fusion](../Changes/Fusion/Adapter/FusionPublicAdapter.md) uses `fusion.f3d` and `.f3d`.
+- [Kit JSON](../Reference/Adapters/Json.md) uses `interchange.json` and `.json`.
 
-The discovery result from the installed revision takes precedence over this table.
+The discovery result from the installed revision takes precedence over this list.
 The [registration matrix](../Reference/Operations/SupportMatrix.md#registered-readers-and-writers) separates reader and writer aliases and extensions.
 For Python integrations, `available_adapters()` returns the reader metadata when an adapter has both directions.
 Check the selected name with `kit formats FORMAT --json` before using it as a destination.
@@ -87,8 +78,10 @@ Use the [roadmap](../../Roadmap.md) and [backlog](../Maintenance/ConversionBackl
 
 The registry can probe input content.
 A filename suffix helps selection but does not validate the complete file.
-For output paths, the suffix normally identifies the writer.
-For output streams, an explicit identifier avoids ambiguous writer selection.
+The CLI uses the destination suffix unless you specify `--to FORMAT`.
+The selected writer must accept the path.
+The SDK selects the sole supporting writer when possible. For multiple matches it looks for a unique suffix match.
+For streams, use `destination_format` to select the writer explicitly.
 
 Do not rename a file to imply another format.
 Do not treat a probe confidence value as a lossless-conversion result.
