@@ -28,7 +28,9 @@ def BindSweeps(
     if not Links:
         return Model
     Curves = {
-        Value for Link in Links.values() for Value in (Link.SectionId, Link.PathId)
+        Value
+        for LinkRow in Links.values()
+        for Value in (LinkRow.SectionId, LinkRow.PathId)
     }
     if not Curves <= {Sketch.object_id for Sketch in Model.sketches}:
         raise ValueError("a sweep pick does not name an available sketch")

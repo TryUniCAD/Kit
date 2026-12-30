@@ -19,6 +19,7 @@ from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdSketch import
     ReadColdSketch,
 )
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Records.RecordParameter import Parameter
 
 
 # one profile and one boss share ownership checks whatever outline the profile carries
@@ -54,7 +55,7 @@ def ReadColdPlain(Document: CadDocument, NameValue: str) -> CadDocument:
     if len(Drivers) != 1:
         raise ValueError("SOLIDWORKS cold boss requires its exact typed D1")
     Feature, Depth = ReadColdBoss(Owner, Drivers[0])
-    Sizes = ()
+    Sizes: tuple[Parameter, ...] = ()
     if len(Others) == 2:
         Profile, Sizes = ReadColdDims(Sketch, Others)
     elif Others:

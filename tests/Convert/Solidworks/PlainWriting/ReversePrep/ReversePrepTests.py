@@ -8,6 +8,9 @@ from pytest import mark as MarkTests
 
 from convert import open_document as OpenDocument
 from convert.adapters.base.WriteOptions import WriteOptions
+from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import (
+    PartCandidate,
+)
 from convert.adapters.solidworks.Core.Preparation.PrepareNative import PrepareNative
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Features.FeatureExtrude import ExtrudeFeature
@@ -32,6 +35,7 @@ def CheckPrepRead(CaseValue: PrepCase) -> None:
             }
         ),
     )
+    assert isinstance(Candidate, PartCandidate)
     assert Candidate.PlanValue.IsReversed is CaseValue.IsReversed
     assert Candidate.BossValue.EndValue.FieldsValue["f8c"] == int(CaseValue.IsReversed)
     StartValue = Candidate.BossValue.EndValue.FieldsValue["f140"]

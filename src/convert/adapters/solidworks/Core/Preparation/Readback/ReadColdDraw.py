@@ -28,6 +28,7 @@ def ReadColdLength(Record: bytes, Display: float, Offset: float = 0.0) -> float:
 # lines store endpoints while a circle stores its centre and one point on its rim
 def ReadColdShape(Record: bytes, Entity: SketchEntity) -> SketchEntity:
     Geometry = Entity.geometry
+    Restored: LineGeometry | CircleGeometry
     if type(Geometry) is LineGeometry:
         Restored = LineGeometry(
             *(

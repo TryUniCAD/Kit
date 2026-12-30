@@ -13,17 +13,17 @@ from interchange.geometry.Models.VectorPlane import PlaneVector
 
 # the stored table has one arc so the full circle guessed from its radius is the same entity
 def ArcSketch(SketchValue: Sketch, ArcValue: TypedArc) -> Sketch:
-    Centre, Start, End = (
+    Centre, Start, Finish = (
         PlaneVector(*(Metres / 0.001 for Metres in PointValue))
         for PointValue in ArcValue.PointsValue
     )
     Radius = HypotValue(Start.x - Centre.x, Start.y - Centre.y)
-    Arcs = tuple(
+    ArcEntities = tuple(
         Entity
         for Entity in SketchValue.entities
         if isinstance(Entity.geometry, ArcGeometry) and not Entity.construction
     )
-    if len(Arcs) != 1 or any(
+    if len(ArcEntities) != 1 or any(
         not isinstance(Entity.geometry, (ArcGeometry, CircleGeometry))
         or HypotValue(
             Entity.geometry.center.x - Centre.x, Entity.geometry.center.y - Centre.y
@@ -33,17 +33,17 @@ def ArcSketch(SketchValue: Sketch, ArcValue: TypedArc) -> Sketch:
         for Entity in SketchValue.entities
     ):
         return SketchValue
-    (Arc,) = Arcs
+    (ArcEntity,) = ArcEntities
     return ReplaceValue(
         SketchValue,
         entities=(
             ReplaceValue(
-                Arc,
+                ArcEntity,
                 geometry=ArcGeometry(
                     Centre,
                     Radius,
                     ArcTangent(Start.y - Centre.y, Start.x - Centre.x),
-                    ArcTangent(End.y - Centre.y, End.x - Centre.x),
+                    ArcTangent(Finish.y - Centre.y, Finish.x - Centre.x),
                 ),
             ),
         ),
@@ -52,7 +52,7 @@ def ArcSketch(SketchValue: Sketch, ArcValue: TypedArc) -> Sketch:
                 ReplaceValue(
                     Relation,
                     references=tuple(
-                        ConstraintRef(Arc.id, Reference.point)
+                        ConstraintRef(ArcEntity.id, Reference.point)
                         for Reference in Relation.references
                     ),
                 )
@@ -62,7 +62,9 @@ def ArcSketch(SketchValue: Sketch, ArcValue: TypedArc) -> Sketch:
                 SketchRelation(
                     f"{SketchValue.id}:arc-relation:{Index}",
                     KindValue,
-                    tuple(ConstraintRef(Arc.id, RoleValue) for RoleValue in Roles),
+                    tuple(
+                        ConstraintRef(ArcEntity.id, RoleValue) for RoleValue in Roles
+                    ),
                     provenance=TypedProvenance(ArcValue.OwnerValue, SketchValue.id),
                 )
                 for Index, (KindValue, Roles) in enumerate(ArcValue.RelationsValue)

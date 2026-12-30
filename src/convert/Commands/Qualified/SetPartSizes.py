@@ -9,7 +9,7 @@ from interchange.Features.FeatureExtrude import ExtrudeFeature
 from interchange.Features.FeatureKinds import ChamferFeature, ShellFeature
 from interchange.Features.FeatureStep import FeatureStep
 from interchange.geometry.Models.Selection import Selection
-from interchange.Records.RecordParameter import Parameter
+from interchange.Records.RecordParameter import Parameter, ParameterValue
 
 
 # the only admitted equation halves its driver so an edit must keep that relation true
@@ -33,6 +33,7 @@ def SizeFeature(
     Definition = Feature.definition
     Prior = tuple(Before[Value].value for Value in Feature.parameter_ids)
     Wanted = tuple(After[Value].value.value for Value in Feature.parameter_ids)
+    Current: tuple[ParameterValue | None, ...]
     if type(Definition) is ExtrudeFeature and len(Prior) == 1:
         Current = (Definition.length,)
     elif type(Definition) is ShellFeature and len(Prior) == 1:
@@ -52,6 +53,7 @@ def SizeFeature(
         for Length, Value in zip(Current, Wanted, strict=True)
         if Length is not None
     )
+    Changed: ExtrudeFeature | ShellFeature | ChamferFeature
     if type(Definition) is ExtrudeFeature:
         Changed = ReplaceValue(Definition, length=Lengths[0])
     elif type(Definition) is ShellFeature:

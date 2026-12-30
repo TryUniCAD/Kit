@@ -43,8 +43,8 @@ class CutCase(NamedTuple):
     CutNames: tuple[str, str]
 
 
-# the first case is natively measured and the other cases change every number and name
-KCutCases = (
+# the native receipt exists only for this pair of blocks
+KMeasuredCuts = (
     CutCase(
         "GeneratedTwoStockGraph01",
         1765500071,
@@ -59,6 +59,10 @@ KCutCases = (
         (21, 0, 8),
         ("ThroughProfile", "ThroughFeature"),
     ),
+)
+
+# an enclosed unmeasured hole proves that no number is tied to the measured part
+KHoleCuts = (
     CutCase(
         "ThroughHoleOfflineGamma",
         1795164000,
@@ -81,6 +85,10 @@ KCutCases = (
         (5.125, -7.75, 2.375),
         ("Hole circle", "Through hole"),
     ),
+)
+
+# an open side notch covers the other admitted cut shape
+KNotchCuts = (
     CutCase(
         "ThroughNotchOfflineDelta",
         1795164000,
@@ -105,6 +113,9 @@ KCutCases = (
     ),
 )
 
+# the first case is natively measured and the other cases change every number and name
+KCutCases = KMeasuredCuts + KHoleCuts + KNotchCuts
+
 # the front and right default planes keep their canonical axes in every case
 KFrames = (((1, 0, 0), (0, 1, 0), (0, 0, 1)), ((0, 0, -1), (0, 1, 0), (1, 0, 0)))
 
@@ -115,7 +126,8 @@ def MakeStock(
 ) -> tuple[SupportPlane, Sketch, Parameter, FeatureStep]:
     FeatureId = f"stock:{IndexValue}"
     Frame = Transform(
-        SpaceVector(0, 0, 0), *(SpaceVector(*Axis) for Axis in KFrames[IndexValue])
+        SpaceVector(0, 0, 0),
+        *(SpaceVector(*AxisVector) for AxisVector in KFrames[IndexValue]),
     )
     LeftEdge, Bottom, Right, Upper = StockValue.CornersValue
     Corners = tuple(
@@ -129,11 +141,11 @@ def MakeStock(
     )
     Edges = tuple(
         SketchEntity(
-            f"{FeatureId}:edge:{Slot}",
+            f"{FeatureId}:edge:{SlotValue}",
             GeometryKind.KLine,
-            LineGeometry(Corners[Slot], Corners[(Slot + 1) % 4]),
+            LineGeometry(Corners[SlotValue], Corners[(SlotValue + 1) % 4]),
         )
-        for Slot in range(4)
+        for SlotValue in range(4)
     )
     Length = ParameterValue(StockValue.DepthValue, ValueKind.KLength, "mm")
     return (
@@ -145,13 +157,13 @@ def MakeStock(
             Edges,
             tuple(
                 SketchRelation(
-                    f"{Edge.id}:axis",
-                    ("horizontal", "vertical")[Slot % 2],
-                    (ConstraintRef(Edge.id),),
+                    f"{EdgeValue.id}:axis",
+                    ("horizontal", "vertical")[SlotValue % 2],
+                    (ConstraintRef(EdgeValue.id),),
                 )
-                for Slot, Edge in enumerate(Edges)
+                for SlotValue, EdgeValue in enumerate(Edges)
             ),
-            closed_profile_entity_ids=(tuple(Edge.id for Edge in Edges),),
+            closed_profile_entity_ids=(tuple(EdgeValue.id for EdgeValue in Edges),),
         ),
         Parameter(f"{FeatureId}:D1", "D1", Length, owner_id=FeatureId),
         FeatureStep(

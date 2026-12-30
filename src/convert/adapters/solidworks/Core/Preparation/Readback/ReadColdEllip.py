@@ -65,6 +65,13 @@ def FindEllipAxes(
     raise ValueError("SOLIDWORKS cold ellipse has no exact unit axis source")
 
 
+# each coordinate must match its own stored metre word before the next coordinate is read
+def EllipCenterMm(Display: float, Native: float) -> float:
+
+    # construction divides the centre by one thousand so only that inverse is exact
+    return FindColdMm(Display, lambda LengthValue: LengthValue / 1000 == Native)
+
+
 # the stored stations replace display rounded axes because construction emits those exact words
 def ReadColdEllip(Original: Sketch) -> Sketch:
     PointsValue = Original.attributes.get("native_point_metres")
@@ -82,13 +89,9 @@ def ReadColdEllip(Original: Sketch) -> Sketch:
         raise ValueError("SOLIDWORKS cold ellipse requires its typed stations")
     Center = Stations[0]
 
-    # construction divides the centre by one thousand so only that inverse is exact
     CenterValue = PlaneVector(
         *(
-            FindColdMm(
-                Display,
-                lambda LengthValue, Native=Native: LengthValue / 1000 == Native,
-            )
+            EllipCenterMm(Display, Native)
             for Display, Native in zip(
                 (Geometry.center.x, Geometry.center.y), Center, strict=True
             )

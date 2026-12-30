@@ -25,6 +25,7 @@ def ReadColdSwept(
     Geometry = Curve.geometry
     Driver = ReadColdDriver(Drivers[Original.parameter_ids[0]], Original.id)
     Length = float(Driver.value.value)
+    Restored: CircleGeometry | ArcGeometry
     if type(Geometry) is CircleGeometry and Geometry.center == PlaneVector(0.0, 0.0):
         Restored = ReplaceValue(Geometry, radius=Length / 2)
     elif type(Geometry) is ArcGeometry and Geometry.center == PlaneVector(

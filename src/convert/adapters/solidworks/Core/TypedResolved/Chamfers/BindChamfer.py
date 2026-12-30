@@ -30,28 +30,33 @@ def BindChamfer(
     HasSecond = Fields["f8c0"] == 2
     if not HasSecond and Fields["f8c0"] != 18:
         return Operation
-    (Row,) = NativeRows(RequireNative(Fields["f888"], "suObList").FieldsValue["items"])
-    Edge = RequireNative(
-        RequireNative(Row["o"], "moCompEdge_c").FieldsValue["entity"], "moEdgeRef_c"
+    (ItemRow,) = NativeRows(
+        RequireNative(Fields["f888"], "suObList").FieldsValue["items"]
+    )
+    EdgeNode = RequireNative(
+        RequireNative(ItemRow["o"], "moCompEdge_c").FieldsValue["entity"], "moEdgeRef_c"
     )
     Surfaces = tuple(
-        RequireNative(Surface["f08"]) for Surface in NativeRows(Edge.FieldsValue["f10"])
+        RequireNative(Surface["f08"])
+        for Surface in NativeRows(EdgeNode.FieldsValue["f10"])
     )
     (Producer,) = {ReadProducer(Surface) for Surface in Surfaces}
-    (Boss,) = (Value for Value in Model.operations if Value.object_id == Producer)
+    (BossStep,) = (Value for Value in Model.operations if Value.object_id == Producer)
     if (
-        Boss.kind != "join"
-        or Boss.length_mm is None
-        or Boss.profile_id is None
-        or (Boss.termination_code, Boss.direction_code) != (0, 0)
+        BossStep.kind != "join"
+        or BossStep.length_mm is None
+        or BossStep.profile_id is None
+        or (BossStep.termination_code, BossStep.direction_code) != (0, 0)
         or len(Surfaces) != 4
     ):
         raise ValueError("a chamfer edge needs four faces of one forward blind boss")
-    Sides = ReadSides(NodesValue[Boss.profile_id])
+    Sides = ReadSides(NodesValue[BossStep.profile_id])
     Supports = tuple(
-        ReadSupport(Surface, Sides, Boss.length_mm) for Surface in Surfaces
+        ReadSupport(Surface, Sides, BossStep.length_mm) for Surface in Surfaces
     )
-    EdgePoint, FacePoint = PickPoints(Supports, tuple(Sides.values()), Boss.length_mm)
+    EdgePoint, FacePoint = PickPoints(
+        Supports, tuple(Sides.values()), BossStep.length_mm
+    )
     return ReplaceValue(
         Operation,
         mode="two_distances" if HasSecond else "equal_distance",
@@ -59,9 +64,9 @@ def BindChamfer(
         second_length_mm=ReadDistance(Fields["f820"], "D3") if HasSecond else None,
         Picks=EdgePicks(
             Producer,
-            Boss.name,
-            LiftPoint(EdgePoint, Model, Boss.profile_id),
-            LiftPoint(FacePoint, Model, Boss.profile_id),
+            BossStep.name,
+            LiftPoint(EdgePoint, Model, BossStep.profile_id),
+            LiftPoint(FacePoint, Model, BossStep.profile_id),
         ),
     )
 
@@ -115,8 +120,8 @@ def ReadSides(Profile: ArchiveNode) -> dict[object, KSideLine]:
 
 # a distance comes from the live dimension that the chamfer slot owns
 def ReadDistance(Display: object, NameValue: str) -> float:
-    (Row,) = NativeRows(RequireNative(Display).FieldsValue["f850"])
-    Dimension = RequireNative(RequireNative(Row["o"]).FieldsValue["ff0"])
+    (ItemRow,) = NativeRows(RequireNative(Display).FieldsValue["f850"])
+    Dimension = RequireNative(RequireNative(ItemRow["o"]).FieldsValue["ff0"])
     Parameter = RequireNative(Dimension.FieldsValue["f28"], "moLengthParameter_c")
     if ReadNativeName(Parameter) != NameValue:
         raise ValueError("a chamfer distance has another dimension name")

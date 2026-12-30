@@ -14,7 +14,7 @@ def PickPoints(
     Depth: float,
 ) -> tuple[KLocalPoint, KLocalPoint]:
     Primary, Other, *EndFaces = Supports
-    Caps = [Value for Value in (Primary, Other) if not isinstance(Value, tuple)]
+    CapDepths = [Value for Value in (Primary, Other) if not isinstance(Value, tuple)]
     Lines = [Value for Value in (Primary, Other) if isinstance(Value, tuple)]
     if len(Lines) == 2 and set(EndFaces) == {0.0, Depth}:
         XValue, YValue = SharedCorner(*Lines)
@@ -23,7 +23,7 @@ def PickPoints(
         for EndFace in EndFaces:
             if isinstance(EndFace, tuple):
                 _ = SharedCorner(Lines[0], EndFace)
-        EdgePoint = (*SideCenter(Lines[0]), Caps[0])
+        EdgePoint = (*SideCenter(Lines[0]), CapDepths[0])
     else:
         raise ValueError("the chamfer faces do not meet in one straight edge")
     if not isinstance(Primary, tuple):
