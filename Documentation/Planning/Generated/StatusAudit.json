@@ -27,6 +27,8 @@
   "RecordedActiveTasks": [
     "B01",
     "B08",
+    "B10",
+    "B11",
     "A11c",
     "A12a",
     "A13a",
@@ -89,7 +91,6 @@
     258,
     259,
     261,
-    510,
     515,
     589,
     590,
@@ -99,7 +100,6 @@
     594,
     595,
     600,
-    612,
     749,
     751,
     757,
@@ -107,7 +107,6 @@
     762,
     763,
     785,
-    781,
     779,
     778,
     776,
@@ -166,7 +165,6 @@
     897,
     896,
     895,
-    894,
     893,
     892,
     891,
@@ -195,12 +193,6 @@
     868,
     867,
     865,
-    841,
-    833,
-    827,
-    826,
-    823,
-    820,
     811,
     804,
     802,
@@ -208,7 +200,19 @@
     795,
     789,
     787,
-    941
+    941,
+    958,
+    957,
+    956,
+    947,
+    954,
+    952,
+    948,
+    945,
+    946,
+    944,
+    942,
+    959
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -1456,6 +1460,71 @@
           "Status": "checking",
           "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
           "Evidence": "re/CadHoleStrict20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "A08c-CutEmptyProps",
+      "Boundary": "Empty owners on typed P04 cuts",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "B04-SW2026-SKETCH-PROPS",
+      "Boundary": "Explicit null cut list owner in version 19000 empty sketch property managers",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "A08c-CircleDiameterPrecision",
+      "Boundary": "Standalone saved diameter and circular profile",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/617",
+          "Revision": "6e6de85af6f0dac842b4b5fcda8f15d63df6dd0e"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned thickness",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:chamfer:angle-distance-chamfer",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned distance and angle",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "B04-SW2026-PARTPROPS-EMPTY",
+      "Boundary": "Complete empty advanced property owners only; full family and native acceptance remain open",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/PropertyResearch/EmptyManagerAdmission.md",
+          "Revision": ""
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "",
+          "Revision": ""
         }
       }
     }
