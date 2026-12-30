@@ -12,15 +12,6 @@ from re import fullmatch
 # require an active dependency on a feature verified by the independent controls
 def CheckComposed(Checks, Controls):
     Prefix = "/document/feature_timeline/$tuple/"
-    if not any(
-        Pointer.startswith(("/document/sketches/", "/document/feature_timeline/"))
-        and ("/definition/" in Pointer or "/geometry/" in Pointer)
-        and any(Control["expect"].get(Pointer) == Value for Control in Controls)
-        for Pointer, Value in Checks.items()
-    ):
-        raise ValueError(
-            "composition needs a shared feature definition or geometry measurement"
-        )
     Kinds = {
         Pointer[: -len("kind/value")]: Value
         for Pointer, Value in Checks.items()
@@ -51,6 +42,10 @@ def CheckComposed(Checks, Controls):
             for Control in Controls
         ):
             continue
+        if not any(
+            SharedMeasure(Checks, First, Control["expect"]) for Control in Controls
+        ):
+            continue
         for Later, Other in Kinds.items():
             Target = Checks.get(Later + "id")
             if (
@@ -62,7 +57,10 @@ def CheckComposed(Checks, Controls):
                 and Checks.get(Later + "suppressed") is False
                 and any(
                     PathName.startswith(Later + "input_feature_ids/$tuple/")
-                    and fullmatch("0|[1-9][0-9]*", PathName.split("/")[-1])
+                    and fullmatch(
+                        "0|[1-9][0-9]*",
+                        PathName[len(Later + "input_feature_ids/$tuple/") :],
+                    )
                     and Value == Owner
                     for PathName, Value in Checks.items()
                 )
@@ -71,3 +69,31 @@ def CheckComposed(Checks, Controls):
     raise ValueError(
         "composed case requires linked active features and a prerequisite verified in the holdouts"
     )
+
+
+# unrelated sketch geometry cannot establish the input used by the composed feature
+def SharedMeasure(Checks, First, Control):
+    if (
+        Control.get(First + "kind/value") != Checks[First + "kind/value"]
+        or Control.get(First + "suppressed") is not False
+    ):
+        return False
+    for Pointer, Value in Checks.items():
+        if Control.get(Pointer) != Value or type(Control.get(Pointer)) is not type(
+            Value
+        ):
+            continue
+        if Pointer.startswith(First + "definition/"):
+            return True
+        Match = fullmatch(
+            r"(/document/sketches/\$tuple/(?:0|[1-9][0-9]*)/)entities/\$tuple/(?:0|[1-9][0-9]*)/geometry/.+",
+            Pointer,
+        )
+        if Match and all(
+            isinstance(Entry.get(First + "sketch_id"), str)
+            and Entry[First + "sketch_id"]
+            and Entry[First + "sketch_id"] == Entry.get(Match[1] + "id")
+            for Entry in (Control, Checks)
+        ):
+            return True
+    return False

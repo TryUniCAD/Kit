@@ -60,6 +60,8 @@ def exercise(work, store, statuses, mode, image):
                       "expect": {"/document/sketches/$tuple/0/entities/$tuple/0/geometry/$type": geometry,
                                  "/document/parameters/$tuple/0/value/value": height,
                                  "/document/feature_timeline/$tuple/0/kind/value": "reference",
+                                 "/document/feature_timeline/$tuple/0/sketch_id":"sketch",
+                                 "/document/sketches/$tuple/0/id":"sketch",
                                  "/document/feature_timeline/$tuple/0/suppressed": False}})
     Composed = cases.pop()
     Composed["expect"].update({
