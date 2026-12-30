@@ -161,7 +161,7 @@ def verify(case):
 if __name__ == "__main__":
     docs = [{"recipe": name + "-demonstrator"} for name in ["assembly", "drawing"]]
     with tempfile.TemporaryDirectory(prefix="sw-doc-") as tmp:
-        root = Path(tmp)
+        root = Path(tmp).resolve(strict=True)
         sources = {}
         for doc in docs:
             for dep in ValidateSolid(doc)["prerequisites"]:

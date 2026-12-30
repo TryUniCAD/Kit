@@ -52,3 +52,9 @@ measurements. Use fresh saved captures for validation.
   and a cut on an existing body. Record the native operation and merge setting,
   feature scope, and persistent input/output body identities. Measure body
   counts and volumes before and after to distinguish create, join and cut.
+
+The SDK now resolves rounded rectangle width and height from the owning
+distance record when its points and scalar agree. The receipt-backed
+scalar replay is a bounded addition to this investigation. The feature
+direction, frame and operation coverage above remains open.
+[Rectangle scalar recovery](SolidworksRectangleScalarPrecision.md)

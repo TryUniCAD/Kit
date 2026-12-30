@@ -67,29 +67,46 @@ See [dependency selection](https://docs.astral.sh/uv/concepts/projects/sync/) fo
    git rev-parse HEAD
    ```
 
-8. Check the CLI and start Python.
+8. Check the CLI and the public Python import.
 
    ```sh
    uv run --frozen --no-default-groups kit --version
    uv run --frozen --no-default-groups kit formats
-   uv run --frozen --no-default-groups python
+   uv run --frozen --no-default-groups python -c "from convert import convert"
    ```
 
-Expected result: the CLI prints its version and format catalogue, and Python starts with the checkout packages available.
+The CLI prints its version and format catalogue. The import succeeds without output.
 The recorded revision identifies the installed source.
-This result does not establish that tests passed.
 
-Use this interpreter for the Python examples in these guides.
-For a saved script, run `uv run --frozen --no-default-groups python path/to/script.py` from this worktree.
+## Verify the installation with Kit JSON
+
+Use the [first-use example](../Examples/FirstUse.py) to check a saved length without a CAD file.
+Start at the worktree root. Choose an unused directory for the two output files.
+If `FirstUse` already exists, choose another name before running these commands.
+
+```sh
+mkdir FirstUse
+cd FirstUse
+uv run --frozen --no-default-groups python ../Documentation/Examples/FirstUse.py
+uv run --frozen --no-default-groups kit decode Width.json -o Inspection.json
+cd ..
+```
+
+The script prints the output path and byte count. It reopens `Width.json` and prints `Width 25.0 mm`.
+In `FirstUse/Inspection.json`, find `Width` under `document`. Check the value `25.0` and unit `mm`.
+Keep `Width.json` as the interchange document. The inspection report wraps that document with decode information.
+If the values differ, stop and retain both files with the recorded revision.
+
+For other saved scripts, run `uv run --frozen --no-default-groups python path/to/script.py` from the worktree root.
 
 ## Package identity
 
 The distribution name is `unicad-kit`.
-The installed Python packages are `convert` and `interchange`.
+The public SDK packages are `convert` and `interchange`.
 Use `from convert import convert` for the public conversion function.
 Do not infer an import name from the distribution name.
 
-The separate console-script declaration installs the `kit` executable.
+The separate console-script declaration installs the `kit` executable from `KitCli`.
 Keep `--no-default-groups` on subsequent repository commands to avoid installing development groups automatically.
 For contributor tooling, follow the task's declared group and extra requirements.
 The locked scanner dependencies include the [filelock security override](../Changes/Ci/Dependencies/FilelockSecurityUpgrade.md).

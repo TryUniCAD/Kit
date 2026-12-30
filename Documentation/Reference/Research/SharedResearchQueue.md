@@ -139,3 +139,4 @@ They do not automatically join this queue.
 Use the shared controller endpoint for explicitly submitted, compatible worker jobs.
 Check any native worker's ID-dependent contract before moving its jobs to canonical shared IDs.
 Optional advice can share its own budget across private catalogue runs; see [automatic advice](../../Changes/Research/Advice/AutomaticDecoderAdvice.md).
+The [advice polling check](../../Changes/Research/Advice/AdvicePollCleanup.md) allows a longer SQLite wait only while its four test processes release their waiters.
