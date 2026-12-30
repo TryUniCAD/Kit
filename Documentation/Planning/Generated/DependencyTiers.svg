@@ -24,8 +24,8 @@
 <text x="1107.8" y="70">Tier 8</text>
 <path d="M1107.8 80V5531" stroke="#dedbd5"/>
 <text x="16" y="100">B01 · Supported version, feature and route matrix</text>
-<text x="16" y="114" fill="#66615b" font-size="10">active · Codex B01 matrix worker; scoped delivery below</text>
-<rect x="610.0" y="89" width="54.2" height="22" rx="2" fill="#9b773f"><title>B01: Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.</title></rect>
+<text x="16" y="114" fill="#66615b" font-size="10">complete · jdharcourt, [#968](https://github.com/TryUniCAD/Kit/pull/968)</text>
+<rect x="610.0" y="89" width="54.2" height="22" rx="2" fill="#526d50"><title>B01: Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.</title></rect>
 <text x="16" y="136">B02 · Independent paired semantic qualification</text>
 <text x="16" y="150" fill="#66615b" font-size="10">blocked · PR #94 register: A02d, A04c, A05c</text>
 <rect x="610.0" y="125" width="54.2" height="22" rx="2" fill="#8b554e"><title>B02: Initial paired sketches, bosses and cuts have independent inventories, resolved bindings and measured controls.</title></rect>

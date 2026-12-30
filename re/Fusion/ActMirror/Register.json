@@ -109,5 +109,15 @@
   "AutomationGap": "Offline checks isolate the typed cursor but cannot observe how Fusion finalizes or initializes the retained capacity.",
   "Next": "Verify the final write position and independently measure original, trimmed and changed suffixes through edit, restore and reopen on an available licensed host.",
   "OpeningHead": "429a2d82db5e885d5c15ab89a1b9574450e97229",
-  "OpeningBase": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31"
+  "OpeningBase": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+  "QueueHistory": [
+    {
+      "Head": "d7b0308e41e4ad93122fc20dfb1257e1f7bb83c0",
+      "Base": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "Review": "https://github.com/TryUniCAD/Kit/pull/969#pullrequestreview-6565087039",
+      "Ci": "https://github.com/TryUniCAD/Kit/actions/runs/52819296840/job/163500664660",
+      "Outcome": "Removed for a merge conflict after #968 merged. No queue acceptance.",
+      "IntegrationBase": "f0e7479d621729df973d5152a059d78681606342"
+    }
+  ]
 }

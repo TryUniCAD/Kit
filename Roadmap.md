@@ -15,8 +15,9 @@ Use the [automation register](Documentation/Reference/Research/AutomationSteps.m
 
 ## Current position
 
-This snapshot covers [main at 7034e58a55](https://github.com/TryUniCAD/Kit/tree/7034e58a5500b78d31d88c7cb1ba30f018397d9e) on 2026-12-28.
-The [support matrix](Documentation/Reference/Operations/SupportMatrix.md) records file types, version gaps and directional evidence.
+This snapshot covers [main at 207bb542e8](https://github.com/TryUniCAD/Kit/tree/207bb542e8fe79c9f66c5ed56ad8907f68bf7a31) on 2026-12-30.
+The [support matrix](Documentation/Reference/Operations/SupportMatrix.md) defines [file types and versions](Documentation/Reference/Operations/SupportMatrix.md#vendor-versions-and-file-types) for all nine families.
+Use the input and output limits before selecting a direction. A qualification target alone grants no compatibility promise.
 Open PR work is listed separately in the backlog.
 The previous 22/100 estimate is retired because it counted historical capabilities that no longer describe the production adapter.
 No replacement percentage is claimed without a complete acceptance matrix.
@@ -29,8 +30,8 @@ No replacement percentage is claimed without a complete acceptance matrix.
 | CATIA V5                | Part/product adapter with bounded native interpretation and preservation paths.                                                           | Complete geometry, parametric history and independently measured native conversion.                 |
 | NX                      | No production adapter on this main revision. Historical PR #115 is closed without merge.                                                  | Qualified semantic reads and independent editable writing.                                          |
 | Creo                    | No production adapter on this main revision. Historical PR #117 is closed without merge.                                                  | Qualified semantic reads and independent editable writing.                                          |
-| Rhino                   | No production adapter on this main revision.                                                                                              | Format/version contract, reader, writer and target acceptance.                                      |
-| AutoCAD                 | No standalone production adapter on this main revision. Fusion drawing codecs are a separate bounded path.                                | Format/version contract, neutral drawing model and qualified standalone routes.                     |
+| Rhino                   | No production adapter on this main revision.                                                                                              | Rhino 8 model reader, writer and target acceptance.                                                 |
+| AutoCAD                 | No standalone production adapter on this main revision. Fusion drawing codecs are a separate bounded path.                                | DWG drawing model and qualified standalone routes.                                                  |
 | Kit JSON and shared SDK | Neutral model, serialization, discovery, conversion API, CLI and packaging exist.                                                         | Complete route evidence, operational hardening, user evaluation and release qualification.          |
 
 The bounded [Fusion offset-start reader](Documentation/Changes/Fusion/Readers/FusionOffsetStartReader.md) extends strict SDK and CLI inspection to untapered XY circular two-sided NewBody extrusions with signed start placement.
@@ -69,7 +70,7 @@ Source and target controls must bracket the measurements.
 The release also needs reproducible installation, bounded resource use, secure file handling and clear failure reports.
 Documentation and CLI tasks must be evaluated by their intended users.
 Completion concerns a published version matrix, not every future vendor release.
-Choosing that matrix is backlog task B01, not permission to discard required source information.
+B01 defines the baseline. Each extension must preserve all required source information.
 
 ## Ordered milestones
 
@@ -91,7 +92,7 @@ Label each release with its actual supported matrix and remaining roadmap gaps.
 
 ## Delivery progress
 
-All 14 [backlog items](Documentation/Maintenance/ConversionBacklog.md#work-register) remain open.
+The [B01 baseline](Documentation/Maintenance/ConversionBacklog.md#b01-version-and-file-type-baseline) defines the scope of M0. The other 13 backlog items remain open.
 On 2026-12-28, four had active deliveries (B01, B08, B10 and B11). Missing evidence blocked three (B02–B04).
 Seven were planned (B05–B07, B09 and B12–B14).
 
@@ -101,7 +102,7 @@ These results apply to the linked revisions. The production table above describe
 
 | Task and delivery                                                                                                                                                     | Verified result                                                                                                                                                                                                                                                                                                 | Remaining work                                                                                                                                                           |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| M0 · B01 · [#949](https://github.com/TryUniCAD/Kit/pull/949)                                                                                                          | [Format discovery](https://github.com/TryUniCAD/Kit/blob/f220d0b1f09cc7fb4bb7679b9e330ee371477aa9/Documentation/Changes/Commands/Discovery/FormatInventory.md) reports SOLIDWORKS assemblies as read-only. The checks covered nine families, 81 route entries and 16 installed CLI invocations.                 | Define supported vendor versions. B12 still needs measured results for each direction.                                                                                   |
+| M0 · B01 · [#949](https://github.com/TryUniCAD/Kit/pull/949)                                                                                                          | [Format discovery](https://github.com/TryUniCAD/Kit/blob/f220d0b1f09cc7fb4bb7679b9e330ee371477aa9/Documentation/Changes/Commands/Discovery/FormatInventory.md) reports SOLIDWORKS assemblies as read-only. The checks covered nine families, 81 route entries and 16 installed CLI invocations.                 | B12 still needs measured results for each direction and version pair.                                                                                                    |
 | M1 · B02 · [#943](https://github.com/TryUniCAD/Kit/pull/943)                                                                                                          | The [P04 preflight](Documentation/Reference/Research/AutomationSteps.md#a02d-pairedcutadmission) checks 11 cuts against both archive sets. All eight [P04 process cases](https://github.com/TryUniCAD/Kit/actions/runs/52360068556) passed.                                                                     | Replay the original sealed receipt with its plan and measurements. Zero pairs qualify.                                                                                   |
 | M3 · B08 · [#508](https://github.com/TryUniCAD/Kit/pull/508)                                                                                                          | Body tracking and 19 restored form records reached main at [`2d869bc6f9`](https://github.com/TryUniCAD/Kit/commit/2d869bc6f9a48cca51cf51a97aa38c8068ec4ba6).                                                                                                                                                    | Check independent controls beyond the exposed Move edit.                                                                                                                 |
 | M3 · B08 · [#510](https://github.com/TryUniCAD/Kit/pull/510), [#513](https://github.com/TryUniCAD/Kit/pull/513) and [#515](https://github.com/TryUniCAD/Kit/pull/515) | The [offset, blind hole and body mirror readers](Documentation/Maintenance/ConversionBacklog.md#fusion-reader-delivery) passed 219 cases. The [714-file census](Documentation/Changes/Ci/Testing/Refusals/MirrorSchemaDiagnostics.md#verification) retained 22 strict reads, 675 partial reads and 17 refusals. | Test unused controls. Writing and native editing remain open.                                                                                                            |
@@ -147,7 +148,7 @@ The [CLI retry task](Documentation/Maintenance/ConversionBacklog.md#b10-clirecov
 ### Integration on 2026-12-30
 
 [PR #949](https://github.com/TryUniCAD/Kit/pull/949) merged at [`15119cb50c`](https://github.com/TryUniCAD/Kit/commit/15119cb50c03ad31915fe803594a045e0974f023) after [queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162913065796).
-The [installed inventory](https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162903270498) and [support matrix](https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162903270504) passed on the merged files. The [format task](Documentation/Maintenance/ConversionBacklog.md#b01-formatverification) is complete. B01 version commitments and B12 conversion acceptance remain open.
+The [installed inventory](https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162903270498) and [support matrix](https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162903270504) passed on the merged files. The [format task](Documentation/Maintenance/ConversionBacklog.md#b01-formatverification) is complete. B01 now records the version limits. B12 conversion acceptance remains open.
 
 [PR #956](https://github.com/TryUniCAD/Kit/pull/956) merged at [`b146317d21`](https://github.com/TryUniCAD/Kit/commit/b146317d21ebbd10c0bca80cf0bc54dc9198f9b3) after [queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52647067010/job/162935629560).
 The [ACT comparison](Documentation/Maintenance/ConversionBacklog.md#fusion-act-record-extents) covers the recorded archives. The unexplained bytes still block strict reads of the edited controls.
@@ -159,7 +160,7 @@ The saved values remain unexplained. Both occurrence path layouts reproduced the
 
 ## Next actions
 
-1. **B01, B10 and B11** can proceed in parallel. Record the vendor version limits and observe users installing Kit, discovering formats and retrying refused conversions.
+1. **B10 and B11** can proceed in parallel. Observe users installing Kit, discovering formats and retrying refused conversions.
 2. **B08** must verify how Fusion writes the [remaining ACT bytes](re/Fusion/ActMirror/Evidence/Report.json). Keep the four edited saves rejected pending native removal and substitution checks. Verify older path and parameter migration on unused mirror controls before extending strict reads.
 3. For **B02**, replay the sealed P04 receipt with the original operator records. Compare the pinned P01–P04 sources with independent measurements from both applications. Resolve sketch constraints, boss directions and cut selections. Track [A02d, A04c and A05c](Documentation/Reference/Research/AutomationSteps.md). Keep P05 unused until the rules are fixed.
 4. For **B03–B05**, compare qualified graphs and prove the field rules. Generate each target from portable features. Verify edits, restoration, rebuild, save and fresh reopen in both directions.

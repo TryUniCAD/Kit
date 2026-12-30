@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-30",
-  "MainRevision": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+  "MainRevision": "f0e7479d621729df973d5152a059d78681606342",
   "ScopeLinks": [
     {"ScopeId":"fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
     {"ScopeId":"fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
@@ -3420,7 +3420,7 @@
       "Evidence": "Documentation/Changes/Commands/Discovery/FormatInventory.md#evidence-and-limits",
       "SourceDependencies": "Merged #375 support matrix, public registry and merged #376 format reports",
       "ExternalResource": "Offline only, no native lease",
-      "RemainingParentRequirements": "B01 version commitments and B12 acceptance remain open.",
+      "RemainingParentRequirements": "B01 defines version limits in Documentation/Reference/Operations/SupportMatrix.md#vendor-versions-and-file-types. B12 acceptance remains open.",
       "ReviewedRevision": "7adb97603f8996bfc1e531382c6c4559bf119a97",
       "ReviewEvidence": "https://github.com/TryUniCAD/Kit/pull/949#pullrequestreview-6553118180",
       "CiEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52639960140/job/162899049500",
