@@ -837,6 +837,11 @@ def GapRepairs(spec, gap, output, children, rechecks):
                         detail=str(path), wait=report["wait"])
     if not ledger.is_file():
         return dict(state="waiting", summary="waiting for the first gap wake")
+    if "intake" in gap_policy:
+        from Independent import GapIntake
+        # The ledger exists before the first batch is ranked. A pass started then would fail and be held.
+        if GapIntake.current(GapIntake.settings(gap_policy["intake"])[1]) is None:
+            return dict(state="waiting", summary="waiting for the first ranked batch")
     if results is None:
         results = GapRepairResults(gap_policy, ledger)
     # Mark only results visible before launch so a report published during the pass can wake it again.
