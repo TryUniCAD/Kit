@@ -892,7 +892,7 @@
       "outputs": "revision-bound evidence and held work",
       "exit_codes": "not a command",
       "revision_checks": "required for each delivery; not inferred",
-      "evidence": "CheckUnattended.py on Linux; simulated polling interval only",
+      "evidence": "CheckUnattended.py on Linux and Windows; CheckPipelineCycle.py on Windows with a stand-in design decision, reader cause, capture batch and model provider",
       "resume": "preserve receipts, exposure and no-repeat identities",
       "dependencies": [
         "cap-progress",
@@ -901,7 +901,7 @@
       ],
       "delivery": "local bounded inventory/status only; wider package unclaimed",
       "acceptance_check": "prove package-specific gates and end-to-end native acceptance where applicable",
-      "next_action": "run CheckUnattended.py and the supervisor on Windows, then prove a cycle with supervised capture and blind validation"
+      "next_action": "prove a cycle with supervised native capture and blind validation"
     },
     {
       "id": "cap-status",
