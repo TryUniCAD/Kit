@@ -3,6 +3,7 @@ from dataclasses import replace as Replace
 from math import hypot as Hypot, isclose as IsClose
 from struct import unpack_from as UnpackFrom
 
+from convert.adapters.solidworks.Container.Format import KSerializedStringMarker
 from convert.adapters.solidworks.Core.NativeDimension import NativeDimension
 from convert.adapters.solidworks.Core.NativeMarker import NativeMarker
 from convert.adapters.solidworks.Core.Records.NativeRule import NativeRule
@@ -24,7 +25,7 @@ def LineCode(DataValue: bytes, EndOffset: int, *, Parallel: bool = False) -> int
     if (
         BodyStart + 12 > EndOffset
         or DataValue[BodyStart : BodyStart + 4] != bytes(4)
-        or DataValue[BodyStart + 8 : BodyStart + 11] != bytes.fromhex("fffeff")
+        or DataValue[BodyStart + 8 : BodyStart + 11] != KSerializedStringMarker
     ):
         return None
     Scalar = BodyStart + 12 + 2 * DataValue[BodyStart + 11] + 22

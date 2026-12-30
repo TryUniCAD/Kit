@@ -41,7 +41,7 @@ from convert.adapters.solidworks.Core.Dimensions.TailLength import TailLength
 from convert.adapters.solidworks.Core.Dimensions.PatternPairs import PatternPairs
 from convert.adapters.solidworks.Core.Dimensions.ReadPairLength import ReadPairLength
 from convert.adapters.solidworks.Core.Dimensions.ReadSketchLen import ReadSketchLen
-from convert.adapters.solidworks.Core.Dimensions.FaceRim import BindRim
+from convert.adapters.solidworks.Core.Dimensions.FaceRim import BindRim, IsFaceRim
 from convert.adapters.solidworks.Core.NativeScalar import NativeScalar as NativeScalar
 from convert.adapters.solidworks.Core.NativeDimension import (
     NativeDimension as NativeDimension,
@@ -65,7 +65,11 @@ from convert.adapters.solidworks.Core.Dimensions.CircleDriver import (
     CircleDriver,
     CircleTable,
 )
-from convert.adapters.solidworks.Core.OriginPoints import KOriginHandle, OriginPoints
+from convert.adapters.solidworks.Core.OriginPoints import (
+    KOriginHandle,
+    KWrapper,
+    OriginPoints,
+)
 from convert.adapters.solidworks.Core.PolylineTable import IsPolyline
 from convert.adapters.solidworks.Core.Dimensions.InlineAxis import InlineAxis
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
@@ -138,6 +142,7 @@ from convert.adapters.solidworks.Container.Format import (
     dimension_scalar_value_offset as DimensionScalarValue,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Chamfers.EdgePicks import EdgePicks
+from convert.adapters.solidworks.Core.TypedResolved.Shells.CapPick import CapPick
 from convert.adapters.solidworks.Core.ProfileHeader import ProfileHeader
 from convert.adapters.solidworks.Resolved.Core import (
     ANGLE_COPY_DELTAS as AngleCopyDeltas,
@@ -1280,6 +1285,7 @@ class NativeOperation(NativeOpFrame):
     start_offset_mm: float | None = None
     second_termination_code: int | None = None
     Picks: EdgePicks | None = None
+    Cap: CapPick | None = None
 
 
 # this definition exists because focused behavior needs one stable owner
@@ -1602,6 +1608,42 @@ def BindFaceDims(
     )
 
 
+# rim diameters need ownership evidence before generic scalar or rounded cell binding
+def BindMeasures(
+    Feature: XmlFeature,
+    Record: NativeName | None,
+    Resolved: bytes,
+    EndsValue: Mapping[int, int],
+    Owned: tuple[NativeScalar, ...],
+    NamedScalars: Mapping[str, tuple[NativeScalar, ...]],
+    Display: LinearDisplay | None,
+) -> tuple[NativeDimension, ...]:
+    Cells = (
+        CellValues(Resolved, Record.offset, EndsValue[Record.offset])
+        if Record is not None
+        else ()
+    )
+    Measures = tuple(Semantic(Feature.kind, tuple(Feature.dimensions)))
+    RimMarkers = (
+        ParseMarkers(Resolved, Record.offset, EndsValue[Record.offset])
+        if Feature.kind == "Sketch"
+        and Record
+        and Display
+        and Display.UnitName == "mm"
+        and any(Measure.kind == "diameter" for Measure in Measures)
+        else ()
+    )
+    FaceRim = bool(RimMarkers) and IsFaceRim(RimMarkers, RimMarkers[-1])
+    BoundMeasures: list[NativeDimension] = []
+    for ItemValue in Measures:
+        if FaceRim and ItemValue.kind == "diameter":
+            BoundMeasures.append(ItemValue)
+        else:
+            Bound = BindDimension(ItemValue, Owned, Display, NamedScalars)
+            BoundMeasures.append(RoundedCell(Bound, Cells, Display) or Bound)
+    return tuple(BoundMeasures)
+
+
 # native feature construction owns scalar binding and stream span recovery
 def BuildNativeList(
     XmlFeatures: list[XmlFeature],
@@ -1650,17 +1692,8 @@ def BuildNativeList(
             NameValue = f"{Feature.kind or Feature.xml_tag} {Feature.object_id}"
         Owned = ScalarOwner.get(Feature.object_id, ())
         NamedScalars = InchByOwner.get(Feature.object_id, {})
-        Cells = (
-            CellValues(Resolved, Record.offset, EndsValue[Record.offset])
-            if Record is not None
-            else ()
-        )
-        Dimensions = tuple(
-            (
-                RoundedCell(Bound, Cells, Display) or Bound
-                for ItemValue in Semantic(Feature.kind, tuple(Feature.dimensions))
-                for Bound in (BindDimension(ItemValue, Owned, Display, NamedScalars),)
-            )
+        Dimensions = BindMeasures(
+            Feature, Record, Resolved, EndsValue, Owned, NamedScalars, Display
         )
         Dimensions = BindSketchDims(
             Feature,
@@ -3474,7 +3507,7 @@ def DecodeSketch(
     ProfileValues, ProfileMarkers, Dimensions = DecodeProfiles(
         Markers, Feature.dimensions
     )
-    if not ProfileValues:
+    if not ProfileValues and not (Markers and IsFaceRim(tuple(Markers), Markers[-1])):
         Diameter = CountedArc(
             DataValue, Start, EndValue, Markers, Dimensions, OwnedScalars, Units
         )
@@ -3534,7 +3567,14 @@ def DecodeSketch(
                 or (
                     Marker.semantic != "native"
                     and len(Marker.data) > 37
-                    and bool(Marker.data[37] & 8)
+                    and (
+                        bool(Marker.data[37] & 8)
+                        or (
+                            Marker.offset not in ProfileMarkers
+                            and Marker.locus == "04000200"
+                            and Marker.data.startswith(KWrapper, 35)
+                        )
+                    )
                 ),
                 semantic=(
                     "point" if Marker.offset in SpatialSlots else Marker.semantic
@@ -5762,7 +5802,7 @@ def ProxyFrame(
     Resolved: bytes, Marker: NativeMarker
 ) -> tuple[int, bool, int, int, str, str] | None:
     MarkerData = Marker.data
-    Label = MarkerData.find(bytes.fromhex("fffeff"), 37)
+    Label = MarkerData.find(SerializedStringMarker, 37)
     if Label not in (212, 236, 244) or MarkerData[Label - 10 : Label] != bytes(10):
         return None
     ClassTags: tuple[int, int, int, int] = Struct.unpack_from("<4H", MarkerData, 35)

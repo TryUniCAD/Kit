@@ -2,6 +2,7 @@
 
 The public reader now shows more of a part with one sketch and one boss. It takes these facts from the typed sketch tables:
 
+- The support plane is the plane that the sketch refers to. Before, a circle on the Top Plane was reported on the Front Plane.
 - A fixed centre of a full circle or ellipse is a `fixed` relation on the centre. The stored code is 17.
 - A full ellipse is a closed profile.
 - The first boss is `create`, not `join`.
@@ -12,7 +13,7 @@ The public reader now shows more of a part with one sketch and one boss. It take
 
 A circle part that was read back can now be written again. The writer uses the stored metre values of the centre, the radial size and the depth.
 It then reads the new part and compares the complete document with the input. Any difference stops the write.
-Both measured circle parts give the same file again, byte for byte. The third size also gives the same bytes.
+Both measured circle parts give the same file again, byte for byte. The three other sizes also give the same bytes.
 The receipt rule does not change: only a measured file is published.
 
 ## Limits

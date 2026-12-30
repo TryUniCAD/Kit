@@ -6,7 +6,7 @@ from convert.Commands.Qualified.ReadPartSizes import ReadPartSizes
 from convert.Commands.Qualified.SizeSketch import SizeSketch
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Features.FeatureExtrude import ExtrudeFeature
-from interchange.Features.FeatureKinds import ChamferFeature
+from interchange.Features.FeatureKinds import ChamferFeature, ShellFeature
 from interchange.Features.FeatureStep import FeatureStep
 from interchange.geometry.Models.Selection import Selection
 from interchange.Records.RecordParameter import Parameter
@@ -35,6 +35,8 @@ def SizeFeature(
     Wanted = tuple(After[Value].value.value for Value in Feature.parameter_ids)
     if type(Definition) is ExtrudeFeature and len(Prior) == 1:
         Current = (Definition.length,)
+    elif type(Definition) is ShellFeature and len(Prior) == 1:
+        Current = (Definition.thickness,)
     elif type(Definition) is ChamferFeature and len(Prior) in (1, 2):
         Current = (Definition.distance, Definition.second_distance)[: len(Prior)]
     elif not Prior:
@@ -52,6 +54,8 @@ def SizeFeature(
     )
     if type(Definition) is ExtrudeFeature:
         Changed = ReplaceValue(Definition, length=Lengths[0])
+    elif type(Definition) is ShellFeature:
+        Changed = ReplaceValue(Definition, thickness=Lengths[0])
     else:
         Changed = ReplaceValue(
             CastValue(ChamferFeature, Definition),

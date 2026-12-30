@@ -287,7 +287,7 @@ KSavedRefFields = MappingProxyType(
                         "ff0",
                         "i32",
                         BodyValue=(
-                            NativeField("Base", "moMultiMatchFaceData_c.FUN_4b75af80"),
+                            NativeField("Fail", "face reference with several matches"),
                         ),
                         CountValue="nf0",
                         ModeValue="Positive",

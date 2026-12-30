@@ -28,7 +28,7 @@ The constructors come from [PR #240](https://github.com/TryUniCAD/Kit/pull/240).
 - Two parts equal the files that SOLIDWORKS measured, byte for byte, with stock zlib 1.3.1. One has one distance and one has two.
 - Two parts with new sizes read back correctly: a side edge with one distance, and an end edge with two distances. Their native measurement is **pending**.
 - Each part was generated twice with the same bytes.
-- 14 refusal checks pass.
+- 15 refusal checks pass.
 
 See the [field record](../../../../re/solidworks/records/ChamferWriter2026.md).
 

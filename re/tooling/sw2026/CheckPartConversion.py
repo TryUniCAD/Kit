@@ -34,6 +34,7 @@ from interchange.document.Behavior.DocumentIo import ToJson
 from tests.Convert.Solidworks.CircleWriting.MakeCircleDoc import MakeCircleDoc
 from tests.Convert.Solidworks.EdgeChamfers.MakeChmfDoc import KChmfCases, MakeChmfDoc
 from tests.Convert.Solidworks.EllipseWriting.MakeEllipseDoc import KEllipseCases, MakeEllipseDoc
+from tests.Convert.Solidworks.OpenShells.MakeShellDoc import KShellCases, MakeShellDoc
 from tests.Convert.Solidworks.StockCut.MakeCutDoc import KCutCases, MakeCutDoc
 from tests.Convert.Solidworks.SweepWriting.MakeSweepDoc import KSweepCases, MakeSweepDoc
 from tests.Convert.Solidworks.WidthDepth.MakeEqDoc import KSizedCases, MakeEqDoc
@@ -47,6 +48,8 @@ RECEIPTS = {
     "cut": "TwoStockColdNative01.json",
     "chamfer": "ChamferDistancePairDisclosedNative01.json",
     "sweep": "SdkStandardSweepReceipt01.json",
+    # no shell has a native measurement, so another family's receipt must never publish one
+    "shell": "SdkWidthDepthPreparationNative01.json",
 }
 # retained state must never travel inside the interchange text
 HIDDEN = ("solidworks_source_bytes", "record_data", "native_point", "$bytes", "NativeFeature")
@@ -61,7 +64,8 @@ def family_cases(family):
         return [(MakeEqDoc(*row), f"{FOLDER}{row[0]}.SLDPRT", 1795164000) for row in KSizedCases]
     if family == "cut":
         return [(MakeCutDoc(row), f"{FOLDER}{row.NameValue}.SLDPRT", row.WrittenAt) for row in KCutCases]
-    rows, make = (KChmfCases, MakeChmfDoc) if family == "chamfer" else (KSweepCases, MakeSweepDoc)
+    rows, make = {"chamfer": (KChmfCases, MakeChmfDoc), "sweep": (KSweepCases, MakeSweepDoc),
+                  "shell": (KShellCases, MakeShellDoc)}[family]
     return [(make(row), rf"{row.FolderValue}\{row.NameValue}.SLDPRT", row.WrittenAt) for row in rows]
 
 
@@ -103,9 +107,9 @@ def refused(call, label):
 
 
 def edit_sizes(sizes, name, driver):
-    """Scale one driver to a typed decimal length that stays inside the planner limits."""
+    """Scale one driver inside the planner limits; circles also prove lengths with many digits."""
     step = 1.0625 if name != "chamfer" else 1.03125
-    return {**sizes, driver: round(sizes[driver] * step, 4)}
+    return {**sizes, driver: sizes[driver] * step if name == "circle" else round(sizes[driver] * step, 4)}
 
 
 def check_edits(family, model, receipt, locator, epoch):
@@ -227,7 +231,7 @@ def run_family(family):
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(RECEIPTS)
-    with ProcessPoolExecutor(max_workers=min(6, len(names))) as pool:
+    with ProcessPoolExecutor(max_workers=min(7, len(names))) as pool:
         families = list(pool.map(run_family, names))
     print(json.dumps({"schema": "kit.sw2026.part-conversion-offline.v1", "compressor": ZLIB_RUNTIME_VERSION,
                       "families": families}, indent=2,

@@ -7,6 +7,9 @@ from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdCut import (
 from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdPlain import (
     ReadColdPlain,
 )
+from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdShell import (
+    ReadColdShell,
+)
 from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdSweep import (
     ReadColdSweep,
 )
@@ -31,6 +34,8 @@ def ColdReadInput(Document: CadDocument, NameValue: str) -> CadDocument:
         return ReadColdSweep(Document, NameValue)
     if FeatureKind.KChamfer in Kinds:
         return ReadColdChmf(Document, NameValue)
+    if FeatureKind.KShell in Kinds:
+        return ReadColdShell(Document, NameValue)
     if any(
         Feature.operation == BooleanOp.KCutOperation
         for Feature in Document.feature_timeline

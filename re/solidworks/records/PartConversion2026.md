@@ -4,21 +4,22 @@ Checker: [CheckPartConversion.py](../../tooling/sw2026/CheckPartConversion.py). 
 
 | Finding | Status |
 | --- | --- |
-| A cold read plus the shared constructors gives the source file again for 21 parts in six families | CONFIRMED offline by byte equality, 11 files with retained native receipts |
+| A cold read plus the shared constructors gives the source file again for 28 parts in seven families | CONFIRMED offline by byte equality, 11 files with retained native receipts |
 | The 18 native-only history rows of a generated part are derived from the editable model | CONFIRMED for these families, because the file is rebuilt without them |
 | `pd_f78.ff0.f00` holds the support plane of each sketch, also for the Right Plane | CONFIRMED. The reader called this support `stream-order` before |
 | A stored metre word maps to one decimal length of at most 15 digits | CONFIRMED by the edit checks. The displayed value `word / 0.001` is not always that length |
 | An ellipse stores its centre and axis end points, not its radii or its direction | CONFIRMED. A unit axis and two radii that give the same words are sufficient |
 | Section and path edits of one sweep give the independently measured second sweep | CONFIRMED by receipt `SdkStandardSweepReceipt01.json`, file `e5c7565141dac97b7a7c331a9c7317a3a1bfdfc217915319ec91af18e4f8b9da` |
-| Other edited sizes and the 10 new parts open and rebuild in SOLIDWORKS | OPEN. They need a native batch |
+| Other edited sizes and the 17 pending parts open and rebuild in SOLIDWORKS | OPEN. They need a native batch |
 
 ## Exact lengths
 
-Each family keeps the conversion rule of its constructor. Circle, line loop, sized rectangle and cut use `length * 0.001`. Ellipse, chamfer and sweep use `length / 1000`.
+Each family keeps the conversion rule of its constructor. Circle, line loop, sized rectangle, cut and shell use `length * 0.001`. Ellipse, chamfer and sweep use `length / 1000`.
 The readback tries short decimal lengths first and then the nearest floats. It accepts a length only when the constructor rule gives the stored word.
 The cut sketches have no typed points, so the stored words come from the sketch record.
 
 ## Known limits
 
 - The readback check compared a shorter reader route before. It missed `MergeResult`, `TwistAngle` and the density. It now uses the public reader.
-- The circle constructor stores the radius from two rounded points. A radius with 17 digits can come back a few float steps away and is refused.
+- The reader shows a shell wall two times: as `word / 0.001` in the feature and as `word * 1000` in the parameter. For a wall of 7.375 mm these floats differ. The readback uses the stored word only.
+- No open shell part has a native receipt.

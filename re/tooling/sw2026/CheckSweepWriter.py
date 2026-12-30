@@ -10,6 +10,8 @@ from dataclasses import replace
 from io import BytesIO
 import json
 from math import isclose, pi
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from zlib import ZLIB_RUNTIME_VERSION
 
 from CheckCircleWriter import FORMAT, OPTION, ROOT, demand, digest, refused
@@ -137,6 +139,11 @@ def check_refusals(receipt):
         publish(case, **{OPTION: {"written_at": case.WrittenAt, "receipt": {**receipt, "added": 1}}}), sink)
     reasons["unmeasured_part"] = refused(
         publish(new, **{OPTION: {"written_at": new.WrittenAt, "receipt": receipt}}), sink)
+    with TemporaryDirectory() as directory:
+        target = Path(directory) / f"{case.NameValue}.SLDPRT"
+        reasons["file_without_receipt"] = refused(
+            lambda: write_document(MakeSweepDoc(case), target, destination_format=FORMAT, allow_carrier=False, values=options(case)))
+        demand(not target.exists(), "a refusal created a file")
     return reasons
 
 

@@ -12,12 +12,13 @@ from tests.Convert.Solidworks.PlainWriting.MeasurePlainDoc import KMeasureRoot
 @MarkTests.parametrize(
     ("Family", "Natives"),
     (
-        ("circle", (True, True, False)),
+        ("circle", (True, True, False, False, False)),
         ("ellipse", (True, True, False)),
         ("sized", (True, True, False, False)),
         ("cut", (True, False, False)),
         ("chamfer", (True, True, False, False)),
         ("sweep", (True, True, False, False)),
+        ("shell", (False, False, False, False, False)),
     ),
 )
 def TestConversion(Family: str, Natives: tuple[bool, ...]) -> None:

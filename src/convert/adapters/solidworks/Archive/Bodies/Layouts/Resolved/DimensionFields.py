@@ -1,8 +1,5 @@
 from types import MappingProxyType
 
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBodyRules import (
-    SavedBodyRules,
-)
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 # current resolved owner field order comes from proven serializer rules rather than saved programs
@@ -64,10 +61,7 @@ KDimensionFields = MappingProxyType(
         "ParallelPlaneDistanceDim_c": (
             NativeField("Base", "moFeatureDim_c.FUN_4c833f00"),
         ),
-        "ThreeDRadiusDim_c": SavedBodyRules(
-            (NativeField("Base", "moFeatureDim_c.FUN_4c833f00"),),
-            (NativeField("Fail", "source radius dimension requires saved context"),),
-        ),
+        "ThreeDRadiusDim_c": (NativeField("Base", "moFeatureDim_c.FUN_4c833f00"),),
         "dm.FUN_4bd03960": (
             NativeField("Scalar", "elem", "u32"),
             NativeField(

@@ -1,15 +1,22 @@
 from dataclasses import replace as ReplaceValue
 
+from convert.adapters.solidworks.Archive.Construction.System.PrincipalFrame import (
+    PrincipalFrame,
+)
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumGeometry import GeometryKind
 from interchange.Enums.EnumValues import ParameterRole, ValueKind
+from interchange.Features.FeatureExtrude import ExtrudeFeature
 from interchange.geometry.Models.GeometryCurves import CircleGeometry
 from interchange.geometry.Models.Sketch import (
     ConstraintRef,
     SketchEntity,
     SketchRelation,
 )
+from interchange.geometry.Models.SupportPlane import SupportPlane
+from interchange.geometry.Models.Transform import Transform
 from interchange.geometry.Models.VectorPlane import PlaneVector
+from interchange.geometry.Models.VectorSpace import SpaceVector
 from interchange.Records.RecordParameter import Parameter, ParameterValue
 from tests.Convert.Solidworks.PlainWriting.MakePlainDoc import MakePlainDoc
 
@@ -21,6 +28,7 @@ def MakeCircleDoc(
     DriverValue: float,
     DepthValue: float,
     IsDiameter: bool,
+    IsTopReversed: bool = False,
 ) -> CadDocument:
     Document = MakePlainDoc(
         NameValue, ((0.0, 0.0), (10.0, 0.0), (0.0, 10.0)), DepthValue
@@ -51,6 +59,8 @@ def MakeCircleDoc(
         ParameterRole.KDriving,
         owner_id=SketchValue.id,
     )
+    if IsTopReversed:
+        Document = PlaceOnTop(Document)
     return ReplaceValue(
         Document,
         sketches=(
@@ -63,4 +73,32 @@ def MakeCircleDoc(
             ),
         ),
         parameters=(*Document.parameters, RadialValue),
+    )
+
+
+# the reversed boss grows below the top plane so its support and direction change together
+def PlaceOnTop(Document: CadDocument) -> CadDocument:
+    FrameValue = PrincipalFrame("y")
+    (PlaneValue,), (FeatureValue,) = Document.support_planes, Document.feature_timeline
+    assert isinstance(FeatureValue.definition, ExtrudeFeature)
+    return ReplaceValue(
+        Document,
+        support_planes=(
+            SupportPlane(
+                PlaneValue.id,
+                "Top Plane",
+                Transform(
+                    SpaceVector(*FrameValue.OriginValue),
+                    SpaceVector(*FrameValue.AxisU),
+                    SpaceVector(*FrameValue.AxisV),
+                    SpaceVector(*FrameValue.NormalValue),
+                ),
+            ),
+        ),
+        feature_timeline=(
+            ReplaceValue(
+                FeatureValue,
+                definition=ReplaceValue(FeatureValue.definition, reversed=True),
+            ),
+        ),
     )

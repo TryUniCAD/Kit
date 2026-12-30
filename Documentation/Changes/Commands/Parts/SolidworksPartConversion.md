@@ -1,6 +1,6 @@
-# Lossless part conversion for every Kit-written part family
+# Lossless conversion of generated part families
 
-Kit can now convert each SOLIDWORKS part family that it writes to Kit JSON and back. Before this change, the [measured JSON route](SolidworksMeasuredJson.md) accepted only one closed line loop with one depth.
+Kit can now convert eight families of SOLIDWORKS parts to Kit JSON and back. Before this change, the [measured JSON route](SolidworksMeasuredJson.md) accepted only one closed line loop with one depth.
 
 | Family                                            | Driving dimensions that you can edit in JSON    |
 | ------------------------------------------------- | ----------------------------------------------- |
@@ -11,6 +11,7 @@ Kit can now convert each SOLIDWORKS part family that it writes to Kit JSON and b
 | Two stocks with a through cut                     | both stock depths                               |
 | Distance chamfer                                  | stock depth, one or two setbacks                |
 | Quarter-arc sweep                                 | section diameter, path radius, body density     |
+| [Open shell](../../Solidworks/Construction/SolidworksSharedShell.md) | stock depth, wall |
 
 ## Behavior
 
@@ -30,7 +31,7 @@ Then give the native measurement of the edited result. Kit does not write an edi
 
 [CheckPartConversion.py](../../../../re/tooling/sw2026/CheckPartConversion.py) runs offline and does not start SOLIDWORKS.
 
-- 21 parts in six families convert to JSON and back with identical bytes. 11 of these files were measured in SOLIDWORKS. 10 are **pending** and use sizes that no measured part has.
+- 28 parts in seven families convert to JSON and back with identical bytes. 11 of these files were measured in SOLIDWORKS. 17 are **pending**. The line loop has its own [measured JSON tests](SolidworksMeasuredJson.md).
 - Each driving dimension of each part was edited in JSON, rebuilt and read back. Kit refused to publish these edits because they have no measurement.
 - One edit has a retained native measurement. It changes the section and path of sweep `SweepArcNear`. The result is equal to the measured file `SweepArcWide`.
 - Each family refuses altered metadata, a false source digest, a changed name, missing data and disagreeing values.
@@ -42,6 +43,6 @@ Then give the native measurement of the edited result. Kit does not write an edi
 - Byte equality with the measured files needs stock zlib 1.3.1.
 - Kit does not calculate the solid of these families. The route does not use the kernel body.
 - The reader still reports one body for a [two-body cut part](../../../Gotchas/Conversion/Solidworks/Readers/CutPartReportsOneBody.md).
-- A circle size with 17 significant digits can be refused, because this writer stores the radius from rounded points.
+- No open shell part has a native measurement. Kit rebuilds these parts from JSON offline, but does not publish them.
 
 See the [conversion record](../../../../re/solidworks/records/PartConversion2026.md).

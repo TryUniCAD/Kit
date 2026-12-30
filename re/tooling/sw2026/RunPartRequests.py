@@ -20,6 +20,7 @@ from zlib import ZLIB_RUNTIME_VERSION
 import CheckChamferWriter as Chamfer
 import CheckCircleWriter as Circle
 import CheckEllipseWriter as Ellipse
+import CheckShellWriter as Shell
 import CheckSizedWriter as Sized
 import CheckSweepWriter as Sweep
 import CheckThroughCutWriter as Cut
@@ -91,6 +92,12 @@ def sweep_volume(slot, diameter, radius):
     return pi * (diameter / 2) ** 2 * radius * pi / 2
 
 
+def shell_volume(slot, depth, wall):
+    left, bottom, right, top = Shell.KShellCases[slot].CornersValue
+    width, height = right - left, top - bottom
+    return width * height * depth - (width - 2 * wall) * (height - 2 * wall) * (depth - wall)
+
+
 def line_volume(slot, depth):
     case = ReadPrepCases()[slot]
     return case.VolumeMm * depth / case.DepthMm
@@ -103,6 +110,7 @@ FAMILIES = {
     "through-cut": (lambda slot: Cut.generate(Cut.MakeCutDoc(Cut.KCutCases[slot]), Cut.KCutCases[slot]), cut_volume),
     "chamfer": (lambda slot: Chamfer.generate(Chamfer.MakeChmfDoc(Chamfer.KChmfCases[slot]), Chamfer.KChmfCases[slot]), chamfer_volume),
     "sweep": (lambda slot: Sweep.generate(Sweep.MakeSweepDoc(Sweep.KSweepCases[slot]), Sweep.KSweepCases[slot]), sweep_volume),
+    "shell": (lambda slot: Shell.generate(Shell.MakeShellDoc(Shell.KShellCases[slot]), Shell.KShellCases[slot]), shell_volume),
     "line-boss": (make_line, line_volume),
 }
 
