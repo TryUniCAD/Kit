@@ -39,8 +39,14 @@ It does not prove vendor acceptance for a particular file.
 
 3. Match the input to a registered reader format.
 4. Match the destination to a registered writer format.
-5. Read the format-specific limitations.
-6. Record the chosen identifiers with the conversion request.
+5. Check each endpoint in the [vendor version and file type table](../Reference/Operations/SupportMatrix.md#vendor-versions-and-file-types).
+6. Check the source row and destination column in the [route matrix](../Reference/Operations/SupportMatrix.md#directional-route-matrix).
+7. Record both identifiers, file types and application builds with the request.
+
+Stop for an unsupported direction.
+For an unverified version, obtain matching acceptance evidence before relying on the result.
+For a bounded version, check the feature profile and any required measurement receipt.
+For example, a SOLIDWORKS part receipt cannot qualify assembly output.
 
 Expected result: the request identifies the intended source and destination formats.
 If more than one writer matches a stream, supply `destination_format` explicitly.

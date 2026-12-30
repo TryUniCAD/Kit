@@ -73,7 +73,7 @@ Availability is a dated observation, not a permanent reservation.
 
 | ID  | Deliverable                                            | Status  | Owner and delivery                                    | Depends on                                   | Exit condition                                                                                                                                        |
 | --- | ------------------------------------------------------ | ------- | ----------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| B01 | Supported version, feature and route matrix            | Active  | Codex B01 matrix worker; scoped delivery below        | Current source and PR inventory              | Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.                    |
+| B01 | Supported version, feature and route matrix            | Active  | jdharcourt, version and file type baseline            | Current source and PR inventory              | Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.                    |
 | B02 | Independent paired semantic qualification              | Blocked | PR #94 register: A02d, A04c, A05c                     | Licensed native readback and source evidence | Initial paired sketches, bosses and cuts have independent inventories, resolved bindings and measured controls.                                       |
 | B03 | Graph comparison and proven format rules               | Blocked | PR #94 register: A06, A07, A09                        | B02                                          | Ambiguities, field rules and counterexamples are traceable. Qualified comparisons and held-out codecs pass remote gates.                              |
 | B04 | Portable neutral-to-native writers                     | Blocked | PR #94 register: A11, A12; coordinate PR #121         | B03 and independently understood grammar     | Both writers derive every byte and required relationship from portable semantics, without donor blocks or a CAD runtime.                              |
@@ -719,7 +719,7 @@ The production writer snapshot records the measured [.SLDPRT part scope](../Chan
 B02 requires admission of both independent P01–P04 source inventories before A06 can qualify graph comparisons.
 The [automation register](../Reference/Research/AutomationSteps.md) from merged PR #158 tracks the [sealed P04 readback](../Reference/Research/AutomationSteps.md#a02d-pairedcutadmission) in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
 A positive replay requires the original operator receipt, plan and measurements. Zero pairs qualify. Keep P05 reserved.
-B01 version commitments and B10/B11 user evaluations remain open after the initial matrix, format lookup and first-use guides merged.
+Use the [B01 baseline](#b01-version-and-file-type-baseline) for version decisions. B10 and B11 user evaluations remain open.
 No new research implementation, application run, user evaluation or conversion qualification is claimed by this planning change.
 
 ## Prepared encoder input replay
@@ -855,9 +855,9 @@ Codex owns `feat/project-next-steps-20261127`, based on main `1619f00bf532caad26
 Scope: the [project-wide support matrix](../Reference/Operations/SupportMatrix.md), reusing existing catalogues and acceptance records.
 Dependencies: current public contracts, production source, automation ownership and PR #368's separately owned SOLIDWORKS census.
 The [snapshot PR #375](https://github.com/TryUniCAD/Kit/pull/375) merged at `b48f5b98a135883905558f85b3d29efa2e3c4187`.
-Unresolved version and file type choices remain open.
+The [version baseline](#b01-version-and-file-type-baseline) resolves the choices left open by #375.
 Exit: every roadmap family and directional route has an explicit status, source evidence or named gap, plus current-head CI and configured approval.
-Unresolved vendor-version promises remain open; B12 acceptance and native conversion work are not completed by this register.
+B12 retains native conversion acceptance.
 See the [change entry](../Changes/Planning/SupportMatrix.md).
 
 ## B01-FormatVerification
@@ -871,7 +871,7 @@ The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemI
 
 The exit requires agreement on identifiers, aliases, extensions and directions across the matrix, public discovery and installed CLI reports.
 The complete suite must include the process check. Keep read-only aliases and all nine families' route limits explicit.
-B01 version commitments and B12 acceptance remain open. No capture, decoding, semantics, writing or native qualification changes.
+The version decisions follow below. This check changed no capture, decoding, semantics, writing or native qualification.
 
 At `21704e4adbf5da29a439df837a9ecaa7e594309f`, all 16 installed CLI invocations passed.
 The [conversion contract job](https://github.com/TryUniCAD/Kit/actions/runs/52370680610/job/161985869475) ran both new checks among 83 passing cases.
@@ -1111,3 +1111,12 @@ The [bounded replay](../../re/Fusion/ActExtent/Evidence/Verification.json) recor
 The [delivery observations](../../re/Fusion/ActExtent/Forge.json) separate this work from the reader stack and A05c qualification.
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360423106) tracks the comparison.
 Strict refusals and native acceptance requirements remain in effect.
+
+## B01 version and file type baseline
+
+Status is active. The owner is `jdharcourt` on `feat/b01-version-scope-207bb54` from main `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`.
+OpenAI runs `T3 Code Codex 01a2c845-2552-7c10-9c29-ae369baeaa69`. The 2026-12-30 request needs no dated window or native resource.
+The delivery targets main. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=320614759) tracks B01.
+The baseline depends on merged #375 and #949, the production contracts and the current delivery inventory.
+The exit requires file types, versions, features and directional limits with evidence or named gaps for all nine families.
+B12 retains native acceptance.

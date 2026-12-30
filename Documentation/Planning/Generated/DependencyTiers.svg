@@ -22,7 +22,7 @@
 <text x="1100.0" y="70">Tier 7</text>
 <path d="M1100.0 80V5495" stroke="#dedbd5"/>
 <text x="16" y="100">B01 · Supported version, feature and route matrix</text>
-<text x="16" y="114" fill="#66615b" font-size="10">active · Codex B01 matrix worker; scoped delivery below</text>
+<text x="16" y="114" fill="#66615b" font-size="10">active · jdharcourt, version and file type baseline</text>
 <rect x="610.0" y="89" width="62.0" height="22" rx="2" fill="#9b773f"><title>B01: Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.</title></rect>
 <text x="16" y="136">B02 · Independent paired semantic qualification</text>
 <text x="16" y="150" fill="#66615b" font-size="10">blocked · PR #94 register: A02d, A04c, A05c</text>
