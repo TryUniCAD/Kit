@@ -29,7 +29,7 @@ One SDK check appears in both selections, giving 58 distinct passing checks.
 Steering checks and deterministic planning regeneration also passed.
 The previous branch's 419-test result does not establish this port's acceptance.
 The initial attempt lacked project access. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505589) now records Stephen316 as the owner of the [#612 delivery](https://github.com/TryUniCAD/Kit/pull/612).
-Remote CI, configured review and merge-queue acceptance remain separate gates.
+The [scoped review](https://github.com/TryUniCAD/Kit/pull/612#pullrequestreview-6552484526) and PR checks passed on [`c7b460520d`](https://github.com/TryUniCAD/Kit/commit/c7b460520d71902959faee15557788ec5b6db850). [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162878702213) passed on the identical tree merged at [`ef7614c84c`](https://github.com/TryUniCAD/Kit/commit/ef7614c84c901d04f6be8d4314deadd217ae04fc).
 Preserved source notices follow the user's explicit instruction; existing upstream license and notices remain unchanged.
 
 [PR #537](https://github.com/TryUniCAD/Kit/pull/537) closed as superseded. The consolidated branch retains [the exact source tip](https://github.com/TryUniCAD/Kit/commit/fe778c6d71145d98266359a9923d527823321348).
@@ -37,6 +37,6 @@ The 58 distinct integration checks passed on implementation `72b1ec4` against up
 
 The standalone structure CLI confines input and new output files to the current directory or its explicit `--workspace` directory. Existing outputs and paths resolving outside that boundary are refused. Public process checks exercise the two routes, traversal, outside paths and existing outputs; symlink escape is checked when the host permits creating a symlink. This boundary does not sandbox the explicitly trusted predicate executable.
 
-The reduction CLI now requires `KIT_RESEARCH_POLICY_ROOT` to name an operator-controlled directory and `KIT_RESEARCH_PREDICATE_ALLOWLIST` to name a JSON file inside it with exact approved command arrays. Shell executables are refused. This protects the command selection boundary only when the policy and approved programs are protected from untrusted modification; it does not sandbox a trusted program. Process checks exercised an approved command and refused absent or nonmatching policy. Current-head CodeQL verification remains pending.
+The reduction CLI now requires `KIT_RESEARCH_POLICY_ROOT` to name an operator-controlled directory and `KIT_RESEARCH_PREDICATE_ALLOWLIST` to name a JSON file inside it with exact approved command arrays. Shell executables are refused. This protects the command selection boundary only when the policy and approved programs are protected from untrusted modification; it does not sandbox a trusted program. Process checks exercised an approved command and refused absent or nonmatching policy. [CodeQL](https://github.com/TryUniCAD/Kit/actions/runs/52629892263/job/162868689108) passed on the reviewed revision.
 
 The [predicate trust gotcha](../../../../Gotchas/Research/Decoding/PredicateCommandTrust.md) records the policy boundary.

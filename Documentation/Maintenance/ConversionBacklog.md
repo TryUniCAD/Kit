@@ -20,8 +20,8 @@ The following deliveries belong to `jdharcourt`. [PR #516](https://github.com/Tr
 | [#513](https://github.com/TryUniCAD/Kit/pull/513) | #510 | Merged into #510 at `a3f1cbf674`. Read a flat-bottom blind hole. Preserve refusal of both unexplained edited saves. | `32732f08e9` · 82 cases                                   |
 | [#515](https://github.com/TryUniCAD/Kit/pull/515) | main | Read a separate mirrored body about the YZ plane. Verify the edited save and unused controls.                       | `f56f47aeb3` · 164 cases including registry compatibility |
 
-The suites overlap. The [first #508 candidate](https://github.com/TryUniCAD/Kit/actions/runs/52356846848) exposed five changed Fusion fingerprints. The [repair](../Gotchas/Research/Readers/State/DesignTrackingLeaksIntoAuxiliaryProfiles.md) scopes tracking to design profiles. The repair passed 16 cases at `c1a938294b`. The [offset and hole census](../Changes/Ci/Testing/Refusals/OffsetHoleDiagnostics.md) preserved all 714 read modes at `fe4d23de4f`. A further 172 archive, SDK and CLI cases passed. Each revision reproduced all 19 planning views against the unchanged main generator.
-The [campaign register](../../re/CadCampaign20261205/Register.json) retains the prior evidence and unfinished exits. The project records the offset and hole tasks in Verification.
+The suites overlap. The [first #508 candidate](https://github.com/TryUniCAD/Kit/actions/runs/52356846848) exposed five changed Fusion fingerprints. The [repair](../Gotchas/Research/Readers/State/DesignTrackingLeaksIntoAuxiliaryProfiles.md) scopes tracking to design profiles. The repair passed 16 cases at `c1a938294b`. The [offset and hole census](../Changes/Ci/Testing/Refusals/OffsetHoleDiagnostics.md) preserved all 714 read modes at `fe4d23de4f`. A further 172 archive, SDK and CLI cases passed. The [mirror census](../Changes/Ci/Testing/Refusals/MirrorSchemaDiagnostics.md) preserved all 714 read modes at `f0dae433ab`. The combined stack passed 219 archive, SDK, CLI and registry cases. Each revision reproduced all 19 planning views against the unchanged main generator.
+The [campaign register](../../re/CadCampaign20261205/Register.json) retains the prior evidence and unfinished exits. The project records the offset and hole tasks in Verification. The [mirror project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=330082780) records the handoff and outstanding controls.
 These checks cover offline reading only. Native edits, writing and bidirectional acceptance remain open. Check each PR for current CI and review.
 
 ## Purpose and authority
@@ -270,7 +270,8 @@ Byte-verified native Docker source copies avoid the Windows mount startup delay 
 No native host or additional capture is owned by this child.
 
 Exit: revision-bound decoder replay on all eight controls, preserved native matches and unrelated source semantics, required CI and configured review.
-The existing document-properties project item remains In Progress.
+The [scoped review](https://github.com/TryUniCAD/Kit/pull/612#pullrequestreview-6552484526) and [queue checks](https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162878702213) passed. The delivery merged at [`ef7614c84c`](https://github.com/TryUniCAD/Kit/commit/ef7614c84c901d04f6be8d4314deadd217ae04fc).
+The [document-properties project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=320623460) remains In Progress pending the six missing controls.
 Broader property semantics, writing and native conversion acceptance remain unfinished.
 [Repair behavior and limits](../Changes/Solidworks/Inspection/Properties/SolidworksEmptyManagerAdmission.md)
 [Research and confidence record](../../re/solidworks/PropertyResearch/EmptyManagerAdmission.md)
@@ -716,7 +717,8 @@ The production writer snapshot records the measured [.SLDPRT part scope](../Chan
 [B10-MeasuredPartJson](#b10-measuredpartjson) tracks [CLI transport](../Changes/Commands/Parts/SolidworksMeasuredJson.md) within that existing profile. Catalogue qualification is unchanged.
 
 B02 requires admission of both independent P01–P04 source inventories before A06 can qualify graph comparisons.
-Use the [automation register](../Reference/Research/AutomationSteps.md) from merged PR #158. Keep P05 reserved.
+The [automation register](../Reference/Research/AutomationSteps.md) from merged PR #158 tracks the [sealed P04 readback](../Reference/Research/AutomationSteps.md#a02d-pairedcutadmission) in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
+A positive replay requires the original operator receipt, plan and measurements. Zero pairs qualify. Keep P05 reserved.
 B01 version commitments and B10/B11 user evaluations remain open after the initial matrix, format lookup and first-use guides merged.
 No new research implementation, application run, user evaluation or conversion qualification is claimed by this planning change.
 
@@ -1104,7 +1106,7 @@ refusal of changed streams, preserved geometry, CI and configured approval.
 ## Fusion ACT record extents
 
 The [B08-FusionActExtent register](../../re/Fusion/ActExtent/Register.json) assigns the offline storage comparison to jdharcourt.
-[PR #956](https://github.com/TryUniCAD/Kit/pull/956) compares additional saved edits and controls under B08.
+[PR #956](https://github.com/TryUniCAD/Kit/pull/956) merged at [`b146317d21`](https://github.com/TryUniCAD/Kit/commit/b146317d21ebbd10c0bca80cf0bc54dc9198f9b3) after [queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52647067010/job/162935629560).
 The [bounded replay](../../re/Fusion/ActExtent/Evidence/Verification.json) records the exact implementation revision and outstanding owner refusals.
 The [delivery observations](../../re/Fusion/ActExtent/Forge.json) separate this work from the reader stack and A05c qualification.
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360423106) tracks the comparison.

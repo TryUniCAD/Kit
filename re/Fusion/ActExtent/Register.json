@@ -59,7 +59,14 @@
   },
   "AutomationGap": "The scalar repeat-save comparison cannot observe a finalized archive write cursor. No native truncation trace was requested or captured.",
   "OpeningHead": "8f0a7bc47421569d0d120f9620785518eaa601fe",
-  "Delivery": "Only the bounded offline measurements are complete. The B08 owner handles PR #956 through the native queue in the coordinated order. B08, A05c, both catalogue scopes and native qualification remain open.",
+  "Delivery": "PR #956 merged into main after queue acceptance. Only the offline comparison is complete. B08, A05c, both catalogue scopes and native qualification remain open.",
+  "Merge": {
+    "Revision": "b146317d21ebbd10c0bca80cf0bc54dc9198f9b3",
+    "ReviewedHead": "810cb8f2496913e55a54a22742b291f4418b116c",
+    "Review": "https://github.com/TryUniCAD/Kit/pull/956#pullrequestreview-6553437655",
+    "MergedAt": "2026-12-30T01:01:56Z",
+    "QueueEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52647067010/job/162935629560"
+  },
   "AcceptedRevision": "49eba9f13ae63234da9f811e6c272968afd9e4fa",
   "OpeningReview": {
     "Revision": "8f0a7bc47421569d0d120f9620785518eaa601fe",

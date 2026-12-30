@@ -89,14 +89,78 @@ M5 still depends on complete-document acceptance for every promised route.
 Do not delay narrow qualified releases until every family is complete.
 Label each release with its actual supported matrix and remaining roadmap gaps.
 
+## Delivery progress
+
+All 14 [backlog items](Documentation/Maintenance/ConversionBacklog.md#work-register) remain open.
+On 2026-12-28, four had active deliveries (B01, B08, B10 and B11). Missing evidence blocked three (B02–B04).
+Seven were planned (B05–B07, B09 and B12–B14).
+
+### Implementation and evidence on 2026-12-28
+
+These results apply to the linked revisions. The production table above describes the stated main revision.
+
+| Task and delivery                                                                                                                                                     | Verified result                                                                                                                                                                                                                                                                                                 | Remaining work                                                                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| M0 · B01 · [#949](https://github.com/TryUniCAD/Kit/pull/949)                                                                                                          | [Format discovery](https://github.com/TryUniCAD/Kit/blob/f220d0b1f09cc7fb4bb7679b9e330ee371477aa9/Documentation/Changes/Commands/Discovery/FormatInventory.md) reports SOLIDWORKS assemblies as read-only. The checks covered nine families, 81 route entries and 16 installed CLI invocations.                 | Define supported vendor versions. B12 still needs measured results for each direction.                                                                                   |
+| M1 · B02 · [#943](https://github.com/TryUniCAD/Kit/pull/943)                                                                                                          | The [P04 preflight](Documentation/Reference/Research/AutomationSteps.md#a02d-pairedcutadmission) checks 11 cuts against both archive sets. All eight [P04 process cases](https://github.com/TryUniCAD/Kit/actions/runs/52360068556) passed.                                                                     | Replay the original sealed receipt with its plan and measurements. Zero pairs qualify.                                                                                   |
+| M3 · B08 · [#508](https://github.com/TryUniCAD/Kit/pull/508)                                                                                                          | Body tracking and 19 restored form records reached main at [`2d869bc6f9`](https://github.com/TryUniCAD/Kit/commit/2d869bc6f9a48cca51cf51a97aa38c8068ec4ba6).                                                                                                                                                    | Check independent controls beyond the exposed Move edit.                                                                                                                 |
+| M3 · B08 · [#510](https://github.com/TryUniCAD/Kit/pull/510), [#513](https://github.com/TryUniCAD/Kit/pull/513) and [#515](https://github.com/TryUniCAD/Kit/pull/515) | The [offset, blind hole and body mirror readers](Documentation/Maintenance/ConversionBacklog.md#fusion-reader-delivery) passed 219 cases. The [714-file census](Documentation/Changes/Ci/Testing/Refusals/MirrorSchemaDiagnostics.md#verification) retained 22 strict reads, 675 partial reads and 17 refusals. | Test unused controls. Writing and native editing remain open.                                                                                                            |
+| M3 · B08 · [#956](https://github.com/TryUniCAD/Kit/pull/956)                                                                                                          | Two [ACT runs](https://github.com/TryUniCAD/Kit/blob/ec8787ef6c080695b02903cbfdf74b3c369cd324/re/Fusion/ActExtent/Evidence/Verification.json) matched across 37 archives, 445 records and 183 revision maps. All 21 eligible comparisons and six reserved predictions matched.                                  | Resolve ten record owners and explain 12 bytes across six archives. Strict reads accepted 16 files and rejected 21.                                                      |
+| M6 · B10 · [#950](https://github.com/TryUniCAD/Kit/pull/950)                                                                                                          | [27 CLI cases](https://github.com/TryUniCAD/Kit/blob/3855140f28db1472c5b1c7ed7f581a56a10382e7/Documentation/Changes/Commands/Publication/ConversionDestinationRecovery.md#verification) passed. Recovery checks preserved the source and existing destination before a successful retry.                        | Observe representative users recovering from conversion errors. Keep [measured part work](Documentation/Maintenance/ConversionBacklog.md#b10-measuredpartjson) separate. |
+| M6 · B11 · [#951](https://github.com/TryUniCAD/Kit/pull/951)                                                                                                          | All 11 installed-wheel, API and CLI checks passed on both Python 3.11.15 and 3.14.6 at [`bc5ffcccd0`](https://github.com/TryUniCAD/Kit/commit/bc5ffcccd02b5f73601d262998d6f1fb9446ed3d). The example preserved a 25 mm width.                                                                                   | Evaluate first use with representative users. Check narrow screens and accessibility.                                                                                    |
+
+The [B11 review](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6536078293) approved the assessed changes at 5/5. The planning views matched their sources. The reviewed revision and [queue candidate `161b974e9f`](https://github.com/TryUniCAD/Kit/commit/161b974e9f6624f0b2aacd1bb840b1c4c0bbf712) had identical files. On that candidate, [dependency installation timed out](https://github.com/TryUniCAD/Kit/actions/runs/52381640472/job/162023531178) before the compatibility tests started.
+
+The [Windows assembly replay](https://github.com/TryUniCAD/Kit/actions/runs/52374639482/job/161999539740) on [candidate `041b73c9c`](https://github.com/TryUniCAD/Kit/commit/041b73c9cd25b5c501789b8cff430aeb8cb02e63) passed in 217.79 seconds under the original 300-second limit.
+The check verified 61 linked documents and 772 mates. [A14b](Documentation/Reference/Research/AutomationSteps.md#a14b-pinnedassemblyreplay) records this separate compatibility result.
+Assembly writing and native conversion acceptance remain open.
+
+### Integration on 2026-12-28
+
+At 20:16 UTC, #508 was on main. The blind hole from #513 had merged into #510 at [`a3f1cbf674`](https://github.com/TryUniCAD/Kit/commit/a3f1cbf6740d7a7a96a187d9982ea150870ff733).
+The queue was testing #943 and #510. The following entries (#951, #950 and #949) conflicted with the combined planning changes.
+#515 depended on #510. #956 had code approval and awaited checks. See each linked PR for subsequent merges.
+
+The [paired cut checks](https://github.com/TryUniCAD/Kit/commit/041b73c9cd25b5c501789b8cff430aeb8cb02e63) and [Fusion offset and hole readers](https://github.com/TryUniCAD/Kit/commit/ee8f304e29e6ce2247515595f522b4470f054c26) subsequently merged. #515 now targets main.
+
+### Integration on 2026-12-29
+
+After the [dependency repair](https://github.com/TryUniCAD/Kit/commit/13ac7f68fe42fbb0c95c706994dd21a4f3d19f0c), all 11 B11 checks passed again on each Python version, including the 25 mm readback.
+The [scoped review](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6540778617) approved the repair at 5/5.
+The [queue candidate](https://github.com/TryUniCAD/Kit/commit/6a728aec8767c6dfc36de084606daa34ce85c7ee) matched the tested files. Its [installed-wheel check](https://github.com/TryUniCAD/Kit/actions/runs/52461508298/job/162291872516) passed on Linux.
+A [different shard](https://github.com/TryUniCAD/Kit/actions/runs/52461508298/job/162291872490) timed out while fetching the repository, so the candidate failed acceptance.
+
+After the [checkout repair](https://github.com/TryUniCAD/Kit/commit/bafad4f74ef4f78956a3188e0bf88e1811b7c584), the [Linux first-use check](https://github.com/TryUniCAD/Kit/actions/runs/52614804994/job/162814897584) passed again.
+The [advice polling fixture](https://github.com/TryUniCAD/Kit/actions/runs/52614804994/job/162814897338) then failed to acquire a database lock during cleanup.
+The [integrated revision](https://github.com/TryUniCAD/Kit/commit/decbc6dba18dc9d3f49cd198a6e7e84ec8026795) incorporates [the accepted progress snapshot](https://github.com/TryUniCAD/Kit/commit/6368fb8249b00bf30d5e8324dbed0e0de24b6351), publishes each idle report atomically and bounds the cleanup wait.
+All 12 focused checks passed on Python 3.11.15 and 3.14.6. The [5/5 review](https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6551892959) covered 27 of 42 changed files.
+[PR #951](https://github.com/TryUniCAD/Kit/pull/951) merged at [`94d88da833`](https://github.com/TryUniCAD/Kit/commit/94d88da8335b1183b82334c01ce1ef45e070ba42) after [queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52622042615/job/162850304856).
+The [installed example](https://github.com/TryUniCAD/Kit/actions/runs/52622042615/job/162839389990) and [polling check](https://github.com/TryUniCAD/Kit/actions/runs/52622042615/job/162839390104) both passed on Linux.
+The [first-use task](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) is complete for this example. B11 still requires representative users, narrow layouts and accessibility evaluation.
+
+[PR #612](https://github.com/TryUniCAD/Kit/pull/612) merged at [`ef7614c84c`](https://github.com/TryUniCAD/Kit/commit/ef7614c84c901d04f6be8d4314deadd217ae04fc) after [queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162878702213).
+The [offline decoding task](Documentation/Reference/Research/AutomationSteps.md#decoderoptimisations-bounded-upstream-port) is complete. Six of eight reserved [document-property controls](Documentation/Maintenance/ConversionBacklog.md#b04-sw2026-partprops-empty) still lack independent captures.
+
+[PR #950](https://github.com/TryUniCAD/Kit/pull/950) merged at [`20099b7e38`](https://github.com/TryUniCAD/Kit/commit/20099b7e385d24e0b98c42842a4283357ba4634e) after [queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52636056948/job/162895697944).
+The [CLI retry task](Documentation/Maintenance/ConversionBacklog.md#b10-clirecovery) verified that a refused conversion preserves both files and that the retry succeeds at an unused path. B10 user evaluation remains open.
+
+### Integration on 2026-12-30
+
+[PR #949](https://github.com/TryUniCAD/Kit/pull/949) merged at [`15119cb50c`](https://github.com/TryUniCAD/Kit/commit/15119cb50c03ad31915fe803594a045e0974f023) after [queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162913065796).
+The [installed inventory](https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162903270498) and [support matrix](https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162903270504) passed on the merged files. The [format task](Documentation/Maintenance/ConversionBacklog.md#b01-formatverification) is complete. B01 version commitments and B12 conversion acceptance remain open.
+
+[PR #956](https://github.com/TryUniCAD/Kit/pull/956) merged at [`b146317d21`](https://github.com/TryUniCAD/Kit/commit/b146317d21ebbd10c0bca80cf0bc54dc9198f9b3) after [queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52647067010/job/162935629560).
+The [ACT comparison](Documentation/Maintenance/ConversionBacklog.md#fusion-act-record-extents) covers the recorded archives. The unexplained bytes still block strict reads of the edited controls.
+
 ## Next actions
 
-1. [Tracking and form reports](https://github.com/TryUniCAD/Kit/pull/508) merged at `2d869bc6f9`. Integrate the [remaining Fusion readers](Documentation/Maintenance/ConversionBacklog.md#fusion-reader-delivery) in dependency order. Land top-face offset and blind hole together in #510, then body mirror in #515. #513 merged into #510 at `a3f1cbf674`. Each delivery still needs approval and merge-group acceptance.
-2. Keep the edited offset, hole and mirror saves rejected until the trailing ACT data has a proven meaning. Check the rules on independent files before expanding the supported profiles. The [Move pilot](https://github.com/TryUniCAD/Kit/pull/508) used a single exposed edit.
-3. For **B02**, compare the pinned P01–P04 source files with independent measurements from both applications. Resolve sketch constraints, boss directions and cut selections. Keep P05 unused until the rules are fixed. The [automation register](Documentation/Reference/Research/AutomationSteps.md) records the remaining A02d, A04c and A05c evidence.
+1. **B01, B10 and B11** can proceed in parallel. Record the vendor version limits and observe users installing Kit, discovering formats and retrying refused conversions.
+2. **B08** must keep the [four edited Fusion saves](re/CadMirrorStrict20261205/Evidence/EditedAct/Report.json) rejected until the two trailing ACT bytes in each file have a proven meaning. Check the [five older mirror schema versions](Documentation/Changes/Ci/Testing/Refusals/MirrorSchemaDiagnostics.md) against independent records.
+3. For **B02**, replay the sealed P04 receipt with the original operator records. Compare the pinned P01–P04 sources with independent measurements from both applications. Resolve sketch constraints, boss directions and cut selections. Track [A02d, A04c and A05c](Documentation/Reference/Research/AutomationSteps.md). Keep P05 unused until the rules are fixed.
 4. For **B03–B05**, compare qualified graphs and prove the field rules. Generate each target from portable features. Verify edits, restoration, rebuild, save and fresh reopen in both directions.
 
-In parallel, **B01** needs explicit version and file-type commitments. **B10** and **B11** still need representative users to try installation, conversion and recovery with supported files. **B12** and **B14** depend on the qualified routes and release scope.
+**B06** and **B07** extend coverage to part histories, assemblies, configurations and drawings. **B09** adds the remaining adapter families.
+**B12** verifies the direction and version matrix. **B13** runs the unattended pilot. **B14** qualifies the release.
 The [support matrix](Documentation/Reference/Operations/SupportMatrix.md) records the current limits.
 
 ### B02 evidence order

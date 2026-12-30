@@ -1315,6 +1315,17 @@
           "Revision": ""
         }
       }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadMirrorStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "f0dae433ab73932e81b40a4797a5b671d5aa0d83",
+          "Evidence": "re/CadMirrorStrict20261205/Register.json"
+        }
+      }
     }
   ],
   "Schedules": [],
@@ -3317,7 +3328,7 @@
     {
       "Id": "DecoderOptimisations",
       "Name": "Offline decoding optimisations and shared Fusion indexes",
-      "Status": "checking",
+      "Status": "complete",
       "Owner": "Stephen316",
       "Agent": "T3 Code Codex /root gpt-6.1-sol medium",
       "Runner": "OpenAI",
@@ -3329,10 +3340,15 @@
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/612",
       "ReplacementCandidatePR": "https://github.com/TryUniCAD/Kit/pull/612",
       "Exit": "Process CLI and public SDK equality evidence on the upstream port plus current-head CI and configured review; native acceptance remains unclaimed",
-      "Blocker": "#612 needs fresh CI, timestamp review and queue acceptance after the parallel process repair. Native qualification remains open.",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV84PU",
       "IntegrationBase": "94d88da8335b1183b82334c01ce1ef45e070ba42",
-      "MergeAgent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e"
+      "MergeAgent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e",
+      "Evidence": "Documentation/Reference/Research/AutomationSteps.md#decoderoptimisations-bounded-upstream-port",
+      "ReviewedRevision": "c7b460520d71902959faee15557788ec5b6db850",
+      "ReviewEvidence": "https://github.com/TryUniCAD/Kit/pull/612#pullrequestreview-6552484526",
+      "AcceptedRevision": "ef7614c84c901d04f6be8d4314deadd217ae04fc",
+      "QueueEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162878702213",
+      "Verification": "58 distinct process and SDK checks on 72b1ec4. Only the offline task is complete."
     },
     {
       "Id": "B04-SW2026-PARTPROPS-EMPTY",
@@ -3348,13 +3364,14 @@
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhMcU2Q",
       "ExternalResource": "No native host owned; retained offline captures only",
       "Exit": "All eight sealed controls preserve independent native matches and unrelated source semantics; required CI and configured review",
-      "Blocker": "Six reserved controls lack independently qualified captures; current-head CI and configured approval remain required",
       "Evidence": "re/solidworks/PropertyResearch/EmptyManagerReplay.json",
       "Verification": "65 affected public cases pass; 23 isolated archives resolve the guard and preserve 649 native matches; two of eight reserved cases have qualified captures",
       "OriginalDeliveryPR": "https://github.com/TryUniCAD/Kit/pull/560",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/612",
       "ReplacementCandidatePR": "https://github.com/TryUniCAD/Kit/pull/612",
-      "ImplementationRevision": "a1ae7d408802ad489126581c37453209d33cdebe"
+      "ImplementationRevision": "a1ae7d408802ad489126581c37453209d33cdebe",
+      "Blocker": "Six reserved controls still lack independently qualified captures.",
+      "DeliveryRevision": "ef7614c84c901d04f6be8d4314deadd217ae04fc"
     },
     {
       "Id": "A08c-FinishExtentOwnership",
@@ -3442,7 +3459,64 @@
       "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
       "Verification": "Bounded offline ACT comparison at 49eba9f13ae63234da9f811e6c272968afd9e4fa. Strict reader limits remain.",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/956",
-      "AcceptedRevision": "49eba9f13ae63234da9f811e6c272968afd9e4fa"
+      "AcceptedRevision": "49eba9f13ae63234da9f811e6c272968afd9e4fa",
+      "DeliveryRevision": "b146317d21ebbd10c0bca80cf0bc54dc9198f9b3",
+      "QueueEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52647067010/job/162935629560"
+    },
+    {
+      "Id": "CadMirrorStrict20261205",
+      "Name": "Fusion body mirror",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadMirrorStrict20261205/Register.json",
+      "Dependencies": ["CadHoleStrict20261205"],
+      "Exit": "Root integrates central bindings; public SDK and CLI preserve checked bounded source semantics and body geometry; deterministic framed contradictions refuse; qualify unused independent same-family native controls before any semantic qualification claim",
+      "Agent": "T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47",
+      "Runner": "OpenAI",
+      "Branch": "feat/fusion-mirror-strict-20261205",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOsqdw",
+      "IntegrationBase": "b146317d21ebbd10c0bca80cf0bc54dc9198f9b3",
+      "MergeAgent": "T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47"
+    },
+    {
+      "Id": "A02d-PairedCutAdmission",
+      "Name": "Sealed P04 cut readback",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Parent": "B02",
+      "Dependencies": [],
+      "SourceDependencies": "Pinned P04 archives and original operator records",
+      "Branch": "feat/paired-evidence-admission-20261228-d8feb8",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/943",
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a02d-pairedcutadmission",
+      "Exit": "Check all eleven cuts against both archives, reject substitutions and keep zero qualified pairs.",
+      "Blocker": "Positive replay requires the original sealed receipt, plan and measurements.",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV84B0"
+    },
+    {
+      "Id": "A14b-PinnedAssemblyReplay",
+      "Name": "Keep pinned assembly replay within the Windows process limit",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Parent": "A14b",
+      "Dependencies": [],
+      "SourceDependencies": "Pinned assembly corpus and the installed CLI compatibility suite",
+      "Branch": "feat/paired-evidence-admission-20261228-d8feb8",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/943",
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a14b-pinnedassemblyreplay",
+      "Exit": "Reproduce neutral bytes and receipt evidence, then pass the unchanged 300-second nested assembly check on the Windows merge candidate.",
+      "AcceptedRevision": "041b73c9cd25b5c501789b8cff430aeb8cb02e63",
+      "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/52374639482/job/161999539740",
+      "Verification": "CheckNestedLink passed in 217.79 seconds under the unchanged 300-second Windows limit. Offline replay only.",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV84Iw"
     }
   ],
   "Dependencies": {

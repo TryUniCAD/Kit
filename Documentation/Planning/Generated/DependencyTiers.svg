@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 5387" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 5495" role="img" aria-labelledby="title description">
 <title id="title">Kit dependency Gantt</title>
 <desc id="description">Ordinal dependency tiers, not elapsed time or promised delivery dates. Every bar is one task, not a duration. Status and ownership are dated register observations.</desc>
-<rect width="1200" height="5387" fill="#faf9f6"/>
+<rect width="1200" height="5495" fill="#faf9f6"/>
 <g font-family="sans-serif" font-size="12" fill="#242321">
 <text x="16" y="24" font-size="17">Dependency Gantt — no calendar estimates assigned</text>
 <text x="16" y="45">Register observations; source gates and evidence still apply · red blocked · ochre active/checking · green recorded complete</text>
 <text x="610.0" y="70">Tier 0</text>
-<path d="M610.0 80V5387" stroke="#dedbd5"/>
+<path d="M610.0 80V5495" stroke="#dedbd5"/>
 <text x="680.0" y="70">Tier 1</text>
-<path d="M680.0 80V5387" stroke="#dedbd5"/>
+<path d="M680.0 80V5495" stroke="#dedbd5"/>
 <text x="750.0" y="70">Tier 2</text>
-<path d="M750.0 80V5387" stroke="#dedbd5"/>
+<path d="M750.0 80V5495" stroke="#dedbd5"/>
 <text x="820.0" y="70">Tier 3</text>
-<path d="M820.0 80V5387" stroke="#dedbd5"/>
+<path d="M820.0 80V5495" stroke="#dedbd5"/>
 <text x="890.0" y="70">Tier 4</text>
-<path d="M890.0 80V5387" stroke="#dedbd5"/>
+<path d="M890.0 80V5495" stroke="#dedbd5"/>
 <text x="960.0" y="70">Tier 5</text>
-<path d="M960.0 80V5387" stroke="#dedbd5"/>
+<path d="M960.0 80V5495" stroke="#dedbd5"/>
 <text x="1030.0" y="70">Tier 6</text>
-<path d="M1030.0 80V5387" stroke="#dedbd5"/>
+<path d="M1030.0 80V5495" stroke="#dedbd5"/>
 <text x="1100.0" y="70">Tier 7</text>
-<path d="M1100.0 80V5387" stroke="#dedbd5"/>
+<path d="M1100.0 80V5495" stroke="#dedbd5"/>
 <text x="16" y="100">B01 · Supported version, feature and route matrix</text>
 <text x="16" y="114" fill="#66615b" font-size="10">active · Codex B01 matrix worker; scoped delivery below</text>
 <rect x="610.0" y="89" width="62.0" height="22" rx="2" fill="#9b773f"><title>B01: Every intended family has explicit file types, vendor versions, feature scope and directional routes, with evidence or named gaps.</title></rect>
@@ -445,8 +445,8 @@
 <text x="16" y="5154" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="610.0" y="5129" width="62.0" height="22" rx="2" fill="#9b773f"><title>A08c-CircleDiameterPrecision: Independent retained geometry comparison and refusal regression</title></rect>
 <text x="16" y="5176">DecoderOptimisations · Offline decoding optimisations and shared Fusion ind…</text>
-<text x="16" y="5190" fill="#66615b" font-size="10">checking · Stephen316</text>
-<rect x="610.0" y="5165" width="62.0" height="22" rx="2" fill="#9b773f"><title>DecoderOptimisations: Process CLI and public SDK equality evidence on the upstream port plus current-head CI and configured review; native acceptance remains unclaimed</title></rect>
+<text x="16" y="5190" fill="#66615b" font-size="10">complete · Stephen316</text>
+<rect x="610.0" y="5165" width="62.0" height="22" rx="2" fill="#526d50"><title>DecoderOptimisations: Process CLI and public SDK equality evidence on the upstream port plus current-head CI and configured review; native acceptance remains unclaimed</title></rect>
 <text x="16" y="5212">B04-SW2026-PARTPROPS-EMPTY · Qualify empty advanced part property owners</text>
 <text x="16" y="5226" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="820.0" y="5201" width="62.0" height="22" rx="2" fill="#9b773f"><title>B04-SW2026-PARTPROPS-EMPTY: All eight sealed controls preserve independent native matches and unrelated source semantics; required CI and configured review</title></rect>
@@ -462,4 +462,13 @@
 <text x="16" y="5356">B08-FusionActExtent · Fusion ACT typed and retained byte extents</text>
 <text x="16" y="5370" fill="#66615b" font-size="10">complete · jdharcourt</text>
 <rect x="960.0" y="5345" width="62.0" height="22" rx="2" fill="#526d50"><title>B08-FusionActExtent: Reproducible, source-pinned offline comparison with exact typed and residual byte accounting, competing predictions, counterexamples and process refusals.</title></rect>
+<text x="16" y="5392">CadMirrorStrict20261205 · Fusion body mirror</text>
+<text x="16" y="5406" fill="#66615b" font-size="10">checking · jdharcourt</text>
+<rect x="1100.0" y="5381" width="62.0" height="22" rx="2" fill="#9b773f"><title>CadMirrorStrict20261205: Root integrates central bindings; public SDK and CLI preserve checked bounded source semantics and body geometry; deterministic framed contradictions refuse; qualify unused independent same-family native controls before any semantic qualification claim</title></rect>
+<text x="16" y="5428">A02d-PairedCutAdmission · Sealed P04 cut readback</text>
+<text x="16" y="5442" fill="#66615b" font-size="10">checking · jdharcourt</text>
+<rect x="610.0" y="5417" width="62.0" height="22" rx="2" fill="#9b773f"><title>A02d-PairedCutAdmission: Check all eleven cuts against both archives, reject substitutions and keep zero qualified pairs.</title></rect>
+<text x="16" y="5464">A14b-PinnedAssemblyReplay · Keep pinned assembly replay within the Windows …</text>
+<text x="16" y="5478" fill="#66615b" font-size="10">complete · jdharcourt</text>
+<rect x="610.0" y="5453" width="62.0" height="22" rx="2" fill="#526d50"><title>A14b-PinnedAssemblyReplay: Reproduce neutral bytes and receipt evidence, then pass the unchanged 300-second nested assembly check on the Windows merge candidate.</title></rect>
 </g></svg>

@@ -2816,9 +2816,9 @@
       "baseSha": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
       "state": "merged",
       "isDraft": false,
-      "observedOn": "2026-12-28",
+      "observedOn": "2026-12-30",
       "updatedAt": "2026-12-28T20:24:28Z",
-      "observedAt": "2026-12-28T20:43:15Z",
+      "observedAt": "2026-12-30T01:04:00Z",
       "mergedAt": "2026-12-28T20:24:24Z",
       "mergeCommit": "ee8f304e29e6ce2247515595f522b4470f054c26"
     },
@@ -2847,12 +2847,13 @@
       "headBranch": "feat/fusion-mirror-strict-20261205",
       "headSha": "7f0f15475a55a2a05852117149af9c51d7cea86e",
       "baseBranch": "main",
-      "baseSha": "ee8f304e29e6ce2247515595f522b4470f054c26",
+      "baseSha": "b146317d21ebbd10c0bca80cf0bc54dc9198f9b3",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-28",
+      "observedOn": "2026-12-30",
       "updatedAt": "2026-12-28T20:27:50Z",
-      "observedAt": "2026-12-28T20:43:15Z"
+      "observedAt": "2026-12-30T01:04:00Z",
+      "reportedBaseSha": "ee8f304e29e6ce2247515595f522b4470f054c26"
     },
     {
       "number": 516,
@@ -5683,15 +5684,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/956",
       "author": "jdharcourt",
       "headBranch": "feat/b08-fusion-act-extent-20261228-f0aeee",
-      "headSha": "ec8787ef6c080695b02903cbfdf74b3c369cd324",
+      "headSha": "810cb8f2496913e55a54a22742b291f4418b116c",
       "baseBranch": "main",
       "baseSha": "15119cb50c03ad31915fe803594a045e0974f023",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-28T20:13:37Z",
-      "observedAt": "2026-12-30T00:20:09Z",
-      "reportedBaseSha": "7034e58a5500b78d31d88c7cb1ba30f018397d9e"
+      "updatedAt": "2026-12-30T01:01:59Z",
+      "observedAt": "2026-12-30T01:04:00Z",
+      "mergedAt": "2026-12-30T01:01:56Z",
+      "mergeCommit": "b146317d21ebbd10c0bca80cf0bc54dc9198f9b3"
     },
     {
       "number": 947,
@@ -5833,10 +5835,11 @@
       "baseSha": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
       "state": "merged",
       "isDraft": false,
-      "observedOn": "2026-12-28",
+      "observedOn": "2026-12-30",
       "updatedAt": "2026-12-28T20:19:20Z",
       "mergedAt": "2026-12-28T20:19:18Z",
-      "mergeCommit": "041b73c9cd25b5c501789b8cff430aeb8cb02e63"
+      "mergeCommit": "041b73c9cd25b5c501789b8cff430aeb8cb02e63",
+      "observedAt": "2026-12-30T01:04:00Z"
     },
     {
       "number": 607,
@@ -5981,7 +5984,7 @@
     895, 896, 897, 898, 899, 900, 901, 902, 903, 904, 905, 906, 907, 908, 909,
     910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924,
     925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939,
-    941, 942, 944, 945, 946, 947, 948, 952, 954, 956, 957, 958, 959
+    941, 942, 944, 945, 946, 947, 948, 952, 954, 957, 958, 959
   ],
   "CurrentMainRevision": "ee8f304e29e6ce2247515595f522b4470f054c26",
   "IntegrationBase": "ee8f304e29e6ce2247515595f522b4470f054c26",
