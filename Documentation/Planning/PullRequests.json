@@ -6073,6 +6073,20 @@
       "isDraft": false,
       "observedOn": "2026-12-30",
       "updatedAt": "2026-12-29T22:27:26Z"
+    },
+    {
+      "number": 968,
+      "title": "docs: define supported vendor versions and file types for B01",
+      "url": "https://github.com/TryUniCAD/Kit/pull/968",
+      "author": "jdharcourt",
+      "headBranch": "feat/b01-version-scope-207bb54",
+      "headSha": "57fb5bfacfe0bd1b2afde03eaeeb7d49afc385a1",
+      "baseBranch": "main",
+      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-30",
+      "updatedAt": "2026-12-30T18:51:49Z"
     }
   ],
   "ObservedAt": "2026-12-28T20:46:41Z",

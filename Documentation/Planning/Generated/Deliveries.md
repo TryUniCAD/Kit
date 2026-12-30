@@ -379,3 +379,4 @@ Observed 2026-12-30; contacts are PR authors, not inferred owners. Refresh live 
 | [#965](https://github.com/TryUniCAD/Kit/pull/965) | research: verify six-role synthetic packing against stock accounting | Stephen316 | codex/verify-stock-packing → main |
 | [#966](https://github.com/TryUniCAD/Kit/pull/966) | fix(solidworks): bind inherited environment names to configuration spans | Stephen316 | t3/bind-inherited-environment → main |
 | [#967](https://github.com/TryUniCAD/Kit/pull/967) | Retain reopened sheet-metal and flat-pattern owner IDs in diagnostic exports | Stephen316 | codex/flat-pattern-owner-export → codex/retain-decision-worker-inputs (stack parent #929) |
+| [#968](https://github.com/TryUniCAD/Kit/pull/968) | docs: define supported vendor versions and file types for B01 | jdharcourt | feat/b01-version-scope-207bb54 → main |
