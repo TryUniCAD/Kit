@@ -103,8 +103,62 @@ python re/PairedAdmission20261230/StageReplay.py --operator-root /private/path
 ```
 
 The [normalized result](../../../../../re/PairedAdmission20261230/StageEvidence.json) had SHA-256 `01ac3857aeca3d399d6db80b43bed58a1bd533045a42f1ecf6e8b7524d24c4e6`.
+The Windows operator reproduced that digest from the original three accepted files and four new session records after normalizing CRLF to LF.
+The unchanged Windows output had SHA-256 `ea26c3607e3c8c259438f795d88a18c0d27b51bf3877c5c698cf1f06d9193e46`.
 Swapping the reports, changing one match byte, substituting a circle receipt or linking a report each exited 1 without a result.
 This confirms SOLIDWORKS source selection on this single-body roster. Multiple-body behavior and cross-format qualification remain open.
+
+## Check dimension order across edits
+
+The [operand comparison](../../../../../re/PairedAdmission20261230/OperandReplay.py) at [`fc4080cf4c`](https://github.com/TryUniCAD/Kit/commit/fc4080cf4c4e179d7b67e74d82f6af53a20f0cd2) uses the licensed SOLIDWORKS attachments before and after rebuild.
+It maps the points into model coordinates using each measured sketch transform. On the Fusion side it follows the saved dimension operands to the endpoints identified by the historical observations.
+It compares each ordered pair in both directions. A missing match or a match in both directions fails the check.
+The six report digests and both measurement digests are fixed independently of the files supplied to this command.
+
+| Driving dimensions per rebuild stage | Same order | Reverse order |
+| --- | ---: | ---: |
+| Width and height on six P01, eight P03 and eleven P04 base profiles | 25 widths | 25 heights |
+| Width and height on eleven P04 cut profiles | 11 widths | 11 heights |
+
+Both stages produced the same order for each of the 72 dimensions. The eight signed boss displacements agreed, including the negative direction.
+All eleven cut centers agreed within 0.000001 mm. Each end of the Fusion construction diagonal matched one measured SOLIDWORKS cut corner.
+Increasing the base width from 40 to 44 mm moved the center from 20 to 22 mm along its width axis.
+Increasing the cut width from 10 to 12 mm left that center at 20 mm. The SOLIDWORKS left offset changed from 15 to 14 mm.
+The two positioning graphs still differ. Preserve the operand order, equations and supporting face when comparing intent.
+Historical Fusion observations cannot establish the result of a fresh application restart.
+
+To reproduce the six input reports, use Python 3.14 and the clean [`2bb60bdd03` checkout](https://github.com/TryUniCAD/Kit/commit/2bb60bdd0361f240db581de8a7cc000448ffb18d) with full Git history.
+Use the private `Evidence` directory described above and an unused `Reports` directory beside it. Preserve LF endings for the report hashes.
+
+```sh
+set -eu
+umask 077
+private=/private/path
+mkdir "$private/Reports"
+python re/automation/PrincipalReadbackEvidence.py "$private/Evidence/Principal" \
+  --dispatch-sha256 07f8dc5052aa5879b6e7d705f7abf941b08f50936e6086b4282fa2f15553fcfe \
+  > "$private/Reports/PrincipalReadbackEvidence.json"
+for name in P04LicensedSketch CutHistoryEvidence
+do
+  python "re/automation/$name.py" "$private/Evidence/Cut" \
+    --receipt-sha256 42ce3bf770e9429a2d43a95fa5bc04edbc958fcfbb68bcd45ceda8258420a896 \
+    > "$private/Reports/$name.json"
+done
+for name in RectanglePairEvidence FusionP04RelationEvidence FusionCutCenterEvidence
+do
+  python "re/automation/$name.py" > "$private/Reports/$name.json"
+done
+```
+
+From the checkout containing the operand comparison, run the following command against the same private directory.
+
+```sh
+python re/PairedAdmission20261230/OperandReplay.py --operator-root /private/path
+```
+
+Windows and macOS used the same six reports and the original measurements on each host.
+They produced the same [2,243 bytes](../../../../../re/PairedAdmission20261230/OperandEvidence.json) with SHA-256 `1c1592370966de65523c2964785f0942789c1aa88e4e79da97fc7de070d40ae0`.
+Five separate process runs refused substituted measurements, the wrong relation report, a different reader revision, a linked file and an absent sketch report. Each exited 1 without output.
 
 ## Windows control
 

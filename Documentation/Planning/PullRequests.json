@@ -2854,7 +2854,8 @@
       "updatedAt": "2026-12-30T01:32:03Z",
       "mergedAt": "2026-12-30T01:32:02Z",
       "mergeCommit": "1abb72017cf192a5ce3bd1f97e6e63176e158bc9",
-      "mergeSha": "1abb72017cf192a5ce3bd1f97e6e63176e158bc9"
+      "mergeSha": "1abb72017cf192a5ce3bd1f97e6e63176e158bc9",
+      "observedAt": "2026-12-30T19:09:30Z"
     },
     {
       "number": 516,
@@ -4302,14 +4303,14 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/766",
       "author": "Stephen316",
       "headBranch": "codex/research-stack-part-1",
-      "headSha": "61cc8ed35dc28164eed28631b53574872dea4fe2",
+      "headSha": "4e6e577bd18bbfce394ee78b91dafccb5aa58eb3",
       "baseBranch": "main",
       "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-30T19:56:54Z",
-      "observedAt": "2026-12-30T20:01:14Z"
+      "updatedAt": "2026-12-30T20:37:22Z",
+      "observedAt": "2026-12-30T20:45:20Z"
     },
     {
       "number": 786,
@@ -5715,7 +5716,8 @@
       "updatedAt": "2026-12-30T16:29:38Z",
       "mergedAt": "2026-12-30T16:29:36Z",
       "mergeCommit": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
-      "mergeSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31"
+      "mergeSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "observedAt": "2026-12-30T19:09:30Z"
     },
     {
       "number": 954,
@@ -5894,7 +5896,8 @@
       "updatedAt": "2026-12-28T21:01:19Z",
       "mergedAt": "2026-12-28T21:01:16Z",
       "mergeCommit": "e89a6119e0f2d3f9ae6472af4ebe729a031f8f1b",
-      "mergeSha": "e89a6119e0f2d3f9ae6472af4ebe729a031f8f1b"
+      "mergeSha": "e89a6119e0f2d3f9ae6472af4ebe729a031f8f1b",
+      "observedAt": "2026-12-30T19:09:30Z"
     },
     {
       "number": 960,
@@ -6111,9 +6114,9 @@
       "isDraft": false,
       "observedOn": "2026-12-30",
       "updatedAt": "2026-12-30T19:51:06Z",
+      "observedAt": "2026-12-30T19:53:09Z",
       "mergedAt": "2026-12-30T19:51:05Z",
-      "mergeCommit": "1bc10a1d1659dae3dc9984f2225153db6ee291ca",
-      "observedAt": "2026-12-30T20:01:13Z"
+      "mergeCommit": "1bc10a1d1659dae3dc9984f2225153db6ee291ca"
     },
     {
       "number": 970,
@@ -6124,11 +6127,13 @@
       "headSha": "0803b0d15234433d50272e7dc7c80a5186470d9c",
       "baseBranch": "main",
       "baseSha": "1bc10a1d1659dae3dc9984f2225153db6ee291ca",
-      "state": "open",
+      "state": "merged",
       "isDraft": false,
       "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-30T19:58:12Z",
-      "observedAt": "2026-12-30T20:01:13Z"
+      "updatedAt": "2026-12-30T20:29:33Z",
+      "mergedAt": "2026-12-30T20:29:32Z",
+      "mergeCommit": "e862a22a00e3ad46b13ddb8ce0d442c33937195e",
+      "observedAt": "2026-12-30T20:45:20Z"
     },
     {
       "number": 971,
@@ -6136,17 +6141,32 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/971",
       "author": "jdharcourt",
       "headBranch": "feat/b02-paired-evidence-20261230-7b58bd94",
-      "headSha": "a45d7c04e0214271fdd8542b864ec606a933b37b",
+      "headSha": "2bb60bdd0361f240db581de8a7cc000448ffb18d",
       "baseBranch": "main",
       "baseSha": "1bc10a1d1659dae3dc9984f2225153db6ee291ca",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-30T20:02:56Z",
-      "observedAt": "2026-12-30T20:03:31Z"
+      "updatedAt": "2026-12-30T20:12:27Z",
+      "observedAt": "2026-12-30T20:45:21Z"
+    },
+    {
+      "number": 972,
+      "title": "Feat - Qualify composed designs and replay affected CAD cases",
+      "url": "https://github.com/TryUniCAD/Kit/pull/972",
+      "author": "Stephen316",
+      "headBranch": "codex/kit-selective-qualification",
+      "headSha": "bf6d3f4e2599ff08552e2150bb7f825abc1ea02e",
+      "baseBranch": "main",
+      "baseSha": "e862a22a00e3ad46b13ddb8ce0d442c33937195e",
+      "state": "open",
+      "isDraft": true,
+      "observedOn": "2026-12-30",
+      "updatedAt": "2026-12-30T20:44:37Z",
+      "observedAt": "2026-12-30T20:45:22Z"
     }
   ],
-  "ObservedAt": "2026-12-30T20:03:31Z",
+  "ObservedAt": "2026-12-30T20:45:22Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6158,9 +6178,9 @@
     911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925,
     926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941,
     942, 944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966,
-    967, 970, 971
+    967, 971, 972
   ],
-  "CurrentMainRevision": "1bc10a1d1659dae3dc9984f2225153db6ee291ca",
-  "IntegrationBase": "1bc10a1d1659dae3dc9984f2225153db6ee291ca",
-  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/1bc10a1d1659dae3dc9984f2225153db6ee291ca/Documentation/Planning/PullRequests.json"
+  "CurrentMainRevision": "e862a22a00e3ad46b13ddb8ce0d442c33937195e",
+  "IntegrationBase": "e862a22a00e3ad46b13ddb8ce0d442c33937195e",
+  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/e862a22a00e3ad46b13ddb8ce0d442c33937195e/Documentation/Planning/PullRequests.json"
 }

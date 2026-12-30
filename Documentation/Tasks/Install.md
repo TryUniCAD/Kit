@@ -15,65 +15,27 @@ It does not install a CAD application or run tests.
 - Read [the contribution workflow](../Reference/Overview/Contributing.md) before making changes.
 
 Kit requires Python 3.11 or later in its package metadata.
-The example selects Python 3.14 for the documented Fusion and CLI research paths.
+Use Python 3.14 for the sample conversion, Fusion native inspection and CLI research.
 The first-use environment excludes development groups and optional development dependencies.
 Contributors should install the tooling required by their task separately.
 See [dependency selection](https://docs.astral.sh/uv/concepts/projects/sync/) for the `uv` group and extra rules.
 
 ## Procedure
 
-1. Clone the repository into an unused directory.
+Copy each command as one line. Keep both hyphens in options such as `--no-default-groups`.
 
-   ```sh
-   git clone https://github.com/TryUniCAD/Kit.git Kit
-   ```
-
-2. Open the repository directory.
-
-   ```sh
-   cd Kit
-   ```
-
-3. Fetch and verify the current remote main revision.
-
-   ```sh
-   git fetch origin main
-   git rev-parse origin/main FETCH_HEAD
-   ```
-
-   Expected result: both lines identify the same commit. Stop if fetching fails.
-
-4. Create an isolated worktree for the task.
-
-   ```sh
-   git worktree add ../KitIntegration -b feat/integration origin/main
-   ```
-
-5. Open the worktree.
-
-   ```sh
-   cd ../KitIntegration
-   ```
-
-6. Install the locked application environment.
-
-   ```sh
-   uv sync --frozen --no-default-groups --python 3.14
-   ```
-
-7. Record the source revision.
-
-   ```sh
-   git rev-parse HEAD
-   ```
-
-8. Check the CLI and the public Python import.
-
-   ```sh
-   uv run --frozen --no-default-groups kit --version
-   uv run --frozen --no-default-groups kit formats
-   uv run --frozen --no-default-groups python -c "from convert import convert"
-   ```
+1. Clone into an unused directory with `git clone https://github.com/TryUniCAD/Kit.git Kit`.
+2. Open the checkout with `cd Kit`.
+3. Fetch the current main branch with `git fetch origin main`. Stop if the fetch fails.
+4. Run `git rev-parse origin/main FETCH_HEAD`. Check that the two commit identifiers match.
+5. Choose an unused directory and a unique branch name for the task.
+   For example, run `git worktree add ../KitIntegration -b feat/integration origin/main`.
+6. Open that worktree with `cd ../KitIntegration`.
+7. Install the locked environment with `uv sync --frozen --no-default-groups --python 3.14`.
+8. Record the revision with `git rev-parse HEAD`. Verify that it matches step 4.
+9. Check the version with `uv run --frozen --no-default-groups kit --version`.
+10. List formats with `uv run --frozen --no-default-groups kit formats`.
+11. Check the SDK import with `uv run --frozen --no-default-groups python -c "from convert import convert"`.
 
 The CLI prints its version and format catalogue. The import succeeds without output.
 The recorded revision identifies the installed source.
@@ -84,13 +46,11 @@ Use the [first-use example](../Examples/FirstUse.py) to check a saved length wit
 Start at the worktree root. Choose an unused directory for the two output files.
 If `FirstUse` already exists, choose another name before running these commands.
 
-```sh
-mkdir FirstUse
-cd FirstUse
-uv run --frozen --no-default-groups python ../Documentation/Examples/FirstUse.py
-uv run --frozen --no-default-groups kit decode Width.json -o Inspection.json
-cd ..
-```
+1. Create the directory with `mkdir FirstUse`.
+2. Open it with `cd FirstUse`.
+3. Run `uv run --frozen --no-default-groups python ../Documentation/Examples/FirstUse.py`.
+4. Inspect the result with `uv run --frozen --no-default-groups kit decode Width.json -o Inspection.json`.
+5. Return to the root with `cd ..`.
 
 The script prints the output path and byte count. It reopens `Width.json` and prints `Width 25.0 mm`.
 In `FirstUse/Inspection.json`, find `Width` under `document`. Check the value `25.0` and unit `mm`.
@@ -118,13 +78,10 @@ See [the CLI procedure](CommandLine.md) for conversion and developer decoding.
 
 ## If the task fails
 
-| Symptom                          | Action                                                         | Stop condition                                  |
-| -------------------------------- | -------------------------------------------------------------- | ----------------------------------------------- |
-| Repository access fails          | Check the account and repository URL                           | Do not use another repository as a substitute   |
-| Worktree path already exists     | Select an unused directory                                     | Do not delete another task's files              |
-| Branch name already exists       | Select a distinct task branch                                  | Do not reset the existing branch                |
-| Locked dependency cannot install | Record the dependency and platform error                       | Do not silently regenerate the lockfile         |
-| Python import cannot be found    | Start Python with `uv run --frozen --no-default-groups python` | Do not install an unrelated package named `kit` |
+- **Repository access fails.** Check the account and repository URL. Stop until you can access the correct repository.
+- **The worktree or branch exists.** Choose another name. Preserve the existing checkout and branch.
+- **A dependency fails to install.** Record the locked dependency and platform error. Keep the lockfile unchanged.
+- **Python cannot import the SDK.** Use `uv run --frozen --no-default-groups python`. Avoid the unrelated package named `kit`.
 
 ## Remove the task environment
 

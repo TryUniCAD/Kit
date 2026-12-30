@@ -2186,7 +2186,7 @@ measurement for every saved variation.
 
 ## A02d-PairedCutAdmission
 
-The status is active as of 2026-12-30. jdharcourt owns recovery and replay of the original evidence on `feat/b02-paired-evidence-20261230-7b58bd94`.
+The independent Fusion capture is blocked on Autodesk sign-in as of 2026-12-30. jdharcourt owns the recovery and replay on `feat/b02-paired-evidence-20261230-7b58bd94`.
 OpenAI runs T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505373) records the handoff.
 [PR #971](https://github.com/TryUniCAD/Kit/pull/971) opened at `a45d7c04e0214271fdd8542b864ec606a933b37b` against `1bc10a1d1659dae3dc9984f2225153db6ee291ca`.
 Check all eleven cuts against both saved rosters. Verify independent native observations for P01–P04 against their original seals.
@@ -2206,6 +2206,11 @@ The [stage replay](../../Changes/Research/Controller/Admission/PairedSourceRepla
 The second session resolved 44 archived support references and distinguished 220 other boss faces. No persistent reference bytes matched.
 Compare the intact boss cap to Fusion's before-sketch support. Retain the smaller finished cap as a separate observation.
 The stage comparison belongs to this admission task. It does not claim either reader's implementation or A06b acceptance.
+
+The [attachment comparison](../../Changes/Research/Controller/Admission/PairedSourceReplay.md#check-dimension-order-across-edits) at `fc4080cf4c4e179d7b67e74d82f6af53a20f0cd2` used six reports from `2bb60bdd0361f240db581de8a7cc000448ffb18d`.
+Windows and macOS returned identical results for 25 P01, P03 and P04 designs. Across 36 sketches every width preserved endpoint order and every height reversed it before and after the SOLIDWORKS rebuild.
+All eight signed boss displacements and eleven cut centers agreed with saved Fusion evidence within the declared tolerance.
+The historical observations leave Fusion restart, import and inventory verification open. The first control remains on its original recovery hold. Keep P02 out of rule fitting and P05 unseen.
 
 On 2026-12-28, the preflight belonged to jdharcourt on `feat/paired-evidence-admission-20261228-d8feb8` in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
 OpenAI ran T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d (gpt-6.3-astra high). The offline check reserves no CAD session.
