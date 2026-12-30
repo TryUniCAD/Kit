@@ -428,6 +428,8 @@ def Rank(documents, holds, output, revision, digest_file, reviewed_roster_sha256
                                path=row['path'], state=row['state'], value_sha256=digest(row['value']))
                           for app in receipt['applications'] for row in app['fields']]
                 part['reviewed_fields'] = dict(before=receipt['timeline_before'], after=part['timeline_after'], fields=fields)
+            if reviewed_roster_sha256 is not None and "rule_dependencies" in entry:
+                part["rule_dependencies"] = entry["rule_dependencies"]
             known = parts.setdefault(pin, part)
             if known.get('reviewed_fields') != part.get('reviewed_fields'):
                 raise ValueError('identical sources produced different reviewed fields')
@@ -478,11 +480,14 @@ def Rank(documents, holds, output, revision, digest_file, reviewed_roster_sha256
                                  split=splits.get(pin, "unregistered"), coverage=p["coverage"], roster=p["roster"],
                                  representations=p.get("representations", {}), class_identities=p.get("class_identities", {}),
                                  gaps=sorted(g[:16] for g in p["gaps"]),
-                                 **({'reviewed_fields': p['reviewed_fields']} if 'reviewed_fields' in p else {}))
+                                 **({"rule_dependencies": p["rule_dependencies"]} if "rule_dependencies" in p else {}),
+                                 **({'reviewed_fields':  p['reviewed_fields']} if 'reviewed_fields' in p else {}))
                        for pin, p in sorted(parts.items())},
                 designs=len({p["design"] for p in parts.values()}), unavailable=unavailable, ranked=ranked)
     if reviewed_roster_sha256 is not None:
         result["reviewed_roster_sha256"] = reviewed_roster_sha256
+        from Dependencies.AffectedCases import AffectedCases
+        result["dependency_index"] = AffectedCases(result)
     return result
 
 

@@ -483,8 +483,13 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
     if "reviewed_rules" in reader:
         sys.path.insert(0, str(Path(__file__).parent / "Independent"))
         from ReviewedRead import roster
+        from Dependencies.RuleIndex import RuleIndex
+        from Dependencies.ReuseRead import ReuseRead
         report["reviewed_roster"] = roster(reader)
         reviewed = (reader["reviewed_rules"], revision, report["reviewed_roster"]["sha256"])
+        Dependencies = RuleIndex(reader, report["reviewed_roster"], [
+            [str(Source.resolve()),Hash(Source)] for Source in files if Source.suffix.lower()==".sldprt"
+        ])
     from WorkingComponents import Enqueue,Reconcile
     expected={}
     queue=sorted(files.items(),key=lambda pair:pair[0].suffix.lower()==".sldasm")
@@ -508,8 +513,12 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
                 binding=dict(source=key,sha256=pin,reader=reader,runner=runner_revision,
                              search=str(search) if search else None)
                 if reviewed:
-                    binding["reviewed_roster"] = reviewed[-1]
+                    if pin not in Dependencies:
+                        Dependencies.update(RuleIndex(reader, report["reviewed_roster"], [[str(path.resolve()),pin]]))
+                    binding["rule_dependencies"] = Dependencies[pin]
                 recovered=Recover(folder,binding,Hash)
+                if reviewed:
+                    recovered = ReuseRead(recovered, Dependencies[pin], pin, reviewed[-1])
             failures = []
             for strict in (True, False):
                 if recovered is not None:
@@ -533,6 +542,8 @@ def Run(inputs, run, reader, learning=None, libraries=(), runner_revision=None,g
                 entry = dict(source=key, sha256=pin, revision=revision, document=Hash(target),
                              directory=folder.name, strict=strict, read_reused=recovered is not None, errors=failures, portable_complete=False,
                              native_acceptance="not_established", **metadata)
+                if reviewed and binding:
+                    entry["rule_dependencies"] = Dependencies[pin]
                 if catalogue is not None and strict and path.suffix.lower() == ".sldprt":
                     try:
                         if entry.get("scalar_hold") or "typed_scalars" not in entry:
