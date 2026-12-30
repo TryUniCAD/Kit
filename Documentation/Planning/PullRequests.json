@@ -6083,13 +6083,14 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/970",
       "author": "jdharcourt",
       "headBranch": "feat/b10-b11-user-evaluation-20261230-e64d",
-      "headSha": "b9553a3fd56bc9a51509ab8e9ebf60365ca8b6da",
+      "headSha": "09f047238bb745f20f0b33c605608fe0284a098a",
       "baseBranch": "main",
       "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-30T19:09:05Z"
+      "updatedAt": "2026-12-30T19:13:44Z",
+      "observedAt": "2026-12-30T19:17:04Z"
     },
     {
       "number": 969,

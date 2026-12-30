@@ -930,11 +930,12 @@ OpenAI runs `T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721`.
 The 2026-12-30 assignment needs no scheduled window or native host.
 The prerequisites are B10-CliRecovery, B01-FormatVerification, B11-FirstUseVerification.
 [PR #970](https://github.com/TryUniCAD/Kit/pull/970) opened at `b9553a3fd56bc9a51509ab8e9ebf60365ca8b6da` against `main` at `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`.
-GitHub confirmed `jdharcourt` as the delivery assignee. The child is In Review.
+GitHub confirmed `jdharcourt` as the delivery assignee. The child returned to In Progress for [CI repairs](../Changes/Guides/FirstConversionEvaluation.md#review-and-ci-repair) and then to In Review.
 
 The exit covers installed discovery, model export, inspection and safe retry.
 The [installed workflow](../Changes/Guides/FirstConversionEvaluation.md#installed-workflow) used product `6a4bdc643556bae4462dc7558ef0c9dec09db376`.
 The Python 3.14.6 CLI exported the Kit cuboid and read back 22.6 mm.
+The repaired product `22627f3a7a05c3a7911d182b8d7128aa2b62a36e` reproduced the same model and inspection bytes.
 Both occupied paths refused replacement. New paths yielded identical model and report bytes.
 Python 3.11.15 refused geometry validation before writing.
 The parent needs representative users. No participants or session notes were available on 2026-12-30. Native CAD acceptance remains separate.
@@ -1008,7 +1009,7 @@ OpenAI runs `T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721`.
 The 2026-12-30 assignment needs no scheduled window or native host.
 The prerequisites are B11-FirstUseVerification, B10-CliRecovery.
 [PR #970](https://github.com/TryUniCAD/Kit/pull/970) opened at `b9553a3fd56bc9a51509ab8e9ebf60365ca8b6da` against `main` at `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`.
-GitHub confirmed `jdharcourt` as the delivery assignee. The child is In Review.
+GitHub confirmed `jdharcourt` as the delivery assignee. The child returned to In Progress for [CI repairs](../Changes/Guides/FirstConversionEvaluation.md#review-and-ci-repair) and then to In Review.
 
 The exit covers the first-use commands, rendered navigation, narrow layouts, keyboard access and a [reader evaluation procedure](FirstUseEvaluation.md).
 The [rendered review](../Changes/Guides/FirstConversionEvaluation.md#rendered-review) compared `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31` and `ccddac5ebebf5b54131dc78d0e5157baa5831bfa`.

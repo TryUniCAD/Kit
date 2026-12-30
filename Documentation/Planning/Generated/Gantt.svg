@@ -68,9 +68,9 @@
 <text x="610" y="1124" fill="#615c54">checking · no date asserted</text>
 <text x="16" y="1158">A08c-NeutralDraft · Inward neutral draft controls</text>
 <text x="610" y="1158" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="1192">B10-FirstConversion · Run an installed CLI conversion and recover without data </text>
+<text x="16" y="1192">B10-FirstConversion · First CLI conversion</text>
 <text x="610" y="1192" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="1226">B11-GuideEvaluation · Check the rendered first-use and recovery guides</text>
+<text x="16" y="1226">B11-GuideEvaluation · First-use guide review</text>
 <text x="610" y="1226" fill="#615c54">checking · no date asserted</text>
 <text x="16" y="1260">B10-MeasuredPartJson · Measured SOLIDWORKS part interchange through Kit JSON</text>
 <text x="610" y="1260" fill="#615c54">checking · no date asserted</text>

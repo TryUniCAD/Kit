@@ -43,6 +43,20 @@ The trusted main generator reproduced all 19 planning views byte for byte before
 The [opening head](https://github.com/TryUniCAD/Kit/commit/b9553a3fd56bc9a51509ab8e9ebf60365ca8b6da) used the updated register, task links and PR inventory.
 The other 18 generator files and dependencies matched the base, including three board assets.
 
+## Review and CI repair
+
+[The first scoped approval](https://github.com/TryUniCAD/Kit/pull/970#pullrequestreview-6565172141) applied to `09f047238bb745f20f0b33c605608fe0284a098a`.
+It reported 5/5 and no blocking findings. It cannot approve a later revision.
+
+- [Pyright](https://github.com/TryUniCAD/Kit/actions/runs/52820527232/job/163504819509) rejected two implicit joins. The CLI now joins the same diagnostic text explicitly.
+- [Python steering](https://github.com/TryUniCAD/Kit/actions/runs/52820527200/job/163504818873) identified a 41-line test declaration.
+  The [model inspection](../../../tests/Convert/Runtime/VerifyModel.py) now checks the saved bytes separately before retry.
+- [Reviewer compatibility](https://github.com/TryUniCAD/Kit/actions/runs/52820527327/job/163504979041) rejected a 201,408-byte planning input.
+  The two task summaries now link to the complete register. The [200,000-byte reader limit](../../Gotchas/Review/Inputs/PlanningInputSizeLimit.md) and completeness checks remain unchanged.
+
+On [the repaired product revision](https://github.com/TryUniCAD/Kit/commit/22627f3a7a05c3a7911d182b8d7128aa2b62a36e), the installed CLI repeated the 22.6 mm inspection and both safe retries.
+The model and report matched their earlier bytes. Both report inputs and the Python 3.11.15 geometry request still failed before publication.
+
 ## Rendered review
 
 The author compared [the original pages](https://github.com/TryUniCAD/Kit/tree/207bb542e8fe79c9f66c5ed56ad8907f68bf7a31) with [guide revision `ccddac5ebe`](https://github.com/TryUniCAD/Kit/tree/ccddac5ebebf5b54131dc78d0e5157baa5831bfa).
