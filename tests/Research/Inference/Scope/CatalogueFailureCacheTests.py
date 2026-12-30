@@ -27,6 +27,58 @@ def IsCacheBroken(StorePath: FilePath, Content: bytes, NameValue: str) -> bool:
     return False
 
 
+# validation and measurement edits have independent cache boundaries
+def VerifyChanges(
+    StorePath: FilePath, Source: FilePath, Decoder: str, Digest: str
+) -> None:
+    CacheType = ImportModule("FailureRecovery.DecodeCache").DecodeCache
+    with ImportModule("FailureRecovery.Store").RecoveryStore(StorePath) as Recovery:
+        Changed = CacheType(KRepoRoot, Recovery, "solidworks")
+        Changed.decode(
+            Source.read_bytes(), "solidworks", Source.name, None, {"probe": "changed"}
+        )
+        assert Changed.stats["public_decode_document"]["misses"] == 1
+        assert Changed.stats["research_evidence"]["hits"] == 1
+        Origin = Changed.stats["comparison_provenance"][0]
+        assert Origin["executed_decoder"] == Decoder
+        assert Origin["validated_decoder"] == Changed.document["source_sha256"]
+        assert Origin["executed_decoder"] != Origin["validated_decoder"]
+        Revised = CacheType(KRepoRoot, Recovery, "solidworks")
+        Revised.evidence.update(source_sha256="b" * 64)
+        Revised.decode(
+            Source.read_bytes(), "solidworks", Source.name, None, {"probe": "revised"}
+        )
+        assert Revised.stats["public_decode_document"]["hits"] == 1
+        assert Revised.stats["research_evidence"]["misses"] == 1
+        Observation = dict(
+            source_sha256=Digest,
+            capture_result_sha256="a" * 64,
+            report_sha256="b" * 64,
+            bundle_sha256="c" * 64,
+            verification_mode="fresh_process",
+            independent=True,
+            observations=dict(feature_tree=[], sketches=[], body_count=1),
+        )
+        Measured = CacheType(KRepoRoot, Recovery, "solidworks")
+        for Count in (1, 2):
+            Observation["observations"] = dict(
+                feature_tree=[], sketches=[], body_count=Count
+            )
+            Report, _ = Measured.decode(
+                Source.read_bytes(),
+                "solidworks",
+                Source.name,
+                Observation,
+                {"probe": str(Count)},
+            )
+            assert (
+                Report["native_source_evidence"]["source_measurements"]["body_count"]
+                == Count
+            )
+        assert Measured.stats["public_decode_document"]["hits"] == 2
+        assert Measured.stats["research_evidence"]["misses"] == 2
+
+
 # a fresh process exercises the public reader and immutable artifact store with durable ledger
 def RunCacheProbe(StorePath: FilePath) -> None:
     ModulePaths[:0] = [str(KRepoRoot / "re/automation"), str(KRepoRoot / "src")]
@@ -48,48 +100,12 @@ def RunCacheProbe(StorePath: FilePath) -> None:
         assert Neutral == Repeated and First["status"] == Second["status"]
         assert WarmCache.stats["public_decode_document"]["hits"] == 1
         assert WarmCache.stats["research_evidence"]["hits"] == 1
-        Changed = CacheType(KRepoRoot, Recovery, "solidworks")
-        Changed.decode(
-            Source.read_bytes(), "solidworks", Source.name, None, {"probe": "changed"}
+        VerifyChanges(
+            StorePath,
+            Source,
+            ColdCache.document["source_sha256"],
+            First["source_sha256"],
         )
-        assert Changed.stats["public_decode_document"]["misses"] == 1
-        assert Changed.stats["research_evidence"]["hits"] == 1
-        Origin = Changed.stats["comparison_provenance"][0]
-        assert Origin["executed_decoder"] == ColdCache.document["source_sha256"]
-        assert Origin["validated_decoder"] == Changed.document["source_sha256"]
-        assert Origin["executed_decoder"] != Origin["validated_decoder"]
-        Revised = CacheType(KRepoRoot, Recovery, "solidworks")
-        Revised.evidence = dict(Revised.evidence, source_sha256="b" * 64)
-        Revised.decode(
-            Source.read_bytes(), "solidworks", Source.name, None, {"probe": "revised"}
-        )
-        assert Revised.stats["public_decode_document"]["hits"] == 1
-        assert Revised.stats["research_evidence"]["misses"] == 1
-        Observation = dict(
-            source_sha256=First["source_sha256"],
-            capture_result_sha256="a" * 64,
-            report_sha256="b" * 64,
-            bundle_sha256="c" * 64,
-            verification_mode="fresh_process",
-            independent=True,
-            observations=dict(feature_tree=[], sketches=[], body_count=1),
-        )
-        Measured = CacheType(KRepoRoot, Recovery, "solidworks")
-        for Count in (1, 2):
-            Observation["observations"]["body_count"] = Count
-            Report, _ = Measured.decode(
-                Source.read_bytes(),
-                "solidworks",
-                Source.name,
-                Observation,
-                {"probe": str(Count)},
-            )
-            assert (
-                Report["native_source_evidence"]["source_measurements"]["body_count"]
-                == Count
-            )
-        assert Measured.stats["public_decode_document"]["hits"] == 2
-        assert Measured.stats["research_evidence"]["misses"] == 2
         Rejected = IsCacheBroken(StorePath, Source.read_bytes(), Source.name)
         assert Rejected
         print(

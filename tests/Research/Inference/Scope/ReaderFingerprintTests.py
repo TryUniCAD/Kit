@@ -8,14 +8,15 @@
 
 from importlib import import_module
 from pathlib import Path
-from sys import path
+from pytest import MonkeyPatch as PatchType
+from sys import path as ModulePaths
 from runpy import run_path
 
 
 # format isolation must preserve shared data and distinguish evidence from reading
-def CheckScopes(TmpPath: Path) -> None:
+def CheckScopes(TmpPath: Path, MonkeyPatch: PatchType) -> None:
     RootPath = Path(__file__).resolve().parents[4]
-    path.insert(0, str(RootPath / "re/automation"))
+    MonkeyPatch.setattr("sys.path", [str(RootPath / "re/automation"), *ModulePaths])
     Fingerprint = import_module("FailureRecovery.Fingerprints").SourceFingerprint
     Changes = {
         "src/convert/adapters/Fusion/Writer.py": (),
@@ -34,7 +35,7 @@ def CheckScopes(TmpPath: Path) -> None:
             Target.parent.mkdir(exist_ok=True, parents=True)
             Target.touch()
     Policy = TmpPath / "re/automation/FailureRecovery/Fingerprints.py"
-    Policy.write_bytes((RootPath / Policy.relative_to(TmpPath)).read_bytes())
+    _ = Policy.write_bytes((RootPath / Policy.relative_to(TmpPath)).read_bytes())
     Fingerprint = run_path(str(Policy))["SourceFingerprint"]
     for Relative, Affected in Changes.items():
         Target = TmpPath / Relative
@@ -43,7 +44,7 @@ def CheckScopes(TmpPath: Path) -> None:
             Stage = (
                 "research_evidence" if Scope == "compare" else "public_decode_document"
             )
-            Target.write_bytes(b"before")
+            _ = Target.write_bytes(b"before")
             Before = Fingerprint(TmpPath, Stage, Scope)
-            Target.write_bytes(b"after")
+            _ = Target.write_bytes(b"after")
             assert (Before != Fingerprint(TmpPath, Stage, Scope)) == (Scope in Affected)
