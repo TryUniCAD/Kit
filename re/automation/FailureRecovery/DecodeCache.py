@@ -14,10 +14,31 @@ from Records import digest
 
 
 class DecodeCache:
-    def __init__(self, root, store=None):
+    def __init__(self, root, store=None, application=None):
+        if application is not None:
+            from convert.api.ApiContext import GetRegistry
+
+            Format, Module, Reader = {
+                "solidworks": (
+                    "solidworks.sldprt",
+                    "convert.adapters.solidworks.Core.Adapter",
+                    "SldprtAdapter",
+                ),
+                "fusion": (
+                    "fusion.f3d",
+                    "convert.adapters.Fusion.Adapter",
+                    "FusionReader",
+                ),
+            }[application]
+            Selected = type(GetRegistry().GetReader(Format))
+            if (Selected.__module__, Selected.__name__) != (Module, Reader):
+                raise ValueError("unexpected reader for scoped cache")
+        self.application = application
         self.root = Path(root)
         self.store = store
-        self.document = SourceFingerprint(self.root, "public_decode_document")
+        self.document = SourceFingerprint(
+            self.root, "public_decode_document", application
+        )
         self.evidence = SourceFingerprint(self.root, "research_evidence")
         self.stats = {
             "available": store is not None,
@@ -87,6 +108,8 @@ class DecodeCache:
 
     def decode(self, content, application, name, evidence, identity):
         started = monotonic()
+        if self.application is not None and application != self.application:
+            raise ValueError("reader differs from cache scope")
         pin = sha256(content).hexdigest()
 
         def decode():
@@ -192,7 +215,7 @@ class DecodeCache:
             ("public_decode_document", self.document),
             ("research_evidence", self.evidence),
         ):
-            if SourceFingerprint(self.root, stage) != expected:
+            if SourceFingerprint(self.root, stage, self.application) != expected:
                 raise ValueError(
                     "decoder source/specification changed during cached execution"
                 )
