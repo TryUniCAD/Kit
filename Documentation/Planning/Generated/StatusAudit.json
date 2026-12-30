@@ -216,10 +216,72 @@
     964,
     962,
     961,
-    970,
-    969
+    970
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:7B6C3C2D-4096-4E6D-B225-699E8C2D9355",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:7A6A3D31-BE74-4E19-9115-20642944C2E4",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:D4CBC599-0FFB-4D32-BF14-A7F0AFA25013",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:4C835764-5BAB-4421-B5D2-06015BEF6EB2",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:native:D572415C-6C2C-460B-8C84-265C52D89EDF",
+      "TaskId": "B08-FusionActMirror",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8",
       "TaskId": "B08-FusionActExtent",

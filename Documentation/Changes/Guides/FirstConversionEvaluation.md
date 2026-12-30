@@ -85,6 +85,16 @@ These local renders do not verify GitHub's hosted layout, assistive technology o
 The language review used the project [writing rules](../../Standards/WritingRules.md) and [terminology](../../Standards/Terminology.md).
 Complete ASD dictionary and ISO requirement checks remain unavailable.
 
+## Queue conflict
+
+[PR checks](https://github.com/TryUniCAD/Kit/actions/runs/52823728738/job/163515759410) and [scoped approval](https://github.com/TryUniCAD/Kit/pull/970#pullrequestreview-6565360169) covered `2de663fe06a69a54cea5dba3dee0a7c7f79bbb44`.
+The queue admitted this revision at 19:38 UTC on 2026-12-30. It conflicted with [PR #969](https://github.com/TryUniCAD/Kit/pull/969), which merged at `1bc10a1d1659dae3dc9984f2225153db6ee291ca`.
+No merge-group candidate was accepted for #970 in that attempt.
+
+Integration retained all 110 scope links and 119 existing tasks from main. The two first-use tasks keep their tested revisions.
+Compact JSON formatting keeps the [planning input](../../Planning/Links.json) below its [review limit](../../Gotchas/Review/Inputs/PlanningInputSizeLimit.md).
+The CLI, its conversion tests and the 18 rendered pages were unchanged by this integration.
+
 ## Outstanding evaluation
 
 No participants or existing observation notes were available.

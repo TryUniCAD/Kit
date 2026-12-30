@@ -153,6 +153,11 @@ The [installed inventory](https://github.com/TryUniCAD/Kit/actions/runs/52641031
 [PR #956](https://github.com/TryUniCAD/Kit/pull/956) merged at [`b146317d21`](https://github.com/TryUniCAD/Kit/commit/b146317d21ebbd10c0bca80cf0bc54dc9198f9b3) after [queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/52647067010/job/162935629560).
 The [ACT comparison](Documentation/Maintenance/ConversionBacklog.md#fusion-act-record-extents) covers the recorded archives. The unexplained bytes still block strict reads of the edited controls.
 
+[PR #515](https://github.com/TryUniCAD/Kit/pull/515) merged at [`1abb72017c`](https://github.com/TryUniCAD/Kit/commit/1abb72017cf192a5ce3bd1f97e6e63176e158bc9).
+The [B08 replay](Documentation/Changes/Fusion/Records/FusionActMirror.md) resolved ten record owners and checked five historical layouts in 19 files.
+In four edited saves, a shorter component name moved the typed end back two bytes. The physical length stayed fixed.
+The saved values remain unexplained. Both occurrence path layouts reproduced the same bytes with different fields.
+
 ### First conversion and guide evaluation on 2026-12-30
 
 In [PR #970](https://github.com/TryUniCAD/Kit/pull/970), the [installed CLI exercise](Documentation/Changes/Guides/FirstConversionEvaluation.md#installed-workflow) preserved the 22.6 mm height and both occupied files.
@@ -162,7 +167,7 @@ No representative readers or session records were available. B10 and B11 remain 
 ## Next actions
 
 1. **B10 and B11** can proceed in parallel. [Observe first use](Documentation/Maintenance/FirstUseEvaluation.md) with conversion operators and Python integrators. Record installation, format selection, conversion, inspection and recovery without undocumented assistance.
-2. **B08** must keep the [four edited Fusion saves](re/CadMirrorStrict20261205/Evidence/EditedAct/Report.json) rejected until the two trailing ACT bytes in each file have a proven meaning. Check the [five older mirror schema versions](Documentation/Changes/Ci/Testing/Refusals/MirrorSchemaDiagnostics.md) against independent records.
+2. **B08** must verify how Fusion writes the [remaining ACT bytes](re/Fusion/ActMirror/Evidence/Report.json). Keep the four edited saves rejected pending native removal and substitution checks. Verify older path and parameter migration on unused mirror controls before extending strict reads.
 3. For **B02**, replay the sealed P04 receipt with the original operator records. Compare the pinned P01–P04 sources with independent measurements from both applications. Resolve sketch constraints, boss directions and cut selections. Track [A02d, A04c and A05c](Documentation/Reference/Research/AutomationSteps.md). Keep P05 unused until the rules are fixed.
 4. For **B03–B05**, compare qualified graphs and prove the field rules. Generate each target from portable features. Verify edits, restoration, rebuild, save and fresh reopen in both directions.
 
