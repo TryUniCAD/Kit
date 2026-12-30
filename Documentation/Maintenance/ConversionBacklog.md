@@ -1111,3 +1111,13 @@ The [bounded replay](../../re/Fusion/ActExtent/Evidence/Verification.json) recor
 The [delivery observations](../../re/Fusion/ActExtent/Forge.json) separate this work from the reader stack and A05c qualification.
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360423106) tracks the comparison.
 Strict refusals and native acceptance requirements remain in effect.
+
+## Fusion ACT storage and historical mirror fields
+
+The [B08-FusionActMirror register](../../re/Fusion/ActMirror/Register.json) assigns the offline investigation to jdharcourt.
+The work uses the merged ACT comparison and mirror reader. It reserves no native host.
+[PR #515](https://github.com/TryUniCAD/Kit/pull/515) merged at [`1abb72017c`](https://github.com/TryUniCAD/Kit/commit/1abb72017cf192a5ce3bd1f97e6e63176e158bc9).
+At `3b4ffe33e6e7ef702d615deecbc49dfb51eb8fd1`, two [offline runs](../Changes/Fusion/Records/FusionActMirror.md) agreed on 140 archives.
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363248333) tracks ten resolved record owners and five historical layouts.
+The strict gate remains unchanged. Native host timeouts prevent new checks of the four edited saves.
+The residual values and general migration rules remain open.
