@@ -17,7 +17,7 @@ def IsCacheBroken(StorePath: FilePath, Content: bytes, NameValue: str) -> bool:
     with RecoveryType(StorePath) as Recovery:
         Cache = CacheType(KRepoRoot, Recovery)
         Saved = Recovery.db.execute(
-            "SELECT artifact FROM failure_cache WHERE stage='public_decode_document'"
+            "SELECT artifact FROM failure_cache WHERE stage='public_decode_document' ORDER BY created LIMIT 1"
         ).fetchone()[0]
         _ = Recovery.objects.path(Saved).write_bytes(b"corrupt cached metadata")
         try:
@@ -48,6 +48,48 @@ def RunCacheProbe(StorePath: FilePath) -> None:
         assert Neutral == Repeated and First["status"] == Second["status"]
         assert WarmCache.stats["public_decode_document"]["hits"] == 1
         assert WarmCache.stats["research_evidence"]["hits"] == 1
+        Changed = CacheType(KRepoRoot, Recovery, "solidworks")
+        Changed.decode(
+            Source.read_bytes(), "solidworks", Source.name, None, {"probe": "changed"}
+        )
+        assert Changed.stats["public_decode_document"]["misses"] == 1
+        assert Changed.stats["research_evidence"]["hits"] == 1
+        Origin = Changed.stats["comparison_provenance"][0]
+        assert Origin["executed_decoder"] == ColdCache.document["source_sha256"]
+        assert Origin["validated_decoder"] == Changed.document["source_sha256"]
+        assert Origin["executed_decoder"] != Origin["validated_decoder"]
+        Revised = CacheType(KRepoRoot, Recovery, "solidworks")
+        Revised.evidence = dict(Revised.evidence, source_sha256="b" * 64)
+        Revised.decode(
+            Source.read_bytes(), "solidworks", Source.name, None, {"probe": "revised"}
+        )
+        assert Revised.stats["public_decode_document"]["hits"] == 1
+        assert Revised.stats["research_evidence"]["misses"] == 1
+        Observation = dict(
+            source_sha256=First["source_sha256"],
+            capture_result_sha256="a" * 64,
+            report_sha256="b" * 64,
+            bundle_sha256="c" * 64,
+            verification_mode="fresh_process",
+            independent=True,
+            observations=dict(feature_tree=[], sketches=[], body_count=1),
+        )
+        Measured = CacheType(KRepoRoot, Recovery, "solidworks")
+        for Count in (1, 2):
+            Observation["observations"]["body_count"] = Count
+            Report, _ = Measured.decode(
+                Source.read_bytes(),
+                "solidworks",
+                Source.name,
+                Observation,
+                {"probe": str(Count)},
+            )
+            assert (
+                Report["native_source_evidence"]["source_measurements"]["body_count"]
+                == Count
+            )
+        assert Measured.stats["public_decode_document"]["hits"] == 2
+        assert Measured.stats["research_evidence"]["misses"] == 2
         Rejected = IsCacheBroken(StorePath, Source.read_bytes(), Source.name)
         assert Rejected
         print(
