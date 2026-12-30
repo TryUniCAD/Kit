@@ -20,6 +20,7 @@ from Processes import finish_process, group_running, process_start, start_proces
 from Records import StaleLease, canonical, digest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import GapIntake
+from Dependencies.JobScope import JobScope, StaleReview
 
 OFFLINE = frozenset({'retained_controls', 'investigate_reader', 'repair_tool', 'identify_class',
                      'design_decision', 'missing_primitive', 'incomplete_controls', 'irrelevant_contrast',
@@ -40,7 +41,7 @@ def gap_identity(decision, ranking, experiments, phase=None, worker=None, rule_k
             'sources': sorted(decision['sources']), 'experiment': digest((experiments or {}).get(recipe) or {}),
             'worker': worker, 'evidence': digest({k: decision.get(k) for k in ('stage', 'reason', 'owner', 'field', 'usable_sources')})}
     if 'reviewed_roster_sha256' in ranking:
-        result['reviewed_roster_sha256'] = ranking['reviewed_roster_sha256']
+        result.update(JobScope(ranking, result['sources'], decision['decision']))
     if phase == RULE and rule_key and rule_key.startswith('stage:'):
         result['rule_key'] = rule_key
     if rerun:
@@ -309,8 +310,10 @@ def repeat_changed(ledger, items):
     """Give a finished attempt a new, bounded one when the evidence it relied on has changed since."""
     changed = False
     for item in items:
-        row = ledger.db.execute("SELECT * FROM jobs WHERE id=? AND state='completed'", (item['id'],)).fetchone()
-        if row is None or repeats(ledger, item) >= RERUNS or intact(ledger, row):
+        row = ledger.db.execute("SELECT * FROM jobs WHERE id=?", (item['id'],)).fetchone()
+        if row is None or repeats(ledger, item) >= RERUNS:
+            continue
+        if not StaleReview(ledger, item, row) and (row['state'] != 'completed' or intact(ledger, row)):
             continue
         ledger.db.execute('INSERT INTO gap_reruns VALUES (?,1,1) ON CONFLICT(base) DO UPDATE SET count=count+1,repeats=repeats+1', (item['base'],))
         changed = True
@@ -473,6 +476,10 @@ def status(store, items, workers, stop_marker, busy=None):
                     else:
                         entry['reason'] = f'completed evidence changed again after {RERUNS} repeats; inspect what changes it'
                     blocked.append(entry)
+            elif row and StaleReview(ledger, item, row) and repeats(ledger, item) < RERUNS:
+                entry['reason'] = 'reviewed roster changed during settlement; the next wake repeats it'
+                repeat = repeat or entry
+                blocked.append(entry)
             elif why:
                 entry['reason'] = why
                 blocked.append(entry)

@@ -27,24 +27,31 @@ def AffectedCases(Ranking):
         ):
             Applied[Identity].append(Digest)
         Source = Scope.get("source", {})
+        Known = {
+            str(Record["object_id"])
+            for Record in Source.get("records", [])
+            if Record.get("native_class") and Record.get("schemas")
+        }
         for GapId in Part["gaps"]:
             Gap = Diagnostics[GapId]
             Owner = (Gap.get("owner") or {}).get("native_class")
-            Schemas = {
-                Schema
+            Objects = Gap["sources"][Digest].get("objects", [])
+            Records = [
+                (Record.get("native_class") or Owner, Schema)
                 for Record in Source.get("records", [])
-                if Owner and Record.get("native_class") == Owner
+                if str(Record.get("object_id")) in Objects
                 for Schema in Record.get("schemas", [])
-            }
-            if not Schemas:
+            ]
+            if not Objects or set(Objects) - Known:
                 Unknown.add(Digest)
-            for Schema in Schemas or {None}:
+                Records.append((Owner, None))
+            for NativeClass, Schema in Records:
                 Unresolved[
                     (
                         Scope.get("format", "solidworks.sldprt"),
                         Source.get("container_version"),
                         Source.get("generation"),
-                        Owner,
+                        NativeClass,
                         Schema,
                         Gap["category"],
                     )

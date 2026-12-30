@@ -385,6 +385,9 @@ def ReadPart(path, entry, folder, revision, digest_file, identity_cache=None):
         gap["occurrences"] += 1
         if step:
             gap["features"].add(step["id"])
+            ObjectId = (step.get("attributes") or {}).get("native_object_id")
+            if ObjectId is not None and "rule_dependencies" in entry:
+                gap.setdefault("objects", set()).add(str(ObjectId))
         if len(gap["evidence"]) < 4 and evidence not in gap["evidence"]:
             gap["evidence"].append(evidence)
     for gap in gaps.values():
@@ -463,6 +466,8 @@ def Rank(documents, holds, output, revision, digest_file, reviewed_roster_sha256
             row["blocked"] += gap["blocked"]
             row["occurrences"] += gap["occurrences"]
             row["sources"][pin] = dict(features=gap["features"], evidence=gap["evidence"])
+            if "objects" in gap:
+                row["sources"][pin]["objects"] = sorted(gap["objects"])
     for row in groups.values():
         row["designs"] = len(row["designs"])
         row["files"] = len(row["sources"])
