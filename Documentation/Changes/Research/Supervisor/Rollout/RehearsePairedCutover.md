@@ -8,7 +8,10 @@ The Windows synthetic process exercise passed 65 cases. A separate exercise reje
 
 ## Custody and verification
 
-Each invocation requires `--exclusive-custody` and acquires `.CutoverLock`.
+Each invocation requires `--exclusive-custody`. It holds `Deploy/Owner.sqlite3`,
+which it shares with [deployment and recovery](DeployStagedGeneration.md), and acquires `.CutoverLock`.
+The lock folder contains `Owner.json` with the name of its run. The names of
+temporary pointer files contain the same name.
 The flag is an operator attestation. Keep exclusive control of the workspace
 and its inputs from before invocation through cleanup. The lock serializes
 cooperating invocations. Access by other processes remains under the operator's
@@ -38,5 +41,14 @@ attempt so an identical retry can reuse it.
 | 3 | `publication_unverified` | The atomic operation returned successfully (`publication: committed`) or its result was ambiguous (`publication: unknown`). `candidate_sha256` identifies the intended pointer. Reconcile the pointer and verified inputs under exclusive custody before retrying. |
 
 These are synthetic filesystem and process results. Native CAD acceptance,
-live recovery authority, power-loss durability, and abandoned lock recovery
-require separate evidence.
+live recovery authority, and power-loss durability require separate evidence.
+
+## Clear an abandoned lock
+
+A promoter that was killed leaves `.CutoverLock` and its `.pointer-*` files.
+The next promoter, deployment or recovery then stops without a change.
+
+1. Confirm that no promoter process runs.
+2. Compare `Active.json` with the intended generation.
+3. Remove `.CutoverLock` and the `.pointer-*` files that contain the name in `Owner.json`.
+4. Run the command again.
