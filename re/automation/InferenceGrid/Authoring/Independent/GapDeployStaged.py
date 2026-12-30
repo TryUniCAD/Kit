@@ -10,6 +10,7 @@ import sqlite3
 import subprocess
 import sys
 import time
+import uuid
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
@@ -26,8 +27,11 @@ TREES = {"supervisor": "re/automation/", "reader": "src/"}
 LEFT_OUT = "re/automation/Acceptance/"
 OWNER = "GapDeployStaged"
 SETTLED = ("completed", "rolled_back", "held")
-DATABASES = ("Store/ledger.sqlite3", "Exposure.sqlite")
+LEDGER = "Store/ledger.sqlite3"
+DATABASES = (LEDGER, "Exposure.sqlite")
 BUDGET = "Store/GapRepairBudget.json"
+RESTORED = "restored-from-backup"
+STATUS = "Guard/Status.json"
 KEPT_BACKUPS = 5
 STOP_SECONDS = 120
 REPORT_SECONDS = 180
@@ -37,6 +41,10 @@ EXITS = {"saved": 0, "deployed": 0, "recovered": 0, "healthy": 0, "stopped": 0, 
 
 class Blocked(ValueError):
     """Nothing was changed."""
+
+
+class RuntimeLoss(ValueError):
+    """The installation lacks records that an earlier backup holds, so it must not become the newest backup."""
 
 
 def load(path, default=None):
@@ -91,26 +99,98 @@ def git(root, *arguments, data=None):
                           check=True, env=environment(), timeout=120).stdout
 
 
+def belongs(role, path):
+    return path in IGNORES or path.startswith(TREES[role]) and not path.startswith(LEFT_OUT)
+
+
 def backup_source(repo, revision, role, workspace):
     """Write one pack that rebuilds the supervisor or reader checkout without the original repository."""
-    keep = lambda path: path in IGNORES or path.startswith(TREES[role]) and not path.startswith(LEFT_OUT)
     objects = {revision, git(repo, "rev-parse", revision + "^{tree}").decode().strip()}
     for row in git(repo, "ls-tree", "-r", "-t", "-z", revision).split(b"\0"):
         if row:
             meta, name = row.split(b"\t", 1)
             _, kind, identity = meta.decode().split()
-            if kind == "tree" or kind == "blob" and keep(name.decode()):
+            if kind == "tree" or kind == "blob" and belongs(role, name.decode()):
                 objects.add(identity)
     raw = git(repo, "pack-objects", "--stdout", "-q", data="".join(sorted(o + "\n" for o in objects)).encode())
     publish(workspace / "SourceBackups" / f"{role}-{revision}.pack", raw)
 
 
-def source_clean(root, revision):
+def source_intact(root, revision, role):
+    """Compare the files of one role with the revision. A sparse checkout reports missing files of another role as clean."""
     try:
-        return (git(root, "rev-parse", "HEAD").decode().strip() == revision
-                and not git(root, "status", "--porcelain", "--untracked-files=all", "--", "re/automation", "src"))
+        if (git(root, "rev-parse", "HEAD").decode().strip() != revision
+                or git(root, "status", "--porcelain", "--untracked-files=all", "--", TREES[role], *IGNORES)):
+            return False
+        wanted = {name for name in git(root, "ls-tree", "-r", "--name-only", "-z", revision).decode().split("\0") if belongs(role, name)}
+        # Only the tag H means that git compared the file. Other tags make git report a missing or changed file as clean.
+        compared = {row[2:] for row in git(root, "ls-files", "-v", "-z").decode().split("\0") if row.startswith("H ")}
+        return any(name.startswith(TREES[role]) for name in wanted) and wanted <= compared
     except subprocess.SubprocessError:
         return False
+
+
+def durable(path, rows, root):
+    """Return whether a stored file must outlive its backup. Unfinished attempts and repair work may drop their files."""
+    parts = path.split("/")
+    if parts[:2] == ["Store", "gap-attempts"]:
+        return "/".join(parts[:3]) + "/result.json" in rows
+    if parts[:2] == ["Store", "gap-repairs"]:
+        return parts[-1] == "RecipeRuns.json" or "Usage" in parts or not (root / "/".join(parts[:3])).is_dir()
+    return True
+
+
+def spent(budget):
+    return sum(row["reserved"] if row["calls"] is None else row["calls"] for row in budget)
+
+
+def read_budget(path):
+    """Return the charges, or None when the file is missing or unreadable."""
+    try:
+        rows = load(path)
+        spent(rows)
+        return rows
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+def merged_budget(kept, current):
+    """Keep every charge of both lists. A charge that both hold keeps its larger settled amount."""
+    rows = {(row["job"], row["started"]): row for row in kept}
+    for row in current:
+        old = rows.get((row["job"], row["started"]))
+        if not old or old["calls"] is None or row["calls"] is not None and row["calls"] > old["calls"]:
+            rows[row["job"], row["started"]] = row
+    return sorted(rows.values(), key=lambda row: row["started"])
+
+
+def budget_loss(folder, rows, root):
+    current = read_budget(root / BUDGET)
+    if current is None and (BUDGET in rows or (root / BUDGET).exists()):
+        return "the call budget is missing or unreadable"
+    if BUDGET in rows:
+        kept = json.loads((folder / BUDGET).read_bytes())
+        if merged_budget(kept, current) != sorted(current, key=lambda row: row["started"]):
+            return "the call budget lacks recorded charges"
+    if not current and (load(root / "Store/GapRepairs.json", {}).get("budget") or {}).get("charged"):
+        return "the call budget lacks the charges of the last repair report"
+    return None
+
+
+def database_loss(name, folder, root):
+    """Work jobs can be retired, but their event log only grows. Exposure rows are never withdrawn."""
+    try:
+        with closing(sqlite3.connect((folder / name).as_uri() + "?mode=ro&immutable=1", uri=True)) as kept, \
+                closing(sqlite3.connect((root / name).as_uri() + "?mode=rw", uri=True, timeout=30)) as current:
+            if name == "Exposure.sqlite":
+                queries = [f"SELECT * FROM {table}" for table in ("exposure", "frozen", "refused")]
+            else:
+                queries = ["SELECT * FROM events WHERE id=" + str(kept.execute("SELECT COALESCE(MAX(id),0) FROM events").fetchone()[0])]
+            if any(set(kept.execute(query)) - set(current.execute(query)) for query in queries):
+                return f"{name} lacks recorded history"
+    except sqlite3.DatabaseError as error:
+        return f"{name} is unreadable: {error}"
+    return None
 
 
 class Deployment:
@@ -126,21 +206,42 @@ class Deployment:
         self.stop_marker = self.guard / "Stop.json"
         self.active = self.workspace / "Active.json"
         self.journal_path = self.workspace / "Deploy" / "Journal.json"
-        self.journal = load(self.journal_path, {})
+        self.journal = {}
+        self.token = uuid.uuid4().hex
+        self.restored, self.budget_closed = set(), False
 
     @contextmanager
     def owner(self):
-        self.journal_path.parent.mkdir(exist_ok=True)
-        with closing(sqlite3.connect(self.journal_path.parent / "Owner.sqlite3", timeout=0, isolation_level=None)) as db:
-            try:
-                db.execute("BEGIN EXCLUSIVE")
-            except sqlite3.OperationalError as error:
-                raise Blocked("another deployment owns this workspace") from error
+        with promote.custody(self.workspace):
             self.journal = load(self.journal_path, {})
             yield
 
+    def reclaim(self):
+        """Remove only what an ended deployment of this journal left. custody() proves that its process has ended."""
+        token = self.journal.get("owner")
+        lock, history = self.workspace / ".CutoverLock", self.workspace / "History"
+        held = os.path.lexists(lock)
+        holder = promote.lock_owner(lock) if held else None
+        if held and (token is None or holder != token):
+            raise Blocked(f"the cutover lock belongs to {holder or 'an unknown promoter'}; reconcile that promoter first")
+        own = (f".pointer-{token}-", f".cutover-{token}-")
+        for path in history.glob(".pointer-*"):
+            if token is None or not path.name.startswith(own):
+                raise Blocked(f"{path.name} belongs to another promoter; reconcile that promoter first")
+        if token is None:
+            return
+        if held:
+            promote.release_lock(lock, token)
+        for folder in (self.workspace, history):
+            for leftover in list(folder.iterdir()):
+                if leftover.name.startswith(own[0]):
+                    leftover.unlink()
+                elif leftover.name.startswith(own[1]):
+                    (leftover / "Owner.json").unlink(missing_ok=True)
+                    leftover.rmdir()
+
     def record(self, phase, **changes):
-        self.journal.update(phase=phase, updated=time.time(), **changes)
+        self.journal.update(phase=phase, updated=time.time(), owner=self.token, **changes)
         publish(self.journal_path, self.journal)
         if self.pause == phase:
             (self.journal_path.parent / ("Paused-" + phase)).touch()
@@ -157,9 +258,8 @@ class Deployment:
         return value, pin(raw)
 
     def switch(self, action, target, expected):
-        result = promote.rehearse(argparse.Namespace(
-            action=action, workspace=self.workspace, catalog_sha256=self.catalog_pin, target=target,
-            expected_active=expected, exclusive_custody=True))
+        result = promote.switch_pointer(argparse.Namespace(
+            action=action, catalog_sha256=self.catalog_pin, target=target, expected_active=expected), self.workspace, self.token)
         if result["status"] != "pointer_switched":
             raise ValueError(f"{action} to {target}: {result['status']}: {result.get('error') or result.get('cleanup_errors')}")
 
@@ -177,112 +277,168 @@ class Deployment:
 
     def runtime_files(self):
         store = self.installation / "Store"
-        rows = [self.guard / "Status.json", *(self.installation / name for name in DATABASES)]
+        rows = [self.installation / name for name in (STATUS, *DATABASES)]
         rows += [path for path in store.rglob("*") if path.is_file() and path.name != "ledger.sqlite3"
                  and not path.name.startswith((".", "ledger.sqlite3-")) and path.suffix not in (".lock", ".tmp", ".partial")]
         return sorted(path for path in rows if path.is_file())
+
+    def last_backup(self):
+        """Return the newest runtime backup whose bytes still match its manifest, preferring the one that the journal names."""
+        home = self.workspace / "RuntimeBackups"
+        folders = sorted((p for p in home.iterdir() if promote.hex_pin(p.name)), key=lambda p: p.stat().st_mtime_ns, reverse=True) if home.is_dir() else []
+        folders.sort(key=lambda p: p.name != self.journal.get("runtime_backup"))
+        for folder in folders:
+            try:
+                if file_pin(folder / "Manifest.json") == folder.name:
+                    rows = {row["path"]: row["sha256"] for row in load(folder / "Manifest.json")["files"]}
+                    if all(file_pin(folder / path) == sha for path, sha in rows.items()):
+                        return folder, rows
+            except (OSError, ValueError):
+                continue
+        if folders:
+            raise ValueError("no intact runtime backup remains")
+        return None, {}
+
+    def missing(self, folder, rows, root):
+        """Return the durable files of the backup that are gone or, for stored objects, no longer match their name."""
+        gone = []
+        for path in rows:
+            here = root / path
+            if not here.is_file():
+                if durable(path, rows, root):
+                    gone.append(path)
+            elif path.startswith("Store/objects/") and file_pin(here) != rows[path]:
+                gone.append(path)
+        return gone
+
+    def losses(self, folder, rows, root):
+        found = [f"{path} is missing or damaged" for path in self.missing(folder, rows, root)]
+        found += [f"{name} is missing" for name in (STATUS, *DATABASES)
+                  if self.journal.get("ran") and name not in rows and not (root / name).is_file()
+                  and (name != LEDGER or (root / "Store/gap-attempts").is_dir())]
+        found += [reason for name in DATABASES if name in rows and (root / name).is_file()
+                  and (reason := database_loss(name, folder, root))]
+        reason = budget_loss(folder, rows, root)
+        return found + ([reason] if reason else [])
 
     def backup_runtime(self):
         """Keep the reviewed guard status, work ledger, call budget and exposure rows that no configuration backup holds."""
         home = self.workspace / "RuntimeBackups"
         home.mkdir(exist_ok=True)
+        folder, earlier = self.last_backup()
         staging = home / (".staging-" + str(os.getpid()))
-        for attempt in range(3):
+        try:
+            for attempt in range(3):
+                shutil.rmtree(staging, ignore_errors=True)
+                try:
+                    rows = []
+                    for path in self.runtime_files():
+                        name = path.relative_to(self.installation).as_posix()
+                        target = staging / name
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        if name in DATABASES:
+                            with closing(sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, timeout=30)) as source, \
+                                    closing(sqlite3.connect(target)) as copy:
+                                source.backup(copy)
+                                if copy.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+                                    raise ValueError(f"{name} failed its integrity check")
+                        else:
+                            shutil.copyfile(path, target)
+                        rows.append({"path": name, "sha256": file_pin(target)})
+                    break
+                except FileNotFoundError:
+                    if attempt == 2:
+                        raise
+            # The copy is checked, not the installation, so a loss during the copy cannot enter a backup.
+            lost = self.losses(folder, earlier, staging)
+            if lost:
+                raise RuntimeLoss("; ".join(lost[:5]))
+            publish(staging / "Manifest.json", {"files": rows})
+            manifest = file_pin(staging / "Manifest.json")
+            target = home / manifest
+            if not target.exists():
+                promote.settle_rename(staging, target)
+        finally:
             shutil.rmtree(staging, ignore_errors=True)
-            try:
-                rows = []
-                for path in self.runtime_files():
-                    name = path.relative_to(self.installation).as_posix()
-                    target = staging / name
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    if name in DATABASES:
-                        with closing(sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, timeout=30)) as source, \
-                                closing(sqlite3.connect(target)) as copy:
-                            source.backup(copy)
-                            if copy.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
-                                raise ValueError(f"{name} failed its integrity check")
-                    else:
-                        shutil.copyfile(path, target)
-                    rows.append({"path": name, "sha256": file_pin(target)})
-                break
-            except FileNotFoundError:
-                if attempt == 2:
-                    raise
-        publish(staging / "Manifest.json", {"files": rows})
-        manifest = file_pin(staging / "Manifest.json")
-        target = home / manifest
-        if target.exists():
-            shutil.rmtree(staging)
-        else:
-            os.replace(staging, target)
         os.utime(target)
         self.journal["runtime_backup"] = manifest
         publish(self.journal_path, self.journal)
         for old in sorted((p for p in home.iterdir() if promote.hex_pin(p.name)), key=lambda p: p.stat().st_mtime_ns)[:-KEPT_BACKUPS]:
             shutil.rmtree(old)
 
+    def set_aside(self, path):
+        if path.exists():
+            promote.settle_rename(path, path.with_name(f".{path.name}.damaged-{time.time_ns()}"))
+
     def restore_runtime(self, repairs):
         """Restore only what is missing. A restored budget is closed, because later charges are unknown."""
-        store = self.installation / "Store"
-        name = self.journal.get("runtime_backup")
-        folder = self.workspace / "RuntimeBackups" / str(name)
-        rows = {}
-        if name:
-            if file_pin(folder / "Manifest.json") != name:
-                raise ValueError("runtime backup manifest pin mismatch")
-            rows = {row["path"]: row["sha256"] for row in load(folder / "Manifest.json")["files"]}
-        lost = not store.is_dir()
-        unknown = lost or BUDGET in rows and not (self.installation / BUDGET).is_file()
-        wanted = [path for path in rows if not (self.installation / path).exists()
-                  and (lost or not path.startswith("Store/") or path in (BUDGET, "Store/ledger.sqlite3"))]
-        if not rows and (lost or not (self.guard / "Status.json").is_file()):
+        folder, rows = self.last_backup()
+        lost = not (self.installation / "Store").is_dir()
+        if folder is None and (lost or not all((self.installation / name).is_file() for name in (STATUS, *DATABASES))):
             raise ValueError("the installation is incomplete and no runtime backup exists")
+        kept = json.loads((folder / BUDGET).read_bytes()) if BUDGET in rows else []
+        current = read_budget(self.installation / BUDGET)
+        # Without a backup, nothing shows whether a missing budget was ever charged.
+        unknown = (lost or budget_loss(folder, rows, self.installation) is not None or folder is None and current is None
+                   or any(row["job"] == RESTORED and row["calls"] is None for row in current or ()))
+        wanted = [path for path in (rows if lost else self.missing(folder, rows, self.installation)) if path != BUDGET]
         for path in wanted:
-            raw = (folder / path).read_bytes()
-            if pin(raw) != rows[path]:
-                raise ValueError(f"runtime backup of {path} is damaged")
-            if path == BUDGET:
-                continue
-            publish(self.installation / path, raw)
+            target = self.installation / path
+            self.set_aside(target)
+            if path in DATABASES:
+                for suffix in ("-wal", "-shm", "-journal"):
+                    self.set_aside(target.with_name(target.name + suffix))
+            publish(target, (folder / path).read_bytes())
+        self.restored.update(wanted)
         if unknown:
-            budget = json.loads((folder / BUDGET).read_bytes()) if BUDGET in rows else []
-            spent = sum(row["reserved"] if row["calls"] is None else row["calls"] for row in budget)
-            if spent < repairs["max_calls"]:
-                budget.append({"job": "restored-from-backup", "started": time.time(),
-                               "reserved": repairs["max_calls"] - spent, "calls": None})
-            publish(self.installation / BUDGET, budget)
-        return sorted(wanted), unknown
+            budget = merged_budget(kept, current or [])
+            if spent(budget) < repairs["max_calls"]:
+                budget.append({"job": RESTORED, "started": time.time(), "reserved": repairs["max_calls"] - spent(budget), "calls": None})
+            if budget != current:
+                here = self.installation / BUDGET
+                if current is None and here.exists():
+                    # A copy, because an interruption must not leave the installation without a budget file.
+                    shutil.copyfile(here, here.with_name(f".{here.name}.damaged-{time.time_ns()}"))
+                publish(here, budget)
+            self.budget_closed = True
+        remaining = self.losses(folder, rows, self.installation)
+        if remaining:
+            raise RuntimeLoss("; ".join(remaining[:5]))
 
     def configuration(self, generation):
         stage = self.workspace / "generations" / generation / "stage"
         return {Path(row["original"]): promote.read_regular(canonical_path(stage / row["restored"]))
                 for row in load(stage / "Inventory.json")["files"]}
 
-    def restore_source(self, role, revision):
+    def restore_source(self, roles, revision):
+        """Return a checkout that holds the verified files of every role. One revision has one checkout for all its roles."""
         root = self.workspace / "Checkouts" / revision
-        if source_clean(root, revision):
+        if all(source_intact(root, revision, role) for role in roles):
             return root, False
-        if root.exists():
-            os.replace(root, root.with_name(f"{revision}.damaged-{time.time_ns()}"))
-        pack = self.workspace / "SourceBackups" / f"{role}-{revision}.pack"
-        if not pack.is_file():
-            raise ValueError(f"no {role} source backup for {revision}")
+        packs = {role: path for role in TREES if (path := self.workspace / "SourceBackups" / f"{role}-{revision}.pack").is_file()}
+        for role in roles:
+            if role not in packs:
+                raise ValueError(f"no {role} source backup for {revision}")
         partial = root.with_name(revision + ".partial")
         shutil.rmtree(partial, ignore_errors=True)
         partial.mkdir(parents=True)
         git(partial, "init", "-q")
-        # Paths outside the backup stay absent by design, so git must treat this pack as a partial copy.
+        # Paths outside the backup stay absent by design, so git must treat these packs as a partial copy.
         for key, value in (("core.repositoryformatversion", "1"), ("extensions.partialClone", "backup"),
                            ("remote.backup.promisor", "true"), ("remote.backup.url", "unavailable"),
                            ("core.sparseCheckout", "true"), ("core.longpaths", "true"), ("gc.auto", "0")):
             git(partial, "config", key, value)
         (partial / ".git/shallow").write_text(revision + "\n", encoding="ascii", newline="\n")
-        (partial / ".git/info/sparse-checkout").write_text("\n".join(["/" + path for path in (*IGNORES, TREES[role])] + ["!/" + LEFT_OUT]) + "\n", encoding="ascii", newline="\n")
-        git(partial, "index-pack", "--stdin", "--promisor=backup", data=pack.read_bytes())
+        (partial / ".git/info/sparse-checkout").write_text("\n".join(["/" + path for path in (*IGNORES, *(TREES[role] for role in packs))] + ["!/" + LEFT_OUT]) + "\n", encoding="ascii", newline="\n")
+        for pack in packs.values():
+            git(partial, "index-pack", "--stdin", "--promisor=backup", data=pack.read_bytes())
         git(partial, "checkout", "-q", "--detach", revision)
-        if not source_clean(partial, revision):
-            raise ValueError(f"restored source differs from {revision}")
-        os.replace(partial, root)
+        for role in roles:
+            if not source_intact(partial, revision, role):
+                raise ValueError(f"restored {role} source differs from {revision}")
+        if root.exists():
+            promote.settle_rename(root, root.with_name(f"{revision}.damaged-{time.time_ns()}"))
+        promote.settle_rename(partial, root)
         return root, True
 
     def install(self, generation):
@@ -294,12 +450,14 @@ class Deployment:
             raise ValueError("generation does not belong to this installation")
         settings = json.loads(files[config])
         repairs = json.loads(files[Path(settings["gap_repairs"]["config"])])
-        restored, closed = self.restore_runtime(repairs)
+        self.restore_runtime(repairs)
         for folder in (self.output, self.installation / "Store"):
             folder.mkdir(parents=True, exist_ok=True)
         exposure = self.installation / "Exposure.sqlite"
         staged = self.workspace / "generations" / generation / "stage" / "exposure.sqlite"
         if not exposure.is_file():
+            if self.journal.get("ran"):
+                raise ValueError("the exposure history is missing and no runtime backup holds it")
             publish(exposure, staged.read_bytes())
         else:
             with closing(sqlite3.connect(exposure.as_uri() + "?mode=ro", uri=True)) as current, \
@@ -311,11 +469,13 @@ class Deployment:
         for path, raw in files.items():
             if not path.is_file() or path.read_bytes() != raw:
                 publish(path, raw)
-        source, rebuilt = self.restore_source("supervisor", settings["revision"])
         reader = json.loads(files[Path(settings["gap_progress"]["config"])])["intake"]["reader"]
-        evidence = dict(restored=restored, budget_closed=closed, source_rebuilt=rebuilt)
-        if Path(reader["root"]) == self.workspace / "Checkouts" / reader["revision"]:
-            evidence["reader_rebuilt"] = self.restore_source("reader", reader["revision"])[1]
+        inside = Path(reader["root"]) == self.workspace / "Checkouts" / reader["revision"]
+        shared = inside and reader["revision"] == settings["revision"]
+        source, rebuilt = self.restore_source(("supervisor", "reader") if shared else ("supervisor",), settings["revision"])
+        evidence = dict(restored=sorted(self.restored), budget_closed=self.budget_closed, source_rebuilt=rebuilt)
+        if inside:
+            evidence["reader_rebuilt"] = rebuilt if shared else self.restore_source(("reader",), reader["revision"])[1]
         else:
             evidence["reader_outside_backup"] = reader["root"]
         return source, settings, evidence
@@ -348,16 +508,18 @@ class Deployment:
             return None, False
         return "supervisor did not become healthy in time", False
 
-    def keep_runtime(self):
+    def keep_runtime(self, passed=()):
         try:
             self.backup_runtime()
             return {}
+        except passed:
+            raise
         except FAILURES as error:
             return dict(runtime_backup_error=str(error) or type(error).__name__)
 
     def start(self, generation):
         source, settings, evidence = self.install(generation)
-        self.record("starting", generation=generation)
+        self.record("starting", generation=generation, ran=True)
         if self.operator_stop():
             raise ValueError("an operator stop marker appeared")
         self.stop_marker.unlink(missing_ok=True)
@@ -379,28 +541,65 @@ class Deployment:
         except FAILURES as error:
             fault, evidence = str(error) or type(error).__name__, {}
         if fault is None:
-            self.record("completed", generation=generation, fault=None)
+            self.record("completed", generation=generation, fault=None, trial=None, reverting=None)
             return dict(status="deployed", generation=generation, active_sha256=active_pin, **evidence, **self.keep_runtime())
+        if revertible and value["action"] == "cutover" and not self.operator_stop():
+            return self.revert(generation, fault)
         self.stop()
-        held = dict(status="held", generation=generation, fault=fault, active_sha256=active_pin)
-        if not (revertible and value["action"] == "cutover") or self.operator_stop():
+        self.record("held", fault=fault)
+        return dict(status="held", generation=generation, fault=fault, active_sha256=active_pin)
+
+    def revert(self, failed, fault):
+        """Return to the predecessor. The journal keeps the failure until that ends, so recovery continues here and not with the candidate."""
+        self.record("reverting", reverting=dict(generation=failed, fault=fault))
+        self.stop()
+        value, active_pin = self.pointer()
+        if self.operator_stop():
             self.record("held", fault=fault)
-            return held
-        self.record("reverting", generation=generation, fault=fault)
-        prior = value["previous_active"]
+            return dict(status="held", generation=value["active"], failed_generation=failed, fault=fault, active_sha256=active_pin)
+        moved = value["active"] != failed
+        prior = value["active"] if moved else value["previous_active"]
         try:
-            self.switch("rollback", prior, active_pin)
-            active_pin = self.pointer()[1]
+            if not moved:
+                self.switch("rollback", prior, active_pin)
             second, evidence = self.start(prior)
         except FAILURES as error:
             second, evidence = str(error) or type(error).__name__, {}
+        if second is not None:
+            self.stop()
+        value, active_pin = self.pointer()
+        result = dict(generation=value["active"], failed_generation=failed, fault=fault, active_sha256=active_pin)
         if second is None:
-            self.record("rolled_back", generation=prior, fault=fault)
-            return dict(status="rolled_back", generation=prior, failed_generation=generation, fault=fault,
-                        active_sha256=active_pin, **evidence, **self.keep_runtime())
+            self.record("rolled_back", generation=prior, fault=fault, trial=None, reverting=None)
+            return dict(result, status="rolled_back", **evidence, **self.keep_runtime())
+        self.record("held", generation=value["active"], fault=fault, rollback_fault=second)
+        return dict(result, status="held", rollback_fault=second)
+
+    def activate(self, target):
+        """Stop, back up, move the pointer and start the target. The journal names the target before anything changes."""
+        value, active_pin = self.pointer()
+        self.record("stopping", generation=target, trial=target, reverting=None, rollback_fault=None)
         self.stop()
-        self.record("held", generation=self.pointer()[0]["active"], fault=fault, rollback_fault=second)
-        return dict(held, generation=self.journal["generation"], active_sha256=self.pointer()[1], rollback_fault=second)
+        self.backup_runtime()
+        self.record("switching")
+        try:
+            self.switch("cutover" if value else "initialize", target, active_pin or "absent")
+        except FAILURES as error:
+            if self.pointer()[1] != active_pin:
+                raise
+            fault = str(error) or type(error).__name__
+            if value is None:
+                self.record("held", fault=fault)
+                return dict(status="held", generation=None, fault=fault)
+            self.record("starting", generation=value["active"], fault=fault, trial=None)
+            result = self.settle(False)
+            return dict(result, status="rolled_back" if result["status"] == "deployed" else "held", failed_generation=target, fault=fault)
+        self.record("installing")
+        return self.settle(True)
+
+    def require_complete(self):
+        if not (self.installation / STATUS).is_file() or not (self.installation / "Store").is_dir():
+            raise Blocked("the installation is incomplete; run recover first")
 
     def deploy(self, target, expected):
         with self.owner():
@@ -408,50 +607,38 @@ class Deployment:
                 raise Blocked(f"deployment interrupted while {self.journal['phase']}; run recover first")
             if self.operator_stop():
                 raise Blocked("an operator stop marker is present")
+            self.reclaim()
             value, active_pin = self.pointer()
             if (active_pin or "absent") != expected:
                 raise Blocked("active generation differs from the expected pin")
             if target not in self.roster or value and value["active"] == target:
                 raise Blocked("target is unknown or already active")
-            if not (self.guard / "Status.json").is_file() or not (self.installation / "Store").is_dir():
-                raise Blocked("the installation is incomplete; run recover first")
-            self.record("stopping", generation=target)
-            self.stop()
-            self.backup_runtime()
-            self.record("switching")
+            self.require_complete()
             try:
-                self.switch("cutover" if value else "initialize", target, expected)
+                folder, rows = self.last_backup()
+                lost = self.losses(folder, rows, self.installation)
             except ValueError as error:
-                if self.pointer()[1] != active_pin:
-                    raise
-                if value is None:
-                    self.record("held", fault=str(error))
-                    return dict(status="held", generation=None, fault=str(error))
-                self.record("starting", generation=value["active"], fault=str(error))
-                result = self.settle(False)
-                return dict(result, status="rolled_back" if result["status"] == "deployed" else "held",
-                            failed_generation=target, fault=str(error))
-            self.record("installing")
-            return self.settle(True)
+                raise Blocked(str(error)) from error
+            if lost or value and folder is None:
+                raise Blocked("runtime records or their backup are lost; run recover first: " + "; ".join(lost[:5]))
+            return self.activate(target)
 
     def recover(self):
         """Safe to repeat. It returns at once when the active generation already runs."""
         with self.owner():
             if self.operator_stop():
                 return dict(status="stopped", reason="an operator stop marker is present")
-            phase = self.journal.get("phase")
-            interrupted = phase not in SETTLED
-            if interrupted:
-                # The owner lock proves that the process which left these behind has ended.
-                lock = self.workspace / ".CutoverLock"
-                if lock.is_dir():
-                    lock.rmdir()
-                for folder in (self.workspace, self.workspace / "History"):
-                    for leftover in folder.glob(".pointer-*"):
-                        leftover.unlink()
+            self.reclaim()
+            phase, trial, reverting = (self.journal.get(key) for key in ("phase", "trial", "reverting"))
             value, active_pin = self.pointer()
             if value is None:
-                raise Blocked("no generation was ever activated")
+                if phase not in ("stopping", "switching") or trial not in self.roster:
+                    raise Blocked("no generation was ever activated")
+                self.require_complete()
+                result = self.activate(trial)
+                return dict(result, status="recovered") if result["status"] == "deployed" else result
+            # Without a journal, the active generation must count as one that ran and recorded exposures.
+            self.journal.setdefault("ran", phase is None)
             generation = value["active"]
             files = self.configuration(generation)
             settings = json.loads(files[self.guard / "SupervisorConfig.json"])
@@ -460,14 +647,21 @@ class Deployment:
                     and all(path.is_file() and path.read_bytes() == raw for path, raw in files.items())):
                 workers = self.serving(settings, time.time() - REPORT_SECONDS)
                 if workers:
-                    # The supervisor repeats a held worker itself, so a restart would only lose its place.
-                    return dict(status="healthy", generation=generation, active_sha256=active_pin,
-                                held_workers=[name for name, worker in workers.items() if worker.get("state") == "held"], **self.keep_runtime())
-            revertible = (interrupted or phase == "held") and self.journal.get("generation") == generation
-            self.record("installing" if revertible else "recovering", generation=generation)
-            if self.guard.is_dir():
-                self.stop()
-            result = self.settle(revertible)
+                    try:
+                        kept = self.keep_runtime(RuntimeLoss)
+                        # The supervisor repeats a held worker itself, so a restart would only lose its place.
+                        return dict(status="healthy", generation=generation, active_sha256=active_pin,
+                                    held_workers=[name for name, worker in workers.items() if worker.get("state") == "held"], **kept)
+                    except RuntimeLoss:
+                        pass
+            self.record("recovering", generation=generation)
+            self.stop()
+            # Lost records are no fault of a candidate, so they are repaired before a failed start can move the pointer.
+            self.restore_runtime(json.loads(files[Path(settings["gap_repairs"]["config"])]))
+            if reverting and (value["active"] == reverting["generation"] and value["action"] == "cutover"
+                              or value["action"] == "rollback" and value["previous_active"] == reverting["generation"]):
+                return self.revert(reverting["generation"], reverting["fault"])
+            result = self.settle(trial == generation)
             return dict(result, status="recovered") if result["status"] == "deployed" else result
 
 
@@ -496,7 +690,7 @@ def main():
         else:
             work = Deployment(args.workspace, args.catalog_sha256, args.health_seconds, args.pause_at)
             result = work.deploy(args.target, args.expected_active) if args.action == "deploy" else work.recover()
-    except Blocked as error:
+    except (Blocked, promote.Owned) as error:
         result = dict(status="blocked", error=str(error))
     except FAILURES as error:
         result = dict(status="held", error=str(error) or type(error).__name__)

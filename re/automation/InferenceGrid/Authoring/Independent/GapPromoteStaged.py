@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 
 import argparse
+from contextlib import closing, contextmanager
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,7 @@ import sqlite3
 import sys
 import tempfile
 import time
+import uuid
 
 # The private helpers and pinned inspector must leave no bytecode in their source trees.
 sys.dont_write_bytecode = True
@@ -193,6 +195,71 @@ def check_lock(lock, identity):
         raise ValueError("exclusive custody lock changed")
 
 
+class Owned(ValueError):
+    """Another process holds the workspace. Nothing was changed."""
+
+
+def settle_rename(source, target):
+    """Rename a folder that a scanner may hold open for a moment."""
+    for attempt in range(20):
+        try:
+            os.rename(source, target)
+            return
+        except PermissionError:
+            if attempt == 19:
+                raise
+            time.sleep(.05)
+
+
+def retired_name(lock, owner):
+    return lock.with_name(f".cutover-{owner}-{time.time_ns()}")
+
+
+def acquire_lock(lock, owner):
+    """Publish the lock together with its owner, so that no interruption leaves a lock of unknown origin."""
+    if os.path.lexists(lock):
+        raise FileExistsError(f"custody lock exists: {lock}")
+    staged = retired_name(lock, owner)
+    staged.mkdir(mode=0o700)
+    try:
+        (staged / "Owner.json").write_text(json.dumps({"owner": owner}), encoding="utf-8")
+        settle_rename(staged, lock)
+    except OSError:
+        (staged / "Owner.json").unlink(missing_ok=True)
+        staged.rmdir()
+        raise
+
+
+def lock_owner(lock):
+    try:
+        owner = parse(read_regular(canonical_path(lock) / "Owner.json")).get("owner")
+    except (OSError, ValueError):
+        return None
+    return owner if isinstance(owner, str) else None
+
+
+def release_lock(lock, owner):
+    if lock_owner(lock) != owner:
+        raise ValueError("custody lock belongs to another owner")
+    retired = retired_name(lock, owner)
+    settle_rename(lock, retired)
+    (retired / "Owner.json").unlink()
+    retired.rmdir()
+
+
+@contextmanager
+def custody(workspace):
+    """Exclude every other promoter, deployment and recovery. The system ends this lock with its process."""
+    folder = workspace / "Deploy"
+    folder.mkdir(exist_ok=True)
+    with closing(sqlite3.connect(folder / "Owner.sqlite3", timeout=0, isolation_level=None)) as db:
+        try:
+            db.execute("BEGIN EXCLUSIVE")
+        except sqlite3.OperationalError as error:
+            raise Owned("another promoter or deployment owns this workspace") from error
+        yield
+
+
 def check_pointer(value, roster, catalog_pin):
     if (set(value) != POINTER_FIELDS or value["scope"] != SCOPE or value["catalog_sha256"] != catalog_pin
             or value["active"] not in roster or value["pairing_sha256"] != roster[value["active"]]["pairing_sha256"]):
@@ -273,8 +340,9 @@ def verify_stages(workspace, names, roster, inspector, expected=None):
     return verified
 
 
-def durable_file(parent, raw):
-    with tempfile.NamedTemporaryFile(mode="wb", prefix=".pointer-", dir=parent, delete=False) as stream:
+def durable_file(parent, raw, owner=None):
+    prefix = f".pointer-{owner}-" if owner else ".pointer-"
+    with tempfile.NamedTemporaryFile(mode="wb", prefix=prefix, dir=parent, delete=False) as stream:
         path = Path(stream.name)
         try:
             stream.write(raw)
@@ -287,9 +355,9 @@ def durable_file(parent, raw):
     return path
 
 
-def archive_pointer(history, raw):
+def archive_pointer(history, raw, owner):
     path = history / f"{pin(raw)}.json"
-    temporary = durable_file(history, raw)
+    temporary = durable_file(history, raw, owner)
     try:
         try:
             os.link(temporary, path)
@@ -336,9 +404,15 @@ def rehearse(args):
     if not args.exclusive_custody:
         raise ValueError("--exclusive-custody is required for the entire rehearsal")
     workspace = rehearsal_workspace(args.workspace)
+    with custody(workspace):
+        return switch_pointer(args, workspace, "standalone-" + uuid.uuid4().hex)
+
+
+def switch_pointer(args, workspace, owner):
+    """Move the pointer. The caller holds custody() and can prove later that this owner left a lock or file behind."""
     active = workspace / "Active.json"
     lock = workspace / ".CutoverLock"
-    lock.mkdir(mode=0o700)
+    acquire_lock(lock, owner)
     identity = temporary = pointer = candidate = None
     old_tempdir = tempfile.tempdir
     publication = "not_attempted"
@@ -366,9 +440,9 @@ def rehearse(args):
         }
         raw = (json.dumps(pointer, sort_keys=True) + "\n").encode("utf-8")
         candidate = pin(raw)
-        temporary = durable_file(workspace, raw)
+        temporary = durable_file(workspace, raw, owner)
         if previous is not None:
-            archive_pointer(history, previous)
+            archive_pointer(history, previous, owner)
             history_names.add(f"{previous_pin}.json")
         verify_authority(workspace, lock, identity, active, previous, history_names, args.catalog_sha256, roster)
         verify_stages(workspace, names, roster, inspector, verified)
@@ -399,11 +473,11 @@ def rehearse(args):
         if temporary is not None:
             cleanup_path(temporary, lambda: temporary.unlink(missing_ok=True), cleanup_errors)
         if identity is not None:
-            def release_lock():
+            def release():
                 check_lock(lock, identity)
-                lock.rmdir()
+                release_lock(lock, owner)
 
-            cleanup_path(lock, release_lock, cleanup_errors)
+            cleanup_path(lock, release, cleanup_errors)
         else:
             cleanup_errors.append({"path": str(lock), "error": "could not verify identity of acquired lock"})
 

@@ -3,7 +3,6 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
-from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -34,6 +33,26 @@ Path(os.environ["GAP_RESULT"]).write_text(json.dumps(dict(job=job, outcome="comp
     evidence=[dict(path=str(evidence), sha256=hashlib.sha256(evidence.read_bytes()).hexdigest())])), encoding="utf-8")
 '''
 
+# Stops a real program just before or after it publishes the pointer, when its lock and its temporary files exist.
+HOLD = '''import importlib, sys, time
+from pathlib import Path
+folder, module, side, marker = sys.argv[1:5]
+sys.path.insert(0, folder)
+import GapPromoteStaged
+publish = GapPromoteStaged.publish_pointer
+def held(*values):
+    if side == "after":
+        publish(*values)
+    Path(marker).touch()
+    while not Path(marker + ".go").exists():
+        time.sleep(.1)
+    if side == "before":
+        publish(*values)
+GapPromoteStaged.publish_pointer = held
+sys.argv = [module, *sys.argv[5:]]
+sys.exit(importlib.import_module(module).main())
+'''
+
 
 def end_tree(pid):
     # The exit code is no evidence: a launcher that ends with its child makes taskkill report an error. Callers check the locks.
@@ -47,7 +66,7 @@ class Scenario:
         self.workspace = root / "KitRecoveryRehearsals" / ("smoke-" + name)
         self.installation = self.workspace / "Installation"
         self.guard, self.store = self.installation / "Guard", self.installation / "Store"
-        self.revisions, self.calls, self.roster = revisions[:2], [], {}
+        self.revisions, self.calls, self.roster, self.held = revisions[:2], [], {}, []
         self.reader = dict(root=str(self.workspace / "Checkouts" / revisions[2]), revision=revisions[2])
         for folder in (self.guard, self.store, self.installation / "Output", self.workspace / "History", self.workspace / "Scratch",
                        self.workspace / "Registry", self.workspace / "Parts"):
@@ -153,6 +172,47 @@ class Scenario:
         require(report["status"] == status, f"{case}: {report}")
         return report
 
+    def wait(self, process, marker):
+        deadline = time.monotonic() + 120
+        while not marker.exists():
+            require(process.poll() is None and time.monotonic() < deadline, "the program did not reach " + marker.name)
+            time.sleep(.2)
+
+    def hold(self, side, module, *argv):
+        """Start a real program and return when it is held at the publication of the pointer."""
+        marker = self.workspace / f"Held-{len(self.held)}"
+        process = subprocess.Popen([sys.executable, "-B", "-c", HOLD, str(HERE), module, side, str(marker), *argv],
+                                   env=self.env, cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        self.held.append(process)
+        self.wait(process, marker)
+        return process, marker
+
+    def promoter(self, action, target):
+        active = self.workspace / "Active.json"
+        return [action, "--workspace", str(self.workspace), "--catalog-sha256", self.catalog, "--target", target,
+                "--expected-active", file_digest(active) if active.exists() else "absent", "--exclusive-custody"]
+
+    def leftovers(self):
+        return sorted(str(path.relative_to(self.workspace)) for folder in (self.workspace, self.workspace / "History")
+                      for path in folder.iterdir() if path.name.startswith((".pointer-", ".cutover-", ".CutoverLock")))
+
+    def runtime_backup(self):
+        """Return the manifest that the journal names, after a check of every byte that it lists."""
+        name = json.loads((self.workspace / "Deploy" / "Journal.json").read_bytes())["runtime_backup"]
+        folder = self.workspace / "RuntimeBackups" / name
+        require(file_digest(folder / "Manifest.json") == name, "runtime backup manifest differs")
+        rows = {row["path"]: row["sha256"] for row in json.loads((folder / "Manifest.json").read_bytes())["files"]}
+        require(all(file_digest(folder / path) == sha for path, sha in rows.items()), "runtime backup differs from its manifest")
+        return name, rows
+
+    def refusals(self):
+        with closing(sqlite3.connect(self.installation / "Exposure.sqlite")) as db:
+            return set(db.execute("SELECT * FROM refused"))
+
+    def refuse(self, slot):
+        with closing(sqlite3.connect(self.installation / "Exposure.sqlite")) as db, db:
+            db.execute("INSERT INTO refused VALUES ('later',?,'pending')", (slot,))
+
     def deploy(self, case, status, target, **flags):
         active = self.workspace / "Active.json"
         return self.run(case, status, "deploy", target=target, **{"expected-active": file_digest(active) if active.exists() else "absent"}, **flags)
@@ -207,6 +267,9 @@ class Scenario:
             time.sleep(.2)
 
     def finish(self):
+        for process in self.held:
+            if process.poll() is None:
+                end_tree(process.pid)
         if self.running():
             put(self.guard / "Stop.json", {"owner": "check"})
             deadline = time.monotonic() + 90
@@ -225,8 +288,7 @@ def busy(s):
     s.run("recovery leaves a busy supervisor alone", "healthy", "recover")
     require(s.state()["pid"] == first and s.running(), "a busy supervisor was restarted")
     process = paused(s, "b", "stopping")
-    end_tree(process.pid)
-    process.wait(10)
+    killed(process)
     s.run("recovery of a deployment killed before the pointer moved", "recovered", "recover")
     require(json.loads((s.workspace / "Active.json").read_bytes())["active"] == "a", "an unfinished deployment moved the pointer")
 
@@ -287,14 +349,16 @@ def loss(s):
 
 def paused(s, target, phase):
     active = s.workspace / "Active.json"
-    process = subprocess.Popen(s.command("deploy", target=target, **{"expected-active": file_digest(active), "pause-at": phase}),
+    expected = file_digest(active) if active.exists() else "absent"
+    process = subprocess.Popen(s.command("deploy", target=target, **{"expected-active": expected, "pause-at": phase}),
                                env=s.env, cwd=s.root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    marker = s.workspace / "Deploy" / ("Paused-" + phase)
-    deadline = time.monotonic() + 120
-    while not marker.exists():
-        require(process.poll() is None and time.monotonic() < deadline, "deployment did not reach " + phase)
-        time.sleep(.2)
+    s.wait(process, s.workspace / "Deploy" / ("Paused-" + phase))
     return process
+
+
+def killed(process):
+    end_tree(process.pid)
+    process.wait(10)
 
 
 def interrupted(s):
@@ -304,13 +368,16 @@ def interrupted(s):
     s.deploy("first deployment", "deployed", "a")
     process = paused(s, "b", "installing")
     s.deploy("concurrent deployment refused", "blocked", "a")
-    end_tree(process.pid)
-    process.wait(10)
-    (s.workspace / ".CutoverLock").mkdir()
+    killed(process)
     s.deploy("deployment over an interrupted one refused", "blocked", "a")
     s.run("recovery finishes a deployment killed after the pointer moved", "recovered", "recover")
     s.verify("b", 2)
-    require(not (s.workspace / ".CutoverLock").exists(), "abandoned lock remains")
+    process, _ = s.hold("before", "GapDeployStaged", *s.command("deploy", target="a", **{"expected-active": file_digest(s.workspace / "Active.json")})[3:])
+    require(len(s.leftovers()) == 2, f"expected a lock and a pointer file, found {s.leftovers()}")
+    killed(process)
+    s.run("recovery removes the lock and pointer file of its own dead deployment", "recovered", "recover")
+    s.verify("b", 2)
+    require(not s.leftovers(), f"abandoned files remain: {s.leftovers()}")
 
 
 def interrupted_failing(s):
@@ -319,10 +386,150 @@ def interrupted_failing(s):
     s.seal()
     s.deploy("first deployment", "deployed", "a")
     process = paused(s, "bad", "installing")
-    end_tree(process.pid)
-    process.wait(10)
+    killed(process)
     s.run("recovery rolls back a failing candidate whose deployment was killed", "rolled_back", "recover")
     s.verify("a", 1)
+
+
+def partial(s):
+    s.generation("a", s.revisions[0])
+    s.generation("b", s.revisions[1], gaps=2)
+    s.seal()
+    s.deploy("first deployment", "deployed", "a")
+    s.refuse("before-loss")
+    s.run("scheduled recovery refreshes the runtime backup", "healthy", "recover")
+    good, rows = s.runtime_backup()
+    lost = [next(path for path in rows if path.startswith("Store/objects/")), next(path for path in rows if path.endswith("/evidence.txt"))]
+    for path in ("Store/GapRepairBudget.json", *lost):
+        (s.installation / path).unlink()
+    active = file_digest(s.workspace / "Active.json")
+    s.deploy("deployment over lost records refused", "blocked", "b")
+    require(s.running() and s.runtime_backup()[0] == good and file_digest(s.workspace / "Active.json") == active, "a refused deployment changed the installation")
+    report = s.run("recovery repairs lost records under a running supervisor", "recovered", "recover")
+    require(set(lost) <= set(report["restored"]) and report["budget_closed"], f"lost records were not restored: {report}")
+    require(all(file_digest(s.installation / path) == rows[path] for path in lost), "restored bytes differ")
+    require(s.budget() == MAX_CALLS, "a lost budget reopened model calls")
+    require((s.workspace / "RuntimeBackups" / good / "Manifest.json").is_file() and set(rows) <= set(s.runtime_backup()[1]), "a reduced backup replaced the good one")
+    s.verify("a", 1)
+
+    (s.installation / "Exposure.sqlite").unlink()
+    (s.workspace / "Deploy" / "Journal.json").unlink()
+    (s.store / "GapRepairBudget.json").write_text("[{", encoding="utf-8")
+    report = s.run("recovery of lost exposures and a cut budget without a journal", "recovered", "recover")
+    require(report["budget_closed"] and s.budget() == MAX_CALLS, "an unreadable budget reopened model calls")
+    require(("later", "before-loss", "pending") in s.refusals(), "an exposure loss withdrew recorded history")
+    s.verify("a", 1)
+
+    put(s.store / "GapRepairBudget.json", [])
+    report = s.run("a budget that was created again is not accepted", "recovered", "recover")
+    require(report["budget_closed"] and s.budget() == MAX_CALLS, "an empty budget reopened model calls")
+
+    good = s.runtime_backup()[0]
+    with closing(sqlite3.connect(s.installation / "Exposure.sqlite")) as db, db:
+        db.execute("DELETE FROM refused WHERE baseline='later'")
+    for case in ("a shortened exposure history is held", "a repeated recovery still holds it"):
+        s.run(case, "held", "recover")
+        require(s.runtime_backup()[0] == good and not s.running(), "a shortened history entered a backup or ran")
+    require(json.loads((s.workspace / "Active.json").read_bytes())["active"] == "a", "a loss moved the pointer")
+
+
+def promoters(s):
+    s.generation("a", s.revisions[0])
+    s.generation("b", s.revisions[1], gaps=2)
+    s.seal()
+    s.deploy("first deployment", "deployed", "a")
+    pid = s.state()["pid"]
+    process, marker = s.hold("before", "GapPromoteStaged", *s.promoter("cutover", "b"))
+    before = s.leftovers()
+    require(len(before) == 2, f"expected a lock and a pointer file, found {before}")
+    s.run("recovery refused while a standalone promoter runs", "blocked", "recover")
+    s.deploy("deployment refused while a standalone promoter runs", "blocked", "b")
+    require(s.leftovers() == before, "a live promoter lost its lock or pointer file")
+    Path(str(marker) + ".go").touch()
+    switched = json.loads(process.communicate(timeout=30)[0])
+    require(switched["status"] == "pointer_switched" and not s.leftovers(), f"the standalone promoter failed: {switched}")
+    s.run("recovery serves the generation that the promoter activated", "recovered", "recover")
+    require(s.verify("b", 2) != pid, "the earlier supervisor still runs")
+
+    process, _ = s.hold("before", "GapPromoteStaged", *s.promoter("rollback", "a"))
+    before = s.leftovers()
+    killed(process)
+    for action in (lambda: s.run("recovery leaves the files of a dead standalone promoter", "blocked", "recover"),
+                   lambda: s.deploy("deployment leaves the files of a dead standalone promoter", "blocked", "a")):
+        report = action()
+        require("standalone-" in report["error"] and s.leftovers() == before, f"foreign files were not kept: {report}")
+    shutil.rmtree(s.workspace / ".CutoverLock")
+    (s.workspace / ".CutoverLock").mkdir()
+    before = s.leftovers()
+    report = s.run("recovery leaves a lock without an owner", "blocked", "recover")
+    require("unknown promoter" in report["error"] and s.leftovers() == before, "a lock without an owner was removed")
+    (s.workspace / ".CutoverLock").rmdir()
+    s.run("recovery continues after the operator reconciled the promoter", "healthy", "recover")
+
+    process = paused(s, "a", "installing")
+    result = subprocess.run([sys.executable, "-B", str(HERE / "GapPromoteStaged.py"), *s.promoter("cutover", "b")], env=s.env, cwd=s.root, capture_output=True, text=True, timeout=60)
+    s.calls.append(dict(case="standalone promoter refused while a deployment runs", exit=result.returncode, seconds=0, report=json.loads(result.stdout)))
+    require(result.returncode == 2 and "owns this workspace" in result.stdout, "a promoter ran inside a deployment: " + result.stdout)
+    killed(process)
+
+
+def initial(s):
+    s.generation("a", s.revisions[0])
+    s.generation("b", s.revisions[1], gaps=2)
+    s.seal()
+    killed(paused(s, "a", "stopping"))
+    require(not (s.workspace / "Active.json").exists(), "the pointer moved too early")
+    s.deploy("deployment over an interrupted first deployment refused", "blocked", "a")
+    process, _ = s.hold("before", "GapDeployStaged", *s.command("recover")[3:])
+    require(not (s.workspace / "Active.json").exists() and len(s.leftovers()) == 2, "the first recovery was not held before the pointer")
+    killed(process)
+    s.run("recovery resumes a first deployment that was killed twice before its pointer", "recovered", "recover")
+    s.verify("a", 1)
+    require(not s.leftovers() and s.budget() == 2, "abandoned files remain or the budget changed")
+    s.run("repeated recovery leaves it alone", "healthy", "recover")
+
+
+def rollback(s):
+    s.generation("a", s.revisions[0])
+    s.generation("bad", s.revisions[1], fault="crash")
+    s.seal()
+    s.deploy("first deployment", "deployed", "a")
+    starts = lambda: (s.installation / "Output" / "Launch.log").read_text(encoding="utf-8", errors="replace").count("unreviewed guard snapshot\n")
+    killed(paused(s, "bad", "reverting"))
+    require(starts() == 1 and json.loads((s.workspace / "Active.json").read_bytes())["active"] == "bad", "the rollback was not held before the pointer")
+    s.deploy("deployment over an interrupted rollback refused", "blocked", "a")
+    process, _ = s.hold("after", "GapDeployStaged", *s.command("recover")[3:])
+    require(json.loads((s.workspace / "Active.json").read_bytes())["active"] == "a" and starts() == 1, "the resumed rollback started the failed candidate")
+    killed(process)
+    report = s.run("recovery resumes a rollback that was killed on both sides of its pointer", "rolled_back", "recover")
+    require(report["failed_generation"] == "bad" and report["fault"] and starts() == 1, f"the failed candidate ran again or its fault was lost: {report}")
+    s.verify("a", 1)
+    require(not s.leftovers() and s.budget() == 2, "abandoned files remain or the budget changed")
+
+
+def shared(s):
+    s.generation("a", s.revisions[0])
+    s.generation("b", s.revisions[1])
+    s.seal()
+    s.deploy("one revision serves the supervisor and the reader", "deployed", "a")
+    s.verify("a", 1)
+    source = Path(s.reader["root"])
+    s.kill()
+    names = subprocess.check_output(["git", "-C", str(source), "ls-files", "-z", "--", "src"], text=True)
+    present = "\0".join(name for name in names.split("\0") if (source / name).is_file())
+    subprocess.run(["git", "-C", str(source), "update-index", "-z", "--skip-worktree", "--stdin"], input=present, text=True, check=True)
+    shutil.rmtree(source / "src")
+    status = subprocess.check_output(["git", "-C", str(source), "status", "--porcelain", "--", "re/automation", "src"])
+    require(not status, "the fixture must look clean to git")
+    report = s.run("a checkout without its reader files is rebuilt", "recovered", "recover")
+    require(report["source_rebuilt"] and report["reader_rebuilt"], f"missing reader files were accepted: {report}")
+    s.verify("a", 1)
+    s.run("a complete shared checkout is kept", "healthy", "recover")
+    for path in (s.workspace / "RuntimeBackups").glob("*/Guard/Status.json"):
+        path.write_text("{}", encoding="utf-8")
+    report = s.run("damaged backups are reported and do not stop a healthy supervisor", "healthy", "recover")
+    require("no intact runtime backup" in report["runtime_backup_error"] and s.running(), f"damaged backups were not reported: {report}")
+    s.deploy("deployment without an intact backup refused", "blocked", "b")
 
 
 def refused(s):
@@ -338,12 +545,17 @@ def refused(s):
     require("would withdraw" in report["rollback_fault"], "held for another reason")
     require(not s.running() and (s.guard / "Stop.json").exists(), "a held installation is not stopped")
     require(json.loads((s.workspace / "Active.json").read_bytes())["active"] == "bad", "a refused rollback moved the pointer")
+    log = s.installation / "Output" / "Launch.log"
+    size = log.stat().st_size
+    s.run("recovery of a refused rollback does not start the failed candidate", "held", "recover")
+    require(log.stat().st_size == size, "the failed candidate ran again")
     s.deploy("a corrected candidate deploys forward from the hold", "deployed", "fixed")
     s.verify("fixed", 1)
 
 
 SCENARIOS = dict(busy=busy, lifecycle=lifecycle, crash=failing("crash"), held=failing("held"), loss=loss, interrupted=interrupted,
-                 interruptedfailing=interrupted_failing, refused=refused)
+                 interruptedfailing=interrupted_failing, refused=refused, partial=partial, promoters=promoters, initial=initial,
+                 rollback=rollback, shared=shared)
 
 
 def main():
@@ -352,13 +564,15 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--revision", action="append", required=True, help="installed supervisor revision, then the candidate revision")
     parser.add_argument("--reader-revision", required=True)
+    parser.add_argument("--parallel", type=int, default=7, help="scenarios that run at the same time")
     parser.add_argument("--only", action="append", choices=sorted(SCENARIOS))
     parser.add_argument("--scenario", choices=sorted(SCENARIOS), help=argparse.SUPPRESS)
     args = parser.parse_args()
     root, repo = args.output.resolve(), args.repo.resolve(strict=True)
     packs = root / "Packs" / "KitRecoveryRehearsals" / "smoke-packs"
     if args.scenario:
-        s = Scenario(root / args.scenario, args.scenario, packs / "SourceBackups", [*args.revision, args.reader_revision], repo)
+        revisions = [args.revision[1]] * 3 if args.scenario == "shared" else [*args.revision, args.reader_revision]
+        s = Scenario(root / args.scenario, args.scenario, packs / "SourceBackups", revisions, repo)
         error = None
         try:
             SCENARIOS[args.scenario](s)
@@ -373,7 +587,7 @@ def main():
         return 1 if error else 0
     require(len(args.revision) == 2, "two revisions are required")
     packs.mkdir(parents=True)
-    for role, revision in [*(("supervisor", r) for r in args.revision), ("reader", args.reader_revision)]:
+    for role, revision in [*(("supervisor", r) for r in args.revision), ("reader", args.reader_revision), ("reader", args.revision[1])]:
         result = subprocess.run([sys.executable, "-B", str(HERE / "GapDeployStaged.py"), "backup-source", "--workspace", str(packs), "--repository", str(repo),
                                  "--role", role, "--revision", revision, "--exclusive-custody"], env=dict(os.environ, USERPROFILE=str(root / "Packs")), capture_output=True, text=True)
         require(result.returncode == 0, "source backup failed: " + result.stdout + result.stderr[-1500:])
@@ -381,7 +595,7 @@ def main():
     common = [sys.executable, "-B", str(Path(__file__).resolve()), "--repo", str(repo), "--output", str(root)]
     common += ["--reader-revision", args.reader_revision]
     common += [part for revision in args.revision for part in ("--revision", revision)]
-    with ThreadPoolExecutor(len(names)) as pool:
+    with ThreadPoolExecutor(min(len(names), args.parallel)) as pool:
         ends = list(pool.map(lambda name: subprocess.run([*common, "--scenario", name], capture_output=True, text=True), names))
     results = {name: json.loads((root / (name + ".json")).read_bytes()) if (root / (name + ".json")).exists()
                else dict(result="FAIL", error=end.stderr[-1500:]) for name, end in zip(names, ends)}
