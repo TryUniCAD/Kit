@@ -1338,7 +1338,7 @@
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721",
       "Runner": "OpenAI",
-      "Status": "active",
+      "Status": "checking",
       "Branch": "feat/b10-b11-user-evaluation-20261230-e64d",
       "Source": "Documentation/Maintenance/ConversionBacklog.md#b10-firstconversion",
       "Dependencies": [
@@ -1358,13 +1358,13 @@
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721",
       "Runner": "OpenAI",
-      "Status": "active",
+      "Status": "checking",
       "Branch": "feat/b10-b11-user-evaluation-20261230-e64d",
       "Source": "Documentation/Maintenance/ConversionBacklog.md#b11-guideevaluation",
       "Dependencies": ["B11-FirstUseVerification", "B10-CliRecovery"],
       "Exit": "Check layout, focus and recovery.",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/970",
-      "TestedRevision": "ccddac5ebebf5b54131dc78d0e5157baa5831bfa"
+      "TestedRevision": "54ae7e65b1269dc1733e44e66287baf666a80651"
     },
     {
       "Id": "B10-MeasuredPartJson",

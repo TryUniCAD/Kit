@@ -76,6 +76,11 @@ Across all 18 revised pages, 280 links received visible keyboard focus in order 
 No page, code block or table overflowed horizontally. The selected scan reported no violations or incomplete checks.
 The review found no broken local target or heading-order gap. Required instructions remain available without images.
 
+[The 5/5 review](https://github.com/TryUniCAD/Kit/pull/970#pullrequestreview-6565260841) covered selected changes at `e128f1f5a4df1bf4eb1a70ea68f3fdd945563f84`.
+After [PR #968](https://github.com/TryUniCAD/Kit/pull/968) merged, the [integrated format guide](https://github.com/TryUniCAD/Kit/blob/54ae7e65b1269dc1733e44e66287baf666a80651/Documentation/Tasks/SelectFormat.md) retained the version and direction checks.
+At that revision all 282 links across the 18 pages passed the keyboard and target checks at both widths.
+The scan found no horizontal overflow, violations or incomplete checks. Product and test files matched `22627f3a7a05c3a7911d182b8d7128aa2b62a36e`.
+
 These local renders do not verify GitHub's hosted layout, assistive technology or complete standards conformance.
 The language review used the project [writing rules](../../Standards/WritingRules.md) and [terminology](../../Standards/Terminology.md).
 Complete ASD dictionary and ISO requirement checks remain unavailable.
