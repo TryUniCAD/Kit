@@ -155,7 +155,8 @@ python re/automation/WindowsPairEvidence.py verify \
 ```
 
 Only use the output after a zero exit. The verifier checks the plan, archive hashes, actual process times, two fresh sessions and both controls in each session.
-It checks the sketch targets in the fresh and historical observations.
+It checks the sketch inventories in the fresh and historical observations before and after recompute.
+The recorded points and curve endpoints must agree, each observed constraint and dimension must have a resolved binding, and the parameter name, driving state and expression must match the measured dimension.
 P04 requires 14 boss end-face matches immediately before the sketch and 14 unique boss participants immediately before the cut.
 The supporting face at that stage still includes the material removed by the cut.
 The SOLIDWORKS post-cut area excludes it. Compare each area at its own history stage.

@@ -40,14 +40,7 @@ def CheckFusionLane(ReplayRepo: FilePath, TmpPath: FilePath, CaseName: str) -> N
     Manifest = ParseJson(EncodeJson(BuildManifest(ReplayRepo)))
     Evidence = TmpPath / "Evidence"
     Evidence.mkdir()
-    Fusion = Manifest["evidence"][1]
-    if CaseName.startswith("windows-"):
-        Fusion["lineage_revision"] = Manifest["target_revision"]
-        if CaseName != "windows-verifier":
-            Fusion["verifier_sha256"] = DigestBytes(
-                (ReplayRepo / "re/automation/WindowsPairEvidence.py").read_bytes()
-            ).hexdigest()
-    SetFusionMut(Fusion, Evidence, CaseName)
+    SetFusionMut(Manifest["evidence"][1], ReplayRepo, Evidence, CaseName)
     Payload = EncodeJson(Manifest, sort_keys=True).encode()
     ManifestPath = TmpPath / "Manifest.json"
     _ = ManifestPath.write_bytes(Payload)
@@ -95,7 +88,15 @@ def CheckFusionLane(ReplayRepo: FilePath, TmpPath: FilePath, CaseName: str) -> N
 
 
 # each custody fault must alter only the selected evidence input
-def SetFusionMut(Fusion: dict[str, object], Evidence: FilePath, CaseName: str) -> None:
+def SetFusionMut(
+    Fusion: dict[str, object], RepoRoot: FilePath, Evidence: FilePath, CaseName: str
+) -> None:
+    if CaseName.startswith("windows-"):
+        Fusion["lineage_revision"] = Fusion["source_revision"]
+        if CaseName != "windows-verifier":
+            Fusion["verifier_sha256"] = DigestBytes(
+                (RepoRoot / "re/automation/WindowsPairEvidence.py").read_bytes()
+            ).hexdigest()
     if CaseName in ("normalized", "windows-normalized"):
         Selected = Evidence / "fusion"
         Selected.mkdir()

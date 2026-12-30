@@ -1,5 +1,6 @@
 import argparse
 from hashlib import sha256
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -10,10 +11,11 @@ from Corpus import git
 import PairedCaptureIntake as captures
 from PairedEvidenceManifest import ROOT, directory, read_sealed, MAX_RECORD
 from PairedCaptures import FusionFreshProcess as probe
+from PairedCaptures.FusionBindings import CONSTRAINT_TARGETS, CURVE_POINTS, DIMENSION_TARGETS
 
 sys.path.insert(0, str(ROOT / "re/automation/CaptureTools"))
 from PairedCaptures.FusionRunEvidence import CheckPlan, ReadRecord, VerifyFusionRun
-from PairedCaptures.FusionRunReadbacks import CheckReadback
+from PairedCaptures.FusionRunReadbacks import CountBindings
 from PairedCaptures.WindowsSource import IDENTITY, OPERATOR
 
 
@@ -22,7 +24,9 @@ def original_sources(root, revision, lineage):
     if lineage != contract["source_revision"] or probe.RECIPES != ("P01", "P02", "P03", "P04"):
         raise ValueError("Windows evidence has a different lineage authority")
     read_sealed(
-        CONTRACT, sha256(git(root, "show", f"{revision}:re/automation/CaptureLineage.json")).hexdigest(), 65536
+        CONTRACT,
+        sha256(git(root, "show", f"{revision}:re/automation/CaptureLineage.json")).hexdigest(),
+        65536,
     )
     binding = bind_inputs(root, revision, lineage, contract["input_tree_sha256"])
     snapshot = captures.GitSnapshot(root)
@@ -89,6 +93,8 @@ def operator_plan(snapshot, history):
 
 
 def prepare(folder):
+    if ".." in folder.parts:
+        raise ValueError("Choose a private output without parent traversal")
     parent = directory(folder.parent)
     folder = parent / folder.name
     if folder.is_relative_to(ROOT) or folder.exists() or folder.is_symlink():
@@ -99,7 +105,9 @@ def prepare(folder):
     plan = operator_plan(snapshot, history)
     pins = [*plan["windows"].values(), *plan["pins"].values()]
     for row in plan["existing"].values():
-        pins.extend((row["receipt"], row["measurements"], *row["archives"].values(), *row["variants"].values()))
+        pins.extend(
+            (row["receipt"], row["measurements"], *row["archives"].values(), *row["variants"].values())
+        )
     for pin in pins:
         read_sealed(ROOT / pin["path"], pin["sha256"], MAX_RECORD)
     folder.mkdir(mode=0o700)
@@ -110,6 +118,65 @@ def prepare(folder):
         "operator_sha256": plan["windows"]["operator"]["sha256"],
         "verified_inputs": len(pins),
     }
+
+
+def check_sketch(sketch):
+    bindings = sketch["bindings"]
+    points = bindings["points"]
+    curves = bindings["curves"]
+    count = sketch["point_count"]
+    if type(count) is not int or count < 0 or count > len(points):
+        raise ValueError("Invalid Fusion point count")
+    point_ids = [f"point:{i}" for i in range(count)]
+    if len(points) == len(point_ids) + 1 and points[-1]["is_origin"] is True:
+        point_ids.append("point:origin")
+    if (
+        bindings["schema"] != 1
+        or [row["id"] for row in points] != point_ids
+        or sum(row["is_origin"] is True for row in points) != 1
+        or not curves
+        or len(curves) != len(sketch["curves"])
+    ):
+        raise ValueError("Incomplete Fusion sketch entities")
+    entities = {row["id"]: row for row in points}
+    for index, (curve, measured) in enumerate(zip(curves, sketch["curves"], strict=True)):
+        kind = measured["type"]
+        slots = CURVE_POINTS.get(kind)
+        if (
+            curve["id"] != f"curve:{index}"
+            or measured["index"] != index
+            or curve["type"].rsplit("::", 1)[-1] != kind
+            or not slots
+            or set(curve["points"]) != set(slots)
+        ):
+            raise ValueError("Fusion sketch curve inventory differs")
+        for slot in slots:
+            target = curve["points"][slot]
+            (point,) = target["entity_ids"]
+            location = measured[slot.removesuffix("SketchPoint") + "_world_mm"]
+            if (
+                target["status"] != "resolved"
+                or point not in entities
+                or not point.startswith("point:")
+                or len(location) != 3
+                or not math.dist(entities[point]["world_mm"], location) <= 1e-6
+            ):
+                raise ValueError("Fusion curve endpoint differs from its measured sketch point")
+        entities[curve["id"]] = curve
+    for role, targets in (("constraint", CONSTRAINT_TARGETS), ("dimension", DIMENSION_TARGETS)):
+        measured = sketch[role + "s"]
+        if not measured or CountBindings(bindings, role, targets, entities) != (len(measured), 0):
+            raise ValueError("Incomplete Fusion " + role + " bindings")
+        for item, observed in zip(bindings[role + "s"], measured, strict=True):
+            if item["type"].rsplit("::", 1)[-1] != observed["type"]:
+                raise ValueError("Fusion binding type differs from its measurement")
+            for entry in item["targets"].values():
+                if entities[entry["entity_ids"][0]]["type"] != entry["type"]:
+                    raise ValueError("Fusion binding target type differs")
+            if role == "dimension" and any(
+                item[key] != observed[key] for key in ("parameter", "driving", "expression")
+            ):
+                raise ValueError("Fusion dimension binding differs from its parameter")
 
 
 def verify(root, folder, seal, source, lineage):
@@ -126,7 +193,11 @@ def verify(root, folder, seal, source, lineage):
         report, digest = ReadRecord(folder, f"phase-{phase}/measurements.json")
         process = report["process"]
         match = re.fullmatch(r"windows:([1-9][0-9]{0,19})", process["started"])
-        if not match or report["windows"] != windows or digest != result[f"phase_{phase}_measurements_sha256"]:
+        if (
+            not match
+            or report["windows"] != windows
+            or digest != result[f"phase_{phase}_measurements_sha256"]
+        ):
             raise ValueError("Missing or changed Windows process evidence")
         ticks = int(match[1]) - 116444736000000000
         if (
@@ -137,15 +208,28 @@ def verify(root, folder, seal, source, lineage):
         ):
             raise ValueError("Fusion process times disagree with the observed Windows restart")
         previous_end = report["ended_unix_seconds"]
-        for row in report["captures"].values():
-            fresh = [row] if phase == "a" else [row["fresh_reopen_a"], row["repeat_readback_b"]]
-            if any(CheckReadback(reading, IsBaseline=True)["unresolved_bindings"] for reading in fresh):
-                raise ValueError("Fresh Fusion sketch bindings remain unresolved")
+        for recipe, row in report["captures"].items():
+            readings = (
+                [row]
+                if phase == "a"
+                else [
+                    row["fresh_reopen_a"],
+                    row["repeat_readback_b"],
+                    row["existing_readback_a"],
+                    row["existing_readback_b"],
+                    *row["existing_variant_readbacks"].values(),
+                ]
+            )
+            for reading in readings:
+                for stage in ("before_recompute", "after_recompute"):
+                    sketches = reading[stage]["sketches"]
+                    if len(sketches) != (2 if recipe == "P04" else 1):
+                        raise ValueError("Fusion sketch count differs from the authoring history")
+                    for sketch in sketches:
+                        check_sketch(sketch)
     cut = result["recipes"]["P04"]
     if cut["verified_support_faces"] != 14 or cut["verified_cut_participants"] != 14:
         raise ValueError("P04 requires every before-sketch face and pre-cut participant")
-    if any(row["historical_unresolved_bindings"] for row in result["recipes"].values()):
-        raise ValueError("Fusion sketch bindings remain unresolved")
     return history, {**result, "windows": windows, "historical_lineage": history["historical_lineage"]}
 
 

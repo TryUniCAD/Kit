@@ -293,6 +293,8 @@ def checked_source(entry):
             "re/automation/PairedCaptures/FusionBindings.py",
             "re/automation/Corpus.py",
             "re/automation/OutputFiles.py",
+            "re/automation/WindowsOutputFiles.py",
+            "re/automation/ApplicationWorkers/WindowsRecords.py",
         ):
             original = source_bytes(entry["verifier_revision"], dependency)
             read_sealed(ROOT / dependency, hashlib.sha256(original).hexdigest(), MAX_RECORD)
