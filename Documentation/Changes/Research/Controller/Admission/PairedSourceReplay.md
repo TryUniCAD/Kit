@@ -110,7 +110,7 @@ This confirms SOLIDWORKS source selection on this single-body roster. Multiple-b
 
 The first operator attempt used a capacity-one A03 lease. It started a fresh Fusion process on 2026-12-30 at 19:11:03 UTC.
 The plan at `207bb542e8` included 43 inputs. Its SHA-256 was `f4d7bd0ea63ea854a61a70ba5566de07e43f207f4846b47bcc8600309c555780` on both hosts.
-A [hidden sign-in window](../../../../Gotchas/Research/Workers/Verification/FusionTransportCompletion.md) held the process until the application deadline. No control measurement arrived.
+A [hidden sign-in window](../../../../Gotchas/Research/Workers/Verification/Fusion/FusionTransportCompletion.md) held the process until the application deadline. No control measurement arrived.
 The controller recorded `waiting_application` under receipt `ce86b7fdf14133a7a4787c263a923dadb6b92b600bb92eca7d38f14e6bd67320`.
 The failed service response had SHA-256 `75a8a4a8c6a636518f69cd2897b0714e33d8b6d31d9d765cd5fe1d458c2a4e63`. Retain that attempt separately.
 

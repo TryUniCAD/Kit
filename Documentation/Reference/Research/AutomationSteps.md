@@ -2188,6 +2188,7 @@ measurement for every saved variation.
 
 The status is active as of 2026-12-30. jdharcourt owns recovery and replay of the original evidence on `feat/b02-paired-evidence-20261230-7b58bd94`.
 OpenAI runs T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505373) records the handoff.
+[PR #971](https://github.com/TryUniCAD/Kit/pull/971) opened at `a45d7c04e0214271fdd8542b864ec606a933b37b` against `1bc10a1d1659dae3dc9984f2225153db6ee291ca`.
 Check all eleven cuts against both saved rosters. Verify independent native observations for P01–P04 against their original seals.
 Keep private inputs outside Git. A new measurement needs an exclusive application lease on the operator's Windows host and a separate receipt.
 The [reserved revision](../../Changes/Research/Controller/SupplementalEvidenceBaseline.md) governs subsequent rule evaluation. Keep P05 unseen.

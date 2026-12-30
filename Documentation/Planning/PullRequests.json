@@ -6129,9 +6129,24 @@
       "observedOn": "2026-12-30",
       "updatedAt": "2026-12-30T19:58:12Z",
       "observedAt": "2026-12-30T20:01:13Z"
+    },
+    {
+      "number": 971,
+      "title": "feat(research): verify paired cut support and seal separate Windows Fusion evidence",
+      "url": "https://github.com/TryUniCAD/Kit/pull/971",
+      "author": "jdharcourt",
+      "headBranch": "feat/b02-paired-evidence-20261230-7b58bd94",
+      "headSha": "a45d7c04e0214271fdd8542b864ec606a933b37b",
+      "baseBranch": "main",
+      "baseSha": "1bc10a1d1659dae3dc9984f2225153db6ee291ca",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-30",
+      "updatedAt": "2026-12-30T20:02:56Z",
+      "observedAt": "2026-12-30T20:03:31Z"
     }
   ],
-  "ObservedAt": "2026-12-30T20:01:14Z",
+  "ObservedAt": "2026-12-30T20:03:31Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6143,7 +6158,7 @@
     911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925,
     926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941,
     942, 944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966,
-    967, 970
+    967, 970, 971
   ],
   "CurrentMainRevision": "1bc10a1d1659dae3dc9984f2225153db6ee291ca",
   "IntegrationBase": "1bc10a1d1659dae3dc9984f2225153db6ee291ca",
