@@ -858,6 +858,12 @@ class Supervisor:
         if controller_capacity:
             self.capacity.sample_controller(self.adapter, self.running)
         for pool, settings in sorted(self.config["pools"].items()):
+            if pool == "authoring-solidworks" and self.catalogue_pause_path is not None:
+                from Operations.CaptureGuard.CaptureAdmission import Admission
+
+                if Admission(self.catalogue_pause_path.parent) not in ("unmanaged", "capture"):
+                    self.capacity.block(pool, "capture_boundary")
+                    continue
             if pool in paused:
                 self.controller_refusals.discard(pool)
                 self.capacity.block(pool, "paused")
@@ -1158,7 +1164,10 @@ class Supervisor:
             if self.catalogue_authoring and not catalogue_paused:
                 from InferenceGrid.Authoring.NativePending import HasNativeWork
 
-                native_pending = native_pending or HasNativeWork(self.adapter.store)
+                from Operations.CaptureGuard.CaptureAdmission import Admission
+
+                admission = Admission(self.catalogue_pause_path.parent) if self.catalogue_pause_path is not None else "unmanaged"
+                native_pending = native_pending or (admission != "superseded" and HasNativeWork(self.adapter.store))
             if (
                 (not catalogue_paused and self.fill(paused))
                 or self.running
