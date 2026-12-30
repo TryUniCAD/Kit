@@ -870,6 +870,7 @@ B10 remains available for other CLI work. Existing catalogue owners, PR #121 and
 ## B10-GeneratedPartJson
 
 Stephen316 owns this task on `codex/prove-parametric-conversion`, stacked on `codex/solidworks-part-writer-2` ([PR #975](https://github.com/TryUniCAD/Kit/pull/975)).
+Delivery: [PR #976](https://github.com/TryUniCAD/Kit/pull/976).
 Scope: SLDPRT to Kit JSON and back for the part families that Kit generates. It extends [B10-MeasuredPartJson](#b10-measuredpartjson) to more families and to all their driving dimensions.
 Dependencies: B10-MeasuredPartJson for the route and A12d-SharedPartFeatures for the writers.
 No native resource is claimed. All checks are offline.
