@@ -1948,3 +1948,260 @@ Shared-suite execution, current-head CI and configured approval remain pending; 
 
 The decode scope completed, but automatic native verification refused a fresh control while another SOLIDWORKS session was open.
 The existing session was preserved; native acceptance remains unestablished.
+
+## DecoderOptimisations bounded upstream port
+
+The [#612 queue candidate](https://github.com/TryUniCAD/Kit/actions/runs/52613639410/job/162810776780) failed the existing `A08b-ParallelDecoder` process check on 2026-12-29.
+For this delivery only, jdharcourt coordinates the offline repair through T3 Code Codex `mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e`.
+The repair uses `fix/pr612-parallel-decoder-20261229-f0aeee` to update `codex/consolidate-reader-research`.
+Stephen316 retains the original research scopes.
+The repair depends on the existing supervisor and controller. It needs no native host.
+The [repair](https://github.com/TryUniCAD/Kit/commit/49733a4f697c0973b2bf5abef95557343f1b6c53) passed 12 offline process checks, including positive cross-process SDK overlap with matching serial hashes and clean receipts.
+The [startup experiment](../../Changes/Research/Supervisor/DecoderOperations/ParallelRescanStartup.md) records both the failure and the repaired execution.
+The [documented repair](https://github.com/TryUniCAD/Kit/commit/afeaa7c1cb73cb4487d724ec1c0bb20a7d89a603) passed 27 process and planning checks without reuse. All four SDK pairs overlapped and all eight serial hashes matched.
+The integration base is [the accepted #951 revision](https://github.com/TryUniCAD/Kit/commit/94d88da8335b1183b82334c01ce1ef45e070ba42). Its [queue run](https://github.com/TryUniCAD/Kit/actions/runs/52622042615) passed.
+The [installed first-use check](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) is complete for the local wheel and Kit JSON readback. The B11 parent still requires representative-user, narrow-view and accessibility evaluations.
+The [review of the integrated delivery](https://github.com/TryUniCAD/Kit/pull/612#pullrequestreview-6552294666) questioned the SOLIDWORKS timestamp word order.
+The [replay](../../Changes/Research/Readers/Decoding/SolidworksFeatureTimes.md) at [`26b06a32c`](https://github.com/TryUniCAD/Kit/commit/26b06a32c87c836cd14bbf3067206bdb803590bb) checked both orders on 25 discovery archives.
+The timeline, discovery census, advice poll and parallel process checks passed. All four SDK pairs overlapped and all eight serial hashes matched.
+The [scoped review](https://github.com/TryUniCAD/Kit/pull/612#pullrequestreview-6552484526) approved excerpts from 69 of 277 files at [`c7b460520d`](https://github.com/TryUniCAD/Kit/commit/c7b460520d71902959faee15557788ec5b6db850). All 92 PR checks passed.
+All 10 queue workflows passed on [`ef7614c84c`](https://github.com/TryUniCAD/Kit/commit/ef7614c84c901d04f6be8d4314deadd217ae04fc), including the [parallel process check](https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162870993605) and [timestamp replay](https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162870993522).
+
+Delivery: [PR #612](https://github.com/TryUniCAD/Kit/pull/612). Original [PR #537](https://github.com/TryUniCAD/Kit/pull/537), implementation `72b1ec4` based on upstream `218701b09`, is closed unmerged as superseded; its exact tip and historical evidence are retained. The [queue accepted](https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162878702213) the same file tree as the reviewed revision.
+
+Task `DecoderOptimisations` is complete for the offline port, owned by Stephen316 through T3 Code Codex `/root` on `codex/decoding-optimisations`.
+Scope: offline experiment selection, exact formula search, dependency priorities, graph alignment, dependency-preserving reduction, stage caching and shared Fusion ownership indexes.
+The user requested one scoped PR against main, overriding the inherited programme PR placement for this delivery only.
+Dependencies are the current upstream reader and the standard-library research commands; no native host is claimed.
+The upstream port passed 58 distinct public process and SDK checks at `72b1ec4`.
+See the [change entry](../../Changes/Research/Readers/Decoding/DecodingOptimisations.md).
+The broader automation and native qualification parents remain unfinished.
+The original synchronization attempt lacked project access. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505589) now records the bounded task as Done with Stephen316 retained as assignee.
+
+## A08c-CircleDiameterPrecision
+
+Status is checking. Stephen316 / Codex owns the checked standalone circle
+diameter reconciliation on `codex/circle-diameter-native-scale`. Project item
+`PVTI_lADOFJcHKs4BtfoKzhSCYrI`. GitHub accepted the In Progress field update.
+Delivery [PR #617](https://github.com/TryUniCAD/Kit/pull/617).
+The task depends on the existing typed standalone circle layout and retained
+independent measurement receipts. Exit requires deterministic public reader
+replay matching the original edited and held-out diameter and radius, with a
+conflicting presentation value refusing that projection. The production
+decoder and native qualification remain open beyond this scoped rule.
+
+## A08c-RectangleDistance
+
+Status is checking. Stephen316 / Codex owns the exact SOLIDWORKS rectangle
+scalar projection on `codex/solidworks-rectangle-distance`, project item
+`PVTI_lADOFJcHKs4BtfoKzhSCpvQ` (In Progress). Scope is
+retained width and height in ordinary version-19000 parts. Dependency is
+the existing typed rectangle sketch reader and retained native measurements.
+Delivery [PR #618](https://github.com/TryUniCAD/Kit/pull/618). Exit requires exact public values and owned provenance
+on independently reopened archives, with contradictory scalar refusal.
+The [bounded SDK result](../../Changes/Solidworks/Inspection/Model/SolidworksRectangleScalarPrecision.md)
+records the measurement and integration evidence. Full feature acceptance remains open.
+
+## A08c-CircleKeywordTimeline
+
+Status is active. Stephen316 / Codex owns the P02 timeline projection in
+`codex/circle-keyword-timeline`. Project item `PVTI_lADOFJcHKs4BtfoKzhSDkMA`
+was verified In Progress. Delivery [PR #623](https://github.com/TryUniCAD/Kit/pull/623). The child depends on
+[PR #617](https://github.com/TryUniCAD/Kit/pull/617) and the typed configuration
+and resolved-history readers. Exit requires matching the roster and order
+of retained native P02 reopens while preserving the original keyword entry.
+Opaque payloads and native translation qualification remain open.
+
+## A08c-BossNativeScene
+
+Stephen316 / Codex owns `codex/boss-native-scene` for the
+[single rectangle boss scene](../../Changes/Research/Readers/SolidWorks/Circle/RectangleBossScene.md).
+Project item `PVTI_lADOFJcHKs4BtfoKzhMcXjw` remains In Progress.
+Delivery [#633](https://github.com/TryUniCAD/Kit/pull/633) depends on [#623](https://github.com/TryUniCAD/Kit/pull/623).
+Exit requires the complete native P03 roster and order on retained reopens.
+Dimension precision depends separately on [#618](https://github.com/TryUniCAD/Kit/pull/618).
+
+## A08c-HoleInchOwnership
+
+Status is active. Stephen316 / Codex owns `codex/hole-inch-owner`.
+Project item `PVTI_lADOFJcHKs4BtfoKzhSDrCY` was verified In Progress. Delivery [PR #625](https://github.com/TryUniCAD/Kit/pull/625).
+The task depends on sealed Run07 simple-hole checkpoints and saved geometry
+dimension records. Exit requires exact typed native depth and diameter with
+independent reopens, edits, inch display variants and corrupted controls.
+Whole-feature and portable qualification remain open.
+
+## A08b-EvidenceRefill
+
+Status is checking. Stephen316 / Codex owns the bounded SOLIDWORKS refill selector on
+`codex/catalogue-evidence-refill`, project item `PVTI_lADOFJcHKs4BtfoKzhSB0zk`
+(In Progress). Delivery [PR #616](https://github.com/TryUniCAD/Kit/pull/616). Dependencies are the pinned catalogue,
+existing controller, retained case identities and owner-controlled native host.
+Exit requires reproducible admission of unseen bounded cases, exclusion of
+repeated native rejection without successful counterevidence, and exhaustion
+without padding or relaunch. Reader semantics and native qualification remain
+separate open requirements.
+
+Use the [bounded selector and offline check](../../Changes/Research/Supervisor/Catalogue/Scheduling/EvidenceRefill.md)
+for this guard. Job totals cannot authorize another case after the recipe grid is exhausted.
+
+## A08b-RetainedFirst
+
+Status is active. Stephen316 / Codex owns replay and automatic capture admission
+on `codex/retained-first`, project item `PVTI_lADOFJcHKs4BtfoKzhSDbbY`
+verified In Progress. Delivery [PR #624](https://github.com/TryUniCAD/Kit/pull/624). Builds on [PR #616](https://github.com/TryUniCAD/Kit/pull/616)
+and requires original controller receipts and sealed plans. Exit requires
+coverage of all available retained families, changed-input refusal and
+a demonstrated stop before the next unstarted repeat cohort. Existing
+supervisors keep ownership of launched work. The
+[retained replay guide](../../Changes/Research/Supervisor/Catalogue/Scheduling/RetainedFirst.md)
+describes the separate investigation and qualification steps.
+
+Stephen316 / Codex owns the [default retained cycle](../../Changes/Research/Supervisor/Catalogue/Scheduling/DefaultRetainedCycle.md)
+on `codex/default-retained-cycle` under the same In Progress item. It depends
+on #636 and the strict #632 verifier. Exit requires resuming without repeats
+and measured readback under the existing capture holds. Qualification remains open.
+
+Stephen316 / Codex owns A08b-OperationFields on `codex/closed-research-cycle`
+under this same In Progress item. Depends on #639, the #630 native owner
+and the isolated integrated reader. Across 318 retained two-direction revolve
+cases only height varied at baseline. The existing edits vary one angle at
+a time. Freeze the dimension order before testing a new crossed pair where
+the second angle exceeds the first. This distinguishes positional binding
+from magnitude order. Admit at most one fresh case, stop after one result
+or refusal and keep all other capture holds. Exit requires independent
+agreement with the reopened operation on disjoint cases and a refused
+swapped mapping. No native conversion qualification is implied.
+
+The square-profile crossed-angle attempt stopped during baseline authoring
+because a profile binding was not driving. Its owner exited before any save.
+A single revised challenge reuses a retained, independently reopened non-square
+profile height and changes both angles. It tests the same positional mapping
+with the accidental equal-length constraint removed. Preserve the refusal,
+do not repeat either request and stop after this separate comparison.
+
+## A08b-AutonomousResearch
+
+Stephen316 / Codex owns `codex/autonomous-research` on In Progress item
+`PVTI_lADOFJcHKs4BtfoKzhSDbbY`. It extends #640 and the #630 native owner.
+The 314 midplane revolve cases vary height at a 90 degree baseline. Their
+single-angle edits do not distinguish full precision from two-decimal
+display recovery on a different starting angle. Test a non-square profile
+at 73.1234 degrees. Only after a confirmed gain, test the two-direction
+mapping beyond the 318 retained cases and the earlier crossed profile.
+Use distinct angles that round to the same display to falsify label-only
+binding. Stop each discriminator after one attempt. A refusal cannot fund
+another capture. Keep Run37 holds, admission receipts and prior failures.
+Exit requires independent comparisons, unseen-case rule validation and an
+unchanged-input stop. Research projections alone cannot qualify conversion.
+
+[Supervised research](../../Changes/Research/Supervisor/Catalogue/Scheduling/AutonomousResearch.md)
+verified both challenges across 15 saves. Re-entry made zero captures.
+Move and scale projections matched 268 independent files. Draft repair
+uses the withdrawn case and all retained controls. Production remains open.
+
+## A08b-AdaptiveControls
+
+Stephen316 / Codex owns `codex/adaptive-controls` on In Progress item
+`PVTI_lADOFJcHKs4BtfoKzhSDbbY` after #641. Retain all Run37 holds.
+Investigate lost offset-start precision and learn the circular sketch
+driver from reopened simple holes. The 314 and 318 retained revolve cases,
+crossed controls and both fractional challenges leave the major arc
+indistinguishable from a folded minor arc. Generate one greater-than-pi
+test per untested direction from the verified fractional controls.
+Require the reopened angle and its owned read to agree. Stop on refusal
+or after all three fields, with no second attempt per control. Exit needs
+independent measurements and unchanged-input suppression.
+
+[Adaptive controls](../../Changes/Research/Supervisor/Catalogue/Scheduling/AdaptiveControls.md)
+passed 23 new native saves, 80 non-training hole reads and 580 offset-start
+file checks. Default startup preserved the capture claims. P01 through P04
+remain under measurement. Mirror and up-to target identity remain open.
+
+## A08b-AutoResolve
+
+Stephen316 / Codex owns `codex/auto-resolve` on In Progress item
+`PVTI_lADOFJcHKs4BtfoKzhSDbbY` after #642. Resolve withdrawn dimensions,
+infer operation switches, and recheck candidates against independent files.
+The earlier major-arc and display controls leave both revolve directions
+numerically distinct. Inspect retained baselines and edits first. Only if
+they lack an exactly equal pair and the previous gain revalidates, admit
+one equal pair and edit each direction independently. Require two distinct
+owned offsets, native values and rejection of swapped bindings. Stop on
+any refusal, prior admission or verified outcome. Retain all other holds.
+Exit requires independent holdouts, automatic withdrawal on contradiction,
+and an unchanged-input stop. Production qualification stays separate.
+
+### A08b-AutoResolve evidence
+
+[Automatic resolution](../../Changes/Research/Supervisor/Catalogue/Scheduling/AutomaticResolution.md)
+ran on `cdbd03e0d`. Both dimension holds cleared. Eight equal-angle
+saves and 24 previous controls passed. The second launch kept six claims.
+Tangent propagation and offset reversal still require discriminating
+evidence. Recipe coverage, native qualification and production deployment
+remain open. Delivery branch is `codex/auto-resolve` above #642.
+
+### SW-AUTO-PIPELINE
+
+Codex owns unattended recipe selection, capture refill, inference and
+independent qualification on top of [#643](https://github.com/TryUniCAD/Kit/pull/643).
+[Recipe discovery](https://github.com/TryUniCAD/Kit/pull/644) supplies executable
+cases for supported builders. Branch `codex/sw-auto-integration` adds
+[challenge readback](../../Changes/Research/Supervisor/Catalogue/Scheduling/ChallengeReadback.md).
+Keep this work in progress until fresh independent cases pass the pinned
+readers and all remaining unsupported scopes have executable coverage.
+
+[Retained registry reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/RetainedRegistryReads.md)
+apply the registered rules across retained saves under SW-AUTO-PIPELINE.
+A projection is an individual field comparison. Complete semantic coverage
+and independent qualification remain open.
+
+[Retained operation reads](../../Changes/Research/Supervisor/Catalogue/Scheduling/RetainedOperationReads.md)
+include active field plans and fillet and draft repairs. Check the unsupported
+recipe list alongside the held results before using any count.
+
+### A08b-SwitchChallengeAuthoring
+
+Stephen316 / Codex owns [PR #647](https://github.com/TryUniCAD/Kit/pull/647)
+on `codex/sw-auto-refill`, stacked on #643,
+under the same In Progress item `PVTI_lADOFJcHKs4BtfoKzhSDbbY`.
+Scope: expose the existing typed fillet tangent variant and independent signed
+offset/direction controls through ProgressCapture, with offline process planning.
+Dependencies: #643, reviewed recipe builders, pinned source and the existing owner guards.
+No native resource is claimed. Native calls and supervisor changes are excluded.
+Exit: real preparation processes preserve independent controls and reject unsupported
+requests; current-head CI and configured review remain delivery gates.
+Native switch evidence, decoder promotion and production acceptance remain open.
+The [source-bound offline receipt](../../../re/automation/Acceptance/SwitchChallenge/Offline.json)
+records 16 passing process checks on Python 3.14.6: six switch cases and ten refusals.
+The pre-existing EvidenceRefill.py edit remains outside this delivery.
+
+[SW-AUTO-PIPELINE tangent readback](../../Changes/Research/Supervisor/Catalogue/Scheduling/TangentSwitchReadback.md)
+combines #646 and #647 with the retained comparison stack through #649.
+Offset reversal remains held by the Run37 scope restriction. Do not treat
+that restriction as a successful comparison.
+
+[Registered tangent readback](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegisteredTangentReadback.md)
+extends SW-AUTO-PIPELINE after #651. Use the independent native operation
+measurement for every saved variation.
+
+## A02d-PairedCutAdmission
+
+The status is checking as of 2026-12-28. This B02 child belongs to jdharcourt on `feat/paired-evidence-admission-20261228-d8feb8` in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
+OpenAI runs T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d (gpt-6.3-astra high). The offline check reserves no CAD session.
+The [sealed cut preflight](https://github.com/TryUniCAD/Kit/blob/4ace13ff688750e6d1043a3b2f04e6fb1470de09/Documentation/Changes/Research/Controller/Admission/SealedCutReadback.md#a02d-pairedcutadmission) checks eleven variants against both P04 archive rosters.
+At `4ace13ff688750e6d1043a3b2f04e6fb1470de09`, the specification and both archive trees matched `89c25945f5833ad9c3a1c6c683df510b5702dd54`. PR checks passed. [PR #943 merged](https://github.com/TryUniCAD/Kit/commit/041b73c9cd25b5c501789b8cff430aeb8cb02e63) after a later candidate passed. The [candidate report](https://github.com/TryUniCAD/Kit/actions/runs/52360068556) for `782fc546513ffd4e07b43c49bc006e0492d736d0` recorded 38 passing manifest cases, including all eight P04 cases. Other jobs failed on that candidate.
+The positive replay needs the original operator receipt, plan and measurements. Reject substitutions and retain legacy handoffs. A02d still requires independent admission of both sources and a frozen rule set. Zero pairs qualify and P05 stays unused.
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505373) is blocked pending the original operator evidence. The register keeps this check open.
+
+## A14b-PinnedAssemblyReplay
+
+The bounded replay repair is complete as of 2026-12-28. This A14b repair belongs to jdharcourt on `feat/paired-evidence-admission-20261228-d8feb8` in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
+OpenAI runs T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d (gpt-6.3-astra high).
+The [first](https://github.com/TryUniCAD/Kit/actions/runs/52361534769/job/161954625093) and [second](https://github.com/TryUniCAD/Kit/actions/runs/52363813156/job/161962389563) Windows candidates exceeded the 300-second process limit for the pinned V8 assembly.
+The [repaired reader](https://github.com/TryUniCAD/Kit/blob/f188534c69108a1963d486467f70daad2a55cdba/Documentation/Changes/Research/Readers/Assembly/PinnedAssemblyReplay.md#verification) reproduced three neutral documents byte for byte at `712d63f394b77503e1658527c04c415d0ea8a284`.
+Only code identity and fingerprint fields changed in the receipts. A second run reproduced all six files exactly.
+The engine retained 61 linked documents and 772 mates. The two macOS reads took 123.79 and 123.22 seconds.
+After integration with main, 19 CLI, assembly, serialization and Fusion cases passed at `c056b4fbb49cc1937dc58394dc1f69fab2a124e9`.
+The [Windows job](https://github.com/TryUniCAD/Kit/actions/runs/52374639482/job/161999539740) passed `CheckNestedLink` in 217.79 seconds under the unchanged 300-second limit.
+The [merged revision](https://github.com/TryUniCAD/Kit/commit/041b73c9cd25b5c501789b8cff430aeb8cb02e63) verified 61 linked documents and 772 mates. Assembly writing and native conversion acceptance remain open.
+This offline repair reserves no CAD session and adds no assembly semantics. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505484) records completion of this offline check only.

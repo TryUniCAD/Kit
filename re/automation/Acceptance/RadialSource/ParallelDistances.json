@@ -1,0 +1,35 @@
+{
+  "implementation": "3e758ba0c7e9566dbda19316939baf987a37e8a0",
+  "supervisor": "00975af0503833d031d0c862b0c08e8961f0d222",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "baseline": "aaf0406eb5cee9a3647ae2f1cafdbba0c4e6eaff",
+  "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ESCAPE.SLDPRT",
+  "paired_hashes": {
+    "document.json": "51873e4caf727d921d609b10b8a0029047ede1c2662e3d70dc497cb6e6cd3b65",
+    "receipt.json": "8a01d7322d35cf693ccc5342d77a10882aedc01e0bf32b1e17b5d8231c75d109"
+  },
+  "line_objects": [
+    1,
+    2
+  ],
+  "distance_mm": 15,
+  "unresolved": 372,
+  "exit": 3,
+  "sketch_replay": {
+    "parts": 58,
+    "constraints": 3214,
+    "added": 37,
+    "corrected": 2,
+    "cleared": 6,
+    "other_sketch_changes": 0
+  },
+  "challenges": [
+    "changed value",
+    "nonparallel target",
+    "duplicate slot",
+    "line code",
+    "class declaration",
+    "reversed order preserved"
+  ],
+  "native_acceptance": "not_established"
+}

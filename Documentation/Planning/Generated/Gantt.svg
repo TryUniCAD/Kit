@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4554" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 5200" role="img" aria-labelledby="title desc">
 <title id="title">Kit scope and status</title>
 <desc id="desc">Calendar Gantt of explicitly supplied windows; undated work has no duration assumption. Current open deliveries and detailed scopes are available in the scheduling board.</desc>
-<rect width="1200" height="4554" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
+<rect width="1200" height="5200" fill="#faf9f6"/><g font-family="sans-serif" font-size="12" fill="#262522">
 <text x="16" y="26" font-size="18">Repository scope and status</text>
 <text x="16" y="48">Only explicit windows are dated · source prerequisites still bind · no assumed duration or delivery commitment</text>
 <text x="16" y="104">B01 · Supported version, feature and route matrix</text>
@@ -23,9 +23,9 @@
 <text x="16" y="376">B09 · Remaining CAD family adapters</text>
 <text x="610" y="376" fill="#615c54">planned · no date asserted</text>
 <text x="16" y="410">B10 · CLI workflow and error usability</text>
-<text x="610" y="410" fill="#615c54">available · no date asserted</text>
+<text x="610" y="410" fill="#615c54">active · no date asserted</text>
 <text x="16" y="444">B11 · Documentation accuracy, accessibility and evaluation</text>
-<text x="610" y="444" fill="#615c54">available · no date asserted</text>
+<text x="610" y="444" fill="#615c54">active · no date asserted</text>
 <text x="16" y="478">B12 · Directional conversion acceptance matrix</text>
 <text x="610" y="478" fill="#615c54">planned · no date asserted</text>
 <text x="16" y="512">B13 · Unattended research and operating evidence</text>
@@ -266,4 +266,42 @@
 <text x="610" y="4490" fill="#615c54">checking · no date asserted</text>
 <text x="16" y="4524">ReviewerTenSlots · Prepare ten independent reviewer slots and verify assessment</text>
 <text x="610" y="4524" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4558">CadCampaignCompletion20261205 · CAD decoding</text>
+<text x="610" y="4558" fill="#615c54">active · no date asserted</text>
+<text x="16" y="4592">CadCampaignCaptureDelivery · Capture</text>
+<text x="610" y="4592" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="4626">CadCircularPatternStrict20261205 · Fusion circular pattern</text>
+<text x="610" y="4626" fill="#615c54">active · no date asserted</text>
+<text x="16" y="4660">CadOffsetFaceStrict20261205 · Fusion top-face offset</text>
+<text x="610" y="4660" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4694">CadHoleStrict20261205 · Fusion blind hole</text>
+<text x="610" y="4694" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4728">ReadmeProgressRefresh · Report measured reader progress and reconcile recent pr</text>
+<text x="610" y="4728" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="4762">B11-FirstUseVerification · Verify first use of the installed Kit package</text>
+<text x="610" y="4762" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="4796">A08c-CutEmptyProps · Check empty property owners on centered cuts</text>
+<text x="610" y="4796" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4830">B04-SW2026-SKETCH-PROPS · Qualify absent cut list property ownership</text>
+<text x="610" y="4830" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4864">A08c-CircleDiameterPrecision · Restore standalone circle diameter precision</text>
+<text x="610" y="4864" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4898">DecoderOptimisations · Offline decoding optimisations and shared Fusion indexes</text>
+<text x="610" y="4898" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="4932">B04-SW2026-PARTPROPS-EMPTY · Qualify empty advanced part property owners</text>
+<text x="610" y="4932" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="4966">A08c-FinishExtentOwnership · Decode owned SOLIDWORKS finish dimensions</text>
+<text x="610" y="4966" fill="#615c54">active · no date asserted</text>
+<text x="16" y="5000">B10-CliRecovery · Recover from blocked CLI conversion destinations</text>
+<text x="610" y="5000" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="5034">B01-FormatVerification · Check installed format reports against public discover</text>
+<text x="610" y="5034" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="5068">B08-FusionActExtent · Fusion ACT typed and retained byte extents</text>
+<text x="610" y="5068" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="5102">CadMirrorStrict20261205 · Fusion body mirror</text>
+<text x="610" y="5102" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="5136">A02d-PairedCutAdmission · Sealed P04 cut readback</text>
+<text x="610" y="5136" fill="#615c54">checking · no date asserted</text>
+<text x="16" y="5170">A14b-PinnedAssemblyReplay · Keep pinned assembly replay within the Windows proc</text>
+<text x="610" y="5170" fill="#615c54">complete · no date asserted</text>
 </g></svg>
