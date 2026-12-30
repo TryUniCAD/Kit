@@ -20,6 +20,7 @@ from tempfile import TemporaryDirectory, TemporaryFile
 from CodecPromotion.Candidate import propose, replacements
 from CodecPromotion.Contract import relative, validate, verify_file
 from CodecPromotion.Evidence import evidence
+from CodecPromotion.MeasuredPart import requires_measurement
 from CodecPromotion.Qualification import observe
 from InferenceInputs import parse_metadata, read_file
 
@@ -78,13 +79,20 @@ def CheckCodecCases() -> None:
 def produce(args):
     if os.path.lexists(args.output):
         raise ValueError("output path already exists")
-    spec = parse_metadata(read_file(args.request, 128 * 1024))
+    request_bytes = read_file(args.request, 128 * 1024)
+    spec = parse_metadata(request_bytes)
     if set(spec) != {"name", "base", "scope", "reference", "rule", "modules", "contract"} or not re.fullmatch("[A-Z][A-Za-z]{3,18}", spec["name"]):
         raise ValueError("invalid codec request or patch name")
     if not isinstance(spec["rule"], str) or not 1 <= len(spec["rule"].strip()) <= 3200:
         raise ValueError("supply a bounded independently documented format rule")
     if not re.fullmatch("sha256:[0-9a-f]{64}", args.image):
         raise ValueError("pin a locally installed qualification image by image ID")
+    replay = getattr(args, "replay_writer_contract", False)
+    candidate_bytes = None
+    if replay:
+        if args.candidate is None:
+            raise ValueError("writer contract replay requires an explicit --candidate")
+        candidate_bytes = read_file(args.candidate, 512 * 1024)
     base = revision()
     if base != spec["base"]:
         raise ValueError("request base differs from the research checkout")
@@ -103,6 +111,8 @@ def produce(args):
         finding = {**finding, "round_trip_failure": failure}
     contract = spec["contract"]
     validate(contract, sources)
+    if replay and not requires_measurement(contract):
+        raise ValueError("writer contract replay requires a measured public SOLIDWORKS part contract")
     modules = spec["modules"]
     if not isinstance(modules, list) or not 1 <= len(modules) <= 12 or len(set(modules)) != len(modules):
         raise ValueError("select one to twelve distinct codec modules")
@@ -132,10 +142,13 @@ def produce(args):
         before = [observe(tree, sample, contract, case, args.image, reference) for sample, case in inputs[:len(contract["cases"])]]
         if all(before):
             raise ValueError("existing codec already passes every independent case")
-        candidate = replacements(
-            parse_metadata(read_file(args.candidate, 512 * 1024)) if args.candidate else propose(finding, spec["rule"], originals),
-            originals,
-        )
+        if args.candidate is not None:
+            if candidate_bytes is None:
+                candidate_bytes = read_file(args.candidate, 512 * 1024)
+            supplied = parse_metadata(candidate_bytes)
+        else:
+            supplied = propose(finding, spec["rule"], originals)
+        candidate = replacements(supplied, originals)
         git(tree, "init", "-q")
         existing = [p for p in modules if (tree / p).is_file()]
         if existing:
@@ -158,9 +171,10 @@ def produce(args):
         (work / "index.git").rename(tree / ".git")
         name = spec["name"]
         category = "Readers" if contract["mode"] == "reader" else "Writers"
+        contract_path = f"re/automation/CodecPromotion/Cases/{name}.json"
         additions = {
             f"tests/Research/CodecPromotion/{name}Tests.py": regression(name),
-            f"re/automation/CodecPromotion/Cases/{name}.json": json.dumps(contract, indent=2) + "\n",
+            contract_path: json.dumps(contract, indent=2) + "\n",
             f"Documentation/Changes/Research/{category}/Promotion/{name}.md": (
                 f"# {name}\n\n{spec['rule']}\n\n{contract.get('writer_stage', 'public')} {contract['mode']} qualification passed "
                 f"{len(before)} holdouts and {len(inputs)-len(before)} composed cases. The original codec passed {sum(before)} holdouts. "
@@ -172,9 +186,39 @@ def produce(args):
                 raise ValueError("generated artifact already exists: " + path)
             target = tree / path
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(text, encoding="utf-8")
+            target.write_text(text, encoding="utf-8", newline="\n")
         git(tree, "add", "--", *modules, *additions)
-        patch = git(tree, "diff", "--no-ext-diff", "--cached", "--full-index", base_tree, stdout=subprocess.PIPE).stdout
+        replay_report = {}
+        if replay:
+            proposed_tree = git(tree, "write-tree", stdout=subprocess.PIPE).stdout.decode().strip()
+            contract_bytes = git(tree, "cat-file", "blob", f"{proposed_tree}:{contract_path}", stdout=subprocess.PIPE).stdout
+            if contract_bytes != additions[contract_path].encode("utf-8"):
+                raise ValueError("staged contract differs from the qualified contract")
+            generated = parse_metadata(contract_bytes)
+            validate(generated, sources)
+            replay_tree = work / "replay"
+            snapshot(replay_tree, base)
+            for path in modules:
+                staged_source = git(tree, "cat-file", "blob", f"{proposed_tree}:{path}", stdout=subprocess.PIPE).stdout
+                if staged_source != candidate[path].encode("utf-8"):
+                    raise ValueError("staged source differs from the supplied candidate: " + path)
+                target = replay_tree / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(staged_source)
+            for (sample, _), case in zip(inputs, generated["cases"] + generated["composed_cases"], strict=True):
+                if not observe(replay_tree, sample, generated, case, args.image, reference):
+                    raise ValueError("generated contract failed sandboxed replay: " + case["file"])
+            patch = git(tree, "diff", "--no-ext-diff", "--no-textconv", "--binary", base_tree, proposed_tree,
+                        stdout=subprocess.PIPE).stdout
+            replay_report = {"replay": {
+                "passed": len(inputs), "image": args.image,
+                "request_sha256": hashlib.sha256(request_bytes).hexdigest(),
+                "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
+                "contract_sha256": hashlib.sha256(contract_bytes).hexdigest(),
+            }}
+        else:
+            patch = git(tree, "diff", "--no-ext-diff", "--no-textconv", "--cached", "--full-index", base_tree,
+                        stdout=subprocess.PIPE).stdout
         if revision() != base or evidence(args.store, args.job, args.receipt) != (discovery_finding, sources):
             raise ValueError("checkout or receipt changed during qualification")
         with TemporaryDirectory(dir=args.output.parent) as publish:
@@ -182,7 +226,7 @@ def produce(args):
             staged.write_bytes(patch)
             os.link(staged, args.output)
         return {"base": base, "receipt": args.receipt, "passed": len(inputs), "baseline_passed": sum(before),
-                "patch": str(args.output), "sha256": hashlib.sha256(patch).hexdigest()}
+                "patch": str(args.output), "sha256": hashlib.sha256(patch).hexdigest(), **replay_report}
 
 
 def promote_scope(args, outcome):
@@ -209,6 +253,8 @@ def main():
     parser.add_argument("--image", required=True)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--candidate", type=Path, help="Review or retry supplied replacements without calling Codex")
+    parser.add_argument("--replay-writer-contract", action="store_true",
+                        help="Require a supplied candidate and replay the staged measured writer contract in the qualification container")
     args = parser.parse_args()
     try:
         print(json.dumps(produce(args)))

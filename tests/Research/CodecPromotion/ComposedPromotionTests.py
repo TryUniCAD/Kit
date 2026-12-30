@@ -59,6 +59,7 @@ def CheckPromotion(TmpPath: Path, MonkeyPatch: PatchType) -> None:
     Contract = dict(
         mode="reader", target_suffix="", cases=Cases[:2], composed_cases=Cases[2:]
     )
+    VerifyMeasured(Cases)
     Request = TmpPath / "Contract.json"
     _ = Request.write_text(dumps(Contract))
     Command = [
@@ -91,3 +92,32 @@ def CheckPromotion(TmpPath: Path, MonkeyPatch: PatchType) -> None:
         "codec regression for " + str(Cases[-1]["file"])
         in run(Command, capture_output=True, text=True).stderr
     )
+
+
+# measured writer promotion must reject reused archives across the two qualification groups
+def VerifyMeasured(Cases: list[dict[str, object]]) -> None:
+    Validate = import_module("CodecPromotion.Contract").validate
+    Measured: list[dict[str, object]] = []
+    for Index, Sample in enumerate(Cases):
+        Basename = f"Control{Index}.sldprt"
+        Evidence = dict(
+            file="re/Measurement.json",
+            sha256="d" * 64,
+            output_basename=Basename,
+            native_locator="C:\\KitSdkCandidates\\" + Basename,
+            archive_sha256=str(Index) * 64,
+        )
+        Measured.append(dict(Sample, native_measurement=Evidence))
+    Contract = dict(
+        mode="writer",
+        target_suffix=".sldprt",
+        cases=Measured[:2],
+        composed_cases=Measured[2:],
+    )
+    Validate(Contract, ())
+    Measured[-1]["native_measurement"] = Measured[0]["native_measurement"]
+    with raises(ValueError, match="distinct measured output archives"):
+        Validate(Contract, ())
+    del Measured[-1]["native_measurement"]
+    with raises(ValueError, match="unexpected qualification case fields"):
+        Validate(Contract, ())

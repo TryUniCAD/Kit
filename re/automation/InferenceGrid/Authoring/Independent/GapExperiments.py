@@ -110,7 +110,11 @@ def Experiment(recipe, catalogue, reserved):
     feature, mode, sample = found
     if mode == "holdout":
         return dict(status="reserved_holdout", reason="this family is reserved and cannot train a rule")
-    retained = RetainedControls(recipe)
+    try:
+        retained = RetainedControls(recipe)
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+        return dict(status="retained_held", reason="retained controls failed preflight: " +
+                    (str(error) or type(error).__name__))
     if retained:
         return dict(status="retained_controls", reason="matched controls already exist and need no capture",
                     retained=retained, contrasts=sorted(retained["roles"]))
@@ -160,7 +164,9 @@ def Decide(gap, experiments, catalogue, reserved):
     if gap["category"] == "infrastructure":
         return dict(base, decision="retry_infrastructure", next="restore the host or input and read the source again")
     if gap["category"] == "housekeeping":
-        return dict(base, decision="deferred", next="no design intent is carried by this folder record")
+        if not gap["usable_sources"]:
+            return dict(base, decision="reserved_evidence", next="only reserved parts hold this folder record")
+        return dict(base, decision="read_folder_record", next="read every field of this folder record before it is set aside")
     reserved_only = dict(base, decision="reserved_evidence",
                          next="only reserved parts show this, obtain an independent part before mapping it")
     if gap["stage"] not in STAGES:

@@ -35,7 +35,7 @@ def settings(value):
     if (
         not isinstance(value, dict)
         or not FIELDS <= value.keys()
-        or value.keys() - FIELDS - {"rank_arguments", "timeout_seconds"}
+        or value.keys() - FIELDS - {"rank_arguments", "timeout_seconds", "blind_submissions"}
         or any(
             not isinstance(value[k], str) or not Path(value[k]).is_absolute()
             for k in ("folder", "state")
@@ -50,6 +50,10 @@ def settings(value):
         directory = value["reader"]["reviewed_rules"]
         if not isinstance(directory, str) or not Path(directory).is_absolute():
             raise ValueError("intake reviewed rule store must be an absolute path")
+    if "blind_submissions" in value:
+        from BlindSubmissions import validate
+
+        validate(value)
     extra, limit = value.get("rank_arguments", []), value.get("timeout_seconds", 3600)
     if (
         not isinstance(extra, list)
@@ -179,8 +183,8 @@ def named_files(path, raw):
     )
 
 
-def retained(arguments):
-    """State every save a capture roster lists as the worker would read it, so a save that appears, changes or goes away is new work."""
+def retained(arguments, returned=None):
+    """State every save the command's rosters list, or only those of a returned roster, as the worker would read it, so a save that appears, changes or goes away is new work."""
     # The worker's own gate refuses reserved saves before any open. That module imports this one.
     from DecisionWorker import FAILURES, Captures
 
@@ -192,8 +196,13 @@ def retained(arguments):
         next(iter(named[name]), None) for name in ("--exposure-store", "--intake")
     )
     try:
-        gate = Captures(store, intake and intake.resolve(), named["--captures"])
-        return digest(gate.states())
+        gate = Captures(
+            store,
+            intake and intake.resolve(),
+            [] if returned else named["--captures"],
+            returned,
+        )
+        return digest(gate.states(given=bool(returned)))
     except FAILURES as error:
         return str(error)
 
@@ -343,6 +352,11 @@ def load(path):
 def pending(value):
     """True when the folder content or a ranking input no longer matches the published batch."""
     _, state = settings(value)
+    if "blind_submissions" in value:
+        from BlindSubmissions import next_row
+
+        if next_row(value):
+            return True
     now, last, failed = (
         survey(value),
         load(state / "Current.json"),
@@ -377,7 +391,7 @@ def current(state):
     return state / "Batches" / name
 
 
-def command(argv, limit):
+def command(argv, limit, stop=None):
     step = Path(argv[2]).name
     # A file instead of a pipe, because a surviving reader would keep a pipe open past the limit.
     with tempfile.TemporaryFile() as log:
@@ -391,7 +405,21 @@ def command(argv, limit):
             stderr=subprocess.STDOUT,
         )
         try:
-            code = process.wait(limit)
+            if stop is not None:
+                deadline = time.monotonic() + limit
+                while process.poll() is None:
+                    if stop.exists():
+                        raise IntakeHeld(f'{step} received a stop request')
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise subprocess.TimeoutExpired(argv, limit)
+                    try:
+                        process.wait(min(remaining, 0.2))
+                    except subprocess.TimeoutExpired:
+                        pass
+                code = process.returncode
+            else:
+                code = process.wait(limit)
         except subprocess.TimeoutExpired as error:
             raise IntakeHeld(f"{step} passed its {limit} second limit") from error
         finally:

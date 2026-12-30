@@ -76,3 +76,5 @@ PY
 It exited 0 after exercising interrupted claims and settlement, concurrent wakes, orphan fencing, changed evidence, changed reader revisions and the stop marker. In a real interrupted store, retain the ledger and receipts, inspect the worker and identity, and use the existing wake/recovery path; do not delete the ledger or repeat the same attempt to bypass its guard.
 
 A separate synthetic worker verified one evidence result; changing its evidence made status report zero verified results and an evidence-changed hold. A live sleeping fixture appeared as one identity-verified worker; an exited fixture and an exited supervisor child did not appear running. A missing config returned unknown/3, and a register naming a nonexistent function returned 1. No Windows host, SOLIDWORKS, model provider, production decoder/encoder, blind qualification, or native acceptance was exercised.
+
+See [hold groups and repair reservations](Status/GapStatusReservations.md) for the optional model call audit.

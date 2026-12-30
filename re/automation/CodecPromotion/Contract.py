@@ -8,9 +8,11 @@
 
 import hashlib
 import math
-from CodecPromotion.Composition import CheckComposed
 from pathlib import PurePosixPath
 import re
+
+from CodecPromotion.Composition import CheckComposed
+from CodecPromotion.MeasuredPart import requires_measurement, validate_measurement
 
 
 def relative(path):
@@ -39,12 +41,29 @@ def validate(contract, discovery):
     if not isinstance(cases, list) or not 2 <= len(cases) <= 16:
         raise ValueError("require two to sixteen independent qualification cases")
     Composed = contract["composed_cases"]
-    if not isinstance(Composed,list) or not 1 <= len(Composed) <= 16:
+    if not isinstance(Composed, list) or not 1 <= len(Composed) <= 16:
         raise ValueError("require one to sixteen composed cases")
     pins = set(discovery)
+    archive_pins = set()
+    measured = requires_measurement(contract)
+    case_keys = {"file", "sha256", "expect"}
+    if measured:
+        case_keys.add("native_measurement")
     for case in cases + Composed:
-        if set(case) != {"file", "sha256", "expect"} or not relative(case["file"]).startswith(("re/", "examples/", "tests/")):
+        if not isinstance(case, dict) or set(case) != case_keys:
+            raise ValueError("unexpected qualification case fields for the selected writer stage")
+        if not relative(case["file"]).startswith(("re/", "examples/", "tests/")):
             raise ValueError("expected a tracked qualification sample")
+        if measured:
+            measurement = case["native_measurement"]
+            validate_measurement(measurement)
+            path = relative(measurement["file"])
+            if not path.startswith(("re/", "examples/", "tests/")) or not path.endswith(".json"):
+                raise ValueError("expected a tracked native measurement envelope")
+            archive_pin = measurement["archive_sha256"]
+            if archive_pin in archive_pins:
+                raise ValueError("qualification cases require distinct measured output archives")
+            archive_pins.add(archive_pin)
         pin = case["sha256"]
         if not re.fullmatch("[a-f0-9]{64}", pin) or pin in pins:
             raise ValueError("qualification samples must be distinct from discovery and each other")
@@ -59,7 +78,7 @@ def validate(contract, discovery):
                 raise ValueError("expected a document pointer and a finite scalar measurement")
 
     for Example in Composed:
-        CheckComposed(Example["expect"],cases)
+        CheckComposed(Example["expect"], cases)
     if contract["mode"] == "writer" and not any(
         path in other["expect"] and distinct_measurements(value, other["expect"][path])
         for index, case in enumerate(cases)

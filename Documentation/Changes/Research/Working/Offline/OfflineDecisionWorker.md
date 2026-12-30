@@ -6,6 +6,8 @@
 every gap open, authorizes no capture, claims no native acceptance and never calls
 a model.
 
+A fifth decision, `read_folder_record`, is described in [folder record outcome](FolderRecordOutcome.md).
+
 ## Behavior
 
 - `design_decision` compares the retained saves of every candidate recipe. It names
@@ -97,6 +99,11 @@ only read, and deletes it again. The queue used to take that for a change.
 If any usable part of a gap is refused, reserved or missing, the gap waits. It is never decided
 from the remaining parts.
 
+For `read_folder_record`, the worker continues in source hash order after an admitted source fails.
+The report keeps records from fully read sources and lists failures under `refused`.
+The gap stays open as `waiting_evidence` until every usable source can be read in full.
+See [folder source read diagnostics](FolderDiagnostics/FolderSourceReadDiagnostics.md).
+
 ## Verification
 
 On Windows with reader `1a79a30326a9d241f4a913b9d3ac23ccf77114a8`:
@@ -128,3 +135,6 @@ python -X utf8 -B re/automation/InferenceGrid/Authoring/Independent/CheckDecisio
   validation before a reader or writer rule may use it.
 - None of the 16 queued gaps needed a draft. Drafts were exercised only with an altered
   owner record.
+
+For folder record inspection, see the
+[offline folder body probe](FolderDiagnostics/FolderBodyStopDiagnostics.md).
