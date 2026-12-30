@@ -60,6 +60,7 @@ def CheckPlanBudget(TmpPath: Path) -> None:
         "Documentation/Planning/Generated/BoardData.json",
         "Documentation/Planning/Generated/Tasks.md",
     }
+    assert Context["generated_verification"] == Initial["generated_verification"]
 
 
 # oversized planning sources must fail closed even when generated outputs can otherwise be rebuilt

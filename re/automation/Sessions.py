@@ -6,10 +6,15 @@ import shutil
 import signal
 import sys
 import time
+from contextlib import nullcontext
 from pathlib import Path
 
-from CaptureTools.Catalogue.SolidWorks.SolidRecovery import ORACLE_BUSY, ORACLE_BUSY_REASON, RPC_LOST, SHUTDOWN_TIMEOUT
+from CaptureTools.Catalogue.SolidWorks.SolidRecovery import (
+    CAPTURE_CONTRACT_FAILURE, ORACLE_BUSY, ORACLE_BUSY_REASON, RPC_LOST,
+    SHUTDOWN_TIMEOUT, UNSAFE_NATIVE_EXIT,
+)
 from LogCapture import LogCapture
+from LeaseGuard import LeaseGuard
 from LinuxOomProof import verified_oom
 from OutputManifest import InvalidOutput
 from Processes import KILL_SIGNAL, finish_process, process_start, signal_group, start_process, stderr_tail
@@ -52,6 +57,7 @@ class Session:
         self.started = time.time()
         self.deadline = claim["deadline"]
         self.lease_until = claim.get("lease_until")
+        self.lease_guard = None
         self.stop_at = self.deadline - min(supervisor.grace + 2, self.spec["timeout_seconds"] / 2)
         self.renew_every = self.spec["lease_seconds"] / 3
         self.next_renew = self.started + self.renew_every
@@ -129,6 +135,9 @@ class Session:
                 raise OSError("lease or execution deadline expired before runner release")
             self.lease_until = min(item["lease_until"] for item in members)
             self.next_renew = now + self.renew_every
+            if getattr(self.supervisor.adapter, "IndependentLeaseVersion", None) == 1:
+                self.lease_guard = LeaseGuard(self)
+                self.lease_guard.start()
             if release is not None:
                 if os.write(release, b"x") != 1:
                     raise OSError("runner launch gate did not receive its release byte")
@@ -136,6 +145,8 @@ class Session:
                 self.process.resume()
         except BaseException:
             try:
+                if self.lease_guard is not None:
+                    self.lease_guard.cancel()
                 if release is not None:
                     os.close(release)
                     release = None
@@ -155,11 +166,12 @@ class Session:
                     capture.close_writer()
 
     def begin_stop(self, reason, now):
-        if self.stop_reason is not None:
-            return
-        self.stop_reason = reason
-        signal_group(self.pid, signal.SIGTERM)
-        self.kill_at = now + max(0.1, min(self.supervisor.grace, self.deadline - now - 1))
+        with self.lease_guard.lock if self.lease_guard is not None else nullcontext():
+            if self.stop_reason is not None:
+                return
+            self.kill_at = now + max(0.1, min(self.supervisor.grace, self.deadline - now - 1))
+            self.stop_reason = reason
+            signal_group(self.pid, signal.SIGTERM)
 
     def tend(self, now, paused):
         for capture in self.logs.values():
@@ -167,7 +179,7 @@ class Session:
         memory = self.supervisor.budget.groups.get(self.pid)
         if memory is not None:
             self.memory_peak = max(self.memory_peak, memory)
-        finished = finish_process(self.process)
+        finished = self.lease_guard.reap() if self.lease_guard is not None else finish_process(self.process)
         if finished is not None:
             return self.complete(finished)
         if self.stop_reason is not None:
@@ -192,6 +204,8 @@ class Session:
         return None
 
     def renew(self, now):
+        if self.lease_guard is not None:
+            return
         renewal_started = time.time()
         renewal_clock = time.monotonic()
         try:
@@ -281,6 +295,17 @@ class Session:
                         outcome, reason = "rejected", "SOLIDWORKS COM/RPC session lost; recovery attempt exhausted"
                 elif status == SHUTDOWN_TIMEOUT:
                     reason = "SOLIDWORKS native deadline expired; retry after owned process cleanup"
+                elif status in (UNSAFE_NATIVE_EXIT, CAPTURE_CONTRACT_FAILURE):
+                    outcome = "rejected"
+                    reason = (
+                        "SOLIDWORKS owned exit could not be confirmed; operator recovery required"
+                        if status == UNSAFE_NATIVE_EXIT else
+                        "SOLIDWORKS capture contract failed; inspect retained primary and cleanup diagnostics"
+                    )
+                elif self.spec["kind"] == "capture.catalogue.solidworks.batch":
+                    outcome, reason = "rejected", (
+                        f"unclassified SOLIDWORKS capture worker exit {status}; inspect retained diagnostics"
+                    )
         else:
             try:
                 result = read_bounded(self.directory / "result.json")
@@ -292,7 +317,8 @@ class Session:
             if error is None:
                 outcome, reason = result["outcome"], result["reason"]
             else:
-                outcome, reason, result = "retry", f"invalid result: {error}"[:2048], None
+                outcome = "rejected" if self.spec["kind"] == "capture.catalogue.solidworks.batch" else "retry"
+                reason, result = f"invalid result: {error}"[:2048], None
         return outcome, reason, {"session_version": 1, "receipt": receipt, "result": result, "error": error, "stderr_tail": tail}
 
     def complete(self, exit_info):
@@ -301,7 +327,8 @@ class Session:
             return self.supervisor.settle(self, outcome, reason, payload)
         except InvalidOutput as problem:
             error = f"invalid output artifacts: {problem}"[:2048]
-            return self.supervisor.settle(self, "retry", error, {**payload, "result": None, "error": error})
+            outcome = "rejected" if self.spec["kind"] == "capture.catalogue.solidworks.batch" else "retry"
+            return self.supervisor.settle(self, outcome, error, {**payload, "result": None, "error": error})
 
     def remove(self):
         if sys.platform == "win32" and self.process is not None:

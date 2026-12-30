@@ -1,5 +1,6 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -64,7 +65,13 @@ def run(root, directory, seconds, expected):
 def commit_child(root, directory):
     sys.path.insert(0, str(root / 're/automation'))
     from Ledger import Ledger
-    with Ledger(directory / 'Store') as ledger:
+    from SqliteControl import LOCK_WAIT_SECONDS
+    from unittest.mock import patch
+
+    # advance the transaction age without holding the test reader for ninety seconds
+    clock = time.monotonic
+    age = 0
+    with patch.object(time, 'monotonic', lambda: clock() + age), Ledger(directory / 'Store') as ledger:
         ledger.event(None, 'contention_commit_probe', {'once': True})
         (directory / 'Ready').touch()
         until = time.monotonic() + 100
@@ -72,6 +79,7 @@ def commit_child(root, directory):
             if time.monotonic() > until:
                 raise TimeoutError('commit peer was not released')
             time.sleep(.02)
+        age = LOCK_WAIT_SECONDS + 1
 
 
 # an independent reader must delay a genuine ledger commit without losing its mutation
@@ -96,7 +104,8 @@ def check_commit(root, directory, seconds):
         reader.close()
         stdout, stderr = child.communicate(timeout=110)
         assert child.returncode == 0, stderr
-        assert 'controller_sqlite_busy' in stderr and 'COMMIT' in stderr, stderr
+        events = [json.loads(line) for line in stderr.splitlines() if 'controller_sqlite_busy' in line]
+        assert any(event['statement'] == 'COMMIT' and not event['exhausted'] for event in events), stderr
         with sqlite3.connect(store / 'ledger.sqlite3') as database:
             assert database.execute("SELECT COUNT(*) FROM events WHERE action='contention_commit_probe'").fetchone()[0] == 1
         database.close()
@@ -109,10 +118,34 @@ def check_commit(root, directory, seconds):
             child.communicate(timeout=15)
 
 
+# A transient controller timeout must remain visible only until a confirmed renewal.
+def check_renewal_retry():
+    from types import SimpleNamespace
+    from unittest.mock import Mock, patch
+    from LeaseGuard import LeaseGuard
+
+    expiry = time.time() + 60
+    timeout = subprocess.TimeoutExpired('heartbeat', 1)
+    reply = dict(stale=False, lease_until=expiry, deadline=expiry)
+    for responses in ([timeout], [timeout, reply]):
+        adapter = SimpleNamespace(RenewLease=Mock(side_effect=responses))
+        session = SimpleNamespace(supervisor=SimpleNamespace(adapter=adapter), claim_path='fixture',
+                                  lease_until=expiry, deadline=expiry, renew_every=1)
+        guard = LeaseGuard(session)
+        with patch.object(guard.done, 'wait', side_effect=[False] * len(responses) + [True]):
+            guard.service()
+        assert adapter.RenewLease.call_count == len(responses)
+        if len(responses) == 1:
+            assert guard.error and 'TimeoutExpired' in guard.error
+        else:
+            assert guard.error is None, guard.error
+
+
 # lease servicing and settlement must survive the same lock in the real supervisor
 def check_supervisor(root, directory, seconds):
     sys.path[:0] = [str(root), str(root / 're/automation')]
     from tests.Research.SupervisorClient import SessionHost, FixtureJob
+    check_renewal_retry()
     directory.mkdir(parents=True, exist_ok=False)
     host = SessionHost(directory, {'authoring': 1, 'inference': 8}, {'fixture.capture': 'authoring', 'fixture.decode': 'inference'})
     registry_path = directory / 'Runners.json'
@@ -150,6 +183,75 @@ def check_supervisor(root, directory, seconds):
     print(json.dumps(report), flush=True)
 
 
+# a published session may still be behind the launch gate until its worker signals entry
+def hold_past_expiry(host, child, seconds):
+    from Processes import process_start
+    from tests.Research.Supervisor.WaitWorkerEntry import WaitWorkerEntry
+
+    session = host.WaitSession('held:first')
+    pid = session['pid']
+    WaitWorkerEntry(host.RootPath, session['session'], pid, 'sleep-first')
+    with closing(sqlite3.connect(host.StorePath / 'ledger.sqlite3', isolation_level=None)) as blocker:
+        blocker.execute('BEGIN IMMEDIATE')
+        started = time.monotonic()
+        expiry, attempt = blocker.execute(
+            "SELECT lease_until, attempts FROM jobs WHERE id='held:first' AND state='running'"
+        ).fetchone()
+        assert attempt == 1 and process_start(pid, live=True) == session['process_start']
+        while time.time() < expiry and process_start(pid, live=True) is not None:
+            time.sleep(.1)
+        stopped = time.time()
+        assert stopped < expiry, 'original worker survived its lease during SQLite contention'
+        time.sleep(max(0, started + seconds + .25 - time.monotonic()))
+        assert child.poll() is None and time.time() > expiry
+        assert process_start(pid, live=True) is None
+        released = time.time()
+        blocker.execute('ROLLBACK')
+    return pid, stopped, expiry, released
+
+
+# a stalled heartbeat must fence the first process before another attempt can run
+def check_expiry(root, directory):
+    sys.path[:0] = [str(root), str(root / 're/automation')]
+    from tests.Research.SupervisorClient import SessionHost, FixtureJob
+
+    directory.mkdir(parents=True, exist_ok=False)
+    host = SessionHost(directory, {'decode': 1}, {'fixture.decode': 'decode'})
+    # the Windows virtual environment redirector has a different pid from the worker it launches
+    if sys.platform == 'win32':
+        registry = directory / 'Runners.json'
+        runners = json.loads(registry.read_text(encoding='utf-8'))
+        runners['runners']['fixture.decode']['argv'][0] = sys._base_executable
+        registry.write_text(json.dumps(runners), encoding='utf-8')
+    seconds = 6
+    host.SubmitJobs([FixtureJob('held:first', 'fixture.decode', lease_seconds=seconds,
+                                options={'mode': 'sleep-first'})])
+    # Idle time includes waiting for the writer lock, expiry processing and the first retry delay.
+    child = host.StartRun('--idle-seconds', str(2 * seconds), '--max-seconds', '45')
+    try:
+        pid, stopped, expiry, released = hold_past_expiry(host, child, seconds)
+        output, errors = child.communicate(timeout=60)
+        assert child.returncode == 0, errors
+    finally:
+        if child.poll() is None:
+            child.terminate()
+            child.communicate(timeout=20)
+    events = [json.loads(line) for line in output.splitlines()]
+    started = [item for item in events if item.get('event') == 'started']
+    finished = [item for item in events if item.get('event') == 'finished']
+    assert [item['attempt'] for item in started] == [1, 2], events
+    assert [item['outcome'] for item in finished] == [None, 'completed'], events
+    assert finished[0]['receipt']['stop_reason'] == 'stale_lease', events
+    assert started[0]['pid'] == finished[0]['receipt']['pid'] == pid
+    assert stopped < expiry < released <= started[1]['at']
+    job = host.ReadJob('held:first')
+    assert job['state'] == 'completed' and job['attempts'] == 2, job
+    report = {'passed': True, 'worker_stopped_by': stopped, 'lease_until': expiry,
+              'writer_released_at': released, 'replacement_started_at': started[1]['at']}
+    (directory / 'Report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    print(json.dumps(report), flush=True)
+
+
 # damaged stores must retain their real sqlite diagnosis without a contention retry
 def check_invalid(root, directory):
     directory.mkdir(parents=True, exist_ok=False)
@@ -174,6 +276,7 @@ if __name__ == '__main__':
     parser.add_argument('--commit-child', action='store_true')
     parser.add_argument('--commit', action='store_true')
     parser.add_argument('--supervisor', action='store_true')
+    parser.add_argument('--expiry', action='store_true')
     parser.add_argument('--invalid', action='store_true')
     args = parser.parse_args()
     if args.commit_child:
@@ -182,6 +285,8 @@ if __name__ == '__main__':
         check_commit(args.root.resolve(), args.directory.resolve(), args.seconds)
     elif args.supervisor:
         check_supervisor(args.root.resolve(), args.directory.resolve(), args.seconds)
+    elif args.expiry:
+        check_expiry(args.root.resolve(), args.directory.resolve())
     elif args.invalid:
         check_invalid(args.root.resolve(), args.directory.resolve())
     else:

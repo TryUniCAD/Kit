@@ -1,0 +1,37 @@
+{
+  "implementation": "1f360086902379fcb27a1517b4948b6acac70096",
+  "supervisor": "00975af0503833d031d0c862b0c08e8961f0d222",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "baseline": "9a69314af94f9a928fee8829eb5d3a48f636e751",
+  "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ESCAPE.SLDPRT",
+  "paired_hashes": {
+    "document.json": "9b9e39c09c0b4737b565ad23cd88fba49f9fa82a8b003480d2ae3f560deb4fa4",
+    "receipt.json": "f3b9048f6bb7c77a595f16362464b2a75194c15799a756f29a429fc84f633fd0"
+  },
+  "slot_to_object": {
+    "6": 7,
+    "5": 6,
+    "7": 8,
+    "2": 3,
+    "4": 5,
+    "3": 4,
+    "1": 2,
+    "0": 1
+  },
+  "unresolved": 372,
+  "exit": 3,
+  "sketch_replay": {
+    "parts": 58,
+    "constraints": 3214,
+    "corrected_point_links": 24,
+    "new_circle_links": 22,
+    "unsupported_links_removed": 30
+  },
+  "challenges": [
+    "count 9 refused",
+    "slot 8 refused",
+    "7 mm refused",
+    "slot 5 addressed adjacent equal circle"
+  ],
+  "native_acceptance": "not_established"
+}

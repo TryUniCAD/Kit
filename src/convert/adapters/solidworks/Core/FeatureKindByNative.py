@@ -191,6 +191,7 @@ KFeatureKindByNative = {
     "rib": FeatureKind.EXTRUSION,
     "rip": FeatureKind.NATIVE,
     "revolve": FeatureKind.REVOLUTION,
+    "revolve-thin": FeatureKind.REVOLUTION,
     "revolution": FeatureKind.REVOLUTION,
     "revolutionthin": FeatureKind.REVOLUTION,
     "revcut": FeatureKind.REVOLUTION,

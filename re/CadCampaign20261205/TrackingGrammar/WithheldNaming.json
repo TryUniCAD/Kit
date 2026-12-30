@@ -1,0 +1,15 @@
+{
+  "class_guid": "37106B65-FEB3-40E6-AD80-6C56DF2E7874",
+  "class_name": "TrackedNsEntity",
+  "schema_version": 0,
+  "class_space": "EntityTracking",
+  "base_guid": "9899B041-996B-477C-A815-EFAE79D94CBF",
+  "guard": "InferenceGrid/ResolveNames.py requires nonopaque typed schema before naming",
+  "observed": "candidate graph correctly remains refused for four controlled body-attribute inputs",
+  "schema_is_opaque": true,
+  "original_opaque_group_bytes": 22,
+  "proposed_name_bindings": 0,
+  "native_calls": 0,
+  "model_calls": 0,
+  "completed_features": 0
+}

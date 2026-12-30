@@ -73,6 +73,10 @@ The command reads existing decoded JSON and reports every pair.
 It copies the first folder's original JSON to `NewComparison/unified/` for each pair that compares equal at zero tolerance with no unresolved issues.
 See the [comparison procedure](CompareDecodedDocuments.md) for pairing rules, reports and exit codes.
 
+The [SOLIDWORKS radial operand check](../Changes/Research/Readers/SolidWorks/Readback/RadialOperandEvidence.md)
+uses the typed circle binding to distinguish an interpreted operand from
+its retained raw token in offline reader evidence.
+
 ## Keep a reader alive across requests
 
 The SOLIDWORKS reader supports a resident offline session. The feature inventory session uses it automatically, keeping the same reader process across its sequential chunks. Use `kit research --offline --root CHECKOUT solidworks --session` for a controlled JSON-lines request stream. It initializes once, preserves per-request source checks and exits when input closes. See [the resident reader contract and verification](../Changes/Research/Readers/Sessions/SolidworksResidentReader.md).
@@ -99,6 +103,13 @@ Research documents carry `kit.research_read_status: unqualified` in their existi
 The CLI refuses conversion of those marked documents, including marked nested components, before staging output.
 Keep the marker and receipt; the CLI does not promote research results into qualified conversion inputs.
 The separate receipt binds source, SDK, tools, options, hashes, and unresolved evidence.
+
+For a pinned assembly, use the same single-asset command with an
+`.SLDASM` path and add `--offline` immediately after `research`. The reader
+uses verified part and assembly siblings for component links and nested mates.
+`assembly_sources` records staged identities; `linked_sources` records loaded documents.
+Missing-source flags and deferred nested links remain explicit.
+See [pinned component links](../Changes/Research/Readers/Assembly/PinnedComponentLinks.md).
 
 For several SOLIDWORKS parts, use a checkout with batch support.
 Add `--batch` and repeat `--asset` for up to 1000 distinct pinned parts.
@@ -179,6 +190,12 @@ Kit starts fresh verification sessions automatically.
 Close existing vendor sessions before verification.
 See [automatic native reader verification](../Changes/Research/Automation/AutomaticNativeReaderVerification.md) for checks, scope, and current limitations.
 
+### Verify a pinned assembly replay
+
+Follow the [engine replay procedure](../Changes/Research/Readers/Assembly/PinnedAssemblyReplay.md) in two different staging directories.
+Keep the same interpreter, checkout and options. Compare both `document.json` and `receipt.json` byte for byte.
+Match each linked document's source path and digest to its sibling pin. Cached meshes alone do not verify a linked source.
+
 ## Manage durable research jobs
 
 The corpus and controller retain their existing commands:
@@ -234,6 +251,11 @@ It uses the local Codex login and writes proposals for independent verification.
 Application workers remain separate isolated research oracles.
 See [session output lifetime](../Gotchas/Research/SupervisorSessionOutputLifetime.md) before implementing a persistent decode runner.
 
+## Inspect retained research
+
+Use the [catalogue replay and investigator commands](../Changes/Research/Investigator/RetainedResearchCommands.md)
+to replay a pinned catalogue result or inspect an existing investigator profile.
+
 ## Identify an input by content
 
 Run `kit run --root . auto --input /path/to/unknown --directory /tmp/KitUnknownRun`. The [content-driven input mode](../Changes/Research/Inference/IdentifyResearchInput.md) accepts an extensionless file, probes for native Fusion and SOLIDWORKS containers, and inspects standalone ASM geometry.
@@ -283,6 +305,8 @@ By default, SOLIDWORKS decode jobs execute the SDK in their own supervised worke
 They do not forward concurrent work to a shared serial decoder.
 Compatible rescans run as parallel process groups, with CPU and memory reserved for every member.
 Group width is bounded by the worker ceiling, measured headroom and eight members.
+Each process [synchronizes its first rescan](../Changes/Research/Supervisor/DecoderOperations/ParallelRescanStartup.md) before the SDK timer starts.
+A refused or unaffected member releases its peers. Later members do not wait again.
 An explicit `--workers 1` retains shared-reader reuse and grouped rescans for serial operation.
 Each worker remains subject to its process-group memory limit, controller lease and deadline.
 The run records its mode in `SolidworksReaderPool.json` when it selects independent workers.
@@ -680,3 +704,10 @@ A completed retry does not remove the failed attempt or qualify unresolved decod
 Parallel native workers share `open-attempts.jsonl` within their capture.
 The [serialized telemetry writer](../Changes/Research/Supervisor/Catalogue/Scheduling/CatalogueOpenAttemptTelemetry.md) retains complete records and rejects unresolved file failures.
 Keep failed logs and their checkpoint receipts. Never edit a log to qualify a capture.
+
+## SOLIDWORKS diameter evidence
+
+For part receipts inspect [source-bound radial operands](../Changes/Research/Readers/SolidWorks/Readback/RadialSource.md)
+in the field entries. A typed reference remains unqualified for conversion.
+
+For native-only SOLIDWORKS plane definitions, `python -B re/automation/VerifyPlaneObservations.py OUTPUT` checks each partial frame observation against its published support plane, retained source span and unresolved receipt. A zero count establishes no coverage. See [partial plane observations](../Changes/Research/Readers/SolidWorks/FeatureOwnership/PlaneFrameObservations.md).
