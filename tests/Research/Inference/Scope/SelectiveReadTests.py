@@ -26,6 +26,7 @@ def CheckRecords(MonkeyPatch: PatchType) -> None:
         "sys.path",
         [
             str(KRootPath / "re/automation/InferenceGrid/Authoring/Independent"),
+            str(KRootPath / "re/automation"),
             *ModulePaths,
         ],
     )
@@ -69,6 +70,7 @@ def CheckResume(TmpPath: Path, MonkeyPatch: PatchType) -> None:
         "sys.path",
         [
             str(KRootPath / "re/automation/InferenceGrid/Authoring/Independent"),
+            str(KRootPath / "re/automation"),
             *ModulePaths,
         ],
     )
@@ -148,6 +150,7 @@ def CheckJobScope(MonkeyPatch: PatchType) -> None:
         "sys.path",
         [
             str(KRootPath / "re/automation/InferenceGrid/Authoring/Independent"),
+            str(KRootPath / "re/automation"),
             *ModulePaths,
         ],
     )
