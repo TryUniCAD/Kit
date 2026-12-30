@@ -10,5 +10,8 @@ from convert.adapters.solidworks.Archive.Construction.Part.Neutral.CirclePlan im
     CirclePlan,
 )
 
+# archive writers need a shared public type for every supported contour
+__all__ = ["KPartPlan"]
+
 # proved contours use the same part model and archive streams
 KPartPlan: TypeAlias = BlindPlan | CirclePlan | EllipsePlan

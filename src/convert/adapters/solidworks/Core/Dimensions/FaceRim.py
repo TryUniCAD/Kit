@@ -17,11 +17,10 @@ from convert.adapters.solidworks.Core.NativeScalar import NativeScalar
 
 
 # a face sketch can store its closed rim after two support proxies outside the profile list
-def IsActiveRim(Markers: tuple[NativeMarker, ...], Marker: NativeMarker) -> bool:
+def IsFaceRim(Markers: tuple[NativeMarker, ...], Marker: NativeMarker) -> bool:
     if (
         len(Markers) != 5
         or Markers[-1] is not Marker
-        or Marker.profile_role != 1
         or Marker.native_kind != 1
         or Marker.locus != "04000200"
         or Marker.object_index != 1
@@ -42,6 +41,11 @@ def IsActiveRim(Markers: tuple[NativeMarker, ...], Marker: NativeMarker) -> bool
         and Support.semantic == "reference"
         and Support.endpoint_indices is None
     )
+
+
+# the construction role is independent of the face attachment layout
+def IsActiveRim(Markers: tuple[NativeMarker, ...], Marker: NativeMarker) -> bool:
+    return Marker.profile_role == 1 and IsFaceRim(Markers, Marker)
 
 
 # only the driving diameter owned by this rim can recover a rounded metric display

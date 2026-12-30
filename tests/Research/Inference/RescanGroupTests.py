@@ -129,6 +129,16 @@ def VerifyPeers(Harness: SessionHost, Archives: dict[str, tuple[str, str]]) -> N
         SoloRecords = RecordFields(RecordFields(SoloResult["result"])["records"])
         GroupExecution = RecordFields(GroupRecords.pop("execution"))
         SoloExecution = RecordFields(SoloRecords.pop("execution"))
+        for DecoderExecution in (
+            RecordFields(GroupRecords.pop("decoder_execution")),
+            RecordFields(SoloRecords.pop("decoder_execution")),
+        ):
+            ProcessId = DecoderExecution["pid"]
+            StartedAt = DecoderExecution["started_monotonic_ns"]
+            FinishedAt = DecoderExecution["finished_monotonic_ns"]
+            assert isinstance(ProcessId, int) and ProcessId > 0
+            assert isinstance(StartedAt, int) and isinstance(FinishedAt, int)
+            assert 0 < StartedAt < FinishedAt
         assert GroupExecution["fingerprint"] == JobInfo["fingerprint"]
         assert SoloExecution["fingerprint"] == Harness.ReadJob(SoloName)["fingerprint"]
         assert (
