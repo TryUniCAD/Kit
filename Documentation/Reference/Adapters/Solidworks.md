@@ -341,6 +341,8 @@ and original provenance when both registered adapters are interchange
 JSON and the document meets the other portable-data requirements.
 A verified empty legacy scope adds no property-specific restriction.
 [Literal part properties](../../Changes/Solidworks/Inspection/Properties/SolidworksLiteralPartTextReader.md)
+[Sketch-only property owners](../../Changes/Solidworks/Inspection/Properties/SolidworksSketchOnlyPropertyOwners.md)
+[Empty property owners on centered cuts](../../Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md)
 
 For current partitions with schema `SCH_3701250_37102_13006`, the Parasolid
 reader uses forward fin links and terminal vertices. This preserves outward
@@ -445,6 +447,12 @@ and the design-only readback obtained with `include_brep=False`. Kit compares
 the supplied document with the corresponding regenerated readback and verifies
 the complete output digest before exposing bytes. Native saves with extra
 state remain outside this path.
+
+The [measured CLI interchange route](../../Changes/Commands/Parts/SolidworksMeasuredJson.md)
+uses this same check before exporting an editable Kit JSON constructor.
+The return command rebuilds the baseline, verifies its complete projection and requires
+the exact destination receipt. Only the paired D1 and boss length may change.
+The generic SDK JSON writer continues to reject native-only feature definitions.
 
 The same constructor can prepare a reversed blind-boss candidate from
 `ExtrudeFeature.reversed=True`. The strict reader reconstructs its signed

@@ -77,7 +77,7 @@ class Ledger:
                 self.db.execute("PRAGMA user_version=3")
             if version in (0, 1, 2, 3):
                 self.upgrade_pools()
-            control(self.db, "COMMIT", self.lock_deadline)
+            control(self.db, "COMMIT", time.monotonic() + LOCK_WAIT_SECONDS)
             os.chmod(database, 0o600)
         except BaseException:
             self.db.close()
@@ -112,7 +112,7 @@ class Ledger:
             if kind:
                 self.db.execute("ROLLBACK")
             else:
-                control(self.db, "COMMIT", self.lock_deadline)
+                control(self.db, "COMMIT", time.monotonic() + LOCK_WAIT_SECONDS)
         finally:
             self.db.close()
 

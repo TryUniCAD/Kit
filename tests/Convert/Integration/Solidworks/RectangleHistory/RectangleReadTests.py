@@ -68,7 +68,7 @@ def TestRectRead(Suffix: str, IncludeBrep: bool) -> None:
             Parameter.role.value == "driving" and Parameter.id in Sketch.parameter_ids
         )
     assert Document.metadata["solidworks_source_bytes"] == Source.read_bytes()
-    assert any(
+    assert not any(
         Value.code == "sldprt.rectangle_partition_unqualified"
         for Value in Document.diagnostics
     )

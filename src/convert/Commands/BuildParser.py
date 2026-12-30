@@ -34,7 +34,7 @@ def BuildParser(VersionText: str | None = None) -> ArgumentParser:
         "FormatName",
         nargs="?",
         metavar="FORMAT",
-        help="Select a registered format identifier or alias",
+        help="Show read and write availability for this identifier or alias",
     )
     _ = Formats.add_argument(
         "--json",
