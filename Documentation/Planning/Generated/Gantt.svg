@@ -23,9 +23,9 @@
 <text x="16" y="376">B09 · Remaining CAD family adapters</text>
 <text x="610" y="376" fill="#615c54">planned · no date asserted</text>
 <text x="16" y="410">B10 · CLI workflow and error usability</text>
-<text x="610" y="410" fill="#615c54">active · no date asserted</text>
+<text x="610" y="410" fill="#615c54">blocked · no date asserted</text>
 <text x="16" y="444">B11 · Documentation accuracy, accessibility and evaluation</text>
-<text x="610" y="444" fill="#615c54">active · no date asserted</text>
+<text x="610" y="444" fill="#615c54">blocked · no date asserted</text>
 <text x="16" y="478">B12 · Directional conversion acceptance matrix</text>
 <text x="610" y="478" fill="#615c54">planned · no date asserted</text>
 <text x="16" y="512">B13 · Unattended research and operating evidence</text>
@@ -69,9 +69,9 @@
 <text x="16" y="1158">A08c-NeutralDraft · Inward neutral draft controls</text>
 <text x="610" y="1158" fill="#615c54">checking · no date asserted</text>
 <text x="16" y="1192">B10-FirstConversion · CLI conversion</text>
-<text x="610" y="1192" fill="#615c54">checking · no date asserted</text>
+<text x="610" y="1192" fill="#615c54">complete · no date asserted</text>
 <text x="16" y="1226">B11-GuideEvaluation · Guide review</text>
-<text x="610" y="1226" fill="#615c54">checking · no date asserted</text>
+<text x="610" y="1226" fill="#615c54">complete · no date asserted</text>
 <text x="16" y="1260">B10-MeasuredPartJson · Measured SOLIDWORKS part interchange through Kit JSON</text>
 <text x="610" y="1260" fill="#615c54">checking · no date asserted</text>
 <text x="16" y="1294">AccountReviewerFailureCategories · Safe review runtime failure categories</text>

@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-30",
-  "MainRevision": "1bc10a1d1659dae3dc9984f2225153db6ee291ca",
+  "MainRevision": "e862a22a00e3ad46b13ddb8ce0d442c33937195e",
   "ScopeLinks": [
     {"ScopeId":"fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
     {"ScopeId":"fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
@@ -23,42 +23,9 @@
     {"ScopeId":"sw:family:revolve:thin-revolve","TaskId":"PR247","Boundary":"Six measured thin-revolution cases","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/247","Revision":""}}},
     {"ScopeId":"sw:family:sweep:boss-base-sweep","TaskId":"PR238","Boundary":"Measured Standard sweep subset","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/238","Revision":""}}},
     {"ScopeId":"sw:family:sweep:boss-base-sweep","TaskId":"PR245","Boundary":"Measured native-saved sweep history subset","Stages":{"decode":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/245","Revision":""}}},
-    {
-      "ScopeId": "sw:family:chamfer:distance-distance-chamfer",
-      "TaskId": "PR240",
-      "Boundary": "Measured distance-chamfer subset; inspect exact parameter domain",
-      "Stages": {
-        "write": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/240",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:prismatic:shell",
-      "TaskId": "PR255",
-      "Boundary": "Saved inward open-shell subset",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/255",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:pattern:linear-pattern",
-      "TaskId": "PR243",
-      "Boundary": "Measured local linear pattern subset",
-      "Stages": {
-        "write": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/243",
-          "Revision": ""
-        }
-      }
-    },
+    {"ScopeId":"sw:family:chamfer:distance-distance-chamfer","TaskId":"PR240","Boundary":"Measured distance-chamfer subset; inspect exact parameter domain","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/240","Revision":""}}},
+    {"ScopeId":"sw:family:prismatic:shell","TaskId":"PR255","Boundary":"Saved inward open-shell subset","Stages":{"decode":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/255","Revision":""}}},
+    {"ScopeId":"sw:family:pattern:linear-pattern","TaskId":"PR243","Boundary":"Measured local linear pattern subset","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/243","Revision":""}}},
     {
       "ScopeId": "sw:family:assembly:subassembly",
       "TaskId": "PR236",
@@ -1184,8 +1151,8 @@
   ],
   "Schedules": [],
   "ExtraTasks": [
-    {"Id":"B10-FirstConversion","Name":"CLI conversion","ParentTask":"B10","Area":"CLI","Owner":"jdharcourt","Agent":"T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721","Runner":"OpenAI","Status":"checking","Branch":"feat/b10-b11-user-evaluation-20261230-e64d","Source":"Documentation/Maintenance/ConversionBacklog.md#b10-firstconversion","Dependencies":["B10-CliRecovery","B01-FormatVerification","B11-FirstUseVerification"],"Exit":"Inspect and retry safely.","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/970","TestedRevision":"22627f3a7a05c3a7911d182b8d7128aa2b62a36e"},
-    {"Id":"B11-GuideEvaluation","Name":"Guide review","ParentTask":"B11","Area":"Documentation","Owner":"jdharcourt","Agent":"T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721","Runner":"OpenAI","Status":"checking","Branch":"feat/b10-b11-user-evaluation-20261230-e64d","Source":"Documentation/Maintenance/ConversionBacklog.md#b11-guideevaluation","Dependencies":["B11-FirstUseVerification","B10-CliRecovery"],"Exit":"Check layout, focus and recovery.","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/970","TestedRevision":"54ae7e65b1269dc1733e44e66287baf666a80651"},
+    {"Id":"B10-FirstConversion","Name":"CLI conversion","ParentTask":"B10","Area":"CLI","Owner":"jdharcourt","Agent":"T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721","Runner":"OpenAI","Status":"complete","Branch":"feat/b10-b11-user-evaluation-20261230-e64d","Source":"Documentation/Maintenance/ConversionBacklog.md#b10-firstconversion","Dependencies":["B10-CliRecovery","B01-FormatVerification","B11-FirstUseVerification"],"Exit":"Inspect and retry safely.","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/970","TestedRevision":"22627f3a7a05c3a7911d182b8d7128aa2b62a36e","Evidence":"Documentation/Changes/Guides/FirstConversionEvaluation.md#queue-acceptance","AcceptedRevision":"e862a22a00e3ad46b13ddb8ce0d442c33937195e"},
+    {"Id":"B11-GuideEvaluation","Name":"Guide review","ParentTask":"B11","Area":"Documentation","Owner":"jdharcourt","Agent":"T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721","Runner":"OpenAI","Status":"complete","Branch":"feat/b10-b11-user-evaluation-20261230-e64d","Source":"Documentation/Maintenance/ConversionBacklog.md#b11-guideevaluation","Dependencies":["B11-FirstUseVerification","B10-CliRecovery"],"Exit":"Check layout, focus and recovery.","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/970","TestedRevision":"54ae7e65b1269dc1733e44e66287baf666a80651","Evidence":"Documentation/Changes/Guides/FirstConversionEvaluation.md#queue-acceptance","AcceptedRevision":"e862a22a00e3ad46b13ddb8ce0d442c33937195e"},
     {
       "Id": "B10-MeasuredPartJson",
       "Name": "Measured SOLIDWORKS part interchange through Kit JSON",
