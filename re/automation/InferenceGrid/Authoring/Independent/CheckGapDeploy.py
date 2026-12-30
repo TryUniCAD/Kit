@@ -623,7 +623,7 @@ def store(s):
     s.verify("next", 1)
 
 
-def charges(s):
+def charges(s, race=False):
     s.generation("a", s.revisions[0])
     s.generation("b", s.revisions[1], gaps=2)
     s.seal()
@@ -640,6 +640,16 @@ def charges(s):
     active = file_digest(s.workspace / "Active.json")
     s.deploy("deployment with an older budget than the last repair report refused", "blocked", "b")
     require(s.running() and file_digest(s.workspace / "Active.json") == active, "a refused deployment changed the installation")
+    if race:
+        killed(paused_recovery(s, "recovering"))
+        journal = s.workspace / "Deploy/Journal.json"
+        require(json.loads(journal.read_bytes()).get("charge_floor") == 5, "the observed charge floor was lost")
+        put(report, json.loads(report.read_bytes()) | {"budget": {"max_calls": MAX_CALLS, "charged": 2}})
+        s.run("a lower report after interruption cannot erase observed charges", "recovered", "recover")
+        require(s.budget() == MAX_CALLS, "the rewritten report reopened the allowance")
+        require("charge_floor" not in json.loads(journal.read_bytes()), "a settled floor still blocks reconciliation")
+        s.verify("a", 1)
+        return
     result = s.run("recovery closes a budget that lacks reported charges", "recovered", "recover")
     require(result["budget_closed"] and s.budget() == MAX_CALLS, "an older budget reopened model calls")
     pid = s.verify("a", 1)
@@ -649,6 +659,51 @@ def charges(s):
     put(budget, [row if row["calls"] is not None else row | {"calls": 3} for row in json.loads(budget.read_bytes())])
     s.run("a reconciled reservation stays open", "healthy", "recover")
     require(s.budget() == 5 and s.verify("a", 1) == pid, "a reconciled budget was closed again")
+
+
+def paused_recovery(s, phase):
+    marker = s.workspace / "Deploy" / ("Paused-" + phase)
+    marker.unlink(missing_ok=True)
+    process = subprocess.Popen(s.command("recover", **{"pause-at": phase}), env=s.env, cwd=s.root,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    s.held.append(process)
+    s.wait(process, marker)
+    return process
+
+
+def first_hold(s):
+    s.generation("bad", s.revisions[0], fault="crash")
+    s.generation("fixed", s.revisions[1])
+    s.seal()
+    s.deploy("the first generation fails", "held", "bad")
+    active = file_digest(s.workspace / "Active.json")
+    for phase in ("stopping", "switching"):
+        killed(paused(s, "fixed", phase))
+        s.run(f"the failed initial generation stays stopped after {phase}", "held", "recover")
+        require(file_digest(s.workspace / "Active.json") == active and s.crashes() == 1 and not s.running(),
+                "recovery restarted the failed initial generation")
+    killed(paused(s, "fixed", "installing"))
+    s.run("the correction starts after its pointer moved", "recovered", "recover")
+    s.verify("fixed", 1)
+    require(s.crashes() == 1, "the failed initial generation started again")
+
+
+def damaged_copy(s):
+    s.generation("a", s.revisions[0])
+    s.generation("b", s.revisions[1])
+    s.seal()
+    killed(paused(s, "a", "switching"))
+    older = s.runtime_backup()[0]
+    put(s.store / "Added.json", {"record": 1})
+    killed(paused_recovery(s, "switching"))
+    latest = s.runtime_backup()[0]
+    require(older != latest, "the second backup did not change")
+    copy = s.workspace / "RuntimeBackups" / latest
+    (copy / "Store/Added.json").write_bytes(b"damaged")
+    killed(paused_recovery(s, "installing"))
+    require(s.runtime_backup()[0] == latest, "a different backup was selected")
+    s.run("recovery uses the repaired backup", "recovered", "recover")
+    s.verify("a", 1)
 
 
 def forward(s):
@@ -710,7 +765,8 @@ def reader(s):
 
 SCENARIOS = dict(busy=busy, lifecycle=lifecycle, crash=failing("crash"), held=failing("held"), loss=loss, interrupted=interrupted,
                  interruptedfailing=interrupted_failing, refused=refused, partial=partial, promoters=promoters, initial=initial,
-                 rollback=rollback, shared=shared, store=store, charges=charges, forward=forward, reader=reader)
+                 rollback=rollback, shared=shared, store=store, charges=charges, forward=forward, reader=reader,
+                 race=lambda s: charges(s, race=True), firsthold=first_hold, damagedcopy=damaged_copy)
 
 
 def main():

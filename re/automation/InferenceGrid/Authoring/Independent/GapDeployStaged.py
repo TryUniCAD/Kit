@@ -290,19 +290,26 @@ class Deployment:
         # A budget that is copied after the report holds every charge that the report counts.
         return sorted((path for path in rows if path.is_file()), key=lambda path: (path != self.installation / REPAIR_REPORT, path))
 
+    @staticmethod
+    def verified_backup(folder):
+        try:
+            if file_pin(folder / "Manifest.json") == folder.name:
+                rows = {row["path"]: row["sha256"] for row in load(folder / "Manifest.json")["files"]}
+                if all(file_pin(folder / path) == sha for path, sha in rows.items()):
+                    return rows
+        except (OSError, ValueError):
+            pass
+        return None
+
     def last_backup(self):
         """Return the newest runtime backup whose bytes still match its manifest, preferring the one that the journal names."""
         home = self.workspace / "RuntimeBackups"
         folders = sorted((p for p in home.iterdir() if promote.hex_pin(p.name)), key=lambda p: p.stat().st_mtime_ns, reverse=True) if home.is_dir() else []
         folders.sort(key=lambda p: p.name != self.journal.get("runtime_backup"))
         for folder in folders:
-            try:
-                if file_pin(folder / "Manifest.json") == folder.name:
-                    rows = {row["path"]: row["sha256"] for row in load(folder / "Manifest.json")["files"]}
-                    if all(file_pin(folder / path) == sha for path, sha in rows.items()):
-                        return folder, rows
-            except (OSError, ValueError):
-                continue
+            rows = self.verified_backup(folder)
+            if rows is not None:
+                return folder, rows
         if folders:
             raise ValueError("no intact runtime backup remains")
         return None, {}
@@ -360,11 +367,16 @@ class Deployment:
             # The copy is checked, not the installation, so a loss during the copy cannot enter a backup.
             lost = self.losses(folder, earlier, staging)
             if lost:
+                charged = reported_charges(staging)
+                if charged > spent(read_budget(staging / BUDGET) or []):
+                    self.journal["charge_floor"] = max(charged, self.journal.get("charge_floor", 0))
+                    publish(self.journal_path, self.journal)
                 raise RuntimeLoss("; ".join(lost[:5]))
             publish(staging / "Manifest.json", {"files": rows})
             manifest = file_pin(staging / "Manifest.json")
             target = home / manifest
-            if not target.exists():
+            if self.verified_backup(target) is None:
+                self.set_aside(target)
                 promote.settle_rename(staging, target)
         finally:
             shutil.rmtree(staging, ignore_errors=True)
@@ -389,7 +401,8 @@ class Deployment:
         kept = json.loads((folder / BUDGET).read_bytes()) if BUDGET in rows else []
         current = read_budget(self.installation / BUDGET)
         # Without a backup, nothing shows whether a missing budget was ever charged.
-        unknown = (lost or budget_loss(folder, rows, self.installation) is not None or folder is None and current is None
+        floor = self.journal.get("charge_floor", 0)
+        unknown = (lost or floor > 0 or budget_loss(folder, rows, self.installation) is not None or folder is None and current is None
                    or any(row["job"] == RESTORED and row["calls"] is None for row in current or ()))
         if lost and folder:
             # The first restored file creates the store again, so an interrupted restore must know that it is not complete.
@@ -407,7 +420,7 @@ class Deployment:
         self.restored.update(wanted)
         if unknown:
             budget = merged_budget(kept, current or [])
-            limit = max(repairs["max_calls"], reported_charges(self.installation))
+            limit = max(repairs["max_calls"], reported_charges(self.installation), floor)
             if spent(budget) < limit:
                 budget.append({"job": RESTORED, "started": time.time(), "reserved": limit - spent(budget), "calls": None})
             if budget != current:
@@ -417,7 +430,9 @@ class Deployment:
                     shutil.copyfile(here, here.with_name(f".{here.name}.damaged-{time.time_ns()}"))
                 publish(here, budget)
             self.budget_closed = True
-        if self.journal.pop("store_lost", None):
+        if lost or floor:
+            self.journal.pop("store_lost", None)
+            self.journal.pop("charge_floor", None)
             publish(self.journal_path, self.journal)
         remaining = self.losses(folder, rows, self.installation)
         if remaining:
@@ -614,6 +629,8 @@ class Deployment:
         reverting = self.journal.get("reverting")
         if not value or not reverting or reverting["generation"] != value["active"]:
             reverting = None
+        if value and not reverting and self.journal.get("phase") == "held":
+            reverting = dict(generation=value["active"], fault=self.journal["fault"], unfit=[])
         self.record("stopping", generation=target, trial=target, reverting=reverting, rollback_fault=None)
         self.stop()
         self.backup_runtime()
@@ -681,7 +698,8 @@ class Deployment:
             generation = value["active"]
             files = self.configuration(generation)
             settings = json.loads(files[self.guard / "SupervisorConfig.json"])
-            if (phase in ("completed", "rolled_back") and locked(self.output / "Supervisor.sqlite3")
+            if (phase in ("completed", "rolled_back") and not self.journal.get("charge_floor")
+                    and locked(self.output / "Supervisor.sqlite3")
                     and not self.stop_marker.exists()
                     and all(path.is_file() and path.read_bytes() == raw for path, raw in files.items())
                     and all(source_intact(self.workspace / "Checkouts" / revision, revision, role)
@@ -699,6 +717,9 @@ class Deployment:
             self.stop()
             # Lost records are no fault of a candidate, so they are repaired before a failed start can move the pointer.
             self.restore_runtime(json.loads(files[Path(settings["gap_repairs"]["config"])]))
+            if reverting and generation == reverting["generation"] and value["action"] != "cutover":
+                self.record("held", generation=generation, fault=reverting["fault"], trial=None)
+                return dict(status="held", generation=generation, fault=reverting["fault"], active_sha256=active_pin)
             if reverting and (value["active"] == reverting["generation"] and value["action"] == "cutover"
                               or value["action"] == "rollback" and value["previous_active"] == reverting["generation"]):
                 return self.revert(reverting["generation"], reverting["fault"])
