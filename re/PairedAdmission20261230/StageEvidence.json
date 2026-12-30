@@ -1,0 +1,150 @@
+{
+  "capture_revision": "89c25945f5833ad9c3a1c6c683df510b5702dd54",
+  "cases": [
+    {
+      "boss_mm3": 8000.0,
+      "intact_mm2": 800.0,
+      "restored_mm3": 7680.0,
+      "selected_support_bodies": 1,
+      "sha256": "c1986308375aaf68ebac6f8de61e70a47b9b33535c94271bab2e4bd00504c59d",
+      "termination": "blind",
+      "variant": "baseline-a",
+      "visible_mm2": 720.0
+    },
+    {
+      "boss_mm3": 8000.0,
+      "intact_mm2": 800.0,
+      "restored_mm3": 7680.0,
+      "selected_support_bodies": 1,
+      "sha256": "2a3c1eea9b9fa29aca158426b0fd810d64d8f5d4f37355a76135b295b9d5a421",
+      "termination": "blind",
+      "variant": "baseline-b",
+      "visible_mm2": 720.0
+    },
+    {
+      "boss_mm3": 8800.0,
+      "intact_mm2": 880.0,
+      "restored_mm3": 8480.0,
+      "selected_support_bodies": 1,
+      "sha256": "ad1020b8c3641e7ecb2fa81864d15f301793868a1c254397b0d3895b1d76886e",
+      "termination": "blind",
+      "variant": "edit-width_mm-44",
+      "visible_mm2": 800.0
+    },
+    {
+      "boss_mm3": 9600.0,
+      "intact_mm2": 960.0,
+      "restored_mm3": 9280.0,
+      "selected_support_bodies": 1,
+      "sha256": "146a8963fac9e779053a3e3c06af29acd1bdd412f62c9b81779b621446e9f9a1",
+      "termination": "blind",
+      "variant": "edit-height_mm-24",
+      "visible_mm2": 880.0
+    },
+    {
+      "boss_mm3": 9600.0,
+      "intact_mm2": 800.0,
+      "restored_mm3": 9280.0,
+      "selected_support_bodies": 1,
+      "sha256": "a29d3852ba9da11b8eafca5d0b9d838e6d5c49d64837d0839cc4c8bef87a0f36",
+      "termination": "blind",
+      "variant": "edit-depth_mm-12",
+      "visible_mm2": 720.0
+    },
+    {
+      "boss_mm3": 8000.0,
+      "intact_mm2": 800.0,
+      "restored_mm3": 7616.0,
+      "selected_support_bodies": 1,
+      "sha256": "914a43b7f5eb8f533c06b6eb7e8150ea6b7cd3c43d36b79d58d436a136d18244",
+      "termination": "blind",
+      "variant": "edit-cut_width_mm-12",
+      "visible_mm2": 704.0
+    },
+    {
+      "boss_mm3": 8000.0,
+      "intact_mm2": 800.0,
+      "restored_mm3": 7600.0,
+      "selected_support_bodies": 1,
+      "sha256": "c1a6ca03adcc04d190ac427ac58196eca8f111e538b71103cc75093809fee937",
+      "termination": "blind",
+      "variant": "edit-cut_height_mm-10",
+      "visible_mm2": 700.0
+    },
+    {
+      "boss_mm3": 8000.0,
+      "intact_mm2": 800.0,
+      "restored_mm3": 7600.0,
+      "selected_support_bodies": 1,
+      "sha256": "d589fba6623ac349965f24e04d1aeb61dd4567a16aa64d9bc01eff1a81d28af3",
+      "termination": "blind",
+      "variant": "edit-cut_depth_mm-5",
+      "visible_mm2": 720.0
+    },
+    {
+      "boss_mm3": 8000.0,
+      "intact_mm2": 800.0,
+      "restored_mm3": 7680.0,
+      "selected_support_bodies": 1,
+      "sha256": "c261f6dbc210dfaa3afd08b1655aef158dd9b84ad596363532d2d701f46ceb57",
+      "termination": "blind",
+      "variant": "units-inch",
+      "visible_mm2": 720.0
+    },
+    {
+      "boss_mm3": 8000.0,
+      "intact_mm2": 800.0,
+      "restored_mm3": 7680.0,
+      "selected_support_bodies": 1,
+      "sha256": "4b568799da89b33a6e5c73bcde39367b4d87267f04b8c5f7297c47529a6775c8",
+      "termination": "blind",
+      "variant": "plane-yz",
+      "visible_mm2": 720.0
+    },
+    {
+      "boss_mm3": 8000.0,
+      "intact_mm2": 800.0,
+      "restored_mm3": 7200.0,
+      "selected_support_bodies": 1,
+      "sha256": "e1f431f1f21ae294fbd3711503ce386bec4fb4916c3cc83b57c876f1ae283149",
+      "termination": "through_all",
+      "variant": "termination-through-all",
+      "visible_mm2": 720.0
+    }
+  ],
+  "collector_inputs_revision": "2a2874fa603cab179ca8c084ef0535645835c8b3",
+  "distinct_controls": 220,
+  "identical_reference_bytes": 0,
+  "licensed_collector_revision": "9fc3c9a238f3128691e6b6a90e7769fffdb82a65",
+  "licensed_measurements_sha256": "4155be6166168634e5cc99b3ff9381f6cedce91ce54bc2a8407ba299972dfb12",
+  "licensed_receipt_sha256": "42ce3bf770e9429a2d43a95fa5bc04edbc958fcfbb68bcd45ceda8258420a896",
+  "matched_support": 44,
+  "outcomes_sha256": {
+    "IdentityRoster01": "9494817e95c847e255fefd50014fd95fa8bfc385e74d3ba8580c9e01168901ff",
+    "SupportRoster01": "6dfde2fefb347858e37935aea2f4316b6e79abc1464ef956dfafb73de740a830"
+  },
+  "plan_sha256": "42a0e176266f12b4600832b201b08969970095cfaf2bde5ee25069fb5eee4360",
+  "qualification": "not_evaluated",
+  "qualified_pairs": 0,
+  "reader_revision": "b521734cd38ecdc569ab22c681aa09bb1b78213e",
+  "schema": 1,
+  "scope": "P04 SOLIDWORKS native support and cut selection only",
+  "sessions": [
+    {
+      "control_after": 881814.3482038013,
+      "control_before": 881814.3482038013,
+      "report_sha256": "c2c9dbb7b85d77f9dad753cfd9ea7faa4c763c45c5ce9858c20b7f4f8eaf1c65",
+      "script_sha256": "f34f385dc27cca70088a4018ec38845e41aabbf8473a6073748297ad21d69c06",
+      "submitted_sha256": "5621195cb747004056029f80f9e6c7cb691062ce69cd12064704cbdf11b95016"
+    },
+    {
+      "control_after": 881814.3482038013,
+      "control_before": 881814.3482038013,
+      "report_sha256": "258b4884c3aa8ccc4a4fa1eef804bb868d4c000cb83befd6ed16cec338342a80",
+      "script_sha256": "8eabc420bb49882f7217a4d6bd85c4ad96f1676661ed07d5d0501356477b99d7",
+      "submitted_sha256": "e26e6a5b1afdd9b9ce607addb05329dfa2d8ac22a4fa308a0512acb221255d40"
+    }
+  ],
+  "solidworks_build": "34.4.1.1011",
+  "stages_per_session": 44
+}

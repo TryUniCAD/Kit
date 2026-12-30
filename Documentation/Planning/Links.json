@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-28",
-  "MainRevision": "ee8f304e29e6ce2247515595f522b4470f054c26",
+  "ObservedOn": "2026-12-30",
+  "MainRevision": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
   "ScopeLinks": [
     {
       "ScopeId": "fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8",
@@ -3483,19 +3483,19 @@
     {
       "Id": "A02d-PairedCutAdmission",
       "Name": "Sealed P04 cut readback",
-      "Status": "checking",
+      "Status": "active",
       "Owner": "jdharcourt",
-      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Agent": "T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47",
       "Runner": "OpenAI",
       "Area": "Research",
       "Parent": "B02",
       "Dependencies": [],
-      "SourceDependencies": "Pinned P04 archives and original operator records",
-      "Branch": "feat/paired-evidence-admission-20261228-d8feb8",
-      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/943",
+      "SourceDependencies": "Original P01–P04 receipts and archives, separate capacity-one SOLIDWORKS and Fusion controller leases",
+      "Branch": "feat/b02-paired-evidence-20261230-7b58bd94",
       "Source": "Documentation/Reference/Research/AutomationSteps.md#a02d-pairedcutadmission",
-      "Exit": "Check all eleven cuts against both archives, reject substitutions and keep zero qualified pairs.",
-      "Blocker": "Positive replay requires the original sealed receipt, plan and measurements.",
+      "Exit": "Check all eleven cuts against both rosters, reject substitutions, verify each support stage and retain independent source evidence. Keep qualification separate.",
+      "Evidence": "207bb542 verified 30 licensed SOLIDWORKS saves including both P04 archive sets with the sealed 9fc3c9a2 run. At b521734cd3 both new sessions matched all 44 stages. The second resolved 44 support faces and excluded 220 controls. Both hosts matched the 45-input Fusion plan at 2a2874fa60.",
+      "Blocker": "The Fusion control is waiting for Autodesk sign-in and owner recovery. Keep the application unavailable until the retained session closes.",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV84B0"
     },
     {

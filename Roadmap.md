@@ -156,7 +156,7 @@ The [ACT comparison](Documentation/Maintenance/ConversionBacklog.md#fusion-act-r
 
 1. **B01, B10 and B11** can proceed in parallel. Record the vendor version limits and observe users installing Kit, discovering formats and retrying refused conversions.
 2. **B08** must keep the [four edited Fusion saves](re/CadMirrorStrict20261205/Evidence/EditedAct/Report.json) rejected until the two trailing ACT bytes in each file have a proven meaning. Check the [five older mirror schema versions](Documentation/Changes/Ci/Testing/Refusals/MirrorSchemaDiagnostics.md) against independent records.
-3. For **B02**, replay the sealed P04 receipt with the original operator records. Compare the pinned P01–P04 sources with independent measurements from both applications. Resolve sketch constraints, boss directions and cut selections. Track [A02d, A04c and A05c](Documentation/Reference/Research/AutomationSteps.md). Keep P05 unused until the rules are fixed.
+3. For **B02**, bring independent Fusion measurements together with the [verified SOLIDWORKS sources](Documentation/Changes/Research/Controller/Admission/PairedSourceReplay.md). Resolve sketch constraints, dimension order, boss directions and cut selections. Track [A02d, A04c and A05c](Documentation/Reference/Research/AutomationSteps.md). Keep P05 unused until holdout evaluation.
 4. For **B03–B05**, compare qualified graphs and prove the field rules. Generate each target from portable features. Verify edits, restoration, rebuild, save and fresh reopen in both directions.
 
 **B06** and **B07** extend coverage to part histories, assemblies, configurations and drawings. **B09** adds the remaining adapter families.
@@ -165,7 +165,7 @@ The [support matrix](Documentation/Reference/Operations/SupportMatrix.md) record
 
 ### B02 evidence order
 
-1. Replay the [original P04 cut receipt](Documentation/Changes/Research/Controller/Admission/SealedCutReadback.md) with its private plan and measurements. Check all eleven variants against both saved archive sets.
+1. The [licensed SOLIDWORKS replay](Documentation/Reference/Research/AutomationSteps.md#a02d-pairedcutadmission) verified 30 saves on 2026-12-30, including all eleven P04 cuts against both archive sets. Two [new sessions](Documentation/Changes/Research/Controller/Admission/PairedSourceReplay.md#check-the-cut-at-four-history-stages) confirmed each selected body and the intact cap before cutting. Keep the original runs separate.
 2. Combine the independently sealed SOLIDWORKS and [Fusion](Documentation/Changes/Research/Controller/Admission/RecoveredFusionEvidence.md) observations. Resolve sketch constraints, operand order, feature history and cut support before declaring semantic equivalence.
 3. Evaluate the frozen rules on P02. Keep P05 unseen until holdout evaluation. A06b still needs independently observed equal, different and ambiguous pairs.
 
