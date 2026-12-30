@@ -5,6 +5,7 @@ import pathlib
 import sys
 
 from MemoryAdmission import BuildBudget, GenerationMemory, HasCapturePause, LaunchMemory
+from HostRecovery import Transition
 from ParallelHost import ParallelHost
 
 directory = pathlib.Path(sys.argv[1]).resolve()
@@ -54,8 +55,16 @@ for index, (rung, following) in enumerate((('expanded', 'parallel'), ('parallel'
     host.observe(entries)
     assert host.select(free_memory_bytes=30*1024**3, budget=budget)[1] == policy[rung]
     lifetime.write_text(json.dumps(dict(failure='startup rejected', attached=None,
-                                         retry_kind='native_exit', unexpected_native_exit=True, exit_observed=True)))
+                                         retry_kind='native_exit', unexpected_native_exit=True, exit_observed=True,
+                                         pid=100 + index, created=116444736010000000, started=1, ended=2)))
     host.observe(entries)
+    assert host.select(free_memory_bytes=30*1024**3, budget=budget)[1] == policy[rung]
+    progress = json.loads((directory / 'ParallelHostProgress.json').read_bytes())
+    observed = progress['ignored_startup_exits']
+    assert len(observed) == index + 1
+    assert observed[-1]['lifetime_sha256'] == hashlib.sha256(lifetime.read_bytes()).hexdigest()
+    # Replay a historical reduction separately because a startup exit no longer reduces concurrency.
+    Transition(host, entries[-1], policy[following], observed[-1], 'qualifying_exit')
     assert host.select(free_memory_bytes=30*1024**3, budget=budget)[1] == policy[following]
     host = ParallelHost(policy, directory)
     host.observe(entries)
