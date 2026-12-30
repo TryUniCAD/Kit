@@ -2,6 +2,7 @@ import hashlib
 import json
 import pathlib
 import sqlite3
+import stat
 import time
 
 
@@ -13,10 +14,20 @@ def ReadObject(run, pin):
     ):
         raise ValueError("invalid completed capture object pin")
     path = run / "Store/objects" / pin[:2] / pin
-    if any(
-        parent.is_symlink() or parent.is_junction() for parent in (path, *path.parents)
-    ):
-        raise ValueError("capture evidence traverses a redirected path")
+    for parent in (path, *path.parents):
+        if parent.is_symlink():
+            raise ValueError("capture evidence traverses a redirected path")
+        junction = getattr(parent, "is_junction", None)
+        if junction is not None and junction():
+            raise ValueError("capture evidence traverses a redirected path")
+        if junction is None:
+            try:
+                attributes = parent.lstat().st_file_attributes
+            except (AttributeError, FileNotFoundError):
+                continue
+            reparse_point = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
+            if attributes & reparse_point:
+                raise ValueError("capture evidence traverses a redirected path")
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != pin:
         raise ValueError("completed capture object changed")

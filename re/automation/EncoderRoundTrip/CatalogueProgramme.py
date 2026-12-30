@@ -198,7 +198,16 @@ def chunk_report(directory, plan_hash, chunk, exit_code, elapsed, budget_reached
     return record
 
 
-def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False):
+def repair_directory(directory, plan):
+    if "saved_catalogue" not in plan:
+        return directory / "CodexRepair"
+    from InferenceGrid.BuilderDevelopment.Generation.GenerationPaths import CheckComponents
+    shared = CheckComponents(directory.parent / "SavedCatalogueRepairs" / plan["saved_catalogue"]["sha256"])
+    shared.mkdir(parents=True, mode=0o700, exist_ok=True)
+    return shared
+
+
+def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_cases=60, native_defaults=False, repair=None):
     root = Path(root).resolve(strict=True)
     directory = Path(directory).resolve()
     plan_path = directory / PLAN
@@ -231,6 +240,8 @@ def main(root, directory, seconds, arguments, resume, pause, stop, *, chunk_case
                 "arguments": arguments,
                 "invocation_directory": str(Path.cwd()),
             }
+            if repair is not None:
+                plan["codex_repair"] = repair
             write_private(plan_path, plan)
         plan_bytes = plan_path.read_bytes()
         plan = json.loads(plan_bytes)

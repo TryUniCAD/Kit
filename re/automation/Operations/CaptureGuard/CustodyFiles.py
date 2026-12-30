@@ -3,9 +3,22 @@ import datetime
 import json
 import os
 import pathlib
+import sys
 
 
 def ProcessCreation(pid):
+    if sys.platform.startswith("linux"):
+        if type(pid) is not int or pid <= 0:
+            return None
+        try:
+            # The command name can contain spaces and closing parentheses.
+            fields = pathlib.Path(f"/proc/{pid}/stat").read_bytes().rsplit(b") ", 1)[1].split()
+            if fields[0] in (b"Z", b"X", b"x"):
+                return None
+            boot = pathlib.Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+            return (int(boot.replace("-", ""), 16) << 64) | int(fields[19])
+        except (OSError, IndexError, ValueError):
+            return None
     kernel = ctypes.WinDLL('kernel32', use_last_error=True)
     kernel.OpenProcess.restype = ctypes.c_void_p
     handle = kernel.OpenProcess(0x1000, False, int(pid))
