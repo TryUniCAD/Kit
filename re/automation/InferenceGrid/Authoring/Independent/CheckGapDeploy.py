@@ -53,6 +53,24 @@ sys.argv = [module, *sys.argv[5:]]
 sys.exit(importlib.import_module(module).main())
 '''
 
+# Stops a real recovery after the first store file that it restores.
+STALL = '''import sys, time
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+marker = Path(sys.argv[2])
+import GapDeployStaged
+publish = GapDeployStaged.publish
+def stalled(path, value):
+    publish(path, value)
+    if "Store" in path.parts:
+        marker.touch()
+        while True:
+            time.sleep(1)
+GapDeployStaged.publish = stalled
+sys.argv = ["GapDeployStaged", *sys.argv[3:]]
+sys.exit(GapDeployStaged.main())
+'''
+
 
 def end_tree(pid):
     # The exit code is no evidence: a launcher that ends with its child makes taskkill report an error. Callers check the locks.
@@ -186,6 +204,31 @@ class Scenario:
         self.held.append(process)
         self.wait(process, marker)
         return process, marker
+
+    def stall(self):
+        """Start a real recovery and kill it after it restored one file of the store."""
+        marker = self.workspace / "Stalled"
+        process = subprocess.Popen([sys.executable, "-B", "-c", STALL, str(HERE), str(marker), *self.command("recover")[3:]],
+                                   env=self.env, cwd=self.root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.held.append(process)
+        self.wait(process, marker)
+        killed(process)
+
+    def damage_backups(self, kept):
+        """Damage every runtime backup except one, so that recovery must use an older one."""
+        for folder in (self.workspace / "RuntimeBackups").iterdir():
+            if folder.name != kept:
+                (folder / "Guard/Status.json").write_text("{}", encoding="utf-8")
+
+    def until(self, ready, what):
+        deadline = time.monotonic() + 120
+        while not ready():
+            require(time.monotonic() < deadline, what)
+            time.sleep(.5)
+
+    def crashes(self):
+        """Count the starts of candidates that name an unknown guard status."""
+        return (self.installation / "Output/Launch.log").read_text(encoding="utf-8", errors="replace").count("unreviewed guard snapshot\n")
 
     def promoter(self, action, target):
         active = self.workspace / "Active.json"
@@ -494,15 +537,14 @@ def rollback(s):
     s.generation("bad", s.revisions[1], fault="crash")
     s.seal()
     s.deploy("first deployment", "deployed", "a")
-    starts = lambda: (s.installation / "Output" / "Launch.log").read_text(encoding="utf-8", errors="replace").count("unreviewed guard snapshot\n")
     killed(paused(s, "bad", "reverting"))
-    require(starts() == 1 and json.loads((s.workspace / "Active.json").read_bytes())["active"] == "bad", "the rollback was not held before the pointer")
+    require(s.crashes() == 1 and json.loads((s.workspace / "Active.json").read_bytes())["active"] == "bad", "the rollback was not held before the pointer")
     s.deploy("deployment over an interrupted rollback refused", "blocked", "a")
     process, _ = s.hold("after", "GapDeployStaged", *s.command("recover")[3:])
-    require(json.loads((s.workspace / "Active.json").read_bytes())["active"] == "a" and starts() == 1, "the resumed rollback started the failed candidate")
+    require(json.loads((s.workspace / "Active.json").read_bytes())["active"] == "a" and s.crashes() == 1, "the resumed rollback started the failed candidate")
     killed(process)
     report = s.run("recovery resumes a rollback that was killed on both sides of its pointer", "rolled_back", "recover")
-    require(report["failed_generation"] == "bad" and report["fault"] and starts() == 1, f"the failed candidate ran again or its fault was lost: {report}")
+    require(report["failed_generation"] == "bad" and report["fault"] and s.crashes() == 1, f"the failed candidate ran again or its fault was lost: {report}")
     s.verify("a", 1)
     require(not s.leftovers() and s.budget() == 2, "abandoned files remain or the budget changed")
 
@@ -553,9 +595,122 @@ def refused(s):
     s.verify("fixed", 1)
 
 
+def store(s):
+    s.generation("a", s.revisions[0])
+    status = s.guard / "Status.json"
+    reviewed = status.read_bytes()
+    put(status, json.loads(reviewed) | {"scope": "synthetic, reviewed later"})
+    later = status.read_bytes()
+    s.generation("next", s.revisions[1])
+    status.write_bytes(reviewed)
+    s.seal()
+    s.deploy("first deployment", "deployed", "a")
+    older, rows = s.runtime_backup()
+    status.write_bytes(later)
+    s.refuse("after-older-backup")
+    s.deploy("cutover to a generation with a later guard status", "deployed", "next")
+    s.refuse("after-every-backup")
+    s.kill()
+    s.damage_backups(older)
+    shutil.rmtree(s.store)
+    s.stall()
+    require(s.store.is_dir() and not all((s.installation / path).exists() for path in rows), "the restore was not interrupted")
+    report = s.run("recovery of a lost store keeps newer records that survived", "recovered", "recover")
+    require(report["budget_closed"] and s.budget() == MAX_CALLS, "a lost store reopened model calls")
+    require(status.read_bytes() == later, "an older guard status replaced the surviving one")
+    require({("later", slot, "pending") for slot in ("after-older-backup", "after-every-backup")} <= s.refusals(), "surviving exposure history was withdrawn")
+    require(all((s.installation / path).is_file() for path in rows), "an interrupted restore left files out")
+    s.verify("next", 1)
+
+
+def charges(s):
+    s.generation("a", s.revisions[0])
+    s.generation("b", s.revisions[1], gaps=2)
+    s.seal()
+    s.deploy("first deployment", "deployed", "a")
+    older = s.runtime_backup()[0]
+    budget, report = s.store / "GapRepairBudget.json", s.store / "GapRepairs.json"
+    before = budget.read_bytes()
+    s.kill()
+    put(budget, [*json.loads(before), {"job": "gap-" + "1" * 64, "started": 2.0, "reserved": 3, "calls": 3}])
+    s.run("recovery with a later charge", "recovered", "recover")
+    s.until(lambda: json.loads(report.read_bytes())["budget"]["charged"] == 5, "the repair pass did not report the later charge")
+    s.damage_backups(older)
+    budget.write_bytes(before)
+    active = file_digest(s.workspace / "Active.json")
+    s.deploy("deployment with an older budget than the last repair report refused", "blocked", "b")
+    require(s.running() and file_digest(s.workspace / "Active.json") == active, "a refused deployment changed the installation")
+    result = s.run("recovery closes a budget that lacks reported charges", "recovered", "recover")
+    require(result["budget_closed"] and s.budget() == MAX_CALLS, "an older budget reopened model calls")
+    pid = s.verify("a", 1)
+
+    s.until(lambda: json.loads(report.read_bytes())["budget"]["charged"] == MAX_CALLS, "the repair pass did not report the closed budget")
+    put(report, json.loads(report.read_bytes()) | {"budget": {"max_calls": MAX_CALLS, "charged": 5}})
+    put(budget, [row if row["calls"] is not None else row | {"calls": 3} for row in json.loads(budget.read_bytes())])
+    s.run("a reconciled reservation stays open", "healthy", "recover")
+    require(s.budget() == 5 and s.verify("a", 1) == pid, "a reconciled budget was closed again")
+
+
+def forward(s):
+    s.generation("a", s.revisions[0])
+    s.generation("bad", s.revisions[0], fault="crash", refused=("later-slot",))
+    s.generation("unfit", s.revisions[0])
+    s.generation("worse", s.revisions[0], fault="crash", refused=("later-slot",))
+    s.generation("fixed", s.revisions[1], refused=("later-slot",))
+    s.seal()
+    s.deploy("first deployment", "deployed", "a")
+    baseline = json.loads((s.workspace / "generations/bad/Checkpoint.json").read_bytes())["baseline_sha256"]
+    with closing(sqlite3.connect(s.installation / "Exposure.sqlite")) as db, db:
+        db.execute("INSERT INTO refused VALUES (?,?,?)", (baseline, "later-slot", "pending"))
+    s.deploy("rollback that would withdraw history is held", "held", "bad")
+    active = lambda: json.loads((s.workspace / "Active.json").read_bytes())["active"]
+    for phase in ("stopping", "switching"):
+        killed(paused(s, "fixed", phase))
+        s.run(f"recovery of a corrected deployment killed while {phase} keeps the hold", "held", "recover")
+        require(active() == "bad" and s.crashes() == 1 and not s.running(), "the failed candidate started again")
+    s.deploy("a corrected candidate that cannot be activated keeps the hold", "held", "unfit")
+    require(active() == "bad" and s.crashes() == 1 and not s.running(), "a refused switch started the failed candidate")
+    report = s.deploy("a second failing candidate does not return to the first one", "held", "worse")
+    require(active() == "worse" and s.crashes() == 2 and report["generation"] == "worse", f"a failed predecessor started again: {report}")
+    s.run("recovery of that hold starts neither failed candidate", "held", "recover")
+    killed(paused(s, "fixed", "switching"))
+    s.run("an interrupted correction of that hold starts neither of them", "held", "recover")
+    require(active() == "worse" and s.crashes() == 2 and not s.running(), "a failed candidate started again")
+    process, _ = s.hold("after", "GapDeployStaged", *s.command("deploy", target="fixed", **{"expected-active": file_digest(s.workspace / "Active.json")})[3:])
+    killed(process)
+    require(active() == "fixed", "the pointer did not move")
+    s.run("recovery finishes a corrected deployment killed after its pointer moved", "recovered", "recover")
+    s.verify("fixed", 1)
+    require(s.crashes() == 2, "a failed candidate started again")
+
+
+def reader(s):
+    s.generation("a", s.revisions[0])
+    s.generation("b", s.revisions[1])
+    s.seal()
+    s.deploy("first deployment", "deployed", "a")
+    pid = s.state()["pid"]
+    parts = s.workspace / "Parts"
+    parts.rename(parts.with_name("PartsAway"))
+    s.until(lambda: s.state()["workers"]["gap_progress"].get("state") == "held", "no worker was held without its parts")
+    report = s.run("a held worker with complete checkouts is left alone", "healthy", "recover")
+    require(report["held_workers"] == ["gap_progress"] and s.running() and s.state()["pid"] == pid, f"a held worker was restarted: {report}")
+    parts.with_name("PartsAway").rename(parts)
+    shutil.rmtree(Path(s.reader["root"]) / "src")
+    part = s.workspace / "Parts/Arrived.SLDPRT"
+    part.write_bytes(b"a second synthetic part, never decoded")
+    s.until(lambda: "reader checkout changed" in json.dumps(s.state()["workers"]["gap_progress"].get("wait")), "the gap worker did not stop without its reader")
+    part.unlink()
+    require(s.running() and s.state()["pid"] == pid, "the supervisor ended before recovery")
+    report = s.run("recovery rebuilds a reader that a reporting supervisor lost", "recovered", "recover")
+    require(report["reader_rebuilt"] and not report["source_rebuilt"] and not report["budget_closed"], f"missing reader files were accepted: {report}")
+    require(s.verify("a", 1) != pid, "the supervisor was not restarted")
+    s.run("the rebuilt reader leaves the supervisor alone", "healthy", "recover")
+
+
 SCENARIOS = dict(busy=busy, lifecycle=lifecycle, crash=failing("crash"), held=failing("held"), loss=loss, interrupted=interrupted,
                  interruptedfailing=interrupted_failing, refused=refused, partial=partial, promoters=promoters, initial=initial,
-                 rollback=rollback, shared=shared)
+                 rollback=rollback, shared=shared, store=store, charges=charges, forward=forward, reader=reader)
 
 
 def main():

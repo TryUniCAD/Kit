@@ -30,6 +30,7 @@ SETTLED = ("completed", "rolled_back", "held")
 LEDGER = "Store/ledger.sqlite3"
 DATABASES = (LEDGER, "Exposure.sqlite")
 BUDGET = "Store/GapRepairBudget.json"
+REPAIR_REPORT = "Store/GapRepairs.json"
 RESTORED = "restored-from-backup"
 STATUS = "Guard/Status.json"
 KEPT_BACKUPS = 5
@@ -96,7 +97,7 @@ def environment():
 
 def git(root, *arguments, data=None):
     return subprocess.run(["git", "-C", str(root), *arguments], input=data, capture_output=True,
-                          check=True, env=environment(), timeout=120).stdout
+                          check=True, env=dict(environment(), GIT_OPTIONAL_LOCKS="0"), timeout=120).stdout
 
 
 def belongs(role, path):
@@ -164,7 +165,13 @@ def merged_budget(kept, current):
     return sorted(rows.values(), key=lambda row: row["started"])
 
 
+def reported_charges(root):
+    return (load(root / REPAIR_REPORT, {}).get("budget") or {}).get("charged", 0)
+
+
 def budget_loss(folder, rows, root):
+    # The report is read first, because a running repair pass writes its charges to the budget before it reports them.
+    charged = reported_charges(root)
     current = read_budget(root / BUDGET)
     if current is None and (BUDGET in rows or (root / BUDGET).exists()):
         return "the call budget is missing or unreadable"
@@ -172,7 +179,7 @@ def budget_loss(folder, rows, root):
         kept = json.loads((folder / BUDGET).read_bytes())
         if merged_budget(kept, current) != sorted(current, key=lambda row: row["started"]):
             return "the call budget lacks recorded charges"
-    if not current and (load(root / "Store/GapRepairs.json", {}).get("budget") or {}).get("charged"):
+    if charged > spent(current or []):
         return "the call budget lacks the charges of the last repair report"
     return None
 
@@ -280,7 +287,8 @@ class Deployment:
         rows = [self.installation / name for name in (STATUS, *DATABASES)]
         rows += [path for path in store.rglob("*") if path.is_file() and path.name != "ledger.sqlite3"
                  and not path.name.startswith((".", "ledger.sqlite3-")) and path.suffix not in (".lock", ".tmp", ".partial")]
-        return sorted(path for path in rows if path.is_file())
+        # A budget that is copied after the report holds every charge that the report counts.
+        return sorted((path for path in rows if path.is_file()), key=lambda path: (path != self.installation / REPAIR_REPORT, path))
 
     def last_backup(self):
         """Return the newest runtime backup whose bytes still match its manifest, preferring the one that the journal names."""
@@ -371,9 +379,11 @@ class Deployment:
             promote.settle_rename(path, path.with_name(f".{path.name}.damaged-{time.time_ns()}"))
 
     def restore_runtime(self, repairs):
-        """Restore only what is missing. A restored budget is closed, because later charges are unknown."""
+        """Restore only what is missing. Records that survived can be newer than the backup, so they stay.
+
+        A restored budget is closed, because later charges are unknown."""
         folder, rows = self.last_backup()
-        lost = not (self.installation / "Store").is_dir()
+        lost = self.journal.get("store_lost") or not (self.installation / "Store").is_dir()
         if folder is None and (lost or not all((self.installation / name).is_file() for name in (STATUS, *DATABASES))):
             raise ValueError("the installation is incomplete and no runtime backup exists")
         kept = json.loads((folder / BUDGET).read_bytes()) if BUDGET in rows else []
@@ -381,7 +391,12 @@ class Deployment:
         # Without a backup, nothing shows whether a missing budget was ever charged.
         unknown = (lost or budget_loss(folder, rows, self.installation) is not None or folder is None and current is None
                    or any(row["job"] == RESTORED and row["calls"] is None for row in current or ()))
-        wanted = [path for path in (rows if lost else self.missing(folder, rows, self.installation)) if path != BUDGET]
+        if lost and folder:
+            # The first restored file creates the store again, so an interrupted restore must know that it is not complete.
+            self.journal["store_lost"] = True
+            publish(self.journal_path, self.journal)
+        gone = self.missing(folder, rows, self.installation)
+        wanted = [path for path in rows if path != BUDGET and (path in gone or lost and not (self.installation / path).is_file())]
         for path in wanted:
             target = self.installation / path
             self.set_aside(target)
@@ -392,8 +407,9 @@ class Deployment:
         self.restored.update(wanted)
         if unknown:
             budget = merged_budget(kept, current or [])
-            if spent(budget) < repairs["max_calls"]:
-                budget.append({"job": RESTORED, "started": time.time(), "reserved": repairs["max_calls"] - spent(budget), "calls": None})
+            limit = max(repairs["max_calls"], reported_charges(self.installation))
+            if spent(budget) < limit:
+                budget.append({"job": RESTORED, "started": time.time(), "reserved": limit - spent(budget), "calls": None})
             if budget != current:
                 here = self.installation / BUDGET
                 if current is None and here.exists():
@@ -401,6 +417,8 @@ class Deployment:
                     shutil.copyfile(here, here.with_name(f".{here.name}.damaged-{time.time_ns()}"))
                 publish(here, budget)
             self.budget_closed = True
+        if self.journal.pop("store_lost", None):
+            publish(self.journal_path, self.journal)
         remaining = self.losses(folder, rows, self.installation)
         if remaining:
             raise RuntimeLoss("; ".join(remaining[:5]))
@@ -441,6 +459,14 @@ class Deployment:
         promote.settle_rename(partial, root)
         return root, True
 
+    def sources(self, settings, files):
+        """Return the roles of each checkout below this workspace, and the reader that the configuration names."""
+        reader = json.loads(files[Path(settings["gap_progress"]["config"])])["intake"]["reader"]
+        checkouts = {settings["revision"]: ["supervisor"]}
+        if Path(reader["root"]) == self.workspace / "Checkouts" / reader["revision"]:
+            checkouts.setdefault(reader["revision"], []).append("reader")
+        return checkouts, reader
+
     def install(self, generation):
         """Put the verified staged bytes back at their original paths without replacing newer evidence."""
         promote.verify_generation(self.workspace, generation, self.roster[generation], promote.load_inspector(self.workspace))
@@ -469,13 +495,12 @@ class Deployment:
         for path, raw in files.items():
             if not path.is_file() or path.read_bytes() != raw:
                 publish(path, raw)
-        reader = json.loads(files[Path(settings["gap_progress"]["config"])])["intake"]["reader"]
-        inside = Path(reader["root"]) == self.workspace / "Checkouts" / reader["revision"]
-        shared = inside and reader["revision"] == settings["revision"]
-        source, rebuilt = self.restore_source(("supervisor", "reader") if shared else ("supervisor",), settings["revision"])
+        checkouts, reader = self.sources(settings, files)
+        built = {revision: self.restore_source(roles, revision) for revision, roles in checkouts.items()}
+        source, rebuilt = built[settings["revision"]]
         evidence = dict(restored=sorted(self.restored), budget_closed=self.budget_closed, source_rebuilt=rebuilt)
-        if inside:
-            evidence["reader_rebuilt"] = rebuilt if shared else self.restore_source(("reader",), reader["revision"])[1]
+        if "reader" in checkouts.get(reader["revision"], ()):
+            evidence["reader_rebuilt"] = built[reader["revision"]][1]
         else:
             evidence["reader_outside_backup"] = reader["root"]
         return source, settings, evidence
@@ -551,7 +576,10 @@ class Deployment:
 
     def revert(self, failed, fault):
         """Return to the predecessor. The journal keeps the failure until that ends, so recovery continues here and not with the candidate."""
-        self.record("reverting", reverting=dict(generation=failed, fault=fault))
+        # A candidate that was deployed from a hold has a failed generation as its predecessor.
+        earlier = self.journal.get("reverting") or {}
+        unfit = {*earlier.get("unfit", ()), earlier.get("generation")} - {None, failed}
+        self.record("reverting", reverting=dict(generation=failed, fault=fault, unfit=sorted(unfit)))
         self.stop()
         value, active_pin = self.pointer()
         if self.operator_stop():
@@ -559,6 +587,10 @@ class Deployment:
             return dict(status="held", generation=value["active"], failed_generation=failed, fault=fault, active_sha256=active_pin)
         moved = value["active"] != failed
         prior = value["active"] if moved else value["previous_active"]
+        if prior in unfit:
+            second = f"{prior} failed before, so no generation can run again"
+            self.record("held", generation=failed, fault=fault, rollback_fault=second)
+            return dict(status="held", generation=failed, failed_generation=failed, fault=fault, rollback_fault=second, active_sha256=active_pin)
         try:
             if not moved:
                 self.switch("rollback", prior, active_pin)
@@ -578,7 +610,11 @@ class Deployment:
     def activate(self, target):
         """Stop, back up, move the pointer and start the target. The journal names the target before anything changes."""
         value, active_pin = self.pointer()
-        self.record("stopping", generation=target, trial=target, reverting=None, rollback_fault=None)
+        # While the pointer still names a failed generation, its rollback stays open. Recovery must not start it.
+        reverting = self.journal.get("reverting")
+        if not value or not reverting or reverting["generation"] != value["active"]:
+            reverting = None
+        self.record("stopping", generation=target, trial=target, reverting=reverting, rollback_fault=None)
         self.stop()
         self.backup_runtime()
         self.record("switching")
@@ -591,6 +627,9 @@ class Deployment:
             if value is None:
                 self.record("held", fault=fault)
                 return dict(status="held", generation=None, fault=fault)
+            if reverting:
+                self.record("held", generation=value["active"], fault=fault, trial=None)
+                return dict(status="held", generation=value["active"], failed_generation=target, fault=fault, active_sha256=active_pin)
             self.record("starting", generation=value["active"], fault=fault, trial=None)
             result = self.settle(False)
             return dict(result, status="rolled_back" if result["status"] == "deployed" else "held", failed_generation=target, fault=fault)
@@ -644,7 +683,9 @@ class Deployment:
             settings = json.loads(files[self.guard / "SupervisorConfig.json"])
             if (phase in ("completed", "rolled_back") and locked(self.output / "Supervisor.sqlite3")
                     and not self.stop_marker.exists()
-                    and all(path.is_file() and path.read_bytes() == raw for path, raw in files.items())):
+                    and all(path.is_file() and path.read_bytes() == raw for path, raw in files.items())
+                    and all(source_intact(self.workspace / "Checkouts" / revision, revision, role)
+                            for revision, roles in self.sources(settings, files)[0].items() for role in roles)):
                 workers = self.serving(settings, time.time() - REPORT_SECONDS)
                 if workers:
                     try:
