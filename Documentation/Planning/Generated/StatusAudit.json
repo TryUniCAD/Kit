@@ -216,6 +216,18 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B10-GeneratedPartJson",
+      "Boundary": "Kit JSON round trip and dimension edits of Kit-generated part families only. No new native claim.",
+      "Stages": {
+        "write": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/records/PartConversion2026.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:prismatic:shell",
       "TaskId": "A12d-SharedPartFeatures",
       "Boundary": "One inward shell that removes the end face of a Front-plane block",
