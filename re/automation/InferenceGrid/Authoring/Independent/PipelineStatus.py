@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import sqlite3
 import sys
+import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -20,6 +21,8 @@ import GapProgress
 REGISTER = ROOT / 're/automation/Planning/GapPipeline.json'
 STATES = {'live_in_tree', 'implemented_disconnected', 'draft', 'missing',
           'blocked_on_windows', 'blocked_on_solidworks', 'blocked_on_evidence'}
+# A live supervisor publishes every 20 seconds, or later while it verifies a large store.
+QUIET_SECONDS = 180
 
 
 def source_path(value):
@@ -156,11 +159,23 @@ def supervisor_status(path):
     for name, item in status.get('workers', {}).items():
         state = item.get('state', 'unknown')
         if state in ('running', 'starting', 'active'):
-            record = attempts.get(name, {})
+            record = item if item.get('start') else attempts.get(name, {})
             state = ('running' if item.get('pid') == record.get('pid') and
                      alive(record.get('pid'), record.get('start')) else 'unknown (identity not verified)')
         workers[name] = {'state': state, 'summary': item.get('summary'), 'detail': item.get('detail')}
-    return {'state': 'unknown (supervisor identity not recorded)',
+    updated = status.get('updated')
+    quiet = time.time() - updated if isinstance(updated, (int, float)) else None
+    if status.get('status') == 'stopped':
+        state = 'stopped'
+    elif not status.get('start'):
+        state = 'unknown (supervisor identity not recorded)'
+    elif not alive(status.get('pid'), status['start']):
+        state = 'not running'
+    elif quiet is None or quiet > QUIET_SECONDS:
+        state = 'unknown (process is alive but does not publish)'
+    else:
+        state = 'running'
+    return {'state': state, 'seconds_since_update': None if quiet is None else round(quiet),
             'workers': workers, 'evidence': str(path), 'attempts_evidence': str(attempts_path) if attempts_path.is_file() else None}
 
 

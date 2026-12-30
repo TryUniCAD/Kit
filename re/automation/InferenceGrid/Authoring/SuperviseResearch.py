@@ -811,7 +811,7 @@ def GapRepairs(spec, gap, output, children, rechecks):
     path, ledger = store / "GapRepairs.json", store / "ledger.sqlite3"
     child = children.get("gap_repairs")
     if child is not None and child.poll() is None:
-        return dict(state="running", pid=child.pid, summary="sending a gap to the repair dispatcher")
+        return dict(state="running", pid=child.pid, start=child.started, summary="sending a gap to the repair dispatcher")
     report = json.loads(ReadBytes(path)) if path.is_file() else {}
     now = time.monotonic()
     if child is not None:
@@ -856,7 +856,7 @@ def GapRepairs(spec, gap, output, children, rechecks):
     else:
         os.write(gate, b"x")
         os.close(gate)
-    return dict(state="starting", pid=process.pid, summary="checking gaps for the repair dispatcher")
+    return dict(state="starting", pid=process.pid, start=process.started, summary="checking gaps for the repair dispatcher")
 
 
 def Supervise(config, approved=None):
@@ -902,6 +902,10 @@ def Supervise(config, approved=None):
                                 if info["state"] in ("drained", "active", "held"))
         state = dict(pid=os.getpid(), config=digest(settings), snapshot=snapshot,
                      workers={}, status="running", native_acceptance="not_established")
+        if "gap_progress" in settings:
+            from Processes import process_start
+            # Progress reports use this to tell a live supervisor from a reused process number.
+            state["start"] = process_start(os.getpid(), live=True)
         if settings.get("document_index"):
             Publish(output/"Documents.json",dict(config=digest(settings),state="running",documents={}))
         while True:
