@@ -21,10 +21,11 @@ It does not prove vendor acceptance for a particular file.
    ```sh
    kit formats
    kit formats --json
+   kit formats solidworks.sldasm --json
    ```
 
    In a repository environment, use `uv run --frozen --no-default-groups kit formats`.
-   The CLI reports reading and writing separately.
+   For `solidworks.sldasm`, expect `read` to be true and `write` to be false.
    An input suffix does not necessarily identify an available output suffix.
 
 2. Read the registered adapter metadata when integrating through Python.
@@ -56,6 +57,9 @@ If more than one writer matches a stream, supply `destination_format` explicitly
 | `interchange.json`  | `.json`                   | [JSON adapter](../Reference/Adapters/Json.md)                                |
 
 The discovery result from the installed revision takes precedence over this table.
+The [registration matrix](../Reference/Operations/SupportMatrix.md#registered-readers-and-writers) separates reader and writer aliases and extensions.
+For Python integrations, `available_adapters()` returns the reader metadata when an adapter has both directions.
+Check the selected name with `kit formats FORMAT --json` before using it as a destination.
 `AdapterInfo.version` identifies the adapter implementation version, not a supported vendor file-version range.
 Capability categories do not establish complete feature semantics or editable conversion acceptance.
 Use the format reference and revision-bound evidence for those claims.

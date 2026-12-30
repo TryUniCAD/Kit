@@ -1,5 +1,6 @@
 from dataclasses import replace as Replace
 
+from convert.Formats.Fusion.ArchiveRead.PrimarySpans import PrimarySpans
 from convert.Formats.Fusion.Profiles.ProfileFeature import AttachProfile
 from convert.Formats.Fusion.Profiles.ProfileRef import DescOwner, KProfileGuid
 from convert.Formats.Fusion.RecordSpan import RecordSpan
@@ -34,9 +35,7 @@ def ProjectProfiles(
     Steps: tuple[FeatureStep, ...],
     Sketches: tuple[Sketch, ...],
 ) -> tuple[tuple[FeatureStep, ...], tuple[Sketch, ...], tuple[Diagnostic, ...]]:
-    Owners = {
-        SpanValue.ObjectId: SpanValue for SpanValue in Spans if SpanValue.IsPrimary
-    }
+    Owners = PrimarySpans(Spans)
     Profiles = IndexProfiles(BulkData, Spans)
     BySketch = {
         StepValue.sketch_id: StepValue

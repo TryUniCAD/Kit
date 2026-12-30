@@ -1,0 +1,65 @@
+{
+  "implementation": "aaf0406eb5cee9a3647ae2f1cafdbba0c4e6eaff",
+  "supervisor": "00975af0503833d031d0c862b0c08e8961f0d222",
+  "manifest": "905b547f47e6b649b190bee11964067ce8dfa81ec8d43fd15e1c37f8d6eda05c",
+  "baseline": "1f360086902379fcb27a1517b4948b6acac70096",
+  "source": "re/solidworks/examples/Single Turbo Dual Overhead Cam V8 - KDP - 2024/MULTIPLE DE ESCAPE.SLDPRT",
+  "paired_hashes": {
+    "document.json": "3007f2f95c7c6b14c3ab5b6ebff7ffe8bfaafbb8dc0f6f638aa98c9d24749836",
+    "receipt.json": "0bc1f840c73b64c911a75a392ba1785ee70a8d92d4d86ef1d467f0f6a2950a33"
+  },
+  "circle_line_objects": {
+    "D15": [
+      7,
+      9
+    ],
+    "D13": [
+      6,
+      8
+    ],
+    "D9": [
+      4,
+      6
+    ],
+    "D11": [
+      5,
+      7
+    ],
+    "D5": [
+      2,
+      4
+    ],
+    "D3": [
+      1,
+      3
+    ],
+    "D7": [
+      3,
+      5
+    ],
+    "D17": [
+      8,
+      10
+    ]
+  },
+  "unresolved": 372,
+  "exit": 3,
+  "sketch_replay": {
+    "parts": 58,
+    "constraints": 3214,
+    "added_pairs": {
+      "left_head": 16,
+      "exhaust_manifold": 8,
+      "intake_manifold": 1
+    },
+    "other_sketch_changes": 0
+  },
+  "challenges": [
+    "changed value",
+    "line slot",
+    "circle slot",
+    "line code",
+    "class declaration"
+  ],
+  "native_acceptance": "not_established"
+}

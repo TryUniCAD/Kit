@@ -6,7 +6,7 @@ from tests.Convert.Solidworks.Properties.RunPartText import (
     RunPartText,
 )
 
-# the unsupported advanced manager with xml keeps its specific reader failure
+# unsupported native linkage keeps every publication route behind the same property preflight
 KPartCause = "part properties require an empty compatible native manager"
 
 

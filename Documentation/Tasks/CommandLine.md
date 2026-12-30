@@ -22,9 +22,9 @@ For Fusion container stream extraction or native inspection, install with `uv to
 These views require Python 3.14; container inventory remains available on older supported interpreters.
 
 For a published release containing this interface, use `uv tool install unicad-kit`.
-For repository development, follow [repository installation](Install.md), then use `uv run --frozen kit`.
-The full CLI module command is `uv run --frozen python -m KitCli`.
-`uv run --frozen python -m convert` supports SDK formats, decoding, and conversion.
+For the [minimal repository installation](Install.md), use `uv run --frozen --no-default-groups kit`.
+The full CLI module command is `uv run --frozen --no-default-groups python -m KitCli`.
+`uv run --frozen --no-default-groups python -m convert` supports SDK formats, decoding, and conversion.
 Research execution uses `kit research` or `python -m KitCli research` so process access stays outside the SDK runtime.
 All commands below assume the installed tool is on `PATH`.
 
@@ -44,9 +44,14 @@ kit formats solidworks.sldasm
 kit formats solidworks.sldasm --json
 ```
 
-The alias selects the SOLIDWORKS entry, whose primary identifier is `solidworks.sldprt`.
-Check `write_extensions` and `write_aliases` when they differ from the reader fields.
-The assembly alias does not enable assembly writing.
+Without a selection, `read` and `write` describe each primary identifier.
+With a selection, the flags apply to the exact identifier or alias you requested.
+The assembly query returns `solidworks.sldprt` as the primary identifier, with `read` true and `write` false.
+The adapter still lists `.sldprt` under `write_extensions` because it has a bounded part writer.
+The empty `write_aliases` list excludes assembly output.
+
+The [support matrix](../Reference/Operations/SupportMatrix.md#registered-readers-and-writers) lists the aliases and extensions for each direction.
+When both directions share the same lists, JSON omits the separate writer fields.
 Text output includes aliases and a reminder that registration does not qualify a conversion.
 JSON output retains its list shape, containing one entry for a matching selection.
 An unknown identifier exits with status `1` and directs you to `kit formats`.
@@ -68,7 +73,9 @@ kit convert model.f3d model.json
 
 The source reader is selected from the content and filename.
 The destination suffix selects the writer.
-Unknown or ambiguous suffixes require `--to FORMAT`; the CLI does not fall back to another output type.
+If the suffix does not identify one writer, run `kit formats` to find the intended writer.
+Choose a destination with a suffix that the writer accepts.
+If multiple writers use that suffix, supply the writer identifier with `--to FORMAT`.
 An explicit format still retains the selected writer's filename constraints; JSON output requires a `.json` pathname.
 For explicit format selection, use the registered identifiers or aliases:
 
@@ -84,6 +91,21 @@ The current receipt covers a constrained cuboid and must match the full output a
 See the [measured part publication requirements](../Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md).
 The [measured cold-read part route](../Changes/Commands/Parts/SolidworksColdReadParity.md) also accepts eligible `.SLDPRT` sources through complete independent regeneration, source-document equality and exact output receipt matching. Its source-native records remain subject to that writer qualification; other routes retain the generic portable guards below.
 Format registration does not establish complete feature coverage.
+
+For a Kit-generated ordinary part with an exact source measurement, use the [measured JSON workflow](../Changes/Commands/Parts/SolidworksMeasuredJson.md).
+The first command verifies the source through the part writer before exporting editable Kit JSON.
+The second command requires the measurement for the requested native output.
+Keep the original measured basename and self locator for an unchanged part.
+
+```sh
+kit convert Source.SLDPRT Model.json --native-measurement Measurement.json --json
+kit convert Model.json 'sdk factory skew.SLDPRT' --native-measurement Measurement.json --json
+```
+
+This example uses the measured Skew profile on a non-Windows host with the matching compression runtime.
+On Windows use its exact measured output path.
+The JSON file carries no native archive. Without a source measurement, native-only history still blocks export.
+Preserve the fields and types in the exported document when editing the driving depth. Duplicate receipt keys and ambiguous model fields prevent measured publication.
 
 Expected result: the output file and a conversion report, or a nonzero exit with an error.
 The report includes usability claims, transfers, dropped capabilities, external requirements, and writer diagnostics.
@@ -274,10 +296,24 @@ Working-file inspection reports remain distinct from committed-input documents, 
 | CLI input exceeds 256 MiB                                       | Use the Python SDK with an appropriate resource policy                  |
 | Argument exceeds 4096 characters or contains control characters | Supply a shorter printable argument                                     |
 | Source is missing or not a regular file                         | Supply an existing file                                                 |
-| Destination already exists                                      | Select another path, or preserve a copy before using `--overwrite`      |
+| Destination already exists                                      | Choose an unused destination path                                       |
+| Unknown or ambiguous destination suffix or writer               | Check the writer and its suffixes with `kit formats`                    |
 | Format or feature is unsupported                                | Read the format reference and retain the source for implementation work |
 | Container inspection succeeds                                   | Do not infer member decoding, feature coverage, or native acceptance    |
 | Fusion stream extraction or native inspection requires 3.14     | Install with `uv tool install --python 3.14 .`                          |
+
+For example, assume `design.f3d` is a supported Fusion rectangle and `recovered.json` is unused.
+If the conversion fails because the output exists or the writer selection fails, keep both original files.
+Check that `interchange.json` lists `.json` for writing before you retry.
+
+```sh
+kit formats interchange.json
+kit convert design.f3d recovered.json --to interchange.json --json
+```
+
+Check that the report names `interchange.json` as the destination format.
+If no writer supports the intended output, stop and retain the error record.
+See [destination recovery](../Changes/Commands/Publication/ConversionDestinationRecovery.md) for the diagnostic fields and verification limits.
 
 The CLI adds no CAD application, debugger, or research runtime dependency.
 It exposes existing codecs and does not implement unresolved format semantics.
