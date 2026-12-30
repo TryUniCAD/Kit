@@ -42,6 +42,7 @@ If a claim exceeds the evidence, correct the claim before publication.
 7. Check that failure has a recovery action or stop condition.
 
 For remote task evaluation, use a reader who matches the intended audience.
+For installation, conversion and recovery, use the [first-use observation procedure](FirstUseEvaluation.md).
 Record their task, environment, starting state, observed outcome, and difficulties.
 Record assistance that the page did not provide.
 Do not infer usability from a reviewer's familiarity with the implementation.
