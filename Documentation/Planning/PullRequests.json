@@ -2852,7 +2852,7 @@
       "isDraft": false,
       "observedOn": "2026-12-30",
       "updatedAt": "2026-12-30T01:32:03Z",
-      "observedAt": "2026-12-30T18:51:23Z",
+      "observedAt": "2026-12-30T19:09:30Z",
       "mergedAt": "2026-12-30T01:32:02Z",
       "mergeCommit": "1abb72017cf192a5ce3bd1f97e6e63176e158bc9"
     },
@@ -4287,7 +4287,7 @@
       "headBranch": "codex/research-stack-part-2",
       "headSha": "e713309b560c1dc2fe5b79956c636d4c3f80a1c3",
       "baseBranch": "codex/research-stack-part-1",
-      "baseSha": "50803e40c4d3bec5cacc7009df910235b11af196",
+      "baseSha": "61cc8ed35dc28164eed28631b53574872dea4fe2",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-30",
@@ -4299,13 +4299,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/766",
       "author": "Stephen316",
       "headBranch": "codex/research-stack-part-1",
-      "headSha": "50803e40c4d3bec5cacc7009df910235b11af196",
+      "headSha": "61cc8ed35dc28164eed28631b53574872dea4fe2",
       "baseBranch": "main",
       "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
       "state": "open",
       "isDraft": false,
       "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-30T17:06:53Z"
+      "updatedAt": "2026-12-30T18:57:59Z"
     },
     {
       "number": 786,
@@ -5709,7 +5709,7 @@
       "isDraft": false,
       "observedOn": "2026-12-30",
       "updatedAt": "2026-12-30T16:29:38Z",
-      "observedAt": "2026-12-30T18:51:23Z",
+      "observedAt": "2026-12-30T19:09:30Z",
       "mergedAt": "2026-12-30T16:29:36Z",
       "mergeCommit": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31"
     },
@@ -5888,7 +5888,7 @@
       "isDraft": false,
       "observedOn": "2026-12-30",
       "updatedAt": "2026-12-28T21:01:19Z",
-      "observedAt": "2026-12-30T18:51:23Z",
+      "observedAt": "2026-12-30T19:09:30Z",
       "mergedAt": "2026-12-28T21:01:16Z",
       "mergeCommit": "e89a6119e0f2d3f9ae6472af4ebe729a031f8f1b"
     },
@@ -6076,9 +6076,51 @@
       "isDraft": false,
       "observedOn": "2026-12-30",
       "updatedAt": "2026-12-28T21:09:39Z"
+    },
+    {
+      "number": 970,
+      "title": "fix(cli): guide first conversion, inspection and safe retries",
+      "url": "https://github.com/TryUniCAD/Kit/pull/970",
+      "author": "jdharcourt",
+      "headBranch": "feat/b10-b11-user-evaluation-20261230-e64d",
+      "headSha": "b9553a3fd56bc9a51509ab8e9ebf60365ca8b6da",
+      "baseBranch": "main",
+      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-30",
+      "updatedAt": "2026-12-30T19:09:05Z"
+    },
+    {
+      "number": 969,
+      "title": "Trace Fusion ACT storage and validate historical mirror layouts",
+      "url": "https://github.com/TryUniCAD/Kit/pull/969",
+      "author": "jdharcourt",
+      "headBranch": "feat/b08-fusion-mirror-20261230-207bb5",
+      "headSha": "d7b0308e41e4ad93122fc20dfb1257e1f7bb83c0",
+      "baseBranch": "main",
+      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-30",
+      "updatedAt": "2026-12-30T19:06:44Z"
+    },
+    {
+      "number": 968,
+      "title": "docs: define supported vendor versions and file types for B01",
+      "url": "https://github.com/TryUniCAD/Kit/pull/968",
+      "author": "jdharcourt",
+      "headBranch": "feat/b01-version-scope-207bb54",
+      "headSha": "b755be2d86867e6f4a3199ac0a60022f7b0a6b60",
+      "baseBranch": "main",
+      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2026-12-30",
+      "updatedAt": "2026-12-30T18:56:14Z"
     }
   ],
-  "ObservedAt": "2026-12-30T18:51:23Z",
+  "ObservedAt": "2026-12-30T19:09:30Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6090,7 +6132,7 @@
     911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925,
     926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941,
     942, 944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966,
-    967
+    967, 968, 969, 970
   ],
   "CurrentMainRevision": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
   "IntegrationBase": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",

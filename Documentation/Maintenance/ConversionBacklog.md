@@ -925,10 +925,12 @@ The project item returned to In Progress for conflict resolution. After the merg
 
 ## B10-FirstConversion
 
-Task `B10-FirstConversion` is active. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363252205) records `jdharcourt` on `feat/b10-b11-user-evaluation-20261230-e64d`.
+Task `B10-FirstConversion` is checking. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363252205) records `jdharcourt` on `feat/b10-b11-user-evaluation-20261230-e64d`.
 OpenAI runs `T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721`.
 The 2026-12-30 assignment needs no scheduled window or native host.
-The prerequisites are B10-CliRecovery, B01-FormatVerification, B11-FirstUseVerification. Delivery is pending against `main` at `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`.
+The prerequisites are B10-CliRecovery, B01-FormatVerification, B11-FirstUseVerification.
+[PR #970](https://github.com/TryUniCAD/Kit/pull/970) opened at `b9553a3fd56bc9a51509ab8e9ebf60365ca8b6da` against `main` at `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`.
+GitHub confirmed `jdharcourt` as the delivery assignee. The child is In Review.
 
 The exit covers installed discovery, model export, inspection and safe retry.
 The [installed workflow](../Changes/Guides/FirstConversionEvaluation.md#installed-workflow) used product `6a4bdc643556bae4462dc7558ef0c9dec09db376`.
@@ -1001,10 +1003,12 @@ Only the installed first-use check is complete. B11 remains active for represent
 
 ## B11-GuideEvaluation
 
-Task `B11-GuideEvaluation` is active. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363252276) records `jdharcourt` on `feat/b10-b11-user-evaluation-20261230-e64d`.
+Task `B11-GuideEvaluation` is checking. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363252276) records `jdharcourt` on `feat/b10-b11-user-evaluation-20261230-e64d`.
 OpenAI runs `T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721`.
 The 2026-12-30 assignment needs no scheduled window or native host.
-The prerequisites are B11-FirstUseVerification, B10-CliRecovery. Delivery is pending against `main` at `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`.
+The prerequisites are B11-FirstUseVerification, B10-CliRecovery.
+[PR #970](https://github.com/TryUniCAD/Kit/pull/970) opened at `b9553a3fd56bc9a51509ab8e9ebf60365ca8b6da` against `main` at `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`.
+GitHub confirmed `jdharcourt` as the delivery assignee. The child is In Review.
 
 The exit covers the first-use commands, rendered navigation, narrow layouts, keyboard access and a [reader evaluation procedure](FirstUseEvaluation.md).
 The [rendered review](../Changes/Guides/FirstConversionEvaluation.md#rendered-review) compared `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31` and `ccddac5ebebf5b54131dc78d0e5157baa5831bfa`.

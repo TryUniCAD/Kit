@@ -154,7 +154,7 @@ The [ACT comparison](Documentation/Maintenance/ConversionBacklog.md#fusion-act-r
 
 ### First conversion and guide evaluation on 2026-12-30
 
-The [installed CLI exercise](Documentation/Changes/Guides/FirstConversionEvaluation.md#installed-workflow) preserved the 22.6 mm height and both occupied files.
+In [PR #970](https://github.com/TryUniCAD/Kit/pull/970), the [installed CLI exercise](Documentation/Changes/Guides/FirstConversionEvaluation.md#installed-workflow) preserved the 22.6 mm height and both occupied files.
 The [rendered guide review](Documentation/Changes/Guides/FirstConversionEvaluation.md#rendered-review) covered 18 pages at 320 and 1280 CSS pixels.
 No representative readers or session records were available. B10 and B11 remain open. Native CAD acceptance remains separate.
 

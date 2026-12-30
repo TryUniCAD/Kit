@@ -37,6 +37,11 @@ No new native file, vendor application session or release qualification is claim
 The complete candidate suite includes [installed conversion](../../../tests/Convert/Runtime/FirstModelTests.py),
 [inspection retry](../../../tests/Convert/Commands/Discovery/DecodeRetryTests.py) and [partial-report rejection](../../../tests/Convert/Commands/CliSafetyTests.py).
 The local task exercise is separate from those CI results.
+[PR #970](https://github.com/TryUniCAD/Kit/pull/970) records the checked revisions, configured review and candidate status.
+
+The trusted main generator reproduced all 19 planning views byte for byte before and after the opening change.
+The [opening head](https://github.com/TryUniCAD/Kit/commit/b9553a3fd56bc9a51509ab8e9ebf60365ca8b6da) used the updated register, task links and PR inventory.
+The other 18 generator files and dependencies matched the base, including three board assets.
 
 ## Rendered review
 
