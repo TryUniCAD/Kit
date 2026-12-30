@@ -69,7 +69,9 @@ Ranks 2 to 6 hold only for the exact parts in their receipts. Other sizes need t
 ## Features left out
 
 - **Feature patterns.** A [local linear pattern](https://github.com/TryUniCAD/Kit/blob/4ae882fc96/re/solidworks/records/MeasuredLocalLinearPattern2026.md) was generated and measured on [#243]. The reader page still lists [feature patterns as a stop][tools].
+  A port needs a reader definition for `moLPattern_c` first. The reader has none.
 - **Revolves.** Measured writers exist on [#244], [#247] and [#248]. The reader comparison [left the revolve recipes out][tools], so this page makes no claim about the live reader.
+- **Revolves need a decision.** The reader has no definition for `moRevolution_c` or `moRevEndSpec_c`. The 60 retained `revolve` saves were left closed on purpose, so the reader was not tested on them. A port of [#244] must either open them or accept the rows of that pull request on its native measurement alone.
 - **Lofts, sheet metal and sketch splines.** The reader [still stops][tools] on some or all of these saves.
 - **Imported solids.** [#246], [#254] and [#259] write geometry without an editable feature history.
 
