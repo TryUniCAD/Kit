@@ -22,8 +22,14 @@ It does not prove vendor acceptance for a particular file.
    For example, run `kit formats solidworks.sldasm --json`. Expect `read` to be true and `write` to be false.
 3. Check `read` for your source identifier.
 4. Check `write` for your destination identifier. Use `write_extensions` when present. Otherwise, check `extensions`.
-5. Read the format-specific limitations.
-6. Record the chosen identifiers with the conversion request.
+5. Check each endpoint in the [vendor version and file type table](../Reference/Operations/SupportMatrix.md#vendor-versions-and-file-types).
+6. Check the source row and destination column in the [route matrix](../Reference/Operations/SupportMatrix.md#directional-route-matrix).
+7. Record both identifiers, file types and application builds with the request.
+
+Stop for an unsupported direction.
+For an unverified version, obtain matching acceptance evidence before relying on the result.
+For a bounded version, check the feature profile and any required measurement receipt.
+For example, a SOLIDWORKS part receipt cannot qualify assembly output.
 
 For Python integration, inspect the metadata in the environment containing the SDK.
 

@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2026-12-30",
-  "MainRevision": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+  "MainRevision": "f0e7479d621729df973d5152a059d78681606342",
   "ScopeLinks": [
     {
       "ScopeId": "fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8",
@@ -1332,13 +1332,13 @@
   "ExtraTasks": [
     {
       "Id": "B10-FirstConversion",
-      "Name": "First CLI conversion",
+      "Name": "CLI conversion",
       "ParentTask": "B10",
       "Area": "CLI",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721",
       "Runner": "OpenAI",
-      "Status": "checking",
+      "Status": "active",
       "Branch": "feat/b10-b11-user-evaluation-20261230-e64d",
       "Source": "Documentation/Maintenance/ConversionBacklog.md#b10-firstconversion",
       "Dependencies": [
@@ -1346,23 +1346,23 @@
         "B01-FormatVerification",
         "B11-FirstUseVerification"
       ],
-      "Exit": "Inspect the model and retry without data loss.",
+      "Exit": "Inspect and retry safely.",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/970",
       "TestedRevision": "22627f3a7a05c3a7911d182b8d7128aa2b62a36e"
     },
     {
       "Id": "B11-GuideEvaluation",
-      "Name": "First-use guide review",
+      "Name": "Guide review",
       "ParentTask": "B11",
       "Area": "Documentation",
       "Owner": "jdharcourt",
       "Agent": "T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721",
       "Runner": "OpenAI",
-      "Status": "checking",
+      "Status": "active",
       "Branch": "feat/b10-b11-user-evaluation-20261230-e64d",
       "Source": "Documentation/Maintenance/ConversionBacklog.md#b11-guideevaluation",
       "Dependencies": ["B11-FirstUseVerification", "B10-CliRecovery"],
-      "Exit": "Check narrow layouts, keyboard access and recovery.",
+      "Exit": "Check layout, focus and recovery.",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/970",
       "TestedRevision": "ccddac5ebebf5b54131dc78d0e5157baa5831bfa"
     },
@@ -3471,7 +3471,7 @@
       "Evidence": "Documentation/Changes/Commands/Discovery/FormatInventory.md#evidence-and-limits",
       "SourceDependencies": "Merged #375 support matrix, public registry and merged #376 format reports",
       "ExternalResource": "Offline only, no native lease",
-      "RemainingParentRequirements": "B01 version commitments and B12 acceptance remain open.",
+      "RemainingParentRequirements": "B01 defines version limits in Documentation/Reference/Operations/SupportMatrix.md#vendor-versions-and-file-types. B12 acceptance remains open.",
       "ReviewedRevision": "7adb97603f8996bfc1e531382c6c4559bf119a97",
       "ReviewEvidence": "https://github.com/TryUniCAD/Kit/pull/949#pullrequestreview-6553118180",
       "CiEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52639960140/job/162899049500",
