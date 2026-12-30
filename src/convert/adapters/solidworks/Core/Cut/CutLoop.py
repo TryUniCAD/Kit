@@ -2,8 +2,8 @@ from dataclasses import dataclass as Dataclass
 from math import dist as Distance
 
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
-from convert.adapters.solidworks.Core.RectBindings import KPointToleranceMm
-from convert.adapters.solidworks.Core.RectSource import RectSource
+from convert.adapters.solidworks.Core.Rectangle.RectBindings import KPointToleranceMm
+from convert.adapters.solidworks.Core.Rectangle.RectSource import RectSource
 from convert.adapters.solidworks.Sketch.GeometryTypes import SketchGeometry, SketchLine
 from convert.adapters.solidworks.Sketch.InlineSketch import InlineRead
 from convert.adapters.solidworks.Sketch.MemberSpans import MemberSpan

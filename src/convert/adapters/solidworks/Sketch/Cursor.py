@@ -25,7 +25,9 @@ class SketchArchive(ArchiveCursor):
     KCircularHandles: bool = False
 
     # local handles need an independent state while their allocations stay with the owner
-    def __init__(self, Parent: ArchiveCursor) -> None:
+    def __init__(
+        self, Parent: ArchiveCursor, *, LegacyReferences: bool = False
+    ) -> None:
         super().__init__(
             Parent.BlobValue,
             Parent.Offset,
@@ -34,6 +36,7 @@ class SketchArchive(ArchiveCursor):
             Parent.Objects,
         )
         self.PointerEvents = Parent.PointerEvents
+        self.LegacyReferences = LegacyReferences
         self.NodeNames: dict[int, str] = {}
         self.Scalars: dict[int, tuple[str, float]] = {}
         self.ScalarOffsets: dict[int, int] = {}
@@ -79,7 +82,7 @@ def ReadArcSlotMut(Cursor: SketchArchive, NameValue: str, ObjectIndex: int) -> N
 
 # proxy targets are usable only after the local part and entity handle resolve
 def ReadLocalRefMut(Cursor: SketchArchive, ObjectIndex: int) -> None:
-    _ = ReadLocalPart(Cursor, KConfigGen)
+    _ = ReadLocalPart(Cursor, None if Cursor.LegacyReferences else KConfigGen)
     FeatureId, TimeWord = Cursor.ReadInts("<iI")
     RequireArch(TimeWord < 0xFFFFFFFF, True, "compact feature reference time")
     Entity = Cursor.ReadObject("sgPointHandle", "sgLineHandle")
@@ -103,7 +106,7 @@ def ReadProxyMut(Cursor: SketchArchive, NameValue: str, ObjectIndex: int) -> Non
     elif NameValue == "moSketchExtRef_w":
         Component = Cursor.ReadObject("moCompSketchEntHandle_c")
         Cursor.SketchReferences[ObjectIndex] = Cursor.SketchReferences[Component]
-        ReadRefTail(Cursor)
+        ReadRefTail(Cursor, Legacy=Cursor.LegacyReferences)
         (Flags,) = Cursor.ReadInts("<h")
         RequireArch(-2 <= Flags <= 0, True, "valid external reference mode")
         _ = Cursor.ReadObject(None, "moPointBackedUpData_c")

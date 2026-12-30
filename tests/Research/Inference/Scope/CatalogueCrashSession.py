@@ -82,6 +82,20 @@ def FinishPhase(
     _ = (Folder / "Lifetime.json").write_text(EncodeJson(Lifetime), encoding="utf-8")
     if Process.returncode == 1:
         Classifier = ImportModule("CaptureTools.Catalogue.SolidWorks.DesktopRetryKind")
+        if Outcome == "validation":
+            Unforced = dict(Lifetime)
+            _ = Unforced.pop("forced_stop")
+            for ExitCode in (0, 1):
+                Unforced["exit_code"] = ExitCode
+                assert (
+                    Classifier.DesktopRetryKind(Unforced, Process.stderr.decode())
+                    is None
+                )
+            Unforced["timed_out"] = True
+            assert (
+                Classifier.DesktopRetryKind(Unforced, Process.stderr.decode())
+                == "phase_timeout"
+            )
         RetryKind = Classifier.DesktopRetryKind(Lifetime, Process.stderr.decode())
         if RetryKind is None and Outcome not in {
             "unconfirmed",

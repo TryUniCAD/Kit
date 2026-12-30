@@ -1,0 +1,24 @@
+{
+  "Parent": "261d642eb7fd291b7dcbf45cd3d1ed90f4d2a65b",
+  "ChildBeforeMerge": "56eefb224",
+  "ParentTaskRowsUnchanged": true,
+  "ParentScopeRowsUnchanged": true,
+  "UnionExtraTasks": 88,
+  "UnionScopeLinks": 87,
+  "DeliveryRows": 180,
+  "OwnDeliveryIdsPreserved": 173,
+  "SelectedParentClaimsPreserved": 35,
+  "OtherDelegatedChildren": "Final parent rows preserved; prior child register retained separately",
+  "LinksBytes": 159406,
+  "OwnSupplementalFields": "../Register.json PlanningLinkDetails",
+  "RootCompactionUnchanged": true,
+  "GeneratorUnchanged": true,
+  "LimitsUnchanged": true,
+  "Source025Preservation": {
+    "matched_pins": 4916,
+    "mismatches": 0,
+    "actual_sdk_source_changes": 0,
+    "pin_refresh_required": false
+  },
+  "PrivateBoardSync": "Root owned"
+}

@@ -2,8 +2,8 @@ from dataclasses import replace as Replace
 from math import hypot as Hypot
 
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
-from convert.adapters.solidworks.Core.RectBindings import KPointToleranceMm
-from convert.adapters.solidworks.Core.RectSource import RectSource
+from convert.adapters.solidworks.Core.Rectangle.RectBindings import KPointToleranceMm
+from convert.adapters.solidworks.Core.Rectangle.RectSource import RectSource
 from convert.adapters.solidworks.Core.Cut.CutDimRoles import CutDimRole
 from convert.adapters.solidworks.Core.Cut.CutOrigin import CutOriginPoint
 from convert.adapters.solidworks.Core.Cut.CutRuleLines import (

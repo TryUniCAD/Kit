@@ -14,9 +14,6 @@ KOwnerCause = (
     "part property manager has unsupported owner placement"
 )
 
-# the scoped modern lane requires the measured empty native manager
-KAdvancedCause = "part properties require an empty compatible native manager"
-
 # the controls bind the unchanged advanced manager and the current empty manager
 KAdvancedHash = "9fd3dc57a5b385acbbd4b0f36fffec581481014616bb254a4f417f3537c1f036"
 
@@ -26,25 +23,15 @@ KEmptyHash = "becd5b67dff32e75102e20443e9e3a3f3def6896ebf05ae7dc188bcaae57ff58"
 
 # typed empty and malformed managers retain distinct inspection evidence
 def AssertOwners(Advanced: dict[str, object], Malformed: dict[str, object]) -> None:
-    AdvancedState = CastValue(dict[str, object], Advanced["status"])
     BrokenState = CastValue(dict[str, object], Malformed["status"])
-    assert AdvancedState["status"] == BrokenState["status"] == "unsupported"
-    assert AdvancedState["native_manager"] == "empty_key_zero_file_and_cut_list"
+    assert Advanced["status"] is None
+    assert BrokenState["status"] == "unsupported"
     assert "native_manager" not in BrokenState
 
 
-# binary owners are checked with every property scope absent and geometry stays readable
-def TestBinaryText() -> None:
-    ReportValue = RunPartText(
-        KPartProbe / "CheckBinaryPartText.py",
-        KProjectPath / "re/solidworks/examples/.SLDPRT/example.SLDPRT",
-        KPartCorpus / "ladder/L1_boss.SLDPRT",
-        KPartCorpus / "part-properties/CircularProperties.SLDPRT",
-    )
-    for NameValue, CauseValue in (
-        ("malformed", KOwnerCause),
-        ("advanced", KAdvancedCause),
-    ):
+# malformed owners keep their source diagnostic and geometry evidence
+def AssertBroken(ReportValue: dict[str, object]) -> None:
+    for NameValue, CauseValue in (("malformed", KOwnerCause),):
         StateValue = CastValue(dict[str, object], ReportValue[NameValue])
         assert StateValue["geometry_equal"] is True
         assert StateValue["manager_sha256"] == KAdvancedHash
@@ -61,7 +48,27 @@ def TestBinaryText() -> None:
         assert StateValue["refusal"] == (
             f"SOLIDWORKS part text properties are unavailable for writing ({CauseValue})"
         )
+
+
+# binary owners are checked with every property scope absent and geometry stays readable
+def TestBinaryText() -> None:
+    ReportValue = RunPartText(
+        KPartProbe / "CheckBinaryPartText.py",
+        KProjectPath / "re/solidworks/examples/.SLDPRT/example.SLDPRT",
+        KPartCorpus / "ladder/L1_boss.SLDPRT",
+        KPartCorpus / "part-properties/CircularProperties.SLDPRT",
+    )
+    AssertBroken(ReportValue)
     Advanced = CastValue(dict[str, object], ReportValue["advanced"])
+    assert Advanced["manager_sha256"] == KAdvancedHash
+    assert Advanced["status"] is None and Advanced["diagnostics"] == []
+    assert Advanced["text_scopes"] == [False, False, False]
+    assert Advanced["body"] == ["sldprt:body:1", 1, 1, 1]
+    assert Advanced["configuration"] == ["Default", True, 0]
+    assert Advanced["geometry_equal"] is True
+    assert CastValue(str, Advanced["portability_refusal"]).startswith(
+        "native-only feature definitions cannot be exported"
+    )
     Malformed = CastValue(dict[str, object], ReportValue["malformed"])
     AssertOwners(Advanced, Malformed)
     LegacySupport = CastValue(str, Malformed["portability_refusal"])
