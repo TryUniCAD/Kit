@@ -1,10 +1,8 @@
 from convert.api.ApiContext import GetRegistry
-from convert.api.ApiOpen import OpenDocument
 from convert.api.ApiWrite import WriteDocument
-from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
-from convert.Commands.CheckPortable import CheckPortable
 from convert.Commands.CliOptions import CliOptions
-from convert.Commands.NativeMeasVals import NativeMeasVals
+from convert.Commands.Qualified.PlanConversion import PlanConversion
+from convert.Commands.Qualified.ReadConversion import ReadConversion
 from convert.Commands.WriteReport import WriteReport
 from convert.Formats.SourceFormat import ResolveFormat
 
@@ -34,15 +32,16 @@ def ConvertFile(Options: CliOptions) -> dict[str, object]:
         if Options.SourceFormat
         else Registry.PickReader(Options.Source)
     )
-    Document = OpenDocument(
-        Options.Source,
-        SourceFormat=Reader.info.FormatId,
-        Configuration=Options.Configuration,
-        StrictMode=True,
-    )
     Writer = Registry.GetWriter(DestFormat)
-    IsPartWriter = type(Writer) is SldprtWriter
-    CheckPortable(Document, WriterQualifiedPart=IsPartWriter)
+    Document = ReadConversion(Options.Source, Reader, Writer, Options.Configuration)
+    Document, Values = PlanConversion(
+        Document,
+        Reader,
+        Writer,
+        Options.Source,
+        Options.Destination,
+        Options.NativeMeasurePath,
+    )
     Result = WriteDocument(
         Document,
         Options.Destination,
@@ -51,9 +50,7 @@ def ConvertFile(Options: CliOptions) -> dict[str, object]:
         Overwrite=Options.Overwrite,
         ValidateData=True,
         AllowCarrier=False,
-        InputValues=NativeMeasVals(
-            Options.NativeMeasurePath, Options.Destination, Writer.info.FormatId
-        ),
+        InputValues=Values,
     )
     return {
         "source_format": ResolveFormat(Document, Reader),
