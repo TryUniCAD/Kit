@@ -1,6 +1,8 @@
 # Lossless conversion of generated part families
 
-Kit can now convert eight families of SOLIDWORKS parts to Kit JSON and back. Before this change, the [measured JSON route](SolidworksMeasuredJson.md) accepted only one closed line loop with one depth.
+The offline conversion checks cover seven generated SOLIDWORKS part families in addition to the [measured line loop](SolidworksMeasuredJson.md). The table lists the editable model dimensions for all eight families.
+
+Public JSON export requires an exact rebuild of the source and native measurement evidence for that file. Of the 28 examples in the seven added families, 11 have retained measurements and 17 still await measurement, including every open shell. An offline round trip alone cannot authorize export.
 
 | Family                                            | Driving dimensions that you can edit in JSON    |
 | ------------------------------------------------- | ----------------------------------------------- |
@@ -15,7 +17,7 @@ Kit can now convert eight families of SOLIDWORKS parts to Kit JSON and back. Bef
 
 ## Behavior
 
-- A part that Kit reads back can be written again. The new file is equal to the source, byte for byte.
+- The offline check regenerates each supported example byte for byte. Public writing also requires measurement evidence for the requested result.
 - The JSON holds the editable model only. It has no copy of the native file and no native records.
 - The route rebuilds the source from the JSON alone and compares the complete result before it writes.
 - A depth equation stays an equation. Its result follows the width.
