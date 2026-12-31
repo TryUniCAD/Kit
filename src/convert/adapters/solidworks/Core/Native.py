@@ -4114,7 +4114,8 @@ def AppendRectsMut(
             (Rectangle[2], Rectangle[3]),
         }
         if any(
-            Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
+            (not SpanValue or Marker.offset in SpanValue)
+            and Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
             and Marker.endpoint_indices is not None
             and all(
                 0 <= Point < len(Markers) and Markers[Point].coordinates_mm in Corners
