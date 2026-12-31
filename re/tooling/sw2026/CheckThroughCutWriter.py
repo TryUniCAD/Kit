@@ -73,7 +73,8 @@ def check_model(payload, case):
            and (sketch.name, planes[sketch.support_plane_id]) == (case.CutNames[0], case.StocksValue[0].PlaneName)
            and str(cut.definition.end_condition) == "through_all" and cut.definition.length is None
            and not cut.definition.reversed and steps[0].id in cut.input_feature_ids
-           and steps[1].id not in cut.input_feature_ids and len(drivers) == 2,
+           and steps[1].id not in cut.input_feature_ids and len(drivers) == 2
+           and steps[0].id not in steps[1].input_feature_ids and not sketch.constraints,
            f"{name}: the cut read back differently")
     return {"depths": [row.value.value for row in drivers.values()], "circle": list(case.CircleValue),
             "planes": [planes[sketches[row.sketch_id].support_plane_id] for row in steps]}
@@ -170,7 +171,15 @@ def check_body_refusals(payload):
         return fields["f548"]["items"][0]["o"].FieldsValue
 
     demand(scoped(lambda *_: None) == scope, "the control scope changed")
+    def atom(fields):
+        return fields["f528"]["items"][0]["o"].FieldsValue
+
     tampered = {
+        "conflicting_stock_reference": lambda _, one, two, __: two.update(f538=one["f528"]["items"][0]["o"]),
+        "first_other_owner": lambda _, one, two, __: atom(one).update(f12c=two["f08"]),
+        "second_other_owner": lambda _, one, two, __: atom(two).update(f12c=one["f08"]),
+        "first_non_solid": lambda _, one, *__: atom(one).update(body_kind=1),
+        "second_non_solid": lambda _, one, two, __: atom(two).update(body_kind=1),
         "unlisted_atom": lambda manager, *_: manager.update(atoms=manager["atoms"][:1]),
         "swapped_atoms": lambda manager, *_: manager.update(atoms=manager["atoms"][::-1]),
         "shared_atom": lambda _, one, two, __: two.update(f528=one["f528"], f498=one["f498"]),

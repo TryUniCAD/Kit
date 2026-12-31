@@ -24,6 +24,8 @@ Public JSON export requires an exact rebuild of the source and native measuremen
 - Use `open_document` with `include_brep=False` to read both bodies of a generated two-stock cut part. The default read stops before body projection because these files lack a readable Parasolid payload. Each body identifier uses its stored body number, for example `sldprt:body:101`. The cut selects the body of the first stock, and both stocks have the operation `create`.
 - The JSON stores the original driving values in `solidworks.original_sizes`. It replaces `solidworks.original_depth_mm`. Export the part again if you have a JSON file with the old field.
 
+See [saved sketch intent](SavedSketchIntent.md) for stock ownership and sketch anchor checks.
+
 ## Edit a dimension
 
 Change every copy of the value: the parameter, the feature length and the sketch geometry. `SetPartSizes` in `convert.Commands.Qualified.SetPartSizes` does this for you.

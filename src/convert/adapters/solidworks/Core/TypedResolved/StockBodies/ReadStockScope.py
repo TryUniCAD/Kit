@@ -13,19 +13,30 @@ from convert.adapters.solidworks.Core.TypedResolved.StockBodies.StockScope impor
 )
 
 
-# a boss that makes its own body owns one atom and repeats that atom number
+# a separate solid requires both owner fields to agree with the boss that lists its atom
 def ReadOwnAtom(FeatureNode: ArchiveNode) -> tuple[ArchiveNode, int] | None:
     Fields = FeatureNode.FieldsValue
-    if Fields.get("has_f528") != 1 or Fields.get("has_f530") != 0:
+    if (
+        Fields.get("has_f528") != 1
+        or Fields.get("has_f530") != 0
+        or Fields.get("f538") is not None
+    ):
         return None
     Members = NativeRows(NativeRecord(Fields.get("f528")).get("items"))
     if len(Members) != 1:
         return None
     AtomNode = RequireNative(Members[0].get("o"), "moAtom_c")
-    AtomId = AtomNode.FieldsValue.get("f140")
+    AtomFields = AtomNode.FieldsValue
+    AtomId = AtomFields.get("f140")
+    Owner = Fields.get("f08")
     if (
         type(AtomId) is not int
-        or AtomNode.FieldsValue.get("f130") != Fields.get("f08")
+        or AtomId <= 0
+        or type(Owner) is not int
+        or Owner <= 0
+        or AtomFields.get("body_kind") != 0
+        or AtomFields.get("f130") != Owner
+        or AtomFields.get("f12c") != Owner
         or [RowValue.get("v") for RowValue in NativeRows(Fields.get("f498"))]
         != [AtomId]
     ):
