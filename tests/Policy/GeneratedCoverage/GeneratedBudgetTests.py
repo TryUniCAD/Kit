@@ -20,6 +20,10 @@ def CheckPlanBudget(TmpPath: Path) -> None:
         if Source["path"] == "Documentation/Planning/Links.json"
     )
     assert 160000 < len(LinkSource["after"].encode()) <= 200000
+    RootPath = Path(__file__).resolve().parents[3]
+    assert JsonTools.loads(LinkSource["before"]) == JsonTools.loads(
+        (RootPath / "Documentation/Planning/Links.json").read_text(encoding="utf-8")
+    )
     Initial["related_context"]["sources"] = []
     for Source in Initial["files"]:
         if isinstance(Source.get("before"), str) and isinstance(
