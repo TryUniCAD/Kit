@@ -1,4 +1,5 @@
 from hashlib import sha256
+from gzip import open as OpenGzip
 from json import dumps, loads
 
 
@@ -13,7 +14,11 @@ def JsonText(Value):
 def ReadInput(SourcePath):
     if not SourcePath.is_file() or SourcePath.stat().st_size > 128 * 1024 * 1024:
         raise ValueError("Missing or oversized metadata input")
-    Content = SourcePath.read_bytes()
+    Reader = OpenGzip if SourcePath.suffix == ".gz" else open
+    with Reader(SourcePath, "rb") as Stream:
+        Content = Stream.read(128 * 1024 * 1024 + 1)
+    if len(Content) > 128 * 1024 * 1024:
+        raise ValueError("Missing or oversized metadata input")
     Result = loads(Content)
     if not isinstance(Result, dict) or Result.get("schema_version") != 1:
         raise ValueError("Unsupported metadata input schema")
