@@ -1,0 +1,1069 @@
+{
+  "assembly_resave": {
+    "BaseOccurrencePathValue": 8,
+    "ComponentBaseInstance": 5,
+    "DRMatrix": 3,
+    "PMISettings": 1,
+    "Parameter": 6,
+    "addedSettings": 5,
+    "nonemptyPaths": 5,
+    "nonidentityTransforms": 4
+  },
+  "boundaries": {
+    "AssemblyIds/saved": {
+      "physical": 10376,
+      "residual_sha256": "4bd2c412ba70847f497a7adb5ccd527724bfd229fc9b24f755c32b270459464b",
+      "truncation": "Truncated Fusion MetaStream",
+      "typed": 10374
+    },
+    "DraftV6": {
+      "physical": 3224,
+      "residual_sha256": "4cf78defbc6e8d4befcdbf7504db6fafac5d86ab1325713b9e66f3486d268f1f",
+      "truncation": "Truncated Fusion MetaStream",
+      "typed": 3222
+    },
+    "DraftV6/saved": {
+      "physical": 3224,
+      "residual_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "truncation": "Truncated Fusion MetaStream",
+      "typed": 3222
+    },
+    "HoleSimpleEditDiameterMm": {
+      "layout": {
+        "names": [
+          [
+            2,
+            9,
+            8
+          ]
+        ],
+        "prior": 0,
+        "residual": 2,
+        "shift": -2
+      },
+      "physical": 3224,
+      "refusal": "Native Hole strict projection retains unqualified bulk stream slack",
+      "residual_sha256": "198dea392afc21d070f8abfc7c06d11060f1b278e5d62501bd57f1159a72ebac",
+      "truncation": "Truncated Fusion MetaStream",
+      "typed": 3222
+    },
+    "HoleSimpleEditHoleDepthMm": {
+      "layout": {
+        "names": [
+          [
+            2,
+            9,
+            8
+          ]
+        ],
+        "prior": 0,
+        "residual": 2,
+        "shift": -2
+      },
+      "physical": 3224,
+      "refusal": "Native Hole strict projection retains unqualified bulk stream slack",
+      "residual_sha256": "08f52087a8cba4b63f8ae140f1aabea04455a86ba2425916ec7cd7af1ffc92ea",
+      "truncation": "Truncated Fusion MetaStream",
+      "typed": 3222
+    },
+    "JournalFallback/saved": {
+      "physical": 3224,
+      "residual_sha256": "20a656053806b1699d1dd2227d17c50e006e3f0b9af55bb6b525d045ce405de5",
+      "truncation": "Truncated Fusion MetaStream",
+      "typed": 3222
+    },
+    "MirrorBodyEditSeedWidthMm": {
+      "layout": {
+        "names": [
+          [
+            2,
+            9,
+            8
+          ]
+        ],
+        "prior": 0,
+        "residual": 2,
+        "shift": -2
+      },
+      "physical": 3652,
+      "refusal": "Native Mirror strict projection retains unqualified bulk stream slack",
+      "residual_sha256": "b5c513f12395beff46023b12540526a4ce4eccde74211910f26607f220189778",
+      "truncation": "Truncated Fusion MetaStream",
+      "typed": 3650
+    },
+    "OffsetFaceEditDistanceMm": {
+      "layout": {
+        "names": [
+          [
+            2,
+            9,
+            8
+          ]
+        ],
+        "prior": 0,
+        "residual": 2,
+        "shift": -2
+      },
+      "physical": 3224,
+      "refusal": "Native Offset strict projection retains unqualified bulk stream slack",
+      "residual_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "truncation": "Truncated Fusion MetaStream",
+      "typed": 3222
+    },
+    "pattern-circular/count": {
+      "physical": 3224,
+      "residual_sha256": "6c179f21e6f62b629055d8ab40f454ed02e48b68563913473b857d3638e23b28",
+      "truncation": "Truncated Fusion MetaStream",
+      "typed": 3222
+    },
+    "scale-body/scale_factor": {
+      "physical": 3224,
+      "residual_sha256": "198dea392afc21d070f8abfc7c06d11060f1b278e5d62501bd57f1159a72ebac",
+      "truncation": "Truncated Fusion MetaStream",
+      "typed": 3222
+    }
+  },
+  "changed_archives": [
+    "re/Fusion/Study/bodyselections-62e42366c722/mirror_two_bodies_plane.f3d",
+    "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/body_brep_face_plane.f3d",
+    "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_adjust.f3d",
+    "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_identical.f3d",
+    "re/Fusion/Study/remainingbodyinputs-7b3357274e85/mirror_two_features.f3d"
+  ],
+  "native_acceptance": false,
+  "owner_refusals": {
+    "AssemblyIds": "body history missing or ambiguous",
+    "AssemblyIds/saved": "body history missing or ambiguous",
+    "R4_joint": "linked asset, identifier or tracked roles differ",
+    "R5_saved": "linked asset, identifier or tracked roles differ",
+    "R6_out_of_date": "linked asset, identifier or tracked roles differ",
+    "R7_updated": "linked asset, identifier or tracked roles differ",
+    "S0_inserted": "linked asset, identifier or tracked roles differ",
+    "S1_saved": "linked asset, identifier or tracked roles differ",
+    "extrude_07mm": "body history missing or ambiguous",
+    "extrude_13mm": "body history missing or ambiguous"
+  },
+  "owners": {
+    "AssemblyIds": {
+      "final": 32,
+      "history": {
+        "anchor": 596,
+        "body": 591,
+        "collection": 474,
+        "handle": 0,
+        "history": "JournalModel",
+        "state": 4
+      },
+      "linked": 0,
+      "maps": 15,
+      "owner": {
+        "local": "0_591"
+      }
+    },
+    "AssemblyIds/saved": {
+      "final": 32,
+      "history": {
+        "anchor": 596,
+        "body": 591,
+        "collection": 474,
+        "handle": 1,
+        "history": "JournalModel",
+        "state": 6
+      },
+      "linked": 0,
+      "maps": 15,
+      "owner": {
+        "local": "0_591"
+      }
+    },
+    "R4_joint": {
+      "final": 15,
+      "linked": 2,
+      "maps": 6,
+      "owner": {
+        "foreign": "1_2",
+        "instance": 12,
+        "table": 14
+      }
+    },
+    "R5_saved": {
+      "final": 15,
+      "linked": 2,
+      "maps": 6,
+      "owner": {
+        "foreign": "1_2",
+        "instance": 12,
+        "table": 14
+      }
+    },
+    "R6_out_of_date": {
+      "final": 15,
+      "linked": 2,
+      "maps": 6,
+      "owner": {
+        "foreign": "1_2",
+        "instance": 12,
+        "table": 14
+      }
+    },
+    "R7_updated": {
+      "final": 16,
+      "linked": 2,
+      "maps": 6,
+      "owner": {
+        "foreign": "1_2",
+        "instance": 8,
+        "revision": 11,
+        "table": 16
+      }
+    },
+    "S0_inserted": {
+      "final": 11,
+      "linked": 1,
+      "maps": 4,
+      "owner": {
+        "foreign": "1_2",
+        "instance": 8,
+        "table": 10
+      }
+    },
+    "S1_saved": {
+      "final": 11,
+      "linked": 1,
+      "maps": 4,
+      "owner": {
+        "foreign": "1_2",
+        "instance": 8,
+        "table": 10
+      }
+    },
+    "extrude_07mm": {
+      "final": 9,
+      "history": {
+        "anchor": 267,
+        "body": 261,
+        "collection": 7,
+        "handle": 0,
+        "history": "HistoryModel",
+        "state": 4
+      },
+      "linked": 0,
+      "maps": 4,
+      "owner": {
+        "local": "0_261"
+      }
+    },
+    "extrude_13mm": {
+      "final": 9,
+      "history": {
+        "anchor": 267,
+        "body": 261,
+        "collection": 7,
+        "handle": 1,
+        "history": "HistoryModel",
+        "state": 6
+      },
+      "linked": 0,
+      "maps": 4,
+      "owner": {
+        "local": "0_261"
+      }
+    }
+  },
+  "resaves": {
+    "ApexEdge": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": false,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "AssemblyIds": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": false,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ],
+        [
+          8,
+          10,
+          10
+        ],
+        [
+          16,
+          10,
+          10
+        ],
+        [
+          26,
+          10,
+          10
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "BoardSize": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": false,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "CylinderIds": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": null,
+      "names": [
+        [
+          100,
+          8,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 0,
+      "shift": 0
+    },
+    "DecodedSphere": {
+      "equal_final_payload": true,
+      "equal_prefix": false,
+      "equal_residual": false,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "DeflatedFolders": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": true,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "DraftV6": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": true,
+      "names": [
+        [
+          2,
+          8,
+          8
+        ]
+      ],
+      "prior": 2,
+      "residual": 2,
+      "shift": 0
+    },
+    "EdgeRing": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": false,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "FillCells": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": false,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ],
+        [
+          17,
+          0,
+          0
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "FillRing": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": false,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "FreeRoots": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": false,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "FrustumIds": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": null,
+      "names": [
+        [
+          100,
+          8,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 0,
+      "shift": 0
+    },
+    "JournalFallback": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": false,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "NestedTag": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": true,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "PrismFallback": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": true,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "RolledScene": {
+      "equal_final_payload": true,
+      "equal_prefix": false,
+      "equal_residual": true,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "RoundFillets": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": true,
+      "names": [
+        [
+          2,
+          8,
+          8
+        ]
+      ],
+      "prior": 2,
+      "residual": 2,
+      "shift": 0
+    },
+    "SceneMesh": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": true,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "SnapshotFallback": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": false,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ],
+        [
+          8,
+          8,
+          8
+        ],
+        [
+          13,
+          8,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "StripCuboid": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": null,
+      "names": [
+        [
+          100,
+          8,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 0,
+      "shift": 0
+    },
+    "StripRectangle": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": null,
+      "names": [
+        [
+          100,
+          8,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 0,
+      "shift": 0
+    },
+    "ThreadFace": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": true,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "TorusSign": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": false,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "TransientHolder": {
+      "equal_final_payload": true,
+      "equal_prefix": false,
+      "equal_residual": false,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "WireShell": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": false,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    },
+    "WorkingDelta": {
+      "equal_final_payload": false,
+      "equal_prefix": false,
+      "equal_residual": true,
+      "names": [
+        [
+          2,
+          9,
+          8
+        ]
+      ],
+      "prior": 0,
+      "residual": 2,
+      "shift": -2
+    }
+  },
+  "residual_values_proven": false,
+  "schemas": {
+    "re/CadCampaign20261204/FusionNative/Inputs/MirrorBodyBaseline.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 6
+      },
+      "older": false
+    },
+    "re/Fusion/LocalOracle/FeatureAuthoring/Controls/MirrorBody.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 4
+      },
+      "older": false
+    },
+    "re/Fusion/LocalOracle/ReaderCoverage/vendor_AssemblyIdsControlSaved.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 8,
+        "ComponentBaseInstance": 5,
+        "DRMatrix": 3,
+        "PMISettings": 1,
+        "Parameter": 6
+      },
+      "older": false
+    },
+    "re/Fusion/Study/assembly-acc48a9dc05d/assembly.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 8,
+        "ComponentBaseInstance": 5,
+        "DRMatrix": 3,
+        "PMISettings": 1,
+        "Parameter": 6,
+        "nonemptyIndices": 5
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/bodymodes-405fbd002680/mirror_xy.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 4
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/bodymodes-405fbd002680/mirror_xz.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 4
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/bodymodes-405fbd002680/mirror_yz.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 4
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/bodymodes-d696a14d5f0b/mirror_xy_combine.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 4
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/bodymodes-df9b7113539f/mirror_xy.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 4
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/bodymodes-df9b7113539f/mirror_xz.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 4
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/bodymodes-df9b7113539f/mirror_yz.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 4
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/bodyselections-62e42366c722/mirror_two_bodies_plane.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 3,
+        "PMISettings": 1,
+        "Parameter": 8
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/mirrorassemblydatum-65c867cc41d9/plane_xz_negative_offset.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 3
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Invalid Fusion feature scalar",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/mirrorassemblydatum-700af16e9fc6/nested_occurrence_rotated_parent_xz.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 7,
+        "ComponentBaseInstance": 4,
+        "DRMatrix": 2,
+        "PMISettings": 1,
+        "Parameter": 2,
+        "nonemptyIndices": 3
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/body_brep_face_plane.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 2,
+        "PMISettings": 1,
+        "Parameter": 6
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_adjust.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 4
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_identical.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 4
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/mirrorfeatures-1ffa1b15c612/feature_optimized.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 4
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/remainingbodyinputs-7b3357274e85/mirror_boss_faces.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 3,
+        "PMISettings": 1,
+        "Parameter": 8
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/remainingbodyinputs-7b3357274e85/mirror_two_features.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 2,
+        "PMISettings": 1,
+        "Parameter": 6
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/thinextrudes-c1632bcb5efe/ordinary_rectangle_control.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 2
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    },
+    "re/Fusion/Study/tools-fda3948848f4/Mirror.f3d": {
+      "groups": {
+        "BaseOccurrencePathValue": 1,
+        "ComponentBaseInstance": 1,
+        "DRMatrix": 1,
+        "PMISettings": 1,
+        "Parameter": 4
+      },
+      "older": true,
+      "substitution": {
+        "BaseOccurrencePathValue": "same bytes, different fields",
+        "ComponentBaseInstance": "refused: Invalid Fusion feature scalar",
+        "DRMatrix": "refused: Truncated Fusion MetaStream",
+        "PMISettings": "refused: Truncated Fusion MetaStream",
+        "Parameter": "refused: Fusion MetaStream count exceeds limit"
+      }
+    }
+  },
+  "sources": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+  "totals": {
+    "archives": 140,
+    "boundaries": 10,
+    "current": 3,
+    "linked": 10,
+    "maps": 70,
+    "old": 19,
+    "prefix_matches": 0,
+    "resaves": 26,
+    "resolved": 10,
+    "substitutions": {
+      "BaseOccurrencePathValue": 19
+    },
+    "unequal_tails": 13
+  }
+}
