@@ -49,6 +49,19 @@ version of the check found the 30 minute repair hold. At the same revision
 [original replay coverage](../Rules/RuleReplayOriginalCoverage.md). It now expects
 the current one.
 
+## Restart and intake checks
+
+The reporter withholds the next action when the intake folder changes, a
+replacement batch appears during verification, or intake fails. Cached reports
+can still show historical progress. Missing process identity leaves the worker
+state unknown. The cycle check verifies process identity before signalling and
+checks that restart preserves attempted jobs and reconciled charges.
+
+The revised Windows cycle passed six checks with four reports. All 14 attempted
+jobs survived restart. Only the returned request retried, and the two simulated
+calls stayed reconciled. A separate offline replay of a completed investigation
+showed no actionable work from its cached report.
+
 ## Limitations
 
 - No SOLIDWORKS process, paid model call or unseen part is used. Native acceptance

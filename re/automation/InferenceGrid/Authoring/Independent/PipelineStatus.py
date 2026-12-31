@@ -4,6 +4,7 @@ import argparse
 import ast
 from collections import Counter
 import json
+import os
 from pathlib import Path
 import sqlite3
 import sys
@@ -114,16 +115,31 @@ def sessions(store):
         return {row['job']: dict(row) for row in rows}
 
 
-def alive(pid, started):
-    return bool(type(pid) is int and isinstance(started, str) and started and
-                process_start(pid, live=True) == started)
+def identity(pid, started):
+    """Only a measured mismatch or confirmed exit disproves an identity."""
+    if type(pid) is not int or pid <= 1 or not isinstance(started, str) or not started:
+        return None
+    try:
+        measured = process_start(pid, live=True)
+        if measured is not None:
+            return measured == started
+        if sys.platform == 'win32':
+            return False
+        # A missing /proc stamp can also mean access or decoding failed.
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+    except (OSError, ValueError, OverflowError):
+        return None
+    return None
 
 
 def current_running(report, session_rows):
     live, uncertain = [], []
     for item in report.get('running', []):
         row = session_rows.get(item.get('id'), {})
-        if row.get('phase') not in (None, 'settled', 'published') and alive(row.get('pid'), row.get('process_start')):
+        if row.get('phase') not in (None, 'settled', 'published') and identity(row.get('pid'), row.get('process_start')):
             live.append(dict(item, pid=row['pid']))
         else:
             uncertain.append(dict(item, reason='recorded worker is dead or identity cannot be verified; reconcile before retry'))
@@ -157,11 +173,14 @@ def supervisor_status(path):
     attempts = load_json(attempts_path) if attempts_path.is_file() else {}
     workers = {}
     for name, item in status.get('workers', {}).items():
+        if not isinstance(item, dict):
+            workers[name] = {'state': 'unknown (identity not verified)'}
+            continue
         state = item.get('state', 'unknown')
         if state in ('running', 'starting', 'active'):
             record = item if item.get('start') else attempts.get(name, {})
-            state = ('running' if item.get('pid') == record.get('pid') and
-                     alive(record.get('pid'), record.get('start')) else 'unknown (identity not verified)')
+            state = ('running' if isinstance(record, dict) and item.get('pid') == record.get('pid') and
+                     identity(record.get('pid'), record.get('start')) else 'unknown (identity not verified)')
         workers[name] = {'state': state, 'summary': item.get('summary'), 'detail': item.get('detail')}
     updated = status.get('updated')
     quiet = time.time() - updated if isinstance(updated, (int, float)) else None
@@ -169,7 +188,9 @@ def supervisor_status(path):
         state = 'stopped'
     elif not status.get('start'):
         state = 'unknown (supervisor identity not recorded)'
-    elif not alive(status.get('pid'), status['start']):
+    elif (verified := identity(status.get('pid'), status['start'])) is None:
+        state = 'unknown (supervisor identity not verified)'
+    elif not verified:
         state = 'not running'
     elif quiet is None or quiet > QUIET_SECONDS:
         state = 'unknown (process is alive but does not publish)'
@@ -186,25 +207,43 @@ def collect(config, store, supervisor, exposure):
             'accepted_note': 'no capability acceptance gate verified; independent rule qualification is not native acceptance',
             'exposure': 'unknown (no exposure report supplied)', 'native_acceptance': 'not_established'}
     selection = None
+    report = None
     if config:
-        try:
-            cfg, paths, items, _, _ = GapProgress.reported(config)
-        except GapProgress.EmptyIntake as exc:
-            return dict(info, reason=str(exc), work_state='waiting', complete=False)
-        store = paths['store']
-        selection = load_json(paths['selection'])
-        if not (store / 'ledger.sqlite3').is_file():
-            info['reason'] = 'controller store not initialized; wake is required before current status'
-        else:
-            session_rows = sessions(store)
-            report = GapProgress.status(store, items, cfg['workers'], paths['stop_marker'])
-            info.update(report)
-            info['source'] = 'current controller verification'
         raw = load_json(config)
-        if 'intake' in raw:
-            state = Path(raw['intake']['state'])
-            info['intake'] = {'held': GapProgress.GapIntake.load(state / 'Current.json').get('held', {}),
-                              'failure': GapProgress.GapIntake.load(state / 'Failure.json') or None}
+        if isinstance(raw.get('store'), str) and Path(raw['store']).is_absolute():
+            store = Path(raw['store']).resolve()
+        try:
+            if 'intake' in raw:
+                state = GapProgress.GapIntake.settings(raw['intake'])[1]
+                info['intake'] = {'held': GapProgress.GapIntake.load(state / 'Current.json').get('held', {}),
+                                  'failure': GapProgress.GapIntake.load(state / 'Failure.json') or None}
+            cfg, paths, items, _, _ = GapProgress.reported(config)
+            store = paths['store']
+            if 'intake' in cfg:
+                info['intake_changed_since_batch'] = GapProgress.GapIntake.pending(cfg['intake'])
+            if info.get('intake_changed_since_batch'):
+                info['reason'] = 'intake changed since the ranked batch; wake the controller before choosing work'
+            elif not (store / 'ledger.sqlite3').is_file():
+                info['reason'] = 'controller store not initialized; wake is required before current status'
+            else:
+                selection = load_json(paths['selection'])
+                session_rows = sessions(store)
+                verified = GapProgress.status(store, items, cfg['workers'], paths['stop_marker'])
+                if 'intake' in cfg:
+                    state = GapProgress.GapIntake.settings(cfg['intake'])[1]
+                    current = GapProgress.GapIntake.load(state / 'Current.json')
+                    failure = GapProgress.GapIntake.load(state / 'Failure.json')
+                    info['intake'] = {'held': current.get('held', {}), 'failure': failure or None}
+                    if failure or current.get('batch') != paths['selection'].parent.name:
+                        info['intake_changed_since_batch'] = True
+                        raise GapProgress.EmptyIntake('intake changed during verification; refresh status')
+                report = verified
+                info.update(report)
+                info['source'] = 'current controller verification'
+        except GapProgress.EmptyIntake as exc:
+            info.update(reason=str(exc), work_state='waiting')
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error) as exc:
+            info['reason'] = str(exc)
     elif store:
         store = Path(store)
         session_rows = sessions(store)
@@ -224,9 +263,8 @@ def collect(config, store, supervisor, exposure):
         except (KeyError, OSError, ValueError, TypeError):
             selection = None
     else:
-        report, session_rows = {}, {}
         info['reason'] = 'no config or store supplied'
-    if 'report' in locals():
+    if report is not None:
         live, uncertain = current_running(report, session_rows)
         info['running'] = live
         info['blocked'] = list(report.get('blocked', [])) + uncertain
@@ -256,7 +294,11 @@ def collect(config, store, supervisor, exposure):
         else:
             info['work_state'] = 'unknown'
     else:
-        info['work_state'] = 'unknown'
+        info.setdefault('work_state', 'unknown')
+    if info['status'] != 'ready':
+        info['next_action'] = None
+    if str(info['status']).startswith('unknown'):
+        info.pop('wait', None)
     info['complete'] = False
     info['completion_reason'] = 'no pipeline completion or native acceptance gate has been established'
     try:

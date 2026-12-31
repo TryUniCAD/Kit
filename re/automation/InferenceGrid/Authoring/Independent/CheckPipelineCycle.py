@@ -17,7 +17,7 @@ sys.path[:0] = [str(HERE), str(HERE.parents[2])]
 from CheckExperimentQueue import BOTH, capture, report as decision_report, requests, runs, worker as decide
 from CheckGapModelRepair import RECIPE, git, template
 from CheckGapProgress import write
-from CheckGapSupervision import AUTHOR, launch, read, require, stop, wait_for
+from CheckGapSupervision import AUTHOR, read, require, serve, stop, wait_for
 from CheckUnattended import PARTS, ROOT
 from GapProgress import atomic, hash_file
 from Processes import process_start
@@ -25,6 +25,76 @@ from RepairTickets import Publish
 
 SELF = Path(__file__).resolve()
 PYTHON = [sys.executable, '-B']
+
+
+def launch(config, receipt):
+    return subprocess.Popen([*PYTHON, str(SELF), '--serve', str(config), str(receipt)],
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+
+def verified_supervisor(process, receipt, status):
+    pid, started = status.get('pid'), status.get('start')
+    if process.poll() is not None or not started or receipt != {'pid': pid, 'start': started}:
+        return None
+    if type(pid) is int and pid > 1 and process_start(pid, live=True) == started:
+        return pid, started
+    return None
+
+
+def kill_supervisor(process, receipt, status):
+    identity = verified_supervisor(process, receipt, status)
+    require(identity, 'cannot verify fixture supervisor identity')
+    pid, started = identity
+    if sys.platform == 'win32':
+        import win32api
+        import win32process
+        from ApplicationWorkers.WindowsIdentity import creation_time, PROCESS_QUERY_LIMITED_INFORMATION
+        handle = win32api.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | 1, False, pid)
+        try:
+            require(creation_time(int(handle)) == started, 'supervisor changed before termination')
+            win32process.TerminateProcess(handle, 1)
+        finally:
+            handle.Close()
+    else:
+        require(pid == process.pid, 'supervisor is not the launched child')
+        process.kill()
+    process.communicate(timeout=20)
+    wait_for(lambda: process_start(pid, live=True) != started, 'the supervisor survived', 20)
+    return identity
+
+
+def provider(starts):
+    """Emit the compatibility log consumed by both usage accounting and reconciliation."""
+    require('Pinned reader:' in sys.stdin.read(), 'missing reader prompt')
+    requested = os.environ['KIT_REPAIR_MODEL']
+    selected, effort = {'gpt-6.1-terra': ('gpt-6.1-terra', 'high'),
+                        'gpt-6.1-sol': ('gpt-6.2-sol', 'medium')}[requested]
+    with starts.open('a', encoding='utf-8') as stream:
+        stream.write(f'reject {os.getpid()}\n')
+    print(f'repair provider {selected} {effort} requested {requested}\nOpenAI Codex vcompat-jsonl\n--------\n'
+          'workdir: withheld\nmodel: unknown\nprovider: unknown\nreasoning effort: unknown\n--------')
+    print(json.dumps(dict(type='repair.attempt.started', attempt=1, requested_model=requested,
+                          selected_model=selected, selected_effort=effort, observed_model=None)))
+    print('SUMMARY: fix(solidworks): fixture repair')
+    print('tokens used\n1,500')
+    print(json.dumps(dict(type='turn.completed', usage=dict(input_tokens=2000, cached_input_tokens=1000, output_tokens=500))))
+    print(json.dumps(dict(type='repair.attempt.finished', attempt=1, outcome='completed')))
+
+
+def check_calls(calls, budget, previous):
+    expected = dict(status='observed', ledger_settled_calls=2, ledger_reserved_calls=0,
+                    reconciled_calls=2, conservative_held_calls=0, unresolved_reservations=0,
+                    unmatched_logs=0, actual_usd=None, budget_sha256=hash_file(budget))
+    require(all(key in calls and calls[key] == value for key, value in expected.items()),
+            'unreconciled model calls: ' + json.dumps(calls))
+    reservations = read(budget)
+    require(len(reservations) == 2 and all(row['reserved'] == 2 and row['calls'] == 1 for row in reservations),
+            'expected two settled single-call reservations')
+    charged = read(budget.with_name('GapRepairs.json'))['budget']
+    require(charged == dict(max_calls=4, charged=calls['reconciled_calls'] + calls['conservative_held_calls']),
+            'repair budget disagrees with reconciliation')
+    if previous is not None:
+        require(calls == previous, 'repair budget changed after first settlement')
 
 
 def selected():
@@ -101,7 +171,7 @@ def main():
                                 'registry': {'root': str(args.registry_root), 'revision': args.registry_revision, 'output': str(cycle / 'registry')}}})
     write(repair, dict(gap_config=str(gap), registry_config=str(registry_config), repo=str(owner), worktrees=str(root / 'trees'),
                        dispatcher=[*PYTHON, str(args.dispatcher.resolve(strict=True)), '--prices', str(prices)],
-                       agent_command=[*PYTHON, str(HERE / 'CheckGapModelRepair.py'), '--provider', 'reject', str(starts)],
+                       agent_command=[*PYTHON, str(SELF), '--provider', str(starts)],
                        reserved=str(names), max_calls=4, timeout_seconds=600))
     write(guard / 'Status.json', {'status': 'settled', 'pending_capture_batches': 0, 'reason': 'no eligible progress-qualified successor cohort'})
     bound = lambda path: dict(config=str(path), sha256=hash_file(path))
@@ -114,12 +184,17 @@ def main():
         with sqlite3.connect((store / 'ledger.sqlite3').as_uri() + '?mode=ro', uri=True, timeout=10) as db:
             return {row[0]: row[1:] for row in db.execute("SELECT id,kind,state,attempts FROM jobs WHERE kind LIKE 'gap.%'")}
 
-    def observe(stage):
+    def status_report(stage, source, expected_exit):
         """Ask the public status command, then compare its answer with the ledger itself."""
-        result = subprocess.run([*PYTHON, str(HERE / 'PipelineStatus.py'), '--config', str(gap), '--supervisor', str(output / 'Supervisor.json'),
+        result = subprocess.run([*PYTHON, str(HERE / 'PipelineStatus.py'), '--config', str(source), '--supervisor', str(output / 'Supervisor.json'),
                                  '--model-calls', '--json'], capture_output=True, text=True, encoding='utf-8', timeout=300, env=dict(os.environ, PYTHONUTF8='1'))
-        require(result.returncode == 0, f'{stage}: no current report: ' + (result.stderr or result.stdout)[-1500:])
+        require(result.returncode == expected_exit, f'{stage}: no current report: ' + (result.stderr or result.stdout)[-1500:])
         value = json.loads(result.stdout)['pipeline']
+        check_calls(value['model_calls'], store / 'GapRepairBudget.json', timeline[0]['model_calls'] if timeline else None)
+        return value
+
+    def observe(stage):
+        value = status_report(stage, gap, 0)
         write(root / f'Report-{len(timeline)}.json', value)
         known = jobs()
         named = [row['id'] for row in value['blocked']]
@@ -147,7 +222,8 @@ def main():
     def supervisor():
         return read(output / 'Supervisor.json')
 
-    process = launch(AUTHOR / 'SuperviseResearch.py', config)
+    receipt = root / 'FirstSupervisor.json'
+    process = launch(config, receipt)
     try:
         wait_for(lambda: requests(cycle), 'no experiment was requested without help', 600)
         wait_for(lambda: starts.is_file() and settled(), 'the repair did not run and settle without help', 900)
@@ -163,30 +239,68 @@ def main():
         ok('real parts were read and ranked; the retained controls, the frozen rule and a capture request followed without help')
 
         sent = [row for row in read(store / 'GapRepairs.json')['gaps'] if row['status'] == 'repair_exhausted']
-        calls = first['model_calls']
         require(len(sent) == 1 and len(starts.read_text().splitlines()) == 2, 'the repair did not use exactly its two attempts')
-        require(calls['ledger_settled_calls'] == 2 and calls['ledger_reserved_calls'] == 0 and calls['actual_usd'] is None, 'model calls are misreported: ' + json.dumps(calls))
         ok('one reader gap went to the repair dispatcher; both rejected attempts are reported and nothing was accepted')
 
-        identity = supervisor()
-        os.kill(identity['pid'], 9 if sys.platform != 'win32' else 15)
-        process.kill()
-        process.communicate(timeout=20)
-        wait_for(lambda: process_start(identity['pid'], live=True) != identity['start'], 'the supervisor survived', 20)
+        for scenario in ('Empty', 'Failed', 'Pending'):
+            probe = read(gap)
+            directory = root / scenario
+            directory.mkdir()
+            if scenario == 'Pending':
+                probe['intake']['folder'] = str(directory)
+            else:
+                probe['intake']['state'] = str(directory)
+                if scenario == 'Failed':
+                    shutil.copytree(root / 'intake' / 'Batches', directory / 'Batches')
+                    shutil.copyfile(root / 'intake' / 'Current.json', directory / 'Current.json')
+                    write(directory / 'Failure.json', {'reason': 'fixture intake failure'})
+            source = directory / 'Probe.json'
+            write(source, probe)
+            result = status_report(scenario, source, 3)
+            write(directory / 'Report.json', result)
+            require(result['supervisor']['state'] == 'running' and result['complete'] is False
+                    and result['next_action'] is None and result['status'] == 'unknown',
+                    scenario + ': lost supervisor or exposed stale work')
+            if scenario == 'Pending':
+                require(result['intake_changed_since_batch'], 'changed folder went unnoticed')
+            elif scenario == 'Failed':
+                require('fixture intake failure' in result['reason'], 'missing failure reason')
+            else:
+                require('no ranked batch' in result['reason'], 'missing empty intake reason')
+        ok('empty, failed and changed intake retain supervisor and charges without offering stale work')
+
+        identity = kill_supervisor(process, read(receipt), supervisor())
         value = observe('supervisor killed')
         require(value['supervisor']['state'] == 'not running', 'a killed supervisor was reported as ' + value['supervisor']['state'])
         ok('a killed supervisor is reported as not running, and its verified results stay')
 
         captured = capture(cycle, args)
         require(captured['charges'] == 4 and capture(cycle, args) == {'batches': [], 'charges': 4}, 'unexpected registry captures: ' + json.dumps(captured))
-        process = launch(AUTHOR / 'SuperviseResearch.py', config)
-        wait_for(lambda: supervisor().get('pid') != identity['pid'], 'no replacement supervisor', 60)
+        receipt = root / 'ReplacementSupervisor.json'
+        process = launch(config, receipt)
+        def replaced():
+            current = verified_supervisor(process, read(receipt), supervisor())
+            return current and current != identity
+        wait_for(replaced, 'no verified replacement supervisor', 60)
         wait_for(lambda: any(row[1] == 'completed' and row[0].endswith('.design_decision') for row in jobs().values()) and settled(),
                  'the returned captures did not settle their gap', 600)
         value = observe('captures returned')
         after = jobs()
         require(value['supervisor']['state'] == 'running' and value['discovery']['verified_results'] == first['discovery']['verified_results'] + 1, 'the retry was not reported')
-        require({k: v for k, v in after.items() if k in before} == {k: before[k] for k in before if k in after}, 'the restart repeated finished work')
+        attempted = {job: row for job, row in before.items() if row[2]}
+        require(all(after.get(job) == row for job, row in attempted.items()), 'restart lost or changed attempted work')
+        retries = {job: row for job, row in after.items() if row[2] and job not in attempted}
+        write(root / 'RestartJobs.json', dict(before=before, after=after, retries=retries))
+        require(len(retries) == 1, 'expected only one newly attempted job')
+        job, (kind, state, count) = next(iter(retries.items()))
+        require(job not in before and kind.endswith('.design_decision') and (state, count) == ('completed', 1),
+                'unexpected job attempted after restart')
+        with sqlite3.connect((store / 'ledger.sqlite3').as_uri() + '?mode=ro', uri=True) as db:
+            identities = {key: json.loads(data) for key, data in db.execute(
+                'SELECT id, identity FROM gap_items WHERE id IN (?, ?)', (chosen['id'], job))}
+        retry = identities[job]
+        require(retry.pop('returned', None) and retry == identities[chosen['id']] and retry['gap'] == chosen['gap'],
+                'retry did not use returned evidence for the requesting gap')
         tried = runs(cycle)
         require(len(tried) == 2 and tried[0][1] is None and len(tried[1][1]) == 8 and all('-training:' in row for row in tried[1][1]), 'unexpected retry: ' + json.dumps(tried))
         require([p.name for p in requests(cycle)] == [p.name for p in asked] and len(starts.read_text().splitlines()) == 2, 'the restart asked or paid again')
@@ -207,6 +321,12 @@ def main():
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['--serve']:
+        atomic(Path(sys.argv[3]), dict(pid=os.getpid(), start=process_start(os.getpid(), live=True)))
+        serve(str(AUTHOR / 'SuperviseResearch.py'), sys.argv[2])
+        sys.exit(0)
+    if sys.argv[1:2] == ['--provider']:
+        sys.exit(provider(Path(sys.argv[2])))
     if sys.argv[1:2] == ['--design']:
         sys.exit(design(sys.argv[2]))
     if sys.argv[1:2] == ['--investigate']:
