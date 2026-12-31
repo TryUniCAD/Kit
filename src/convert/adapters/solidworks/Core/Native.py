@@ -1602,7 +1602,9 @@ def BindMeasures(
         if FaceRim and ItemValue.kind == "diameter":
             BoundMeasures.append(ItemValue)
         else:
-            BoundMeasures.append(BindDimension(ItemValue, Owned, Display, NamedScalars))
+            BoundMeasures.append(
+                BindDimension(ItemValue, Owned, Display, NamedScalars, Feature.kind)
+            )
     return tuple(BoundMeasures)
 
 
@@ -1992,7 +1994,9 @@ def RebindDimsMut(
         Rebound = tuple(
             (
                 (
-                    BindDimension(Dimension, ChildScalars, Display, NamedScalars)
+                    BindDimension(
+                        Dimension, ChildScalars, Display, NamedScalars, Feature.kind
+                    )
                     if Dimension.native_offset is None
                     else Dimension
                 )
@@ -2604,6 +2608,7 @@ def BindDimension(
     Scalars: tuple[NativeScalar, ...],
     Display: LinearDisplay | None = None,
     NamedScalars: Mapping[str, tuple[NativeScalar, ...]] | None = None,
+    FeatureKind: str = "",
 ) -> NativeDimension:
     if (
         Display is not None
@@ -2615,11 +2620,11 @@ def BindDimension(
             NamedScalars if NamedScalars is not None else IndexInch(Scalars),
             Display.Decimals,
         )
-    Rounded = (
-        RoundedDiameter(Dimension, Scalars, Display)
-        or RoundedSketch(Dimension, Scalars, Display)
-        or RoundedAngle(Dimension, Scalars)
-    )
+    Rounded = RoundedDiameter(Dimension, Scalars, Display)
+    if Rounded is None and not (FeatureKind == "Sketch" and Dimension.kind == "length"):
+        Rounded = RoundedSketch(Dimension, Scalars, Display)
+    if Rounded is None and FeatureKind != "CirPattern":
+        Rounded = RoundedAngle(Dimension, Scalars)
     if Rounded is not None:
         return Rounded
     Value = Dimension.value_mm
@@ -3406,6 +3411,25 @@ def ComponentPlane(DataValue: bytes, Start: int, EndValue: int) -> list[int]:
     return list(dict.fromkeys(Sources))
 
 
+# only points referenced by a saved rectangle edge are its construction aliases
+def CornerAliases(
+    Markers: Sequence[NativeMarker], Profiles: Sequence[NativeProfile]
+) -> list[tuple[NativeMarker, bool]]:
+    Edges = {
+        Offset
+        for Profile in Profiles
+        if Profile.kind == "rectangle" and Profile.HeaderOffset is not None
+        for Offset in Profile.marker_offsets
+    }
+    Corners = {
+        Handle
+        for Marker in Markers
+        if Marker.offset in Edges
+        for Handle in Marker.endpoint_indices or ()
+    }
+    return [(Marker, Index in Corners) for Index, Marker in enumerate(Markers)]
+
+
 # this definition exists because focused behavior needs one stable owner
 def DecodeSketch(
     DataValue: bytes,
@@ -3485,6 +3509,11 @@ def DecodeSketch(
                 ),
                 construction=Marker.construction
                 or (
+                    Marker.semantic == "point"
+                    and Marker.offset not in ProfileMarkers
+                    and CornerAlias
+                )
+                or (
                     Marker.semantic != "native"
                     and len(Marker.data) > 37
                     and bool(Marker.data[37] & 8)
@@ -3513,7 +3542,7 @@ def DecodeSketch(
                     Proxies.get(Marker.offset) if Marker.offset not in Owners else None
                 ),
             )
-            for Marker in Markers
+            for Marker, CornerAlias in CornerAliases(Markers, ProfileValues)
         )
     )
     Circles = CircleTable(DataValue, NormalizedMarkers, Start)
