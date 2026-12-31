@@ -73,10 +73,6 @@ from convert.adapters.solidworks.Core.Dimensions.RoundedDiameter import RoundedD
 from convert.adapters.solidworks.Core.Dimensions.Rounded.RoundedAngle import (
     RoundedAngle,
 )
-from convert.adapters.solidworks.Core.Dimensions.Rounded.RoundedCell import (
-    CellValues,
-    RoundedCell,
-)
 from convert.adapters.solidworks.Core.Dimensions.Rounded.RoundedSketch import (
     RoundedSketch,
 )
@@ -1580,7 +1576,7 @@ def BindFaceDims(
     )
 
 
-# rim diameters need ownership evidence before generic scalar or rounded cell binding
+# rim diameters need ownership evidence before generic scalar binding
 def BindMeasures(
     Feature: XmlFeature,
     Record: NativeName | None,
@@ -1590,11 +1586,6 @@ def BindMeasures(
     NamedScalars: Mapping[str, tuple[NativeScalar, ...]],
     Display: LinearDisplay | None,
 ) -> tuple[NativeDimension, ...]:
-    Cells = (
-        CellValues(Resolved, Record.offset, EndsValue[Record.offset])
-        if Record is not None
-        else ()
-    )
     Measures = tuple(Semantic(Feature.kind, tuple(Feature.dimensions)))
     RimMarkers = (
         ParseMarkers(Resolved, Record.offset, EndsValue[Record.offset])
@@ -1611,8 +1602,7 @@ def BindMeasures(
         if FaceRim and ItemValue.kind == "diameter":
             BoundMeasures.append(ItemValue)
         else:
-            Bound = BindDimension(ItemValue, Owned, Display, NamedScalars)
-            BoundMeasures.append(RoundedCell(Bound, Cells, Display) or Bound)
+            BoundMeasures.append(BindDimension(ItemValue, Owned, Display, NamedScalars))
     return tuple(BoundMeasures)
 
 
