@@ -200,6 +200,83 @@ def database_loss(name, folder, root):
     return None
 
 
+INPUTS = ("Parts", "Intake", "Registry")
+
+
+def check_layout(workspace, files):
+    settings = json.loads(files[workspace / "Installation/Guard/SupervisorConfig.json"])
+    intake = json.loads(files[Path(settings["gap_progress"]["config"])])["intake"]
+    repair = json.loads(files[Path(settings["gap_repairs"]["config"])])
+    registry = json.loads(files[Path(repair["registry_config"])])
+    paths = (intake["folder"], intake["state"], registry["output"])
+    if any(Path(path) != workspace / name for name, path in zip(INPUTS, paths)):
+        raise Blocked("restart data must use the synthetic Parts, Intake and Registry directories")
+
+
+def input_files(workspace):
+    files = {}
+    for name in INPUTS:
+        root = workspace / name
+        if not os.path.lexists(root):
+            continue
+        canonical_path(root)
+        for directory, folders, names in root.walk(on_error=raise_walk_error):
+            for child in folders + names:
+                path = directory / child
+                if path.is_symlink() or path.is_junction():
+                    raise RuntimeLoss(f"redirected restart data: {path}")
+            for child in names:
+                path = directory / child
+                if name == "Parts" and (path.suffix.lower() != ".sldprt" or child.startswith("~$")):
+                    continue
+                if name == "Intake" and (child.startswith("Intake.sqlite3") or
+                                         any(part.endswith((".new", ".partial")) for part in path.relative_to(root).parts)):
+                    continue
+                if child.startswith(".pointer-") or child.endswith((".tmp", ".lock", ".partial")):
+                    continue
+                key = "Inputs/" + path.relative_to(workspace).as_posix()
+                files[key] = file_pin(path)
+    return files
+
+
+def raise_walk_error(error):
+    raise error
+
+
+def retired_record(key, sha, current):
+    parts = key.split("/")
+    if len(parts) != 5 or parts[:2] != ["Inputs", "Registry"]:
+        return False
+    if parts[2] == "Captures":
+        recipe, filename = parts[3:]
+    elif parts[2] == "Results":
+        recipe, filename = Path(parts[4]).stem, "result-" + parts[3] + ".json"
+    else:
+        return False
+    prefix = f"Inputs/Registry/Captures/{recipe}/Retired/"
+    matches = [value for other, value in current.items() if other.startswith(prefix) and other.endswith("/" + filename)]
+    if matches and sha not in matches:
+        raise RuntimeLoss(f"cannot reconcile retired history for {key}")
+    return bool(matches)
+
+
+def input_losses(rows, current):
+    lost = []
+    pointer = "Inputs/Intake/Current.json"
+    changed = pointer in current and current[pointer] != rows.get(pointer)
+    for key, sha in rows.items():
+        if not key.startswith("Inputs/") or key in current:
+            continue
+        if key == "Inputs/Intake/Failure.json" and pointer in current:
+            continue
+        if changed and (key.startswith(("Inputs/Intake/Batches/", "Inputs/Intake/Parts/"))
+                        or key.startswith("Inputs/Intake/Reads-") and "/Parts/" in key):
+            continue
+        if not retired_record(key, sha, current):
+            lost.append(key)
+    return lost
+
+
 class Deployment:
     def __init__(self, workspace, catalog_pin, health_seconds, pause):
         self.workspace = promote.rehearsal_workspace(workspace)
@@ -318,6 +395,8 @@ class Deployment:
         """Return the durable files of the backup that are gone or, for stored objects, no longer match their name."""
         gone = []
         for path in rows:
+            if path.startswith("Inputs/"):
+                continue
             here = root / path
             if not here.is_file():
                 if durable(path, rows, root):
@@ -327,7 +406,9 @@ class Deployment:
         return gone
 
     def losses(self, folder, rows, root):
-        found = [f"{path} is missing or damaged" for path in self.missing(folder, rows, root)]
+        inputs = input_files(self.workspace) if root == self.installation else input_files(root / "Inputs")
+        found = [f"{path} is missing" for path in input_losses(rows, inputs)]
+        found += [f"{path} is missing or damaged" for path in self.missing(folder, rows, root)]
         found += [f"{name} is missing" for name in (STATUS, *DATABASES)
                   if self.journal.get("ran") and name not in rows and not (root / name).is_file()
                   and (name != LEDGER or (root / "Store/gap-attempts").is_dir())]
@@ -347,6 +428,17 @@ class Deployment:
                 shutil.rmtree(staging, ignore_errors=True)
                 try:
                     rows = []
+                    for name in INPUTS:
+                        if not (self.workspace / name).is_dir() and (name != "Intake" or self.journal.get("ran")):
+                            raise RuntimeLoss(f"missing restart directory: {name}")
+                    inputs = input_files(self.workspace)
+                    for key, sha in sorted(inputs.items()):
+                        target = staging / key
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(self.workspace / key.removeprefix("Inputs/"), target)
+                        if file_pin(target) != sha:
+                            raise FileNotFoundError(f"restart data changed while copying {key}")
+                        rows.append({"path": key, "sha256": sha})
                     for path in self.runtime_files():
                         name = path.relative_to(self.installation).as_posix()
                         target = staging / name
@@ -360,6 +452,8 @@ class Deployment:
                         else:
                             shutil.copyfile(path, target)
                         rows.append({"path": name, "sha256": file_pin(target)})
+                    if inputs != input_files(self.workspace):
+                        raise FileNotFoundError("restart data changed during backup")
                     break
                 except FileNotFoundError:
                     if attempt == 2:
@@ -390,6 +484,33 @@ class Deployment:
         if path.exists():
             promote.settle_rename(path, path.with_name(f".{path.name}.damaged-{time.time_ns()}"))
 
+    def restore_inputs(self, folder, rows):
+        current = input_files(self.workspace)
+        missing = input_losses(rows, current)
+        for name in INPUTS:
+            root = self.workspace / name
+            if not root.exists():
+                if not any(k.startswith("Inputs/") for k in rows) and self.journal.get("ran"):
+                    raise RuntimeLoss(f"no restart snapshot for missing {name}")
+                root.mkdir()
+        # Publish the pointer last so that interrupted recovery can still restore the complete batch.
+        for key in sorted(missing, key=lambda k: k == "Inputs/Intake/Current.json"):
+            relative = Path(key.removeprefix("Inputs/"))
+            if relative.is_absolute() or relative.parts[0] not in INPUTS or ".." in relative.parts:
+                raise RuntimeLoss(f"invalid backup path: {key}")
+            target = self.workspace / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            canonical_path(target.parent)
+            raw = (folder / key).read_bytes()
+            if pin(raw) != rows[key]:
+                raise RuntimeLoss(f"restart backup changed during restore: {key}")
+            temporary = promote.durable_file(target.parent, raw)
+            try:
+                os.link(temporary, target)
+            finally:
+                temporary.unlink(missing_ok=True)
+            self.restored.add(key)
+
     def restore_runtime(self, repairs):
         """Restore only what is missing. Records that survived can be newer than the backup, so they stay.
 
@@ -408,8 +529,9 @@ class Deployment:
             # The first restored file creates the store again, so an interrupted restore must know that it is not complete.
             self.journal["store_lost"] = True
             publish(self.journal_path, self.journal)
+        self.restore_inputs(folder, rows)
         gone = self.missing(folder, rows, self.installation)
-        wanted = [path for path in rows if path != BUDGET and (path in gone or lost and not (self.installation / path).is_file())]
+        wanted = [path for path in rows if not path.startswith("Inputs/") and path != BUDGET and (path in gone or lost and not (self.installation / path).is_file())]
         for path in wanted:
             target = self.installation / path
             self.set_aside(target)
@@ -486,6 +608,7 @@ class Deployment:
         """Put the verified staged bytes back at their original paths without replacing newer evidence."""
         promote.verify_generation(self.workspace, generation, self.roster[generation], promote.load_inspector(self.workspace))
         files = self.configuration(generation)
+        check_layout(self.workspace, files)
         config = self.guard / "SupervisorConfig.json"
         if config not in files or any(not path.is_relative_to(self.installation) or ".." in path.parts for path in files):
             raise ValueError("generation does not belong to this installation")
@@ -669,6 +792,7 @@ class Deployment:
                 raise Blocked("active generation differs from the expected pin")
             if target not in self.roster or value and value["active"] == target:
                 raise Blocked("target is unknown or already active")
+            check_layout(self.workspace, self.configuration(target))
             self.require_complete()
             try:
                 folder, rows = self.last_backup()
@@ -697,6 +821,7 @@ class Deployment:
             self.journal.setdefault("ran", phase is None)
             generation = value["active"]
             files = self.configuration(generation)
+            check_layout(self.workspace, files)
             settings = json.loads(files[self.guard / "SupervisorConfig.json"])
             if (phase in ("completed", "rolled_back") and not self.journal.get("charge_floor")
                     and locked(self.output / "Supervisor.sqlite3")

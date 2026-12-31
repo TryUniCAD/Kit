@@ -27,7 +27,7 @@ Use `--expected-active absent` for the first deployment. Run `recover` after a r
 ## Behavior
 
 1. `deploy` stops the supervisor with its stop marker and waits for its lock.
-2. It backs up the guard status, work store, call budget and exposure history.
+2. It backs up the guard status, work store, call budget, exposure history and [restart data](RestoreRestartData.md).
 3. It moves the active pointer and installs the staged configuration bytes at their original paths.
 4. It rebuilds a missing or changed supervisor or reader checkout from its pack and checks the files of each role.
 5. It starts `SuperviseResearch.py` and waits for a finished gap wake and a finished repair pass.
@@ -113,4 +113,4 @@ Eight parallel scenarios need approximately 3 GB of free disk space. Use a lower
 
 ## Limits
 
-These are synthetic Windows process results. No live installation, native application or model call was used. The intake folder, intake state and registry output are not in the backups. An intake that failed twice without its reader keeps `Failure.json` in the intake state folder. It stays stopped after the reader is rebuilt, until that file is removed or the parts change. A reader outside `Checkouts` is not restored, and the result names it as `reader_outside_backup`. Loss of power during a write was not exercised. A promoter from before the shared lock is detected only while its `.CutoverLock` exists. Adoption on the live installation requires its owner, a protected catalogue pin and removal of the synthetic workspace restriction.
+These are synthetic Windows process results. No live installation, native application or model call was used. Only the synthetic Parts, Intake and Registry directories are covered by the restart snapshot. An intake that failed twice without its reader keeps `Failure.json` in the intake state folder. It stays stopped after the reader is rebuilt, until that file is removed or the parts change. A reader outside `Checkouts` is not restored, and the result names it as `reader_outside_backup`. Loss of power during a write was not exercised. A promoter from before the shared lock is detected only while its `.CutoverLock` exists. Adoption on the live installation requires its owner, a protected catalogue pin and removal of the synthetic workspace restriction.

@@ -748,9 +748,9 @@ def reader(s):
     parts = s.workspace / "Parts"
     parts.rename(parts.with_name("PartsAway"))
     s.until(lambda: s.state()["workers"]["gap_progress"].get("state") == "held", "no worker was held without its parts")
-    report = s.run("a held worker with complete checkouts is left alone", "healthy", "recover")
-    require(report["held_workers"] == ["gap_progress"] and s.running() and s.state()["pid"] == pid, f"a held worker was restarted: {report}")
-    parts.with_name("PartsAway").rename(parts)
+    report = s.run("a missing watched folder requires recovery", "recovered", "recover")
+    require("Inputs/Parts/Synthetic.SLDPRT" in report["restored"], f"parts were not restored: {report}")
+    pid = s.verify("a", 1)
     shutil.rmtree(Path(s.reader["root"]) / "src")
     part = s.workspace / "Parts/Arrived.SLDPRT"
     part.write_bytes(b"a second synthetic part, never decoded")
@@ -763,7 +763,58 @@ def reader(s):
     s.run("the rebuilt reader leaves the supervisor alone", "healthy", "recover")
 
 
-SCENARIOS = dict(busy=busy, lifecycle=lifecycle, crash=failing("crash"), held=failing("held"), loss=loss, interrupted=interrupted,
+def restart_data(s):
+    s.generation("a", s.revisions[0])
+    s.generation("b", s.revisions[1])
+    s.seal()
+    registry = s.workspace / "Registry"
+    intake = s.workspace / "Intake"
+    parts = s.workspace / "Parts"
+    receipt = registry / "Captures/Example/receipt.json"
+    receipt.parent.mkdir(parents=True)
+    put(receipt, {"revision": 1})
+    unrelated = registry / "Captures/Other/receipt.json"
+    unrelated.parent.mkdir(parents=True)
+    shutil.copyfile(receipt, unrelated)
+    history = registry / "History.json"
+    put(history, {"revision": 1})
+    s.deploy("first deployment", "deployed", "a")
+    s.verify("a", 1)
+    put(history, {"revision": 2})
+    s.run("refresh restart records", "healthy", "recover")
+    _, rows = s.runtime_backup()
+    require(rows["Inputs/Registry/History.json"] == file_digest(history) and
+            "Inputs/Intake/Current.json" in rows and "Inputs/Intake/Intake.sqlite3" not in rows,
+            "restart records or lock exclusions differ")
+    s.kill()
+    for root in (registry, intake, parts):
+        root.rename(root.with_name(root.name + "Away"))
+    s.deploy("loss blocks cutover before pointer change", "blocked", "b")
+    report = s.run("recover all restart directories", "recovered", "recover")
+    require(all("Inputs/" + key in report["restored"] for key in
+                ("Parts/Synthetic.SLDPRT", "Intake/Current.json", "Registry/History.json")), str(report))
+    require(file_digest(history) == rows["Inputs/Registry/History.json"], "latest history was lost")
+    s.verify("a", 1)
+    s.kill()
+    latest = put(history, {"revision": 3})
+    read_history = intake / "Reads-new/History.json"
+    read_history.parent.mkdir()
+    read_pin = put(read_history, {"revision": 3})
+    retired = receipt.parent / "Retired/old/receipt.json"
+    retired.parent.mkdir(parents=True)
+    receipt.rename(retired)
+    unrelated.unlink()
+    part = parts / "Synthetic.SLDPRT"
+    part.unlink()
+    report = s.run("repair partial loss beside newer and retired records", "recovered", "recover")
+    require(file_digest(read_history) == read_pin and file_digest(history) == latest and retired.exists() and not receipt.exists()
+            and file_digest(unrelated) == file_digest(retired)
+            and file_digest(part) == rows["Inputs/Parts/Synthetic.SLDPRT"], "surviving history changed")
+    s.verify("a", 1)
+    s.run("repeat recovery without restarting", "healthy", "recover")
+
+
+SCENARIOS = dict(restartdata=restart_data, busy=busy, lifecycle=lifecycle, crash=failing("crash"), held=failing("held"), loss=loss, interrupted=interrupted,
                  interruptedfailing=interrupted_failing, refused=refused, partial=partial, promoters=promoters, initial=initial,
                  rollback=rollback, shared=shared, store=store, charges=charges, forward=forward, reader=reader,
                  race=lambda s: charges(s, race=True), firsthold=first_hold, damagedcopy=damaged_copy)
@@ -813,7 +864,7 @@ def main():
     failed = [name for name, value in results.items() if value["result"] != "PASS"]
     proof = dict(result="FAIL" if failed else "PASS", failed=failed, scenarios=results, supervisor_revisions=args.revision, reader_revision=args.reader_revision,
                  program_sha256={name: file_digest(HERE / name) for name in ("GapDeployStaged.py", "GapPromoteStaged.py", "GapPairedRecovery.py", "GapRecoveryBackup.py")},
-                 tool_revision=subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip(),
+                 tool_revision=subprocess.check_output(["git", "-C", str(HERE), "rev-parse", "HEAD"], text=True).strip(),
                  synthetic_only=True, live_changes=0, native_launches=0, model_calls=0, native_acceptance="not_established")
     put(root / "Proof.json", proof)
     print(json.dumps(dict(result=proof["result"], failed={name: results[name]["error"] for name in failed},
