@@ -31,7 +31,9 @@ Use `--expected-active absent` for the first deployment. Run `recover` after a r
 3. It moves the active pointer and installs the staged configuration bytes at their original paths.
 4. It rebuilds a missing or changed supervisor or reader checkout from its pack and checks the files of each role.
 5. It starts `SuperviseResearch.py` and waits for a finished gap wake and a finished repair pass.
-6. If the candidate fails, it stops the supervisor, moves the pointer back and starts the predecessor.
+6. By default, if the candidate fails, it stops the supervisor, moves the pointer back and starts the predecessor.
+
+For a persistent hold instead of automatic rollback, see [Fix-forward deployment](FixForwardDeployment.md).
 
 Long work is not a fault while the supervisor reports. The result then has `first_work_finished: false`.
 

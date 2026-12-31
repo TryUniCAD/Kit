@@ -298,7 +298,60 @@ class Deployment:
     def owner(self):
         with promote.custody(self.workspace):
             self.journal = load(self.journal_path, {})
+            self.policy_path = self.journal_path.with_name("FailurePolicy.json")
+            self.policy = load(self.policy_path, {})
+            if self.policy_path.exists():
+                self.validate_policy()
+            elif self.journal.get("failure_policy"):
+                raise Blocked("deployment failure policy is missing")
             yield
+
+    def validate_policy(self):
+        policy = self.policy
+        if (not isinstance(policy, dict) or policy.get("catalog") != self.catalog_pin
+                or policy.get("mode") not in ("rollback", "fix-forward")
+                or not isinstance(policy.get("failures"), dict) or "hold" not in policy):
+            raise Blocked("invalid deployment failure policy")
+        failures, held = policy["failures"], policy["hold"]
+        if held is not None and (not isinstance(held, str) or held not in failures or policy["mode"] != "fix-forward"):
+            raise Blocked("invalid fix-forward hold")
+        for name, row in failures.items():
+            if (name not in self.roster or not isinstance(row, dict) or not isinstance(row.get("fault"), str)
+                    or not row["fault"] or not promote.hex_pin(row.get("active_sha256"))
+                    or "previous" not in row or row["previous"] is not None and row["previous"] not in self.roster):
+                raise Blocked("invalid failure evidence")
+        if not set(self.journal.get("failed_generations", ())).issubset(failures):
+            raise Blocked("failure policy lacks journaled failures")
+
+    def choose_policy(self, mode, target, active_pin):
+        if not self.policy and mode != "fix-forward":
+            return
+        if not self.policy:
+            self.policy = dict(catalog=self.catalog_pin, mode=mode, hold=None, failures={})
+        if target in self.policy["failures"]:
+            raise Blocked("a failed generation cannot be redeployed")
+        held = self.policy["hold"]
+        if held is not None:
+            if active_pin != self.policy["failures"][held]["active_sha256"]:
+                raise Blocked("the active pointer differs from the held generation")
+            if mode == "rollback" or target in {row["previous"] for row in self.policy["failures"].values()}:
+                raise Blocked("a fix-forward hold requires a corrected generation")
+        self.policy["mode"] = mode or self.policy["mode"]
+        publish(self.policy_path, self.policy)
+
+    def hold_failure(self, value, active_pin, fault):
+        generation = value["active"]
+        self.policy["failures"].setdefault(generation, dict(fault=fault, previous=value["previous_active"],
+                                                           active_sha256=active_pin, observed=time.time()))
+        self.policy["hold"] = generation
+        try:
+            publish(self.policy_path, self.policy)
+            self.record("holding", generation=generation, fault=fault, trial=None, reverting=None)
+        finally:
+            self.stop()
+        self.record("held")
+        return dict(status="held", generation=generation, failed_generation=generation,
+                    active_sha256=active_pin, fault=fault, failure_policy="fix-forward")
 
     def reclaim(self):
         """Remove only what an ended deployment of this journal left. custody() proves that its process has ended."""
@@ -325,6 +378,9 @@ class Deployment:
                     leftover.rmdir()
 
     def record(self, phase, **changes):
+        if self.policy:
+            self.journal["failure_policy"] = self.policy["mode"]
+            self.journal["failed_generations"] = sorted(self.policy["failures"])
         self.journal.update(phase=phase, updated=time.time(), owner=self.token, **changes)
         publish(self.journal_path, self.journal)
         if self.pause == phase:
@@ -704,8 +760,13 @@ class Deployment:
         except FAILURES as error:
             fault, evidence = str(error) or type(error).__name__, {}
         if fault is None:
+            if self.policy.get("hold") is not None:
+                self.policy["hold"] = None
+                publish(self.policy_path, self.policy)
             self.record("completed", generation=generation, fault=None, trial=None, reverting=None)
             return dict(status="deployed", generation=generation, active_sha256=active_pin, **evidence, **self.keep_runtime())
+        if self.policy.get("mode") == "fix-forward":
+            return self.hold_failure(value, active_pin, fault)
         if revertible and value["action"] == "cutover" and not self.operator_stop():
             return self.revert(generation, fault)
         self.stop()
@@ -767,7 +828,7 @@ class Deployment:
             if value is None:
                 self.record("held", fault=fault)
                 return dict(status="held", generation=None, fault=fault)
-            if reverting:
+            if reverting or self.policy.get("hold") is not None:
                 self.record("held", generation=value["active"], fault=fault, trial=None)
                 return dict(status="held", generation=value["active"], failed_generation=target, fault=fault, active_sha256=active_pin)
             self.record("starting", generation=value["active"], fault=fault, trial=None)
@@ -780,7 +841,7 @@ class Deployment:
         if not (self.installation / STATUS).is_file() or not (self.installation / "Store").is_dir():
             raise Blocked("the installation is incomplete; run recover first")
 
-    def deploy(self, target, expected):
+    def deploy(self, target, expected, mode=None):
         with self.owner():
             if self.journal and self.journal["phase"] not in SETTLED:
                 raise Blocked(f"deployment interrupted while {self.journal['phase']}; run recover first")
@@ -801,6 +862,7 @@ class Deployment:
                 raise Blocked(str(error)) from error
             if lost or value and folder is None:
                 raise Blocked("runtime records or their backup are lost; run recover first: " + "; ".join(lost[:5]))
+            self.choose_policy(mode, target, active_pin)
             return self.activate(target)
 
     def recover(self):
@@ -820,6 +882,16 @@ class Deployment:
             # Without a journal, the active generation must count as one that ran and recorded exposures.
             self.journal.setdefault("ran", phase is None)
             generation = value["active"]
+            failure = self.policy.get("failures", {}).get(generation)
+            held = self.policy.get("hold")
+            if held is not None and not failure and (
+                    trial != generation or value["previous_active"] != held or value["action"] != "cutover"
+                    or value["previous_sha256"] != self.policy["failures"][held]["active_sha256"]):
+                raise Blocked("the pointer does not name a journaled correction")
+            if failure:
+                self.stop()
+                if active_pin != failure["active_sha256"]:
+                    raise Blocked("failed generation was selected outside deployment")
             files = self.configuration(generation)
             check_layout(self.workspace, files)
             settings = json.loads(files[self.guard / "SupervisorConfig.json"])
@@ -842,6 +914,10 @@ class Deployment:
             self.stop()
             # Lost records are no fault of a candidate, so they are repaired before a failed start can move the pointer.
             self.restore_runtime(json.loads(files[Path(settings["gap_repairs"]["config"])]))
+            if failure:
+                return self.hold_failure(value, active_pin, failure["fault"])
+            if reverting and generation == reverting["generation"] and self.policy.get("mode") == "fix-forward":
+                return self.hold_failure(value, active_pin, reverting["fault"])
             if reverting and generation == reverting["generation"] and value["action"] != "cutover":
                 self.record("held", generation=generation, fault=reverting["fault"], trial=None)
                 return dict(status="held", generation=generation, fault=reverting["fault"], active_sha256=active_pin)
@@ -858,6 +934,8 @@ def main():
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--catalog-sha256")
     parser.add_argument("--target")
+    parser.add_argument("--failure-policy", choices=("rollback", "fix-forward"),
+                        help="deploy only, defaults to the saved policy or rollback")
     parser.add_argument("--expected-active")
     parser.add_argument("--repository", type=Path)
     parser.add_argument("--revision")
@@ -869,6 +947,8 @@ def main():
     try:
         if not args.exclusive_custody:
             raise Blocked("--exclusive-custody is required")
+        if args.failure_policy and args.action != "deploy":
+            raise Blocked("--failure-policy is only valid for deploy")
         if args.action == "backup-source":
             if not promote.hex_pin(args.revision, 40):
                 raise Blocked("a full revision is required")
@@ -876,7 +956,7 @@ def main():
             result = dict(status="saved", role=args.role, revision=args.revision)
         else:
             work = Deployment(args.workspace, args.catalog_sha256, args.health_seconds, args.pause_at)
-            result = work.deploy(args.target, args.expected_active) if args.action == "deploy" else work.recover()
+            result = work.deploy(args.target, args.expected_active, args.failure_policy) if args.action == "deploy" else work.recover()
     except (Blocked, promote.Owned) as error:
         result = dict(status="blocked", error=str(error))
     except FAILURES as error:

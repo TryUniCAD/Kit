@@ -390,10 +390,10 @@ def loss(s):
         require(db.execute("SELECT COUNT(*) FROM refused WHERE baseline='later'").fetchone() == (1,), "later exposure history was lost")
 
 
-def paused(s, target, phase):
+def paused(s, target, phase, **flags):
     active = s.workspace / "Active.json"
     expected = file_digest(active) if active.exists() else "absent"
-    process = subprocess.Popen(s.command("deploy", target=target, **{"expected-active": expected, "pause-at": phase}),
+    process = subprocess.Popen(s.command("deploy", target=target, **{"expected-active": expected, "pause-at": phase}, **flags),
                                env=s.env, cwd=s.root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     s.wait(process, s.workspace / "Deploy" / ("Paused-" + phase))
     return process
@@ -706,6 +706,146 @@ def damaged_copy(s):
     s.verify("a", 1)
 
 
+def interrupted_hold(s):
+    s.generation("bad", s.revisions[0], fault="crash")
+    s.generation("fixed", s.revisions[1])
+    s.seal()
+    killed(paused(s, "bad", "holding", **{"failure-policy": "fix-forward"}))
+    s.run("complete interrupted hold before the first stop", "held", "recover")
+    require(s.crashes() == 1 and not s.running(), "interrupted hold restarted the first generation")
+    killed(paused(s, "fixed", "switching"))
+    s.run("interrupted correction leaves initial failure held", "held", "recover")
+    s.deploy("explicit correction starts after an interrupted hold", "deployed", "fixed")
+    s.verify("fixed", 1)
+    require(s.crashes() == 1, "failed initial generation was retried")
+
+
+def fix_forward(s):
+    s.generation("a", s.revisions[0])
+    s.generation("bad", s.revisions[0], fault="crash")
+    s.generation("worse", s.revisions[1], fault="held")
+    s.generation("fixed", s.revisions[1])
+    s.seal()
+    s.deploy("first deployment", "deployed", "a")
+    s.verify("a", 1)
+    active = s.workspace / "Active.json"
+    journal = s.workspace / "Deploy/Journal.json"
+    policy = journal.with_name("FailurePolicy.json")
+    mode = {"failure-policy": "fix-forward"}
+    report = s.deploy("hold even with a viable predecessor", "held", "bad", **mode)
+    pin = file_digest(active)
+    require(report["active_sha256"] == pin and report["generation"] == "bad" and report["fault"], str(report))
+    def check_hold():
+        require(file_digest(active) == pin and s.crashes() == 1 and not s.running()
+                and (s.guard / "Stop.json").exists() and s.budget() == 2, "hold, execution or budget changed")
+    check_hold()
+    s.run("repeat recovery preserves the failed generation", "held", "recover")
+    journal.rename(journal.with_suffix(".lost"))
+    s.run("a lost journal does not release the hold", "held", "recover")
+    policy.rename(policy.with_suffix(".missing"))
+    s.run("missing policy cannot release hold", "blocked", "recover")
+    policy.with_suffix(".missing").rename(policy)
+    saved = policy.read_bytes()
+    put(policy, json.loads(saved) | {"failures": {}, "hold": None})
+    s.run("older policy cannot erase evidence", "blocked", "recover")
+    policy.write_bytes(saved)
+    marker = s.guard / "Stop.json"
+    previous = marker.read_bytes()
+    operator = put(marker, {"owner": "operator"})
+    s.run("operator stop remains authoritative", "stopped", "recover")
+    s.deploy("correction respects operator stop", "blocked", "fixed")
+    require(file_digest(marker) == operator, "operator marker changed")
+    marker.write_bytes(previous)
+    s.deploy("cannot select the predecessor", "blocked", "a")
+    s.deploy("cannot downgrade during correction", "blocked", "fixed", **{"failure-policy": "rollback"})
+    s.run("recovery cannot change policy", "blocked", "recover", **mode)
+    check_hold()
+    for phase in ("stopping", "switching"):
+        process = paused(s, "fixed", phase)
+        s.held.append(process)
+        s.run("custody excludes a concurrent recovery at " + phase, "blocked", "recover")
+        killed(process)
+        s.run("correction interrupted at " + phase, "held", "recover")
+        check_hold()
+    report = s.deploy("a failed correction keeps the hold", "held", "worse")
+    require("held" in report["fault"] and report["generation"] == "worse", str(report))
+    pin = file_digest(active)
+    check_hold()
+    sources = s.workspace / "Checkouts"
+    source = sources / s.revisions[1]
+    reader = Path(s.reader["root"])
+    require((source / "re/automation").is_dir() and (reader / "src").is_dir(), "missing source before loss")
+    sources.rename(s.workspace / "LostCheckouts")
+    s.deploy("an earlier failure cannot be retried", "blocked", "bad")
+    s.run("neither failed generation starts", "held", "recover")
+    check_hold()
+    killed(paused(s, "fixed", "installing"))
+    require(not source.exists() and not reader.exists(), "failed correction restarted before recovery")
+    report = s.run("finish corrected deployment after pointer publication", "recovered", "recover")
+    require(report["source_rebuilt"] and report["reader_rebuilt"] and not report["budget_closed"], str(report))
+    pid = s.verify("fixed", 1)
+    s.run("repeat without restarting the corrected supervisor", "healthy", "recover")
+    require(s.verify("fixed", 1) == pid, "healthy recovery restarted the supervisor")
+    saved = json.loads(policy.read_bytes())
+    require(saved["hold"] is None and set(saved["failures"]) == {"bad", "worse"}
+            and saved["failures"]["worse"]["active_sha256"] == pin and s.crashes() == 1
+            and s.budget() == 2, "failure evidence or calls changed")
+
+
+def verify_current(s):
+    s.finish()
+    supervisor = s.installation / "Output/Supervisor.json"
+    progress = s.store / "GapProgress.json"
+    state = s.state()
+    require(state["status"] == "stopped" and state["workers"]["gap_progress"]["gap_progress_sha256"] == file_digest(progress),
+            "stopped supervisor does not attest the final progress")
+    script = s.workspace / "Checkouts" / s.revisions[1] / HERE.relative_to(HERE.parents[4]) / "PipelineStatus.py"
+    config = s.guard / "Gap.json"
+    part = s.workspace / "Parts/Synthetic.SLDPRT"
+    current = json.loads((s.workspace / "Intake/Current.json").read_bytes())
+    require(current["files"] == {part.name: file_digest(part)}, "synthetic input pin differs")
+    budget = file_digest(s.store / "GapRepairBudget.json")
+
+    def report(label, expected, **source):
+        doc = s.tool(script, expected, supervisor=supervisor, json=True, **{"model-calls": True}, **source)
+        put(s.root / (label + ".json"), doc)
+        pipeline = doc["pipeline"]
+        require(not doc["register"]["errors"] and not pipeline["complete"] and not pipeline["running"]
+                and pipeline["native_acceptance"] == "not_established" and pipeline["next_action"] is None
+                and pipeline["supervisor"]["state"] == "stopped", label + " misreported stopped work")
+        calls = pipeline["model_calls"]
+        require(calls["budget_sha256"] == budget and calls["ledger_settled_calls"] == 2
+                and calls["ledger_reserved_calls"] == 0, label + " changed accounting")
+        return pipeline
+
+    verified = report("Current", 0, config=config)
+    recorded = json.loads(progress.read_bytes())
+    require(verified["source"] == "current controller verification" and verified["intake_changed_since_batch"] is False
+            and verified["status"] == verified["work_state"] == "stopped"
+            and verified["intake"] == {"held": {}, "failure": None}
+            and verified["counts_by_state"] == recorded["counts_by_state"] == {"completed": 1}
+            and verified["discovery"] == {"verified_results": 1}
+            and verified["snapshot"] == recorded["snapshot"]
+            and [verified["last_verified_progress"]["id"]] == s.executions(), "current report lost verified work")
+    for item in ("Ranking", "Selection"):
+        path = s.workspace / "Intake/Batches" / current["batch"] / (item + ".json")
+        require(file_digest(path) == verified["snapshot"][item.lower() + "_sha256"], item + " pin differs")
+    cached = report("Store", 3, store=s.store)
+    require(cached["last_verified_progress"] is None, "cached report claimed verified progress")
+    original = part.read_bytes()
+    try:
+        part.write_bytes(original + b" changed")
+        changed = report("Changed", 3, config=config)
+        require(changed["intake_changed_since_batch"] and changed["last_verified_progress"] is None,
+                "changed intake retained verified progress")
+    finally:
+        part.write_bytes(original)
+    repeat = report("Repeat", 0, config=config)
+    require(repeat["supervisor"].pop("seconds_since_update") >= verified["supervisor"].pop("seconds_since_update")
+            and repeat == verified and file_digest(s.store / "GapRepairBudget.json") == budget,
+            "restoring the input did not restore the report")
+
+
 def forward(s):
     s.generation("a", s.revisions[0])
     s.generation("bad", s.revisions[0], fault="crash", refused=("later-slot",))
@@ -814,7 +954,7 @@ def restart_data(s):
     s.run("repeat recovery without restarting", "healthy", "recover")
 
 
-SCENARIOS = dict(restartdata=restart_data, busy=busy, lifecycle=lifecycle, crash=failing("crash"), held=failing("held"), loss=loss, interrupted=interrupted,
+SCENARIOS = dict(interruptedhold=interrupted_hold, fixforward=fix_forward, restartdata=restart_data, busy=busy, lifecycle=lifecycle, crash=failing("crash"), held=failing("held"), loss=loss, interrupted=interrupted,
                  interruptedfailing=interrupted_failing, refused=refused, partial=partial, promoters=promoters, initial=initial,
                  rollback=rollback, shared=shared, store=store, charges=charges, forward=forward, reader=reader,
                  race=lambda s: charges(s, race=True), firsthold=first_hold, damagedcopy=damaged_copy)
@@ -827,9 +967,12 @@ def main():
     parser.add_argument("--revision", action="append", required=True, help="installed supervisor revision, then the candidate revision")
     parser.add_argument("--reader-revision", required=True)
     parser.add_argument("--parallel", type=int, default=7, help="scenarios that run at the same time")
+    parser.add_argument("--verify-current", action="store_true", help="check the restored reporter with --only fixforward")
     parser.add_argument("--only", action="append", choices=sorted(SCENARIOS))
     parser.add_argument("--scenario", choices=sorted(SCENARIOS), help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.verify_current and (args.scenario != "fixforward" if args.scenario else args.only != ["fixforward"]):
+        parser.error("--verify-current requires --only fixforward")
     root, repo = args.output.resolve(), args.repo.resolve(strict=True)
     packs = root / "Packs" / "KitRecoveryRehearsals" / "smoke-packs"
     if args.scenario:
@@ -838,6 +981,8 @@ def main():
         error = None
         try:
             SCENARIOS[args.scenario](s)
+            if args.verify_current:
+                verify_current(s)
         except Exception as failure:
             error = f"{type(failure).__name__}: {failure}"
         finally:
@@ -855,6 +1000,8 @@ def main():
         require(result.returncode == 0, "source backup failed: " + result.stdout + result.stderr[-1500:])
     names = args.only or list(SCENARIOS)
     common = [sys.executable, "-B", str(Path(__file__).resolve()), "--repo", str(repo), "--output", str(root)]
+    if args.verify_current:
+        common.append("--verify-current")
     common += ["--reader-revision", args.reader_revision]
     common += [part for revision in args.revision for part in ("--revision", revision)]
     with ThreadPoolExecutor(min(len(names), args.parallel)) as pool:
@@ -863,7 +1010,8 @@ def main():
                else dict(result="FAIL", error=end.stderr[-1500:]) for name, end in zip(names, ends)}
     failed = [name for name, value in results.items() if value["result"] != "PASS"]
     proof = dict(result="FAIL" if failed else "PASS", failed=failed, scenarios=results, supervisor_revisions=args.revision, reader_revision=args.reader_revision,
-                 program_sha256={name: file_digest(HERE / name) for name in ("GapDeployStaged.py", "GapPromoteStaged.py", "GapPairedRecovery.py", "GapRecoveryBackup.py")},
+                 verify_current=args.verify_current,
+                 program_sha256={name: file_digest(HERE / name) for name in ("CheckGapDeploy.py", "GapDeployStaged.py", "GapPromoteStaged.py", "GapPairedRecovery.py", "GapRecoveryBackup.py")},
                  tool_revision=subprocess.check_output(["git", "-C", str(HERE), "rev-parse", "HEAD"], text=True).strip(),
                  synthetic_only=True, live_changes=0, native_launches=0, model_calls=0, native_acceptance="not_established")
     put(root / "Proof.json", proof)
