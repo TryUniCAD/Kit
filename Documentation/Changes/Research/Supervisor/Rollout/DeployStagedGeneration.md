@@ -58,6 +58,10 @@ Each new runtime backup is compared with the last intact one before it replaces 
 
 `deploy` then returns `blocked` before it stops the supervisor. `recover` stops the supervisor, restores the missing files and closes the call budget. It keeps every record that survived, because that record can be newer than the backup. This also applies to the guard status and the exposure history after a loss of the complete store. An interrupted restore continues with the files that are still absent. A database that exists but lacks history is not replaced. The result is `held`, and the active pointer does not move.
 
+If a staged report shows more charges than the budget, the journal retains the reported total before shutdown. Recovery closes the allowance even if a later report shows fewer charges. It clears the journal entry after the budget covers both the recorded total and the configured limit.
+
+Before reusing a backup directory, the command verifies each file against the manifest. It moves a damaged directory aside and installs the fresh copy.
+
 A restored exposure history ends at the last backup. Rows that were added after that backup are unknown. The `restored` list names `Exposure.sqlite` in this case.
 
 ## Interrupted runs
@@ -67,7 +71,7 @@ Run `recover` again after any interruption.
 - A first deployment that ended before the pointer moved starts again with the same target.
 - A rollback continues from its last step. The failed candidate does not start again, also after a held rollback.
 - A cutover that ended before the pointer moved returns to the active generation.
-- A corrected deployment that ended before the pointer moved returns to its hold. The failed candidate does not start.
+- A corrected deployment that ended before the pointer moved returns to its hold. This includes a failed first generation without a predecessor.
 
 Deployment, recovery and the standalone promoter share the lock `Deploy/Owner.sqlite3`. Windows releases it when its process ends. Each lock folder and temporary pointer names the run that made it. Recovery removes only the files of the run that its journal names. It returns `blocked` for a lock of a standalone promoter or a lock without an owner. [Reconcile that promoter](RehearsePairedCutover.md#clear-an-abandoned-lock) first.
 
@@ -83,7 +87,7 @@ Deployment, recovery and the standalone promoter share the lock `Deploy/Owner.sq
 
 ## Verification
 
-`CheckGapDeploy.py` runs unmodified supervisor, gap and repair processes with synthetic parts and an offline worker. On 2026-12-30, all 17 scenarios and their 77 commands passed at tool revision `c4bde006cc`, with supervisor revisions `067c4ec98a` and `d320f3de5c` and reader revision `4e408c4ebe`. They cover:
+`CheckGapDeploy.py` runs unmodified supervisor, gap and repair processes with synthetic parts and an offline worker. On 2026-12-31, all 20 scenarios and their 86 commands passed at tool revision `53be1c20cd`. The check used supervisor revisions `067c4ec98a` and `d320f3de5c` and reader revision `4e408c4ebe`. The scenarios cover these cases.
 
 - First deployment, automatic cutover and long first work
 - Automatic rollback after a supervisor exit and after a held repair pass
@@ -98,9 +102,12 @@ Deployment, recovery and the standalone promoter share the lock `Deploy/Owner.sq
 - A budget from an older backup against a higher charge in the repair report, and a reconciled reservation
 - A corrected deployment from a hold: killed before and after its pointer, refused, and failed
 - A running supervisor with a held worker, and one that lost its reader files
+- [A lower repair report after recovery detected a stale budget](../../../../Gotchas/Research/Supervisor/Rollout/RepairReportDropsCharges.md)
+- [An interrupted correction after the first generation failed](../../../../Gotchas/Research/Supervisor/Rollout/FirstGenerationHasNoRollback.md)
+- [A damaged backup with the same manifest as the fresh copy](../../../../Gotchas/Research/Supervisor/Rollout/MatchingManifestHidesDamage.md)
 - Refusal of concurrent and interrupted deployments, and respect for an operator stop
 
-The partial loss, promoter, first deployment, rollback and shared revision scenarios fail on the earlier revision `f68a84a8ad`. The store, charges, forward and reader scenarios fail on `2b6182510f`.
+The partial loss, promoter, first deployment, rollback and shared revision scenarios fail on the earlier revision `f68a84a8ad`. The store, charges, forward and reader scenarios fail on `2b6182510f`. The `race`, `firsthold` and `damagedcopy` scenarios reproduced the three failures on `e384d7289d`.
 
 Eight parallel scenarios need approximately 3 GB of free disk space. Use a lower `--parallel` value when less is available.
 
