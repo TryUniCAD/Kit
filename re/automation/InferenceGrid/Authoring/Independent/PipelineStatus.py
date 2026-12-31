@@ -3,6 +3,7 @@
 import argparse
 import ast
 from collections import Counter
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -105,14 +106,98 @@ def load_json(path):
     return value
 
 
-def sessions(store):
+def sessions(store, *, results=False):
     database = store / 'ledger.sqlite3'
     if not database.is_file() or database.is_symlink():
         raise ValueError('controller ledger missing or unsafe')
     with sqlite3.connect(database.resolve().as_uri() + '?mode=ro', uri=True, timeout=.25) as db:
         db.row_factory = sqlite3.Row
-        rows = db.execute('SELECT * FROM gap_sessions').fetchall()
+        query = ('SELECT s.*, j.state AS job_state, j.result AS result_pin FROM gap_sessions s JOIN jobs j ON j.id=s.job'
+                 if results else 'SELECT * FROM gap_sessions')
+        rows = db.execute(query).fetchall()
         return {row['job']: dict(row) for row in rows}
+
+
+def unknown_investigations():
+    return dict(completed_investigations=None, resolved_records=None, original_gaps_closed=None)
+
+
+def pinned_json(path, pin):
+    raw = Path(path).read_bytes()
+    if sha256(raw).hexdigest() != pin:
+        raise ValueError('report evidence changed')
+    return json.loads(raw)
+
+
+def verified_decision(item, session):
+    result = json.loads(session['result'])
+    if (result['job'] != item['id'] or result['outcome'] != 'completed'
+            or digest(result) != session['result_pin']):
+        raise ValueError('unbound result')
+    evidence, = [e for e in result['evidence'] if Path(e['path']).name == 'Decision.json']
+    report = pinned_json(evidence['path'], evidence['sha256'])
+    if (report['schema_version'] != 1 or report['gap'] != item['gap'] or report['decision'] != item['decision']
+            or report['reader_revision'] != item['pins']['reader_revision'] or report['refused'] != []
+            or report['capture_authorized'] is not False):
+        raise ValueError('decision does not match the investigation')
+    return report
+
+
+def decision_records(item, report, ranked):
+    if report['status'] == 'unused' and report['gap_status'] == 'set_aside' and item['decision'] == 'read_folder_record':
+        return set()
+    if report['status'] != 'resolved' or report['gap_status'] != 'open':
+        raise ValueError('no supported decision outcome')
+    finding = report['finding']
+    records = set()
+    for row in finding['records']:
+        if item['decision'] == 'identify_class':
+            valid = isinstance(finding['native_class'], str) and finding['native_class'] and row['native_class'] == finding['native_class']
+        elif item['decision'] == 'design_decision':
+            valid = finding['selector']['proven'] is True and isinstance(row['recipes'], list) and len(row['recipes']) == 1 and row['recipes'][0] in finding['candidates']
+        elif item['decision'] == 'missing_primitive':
+            valid = row['role'] in ('target', 'supporting') and row['recipe']
+        else:
+            valid = False
+        if not valid or not isinstance(row['feature'], str) or not row['feature']:
+            raise ValueError('missing record proof')
+        records.add((row['sha256'], row['feature']))
+    expected = {(pin, feature) for pin in ranked['usable_sources'] for feature in ranked['sources'][pin]['features']}
+    if not records or records != expected or set(report['sources']) != {pin for pin, _ in records}:
+        raise ValueError('record roster differs from the ranking')
+    return records
+
+
+def investigation_counts(paths, items, before, verified):
+    count = verified['discovery']['verified_results']
+    totals = dict(completed_investigations=count, resolved_records=None, original_gaps_closed=None)
+    if not count:
+        return totals
+    try:
+        after = sessions(paths['store'], results=True)
+        ranking = pinned_json(paths['ranking'], verified['snapshot']['ranking_sha256'])
+        withdrawn = {row['id'] for row in verified['blocked'] if row['state'] == 'evidence_changed'}
+        completed = [item for item in items if item['id'] not in withdrawn
+                     and after.get(item['id'], {}).get('job_state') == 'completed']
+        if len(completed) != count or any(before.get(i['id']) != after[i['id']] for i in completed):
+            return totals
+    except (OSError, sqlite3.Error, ValueError, KeyError, TypeError):
+        return totals
+    records, unknown, open_or_set_aside = set(), 0, set()
+    for item in completed:
+        try:
+            report = verified_decision(item, after[item['id']])
+            if report['gap_status'] in ('open', 'set_aside'):
+                open_or_set_aside.add(item['id'])
+            records.update(decision_records(item, report, ranking['ranked'][item['rank']]))
+        except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, RecursionError):
+            unknown += 1
+    totals.update(investigations_without_record_proof=unknown, confirmed_resolved_records=len(records))
+    if not unknown:
+        totals['resolved_records'] = len(records)
+    if len(open_or_set_aside) == count:
+        totals['original_gaps_closed'] = 0
+    return totals
 
 
 def identity(pid, started):
@@ -227,7 +312,7 @@ def collect(config, store, supervisor, exposure):
                 info['reason'] = 'controller store not initialized; wake is required before current status'
             else:
                 selection = load_json(paths['selection'])
-                session_rows = sessions(store)
+                session_rows = sessions(store, results=True)
                 verified = GapProgress.status(store, items, cfg['workers'], paths['stop_marker'])
                 if 'intake' in cfg:
                     state = GapProgress.GapIntake.settings(cfg['intake'])[1]
@@ -240,6 +325,7 @@ def collect(config, store, supervisor, exposure):
                 report = verified
                 info.update(report)
                 info['source'] = 'current controller verification'
+                info['investigations'] = investigation_counts(paths, items, session_rows, verified)
         except GapProgress.EmptyIntake as exc:
             info.update(reason=str(exc), work_state='waiting')
         except (OSError, ValueError, KeyError, TypeError, AttributeError, sqlite3.Error) as exc:
@@ -315,6 +401,8 @@ def collect(config, store, supervisor, exposure):
             info['exposure'] = {'state': 'unknown', 'reason': str(exc)}
     if store:
         info['store'] = str(store)
+    if info.get('source') != 'current controller verification':
+        info['investigations'] = unknown_investigations()
     return info
 
 
@@ -338,7 +426,6 @@ def model_calls(store):
 
 
 def hold_groups(rows):
-    from collections import Counter
     counts = Counter((str(row.get('decision', 'unknown')), str(row.get('reason') or 'unknown')) for row in rows)
     return [dict(decision=decision, reason=reason, count=count)
             for (decision, reason), count in counts.most_common()]
@@ -367,6 +454,7 @@ def main():
                     'queue_by_stage': 'unknown', 'blocked': [], 'next_action': 'unknown', 'discovery': 'unknown',
                     'accepted_capabilities': 0, 'exposure': 'unknown', 'supervisor': {'state': 'unknown'},
                     'native_acceptance': 'not_established'}
+            info['investigations'] = unknown_investigations()
         info['hold_groups'] = hold_groups(info.get('blocked', []))
         if args.model_calls:
             try:
@@ -386,6 +474,8 @@ def main():
             print('Last verified progress:', json.dumps(info.get('last_verified_progress'), ensure_ascii=False))
             print('Queue by stage:', json.dumps(info.get('queue_by_stage', 'unknown'), ensure_ascii=False))
             print('Discovery:', json.dumps(info.get('discovery', 'unknown')), '| accepted capabilities:', info['accepted_capabilities'])
+            print('Verified investigations:', ' | '.join(key.replace('_', ' ') + ': ' + (str(value) if value is not None else 'unknown')
+                                                          for key, value in info['investigations'].items()))
             print('Exposure:', json.dumps(info.get('exposure', 'unknown'), ensure_ascii=False))
             print('Supervisor:', json.dumps(info.get('supervisor', {'state': 'unknown'}), ensure_ascii=False))
             if args.model_calls:
