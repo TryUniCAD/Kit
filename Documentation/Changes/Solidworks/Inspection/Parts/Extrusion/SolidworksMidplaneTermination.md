@@ -30,9 +30,9 @@ the four baseline failures. The corrected invocation explicitly selected the
 isolated candidate `src` directory.
 Shared merge-queue acceptance and configured review remain pending.
 
-The [evidence record](../../../../../re/solidworks/CatalogueEndModes/README.md)
+The [evidence record](../../../../../../re/solidworks/CatalogueEndModes/README.md)
 contains source hashes, replay commands, and remaining qualification limits.
-The [owning register](../../../../Reference/Research/AutomationSteps.md)
+The [owning register](../../../../../Reference/Research/AutomationSteps.md)
 tracks `A04-MidplaneTermination`.
 
 ## Bounded completion record

@@ -5,7 +5,7 @@
 Use this command to inspect a pinned SLDPRT through the existing SDK reader.
 It writes the existing `CadDocument` JSON and a separate research receipt.
 Use the [step register](AutomationSteps.md) for current implementation and qualification status.
-For bounded saved-file owners and unresolved semantics, see the [structure reference](SolidworksSavedFileStructure.md) and [missing-field inventory](SolidworksMissingFieldInventory.md).
+For bounded saved-file owners and unresolved semantics, see the [structure reference](SavedFiles/SolidworksSavedFileStructure.md) and [missing-field inventory](SavedFiles/SolidworksMissingFieldInventory.md).
 
 The command preserves what the reader returns.
 It does not establish complete portable semantics, fix mappings or qualify a native conversion.
@@ -52,7 +52,7 @@ Complete semantic qualification and native acceptance remain unavailable. Bounde
 
 The reader preserves established midplane extrusion intent as `mid_plane` with
 `symmetric: true`. This bounded mapping does not resolve other native records.
-See [midplane termination](../../Changes/Solidworks/Inspection/Parts/SolidworksMidplaneTermination.md)
+See [midplane termination](../../Changes/Solidworks/Inspection/Parts/Extrusion/SolidworksMidplaneTermination.md)
 for the source-bound verification and limits.
 
 | File            | Content                                                                                          |

@@ -24,5 +24,5 @@ Use concise cross-links and avoid duplicated verification prose in `Links.json`.
 Check both the maintained representation and the process case's serialization.
 Retain the source-size limit, incomplete-input rejection, and generated coverage checks.
 
-The [midplane change entry](../../../Changes/Solidworks/Inspection/Parts/SolidworksMidplaneTermination.md)
+The [midplane change entry](../../../Changes/Solidworks/Inspection/Parts/Extrusion/SolidworksMidplaneTermination.md)
 records the affected bounded delivery.

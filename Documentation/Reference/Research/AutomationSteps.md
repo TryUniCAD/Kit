@@ -2281,7 +2281,7 @@ integration coverage, current-revision CI and configured review.
 Sixteen native archive observations match the candidate termination and depth.
 The four archived integration cases pass with the candidate source path.
 The baseline reports `native:6` and `symmetric: false` for all sixteen.
-See the [change entry](../../Changes/Solidworks/Inspection/Parts/SolidworksMidplaneTermination.md)
+See the [change entry](../../Changes/Solidworks/Inspection/Parts/Extrusion/SolidworksMidplaneTermination.md)
 and [research evidence](../../../re/solidworks/CatalogueEndModes/README.md).
 Full portable semantics, independent acceptance wiring, and native target
 conversion remain open. No production writer boundary changes.
