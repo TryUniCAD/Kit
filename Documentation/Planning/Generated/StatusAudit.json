@@ -231,7 +231,6 @@
     997,
     998,
     999,
-    1001,
     1002,
     1003,
     1004,
@@ -243,6 +242,16 @@
     1010
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:planes:offset-plane",
+      "TaskId": "B08-OffsetPreview",
+      "Boundary": "Offline dimension, side and preview operations for generated offset profiles only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:planes:offset-plane",
       "TaskId": "B08-OffsetSolids",

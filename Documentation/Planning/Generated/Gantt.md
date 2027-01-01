@@ -88,6 +88,8 @@ flowchart LR
   B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
   B10-MeasuredPartJson --> B10-GeneratedPartJson
   A12d-SharedPartFeatures --> B10-GeneratedPartJson
+  B08-OffsetPreview["B08-OffsetPreview: Edit generated SOLIDWORKS offset planes and preview the shifted circular solid"]
+  B08-OffsetSolids --> B08-OffsetPreview
   B08-OffsetSolids["B08-OffsetSolids: Read the generated offset datum and derive the translated circular boss"]
   B08-SharedOffset --> B08-OffsetSolids
   B08-SharedOffset["B08-SharedOffset: Prepare a circular boss on an offset principal plane using shared SOLIDWORKS layouts"]
