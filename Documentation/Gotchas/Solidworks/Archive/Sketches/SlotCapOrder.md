@@ -6,4 +6,4 @@ Do not derive the start or end cap from member order. Match each cap arc's centr
 
 `type` was 0 for straight slots and 1 for arc slots. `length_type` was always 0, so its meaning is unmeasured.
 
-See the [change record](../../../Changes/Solidworks/Archive/Sketches/SavedSketchPatternRecords.md) for the evidence and limits.
+See the [change record](../../../../Changes/Solidworks/Archive/Sketches/SavedSketchPatternRecords.md) for the evidence and limits.
