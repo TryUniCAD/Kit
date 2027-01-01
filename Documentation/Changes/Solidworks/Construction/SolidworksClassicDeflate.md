@@ -63,3 +63,18 @@ All 13 published SHA-256 values matched the respective original generated archiv
 | UnequalDistanceEdge | 1 | 9174 | `e4fdfc9bf94e51fa2d6f0e2fd69e533539ce85f71f1a6283b119648fc7e696bb` |
 | SweepArcNear | 1 | 10528 | `fd2aefd501b6d3eccf6db1ca3ff927bb50eead360ba29ccc42d2e80a2e96b3ed` |
 | SweepArcWide | 1 | 10526 | `e5c7565141dac97b7a7c331a9c7317a3a1bfdfc217915319ec91af18e4f8b9da` |
+
+## Qualified SDK publication
+
+After [moving adapter selection](https://github.com/TryUniCAD/Kit/pull/987) into the qualified conversion layer, Windows SDK publication from [00821bc174b1](https://github.com/TryUniCAD/Kit/commit/00821bc174b1009f2a318956dd53241210d44901) produced the same 13 classic digests above. The default compressor also generated six measured outputs on the same Python 3.14.6 host. These include two alternate encodings of the same polygons and two baseline and held-out pairs from [the depth edit archive](../../../../re/solidworks/measurements/2026/EncoderRoundTrip/). Reconstruct the starting part from its authoring request before exporting measured JSON. The authoring input lacks the sketch-plane evidence needed for direct measured JSON publication.
+
+| Host compressor output | Native SHA-256 |
+| --- | --- |
+| [Skew](../../../../re/solidworks/measurements/2026/SdkDefaultPartZlibNgNative01.json) | `67c0a671254fe916f9c0d97a45bd786e32e54f7eb527c78bfe4356079a47d36a` |
+| Step | `735b53c173fdcc039ad93873f02c23498edee2df909c83660f9b5c6c8041b282` |
+| BaselineReconstruction | `32df941b3ded7b94cbd6ee4f2935331c5147569387b5b3870b9d8ac289b08999` |
+| BaselineEdited | `38fe98ae5975626a6362f1a1ae72a030a7d78a18c4fdc36db64dd35938232f33` |
+| HeldOutReconstruction | `0a58250e2c1aaaf717b5a6414656f622a9abba3d54ee9ca44b9120a7b04884d9` |
+| HeldOutEdited | `d670154e2eca290eba02440d24b28ac1ca11f0ef390aa01c7668909fba930bfd` |
+
+All 19 digests match existing measured outputs. These offline publications do not add new licensed observations or qualify an entire feature family.

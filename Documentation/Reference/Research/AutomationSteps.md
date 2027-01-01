@@ -1167,6 +1167,7 @@ Allow explicit classic level-one compression in the SDK and CLI for generated pa
 The original Windows delivery at `dc95e39219cf2719df06c3ba1beaba883286cbae` used #987 at `6cdcd4c8dfd45b9d82b607e5adf62dce49ba30c9`. It generated 12 exact files including a two-driver sweep edit. The measured cut failed JSON export, requiring the updated dependency.
 Keep host defaults and the complete native measurement requirement. Exact classic archives and nested partitions through SDK export and restore with integration, CI and review evidence.
 Windows SDK publication at `68b88329159550d83f6267e2475d5f4d813b8695` generated [13 exact archives](../../Changes/Solidworks/Construction/SolidworksClassicDeflate.md#windows-sdk-publication-on-2027-01-01), including the through-all cut and a sweep edit, using existing receipts only.
+After the adapter selection change the [Windows export](../../Changes/Solidworks/Construction/SolidworksClassicDeflate.md#qualified-sdk-publication) at `00821bc174b1009f2a318956dd53241210d44901` reproduced all 13 and six host-compressed archives including variants of two polygons. Original measurements only.
 No exclusive CAD resource requested. Candidate integration and native acceptance remain outstanding.
 
 ### A12-PartObservationEvidence
