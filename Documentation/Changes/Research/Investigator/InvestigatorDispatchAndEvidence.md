@@ -101,3 +101,109 @@ The independent feeder checks the retained repair intake and completed progressi
 Run `InvestigationFeed.py --spec FILE --sha256 HASH`. The private specification binds `admission` and `baseline_profile` by `path` and `sha256`, an optional `progressive_authority` with the same binding, and a separate output `directory`. Use `--once` to scan currently available evidence once. The durable question identity covers the semantic rule, the observed guard and reader source. The same guard from another archive or report retains its existing question.
 
 The feeder starts the existing resolver supervisor for queued work and resumes the same store after process exit. Report and question records retain the local evidence of every selection. The native programme and its application owner run independently.
+
+## Durable investigator progress and objective admission
+
+### Behavior
+
+Checked controller upgrades retain every reachable archived configuration scope.
+Completed tool receipts are reconstructed from the existing ledger without moving or rewriting charges.
+`Progress.json` indexes distinct actions and results, with receipt counts and explicit omissions.
+The model can request four retained receipts per `progress_history` page.
+Large results have structured projections, original digests and explicit truncation flags.
+The original records remain in their original scopes.
+
+Source applicability requires matching source bytes.
+Evidence applicability requires matching catalogue descriptors, decoder and evidence code, native pins and recorded owned-capture state.
+Loader applicability requires the same operator binding.
+Historical availability statements and proposals require current validation.
+Matching input identity does not qualify a correlation, decoder proposal or CAD output.
+Applicable prior actions contribute to the existing repetition limit.
+Upgrades do not erase old decisions or authorize additional calls.
+
+### Operator objective admission
+
+Prepare a separate private profile with the checked `controller_revision` and proposed `objective`.
+Keep the directory, ledger, native executor, evidence and authorization unchanged.
+Compute `Investigator.Storage.digest` over this exact object:
+
+```json
+{
+  "previous_configuration_sha256": "EXACT_SAVED_CONFIGURATION_DIGEST",
+  "controller_revision": "EXACT_CHECKED_NEW_REVISION",
+  "objective": "EXACT_NEW_OBJECTIVE"
+}
+```
+
+Use the digest with `run --upgrade-from OLD_REVISION --admit-objective DIGEST`.
+Existing ancestry and unchanged-decoder checks still apply.
+The digest authorizes only this additional objective change.
+Loader admissions still require their separate exact digests.
+No model tool can change the objective.
+Rejected admission saves no new manifest, status, progress index, upgrade archive or charge.
+The operator must verify the selected revision before running the command.
+Admission does not establish that remote CI passed.
+
+### Checkout materialization
+
+New proposal worktrees use command-scoped `core.longpaths=true`.
+Their sparse patterns exclude asset directory names that the source broker already denies, including `Acceptance`.
+The Git revision still identifies the complete repository tree.
+`Checkout.json` records the revision, branch and actual sparse patterns after successful materialization.
+Startup checks every materialized index entry before a model decision.
+Missing files or failed Git commands stop startup without reserving another call.
+Existing worktrees and user changes remain intact for local inspection.
+The controller does not repair or remove an incomplete worktree automatically.
+
+### Verification and limits
+
+The registered lifecycle process case exercises the real CLI and Git processes with independently authored fixtures.
+It covers ten upgrades, history beyond twelve decisions, accepted and rejected objective migration, old private history rejection and long-path asset exclusion.
+It also checks retained charge bytes, history paging, repetition stopping and incomplete-checkout refusal.
+The registered selection passed at `9f45286046edaf41cac342b905f046ee28a5d56f` through the existing planner, shard and completeness report.
+Three process tests passed in 352.34 seconds; the existing POSIX-only transport case was skipped on Windows.
+The extended fixture preserved 60 completed receipts across ten upgrades, exercised seven rejected admissions and checked both first and omitted tail pages.
+It verified accepted admission, obsolete source labels, bounded structured projections, repeat stopping, real Git failure and partial-checkout refusal.
+Retained-loader and inventory process regressions also passed.
+The [sanitized proof](../../../../re/automation/Investigator/LifecycleAcceptance.json) binds the tested revision and report digests.
+
+The Windows legacy reproduction measured sparse-checkout exit 0 despite a long-path error, followed by checkout exit 128.
+The existing Git helper already rejected nonzero exits.
+The repair additionally checks reused worktrees, where directory existence previously bypassed materialization.
+This measurement does not establish every command status from the original campaign's first attempt.
+Early suite attempts encountered an inaccessible existing pytest directory and correctly refused private fixtures beneath a Git checkout.
+The passing run used a fresh external temporary directory; those earlier failures remain recorded locally.
+
+A read-only projection recovered 41 receipts across five real scopes and 30 distinct results, without index omissions.
+All 174 existing charge records, the original manifest and original status remained byte-identical.
+No live model, analyzer or CAD call was made.
+This controller repair changes no SDK or native semantics and establishes no CAD acceptance.
+Current-head CI, configured approval and merge-group acceptance remain separate gates.
+
+Independent P1/P2 review found two restoration gaps. Restored action fingerprints now use the effective catalogue count after owned native evidence imports, matching live execution. Unchanged native capability inputs and source retain their failure/repetition evidence. A restored failure streak stops before another provider reservation; a demonstrated host/configuration/source change invalidates that capability history. New real CLI regressions use authenticated capture artifacts and preseeded decisions, with no native or model calls.
+
+Full-candidate regression also exposed global sparse exclusions matching capitalized Data and Corpus documentation on Windows. Exclusions now target known research artifact roots; required SDK and documentation files remain materialized and checked. Failed setup artifacts were retained before a fresh regression output was selected.
+
+Parent review corrections were verified at `936402b9abddbd9758fa94f1ce446db083639c13`: three process cases passed and one existing POSIX-only case skipped. The new imported-progress case initially failed because the task research checkout lacked its retained fixture; after add-only fixture materialization, that case passed through the same planner and completeness report in 61.61 seconds. Earlier failures remain retained. Both imported-evidence repetition and unchanged-capability stop guards passed without model or native launches. This is local process evidence, not hosted CI, configured approval or CAD acceptance.
+
+## First property guard diagnostics
+
+The investigator can replay an admitted SOLIDWORKS property diagnostic from a verified discovery capture. The diagnostic observes the exception caught by `WithPartProps` and requires the resulting document to contain the matching `solidworks.part_text_properties_unavailable` diagnostic. An untraced strict open and two traced strict opens must produce the same neutral document hash and diagnostic count. The two traces must also agree.
+
+The tool retains an undisclosed case from the full planned cohort, respects explicit exclusions, and excludes qualification and P05 cases. The local receipt includes the reader, archive, capture, report and bundle pins and observed SDK frame locations. The public projection contains allowlisted guard IDs and exception classes, source hashes and counts. Forwarding those observations for repair uses the existing failure evidence consent. The semantic evidence hash excludes incidental capture receipt and job identities.
+
+The retained P03 process fixture reproduced `property_qualified_empty_graph` with `EmptyPropOwner` at the SDK property manager. All three opens produced the same neutral hash. The process case also checks stable replay, the withheld case, refusal of qualification or unverified inputs, and rejection of changed capture bytes or changed catalogue receipts. This diagnostic identifies an observed SDK guard. Field semantics and native acceptance require their own evidence.
+
+Host holdouts are persisted per one-factor cohort before the initial repair provider call. Cohort identity binds feature, varied quantity, recipe and fixed controls. A shared admission lock serializes holdout selection and records disclosure before provider-facing evidence is built. Overlapping plans reuse an available cohort holdout and exclude previously disclosed controls from replacement eligibility. A plan with no undisclosed control blocks that cohort. Fresh and historical investigator contexts exclude withheld failure examples. Equivalent guard retries bind the original request and approved source content. Ancillary receipts cannot reserve another unchanged attempt.
+
+An unattributed historical capture blocks independent qualification across the shared research history, including later catalogues. Native capture and failure-group discovery can continue. Authenticated attribution preserves Open and Resolved audit receipts before narrowing the block. Retry rechecks current qualification even for an older affirmative receipt. Process fixtures publish preparation phases and keep bounded deadlines for the expanded historical and real provider scenarios.
+
+A handleless legacy disclosure also blocks independent qualification until its authenticated roster is recorded. The scope resolution receipt is published after all historical case markers and custody. Read-only qualification checks the pinned custody and each case marker before accepting the resolution. A process fixture kills the publisher after its first case marker and verifies that qualification stays blocked until recovery publishes the complete proof.
+
+Every saved guard and scalar receipt is revalidated against its private content hash, pinned native capture and SDK sources, current cohort assignment and undisclosed heldout control before reuse. Resolving an unknown-exposure block does not requalify a previously disclosed holdout. Legacy scalar receipts without case custody remain ineligible. Acquisition, cached proposal reuse and new provider reservations apply the same check.
+
+At revision `81742db6f3a67087ad644d4d8f45a11f25377812`, the registered Windows guard process case passed through the shared planner and completeness report in 211.7 seconds. A real retained discovery case then produced the same `property_qualified_empty_graph` guard through the broker, preserving the neutral result and eight withheld controls. The real investigator supplied that receipt and approved source evidence to the real repair provider with FAST priority mode. The proposal remained `needs_evidence`; the next identical retry reused the saved proposal and reservation. The investigator stopped with the missing authenticated property-loader field-tracing capability recorded. This verifies evidence acquisition and provider retry, not a decoder correction, independent field semantics or simultaneous native and model activity. The sanitized receipt is in `re/automation/Investigator/EvidenceRepairAcceptance.json`.
+
+The guard and feed process checks use a disposable checkout to reproduce the historical property rejection because the current reader accepts those inputs. The checkout records the fixture revision separately. The production parser stays unchanged. Controller and investigator fixtures now include the project metadata used to verify their runtime.
+
+During a blocked claim the lease guard keeps the normal cancellation polling interval once the lease covers the deadline. The deadline process check passed locally with a 16-second blocked claim and a nine-second lease.

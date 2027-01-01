@@ -20,7 +20,7 @@ def exercise(root, work):
     fixture = work / "Source"
     fixture.mkdir()
     raw = subprocess.check_output(["git", "-C", str(root), "archive", "HEAD", "--", "src", "Cli", "re/automation",
-                                   "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json"])
+                                   "pyproject.toml", "uv.lock", "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json"])
     import io
     import tarfile
     with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
