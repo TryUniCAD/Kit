@@ -8,10 +8,10 @@ valid selection from loading.
 
 Group the part definitions by path and exact requested configuration.
 Only publish a named link if that configuration is uniquely active in the
-loaded document. Check the [definition's document ID](../../../../../src/convert/adapters/solidworks/Assembly/PartSelections.py)
+loaded document. Check the [definition's document ID](../../../../../../src/convert/adapters/solidworks/Assembly/PartSelections.py)
 when following links. The file hash alone cannot identify a selected view,
 and two different paths can contain the same bytes.
 
-The [SDK cases](../../../../../tests/Convert/Solidworks/Assembly/PartConfigTests.py)
+The [SDK cases](../../../../../../tests/Convert/Solidworks/Assembly/PartConfigTests.py)
 cover both definition orders and document identity after JSON reconstruction.
 Native multi-configuration geometry remains unverified.

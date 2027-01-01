@@ -28,7 +28,7 @@ ID in each group. Unique IDs keep their previous spelling. Linked counts
 reflect loaded document views. When a named part configuration is missing,
 a strict read fails. With `strict=False`, the affected definitions have no
 document or body links and report `source_resolved=False`. Other valid
-selections can still load. See [shared part references](../../../../Gotchas/Conversion/Solidworks/Readers/SharedComponentConfigurations.md).
+selections can still load. See [shared part references](../../../../Gotchas/Conversion/Solidworks/Readers/Assemblies/SharedComponentConfigurations.md).
 
 ## Evidence and limits
 

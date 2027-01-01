@@ -52,6 +52,11 @@ For SOLIDWORKS input, require explicit decoded sketch supports and resolved inch
 A successful read can retain unresolved evidence that prevents writing.
 See [the source support restriction](../Changes/Research/SolidWorksSupportWriteGate.md).
 
+For an already measured straight-line Boss, follow the
+[typed SOLIDWORKS procedure](../Changes/Solidworks/Construction/MeasuredDocumentWrites.md)
+to write the editable Kit JSON model or rebuild its measured native part.
+Use `convert` for external JSON that still needs checks on its original fields.
+
 ## Options
 
 `open_document` accepts reader options.
