@@ -147,7 +147,7 @@
 <text x="16" y="1266" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="823.3" y="1241" width="18.7" height="22" rx="2" fill="#9b773f"><title>B10-GeneratedPartJson: Each family has a native measurement of a part that was edited in JSON, and unsupported input is refused</title></rect>
 <text x="16" y="1288">B08-GeneratedShellSolid · Read a generated SOLIDWORKS inward open shell as …</text>
-<text x="16" y="1302" fill="#66615b" font-size="10">active · fyoz</text>
+<text x="16" y="1302" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="1143.3" y="1277" width="18.7" height="22" rx="2" fill="#9b773f"><title>B08-GeneratedShellSolid: Compare every generated stream. Keep the two driving dimensions, selected end cap and final body identity. Derive and check the eleven faces, area, volume and centroid. Require JSON replay, archive and measurement refusals, review, CI and merge group execution.</title></rect>
 <text x="16" y="1324">B08-PrismSurface · Preserve surface area on generated SOLIDWORKS straight-s…</text>
 <text x="16" y="1338" fill="#66615b" font-size="10">checking · fyoz</text>

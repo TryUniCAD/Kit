@@ -6468,10 +6468,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T19:05:22Z"
+      "updatedAt": "2027-01-01T19:08:06Z"
+    },
+    {
+      "number": 998,
+      "title": "Read a generated SOLIDWORKS inward open shell as one solid",
+      "url": "https://github.com/TryUniCAD/Kit/pull/998",
+      "author": "fyoz",
+      "headBranch": "codex/sw-shell-solid-01a2d14d",
+      "headSha": "a969ef149ab15ae527e4a4eff0bbe5a91f86295a",
+      "baseBranch": "codex/sw-prism-surface-01a2d14d",
+      "baseSha": "1f522880d25e725482a2b423b0ae08b759a4c5fe",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T19:11:39Z"
     }
   ],
-  "ObservedAt": "2027-01-01T19:05:56Z",
+  "ObservedAt": "2027-01-01T19:11:47Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6484,7 +6498,7 @@
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
     971, 972, 974, 975, 976, 980, 984, 985, 986, 987, 988, 989, 990, 991, 992,
-    993, 994, 995, 996, 997
+    993, 994, 995, 996, 997, 998
   ],
   "CurrentMainRevision": "a9d3e87b6c504fb1cee9b1967d1f78c5fef14843",
   "IntegrationBase": "a9d3e87b6c504fb1cee9b1967d1f78c5fef14843",

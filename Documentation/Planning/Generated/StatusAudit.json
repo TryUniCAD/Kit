@@ -232,7 +232,8 @@
     994,
     995,
     996,
-    997
+    997,
+    998
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -241,7 +242,7 @@
       "Boundary": "Strict SDK projection from the existing uncached shared constructor. No native, saved or catalogue claim.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
