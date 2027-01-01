@@ -1,0 +1,11 @@
+{
+  "purpose": "Retain every refreshed forge field and historical record while keeping the complete source within the existing160000-byte reviewer source boundary",
+  "input_bytes": 167137,
+  "output_bytes": 138586,
+  "same_json_value": true,
+  "input_sha256": "871bb62bd4a5ea8c411388459463a3c83a2ff59b248d1d6c78fecba0946f0234",
+  "output_sha256": "0ed83c046d653b4cf438476a1d0e161ac5e9b54abb05c57f81dea30534c3d53b",
+  "records": 173,
+  "open_records": 67,
+  "policy_changed": false
+}

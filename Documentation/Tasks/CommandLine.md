@@ -7,26 +7,32 @@ Inspect decoded records when developing an adapter or researching a format.
 
 ## Before you start
 
-Install `uv` and Python 3.11 or later.
-Use a Kit revision that contains the command-line interface.
-A release published before this change does not contain the `kit` executable.
-Preserve the original CAD file and select an unused destination.
+For a guided exercise, [convert a sample part and retry a refused write](FirstConversion.md).
+For your own file, preserve the original and choose an unused destination.
 
-From a source checkout, install the command as an isolated tool:
+Install `uv`. From the root of a Kit checkout, install the isolated tool.
 
 ```sh
-uv tool install .
+uv tool install --python 3.14 .
+kit --version
 ```
 
-For Fusion container stream extraction or native inspection, install with `uv tool install --python 3.14 .`.
-These views require Python 3.14; container inventory remains available on older supported interpreters.
+The package minimum is Python 3.11.
+Use Python 3.14 for the sample conversion, SDK geometry validation, Fusion stream extraction and Fusion native inspection.
+Container inventory also works on older supported interpreters.
 
-For a published release containing this interface, use `uv tool install unicad-kit`.
-For repository development, follow [repository installation](Install.md), then use `uv run --frozen kit`.
-The full CLI module command is `uv run --frozen python -m KitCli`.
-`uv run --frozen python -m convert` supports SDK formats, decoding, and conversion.
-Research execution uses `kit research` or `python -m KitCli research` so process access stays outside the SDK runtime.
-All commands below assume the installed tool is on `PATH`.
+Run `uv tool list --show-python --show-paths` to check the interpreter and executable.
+If `kit` is missing from `PATH`, use the displayed executable path.
+To update your shell configuration, run `uv tool update-shell` and open a new terminal.
+If you intend to replace an older tool installation, run `uv tool install --reinstall --python 3.14 .` from the checkout.
+The isolated tool does not install SDK imports into your application environment.
+
+For a published release containing this interface, use `uv tool install --python 3.14 unicad-kit`.
+For a [repository environment](Install.md), replace `kit` with `uv run --frozen --no-default-groups kit`.
+The full CLI module command is `uv run --frozen --no-default-groups python -m KitCli`.
+`uv run --frozen --no-default-groups python -m convert` supports SDK formats, decoding and conversion.
+Use `kit research` or `python -m KitCli research` for research commands.
+The examples below assume the installed tool is on `PATH`.
 
 ## Find a format
 
@@ -37,16 +43,17 @@ kit formats
 kit formats --json
 ```
 
-Select one primary identifier or alias to inspect its registry entry:
+Select one primary identifier or alias to inspect its registry entry.
+Try `kit formats solidworks.sldasm` or `kit formats solidworks.sldasm --json`.
 
-```sh
-kit formats solidworks.sldasm
-kit formats solidworks.sldasm --json
-```
+Without a selection, `read` and `write` describe each primary identifier.
+With a selection, the flags apply to the exact identifier or alias you requested.
+The assembly query returns `solidworks.sldprt` as the primary identifier, with `read` true and `write` false.
+The adapter still lists `.sldprt` under `write_extensions` because it has a bounded part writer.
+The empty `write_aliases` list excludes assembly output.
 
-The alias selects the SOLIDWORKS entry, whose primary identifier is `solidworks.sldprt`.
-Check `write_extensions` and `write_aliases` when they differ from the reader fields.
-The assembly alias does not enable assembly writing.
+The [support matrix](../Reference/Operations/SupportMatrix.md#registered-readers-and-writers) lists the aliases and extensions for each direction.
+When both directions share the same lists, JSON omits the separate writer fields.
 Text output includes aliases and a reminder that registration does not qualify a conversion.
 JSON output retains its list shape, containing one entry for a matching selection.
 An unknown identifier exits with status `1` and directs you to `kit formats`.
@@ -68,13 +75,15 @@ kit convert model.f3d model.json
 
 The source reader is selected from the content and filename.
 The destination suffix selects the writer.
-Unknown or ambiguous suffixes require `--to FORMAT`; the CLI does not fall back to another output type.
-An explicit format still retains the selected writer's filename constraints; JSON output requires a `.json` pathname.
-For explicit format selection, use the registered identifiers or aliases:
+If the suffix does not identify one writer, run `kit formats` to find the intended writer.
+Choose a destination with a suffix that the writer accepts.
+If multiple writers use that suffix, supply the writer identifier with `--to FORMAT`.
+The selected writer must accept the path. Kit JSON requires a `.json` destination.
 
-```sh
-kit convert model.f3d model.json --from fusion.f3d --to interchange.json --json
-```
+For explicit selection, use a second unused destination named `explicit.json`.
+Run `kit convert model.f3d explicit.json --from fusion.f3d --to interchange.json --json`.
+The terminal shows the JSON report. The file contains the model.
+See [how to read the report](InspectResult.md#read-a-terminal-report).
 
 `kit formats --json` lists format identifiers, aliases, suffixes, and independent read/write availability.
 The SOLIDWORKS entry includes bounded `.SLDPRT` writing. `.SLDASM` remains read-only.
@@ -90,10 +99,11 @@ The first command verifies the source through the part writer before exporting e
 The second command requires the measurement for the requested native output.
 Keep the original measured basename and self locator for an unchanged part.
 
-```sh
-kit convert Source.SLDPRT Model.json --native-measurement Measurement.json --json
-kit convert Model.json 'sdk factory skew.SLDPRT' --native-measurement Measurement.json --json
-```
+Choose a separate directory with unused output names for this example.
+Supply `Source.SLDPRT` and a trusted `Measurement.json` that qualifies both operations.
+
+1. Run `kit convert Source.SLDPRT Model.json --native-measurement Measurement.json --json`.
+2. Run `kit convert Model.json 'sdk factory skew.SLDPRT' --native-measurement Measurement.json --json`.
 
 This example uses the measured Skew profile on a non-Windows host with the matching compression runtime.
 On Windows use its exact measured output path.
@@ -122,7 +132,7 @@ Each B-rep body must link to a local design body with a typed generating final f
 Final generators and their transitive feature dependencies must remain active; suppression in any configuration is refused conservatively for those body histories.
 Creation requires validated controls and an active declared profile reference; modifiers require generated inputs, and boolean combine requires two distinct generated operands.
 Creator contours currently support one finite positive-radius circle or a simple closed three/four-sided straight ring; member tags must match geometry, and more complex profiles remain inspection-only.
-Body and B-rep conversion also requires Python 3.14 and a matching SDK Fusion authoring/native-state regeneration contract; generic typed histories remain inspection-only.
+Geometry validation requires Python 3.14 and a matching SDK Fusion authoring or native-state regeneration contract. Generic typed histories remain inspection-only.
 Strict `kit decode` also reads the bounded independently drafted two-sided circular XY family.
 The source-qualified principal XZ frame is also supported after independent live and mixed-space snapshot checks.
 Both taper controls, parameter owners and analytic solids remain available in its neutral inspection document.
@@ -130,7 +140,7 @@ Both taper controls, parameter owners and analytic solids remain available in it
 [Source boundary and verification](../Changes/Fusion/Readers/FusionIndependentDraftReader.md)
 Meshes are refused because their model has no typed ownership link to a generator; provenance and free-form ownership tags do not establish one.
 Use `kit decode` or the pinned research readers to inspect those unsupported semantics.
-It does not expose an option to bypass the output policy.
+The CLI has no option to bypass the output policy.
 An unsuccessful policy check preserves an existing destination through the SDK staging boundary.
 Fusion encoding refuses unsupported source attributes and source version extensions. [Fusion source extension guard](../Changes/Fusion/Adapter/Preparation/FusionSourceExtensionGuard.md)
 
@@ -142,41 +152,30 @@ CAUTION: `--overwrite` permits replacement of existing output files, including c
 A bundle write refuses when an output file conflicts with a directory or an output directory conflicts with a file.
 Choose a destination in a different directory to avoid a companion name conflict.
 
-```sh
-kit convert model.f3d model.json --overwrite
-```
+Only if replacement is intentional, run `kit convert model.f3d model.json --overwrite`.
 
 Use `--configuration NAME` to select a named configuration.
 Run `kit convert --help` for the complete option list.
 
 ## Decode and round-trip a basic Fusion cuboid
 
-The basic part workflow covers the authored axis-aligned XY cuboid with one fully constrained rectangular sketch and one untapered solid extrusion. Its three driving dimensions are width, depth and height. Start with a native `.f3d` admitted by the same strict authoring contract, or author the neutral Kit JSON using the SDK.
+Use the [sample conversion](FirstConversion.md) for a reproducible read, model export and inspection.
+The sample has one constrained rectangular sketch and one untapered solid extrusion.
+For native inspection, choose an unused report path and run `kit decode edited.f3d --layer native -o NativeRecords.json`.
 
-```python
-from pathlib import Path
+For the reverse direction, stop unless you have a [trusted measurement for the exact generated archive](../Changes/Fusion/Adapter/NativeEvidence/FusionMeasuredPublication.md).
+The [historical sample receipts](../../re/Fusion/WriterMeasurement/README.md) cannot authorize that write.
+A successful read or a matching height cannot substitute for a receipt.
 
-from convert.adapters.Fusion import MakeFusionDoc
-from convert.Formats.Fusion.DocumentCodec.Model.DocumentSpec import DocumentSpec
+Use an eligible `Candidate.f3d`, its matching `Receipt.json` and an unused `Output.f3d`.
+Run `kit convert Candidate.f3d Output.f3d --native-measurement Receipt.json --json`.
+Inspect the receipt binding and [verification limits](InspectResult.md).
+Pass the original candidate or an eligible model to the writer. Inspection reports are never models.
 
-model = MakeFusionDoc(DocumentSpec(
-    "MVP driven box", "height", 20.0,
-    ProfileKind="cuboid", WidthMm=40.0, DepthMm=30.0,
-    ConstrainRectangle=True, SketchName="Box profile",
-    ExtrusionName="Box extrusion", BodyName="MVP box",
-))
-Path("Model.json").write_text(model.to_json(), encoding="utf-8")
-```
+### Earlier native evidence
 
-```sh
-kit convert Model.json DrivenBox.f3d --json
-kit decode DrivenBox.f3d --layer native -o NativeRecords.json
-kit decode DrivenBox.f3d -o Inspection.json
-kit convert DrivenBox.f3d Readback.json --json
-kit convert Readback.json RoundTrip.f3d --json
-```
-
-The native decode exposes typed records. The neutral inspection exposes the sketch, two history steps, one body and seven parameters. Both `kit decode` outputs are inspection reports. Pass the JSON produced by `kit convert` to the writer because it carries the SDK regeneration contract. The 40 × 30 × 20 mm example round-tripped byte-for-byte in fresh CLI processes. CLI write success supplies writer evidence. Native open, edit, rebuild, save and fresh reopen are separate checks on the exact output archive.
+An earlier 40 × 30 × 20 mm cuboid round-tripped byte-for-byte in fresh CLI processes.
+These measurements apply only to that output. They do not qualify the sample above.
 
 The exact 40 × 30 × 20 mm output with SHA-256 `847fd597982cd101a617cd512168d00c4357acc6d6a12d36a4bc5cc8baf8140d` also passed a controlled Fusion 2706.1.17 smoke test. Fusion opened and rebuilt the part, changed `height` from 20 to 25 mm, and rebuilt the solid from 24 to 30 cm³. Fresh reopens verified the edited and restored saves in separate processes, and independent controls passed before and after. The native summary SHA-256 is `9507be60ff6b72534c1ce62304a0a0a31820215446584a88405eda739656a2f9`.
 
@@ -184,23 +183,21 @@ Kit strictly reads both Fusion-resaved models at the expected heights. Ordinary 
 
 ### Re-encode an unchanged fixed-rectangle Fusion save
 
-For the admitted fixed XY cuboid, the SDK can rebuild the `.f3d` from its source-native records. Inspect first with `kit decode Edited.f3d --layer native -o NativeRecords.json`, then use the installed Python SDK:
-
-```sh
-python -c "from pathlib import Path; from convert.adapters.Fusion import ReencodeCuboid; print(ReencodeCuboid(Path('Edited.f3d'), Path('Reencoded.f3d')))"
-```
-
-Use a new `.f3d` destination. The input is the original saved archive. The SDK keeps the native model unchanged and checks its complete typed readback before publication. Change dimensions in Fusion if needed. The SDK does not accept edited native records or edited model JSON in this route. [Supported source profile and exact native verification](../Changes/Fusion/Adapter/NativeEvidence/FusionSavedCuboidReencoding.md)
+This separate SDK operation requires an admitted fixed XY cuboid saved by Fusion.
+Use the [supported source profile and Python example](../Changes/Fusion/Adapter/NativeEvidence/FusionSavedCuboidReencoding.md) in an environment containing the SDK.
+Keep that source separate from the sample directory. File names can differ only by case.
+Inspect it first with `kit decode Edited.f3d --layer native -o SavedRecords.json`.
+Choose an unused `Reencoded.f3d` destination. The SDK checks the complete typed readback before publication.
+This route accepts only the original saved archive. It cannot consume edited records or model JSON.
 
 ## Prepare a Fusion circular span candidate
 
 Use a model-authored Kit interchange JSON document containing one identity-XY circular sketch and an untapered solid extrusion. The supported extents are unequal two-sided distances, symmetric total length, and symmetric per-side distance. Supply explicit owned distance and taper parameters and the body's material and appearance through the neutral model. Symmetric extents use one distance and one shared zero taper. [Symmetric span preparation](../Changes/Fusion/Adapter/Preparation/FusionSymmetricSpanPreparation.md)
 
-```sh
-kit prepare-fusion model.json measurements/candidate.f3d
-```
+Create the `measurements` directory first. Choose an unused destination.
+Run `kit prepare-fusion model.json measurements/candidate.f3d`.
 
-Create the destination directory first. The command claims a new destination and prints the candidate's SHA-256 digest and byte count as JSON. It reports `status: "prepared"`, `vendor_loadable: false`, and `application_usable: false` because Fusion acceptance still requires separate measurement. Retain the exact archive for those measurements. Running preparation again can generate a different archive.
+The command claims a new destination and prints the candidate's SHA-256 digest and byte count as JSON. It reports `status: "prepared"`, `vendor_loadable: false`, and `application_usable: false` because Fusion acceptance still requires separate measurement. Retain the exact archive for those measurements. Running preparation again can generate a different archive.
 
 For native material comparisons, see [Fusion color control precision](../Gotchas/Conversion/Fusion/Materials/FusionByteColorControlPrecision.md).
 
@@ -208,11 +205,11 @@ Add `--finish-mode direct-modern-v1` to prepare a separate document-owned body f
 
 ## Publish an exactly measured Fusion circular span
 
-```sh
-kit publish-fusion model.json candidate.f3d receipt.json measured.f3d --evidence native-evidence
-```
+Keep the original model and the exact archive retained from `prepare-fusion`.
+Supply the trusted `receipt.json` and its `native-evidence` directory. Choose an unused `measured.f3d`.
+Run `kit publish-fusion model.json measurements/candidate.f3d receipt.json measured.f3d --evidence native-evidence`.
 
-Pass the original model and the exact archive retained from `prepare-fusion`. Use a new destination in an existing directory. The command verifies the two independent native edit and restore cycles, both controls, and the original archive digest. The separate-finish v2 contract admits the exact Blue discovery and Green holdout receipts. Each additional archive requires an independently qualified receipt. [Fusion measured span publication](../Changes/Fusion/Adapter/Publication/FusionSpanMeasuredPublication.md) [Separate-finish receipt requirements](../Changes/Fusion/Adapter/NativeEvidence/FusionDirectMeasuredPublication.md)
+The command verifies the two independent native edit and restore cycles, both controls, and the original archive digest. The separate-finish v2 contract admits the exact Blue discovery and Green holdout receipts. Each additional archive requires an independently qualified receipt. [Fusion measured span publication](../Changes/Fusion/Adapter/Publication/FusionSpanMeasuredPublication.md) [Separate-finish receipt requirements](../Changes/Fusion/Adapter/NativeEvidence/FusionDirectMeasuredPublication.md)
 
 ## Decode a file for development
 
@@ -223,9 +220,8 @@ The [bounded circular rim-fillet reader](../Changes/Fusion/Readers/FusionCircula
 The report records `kind: "kit.decode"`, `layer`, and the explicit `partial` selection.
 It is not an interchange document accepted by `kit convert`.
 
-```sh
-kit decode part.SLDPRT -o decoded.json
-```
+Run `kit decode part.SLDPRT -o decoded.json` with an unused output name.
+If the report already exists, keep it and choose a new path with `-o FILE`.
 
 For qualified XY circular NewBody extrusions, the strict reader also accepts untapered two-sided distance extents with signed offset starts.
 The report preserves first/second distance, start-offset and taper parameter roles and measured solid geometry.
@@ -238,12 +234,11 @@ New files respect the process umask; replacement preserves existing permission b
 Home-relative source and destination paths are expanded before alias validation.
 The command rejects the source itself, symlink aliases, and existing hardlink aliases as destinations.
 
-Use the container view to inspect SOLIDWORKS or Fusion archive records:
+Use the container view to inspect SOLIDWORKS or Fusion archive records.
 
-```sh
-kit decode part.SLDPRT --layer container
-kit decode part.SLDPRT --layer container --stream Header2 -o header.json
-```
+1. List streams with `kit decode part.SLDPRT --layer container`.
+2. Check for `Header2` and choose an unused `header.json`.
+3. If the stream exists, run `kit decode part.SLDPRT --layer container --stream Header2 -o header.json`.
 
 The inventory includes names, offsets, sizes, and CRC values.
 Fusion records also include the ZIP compression method and directory flag.
@@ -253,11 +248,8 @@ SOLIDWORKS container inspection limits total decoded streams to 128 MiB before e
 Other read paths retain their existing SDK resource limits.
 The command does not extract archive-controlled filenames onto the filesystem.
 
-For a real `design.f3d` file, inspect the typed native model:
-
-```sh
-kit decode design.f3d --layer native -o native.json
-```
+For a real `design.f3d` file, choose unused report names.
+Inspect the native model with `kit decode design.f3d --layer native -o native.json`.
 
 This view calls the production Fusion document codec and static state encoder.
 It includes the supported typed entity, reference, geometry, history, and material records.
@@ -265,11 +257,8 @@ Unknown or unsupported native layouts fail explicitly.
 Native structural decoding has a different coverage boundary from neutral conversion and editable output.
 The native-state report is a development artifact, not an interchange document for `kit convert`.
 
-Use `--partial` only with the neutral view for research:
-
-```sh
-kit decode design.f3d --partial -o partial.json
-```
+Use `--partial` only with the neutral view for research.
+Run `kit decode design.f3d --partial -o partial.json`.
 
 This option selects `strict=False` in the reader.
 Inspect the returned diagnostics and opaque payloads before interpreting the result.
@@ -289,10 +278,22 @@ Working-file inspection reports remain distinct from committed-input documents, 
 | CLI input exceeds 256 MiB                                       | Use the Python SDK with an appropriate resource policy                  |
 | Argument exceeds 4096 characters or contains control characters | Supply a shorter printable argument                                     |
 | Source is missing or not a regular file                         | Supply an existing file                                                 |
-| Destination already exists                                      | Select another path, or preserve a copy before using `--overwrite`      |
+| Destination already exists                                      | Choose an unused destination path                                       |
+| Unknown or ambiguous destination suffix or writer               | Check the writer and its suffixes with `kit formats`                    |
 | Format or feature is unsupported                                | Read the format reference and retain the source for implementation work |
 | Container inspection succeeds                                   | Do not infer member decoding, feature coverage, or native acceptance    |
 | Fusion stream extraction or native inspection requires 3.14     | Install with `uv tool install --python 3.14 .`                          |
+
+For example, assume `design.f3d` is a supported Fusion rectangle and `recovered.json` is unused.
+If the conversion fails because the output exists or the writer selection fails, keep both original files.
+Check that `interchange.json` lists `.json` for writing before you retry.
+
+1. Run `kit formats interchange.json`.
+2. Run `kit convert design.f3d recovered.json --to interchange.json --json`.
+
+Check that the report names `interchange.json` as the destination format.
+If no writer supports the intended output, stop and retain the error record.
+See [destination recovery](../Changes/Commands/Publication/ConversionDestinationRecovery.md) for the diagnostic fields and verification limits.
 
 The CLI adds no CAD application, debugger, or research runtime dependency.
 It exposes existing codecs and does not implement unresolved format semantics.
@@ -302,13 +303,12 @@ Source suffixes select those developer views; use `--from` when a filename has a
 
 Exit status `0` indicates command completion, `1` indicates an operational failure, and `2` indicates invalid usage.
 An interrupted command returns `130`.
-Operational errors are JSON records on standard error.
+Handled operational errors produce JSON on standard error. A broken output pipe returns `1` without a diagnostic.
 Argument errors use the parser's usage message.
 `--json` conversion reports contain no progress text on standard output.
 Run `kit --help` or `kit --version` for discovery.
 `--version` is a top-level option; place it before a subcommand.
 
-Tests execute only in remote CI.
 See the [change record](../Changes/Commands/CommandLineInterface.md) for verification evidence and limits.
 
 ## Related information

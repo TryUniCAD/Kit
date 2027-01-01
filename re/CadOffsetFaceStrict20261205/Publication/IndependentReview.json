@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "reviewer": "Codex /root/hole_strict",
+  "runner": "OpenAI",
+  "worktree": "/private/tmp/KitOffsetFaceStrict20261205",
+  "source_revision": "025b52c24603be9544045dbbc5471d398163e7c2",
+  "frozen_head": "d7d442423c87771b4064616f4c028b8192e698af",
+  "actual_process_run": {
+    "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/KitOffsetFaceStrict20261205/src:/private/tmp/KitOffsetFaceStrict20261205/Cli /private/tmp/KitCadCampaign20261204-1144/.venv/bin/python -m pytest -q -p no:cacheprovider --basetemp=/private/tmp/KitOffsetCloneIndependentReview20261205 tests/Convert/Integration/Fusion/Offset/OffsetCloneTests.py tests/Convert/Integration/Fusion/Offset/OffsetCloneCliTests.py",
+    "cwd": "/private/tmp/KitOffsetFaceStrict20261205",
+    "exit_code": 0,
+    "stdout": "...............                                                          [100%]\n15 passed in 15.37s\n",
+    "passed": 15,
+    "seconds": 15.37,
+    "boundary": "actual public SDK, whole framed archive mutations and executable CLI publication/refusal",
+    "rerun_for_this_receipt": false
+  },
+  "separate_actual_public_probe": {
+    "environment": "PYTHONDONTWRITEBYTECODE=1; PYTHONPATH=/private/tmp/KitOffsetFaceStrict20261205/src:/private/tmp/KitOffsetFaceStrict20261205/Cli; pinned /private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+    "operations": [
+      "open_document(OffsetFaceBaseline.f3d)",
+      "Document.AssertValid()",
+      "CadDocument.from_json(Document.to_json()).AssertValid()",
+      "assert Document == open_document(OffsetFaceBaseline.f3d)",
+      "open_document(OffsetFaceEditDistanceMm.f3d) retains ValueError"
+    ],
+    "exit_code": 0,
+    "stdout": "baseline pass 1 3 9600.0 3040.0\nedit refused Native Offset strict projection retains unqualified bulk stream slack\n",
+    "baseline": {
+      "bodies": 1,
+      "features": 3,
+      "volume_mm3": 9600.0,
+      "surface_area_mm2": 3040.0,
+      "json_validation": true,
+      "deterministic_repeat": true
+    },
+    "original_edit_refusal": "Native Offset strict projection retains unqualified bulk stream slack",
+    "rerun_for_this_receipt": false
+  },
+  "source_inspection": {
+    "files": [
+      "src/convert/adapters/Fusion/Native/Offsets/CheckOffsetSnap.py",
+      "src/convert/adapters/Fusion/Native/Offsets/ReadOffsetClone.py"
+    ],
+    "coverage": [
+      "complete normalized record names and scalar tokens",
+      "typed references rebased through bijective discovery indices",
+      "four active cache and sketch passive consumers",
+      "unique optional allocation without active consumer",
+      "pairwise disjoint complete record census",
+      "active six-label count excludes retained records only after duplicate graph equality"
+    ],
+    "observed_source_diff": "git diff --name-only 025b52c24603be9544045dbbc5471d398163e7c2^ HEAD -- src returned exactly the two reviewed files",
+    "unchanged_act_and_metric_guards": true,
+    "remaining_concrete_p1_p2": 0,
+    "limits": "narrow source repair review and exposed archive/process boundaries; no broader native qualification inferred"
+  },
+  "native_calls": 0,
+  "model_calls": 0,
+  "source_edits": 0,
+  "git_writes": 0,
+  "completed_features": 0,
+  "merge_readiness": "not assessed; root coordinates publication and gates"
+}

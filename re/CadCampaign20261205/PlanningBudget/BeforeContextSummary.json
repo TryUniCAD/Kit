@@ -1,0 +1,29 @@
+{
+  "failed_baseline_revision": "520e11ea55",
+  "context_bytes": 898571,
+  "input_complete": false,
+  "omitted": [
+    {
+      "path": "Documentation/Planning/Links.json",
+      "reason": "Changed content requires a separate binary or large file review"
+    },
+    {
+      "path": "Documentation/Planning/Generated/BoardData.js",
+      "reason": "Changed content requires a separate binary or large file review"
+    },
+    {
+      "path": "Documentation/Planning/Generated/BoardData.json",
+      "reason": "Changed content requires a separate binary or large file review"
+    }
+  ],
+  "source_limit_unchanged": 160000,
+  "before_links_bytes": 161433,
+  "after_links_bytes": 156630,
+  "before_sha256": "3ab2648dab0da35045bc770d0b7c836a4ffbff01eb589e49eb919e6ced82c591",
+  "after_sha256": "23303fd824da9720e8310094e3994783f75fcb8d5ea89e7d16c70c9732fc7a63",
+  "scope_link_keys_unchanged": true,
+  "existing_dependencies_and_schedules_unchanged": true,
+  "nonroot_claims_unchanged": true,
+  "supplemental_detail": "TaskDetails.json",
+  "completed_feature_families": 0
+}

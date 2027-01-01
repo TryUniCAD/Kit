@@ -11,12 +11,14 @@ KOriginLink: TypeAlias = tuple[NativeFeature, int, tuple[ProvenanceSpan, ...], i
 
 
 # the system origin has its own saved datum reference even when the authored sketch uses another
-def OriginOwner(Model: NativeModel) -> KOriginLink | None:
+def OriginOwner(Model: NativeModel, *, Standalone: bool = False) -> KOriginLink | None:
     if len(Model.sketches) != 1:
         return None
     (SketchValue,) = Model.sketches
     Rectangle = SketchValue.rectangle
-    if Rectangle is None or not Rectangle.IsTerminalBaseBoss:
+    if Rectangle is None or not (
+        Rectangle.IsSketchOnly if Standalone else Rectangle.IsTerminalBaseBoss
+    ):
         return None
     Origin = Rectangle.Origin
     Support = Origin.Support
