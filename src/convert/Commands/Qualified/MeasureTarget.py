@@ -2,15 +2,21 @@ from pathlib import Path as FilePath
 
 from convert.adapters.base.AdapterProtocols import CadWriterAdapter
 from convert.adapters.base.ContractTypes import KTargetType
+from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.json.Adapter import JsonAdapter
+from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
+    KPartMeasureOpt,
+)
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 from convert.api.ApiContext import GetRegistry
 
 
 # the portable sketch needs its native scaffold restored before ordinary writer selection can inspect it
 def MeasureTarget(
-    Target: KTargetType, DestFormat: str | None
+    Target: KTargetType, DestFormat: str | None, Options: WriteOptions
 ) -> CadWriterAdapter | None:
+    if KPartMeasureOpt not in Options.values:
+        return None
     Registry = GetRegistry()
     if DestFormat:
         Writer = Registry.GetWriter(DestFormat)

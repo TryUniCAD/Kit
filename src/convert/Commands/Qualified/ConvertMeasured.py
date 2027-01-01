@@ -1,7 +1,6 @@
 from pathlib import Path as FilePath
 from typing import cast as CastValue
 
-from convert.adapters.base.AdapterProtocols import CadWriterAdapter
 from convert.adapters.base.ContractTypes import KSourceType, KTargetType
 from convert.adapters.base.ReadOptions import ReadOptions
 from convert.adapters.base.WriteOptions import WriteOptions
@@ -13,6 +12,7 @@ from convert.adapters.Staging.SourceReplay import GetReplayMut, ReplaySource
 from convert.api.ApiContext import GetRegistry
 from convert.Commands.CheckPortable import CheckPortable
 from convert.Commands.Qualified.ExportPartJson import ExportPartJson
+from convert.Commands.Qualified.MeasureTarget import MeasureTarget
 from convert.Commands.Qualified.ProjectPartJson import KPartLocator
 from convert.Commands.Qualified.ReadConversion import ReadConversion
 from convert.Commands.Qualified.RestorePart import RestorePart
@@ -26,10 +26,13 @@ def ConvertMeasured(
     Source: KSourceType,
     Target: KTargetType,
     SourceFormat: str | None,
-    Writer: CadWriterAdapter,
+    DestFormat: str | None,
     ReadOpts: ReadOptions,
     WriteOpts: WriteOptions,
-) -> ConversionResult:
+) -> ConversionResult | None:
+    Writer = MeasureTarget(Target, DestFormat, WriteOpts)
+    if Writer is None:
+        return None
     CheckInputAlias(Source, Target)
     Registry = GetRegistry()
     Replay = GetReplayMut(Source)

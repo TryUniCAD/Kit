@@ -64,6 +64,12 @@ Stop publication if any difference remains.
 [Edit cases](../../../../tests/Convert/Solidworks/PlainWriting/ColdSdkEditTests.py) distinguish `sdk_source_refused` from `sdk_restored` with both measured digests.
 Only the latter demonstrates an edit and restoration. These cases use existing observations.
 The [original controls](SolidworksEncoderOracleBuild.md) predate this change.
-Planning generation and the freshness check passed locally. Windows and compatibility execution require the merge candidate.
+Planning generation and the freshness check passed locally.
+Windows candidate `1c01cc9d9531b7ef14c40970a6a1c3305b9f27a0` reported six passing SDK cases.
+Both [Baseline](https://github.com/TryUniCAD/Kit/actions/runs/53163386635/artifacts/18411132504)
+and [HeldOut](https://github.com/TryUniCAD/Kit/actions/runs/53163386635/artifacts/18411114190)
+reported `sdk_restored` with the exact edited and original digests on `1.3.1.zlib-ng`.
+The candidate failed the [format-neutral API requirement](../../../Gotchas/Conversion/Runtime/QualifiedSdkAdapterSelection.md).
+The repaired route needs a fresh candidate.
 No new native execution, vendor-authored part, additional feature, assembly or drawing qualification is claimed.
 See [B08-MeasuredPartSdk](../../../Maintenance/ConversionBacklog.md#b08-measuredpartsdk).
