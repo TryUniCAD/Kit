@@ -1,5 +1,8 @@
 from dataclasses import dataclass as DataClass
 
+from convert.adapters.solidworks.Archive.Bodies.Fields.SweepGhostRows import (
+    SweepGhostRows,
+)
 from convert.adapters.solidworks.Archive.Construction.Model.MakeModelSeeds import (
     MakeModelSeeds,
 )
@@ -49,24 +52,10 @@ def MakeGhostRows(
         )
     SectionId = FieldInt(ManagerValue, "f80") + 1
     PathId = SectionId + 1
-    GhostRows = tuple(
-        {
-            "o": {
-                "f08": NodeId,
-                "f0c": 8,
-                "f10": 0,
-                "fc0": -1,
-                "fa0": ({"v": Identifier},),
-                "has_f50": 0,
-                "ff0": (),
-            }
-        }
-        for NodeId in (PathId, SectionId)
-    )
     return (
         SectionId,
         PathId,
-        {"f80": PathId, "fe0": len(GhostRows), "objects": GhostRows},
+        SweepGhostRows(SectionId, PathId, Identifier),
     )
 
 
