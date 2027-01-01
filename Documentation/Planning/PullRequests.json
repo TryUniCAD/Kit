@@ -2976,13 +2976,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/600",
       "author": "Stephen316",
       "headBranch": "t3/research-stack-union",
-      "headSha": "a91b9b180e260968099d8f8c1f3d0abf8d523031",
+      "headSha": "5471a3e25e93f1d284f1c8019da379018813cda2",
       "baseBranch": "codex/research-stack-part-7",
       "baseSha": "e6715aad2fc326d8e1fa4b32f0885435217482f6",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T17:51:13Z"
+      "updatedAt": "2027-01-01T19:53:03Z"
     },
     {
       "number": 611,
@@ -4206,7 +4206,7 @@
       "headBranch": "codex/owner-evidence-part-1",
       "headSha": "8028f9d7cea594186b51481c660149a7cd7c1ec9",
       "baseBranch": "t3/research-stack-union",
-      "baseSha": "a91b9b180e260968099d8f8c1f3d0abf8d523031",
+      "baseSha": "5471a3e25e93f1d284f1c8019da379018813cda2",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
@@ -5505,7 +5505,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T19:52:02Z"
+      "updatedAt": "2027-01-01T20:00:25Z"
     },
     {
       "number": 804,
@@ -6008,13 +6008,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/965",
       "author": "Stephen316",
       "headBranch": "codex/verify-stock-packing",
-      "headSha": "c8103ccd7409914640982bef07a99a2f2889fe8a",
+      "headSha": "2db77301eacc4a384cf508e987f87cda56fe8b11",
       "baseBranch": "main",
       "baseSha": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2026-12-30T16:06:39Z"
+      "updatedAt": "2027-01-01T20:00:11Z"
     },
     {
       "number": 963,
@@ -6182,13 +6182,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/975",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-part-writer-2",
-      "headSha": "12e44a756cf8d19bc913e1d5d1ef3b6eca33d4eb",
+      "headSha": "3f422e2fbea562863080d9bc15360fddbabf4449",
       "baseBranch": "codex/solidworks-part-writer",
       "baseSha": "910ad8c37717ddac31fa8b4e30ab0fad2a28ea5d",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2026-12-31T00:18:50Z"
+      "updatedAt": "2027-01-01T20:00:20Z"
     },
     {
       "number": 976,
@@ -6196,13 +6196,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/976",
       "author": "Stephen316",
       "headBranch": "codex/prove-parametric-conversion",
-      "headSha": "a681d4a51f74c8e8803c706f35565389f0a25be6",
+      "headSha": "1bfea0931c638d4f75d31f87d1d5e4bda3830804",
       "baseBranch": "codex/solidworks-part-writer-2",
-      "baseSha": "12e44a756cf8d19bc913e1d5d1ef3b6eca33d4eb",
+      "baseSha": "3f422e2fbea562863080d9bc15360fddbabf4449",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2026-12-31T12:50:01Z"
+      "updatedAt": "2027-01-01T20:00:08Z"
     },
     {
       "number": 978,
@@ -6312,7 +6312,7 @@
       "headBranch": "codex/sw-retain-measurements-01a2d14d",
       "headSha": "3e83703d1b9b9d5ce2e28186643f417cd6c43fe8",
       "baseBranch": "codex/prove-parametric-conversion",
-      "baseSha": "a681d4a51f74c8e8803c706f35565389f0a25be6",
+      "baseSha": "1bfea0931c638d4f75d31f87d1d5e4bda3830804",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
@@ -6540,10 +6540,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T19:51:24Z"
+      "updatedAt": "2027-01-01T19:54:15Z"
+    },
+    {
+      "number": 1002,
+      "title": "feat(solidworks): inspect saved drawing sheets and view references",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1002",
+      "author": "fyoz",
+      "headBranch": "codex/sw-drawing-inspection-01a2d14d",
+      "headSha": "a1cc57d73a559b79c81d433c30846c20dd308180",
+      "baseBranch": "main",
+      "baseSha": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T20:03:08Z"
     }
   ],
-  "ObservedAt": "2027-01-01T19:52:13Z",
+  "ObservedAt": "2027-01-01T20:03:18Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6556,7 +6570,7 @@
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
     971, 972, 974, 975, 976, 980, 985, 986, 987, 988, 989, 990, 991, 992, 993,
-    994, 995, 996, 997, 998, 999, 1000, 1001
+    994, 995, 996, 997, 998, 999, 1000, 1001, 1002
   ],
   "CurrentMainRevision": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184",
   "IntegrationBase": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184",

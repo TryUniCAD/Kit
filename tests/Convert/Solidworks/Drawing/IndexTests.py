@@ -38,7 +38,7 @@ def TestSavedIndex(PropertyName: str, Before: str, After: str) -> None:
     )
     (Field,) = Property
     assert Field.text is not None and Before in Field.text
-    Field.text = Field.text.replace(Before, After, 1)
+    setattr(Field, "text", Field.text.replace(Before, After, 1))
     Streams[KInformationStream] = EncodeNativeXml(RootValue)
     Changed = BuildSldprt(Streams, Template=Payload)
     with ExpectError(ValueError):

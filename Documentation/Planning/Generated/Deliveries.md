@@ -411,3 +411,4 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#999](https://github.com/TryUniCAD/Kit/pull/999) | Preview rebuilt SOLIDWORKS solids from editable Kit part dimensions | fyoz | codex/sw-part-edit-geometry-01a2d14d → codex/sw-shell-solid-01a2d14d (stack parent #998) |
 | [#1000](https://github.com/TryUniCAD/Kit/pull/1000) | Preserve SOLIDWORKS assembly occurrence IDs when display names overlap | fyoz | codex/sw-assembly-occurrence-paths-01a2d14d → codex/sw-nested-mates-01a2d14d (stack parent #986) |
 | [#1001](https://github.com/TryUniCAD/Kit/pull/1001) | Bind SOLIDWORKS nested mates to the linked assembly revision and isolate failed sources | fyoz | codex/sw-nested-mate-sources-01a2d14d → codex/sw-assembly-occurrence-paths-01a2d14d (stack parent #1000) |
+| [#1002](https://github.com/TryUniCAD/Kit/pull/1002) | feat(solidworks): inspect saved drawing sheets and view references | fyoz | codex/sw-drawing-inspection-01a2d14d → main |

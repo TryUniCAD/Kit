@@ -30,10 +30,10 @@ def TestSheetOwner(Contrast: str) -> None:
     elif Contrast == "repeated":
         First.append(DeepCopy(ModelView))
     elif Contrast == "model":
-        ModelView.text = "other.sldprt"
+        setattr(ModelView, "text", "other.sldprt")
     else:
         (Scale,) = First.findall("{*}ScaleDenominator")
-        Scale.text = "NaN"
+        setattr(Scale, "text", "NaN")
     Streams[KeywordsStream] = EncodeNativeXml(RootValue)
     Changed = BuildSldprt(Streams, Template=Payload)
     with ExpectError(ValueError):

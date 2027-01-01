@@ -235,7 +235,8 @@
     998,
     999,
     1000,
-    1001
+    1001,
+    1002
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -244,7 +245,7 @@
       "Boundary": "Saved 2026 metadata inspection only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -254,7 +255,7 @@
       "Boundary": "Named non-format sheets only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -264,7 +265,7 @@
       "Boundary": "Saved paper dimensions in metres.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -274,7 +275,7 @@
       "Boundary": "Saved sheet scale ratio only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -284,7 +285,7 @@
       "Boundary": "Saved view names and model references only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
