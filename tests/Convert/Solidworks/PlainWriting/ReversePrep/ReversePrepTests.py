@@ -48,6 +48,25 @@ def CheckPrepRead(CaseValue: PrepCase) -> None:
     assert Solid.topology.solid_count == Solid.topology.shell_count == 1
     assert Restored.brep is not None
     Restored.AssertValid()
+    CheckSignedMeasures(CaseValue, Restored)
+    Owner = next(
+        Feature
+        for Feature in Restored.feature_timeline
+        if Feature.id == Solid.final_feature_id
+    )
+    assert isinstance(Owner.definition, ExtrudeFeature)
+    assert Owner.definition.reversed is CaseValue.IsReversed
+    assert Owner.definition.length is not None
+    assert IsClose(
+        float(Owner.definition.length.value), CaseValue.DepthMm, abs_tol=1e-9
+    )
+    assert CadDocument.from_json(Restored.to_json()) == Restored
+
+
+# both directions must preserve the same area while shifting bounds and centroid across the support plane
+def CheckSignedMeasures(CaseValue: PrepCase, Restored: CadDocument) -> None:
+    (Solid,) = Restored.bodies
+    assert Solid.topology.volume is not None
     assert IsClose(Solid.topology.volume, CaseValue.VolumeMm, rel_tol=1e-10)
     Points = CaseValue.Points
     Perimeter = sum(
@@ -77,15 +96,3 @@ def CheckPrepRead(CaseValue: PrepCase) -> None:
         IsClose(Actual, Expected, abs_tol=1e-9)
         for Actual, Expected in zip(Centroid, CaseValue.CentroidMm, strict=True)
     )
-    Owner = next(
-        Feature
-        for Feature in Restored.feature_timeline
-        if Feature.id == Solid.final_feature_id
-    )
-    assert isinstance(Owner.definition, ExtrudeFeature)
-    assert Owner.definition.reversed is CaseValue.IsReversed
-    assert Owner.definition.length is not None
-    assert IsClose(
-        float(Owner.definition.length.value), CaseValue.DepthMm, abs_tol=1e-9
-    )
-    assert CadDocument.from_json(Restored.to_json()) == Restored

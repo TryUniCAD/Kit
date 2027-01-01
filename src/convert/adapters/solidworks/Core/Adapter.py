@@ -191,7 +191,7 @@ from convert.adapters.solidworks.Core.AxisHeader.HeaderAxisSources import (
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.PrismResult import (
-    AddPrismArea,
+    PartMeasures,
     PrismResult,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle import (
@@ -248,10 +248,6 @@ from convert.adapters.solidworks.Core.Partition.ActivePartition import (
     ReadActivePart,
 )
 from convert.adapters.solidworks.Core.Partition.BindBodyFolder import BindBodyFolder
-from convert.adapters.solidworks.Core.Partition.PartTopology import (
-    ActivePartMass,
-    PartTopology,
-)
 from convert.adapters.solidworks.Core.OrdinaryRead import (
     IsEmptyPart,
     KArchiveSupport,
@@ -483,11 +479,12 @@ def ReadNativePart(
     )
     if LocalOwner is not None and BrepValue is not None:
         BrepValue, Fallback = LinkLocalBody(BrepValue, KPartBodyId, Fallback)
-    Summary, Measures = ActivePartMass(
-        MassBody, PartTopology(MassBody, KPartBodyId, Fallback), KPartBodyId
+    Summary, Measures = PartMeasures(
+        MassBody,
+        KPartBodyId,
+        Fallback,
+        Derived if ActivePart is None and BrepValue is ColdBrep else None,
     )
-    if Derived is not None and BrepValue is Derived.ModelValue and ActivePart is None:
-        Summary = AddPrismArea(Derived, Summary)
     Bodies = (
         BodyValue(
             id=KPartBodyId,

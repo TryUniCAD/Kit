@@ -231,7 +231,8 @@
     993,
     994,
     995,
-    996
+    996,
+    997
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -240,7 +241,7 @@
       "Boundary": "SDK area from uncached generated prisms only. No campaign, version or native claim.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

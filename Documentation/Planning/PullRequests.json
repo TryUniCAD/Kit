@@ -6286,7 +6286,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T18:56:07Z"
+      "updatedAt": "2027-01-01T18:58:34Z"
     },
     {
       "number": 985,
@@ -6455,9 +6455,23 @@
       "isDraft": false,
       "observedOn": "2027-01-01",
       "updatedAt": "2027-01-01T18:53:13Z"
+    },
+    {
+      "number": 997,
+      "title": "Preserve surface area on generated SOLIDWORKS prisms",
+      "url": "https://github.com/TryUniCAD/Kit/pull/997",
+      "author": "fyoz",
+      "headBranch": "codex/sw-prism-surface-01a2d14d",
+      "headSha": "652a8d89e55677bfc169323eb1a57d0e27db0c01",
+      "baseBranch": "codex/sw-stock-solids-01a2d14d",
+      "baseSha": "33699f664d60c71e5896c782e72d56b5f86c1e6d",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T18:58:49Z"
     }
   ],
-  "ObservedAt": "2027-01-01T18:56:20Z",
+  "ObservedAt": "2027-01-01T18:59:01Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6470,7 +6484,7 @@
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
     971, 972, 974, 975, 976, 980, 984, 985, 986, 987, 988, 989, 990, 991, 992,
-    993, 994, 995, 996
+    993, 994, 995, 996, 997
   ],
   "CurrentMainRevision": "a9d3e87b6c504fb1cee9b1967d1f78c5fef14843",
   "IntegrationBase": "a9d3e87b6c504fb1cee9b1967d1f78c5fef14843",
