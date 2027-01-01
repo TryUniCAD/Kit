@@ -30,7 +30,7 @@ from interchange.Records.RecordTopology import TopologyCounts
 
 
 # a later native revision or a second authoring event must keep the ordinary saved body reader
-def HasSweepStamp(Archive: SldprtArchive) -> bool:
+def HasPartStamp(Archive: SldprtArchive) -> bool:
     try:
         Header = ReadHeaderGraph(Archive.require("Header2"), KHeaderVersion)
         Entry = ArchiveNode.RequireNode(Header.FieldsValue["f20"])

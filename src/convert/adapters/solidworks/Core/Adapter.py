@@ -204,7 +204,7 @@ from convert.adapters.solidworks.Core.TypedResolved.Revolves.ReadPrincipal impor
     ReadPrincipal,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.SweepSolid import (
-    HasSweepStamp,
+    HasPartStamp,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Curves.ArcSketch import ArcSketch
 from convert.adapters.solidworks.Core.TypedResolved.Curves.CurveSketch import (
@@ -726,7 +726,7 @@ def PartBrepData(
             Payload.source_stream in (ResolvedFeaturesStream, KGhostPartition)
             for Payload in Payloads
         )
-        and HasSweepStamp(Archive)
+        and HasPartStamp(Archive)
     ):
         return (), Diagnostics, None, not Diagnostics
     if Payloads or Diagnostics:

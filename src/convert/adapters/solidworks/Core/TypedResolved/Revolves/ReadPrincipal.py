@@ -14,6 +14,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.Revolution.RevolveSolid import (
     RevolveSolid,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.SweepSolid import (
+    HasPartStamp,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Revolves.ProveRevolve import (
     ProveRevolve,
 )
@@ -28,6 +31,7 @@ def IsPrincipal(Model: NativeModel, Archive: SldprtArchive) -> bool:
         and len(Model.operations) == len(Model.sketches) == 1
         and Model.operations[0].kind == "revolve_join"
         and not any(KCacheStation.fullmatch(Record.name) for Record in Archive.records)
+        and HasPartStamp(Archive)
     )
 
 

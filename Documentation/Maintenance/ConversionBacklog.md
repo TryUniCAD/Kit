@@ -130,7 +130,7 @@ This task does not change the supported format boundary or close B14 release qua
 ### B08-RevolvePreview
 
 Status is active. [Task 365564637](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365564637) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-revolve-preview-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#1006](https://github.com/TryUniCAD/Kit/pull/1006) at `642f92b6483ec1723e237e8635b629d9a8dc5e1c`.
+Branch `codex/sw-revolve-preview-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#1006](https://github.com/TryUniCAD/Kit/pull/1006) at `ede6aff149438b6cb51b1a15a3a6a119930f9f0d`.
 Rebuild the two disclosed principal revolutions after a driving angle edit from validated Kit JSON. Compare with historical edit observations and reject invalid angles and stale source documents in shared CI. No native publication.
 Use the two disclosed historical edits from [#244](https://github.com/TryUniCAD/Kit/pull/244) at `f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0`. Do not open the 60 reserved saves. No CAD host reserved. Leave publication, the independent original-reader campaign and the thin and alternate end modes separate.
 
