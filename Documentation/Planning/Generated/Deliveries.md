@@ -398,3 +398,4 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#987](https://github.com/TryUniCAD/Kit/pull/987) | Extend measured SOLIDWORKS part interchange and driving edits to the Python SDK | fyoz | codex/sw-generated-sdk-01a2d14d → codex/sw-retain-measurements-01a2d14d (stack parent #985) |
 | [#988](https://github.com/TryUniCAD/Kit/pull/988) | Reproduce classic compression for measured SOLIDWORKS part interchange | fyoz | codex/sw-classic-deflate-01a2d14d → codex/sw-generated-sdk-01a2d14d (stack parent #987) |
 | [#989](https://github.com/TryUniCAD/Kit/pull/989) | Reproduce measured SOLIDWORKS quick compression on stock zlib | fyoz | codex/sw-quick-deflate-01a2d14d → codex/sw-classic-deflate-01a2d14d (stack parent #988) |
+| [#990](https://github.com/TryUniCAD/Kit/pull/990) | Link and release measured SOLIDWORKS boss depth equations | fyoz | codex/sw-depth-equation-01a2d14d → codex/sw-quick-deflate-01a2d14d (stack parent #989) |

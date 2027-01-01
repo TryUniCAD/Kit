@@ -17,7 +17,7 @@ from interchange.Enums.EnumDocument import Capability
 
 
 # the same dimension name identifies both sketch width and boss depth so only validated owners can select a link
-def DepthState(Document: CadDocument) -> bool:
+def IsDepthLinked(Document: CadDocument) -> bool:
     Document.assert_valid()
     Locator = Document.metadata.get(KPartLocator)
     Recorded = Document.metadata.get(KPartSizes)

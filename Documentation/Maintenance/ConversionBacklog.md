@@ -129,8 +129,8 @@ This task does not change the supported format boundary or close B14 release qua
 
 ### B08-DepthEquationEdit
 
-Status is active. [Task 365374747](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365374747) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-depth-equation-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#989](https://github.com/TryUniCAD/Kit/pull/989) at `2c0c2f49689e72f33b2f8fb947a290e37a013a92`.
+Status is checking. [Task 365374747](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365374747) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-depth-equation-01a2d14d`. [PR #990](https://github.com/TryUniCAD/Kit/pull/990) opened at `5af62a98382d52ad09cc15e0064015b6613e8019` ([delivery 365382728](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365382728)). [Both directions](../Changes/Commands/Parts/SolidworksDepthLink.md#evidence) matched the measured native digests and independent Kit JSON targets on Windows at `deeef0a1bbe2702cec00132abef73890cd2bc8f5`. The shared candidate is pending. Work on 2027-01-01 builds on [#989](https://github.com/TryUniCAD/Kit/pull/989) at `2c0c2f49689e72f33b2f8fb947a290e37a013a92`.
 The [existing measured pair](../../re/solidworks/records/SizedRectangleWriter2026.md) has the same dimensions and locator with two different driver roles. [#258](https://github.com/TryUniCAD/Kit/pull/258) owns the original writer.
 Link and release depth in editable Kit JSON while preserving original provenance. Verify both measured target hashes, source regeneration, changed drivers and rejection cases in shared integration, CI and review.
 Offline SDK change only. No native session requested. No new writer, native or catalogue qualification.

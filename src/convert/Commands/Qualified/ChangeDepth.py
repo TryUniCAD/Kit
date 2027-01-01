@@ -1,6 +1,6 @@
 from dataclasses import replace as ReplaceValue
 
-from convert.Commands.Qualified.DepthState import DepthState
+from convert.Commands.Qualified.IsDepthLinked import IsDepthLinked
 from convert.Commands.Qualified.ReadPartSizes import ReadPartSizes
 from convert.Commands.Qualified.SetPartSizes import SetPartSizes
 from interchange.document.Models.DocumentModel import CadDocument
@@ -11,7 +11,7 @@ from interchange.Records.RecordParameter import Expression
 
 # changing the dependency must update the boss length while preserving the original dimensions for later regeneration
 def ChangeDepth(Document: CadDocument, Linked: bool) -> CadDocument:
-    if DepthState(Document) == Linked:
+    if IsDepthLinked(Document) == Linked:
         raise ValueError("Depth already has the requested driving mode")
     Profile = Document.sketches[0]
     WidthId = Profile.parameter_ids[0]
@@ -39,6 +39,6 @@ def ChangeDepth(Document: CadDocument, Linked: bool) -> CadDocument:
         capabilities=Document.capabilities ^ {Capability.KExpressions},
     )
     Edited = SetPartSizes(Updated, ReadPartSizes(Updated))
-    if DepthState(Edited) != Linked:
+    if IsDepthLinked(Edited) != Linked:
         raise ValueError("The edited rectangle lost its depth dependency")
     return Edited
