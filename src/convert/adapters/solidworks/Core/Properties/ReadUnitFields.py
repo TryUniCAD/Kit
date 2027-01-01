@@ -19,7 +19,7 @@ KUnitFields = {
 def ReadUnitFields(Section: Element) -> tuple[dict[str, str], set[str]]:
     Values: dict[str, str] = {}
     Verified: set[str] = set()
-    for FieldName, Slot in KUnitFields.items():
+    for FieldName, SlotId in KUnitFields.items():
         Items = Section.findall(f"property[@name='{FieldName}']")
         if len(Items) != 1 or len(Items[0]) != 1:
             continue
@@ -29,8 +29,8 @@ def ReadUnitFields(Section: Element) -> tuple[dict[str, str], set[str]]:
         Values[FieldName] = (Variant.text or "").strip()
         if (
             Section.get("fmtid") == KUserPropertyFormat
-            and Items[0].attrib == {"name": FieldName, "pid": Slot}
-            and len(Section.findall(f"property[@pid='{Slot}']")) == 1
+            and Items[0].attrib == {"name": FieldName, "pid": SlotId}
+            and len(Section.findall(f"property[@pid='{SlotId}']")) == 1
             and not Variant.attrib
             and not len(Variant)
             and not (Items[0].text or "").strip()

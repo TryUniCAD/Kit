@@ -98,7 +98,9 @@ def CheckInchOwner(Owner: bytes) -> None:
         SourceFormat=KPartFormatId,
         StrictMode=True,
     )
-    assert not any(Key.startswith("source_display_") for Key in Document.metadata)
+    assert not any(
+        KeyName.startswith("source_display_") for KeyName in Document.metadata
+    )
     (Diameter,) = (
         Value for Value in Document.parameters if Value.name == "diameter_mm"
     )
