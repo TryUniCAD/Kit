@@ -1951,16 +1951,32 @@ The existing session was preserved; native acceptance remains unestablished.
 
 ## DecoderOptimisations bounded upstream port
 
-Delivery: [PR #612](https://github.com/TryUniCAD/Kit/pull/612). Original [PR #537](https://github.com/TryUniCAD/Kit/pull/537), implementation `72b1ec4` based on upstream `218701b09`, is closed unmerged as superseded; its exact tip and historical evidence are retained. The source branch remains intact. Configured approval and native merge-group acceptance remain required.
+The [#612 queue candidate](https://github.com/TryUniCAD/Kit/actions/runs/52613639410/job/162810776780) failed the existing `A08b-ParallelDecoder` process check on 2026-12-29.
+For this delivery only, jdharcourt coordinates the offline repair through T3 Code Codex `mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e`.
+The repair uses `fix/pr612-parallel-decoder-20261229-f0aeee` to update `codex/consolidate-reader-research`.
+Stephen316 retains the original research scopes.
+The repair depends on the existing supervisor and controller. It needs no native host.
+The [repair](https://github.com/TryUniCAD/Kit/commit/49733a4f697c0973b2bf5abef95557343f1b6c53) passed 12 offline process checks, including positive cross-process SDK overlap with matching serial hashes and clean receipts.
+The [startup experiment](../../Changes/Research/Supervisor/DecoderOperations/ParallelRescanStartup.md) records both the failure and the repaired execution.
+The [documented repair](https://github.com/TryUniCAD/Kit/commit/afeaa7c1cb73cb4487d724ec1c0bb20a7d89a603) passed 27 process and planning checks without reuse. All four SDK pairs overlapped and all eight serial hashes matched.
+The integration base is [the accepted #951 revision](https://github.com/TryUniCAD/Kit/commit/94d88da8335b1183b82334c01ce1ef45e070ba42). Its [queue run](https://github.com/TryUniCAD/Kit/actions/runs/52622042615) passed.
+The [installed first-use check](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360501762) is complete for the local wheel and Kit JSON readback. The B11 parent still requires representative-user, narrow-view and accessibility evaluations.
+The [review of the integrated delivery](https://github.com/TryUniCAD/Kit/pull/612#pullrequestreview-6552294666) questioned the SOLIDWORKS timestamp word order.
+The [replay](../../Changes/Research/Readers/Decoding/SolidworksFeatureTimes.md) at [`26b06a32c`](https://github.com/TryUniCAD/Kit/commit/26b06a32c87c836cd14bbf3067206bdb803590bb) checked both orders on 25 discovery archives.
+The timeline, discovery census, advice poll and parallel process checks passed. All four SDK pairs overlapped and all eight serial hashes matched.
+The [scoped review](https://github.com/TryUniCAD/Kit/pull/612#pullrequestreview-6552484526) approved excerpts from 69 of 277 files at [`c7b460520d`](https://github.com/TryUniCAD/Kit/commit/c7b460520d71902959faee15557788ec5b6db850). All 92 PR checks passed.
+All 10 queue workflows passed on [`ef7614c84c`](https://github.com/TryUniCAD/Kit/commit/ef7614c84c901d04f6be8d4314deadd217ae04fc), including the [parallel process check](https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162870993605) and [timestamp replay](https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162870993522).
 
-Task `DecoderOptimisations` is checking, owned by Stephen316 through T3 Code Codex `/root` on `codex/decoding-optimisations`.
+Delivery: [PR #612](https://github.com/TryUniCAD/Kit/pull/612). Original [PR #537](https://github.com/TryUniCAD/Kit/pull/537), implementation `72b1ec4` based on upstream `218701b09`, is closed unmerged as superseded; its exact tip and historical evidence are retained. The [queue accepted](https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162878702213) the same file tree as the reviewed revision.
+
+Task `DecoderOptimisations` is complete for the offline port, owned by Stephen316 through T3 Code Codex `/root` on `codex/decoding-optimisations`.
 Scope: offline experiment selection, exact formula search, dependency priorities, graph alignment, dependency-preserving reduction, stage caching and shared Fusion ownership indexes.
 The user requested one scoped PR against main, overriding the inherited programme PR placement for this delivery only.
 Dependencies are the current upstream reader and the standard-library research commands; no native host is claimed.
-Exit requires public process and SDK equality evidence, current-head CI and configured review.
+The upstream port passed 58 distinct public process and SDK checks at `72b1ec4`.
 See the [change entry](../../Changes/Research/Readers/Decoding/DecodingOptimisations.md).
 The broader automation and native qualification parents remain unfinished.
-The original synchronization attempt lacked `read:project`, and automatic approval review rejected requesting expanded credentials. A later bounded search could not identify a matching native project item, so no task mapping is inferred.
+The original synchronization attempt lacked project access. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505589) now records the bounded task as Done with Stephen316 retained as assignee.
 
 ## A08c-CircleDiameterPrecision
 
@@ -2167,3 +2183,25 @@ that restriction as a successful comparison.
 [Registered tangent readback](../../Changes/Research/Supervisor/Catalogue/Scheduling/RegisteredTangentReadback.md)
 extends SW-AUTO-PIPELINE after #651. Use the independent native operation
 measurement for every saved variation.
+
+## A02d-PairedCutAdmission
+
+The status is checking as of 2026-12-28. This B02 child belongs to jdharcourt on `feat/paired-evidence-admission-20261228-d8feb8` in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
+OpenAI runs T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d (gpt-6.3-astra high). The offline check reserves no CAD session.
+The [sealed cut preflight](https://github.com/TryUniCAD/Kit/blob/4ace13ff688750e6d1043a3b2f04e6fb1470de09/Documentation/Changes/Research/Controller/Admission/SealedCutReadback.md#a02d-pairedcutadmission) checks eleven variants against both P04 archive rosters.
+At `4ace13ff688750e6d1043a3b2f04e6fb1470de09`, the specification and both archive trees matched `89c25945f5833ad9c3a1c6c683df510b5702dd54`. PR checks passed. [PR #943 merged](https://github.com/TryUniCAD/Kit/commit/041b73c9cd25b5c501789b8cff430aeb8cb02e63) after a later candidate passed. The [candidate report](https://github.com/TryUniCAD/Kit/actions/runs/52360068556) for `782fc546513ffd4e07b43c49bc006e0492d736d0` recorded 38 passing manifest cases, including all eight P04 cases. Other jobs failed on that candidate.
+The positive replay needs the original operator receipt, plan and measurements. Reject substitutions and retain legacy handoffs. A02d still requires independent admission of both sources and a frozen rule set. Zero pairs qualify and P05 stays unused.
+The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505373) is blocked pending the original operator evidence. The register keeps this check open.
+
+## A14b-PinnedAssemblyReplay
+
+The bounded replay repair is complete as of 2026-12-28. This A14b repair belongs to jdharcourt on `feat/paired-evidence-admission-20261228-d8feb8` in [PR #943](https://github.com/TryUniCAD/Kit/pull/943).
+OpenAI runs T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d (gpt-6.3-astra high).
+The [first](https://github.com/TryUniCAD/Kit/actions/runs/52361534769/job/161954625093) and [second](https://github.com/TryUniCAD/Kit/actions/runs/52363813156/job/161962389563) Windows candidates exceeded the 300-second process limit for the pinned V8 assembly.
+The [repaired reader](https://github.com/TryUniCAD/Kit/blob/f188534c69108a1963d486467f70daad2a55cdba/Documentation/Changes/Research/Readers/Assembly/PinnedAssemblyReplay.md#verification) reproduced three neutral documents byte for byte at `712d63f394b77503e1658527c04c415d0ea8a284`.
+Only code identity and fingerprint fields changed in the receipts. A second run reproduced all six files exactly.
+The engine retained 61 linked documents and 772 mates. The two macOS reads took 123.79 and 123.22 seconds.
+After integration with main, 19 CLI, assembly, serialization and Fusion cases passed at `c056b4fbb49cc1937dc58394dc1f69fab2a124e9`.
+The [Windows job](https://github.com/TryUniCAD/Kit/actions/runs/52374639482/job/161999539740) passed `CheckNestedLink` in 217.79 seconds under the unchanged 300-second limit.
+The [merged revision](https://github.com/TryUniCAD/Kit/commit/041b73c9cd25b5c501789b8cff430aeb8cb02e63) verified 61 linked documents and 772 mates. Assembly writing and native conversion acceptance remain open.
+This offline repair reserves no CAD session and adds no assembly semantics. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505484) records completion of this offline check only.

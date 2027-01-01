@@ -8,14 +8,14 @@ It does not replace `PairedCaptureIntake.py`.
 The optional Fusion replay uses the recovered original intake implementation.
 It never qualifies a pair or changes a reader's frozen rules.
 
-The command replays the existing public SOLIDWORKS principal and circle verifiers against owner-local raw receipt chains.
+The command runs the public SOLIDWORKS principal, circle and cut verifiers on the operator's original receipt chains.
 A copied normalized report cannot substitute for those inputs.
 The replay must reproduce the independently supplied normalized-report digest.
 Its exact native roster must also match both the selected historical capture and target Git revisions.
 
-The SOLIDWORKS adapters cover P01/P03 principal observations and P02 circle observations.
+The SOLIDWORKS adapters cover P01/P03 principal observations, P02 circle observations and P04 cut body measurements.
 Fusion P01–P04 can replay an independently sealed original Phase A/B run.
-Legacy Fusion handoff-only records and original SOLIDWORKS P04 records retain their existing source-handoff dependency.
+Fusion and SOLIDWORKS P04 also accept legacy records that identify only a source handoff.
 Every report still returns blocked readiness without evaluating paired qualification.
 P05 and its descendants remain outside this command.
 
@@ -25,6 +25,7 @@ Use Python 3.11 or later and Git in a complete checkout with the required source
 Use the repository's pinned research environment when a public verifier needs the SDK.
 The checkout's `HEAD` must equal the manifest's target revision.
 Tracked source under `src/` and `re/automation/` must match that checkout.
+For a SOLIDWORKS P04 replay, keep the tracked files under `re/Fusion/Study/` unchanged.
 
 Obtain the manifest SHA-256 from its independent owner before reading the file.
 Obtain the input and normalized-report digests from the retained native run's independent record.
@@ -48,20 +49,20 @@ Duplicate keys and unknown fields are refused.
 | `evidence`              | Exactly one SOLIDWORKS and one Fusion record for every selected recipe         |
 
 Every evidence record contains `application`, `recipe` and the full native collector `source_revision`.
-Legacy Fusion records and SOLIDWORKS P04 records additionally contain only `handoff_revision`, a full source-only handoff commit SHA.
-Their output identifies whether both source commits are locally available.
-Availability alone does not establish the missing verifier contract.
+For a legacy Fusion or SOLIDWORKS P04 handoff, add only `handoff_revision`, the full handoff commit SHA.
+The handoff result identifies whether both source commits are locally available.
+Available source commits alone cannot verify a readback.
 
-The public SOLIDWORKS P01, P02 and P03 records instead require these fields.
+For a SOLIDWORKS P01–P04 replay, add the following fields and omit `handoff_revision`.
 An optional Fusion replay record uses these same fields plus `handoff_revision`.
 
-| Field               | Required value                                                                                      |
-| ------------------- | --------------------------------------------------------------------------------------------------- |
-| `verifier_revision` | Full commit SHA containing the public verifier source                                               |
-| `verifier_sha256`   | SHA-256 of that verifier's committed bytes, which must match the local source                       |
-| `input_directory`   | Relative directory beneath the private evidence root, with no absolute path or parent traversal     |
-| `input_sha256`      | Principal dispatch SHA-256, or P02 receipt SHA-256                                                  |
-| `report_sha256`     | SHA-256 of the exact normalized JSON emitted by the public verifier, including its terminal newline |
+| Field               | Required value                                                                                           |
+| ------------------- | -------------------------------------------------------------------------------------------------------- |
+| `verifier_revision` | Full commit SHA containing the public verifier source                                                    |
+| `verifier_sha256`   | SHA-256 of that verifier's committed bytes, which must match the local source                            |
+| `input_directory`   | Relative directory beneath the private evidence root, with no absolute path or parent traversal          |
+| `input_sha256`      | P01/P03 dispatch digest, P02/P04 readback receipt digest or Fusion Phase B measurements digest (SHA-256) |
+| `report_sha256`     | SHA-256 of the exact normalized JSON emitted by the public verifier, including its terminal newline      |
 
 For Fusion, `input_sha256` is the independently recorded Phase B measurements digest.
 Its private directory contains the original plan, both phase receipts, both measurements, and every fresh archive named by that plan.
@@ -81,6 +82,22 @@ P01/P03 use `PrincipalReadbackEvidence.report` and its documented dispatch, plan
 P02 uses `CircleReadbackEvidence.verify` and its documented plan, measurements and receipt layout.
 Each source pin, native owner, control and original archive check remains in that existing verifier.
 The preflight does not execute a manifest-selected program or import a supplied module.
+
+### SOLIDWORKS P04 replay
+
+Set `application` to `solidworks` and `recipe` to `P04`.
+Use the collector commit from the private `plan.json` for `source_revision`.
+Pin the committed bytes of [P04FinalBodyEvidence.py](../../../../re/automation/P04FinalBodyEvidence.py) with `verifier_revision` and `verifier_sha256`.
+Set `input_directory` to the relative directory containing the original `receipt.json`, `plan.json` and `measurements.json`.
+Use the private receipt digest for `input_sha256`.
+Use the normalized final body comparison digest for `report_sha256`.
+The [historical comparison](../Readers/Comparison/HistoricalCutBodyEvidence.md) lists the digests for the run at `face264e`.
+
+The verifier checks the collector source, both controls, application exit, supporting faces and the eleven distinct variants.
+The preflight checks the paired specification and both P04 capture directories against `89c25945f5833ad9c3a1c6c683df510b5702dd54`.
+It verifies both sets of eleven archives at `capture_revision` and `target_revision`.
+The historical Fusion measurements do not replace the required Fusion evidence record.
+See [sealed cut readback](Admission/SealedCutReadback.md) for the observation phases and verification limits.
 
 ## Procedure
 
@@ -105,7 +122,7 @@ Every report retains `qualified_pairs: 0` and `qualification: not_evaluated`.
 The requested frozen-rule revision is recorded without executing it or consuming holdout files.
 A successfully replayed public lane reports `verified_same_format_observations`.
 A missing private directory reports `waiting_private_evidence`.
-Legacy Fusion and SOLIDWORKS P04 lanes report `waiting_source_handoff` until their owning contracts are integrated.
+Legacy handoff-only records report `waiting_source_handoff` even when both source commits are available.
 An admitted Fusion raw-chain replay reports `verified_same_format_observations` and retains per-recipe binding counts.
 This observation does not remove the original capture blockers or qualify a native pair.
 
@@ -125,15 +142,19 @@ Symlinks, reparse points, path escapes, duplicate application/recipe identities 
 
 ## Verification evidence
 
+The [P04 verification record](Admission/SealedCutReadback.md#verification) separates the current preflight checks from the historical measurements.
+
+### Original preflight and operator replay
+
 Source inspection at `adee447ebc3e8202f167d54d31af5adba4fe60d7` confirmed the two public verifier APIs and their normalized serialization.
 The source-only Fusion handoff commits `9cc97c48621fe46d88916100e72259618182f3d6` and `27c0d9d0b995da4ac7a7704d26b3b5716c10ca6e` were unavailable locally.
 GitHub's commit API returned 404 for both in the base and head repositories during this audit.
 The [handoff owner](https://github.com/TryUniCAD/Kit/pull/94#issuecomment-6921995314) retains those source commits and private evidence locally.
 
-The new hosted archive process cases invoke the real standalone command with committed Git source pins.
+The original hosted archive process cases invoke the real standalone command with committed Git source pins.
 They cover blocked readiness, exact source/specification pins, dual-application identity, forbidden P05 selection, manifest seals, size limits and linked paths.
-Both public verifier entry points must refuse a normalized JSON object presented as their raw receipt chain.
-No local tests, collection, decoder experiments or native application runs were executed.
+Both original public verifier entry points must refuse a normalized JSON object presented as their raw receipt chain.
+The initial audit ran no local tests, collection, decoder experiments or native applications.
 Positive replay of the private licensed reports and exact-head hosted results remain separate evidence requirements.
 
 The [owning operator subsequently reported a sealed public-chain replay](https://github.com/TryUniCAD/Kit/pull/94#issuecomment-6926463528) from a clean detached checkout at reserved revision `f8a4dc7686dece8d44719b12721105a63864a365`.
