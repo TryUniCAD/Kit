@@ -88,6 +88,8 @@ flowchart LR
   B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
   B10-MeasuredPartJson --> B10-GeneratedPartJson
   A12d-SharedPartFeatures --> B10-GeneratedPartJson
+  B08-CapsuleRead["B08-CapsuleRead: Read generated SOLIDWORKS capsules as editable sketches and analytic solids"]
+  B08-CapsuleBoss --> B08-CapsuleRead
   B08-CapsuleBoss["B08-CapsuleBoss: Prepare generated SOLIDWORKS capsule bosses with shared sketch endpoints"]
   B08-OffsetPreview --> B08-CapsuleBoss
   B08-OffsetPreview["B08-OffsetPreview: Edit generated SOLIDWORKS offset planes and preview the shifted circular solid"]

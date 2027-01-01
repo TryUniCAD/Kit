@@ -127,6 +127,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-CapsuleRead
+
+Status is active. [Task 365651801](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365651801) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-capsule-read-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#1013](https://github.com/TryUniCAD/Kit/pull/1013) at `6dd3232bdff32ad4a0bb73586ba2c663553db36a`.
+Prove all ordered streams from typed input, read generated capsules in design and geometry modes, calculate six-face solids and compare analytic measures. Require strict refusals and shared candidate checks. No generic mixed loop or native acceptance.
+Use the [shared capsule rules](../Changes/Solidworks/Construction/SharedCapsuleBosses.md) and their disclosed inputs. No reserved data or native resource. Existing author assignments, native lifecycle and production publication remain separate.
+
 ### B08-CapsuleBoss
 
 Status is checking. [Task 365633451](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365633451) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
