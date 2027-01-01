@@ -5,8 +5,8 @@ from convert.adapters.json.Adapter import JsonAdapter
 from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import IsColdRead
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 from convert.api.ApiContext import GetRegistry
-from convert.api.MeasureTarget import MeasureTarget
-from convert.api.ProjectMeasured import ProjectMeasured
+from convert.Commands.Qualified.MeasureTarget import MeasureTarget
+from convert.Commands.Qualified.ProjectMeasured import ProjectMeasured
 from convert.Commands.Qualified.ProjectPartJson import KPartLocator
 from interchange.document.Models.DocumentModel import CadDocument
 
@@ -18,7 +18,7 @@ def WriteMeasured(
     DestFormat: str | None,
     Options: WriteOptions,
 ) -> WriteResult | None:
-    Writer = MeasureTarget(Target, DestFormat)
+    Writer = MeasureTarget(Target, DestFormat, Options)
     if Writer is None:
         return None
     IsExport = type(Writer) is JsonAdapter and IsColdRead(Document)

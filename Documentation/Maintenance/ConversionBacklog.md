@@ -1203,7 +1203,11 @@ The CLI edit evidence in [#941](https://github.com/TryUniCAD/Kit/pull/941) and a
 On 2027-01-01 the first project query returned `INSUFFICIENT_SCOPES`. After authorization GitHub confirmed write access.
 The [SDK task](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365210660) and [PR](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365210857) record the assignee, agent, runner and pending evidence.
 At [41293292b8](https://github.com/TryUniCAD/Kit/commit/41293292b8d54f0cc420df427e1f6755b7b1a4e3), [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/53144177208) passed and [scoped review](https://github.com/TryUniCAD/Kit/pull/979#pullrequestreview-6583556913) approved the assessed excerpts.
-Windows candidate execution still needs both `sdk_restored` results and exact digests. The task remains in verification.
+Candidate `1c01cc9d9531b7ef14c40970a6a1c3305b9f27a0` for `48aef04cf086f45051594d7092136eb94a90d110`
+reported both `sdk_restored` results with exact edit and restore digests on Windows.
+The [verification record](../Changes/Solidworks/Construction/MeasuredPartSdk.md#scope-and-evidence) links both reports.
+[API structure](https://github.com/TryUniCAD/Kit/actions/runs/53163386635/job/164629336150) failed on a direct adapter import.
+The qualified conversion layer now owns adapter selection. Verification awaits a fresh candidate.
 This independent integration uses existing measurements. It reserves no catalogue feature, schedule or native host.
 The January 1 live project read found 585 SOLIDWORKS scopes. None had explicit Complete or Verified status.
 The [scheduled tracker](https://github.com/TryUniCAD/Kit/actions/runs/53107804588) failed separately and still displays [December 28](https://github.com/TryUniCAD/Kit/blob/a9f7b9fb1968415ed1bb8872f735cc4a94c55079/Progress.json).
