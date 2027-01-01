@@ -9,7 +9,7 @@ def AddDecodeMut(Parser: ArgumentParser) -> None:
         "--output",
         dest="Destination",
         type=FilePath,
-        help="Save JSON instead of printing it",
+        help="Save an inspection report instead of printing it",
     )
     _ = Parser.add_argument(
         "--from",
