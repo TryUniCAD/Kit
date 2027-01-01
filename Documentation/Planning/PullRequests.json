@@ -6246,7 +6246,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T14:03:16Z"
+      "updatedAt": "2027-01-01T14:06:04Z"
     },
     {
       "number": 981,
@@ -6260,10 +6260,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T14:04:43Z"
+      "updatedAt": "2027-01-01T14:07:11Z"
+    },
+    {
+      "number": 982,
+      "title": "feat(sdk): write measured solidworks parts from typed documents",
+      "url": "https://github.com/TryUniCAD/Kit/pull/982",
+      "author": "fyoz",
+      "headBranch": "codex/sw-document-write-01a2d14d",
+      "headSha": "1037ccb798fa26e85177eded9b385cabf08e0c18",
+      "baseBranch": "codex/sw-interchange-01a2d14d",
+      "baseSha": "48aef04cf086f45051594d7092136eb94a90d110",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T14:12:13Z"
     }
   ],
-  "ObservedAt": "2027-01-01T14:06:10Z",
+  "ObservedAt": "2027-01-01T14:12:20Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6275,7 +6289,7 @@
     912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926,
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
-    971, 972, 974, 975, 976, 979, 980, 981
+    971, 972, 974, 975, 976, 979, 980, 981, 982
   ],
   "CurrentMainRevision": "21dc9c50b83c8713c00c3e1d7131501294839edd",
   "IntegrationBase": "48aef04cf086f45051594d7092136eb94a90d110",

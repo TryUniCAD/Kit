@@ -1175,9 +1175,9 @@ The residual values and general migration rules remain open.
 
 ## B08-MeasuredDocumentWrite
 
-Status is active. [Task 365233860](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365233860)
+Status is checking. [Task 365233860](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365233860)
 belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
-`codex/sw-document-write-01a2d14d`. The delivery PR is pending.
+`codex/sw-document-write-01a2d14d`. Delivery is [PR #982](https://github.com/TryUniCAD/Kit/pull/982) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365238725)).
 The January 1 SDK window builds on [PR #979](https://github.com/TryUniCAD/Kit/pull/979)
 at `48aef04cf086f45051594d7092136eb94a90d110`. It covers `write_document` with an existing
 typed measured part or a complete native read, using the same measurement
