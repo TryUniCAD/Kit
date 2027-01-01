@@ -19,10 +19,12 @@ def CheckOwners(Assembly: NativeAsm) -> None:
         raise SldprtFormatError("nested mate mapping requires unique native ids")
 
 
-# a sibling file with a different configuration cannot supply ownership evidence for ambiguous components
-def CheckSelection(
+# reliable occurrence matching needs unique ids and compatible configuration evidence
+def CheckInputs(
     Parent: NativeAsm, Nested: NativeAsm, Choices: dict[int, frozenset[int]]
 ) -> None:
+    CheckOwners(Parent)
+    CheckOwners(Nested)
     if not any(len(Values) > 1 for Values in Choices.values()):
         return
     (Target,) = Choices[Nested.root_definition_id]
@@ -48,9 +50,7 @@ def CheckSelection(
 def NarrowOwners(
     Parent: NativeAsm, Nested: NativeAsm, Choices: dict[int, frozenset[int]]
 ) -> dict[int, int]:
-    CheckOwners(Parent)
-    CheckOwners(Nested)
-    CheckSelection(Parent, Nested, Choices)
+    CheckInputs(Parent, Nested, Choices)
     Targets: defaultdict[tuple[int, str, int, int], set[int]] = defaultdict(set)
     for Target in Parent.occurrences:
         Targets[OwnerKey(Target.owner_definition_id, Target)].add(Target.definition_id)
