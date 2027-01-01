@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  B08-MeasuredPartSdk["B08-MeasuredPartSdk: Measured SOLIDWORKS part interchange through the Python SDK"]
+  B10-MeasuredPartJson --> B08-MeasuredPartSdk
   B10-FirstConversion["B10-FirstConversion: CLI conversion"]
   B10-CliRecovery --> B10-FirstConversion
   B01-FormatVerification --> B10-FirstConversion

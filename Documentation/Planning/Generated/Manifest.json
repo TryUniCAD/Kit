@@ -1,12 +1,12 @@
 {
-  "MainRevision": "e862a22a00e3ad46b13ddb8ce0d442c33937195e",
-  "ObservedOn": "2026-12-30",
+  "MainRevision": "21dc9c50b83c8713c00c3e1d7131501294839edd",
+  "ObservedOn": "2027-01-01",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "890e5b8b269f26a4d9a00760d4c492d4c60233074419c616f45ac078840f6d0a",
-    "Documentation/Planning/PullRequests.json": "1398605718d7492043bb2199d80ed3014201fbd1d9d48e2d5bf67cd84a07b2b7",
+    "Documentation/Planning/Links.json": "550bf8f281e71a77821b250a07d83d5517530ac9c127e80d96493bad09dccd2b",
+    "Documentation/Planning/PullRequests.json": "8afb7611f134f7d42c703923f2c4c8fb4c4e75ae197984a65e4e3b9481dd3278",
     "Documentation/Planning/SdkScopes.json": "baeb24e36e30fedca32dd59b3bf96bc1610c1c49ee9e9fd7befdc9448975ae7d",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
-    "Documentation/Maintenance/ConversionBacklog.md": "ebed6a4267822e2b4749d54a2ba4bfc4d914824b29a493455a30724461b404ae",
+    "Documentation/Maintenance/ConversionBacklog.md": "a33be1eb180fc5568f86d0e9e70b8f76477999127ea0afe990e98f0ad60d6ce8",
     "Documentation/Reference/Research/AutomationSteps.md": "987a5dc76ab51bedbe8e9925a7771ddd7de247c7bc5801e89d13eafc711af5b7",
     "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
     "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718",
@@ -20,10 +20,10 @@
     "Documentation/Planning/Generated/BoardSourceMap.json": "0b6e1155ef6b4362dc9b3ed60752ff7d7c859cc954504a5362cf285ca122bdd1",
     "Documentation/Planning/Generated/Board.css": "78c1deda735d24df9be803cb0fdc321657ebf5a4d133f02c2fc9fbe28ff42148"
   },
-  "ParentTasks": 184,
+  "ParentTasks": 185,
   "RegisterRows": 90,
   "Scopes": 4580,
-  "OpenPullRequests": 151,
-  "DeliveryRecords": 746,
-  "ProseClaims": 206
+  "OpenPullRequests": 165,
+  "DeliveryRecords": 762,
+  "ProseClaims": 207
 }
