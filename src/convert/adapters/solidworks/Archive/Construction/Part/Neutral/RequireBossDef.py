@@ -1,12 +1,15 @@
 from typing import cast as CastValue
 
+from convert.adapters.solidworks.Archive.Construction.System.PrincipalFrame import (
+    PrincipalFrame,
+)
 from interchange.Enums.EnumFeatures import BooleanOp, FeatureKind
 from interchange.Features.FeatureExtrude import ExtrudeEnd, ExtrudeFeature
 from interchange.Features.FeatureStep import FeatureStep
 
 
 # blind preparation must retain explicit direction while publication separately requires exact native measurement
-def RequireBossDef(FeatureValue: FeatureStep) -> ExtrudeFeature:
+def RequireBossDef(FeatureValue: FeatureStep, AxisValue: str = "z") -> ExtrudeFeature:
     Definition = FeatureValue.definition
     if (
         FeatureValue.kind != FeatureKind.KExtrusion
@@ -32,11 +35,15 @@ def RequireBossDef(FeatureValue: FeatureStep) -> ExtrudeFeature:
         raise ValueError(
             "plain boss requires a single blind termination and boolean direction"
         )
-    if Definition.direction is not None and (
-        Definition.direction.x,
-        Definition.direction.y,
-        Definition.direction.z,
-    ) != (0.0, 0.0, 1.0):
+    if (
+        Definition.direction is not None
+        and (
+            Definition.direction.x,
+            Definition.direction.y,
+            Definition.direction.z,
+        )
+        != PrincipalFrame(AxisValue).NormalValue
+    ):
         raise ValueError("plain boss requires the canonical forward plane normal")
     if (
         any(

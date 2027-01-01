@@ -3,6 +3,9 @@ from types import MappingProxyType
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBodyRules import (
     SavedBodyRules,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedCellFields import (
+    KSavedCellFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 # current resolved owner field order comes from proven serializer rules rather than saved programs
@@ -13,7 +16,10 @@ KProfileFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=(NativeField("Fail", "alternate FUN_4bb09f20 Branch"),),
+                BodyValue=SavedBodyRules(
+                    KSavedCellFields,
+                    (NativeField("Fail", "alternate FUN_4bb09f20 Branch"),),
+                ),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",
@@ -124,8 +130,25 @@ KProfileFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=(
-                    NativeField("Fail", "alternate moProfileData.FUN_4bb2ca30 Branch"),
+                BodyValue=SavedBodyRules(
+                    (
+                        NativeField(
+                            "Array",
+                            "bodies",
+                            "i32",
+                            BodyValue=(
+                                NativeField("Scalar", "key", "i32"),
+                                NativeField("Embed", "body", "mo_loadBodyFromArchive"),
+                            ),
+                            CountValue="n_bodies",
+                            ModeValue="Positive",
+                        ),
+                    ),
+                    (
+                        NativeField(
+                            "Fail", "alternate moProfileData.FUN_4bb2ca30 Branch"
+                        ),
+                    ),
                 ),
                 ModeValue="Expression",
                 ExpressionValue=(
@@ -272,9 +295,17 @@ KProfileFields = MappingProxyType(
                             NativeField(
                                 "Branch",
                                 "",
-                                BodyValue=(
-                                    NativeField(
-                                        "Fail", "alternate moProfileFeature_c Branch"
+                                BodyValue=SavedBodyRules(
+                                    (
+                                        NativeField(
+                                            "Embed", "pd_fe8", "mgXform_c.restore"
+                                        ),
+                                    ),
+                                    (
+                                        NativeField(
+                                            "Fail",
+                                            "alternate moProfileFeature_c Branch",
+                                        ),
                                     ),
                                 ),
                                 ModeValue="Expression",
@@ -361,8 +392,9 @@ KProfileFields = MappingProxyType(
             NativeField(
                 "Branch",
                 "",
-                BodyValue=(
-                    NativeField("Fail", "alternate mo_loadBodyFromArchive Branch"),
+                BodyValue=SavedBodyRules(
+                    (NativeField("BodyBlock", "block"),),
+                    (NativeField("Fail", "alternate mo_loadBodyFromArchive Branch"),),
                 ),
                 ModeValue="Expression",
                 ExpressionValue=(
