@@ -35,8 +35,8 @@ def ChmfCutRing(
     Along = EdgeValue.EdgeAxis
     AxisU, AxisV = (Along + 1) % 3, (Along + 2) % 3
     Bounds = EdgeValue.BoundsValue
-    Lower = tuple(Pair[0] * 1000.0 for Pair in Bounds)
-    Upper = tuple(Pair[1] * 1000.0 for Pair in Bounds)
+    Lower = tuple(Interval[0] * 1000.0 for Interval in Bounds)
+    Upper = tuple(Interval[1] * 1000.0 for Interval in Bounds)
     Primary = EdgeValue.DistanceAxis
     Other = AxisV if Primary == AxisU else AxisU
     LegValues = {Primary: DistanceMm, Other: OtherMm}

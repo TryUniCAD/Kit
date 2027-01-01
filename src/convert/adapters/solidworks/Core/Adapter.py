@@ -668,8 +668,8 @@ def PartBrepData(
             ) or (
                 len(Model.operations) == 2
                 and any(
-                    Step.kind == "chamfer" and Step.Picks is not None
-                    for Step in Model.operations
+                    Operation.kind == "chamfer" and Operation.Picks is not None
+                    for Operation in Model.operations
                 )
             )
     Payloads, Diagnostics = BrepPayloads(
