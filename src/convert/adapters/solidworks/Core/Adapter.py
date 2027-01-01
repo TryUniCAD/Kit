@@ -448,7 +448,9 @@ def ReadNativePart(
             for Marker in Model.sketches[0].markers
             if Marker.endpoint_indices is not None
         )
-        if Curves.count("arc") == Curves.count("line") == 2 and len(Curves) == 4:
+        if Model.sketches[0].HasCapsuleRows or (
+            Curves.count("arc") == Curves.count("line") == 2 and len(Curves) == 4
+        ):
             Model, Capsule = BindCapsule(Model, Archive, Settings)
     ConfigValues = Configurations(Model, Settings.configuration)
     UnresolvedTargets: list[Mapping[str, object]] = []

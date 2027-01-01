@@ -1215,6 +1215,7 @@ class NativeSketch:
     FaceOwner: int | None = None
     Relations: tuple[tuple[int, tuple[int, ...]], ...] | None = None
     CircularPatterns: tuple[SketchPattern, ...] = ()
+    HasCapsuleRows: bool = False
 
 
 # this definition exists because focused behavior needs one stable owner

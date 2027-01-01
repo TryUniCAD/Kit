@@ -37,6 +37,12 @@ def BindTypedShapes(Model: NativeModel, LinkValue: NativeLink) -> NativeModel:
     Model = BindOutline(Model, SketchNode.FieldsValue)
     (SketchValue,) = Model.sketches
     PlacedSketch = PlaceSketch(SketchValue, Model, Profile)
+    if (
+        not LinkValue.SavedSource
+        and SketchNode.FieldsValue.get("nlines") == 2
+        and SketchNode.FieldsValue.get("narcs") == 2
+    ):
+        PlacedSketch = ReplaceValue(PlacedSketch, HasCapsuleRows=True)
     try:
         SketchValue = ReplaceValue(
             PlacedSketch, TypedCurve=ReadTypedCurve(SketchNode, LinkValue)

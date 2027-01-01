@@ -39,11 +39,11 @@ def DamageCapsule(Change: str, Quick: bool) -> bytes:
     elif Change == "order":
         Streams[KResolvedFeaturesStream] = Streams.pop(KResolvedFeaturesStream)
     else:
-        assert Change == "join"
+        assert Change in ("join", "collapsed")
         Geometry = Prepared.ProfileValue.GeometryValue
         assert isinstance(Geometry, CapsuleGraph)
         assert OffResolved(Prepared) == Streams[KResolvedFeaturesStream]
-        Geometry.ArcValues[0].FieldsValue["fc8_s"] = 0
+        Geometry.ArcValues[0].FieldsValue["fc8_s"] = 2 if Change == "collapsed" else 0
         Streams[KResolvedFeaturesStream] = OffResolved(Prepared)
     Changed = BuildSldprt(Streams, Template=Payload)
     assert Changed != Control

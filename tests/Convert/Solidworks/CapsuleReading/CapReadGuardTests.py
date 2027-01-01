@@ -18,7 +18,7 @@ from tests.Convert.Solidworks.CapsuleWriting.MakeCapsuleDoc import MakeCapsuleDo
 
 # disabling boundary construction must never allow conflicting source records to qualify as an editable capsule
 @MarkTests.parametrize("Quick", (False, True), ids=("classic", "quick"))
-@MarkTests.parametrize("Change", ("time", "identity", "order", "join"))
+@MarkTests.parametrize("Change", ("time", "identity", "order", "join", "collapsed"))
 def TestCapDamage(Change: str, Quick: bool) -> None:
     Changed = DamageCapsule(Change, Quick)
     for Geometry in (False, True):
