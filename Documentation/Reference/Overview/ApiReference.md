@@ -50,10 +50,20 @@ Reader strictness and writer usability policy are independent.
 The public API translates `allow_carrier` into writer values.
 `WriteOptions` does not have an `allow_carrier` constructor field.
 
+For [measured SOLIDWORKS part interchange](../../Changes/Solidworks/Construction/MeasuredPartSdk.md), pass the exact envelope in `write_values["solidworks_native_measurement"]`.
+The SDK uses strict reads for this route. Specify `destination_format` for streams.
+The export result contains the portable model. The return result contains the regenerated native readback.
+
 For SOLIDWORKS assemblies, `include_tessellation=False` omits meshes and their
 definition links from the returned assembly and its linked documents.
 Component source resolution and its diagnostics remain available.
 See [assembly tessellation control](../../Changes/Solidworks/Inspection/Assemblies/SolidworksAssemblyTessellation.md).
+
+When multiple components have the same filename and configuration,
+[nested mate ownership](../../Changes/Solidworks/Inspection/Assemblies/NestedMateOwners.md)
+also depends on the parent's occurrence records. Strict reads reject
+ambiguous mappings. With `strict=False`, check for
+`sldasm.nested_mates_unmapped` before using the returned mate set.
 
 ## Options by operation
 
@@ -67,6 +77,9 @@ See [assembly tessellation control](../../Changes/Solidworks/Inspection/Assembli
 Shared options retain the defaults in the conversion table.
 `write_document` uses `validate=True` and `values=None`.
 Its mapping keyword is `values`, not `write_values`.
+For a [typed measured SOLIDWORKS part](../../Changes/Solidworks/Construction/MeasuredDocumentWrites.md),
+keep validation enabled and supply the envelope in `values["solidworks_native_measurement"]`.
+Native stream output also needs `values["final_destination"]`.
 `convert` always constructs writer options with validation enabled.
 
 For [generated SOLIDWORKS parts](../../Changes/Commands/Parts/SolidworksGeneratedPartSdk.md), pass `solidworks_native_measurement` in the writer mapping.
