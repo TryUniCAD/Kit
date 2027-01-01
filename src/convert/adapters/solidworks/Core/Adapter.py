@@ -117,6 +117,11 @@ from convert.adapters.solidworks.Assembly.Assembly import (
     decode_mate_list as DecodeMateList,
     decode_native_assembly as DecodeNativeAsm,
 )
+from convert.adapters.solidworks.Assembly.PartSelections import (
+    PartLinkMut,
+    LinkSelections,
+    PartSelections,
+)
 from convert.adapters.solidworks.Config.OrdinaryMap import ReadOrdinaryMap
 from convert.adapters.solidworks.Config.RootLayout import KConfigGen
 from convert.adapters.solidworks.Container.Archive import ArchiveError, ContainerMo
@@ -170,6 +175,7 @@ from convert.adapters.solidworks.Core.SketchIdentity import (
     MarkerId as MarkerId,
 )
 from convert.adapters.solidworks.Core.Display import NativeDisplay
+from convert.adapters.solidworks.Core.Properties.DisplayMetadata import DisplayMetadata
 from convert.adapters.solidworks.Core.Properties.WithPartProps import WithPartProps
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.LocalBody.FindLocalOwner import (
     FindLocalOwner,
@@ -558,14 +564,7 @@ def ReadNativePart(
                     if UnresolvedTargets
                     else {}
                 ),
-                **(
-                    {
-                        "source_display_units": Model.linear_display.UnitName,
-                        "source_display_units_stream": KInformationStream,
-                    }
-                    if Model.linear_display is not None
-                    else {}
-                ),
+                **DisplayMetadata(Model.linear_display),
             }
         ),
         units=UnitSystem.MILLIMETER,
@@ -1302,7 +1301,7 @@ def FindAsmSources(Native: NativeAssembly, Index: dict[str, tuple[Path, ...]]) -
     return (dict(DefinitionsByPath), ResolvedPaths, Diagnostics)
 
 
-# this definition exists because focused behavior needs one stable owner
+# a missing part configuration must leave only its own definitions unresolved in a partial read
 def AsmDocuments(
     Adapter: SldprtAdapter,
     Native: NativeAssembly,
@@ -1317,13 +1316,9 @@ def AsmDocuments(
     if not Index:
         return ((), {}, {}, ())
     DefinitionsByPath, ResolvedPaths, Diagnostics = FindAsmSources(Native, Index)
-    Documents: list[ComponentDoc] = []
-    DocIds: dict[int, str] = {}
-
-    # this callback exists because local behavior needs one focused transformation
-    for Resolved, Definitions in sorted(
-        DefinitionsByPath.items(), key=lambda ItemValue: str(ItemValue[0]).casefold()
-    ):
+    Loaded: list[tuple[CadDocument, list[NativeAsmDefinition]]] = []
+    Digests: dict[PathValue, str] = {}
+    for Resolved, Definitions in PartSelections(DefinitionsByPath):
         Representative = Definitions[0]
         Values = dict(Settings.values)
         Values["resolve_components"] = False
@@ -1339,6 +1334,7 @@ def AsmDocuments(
         )
         try:
             DocValue = Adapter.read(Resolved, Options)
+            PartLinkMut(DocValue, Representative, Resolved, Digests)
         except (OSError, SldprtFormatError, TypeError, ValueError) as ErrorInfo:
             if Settings.strict:
                 raise
@@ -1357,11 +1353,9 @@ def AsmDocuments(
                 )
             )
             continue
-        DocId = f"sldasm:document:{DocValue.source.sha256[:20]}"
-        Documents.append(ComponentDoc(DocId, DocValue))
-        for Definition in Definitions:
-            DocIds[Definition.object_id] = DocId
-    return (tuple(Documents), DocIds, ResolvedPaths, tuple(Diagnostics))
+        Loaded.append((DocValue, Definitions))
+    Documents, DocIds = LinkSelections(Loaded)
+    return (Documents, DocIds, ResolvedPaths, tuple(Diagnostics))
 
 
 # this definition exists because component faces share one indexed mesh accumulator

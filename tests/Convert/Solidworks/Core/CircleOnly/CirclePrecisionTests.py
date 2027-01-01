@@ -66,6 +66,9 @@ def CheckCircleSize(
         IncludeTess=False,
         StrictMode=True,
     )
+    if FixtureName == "TrimmedCircle":
+        Expected = 3 if ConflictMode == "precision" else Evidence["display_decimals"]
+        assert Document.metadata["source_display_decimal_places"] == Expected
     if ConflictMode:
         (SketchValue,) = Document.sketches
         (Diameter,) = Document.parameters
