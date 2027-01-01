@@ -27,7 +27,11 @@ The [native preference research](../../../Research/Writers/SolidWorks/Metadata/S
 identifies the independent owners. The [P02 observations](../../../../../re/automation/PairedCaptures/P02/solidworks-4a9e35f34a39/measurements.json)
 provide a separate native comparison for the five circle inputs.
 
-Only unique, typed integer properties in the expected user section contribute.
+Only unique, typed integer properties in the expected user section and
+the [corresponding native slots](../../../../../src/convert/adapters/solidworks/Core/Writing/SavedPart/Metadata/InfoSchema.py)
+contribute to the published metadata. The existing scalar reader retains
+its [separate inch context](../../../../Gotchas/Conversion/Solidworks/DisplayOwnershipAndInchScalars.md)
+when the section identity cannot be verified.
 A missing or inconsistent mass or system property leaves the system absent.
 Missing, ambiguous or nondecimal formatting leaves precision absent.
 The one-digit bound describes the reader's existing syntax. Vendor support

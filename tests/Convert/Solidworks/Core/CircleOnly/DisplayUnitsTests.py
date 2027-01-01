@@ -43,10 +43,14 @@ KMass = b'<property name="SW_UnitsMassPropMass" pid="37"><vt:i4>2</vt:i4></prope
         (KMass, KMass.replace(b"vt:i4", b"vt:lpstr"), "mm", 2, None),
         (KMass, KMass.replace(b">2<", b">2<extra/><"), "mm", 2, None),
         (KMass, KMass * 2, "mm", 2, None),
+        (KMass, KMass.replace(b'pid="37"', b'pid="21"'), "mm", 2, None),
+        (KMass, KMass.replace(b'pid="37"', b'pid="24"'), "mm", None, None),
+        (KPlaces, KPlaces.replace(b'pid="24"', b'pid="99"'), "mm", None, "MMGS"),
         (KMass, b"", "mm", 2, None),
         (KLinear, KLinear.replace(b">0<", b">3<"), "in", 2, None),
         (KLinear, KLinear * 2, None, None, None),
         (KOwner, KOwner.replace(b"D5CD", b"ABCD"), None, None, None),
+        (KOwner, b"", None, None, None),
     ),
 )
 def CheckDisplay(
@@ -79,3 +83,25 @@ def CheckDisplay(
         else:
             assert type(Document.metadata[KeyName]) is type(Expected)
             assert Document.metadata[KeyName] == Expected
+
+
+# an unverified section must not cause rounded inch text to become the physical millimetre value
+@TestMark.parametrize("Owner", (b"", KOwner.replace(b"D5CD", b"ABCD")))
+def CheckInchOwner(Owner: bytes) -> None:
+    Source = ReadCircleInput("units-inch")
+    Streams = SldprtArchive.from_bytes(Source).streams
+    StreamName = "docProps/ISolidWorksInformation.xml"
+    assert Streams[StreamName].count(KOwner) == 1
+    Streams[StreamName] = Streams[StreamName].replace(KOwner, Owner)
+    Document = OpenDocument(
+        BuildSldprt(Streams, Template=Source),
+        SourceFormat=KPartFormatId,
+        StrictMode=True,
+    )
+    assert not any(Key.startswith("source_display_") for Key in Document.metadata)
+    (Diameter,) = (
+        Value for Value in Document.parameters if Value.name == "diameter_mm"
+    )
+    assert Diameter.attributes["source_text"] == "<MOD-DIAM>0.39"
+    assert Diameter.attributes["native_value"] == 0.01
+    assert Diameter.value.value == 10.0 and Diameter.value.unit == "mm"

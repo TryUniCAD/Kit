@@ -30,7 +30,7 @@ def ParseDisplay(Content: bytes) -> LinearDisplay | None:
     SectionList = RootValue.findall("propertySection[@name='UserDefinedProperties']")
     if len(SectionList) != 1:
         return None
-    Values = ReadUnitFields(SectionList[0])
+    Values, Verified = ReadUnitFields(SectionList[0])
     Linear = Values.get("SW_UnitsLinear", "")
     UnitName = KLinearUnits.get(Linear)
     if UnitName is None:
@@ -43,5 +43,14 @@ def ParseDisplay(Content: bytes) -> LinearDisplay | None:
     System = Values.get("SW_UnitSystem", "")
     MassCode = Values.get("SW_UnitsMassPropMass", "")
     return LinearDisplay(
-        UnitName, Decimals, KUnitSystems.get((Linear, System, MassCode))
+        UnitName,
+        Decimals,
+        UnitSystem=(
+            KUnitSystems.get((Linear, System, MassCode))
+            if {"SW_UnitsLinear", "SW_UnitSystem", "SW_UnitsMassPropMass"} <= Verified
+            else None
+        ),
+        UnitsVerified="SW_UnitsLinear" in Verified,
+        PlacesVerified={"SW_UnitsLinearDecimalDisplay", "SW_UnitsLinearDecimalPlaces"}
+        <= Verified,
     )

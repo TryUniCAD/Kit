@@ -7,3 +7,5 @@ class LinearDisplay:
     UnitName: str
     Decimals: int | None
     UnitSystem: str | None = None
+    UnitsVerified: bool = False
+    PlacesVerified: bool = False
