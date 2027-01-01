@@ -1161,8 +1161,8 @@ The live project item is not updated. This record is the only claim.
 
 ### A12-ClassicDeflate
 
-Status is active. [Task 365304772](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365304772) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-classic-deflate-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#987](https://github.com/TryUniCAD/Kit/pull/987) at `6cdcd4c8dfd45b9d82b607e5adf62dce49ba30c9` with the generated part writer from [#976](https://github.com/TryUniCAD/Kit/pull/976).
+Status is checking. [Task 365304772](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365304772) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-classic-deflate-01a2d14d`. [PR #988](https://github.com/TryUniCAD/Kit/pull/988) opened at `d0e725d36920b3249e9a91d527a20cdd2e76ae7d` ([delivery 365311312](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365311312)). Work on 2027-01-01 builds on [#987](https://github.com/TryUniCAD/Kit/pull/987) at `6cdcd4c8dfd45b9d82b607e5adf62dce49ba30c9` with the generated part writer from [#976](https://github.com/TryUniCAD/Kit/pull/976).
 Allow explicit classic level-one compression in the SDK and CLI for generated parts, including internal sweep partitions, across Python runtimes.
 Keep host defaults and the complete native measurement requirement. Exact classic archives and nested partitions through SDK export and restore with integration, CI and review evidence.
 No exclusive CAD resource requested. Candidate integration and native acceptance remain outstanding.

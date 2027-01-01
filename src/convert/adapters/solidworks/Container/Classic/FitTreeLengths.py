@@ -11,11 +11,9 @@ def FitTreeLengths(
             Excess += 1
             Depth = Limit
         Lengths[First] = Lengths[Second] = Depth
-    del Lengths[Width:]
+    Lengths = Lengths[:Width]
     if Excess:
-        Counts = [0] * (Limit + 1)
-        for Depth in Lengths:
-            Counts[Depth] += 1
+        Counts = [Lengths.count(Depth) for Depth in range(Limit + 1)]
         for _ in range(Excess):
             Split = Limit - 1
             while not Counts[Split]:

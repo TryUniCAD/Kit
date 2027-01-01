@@ -6328,10 +6328,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T15:39:27Z"
+      "updatedAt": "2027-01-01T15:41:55Z"
+    },
+    {
+      "number": 988,
+      "title": "Reproduce classic compression for measured SOLIDWORKS part interchange",
+      "url": "https://github.com/TryUniCAD/Kit/pull/988",
+      "author": "fyoz",
+      "headBranch": "codex/sw-classic-deflate-01a2d14d",
+      "headSha": "d0e725d36920b3249e9a91d527a20cdd2e76ae7d",
+      "baseBranch": "codex/sw-generated-sdk-01a2d14d",
+      "baseSha": "6cdcd4c8dfd45b9d82b607e5adf62dce49ba30c9",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T15:48:07Z"
     }
   ],
-  "ObservedAt": "2027-01-01T15:39:56Z",
+  "ObservedAt": "2027-01-01T15:48:15Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6343,7 +6357,7 @@
     912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926,
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
-    971, 972, 974, 975, 976, 979, 980, 981, 982, 983, 984, 985, 986, 987
+    971, 972, 974, 975, 976, 979, 980, 981, 982, 983, 984, 985, 986, 987, 988
   ],
   "CurrentMainRevision": "21dc9c50b83c8713c00c3e1d7131501294839edd",
   "IntegrationBase": "21dc9c50b83c8713c00c3e1d7131501294839edd",

@@ -4,7 +4,7 @@ from convert.adapters.solidworks.Container.Classic.PartCompression import KClass
 from convert.adapters.solidworks.Container.Container import BuildSldprt, SldprtArchive
 
 
-# a varied multi-block archive must survive ordinary decompression and the next default write
+# an archive spanning several blocks must survive ordinary decompression and the next default write
 def TestPartPacking() -> None:
     Sequence = b"".join(
         Checksum(str(Index).encode()).to_bytes(4, "little") for Index in range(24000)
