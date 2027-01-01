@@ -27,7 +27,8 @@ def SwitchFace(Document: CadDocument, Plan: ChmfEdgePlan) -> CadDocument:
     Point = Edge.point
     if Point is None:
         raise ValueError("A chamfer requires a selected edge")
-    Corners = ReadRectSketch(Document.sketches[0], 1.0)
+    Profile = ReplaceValue(Document.sketches[0], attributes=FreezeMapping())
+    Corners = ReadRectSketch(Profile, 1.0)
     XValues, YValues = zip(*Corners, strict=True)
     Middle = SpaceVector(
         (min(XValues) + max(XValues)) / 2,
