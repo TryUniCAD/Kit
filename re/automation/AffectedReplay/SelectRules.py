@@ -20,11 +20,13 @@ def SelectRules(index, rules):
             reasons=[]
             for axis, values in sorted(axes.items()):
                 observed=case['axes'][axis]
+                missing_options=[value for value in values if '=' in value
+                                 and not any(item.startswith(value.split('=',1)[0]+'=') for item in observed)] if axis=='feature_mode' else []
                 overlap=sorted(set(observed)&set(values))
                 if overlap:
                     reasons.append(dict(axis=axis,basis='recorded_match',values=overlap))
-                elif not observed or axis in case['unknown_axes'] or (case['selection_unknown'] and axis not in {'format','feature_mode'}):
-                    reasons.append(dict(axis=axis,basis='unknown_selected_conservatively',values=observed))
+                elif missing_options or not observed or axis in case['unknown_axes'] or (case['selection_unknown'] and axis not in {'format','feature_mode'}):
+                    reasons.append(dict(axis=axis,basis='unknown_selected_conservatively',values=observed,missing_options=missing_options))
                 else:
                     break
             else:

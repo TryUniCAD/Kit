@@ -191,8 +191,10 @@ def main(root):
         assert case['run']==str(contradictory) and case['decoder']['id']==actual_decoder['id']
         assert case['campaign_status']=='read' and case['status']=='decode_unresolved' and not case['resolved_read']
         assert not actual['index']['resolved']
+    process=subprocess.run([sys.executable,'-B',str(ROOT/'re/automation/Acceptance/AffectedReplay/VerifyUnknownAxes.py'),str(root/'UnknownAxes')],capture_output=True,text=True,timeout=120)
+    assert process.returncode==0,process.stdout+process.stderr
     print(json.dumps(dict(selected=3,formerly_unsupported_selected=True,failed_without_document_selected=True,
-                         contradictory_read_controls=5,unreadable_newer_history_controls=6,resolved_history_suppressed=True,duplicates_suppressed=True,parked_scope_did_not_stop_selection=True,exhausted_scope_did_not_stop_claim=True,native_recaptures=0,timings=selected['timings'])))
+                         unknown_axes_controls=6,contradictory_read_controls=5,unreadable_newer_history_controls=6,resolved_history_suppressed=True,duplicates_suppressed=True,parked_scope_did_not_stop_selection=True,exhausted_scope_did_not_stop_claim=True,native_recaptures=0,timings=selected['timings'])))
 
 
 if __name__=='__main__':

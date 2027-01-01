@@ -136,3 +136,12 @@ Accepted observations must cover every native input exactly once, report `read`,
 Contradictory, empty or duplicate observations keep the latest case selectable as unresolved, retaining the campaign label separately.
 Five process controls cover unsupported, unresolved, read-with-gaps, empty and duplicate accepted observations beneath a campaign `read` label.
 The original valid resolved case still suppresses its older history.
+
+## Partial diagnostics and absent options
+
+A diagnostic observed in one native input does not establish diagnostic completeness for other observations or unresolved entries.
+The diagnostic axis retains unknown status whenever an observation or unresolved entry lacks both a reason and diagnostic.
+Option selectors use `name=value`. Missing option names remain unknown even when recipe and campaign mode are recorded.
+Recorded option mismatches still exclude cases. Selection explanations identify the missing requested option.
+Six additional real ledger/CLI controls cover partial diagnostics, unknown unresolved entries, absent or unrelated options, and known diagnostic/option mismatches.
+Repeated requests preserve existing jobs and native capture attempts.

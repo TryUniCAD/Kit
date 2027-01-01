@@ -59,12 +59,15 @@ def CaseEvidence(run, identity, sample, history, mode):
         and {report.get('file') for report in reports}==set(sources)
         and all(report.get('source_sha256')==sources[report['file']] and report.get('status')=='read'
                 and not report.get('unresolved') for report in reports))
-    diagnostics=sorted({str(issue.get('reason') or issue.get('diagnostic')) for issue in issues if issue.get('reason') or issue.get('diagnostic')}
-                       | {str(report['reason']) for report in reports if report.get('reason')})
+    diagnostics=sorted({str(item[field]) for item in [*issues,*reports] for field in ('reason','diagnostic') if item.get(field)})
     capabilities=sorted({str(issue['missing_capability']) for issue in issues if issue.get('missing_capability')})
     categories=sorted({str(issue['record_category']) for issue in issues if issue.get('record_category')})
     versions=sorted({str(report['format_version']) for report in reports if report.get('format_version') is not None})
     unknown_axes=[]
+    if any((not report.get('reason') and not report.get('diagnostic') and not report.get('unresolved'))
+           or any(not issue.get('reason') and not issue.get('diagnostic') for issue in report.get('unresolved',[]))
+           for report in reports):
+        unknown_axes.append('diagnostic')
     for axis,field in (('version','format_version'),('record_category','record_category'),('missing_capability','missing_capability')):
         if axis=='version':
             unknown=any(report.get(field) is None for report in reports)
