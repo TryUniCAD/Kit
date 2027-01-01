@@ -7,6 +7,7 @@ from convert.adapters.solidworks.Archive.Construction.System.SystemClasses impor
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Core.TypedResolved.IndexFeatures import IndexFeatures
 from convert.adapters.solidworks.Core.TypedResolved.NativeLink import NativeLink
+from convert.adapters.solidworks.Core.TypedResolved.NativeRows import NativeRows
 from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
 
 
@@ -32,7 +33,11 @@ def ReadCapFeatures(Linked: NativeLink) -> dict[int, ArchiveNode]:
             for Report in (Config.ReportValue, Resolved.ReportValue)
         )
         or len(set(Lists)) != 3
-        or any(Entry.FieldsValue != {"n": 0, "items": ()} for Entry in Lists)
+        or any(
+            Entry.FieldsValue.get("n") != 0
+            or NativeRows(Entry.FieldsValue.get("items"))
+            for Entry in Lists
+        )
     ):
         raise ValueError("capsule requires a complete generated part graph")
     Features = IndexFeatures(Linked)
