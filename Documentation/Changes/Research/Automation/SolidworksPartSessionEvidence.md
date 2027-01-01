@@ -8,6 +8,8 @@ Version 2 of the batch report adds an observations list. New part sessions reque
 
 ## Evidence and limits
 
+The current worker keeps completed observations when a later edit, save, restoration or shutdown fails. Incomplete results stay failed. If the record exceeds the existing response limit or cannot be serialized, the worker marks it as truncated and removes observations starting with the latest edit until it can record the failure. A [current comparison](../../../../re/automation/NativeAcceptance/PartSession.py) requires unique fields, exact native save codes and a clean, distinct verifier process that starts after the editor exits. The [process and save contrasts](../../../../tests/Research/PartSessions/SessionTests.py) use synthetic metadata with historical documents. See the [failure modes](../../../Gotchas/Research/Workers/SolidWorks/Verification/PartSaveEvidence.md).
+
 [PR #980](https://github.com/TryUniCAD/Kit/pull/980) records 47 exact prepared files at `a681d4a51f74c8e8803c706f35565389f0a25be6` and two failed startup controls. Neither attempt measured a candidate. The earlier [serial campaign](../../../../re/solidworks/measurements/2026/SerialTen20261203/README.md) supplies a real saved edit and separate reopen for the [integration cases](../../../../tests/Research/PartSessions). Those cases cover the historical pair, substitutions and packet checks via the command line. Candidate execution and a licensed desktop run of this revision remain pending.
 
 No batch or offline comparison is an SDK receipt. The writer's publication gate, approved archive hashes and feature qualification are unchanged.
