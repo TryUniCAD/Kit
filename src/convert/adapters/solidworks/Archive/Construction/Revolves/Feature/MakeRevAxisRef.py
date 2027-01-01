@@ -68,7 +68,8 @@ def MakeRevAxisRef(
         }
     )
     SelectedValue = ArchiveNode(RuntimeClass("moCompSketchEntHandle_c", 1), FieldsValue)
-    StartValue = (*PlanValue.AxisStart, 0.0)
+    Along, Across = PlanValue.AxisStart
+    StartValue = (Along, Across, 0.0)
     FrameValue = ProfileValue.FrameValue
     if PlanValue.AxisValue != "z":
         StartValue = PlacePoint(FrameValue, StartValue)

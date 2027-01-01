@@ -19,7 +19,8 @@ def IsRevReverse(
     Upward = FrameValue.AxisV
     Downward = tuple(-NumberValue for NumberValue in Upward)
     ActualAxis = (Direction.x, Direction.y, Direction.z)
-    ExpectedStart = PlacePoint(FrameValue, (*ShapeValue.AxisStart, 0.0))
+    Along, Across = ShapeValue.AxisStart
+    ExpectedStart = PlacePoint(FrameValue, (Along, Across, 0.0))
     if (
         OriginValue.x * 0.001,
         OriginValue.y * 0.001,
