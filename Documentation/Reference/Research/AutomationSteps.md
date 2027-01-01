@@ -1154,6 +1154,16 @@ Exit: two measured parts are reproduced exactly, a new size reads back with ever
 Open: native measurement of the new size, reserved tests, other planes and directions, and writing a part again after a read.
 The [request file](../../../re/solidworks/measurements/2026/PartWriterRequests.json) lists the measurements.
 
+### A12d-SharedPartFeatures
+
+Stephen316 owns this task on `codex/solidworks-part-writer-2`, stacked on `codex/solidworks-part-writer`.
+Scope: more measured features that use the reader field definitions, in the order of the [writer coverage table](SolidworksWriterCoverage.md).
+Dependencies: A12c-SharedCircleWriter and the constructors of the measured feature pull requests.
+No native resource is claimed. All checks are offline.
+Exit for each feature: the measured parts are reproduced exactly, a new size reads back with every parameter, and unsupported input is refused.
+Done: the [ellipse boss](../../../re/solidworks/records/EllipseBossWriter2026.md), the [sized rectangle and its depth equation](../../../re/solidworks/records/SizedRectangleWriter2026.md), and writing a circle part again after a read.
+The live project item is not updated. This record is the only claim.
+
 ### Existing A12 evidence
 
 The [caller-supplied rectangular Boss candidate](../../Changes/Research/Writers/SolidWorks/Metadata/SolidWorksPortableBossCandidate.md) accepts a validated neutral document and explicit typed target state for the bounded Front/Right, signed blind-extrusion scope.

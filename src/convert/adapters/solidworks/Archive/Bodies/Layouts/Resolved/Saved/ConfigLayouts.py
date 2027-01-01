@@ -9,6 +9,9 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.Part.PartSchemas 
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.Part.PartVirtuals import (
     KPartVirtuals,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.RelationFields import (
+    KRelationFields,
+)
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.ResolvedLayouts import (
     KResolvedLayouts,
 )
@@ -45,6 +48,7 @@ KConfigLayouts = MappingProxyType(
         **KSavedFaceFields,
         **KConfigFolderFields,
         **KThreadHolderFields,
+        **KRelationFields,
     }
 )
 
@@ -55,6 +59,7 @@ KConfigSchemas = MappingProxyType(
         **KSharedSchemas,
         **KSavedAuxTypes,
         **KPartSchemas,
+        **{NameValue: (1,) for NameValue in KRelationFields},
         "moCThreadInstRefEntHolder_c": (1,),
         "moCThreadRefEntHolder_c": (1,),
         "moCompFace_c": (1,),
