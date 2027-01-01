@@ -5,6 +5,7 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  B08-GeneratedConicSolids :B08-GeneratedConicSolids, 2027-01-01, 2027-01-01
   B08-ConicProfileEdit :B08-ConicProfileEdit, 2027-01-01, 2027-01-01
   B08-ChamferDistanceEdit :B08-ChamferDistanceEdit, 2027-01-01, 2027-01-01
   B08-DepthEquationEdit :B08-DepthEquationEdit, 2027-01-01, 2027-01-01

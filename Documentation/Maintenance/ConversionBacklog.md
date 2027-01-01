@@ -127,6 +127,14 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-GeneratedConicSolids
+
+Status is active. [Task 365422811](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365422811) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-conic-solids-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#992](https://github.com/TryUniCAD/Kit/pull/992) at `c9f30b714835dace4cd4034d27c750c08c04f284`.
+Require default strict SDK reads with exact topology, bounds, volume and centroid for five circle and three ellipse cases. Verify refusal of changed streams, raw extraction and changed readbacks. Retain the existing measured write guard. Shared candidate, approval and CI required.
+Integrate geometric construction from [#237](https://github.com/TryUniCAD/Kit/pull/237) and [#239](https://github.com/TryUniCAD/Kit/pull/239) with the shared archive reader on [#811](https://github.com/TryUniCAD/Kit/pull/811), [#975](https://github.com/TryUniCAD/Kit/pull/975) and [#976](https://github.com/TryUniCAD/Kit/pull/976). Their writer and saved-file scopes remain separate.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+
 ### B08-ConicProfileEdit
 
 Status is checking. [Task 365407796](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365407796) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

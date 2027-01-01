@@ -235,6 +235,26 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "B08-GeneratedConicSolids",
+      "Boundary": "Strict solid projection after complete stream comparison of a generated circle blind boss.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:ellipse",
+      "TaskId": "B08-GeneratedConicSolids",
+      "Boundary": "Strict solid projection after complete stream comparison of a generated ellipse blind boss.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "B08-ConicProfileEdit",
       "Boundary": "Centre and radial dimension mode of a generated circle boss.",
       "Stages": {
