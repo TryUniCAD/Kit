@@ -13,4 +13,4 @@ unsupported in C# and lists no `IReferenceCurve.GetBody` member.
 `ICurveDrivenPatternFeatureData.D1Direction` references the pattern's guide.
 Use generated geometry to verify trim and endpoints.
 
-[Capture adapter and verification](../../../Changes/Research/Capture/SolidworksReferenceCurveSegments.md)
+[Capture adapter and verification](../../../../Changes/Research/Capture/SolidworksReferenceCurveSegments.md)
