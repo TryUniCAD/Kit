@@ -219,9 +219,7 @@
     975,
     976,
     980,
-    984,
     985,
-    986,
     987,
     988,
     989,
@@ -234,9 +232,23 @@
     996,
     997,
     998,
-    999
+    999,
+    1000,
+    1001,
+    1002,
+    1003
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:revolve:boss-base-revolve",
+      "TaskId": "B08-SharedRevolve",
+      "Boundary": "Shared layout integration on the generated one-sided rectangular principal pair only. No native qualification.",
+      "Stages": {
+        "write": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B08-PartEditGeometry",

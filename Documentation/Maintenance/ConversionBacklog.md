@@ -127,6 +127,14 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-SharedRevolve
+
+Status is active. [Task 365528687](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365528687) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-shared-revolve-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#999](https://github.com/TryUniCAD/Kit/pull/999) at `6648f1ddfedf77b290bca1b0716d854add0897bb`.
+Construct the two disclosed one-sided revolve designs from neutral inputs using a single field table, verify generated archives against measured digests, reject unsupported shapes, and exercise the shared candidate. No publication or held-out claim.
+Use only disclosed construction, requests and receipts from [#244](https://github.com/TryUniCAD/Kit/pull/244) at `f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0`. Keep its publication scope, [#247](https://github.com/TryUniCAD/Kit/pull/247), [#248](https://github.com/TryUniCAD/Kit/pull/248) and the separate original-reader campaign independent. Leave the 60 reserved saves closed.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+
 ### B08-PartEditGeometry
 
 Status is checking. [Task 365486653](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365486653) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
