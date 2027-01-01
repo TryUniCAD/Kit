@@ -3,26 +3,24 @@ from hashlib import sha256 as CalcSha
 from io import BytesIO
 from json import loads as LoadJson
 
-from convert import convert as ConvertFile
+from convert import convert as ConvertFile, write_document as WriteDocument
 from convert.api.ApiOpen import OpenDocument
 from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
     KPartMeasureOpt,
 )
 from interchange.Features.FeatureExtrude import ExtrudeFeature
+from tests.Convert.Solidworks.PlainWriting.ColdDocuments.ExportDepthMut import (
+    ExportDepthMut,
+)
 from tests.Convert.Solidworks.PlainWriting.MakeEditSource import KEditRoot
 
 
 # changing both representations of depth keeps the exported feature and its driver consistent
-def EditSdkDepth(Payload: bytes, Envelope: dict[str, object], NextFile: str) -> bytes:
+def EditSdkDepth(
+    Payload: bytes, Envelope: dict[str, object], NextFile: str, UseDocument: bool
+) -> bytes:
     Portable = BytesIO()
-    Export = ConvertFile(
-        Payload,
-        Portable,
-        source_format="solidworks.sldprt",
-        destination_format="interchange.json",
-        write_values={KPartMeasureOpt: Envelope},
-    )
-    assert not Export.dropped
+    ExportDepthMut(Payload, Envelope, Portable, UseDocument)
     Model = OpenDocument(Portable.getvalue(), SourceFormat="interchange.json")
     Desired = OpenDocument(KEditRoot / "Requests" / NextFile)
     Length = Desired.parameters[0].value
@@ -41,12 +39,23 @@ def EditSdkDepth(Payload: bytes, Envelope: dict[str, object], NextFile: str) -> 
     TargetProof = LoadJson((KEditRoot / NextFile).read_bytes())
     Locator = rf"C:\KitEncoderRoundTrip\{Desired.metadata['name']}.SLDPRT"
     Output = BytesIO()
-    Result = ConvertFile(
-        Edited.to_json().encode("utf-8"),
-        Output,
-        source_format="interchange.json",
-        destination_format="solidworks.sldprt",
-        write_values={KPartMeasureOpt: TargetProof, "final_destination": Locator},
+    Values = {KPartMeasureOpt: TargetProof, "final_destination": Locator}
+    Result = (
+        WriteDocument(
+            Edited,
+            Output,
+            destination_format="solidworks.sldprt",
+            values=Values,
+            allow_carrier=False,
+        )
+        if UseDocument
+        else ConvertFile(
+            Edited.to_json().encode("utf-8"),
+            Output,
+            source_format="interchange.json",
+            destination_format="solidworks.sldprt",
+            write_values=Values,
+        )
     )
     assert Result.application_usable and Result.vendor_loadable and not Result.dropped
     Payload = Output.getvalue()

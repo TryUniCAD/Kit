@@ -80,6 +80,8 @@ flowchart LR
   B10-CliRecovery --> B10-FirstConversion
   B01-FormatVerification --> B10-FirstConversion
   B11-FirstUseVerification --> B10-FirstConversion
+  B08-MeasuredDocumentWrite["B08-MeasuredDocumentWrite: Direct measured SOLIDWORKS document writes through the SDK"]
+  B08-MeasuredPartSdk --> B08-MeasuredDocumentWrite
   B11-GuideEvaluation["B11-GuideEvaluation: Guide review"]
   B11-FirstUseVerification --> B11-GuideEvaluation
   B10-CliRecovery --> B11-GuideEvaluation

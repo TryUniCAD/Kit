@@ -71,6 +71,9 @@ See [assembly tessellation control](../../Changes/Solidworks/Inspection/Assembli
 Shared options retain the defaults in the conversion table.
 `write_document` uses `validate=True` and `values=None`.
 Its mapping keyword is `values`, not `write_values`.
+For a [typed measured SOLIDWORKS part](../../Changes/Solidworks/Construction/MeasuredDocumentWrites.md),
+keep validation enabled and supply the envelope in `values["solidworks_native_measurement"]`.
+Native stream output also needs `values["final_destination"]`.
 `convert` always constructs writer options with validation enabled.
 
 ## Results
