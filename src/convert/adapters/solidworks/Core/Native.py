@@ -80,10 +80,6 @@ from convert.adapters.solidworks.Core.Dimensions.RoundedDiameter import RoundedD
 from convert.adapters.solidworks.Core.Dimensions.Rounded.RoundedAngle import (
     RoundedAngle,
 )
-from convert.adapters.solidworks.Core.Dimensions.Rounded.RoundedCell import (
-    CellValues,
-    RoundedCell,
-)
 from convert.adapters.solidworks.Core.Dimensions.Rounded.RoundedSketch import (
     RoundedSketch,
 )
@@ -1590,7 +1586,7 @@ def BindFaceDims(
     )
 
 
-# rim diameters need ownership evidence before generic scalar or rounded cell binding
+# rim diameters need ownership evidence before generic scalar binding
 def BindMeasures(
     Feature: XmlFeature,
     Record: NativeName | None,
@@ -1600,11 +1596,6 @@ def BindMeasures(
     NamedScalars: Mapping[str, tuple[NativeScalar, ...]],
     Display: LinearDisplay | None,
 ) -> tuple[NativeDimension, ...]:
-    Cells = (
-        CellValues(Resolved, Record.offset, EndsValue[Record.offset])
-        if Record is not None
-        else ()
-    )
     Measures = tuple(Semantic(Feature.kind, tuple(Feature.dimensions)))
     RimMarkers = (
         ParseMarkers(Resolved, Record.offset, EndsValue[Record.offset])
@@ -1621,8 +1612,9 @@ def BindMeasures(
         if FaceRim and ItemValue.kind == "diameter":
             BoundMeasures.append(ItemValue)
         else:
-            Bound = BindDimension(ItemValue, Owned, Display, NamedScalars)
-            BoundMeasures.append(RoundedCell(Bound, Cells, Display) or Bound)
+            BoundMeasures.append(
+                BindDimension(ItemValue, Owned, Display, NamedScalars, Feature.kind)
+            )
     return tuple(BoundMeasures)
 
 
@@ -2023,7 +2015,9 @@ def RebindDimsMut(
         Rebound = tuple(
             (
                 (
-                    BindDimension(Dimension, ChildScalars, Display, NamedScalars)
+                    BindDimension(
+                        Dimension, ChildScalars, Display, NamedScalars, Feature.kind
+                    )
                     if Dimension.native_offset is None
                     else Dimension
                 )
@@ -2661,6 +2655,7 @@ def BindDimension(
     Scalars: tuple[NativeScalar, ...],
     Display: LinearDisplay | None = None,
     NamedScalars: Mapping[str, tuple[NativeScalar, ...]] | None = None,
+    FeatureKind: str = "",
 ) -> NativeDimension:
     if (
         Display is not None
@@ -2672,11 +2667,11 @@ def BindDimension(
             NamedScalars if NamedScalars is not None else IndexInch(Scalars),
             Display.Decimals,
         )
-    Rounded = (
-        RoundedDiameter(Dimension, Scalars, Display)
-        or RoundedSketch(Dimension, Scalars, Display)
-        or RoundedAngle(Dimension, Scalars)
-    )
+    Rounded = RoundedDiameter(Dimension, Scalars, Display)
+    if Rounded is None and not (FeatureKind == "Sketch" and Dimension.kind == "length"):
+        Rounded = RoundedSketch(Dimension, Scalars, Display)
+    if Rounded is None and FeatureKind != "CirPattern":
+        Rounded = RoundedAngle(Dimension, Scalars)
     if Rounded is not None:
         return Rounded
     Value = Dimension.value_mm
