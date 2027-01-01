@@ -1,0 +1,53 @@
+from io import BytesIO
+
+from pytest import mark as MarkTests, raises as ExpectError
+
+from convert import open_document as OpenDocument
+from convert.adapters.solidworks.Container.Container import (
+    BuildSldprt,
+    SldprtArchive,
+    SldprtFormatError,
+)
+from convert.adapters.solidworks.Container.Format import KResolvedFeaturesStream
+from convert.adapters.solidworks.Core.Preparation.OffsetPlane.PrepareOffPart import (
+    PrepareOffPart,
+)
+from tests.Convert.Solidworks.OffsetSolids.AlterOffMut import AlterOffMut
+from tests.Convert.Solidworks.SharedOffset.ReadOffsetCase import ReadOffsetCase
+
+
+# a readable container with conflicting ownership or history cannot prove the generated design or its derived body
+@MarkTests.parametrize("Quick", (False, True), ids=("classic", "quick"))
+@MarkTests.parametrize("Change", ("order", "time", "support", "distance"))
+def TestOffStreams(Change: str, Quick: bool) -> None:
+    Source, Epoch, Options = ReadOffsetCase("Top", Quick)
+    Prepared = PrepareOffPart(Source, BytesIO(), Epoch, Options)
+    Payload = Prepared.BytesValue
+    Streams = SldprtArchive.from_bytes(Payload).streams
+    Control = BuildSldprt(Streams, Template=Payload)
+    assert OpenDocument(Control, source_format="solidworks.sldprt").brep is not None
+    if Change == "order":
+        Streams[KResolvedFeaturesStream] = Streams.pop(KResolvedFeaturesStream)
+    elif Change == "time":
+        Later = PrepareOffPart(Source, BytesIO(), Epoch + 3600, Options)
+        Streams["Header2"] = Later.StreamsValue["Header2"]
+    else:
+        Streams[KResolvedFeaturesStream] = AlterOffMut(Prepared, Change)
+    Changed = BuildSldprt(Streams, Template=Payload)
+    assert Changed != Control
+    for Geometry in (False, True):
+        with ExpectError(SldprtFormatError):
+            _ = OpenDocument(
+                Changed, source_format="solidworks.sldprt", include_brep=Geometry
+            )
+        Partial = OpenDocument(
+            Changed,
+            source_format="solidworks.sldprt",
+            strict=False,
+            include_brep=Geometry,
+        )
+        assert Partial.brep is None and not Partial.brep_payloads
+        assert Partial.metadata["solidworks_source_bytes"] == Changed
+        for Stock in Partial.bodies:
+            assert Stock.topology.volume is None and Stock.topology.surface_area is None
+            assert "solidworks.body_centroid_mm" not in Stock.attributes

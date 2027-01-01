@@ -199,6 +199,10 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
     KCacheStation,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.BossSolid import BossSolid
+from convert.adapters.solidworks.Core.TypedResolved.OffsetPlanes.ReadOffset import (
+    IsOffsetPart,
+    ReadOffset,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Revolves.ReadPrincipal import (
     IsPrincipal,
     ReadPrincipal,
@@ -598,11 +602,11 @@ def ReadNativePart(
         ),
         units=UnitSystem.MILLIMETER,
     )
-    DocValue = ProjectPartDoc(DocValue, Model, Archive, Payloads, Settings)
     DocValue = ApplyPartSolid(
         DocValue,
         Model,
         Archive,
+        Payloads,
         Settings,
         NeedsSolid,
         not Payloads and not PayloadDiags,
@@ -617,10 +621,14 @@ def ApplyPartSolid(
     Document: CadDoc,
     Model: NativeModel,
     Archive: SldprtArchive,
+    Payloads: tuple[BrepPayload, ...],
     Settings: ReadOptions,
     NeedsSolid: bool,
     NoPayload: bool,
 ) -> CadDoc:
+    if NoPayload and not Settings.extract_raw_brep and IsOffsetPart(Model, Archive):
+        return ReadOffset(Document, Model, Archive, Settings)
+    Document = ProjectPartDoc(Document, Model, Archive, Payloads, Settings)
     if NoPayload and not Settings.extract_raw_brep and IsPrincipal(Model, Archive):
         return ReadPrincipal(Document, Archive, Settings)
     if NeedsSolid:
@@ -699,6 +707,7 @@ def PartBrepData(
                 len(Model.operations) == 1
                 and (
                     IsPrincipal(Model, Archive)
+                    or IsOffsetPart(Model, Archive)
                     or Profile.TypedCurve is not None
                     or any(Outline.kind == "rectangle" for Outline in Profile.profiles)
                 )

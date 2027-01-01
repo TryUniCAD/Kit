@@ -1,3 +1,5 @@
+from typing import Literal
+
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 from convert.adapters.solidworks.Archive.Views.RequireScalar import RequireScalar
 from convert.adapters.solidworks.Core.Native import NativeDimension
@@ -9,8 +11,13 @@ from convert.adapters.solidworks.Core.TypedResolved.ReadNativeName import ReadNa
 from convert.adapters.solidworks.Core.TypedResolved.RequireNative import RequireNative
 
 
-# a display cache cannot replace the live parameter selected by the forward end specification
-def ReadDepthOwner(LinkValue: NativeLink, DisplayValue: ArchiveNode) -> DepthOwner:
+# a plane offset and an extrusion depth share the local distance chain but retain separate provenance
+def ReadDepthOwner(
+    LinkValue: NativeLink,
+    DisplayValue: ArchiveNode,
+    *,
+    OwnerSlot: Literal["f818.f18", "f6f8.f98"] = "f818.f18",
+) -> DepthOwner:
     DisplayValue = RequireNative(DisplayValue, "moDisplayDistanceDim_c")
     HandlesValue = NativeRows(DisplayValue.FieldsValue.get("f850"))
     if len(HandlesValue) != 1:
@@ -42,7 +49,7 @@ def ReadDepthOwner(LinkValue: NativeLink, DisplayValue: ArchiveNode) -> DepthOwn
     DepthValue = NativeDimension(
         ReadNativeName(Parameter),
         DepthMm,
-        "length",
+        "offset" if OwnerSlot == "f6f8.f98" else "length",
         f"{DepthMm:.17g}mm",
         native_value=NativeValue,
         native_role="driving",
@@ -53,7 +60,7 @@ def ReadDepthOwner(LinkValue: NativeLink, DisplayValue: ArchiveNode) -> DepthOwn
             "dimension_index": Dimension.IndexValue,
             "handle_index": HandleValue.IndexValue,
             "display_index": DisplayValue.IndexValue,
-            "slot": "f818.f18",
+            "slot": OwnerSlot,
         },
     )
     return DepthOwner(Parameter, Dimension, HandleValue, DisplayValue, DepthValue)
