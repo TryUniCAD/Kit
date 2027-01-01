@@ -128,7 +128,7 @@
 <text x="16" y="1302" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="722.0" y="1277" width="48.0" height="22" rx="2" fill="#9b773f"><title>A12-PartObservationEvidence: Exact prepared file selection, retained sessions and edit provenance with integration, CI and review evidence.</title></rect>
 <text x="16" y="1324">B08-GeneratedPartSdk · Convert and write generated SOLIDWORKS part families…</text>
-<text x="16" y="1338" fill="#66615b" font-size="10">active · fyoz</text>
+<text x="16" y="1338" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="1114.0" y="1313" width="48.0" height="22" rx="2" fill="#9b773f"><title>B08-GeneratedPartSdk: Measured file and typed SDK round trips, coherent dimension edits and rejection coverage with integration, CI and review evidence.</title></rect>
 <text x="16" y="1360">A12d-SharedPartFeatures · Write more measured features from the reader fiel…</text>
 <text x="16" y="1374" fill="#66615b" font-size="10">checking · Stephen316</text>

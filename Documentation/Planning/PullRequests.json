@@ -6315,9 +6315,23 @@
       "isDraft": false,
       "observedOn": "2027-01-01",
       "updatedAt": "2027-01-01T15:17:51Z"
+    },
+    {
+      "number": 987,
+      "title": "Extend measured SOLIDWORKS part interchange and driving edits to the Python SDK",
+      "url": "https://github.com/TryUniCAD/Kit/pull/987",
+      "author": "fyoz",
+      "headBranch": "codex/sw-generated-sdk-01a2d14d",
+      "headSha": "e9b22ed6f25e0ae022d82d219b9c96a58eb2d6c9",
+      "baseBranch": "codex/sw-retain-measurements-01a2d14d",
+      "baseSha": "3e83703d1b9b9d5ce2e28186643f417cd6c43fe8",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T15:36:10Z"
     }
   ],
-  "ObservedAt": "2027-01-01T15:30:37Z",
+  "ObservedAt": "2027-01-01T15:36:21Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6329,7 +6343,7 @@
     912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926,
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
-    971, 972, 974, 975, 976, 979, 980, 981, 982, 983, 984, 985, 986
+    971, 972, 974, 975, 976, 979, 980, 981, 982, 983, 984, 985, 986, 987
   ],
   "CurrentMainRevision": "21dc9c50b83c8713c00c3e1d7131501294839edd",
   "IntegrationBase": "21dc9c50b83c8713c00c3e1d7131501294839edd",
