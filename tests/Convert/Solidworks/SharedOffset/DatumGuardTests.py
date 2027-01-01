@@ -104,7 +104,7 @@ def TestOffsetPath() -> None:
     assert Target.getvalue() == b"existing"
     with TemporaryDirectory() as Folder:
         Existing = FilePath(Folder) / "OtherPart.SLDPRT"
-        Existing.write_bytes(b"existing")
+        _ = Existing.write_bytes(b"existing")
         with ExpectError(ValueError, match="filenames"):
             _ = PrepareOffPart(Document, Existing, WrittenAt, Options)
         with ExpectError(ValueError, match="basename"):

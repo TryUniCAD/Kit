@@ -30,55 +30,60 @@ from tests.Convert.Solidworks.SharedOffset.ReadOffsetCase import (
 
 
 # translation reverses in the inverse sketch frame while the base normal and the driving magnitude stay unchanged
-def CheckOffsetGraph(
-    Link: NativeLink, Base: str, Distance: float, Reverse: bool
+def CheckOffGraph(
+    Linked: NativeLink, Support: str, Distance: float, Reverse: bool
 ) -> None:
-    Roots = tuple(Node for Node in Link.ResolvedValue.RootsValue if Node is not None)
-    Plane, Profile, Boss = Roots[-3:]
-    assert NativeNodeId(Plane) < NativeNodeId(Profile) < NativeNodeId(Boss)
-    Data = RequireNode(Plane.FieldsValue["f6f8"], "moFaceRefPlnData_c")
-    Fields = Data.FieldsValue
+    Roots = tuple(
+        Current for Current in Linked.ResolvedValue.RootsValue if Current is not None
+    )
+    Plane, Profile, Extrusion = Roots[-3:]
+    assert NativeNodeId(Plane) < NativeNodeId(Profile) < NativeNodeId(Extrusion)
+    PlaneData = RequireNode(Plane.FieldsValue["f6f8"], "moFaceRefPlnData_c")
+    Fields = PlaneData.FieldsValue
     Wrapper = RequireRecord(Fields["f90"])
-    Axis = {"Front": 3, "Top": 2, "Right": 1}[Base]
+    AxisIndex = {"Front": 3, "Top": 2, "Right": 1}[Support]
     Principal = RequireNode(Wrapper["f58"], "moCompRefPlane_c")
     BaseId = FieldInt(RequireRecord(Principal.FieldsValue["ff0"]), "f00")
-    (Parent,) = (Node for Node in Roots[:-3] if Node.FieldsValue.get("f08") == BaseId)
-    assert ReadNativeName(Parent) == f"{Base} Plane"
-    Owner = Link.ConfigValue.RootValue
-    CheckPlaneLink(Principal, Owner, Parent, Axis)
+    (Parent,) = (
+        Current for Current in Roots[:-3] if Current.FieldsValue.get("f08") == BaseId
+    )
+    assert ReadNativeName(Parent) == f"{Support} Plane"
+    Owner = Linked.ConfigValue.RootValue
+    CheckPlaneLink(Principal, Owner, Parent, AxisIndex)
     CheckPlaneLink(Profile.FieldsValue["pd_f78"], Owner, Plane, 0)
     CheckPlaneDrive(Plane, Distance, False)
     Signed = -Distance if Reverse else Distance
     assert Fields["fa0"] == int(Reverse)
     assert Fields["normal"] == {
-        Key: float(Position == Axis) for Position, Key in enumerate("xyz", 1)
+        Coordinate: float(Position == AxisIndex)
+        for Position, Coordinate in enumerate("xyz", 1)
     }
     assert Fields["root"] == {
-        Key: Signed if Position == Axis else 0.0
-        for Position, Key in enumerate("xyz", 1)
+        Coordinate: Signed if Position == AxisIndex else 0.0
+        for Position, Coordinate in enumerate("xyz", 1)
     }
     Frame = RequireRecord(Fields["f20"])
     assert Frame["f68"] == -Signed
     assert Profile.FieldsValue["pd_ff0"] == Frame
 
 
-# preparation must reproduce both independent Windows runs without publishing an unmeasured file
-@MarkTests.parametrize("Base", ("Front", "Top", "Right"))
+# preparation must reproduce both independent windows runs without publishing an unmeasured file
+@MarkTests.parametrize("Support", ("Front", "Top", "Right"))
 @MarkTests.parametrize(
     "Variant", ("", "Edit", "Flip"), ids=("initial", "edited", "flipped")
 )
 @MarkTests.parametrize("Quick", (False, True), ids=("classic", "quick"))
-def TestOffsetPart(Base: str, Variant: str, Quick: bool) -> None:
-    Label = Base + Variant
+def TestOffsetPart(Support: str, Variant: str, Quick: bool) -> None:
+    Label = Support + Variant
     Document, WrittenAt, Options = ReadOffsetCase(Label, Quick)
     Target = BytesIO()
     Prepared = PrepareOffPart(Document, Target, WrittenAt, Options)
     assert Target.getvalue() == b""
-    Rows = LoadJson(KOffsetReport.read_bytes())["records"]
+    Records = LoadJson(KOffsetReport.read_bytes())["records"]
     (Record,) = (
-        Row
-        for Row in Rows
-        if Row["label"] == Label and Options.values.get(Row["encoder"]) is True
+        Entry
+        for Entry in Records
+        if Entry["label"] == Label and Options.values.get(Entry["encoder"]) is True
     )
     Source = KOffsetInputs / f"{Label}.json"
     assert CalcSha(Source.read_bytes()).hexdigest() == Record["input_sha256"]
@@ -90,9 +95,9 @@ def TestOffsetPart(Base: str, Variant: str, Quick: bool) -> None:
     Driver = Document.parameters[0].value
     Distance = RequireScalar(Driver.value) * (0.001 if Driver.unit == "mm" else 1.0)
     CheckPlaneDrive(Prepared.SystemValue.FeatureValues[-1], Distance, True)
-    CheckOffsetGraph(
+    CheckOffGraph(
         ReadNativeLink(Payload, 0),
-        Base,
+        Support,
         Distance,
-        (Base == "Top") != (Variant == "Flip"),
+        (Support == "Top") != (Variant == "Flip"),
     )

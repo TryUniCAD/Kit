@@ -11,6 +11,12 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.Of
 )
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
+# the distance link uses the saved display base only when reading a saved source
+KOffsetDisplay = SavedBodyRules(
+    (NativeField("Node", "f98", "moDisplayDim_c"),),
+    OffsetLink("f98", "moDisplayDistanceDim_c"),
+)
+
 # offset owners must retain their actual reference and control without admitting unrelated plane constructors
 KSavedPlaneFields = MappingProxyType(
     {
@@ -27,10 +33,7 @@ KSavedPlaneFields = MappingProxyType(
             ),
             NativeField("Base", "moRefPlnData_c.serializePlaneData"),
             NativeField("Embed", "f90", "moFaceRefPlnData_c.OffsetPlaneRef"),
-            *SavedBodyRules(
-                (NativeField("Node", "f98", "moDisplayDim_c"),),
-                OffsetLink("f98", "moDisplayDistanceDim_c"),
-            ),
+            *KOffsetDisplay,
             NativeField("Scalar", "fa0", "i32"),
             NativeField("Scalar", "fa4", "i32"),
             NativeField(
