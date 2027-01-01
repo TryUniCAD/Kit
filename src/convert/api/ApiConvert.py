@@ -40,6 +40,14 @@ def ConvertFile(
         validate=True,
         values=BuildWriteVals(WriteValues, AllowCarrier),
     )
+    if WriteValues is not None:
+        from convert.Commands.Qualified.ConvertMeasured import ConvertMeasured
+
+        Measured = ConvertMeasured(
+            SourceData, TargetData, SourceFormat, DestFormat, ReadOpts, WriteOpts
+        )
+        if Measured is not None:
+            return Measured
     return KConvertEngine.convert(
         SourceData,
         TargetData,

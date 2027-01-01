@@ -1,0 +1,164 @@
+{
+  "scope": "standalone circle owned diameter and body roster",
+  "native_conversion_acceptance": "not_established",
+  "batches": [
+    {
+      "batch": "Run17-part36.json",
+      "author_revision": "3d6f8f40a9668cae963b901f21a0d6f6f3556509",
+      "prior_reader": "a766c01c7a3ec49b86a1db1fd35803bf9fe87bfc",
+      "reader_revision": "72cf717ed1072b08a96cba27252d2955c88664a9",
+      "verifier_revision": "517411b4720bb6e45eca0926dae5682d1db1cba9",
+      "before_sha256": "0a400b360cb7cb19e1059ca0c39a1e593854564d0377443a6d79514fd2ae2fda",
+      "after_sha256": "5d976145d0ab43a89c7ce0ef6bc6a3b92b1ecc5cefb73a740d11fd88df302cc4",
+      "compared_files": 60,
+      "passed_checks": 1020,
+      "repaired": [
+        {
+          "case": "102275c11517d8fb574bbbb64e29a736a15f9263d3f840e2f21aaaac70aa8529",
+          "capture": {
+            "job": "catalogue-capture-batch:5237f73812ee746841375ca17f69f9f281e1b6db717d29e7202d60c041711421",
+            "receipt_sha256": "bcb54ff07d1d5ef875a3d4ce6ec2bc58e06022a68a12929ab86e96fcdae5605d",
+            "result_sha256": "45a76e9196ba6d11c1320673842c1b35a2dbd35a55e63556b0533e1be10b7365",
+            "bundle_sha256": "7d894cdfd5f74b231aa2e8a3b25dafd386f0b166333ecb341bfc6fc49efdfe90"
+          },
+          "measurement_sha256": "fe12caec29ea4cd344c9b09adc004972a2f2fcd8b31a05c23debd91144203f56",
+          "files": [
+            {
+              "file": "P02-solidworks-baseline-a.SLDPRT",
+              "source_sha256": "69aed9be88e6a73a6dcace43f6c3d43957ab677cec63e0ef954fa18eeb00d862",
+              "previous_gaps": [
+                "body_count",
+                "diameter_mm@CircleSketch",
+                "world_curves_mm",
+                "closed_profile",
+                "circle_diameter_binding",
+                "circle_relations"
+              ],
+              "current": {
+                "body_count": 0,
+                "diameter_mm@CircleSketch": 38.085,
+                "closed_profile": true,
+                "circle_diameter_binding": true
+              }
+            },
+            {
+              "file": "P02-solidworks-baseline-b.SLDPRT",
+              "source_sha256": "49b4941f5d2010527b2037808dd9e190a0294a6b06f74447a1d59ef788e4c1f4",
+              "previous_gaps": [
+                "body_count",
+                "diameter_mm@CircleSketch",
+                "world_curves_mm",
+                "closed_profile",
+                "circle_diameter_binding",
+                "circle_relations"
+              ],
+              "current": {
+                "body_count": 0,
+                "diameter_mm@CircleSketch": 38.085,
+                "closed_profile": true,
+                "circle_diameter_binding": true
+              }
+            },
+            {
+              "file": "P02-solidworks-plane-yz.SLDPRT",
+              "source_sha256": "cc3514e0d5e97fa017134a5921c5d271a70f2258643021e257e24c6023a6af91",
+              "previous_gaps": [
+                "body_count",
+                "diameter_mm@CircleSketch",
+                "world_curves_mm",
+                "closed_profile",
+                "circle_diameter_binding",
+                "circle_relations"
+              ],
+              "current": {
+                "body_count": 0,
+                "diameter_mm@CircleSketch": 38.085,
+                "closed_profile": true,
+                "circle_diameter_binding": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "Run29-part48.json",
+      "author_revision": "3d6f8f40a9668cae963b901f21a0d6f6f3556509",
+      "prior_reader": "a766c01c7a3ec49b86a1db1fd35803bf9fe87bfc",
+      "reader_revision": "72cf717ed1072b08a96cba27252d2955c88664a9",
+      "verifier_revision": "517411b4720bb6e45eca0926dae5682d1db1cba9",
+      "before_sha256": "a36e4fe189a67300fd3eee76d0b5a07a4af00b2498b089335f89c50b0949edcb",
+      "after_sha256": "11209783aac378516c26d8f1ba22cbb7d6f855391b601003a7c17b7c6f3ab9a2",
+      "compared_files": 60,
+      "passed_checks": 1020,
+      "repaired": [
+        {
+          "case": "bbb56cb5c6bc299170688b3c26330afeddc37282f692253c3131e78b3457a787",
+          "capture": {
+            "job": "catalogue-capture-batch:5b66920b8ba6e206e5b497df3b431e84e3107bf11473c6d23f06c02b1d0353dc",
+            "receipt_sha256": "68cfe024a1f9e5f0fff1768acaf10ddca2c65f740b2a463afc1e9f3c1249ebf9",
+            "result_sha256": "30d1290cd441f53b409451ac9d8259e9ed1b86e388d824de64c1aabf49a850f2",
+            "bundle_sha256": "85346e01d9701b6d5fba42bba0d3ee02e4892d8fe006a617141c5074c207a4d6"
+          },
+          "measurement_sha256": "1542b0d20624fcd4a9ffb31d70f8d0574480d39eb0d85732220576e03bc9fa4e",
+          "files": [
+            {
+              "file": "P02-solidworks-baseline-a.SLDPRT",
+              "source_sha256": "d584255b30d53daf0346df5c1c55f129b7b04fa16a6dd551bd833b8367c46171",
+              "previous_gaps": [
+                "body_count",
+                "diameter_mm@CircleSketch",
+                "world_curves_mm",
+                "closed_profile",
+                "circle_diameter_binding",
+                "circle_relations"
+              ],
+              "current": {
+                "body_count": 0,
+                "diameter_mm@CircleSketch": 124.395,
+                "closed_profile": true,
+                "circle_diameter_binding": true
+              }
+            },
+            {
+              "file": "P02-solidworks-baseline-b.SLDPRT",
+              "source_sha256": "29e0a989c0bb9dd07b0bfcf34ef0848618e1d8b19ac81529403ea07ae62d44f7",
+              "previous_gaps": [
+                "body_count",
+                "diameter_mm@CircleSketch",
+                "world_curves_mm",
+                "closed_profile",
+                "circle_diameter_binding",
+                "circle_relations"
+              ],
+              "current": {
+                "body_count": 0,
+                "diameter_mm@CircleSketch": 124.395,
+                "closed_profile": true,
+                "circle_diameter_binding": true
+              }
+            },
+            {
+              "file": "P02-solidworks-plane-yz.SLDPRT",
+              "source_sha256": "82c2074bf0409ce088d274cd0dbf15aa02fbe496466426c3e8c1232d77f657d1",
+              "previous_gaps": [
+                "body_count",
+                "diameter_mm@CircleSketch",
+                "world_curves_mm",
+                "closed_profile",
+                "circle_diameter_binding",
+                "circle_relations"
+              ],
+              "current": {
+                "body_count": 0,
+                "diameter_mm@CircleSketch": 124.395,
+                "closed_profile": true,
+                "circle_diameter_binding": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

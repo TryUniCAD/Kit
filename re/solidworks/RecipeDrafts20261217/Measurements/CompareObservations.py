@@ -133,7 +133,8 @@ def main():
     parser.add_argument('--phase', required=True, choices=['saved', 'reopened', 'edited', 'recomputed', 'restored'])
     args = parser.parse_args()
     try:
-        scopes = load(args.definitions)['scopes']
+        catalogue = load(args.definitions)
+        scopes = catalogue['scopes']
         if args.scope not in scopes: raise ValueError(f'unknown scope: {args.scope}')
         definitions = [d for d in scopes[args.scope] if d['phase'] == args.phase]
         if not definitions: raise ValueError(f'no executable definitions for {args.scope} phase {args.phase}')
@@ -152,6 +153,11 @@ def main():
                 if 'cases' in d and (not isinstance(d['cases'], list) or not d['cases'] or any(not isinstance(c, str) or not c for c in d['cases']) or len(set(d['cases'])) != len(d['cases'])):
                     raise ValueError('definition cases must be a non-empty array of case IDs')
             known_cases = {case for d in definitions for case in d.get('cases', [])}
+            if any('cases' not in d for d in definitions):
+                examples = catalogue.get('case_ids', {}).get(args.scope, [])
+                if not isinstance(examples, list) or any(not isinstance(c, str) or not c for c in examples):
+                    raise ValueError('scope case_ids must be an array of case IDs')
+                known_cases.update(examples)
             if record['case_id'] not in known_cases: raise ValueError(f'unknown case_id: {record["case_id"]}')
             definitions = [d for d in definitions if 'cases' not in d or record['case_id'] in d['cases']]
             if not definitions: raise ValueError(f'no executable definitions for case {record["case_id"]}')

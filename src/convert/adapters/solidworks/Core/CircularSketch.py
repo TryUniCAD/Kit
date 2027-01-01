@@ -8,10 +8,13 @@
 
 from collections.abc import Sequence
 from dataclasses import replace as Replace
+from decimal import Context, Decimal, ROUND_HALF_UP, localcontext
 from math import isclose as IsClose
+from re import fullmatch as FullMatch
 
 from convert.adapters.solidworks.Container.ArchiveCheck import RequireArch
 from convert.adapters.solidworks.Container.Format import PART_FORMAT_ID as KPartFormatId
+from convert.adapters.solidworks.Core.LinearDisplay import LinearDisplay
 from convert.adapters.solidworks.Core.OrdinaryRead import KArchiveSupport
 from convert.adapters.solidworks.Resolved.Circular.Part import CircularPart
 from convert.adapters.solidworks.Resolved.Circular.CircleOnly import CircleOnly
@@ -45,6 +48,37 @@ def CircularSource(
     )
 
 
+# rounded keyword text can corroborate an independently owned diameter without replacing it
+def IsDiameterText(
+    Value: Parameter, Metres: float, Display: LinearDisplay | None
+) -> bool:
+    TextValue = Value.attributes.get("source_text")
+    ExactMm = Metres * 1000
+    if (
+        Display is None
+        or Display.UnitName != "mm"
+        or Display.Decimals is None
+        or not 0 <= Display.Decimals <= 12
+        or not 0 < ExactMm < 1e12
+        or Value.attributes.get("dimension_kind") != "diameter"
+        or Value.attributes.get("native_role") != "unresolved"
+        or not isinstance(TextValue, str)
+    ):
+        return False
+    Match = FullMatch(r"<MOD-DIAM>([0-9]{1,12}(?:\.([0-9]{1,12}))?)", TextValue)
+    if (
+        Match is None
+        or len(Match[2] or "") > Display.Decimals
+        or Value.value.value != float(Match[1])
+    ):
+        return False
+    with localcontext(Context(prec=34, rounding=ROUND_HALF_UP)):
+        Millimetres = Decimal(str(ExactMm))
+        return Millimetres.quantize(Decimal(1).scaleb(-Display.Decimals)) == Decimal(
+            Match[1]
+        )
+
+
 # retain stable public parameter ids once their saved owner name and scalar agree
 def BindRoundParam(
     Parameters: tuple[Parameter, ...],
@@ -55,6 +89,8 @@ def BindRoundParam(
     Offset: int,
     Identity: int,
     Record: str,
+    *,
+    Display: LinearDisplay | None = None,
 ) -> Parameter:
     (ParameterValueData,) = tuple(
         Value
@@ -68,7 +104,10 @@ def BindRoundParam(
         and Existing.kind == ValueKind.LENGTH
         and Existing.unit == "mm"
         and type(Existing.value) in (int, float)
-        and IsClose(float(Existing.value), Metres * 1000, rel_tol=0, abs_tol=1e-6),
+        and (
+            IsClose(float(Existing.value), Metres * 1000, rel_tol=0, abs_tol=1e-6)
+            or IsDiameterText(ParameterValueData, Metres, Display)
+        ),
         True,
         "public circular driving parameter agrees with the owned archive scalar",
     )
@@ -76,6 +115,18 @@ def BindRoundParam(
     return Replace(
         ParameterValueData,
         value=NewValue,
+        attributes=(
+            FreezeMapping(
+                {
+                    **ParameterValueData.attributes,
+                    "native_value": Metres,
+                    "native_unit": "m",
+                    "native_role": "driving",
+                }
+            )
+            if Display is not None
+            else ParameterValueData.attributes
+        ),
         provenance=CircularSource(Stream, str(Identity), (Offset, Offset + 8), Record),
     )
 
@@ -104,12 +155,38 @@ def BindRoundPlane(
     )
 
 
+# a missed compatibility profile can only use the marker inside the exact typed circle span
+def BindArcMarker(Neutral: Sketch, Saved: CircleOnly, Stream: str) -> SketchEntity:
+    ArcValue = Saved.Circle
+    StartOffset, EndOffset = ArcValue["span"]
+    (Marker,) = tuple(
+        Value
+        for Value in Neutral.entities
+        if Value.construction
+        and isinstance(Value.geometry, CircleGeometry)
+        and Value.attributes.get("object_index") == ArcValue["native_id"]
+        and Value.provenance is not None
+        and any(
+            SourceSpan.stream == Stream and StartOffset <= SourceSpan.offset < EndOffset
+            for SourceSpan in Value.provenance.spans
+        )
+    )
+    return Replace(Marker, construction=False)
+
+
 # locate the unique retained representation of the typed profile and reconcile its sampled geometry
 def BindCircleEdge(
-    Neutral: Sketch, Saved: CircularPart | CircleOnly, Stream: str
+    Neutral: Sketch,
+    Saved: CircularPart | CircleOnly,
+    Stream: str,
+    DisplayDiameter: float | None = None,
 ) -> SketchEntity:
-    ((EntityId,),) = Neutral.closed_profile_entity_ids
-    (Entity,) = tuple(Value for Value in Neutral.entities if Value.id == EntityId)
+    if not Neutral.closed_profile_entity_ids and isinstance(Saved, CircleOnly):
+        RequireArch(DisplayDiameter is not None, True, "missing circular display owner")
+        Entity = BindArcMarker(Neutral, Saved, Stream)
+    else:
+        ((EntityId,),) = Neutral.closed_profile_entity_ids
+        (Entity,) = tuple(Value for Value in Neutral.entities if Value.id == EntityId)
     ArcValue = Saved.Circle
     Center = Saved.Points[ArcValue["center_slot"]]["xy_m"]
     Geometry = CircleGeometry(
@@ -122,7 +199,15 @@ def BindCircleEdge(
         and not Entity.construction
         and IsClose(Existing.center.x, Geometry.center.x, rel_tol=0, abs_tol=1e-6)
         and IsClose(Existing.center.y, Geometry.center.y, rel_tol=0, abs_tol=1e-6)
-        and IsClose(Existing.radius, Geometry.radius, rel_tol=0, abs_tol=1e-6),
+        and (
+            IsClose(Existing.radius, Geometry.radius, rel_tol=0, abs_tol=1e-6)
+            or (
+                DisplayDiameter is not None
+                and IsClose(
+                    Existing.radius * 2, DisplayDiameter, rel_tol=0, abs_tol=1e-6
+                )
+            )
+        ),
         True,
         "sampled circular profile agrees with its typed member",
     )
@@ -186,7 +271,11 @@ def BindOriginProxy(
 
 # both typed relations are attached together preserving the original diameter id and coincidence operand order
 def BindRoundSketch(
-    Neutral: Sketch, Saved: CircularPart | CircleOnly, ParameterId: str, Stream: str
+    Neutral: Sketch,
+    Saved: CircularPart | CircleOnly,
+    ParameterId: str,
+    Stream: str,
+    DisplayDiameter: float | None = None,
 ) -> Sketch:
     Profile = Saved.Profile
     RequireArch(
@@ -194,7 +283,7 @@ def BindRoundSketch(
         (Profile["name"], Profile["feature_id"]),
         "public circular sketch and its typed owner agree",
     )
-    Circle = BindCircleEdge(Neutral, Saved, Stream)
+    Circle = BindCircleEdge(Neutral, Saved, Stream, DisplayDiameter)
     Origin = BindOriginProxy(Neutral, Saved, Stream)
     RequireArch(
         all(Value.id == Circle.id or Value.construction for Value in Neutral.entities),
@@ -202,14 +291,22 @@ def BindRoundSketch(
         "circular resolved sketch accounts for all public non-construction entities",
     )
     (Diameter,) = Neutral.constraints
+    ReferencesValue = (ConstraintRef(Circle.id),)
+    ClosedProfile = Neutral.closed_profile_entity_ids
     RequireArch(
         (Diameter.kind, Diameter.parameter_id, Diameter.references),
-        ("diameter", ParameterId, (ConstraintRef(Circle.id),)),
+        (
+            ("diameter", ParameterId, ReferencesValue)
+            if ClosedProfile
+            else ("distance", ParameterId, ())
+        ),
         "public diameter relation uses the reached circle and owned parameter",
     )
     DimValue = Saved.Diameter
     Driving = Replace(
         Diameter,
+        kind="diameter",
+        references=ReferencesValue,
         driving=True,
         provenance=CircularSource(
             Stream, str(DimValue["native_id"]), DimValue["span"], "sketch-diameter"
@@ -217,6 +314,11 @@ def BindRoundSketch(
         attributes=FreezeMapping(
             {
                 **Diameter.attributes,
+                **(
+                    {"native_value": DimValue["diameter_m"] * 1000}
+                    if DisplayDiameter is not None
+                    else {}
+                ),
                 "native_dimension_id": DimValue["native_id"],
                 "native_parameter_object": DimValue["parameter_object"],
                 "native_arc_handle": DimValue["arc_handle"],
@@ -255,6 +357,7 @@ def BindRoundSketch(
     return Replace(
         Neutral,
         entities=(Circle, Origin),
+        closed_profile_entity_ids=((Circle.id,),),
         constraints=(Driving, Coincidence),
         parameter_ids=(ParameterId,),
         provenance=CircularSource(

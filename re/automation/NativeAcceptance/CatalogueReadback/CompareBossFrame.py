@@ -65,9 +65,12 @@ def BindBossFrame(document, checks, unresolved):
     index, step = owners[0]
     path = f"/feature_timeline/$tuple/{index}/definition"
     issue = {"path": path, "reason": "direction_frame_operation_require_independent_evidence"}
-    if issue not in unresolved:
+    for finding in unresolved:
+        if finding == issue:
+            finding["reason"] = "extrusion_operation_options_require_independent_evidence"
+            break
+    else:
         return []
-    issue["reason"] = "extrusion_operation_options_require_independent_evidence"
     return [{
         "path": path,
         "feature_id": step["id"],

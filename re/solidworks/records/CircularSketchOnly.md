@@ -47,3 +47,32 @@ histories and archive mutations at typed field locations. They also graft an
 actual P03 solid partition and actual extra P03 history as contradictions.
 These checks are reader evidence; native output and full qualification remain
 separate gates. [Change and regression commands](../../../Documentation/Changes/Research/Readers/SolidWorks/StandaloneCircleSketch.md)
+
+## Rounded keyword projection
+
+The vendor-authored Run35 edit binds diameter at the driving scalar offset
+6803 in `Contents/Config-0-ResolvedFeatures`. The float64 value in metres is
+0.16707999, and its matched circular member has radius 0.083539995 metres.
+The independent saved-file reopen returned the same driving dimension and
+radius on SOLIDWORKS 34.4.1. The source display keyword in
+`swXmlContents/KeyWords` was 167.08 mm. A separate saved baseline reopened
+with diameter 138.5745 mm and displayed 138.57 mm.
+
+The records refute equivalence between the displayed value and the driving
+scalar. The keyword check permits decimals within half the last unit in the saved document precision
+for the independently owned dimension and leaves a tie ambiguous. The physical
+circle still requires matching centre and radius. A uniquely identified
+compatibility marker can be used when its producer begins within the typed
+circle span and the complete resolved grammar proves the sketch owns the
+profile. The marker may carry a compatibility construction flag because the
+rounded keyword prevented the fallback from closing the profile.
+
+A further Run32 held-out pair displayed 135 and 144 mm for native reopen
+values of 134.9988 and 143.9997 mm. Both saved documents specify millimetres
+and two decimal places. The omitted zeros in the text do not widen the
+allowed rounding range.
+
+The [native observations](../../automation/Acceptance/CircleDiameterPrecision)
+bind both original files and the measurements by SHA-256. Their controls were
+retained read-only observations. Separate fresh-control acceptance and the
+unresolved remainder of the document are open.

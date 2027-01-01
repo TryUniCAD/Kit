@@ -14,4 +14,12 @@ def CaptureAxis(TmpPath: FilePath) -> CadDocument:
     assert Document.source.sha256 == (
         "db1390476325f5817e6f80fb4067a3c6df5cc063315604c133ccbeaafdeac357"
     )
+    assert Document.metadata["solidworks.keyword_only_exploded_views"] == {
+        "id": "19",
+        "Name": "",
+        "Type": "Exploded Views",
+    }
+    assert all(
+        Feature.id != "sldprt:feature:19" for Feature in Document.feature_timeline
+    )
     return Document

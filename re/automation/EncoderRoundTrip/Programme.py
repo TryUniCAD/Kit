@@ -104,6 +104,10 @@ def main(argv=None):
             repair_context = {**(repair_context or {}), "tooling": True}
         supplied = {value.partition("=")[0] for value in arguments}
         catalogue_mode = not supplied.intersection({"--source", "--template", "--depth-mm", "--retry-from"})
+        if options.offline and not catalogue_mode:
+            raise ValueError("--offline selects catalogue research and cannot run a native desktop batch")
+        if options.offline and supplied.intersection({"--author-samples", "--native-ready", "--solidworks-host", "--native-config"}):
+            raise ValueError("--offline cannot request native authoring or native hosts")
         if options.capture_priority and not catalogue_mode:
             raise ValueError("capture priority requires catalogue evidence work")
         repair = None
@@ -140,10 +144,6 @@ def main(argv=None):
             result = process(root, catalogue, catalogue_hash, repair, directory, base, lambda: False)
             print(json.dumps(result, sort_keys=True))
             return 0 if result["offline_finished"] else 2
-        if options.offline and not catalogue_mode and not options.programme:
-            raise ValueError("--offline selects catalogue research and cannot run a native desktop batch")
-        if options.offline and supplied.intersection({"--author-samples", "--native-ready", "--solidworks-host", "--native-config"}):
-            raise ValueError("--offline cannot request native authoring or native hosts")
         if options.programme or options.resume or options.pause or options.stop or catalogue_mode:
             if not 1 <= options.chunk_seconds <= 3600:
                 raise ValueError("a programme requires a 1-3600 second chunk target, leaving time for native work to drain")

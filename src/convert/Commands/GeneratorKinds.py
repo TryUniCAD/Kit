@@ -1,3 +1,4 @@
+from interchange.Features.Mirrors.BoundMirror import BoundMirror
 from interchange.Features.Offsets.FaceOffset import FaceOffset
 from interchange.Features.Distance.DistanceCut import DistanceCut
 from interchange.Enums.EnumFeatures import FeatureKind
@@ -22,5 +23,6 @@ KDefinitionKinds: dict[type[object], FeatureKind] = {
     BoundDatum: FeatureKind.KReference,
     BoundScale: FeatureKind.KScale,
     FaceOffset: FeatureKind.KOffset,
+    BoundMirror: FeatureKind.KMirror,
     CombineFeature: FeatureKind.KBoolean,
 }
