@@ -72,6 +72,7 @@ Its mapping keyword is `values`, not `write_values`.
 For [generated SOLIDWORKS parts](../../Changes/Commands/Parts/SolidworksGeneratedPartSdk.md), pass `solidworks_native_measurement` in the writer mapping.
 Measured part export uses a strict design-only read. To export a typed document, open the part with `include_brep=False`.
 Use `EditPartSizes` from `convert.api.EditPartSizes` to change independent drivers of the portable projection.
+Call [`PreviewPart`](../../Changes/Commands/Parts/SolidworksPartEditPreviews.md) from `convert.api.PreviewPart` on that projection for regenerated solids and body measures. Previewing a change leaves native write and measurement requirements intact.
 On a generated Front Plane boss, [`EditBossProfile`](../../Changes/Commands/Parts/SolidworksConicProfiles.md) from `convert.api.EditBossProfile` moves or resizes a circle and selects its radial driving convention, or updates a full ellipse with its signed major axis and semiaxes.
 On a measured, anchored Front Plane rectangle, [`SetDepthLink`](../../Changes/Commands/Parts/SolidworksDepthLink.md) from `convert.api.SetDepthLink` links the boss depth to half the width or retains the current depth as an independent size.
 For a generated block with one edge chamfer, [`SetChamferPair`](../../Changes/Commands/Parts/SolidworksChamferPairs.md) from `convert.api.SetChamferPair` adds or removes the second distance. Pass an explicit boolean to retain or switch the first distance face. Read the updated driver IDs from the returned feature before further edits.
