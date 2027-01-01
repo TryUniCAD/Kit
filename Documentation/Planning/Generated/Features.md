@@ -63,7 +63,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:three-point-center-rectangle | Three point center rectangle | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:parallelogram | Parallelogram | Unmapped — check current claims |
 | SOLIDWORKS | Sketch linear geometry / alpha | sw:family:sketchlines:polygon | Polygon | Unmapped — check current claims |
-| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:circle | Circle | PR373, A08c-CircleDiameterPrecision |
+| SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:circle | Circle | A12c-SharedCircleWriter, PR373, A08c-CircleDiameterPrecision |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:perimeter-circle | Perimeter circle | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:centerpoint-arc | Centerpoint arc | Unmapped — check current claims |
 | SOLIDWORKS | Sketch conics / alpha | sw:family:sketchconics:tangent-arc | Tangent arc | Unmapped — check current claims |
@@ -333,8 +333,8 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:scanto3d-surface-generation | ScanTo3D surface generation | Unmapped — check current claims |
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:featureworks-recognition | FeatureWorks recognition | Unmapped — check current claims |
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:recognition-diagnostics | Recognition diagnostics | Unmapped — check current claims |
-| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-instance | Component instance | B08-NestedMateLinks, B08-AssemblyConfigLinks |
-| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:subassembly | Subassembly | B08-NestedMateLinks, PR236 |
+| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-instance | Component instance | B08-AssemblyOccurrencePaths, B08-NestedMateLinks, B08-AssemblyConfigLinks |
+| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:subassembly | Subassembly | B08-NestedMateSources, B08-NestedMateLinks, PR236 |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:virtual-component | Virtual component | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:flexible-subassembly | Flexible subassembly | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:fixed-component | Fixed component | Unmapped — check current claims |
@@ -343,7 +343,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-transform | Component transform | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:envelope-component | Envelope component | Unmapped — check current claims |
 | SOLIDWORKS | Assembly context and references / assembly | sw:family:assemblyrefs:in-context-feature | In context feature | Unmapped — check current claims |
-| SOLIDWORKS | Assembly context and references / assembly | sw:family:assemblyrefs:external-reference | External reference | Unmapped — check current claims |
+| SOLIDWORKS | Assembly context and references / assembly | sw:family:assemblyrefs:external-reference | External reference | B08-NestedMateSources |
 | SOLIDWORKS | Assembly context and references / assembly | sw:family:assemblyrefs:assembly-layout | Assembly layout | Unmapped — check current claims |
 | SOLIDWORKS | Assembly context and references / assembly | sw:family:assemblyrefs:layout-sketch | Layout sketch | Unmapped — check current claims |
 | SOLIDWORKS | Assembly context and references / assembly | sw:family:assemblyrefs:smart-component | Smart component | Unmapped — check current claims |

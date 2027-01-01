@@ -20,11 +20,11 @@ Field order, widths and class versions come from static analysis of the installe
 
 This revision was compared with base `218701b09e` on 797 retained saves of 167 feature recipes:
 
-| Measure | Base | This change |
-| --- | ---: | ---: |
-| Saves whose typed walk completes | 226 | 270 |
-| Saves that completed before and now stop | | 0 |
-| Saves whose public document changed | | 0 |
+| Measure                                  | Base | This change |
+| ---------------------------------------- | ---: | ----------: |
+| Saves whose typed walk completes         |  226 |         270 |
+| Saves that completed before and now stop |      |           0 |
+| Saves whose public document changed      |      |           0 |
 
 The 44 added saves cover straight, centerpoint and arc slots, arc length dimensions, polygons and one circular pattern.
 
@@ -32,7 +32,7 @@ The 44 added saves cover straight, centerpoint and arc slots, arc length dimensi
 
 All 797 saves are exposed training evidence. This is not held-out validation, native acceptance or writer support. A completed walk means that every byte of the stream has an owner. It does not mean that the feature is available in the public document, which is unchanged.
 
-Native values were not compared for the other nine slot saves, including all six arc slots. Those saves only show that the walk completes. The order of the two caps does not identify the start of the axis. See [the slot gotcha](../../../../Gotchas/Solidworks/Archive/SlotCapOrder.md).
+Native values were not compared for the other nine slot saves, including all six arc slots. Those saves only show that the walk completes. The order of the two caps does not identify the start of the axis. See [the slot gotcha](../../../../Gotchas/Solidworks/Archive/Sketches/SlotCapOrder.md).
 
 The evidence does not cover:
 
@@ -41,4 +41,4 @@ The evidence does not cover:
 - open patterns, patterns with several seeds, or linear patterns, which are still refused
 - the integer parameter override branch
 
-The meaning of `quadrant`, `patt_head_pos`, `xscale`, `yscale`, `multiplier` and `auto_points` rests on the loader alone. Altering them was not detected by any native comparison. See [the pattern record gotcha](../../../../Gotchas/Solidworks/Archive/PolygonsUseCircularPatterns.md).
+The meaning of `quadrant`, `patt_head_pos`, `xscale`, `yscale`, `multiplier` and `auto_points` rests on the loader alone. Altering them was not detected by any native comparison. See [the pattern record gotcha](../../../../Gotchas/Solidworks/Archive/Sketches/PolygonsUseCircularPatterns.md).

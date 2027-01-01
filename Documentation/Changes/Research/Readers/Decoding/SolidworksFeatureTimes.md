@@ -1,7 +1,7 @@
 # Verify SOLIDWORKS feature timestamps
 
 The [timeline classifier](../../../../../re/solidworks/records/DefaultTimeline2026/classify.py) identifies the high and low words in the SOLIDWORKS feature archive.
-Each word uses little-endian byte order. The [archive writes the high word first](../../../../Gotchas/Solidworks/Archive/FeatureTimestampWordOrder.md).
+Each word uses little-endian byte order. The [archive writes the high word first](../../../../Gotchas/Solidworks/Archive/Timestamps/FeatureTimestampWordOrder.md).
 The classifier retains the existing JSON tags and filesystem time limits.
 
 Use Python 3.14 and a checkout with the [discovery capture revision](https://github.com/TryUniCAD/Kit/commit/466dcb172dfa3803463e07ccde963ba01671d200).

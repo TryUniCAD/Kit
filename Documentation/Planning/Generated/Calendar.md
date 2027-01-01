@@ -5,6 +5,8 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  B08-NestedMateSources :B08-NestedMateSources, 2027-01-01, 2027-01-01
+  B08-AssemblyOccurrencePaths :B08-AssemblyOccurrencePaths, 2027-01-01, 2027-01-01
   B08-NestedMateLinks :B08-NestedMateLinks, 2027-01-01, 2027-01-01
   B08-AssemblyConfigLinks :B08-AssemblyConfigLinks, 2027-01-01, 2027-01-01
   B04-SW2026-SKETCH-ORIGIN :B04-SW2026-SKETCH-ORIGIN, 2027-01-01, 2027-01-01
