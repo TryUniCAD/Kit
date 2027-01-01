@@ -678,7 +678,8 @@ def PartBrepData(
             ) or (
                 len(Model.operations) == 2
                 and any(
-                    Operation.kind == "chamfer" and Operation.Picks is not None
+                    (Operation.kind == "chamfer" and Operation.Picks is not None)
+                    or (Operation.kind == "shell" and Operation.Cap is not None)
                     for Operation in Model.operations
                 )
             )

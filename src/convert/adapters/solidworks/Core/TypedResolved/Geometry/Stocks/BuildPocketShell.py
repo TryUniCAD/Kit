@@ -4,15 +4,20 @@ from convert.Geometry.Revolve.SweepModel import BuildSweepModel
 from interchange.brep.Topology.BrepModel import BrepModel
 
 
-# the inlet becomes an inner loop on the stock cap and the remaining cylindrical faces become inward cavity walls
+# only shared openings become inner loops on stock caps while all other tool faces bound the cavity
 def MakePocketShell(
     StockValue: BrepModel,
     ToolValue: BrepModel,
     BodyId: str,
     PrefixValue: str,
+    *,
+    UpperOnly: bool = False,
 ) -> BrepModel:
-    CapFaces = ToolValue.faces[0], ToolValue.faces[-1]
-    Entrances = {IndexValue: CapFaces[IndexValue] for IndexValue in (0, 1)}
+    Entrances = (
+        {1: ToolValue.faces[1]}
+        if UpperOnly
+        else {0: ToolValue.faces[0], 1: ToolValue.faces[-1]}
+    )
     RimLoops = {
         LoopId for FaceValue in Entrances.values() for LoopId in FaceValue.loop_ids
     }

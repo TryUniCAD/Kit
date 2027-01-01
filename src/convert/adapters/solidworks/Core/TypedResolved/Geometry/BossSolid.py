@@ -4,6 +4,9 @@ from convert.adapters.solidworks.Archive.Construction.Chamfers.ChmfPlan import C
 from convert.adapters.solidworks.Archive.Construction.Part.Equations.SizedPlan import (
     SizedPlan,
 )
+from convert.adapters.solidworks.Archive.Construction.Shells.OpenShellPlan import (
+    OpenShellPlan,
+)
 from convert.adapters.solidworks.Container.Container import (
     SldprtArchive,
     SldprtFormatError,
@@ -19,6 +22,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.Conics.BuildConic i
     BuildConic,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ProveBoss import ProveBoss
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.ShellSolid import (
+    ShellSolid,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.Stocks.StockSolids import (
     StockSolids,
 )
@@ -44,6 +50,8 @@ def BossSolid(
             Model, Summary, Centre, MassValue = SweepSolid(PlanValue, BodyValue.id)
         elif isinstance(PlanValue, (SizedPlan, ChmfPlan)):
             Model, Summary, Centre = BuildBlock(PlanValue, BodyValue.id)
+        elif isinstance(PlanValue, OpenShellPlan):
+            Model, Summary, Centre = ShellSolid(PlanValue, BodyValue.id)
         else:
             Model, Summary, Centre = BuildConic(Design)
         if Model.validate(frozenset((BodyValue.id,))):

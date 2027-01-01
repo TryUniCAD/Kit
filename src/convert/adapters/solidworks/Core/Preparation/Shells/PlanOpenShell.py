@@ -66,6 +66,8 @@ def PlanOpenShell(DocumentValue: CadDocument) -> OpenShellPlan:
         ),
     )
     Stock = ProjectBlind(StockDoc, ReadRectSketch)
+    if Stock.IsReversed:
+        raise ValueError("open shell requires a forward stock with an upper end cap")
     if Stock.PlaneName != "Front Plane" or Stock.ConfigName != "Default":
         raise ValueError("open shell stock requires Front Plane and Default")
     FeatureName, ThicknessM = ReadShellStep(ShellValue, StockValue, ShellDriver)
