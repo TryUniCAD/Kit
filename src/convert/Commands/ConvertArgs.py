@@ -40,5 +40,5 @@ def AddConvertMut(Parser: ArgumentParser) -> None:
         "--json",
         dest="JsonOutput",
         action="store_true",
-        help="Print the conversion report as JSON",
+        help="Print the report as JSON. The destination still receives the model",
     )
