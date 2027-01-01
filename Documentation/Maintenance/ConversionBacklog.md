@@ -127,6 +127,14 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-GeneratedCutSolids
+
+Status is active. [Task 365454490](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365454490) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-stock-solids-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#995](https://github.com/TryUniCAD/Kit/pull/995) at `c9c853d621c271e547a77e107974c59316eec548`.
+Match every ordered stream from the shared constructor. Keep the two body identities, selection and through-all termination. Check analytic geometry for an enclosed hole and one-side notches. Verify measured typed writes, refusals, CI, review and candidate execution.
+Integrate geometric construction from [#249](https://github.com/TryUniCAD/Kit/pull/249) with [#975](https://github.com/TryUniCAD/Kit/pull/975) and [#976](https://github.com/TryUniCAD/Kit/pull/976). The original writer and [#476](https://github.com/TryUniCAD/Kit/pull/476) and [#477](https://github.com/TryUniCAD/Kit/pull/477) control campaign remain separate.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+
 ### B08-GeneratedSweepSolid
 
 Status is checking. [Task 365444672](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365444672) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
