@@ -119,3 +119,9 @@ Delivery: [PR #1005](https://github.com/TryUniCAD/Kit/pull/1005), opening code h
 `0445983f6a6b8ddefdbe07147bc8aa94987a8890`. Static checks and source-bound
 benchmarks are recorded above; process CI, configured review and native project
 readback remain pending. No merge is authorized.
+
+The bounded CI repair retains all real planning inputs while constructing a compact,
+rebuilt fixture base and candidate for the existing reviewer budget process test.
+The 200 KB source and 900 KB context limits, complete-source assertions and
+oversized rejection remain unchanged. The live formatted planning file is no
+longer assumed to fit the fixture boundary.
