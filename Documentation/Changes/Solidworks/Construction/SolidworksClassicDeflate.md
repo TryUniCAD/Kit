@@ -39,3 +39,27 @@ The outer archive uses [raw DEFLATE](https://www.rfc-editor.org/rfc/rfc1951.html
 The [existing request inventory](../../../../re/solidworks/measurements/2026/PartWriterRequests.json) distinguishes stock and alternate compressor hashes. The [SDK integration driver](../../../../re/tooling/sw2026/CheckPartSdk.py) accepts `--classic` after the family name. The complete candidate suite exercises both modes and requires all 11 previously measured archives on the classic route, including the near-to-wide sweep edit. The other 17 examples must stay unpublished. The [offline conversion driver](../../../../re/tooling/sw2026/CheckPartConversion.py) now explicitly uses classic compression and reports the host compressor separately. Container coverage includes a multi-block archive, an empty stream and repeat default writes.
 
 These are coverage requirements. No local test run, new native session or additional measured file is claimed. Shared candidate and fresh native acceptance remain outstanding.
+
+## Windows SDK publication on 2027-01-01
+
+Revision [68b883291595](https://github.com/TryUniCAD/Kit/commit/68b88329159550d83f6267e2475d5f4d813b8695) includes the [SDK through-cut change](https://github.com/TryUniCAD/Kit/commit/eeed1f80637054be59454adb6446e57cd1ce2485). On the primary Windows 11 guest, CPython 3.14.6 reported `1.3.1.zlib-ng`. The user-facing SDK publication used `solidworks_classic_deflate=True`.
+
+Two [earlier generated sources](../../../../re/solidworks/DecodedPromotion20261127/ColdCliParity/) were converted to Kit JSON with `convert`. The other 11 publications started with independently authored models from the [family inputs](../../../../tests/Convert/Solidworks/) used by the [conversion record](../../../../re/solidworks/records/PartConversion2026.md). The public writer generated those inputs with their existing measured locators and creation times. The public converter wrote each editable projection and the SDK loaded the JSON for native publication. For the wide sweep, `EditPartSizes` changed the near sweep's diameter and radius to 11.426 and 41.297 mm, preserving the density of 1031.7. The edited model produced the exact wide archive. The cut kept two bodies and its through-all termination.
+
+All 13 published SHA-256 values matched the respective original generated archive and passed the writer's existing [measurement gate](../../../../re/solidworks/measurements/2026/). The earlier [dc95e39219cf](https://github.com/TryUniCAD/Kit/commit/dc95e39219cf2719df06c3ba1beaba883286cbae) publication stopped on the cut at the [JSON history guard](../../../Gotchas/Conversion/Solidworks/MeasuredThroughCutJson.md). The file hashes below are the final publication. No new SOLIDWORKS session, queue result or acceptance of any other output is implied.
+
+| Design | Bodies | Bytes | Native SHA-256 |
+| --- | ---: | ---: | --- |
+| Skew | 1 | 8094 | `3ea9168896f2ee4d3a7af9fcc7a83d6393aa3f2edcbbf3497f8126c99cffd4f2` |
+| Step | 1 | 8180 | `ea4a082cf2a8374147728733ff499b24c546ff056b6c57bc6ec60dac0eaaad47` |
+| CircleRadius | 1 | 8403 | `fac76de7a6724c18f09bd1f8a15f1a870750d716b7968cac28da2eb1565b69eb` |
+| CircleDiameter | 1 | 8421 | `62a07340be437efe6464cf7e0599ffa5e1f9d208b6c8976311bfb0fe15d54b64` |
+| EllipseFrontA | 1 | 8120 | `d50a60ef25042579d835586d5f3a777e84c76fd395100e8a8964bb304619e581` |
+| EllipseFrontB | 1 | 8119 | `fe458bf78236bd9c3504b56e316e4b3d76e51fd095f793116c59bea9405ff996` |
+| EquationDepth | 1 | 9157 | `5783b3944d76563ae8143b8789a923f1b07fb4eb94f4b59fef50b6b80ac696b6` |
+| DrivingDepth | 1 | 8715 | `e1f2f33d2d4ab0d7c9b78096d1ece145a0d015444c2ad99fbac451ad56dbde56` |
+| TwoStocks | 2 | 8574 | `6eca4bed5c698744cb3f33f39b1f15aebb69bedfef658060ef7c1d3a8603a508` |
+| EqualDistanceEdge | 1 | 8990 | `3d550644a3c0730f3204794d923e7351a6d82c95782d4d6570ce55cf0d8ccded` |
+| UnequalDistanceEdge | 1 | 9174 | `e4fdfc9bf94e51fa2d6f0e2fd69e533539ce85f71f1a6283b119648fc7e696bb` |
+| SweepArcNear | 1 | 10528 | `fd2aefd501b6d3eccf6db1ca3ff927bb50eead360ba29ccc42d2e80a2e96b3ed` |
+| SweepArcWide | 1 | 10526 | `e5c7565141dac97b7a7c331a9c7317a3a1bfdfc217915319ec91af18e4f8b9da` |
