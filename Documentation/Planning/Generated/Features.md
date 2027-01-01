@@ -4,7 +4,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 
 | Format | Family / wave | Scope ID | Feature | Linked tasks |
 | --- | --- | --- | --- | --- |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | B08-GeneratedPartSdk, A12-PartObservationEvidence, B10-GeneratedPartJson, B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | A12-ClassicDeflate, B08-GeneratedPartSdk, A12-PartObservationEvidence, B10-GeneratedPartJson, B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:assembly-document | Assembly document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | Unmapped — check current claims |
@@ -153,7 +153,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:cut-sweep | Cut sweep | Unmapped — check current claims |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:surface-sweep | Surface sweep | Unmapped — check current claims |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:solid-profile-sweep | Solid profile sweep | Unmapped — check current claims |
-| SOLIDWORKS | Sweep family / solid | sw:family:sweep:circular-profile-sweep | Circular profile sweep | B08-GeneratedPartSdk, A12d-SharedPartFeatures |
+| SOLIDWORKS | Sweep family / solid | sw:family:sweep:circular-profile-sweep | Circular profile sweep | A12-ClassicDeflate, B08-GeneratedPartSdk, A12d-SharedPartFeatures |
 | SOLIDWORKS | Sweep family / solid | sw:family:sweep:thin-sweep | Thin sweep | Unmapped — check current claims |
 | SOLIDWORKS | Loft family / surface | sw:family:loft:boss-base-loft | Boss base loft | Unmapped — check current claims |
 | SOLIDWORKS | Loft family / surface | sw:family:loft:cut-loft | Cut loft | Unmapped — check current claims |

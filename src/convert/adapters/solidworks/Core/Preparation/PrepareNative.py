@@ -2,6 +2,10 @@ from pathlib import Path as FilePath, PureWindowsPath
 
 from convert.adapters.base.ContractTypes import KTargetType
 from convert.adapters.base.WriteOptions import WriteOptions
+from convert.adapters.solidworks.Container.Classic.PartCompression import (
+    KClassicMode,
+    KClassicOption,
+)
 from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import (
     PartCandidate,
 )
@@ -42,13 +46,17 @@ def PrepareNative(
             )
         InputValue = ColdReadInput(DocumentValue, PureWindowsPath(FinalValue).stem)
     PlanValue = PlanNative(InputValue)
-    Candidate = RunPartPrep(
-        InputValue,
-        TargetValue,
-        PlanValue,
-        MakePartRecipe(ReadPartLabels(PlanValue), WrittenAt),
-        SettingsValue,
-    )
+    Previous = KClassicMode.set(SettingsValue.values.get(KClassicOption) is True)
+    try:
+        Candidate = RunPartPrep(
+            InputValue,
+            TargetValue,
+            PlanValue,
+            MakePartRecipe(ReadPartLabels(PlanValue), WrittenAt),
+            SettingsValue,
+        )
+    finally:
+        KClassicMode.reset(Previous)
     if IsReadback:
         CheckColdRead(DocumentValue, Candidate.BytesValue)
     return Candidate

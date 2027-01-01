@@ -42,6 +42,7 @@ def CheckMetadata() -> None:
     assert ProjectData["license-files"] == [
         "LICENSE",
         "src/convert/adapters/solidworks/Container/OpenSwxLicense.md",
+        "src/convert/adapters/solidworks/Container/Classic/ZlibLicense.md",
     ]
     assert {"Odin Glynn-Martin", "Stephen Harcourt"} <= {
         AuthorData["name"] for AuthorData in ProjectData["authors"]

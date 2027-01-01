@@ -231,6 +231,26 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:document:part-document",
+      "TaskId": "A12-ClassicDeflate",
+      "Boundary": "Optional deterministic compression of generated part archives. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sweep:circular-profile-sweep",
+      "TaskId": "A12-ClassicDeflate",
+      "Boundary": "Classic compression of nested sweep partitions. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
       "TaskId": "B08-GeneratedPartSdk",
       "Boundary": "Generated family SDK conversion and typed writes. No new native evidence.",
       "Stages": {

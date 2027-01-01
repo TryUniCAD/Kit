@@ -24,7 +24,11 @@ def TestSizedCli(TmpPath: FilePath) -> None:
     )
     _ = Receipt.write_text(
         DumpJson(
-            {"written_at": 1795164000, "receipt": LoadJson(Evidence.read_bytes())}
+            {
+                "written_at": 1795164000,
+                "receipt": LoadJson(Evidence.read_bytes()),
+                "solidworks_classic_deflate": True,
+            }
         ),
         encoding="utf-8",
     )
@@ -32,7 +36,12 @@ def TestSizedCli(TmpPath: FilePath) -> None:
         MakeEqDoc(*CaseValue),
         BytesIO(),
         1795164000,
-        WriteOptions(values={"final_destination": rf"C:\KitSdkCandidates\{FileName}"}),
+        WriteOptions(
+            values={
+                "final_destination": rf"C:\KitSdkCandidates\{FileName}",
+                "solidworks_classic_deflate": True,
+            }
+        ),
     ).BytesValue
     Source, Model = TmpPath / "Source.SLDPRT", TmpPath / "Model.json"
     _ = Source.write_bytes(Payload)

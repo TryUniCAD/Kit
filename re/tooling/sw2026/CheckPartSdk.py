@@ -73,7 +73,7 @@ def check_edits(family, model, values):
     return len(sizes)
 
 
-def check_family(family):
+def check_family(family, classic):
     receipt = json.loads((MEASURED / RECEIPTS[family]).read_bytes())
     requests = json.loads((MEASURED / "PartWriterRequests.json").read_bytes())["generated_files"]
     pins = {row["slot"]: {item["sha256"]: item["compressor"] for item in row["files"]}
@@ -81,16 +81,17 @@ def check_family(family):
     cases = family_cases(family)
     models, results = [], []
     for slot, (document, locator, epoch) in enumerate(cases):
-        values = values_for(receipt, epoch, locator)
-        payload = generate(document, locator, epoch)
+        values = values_for(receipt, epoch, locator, classic)
+        payload = generate(document, locator, epoch, classic)
         digest = sha256(payload).hexdigest()
         pending = pins[slot].get(digest)
         cold = open_document(payload, source_format=FORMAT, include_brep=False, strict=True)
-        converted = transfer(payload, JSON, {OPTION: values[OPTION]}, not pending)
-        written = transfer(cold, JSON, {OPTION: values[OPTION]}, not pending)
+        options = {OPTION: values[OPTION], "solidworks_classic_deflate": classic}
+        converted = transfer(payload, JSON, options, not pending)
+        written = transfer(cold, JSON, options, not pending)
         demand(converted == written, "SDK projections disagree")
         if pending:
-            demand(("zlib-ng" in pending) == ("zlib-ng" in ZLIB_RUNTIME_VERSION), "unexpected compressor")
+            demand(("zlib-ng" in pending) == (not classic and "zlib-ng" in ZLIB_RUNTIME_VERSION), "unexpected compressor")
             model = ProjectPartJson(cold, locator, epoch)
         else:
             demand(not any(word.encode() in converted for word in HIDDEN), "retained state in JSON")
@@ -100,7 +101,7 @@ def check_family(family):
         results.append({"sha256": digest, "pending_compressor": pending,
                         "edits": check_edits(family, model, values)})
         models.append((model, payload, values))
-    report = {"family": family, "cases": results}
+    report = {"family": family, "cases": results, "classic": classic}
     if family == "sweep":
         source = models[0][0]
         target, payload, values = models[1]
@@ -116,4 +117,4 @@ def check_family(family):
 
 if __name__ == "__main__":
     sys.addaudithook(guard)
-    print(json.dumps(check_family(sys.argv[1]), indent=2))
+    print(json.dumps(check_family(sys.argv[1], "--classic" in sys.argv[2:]), indent=2))

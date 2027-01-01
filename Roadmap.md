@@ -42,6 +42,7 @@ See [format selection](Documentation/Tasks/SelectFormat.md) and the [Fusion publ
 The [measured SOLIDWORKS part requirements](Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md) define the writer's supported geometry and measurement gate.
 [Measured Kit JSON interchange](Documentation/Changes/Commands/Parts/SolidworksMeasuredJson.md) uses that gate for eligible Kit-generated sources and native destinations. Broader vendor-authored part and assembly interchange remains open.
 The [generated part SDK](Documentation/Changes/Commands/Parts/SolidworksGeneratedPartSdk.md) applies the same gate to file and typed conversions with edits to independent driving dimensions. This adds no native measurements.
+The [classic compression option](Documentation/Changes/Solidworks/Construction/SolidworksClassicDeflate.md) targets byte reproducibility across Python runtimes while retaining the exact measurement requirement.
 
 [PR #397](https://github.com/TryUniCAD/Kit/pull/397) adds bounded reversed cold-part reading and generative candidate preparation.
 Its exact native publication gate remains enforced; new reversed native acceptance is unavailable while the CAD API is down.

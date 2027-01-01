@@ -4,6 +4,7 @@ from pathlib import PureWindowsPath
 from typing import cast as CastValue
 
 from convert.adapters.base.WriteOptions import WriteOptions
+from convert.adapters.solidworks.Container.Classic.PartCompression import KClassicOption
 from convert.adapters.registry.CheckWriteInput import CheckWriteInput
 from convert.adapters.solidworks.Core.Preparation.RequirePartPath import RequirePartPath
 from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasInput import (
@@ -46,13 +47,14 @@ def RestorePart(
     if ToJson(Settled, IndentSize=None) != ToJson(Document, IndentSize=None):
         raise ValueError("Measured part JSON has a stale derived dimension")
     Baseline = SetPartSizes(Document, CastValue(Mapping[str, float], Recorded))
-    Original = RebuildPart(Baseline, Locator, Epoch)
+    UseClassic = Values.get(KClassicOption) is True
+    Original = RebuildPart(Baseline, Locator, Epoch, UseClassic)
     Expected = ProjectPartJson(Original, Locator, Epoch)
     if ToJson(Baseline, IndentSize=None) != ToJson(Expected, IndentSize=None):
         raise ValueError("Measured part JSON differs from its regenerated source")
     if Sizes == Recorded:
         return Original
-    Edited = RebuildPart(Document, FinalPath, WrittenAt)
+    Edited = RebuildPart(Document, FinalPath, WrittenAt, UseClassic)
     Changed = ProjectPartJson(Edited, FinalPath, WrittenAt)
     Expected = ReplaceValue(
         Document,

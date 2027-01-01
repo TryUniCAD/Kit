@@ -28,6 +28,8 @@ Here `source_path` is a generated part and `json_path` is a separate Kit JSON de
 
 The measured export uses a strict [design-only read](../../../Gotchas/Solidworks/Archive/GeneratedCirclesNeedDesignOnlyReads.md). For typed export, call `open_document(source_path, include_brep=False)` before `write_document`. The registered part writer must reproduce the source exactly before Kit removes native state. The exported JSON retains the editable model and its original dimensions, locator, epoch and digest. JSON usability describes the interchange file only.
 
+When a receipt covers stock zlib bytes on a different runtime, see [classic compression](../../Solidworks/Construction/SolidworksClassicDeflate.md). Select the same mode for export and restore.
+
 ## Change a driver
 
 Select IDs from `model.parameters` where `expression is None`. Use the existing units. For a generated quarter-arc sweep, the sketch drivers are section diameter and path radius in millimetres. This edit leaves the density unchanged.

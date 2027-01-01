@@ -10,6 +10,7 @@ from tests.Convert.Solidworks.PlainWriting.MeasurePlainDoc import KMeasureRoot
 
 
 # each family exercises both public routes with measured outputs and independently pinned pending files
+@MarkTests.parametrize("UseClassic", (False, True))
 @MarkTests.parametrize(
     ("Family", "Total", "Measured", "Edits"),
     (
@@ -22,13 +23,16 @@ from tests.Convert.Solidworks.PlainWriting.MeasurePlainDoc import KMeasureRoot
         ("shell", 5, 0, 10),
     ),
 )
-def TestFamilySdk(Family: str, Total: int, Measured: int, Edits: int) -> None:
+def TestFamilySdk(
+    Family: str, Total: int, Measured: int, Edits: int, UseClassic: bool
+) -> None:
     Outcome = RunProcess(
         (
             PythonExec,
             "-B",
             str(KMeasureRoot / "re/tooling/sw2026/CheckPartSdk.py"),
             Family,
+            *(("--classic",) if UseClassic else ()),
         ),
         capture_output=True,
         encoding="utf-8",
@@ -40,7 +44,8 @@ def TestFamilySdk(Family: str, Total: int, Measured: int, Edits: int) -> None:
     Cases = CastValue(list[dict[str, object]], Report["cases"])
     assert Report["family"] == Family and len(Cases) == Total
     assert sum(CastValue(int, Entry["edits"]) for Entry in Cases) == Edits
-    Alternate = "zlib-ng" in DeflateRuntime
+    assert Report["classic"] is UseClassic
+    Alternate = not UseClassic and "zlib-ng" in DeflateRuntime
     assert [Entry["pending_compressor"] is None for Entry in Cases] == [
         Index < Measured and not Alternate for Index in range(Total)
     ]

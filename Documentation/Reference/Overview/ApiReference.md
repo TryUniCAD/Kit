@@ -73,6 +73,7 @@ For [generated SOLIDWORKS parts](../../Changes/Commands/Parts/SolidworksGenerate
 Measured part export uses a strict design-only read. To export a typed document, open the part with `include_brep=False`.
 Use `EditPartSizes` from `convert.api.EditPartSizes` to change independent drivers of the portable projection.
 Native output requires exact evidence for the requested result even after a valid edit.
+Set [`solidworks_classic_deflate`](../../Changes/Solidworks/Construction/SolidworksClassicDeflate.md) to `True` alongside the measurement to request classic compression of both outer and nested streams.
 
 ## Results
 

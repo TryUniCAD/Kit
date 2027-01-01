@@ -309,10 +309,12 @@ def EncodeBrepModel(
 
 # this declaration exists because focused behavior needs one stable owner
 def EncodePartData(DataValue: bytes | bytearray) -> bytes:
+    from convert.adapters.solidworks.Container.Classic.PartCompression import PackStream
+
     PayloadData = bytes(DataValue)
     if not PayloadData.startswith(b"PS\x00\x00"):
         raise ParaWriteError("Parasolid partition data must start with PS\\0\\0")
-    ZipValue = ZlibLib.compress(PayloadData, level=1)
+    ZipValue = PackStream(PayloadData, IsWrapped=True)
     if len(PayloadData) > 4294967295 or len(ZipValue) + 32 > 4294967295:
         raise ParaWriteError("Parasolid partition data is too large")
     return b"".join(

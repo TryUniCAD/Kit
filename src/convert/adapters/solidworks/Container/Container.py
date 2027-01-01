@@ -4,6 +4,7 @@ from pathlib import Path as FilePath
 import struct as Struct
 from typing import Iterable, Mapping, cast as CastValue
 import zlib as ZlibValue
+from convert.adapters.solidworks.Container.Classic.PartCompression import PackStream
 from convert.adapters.solidworks.Container.Format import (
     CONTENT_TYPES_STREAM as ContentTypesStream,
     CONTAINER_VERSIONS as ContainerVersions,
@@ -428,8 +429,7 @@ def EncodeRecord(
 ) -> tuple[bytes, int, int]:
     if len(DataValue) > KMaxUncompressedStream:
         raise ValueError("SLDPRT stream is too large")
-    Compressor = ZlibValue.compressobj(level=1, wbits=-15)
-    Compressed = Compressor.compress(DataValue) + Compressor.flush()
+    Compressed = PackStream(DataValue, IsWrapped=False)
     EncodedBytes = EncodedName(NameValue, FormatVersion)
     CrcThreeTwoValue = ZlibValue.crc32(DataValue) & 4294967295
     Record = b"".join(
