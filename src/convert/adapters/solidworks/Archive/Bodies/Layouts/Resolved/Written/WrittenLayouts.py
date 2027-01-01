@@ -32,6 +32,7 @@ KWrittenFeatures = (
     "moEndFaceSurfIdRep_c",
     "moExtObject_c",
     "moFaceRef_c",
+    "moFaceRefPlnData_c",
     "moFR_c",
     "moFilletSurfIdRep_c",
     "moFromSktEntSurfIdRep_c",

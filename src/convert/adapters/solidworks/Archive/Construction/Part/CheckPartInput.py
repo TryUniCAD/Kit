@@ -19,6 +19,8 @@ def CheckPartInput(
     InputValue: PartBuildInput,
     PlanValue: PartLabels,
     AdditionalNames: tuple[str, ...] = (),
+    *,
+    OriginAxis: str = "z",
 ) -> None:
     if type(InputValue) is not PartBuildInput:
         raise TypeError(
@@ -33,7 +35,8 @@ def CheckPartInput(
             "first complete blind part requires matching document units and effective iso standard one"
         )
     if (
-        InputValue.SystemValue.OriginAxis != "z"
+        InputValue.SystemValue.OriginAxis != OriginAxis
+        or OriginAxis not in ("x", "y", "z")
         or dict(InputValue.SystemValue.PlaneNames).get(PlanValue.AxisValue)
         != PlanValue.PlaneName
     ):

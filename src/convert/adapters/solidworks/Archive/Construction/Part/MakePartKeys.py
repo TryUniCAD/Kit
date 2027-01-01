@@ -10,6 +10,12 @@ from convert.adapters.solidworks.Archive.Construction.Metadata.KeywordFeature im
 from convert.adapters.solidworks.Archive.Construction.Metadata.MakeKeywords import (
     MakeKeywords,
 )
+from convert.adapters.solidworks.Archive.Construction.OffsetPlane.OffsetGraph import (
+    OffsetGraph,
+)
+from convert.adapters.solidworks.Archive.Construction.SketchDimensions.MakeSketchKeys import (
+    MakeSketchKeys,
+)
 from convert.adapters.solidworks.Archive.Construction.Part.Neutral.PartPlan import (
     KPartPlan,
 )
@@ -34,6 +40,8 @@ def MakePartKeys(
     PlanValue: KPartPlan,
     SketchDims: tuple[KeywordDim, ...] = (),
     AdditionalRows: tuple[KeywordFeature, ...] = (),
+    *,
+    OffsetValue: OffsetGraph | None = None,
 ) -> bytes:
     ConfigValues = tuple(
         KeywordConfig(
@@ -56,11 +64,17 @@ def MakePartKeys(
             if TagValue == "Extrusion"
             else SketchDims if TagValue == "Sketch" else ()
         )
+        NativeClass = NodeValue.ClassValue.NameValue
+        if OffsetValue is not None and NodeValue is OffsetValue.FeatureValue:
+            NativeClass = "PLANE"
+            Dimensions = MakeSketchKeys(
+                (OffsetValue.DistanceValue,), InputValue.DocumentUnits.LengthUnit
+            )
         RowsValue.append(
             KeywordFeature(
                 FieldInt(NodeValue.FieldsValue, "f08"),
                 ReadNodeName(NodeValue),
-                NodeValue.ClassValue.NameValue,
+                NativeClass,
                 TagValue,
                 Dimensions,
                 (),

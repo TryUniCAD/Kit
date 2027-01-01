@@ -1,6 +1,12 @@
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedAnchor import (
     KAnchorContext,
 )
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedBodyRules import (
+    SavedBodyRules,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.OffsetLink import (
+    OffsetLink,
+)
 from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
 
 # plane wrappers need their own target boundary without widening saved sketch anchor admission
@@ -18,11 +24,9 @@ KPlaneRefHead = (
         BodyValue=(NativeField("Fail", "unsupported plane pattern reference"),),
         ModeValue="Context",
     ),
-    NativeField("Node", "f58", "moCompRefPlane_c"),
-    NativeField(
-        "Branch",
-        "",
-        BodyValue=(
+    *SavedBodyRules(
+        (
+            NativeField("Node", "f58", "moCompRefPlane_c"),
             NativeField(
                 "Branch",
                 "",
@@ -32,18 +36,15 @@ KPlaneRefHead = (
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",
-                    ("NotEq",),
+                    ("NotIn",),
                     ("class_of", ("lookup", ("scope",), ("literal", "f58"))),
-                    ("literal", "moCompFace_c"),
+                    (
+                        "sequence",
+                        (("literal", "moCompRefPlane_c"), ("literal", "moCompFace_c")),
+                    ),
                 ),
             ),
         ),
-        ModeValue="Expression",
-        ExpressionValue=(
-            "compare",
-            ("NotEq",),
-            ("class_of", ("lookup", ("scope",), ("literal", "f58"))),
-            ("literal", "moCompRefPlane_c"),
-        ),
+        OffsetLink("f58", "moCompRefPlane_c"),
     ),
 )

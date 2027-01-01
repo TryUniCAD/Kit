@@ -55,12 +55,15 @@ def RequireDisplay(
             RuntimeClass("moMateDistanceDim_c", 1),
             RuntimeClass("moExtrusion_c", 1),
             RuntimeClass("moRevolution_c", 1),
+            RuntimeClass("moRefPlane_c", 1),
             RuntimeClass("moICE_c", 1),
         )
         or FieldInt(OwnerValue.FieldsValue, "f2b0") != 19000
     ):
         raise ValueError("display reuse requires a verified current dimension owner")
     Dimension = ArchiveNode.RequireNode(HandleValue.FieldsValue.get("ff0"))
+    if OwnerValue.ClassValue == RuntimeClass("moRefPlane_c", 1):
+        _ = RequireNode(OwnerValue.FieldsValue.get("f6f8"), "moFaceRefPlnData_c")
     IsAngular = Dimension.ClassValue == RuntimeClass("AngleDim_c", 1)
     if Dimension.ClassValue not in (
         RuntimeClass("ParallelPlaneDistanceDim_c", 1),

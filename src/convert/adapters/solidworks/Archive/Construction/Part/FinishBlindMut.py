@@ -19,6 +19,9 @@ from convert.adapters.solidworks.Archive.Construction.Metadata.KeywordDim import
 from convert.adapters.solidworks.Archive.Construction.Nodes.PersistentIds import (
     PersistentIds,
 )
+from convert.adapters.solidworks.Archive.Construction.OffsetPlane.OffsetGraph import (
+    OffsetGraph,
+)
 from convert.adapters.solidworks.Archive.Construction.Part.EmitPartStreams import (
     EmitPartStreams,
 )
@@ -56,6 +59,7 @@ def FinishBlindMut(
     SketchDims: tuple[KeywordDim, ...] = (),
     *,
     WidthDriver: DimensionGraph | None = None,
+    OffsetValue: OffsetGraph | None = None,
 ) -> PartCandidate:
     BossValue = MakeBlindMut(
         PlanValue.FeatureName,
@@ -85,6 +89,7 @@ def FinishBlindMut(
         InputValue,
         PlanValue,
         SketchDims,
+        OffsetValue=OffsetValue,
     )
     BytesValue = BuildSldprt(StreamsValue, FormatVersion=4)
     return PartCandidate(
