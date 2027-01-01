@@ -85,6 +85,8 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  A12-PartWriterNative47["A12-PartWriterNative47: Native measurements for 47 SOLIDWORKS writer outputs"]
+  A03 --> A12-PartWriterNative47
   B10-FirstConversion["B10-FirstConversion: CLI conversion"]
   B10-CliRecovery --> B10-FirstConversion
   B01-FormatVerification --> B10-FirstConversion
