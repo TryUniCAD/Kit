@@ -127,6 +127,14 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-PartEditGeometry
+
+Status is active. [Task 365486653](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365486653) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-part-edit-geometry-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#998](https://github.com/TryUniCAD/Kit/pull/998) at `3b775e2336a3a42465dc6ed4d82700fdd3436b22`.
+Validate the original projection and return only rebuilt geometry and body summaries for independent edits. Exercise generated designs, stale inputs and unchanged publication gates.
+Return geometry and body summaries from typed plans after source regeneration. No native resource, new writer or measurement claim.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+
 ### B08-GeneratedShellSolid
 
 Status is checking. [Task 365475496](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365475496) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

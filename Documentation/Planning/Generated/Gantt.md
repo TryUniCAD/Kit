@@ -88,6 +88,9 @@ flowchart LR
   B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
   B10-MeasuredPartJson --> B10-GeneratedPartJson
   A12d-SharedPartFeatures --> B10-GeneratedPartJson
+  B08-PartEditGeometry["B08-PartEditGeometry: Preview analytic solids from editable SOLIDWORKS part dimensions in the SDK"]
+  B08-GeneratedShellSolid --> B08-PartEditGeometry
+  B08-GeneratedPartSdk --> B08-PartEditGeometry
   B08-GeneratedShellSolid["B08-GeneratedShellSolid: Read a generated SOLIDWORKS inward open shell as one solid"]
   B08-PrismSurface --> B08-GeneratedShellSolid
   B08-GeneratedPartSdk --> B08-GeneratedShellSolid

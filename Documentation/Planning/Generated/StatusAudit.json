@@ -237,6 +237,86 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-PartEditGeometry",
+      "Boundary": "Inspect rebuilt part document geometry after driver edits only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "B08-PartEditGeometry",
+      "Boundary": "Inspect rebuilt shell geometry after driver edits only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sweep:circular-profile-sweep",
+      "TaskId": "B08-PartEditGeometry",
+      "Boundary": "Inspect rebuilt circular profile sweep geometry after driver edits only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:chamfer:distance-distance-chamfer",
+      "TaskId": "B08-PartEditGeometry",
+      "Boundary": "Inspect rebuilt two-distance chamfer geometry after driver edits only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:cut-extrude",
+      "TaskId": "B08-PartEditGeometry",
+      "Boundary": "Inspect rebuilt cut extrude geometry after driver edits only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:ellipse",
+      "TaskId": "B08-PartEditGeometry",
+      "Boundary": "Inspect rebuilt ellipse geometry after driver edits only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "B08-PartEditGeometry",
+      "Boundary": "Inspect rebuilt circle geometry after driver edits only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:configuration:equation",
+      "TaskId": "B08-PartEditGeometry",
+      "Boundary": "Inspect rebuilt equation geometry after driver edits only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:prismatic:shell",
       "TaskId": "B08-GeneratedShellSolid",
       "Boundary": "Strict SDK projection from the existing uncached shared constructor. No native, saved or catalogue claim.",

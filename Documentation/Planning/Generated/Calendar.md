@@ -5,6 +5,7 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  B08-PartEditGeometry :B08-PartEditGeometry, 2027-01-01, 2027-01-01
   B08-GeneratedShellSolid :B08-GeneratedShellSolid, 2027-01-01, 2027-01-01
   B08-PrismSurface :B08-PrismSurface, 2027-01-01, 2027-01-01
   B08-GeneratedCutSolids :B08-GeneratedCutSolids, 2027-01-01, 2027-01-01
