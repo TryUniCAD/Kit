@@ -2255,3 +2255,7 @@ Resolution requires complete accepted observations bound to each native source, 
 Unsupported, unresolved, read-with-gaps, empty and duplicate observations keep the latest case selectable as unresolved.
 Campaign labels remain recorded separately; valid accepted reads still suppress older history.
 Duplicate suppression, exhaustion isolation and zero recaptures remained verified. Current-head CI and reassessment remain pending.
+At `3c0e91bdc3`, six partial-applicability process controls passed using multi-archive accepted captures and the selection CLI.
+Unknown diagnostics survive mixed observations and unlabeled unresolved entries; omitted native options remain unknown despite recorded recipe and campaign mode.
+Known diagnostic and option mismatches remain excluded. Selection explanations identify the missing requested option.
+Repeated requests preserve controller jobs and native capture attempts. Five contradictory-read and six unreadable-cohort controls also remained green.
