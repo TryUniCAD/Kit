@@ -18,7 +18,9 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 
 # only a fully regenerated and measured source can surrender its retained archive during json export
-def ExportPartJson(Document: CadDocument, Values: dict[str, object]) -> CadDocument:
+def ExportPartJson(
+    Document: CadDocument, Values: dict[str, object], Configuration: str | None = None
+) -> CadDocument:
     Original = Document.metadata.get(KSourceBytesKey)
     if (
         not IsColdRead(Document)
@@ -38,6 +40,7 @@ def ExportPartJson(Document: CadDocument, Values: dict[str, object]) -> CadDocum
         Stream,
         FormatId=KPartFormatId,
         WriteOpts=WriteOptions(
+            configuration=Configuration,
             validate=True,
             values=BuildWriteVals({**Values, "final_destination": Locator}, False),
         ),

@@ -38,11 +38,12 @@ def TestModelGuard(TmpPath: FilePath, IsExport: bool) -> None:
     Wrong = {**Envelope, "receipt": Other["receipt"]}
     Forged = ReplaceValue(Model, source=ReplaceValue(Model.source, sha256="f" * 64))
     Changed = ReplaceValue(Model, metadata={**Model.metadata, "extra": "unmapped"})
-    for Document, Proof, Validate, Reason in (
-        (Model, Wrong, True, "no unique exact native measurement"),
-        (Forged, Envelope, True, None),
-        (Changed, Envelope, True, None),
-        (Model, Envelope, False, "requires validation"),
+    for Document, Proof, Validate, Config, Reason in (
+        (Model, Wrong, True, None, "no unique exact native measurement"),
+        (Forged, Envelope, True, None, None),
+        (Changed, Envelope, True, None, None),
+        (Model, Envelope, False, None, "requires validation"),
+        (Model, Envelope, True, "Missing", "configuration is unavailable"),
     ):
         Values: dict[str, object] = {KPartMeasureOpt: Proof}
         if not IsExport:
@@ -54,6 +55,7 @@ def TestModelGuard(TmpPath: FilePath, IsExport: bool) -> None:
                 destination_format=Format,
                 overwrite=True,
                 validate=Validate,
+                configuration=Config,
                 values=Values,
             )
         if isinstance(Target, FilePath):

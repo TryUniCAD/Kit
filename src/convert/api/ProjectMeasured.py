@@ -29,7 +29,7 @@ def ProjectMeasured(
             raise ValueError(
                 "Measured JSON export requires the registered SOLIDWORKS part adapters"
             )
-        Projected = ExportPartJson(Document, Values)
+        Projected = ExportPartJson(Document, Values, Options.configuration)
         CheckPortable(Projected, WriterQualifiedPart=True)
         return Projected
     if type(Writer) is not SldprtWriter:

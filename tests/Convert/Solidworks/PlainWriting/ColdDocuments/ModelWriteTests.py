@@ -28,7 +28,11 @@ def TestModelWrite(TmpPath: FilePath, RoleName: str) -> None:
     Native = OpenDocument(Source.getvalue(), source_format="solidworks.sldprt")
     Target = TmpPath / "Editable.json"
     Export = WriteDocument(
-        Native, Target, allow_carrier=False, values={KPartMeasureOpt: Envelope}
+        Native,
+        Target,
+        configuration=Native.configurations[0].name,
+        allow_carrier=False,
+        values={KPartMeasureOpt: Envelope},
     )
     assert not Export.dropped
     Payload = Target.read_bytes()
@@ -42,6 +46,7 @@ def TestModelWrite(TmpPath: FilePath, RoleName: str) -> None:
         Model,
         Output,
         destination_format="solidworks.sldprt",
+        configuration=Model.configurations[0].id,
         allow_carrier=False,
         values=Values,
     )

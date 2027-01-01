@@ -41,7 +41,9 @@ Check `dropped` on both results. Require `vendor_loadable` and
 the exact measurement. The JSON can expose source paths and the embedded
 locator. The original archive is unnecessary once the model is exported.
 
-Keep validation enabled. For a measured edit, change D1 and its extrusion
+Keep validation enabled. Omit `configuration` or select the sole configuration
+by [name or ID](../../../Gotchas/Conversion/Solidworks/MeasuredJsonConfiguration.md).
+For a measured edit, change D1 and its extrusion
 length together in millimetres. Retain the original metadata for comparison.
 Use the new target's own measurement and locator for the write. A path
 destination uses its resolved output path. A native stream must be
