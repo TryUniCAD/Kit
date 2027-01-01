@@ -333,8 +333,8 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:scanto3d-surface-generation | ScanTo3D surface generation | Unmapped — check current claims |
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:featureworks-recognition | FeatureWorks recognition | Unmapped — check current claims |
 | SOLIDWORKS | Scan and recognition tools / extended | sw:family:scantothree:recognition-diagnostics | Recognition diagnostics | Unmapped — check current claims |
-| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-instance | Component instance | B08-AssemblyConfigLinks |
-| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:subassembly | Subassembly | PR236 |
+| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:component-instance | Component instance | B08-NestedMateLinks, B08-AssemblyConfigLinks |
+| SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:subassembly | Subassembly | B08-NestedMateLinks, PR236 |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:virtual-component | Virtual component | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:flexible-subassembly | Flexible subassembly | Unmapped — check current claims |
 | SOLIDWORKS | Assembly hierarchy / assembly | sw:family:assembly:fixed-component | Fixed component | Unmapped — check current claims |

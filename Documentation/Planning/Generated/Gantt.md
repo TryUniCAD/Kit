@@ -90,6 +90,7 @@ flowchart LR
   B01-FormatVerification --> B10-FirstConversion
   B11-FirstUseVerification --> B10-FirstConversion
   B08-DrawingInspection["B08-DrawingInspection: Inspect saved SOLIDWORKS drawing sheets and view references"]
+  B08-NestedMateLinks["B08-NestedMateLinks: Map nested assembly mates when components share names"]
   B08-AssemblyConfigLinks["B08-AssemblyConfigLinks: Resolve assembly part links by referenced configuration"]
   B04-SW2026-SKETCH-ORIGIN["B04-SW2026-SKETCH-ORIGIN: Retain standalone sketch origin dependencies"]
   B04-SW2026-SOURCE-DISPLAY["B04-SW2026-SOURCE-DISPLAY: Source linear display precision and unit system for native parts"]
