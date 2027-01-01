@@ -92,6 +92,8 @@ flowchart LR
   B11-GuideEvaluation["B11-GuideEvaluation: Guide review"]
   B11-FirstUseVerification --> B11-GuideEvaluation
   B10-CliRecovery --> B11-GuideEvaluation
+  B08-MeasuredPartSdk["B08-MeasuredPartSdk: Measured SOLIDWORKS part interchange through the Python SDK"]
+  B10-MeasuredPartJson --> B08-MeasuredPartSdk
   B10-MeasuredPartJson["B10-MeasuredPartJson: Measured SOLIDWORKS part interchange through Kit JSON"]
   AccountReviewerFailureCategories["AccountReviewerFailureCategories: Safe review runtime failure categories"]
   ReviewerCoverage --> AccountReviewerFailureCategories

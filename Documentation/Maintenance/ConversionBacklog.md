@@ -1172,3 +1172,32 @@ At `3b4ffe33e6e7ef702d615deecbc49dfb51eb8fd1`, two [offline runs](../Changes/Fus
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363248333) tracks ten resolved record owners and five historical layouts.
 The strict gate remains unchanged. Native host timeouts prevent new checks of the four edited saves.
 The residual values and general migration rules remain open.
+
+## B08-MeasuredPartSdk
+
+The offline follow-up to [B10-MeasuredPartJson](#b10-measuredpartjson) concerns the public Python `convert` entry point.
+The delivery contact is `fyoz` with OpenAI Codex session `01a2d14d-3b53-71e1-959b-f62637d4a95d` on `codex/sw-interchange-01a2d14d`.
+[PR #979](https://github.com/TryUniCAD/Kit/pull/979) is assigned to `fyoz` and opened at [9c27269a80](https://github.com/TryUniCAD/Kit/commit/9c27269a80681ce073097d53b239735b7c865b0b) against [21dc9c50b8](https://github.com/TryUniCAD/Kit/tree/21dc9c50b83c8713c00c3e1d7131501294839edd).
+[Opening CI](https://github.com/TryUniCAD/Kit/pull/979/checks?sha=9c27269a80681ce073097d53b239735b7c865b0b) identified Python steering violations and an oversized planning input.
+At [db65e6f5ad](https://github.com/TryUniCAD/Kit/commit/db65e6f5ad0d4d1ae3507f0ad15725cff152da5a), [steering](https://github.com/TryUniCAD/Kit/actions/runs/53143171053/job/164565323078) and [review compatibility](https://github.com/TryUniCAD/Kit/actions/runs/53143171157/job/164565371318) passed.
+The [scoped approval](https://github.com/TryUniCAD/Kit/pull/979#pullrequestreview-6583514880) covers that revision only.
+The [Windows runtime observations](../Gotchas/Conversion/Solidworks/Archive/WindowsPythonCompressor.md) identify compressor variants. Candidate execution and native acceptance remain outstanding.
+The prerequisites are [#940](https://github.com/TryUniCAD/Kit/pull/940), the registered part writer and trusted measurements for each exact output.
+The exit requires archive-free export, reconstruction after source removal, exact measured output and refusal without destination changes through the public SDK.
+The CLI edit evidence in [#941](https://github.com/TryUniCAD/Kit/pull/941) and additional generated families in [#976](https://github.com/TryUniCAD/Kit/pull/976) remain separate.
+
+On 2027-01-01 the first project query returned `INSUFFICIENT_SCOPES`. After authorization GitHub confirmed write access.
+The [SDK task](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365210660) and [PR](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365210857) record the assignee, agent, runner and pending evidence.
+At [41293292b8](https://github.com/TryUniCAD/Kit/commit/41293292b8d54f0cc420df427e1f6755b7b1a4e3), [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/53144177208) passed and [scoped review](https://github.com/TryUniCAD/Kit/pull/979#pullrequestreview-6583556913) approved the assessed excerpts.
+Candidate `1c01cc9d9531b7ef14c40970a6a1c3305b9f27a0` for `48aef04cf086f45051594d7092136eb94a90d110`
+reported both `sdk_restored` results with exact edit and restore digests on Windows.
+The [verification record](../Changes/Solidworks/Construction/MeasuredPartSdk.md#scope-and-evidence) links both reports.
+[API structure](https://github.com/TryUniCAD/Kit/actions/runs/53163386635/job/164629336150) failed on a direct adapter import.
+The qualified conversion layer now owns adapter selection. Verification awaits a fresh candidate.
+The [next candidate](https://github.com/TryUniCAD/Kit/actions/runs/53166087987) at `d4b9d668936316164f593589b5a006dbb9bcdb86`
+for `b5806aaab225ac8e9b554fc36834462cebb6abf4` passed [the API boundary](https://github.com/TryUniCAD/Kit/actions/runs/53166087987/artifacts/18412641318).
+It failed [planning source coverage](../Gotchas/Ci/Testing/PlanningReviewCombinedInputs.md). The revision compacts planning records without changing their values. Queue verification remains outstanding.
+This independent integration uses existing measurements. It reserves no catalogue feature, schedule or native host.
+The January 1 live project read found 585 SOLIDWORKS scopes. None had explicit Complete or Verified status.
+The [scheduled tracker](https://github.com/TryUniCAD/Kit/actions/runs/53107804588) failed separately and still displays [December 28](https://github.com/TryUniCAD/Kit/blob/a9f7b9fb1968415ed1bb8872f735cc4a94c55079/Progress.json).
+Full capture, decode, semantics, writing and native acceptance remain open.
