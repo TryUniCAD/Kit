@@ -5,6 +5,7 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  B08-CapsuleDepth :B08-CapsuleDepth, 2027-01-01, 2027-01-01
   B08-CapsuleRead :B08-CapsuleRead, 2027-01-01, 2027-01-01
   B08-CapsuleBoss :B08-CapsuleBoss, 2027-01-01, 2027-01-01
   B08-OffsetPreview :B08-OffsetPreview, 2027-01-01, 2027-01-01
