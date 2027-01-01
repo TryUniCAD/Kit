@@ -1,0 +1,1271 @@
+{
+  "comparison": "Windows SDK. Read each generated archive with and without geometry. Change offset, radius and depth separately, reverse the side and preview from JSON. Compare with the authored cylinder. Undo all four edits and compare complete projected JSON. No native SOLIDWORKS runs.",
+  "platform": "Windows",
+  "preparation": "GeneratedOffsetSolids01.json",
+  "python": "3.13.0",
+  "records": [
+    {
+      "area_mm2": 1202.864304940013,
+      "area_relative_error": 0.0,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        0.0,
+        -13.805
+      ],
+      "editable_sha256": "7d275a6a7d005593bb8e92d01d2f7fff8870af93a3d9b72796c4239eafe8fdf7",
+      "edited_mm": [
+        18.29,
+        10.06,
+        8.969999999999999
+      ],
+      "edited_sha256": "0a0dfb1fa10de17c28672a2df5ee1d790a8abca5446c279ebcfe27a3bf242271",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "Front",
+      "mode": "Full",
+      "original_mm": [
+        13.79,
+        8.309999999999999,
+        6.47
+      ],
+      "original_sha256": "b9150117b070091d9149439c33ed579446e531c19bebc8c66bf5d02e7e1d83d2",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -18.29,
+      "solid_sha256": "1676fd5539dd024e2d699102ad1e8ad00a2c6a33619729ba4d224c37115725e7",
+      "source_reverse": false,
+      "volume_mm3": 2851.9261619032545,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 975.6054193701442,
+      "area_relative_error": 1.1652952665536934e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        0.0,
+        -12.18
+      ],
+      "editable_sha256": "7d275a6a7d005593bb8e92d01d2f7fff8870af93a3d9b72796c4239eafe8fdf7",
+      "edited_mm": [
+        16.04,
+        9.185,
+        7.72
+      ],
+      "edited_sha256": "d46a6c98680e031bd75ab1523352f95ae88164a0d895be63e1c1675290e55364",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "Front",
+      "mode": "Design",
+      "original_mm": [
+        13.79,
+        8.309999999999999,
+        6.47
+      ],
+      "original_sha256": "b9150117b070091d9149439c33ed579446e531c19bebc8c66bf5d02e7e1d83d2",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -16.04,
+      "solid_sha256": "ada4c7276ac49c865c103d5b22d5582c74370c190ec76fc8eb45ae1a3aef603c",
+      "source_reverse": false,
+      "volume_mm3": 2046.0935876303483,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 1202.864304940013,
+      "area_relative_error": 0.0,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        0.0,
+        -13.805
+      ],
+      "editable_sha256": "87aba232df4c0a7591760c89a194b4e7458d53f93bc8f3af01aee726a08c8e9f",
+      "edited_mm": [
+        18.29,
+        10.06,
+        8.969999999999999
+      ],
+      "edited_sha256": "e3a5843376e46055a6ea687a10a35fdfb830b34963f3837f9e0c57157710ae99",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "Front",
+      "mode": "Full",
+      "original_mm": [
+        13.79,
+        8.309999999999999,
+        6.47
+      ],
+      "original_sha256": "265cca9b1899194910aec4016be062a974a643853f05d3911c4839dc685d6ecc",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -18.29,
+      "solid_sha256": "ca7ba929419e6c5d9245caba9e2c94f906ec977d1a21ca596a8cd74f8d01d94a",
+      "source_reverse": false,
+      "volume_mm3": 2851.9261619032545,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 975.6054193701442,
+      "area_relative_error": 1.1652952665536934e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        0.0,
+        -12.18
+      ],
+      "editable_sha256": "87aba232df4c0a7591760c89a194b4e7458d53f93bc8f3af01aee726a08c8e9f",
+      "edited_mm": [
+        16.04,
+        9.185,
+        7.72
+      ],
+      "edited_sha256": "a1409bc9bf0803afeb991c17e041fd2de7b2d439f7d6a56ccd6f855964e7d63b",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "Front",
+      "mode": "Design",
+      "original_mm": [
+        13.79,
+        8.309999999999999,
+        6.47
+      ],
+      "original_sha256": "265cca9b1899194910aec4016be062a974a643853f05d3911c4839dc685d6ecc",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -16.04,
+      "solid_sha256": "d202dae276d294b2a3fa8e4b097a1dfa8999eabdda0402ccb6cbe1fdb417e4ac",
+      "source_reverse": false,
+      "volume_mm3": 2046.0935876303483,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 1202.864304940013,
+      "area_relative_error": 0.0,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        0.0,
+        -24.545
+      ],
+      "editable_sha256": "cc2218ab4983d961962466c81152d1a7d6f7eb5f73ba613c67f4c7a319a01691",
+      "edited_mm": [
+        29.03,
+        10.06,
+        8.969999999999999
+      ],
+      "edited_sha256": "be3f80785b1d20944eb00db1275afd86a97431bbb8241e3a1a8c32f212004fd5",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "FrontEdit",
+      "mode": "Full",
+      "original_mm": [
+        24.529999999999998,
+        8.309999999999999,
+        6.47
+      ],
+      "original_sha256": "f2dc8da89a0e3b775965c5fe614f77cd0607a2aaa3f7c0df5f33643d7788a63a",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -29.03,
+      "solid_sha256": "11b8e0e90316bdd56d6ef31690426d4f32a0d255d228faea5571d4c6984efd1d",
+      "source_reverse": false,
+      "volume_mm3": 2851.9261619032545,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 975.6054193701442,
+      "area_relative_error": 1.1652952665536934e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        0.0,
+        -22.92
+      ],
+      "editable_sha256": "cc2218ab4983d961962466c81152d1a7d6f7eb5f73ba613c67f4c7a319a01691",
+      "edited_mm": [
+        26.78,
+        9.185,
+        7.72
+      ],
+      "edited_sha256": "8c0d3b73e63f78312b02d74bdbec9c5bec651e3bdf810943d30036e158624feb",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "FrontEdit",
+      "mode": "Design",
+      "original_mm": [
+        24.529999999999998,
+        8.309999999999999,
+        6.47
+      ],
+      "original_sha256": "f2dc8da89a0e3b775965c5fe614f77cd0607a2aaa3f7c0df5f33643d7788a63a",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -26.78,
+      "solid_sha256": "e0c9414100b9042e88a932201f1bdc10c239207c8314f9fe0ff82f58584234c5",
+      "source_reverse": false,
+      "volume_mm3": 2046.0935876303483,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 1202.864304940013,
+      "area_relative_error": 0.0,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        0.0,
+        -24.545
+      ],
+      "editable_sha256": "2f13071f5dba8e020922d95bd6a116256ecb65f8ee25a21957ed9d567cb459f0",
+      "edited_mm": [
+        29.03,
+        10.06,
+        8.969999999999999
+      ],
+      "edited_sha256": "80c6830e6bf2ed8f047ef9e29a7441187b919f2d01c79e72bda5aec01d76f5cc",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "FrontEdit",
+      "mode": "Full",
+      "original_mm": [
+        24.529999999999998,
+        8.309999999999999,
+        6.47
+      ],
+      "original_sha256": "965e85c425c8cc17c854f96ec363af11e4e505f8fa4b51306f66c7f63031b35f",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -29.03,
+      "solid_sha256": "f4eefc9c6f0614b564648cd766c052a5bf2407791c86efed1ec5cb06b120c398",
+      "source_reverse": false,
+      "volume_mm3": 2851.9261619032545,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 975.6054193701442,
+      "area_relative_error": 1.1652952665536934e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        0.0,
+        -22.92
+      ],
+      "editable_sha256": "2f13071f5dba8e020922d95bd6a116256ecb65f8ee25a21957ed9d567cb459f0",
+      "edited_mm": [
+        26.78,
+        9.185,
+        7.72
+      ],
+      "edited_sha256": "287a4af7e4316e14e5e306ddad4e70e202bdc7b434a120964ab245ec84a1bee8",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "FrontEdit",
+      "mode": "Design",
+      "original_mm": [
+        24.529999999999998,
+        8.309999999999999,
+        6.47
+      ],
+      "original_sha256": "965e85c425c8cc17c854f96ec363af11e4e505f8fa4b51306f66c7f63031b35f",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -26.78,
+      "solid_sha256": "3aa54c7e0b3cf0b17376f67e28f74027d01c2a6acaf8a04fe145d880ea8337eb",
+      "source_reverse": false,
+      "volume_mm3": 2046.0935876303483,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 1202.864304940013,
+      "area_relative_error": 0.0,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        0.0,
+        22.775
+      ],
+      "editable_sha256": "716d71bcd7397e00515cfccd775ab24d482f438d9b4671b9d19d44165ae1a948",
+      "edited_mm": [
+        18.29,
+        10.06,
+        8.969999999999999
+      ],
+      "edited_sha256": "8af25f3bb26fa53245d99022deac85c76c93e9c6de03d8ad9a2e542fce9da158",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "FrontFlip",
+      "mode": "Full",
+      "original_mm": [
+        13.79,
+        8.309999999999999,
+        6.47
+      ],
+      "original_sha256": "de5a5d6fa449a3c54fc97075e8cc276071712eca6531fe95cd5ae3e936ba616d",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 18.29,
+      "solid_sha256": "6570e97d0e621d20c1c5dbca6198600e58754f77ff8191ee73bdfd2f6b3901d5",
+      "source_reverse": true,
+      "volume_mm3": 2851.9261619032545,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 975.6054193701442,
+      "area_relative_error": 1.1652952665536934e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        0.0,
+        19.9
+      ],
+      "editable_sha256": "716d71bcd7397e00515cfccd775ab24d482f438d9b4671b9d19d44165ae1a948",
+      "edited_mm": [
+        16.04,
+        9.185,
+        7.72
+      ],
+      "edited_sha256": "36f96b397a006ce95cbbc4f2bba6b60fea09d219fa625e8ab6067dcf96c72d15",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "FrontFlip",
+      "mode": "Design",
+      "original_mm": [
+        13.79,
+        8.309999999999999,
+        6.47
+      ],
+      "original_sha256": "de5a5d6fa449a3c54fc97075e8cc276071712eca6531fe95cd5ae3e936ba616d",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 16.04,
+      "solid_sha256": "1433ab1bfc2a02b044b4f15b87030a6c7b43c97cbf0aeeddbfe89e8668b41c83",
+      "source_reverse": true,
+      "volume_mm3": 2046.0935876303483,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 1202.864304940013,
+      "area_relative_error": 0.0,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        0.0,
+        22.775
+      ],
+      "editable_sha256": "08a50d691abf7521996a3e5f5852754d62f4d708b93e64dc92f9f0732af0078b",
+      "edited_mm": [
+        18.29,
+        10.06,
+        8.969999999999999
+      ],
+      "edited_sha256": "ec9f68fd9433ea12cfecf0bdf52925500c359b1d8e8e5c675aa18d01773ea58f",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "FrontFlip",
+      "mode": "Full",
+      "original_mm": [
+        13.79,
+        8.309999999999999,
+        6.47
+      ],
+      "original_sha256": "db0c8790ff5237fb40f42d6039cf15d688e83005984a224c3e7e91980c270cd5",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 18.29,
+      "solid_sha256": "53a64ca2f05125dd735139ef7a3e8333c9638b9ce44882b97f3a901395035376",
+      "source_reverse": true,
+      "volume_mm3": 2851.9261619032545,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 975.6054193701442,
+      "area_relative_error": 1.1652952665536934e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        0.0,
+        19.9
+      ],
+      "editable_sha256": "08a50d691abf7521996a3e5f5852754d62f4d708b93e64dc92f9f0732af0078b",
+      "edited_mm": [
+        16.04,
+        9.185,
+        7.72
+      ],
+      "edited_sha256": "bf53603727f4dd2d45f6ab75f503e5da3c5e8a1745da122f68de333b63a033c9",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "FrontFlip",
+      "mode": "Design",
+      "original_mm": [
+        13.79,
+        8.309999999999999,
+        6.47
+      ],
+      "original_sha256": "db0c8790ff5237fb40f42d6039cf15d688e83005984a224c3e7e91980c270cd5",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 16.04,
+      "solid_sha256": "076abe7ce64a6caef2ec526039bf765bc21c35b4446be193089cb0a51ed6534b",
+      "source_reverse": true,
+      "volume_mm3": 2046.0935876303483,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 1612.4174029067158,
+      "area_relative_error": 1.410141536759303e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        34.975,
+        0.0
+      ],
+      "editable_sha256": "30be0431db40103238359efca9c49b195dc62818f849a9ab9b4445b823f11ab0",
+      "edited_mm": [
+        31.630000000000003,
+        13.020000000000001,
+        6.69
+      ],
+      "edited_sha256": "5d1c74c5776baf60c07589ceb6ec357cef5ce5819f7d6529fecfee7930ca7671",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "Top",
+      "mode": "Full",
+      "original_mm": [
+        27.13,
+        11.27,
+        4.19
+      ],
+      "original_sha256": "86e588e27e001bb42996366325f3ef16f62d900d585a844484ca3d43b1f67765",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 31.630000000000003,
+      "solid_sha256": "4ba1d39ef620d9d4748f9a7443fcbd3a643aea0a48b1600e424c497a9a1f0c98",
+      "source_reverse": true,
+      "volume_mm3": 3562.853449500407,
+      "volume_relative_error": 2.5527143191939605e-16
+    },
+    {
+      "area_mm2": 1341.8987864969158,
+      "area_relative_error": 1.69441747567863e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        32.1,
+        0.0
+      ],
+      "editable_sha256": "30be0431db40103238359efca9c49b195dc62818f849a9ab9b4445b823f11ab0",
+      "edited_mm": [
+        29.380000000000003,
+        12.145000000000001,
+        5.44
+      ],
+      "edited_sha256": "38c07111e6d93e0cc41cfd9fe4da50844953224a6a6101b5e35a33484c706a50",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "Top",
+      "mode": "Design",
+      "original_mm": [
+        27.13,
+        11.27,
+        4.19
+      ],
+      "original_sha256": "86e588e27e001bb42996366325f3ef16f62d900d585a844484ca3d43b1f67765",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 29.380000000000003,
+      "solid_sha256": "5b36e7f4462282e550b952879e741b59d5abbf7f2dcaea436d8c2b9c0324c194",
+      "source_reverse": true,
+      "volume_mm3": 2520.8314627610866,
+      "volume_relative_error": 1.803957771886803e-16
+    },
+    {
+      "area_mm2": 1612.4174029067158,
+      "area_relative_error": 1.410141536759303e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        34.975,
+        0.0
+      ],
+      "editable_sha256": "df1ff52eb0c7166acb6e303eeea4ad16b77de21dcc666ecdfbe5a7293f2021b0",
+      "edited_mm": [
+        31.630000000000003,
+        13.020000000000001,
+        6.69
+      ],
+      "edited_sha256": "c8efe68da972b211a82503d6895045271ffcc44a21797939ba1180f2bdf8a2fd",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "Top",
+      "mode": "Full",
+      "original_mm": [
+        27.13,
+        11.27,
+        4.19
+      ],
+      "original_sha256": "81bb550aaf00e0c30b34cf85027156a4b105b68c593b60fafb40e423afef6ad0",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 31.630000000000003,
+      "solid_sha256": "1761f655c3ba7739808ddd598e732fcef9fcec8e9517dae98e5117287975d0e2",
+      "source_reverse": true,
+      "volume_mm3": 3562.853449500407,
+      "volume_relative_error": 2.5527143191939605e-16
+    },
+    {
+      "area_mm2": 1341.8987864969158,
+      "area_relative_error": 1.69441747567863e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        32.1,
+        0.0
+      ],
+      "editable_sha256": "df1ff52eb0c7166acb6e303eeea4ad16b77de21dcc666ecdfbe5a7293f2021b0",
+      "edited_mm": [
+        29.380000000000003,
+        12.145000000000001,
+        5.44
+      ],
+      "edited_sha256": "2f810e6986aaf8d9fe0e61ee56ea9442b3751f7f2501171d02b36801ba49f249",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "Top",
+      "mode": "Design",
+      "original_mm": [
+        27.13,
+        11.27,
+        4.19
+      ],
+      "original_sha256": "81bb550aaf00e0c30b34cf85027156a4b105b68c593b60fafb40e423afef6ad0",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 29.380000000000003,
+      "solid_sha256": "68b4dbe7cafa7ea861b4b866a14d1827e0504f03993ce39263d644232bb1ab61",
+      "source_reverse": true,
+      "volume_mm3": 2520.8314627610866,
+      "volume_relative_error": 1.803957771886803e-16
+    },
+    {
+      "area_mm2": 1612.4174029067158,
+      "area_relative_error": 1.410141536759303e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        22.555,
+        0.0
+      ],
+      "editable_sha256": "df7baaa67c4a8f8065b11cfcd96519259a3e151661f5dd0724e24cedb970d75c",
+      "edited_mm": [
+        19.21,
+        13.020000000000001,
+        6.69
+      ],
+      "edited_sha256": "62db07fd079c6269356785cdf05e6f7dfe1d409d345da5ec2af4530638b41209",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "TopEdit",
+      "mode": "Full",
+      "original_mm": [
+        14.71,
+        11.27,
+        4.19
+      ],
+      "original_sha256": "661ff59c7edd72e72292da63c83805b97dbfea5c60059251653e6cabdcd39379",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 19.21,
+      "solid_sha256": "0a7938d879954ba4dffdda186bfafdc1dc20915d8d49fa663502bdeb708b3381",
+      "source_reverse": true,
+      "volume_mm3": 3562.853449500407,
+      "volume_relative_error": 2.5527143191939605e-16
+    },
+    {
+      "area_mm2": 1341.8987864969158,
+      "area_relative_error": 1.69441747567863e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        19.68,
+        0.0
+      ],
+      "editable_sha256": "df7baaa67c4a8f8065b11cfcd96519259a3e151661f5dd0724e24cedb970d75c",
+      "edited_mm": [
+        16.96,
+        12.145000000000001,
+        5.44
+      ],
+      "edited_sha256": "ded95fa3ec63b4df07453cbb8bc8782fd8ce12b829b6d467879a7e1373ef32b6",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "TopEdit",
+      "mode": "Design",
+      "original_mm": [
+        14.71,
+        11.27,
+        4.19
+      ],
+      "original_sha256": "661ff59c7edd72e72292da63c83805b97dbfea5c60059251653e6cabdcd39379",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 16.96,
+      "solid_sha256": "c2d404fe9d110c988410d86120a80b14ea97a20c7cc154d0ac5bc27a807b3d53",
+      "source_reverse": true,
+      "volume_mm3": 2520.8314627610866,
+      "volume_relative_error": 1.803957771886803e-16
+    },
+    {
+      "area_mm2": 1612.4174029067158,
+      "area_relative_error": 1.410141536759303e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        22.555,
+        0.0
+      ],
+      "editable_sha256": "fb60026d6dea24cac8008d9725234807d94a49731797ce3740e2ef0c7f61b76e",
+      "edited_mm": [
+        19.21,
+        13.020000000000001,
+        6.69
+      ],
+      "edited_sha256": "fb73c5b036e704a4590e44ad6b60bc9d561bf0279165f162ca9547a3a8b3efcc",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "TopEdit",
+      "mode": "Full",
+      "original_mm": [
+        14.71,
+        11.27,
+        4.19
+      ],
+      "original_sha256": "4265b32af8308226460664301b9f8b081e2c65d9facf56344b12d9583837c10a",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 19.21,
+      "solid_sha256": "eb7279576e5f3c30c8399da7c5d2f307407936aed8be44493c37787542b943e9",
+      "source_reverse": true,
+      "volume_mm3": 3562.853449500407,
+      "volume_relative_error": 2.5527143191939605e-16
+    },
+    {
+      "area_mm2": 1341.8987864969158,
+      "area_relative_error": 1.69441747567863e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        19.68,
+        0.0
+      ],
+      "editable_sha256": "fb60026d6dea24cac8008d9725234807d94a49731797ce3740e2ef0c7f61b76e",
+      "edited_mm": [
+        16.96,
+        12.145000000000001,
+        5.44
+      ],
+      "edited_sha256": "c490bb05fa43bfffeb596535ba64d1806826dfee6d3041d2ea92d27438b7bd58",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "TopEdit",
+      "mode": "Design",
+      "original_mm": [
+        14.71,
+        11.27,
+        4.19
+      ],
+      "original_sha256": "4265b32af8308226460664301b9f8b081e2c65d9facf56344b12d9583837c10a",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 16.96,
+      "solid_sha256": "6eafb8dc47f298ac8b5e4d24c01ca6fc420b731ec928e8354f97dac4ae87c6cb",
+      "source_reverse": true,
+      "volume_mm3": 2520.8314627610866,
+      "volume_relative_error": 1.803957771886803e-16
+    },
+    {
+      "area_mm2": 1612.4174029067158,
+      "area_relative_error": 1.410141536759303e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        -28.285000000000004,
+        0.0
+      ],
+      "editable_sha256": "491982d4a09a9d5ce42ef3d9716b52715604e008d5745ff722089e67e46c1ee8",
+      "edited_mm": [
+        31.630000000000003,
+        13.020000000000001,
+        6.69
+      ],
+      "edited_sha256": "51f577786ab3541116b4bcdf26eca8d89216a1f04fcbdb40d8e273a498ffedc2",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "TopFlip",
+      "mode": "Full",
+      "original_mm": [
+        27.13,
+        11.27,
+        4.19
+      ],
+      "original_sha256": "9b8a3e1f694e07d56d2eff0f67d4b4052d341d3059f5db821092994b3ba4e9d6",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -31.630000000000003,
+      "solid_sha256": "8662822664f744502ce24cc65cb2adca6bfbe49ec82d9bf501be346fcd5b2a6f",
+      "source_reverse": false,
+      "volume_mm3": 3562.853449500407,
+      "volume_relative_error": 2.5527143191939605e-16
+    },
+    {
+      "area_mm2": 1341.8987864969158,
+      "area_relative_error": 1.69441747567863e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        -26.660000000000004,
+        0.0
+      ],
+      "editable_sha256": "491982d4a09a9d5ce42ef3d9716b52715604e008d5745ff722089e67e46c1ee8",
+      "edited_mm": [
+        29.380000000000003,
+        12.145000000000001,
+        5.44
+      ],
+      "edited_sha256": "73d3ee87630c33ff56be30a8606f884ee6f13438e78dcae4c37437bc397aa727",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "TopFlip",
+      "mode": "Design",
+      "original_mm": [
+        27.13,
+        11.27,
+        4.19
+      ],
+      "original_sha256": "9b8a3e1f694e07d56d2eff0f67d4b4052d341d3059f5db821092994b3ba4e9d6",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -29.380000000000003,
+      "solid_sha256": "434c62506b0bc11a3408661a9804ddf3dbc11211f9b52fc06e91517f0ee06517",
+      "source_reverse": false,
+      "volume_mm3": 2520.8314627610866,
+      "volume_relative_error": 1.803957771886803e-16
+    },
+    {
+      "area_mm2": 1612.4174029067158,
+      "area_relative_error": 1.410141536759303e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        -28.285000000000004,
+        0.0
+      ],
+      "editable_sha256": "6af47ec019ebc0fb3e9f10e3eacf2b6a90d720c84afe8810f33646a8e3ead47d",
+      "edited_mm": [
+        31.630000000000003,
+        13.020000000000001,
+        6.69
+      ],
+      "edited_sha256": "057d0a00a8e44f10cd7aca59dedb4d903ed75a928181347251fe97c735400c16",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "TopFlip",
+      "mode": "Full",
+      "original_mm": [
+        27.13,
+        11.27,
+        4.19
+      ],
+      "original_sha256": "1c456d6aed4d295463decbc4b6bb369e974985b1b582c6c9ead89acda51e3c00",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -31.630000000000003,
+      "solid_sha256": "90db1b4217094c7fc846a6ec24ea3b61f2846a02eb5adec9203bf59c5bcd7a0d",
+      "source_reverse": false,
+      "volume_mm3": 3562.853449500407,
+      "volume_relative_error": 2.5527143191939605e-16
+    },
+    {
+      "area_mm2": 1341.8987864969158,
+      "area_relative_error": 1.69441747567863e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        0.0,
+        -26.660000000000004,
+        0.0
+      ],
+      "editable_sha256": "6af47ec019ebc0fb3e9f10e3eacf2b6a90d720c84afe8810f33646a8e3ead47d",
+      "edited_mm": [
+        29.380000000000003,
+        12.145000000000001,
+        5.44
+      ],
+      "edited_sha256": "92365fd6ffbe6b6c197f1c5e5ad241dbc8bca9127d3fffc49ff9174af3a957d0",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "TopFlip",
+      "mode": "Design",
+      "original_mm": [
+        27.13,
+        11.27,
+        4.19
+      ],
+      "original_sha256": "1c456d6aed4d295463decbc4b6bb369e974985b1b582c6c9ead89acda51e3c00",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -29.380000000000003,
+      "solid_sha256": "cd66e1a32751d82ca6ceb4cfaabb70d0bdf6f1bbbc0bfab8cd5c4d3ac2c4cdbd",
+      "source_reverse": false,
+      "volume_mm3": 2520.8314627610866,
+      "volume_relative_error": 1.803957771886803e-16
+    },
+    {
+      "area_mm2": 1199.1597388828998,
+      "area_relative_error": 0.0,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        -18.064999999999998,
+        0.0,
+        0.0
+      ],
+      "editable_sha256": "534a72b1274a43ba160fccf3e81fd9113164f325e6fa34b924fd5ebd69251569",
+      "edited_mm": [
+        23.869999999999997,
+        9.18,
+        11.61
+      ],
+      "edited_sha256": "f20d39c68b3e25d777ef6ccba6f613d8922f7b95cd8e5c827db0fe82f353d2ab",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "Right",
+      "mode": "Full",
+      "original_mm": [
+        19.369999999999997,
+        7.43,
+        9.11
+      ],
+      "original_sha256": "2ebbd2e15e8836b3aec543e67be93e23677b84d132f8025851bd429fc3c567de",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -23.869999999999997,
+      "solid_sha256": "b71e342fe3ee8ed36606ec533f40a29fac1935314b36688abc76e3f0a582ba08",
+      "source_reverse": false,
+      "volume_mm3": 3073.7423073158175,
+      "volume_relative_error": 1.4794582805595626e-16
+    },
+    {
+      "area_mm2": 973.9743044644002,
+      "area_relative_error": 1.1672467867017676e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        -16.439999999999998,
+        0.0,
+        0.0
+      ],
+      "editable_sha256": "534a72b1274a43ba160fccf3e81fd9113164f325e6fa34b924fd5ebd69251569",
+      "edited_mm": [
+        21.619999999999997,
+        8.305,
+        10.36
+      ],
+      "edited_sha256": "01be3949e59f127739ccb919d0cd76bd86472083017c0a7376bb07dbd629c5a2",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "Right",
+      "mode": "Design",
+      "original_mm": [
+        19.369999999999997,
+        7.43,
+        9.11
+      ],
+      "original_sha256": "2ebbd2e15e8836b3aec543e67be93e23677b84d132f8025851bd429fc3c567de",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -21.619999999999997,
+      "solid_sha256": "1421bd883ba2aa3ebbac8ebe58f67267bb33e1f9cbd2a822e94eece5259017fe",
+      "source_reverse": false,
+      "volume_mm3": 2244.8581398675624,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 1199.1597388828998,
+      "area_relative_error": 0.0,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        -18.064999999999998,
+        0.0,
+        0.0
+      ],
+      "editable_sha256": "4fb72ee728982900c936e42a498661ced61342eeedaf7de8f2db54641d7ccec3",
+      "edited_mm": [
+        23.869999999999997,
+        9.18,
+        11.61
+      ],
+      "edited_sha256": "fbfc88fd1e4ecce923a9542567612f90fc9a5454b9f07ce679e5e33228604839",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "Right",
+      "mode": "Full",
+      "original_mm": [
+        19.369999999999997,
+        7.43,
+        9.11
+      ],
+      "original_sha256": "07c043897ffb4b2ef51869ce09b6dee187e69ae9dab6fd0541607d9c7d9a529c",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -23.869999999999997,
+      "solid_sha256": "83c651a02e368196fe66512ee1f3495262f02ff993d093b12f734d9a042cb875",
+      "source_reverse": false,
+      "volume_mm3": 3073.7423073158175,
+      "volume_relative_error": 1.4794582805595626e-16
+    },
+    {
+      "area_mm2": 973.9743044644002,
+      "area_relative_error": 1.1672467867017676e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        -16.439999999999998,
+        0.0,
+        0.0
+      ],
+      "editable_sha256": "4fb72ee728982900c936e42a498661ced61342eeedaf7de8f2db54641d7ccec3",
+      "edited_mm": [
+        21.619999999999997,
+        8.305,
+        10.36
+      ],
+      "edited_sha256": "d43affd875655436529fe66f0ebe7c8b21efd03d701efbc30d4032f0bc304c29",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "Right",
+      "mode": "Design",
+      "original_mm": [
+        19.369999999999997,
+        7.43,
+        9.11
+      ],
+      "original_sha256": "07c043897ffb4b2ef51869ce09b6dee187e69ae9dab6fd0541607d9c7d9a529c",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -21.619999999999997,
+      "solid_sha256": "2ce115685f1a4ca4c1e58f40bd3266b778f00616b0b992d238d0a8856f6417b2",
+      "source_reverse": false,
+      "volume_mm3": 2244.8581398675624,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 1199.1597388828998,
+      "area_relative_error": 0.0,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        -30.324999999999996,
+        0.0,
+        0.0
+      ],
+      "editable_sha256": "d340c9621389ac1d8c81e5de962ee9c85fc3408c7c2e0565c9d24f811e891c39",
+      "edited_mm": [
+        36.129999999999995,
+        9.18,
+        11.61
+      ],
+      "edited_sha256": "c89b59f88b3ef1d8b3236f9993532398eb0eb603ad42d7489036a164ac5dace6",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "RightEdit",
+      "mode": "Full",
+      "original_mm": [
+        31.63,
+        7.43,
+        9.11
+      ],
+      "original_sha256": "e35d2726383bf7c44af9258fc4db189c221a4b9ef84bfe79de75c24529512f47",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -36.129999999999995,
+      "solid_sha256": "4a5d7c374bf56d3ed840bddae6d9124825cea556787a1ca7d077fa8686f634a1",
+      "source_reverse": false,
+      "volume_mm3": 3073.7423073158175,
+      "volume_relative_error": 1.4794582805595626e-16
+    },
+    {
+      "area_mm2": 973.9743044644002,
+      "area_relative_error": 1.1672467867017676e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        -28.699999999999996,
+        0.0,
+        0.0
+      ],
+      "editable_sha256": "d340c9621389ac1d8c81e5de962ee9c85fc3408c7c2e0565c9d24f811e891c39",
+      "edited_mm": [
+        33.879999999999995,
+        8.305,
+        10.36
+      ],
+      "edited_sha256": "145741b85b1610bd7fcfb44a2c9a3cff70b7b39bcde535f9ac422a24f1b50c1f",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "RightEdit",
+      "mode": "Design",
+      "original_mm": [
+        31.63,
+        7.43,
+        9.11
+      ],
+      "original_sha256": "e35d2726383bf7c44af9258fc4db189c221a4b9ef84bfe79de75c24529512f47",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -33.879999999999995,
+      "solid_sha256": "093dfa2afdef602155c13166b95aaa61d70bfb899feeb6e731f06db6352bd10e",
+      "source_reverse": false,
+      "volume_mm3": 2244.8581398675624,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 1199.1597388828998,
+      "area_relative_error": 0.0,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        -30.324999999999996,
+        0.0,
+        0.0
+      ],
+      "editable_sha256": "e2818d7130d5b860987a9e643c97baca4afd746741a806eccd1dfd1144ec58cf",
+      "edited_mm": [
+        36.129999999999995,
+        9.18,
+        11.61
+      ],
+      "edited_sha256": "19850ce155a1e1dcfc0e91217c5462bad63961395f8eb3ad23f45ff8e4999340",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "RightEdit",
+      "mode": "Full",
+      "original_mm": [
+        31.63,
+        7.43,
+        9.11
+      ],
+      "original_sha256": "d500dcbaa958974c7974b0db57d1ba3c879c5778ca2fef56faf428cbaec8adbe",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -36.129999999999995,
+      "solid_sha256": "66b2714a380fbe4ff0fdbbd86b5250b3c03817d949a92d1fed68cfa6ee627f0b",
+      "source_reverse": false,
+      "volume_mm3": 3073.7423073158175,
+      "volume_relative_error": 1.4794582805595626e-16
+    },
+    {
+      "area_mm2": 973.9743044644002,
+      "area_relative_error": 1.1672467867017676e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        -28.699999999999996,
+        0.0,
+        0.0
+      ],
+      "editable_sha256": "e2818d7130d5b860987a9e643c97baca4afd746741a806eccd1dfd1144ec58cf",
+      "edited_mm": [
+        33.879999999999995,
+        8.305,
+        10.36
+      ],
+      "edited_sha256": "6d876710f332dad3745e7e497c85ac5f252b23984a8807babd6a6cb06615a308",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "RightEdit",
+      "mode": "Design",
+      "original_mm": [
+        31.63,
+        7.43,
+        9.11
+      ],
+      "original_sha256": "d500dcbaa958974c7974b0db57d1ba3c879c5778ca2fef56faf428cbaec8adbe",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": -33.879999999999995,
+      "solid_sha256": "b004b9d6544f10551db42a2477555b37399179a65d9e53c53c5c20e825d430cd",
+      "source_reverse": false,
+      "volume_mm3": 2244.8581398675624,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 1199.1597388828998,
+      "area_relative_error": 0.0,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        29.674999999999997,
+        0.0,
+        0.0
+      ],
+      "editable_sha256": "e91844120697c976e1d7dedd4fdb618bdea403d07585a57913c8f947e4cdf63b",
+      "edited_mm": [
+        23.869999999999997,
+        9.18,
+        11.61
+      ],
+      "edited_sha256": "838827e646f2632cee538c03328f57d669553d2ab9d03516765f7e379dc21d84",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "RightFlip",
+      "mode": "Full",
+      "original_mm": [
+        19.369999999999997,
+        7.43,
+        9.11
+      ],
+      "original_sha256": "51c8cb429974daa5ac11082da71cb0e664a6a67868706757b9427f0352cd61a4",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 23.869999999999997,
+      "solid_sha256": "982bb2ab7efedd075fc08b9f8be35e515b2e3d216792a64ea3a32119ade45270",
+      "source_reverse": true,
+      "volume_mm3": 3073.7423073158175,
+      "volume_relative_error": 1.4794582805595626e-16
+    },
+    {
+      "area_mm2": 973.9743044644002,
+      "area_relative_error": 1.1672467867017676e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        26.799999999999997,
+        0.0,
+        0.0
+      ],
+      "editable_sha256": "e91844120697c976e1d7dedd4fdb618bdea403d07585a57913c8f947e4cdf63b",
+      "edited_mm": [
+        21.619999999999997,
+        8.305,
+        10.36
+      ],
+      "edited_sha256": "1848f80eeb1c2ea87c7d1edaf560c58626009340f55b1c7fa7a4e700c130e93e",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 3,
+      "label": "RightFlip",
+      "mode": "Design",
+      "original_mm": [
+        19.369999999999997,
+        7.43,
+        9.11
+      ],
+      "original_sha256": "51c8cb429974daa5ac11082da71cb0e664a6a67868706757b9427f0352cd61a4",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 21.619999999999997,
+      "solid_sha256": "6179526cac47c70e7f8c1dc6a2e8e73cac1238d1a41d485ae0b0ecaa39f4b29a",
+      "source_reverse": true,
+      "volume_mm3": 2244.8581398675624,
+      "volume_relative_error": 0.0
+    },
+    {
+      "area_mm2": 1199.1597388828998,
+      "area_relative_error": 0.0,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        29.674999999999997,
+        0.0,
+        0.0
+      ],
+      "editable_sha256": "2749f2aeb5d51175e89c5562855774c1336d038568592f6594e21779cbde5d27",
+      "edited_mm": [
+        23.869999999999997,
+        9.18,
+        11.61
+      ],
+      "edited_sha256": "8d00d78673842b700687015cc74ac91f653eda1bda24558ff27d6e498dbad6e5",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "RightFlip",
+      "mode": "Full",
+      "original_mm": [
+        19.369999999999997,
+        7.43,
+        9.11
+      ],
+      "original_sha256": "c30577def97beeaf4f522e27ac54b4a01a99e633aa3d4fa4d6d3ccd81a6a633b",
+      "original_solid_equal": true,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 23.869999999999997,
+      "solid_sha256": "e675815c0a793b8b076bef92083fd2b1135df78a8a846fc60fcffa09bd8191e1",
+      "source_reverse": true,
+      "volume_mm3": 3073.7423073158175,
+      "volume_relative_error": 1.4794582805595626e-16
+    },
+    {
+      "area_mm2": 973.9743044644002,
+      "area_relative_error": 1.1672467867017676e-16,
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        26.799999999999997,
+        0.0,
+        0.0
+      ],
+      "editable_sha256": "2749f2aeb5d51175e89c5562855774c1336d038568592f6594e21779cbde5d27",
+      "edited_mm": [
+        21.619999999999997,
+        8.305,
+        10.36
+      ],
+      "edited_sha256": "9d7cbb754f1e8d9c2ac9fd71e7c9a8d06b2bac1fc77adb98fd278b9955e0911c",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 3,
+      "label": "RightFlip",
+      "mode": "Design",
+      "original_mm": [
+        19.369999999999997,
+        7.43,
+        9.11
+      ],
+      "original_sha256": "c30577def97beeaf4f522e27ac54b4a01a99e633aa3d4fa4d6d3ccd81a6a633b",
+      "original_solid_equal": null,
+      "reopened_equal": true,
+      "restored_equal": true,
+      "signed_offset_mm": 21.619999999999997,
+      "solid_sha256": "34e83a88d6ddd16efb80f1a96f4375e1405150040608e8d17c70821629bb75f7",
+      "source_reverse": true,
+      "volume_mm3": 2244.8581398675624,
+      "volume_relative_error": 0.0
+    }
+  ],
+  "schema": "kit.solidworks.generated-offset-edits.v1",
+  "source": "993d3b03a7973555aef5d553f10056741f40400e",
+  "zlib": "1.3.1"
+}

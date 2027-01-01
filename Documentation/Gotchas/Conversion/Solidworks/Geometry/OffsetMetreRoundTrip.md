@@ -1,0 +1,5 @@
+# A displayed plane distance can lose the original metre value
+
+The [flipped Top input](../../../../../re/solidworks/v2026/corpus/planes/GeneratedOffset01/TopFlip.json) stores a distance of 0.02713 m. Dividing by 0.001 yields 27.13 mm. Multiplying the displayed value by 0.001 yields 0.027129999999999998 m. Reconstructing the original archive with that adjacent value changes its digest even when the displayed model looks identical.
+
+An [editable projection](../../../../../src/convert/Commands/Qualified/Offsets/OffProjection.py) retains the original distance and extrusion depth in metres alongside the original side. [Restore the exact lengths](../../../../../src/convert/Commands/Qualified/Offsets/OffsetInput.py) only for the baseline, require that both reproduce their millimetre drivers and regenerate the original source digest. Use the current millimetre values for the [edited solid](../../../../Changes/Commands/Parts/SolidworksOffsetEdits.md). A modified baseline or stale plane placement invalidates the edit.
