@@ -3072,8 +3072,8 @@ def SketchMarkers(
             else (
                 "line"
                 if Index in DatumIndices
-                or Marker.ProjectedHandles is not None
                 or Marker.CountedConstruction
+                or Marker.ProjectedHandles is not None
                 else MarkerCurve(Marker)
             )
         )
@@ -3384,7 +3384,15 @@ def MarkerEntity(
         id=EntityId,
         kind=KindValue,
         geometry=GeomValue,
-        construction=Marker.construction
+        construction=(
+            KindValue == GeomKind.NATIVE
+            and Marker.semantic == "line"
+            and Marker.endpoint_indices is not None
+            and min(Marker.endpoint_indices) >= len(Sketch.markers)
+            and len(Sketch.profiles) == 1
+            and Sketch.profiles[0].kind == "circle"
+        )
+        or Marker.construction
         and not (
             KindValue == GeomKind.CIRCLE
             and not Sketch.profiles
