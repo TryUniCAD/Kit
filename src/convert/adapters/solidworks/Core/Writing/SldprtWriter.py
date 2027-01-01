@@ -6,11 +6,7 @@ from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.base.WriteOptions import PairProtocol
 from convert.adapters.base.WriteResult import WriteResult
 from convert.adapters.solidworks.Container.Format import KPartSuffix
-from convert.adapters.solidworks.Core.Preparation.Circle.IsCirclePart import (
-    IsCirclePart,
-)
-from convert.adapters.solidworks.Core.Preparation.Circle.PlanCircle import PlanCircle
-from convert.adapters.solidworks.Core.Preparation.PlanPartWrite import PlanPartWrite
+from convert.adapters.solidworks.Core.Preparation.PlanNative import PlanNative
 from convert.adapters.solidworks.Core.Preparation.Readback.ColdReadInput import (
     ColdReadInput,
 )
@@ -45,11 +41,7 @@ class SldprtWriter(PairProtocol):
                     else DocValue.sketches[0].name
                 )
                 DocValue = ColdReadInput(DocValue, NameValue)
-            PlanValue = (
-                PlanCircle(DocValue)
-                if IsCirclePart(DocValue)
-                else PlanPartWrite(DocValue)
-            )
+            PlanValue = PlanNative(DocValue)
         except (IndexError, TypeError, ValueError):
             return False
         if PathValue is not None:
