@@ -18,6 +18,28 @@ from convert.adapters.solidworks.Core.Native import (
 )
 
 
+def profile_alias(markers, object_index, circles, entities):
+    # A deduplicated circle keeps the profile entity. Require the original
+    # operand's native record to identify both exact profile spans.
+    records = [
+        marker for marker in markers
+        if marker.object_index == object_index
+        and marker.endpoint_indices is not None
+        and marker.endpoint_indices[0] == marker.endpoint_indices[1]
+        and marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
+    ]
+    if len(records) != 1:
+        return []
+    record = records[0]
+    center = struct.unpack_from("<H", record.data, 84)[0]
+    rim = record.endpoint_indices[0]
+    if center == rim or not (0 <= rim < len(markers) and center < len(markers)):
+        return []
+    offsets = markers[center].offset, markers[rim].offset
+    ids = {circle[0] for circle in circles if circle[4:6] == offsets}
+    return [entity for entity in entities if entity["id"] in ids]
+
+
 def profile_fields(data, stream, features, rows, projected, sketches):
     frequencies = Counter((row["feature_id"], row["name"]) for row in rows)
     targets = defaultdict(list)
@@ -121,6 +143,14 @@ def profile_fields(data, stream, features, rows, projected, sketches):
                 if e["attributes"].get("object_index")
                 == scalar.operands[0].entity_index + 1
             ]
+            use_alias = not native and bool(circles)
+            if use_alias:
+                if raw_markers is None:
+                    raw_markers = ParseMarkers(data, start, end)
+                native = profile_alias(
+                    raw_markers, scalar.operands[0].entity_index + 1,
+                    circles, sketch["entities"]["$tuple"],
+                )
             if len(native) != 1:
                 continue
             matching = [
@@ -163,6 +193,8 @@ def profile_fields(data, stream, features, rows, projected, sketches):
             ):
                 continue
             entity, radius, center, rim, center_offset, rim_offset = matching[0]
+            if use_alias and native[0]["id"] != entity:
+                continue
             geom = native[0]["geometry"]
             if not math.isclose(
                 geom["radius"], radius * 1000, rel_tol=1e-9, abs_tol=1e-9

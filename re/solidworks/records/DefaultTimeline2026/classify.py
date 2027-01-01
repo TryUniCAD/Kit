@@ -1,40 +1,87 @@
-import json,sys,base64,struct,datetime,os,collections,re
-parts=[json.loads(l) for l in open(sys.argv[1])]; parts=[p for p in parts if 'error' not in p]
-def family(f):
-    b=re.sub(r'^P\d+-','',os.path.basename(f)); b=re.sub(r'\.SLDPRT$','',b,flags=re.I)
-    return b
-def ftime(b,o):
-    hi,lo=struct.unpack_from('<II',b,o); v=(hi<<32)|lo
-    try: return datetime.datetime(1601,1,1)+datetime.timedelta(microseconds=v//10)
-    except Exception: return None
-report={}
-for idx in range(0,18):
-    items=[(p['file'],family(p['file']),base64.b64decode(p['rows'][idx].get('data',''))) for p in parts if len(p['rows'])>idx]
-    name=parts[0]['rows'][idx]['name']
-    groups=collections.defaultdict(list)
-    for it in items: groups[len(it[2])].append(it)
-    out=[]
-    for L,its in sorted(groups.items()):
-        var=[p for p in range(L) if len({b[p] for _,_,b in its})>1]
-        runs=[]
-        for p in var:
-            if runs and p<=runs[-1][1]+2: runs[-1][1]=p
-            else: runs.append([p,p])
-        for s,e in runs:
-            kind=None
-            for o in range(max(0,s-4),min(e+1,L-7)):
-                ok=0
-                for f,_,b in its[:60]:
-                    t=ftime(b,o); m=datetime.datetime.fromtimestamp(os.path.getmtime(f),datetime.UTC).replace(tzinfo=None)
-                    if t and 0<=(m-t).total_seconds()<300: ok+=1
-                if ok>=55: kind=f'save_filetime@{o}'; break
-            vals=collections.defaultdict(set)
-            for f,fam,b in its: vals[fam].add(b[s:e+1])
-            within=sum(1 for v in vals.values() if len(v)>1)
-            distinct=len({b[s:e+1] for _,_,b in its})
-            out.append(dict(length=L,parts=len(its),span=[s,e],kind=kind,distinct=distinct,families_varying_within=within,families=len(vals)))
-    report[f'{idx}:{name}']=out
-json.dump(report,open(sys.argv[2],'w'),indent=1)
-for k,v in report.items():
-    print(k)
-    for r in v: print('   ',r)
+import base64
+import collections
+from datetime import UTC, datetime, timedelta
+import json
+import os
+import re
+import struct
+import sys
+
+
+def family(path):
+    name = re.sub(r"^P\d+-", "", os.path.basename(path))
+    return re.sub(r"\.SLDPRT$", "", name, flags=re.I)
+
+
+def filetime_utc(ticks):
+    try:
+        return datetime(1601, 1, 1, tzinfo=UTC) + timedelta(microseconds=ticks // 10)
+    except OverflowError:
+        return None
+
+
+# moFeature_c writes high at 0x4bb111a8 then low at 0x4bb111b7 (WriterResearch/CmgrOpening.md).
+def solidworks_feature_time(record, offset):
+    high_word, low_word = struct.unpack_from("<II", record, offset)
+    return filetime_utc((high_word << 32) | low_word)
+
+
+def time_candidate(items, start, end, length):
+    for offset in range(max(0, start - 4), min(end + 1, length - 7)):
+        matches = 0
+        for path, _, record in items[:60]:
+            stamp = solidworks_feature_time(record, offset)
+            modified = datetime.fromtimestamp(os.path.getmtime(path), UTC)
+            if stamp is not None and 0 <= (modified - stamp).total_seconds() < 300:
+                matches += 1
+        if matches >= 55:
+            return f"save_filetime@{offset}"
+    return None
+
+
+def classify(parts):
+    report = {}
+    for index in range(18):
+        groups = collections.defaultdict(list)
+        for part in parts:
+            if len(part["rows"]) > index:
+                record = base64.b64decode(part["rows"][index].get("data", ""))
+                groups[len(record)].append((part["file"], family(part["file"]), record))
+        spans = []
+        for length, items in sorted(groups.items()):
+            runs = []
+            for pos in range(length):
+                if len({record[pos] for _, _, record in items}) < 2:
+                    continue
+                if runs and pos <= runs[-1][1] + 2:
+                    runs[-1][1] = pos
+                else:
+                    runs.append([pos, pos])
+            for start, end in runs:
+                values = collections.defaultdict(set)
+                for _, group, record in items:
+                    values[group].add(record[start : end + 1])
+                spans.append(
+                    dict(
+                        length=length,
+                        parts=len(items),
+                        span=[start, end],
+                        kind=time_candidate(items, start, end, length),
+                        distinct=len({record[start : end + 1] for _, _, record in items}),
+                        families_varying_within=sum(len(v) > 1 for v in values.values()),
+                        families=len(values),
+                    )
+                )
+        report[f"{index}:{parts[0]['rows'][index]['name']}"] = spans
+    return report
+
+
+if __name__ == "__main__":
+    with open(sys.argv[1], encoding="utf-8") as source:
+        report = classify([part for part in map(json.loads, source) if "error" not in part])
+    with open(sys.argv[2], "w", encoding="utf-8") as output:
+        json.dump(report, output, indent=1)
+    for name, spans in report.items():
+        print(name)
+        for span in spans:
+            print("   ", span)

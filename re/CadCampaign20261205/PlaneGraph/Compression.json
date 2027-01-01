@@ -1,0 +1,21 @@
+[
+  {
+    "original": "SourcePins.json",
+    "stored": "SourcePins.json.xz",
+    "uncompressed_sha256": "60be3c8de94400a8b43971741caeb1ec541e1b5ad01ca9c42292607c21179200",
+    "compressed_sha256": "f22a751528e448690419b62290f665506f8d34604095b7105f743347e475d77f"
+  },
+  {
+    "original": "ClassBoundaries.json",
+    "stored": "ClassBoundaries.json.xz",
+    "uncompressed_sha256": "2a87443cf01d8e83cbe493fd359ff51737e69b0a0ac1be14343d80f7164cd0be",
+    "compressed_sha256": "39ba5347bcfe544ac011e2723509049c703ff85e9f9b43e3387d64d615077246"
+  },
+  {
+    "original": "Proposed.patch",
+    "stored": "Proposed.patch.xz",
+    "uncompressed_sha256": "b595addf6022fc4b4329ef5922971bcc7cba8229214601962915b392fea1058c",
+    "compressed_sha256": "facf63e643478717133d4f50c24798e40188971870115a114413aedd29c29d57",
+    "reason": "byte-exact unified diff context includes structural blank-line spaces"
+  }
+]
