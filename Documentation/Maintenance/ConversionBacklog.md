@@ -1186,9 +1186,11 @@ The prerequisites are [#940](https://github.com/TryUniCAD/Kit/pull/940), the reg
 The exit requires archive-free export, reconstruction after source removal, exact measured output and refusal without destination changes through the public SDK.
 The CLI edit evidence in [#941](https://github.com/TryUniCAD/Kit/pull/941) and additional generated families in [#976](https://github.com/TryUniCAD/Kit/pull/976) remain separate.
 
-On 2027-01-01 [project 1](https://github.com/orgs/TryUniCAD/projects/1) returned `INSUFFICIENT_SCOPES` for the project query.
-No project status, assignee, agent, runner or evidence update succeeded. Live coordination remains blocked pending project access.
+On 2027-01-01 the first project query returned `INSUFFICIENT_SCOPES`. After authorization GitHub confirmed write access.
+The [SDK task](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365210660) and [PR](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365210857) record the assignee, agent, runner and pending evidence.
+At [41293292b8](https://github.com/TryUniCAD/Kit/commit/41293292b8d54f0cc420df427e1f6755b7b1a4e3), [PR CI](https://github.com/TryUniCAD/Kit/actions/runs/53144177208) passed and [scoped review](https://github.com/TryUniCAD/Kit/pull/979#pullrequestreview-6583556913) approved the assessed excerpts.
+Windows candidate execution still needs both `sdk_restored` results and exact digests. The task remains in verification.
 This independent integration uses existing measurements. It reserves no catalogue feature, schedule or native host.
-The [December 28 tracker](https://github.com/TryUniCAD/Kit/blob/a9f7b9fb1968415ed1bb8872f735cc4a94c55079/Progress.json) recorded zero verified SOLIDWORKS scopes out of 585.
-The [January 1 refresh](https://github.com/TryUniCAD/Kit/actions/runs/53107804588) lacked the project credential. Current counts remain unknown.
+The January 1 live project read found 585 SOLIDWORKS scopes. None had explicit Complete or Verified status.
+The [scheduled tracker](https://github.com/TryUniCAD/Kit/actions/runs/53107804588) failed separately and still displays [December 28](https://github.com/TryUniCAD/Kit/blob/a9f7b9fb1968415ed1bb8872f735cc4a94c55079/Progress.json).
 Full capture, decode, semantics, writing and native acceptance remain open.

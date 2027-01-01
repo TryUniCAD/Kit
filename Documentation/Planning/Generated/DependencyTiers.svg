@@ -126,8 +126,8 @@
 <text x="16" y="1302" fill="#66615b" font-size="10">complete · jdharcourt</text>
 <rect x="672.2" y="1277" width="54.2" height="22" rx="2" fill="#526d50"><title>B11-GuideEvaluation: Check layout, focus and recovery.</title></rect>
 <text x="16" y="1324">B08-MeasuredPartSdk · Measured SOLIDWORKS part interchange through the Pyth…</text>
-<text x="16" y="1338" fill="#66615b" font-size="10">blocked · fyoz</text>
-<rect x="672.2" y="1313" width="54.2" height="22" rx="2" fill="#8b554e"><title>B08-MeasuredPartSdk: Archive-free SDK export, reconstruction after source removal, exact measured output and preserved destinations on refusal</title></rect>
+<text x="16" y="1338" fill="#66615b" font-size="10">checking · fyoz</text>
+<rect x="672.2" y="1313" width="54.2" height="22" rx="2" fill="#9b773f"><title>B08-MeasuredPartSdk: Archive-free SDK export, reconstruction after source removal, exact measured output and preserved destinations on refusal</title></rect>
 <text x="16" y="1360">B10-MeasuredPartJson · Measured SOLIDWORKS part interchange through Kit JSON</text>
 <text x="16" y="1374" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="610.0" y="1349" width="54.2" height="22" rx="2" fill="#9b773f"><title>B10-MeasuredPartJson: Measured source to archive-free Kit JSON to independently regenerated exact part after source removal, with process refusals and destination safety</title></rect>
