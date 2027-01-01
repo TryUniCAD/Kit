@@ -1670,9 +1670,11 @@ def MateSources(
 def NativeKey(Definition: NativeAssemblyDefinition) -> tuple[str, str, str]:
     return (
         ComponentKey(PureWindowsPath(Definition.source_path).name),
-        Definition.configuration_name
-        if Definition.document_type == "PART"
-        else Definition.configuration_name.casefold(),
+        (
+            Definition.configuration_name
+            if Definition.document_type == "PART"
+            else Definition.configuration_name.casefold()
+        ),
         Definition.document_type.casefold(),
     )
 
