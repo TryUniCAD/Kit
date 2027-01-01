@@ -64,6 +64,7 @@ edited and restored digests on the applicable runtime. Look for
 `document_restored` on both Baseline and HeldOut. A compression refusal
 does not demonstrate restoration. The initial candidate failed the
 [ordinary writer import audit](../../../Gotchas/Conversion/Runtime/OrdinaryWriterImports.md).
-The repaired dispatch checks source identity before loading the projection
-workflow. Fresh candidate execution is pending. No new native file,
+The second candidate passed ordinary writes but failed native readback
+isolation. The SDK now loads target selection and projection with the
+write API. Fresh candidate execution is pending. No new native file,
 assembly, drawing or catalogue family is qualified by this API change.

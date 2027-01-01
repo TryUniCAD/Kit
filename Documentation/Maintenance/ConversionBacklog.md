@@ -1183,6 +1183,7 @@ originally at `48aef04cf086f45051594d7092136eb94a90d110` and updated to `b5806aa
 The integration now uses [the accepted main revision](https://github.com/TryUniCAD/Kit/commit/058a15ec8cf807b4b1f05c59644353968f112592).
 The [qualified adapter selection](../Gotchas/Conversion/Runtime/QualifiedSdkAdapterSelection.md) also applies to direct writes.
 Head `9e7f10de37b05d49c5d7cc9752e95ee0491c3b2d` failed the [writer audit](../Gotchas/Conversion/Runtime/OrdinaryWriterImports.md) on candidate `a1b20930e345ef9fe91e47e12abd5744e0f8f742`. Its dispatch repair requires fresh acceptance.
+The [next candidate](https://github.com/TryUniCAD/Kit/actions/runs/53173311755/job/164660691365) at `6a51ef81d72119a136e066021bdad2c9b26690e2` passed both ordinary paths at head `00822c29549d6b3e7d49a13fe010abe65639eaba`. Native readback still opened the selector. The new revision loads the complete route at SDK initialization.
 This child covers `write_document` with an existing
 typed measured part or a complete native read, using the same measurement
 and regeneration boundaries. Exit requires paired edit and restore digests,
