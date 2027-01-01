@@ -1,9 +1,9 @@
 {
-  "MainRevision": "0af1d79bd79db82faa354ede96c50fd07f7c06c0",
+  "MainRevision": "029e55c317f0ccd67fe04fc94d55aed395bfa6cd",
   "ObservedOn": "2027-01-01",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "706d95f48e56e06cb3aa3e357635b78ea4180e858c638e9d35bea90d483f5d67",
-    "Documentation/Planning/PullRequests.json": "7240e1cdcd97042bd7a261e03051bfd037034f9f74365d99a43976177785b70b",
+    "Documentation/Planning/Links.json": "b7f5ec6aac0d4ca46f0c28f5af5f1f90002d97b7b6dee7e82db31c161fc687a5",
+    "Documentation/Planning/PullRequests.json": "4500adbd7b769e2a67d78bf91697eaeb4e94304026bd1e519023455115d5aaba",
     "Documentation/Planning/SdkScopes.json": "3881e7e691d50afa7529b4325982e28b8e04fe546457085dd69cf46234bcf555",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
     "Documentation/Maintenance/ConversionBacklog.md": "fdda2267276e021dad0db73c3462babad82888a9b0a8e10dd0afa6cd55eb6195",
@@ -24,6 +24,6 @@
   "RegisterRows": 90,
   "Scopes": 4580,
   "OpenPullRequests": 173,
-  "DeliveryRecords": 408,
+  "DeliveryRecords": 409,
   "ProseClaims": 143
 }
