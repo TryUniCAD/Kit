@@ -88,6 +88,8 @@ flowchart LR
   B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
   B10-MeasuredPartJson --> B10-GeneratedPartJson
   A12d-SharedPartFeatures --> B10-GeneratedPartJson
+  B08-RevolvePreview["B08-RevolvePreview: Preview an edited angle on generated principal revolutions"]
+  B08-RevolveSolids --> B08-RevolvePreview
   B08-RevolveSolids["B08-RevolveSolids: Recover principal revolution solids from generated SOLIDWORKS archives"]
   B08-SharedRevolve --> B08-RevolveSolids
   B08-SharedRevolve["B08-SharedRevolve: Prepare two principal revolve designs through the shared SOLIDWORKS layouts"]

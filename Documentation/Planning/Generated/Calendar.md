@@ -5,6 +5,7 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  B08-RevolvePreview :B08-RevolvePreview, 2027-01-01, 2027-01-01
   B08-RevolveSolids :B08-RevolveSolids, 2027-01-01, 2027-01-01
   B08-SharedRevolve :B08-SharedRevolve, 2027-01-01, 2027-01-01
   B08-PartEditGeometry :B08-PartEditGeometry, 2027-01-01, 2027-01-01
