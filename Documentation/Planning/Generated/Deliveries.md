@@ -385,7 +385,7 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#971](https://github.com/TryUniCAD/Kit/pull/971) | feat(research): verify paired cut support and seal separate Windows Fusion evidence | jdharcourt | feat/b02-paired-evidence-20261230-7b58bd94 → main |
 | [#972](https://github.com/TryUniCAD/Kit/pull/972) | Feat - Qualify composed designs and replay affected CAD cases | Stephen316 | codex/kit-selective-qualification → codex/supervisor-wake-retry (stack parent #789) |
 | [#974](https://github.com/TryUniCAD/Kit/pull/974) | Fix - Report supervisor state and check the full gap cycle | Stephen316 | codex/report-unattended-cycle → codex/supervisor-wake-retry (stack parent #789) |
-| [#975](https://github.com/TryUniCAD/Kit/pull/975) | feat(solidworks): write six more part features from the reader field definitions | Stephen316 | codex/solidworks-part-writer-2 → codex/solidworks-part-writer (stack parent #811) |
+| [#975](https://github.com/TryUniCAD/Kit/pull/975) | feat(solidworks): write six more part features from the reader field definitions | Stephen316 | codex/solidworks-part-writer-2 → codex/sized-ellipse-writer (stack parent #1003) |
 | [#976](https://github.com/TryUniCAD/Kit/pull/976) | feat(convert): round trip every generated solidworks part family through kit json | Stephen316 | codex/prove-parametric-conversion → codex/solidworks-part-writer-2 (stack parent #975) |
 | [#979](https://github.com/TryUniCAD/Kit/pull/979) | feat(sdk): round trip measured solidworks parts through kit json | fyoz | codex/sw-interchange-01a2d14d → main |
 | [#980](https://github.com/TryUniCAD/Kit/pull/980) | docs(research): record solidworks part writer packets and failed startup controls | fyoz | codex/sw-native47-01a2d14d → main |
@@ -412,3 +412,4 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#1001](https://github.com/TryUniCAD/Kit/pull/1001) | Bind SOLIDWORKS nested mates to the linked assembly revision and isolate failed sources | fyoz | codex/sw-nested-mate-sources-01a2d14d → codex/sw-assembly-occurrence-paths-01a2d14d (stack parent #1000) |
 | [#1002](https://github.com/TryUniCAD/Kit/pull/1002) | feat(solidworks): inspect saved drawing sheets and view references | fyoz | codex/sw-drawing-inspection-01a2d14d → main |
 | [#1003](https://github.com/TryUniCAD/Kit/pull/1003) | feat(solidworks): isolate ellipse and sized rectangle writers for review | Stephen316 | codex/sized-ellipse-writer → codex/solidworks-part-writer (stack parent #811) |
+| [#1004](https://github.com/TryUniCAD/Kit/pull/1004) | Prepare generated SOLIDWORKS revolutions with the shared archive layouts | fyoz | codex/sw-shared-revolve-01a2d14d → codex/sw-part-edit-geometry-01a2d14d (stack parent #999) |

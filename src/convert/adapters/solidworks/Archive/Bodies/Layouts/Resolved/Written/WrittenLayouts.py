@@ -13,6 +13,13 @@ from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Written.AdmitLa
     AdmitLayouts,
 )
 
+# the shared line reference connects the chosen construction axis to the revolution and its angular end
+KRevolveTypes = (
+    "moLineRef_w",
+    "moRevEndSpec_c",
+    "moRevolution_c",
+)
+
 # feature and reference objects are kept apart from sketch objects so each roster stays reviewable
 KWrittenFeatures = (
     "Chamfer_c",
@@ -34,11 +41,9 @@ KWrittenFeatures = (
     "moDisplayRadialDim_c",
     "moGeneralCurveRef_w",
     "moICE_c",
-    "moLineRef_w",
     "moNotesAreaFtrFolder_c",
     "moPointBackedUpData_c",
-    "moRevEndSpec_c",
-    "moRevolution_c",
+    *KRevolveTypes,
     "moShell_c",
     "moSkDimHandleRadial_c",
     "moSkDimHandleValG2_c",

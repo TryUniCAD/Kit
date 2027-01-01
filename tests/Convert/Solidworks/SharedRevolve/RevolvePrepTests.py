@@ -19,7 +19,7 @@ from tests.Convert.Solidworks.SharedRevolve.ReadRevCase import (
 
 
 # every logical stream must agree with the recorded part even when compression changes its outer representation
-def CheckRevBytes(Plane: str, Prepared: RevolvePart, Quick: bool) -> None:
+def VerifyRevBytes(Plane: str, Prepared: RevolvePart, Quick: bool) -> None:
     Digest = KRevolvePins[Plane]
     NativePath = KRevolveProof / "SdkPrincipalRevolveMacNative01.json"
     Native = LoadJson(NativePath.read_bytes())
@@ -53,4 +53,4 @@ def TestRevPrepare(Plane: str, Reverse: bool, Quick: bool) -> None:
     Prepared = PrepareRevolve(Document, Target, WrittenAt, Options)
     assert Target.getvalue() == b""
     assert Prepared.PlanValue.IsReverse is Reverse
-    CheckRevBytes(Plane, Prepared, Quick)
+    VerifyRevBytes(Plane, Prepared, Quick)

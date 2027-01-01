@@ -18,3 +18,5 @@ The [field table](../../../../src/convert/adapters/solidworks/Archive/Bodies/Lay
 Both classic files match their previously measured digests. Both quick files require their own measurement. The [integration cases](../../../../tests/Convert/Solidworks/SharedRevolve) check both encoders and reject invalid profile, axis, owner, operation, direction and angle edits. Shared candidate execution is pending.
 
 The two requests were already disclosed in #244. Reusing them demonstrates compatibility only. All 60 reserved saves remain outside this work. The [coverage table](../../../Reference/Research/SolidworksWriterCoverage.md#features-left-out) retains its exclusions for original saves and broader publication.
+
+[Opening collection](https://github.com/TryUniCAD/Kit/actions/runs/53195074396/job/164729169694) stopped on a duplicate test module name. The repaired cases use unique module names and keep auxiliary assertions out of pytest discovery. The [declaration check](https://github.com/TryUniCAD/Kit/actions/runs/53195074358/job/164729115238) also required the three related class names to be grouped separately. Neither repair changes the field contents.
