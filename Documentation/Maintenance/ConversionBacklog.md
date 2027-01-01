@@ -127,6 +127,14 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-GeneratedPartSdk
+
+Status is active. [Task 365297496](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365297496) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-generated-sdk-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#985](https://github.com/TryUniCAD/Kit/pull/985) at `3e83703d1b9b9d5ce2e28186643f417cd6c43fe8` containing [#976](https://github.com/TryUniCAD/Kit/pull/976) at `a681d4a51f74c8e8803c706f35565389f0a25be6`.
+Integrate the SDK routes from [#979](https://github.com/TryUniCAD/Kit/pull/979) and [#982](https://github.com/TryUniCAD/Kit/pull/982) at `ad84f2b289e969dcac4c0bcad24029a3ac9f733b` with the multi-family writer on this separate branch. Preserve their original delivery history and Stephen316's CLI ownership.
+Expose coherent driving-size edits, require canonical JSON and an exact measured file for each publication. Measured file and typed SDK round trips, coherent dimension edits and rejection coverage with integration, CI and review evidence.
+No exclusive CAD resource requested. Candidate integration and native acceptance remain outstanding.
+
 ### B08-SW-ASSEMBLY-TESSELLATION
 
 The reader verification swarm owns the SOLIDWORKS assembly inspection repair

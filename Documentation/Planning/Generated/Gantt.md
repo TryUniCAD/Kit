@@ -90,6 +90,8 @@ flowchart LR
   A12d-SharedPartFeatures --> B10-GeneratedPartJson
   A12-PartObservationEvidence["A12-PartObservationEvidence: Preserve SOLIDWORKS part batch edit and reopen evidence"]
   A03 --> A12-PartObservationEvidence
+  B08-GeneratedPartSdk["B08-GeneratedPartSdk: Convert and write generated SOLIDWORKS part families in the Python SDK"]
+  B10-GeneratedPartJson --> B08-GeneratedPartSdk
   A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
   A12c-SharedCircleWriter --> A12d-SharedPartFeatures
   A12c-SharedCircleWriter["A12c-SharedCircleWriter: Write a circle boss from the reader field definitions"]

@@ -1,0 +1,71 @@
+from typing import cast as CastValue
+
+from convert.adapters.base.AdapterProtocols import CadWriterAdapter
+from convert.adapters.base.ContractTypes import KSourceType, KTargetType
+from convert.adapters.base.ReadOptions import ReadOptions
+from convert.adapters.base.WriteOptions import WriteOptions
+from convert.adapters.json.Adapter import JsonAdapter
+from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
+from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
+from convert.adapters.Staging.SourceReplay import GetReplayMut, ReplaySource
+from convert.api.ApiContext import GetRegistry
+from convert.api.ProjectMeasured import ProjectMeasured
+from convert.Commands.Qualified.ProjectPartJson import KPartLocator
+from convert.Commands.Qualified.ReadConversion import ReadConversion
+from convert.engine.CheckInputAlias import CheckInputAlias
+from convert.engine.EngineResult import ConversionResult
+from convert.Formats.SourceFormat import ResolveFormat
+
+
+# measured interchange must prove the original part before removing or rebuilding its native records
+def ConvertMeasured(
+    Source: KSourceType,
+    Target: KTargetType,
+    SourceFormat: str | None,
+    Writer: CadWriterAdapter,
+    ReadOpts: ReadOptions,
+    WriteOpts: WriteOptions,
+) -> ConversionResult:
+    CheckInputAlias(Source, Target)
+    Registry = GetRegistry()
+    Replay = GetReplayMut(Source)
+    Position = Replay.tell() if isinstance(Replay, ReplaySource) else 0
+    Reader = (
+        Registry.GetReader(SourceFormat)
+        if SourceFormat
+        else Registry.PickReader(Replay)
+    )
+    if isinstance(Replay, ReplaySource):
+        _ = Replay.seek(Position)
+    IsExport = type(Writer) is JsonAdapter
+    if IsExport and not ReadOpts.strict:
+        raise ValueError("Measured part interchange requires a strict read")
+    Document = ReadConversion(
+        Replay,
+        Reader,
+        Writer,
+        ReadOpts.configuration,
+        HasReceipt=True,
+        IncludeBrep=ReadOpts.include_brep,
+        IncludeTess=ReadOpts.include_tessellation,
+        StrictMode=ReadOpts.strict,
+    )
+    IsRestore = (
+        type(Reader) is JsonAdapter
+        and KPartLocator in Document.metadata
+        and type(Writer) is SldprtWriter
+    )
+    if IsRestore and not ReadOpts.strict:
+        raise ValueError("Measured part interchange requires a strict read")
+    if IsExport and type(CastValue(object, Reader)) is not SldprtAdapter:
+        raise ValueError(
+            "Measured JSON export requires the registered SOLIDWORKS part adapters"
+        )
+    if IsExport or IsRestore:
+        Document = ProjectMeasured(Document, Target, Writer, WriteOpts)
+    Output = Registry.WriteDocument(
+        Document, Target, FormatId=Writer.info.FormatId, WriteOpts=WriteOpts
+    )
+    return ConversionResult(
+        Document, Output, ResolveFormat(Document, Reader), Output.AdapterName
+    )

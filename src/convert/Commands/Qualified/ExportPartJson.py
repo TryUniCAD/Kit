@@ -2,7 +2,8 @@ from hashlib import sha256 as CalcSha
 from io import BytesIO
 
 from convert.adapters.base.WriteOptions import WriteOptions
-from convert.api.ApiWrite import WriteDocument
+from convert.api.ApiContext import GetRegistry
+from convert.api.ApiValues import BuildWriteVals
 from convert.adapters.solidworks.Archive.Header.HeaderFields import KHeaderVersion
 from convert.adapters.solidworks.Archive.Header.ReadNativeHeader import ReadHeader
 from convert.adapters.solidworks.Container.Archive import ContainerMo
@@ -19,7 +20,9 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 
 # only a fully regenerated and measured source can surrender its retained archive during json export
-def ExportPartJson(Document: CadDocument, Values: dict[str, object]) -> CadDocument:
+def ExportPartJson(
+    Document: CadDocument, Values: dict[str, object], Configuration: str | None = None
+) -> CadDocument:
     Original = Document.metadata.get(KSourceBytesKey)
     if (
         not IsColdRead(Document)
@@ -34,13 +37,15 @@ def ExportPartJson(Document: CadDocument, Values: dict[str, object]) -> CadDocum
     Header = ReadHeader(Archive.require("Header2"), KHeaderVersion)
     Locator = RequirePartPath(Header.SelfFile.PathValue, Epoch).PathName
     Stream = BytesIO()
-    Result = WriteDocument(
+    Result = GetRegistry().WriteDocument(
         Document,
         Stream,
-        DestFormat=KPartFormatId,
-        ValidateData=True,
-        AllowCarrier=False,
-        InputValues={**Values, "final_destination": Locator},
+        FormatId=KPartFormatId,
+        WriteOpts=WriteOptions(
+            configuration=Configuration,
+            validate=True,
+            values=BuildWriteVals({**Values, "final_destination": Locator}, False),
+        ),
     )
     if (
         not Result.vendor_loadable

@@ -230,6 +230,86 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "Generated family SDK conversion and typed writes. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK refusal for unmeasured open shells. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sweep:circular-profile-sweep",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK section and path edits. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:chamfer:distance-distance-chamfer",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK chamfer distances. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:cut-extrude",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK through cut and stock edits. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:ellipse",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK ellipse bosses. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK circle bosses. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:configuration:equation",
+      "TaskId": "B08-GeneratedPartSdk",
+      "Boundary": "SDK size edits that maintain the half-width equation. No new native evidence.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
       "TaskId": "A12-PartObservationEvidence",
       "Boundary": "Research runner for generated parts. No new native acceptance or SDK admission.",
       "Stages": {

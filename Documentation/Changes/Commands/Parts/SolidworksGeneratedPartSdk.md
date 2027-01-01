@@ -1,0 +1,59 @@
+# Generated SOLIDWORKS parts in the Python SDK
+
+Use `convert` for files or streams and `write_document` for a model in memory. Both routes use the [generated part dimensions](SolidworksPartConversion.md) and require the complete measured archive at the point of publication.
+
+## Export and restore
+
+Pass a measurement envelope to `convert` in `write_values` or to `write_document` in `values`. The envelope contains the integer creation epoch under `written_at` and the complete native report under `receipt`. Supply the envelope for the input file on export and the one for the requested result on restoration.
+
+```python
+from io import BytesIO
+
+from convert import convert, open_document, write_document
+
+evidence = {"solidworks_native_measurement": source_envelope}
+result = convert(source_path, json_path, write_values=evidence)
+model = open_document(json_path)
+stream = BytesIO()
+restored = write_document(
+    model,
+    stream,
+    destination_format="solidworks.sldprt",
+    values={**evidence, "final_destination": model.metadata["solidworks.part_locator"]},
+    allow_carrier=False,
+)
+```
+
+Here `source_path` is a generated part and `json_path` is a separate Kit JSON destination. A stream needs the final Windows part locator. A file destination supplies the locator directly. Use an empty, seekable binary stream for a native file.
+
+The measured export uses a strict [design-only read](../../../Gotchas/Solidworks/Archive/GeneratedCirclesNeedDesignOnlyReads.md). For typed export, call `open_document(source_path, include_brep=False)` before `write_document`. The registered part writer must reproduce the source exactly before Kit removes native state. The exported JSON retains the editable model and its original dimensions, locator, epoch and digest. JSON usability describes the interchange file only.
+
+## Change a driver
+
+Select IDs from `model.parameters` where `expression is None`. Use the existing units. For a generated quarter-arc sweep, the sketch drivers are section diameter and path radius in millimetres. This edit leaves the density unchanged.
+
+```python
+from convert.api.EditPartSizes import EditPartSizes
+
+section, path = (sketch.parameter_ids[0] for sketch in model.sketches)
+edited = EditPartSizes(model, {section: 11.426, path: 41.297})
+output = BytesIO()
+result = write_document(
+    edited,
+    output,
+    destination_format="solidworks.sldprt",
+    values={
+        "solidworks_native_measurement": target_envelope,
+        "final_destination": target_locator,
+    },
+    allow_carrier=False,
+)
+```
+
+The example requires the measured near sweep as input and the measured wide sweep's exact locator and envelope as output. The edit returns a new document. It updates dimensions, corresponding sketch geometry, dependent depth, feature values and stock selections as applicable. Empty changes, unknown or derived IDs, nonpositive values and inconsistent existing dimensions are errors. Input and edited documents must pass validation. Restoring a part separately checks the original and edited projections, then requires exact native evidence for the result. A successful edit alone cannot authorize a native write.
+
+## Evidence and limits
+
+The [earlier conversion record](../../../../re/solidworks/records/PartConversion2026.md) reports measurements for 11 of 28 generated examples across seven additional families using stock zlib. Shells have no qualified result. [Different compressor output](../../../Gotchas/Solidworks/Archive/FileHashDependsOnCompressor.md) requires its own measurement. The SDK cannot make arbitrary vendor files, assemblies or drawings writable.
+
+[SDK integration cases](../../../../tests/Convert/Solidworks/PartConversion/GeneratedSdkTests.py) invoke the [offline driver](../../../../re/tooling/sw2026/CheckPartSdk.py) through the shared suite. They require both public routes to agree, check each pending digest against the request inventory, exercise 61 individual changes and compare a two-driver edit with the wide sweep. For unmeasured examples only the research process constructs an internal comparison model after testing public refusal. The public SDK has no fallback. The generated examples and earlier receipts do not provide new SDK acceptance. Candidate execution and independent native validation remain outstanding.

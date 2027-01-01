@@ -5,5 +5,6 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  B08-GeneratedPartSdk :B08-GeneratedPartSdk, 2027-01-01, 2027-01-01
   A12-PartObservationEvidence :A12-PartObservationEvidence, 2027-01-01, 2027-01-01
 ```

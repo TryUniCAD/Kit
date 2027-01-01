@@ -6294,13 +6294,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/985",
       "author": "fyoz",
       "headBranch": "codex/sw-retain-measurements-01a2d14d",
-      "headSha": "d4559065caba662ad41649429f85d03906f213bd",
+      "headSha": "3e83703d1b9b9d5ce2e28186643f417cd6c43fe8",
       "baseBranch": "codex/prove-parametric-conversion",
       "baseSha": "a681d4a51f74c8e8803c706f35565389f0a25be6",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T15:06:28Z"
+      "updatedAt": "2027-01-01T15:20:53Z"
     },
     {
       "number": 986,
@@ -6314,10 +6314,10 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T15:15:10Z"
+      "updatedAt": "2027-01-01T15:17:51Z"
     }
   ],
-  "ObservedAt": "2027-01-01T15:17:26Z",
+  "ObservedAt": "2027-01-01T15:30:37Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,

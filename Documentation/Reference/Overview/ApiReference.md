@@ -69,6 +69,11 @@ Shared options retain the defaults in the conversion table.
 Its mapping keyword is `values`, not `write_values`.
 `convert` always constructs writer options with validation enabled.
 
+For [generated SOLIDWORKS parts](../../Changes/Commands/Parts/SolidworksGeneratedPartSdk.md), pass `solidworks_native_measurement` in the writer mapping.
+Measured part export uses a strict design-only read. To export a typed document, open the part with `include_brep=False`.
+Use `EditPartSizes` from `convert.api.EditPartSizes` to change independent drivers of the portable projection.
+Native output requires exact evidence for the requested result even after a valid edit.
+
 ## Results
 
 `ConversionResult` contains `document`, `output`, `source_format`, and `destination_format`.
