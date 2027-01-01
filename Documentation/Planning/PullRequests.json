@@ -6226,13 +6226,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/979",
       "author": "fyoz",
       "headBranch": "codex/sw-interchange-01a2d14d",
-      "headSha": "48aef04cf086f45051594d7092136eb94a90d110",
+      "headSha": "b5806aaab225ac8e9b554fc36834462cebb6abf4",
       "baseBranch": "main",
       "baseSha": "21dc9c50b83c8713c00c3e1d7131501294839edd",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T13:37:23Z"
+      "updatedAt": "2027-01-01T16:21:32Z"
     },
     {
       "number": 980,
@@ -6270,7 +6270,7 @@
       "headBranch": "codex/sw-document-write-01a2d14d",
       "headSha": "ad84f2b289e969dcac4c0bcad24029a3ac9f733b",
       "baseBranch": "codex/sw-interchange-01a2d14d",
-      "baseSha": "48aef04cf086f45051594d7092136eb94a90d110",
+      "baseSha": "b5806aaab225ac8e9b554fc36834462cebb6abf4",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
@@ -6338,13 +6338,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/987",
       "author": "fyoz",
       "headBranch": "codex/sw-generated-sdk-01a2d14d",
-      "headSha": "eeed1f80637054be59454adb6446e57cd1ce2485",
+      "headSha": "e368be833093396b10c0704b1ef513af7a5306a3",
       "baseBranch": "codex/sw-retain-measurements-01a2d14d",
       "baseSha": "3e83703d1b9b9d5ce2e28186643f417cd6c43fe8",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T15:59:03Z"
+      "updatedAt": "2027-01-01T16:21:10Z"
     },
     {
       "number": 988,
@@ -6354,14 +6354,14 @@
       "headBranch": "codex/sw-classic-deflate-01a2d14d",
       "headSha": "aa7997174f1bc471d2a1e47628fb8c9b8e6e9b91",
       "baseBranch": "codex/sw-generated-sdk-01a2d14d",
-      "baseSha": "eeed1f80637054be59454adb6446e57cd1ce2485",
+      "baseSha": "e368be833093396b10c0704b1ef513af7a5306a3",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
       "updatedAt": "2027-01-01T16:01:50Z"
     }
   ],
-  "ObservedAt": "2027-01-01T16:16:39Z",
+  "ObservedAt": "2027-01-01T16:22:40Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6376,6 +6376,6 @@
     971, 972, 974, 975, 976, 979, 980, 981, 982, 983, 984, 985, 986, 987, 988
   ],
   "CurrentMainRevision": "21dc9c50b83c8713c00c3e1d7131501294839edd",
-  "IntegrationBase": "21dc9c50b83c8713c00c3e1d7131501294839edd",
-  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/21dc9c50b83c8713c00c3e1d7131501294839edd/Documentation/Planning/PullRequests.json"
+  "IntegrationBase": "b5806aaab225ac8e9b554fc36834462cebb6abf4",
+  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/b5806aaab225ac8e9b554fc36834462cebb6abf4/Documentation/Planning/PullRequests.json"
 }
