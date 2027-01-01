@@ -50,7 +50,7 @@ def TestSavedIndex(PropertyName: str, Before: str, After: str) -> None:
 
 
 # an unrelated dictionary name cannot share a selected property identifier or claim another spelling of its name
-@TestMark.parametrize("Alias", ("identifier", "name"))
+@TestMark.parametrize("Alias", ("identifier", "name", "selector"))
 def TestSheetAlias(Alias: str) -> None:
     Payload = ReadDrawing("multisheet")
     Streams = SldprtArchive.from_bytes(Payload).streams
@@ -61,7 +61,9 @@ def TestSheetAlias(Alias: str) -> None:
     if Alias == "identifier":
         Extra.set("name", "Other Label")
     else:
-        Extra.set("name", "sw-sheet name")
+        Extra.set(
+            "name", "sw-sheet name" if Alias == "name" else "SW-Sheet Name(Sheet Name)"
+        )
         Highest = max(int(Entry.attrib["pid"]) for Entry in Section.findall("property"))
         Extra.set("pid", str(Highest + 1))
     Section.append(Extra)
@@ -69,3 +71,24 @@ def TestSheetAlias(Alias: str) -> None:
     Changed = BuildSldprt(Streams, Template=Payload)
     with ExpectError(ValueError):
         _ = InspectSheets(Changed)
+
+
+# native sheet selectors may share their identifier with one exact parenthesized dictionary entry
+def TestSheetNames() -> None:
+    Payload = ReadDrawing("multisheet")
+    Streams = SldprtArchive.from_bytes(Payload).streams
+    RootValue = ParseXml(Streams[KInformationStream])
+    (Section,) = RootValue.findall("propertySection")
+    for Title in ("Current Sheet", "Total Sheets", "Sheet Name"):
+        Label = f"SW-{Title}"
+        (Record,) = Section.findall(f"propertyNameDictionaryElement[@name='{Label}']")
+        Alias = DeepCopy(Record)
+        Alias.set("name", f"{Label}({Title})")
+        Section.append(Alias)
+    Streams[KInformationStream] = EncodeNativeXml(RootValue)
+    Changed = BuildSldprt(Streams, Template=Payload)
+    Before = InspectSheets(Payload)
+    After = InspectSheets(Changed)
+    assert Before.SourceDigest != After.SourceDigest
+    assert Before.Sheets == After.Sheets
+    assert Before.CurrentSheet == After.CurrentSheet

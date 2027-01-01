@@ -6,6 +6,8 @@ The [automation corpus reader](../../automation/Corpus.py) supplied the revision
 
 ## Reduced controls
 
+[SheetDictionary.json](SheetDictionary.json) records the six selected properties and matching dictionary names shared by all 12 source digests. The reduced controls omit the three parenthesized aliases. [WindowsViewInventory.json](WindowsViewInventory.json) identifies the follow-up Windows SDK export including each selected configuration ID. The source digests and all pre-existing JSON fields were unchanged.
+
 The original files contain local profile paths. They remain outside this change. Each file in [Controls](Controls) is a small, deliberately incomplete research archive for the metadata inspection path only. Never open these derivatives in a CAD application or use them as writer material.
 
 - Retain the native history stream and the definition prefix through the first runtime class descriptor plus the final ten trailer bytes. Omit all other definition content.
