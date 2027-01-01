@@ -74,6 +74,8 @@ Measured part export uses a strict design-only read. To export a typed document,
 Use `EditPartSizes` from `convert.api.EditPartSizes` to change independent drivers of the portable projection.
 Native output requires exact evidence for the requested result even after a valid edit.
 Set [`solidworks_classic_deflate`](../../Changes/Solidworks/Construction/SolidworksClassicDeflate.md) to `True` alongside the measurement to request classic compression of both outer and nested streams.
+For Windows quick-compressed measurements, use [`solidworks_quick_deflate`](../../Changes/Solidworks/Construction/SolidworksQuickDeflate.md) instead.
+Keep the same mode for export and reconstruction. Both flags default to false, which retains host compression. Enabling both is invalid.
 
 ## Results
 

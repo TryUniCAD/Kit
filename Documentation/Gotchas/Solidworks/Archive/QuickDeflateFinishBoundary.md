@@ -1,0 +1,7 @@
+# The raw quick stream has a separate finish boundary
+
+The same level, payload and dictionary can yield different DEFLATE bytes depending on how the writer finishes. In the [quick strategy](https://github.com/zlib-ng/zlib-ng/blob/2.2.4/deflate_quick.c#L42-L80), a [streaming write](https://github.com/python/cpython/blob/v3.14.6/Modules/zlibmodule.c#L731-L751) starts a nonfinal block only with at least [262 bytes](https://github.com/zlib-ng/zlib-ng/blob/2.2.4/zutil.h#L52-L56) of lookahead. Finish closes that block at a token boundary and emits the final block without intervening padding. Wrapped partitions use [one-shot compression](https://github.com/python/cpython/blob/v3.14.6/Modules/zlibmodule.c#L340-L368) and start in the final block.
+
+The lookahead also controls [window refill](https://github.com/zlib-ng/zlib-ng/blob/2.2.4/deflate.c#L1176-L1239). At local offset 65,274 in a full 65,536-byte buffer, 262 bytes are still available. Sliding at this offset can reinsert the previous position too early, changing a distance without changing the decompressed bytes. Wait until less than 262 remain.
+
+[Archive coverage](../../../../tests/Convert/Solidworks/Container/ClassicArchiveTests.py) exercises these boundaries. The [measured comparison](../../../Changes/Solidworks/Construction/SolidworksQuickDeflate.md#windows-sdk-publication-on-2027-01-01) records ordinary generated parts on two compression runtimes.

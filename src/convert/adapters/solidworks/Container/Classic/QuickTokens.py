@@ -13,7 +13,7 @@ def QuickBucket(Payload: bytes, Cursor: int) -> int:
     return (WordValue * 2654435761 & 0xFFFFFFFF) >> 16
 
 
-# quick matching remembers only the most recent start and never indexes the inside of a match
+# the quick dictionary keeps one recent start and reinserts the previous position on refill
 def QuickTokens(Payload: bytes) -> Iterator[tuple[int, int]]:
     Heads = [0] * 65536
     BaseIndex = Cursor = 0
