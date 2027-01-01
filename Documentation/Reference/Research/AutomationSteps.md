@@ -1112,6 +1112,13 @@ T3 Code Codex `/root` integrates accepted reader PR #396 at main `674af69c779e92
 
 ## A12 SOLIDWORKS writer research
 
+Codex owns `A12-StockPacking` on `codex/verify-stock-packing` for a separate PR.
+The exit requires one synthetic six-role packet to pass independent reconstruction
+and stock accounting for the same attempt. It depends on the private portable
+packer, stock accounting checker and owner dispatch revision `e69ab5ad7d`.
+The [synthetic process check](../../Changes/Research/Writers/StockPacking.md)
+matched six charges. No native host is reserved. A12 remains blocked.
+
 ### A12b: vendor-authored blind boss admission
 
 The Codex SOLIDWORKS encoder worker owns this active task on `codex/solidworks-vendor-boss-admission`.

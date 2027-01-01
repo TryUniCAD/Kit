@@ -91,6 +91,8 @@ flowchart LR
   B10-CliRecovery --> B10-FirstConversion
   B01-FormatVerification --> B10-FirstConversion
   B11-FirstUseVerification --> B10-FirstConversion
+  B08-AssemblyOccurrencePaths["B08-AssemblyOccurrencePaths: Preserve expanded SOLIDWORKS occurrence and mate owner paths by native ID"]
+  B08-NestedMateLinks --> B08-AssemblyOccurrencePaths
   B08-NestedMateLinks["B08-NestedMateLinks: Map nested assembly mates when components share names"]
   B08-AssemblyConfigLinks["B08-AssemblyConfigLinks: Resolve assembly part links by referenced configuration"]
   B04-SW2026-SKETCH-ORIGIN["B04-SW2026-SKETCH-ORIGIN: Retain standalone sketch origin dependencies"]

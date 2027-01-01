@@ -65,6 +65,10 @@ also depends on the parent's occurrence records. Strict reads reject
 ambiguous mappings. With `strict=False`, check for
 `sldasm.nested_mates_unmapped` before using the returned mate set.
 
+Use the [expanded instance paths](../../Changes/Solidworks/Inspection/Assemblies/SolidworksExpandedPaths.md)
+in `flattened_occurrences` and `flattened_mate_occurrences` to distinguish
+placements when component names overlap numbered display labels.
+
 ## Options by operation
 
 | Operation            | Accepted keyword options                                                                  |
