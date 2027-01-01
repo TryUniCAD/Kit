@@ -84,20 +84,17 @@ def check_model(payload, case):
     support, = (row for row in model.support_planes if row.id == sketch.support_plane_id)
     demand(support.name == "Front Plane" and model.configurations[0].name == "modeled default",
            f"{name}: support or configuration changed")
+    fixed, = (row for row in sketch.constraints if row.kind == "fixed")
+    demand(str(boss.operation) == "create" and [(row.entity_id, row.point) for row in fixed.references]
+           == [(circle.id, "center")], f"{name}: first body or centre relation changed")
+    again = PrepareNative(model, BytesIO(), EPOCH, WriteOptions(values=options(name))).BytesValue
+    demand(again == payload, f"{name}: the part that was read back is written differently")
     default = refused(lambda: open_document(payload, source_format=FORMAT, strict=True))
-    return {
-        "driver": radial.kind,
-        # The public reader drops these authored facts; check_graph reads the stored relation.
-        "reader_differences": {
-            "boss_operation": f"authored create, read {boss.operation}",
-            "centre_relation": "read" if any(row.kind == "fixed" for row in sketch.constraints) else "authored, not projected",
-            "default_strict_read": default,
-        },
-    }
+    return {"driver": radial.kind, "rewritten_after_read": True, "default_strict_read": default}
 
 
 def check_graph(payload, case):
-    """Read the records the public projection omits, using the reader's saved tables."""
+    """Read the stored records with the reader's saved tables."""
     name, center, driver, _, is_diameter = case
     link = ReadNativeLink(SldprtArchive.from_bytes(payload), 0, ReadSource=True)
     demand(link.ResolvedValue.ReportValue.get("completed"), f"{name}: typed stream did not close")
@@ -166,6 +163,7 @@ def check_refusals(receipt):
 
 
 def check_publication(model, name, payload, receipt):
+    """Release the measured archive from the authored model and from the part that was read back."""
     sink = BytesIO()
     values = options(name, **{OPTION: {"written_at": EPOCH, "receipt": receipt}})
     result = write_document(model, sink, destination_format=FORMAT, allow_carrier=False, values=values)
@@ -198,6 +196,8 @@ def main():
             result["native"] = "measured archive" if exact else "measured streams, unmeasured compression"
             if exact:
                 check_publication(model, name, payload, receipt)
+                check_publication(open_document(payload, source_format=FORMAT, strict=True, include_brep=False),
+                                  name, payload, receipt)
         report["cases"].append(result)
     report["refusals"] = check_refusals(receipt)
     print(json.dumps(report, indent=2))

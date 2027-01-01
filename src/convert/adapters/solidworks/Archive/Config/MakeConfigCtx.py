@@ -1,13 +1,9 @@
 from convert.adapters.solidworks.Archive.Bodies.BodyContext import BodyContext
 from convert.adapters.solidworks.Archive.Bodies.BodyUsage import BodyUsage
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.Part.PartLayouts import (
-    KPartLayouts,
-)
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.Part.PartSchemas import (
-    KPartSchemas,
-)
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.Part.PartVirtuals import (
-    KPartVirtuals,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.WrittenConfig import (
+    KConfigWriteSchemas,
+    KConfigWriteVirtuals,
+    KWrittenConfig,
 )
 from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.ConfigLayouts import (
     KConfigLayouts,
@@ -30,9 +26,10 @@ def MakeConfigCtx(
     Usage = NewBodyUsage(VersionValue, UsageValue)
     return BodyContext(
         VersionValue,
-        KConfigLayouts if ReadSource else KPartLayouts,
-        KConfigVirtuals if ReadSource else KPartVirtuals,
-        KConfigSchemas if ReadSource else KPartSchemas,
+        KConfigLayouts if ReadSource else KWrittenConfig,
+        KConfigVirtuals if ReadSource else KConfigWriteVirtuals,
+        KConfigSchemas if ReadSource else KConfigWriteSchemas,
         Usage,
+        FlagsValue={"model_is_part": 1},
         DirectNodes=HeaderRefNodes(HeaderValue, VersionValue),
     )

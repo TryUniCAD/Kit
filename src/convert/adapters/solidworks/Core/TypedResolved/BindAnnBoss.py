@@ -66,7 +66,7 @@ def BindAnnBoss(
     )
     if (
         Feature.kind != FeatureKind.EXTRUSION
-        or Feature.operation != BooleanOp.JOIN
+        or Feature.operation not in (BooleanOp.JOIN, BooleanOp.CREATE)
         or Feature.input_feature_ids != (ProfileId,)
         or Feature.suppressed
         or LinkValue.ResolvedValue.RootsValue[-1] is not OwnerValue.NodeValue
