@@ -390,7 +390,7 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#979](https://github.com/TryUniCAD/Kit/pull/979) | feat(sdk): round trip measured solidworks parts through kit json | fyoz | codex/sw-interchange-01a2d14d → main |
 | [#980](https://github.com/TryUniCAD/Kit/pull/980) | docs(research): record solidworks part writer packets and failed startup controls | fyoz | codex/sw-native47-01a2d14d → main |
 | [#981](https://github.com/TryUniCAD/Kit/pull/981) | feat(solidworks): preserve part display precision and unit system on read | fyoz | codex/sw-display-units-01a2d14d → main |
-| [#982](https://github.com/TryUniCAD/Kit/pull/982) | feat(sdk): write measured solidworks parts from typed documents | fyoz | codex/sw-document-write-01a2d14d → codex/sw-interchange-01a2d14d (stack parent #979) |
+| [#982](https://github.com/TryUniCAD/Kit/pull/982) | feat(sdk): write measured solidworks parts from typed documents | fyoz | codex/sw-document-write-01a2d14d → main |
 | [#983](https://github.com/TryUniCAD/Kit/pull/983) | feat(solidworks): preserve standalone rectangle origin dependencies | fyoz | codex/sw-sketch-origin-01a2d14d → main |
 | [#984](https://github.com/TryUniCAD/Kit/pull/984) | fix(solidworks): resolve assembly parts by referenced configuration | fyoz | codex/sw-assembly-config-01a2d14d → main |
 | [#985](https://github.com/TryUniCAD/Kit/pull/985) | fix(research): retain SOLIDWORKS part edits and verify reopened bytes | fyoz | codex/sw-retain-measurements-01a2d14d → codex/prove-parametric-conversion (stack parent #976) |
