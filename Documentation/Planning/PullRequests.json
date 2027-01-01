@@ -6210,13 +6210,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/979",
       "author": "fyoz",
       "headBranch": "codex/sw-interchange-01a2d14d",
-      "headSha": "48aef04cf086f45051594d7092136eb94a90d110",
+      "headSha": "19a0a0d5b13f08810920af22ccb0539acc86cce4",
       "baseBranch": "main",
       "baseSha": "21dc9c50b83c8713c00c3e1d7131501294839edd",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T13:37:23Z"
+      "updatedAt": "2027-01-01T16:18:08Z"
     },
     {
       "number": 980,
@@ -6254,7 +6254,7 @@
       "headBranch": "codex/sw-document-write-01a2d14d",
       "headSha": "ad84f2b289e969dcac4c0bcad24029a3ac9f733b",
       "baseBranch": "codex/sw-interchange-01a2d14d",
-      "baseSha": "48aef04cf086f45051594d7092136eb94a90d110",
+      "baseSha": "19a0a0d5b13f08810920af22ccb0539acc86cce4",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
@@ -6322,16 +6322,30 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/987",
       "author": "fyoz",
       "headBranch": "codex/sw-generated-sdk-01a2d14d",
-      "headSha": "e9b22ed6f25e0ae022d82d219b9c96a58eb2d6c9",
+      "headSha": "eeed1f80637054be59454adb6446e57cd1ce2485",
       "baseBranch": "codex/sw-retain-measurements-01a2d14d",
       "baseSha": "3e83703d1b9b9d5ce2e28186643f417cd6c43fe8",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T15:36:10Z"
+      "updatedAt": "2027-01-01T15:59:03Z"
+    },
+    {
+      "number": 988,
+      "title": "Reproduce classic compression for measured SOLIDWORKS part interchange",
+      "url": "https://github.com/TryUniCAD/Kit/pull/988",
+      "author": "fyoz",
+      "headBranch": "codex/sw-classic-deflate-01a2d14d",
+      "headSha": "aa7997174f1bc471d2a1e47628fb8c9b8e6e9b91",
+      "baseBranch": "codex/sw-generated-sdk-01a2d14d",
+      "baseSha": "eeed1f80637054be59454adb6446e57cd1ce2485",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T16:01:50Z"
     }
   ],
-  "ObservedAt": "2027-01-01T15:36:21Z",
+  "ObservedAt": "2027-01-01T16:20:10Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6343,7 +6357,7 @@
     912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926,
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
-    971, 972, 974, 975, 976, 979, 980, 981, 982, 983, 984, 985, 986, 987
+    971, 972, 974, 975, 976, 979, 980, 981, 982, 983, 984, 985, 986, 987, 988
   ],
   "CurrentMainRevision": "21dc9c50b83c8713c00c3e1d7131501294839edd",
   "IntegrationBase": "21dc9c50b83c8713c00c3e1d7131501294839edd",

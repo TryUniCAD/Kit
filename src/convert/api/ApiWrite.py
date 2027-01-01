@@ -7,9 +7,6 @@ from interchange import CadDocument
 from convert.adapters.base.ContractTypes import KTargetType as Destination
 from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.base.WriteResult import WriteResult
-from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
-    KPartMeasureOpt,
-)
 from convert.api.ApiContext import KConvertEngine
 from convert.api.ApiValues import BuildWriteVals
 
@@ -32,8 +29,8 @@ def WriteDocument(
         validate=ValidateData,
         values=BuildWriteVals(InputValues, AllowCarrier),
     )
-    if KPartMeasureOpt in WriteOpts.values:
-        from convert.api.WriteMeasured import WriteMeasured
+    if InputValues is not None:
+        from convert.Commands.Qualified.WriteMeasured import WriteMeasured
 
         Measured = WriteMeasured(DocumentData, TargetData, DestFormat, WriteOpts)
         if Measured is not None:

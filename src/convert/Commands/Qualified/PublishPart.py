@@ -5,7 +5,7 @@ from convert.adapters.base.WriteResult import WriteResult
 from convert.adapters.json.Adapter import JsonAdapter
 from convert.adapters.registry.ThroughProof import KThroughProof
 from convert.api.ApiContext import GetRegistry
-from convert.api.ProjectMeasured import ProjectMeasured
+from convert.Commands.Qualified.ProjectMeasured import ProjectMeasured
 from interchange.document.Models.DocumentModel import CadDocument
 
 

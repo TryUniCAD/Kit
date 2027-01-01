@@ -54,6 +54,8 @@ The example requires the measured near sweep as input and the measured wide swee
 
 ## Evidence and limits
 
+The public `convert` and `write_document` entry points pass options to the qualified conversion layer. That layer checks the measurement option before selecting a concrete writer. It delegates unmeasured requests to the standard engine and propagates validation failures from selected routes. See the [API dependency finding](https://github.com/TryUniCAD/Kit/blob/19a0a0d5b13f08810920af22ccb0539acc86cce4/Documentation/Gotchas/Conversion/Runtime/QualifiedSdkAdapterSelection.md) from the related SDK branch.
+
 The [measured through-all cut](../../../Gotchas/Conversion/Solidworks/MeasuredThroughCutJson.md) retains its explicit end condition without a numeric length. Both JSON guards receive the proof only for the current export of that projection. This does not qualify generic depthless writes.
 
 The [earlier conversion record](../../../../re/solidworks/records/PartConversion2026.md) reports measurements for 11 of 28 generated examples across seven additional families using stock zlib. Shells have no qualified result. [Different compressor output](../../../Gotchas/Solidworks/Archive/FileHashDependsOnCompressor.md) requires its own measurement. The SDK cannot make arbitrary vendor files, assemblies or drawings writable.
