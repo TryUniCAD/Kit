@@ -162,6 +162,13 @@ Nested assembly switching, mates, writing, broader B07 semantics and native
 acceptance remain separate.
 [Assembly configuration links](../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md)
 
+### B08-PlanningInputs
+
+Status is active. [Task 365623636](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365623636) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-planning-inputs-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) and [#1001](https://github.com/TryUniCAD/Kit/pull/1001).
+Split the ordered planning records into tracked inputs. Retain every task, link, schedule, status and evidence field, validate the combined graph, protect schedule exports and pass the existing reconstruction and queue checks.
+Keep the [combined review limits](../Gotchas/Ci/Testing/PlanningReviewCombinedInputs.md) for all subsequent SOLIDWORKS work. No CAD resource requested or catalogue status changed.
+
 ### B08-NestedMateSources
 
 Status is checking. [Task 365503282](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365503282) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
