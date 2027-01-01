@@ -1,5 +1,8 @@
 from dataclasses import dataclass as DataClass
 
+from convert.adapters.solidworks.Archive.Construction.Capsules.Sketch.CapsuleGraph import (
+    CapsuleGraph,
+)
 from convert.adapters.solidworks.Archive.Construction.Circles.CircleGraph import (
     CircleGraph,
 )
@@ -19,6 +22,6 @@ from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
 @DataClass(frozen=True, slots=True)
 class ProfileGraph:
     ProfileValue: ArchiveNode
-    GeometryValue: PolygonGraph | CircleGraph | EllipseGraph
+    GeometryValue: PolygonGraph | CircleGraph | EllipseGraph | CapsuleGraph
     ReferenceValue: ArchiveNode
     FrameValue: PlaneFrame

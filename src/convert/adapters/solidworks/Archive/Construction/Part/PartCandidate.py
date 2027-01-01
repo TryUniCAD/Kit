@@ -5,7 +5,7 @@ from convert.adapters.solidworks.Archive.Construction.Extrusion.ExtrusionGraph i
     ExtrusionGraph,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.Neutral.PartPlan import (
-    KPartPlan,
+    KBuildPlan,
 )
 from convert.adapters.solidworks.Archive.Construction.Profile.ProfileGraph import (
     ProfileGraph,
@@ -32,7 +32,7 @@ class PartCandidate:
     ResolvedValue: ResolvedGraph
     StreamsValue: Mapping[str, bytes]
     BytesValue: bytes
-    PlanValue: KPartPlan
+    PlanValue: KBuildPlan
 
     # active configuration access must retain the actual independent manager node rather than invent a part configuration pointer
     @property

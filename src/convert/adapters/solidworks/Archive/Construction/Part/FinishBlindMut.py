@@ -29,7 +29,7 @@ from convert.adapters.solidworks.Archive.Construction.Part.MakePartHeaders impor
     MakePartHeaders,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.Neutral.PartPlan import (
-    KPartPlan,
+    KBuildPlan,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.PartBuildInput import (
     PartBuildInput,
@@ -54,7 +54,7 @@ def FinishBlindMut(
     SystemValue: PartSystem,
     ProfileValue: ProfileGraph,
     InputValue: PartBuildInput,
-    PlanValue: KPartPlan,
+    PlanValue: KBuildPlan,
     Allocator: PersistentIds,
     SketchDims: tuple[KeywordDim, ...] = (),
     *,

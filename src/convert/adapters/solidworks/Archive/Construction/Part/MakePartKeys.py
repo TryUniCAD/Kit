@@ -17,7 +17,7 @@ from convert.adapters.solidworks.Archive.Construction.SketchDimensions.MakeSketc
     MakeSketchKeys,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.Neutral.PartPlan import (
-    KPartPlan,
+    KBuildPlan,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.PartBuildInput import (
     PartBuildInput,
@@ -37,7 +37,7 @@ def MakePartKeys(
     SystemValue: PartSystem,
     FeatureValues: tuple[ArchiveNode, ...],
     InputValue: PartBuildInput,
-    PlanValue: KPartPlan,
+    PlanValue: KBuildPlan,
     SketchDims: tuple[KeywordDim, ...] = (),
     AdditionalRows: tuple[KeywordFeature, ...] = (),
     *,
