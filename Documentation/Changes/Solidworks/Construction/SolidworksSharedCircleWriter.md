@@ -44,4 +44,4 @@ See the [field record](../../../../re/solidworks/records/CircleBossWriter2026.md
 
 - An offline readback is not native acceptance.
 - The default strict read of a generated circle fails, because Kit makes no analytic solid for it. Use `include_brep=False`. See [the gotcha](../../../Gotchas/Solidworks/Archive/GeneratedCirclesNeedDesignOnlyReads.md).
-- A part that was read back can be written again. See [closed curve readback](../Inspection/Parts/SolidworksClosedCurveReadback.md).
+- A part that was read back can be written again. See [closed curve readback](../Inspection/Parts/Curves/SolidworksClosedCurveReadback.md).

@@ -1,4 +1,4 @@
-from dataclasses import astuple as AsTuple, replace as ReplaceValue
+from dataclasses import asdict as AsDict, replace as ReplaceValue
 
 from convert.adapters.solidworks.Archive.Construction.Part.Equations.SizedPlan import (
     SizedPlan,
@@ -65,7 +65,7 @@ def PlanSizedRect(DocumentValue: CadDocument) -> SizedPlan:
         raise ValueError(
             "sizes or equation disagree with the anchored Front Plane boss"
         )
-    return SizedPlan(*AsTuple(PlanValue), HasEquation=ExpressionValue is not None)
+    return SizedPlan(**AsDict(PlanValue), HasEquation=ExpressionValue is not None)
 
 
 # the relation must name the actual width owner in printable native text

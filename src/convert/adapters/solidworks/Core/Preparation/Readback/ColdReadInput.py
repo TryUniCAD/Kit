@@ -11,6 +11,7 @@ from convert.adapters.solidworks.Core.Preparation.Readback.ReadColdSketch import
 )
 from interchange.Core.Common import FreezeMapping
 from interchange.document.Models.DocumentModel import CadDocument
+from interchange.Records.RecordParameter import Parameter as ParameterRow
 from interchange.Records.RecordTopology import TopologyCounts
 
 
@@ -69,11 +70,12 @@ def ColdReadInput(Document: CadDocument, NameValue: str) -> CadDocument:
     if len(Drivers) != 1:
         raise ValueError("SOLIDWORKS cold boss requires its exact typed D1")
     Feature, Depth = ReadColdBoss(Owner, Drivers[0])
+    Parameters: tuple[ParameterRow, ...] = (Depth,)
     if Others:
         Profile, Radial = ReadColdCircle(Sketch, Others)
         Parameters = (Depth, Radial)
     else:
-        Profile, Parameters = ReadColdSketch(Sketch), (Depth,)
+        Profile = ReadColdSketch(Sketch)
     return ReplaceValue(
         Document,
         source=ReplaceValue(Document.source, attributes=FreezeMapping()),
