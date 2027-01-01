@@ -6,8 +6,8 @@ from pathlib import Path
 def AlterLinksMut(TempPath: Path, CaseName: str) -> None:
     LinkPath = TempPath / "Documentation/Planning/Links.json"
     LinkData = JsonTools.loads(LinkPath.read_text())
-    for Task in LinkData["ExtraTasks"]:
-        Task["Exit"] = "Verify " + Task["Id"]
+    for EntryTask in LinkData["ExtraTasks"]:
+        EntryTask["Exit"] = "Verify " + EntryTask["Id"]
     if CaseName != "baseline":
         TaskRow = LinkData["ExtraTasks"][0]
         TaskRow["Blocker"] = (
