@@ -1,16 +1,16 @@
 from typing import cast as CastValue
 
-from convert.adapters.base.AdapterProtocols import CadWriterAdapter
 from convert.adapters.base.ContractTypes import KSourceType, KTargetType
 from convert.adapters.base.ReadOptions import ReadOptions
 from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.json.Adapter import JsonAdapter
 from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
-from convert.adapters.Staging.SourceReplay import GetReplayMut, ReplaySource
 from convert.api.ApiContext import GetRegistry
-from convert.api.PublishPart import PublishPart
+from convert.Commands.Qualified.MeasureTarget import MeasureTarget
+from convert.Commands.Qualified.ProbeMeasured import ProbeMeasured
 from convert.Commands.Qualified.ProjectPartJson import KPartLocator
+from convert.Commands.Qualified.PublishPart import PublishPart
 from convert.Commands.Qualified.ReadConversion import ReadConversion
 from convert.engine.CheckInputAlias import CheckInputAlias
 from convert.engine.EngineResult import ConversionResult
@@ -22,21 +22,16 @@ def ConvertMeasured(
     Source: KSourceType,
     Target: KTargetType,
     SourceFormat: str | None,
-    Writer: CadWriterAdapter,
+    DestFormat: str | None,
     ReadOpts: ReadOptions,
     WriteOpts: WriteOptions,
-) -> ConversionResult:
+) -> ConversionResult | None:
+    Writer = MeasureTarget(Target, DestFormat, WriteOpts)
+    if Writer is None:
+        return None
     CheckInputAlias(Source, Target)
     Registry = GetRegistry()
-    Replay = GetReplayMut(Source)
-    Position = Replay.tell() if isinstance(Replay, ReplaySource) else 0
-    Reader = (
-        Registry.GetReader(SourceFormat)
-        if SourceFormat
-        else Registry.PickReader(Replay)
-    )
-    if isinstance(Replay, ReplaySource):
-        _ = Replay.seek(Position)
+    Replay, Reader = ProbeMeasured(Source, SourceFormat)
     IsExport = type(Writer) is JsonAdapter
     if IsExport and not ReadOpts.strict:
         raise ValueError("Measured part interchange requires a strict read")
