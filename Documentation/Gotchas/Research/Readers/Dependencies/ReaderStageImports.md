@@ -13,5 +13,5 @@ SOLIDWORKS code; an unrelated directory name alone is not evidence of independen
 
 Removing the eager initialization also exposed an import-order cycle when Fusion's
 projection bridge loaded before its format root. Initialize the format root first
-in the reader adapter. The [bounded delivery and benchmark](../../../Changes/Research/Controller/SelectiveRetainedReplay.md)
+in the reader adapter. The [bounded delivery and benchmark](../../../../Changes/Research/Controller/SelectiveRetainedReplay.md)
 record the actual measured limits and pending process acceptance.
