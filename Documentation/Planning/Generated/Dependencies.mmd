@@ -79,6 +79,9 @@ flowchart LR
   B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
   B10-MeasuredPartJson --> B10-GeneratedPartJson
   A12d-SharedPartFeatures --> B10-GeneratedPartJson
+  B08-GeneratedSweepSolid["B08-GeneratedSweepSolid: Read a generated SOLIDWORKS quarter-arc sweep as a solid"]
+  B08-GeneratedBlockSolids --> B08-GeneratedSweepSolid
+  B08-GeneratedPartSdk --> B08-GeneratedSweepSolid
   B08-GeneratedBlockSolids["B08-GeneratedBlockSolids: Read generated dimensioned and chamfered SOLIDWORKS blocks as solids"]
   B08-GeneratedConicSolids --> B08-GeneratedBlockSolids
   B08-DepthEquationEdit --> B08-GeneratedBlockSolids
