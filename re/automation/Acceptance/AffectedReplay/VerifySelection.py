@@ -131,8 +131,41 @@ def main(root):
     resolved=json.loads((root/'Resolved.json').read_bytes())
     assert 'solidworks:unsupported' not in {entry['case']['sample'] for entry in resolved['selection']}
     assert len(resolved['index']['resolved'])==1
+    narrow=dict(plan,samples={'solidworks:unsupported':samples['solidworks:unsupported']})
+    narrow['inputs_sha256']=digest(narrow['samples'])
+    latest_result['plan_sha256']=narrow['inputs_sha256']
+    good_plan=json.dumps(narrow).encode()
+    good_result=json.dumps(latest_result).encode()
+    newest=root/'IndependentNewest'
+    copytree(root/'LatestSeed',newest)
+    independent_plan=dict(plan,samples={'solidworks:known':samples['solidworks:known']})
+    independent_plan['inputs_sha256']=digest(independent_plan['samples'])
+    independent_raw=json.dumps(independent_plan).encode()
+    (newest/'AuthoringPlan.json').write_bytes(independent_raw)
+    (newest/'CatalogueResult.json').write_text(json.dumps(dict(plan_sha256=independent_plan['inputs_sha256'],samples={'solidworks:known':outcomes['solidworks:known']})))
+    manifest['cohorts'].append(dict(run=str(newest),hashes={'AuthoringPlan.json':sha256(independent_raw).hexdigest()}))
+    for failure in ('missing_plan','corrupt_plan','plan_hash','missing_result','corrupt_result','result_plan'):
+        (newer/'AuthoringPlan.json').write_bytes(good_plan)
+        (newer/'CatalogueResult.json').write_bytes(good_result)
+        manifest['cohorts'][1]['hashes']['AuthoringPlan.json']=sha256(good_plan).hexdigest()
+        if failure=='missing_plan': (newer/'AuthoringPlan.json').unlink()
+        if failure=='corrupt_plan':
+            (newer/'AuthoringPlan.json').write_bytes(b'{')
+            manifest['cohorts'][1]['hashes']['AuthoringPlan.json']=sha256(b'{').hexdigest()
+        if failure=='plan_hash': manifest['cohorts'][1]['hashes']['AuthoringPlan.json']='0'*64
+        if failure=='missing_result': (newer/'CatalogueResult.json').unlink()
+        if failure=='corrupt_result': (newer/'CatalogueResult.json').write_bytes(b'{')
+        if failure=='result_plan': (newer/'CatalogueResult.json').write_text(json.dumps(dict(latest_result,plan_sha256='0'*64)))
+        snapshot.write_text(json.dumps(manifest))
+        output=root/(failure+'.json')
+        process=subprocess.run([str(x) for x in [*command,'--output',output]],capture_output=True,text=True,timeout=120)
+        assert process.returncode==3,process.stdout+process.stderr
+        actual=json.loads(output.read_bytes())
+        expected={'solidworks:known'} if failure in ('missing_plan','corrupt_plan','plan_hash') else {'solidworks:known','solidworks:failed'}
+        assert {x['case']['sample'] for x in actual['selection']}==expected,(failure,actual)
+        assert actual['index']['parked']
     print(json.dumps(dict(selected=3,formerly_unsupported_selected=True,failed_without_document_selected=True,
-                         resolved_history_suppressed=True,duplicates_suppressed=True,parked_scope_did_not_stop_selection=True,exhausted_scope_did_not_stop_claim=True,native_recaptures=0,timings=selected['timings'])))
+                         unreadable_newer_history_controls=6,resolved_history_suppressed=True,duplicates_suppressed=True,parked_scope_did_not_stop_selection=True,exhausted_scope_did_not_stop_claim=True,native_recaptures=0,timings=selected['timings'])))
 
 
 if __name__=='__main__':

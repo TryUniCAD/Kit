@@ -119,3 +119,12 @@ The newest occurrence of each campaign sample now owns its selection state.
 A completed resolved case is retained in `index.resolved` with its accepted decoder provenance.
 Older unresolved copies cannot re-enter selection. Rejected or invalid latest evidence parks its scope instead of reviving stale history.
 The selection process fixture now appends a genuine completed read in a newer cohort and checks suppression of older unsupported history.
+
+## Unreadable newer cohorts
+
+A validated newest plan reserves its complete sample roster before result loading.
+Missing, corrupt or mismatched results park those samples instead of reviving older outcomes.
+If the plan itself cannot be validated, its affected roster is unknown.
+The selector parks all older history conservatively; already validated newer independent cases continue.
+This uncertainty boundary may reduce selection until the missing plan is restored.
+Six process controls cover missing and corrupt plans/results, plan hash drift and result-to-plan mismatch, with a newer independent case.
