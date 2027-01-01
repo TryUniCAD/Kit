@@ -1,5 +1,8 @@
 from dataclasses import replace as ReplaceValue
 from convert.adapters.base.ReadOptions import ReadOptions
+from convert.adapters.solidworks.Archive.Construction.Revolves.Neutral.RevolvePlan import (
+    RevolvePlan,
+)
 from convert.adapters.solidworks.Container.Container import (
     SldprtArchive,
     SldprtFormatError,
@@ -36,21 +39,26 @@ def ReadPrincipal(
         Bound, PlanValue = ProveRevolve(Document, Archive)
         if not Settings.include_brep:
             return Bound
-        (BodyValue,) = Bound.bodies
-        Model, Summary, Centre = RevolveSolid(PlanValue, BodyValue.id)
-        if Model.validate(frozenset((BodyValue.id,))):
-            raise ValueError("invalid generated revolution solid")
-        Attributes = FreezeMapping(
-            {
-                **BodyValue.attributes,
-                "solidworks.body_centroid_mm": (Centre.x, Centre.y, Centre.z),
-            }
-        )
-        Result = ReplaceValue(BodyValue, topology=Summary, attributes=Attributes)
-        return ReplaceValue(Bound, bodies=(Result,), brep=Model)
+        return WithRevSolid(Bound, PlanValue)
     except (IndexError, KeyError, ArithmeticError, TypeError, ValueError) as ErrorInfo:
         if Settings.strict:
             raise SldprtFormatError(
                 "Generated revolution has no proven design or solid"
             ) from ErrorInfo
         return Document
+
+
+# initial reads and driving angle edits must attach the same validated boundary and world centroid
+def WithRevSolid(Bound: CadDocument, PlanValue: RevolvePlan) -> CadDocument:
+    (BodyValue,) = Bound.bodies
+    Model, Summary, Centre = RevolveSolid(PlanValue, BodyValue.id)
+    if Model.validate(frozenset((BodyValue.id,))):
+        raise ValueError("invalid generated revolution solid")
+    Attributes = FreezeMapping(
+        {
+            **BodyValue.attributes,
+            "solidworks.body_centroid_mm": (Centre.x, Centre.y, Centre.z),
+        }
+    )
+    Result = ReplaceValue(BodyValue, topology=Summary, attributes=Attributes)
+    return ReplaceValue(Bound, bodies=(Result,), brep=Model)

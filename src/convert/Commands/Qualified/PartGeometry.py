@@ -1,4 +1,10 @@
 from dataclasses import dataclass as DataClass, replace as ReplaceValue
+from convert.adapters.solidworks.Archive.Construction.Revolves.Neutral.ProjectRevolve import (
+    ProjectRevolve,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Revolves.ReadPrincipal import (
+    WithRevSolid,
+)
 
 from convert.adapters.solidworks.Container.Classic.PartCompression import (
     KClassicOption,
@@ -16,6 +22,8 @@ from convert.Commands.Qualified.ProjectPartJson import ProjectPartJson
 from convert.Commands.Qualified.ReadPartSizes import ReadPartSizes
 from convert.Commands.Qualified.RebuildPart import RebuildPart
 from convert.Commands.Qualified.RestorePart import CheckedSource, PartOrigin
+from convert.Commands.Qualified.Revolutions.CheckRevEdit import CheckRevEdit
+from convert.Commands.Qualified.Revolutions.RevolveInput import HasRevolve, RevDesign
 from convert.Commands.Qualified.SetPartSizes import SetPartSizes
 from interchange.brep.Topology.BrepModel import BrepModel
 from interchange.document.Behavior.DocumentIo import ToJson
@@ -32,6 +40,8 @@ class PartGeometry:
 
 # both portable encoders can identify an original archive while the complete projection guards fields outside the digest
 def PreviewDesign(Document: CadDocument) -> CadDocument:
+    if HasRevolve(Document):
+        return RevDesign(CheckRevEdit(Document))
     Locator, Epoch, Recorded = PartOrigin(Document)
     Baseline = CheckedSource(Document, Recorded)
     for Option in (KClassicOption, KQuickOption):
@@ -53,8 +63,26 @@ def PreviewDesign(Document: CadDocument) -> CadDocument:
     return PartDesign(Document, Locator)
 
 
-# cut geometry expects the selected body first but a projection preserves the original construction order
+# the rebuilt boundary must retain the owning features and the original construction order
 def PartSolids(Design: CadDocument) -> PartGeometry:
+    if HasRevolve(Design):
+        Result = WithRevSolid(Design, ProjectRevolve(Design))
+    else:
+        Result = PlanPartSolid(Design)
+    if Result.brep is None:
+        raise ValueError("Missing generated part geometry")
+    Solids = {BodyValue.id: BodyValue for BodyValue in Result.bodies}
+    Bodies = tuple(Solids[BodyValue.id] for BodyValue in Design.bodies)
+    if len(Solids) != len(Bodies) or any(
+        Source.final_feature_id != Solid.final_feature_id
+        for Source, Solid in zip(Design.bodies, Bodies, strict=True)
+    ):
+        raise ValueError("Part preview lost the original body ownership")
+    return PartGeometry(Result.brep, Bodies)
+
+
+# the selected stock must precede the tool in the geometry plan regardless of its original construction order
+def PlanPartSolid(Design: CadDocument) -> CadDocument:
     PlanValue = PlanNative(Design)
     Ordered = Design
     if isinstance(PlanValue, TwoStockPlan):
@@ -66,14 +94,4 @@ def PartSolids(Design: CadDocument) -> PartGeometry:
                 Owners[PlanValue.StockValues[1].BodyId],
             ),
         )
-    Result = PlanSolid(Ordered, Design, PlanValue)
-    if Result.brep is None:
-        raise ValueError("Missing generated part geometry")
-    Solids = {BodyValue.id: BodyValue for BodyValue in Result.bodies}
-    Bodies = tuple(Solids[BodyValue.id] for BodyValue in Design.bodies)
-    if len(Solids) != len(Bodies) or any(
-        Source.final_feature_id != Solid.final_feature_id
-        for Source, Solid in zip(Design.bodies, Bodies, strict=True)
-    ):
-        raise ValueError("Part preview lost the original body ownership")
-    return PartGeometry(Result.brep, Bodies)
+    return PlanSolid(Ordered, Design, PlanValue)
