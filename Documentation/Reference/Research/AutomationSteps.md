@@ -1166,6 +1166,7 @@ Status is checking. [Task 365269990](https://github.com/orgs/TryUniCAD/projects/
 Bind each request to the exact prepared archive and expected values. Retain the source, request, response and saved edits for diagnosis even if validation fails. Check reopen provenance before reporting a pass.
 Exit requires integration coverage of selection, input drift and session evidence plus candidate CI and review.
 A03 and the P03 control remain required for desktop work. This task reserves no desktop.
+[Windows preparation](../../Changes/Research/Automation/SolidworksPartSessionEvidence.md#windows-preparation-on-2027-01-01) at `d4559065caba662ad41649429f85d03906f213bd` reproduced 19 stock zlib and 28 zlib-ng archives. Both packet manifests match the prior pins. [PR checks](https://github.com/TryUniCAD/Kit/actions/runs/53155844179) and [scoped review](https://github.com/TryUniCAD/Kit/pull/985#pullrequestreview-6584121474) passed at that revision. This stage did not run SOLIDWORKS.
 [PR #980](https://github.com/TryUniCAD/Kit/pull/980) records blocked startup separately. No SDK publication, new measurements or family qualification are inferred.
 
 ### Existing A12 evidence

@@ -11,3 +11,14 @@ Version 2 of the batch report adds an observations list. New part sessions reque
 [PR #980](https://github.com/TryUniCAD/Kit/pull/980) records 47 exact prepared files at `a681d4a51f74c8e8803c706f35565389f0a25be6` and two failed startup controls. Neither attempt measured a candidate. The earlier [serial campaign](../../../../re/solidworks/measurements/2026/SerialTen20261203/README.md) supplies a real saved edit and separate reopen for the [integration cases](../../../../tests/Research/PartSessions). Those cases cover the historical pair, substitutions and packet checks via the command line. Candidate execution and a licensed desktop run of this revision remain pending.
 
 No batch or offline comparison is an SDK receipt. The writer's publication gate, approved archive hashes and feature qualification are unchanged.
+
+## Windows preparation on 2027-01-01
+
+Both preparation commands at [the prepared runner](https://github.com/TryUniCAD/Kit/commit/d4559065caba662ad41649429f85d03906f213bd) produced all 47 requested archives. Each generation checked size and digest against the committed request. Both complete Windows packet files match the earlier [packet records](https://github.com/TryUniCAD/Kit/blob/e8e0ebc4c3315c61e11f5eccb0b36b29939b7219/re/solidworks/measurements/2026/PartWriterNative47/Observations.json), including CRLF line endings.
+
+| Windows runtime | Files | SHA-256 of Packet.json |
+| --- | ---: | --- |
+| Python 3.13.0 with zlib 1.3.1 | 19 | `cf6ba938d87b41e451e93f0bd3a698599f0f1c4ed6d9bb4878ec3ff7b9c10772` |
+| Python 3.14.6 with 1.3.1.zlib-ng | 28 | `3dcfa719170f598fe850c85f0d62b9d90b26ae11a195ffc786df32668835432b` |
+
+The exact input list has SHA-256 `a4b60b45fd16a4cee0a907b16a5e5f264d0c34f5755ff7d8b9ba4f3b8bf36eca`. The batch script has SHA-256 `9ad496fb67a5a5aef210123b61e6267c7892267f2ae23be52edd7f2cbf86c49c`. The working tree remained clean. This evidence covers preparation only. No live application, edit, save, reopen, or native acceptance was observed at this revision.
