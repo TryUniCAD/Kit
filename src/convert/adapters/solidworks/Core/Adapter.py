@@ -193,6 +193,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
     ColdRectangle,
     KCacheStation,
 )
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.Conics.ConicSolid import (
+    ConicSolid,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Curves.ArcSketch import ArcSketch
 from convert.adapters.solidworks.Core.TypedResolved.Curves.CurveSketch import (
     CurveSketch,
@@ -427,7 +430,7 @@ def ReadNativePart(
     )
     SelectValues = Selections(Model)
     TimeValues = Timeline(Model, SelectValues)
-    Payloads, PayloadDiags, ColdBrep = PartBrepData(
+    Payloads, PayloadDiags, ColdBrep, NeedsConic = PartBrepData(
         Archive, Model, Settings, SketchValues
     )
     BrepValue, LocalOwner, LocalDiag, ActivePart = SelectPartBrep(
@@ -586,6 +589,8 @@ def ReadNativePart(
         units=UnitSystem.MILLIMETER,
     )
     DocValue = ProjectPartDoc(DocValue, Model, Archive, Payloads, Settings)
+    if NeedsConic:
+        DocValue = ConicSolid(DocValue, Archive, Settings.strict)
     DocValue.assert_valid()
     ValidateSource(Label, False)
     return RetainSource(WithPartProps(DocValue, Archive), DataValue)
@@ -643,8 +648,9 @@ def PartBrepData(
     Model: NativeModel,
     Settings: ReadOptions,
     SketchValues: tuple[SketchData, ...],
-) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], BrepModel | None]:
+) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], BrepModel | None, bool]:
     ColdBrep = None
+    MayDerive = False
     if (
         Settings.include_brep
         and not Settings.extract_raw_brep
@@ -653,10 +659,18 @@ def PartBrepData(
         ColdBrep = ColdPrism(Model, KPartBodyId)
         if ColdBrep is None:
             ColdBrep = ColdRectangle(Archive, Model, SketchValues, KPartBodyId)
+        MayDerive = (
+            ColdBrep is None
+            and len(Model.operations) == 1
+            and len(Model.sketches) == 1
+            and Model.sketches[0].TypedCurve is not None
+        )
     Payloads, Diagnostics = BrepPayloads(
-        Archive, Settings, AllowAbsent=ColdBrep is not None
+        Archive, Settings, AllowAbsent=ColdBrep is not None or MayDerive
     )
-    return Payloads, Diagnostics, ColdBrep if not Payloads and not Diagnostics else None
+    if Payloads or Diagnostics:
+        return Payloads, Diagnostics, None, False
+    return Payloads, Diagnostics, ColdBrep, MayDerive
 
 
 # planes and sketches must bind to the same native parameter identities
