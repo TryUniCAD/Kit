@@ -1,0 +1,139 @@
+{
+  "platform": "Windows",
+  "python": "3.13.0",
+  "source": "ddab1289569c4284dde1e4bc470c01f2a0326f94",
+  "zlib": "1.3.1",
+  "previous_revision": "fb4395e3d3ced60a59eec1bba1b27cb7acd019e7",
+  "new_native_session": false,
+  "comparison": "Disclosed #244 classic output and open-phase observations. Quick mode compares geometry only.",
+  "records": [
+    {
+      "plane": "Right",
+      "encoder": "solidworks_classic_deflate",
+      "archive_sha256": "dfbefdfc55e8b2354f277a2bfa0192874fb40792f75124596250c11bc26812a7",
+      "matches_measured_classic": true,
+      "solid_json_sha256": "75e94dd26bbf9d171247b7ff6ff6f4f72514440b45ce2b4a9366d3e92454841f",
+      "design_json_sha256": "d0b4f35a0a80aa21ce3605250991fb87900cc52809bf50051537b3c04daddd65",
+      "previous_support_id": "sldprt:plane:14",
+      "support_id": "sldprt:plane:16",
+      "support_name": "Right Plane",
+      "relation_count": 4,
+      "axis_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "angle_radians": 1.3089969389957472,
+      "volume_mm3": 11620.515082580852,
+      "area_mm2": 3107.832994738984,
+      "centroid_mm": [
+        -12.023675507571356,
+        4.790000000000001,
+        -21.009558996276354
+      ],
+      "solids": 1,
+      "faces": 6,
+      "edges": 12,
+      "vertices": 8,
+      "max_centroid_error_mm": 3.552713678800501e-15,
+      "volume_relative_error": 0.0,
+      "area_relative_error": 1.1102230246251565e-16
+    },
+    {
+      "plane": "Right",
+      "encoder": "solidworks_quick_deflate",
+      "archive_sha256": "03b13e3d642509b99f3a35426a67be1617171edee8886b02796b7f01f54ea863",
+      "matches_measured_classic": false,
+      "solid_json_sha256": "399c9d34851b2301b741259c2c4fb51b522e0566051e7ee4cbf442d256467303",
+      "design_json_sha256": "3c7c4d5bc89163ae7d6cf2188785895e9a23c317c27d024137d60b3d6f305276",
+      "previous_support_id": "sldprt:plane:14",
+      "support_id": "sldprt:plane:16",
+      "support_name": "Right Plane",
+      "relation_count": 4,
+      "axis_direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "angle_radians": 1.3089969389957472,
+      "volume_mm3": 11620.515082580852,
+      "area_mm2": 3107.832994738984,
+      "centroid_mm": [
+        -12.023675507571356,
+        4.790000000000001,
+        -21.009558996276354
+      ],
+      "solids": 1,
+      "faces": 6,
+      "edges": 12,
+      "vertices": 8,
+      "max_centroid_error_mm": 3.552713678800501e-15,
+      "volume_relative_error": 0.0,
+      "area_relative_error": 1.1102230246251565e-16
+    },
+    {
+      "plane": "Top",
+      "encoder": "solidworks_classic_deflate",
+      "archive_sha256": "08c42819d33e9796c3090e06daa82025a483796161e37546911d78e715d4f864",
+      "matches_measured_classic": true,
+      "solid_json_sha256": "c504195b1d92b541210fc5e89112f1306f4ab883a2fb4dd1070752f22c4aff9a",
+      "design_json_sha256": "5149a03e608187bcaaaf1112ba1bddccf65db7f25ebf2e1621c55134387ad694",
+      "previous_support_id": "sldprt:plane:14",
+      "support_id": "sldprt:plane:15",
+      "support_name": "Top Plane",
+      "relation_count": 4,
+      "axis_direction": [
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "angle_radians": 2.949606435870417,
+      "volume_mm3": 44804.31214266587,
+      "area_mm2": 8900.666117151322,
+      "centroid_mm": [
+        -4.023207567788546,
+        20.010504499521115,
+        2.294999999999998
+      ],
+      "solids": 1,
+      "faces": 6,
+      "edges": 12,
+      "vertices": 8,
+      "max_centroid_error_mm": 7.105427357601002e-15,
+      "volume_relative_error": 6.661338147750939e-16,
+      "area_relative_error": 2.220446049250313e-16
+    },
+    {
+      "plane": "Top",
+      "encoder": "solidworks_quick_deflate",
+      "archive_sha256": "b92eb1162c774b1add46eff428fd0f911f797f2460495eead9f17436ed9fdb07",
+      "matches_measured_classic": false,
+      "solid_json_sha256": "12509f70ab8a1fcc18a264a0441f3fdf4d458dc8a07458122f742e78200f4019",
+      "design_json_sha256": "2207db7123f40abbb07cf198b55b7e6e7f1f8086bc835e6855d41ce5c5af44fc",
+      "previous_support_id": "sldprt:plane:14",
+      "support_id": "sldprt:plane:15",
+      "support_name": "Top Plane",
+      "relation_count": 4,
+      "axis_direction": [
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "angle_radians": 2.949606435870417,
+      "volume_mm3": 44804.31214266587,
+      "area_mm2": 8900.666117151322,
+      "centroid_mm": [
+        -4.023207567788546,
+        20.010504499521115,
+        2.294999999999998
+      ],
+      "solids": 1,
+      "faces": 6,
+      "edges": 12,
+      "vertices": 8,
+      "max_centroid_error_mm": 7.105427357601002e-15,
+      "volume_relative_error": 6.661338147750939e-16,
+      "area_relative_error": 2.220446049250313e-16
+    }
+  ]
+}

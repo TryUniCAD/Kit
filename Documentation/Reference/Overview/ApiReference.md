@@ -69,6 +69,8 @@ Shared options retain the defaults in the conversion table.
 Its mapping keyword is `values`, not `write_values`.
 `convert` always constructs writer options with validation enabled.
 
+For [generated one-sided revolutions](../../Changes/Solidworks/Inspection/Parts/Curves/PrincipalRevolveSolids.md), `open_document` follows the signed sketch plane, construction axis and angle to recover an analytic solid. Use `include_brep=False` for the same design history without the solid. This read path does not qualify a new native write.
+
 For [generated SOLIDWORKS parts](../../Changes/Commands/Parts/SolidworksGeneratedPartSdk.md), pass `solidworks_native_measurement` in the writer mapping.
 Measured part export uses a strict design-only read. To export a typed document, open the part with `include_brep=False`.
 Use `EditPartSizes` from `convert.api.EditPartSizes` to change independent drivers of the portable projection.
