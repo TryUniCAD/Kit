@@ -90,9 +90,16 @@ flowchart LR
   B01-FormatVerification --> B10-FirstConversion
   B11-FirstUseVerification --> B10-FirstConversion
   B08-NestedMateLinks["B08-NestedMateLinks: Map nested assembly mates when components share names"]
+  B08-AssemblyConfigLinks["B08-AssemblyConfigLinks: Resolve assembly part links by referenced configuration"]
+  B04-SW2026-SKETCH-ORIGIN["B04-SW2026-SKETCH-ORIGIN: Retain standalone sketch origin dependencies"]
+  B04-SW2026-SOURCE-DISPLAY["B04-SW2026-SOURCE-DISPLAY: Source linear display precision and unit system for native parts"]
+  B08-MeasuredDocumentWrite["B08-MeasuredDocumentWrite: Direct measured SOLIDWORKS document writes through the SDK"]
+  B08-MeasuredPartSdk --> B08-MeasuredDocumentWrite
   B11-GuideEvaluation["B11-GuideEvaluation: Guide review"]
   B11-FirstUseVerification --> B11-GuideEvaluation
   B10-CliRecovery --> B11-GuideEvaluation
+  B08-MeasuredPartSdk["B08-MeasuredPartSdk: Measured SOLIDWORKS part interchange through the Python SDK"]
+  B10-MeasuredPartJson --> B08-MeasuredPartSdk
   B10-MeasuredPartJson["B10-MeasuredPartJson: Measured SOLIDWORKS part interchange through Kit JSON"]
   AccountReviewerFailureCategories["AccountReviewerFailureCategories: Safe review runtime failure categories"]
   ReviewerCoverage --> AccountReviewerFailureCategories

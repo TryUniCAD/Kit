@@ -40,7 +40,7 @@ def TestNestedMates(TmpPath: FilePath) -> None:
 
 
 # ambiguous or contradictory links must not publish the three nested mates under guessed owners
-@TestMark.parametrize("Contrast", ("conflict", "ambiguous"))
+@TestMark.parametrize("Contrast", ("conflict", "ambiguous", "case"))
 def TestMissingLink(TmpPath: FilePath, Contrast: str) -> None:
     Source = StageNested(TmpPath, Contrast)
     with ExpectError(SldprtFormatError, match="nested .*mapping"):

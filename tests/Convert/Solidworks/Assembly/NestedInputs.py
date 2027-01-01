@@ -48,8 +48,9 @@ def RepackModels(Payload: bytes, Contrast: str) -> bytes:
         if Model.get("swFileRef") in Files
     ]
     assert len(Models) == 2
+    Selected = "shared" if Contrast == "case" else "Shared"
     for Model in Models:
-        Model.set("swConfigurationName", "Shared")
+        Model.set("swConfigurationName", Selected)
     ModelIds = {Model.attrib["id"] for Model in Models}
     References = [
         Child
@@ -57,7 +58,7 @@ def RepackModels(Payload: bytes, Contrast: str) -> bytes:
         if Child.get("swModelRef") in ModelIds
     ]
     for Child in References:
-        Child.set("swConfigurationName", "Shared")
+        Child.set("swConfigurationName", Selected)
     if Contrast == "conflict":
         References[0].set("swID", "2147483647")
     if Contrast == "ambiguous":
