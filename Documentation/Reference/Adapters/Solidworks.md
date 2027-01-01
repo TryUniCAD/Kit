@@ -275,6 +275,13 @@ The reader combines available feature, geometry, and assembly information.
 Source metadata and diagnostics qualify the decoded result.
 The cached body geometry and feature history provide different evidence.
 
+For native parts, inspect `metadata["source_display_units"]` when available.
+The optional `source_display_decimal_places` records primary decimal precision,
+including zero. The optional `source_display_unit_system` records a confirmed
+`MMGS` or `IPS` setting. Lengths in the neutral model remain in millimetres.
+See [source display preferences](../../Changes/Solidworks/Inspection/Properties/SolidworksSourceDisplayPreferences.md)
+for the independent source checks and omissions.
+
 For the proved terminal rectangular boss profile, the neutral extrusion uses
 `Create` when the saved feature produces the first body. Kit retains the stored
 operation code in the native feature attributes.
@@ -458,6 +465,10 @@ uses this same check before exporting an editable Kit JSON constructor.
 The return command rebuilds the baseline, verifies its complete projection and requires
 the exact destination receipt. Only the paired D1 and boss length may change.
 The generic SDK JSON writer continues to reject native-only feature definitions.
+
+For [measured Python interchange](../../Changes/Solidworks/Construction/MeasuredPartSdk.md), supply the envelope in `write_values["solidworks_native_measurement"]` to `convert()`.
+Use the source measurement for JSON export and the destination measurement for native output.
+For a binary part stream, supply the measured output path in `write_values["final_destination"]`.
 
 The same constructor can prepare a reversed blind-boss candidate from
 `ExtrudeFeature.reversed=True`. The strict reader reconstructs its signed

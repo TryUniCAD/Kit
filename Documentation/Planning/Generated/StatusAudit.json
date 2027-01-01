@@ -218,11 +218,19 @@
     974,
     975,
     976,
-    979,
     980,
-    981,
-    982,
-    983
+    983,
+    984,
+    985,
+    986,
+    987,
+    988,
+    989,
+    990,
+    991,
+    992,
+    993,
+    994
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -231,7 +239,7 @@
       "Boundary": "Standalone rectangle timeline only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -241,7 +249,73 @@
       "Boundary": "Standalone rectangle timeline only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-units",
+      "TaskId": "B04-SW2026-SOURCE-DISPLAY",
+      "Boundary": "Typed part display preferences only. No native writing.",
+      "Stages": {
+        "decode": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53177863663",
+          "Revision": "10c704f22cd769cdf5bc894b8c015c2c61d0ef27"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-MeasuredDocumentWrite",
+      "Boundary": "Direct SDK writes for measured line loops only.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53175037779",
+          "Revision": "e237ad73f452c20a951e46400826ba796c4fb4e2"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-MeasuredDocumentWrite",
+      "Boundary": "Direct SDK writes for measured line loops only.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53175037779",
+          "Revision": "e237ad73f452c20a951e46400826ba796c4fb4e2"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-MeasuredPartSdk",
+      "Boundary": "Offline SDK transport of measured line-loop parts only. No native or catalogue claim.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53167758396",
+          "Revision": "058a15ec8cf807b4b1f05c59644353968f112592"
+        },
+        "native": {
+          "Status": "unverified"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-MeasuredPartSdk",
+      "Boundary": "Offline SDK transport of measured line-loop parts only. No native or catalogue claim.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53167758396",
+          "Revision": "058a15ec8cf807b4b1f05c59644353968f112592"
+        },
+        "native": {
+          "Status": "unverified"
         }
       }
     },
