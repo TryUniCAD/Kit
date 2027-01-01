@@ -373,6 +373,21 @@ orthographic refusals, and current revision review and queue evidence.
 Session window selection and public presentation transfer have separate exits.
 [Change entry](../Changes/Solidworks/Inspection/Presentation/SolidworksSavedPartView.md)
 
+### B04-SW2026-SKETCH-ORIGIN
+
+Status is active. [Task 365240807](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365240807)
+belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
+`codex/sw-sketch-origin-01a2d14d`. The delivery PR is pending.
+The January 1 SDK window builds on [PR #764](https://github.com/TryUniCAD/Kit/pull/764)
+and the [resolved Origin](../../re/solidworks/WriterResearch/ResolvedOrigin.md).
+Preserve the system datum and the authored sketch's Origin reference as
+separate timeline dependencies in qualified standalone rectangle histories.
+Exit requires revision-bound reads of six P01 saves in both geometry modes,
+JSON replay, contradictory inputs, review, CI and merge-group acceptance.
+The profile state remains unclassified. No geometry, writer, feature-family
+or native resource claim.
+[Standalone rectangle history](../Changes/Solidworks/Inspection/Model/SolidworksStandaloneOriginHistory.md)
+
 ### B04-SW2026-CONFIG-UNITS
 
 The PR #121 takeover team owns this unit-table reader on

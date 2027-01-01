@@ -13,6 +13,7 @@ from convert.adapters.solidworks.Core.Partition.Current.ReadActiveModel import (
 from convert.adapters.solidworks.Core.RectangleOnly.EmptyPartition import (
     IsRectPartEmpty,
 )
+from convert.adapters.solidworks.Core.RectangleOnly.LinkRectOrigin import LinkRectOrigin
 from convert.adapters.solidworks.Core.Scope.ScopeDocument import KScopeUnresolved
 from convert.adapters.solidworks.Resolved.Configuration.ReadRectMap import ReadRectMap
 from convert.adapters.solidworks.Resolved.RectanglePart import ReadRectPart
@@ -142,6 +143,7 @@ def ProjectRectBody(
             )
     except (KeyError, IndexError, ValueError, StructError):
         return Document
+    Document = LinkRectOrigin(Document, Model, Feature)
     if Partition is not None and IsRectPartEmpty(Partition, Payloads):
         return Replace(Document, bodies=())
     return Replace(
