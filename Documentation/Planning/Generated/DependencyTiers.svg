@@ -141,7 +141,7 @@
 <text x="16" y="1266" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="858.9" y="1241" width="23.1" height="22" rx="2" fill="#9b773f"><title>B10-GeneratedPartJson: Each family has a native measurement of a part that was edited in JSON, and unsupported input is refused</title></rect>
 <text x="16" y="1288">B08-GeneratedSweepSolid · Read a generated SOLIDWORKS quarter-arc sweep as …</text>
-<text x="16" y="1302" fill="#66615b" font-size="10">active · fyoz</text>
+<text x="16" y="1302" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="1138.9" y="1277" width="23.1" height="22" rx="2" fill="#9b773f"><title>B08-GeneratedSweepSolid: Require exact shared regeneration including ghost wire ownership, strict SDK geometry, shape and density checks, refusal coverage and typed writes. Require scoped approval, CI and merge candidate execution.</title></rect>
 <text x="16" y="1324">B08-GeneratedBlockSolids · Read generated dimensioned and chamfered SOLIDWO…</text>
 <text x="16" y="1338" fill="#66615b" font-size="10">checking · fyoz</text>
