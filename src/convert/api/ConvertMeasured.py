@@ -9,7 +9,7 @@ from convert.adapters.solidworks.Core.Adapter import SldprtAdapter
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 from convert.adapters.Staging.SourceReplay import GetReplayMut, ReplaySource
 from convert.api.ApiContext import GetRegistry
-from convert.api.ProjectMeasured import ProjectMeasured
+from convert.api.PublishPart import PublishPart
 from convert.Commands.Qualified.ProjectPartJson import KPartLocator
 from convert.Commands.Qualified.ReadConversion import ReadConversion
 from convert.engine.CheckInputAlias import CheckInputAlias
@@ -62,10 +62,11 @@ def ConvertMeasured(
             "Measured JSON export requires the registered SOLIDWORKS part adapters"
         )
     if IsExport or IsRestore:
-        Document = ProjectMeasured(Document, Target, Writer, WriteOpts)
-    Output = Registry.WriteDocument(
-        Document, Target, FormatId=Writer.info.FormatId, WriteOpts=WriteOpts
-    )
+        Document, Output = PublishPart(Document, Target, Writer, WriteOpts)
+    else:
+        Output = Registry.WriteDocument(
+            Document, Target, FormatId=Writer.info.FormatId, WriteOpts=WriteOpts
+        )
     return ConversionResult(
         Document, Output, ResolveFormat(Document, Reader), Output.AdapterName
     )

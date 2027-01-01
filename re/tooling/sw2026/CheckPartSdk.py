@@ -38,6 +38,12 @@ def transfer(source, target, values, expected):
     sink = BytesIO()
     result = send(sink)
     demand(result.vendor_loadable and result.application_usable and not result.dropped, "lost transfer")
+    if target == JSON and isinstance(source, bytes) and len(result.document.bodies) == 2:
+        output = BytesIO()
+        reason = refused(lambda: write_document(
+            result.document, output, destination_format=JSON, values=values), "reused cut proof")
+        demand("depthless extrusion reconstruction is unqualified" in reason and not output.getvalue(),
+               "a measured export granted generic depthless writes")
     return sink.getvalue()
 
 

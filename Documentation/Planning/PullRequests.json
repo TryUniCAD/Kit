@@ -6322,13 +6322,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/987",
       "author": "fyoz",
       "headBranch": "codex/sw-generated-sdk-01a2d14d",
-      "headSha": "6cdcd4c8dfd45b9d82b607e5adf62dce49ba30c9",
+      "headSha": "eeed1f80637054be59454adb6446e57cd1ce2485",
       "baseBranch": "codex/sw-retain-measurements-01a2d14d",
       "baseSha": "3e83703d1b9b9d5ce2e28186643f417cd6c43fe8",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T15:41:55Z"
+      "updatedAt": "2027-01-01T15:56:09Z"
     },
     {
       "number": 988,
@@ -6336,16 +6336,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/988",
       "author": "fyoz",
       "headBranch": "codex/sw-classic-deflate-01a2d14d",
-      "headSha": "d0e725d36920b3249e9a91d527a20cdd2e76ae7d",
+      "headSha": "dc95e39219cf2719df06c3ba1beaba883286cbae",
       "baseBranch": "codex/sw-generated-sdk-01a2d14d",
-      "baseSha": "6cdcd4c8dfd45b9d82b607e5adf62dce49ba30c9",
+      "baseSha": "eeed1f80637054be59454adb6446e57cd1ce2485",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T15:48:07Z"
+      "updatedAt": "2027-01-01T15:51:17Z"
     }
   ],
-  "ObservedAt": "2027-01-01T15:48:15Z",
+  "ObservedAt": "2027-01-01T15:56:13Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
