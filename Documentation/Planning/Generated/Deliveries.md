@@ -1,6 +1,6 @@
 # Open delivery collision inventory
 
-Observed 2026-12-30; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
+Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
@@ -155,13 +155,13 @@ Observed 2026-12-30; contacts are PR authors, not inferred owners. Refresh live 
 | [#513](https://github.com/TryUniCAD/Kit/pull/513) | Decode checked blind-hole semantics and retained sketch snapshots | jdharcourt | feat/fusion-hole-strict-20261205 → feat/fusion-offset-face-strict-20261205 (stack parent #510) |
 | [#515](https://github.com/TryUniCAD/Kit/pull/515) | Decode checked Fusion body mirror semantics | jdharcourt | feat/fusion-mirror-strict-20261205 → main |
 | [#516](https://github.com/TryUniCAD/Kit/pull/516) | fix(review): require complete source assessment within existing limits | jdharcourt | fix/reviewer-source-completeness-20261205 → main |
-| [#589](https://github.com/TryUniCAD/Kit/pull/589) | fix(deps): bump astral-sh/setup-uv from 10.4.0 to 10.4.2 | dependabot[bot] | dependabot/github_actions/astral-sh/setup-uv-10.4.2 → main |
-| [#590](https://github.com/TryUniCAD/Kit/pull/590) | fix(deps): bump github/codeql-action/upload-sarif from faaa5d804fc648d0fdb28822a8e36cf7d0a6132c to ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd | dependabot[bot] | dependabot/github_actions/github/codeql-action/upload-sarif-ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd → main |
-| [#591](https://github.com/TryUniCAD/Kit/pull/591) | fix(deps-dev): bump checkov from 3.4.11 to 3.4.14 | dependabot[bot] | dependabot/uv/checkov-3.4.14 → main |
-| [#592](https://github.com/TryUniCAD/Kit/pull/592) | fix(deps-dev): bump cyclonedx-bom from 9.0.0 to 9.0.2 | dependabot[bot] | dependabot/uv/cyclonedx-bom-9.0.2 → main |
-| [#593](https://github.com/TryUniCAD/Kit/pull/593) | fix(deps-dev): bump black from 26.10.1 to 26.12.0 | dependabot[bot] | dependabot/uv/black-26.12.0 → main |
-| [#594](https://github.com/TryUniCAD/Kit/pull/594) | fix(deps-dev): bump types-pywin32 from 312.0.0.20261122 to 312.0.0.20261202 | dependabot[bot] | dependabot/uv/types-pywin32-312.0.0.20261202 → main |
-| [#595](https://github.com/TryUniCAD/Kit/pull/595) | fix(deps-dev): bump semgrep from 1.187.0 to 1.188.0 | dependabot[bot] | dependabot/uv/semgrep-1.188.0 → main |
+| [#589](https://github.com/TryUniCAD/Kit/pull/589) | fix(deps): bump astral-sh/setup-uv from 10.4.0 to 10.4.2 | app/dependabot | dependabot/github_actions/astral-sh/setup-uv-10.4.2 → main |
+| [#590](https://github.com/TryUniCAD/Kit/pull/590) | fix(deps): bump github/codeql-action/upload-sarif from faaa5d804fc648d0fdb28822a8e36cf7d0a6132c to ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd | app/dependabot | dependabot/github_actions/github/codeql-action/upload-sarif-ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd → main |
+| [#591](https://github.com/TryUniCAD/Kit/pull/591) | fix(deps-dev): bump checkov from 3.4.11 to 3.4.14 | app/dependabot | dependabot/uv/checkov-3.4.14 → main |
+| [#592](https://github.com/TryUniCAD/Kit/pull/592) | fix(deps-dev): bump cyclonedx-bom from 9.0.0 to 9.0.2 | app/dependabot | dependabot/uv/cyclonedx-bom-9.0.2 → main |
+| [#593](https://github.com/TryUniCAD/Kit/pull/593) | fix(deps-dev): bump black from 26.10.1 to 26.12.0 | app/dependabot | dependabot/uv/black-26.12.0 → main |
+| [#594](https://github.com/TryUniCAD/Kit/pull/594) | fix(deps-dev): bump types-pywin32 from 312.0.0.20261122 to 312.0.0.20261202 | app/dependabot | dependabot/uv/types-pywin32-312.0.0.20261202 → main |
+| [#595](https://github.com/TryUniCAD/Kit/pull/595) | fix(deps-dev): bump semgrep from 1.187.0 to 1.188.0 | app/dependabot | dependabot/uv/semgrep-1.188.0 → main |
 | [#600](https://github.com/TryUniCAD/Kit/pull/600) | consolidate research automation and evidence deliveries | Stephen316 | t3/research-stack-union → codex/research-stack-part-7 (stack parent #772) |
 | [#611](https://github.com/TryUniCAD/Kit/pull/611) | feat: consolidate repository operations and decoder delivery | Stephen316 | t3/repository-operations-union → main |
 | [#612](https://github.com/TryUniCAD/Kit/pull/612) | feat: consolidate reader and research deliveries | Stephen316 | codex/consolidate-reader-research → main |
@@ -174,7 +174,7 @@ Observed 2026-12-30; contacts are PR authors, not inferred owners. Refresh live 
 | [#755](https://github.com/TryUniCAD/Kit/pull/755) | fix(capture): verify reference process identity through its held handle | Stephen316 | codex/reference-process-identity → main |
 | [#756](https://github.com/TryUniCAD/Kit/pull/756) | feat(solidworks): read saved sketch slots, circular patterns and arc lengths | Stephen316 | codex/sldprt-sketch-pattern-records → main |
 | [#757](https://github.com/TryUniCAD/Kit/pull/757) | feat(research): run the offline gap supervisor unattended on Windows | Stephen316 | codex/fork-gap-integration → codex/sw-owner-evidence (stack parent #749) |
-| [#758](https://github.com/TryUniCAD/Kit/pull/758) | ci: scope PR CodeQL blocking to changed files for large PRs | usehoplite[bot] | hoplite/codeql-large-pr-workflow-pr-964bebe3 → main |
+| [#758](https://github.com/TryUniCAD/Kit/pull/758) | ci: scope PR CodeQL blocking to changed files for large PRs | app/usehoplite | hoplite/codeql-large-pr-workflow-pr-964bebe3 → main |
 | [#759](https://github.com/TryUniCAD/Kit/pull/759) | feat(ci): fast-track decoding data and shard pr and queue checks | jdharcourt | feat/decoding-data-ci-218701b-1223 → main |
 | [#760](https://github.com/TryUniCAD/Kit/pull/760) | fix(review): explain approval decisions and stop scoring failed reviews | jdharcourt | fix/review-reasons-20261223-2231 → main |
 | [#479](https://github.com/TryUniCAD/Kit/pull/479) | feat(research): coordinate ready catalogue phase admission | Stephen316 | codex/catalogue-phase-coordination → main |
@@ -257,7 +257,7 @@ Observed 2026-12-30; contacts are PR authors, not inferred owners. Refresh live 
 | [#767](https://github.com/TryUniCAD/Kit/pull/767) | feat(research): research change records and acceptance evidence (part 2 of 8) | Stephen316 | codex/research-stack-part-2 → codex/research-stack-part-1 (stack parent #766) |
 | [#766](https://github.com/TryUniCAD/Kit/pull/766) | feat(research): reader, investigator and inference code (part 1 of 8) | Stephen316 | codex/research-stack-part-1 → main |
 | [#786](https://github.com/TryUniCAD/Kit/pull/786) | feat(review): prepare ten concurrent reviewers and flag failed assessments | jdharcourt | feat/review-capacity-ten-20261225-1314 → main |
-| [#939](https://github.com/TryUniCAD/Kit/pull/939) | fix(deps): bump actions/create-github-app-token from 3.4.0 to 3.5.0 | dependabot[bot] | dependabot/github_actions/actions/create-github-app-token-3.5.0 → main |
+| [#939](https://github.com/TryUniCAD/Kit/pull/939) | fix(deps): bump actions/create-github-app-token from 3.4.0 to 3.5.0 | app/dependabot | dependabot/github_actions/actions/create-github-app-token-3.5.0 → main |
 | [#938](https://github.com/TryUniCAD/Kit/pull/938) | fix: recheck frozen training membership at supervisor publication | Stephen316 | codex/recheck-custody-at-publication → codex/check-saved-qualification (stack parent #931) |
 | [#937](https://github.com/TryUniCAD/Kit/pull/937) | fix: account for refused folder reads in retry comparisons | Stephen316 | codex/compare-refused-folder-inputs → codex/exercise-decision-comparison (stack parent #934) |
 | [#936](https://github.com/TryUniCAD/Kit/pull/936) | feat: rehearse paired recovery with preserved exposure history | Stephen316 | codex/rehearse-paired-cutover → codex/pair-recovery-checkpoint (stack parent #921) |
@@ -345,7 +345,7 @@ Observed 2026-12-30; contacts are PR authors, not inferred owners. Refresh live 
 | [#797](https://github.com/TryUniCAD/Kit/pull/797) | feat(solidworks): read 3D sketches, parabolas, curve points and pattern relations | Stephen316 | codex/partial-structure-reader → codex/reader-stop-fixes (stack parent #787) |
 | [#795](https://github.com/TryUniCAD/Kit/pull/795) | feat(research): send eligible gaps through the repair dispatcher within a call budget | Stephen316 | codex/gap-model-link → codex/supervisor-wake-retry (stack parent #789) |
 | [#789](https://github.com/TryUniCAD/Kit/pull/789) | fix(research): repeat a failed gap wake and wait for open reports | Stephen316 | codex/supervisor-wake-retry → codex/gap-decision-workers (stack parent #785) |
-| [#787](https://github.com/TryUniCAD/Kit/pull/787) | feat(solidworks): read saved threads and helices and correct sketch links | Stephen316 | codex/reader-stop-fixes → codex/sketch-radius-scalars (stack parent #751) |
+| [#787](https://github.com/TryUniCAD/Kit/pull/787) | feat(solidworks): read saved threads and helices and correct sketch links | Stephen316 | codex/reader-stop-fixes → main |
 | [#940](https://github.com/TryUniCAD/Kit/pull/940) | feat(cli): round trip measured SOLIDWORKS parts through Kit JSON | fyoz | codex/solidworks-interchange-01a2bd93 → main |
 | [#941](https://github.com/TryUniCAD/Kit/pull/941) | test(cli): prove measured SOLIDWORKS edit and restore outcomes | fyoz | codex/solidworks-edit-proof-01a2bd93 → main |
 | [#958](https://github.com/TryUniCAD/Kit/pull/958) | feat: preview training ownership changes on a verified exposure copy | Stephen316 | codex/preview-training-impact → codex/bind-custodian-to-freeze (stack parent #930) |
@@ -382,3 +382,9 @@ Observed 2026-12-30; contacts are PR authors, not inferred owners. Refresh live 
 | [#961](https://github.com/TryUniCAD/Kit/pull/961) | feat: bind scalar save exclusions to independent verification | Stephen316 | codex/exclude-scalar-saves → codex/compare-scalar-training (stack parent #952) |
 | [#969](https://github.com/TryUniCAD/Kit/pull/969) | Trace Fusion ACT storage and validate historical mirror layouts | jdharcourt | feat/b08-fusion-mirror-20261230-207bb5 → main |
 | [#970](https://github.com/TryUniCAD/Kit/pull/970) | fix(cli): guide first conversion, inspection and safe retries | jdharcourt | feat/b10-b11-user-evaluation-20261230-e64d → main |
+| [#971](https://github.com/TryUniCAD/Kit/pull/971) | feat(research): verify paired cut support and seal separate Windows Fusion evidence | jdharcourt | feat/b02-paired-evidence-20261230-7b58bd94 → main |
+| [#972](https://github.com/TryUniCAD/Kit/pull/972) | Feat - Qualify composed designs and replay affected CAD cases | Stephen316 | codex/kit-selective-qualification → codex/supervisor-wake-retry (stack parent #789) |
+| [#974](https://github.com/TryUniCAD/Kit/pull/974) | Fix - Report supervisor state and check the full gap cycle | Stephen316 | codex/report-unattended-cycle → codex/supervisor-wake-retry (stack parent #789) |
+| [#975](https://github.com/TryUniCAD/Kit/pull/975) | feat(solidworks): write six more part features from the reader field definitions | Stephen316 | codex/solidworks-part-writer-2 → codex/solidworks-part-writer (stack parent #811) |
+| [#976](https://github.com/TryUniCAD/Kit/pull/976) | feat(convert): round trip every generated solidworks part family through kit json | Stephen316 | codex/prove-parametric-conversion → codex/solidworks-part-writer-2 (stack parent #975) |
+| [#979](https://github.com/TryUniCAD/Kit/pull/979) | feat(sdk): round trip measured solidworks parts through kit json | fyoz | codex/sw-interchange-01a2d14d → main |

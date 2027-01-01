@@ -1,3 +1,9 @@
 # Calendar windows
 
-No dated engineering windows have been supplied. Research completion dates are unknown; use the dependency Gantt.
+```mermaid
+gantt
+  title Explicit engineering windows only
+  dateFormat YYYY-MM-DD
+  axisFormat %d %b
+  B04-SW2026-SOURCE-DISPLAY :B04-SW2026-SOURCE-DISPLAY, 2027-01-01, 2027-01-01
+```

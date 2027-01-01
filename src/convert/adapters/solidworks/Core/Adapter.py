@@ -170,6 +170,7 @@ from convert.adapters.solidworks.Core.SketchIdentity import (
     MarkerId as MarkerId,
 )
 from convert.adapters.solidworks.Core.Display import NativeDisplay
+from convert.adapters.solidworks.Core.Properties.DisplayMetadata import DisplayMetadata
 from convert.adapters.solidworks.Core.Properties.WithPartProps import WithPartProps
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.LocalBody.FindLocalOwner import (
     FindLocalOwner,
@@ -552,14 +553,7 @@ def ReadNativePart(
                     if UnresolvedTargets
                     else {}
                 ),
-                **(
-                    {
-                        "source_display_units": Model.linear_display.UnitName,
-                        "source_display_units_stream": KInformationStream,
-                    }
-                    if Model.linear_display is not None
-                    else {}
-                ),
+                **DisplayMetadata(Model.linear_display),
             }
         ),
         units=UnitSystem.MILLIMETER,

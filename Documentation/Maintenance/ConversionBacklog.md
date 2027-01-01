@@ -373,6 +373,20 @@ orthographic refusals, and current revision review and queue evidence.
 Session window selection and public presentation transfer have separate exits.
 [Change entry](../Changes/Solidworks/Inspection/Presentation/SolidworksSavedPartView.md)
 
+### B04-SW2026-SOURCE-DISPLAY
+
+Status is active. [Task 365224652](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365224652)
+belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
+`codex/sw-display-units-01a2d14d`. The delivery PR is pending.
+The January 1 window covers source decimal precision and confirmed MMGS and IPS
+system metadata on native part reads. It uses the existing display reader and
+[paired evidence](../../re/solidworks/WriterResearch/ContentManager.md).
+Exit requires revision-bound public SDK reads, JSON round trips, independent
+reopen codes and malformed property cases through the queue, plus review and CI.
+No native session is reserved. The configuration table reader, PR #121 custom
+units, output preference writing and document units family remain separate.
+[Source display preferences](../Changes/Solidworks/Inspection/Properties/SolidworksSourceDisplayPreferences.md)
+
 ### B04-SW2026-CONFIG-UNITS
 
 The PR #121 takeover team owns this unit-table reader on
