@@ -1,6 +1,6 @@
 # Open delivery collision inventory
 
-Observed 2026-12-28; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
+Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live head/base/checks before starting work.
 
 | PR | Scope | Contact | Head → base |
 | --- | --- | --- | --- |
@@ -167,7 +167,7 @@ Observed 2026-12-28; contacts are PR authors, not inferred owners. Refresh live 
 | [#612](https://github.com/TryUniCAD/Kit/pull/612) | feat: consolidate reader and research deliveries | Stephen316 | codex/consolidate-reader-research → main |
 | [#749](https://github.com/TryUniCAD/Kit/pull/749) | Discover independent SOLIDWORKS radius evidence from capture claims | Stephen316 | codex/sw-owner-evidence → codex/owner-evidence-part-4 (stack parent #776) |
 | [#750](https://github.com/TryUniCAD/Kit/pull/750) | feat(research): select retained extrusion counterexamples | Stephen316 | codex/sw-extrusion-counterexamples → codex/sw-owner-evidence (stack parent #749) |
-| [#751](https://github.com/TryUniCAD/Kit/pull/751) | fix(reader): bind exact sketch radii and arc lengths behind rounded labels | Stephen316 | codex/sketch-radius-scalars → codex/consolidate-reader-research (stack parent #612) |
+| [#751](https://github.com/TryUniCAD/Kit/pull/751) | fix(reader): bind exact sketch radii and arc lengths behind rounded labels | Stephen316 | codex/sketch-radius-scalars → main |
 | [#752](https://github.com/TryUniCAD/Kit/pull/752) | Check SolidWorks capture API usage before native capture | Stephen316 | fix/api-preflight → codex/sw-owner-evidence (stack parent #749) |
 | [#753](https://github.com/TryUniCAD/Kit/pull/753) | fix(reader): preserve open sketches and split trim planes | Stephen316 | fix/reader-scalar-binding → codex/sketch-radius-scalars (stack parent #751) |
 | [#754](https://github.com/TryUniCAD/Kit/pull/754) | feat(capture): inventory solidworks features and configure shared inserts | Stephen316 | feat/registry-feature-coverage → codex/sw-owner-evidence (stack parent #749) |
@@ -345,13 +345,13 @@ Observed 2026-12-28; contacts are PR authors, not inferred owners. Refresh live 
 | [#797](https://github.com/TryUniCAD/Kit/pull/797) | feat(solidworks): read 3D sketches, parabolas, curve points and pattern relations | Stephen316 | codex/partial-structure-reader → codex/reader-stop-fixes (stack parent #787) |
 | [#795](https://github.com/TryUniCAD/Kit/pull/795) | feat(research): send eligible gaps through the repair dispatcher within a call budget | Stephen316 | codex/gap-model-link → codex/supervisor-wake-retry (stack parent #789) |
 | [#789](https://github.com/TryUniCAD/Kit/pull/789) | fix(research): repeat a failed gap wake and wait for open reports | Stephen316 | codex/supervisor-wake-retry → codex/gap-decision-workers (stack parent #785) |
-| [#787](https://github.com/TryUniCAD/Kit/pull/787) | feat(solidworks): read saved threads and helices and correct sketch links | Stephen316 | codex/reader-stop-fixes → codex/sketch-radius-scalars (stack parent #751) |
+| [#787](https://github.com/TryUniCAD/Kit/pull/787) | feat(solidworks): read saved threads and helices and correct sketch links | Stephen316 | codex/reader-stop-fixes → main |
 | [#940](https://github.com/TryUniCAD/Kit/pull/940) | feat(cli): round trip measured SOLIDWORKS parts through Kit JSON | fyoz | codex/solidworks-interchange-01a2bd93 → main |
 | [#941](https://github.com/TryUniCAD/Kit/pull/941) | test(cli): prove measured SOLIDWORKS edit and restore outcomes | fyoz | codex/solidworks-edit-proof-01a2bd93 → main |
 | [#958](https://github.com/TryUniCAD/Kit/pull/958) | feat: preview training ownership changes on a verified exposure copy | Stephen316 | codex/preview-training-impact → codex/bind-custodian-to-freeze (stack parent #930) |
 | [#949](https://github.com/TryUniCAD/Kit/pull/949) | fix(cli): verify format discovery and report read-only aliases accurately | jdharcourt | feat/b01-adapter-report-20261228-74314c → main |
 | [#951](https://github.com/TryUniCAD/Kit/pull/951) | test(packaging): verify first use from an installed Kit wheel | jdharcourt | feat/b11-installed-first-use-20261228-68d13714 → main |
-| [#957](https://github.com/TryUniCAD/Kit/pull/957) | Refactor - Share body face validation | Stephen316 | refactor/share-body-face-validation → codex/consolidate-reader-research (stack parent #612) |
+| [#957](https://github.com/TryUniCAD/Kit/pull/957) | Refactor - Share body face validation | Stephen316 | refactor/share-body-face-validation → main |
 | [#956](https://github.com/TryUniCAD/Kit/pull/956) | Compare typed Fusion ACT records with retained storage | jdharcourt | feat/b08-fusion-act-extent-20261228-f0aeee → main |
 | [#947](https://github.com/TryUniCAD/Kit/pull/947) | Fix - Deliver catalogue recipe and recovery dependencies with their tests | Stephen316 | repair/catalogue-recipe-dependencies → main |
 | [#954](https://github.com/TryUniCAD/Kit/pull/954) | feat: pin one offline folder job without changing its ranking | Stephen316 | codex/pin-one-folder-attempt → codex/retain-class-setup-stops (stack parent #946) |
@@ -372,3 +372,40 @@ Observed 2026-12-28; contacts are PR authors, not inferred owners. Refresh live 
 | [#559](https://github.com/TryUniCAD/Kit/pull/559) | feat(research): retain solidworks startup diagnostics | Stephen316 | codex/solidworks-startup-observability → main |
 | [#560](https://github.com/TryUniCAD/Kit/pull/560) | fix(solidworks): admit structurally empty property owners | Stephen316 | codex/solidworks-empty-property-owner → main |
 | [#605](https://github.com/TryUniCAD/Kit/pull/605) | docs(re): map the default timeline records behind the unresolved decode gap | Stephen316 | codex/default-timeline-records → main |
+| [#968](https://github.com/TryUniCAD/Kit/pull/968) | docs: define supported vendor versions and file types for B01 | jdharcourt | feat/b01-version-scope-207bb54 → main |
+| [#965](https://github.com/TryUniCAD/Kit/pull/965) | research: verify six-role synthetic packing against stock accounting | Stephen316 | codex/verify-stock-packing → main |
+| [#963](https://github.com/TryUniCAD/Kit/pull/963) | fix: carry frozen scalar history through automatic batch replay | Stephen316 | codex/guard-batch-history → codex/exclude-scalar-saves (stack parent #961) |
+| [#967](https://github.com/TryUniCAD/Kit/pull/967) | Retain reopened sheet-metal and flat-pattern owner IDs in diagnostic exports | Stephen316 | codex/flat-pattern-owner-export → codex/retain-decision-worker-inputs (stack parent #929) |
+| [#966](https://github.com/TryUniCAD/Kit/pull/966) | fix(solidworks): bind inherited environment names to configuration spans | Stephen316 | t3/bind-inherited-environment → main |
+| [#964](https://github.com/TryUniCAD/Kit/pull/964) | fix: reject changed training before cohort preparation | Stephen316 | codex/check-cohort-history → codex/exclude-scalar-saves (stack parent #961) |
+| [#962](https://github.com/TryUniCAD/Kit/pull/962) | Chore - Compress planner research snapshot | Stephen316 | chore/compress-planner-snapshot-main → main |
+| [#961](https://github.com/TryUniCAD/Kit/pull/961) | feat: bind scalar save exclusions to independent verification | Stephen316 | codex/exclude-scalar-saves → codex/compare-scalar-training (stack parent #952) |
+| [#969](https://github.com/TryUniCAD/Kit/pull/969) | Trace Fusion ACT storage and validate historical mirror layouts | jdharcourt | feat/b08-fusion-mirror-20261230-207bb5 → main |
+| [#970](https://github.com/TryUniCAD/Kit/pull/970) | fix(cli): guide first conversion, inspection and safe retries | jdharcourt | feat/b10-b11-user-evaluation-20261230-e64d → main |
+| [#971](https://github.com/TryUniCAD/Kit/pull/971) | feat(research): verify paired cut support and seal separate Windows Fusion evidence | jdharcourt | feat/b02-paired-evidence-20261230-7b58bd94 → main |
+| [#972](https://github.com/TryUniCAD/Kit/pull/972) | Feat - Qualify composed designs and replay affected CAD cases | Stephen316 | codex/kit-selective-qualification → codex/supervisor-wake-retry (stack parent #789) |
+| [#974](https://github.com/TryUniCAD/Kit/pull/974) | Fix - Report supervisor state and check the full gap cycle | Stephen316 | codex/report-unattended-cycle → codex/supervisor-wake-retry (stack parent #789) |
+| [#975](https://github.com/TryUniCAD/Kit/pull/975) | feat(solidworks): write six more part features from the reader field definitions | Stephen316 | codex/solidworks-part-writer-2 → codex/solidworks-part-writer (stack parent #811) |
+| [#976](https://github.com/TryUniCAD/Kit/pull/976) | feat(convert): round trip every generated solidworks part family through kit json | Stephen316 | codex/prove-parametric-conversion → codex/solidworks-part-writer-2 (stack parent #975) |
+| [#978](https://github.com/TryUniCAD/Kit/pull/978) | Fix - Deliver offline sketch checks with their required helpers | Stephen316 | codex/sketch-evidence-766 → main |
+| [#979](https://github.com/TryUniCAD/Kit/pull/979) | feat(sdk): round trip measured solidworks parts through kit json | fyoz | codex/sw-interchange-01a2d14d → main |
+| [#980](https://github.com/TryUniCAD/Kit/pull/980) | docs(research): record solidworks part writer packets and failed startup controls | fyoz | codex/sw-native47-01a2d14d → main |
+| [#981](https://github.com/TryUniCAD/Kit/pull/981) | feat(solidworks): preserve part display precision and unit system on read | fyoz | codex/sw-display-units-01a2d14d → main |
+| [#982](https://github.com/TryUniCAD/Kit/pull/982) | feat(sdk): write measured solidworks parts from typed documents | fyoz | codex/sw-document-write-01a2d14d → main |
+| [#983](https://github.com/TryUniCAD/Kit/pull/983) | feat(solidworks): preserve standalone rectangle origin dependencies | fyoz | codex/sw-sketch-origin-01a2d14d → main |
+| [#984](https://github.com/TryUniCAD/Kit/pull/984) | fix(solidworks): resolve assembly parts by referenced configuration | fyoz | codex/sw-assembly-config-01a2d14d → main |
+| [#985](https://github.com/TryUniCAD/Kit/pull/985) | fix(research): retain SOLIDWORKS part edits and verify reopened bytes | fyoz | codex/sw-retain-measurements-01a2d14d → codex/prove-parametric-conversion (stack parent #976) |
+| [#986](https://github.com/TryUniCAD/Kit/pull/986) | fix(solidworks): resolve nested mate owners across duplicate component names | fyoz | codex/sw-nested-mates-01a2d14d → main |
+| [#987](https://github.com/TryUniCAD/Kit/pull/987) | Extend measured SOLIDWORKS part interchange and driving edits to the Python SDK | fyoz | codex/sw-generated-sdk-01a2d14d → codex/sw-retain-measurements-01a2d14d (stack parent #985) |
+| [#988](https://github.com/TryUniCAD/Kit/pull/988) | Reproduce classic compression for measured SOLIDWORKS part interchange | fyoz | codex/sw-classic-deflate-01a2d14d → codex/sw-generated-sdk-01a2d14d (stack parent #987) |
+| [#989](https://github.com/TryUniCAD/Kit/pull/989) | Reproduce measured SOLIDWORKS quick compression on stock zlib | fyoz | codex/sw-quick-deflate-01a2d14d → codex/sw-classic-deflate-01a2d14d (stack parent #988) |
+| [#990](https://github.com/TryUniCAD/Kit/pull/990) | Link and release measured SOLIDWORKS boss depth equations | fyoz | codex/sw-depth-equation-01a2d14d → codex/sw-quick-deflate-01a2d14d (stack parent #989) |
+| [#991](https://github.com/TryUniCAD/Kit/pull/991) | Edit generated SOLIDWORKS distance chamfers through the SDK | fyoz | codex/sw-chamfer-edit-01a2d14d → codex/sw-depth-equation-01a2d14d (stack parent #990) |
+| [#992](https://github.com/TryUniCAD/Kit/pull/992) | Edit generated SOLIDWORKS circle and full ellipse profiles in the SDK | fyoz | codex/sw-conic-edits-01a2d14d → codex/sw-chamfer-edit-01a2d14d (stack parent #991) |
+| [#993](https://github.com/TryUniCAD/Kit/pull/993) | Read generated SOLIDWORKS circle and full ellipse bosses as solids | fyoz | codex/sw-conic-solids-01a2d14d → codex/sw-conic-edits-01a2d14d (stack parent #992) |
+| [#994](https://github.com/TryUniCAD/Kit/pull/994) | Read generated SOLIDWORKS sized and chamfered blocks as solids | fyoz | codex/sw-block-solids-01a2d14d → codex/sw-conic-solids-01a2d14d (stack parent #993) |
+| [#995](https://github.com/TryUniCAD/Kit/pull/995) | Derive a solid and mass for generated SOLIDWORKS quarter-arc sweeps | fyoz | codex/sw-sweep-solid-01a2d14d → codex/sw-block-solids-01a2d14d (stack parent #994) |
+| [#996](https://github.com/TryUniCAD/Kit/pull/996) | Read both solids of a generated SOLIDWORKS selected stock cut | fyoz | codex/sw-stock-solids-01a2d14d → codex/sw-sweep-solid-01a2d14d (stack parent #995) |
+| [#997](https://github.com/TryUniCAD/Kit/pull/997) | Preserve surface area on generated SOLIDWORKS prisms | fyoz | codex/sw-prism-surface-01a2d14d → codex/sw-stock-solids-01a2d14d (stack parent #996) |
+| [#998](https://github.com/TryUniCAD/Kit/pull/998) | Read a generated SOLIDWORKS inward open shell as one solid | fyoz | codex/sw-shell-solid-01a2d14d → codex/sw-prism-surface-01a2d14d (stack parent #997) |
+| [#999](https://github.com/TryUniCAD/Kit/pull/999) | Preview rebuilt SOLIDWORKS solids from editable Kit part dimensions | fyoz | codex/sw-part-edit-geometry-01a2d14d → codex/sw-shell-solid-01a2d14d (stack parent #998) |

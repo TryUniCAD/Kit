@@ -3,56 +3,66 @@
 ## Purpose
 
 Determine what the writer reported and what still needs independent verification.
-Use this procedure after `convert` or `write_document` returns.
+Use this procedure after a CLI conversion or an SDK write.
 
 ## Before you start
 
-- Keep the returned result object.
+- Keep the terminal report or the returned Python result.
 - Record the source file and source revision.
 - Identify the information that the task must preserve.
 - Identify the target application and version.
 
-`convert` returns a `ConversionResult` with a nested `output` record.
-`write_document` returns the `WriteResult` directly.
-Do not assume these return types have the same fields at the same level.
+## Read a terminal report
 
-## Procedure
+Use `kit convert SOURCE DESTINATION --json` with a supported source and an unused destination.
+The terminal shows the report. The destination contains the model.
+For a worked example, [convert a sample part](FirstConversion.md).
 
-1. Read the source and destination format identifiers.
-2. Read the output path when the destination is a file.
+1. Confirm `source_format` and `destination_format`. Both fields appear at the top level.
+2. Compare `path` and `bytes_written` with the destination file.
+3. Check `diagnostics` for messages about the write.
+4. Read `application_usable` and `vendor_loadable` separately. Both are writer claims.
+5. Check `dropped`, `requirements` and each transfer as described below.
+6. Read `acceptance`. Identify any exact measurement that the writer matched.
+
+The CLI report has no `output` or `document` field.
+A neutral `kit decode` report holds the inspected model under `document`.
+Keep the saved model for conversion. Do not pass an inspection report to `kit convert`.
+
+## Read a Python result
+
+For `convert`, record `source_format` and `destination_format` from the returned `ConversionResult`.
+Its `document` is the neutral model used for writing. Its `output` is the `WriteResult`.
+For `write_document`, use the returned `WriteResult` directly and record the source separately.
+
+1. Read `adapter` to identify the writer.
+2. For a file, check `path` and `bytes_written`.
 3. Read `application_usable` and `vendor_loadable` separately.
-4. Read `dropped` and `requirements`.
-5. Inspect each item in `transfers`.
-6. Record the writer metadata and compatibility mode.
-7. Compare the result with the task requirements.
-
-Expected result: each required capability has an identified representation and acceptance status.
-An absent error does not supply missing vendor evidence.
+4. Inspect `diagnostics` and `metadata`, including any compatibility mode.
+5. Check `dropped`, `requirements` and each transfer.
 
 ## Result fields
 
-| Field                | Meaning                                      | Interpretation                                    |
-| -------------------- | -------------------------------------------- | ------------------------------------------------- |
-| `document`           | Neutral document used for writing            | Available on `ConversionResult`                   |
-| `output`             | Writer result                                | Available on `ConversionResult`                   |
-| `transfers`          | Capability representation records            | Inspect each mode and carrier reason              |
-| `dropped`            | Reported capability loss                     | Any loss fails lossless acceptance                |
-| `requirements`       | External requirements reported by the writer | Unmet requirements prevent acceptance             |
-| `application_usable` | Writer claim about application use           | Verify editing and rebuild behavior independently |
-| `vendor_loadable`    | Writer claim about opening the file          | Verify in the target application                  |
-| `roundtrip_safe`     | Writer-derived preservation predicate        | It does not prove cross-format editability        |
-| `near_lossless`      | Writer-derived preservation predicate        | It does not relax repository acceptance           |
+- `application_usable` describes the writer's claim about using the output. Verify editing and rebuilding independently.
+- `vendor_loadable` describes the writer's claim about opening the file. Verify that claim in the target application.
+- `dropped` lists reported losses. Any loss fails lossless acceptance.
+- `requirements` lists external requirements. Unmet requirements prevent acceptance.
+- `transfers` records the representation of each reported capability. Check the mode and any carrier reason.
+- The Python predicates `roundtrip_safe` and `near_lossless` summarize writer data. Neither establishes native editability or changes the acceptance criteria.
 
 ## Transfer modes and reasons
 
-| Value                  | Meaning                                        | Action                              |
-| ---------------------- | ---------------------------------------------- | ----------------------------------- |
-| `native`               | Information uses native target structures      | Verify the required target behavior |
-| `mixed`                | Information uses more than one representation  | Inspect the carrier reason          |
-| `carrier`              | Information uses a preservation representation | Do not claim native editability     |
-| `target_unsupported`   | The target lacks the capability                | Record the target limitation        |
-| `writer_unimplemented` | The writer does not implement the translation  | Record the implementation gap       |
-| `source_opaque`        | The source semantics remain opaque             | Record the decoding gap             |
+For each `capability`, read `mode`.
+
+- `native` uses native target structures. Verify the required target behavior.
+- `mixed` uses multiple representations. Check which information needs a carrier.
+- `carrier` uses a preservation representation. Do not claim native editability.
+
+If a transfer includes a carrier, inspect `carrier_reason`.
+
+- `target_unsupported` identifies a target limitation.
+- `writer_unimplemented` identifies a missing translation.
+- `source_opaque` identifies a decoding gap.
 
 `allow_carrier=False` does not reject every transfer with a carrier component.
 The registry distinguishes target limitations from implementation and source-decoding gaps.
@@ -87,6 +97,8 @@ Do not substitute byte identity, a mode label, or a passing static check.
 
 ## Sources
 
+- [CLI report fields](../../src/convert/Commands/WriteReport.py)
+- [CLI format identifiers](../../src/convert/Commands/ConvertFile.py)
 - [Conversion result](../../src/convert/engine/EngineResult.py)
 - [Writer result](../../src/convert/adapters/base/WriteResult.py)
 - [Transfer contract](../../src/convert/adapters/base/TransferContract.py)
