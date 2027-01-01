@@ -57,5 +57,7 @@ def TestOffSolid(Support: str, Variant: str, Quick: bool) -> None:
         Center,
         Extent,
     )
-    (Wall,) = (Entry for Entry in Model.surfaces if isinstance(Entry, CylinderSurface))
-    assert Wall.radius == Approx(Radius, abs=1e-10)
+    (Cylinder,) = (
+        Entry for Entry in Model.surfaces if isinstance(Entry, CylinderSurface)
+    )
+    assert Cylinder.radius == Approx(Radius, abs=1e-10)

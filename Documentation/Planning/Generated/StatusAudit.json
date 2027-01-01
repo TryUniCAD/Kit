@@ -239,7 +239,8 @@
     1006,
     1007,
     1008,
-    1009
+    1009,
+    1010
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -248,7 +249,7 @@
       "Boundary": "Strict generated offset plane and circular solid only. Vendor saves and native qualification remain separate.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

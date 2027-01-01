@@ -6616,13 +6616,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1008",
       "author": "Stephen316",
       "headBranch": "fix/automator-affected-cases-main",
-      "headSha": "8dccde431f544b6a2b8ab9c8923658bdfaae3266",
+      "headSha": "d8cfa0da7491ee2ad9181c250045fdc989a8d5cc",
       "baseBranch": "main",
       "baseSha": "9bf5c1dbb704f0d1277fe64cf373f8c86999154a",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T21:33:25Z"
+      "updatedAt": "2027-01-01T21:47:17Z"
     },
     {
       "number": 1009,
@@ -6636,10 +6636,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T21:34:30Z"
+      "updatedAt": "2027-01-01T21:36:53Z"
+    },
+    {
+      "number": 1010,
+      "title": "Recover signed SOLIDWORKS offset planes and translated circular solids",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1010",
+      "author": "fyoz",
+      "headBranch": "codex/sw-offset-solids-01a2d14d",
+      "headSha": "07653467215d7446a6ff3d38b7d7f5df5cc63a31",
+      "baseBranch": "codex/sw-shared-offset-01a2d14d",
+      "baseSha": "1b57df01c1fcf242bee1a1de848423af829e5e86",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T21:47:12Z"
     }
   ],
-  "ObservedAt": "2027-01-01T21:35:15Z",
+  "ObservedAt": "2027-01-01T21:47:21Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6652,7 +6666,7 @@
     928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942, 944,
     945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972,
     974, 975, 976, 980, 985, 987, 988, 989, 990, 991, 992, 993, 994, 995, 996,
-    997, 998, 999, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009
+    997, 998, 999, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010
   ],
   "CurrentMainRevision": "9bf5c1dbb704f0d1277fe64cf373f8c86999154a",
   "IntegrationBase": "9bf5c1dbb704f0d1277fe64cf373f8c86999154a",
