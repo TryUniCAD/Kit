@@ -46,9 +46,7 @@ def BuildCaseIndex(snapshot):
                     continue
                 try:
                     case=CaseEvidence(run,identity,plan['samples'][identity],history,plan.get('mode','unknown'))
-                    if history['status']=='read':
-                        if case['decoder_state']!='completed':
-                            raise ValueError('resolved case requires a completed decoder')
+                    if history['status']=='read' and case['resolved_read']:
                         resolved.append(case)
                     else:
                         cases.setdefault((case['case_key'],identity),case)

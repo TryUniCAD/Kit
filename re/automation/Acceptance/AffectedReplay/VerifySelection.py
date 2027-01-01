@@ -164,8 +164,35 @@ def main(root):
         expected={'solidworks:known'} if failure in ('missing_plan','corrupt_plan','plan_hash') else {'solidworks:known','solidworks:failed'}
         assert {x['case']['sample'] for x in actual['selection']}==expected,(failure,actual)
         assert actual['index']['parked']
+    for label,observations in (
+        ('unsupported',[dict(file=native.name,source_sha256=source_pin,status='unsupported')]),
+        ('unresolved',[dict(file=native.name,source_sha256=source_pin,status='unresolved',unresolved=[dict(reason='missing_dimension')])]),
+        ('read_with_gaps',[dict(file=native.name,source_sha256=source_pin,status='read',unresolved=[dict(reason='missing_dimension')])]),
+        ('empty',[]),
+        ('duplicate',[dict(file=native.name,source_sha256=source_pin,status='read')]*2),
+    ):
+        contradictory=root/('Contradictory_'+label)
+        copytree(root/'LatestSeed',contradictory)
+        with Ledger(contradictory/'Store') as ledger:
+            spec=json.loads(ledger.db.execute("SELECT definition FROM jobs WHERE id='decode:unsupported'").fetchone()[0])
+            spec['id']='claimed-read:'+label
+            ledger.submit_many([spec])
+            actual_decoder=settle(ledger,spec['id'],dict(samples=observations),'completed',root/'unsupported')
+        (contradictory/'AuthoringPlan.json').write_bytes(good_plan)
+        contradiction=dict(plan_sha256=narrow['inputs_sha256'],samples={'solidworks:unsupported':dict(status='read',jobs=[outcomes['solidworks:unsupported']['jobs'][0],actual_decoder])})
+        (contradictory/'CatalogueResult.json').write_text(json.dumps(contradiction))
+        manifest['cohorts'][1]=dict(run=str(contradictory),hashes={'AuthoringPlan.json':sha256(good_plan).hexdigest()})
+        snapshot.write_text(json.dumps(manifest))
+        output=root/('contradiction_'+label+'.json')
+        process=subprocess.run([str(x) for x in [*command,'--output',output]],capture_output=True,text=True,timeout=120)
+        assert process.returncode==3,process.stdout+process.stderr
+        actual=json.loads(output.read_bytes())
+        case=next(x['case'] for x in actual['selection'] if x['case']['sample']=='solidworks:unsupported')
+        assert case['run']==str(contradictory) and case['decoder']['id']==actual_decoder['id']
+        assert case['campaign_status']=='read' and case['status']=='decode_unresolved' and not case['resolved_read']
+        assert not actual['index']['resolved']
     print(json.dumps(dict(selected=3,formerly_unsupported_selected=True,failed_without_document_selected=True,
-                         unreadable_newer_history_controls=6,resolved_history_suppressed=True,duplicates_suppressed=True,parked_scope_did_not_stop_selection=True,exhausted_scope_did_not_stop_claim=True,native_recaptures=0,timings=selected['timings'])))
+                         contradictory_read_controls=5,unreadable_newer_history_controls=6,resolved_history_suppressed=True,duplicates_suppressed=True,parked_scope_did_not_stop_selection=True,exhausted_scope_did_not_stop_claim=True,native_recaptures=0,timings=selected['timings'])))
 
 
 if __name__=='__main__':

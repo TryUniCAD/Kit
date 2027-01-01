@@ -128,3 +128,11 @@ If the plan itself cannot be validated, its affected roster is unknown.
 The selector parks all older history conservatively; already validated newer independent cases continue.
 This uncertainty boundary may reduce selection until the missing plan is restored.
 Six process controls cover missing and corrupt plans/results, plan hash drift and result-to-plan mismatch, with a newer independent case.
+
+## Accepted decoder outcome controls resolution
+
+A campaign `read` label alone cannot resolve a case.
+Accepted observations must cover every native input exactly once, report `read`, and contain no unresolved observations.
+Contradictory, empty or duplicate observations keep the latest case selectable as unresolved, retaining the campaign label separately.
+Five process controls cover unsupported, unresolved, read-with-gaps, empty and duplicate accepted observations beneath a campaign `read` label.
+The original valid resolved case still suppresses its older history.

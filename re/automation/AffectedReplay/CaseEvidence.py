@@ -41,7 +41,7 @@ def CaseEvidence(run, identity, sample, history, mode):
             sources.update({name:entry['sha256'] for name,entry in expected.items()})
             ReadBundle(content,expected)
         else:
-            sources[artifact]=descriptor['sha256']
+            sources[role]=descriptor['sha256']
     if not sources:
         raise ValueError('no accepted native source artifacts')
     reports=[]
@@ -55,6 +55,9 @@ def CaseEvidence(run, identity, sample, history, mode):
     issues=[issue for report in reports for issue in report.get('unresolved',[])]
     if any(not isinstance(issue,dict) for issue in issues):
         raise ValueError('invalid unresolved observation')
+    resolved_read=(row['state']=='completed' and len(reports)==len(sources)
+        and {report.get('file') for report in reports}==set(sources)
+        and all(report.get('status')=='read' and not report.get('unresolved') for report in reports))
     diagnostics=sorted({str(issue.get('reason') or issue.get('diagnostic')) for issue in issues if issue.get('reason') or issue.get('diagnostic')}
                        | {str(report['reason']) for report in reports if report.get('reason')})
     capabilities=sorted({str(issue['missing_capability']) for issue in issues if issue.get('missing_capability')})
@@ -81,6 +84,7 @@ def CaseEvidence(run, identity, sample, history, mode):
                 definition=spec,axes=dict(format=sorted({sample['application'],source_format}),version=versions,record_category=categories,
                     feature_mode=sorted(modes) if case_bound else [],
                     diagnostic=diagnostics,missing_capability=capabilities),
-                status=history['status'],decoder_state=row['state'],unknown_axes=unknown_axes,
+                status='decode_unresolved' if history['status']=='read' and not resolved_read else history['status'],
+                campaign_status=history['status'],resolved_read=resolved_read,decoder_state=row['state'],unknown_axes=unknown_axes,
                 selection_unknown=not case_bound or not reports or any(report.get('status')=='unsupported' for report in reports),
                 qualification=dict(native_verified_recorded=history.get('native_verified'),native_acceptance='not_established'))
