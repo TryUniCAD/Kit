@@ -237,7 +237,8 @@
     1003,
     1004,
     1005,
-    1006
+    1006,
+    1007
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -246,7 +247,7 @@
       "Boundary": "One driving angle in generated one-sided revolutions on Right and Top. Offline geometry only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

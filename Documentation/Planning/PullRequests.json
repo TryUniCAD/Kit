@@ -6510,7 +6510,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:58:54Z"
+      "updatedAt": "2027-01-01T21:01:26Z"
     },
     {
       "number": 1001,
@@ -6594,10 +6594,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:59:19Z"
+      "updatedAt": "2027-01-01T21:01:52Z"
+    },
+    {
+      "number": 1007,
+      "title": "Edit and preview the driving angle of a generated SOLIDWORKS revolution",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1007",
+      "author": "fyoz",
+      "headBranch": "codex/sw-revolve-preview-01a2d14d",
+      "headSha": "1b77cdd5abec95039a6a2f4de64c095b206ccb22",
+      "baseBranch": "codex/sw-revolve-solids-01a2d14d",
+      "baseSha": "ede6aff149438b6cb51b1a15a3a6a119930f9f0d",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T21:03:29Z"
     }
   ],
-  "ObservedAt": "2027-01-01T20:59:53Z",
+  "ObservedAt": "2027-01-01T21:03:44Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6610,7 +6624,7 @@
     928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942, 944,
     945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972,
     974, 975, 976, 980, 985, 987, 988, 989, 990, 991, 992, 993, 994, 995, 996,
-    997, 998, 999, 1000, 1001, 1002, 1003, 1004, 1005, 1006
+    997, 998, 999, 1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007
   ],
   "CurrentMainRevision": "999de7ca0c242533e8cc7855a084b9d32b446fd6",
   "IntegrationBase": "999de7ca0c242533e8cc7855a084b9d32b446fd6",
