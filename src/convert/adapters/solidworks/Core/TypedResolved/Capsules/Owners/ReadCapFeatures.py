@@ -15,6 +15,10 @@ def ReadCapFeatures(Linked: NativeLink) -> dict[int, ArchiveNode]:
     Config = Linked.ConfigValue
     Resolved = Linked.ResolvedValue
     Owner = RequireNative(Config.RootValue, "moPart_c")
+    Lists = tuple(
+        RequireNative(Owner.FieldsValue.get(Field), "suObList")
+        for Field in ("f9d8", "fa48", "fa50")
+    )
     if (
         Linked.SavedSource
         or Config.VersionValue != 19000
@@ -27,9 +31,8 @@ def ReadCapFeatures(Linked: NativeLink) -> dict[int, ArchiveNode]:
             or Report.get("provisional_schemas")
             for Report in (Config.ReportValue, Resolved.ReportValue)
         )
-        or any(
-            Owner.FieldsValue[Field] is not None for Field in ("f9d8", "fa48", "fa50")
-        )
+        or len(set(Lists)) != 3
+        or any(Entry.FieldsValue != {"n": 0, "items": ()} for Entry in Lists)
     ):
         raise ValueError("capsule requires a complete generated part graph")
     Features = IndexFeatures(Linked)
