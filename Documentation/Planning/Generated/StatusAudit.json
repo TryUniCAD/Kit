@@ -236,6 +236,16 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-PrismSurface",
+      "Boundary": "SDK area from uncached generated prisms only. No campaign, version or native claim.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:extrude:cut-extrude",
       "TaskId": "B08-GeneratedCutSolids",
       "Boundary": "SDK solid projection for a generated through cut on only the first of two disjoint stocks. No native catalogue claim.",
