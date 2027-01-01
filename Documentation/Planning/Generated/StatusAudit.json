@@ -219,7 +219,6 @@
     975,
     976,
     980,
-    984,
     985,
     986,
     987,
@@ -231,9 +230,64 @@
     993,
     994,
     995,
-    996
+    996,
+    997,
+    998,
+    999,
+    1000,
+    1001
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:document:drawing-document",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved 2026 metadata inspection only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:drawing-sheet",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Named non-format sheets only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:sheet-size",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved paper dimensions in metres.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:drawing:sheet-scale",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved sheet scale ratio only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:baseview:model-view",
+      "TaskId": "B08-DrawingInspection",
+      "Boundary": "Saved view names and model references only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:assembly:referenced-configuration",
       "TaskId": "B08-AssemblyConfigLinks",
