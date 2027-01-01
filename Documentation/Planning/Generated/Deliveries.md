@@ -404,3 +404,4 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#993](https://github.com/TryUniCAD/Kit/pull/993) | Read generated SOLIDWORKS circle and full ellipse bosses as solids | fyoz | codex/sw-conic-solids-01a2d14d → codex/sw-conic-edits-01a2d14d (stack parent #992) |
 | [#994](https://github.com/TryUniCAD/Kit/pull/994) | Read generated SOLIDWORKS sized and chamfered blocks as solids | fyoz | codex/sw-block-solids-01a2d14d → codex/sw-conic-solids-01a2d14d (stack parent #993) |
 | [#995](https://github.com/TryUniCAD/Kit/pull/995) | Derive a solid and mass for generated SOLIDWORKS quarter-arc sweeps | fyoz | codex/sw-sweep-solid-01a2d14d → codex/sw-block-solids-01a2d14d (stack parent #994) |
+| [#996](https://github.com/TryUniCAD/Kit/pull/996) | Read both solids of a generated SOLIDWORKS selected stock cut | fyoz | codex/sw-stock-solids-01a2d14d → codex/sw-sweep-solid-01a2d14d (stack parent #995) |

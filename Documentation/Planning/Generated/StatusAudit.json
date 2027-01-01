@@ -231,7 +231,8 @@
     992,
     993,
     994,
-    995
+    995,
+    996
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -240,7 +241,7 @@
       "Boundary": "SDK solid projection for a generated through cut on only the first of two disjoint stocks. No native catalogue claim.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

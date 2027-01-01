@@ -53,9 +53,9 @@ def CheckBodyShape(
         for Vertex in Model.vertices
         if Vertex.id in VertexIds
     )
-    Axes = tuple(zip(*Points, strict=True))
-    Bounds = tuple(min(Values) for Values in Axes) + tuple(
-        max(Values) for Values in Axes
+    PointAxes = tuple(zip(*Points, strict=True))
+    Bounds = tuple(min(Values) for Values in PointAxes) + tuple(
+        max(Values) for Values in PointAxes
     )
     assert Bounds == Approx(GetStockBounds(Solid), abs=1e-9)
     return Faces
