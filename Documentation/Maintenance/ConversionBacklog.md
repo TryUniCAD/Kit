@@ -172,7 +172,10 @@ No native session reserved. Prior native measurements apply only to their exact 
 
 ### B08-NestedMateLinks
 
-Status is checking. [Task 365278993](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365278993) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on OpenAI, branch `codex/sw-nested-mates-01a2d14d`.
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/986#pullrequestreview-6585610916) covered excerpts at `0d7e7520fd8395e7902cdadd890b08da3f19b47f`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53189194286) passed at `0af1d79bd79db82faa354ede96c50fd07f7c06c0`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/0af1d79bd79db82faa354ede96c50fd07f7c06c0) is `0af1d79bd79db82faa354ede96c50fd07f7c06c0`.
+[Integration reports](../Changes/Solidworks/Inspection/Assemblies/NestedMateOwners.md#accepted-offline-delivery) record the exact limits. Offline nested mate mapping only. Four selected Linux cases passed, preserving all 124 mates and 288 entities on the duplicate-name control and isolating conflicting, ambiguous and case-only child references. No new native session or catalogue qualification.
+
+[Task 365278993](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365278993) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on OpenAI, branch `codex/sw-nested-mates-01a2d14d`.
 [PR #986](https://github.com/TryUniCAD/Kit/pull/986) opened at `c8fd52c1c07770e72ae86dea438d338f229604cb` ([delivery 365283417](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365283417)). Work on 2027-01-01 depends on [#404](https://github.com/TryUniCAD/Kit/pull/404) and the existing SDK assembly reader at `21dc9c50b83c8713c00c3e1d7131501294839edd`.
 Resolve duplicate [nested mate definition keys](../Changes/Solidworks/Inspection/Assemblies/NestedMateOwners.md) only with unambiguous owner and occurrence evidence. Preserve errors and partial diagnostics for unresolved components. The integrated reader keeps part configuration names exact, including when part loading is deferred. A child-only case change must fail strict reading and omit unresolved mates in a partial read.
 Exit requires strict and partial SDK reads, JSON reconstruction, review, CI and candidate evidence.

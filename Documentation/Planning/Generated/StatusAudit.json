@@ -220,7 +220,6 @@
     976,
     980,
     985,
-    986,
     987,
     988,
     989,
@@ -234,7 +233,9 @@
     997,
     998,
     999,
-    1000
+    1000,
+    1001,
+    1002
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -253,7 +254,9 @@
       "Boundary": "Nested mate source ownership, read only.",
       "Stages": {
         "decode": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53189194286",
+          "Revision": "0af1d79bd79db82faa354ede96c50fd07f7c06c0"
         }
       }
     },
@@ -263,7 +266,9 @@
       "Boundary": "Match existing occurrence identity under a known owner.",
       "Stages": {
         "decode": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53189194286",
+          "Revision": "0af1d79bd79db82faa354ede96c50fd07f7c06c0"
         }
       }
     },
