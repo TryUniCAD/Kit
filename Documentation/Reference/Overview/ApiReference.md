@@ -65,6 +65,15 @@ also depends on the parent's occurrence records. Strict reads reject
 ambiguous mappings. With `strict=False`, check for
 `sldasm.nested_mates_unmapped` before using the returned mate set.
 
+Use the [expanded instance paths](../../Changes/Solidworks/Inspection/Assemblies/SolidworksExpandedPaths.md)
+in `flattened_occurrences` and `flattened_mate_occurrences` to distinguish
+placements when component names overlap numbered display labels.
+
+The [nested mate reader](../../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md)
+uses the linked assembly revision. An explicit configuration must match the
+saved root. On partial reads, inspect `sldasm.nested_mates_missing` and
+`sldasm.nested_mates_unmapped` before using the parent mate list.
+
 ## Options by operation
 
 | Operation            | Accepted keyword options                                                                  |
@@ -84,6 +93,7 @@ Native stream output also needs `values["final_destination"]`.
 
 For [generated SOLIDWORKS parts](../../Changes/Commands/Parts/SolidworksGeneratedPartSdk.md), pass `solidworks_native_measurement` in the writer mapping.
 Measured part export uses a strict design-only read. To export a typed document, open the part with `include_brep=False`.
+Use an empty seekable text or binary stream at position zero for measured JSON output. On input, repeated or conflicting fields cannot replace the original part metadata.
 Use `EditPartSizes` from `convert.api.EditPartSizes` to change independent drivers of the portable projection.
 Native output requires exact evidence for the requested result even after a valid edit.
 

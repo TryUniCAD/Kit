@@ -147,12 +147,12 @@ This task does not change the supported format boundary or close B14 release qua
 ### B08-GeneratedPartSdk
 
 Status is checking. [Task 365297496](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365297496) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-generated-sdk-01a2d14d`. [PR #987](https://github.com/TryUniCAD/Kit/pull/987) opened at `e9b22ed6f25e0ae022d82d219b9c96a58eb2d6c9` ([delivery 365302019](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365302019)). Work on 2027-01-01 builds on [#985](https://github.com/TryUniCAD/Kit/pull/985) at `cf50ff911de1e140078a5c2343c36ccbba536b2f` containing [#976](https://github.com/TryUniCAD/Kit/pull/976) at `64cc687c5ee6b07b75efb76cb42750ebc19117d0`.
+Branch `codex/sw-generated-sdk-01a2d14d`. [PR #987](https://github.com/TryUniCAD/Kit/pull/987) opened at `e9b22ed6f25e0ae022d82d219b9c96a58eb2d6c9` ([delivery 365302019](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365302019)). Work on 2027-01-01 builds on [#985](https://github.com/TryUniCAD/Kit/pull/985) at `3c8349c903987a9661df5bd717ccc87553ce9725` containing [#976](https://github.com/TryUniCAD/Kit/pull/976) at `4daec126f2075a298984303d91825d5f6d028b67`.
 Integrate the SDK routes from [#979](https://github.com/TryUniCAD/Kit/pull/979) and [#982](https://github.com/TryUniCAD/Kit/pull/982) at `ad84f2b289e969dcac4c0bcad24029a3ac9f733b` with the multi-family writer on this separate branch. Both routes have since landed on main and are present through [#986](https://github.com/TryUniCAD/Kit/pull/986). Stephen316 retains CLI ownership.
 The Windows export from #988 at `dc95e39219cf2719df06c3ba1beaba883286cbae` using #987 at `6cdcd4c8dfd45b9d82b607e5adf62dce49ba30c9` stopped at the generic JSON guard for a measured through-all cut. Repair the qualified projection while retaining generic depthless refusals.
 The [subsequent Windows export](https://github.com/TryUniCAD/Kit/commit/68b88329159550d83f6267e2475d5f4d813b8695) with `eeed1f80637054be59454adb6446e57cd1ce2485` from #987 reproduced the through-all measurement along with twelve other classic-compression outputs. This was an offline generation run.
 Following [the API boundary failure on #979](https://github.com/TryUniCAD/Kit/actions/runs/53163386635/job/164629336150), move all concrete adapter selection and publication into qualified conversion. The revised branch needs its own checks and review.
-Expose coherent driving-size edits, require canonical JSON and an exact measured file for each publication. Measured file and typed SDK round trips, coherent dimension edits and rejection coverage with integration, CI and review evidence.
+Require exact JSON field identity before returning a measured projection and empty seekable destinations for measured streams. Expose coherent driving-size edits, require canonical JSON and an exact measured file for each publication. Measured file and typed SDK round trips, coherent dimension edits and rejection coverage with integration, CI and review evidence.
 No exclusive CAD resource requested. Candidate integration and native acceptance remain outstanding.
 
 ### B08-AssemblyConfigLinks
@@ -173,9 +173,31 @@ Nested assembly switching, mates, writing, broader B07 semantics and native
 acceptance remain separate.
 [Assembly configuration links](../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md)
 
+### B08-NestedMateSources
+
+Status is checking. [Task 365503282](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365503282) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-nested-mate-sources-01a2d14d`. [PR #1001](https://github.com/TryUniCAD/Kit/pull/1001) opened at `d2e1759549033b8127efa88ccad6177922532e1b` ([delivery 365508956](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365508956)). [Nested mate sources](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md#evidence) use linked revisions at `a28b4b8ad826b0c9ad6e462eff53fdad8d58d172`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) at `9a75bfbb398b4c5f584face2602143a03ea66e98`.
+Use the linked child bytes for mate extraction and isolate missing, unreadable or mismatched nested sources on partial SDK reads. Cover linked and deferred modes, JSON, review, CI and a shared candidate.
+Preserve deferred assembly reads. [#236](https://github.com/TryUniCAD/Kit/pull/236), [#242](https://github.com/TryUniCAD/Kit/pull/242), [#261](https://github.com/TryUniCAD/Kit/pull/261) and [#200](https://github.com/TryUniCAD/Kit/pull/200) retain their scopes. No switching, writing or new format inference.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+
+### B08-AssemblyOccurrencePaths
+
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1000#pullrequestreview-6586034612) covered excerpts at `93a0696e43d050fcffe705fe5e4c168db8a16376`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53199706246) passed at `9bf5c1dbb704f0d1277fe64cf373f8c86999154a`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/9bf5c1dbb704f0d1277fe64cf373f8c86999154a) is `9bf5c1dbb704f0d1277fe64cf373f8c86999154a`.
+[Integration reports](../Changes/Solidworks/Inspection/Assemblies/SolidworksExpandedPaths.md#accepted-offline-delivery) record the exact limits. Offline expanded paths only. Both selected Linux cases passed, preserving native instance chains for overlapping labels and names containing separators. No new native session or catalogue qualification.
+
+[Task 365496770](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365496770) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-assembly-occurrence-paths-01a2d14d`. [PR #1000](https://github.com/TryUniCAD/Kit/pull/1000) opened at `e4cd536e1c5834c373ce53e828da369e2779ec0b` ([delivery 365502133](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365502133)). [Expanded paths](../Changes/Solidworks/Inspection/Assemblies/SolidworksExpandedPaths.md#evidence) use native IDs at `d90faa882df972e92161698aa92dcc152c2ce8fa`. Shared candidate results are recorded above. Work on 2027-01-01 builds on [#986](https://github.com/TryUniCAD/Kit/pull/986) at `0d7e7520fd8395e7902cdadd890b08da3f19b47f`.
+Preserve exact occurrence IDs along each expanded branch and each mate owner path despite alias collisions. Require strict SDK and JSON evidence, review, CI and a shared candidate.
+Use generated component paths for display only. Do not change the mate string resolver or the separate work on [#236](https://github.com/TryUniCAD/Kit/pull/236), [#242](https://github.com/TryUniCAD/Kit/pull/242) and [#261](https://github.com/TryUniCAD/Kit/pull/261).
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+
 ### B08-NestedMateLinks
 
-Status is checking. [Task 365278993](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365278993) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on OpenAI, branch `codex/sw-nested-mates-01a2d14d`.
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/986#pullrequestreview-6585610916) covered excerpts at `0d7e7520fd8395e7902cdadd890b08da3f19b47f`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53189194286) passed at `0af1d79bd79db82faa354ede96c50fd07f7c06c0`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/0af1d79bd79db82faa354ede96c50fd07f7c06c0) is `0af1d79bd79db82faa354ede96c50fd07f7c06c0`.
+[Integration reports](../Changes/Solidworks/Inspection/Assemblies/NestedMateOwners.md#accepted-offline-delivery) record the exact limits. Offline nested mate mapping only. Four selected Linux cases passed, preserving all 124 mates and 288 entities on the duplicate-name control and isolating conflicting, ambiguous and case-only child references. No new native session or catalogue qualification.
+
+[Task 365278993](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365278993) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on OpenAI, branch `codex/sw-nested-mates-01a2d14d`.
 [PR #986](https://github.com/TryUniCAD/Kit/pull/986) opened at `c8fd52c1c07770e72ae86dea438d338f229604cb` ([delivery 365283417](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365283417)). Work on 2027-01-01 depends on [#404](https://github.com/TryUniCAD/Kit/pull/404) and the existing SDK assembly reader at `21dc9c50b83c8713c00c3e1d7131501294839edd`.
 Resolve duplicate [nested mate definition keys](../Changes/Solidworks/Inspection/Assemblies/NestedMateOwners.md) only with unambiguous owner and occurrence evidence. Preserve errors and partial diagnostics for unresolved components. The integrated reader keeps part configuration names exact, including when part loading is deferred. A child-only case change must fail strict reading and omit unresolved mates in a partial read.
 Exit requires strict and partial SDK reads, JSON reconstruction, review, CI and candidate evidence.
