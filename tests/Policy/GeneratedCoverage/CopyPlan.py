@@ -35,7 +35,7 @@ def CopyPlan(
         TaskData["Exit"] += " Coverage process budget boundary"
     if CaseName.startswith("view"):
         TaskData["Status"] = "active" if TaskData["Status"] == "blocked" else "blocked"
-    Content = JsonTools.dumps(LinkData)
+    Content = JsonTools.dumps(LinkData, separators=(",", ":"))
     if CaseName in ("budget", "oversized"):
         Minimum = 170000 if CaseName == "budget" else 200001
         Content += " " * max(0, Minimum - len(Content.encode()))
