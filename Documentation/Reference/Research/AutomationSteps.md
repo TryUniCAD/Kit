@@ -1159,6 +1159,14 @@ Done: the [ellipse boss](../../../re/solidworks/records/EllipseBossWriter2026.md
 Open: the native measurement of 47 generated files. The [batch](../../../re/solidworks/records/PartWriterNativeBatch2026.md) is ready and was not run.
 The live project item is not updated. This record is the only claim.
 
+### A12-QuickDeflate
+
+Status is active. [Task 365348433](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365348433) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-quick-deflate-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#988](https://github.com/TryUniCAD/Kit/pull/988) at `4fa95a092d21077a32d675aa0d1177c7d1a96bc3`.
+The [Linux report](https://github.com/TryUniCAD/Kit/actions/runs/53166087987/artifacts/18412641318) records a held-out source refusal with zlib 1.3.2. The equivalent Windows edit produced the existing measured digests on [the previous candidate](https://github.com/TryUniCAD/Kit/actions/runs/53163386635/artifacts/18411114190).
+Provide an explicit level-one zlib-ng encoder for the SDK and CLI. Match measured Skew, Step and both depth-edit pairs with explicit quick compression, preserve host defaults and receipt refusals. Verify in the shared candidate with CI and review.
+No exclusive CAD resource requested. No new receipt or feature acceptance.
+
 ### A12-ClassicDeflate
 
 Status is checking. [Task 365304772](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365304772) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.

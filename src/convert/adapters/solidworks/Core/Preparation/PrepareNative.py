@@ -5,6 +5,8 @@ from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.solidworks.Container.Classic.PartCompression import (
     KClassicMode,
     KClassicOption,
+    KQuickMode,
+    KQuickOption,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import (
     PartCandidate,
@@ -46,7 +48,9 @@ def PrepareNative(
             )
         InputValue = ColdReadInput(DocumentValue, PureWindowsPath(FinalValue).stem)
     PlanValue = PlanNative(InputValue)
+    Quick = SettingsValue.values.get(KQuickOption) is True
     Previous = KClassicMode.set(SettingsValue.values.get(KClassicOption) is True)
+    PriorQuick = KQuickMode.set(Quick)
     try:
         Candidate = RunPartPrep(
             InputValue,
@@ -56,6 +60,7 @@ def PrepareNative(
             SettingsValue,
         )
     finally:
+        KQuickMode.reset(PriorQuick)
         KClassicMode.reset(Previous)
     if IsReadback:
         CheckColdRead(DocumentValue, Candidate.BytesValue)

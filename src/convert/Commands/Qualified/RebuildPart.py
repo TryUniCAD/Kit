@@ -4,7 +4,6 @@ from pathlib import PureWindowsPath
 
 from convert.adapters.base.ReadOptions import ReadOptions
 from convert.adapters.base.WriteOptions import WriteOptions
-from convert.adapters.solidworks.Container.Classic.PartCompression import KClassicOption
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Adapter import ReadNativePart, SldprtAdapter
 from convert.adapters.solidworks.Core.Preparation.PrepareNative import PrepareNative
@@ -14,7 +13,7 @@ from interchange.document.Models.DocumentModel import CadDocument
 
 # only a fresh native read can recover the scaffold and derived state needed by the ordinary writer
 def RebuildPart(
-    Document: CadDocument, Locator: str, Epoch: int, UseClassic: bool = False
+    Document: CadDocument, Locator: str, Epoch: int, Packing: dict[str, object]
 ) -> CadDocument:
     InputValue = ReplaceValue(
         Document,
@@ -28,7 +27,7 @@ def RebuildPart(
         InputValue,
         BytesIO(),
         Epoch,
-        WriteOptions(values={"final_destination": Locator, KClassicOption: UseClassic}),
+        WriteOptions(values={**Packing, "final_destination": Locator}),
     )
     Payload = Candidate.BytesValue
     Label = Document.source.path

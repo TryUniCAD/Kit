@@ -1,8 +1,8 @@
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 
 
 # literal and distance symbols share a sequence while their extra bits retain wire order
-def MakeSymbols(Tokens: list[tuple[int, int]]) -> Iterator[tuple[int, int, int]]:
+def MakeSymbols(Tokens: Iterable[tuple[int, int]]) -> Iterator[tuple[int, int, int]]:
     for Length, Distance in Tokens:
         if not Distance:
             yield Length, 0, 0
