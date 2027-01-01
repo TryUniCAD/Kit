@@ -130,7 +130,7 @@ This task does not change the supported format boundary or close B14 release qua
 ### B08-PrismSurface
 
 Status is active. [Task 365466098](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365466098) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-prism-surface-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#996](https://github.com/TryUniCAD/Kit/pull/996) at `33699f664d60c71e5896c782e72d56b5f86c1e6d`.
+Branch `codex/sw-prism-surface-01a2d14d`. Delivery PR pending. [Nineteen strict readbacks](../Changes/Solidworks/Inspection/Model/SolidworksPrismSurfaceArea.md#evidence) reproduced the measured files on Windows at `937fe86d2d1e110e13339229a886cc905896fd88`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#996](https://github.com/TryUniCAD/Kit/pull/996) at `33699f664d60c71e5896c782e72d56b5f86c1e6d`.
 Carry the analytic area and check the volume and extents against the closed planar shell. Keep design-only and saved-body reads separate. Exercise strict read, JSON, typed publication, review, CI and candidate execution.
 Keep the active partition authoritative. Compare the eight original and edited generated straight-sided files and keep [#989](https://github.com/TryUniCAD/Kit/pull/989) compression options. Saved prism and native lifecycle work stay separate.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.

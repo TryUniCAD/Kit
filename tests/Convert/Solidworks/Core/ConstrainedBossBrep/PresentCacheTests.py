@@ -73,6 +73,7 @@ def TestValidCache() -> None:
     Volume, FaceArea, Center = ShellMeasures(Document.brep)
     assert IsClose(Volume, 9600, rel_tol=1e-12)
     assert IsClose(FaceArea, 3040, rel_tol=1e-12)
+    assert Document.bodies[0].topology.surface_area is None
     assert all(
         IsClose(Actual, Expected, rel_tol=1e-12)
         for Actual, Expected in zip(Center, (20, 10, 6), strict=True)

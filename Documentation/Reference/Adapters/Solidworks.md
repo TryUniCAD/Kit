@@ -515,6 +515,9 @@ the solid from that graph. With `include_brep=False`, Kit returns the
 linked sketch, support and driving depth through its ordinary reader.
 For three through 64 noncollinear prism sides, the default reader also
 derives the exact planar solid from the typed loop, datum and depth.
+The [surface area](../../Changes/Solidworks/Inspection/Model/SolidworksPrismSurfaceArea.md)
+of a qualified uncached prism is available in `body.topology.surface_area`
+in square millimetres. A saved partition keeps its own geometry.
 Raw Parasolid extraction requires a saved Parasolid payload.
 
 The earlier writer did not generate its streams from format rules.

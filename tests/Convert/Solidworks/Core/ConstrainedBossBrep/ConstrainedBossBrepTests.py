@@ -148,6 +148,10 @@ def TestSourceOrder() -> None:
     assert not Model.validate(frozenset(BodyItem.id for BodyItem in FullRead.bodies))
     assert Model.bodies[0].design_body_id == FullRead.bodies[0].id
     AssertGeometry(Model, Manifest["native_geometry"])
+    AreaValue = FullRead.bodies[0].topology.surface_area
+    assert AreaValue is not None
+    assert IsClose(AreaValue, Manifest["native_geometry"]["area_mm2"], rel_tol=1e-12)
+    assert Design.bodies[0].topology.surface_area is None
     AssertOwners(FullRead, Design)
 
 

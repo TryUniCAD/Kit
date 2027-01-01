@@ -1,5 +1,5 @@
 from io import BytesIO
-from math import isclose as IsClose
+from math import dist as Distance, isclose as IsClose
 from typing import cast as CastValue
 
 from convert.adapters.solidworks.Archive.Objects.ArchiveNode import ArchiveNode
@@ -49,6 +49,16 @@ def CheckPrepRead(CaseValue: PrepCase) -> None:
     assert Restored.brep is not None
     Restored.AssertValid()
     assert IsClose(Solid.topology.volume, CaseValue.VolumeMm, rel_tol=1e-10)
+    Points = CaseValue.Points
+    Perimeter = sum(
+        Distance(Start, Finish)
+        for Start, Finish in zip(Points, Points[1:] + Points[:1], strict=True)
+    )
+    ExpectedArea = (
+        2 * CaseValue.VolumeMm / CaseValue.DepthMm + Perimeter * CaseValue.DepthMm
+    )
+    assert Solid.topology.surface_area is not None
+    assert IsClose(Solid.topology.surface_area, ExpectedArea, rel_tol=1e-10)
     assert Solid.topology.bounding_box is not None
     Bounds = Solid.topology.bounding_box
     assert IsClose(
