@@ -2250,3 +2250,8 @@ Validated plans reserve their entire sample scope before loading results.
 Unknown plan rosters park older history conservatively; newer independent selections remain runnable.
 Missing/corrupt plans and results, hash mismatch and result-plan mismatch cannot revive stale cases.
 The existing resolved-history, duplicate, exhaustion and zero-recapture assertions also passed.
+At `82d5b3d34f`, five contradictory campaign-read controls passed alongside the six unreadable-cohort controls.
+Resolution requires complete accepted observations bound to each native source, read statuses and no unresolved observations.
+Unsupported, unresolved, read-with-gaps, empty and duplicate observations keep the latest case selectable as unresolved.
+Campaign labels remain recorded separately; valid accepted reads still suppress older history.
+Duplicate suppression, exhaustion isolation and zero recaptures remained verified. Current-head CI and reassessment remain pending.
