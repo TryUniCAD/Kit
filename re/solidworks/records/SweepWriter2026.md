@@ -49,4 +49,4 @@ The [native receipt](../measurements/2026/SdkStandardSweepReceipt01.json) gives 
 ## Limits
 
 - Both measured parts use the same planes and the same density.
-- Kit does not calculate the swept solid. The mass and the faces are not checked offline.
+- The original writer check used design-only reads. The [strict SDK reader](../../../Documentation/Changes/Solidworks/Inspection/Model/SolidworksGeneratedSweepSolid.md) now derives the swept solid and compares mass and faces against both measured initial states.

@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2027-01-01",
-  "MainRevision": "e237ad73f452c20a951e46400826ba796c4fb4e2",
+  "MainRevision": "10c704f22cd769cdf5bc894b8c015c2c61d0ef27",
   "ScopeLinks": [
     {"ScopeId":"sw:family:sweep:circular-profile-sweep","TaskId":"B08-GeneratedSweepSolid","Boundary":"Strict quarter-arc solid and mass projection from a regenerated circle, arc, wire bodies and density.","Stages":{"semantics":{"Status":"active"}}},
     {"ScopeId":"sw:family:configuration:equation","TaskId":"B08-GeneratedBlockSolids","Boundary":"Strict solid projection after complete stream comparison of generated sized blocks.","Stages":{"semantics":{"Status":"checking"}}},

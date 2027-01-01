@@ -130,7 +130,7 @@ This task does not change the supported format boundary or close B14 release qua
 ### B08-GeneratedSweepSolid
 
 Status is active. [Task 365444672](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365444672) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-sweep-solid-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#994](https://github.com/TryUniCAD/Kit/pull/994) at `62e6fd3b9136e1e46eae321fc9f28b1f73ad61e9`.
+Branch `codex/sw-sweep-solid-01a2d14d`. Delivery PR pending. [Two strict readbacks](../Changes/Solidworks/Inspection/Model/SolidworksGeneratedSweepSolid.md#evidence) reproduced the measured archives on Windows at `4e21496e3cd04649f68444e72a6516c6f3317965`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#994](https://github.com/TryUniCAD/Kit/pull/994) at `62e6fd3b9136e1e46eae321fc9f28b1f73ad61e9`.
 Require exact shared regeneration including ghost wire ownership, strict SDK geometry, shape and density checks, refusal coverage and typed writes. Require scoped approval, CI and merge candidate execution.
 Integrate geometric construction from [#238](https://github.com/TryUniCAD/Kit/pull/238) with [#975](https://github.com/TryUniCAD/Kit/pull/975) and [#976](https://github.com/TryUniCAD/Kit/pull/976). The original writer and [#245](https://github.com/TryUniCAD/Kit/pull/245) saved-file work remain separate.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
