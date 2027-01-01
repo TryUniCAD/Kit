@@ -17,7 +17,7 @@ The [reader](../../../../../src/convert/adapters/solidworks/Core/TypedResolved/G
 
 ## Evidence
 
-[Windows SDK 937fe86d2d1e](https://github.com/TryUniCAD/Kit/commit/937fe86d2d1e110e13339229a886cc905896fd88) built 19 measured files from editable JSON and measurement envelopes with CPython 3.13 and stock zlib. Each archive opened with full geometry and underwent a second write from the typed document. All 19 initial and final digests match their measured outputs. All 20 bodies expose area, volume and centroid. The 19 files represent 17 part states because two parts use both compression modes.
+[Windows SDK da6a4edb5b68](https://github.com/TryUniCAD/Kit/commit/da6a4edb5b680829a3bc48d5e61ff0c6a1a00d24) built 19 measured files from editable JSON and measurement envelopes with CPython 3.13 and stock zlib. Each archive opened with full geometry and underwent a second write from the typed document. All 19 initial and final digests match their measured outputs. All 20 bodies expose area, volume and centroid. The 19 files represent 17 part states because two parts use both compression modes.
 
 The eight files below lacked area at [036f4ae2438e](https://github.com/TryUniCAD/Kit/commit/036f4ae2438e74bc21fd81e6826fe84d6bee2400). Each area now matches a separate calculation from the editable edges and depth. The earlier native initial states differ by less than 5 × 10⁻¹⁶ relative for area and volume, and less than 3 × 10⁻¹⁵ mm for each centroid coordinate.
 
