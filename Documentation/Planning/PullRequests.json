@@ -6226,16 +6226,44 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/979",
       "author": "fyoz",
       "headBranch": "codex/sw-interchange-01a2d14d",
-      "headSha": "41293292b8d54f0cc420df427e1f6755b7b1a4e3",
+      "headSha": "48aef04cf086f45051594d7092136eb94a90d110",
       "baseBranch": "main",
       "baseSha": "21dc9c50b83c8713c00c3e1d7131501294839edd",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T13:20:01Z"
+      "updatedAt": "2027-01-01T13:37:23Z"
+    },
+    {
+      "number": 980,
+      "title": "docs(research): record solidworks part writer packets and failed startup controls",
+      "url": "https://github.com/TryUniCAD/Kit/pull/980",
+      "author": "fyoz",
+      "headBranch": "codex/sw-native47-01a2d14d",
+      "headSha": "e8e0ebc4c3315c61e11f5eccb0b36b29939b7219",
+      "baseBranch": "main",
+      "baseSha": "21dc9c50b83c8713c00c3e1d7131501294839edd",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T14:03:16Z"
+    },
+    {
+      "number": 981,
+      "title": "feat(solidworks): preserve part display precision and unit system on read",
+      "url": "https://github.com/TryUniCAD/Kit/pull/981",
+      "author": "fyoz",
+      "headBranch": "codex/sw-display-units-01a2d14d",
+      "headSha": "911e96bb7a38a0d55a640410a2c5841c5d5ea5ad",
+      "baseBranch": "main",
+      "baseSha": "21dc9c50b83c8713c00c3e1d7131501294839edd",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T14:04:43Z"
     }
   ],
-  "ObservedAt": "2027-01-01T13:33:58Z",
+  "ObservedAt": "2027-01-01T14:06:10Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6247,9 +6275,9 @@
     912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926,
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
-    971, 972, 974, 975, 976, 979
+    971, 972, 974, 975, 976, 979, 980, 981
   ],
   "CurrentMainRevision": "21dc9c50b83c8713c00c3e1d7131501294839edd",
-  "IntegrationBase": "21dc9c50b83c8713c00c3e1d7131501294839edd",
-  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/21dc9c50b83c8713c00c3e1d7131501294839edd/Documentation/Planning/PullRequests.json"
+  "IntegrationBase": "48aef04cf086f45051594d7092136eb94a90d110",
+  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/48aef04cf086f45051594d7092136eb94a90d110/Documentation/Planning/PullRequests.json"
 }

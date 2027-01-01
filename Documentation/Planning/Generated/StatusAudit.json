@@ -218,9 +218,31 @@
     974,
     975,
     976,
-    979
+    979,
+    980,
+    981
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-MeasuredDocumentWrite",
+      "Boundary": "Direct SDK writes for measured line loops only.",
+      "Stages": {
+        "write": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-MeasuredDocumentWrite",
+      "Boundary": "Direct SDK writes for measured line loops only.",
+      "Stages": {
+        "write": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B08-MeasuredPartSdk",

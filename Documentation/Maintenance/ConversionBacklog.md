@@ -1173,6 +1173,20 @@ The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemI
 The strict gate remains unchanged. Native host timeouts prevent new checks of the four edited saves.
 The residual values and general migration rules remain open.
 
+## B08-MeasuredDocumentWrite
+
+Status is active. [Task 365233860](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365233860)
+belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
+`codex/sw-document-write-01a2d14d`. The delivery PR is pending.
+The January 1 SDK window builds on [PR #979](https://github.com/TryUniCAD/Kit/pull/979)
+at `48aef04cf086f45051594d7092136eb94a90d110`. It covers `write_document` with an existing
+typed measured part or a complete native read, using the same measurement
+and regeneration boundaries. Exit requires paired edit and restore digests,
+archive-free export and intact targets on refusal in the public SDK,
+revision-bound queue observations, review and CI. No native lease is requested.
+CLI verification, raw JSON admission and catalogue work remain separate.
+[Typed measured document writes](../Changes/Solidworks/Construction/MeasuredDocumentWrites.md)
+
 ## B08-MeasuredPartSdk
 
 The offline follow-up to [B10-MeasuredPartJson](#b10-measuredpartjson) concerns the public Python `convert` entry point.
