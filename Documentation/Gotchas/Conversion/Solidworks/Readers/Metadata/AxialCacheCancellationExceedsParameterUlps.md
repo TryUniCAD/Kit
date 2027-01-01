@@ -9,4 +9,4 @@ Validate the cache against its typed reference geometry and preserve the authore
 Do not enlarge a parameter-relative tolerance or copy a cache into the parameter.
 The bounded geometric check requires axial, aligned endpoints constructed from the authored length.
 Unexplained nearby values remain refused.
-See the [source-bound finding](../../../../../re/solidworks/records/AxialDepthCache.md) and [replay procedure](../../../../../re/automation/Acceptance/DepthCache/README.md).
+See the [source-bound finding](../../../../../../re/solidworks/records/AxialDepthCache.md) and [replay procedure](../../../../../../re/automation/Acceptance/DepthCache/README.md).
