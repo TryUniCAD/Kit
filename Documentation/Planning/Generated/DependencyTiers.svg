@@ -153,7 +153,7 @@
 <text x="16" y="1266" fill="#66615b" font-size="10">checking · Stephen316</text>
 <rect x="796.7" y="1241" width="15.3" height="22" rx="2" fill="#9b773f"><title>B10-GeneratedPartJson: Each family has a native measurement of a part that was edited in JSON, and unsupported input is refused</title></rect>
 <text x="16" y="1288">B08-RevolveSolids · Recover principal revolution solids from generated SOLI…</text>
-<text x="16" y="1302" fill="#66615b" font-size="10">active · fyoz</text>
+<text x="16" y="1302" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="1146.7" y="1277" width="15.3" height="22" rx="2" fill="#9b773f"><title>B08-RevolveSolids: Read the two generated one-sided revolutions from each compression mode, recover the driving angle and selected axis, construct analytic solids only after complete stream regeneration, and reject inconsistent inputs in shared CI. No saved-document or publication claim.</title></rect>
 <text x="16" y="1324">B08-SharedRevolve · Prepare two principal revolve designs through the share…</text>
 <text x="16" y="1338" fill="#66615b" font-size="10">checking · fyoz</text>

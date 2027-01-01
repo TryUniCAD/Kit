@@ -28,7 +28,7 @@ def IsPrincipal(Model: NativeModel, Archive: SldprtArchive) -> bool:
     )
 
 
-# a failed graph proof leaves the prior partial projection intact and never publishes provisional dimensions or mass
+# only an explicit partial read may retain a provisional sketch when the selected datum cannot be proven
 def ReadPrincipal(
     Document: CadDocument, Archive: SldprtArchive, Settings: ReadOptions
 ) -> CadDocument:
@@ -49,8 +49,8 @@ def ReadPrincipal(
         Result = ReplaceValue(BodyValue, topology=Summary, attributes=Attributes)
         return ReplaceValue(Bound, bodies=(Result,), brep=Model)
     except (IndexError, KeyError, ArithmeticError, TypeError, ValueError) as ErrorInfo:
-        if Settings.strict and Settings.include_brep:
+        if Settings.strict:
             raise SldprtFormatError(
-                "Generated revolution has no proven solid"
+                "Generated revolution has no proven design or solid"
             ) from ErrorInfo
         return Document

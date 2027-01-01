@@ -76,7 +76,9 @@ def AssertRevAxis(Document: CadDocument, Source: CadDocument, Radians: float) ->
     )
     assert Plane.transform == Source.support_planes[0].transform
     (ProfileStep,) = (
-        Step for Step in Document.feature_timeline if Step.id in Owner.input_feature_ids
+        Entry
+        for Entry in Document.feature_timeline
+        if Entry.id in Owner.input_feature_ids
     )
     assert ProfileStep.sketch_id == Profile.id
     assert ProfileStep.input_feature_ids == (Plane.id.replace(":plane:", ":feature:"),)

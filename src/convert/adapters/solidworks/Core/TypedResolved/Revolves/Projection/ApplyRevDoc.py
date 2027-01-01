@@ -28,8 +28,8 @@ def ApplyRevDoc(
     SketchValue, PlaneId = BindRevSupport(Document, Owner)
     FeatureId = f"sldprt:feature:{NativeNodeId(Owner.NodeValue)}"
     SketchId = f"sldprt:feature:{NativeNodeId(Owner.ProfileValue)}"
-    (Feature,) = (Step for Step in Document.feature_timeline if Step.id == FeatureId)
-    (Profile,) = (Step for Step in Document.feature_timeline if Step.id == SketchId)
+    (Feature,) = (Entry for Entry in Document.feature_timeline if Entry.id == FeatureId)
+    (Profile,) = (Entry for Entry in Document.feature_timeline if Entry.id == SketchId)
     if (
         Document.selections
         or BodyValue.final_feature_id != Feature.id
@@ -51,7 +51,7 @@ def ApplyRevDoc(
         parameters=BindRevParams(Document.parameters, Owner),
         selections=(Selection,),
         feature_timeline=tuple(
-            Steps.get(Step.id, Step) for Step in Document.feature_timeline
+            Steps.get(Entry.id, Entry) for Entry in Document.feature_timeline
         ),
         bodies=(
             ReplaceValue(

@@ -23,6 +23,11 @@ def TestRevStreams(Plane: str, Quick: bool) -> None:
         )
         with ExpectError(SldprtFormatError):
             _ = OpenDocument(Changed, source_format="solidworks.sldprt")
+        if Stream != KGhostPartition:
+            with ExpectError(SldprtFormatError, match="no proven design"):
+                _ = OpenDocument(
+                    Changed, source_format="solidworks.sldprt", include_brep=False
+                )
         Partial = OpenDocument(Changed, source_format="solidworks.sldprt", strict=False)
         assert Partial.brep is None and not Partial.brep_payloads
         assert Partial.metadata["solidworks_source_bytes"] == Changed

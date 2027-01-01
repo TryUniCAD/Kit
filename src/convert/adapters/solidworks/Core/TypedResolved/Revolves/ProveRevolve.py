@@ -28,7 +28,7 @@ from convert.adapters.solidworks.Core.TypedResolved.Revolves.ReadRevOwners impor
 from interchange.document.Models.DocumentModel import CadDocument
 
 
-# independently rebuilding all ordered streams prevents an edited end, unrelated body or stale configuration from authorizing a solid
+# independently rebuilding all ordered streams keeps unrelated bodies and stale configurations from authorizing a solid
 def ProveRevolve(
     Document: CadDocument, Archive: SldprtArchive
 ) -> tuple[CadDocument, RevolvePlan]:

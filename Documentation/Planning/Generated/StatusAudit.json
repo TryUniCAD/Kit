@@ -237,7 +237,8 @@
     1002,
     1003,
     1004,
-    1005
+    1005,
+    1006
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -246,7 +247,7 @@
       "Boundary": "Verified geometry for the generated Right and Top partial revolutions only. No original saves or publication.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

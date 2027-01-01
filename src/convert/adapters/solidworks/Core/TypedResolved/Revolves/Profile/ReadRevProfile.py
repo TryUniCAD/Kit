@@ -51,7 +51,7 @@ def ReadRevProfile(
         ReadLinePoint(Value, Index) for Index, Value in enumerate(Points[:4])
     )
     Rules = ReadRevDims(SketchValue, LinkValue)
-    Targets = tuple(Rule.LineValue for Rule in Rules)
+    Targets = tuple(Relation.LineValue for Relation in Rules)
     Edges = tuple(
         ReadLineSegment(Value, Index, References=Targets.count(Index))
         for Index, Value in enumerate(Lines[:4])

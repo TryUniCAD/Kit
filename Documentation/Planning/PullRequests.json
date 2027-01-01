@@ -2982,7 +2982,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:30:52Z"
+      "updatedAt": "2027-01-01T20:34:03Z"
     },
     {
       "number": 611,
@@ -4196,7 +4196,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:30:53Z"
+      "updatedAt": "2027-01-01T20:34:31Z"
     },
     {
       "number": 773,
@@ -4210,7 +4210,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:30:53Z"
+      "updatedAt": "2027-01-01T20:35:22Z"
     },
     {
       "number": 772,
@@ -5499,13 +5499,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/811",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-part-writer",
-      "headSha": "7be5cd565c1c27b2aef119e3fe90a482b1f54e73",
+      "headSha": "a77c36780c139a1beb29be994be9bb37c6ba5ca7",
       "baseBranch": "main",
       "baseSha": "029e55c317f0ccd67fe04fc94d55aed395bfa6cd",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:09:48Z"
+      "updatedAt": "2027-01-01T20:40:11Z"
     },
     {
       "number": 804,
@@ -5515,7 +5515,7 @@
       "headBranch": "codex/choice-settings-reader",
       "headSha": "2d0f0d43d3951088d00418c2102e457838766745",
       "baseBranch": "codex/reader-stop-fixes-two",
-      "baseSha": "f57bdf613482ed67b3f37870a7043a74ba3d42c2",
+      "baseSha": "610c8dc569a469b4a653d5c45c16f534017dd722",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
@@ -5527,13 +5527,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/802",
       "author": "Stephen316",
       "headBranch": "codex/reader-stop-fixes-two",
-      "headSha": "f57bdf613482ed67b3f37870a7043a74ba3d42c2",
+      "headSha": "610c8dc569a469b4a653d5c45c16f534017dd722",
       "baseBranch": "codex/partial-structure-reader",
       "baseSha": "35f6235239b8fca1014395b41af710b87e75075f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2026-12-28T18:10:19Z"
+      "updatedAt": "2027-01-01T20:41:37Z"
     },
     {
       "number": 797,
@@ -6548,7 +6548,7 @@
       "headBranch": "codex/sized-ellipse-writer",
       "headSha": "c651d524116ec163003d83a9bffb8a7b3d2c8d02",
       "baseBranch": "codex/solidworks-part-writer",
-      "baseSha": "7be5cd565c1c27b2aef119e3fe90a482b1f54e73",
+      "baseSha": "a77c36780c139a1beb29be994be9bb37c6ba5ca7",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
@@ -6560,13 +6560,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1004",
       "author": "fyoz",
       "headBranch": "codex/sw-shared-revolve-01a2d14d",
-      "headSha": "fb4395e3d3ced60a59eec1bba1b27cb7acd019e7",
+      "headSha": "dee86089e1a5e3fcc39f7acd42825253126018a4",
       "baseBranch": "codex/sw-part-edit-geometry-01a2d14d",
       "baseSha": "6648f1ddfedf77b290bca1b0716d854add0897bb",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:31:52Z"
+      "updatedAt": "2027-01-01T20:43:23Z"
     },
     {
       "number": 1005,
@@ -6574,16 +6574,30 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1005",
       "author": "Stephen316",
       "headBranch": "fix/automator-evidence-reuse",
-      "headSha": "5d7ff9cdad70463f503f0bde00d4a63d55f7726a",
+      "headSha": "a0e7bf92622f8c73c0258c2ff2a98fd093ac2d5e",
       "baseBranch": "main",
       "baseSha": "029e55c317f0ccd67fe04fc94d55aed395bfa6cd",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:33:35Z"
+      "updatedAt": "2027-01-01T20:46:03Z"
+    },
+    {
+      "number": 1006,
+      "title": "Read generated SOLIDWORKS revolutions on their actual sketch planes",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1006",
+      "author": "fyoz",
+      "headBranch": "codex/sw-revolve-solids-01a2d14d",
+      "headSha": "066f00936a9d0927b64764f67bc45d158f80e29e",
+      "baseBranch": "codex/sw-shared-revolve-01a2d14d",
+      "baseSha": "dee86089e1a5e3fcc39f7acd42825253126018a4",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T20:46:01Z"
     }
   ],
-  "ObservedAt": "2027-01-01T20:33:43Z",
+  "ObservedAt": "2027-01-01T20:46:12Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6596,7 +6610,7 @@
     928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942, 944,
     945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967, 971,
     972, 974, 975, 976, 980, 985, 987, 988, 989, 990, 991, 992, 993, 994, 995,
-    996, 997, 998, 999, 1000, 1001, 1002, 1003, 1004, 1005
+    996, 997, 998, 999, 1000, 1001, 1002, 1003, 1004, 1005, 1006
   ],
   "CurrentMainRevision": "029e55c317f0ccd67fe04fc94d55aed395bfa6cd",
   "IntegrationBase": "029e55c317f0ccd67fe04fc94d55aed395bfa6cd",
