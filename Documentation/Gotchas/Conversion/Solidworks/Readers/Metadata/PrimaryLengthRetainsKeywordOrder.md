@@ -6,4 +6,4 @@ Observed: all keyword distance dimensions already use `kind="length"`. Semantic 
 
 Workaround: select the existing primary from the bound length dimensions at operation construction and consume its value and native offset together. Preserve all remaining dimensions. This does not turn the existing native-offset preference into a proven general ownership rule.
 
-[The pinned research replay](../../../../../re/solidworks/DepthPrimary/Findings.md) records 24 repaired comparisons across 223 archives, with semantic qualification still unresolved.
+[The pinned research replay](../../../../../../re/solidworks/DepthPrimary/Findings.md) records 24 repaired comparisons across 223 archives, with semantic qualification still unresolved.
