@@ -426,6 +426,24 @@ def ReadAction(
     return ReadNativePart(Instance, Archive, DataValue, Label, Settings)
 
 
+# the typed table still identifies the mixed profile when a damaged arc marker looks like a circle
+def ReadCapModel(
+    Model: NativeModel, Archive: SldprtArchive, Settings: ReadOptions
+) -> tuple[NativeModel, CapsuleOwner | None]:
+    if len(Model.sketches) != 1 or len(Model.operations) != 1:
+        return Model, None
+    (Profile,) = Model.sketches
+    if not Profile.HasCapsuleRows:
+        Curves = tuple(
+            MarkerCurve(Marker)
+            for Marker in Profile.markers
+            if Marker.endpoint_indices is not None
+        )
+        if len(Curves) != 4 or Curves.count("arc") != 2 or Curves.count("line") != 2:
+            return Model, None
+    return BindCapsule(Model, Archive, Settings)
+
+
 # native part reconstruction stays separate because assembly and embedded documents bypass this model path
 def ReadNativePart(
     Instance: SldprtAdapter,
@@ -441,17 +459,7 @@ def ReadNativePart(
         if ModelValue is None
         else ModelValue
     )
-    Capsule: CapsuleOwner | None = None
-    if len(Model.sketches) == 1 and len(Model.operations) == 1:
-        Curves = tuple(
-            MarkerCurve(Marker)
-            for Marker in Model.sketches[0].markers
-            if Marker.endpoint_indices is not None
-        )
-        if Model.sketches[0].HasCapsuleRows or (
-            Curves.count("arc") == Curves.count("line") == 2 and len(Curves) == 4
-        ):
-            Model, Capsule = BindCapsule(Model, Archive, Settings)
+    Model, Capsule = ReadCapModel(Model, Archive, Settings)
     ConfigValues = Configurations(Model, Settings.configuration)
     UnresolvedTargets: list[Mapping[str, object]] = []
     ParamValues = (*Parameters(Model, UnresolvedTargets), *DensityParams(Model))

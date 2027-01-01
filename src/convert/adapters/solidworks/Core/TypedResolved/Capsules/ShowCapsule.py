@@ -30,7 +30,7 @@ def CapDesign(Document: CadDocument, Owner: CapsuleOwner) -> CadDocument:
     Source = Owner.BossValue.DepthValue.DepthValue
     Length = BindOffDriver(Driver, BossId, Source)
     (Feature,) = (
-        Step for Step in Document.feature_timeline if Step.id == Length.owner_id
+        Entry for Entry in Document.feature_timeline if Entry.id == Length.owner_id
     )
     (Plane,) = (
         Carrier

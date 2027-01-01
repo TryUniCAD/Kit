@@ -342,7 +342,7 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#811](https://github.com/TryUniCAD/Kit/pull/811) | feat(solidworks): write a circle boss from the reader field definitions | Stephen316 | codex/solidworks-part-writer → main |
 | [#804](https://github.com/TryUniCAD/Kit/pull/804) | feat(solidworks): read the saved merge, consume and twist choices | Stephen316 | codex/choice-settings-reader → codex/reader-stop-fixes-two (stack parent #802) |
 | [#802](https://github.com/TryUniCAD/Kit/pull/802) | feat(solidworks): read saved sketch shapes, solid tools, datums and surfaces | Stephen316 | codex/reader-stop-fixes-two → codex/partial-structure-reader (stack parent #797) |
-| [#797](https://github.com/TryUniCAD/Kit/pull/797) | feat(solidworks): read 3D sketches, parabolas, curve points and pattern relations | Stephen316 | codex/partial-structure-reader → codex/reader-stop-fixes (stack parent #787) |
+| [#797](https://github.com/TryUniCAD/Kit/pull/797) | feat(solidworks): read 3D sketches, parabolas, curve points and pattern relations | Stephen316 | codex/partial-structure-reader → main |
 | [#795](https://github.com/TryUniCAD/Kit/pull/795) | feat(research): send eligible gaps through the repair dispatcher within a call budget | Stephen316 | codex/gap-model-link → codex/supervisor-wake-retry (stack parent #789) |
 | [#789](https://github.com/TryUniCAD/Kit/pull/789) | fix(research): repeat a failed gap wake and wait for open reports | Stephen316 | codex/supervisor-wake-retry → codex/gap-decision-workers (stack parent #785) |
 | [#787](https://github.com/TryUniCAD/Kit/pull/787) | feat(solidworks): read saved threads and helices and correct sketch links | Stephen316 | codex/reader-stop-fixes → main |
@@ -422,3 +422,4 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#1011](https://github.com/TryUniCAD/Kit/pull/1011) | feat(solidworks): edit offset planes and preview translated bosses | fyoz | codex/sw-offset-preview-01a2d14d → codex/sw-offset-solids-01a2d14d (stack parent #1010) |
 | [#1012](https://github.com/TryUniCAD/Kit/pull/1012) | fix(planning): keep growing interchange records within review limits | fyoz | codex/sw-planning-inputs-01a2d14d → main |
 | [#1013](https://github.com/TryUniCAD/Kit/pull/1013) | feat(solidworks): prepare capsule bosses with shared line and arc joins | fyoz | codex/sw-capsule-boss-01a2d14d → codex/sw-offset-preview-01a2d14d (stack parent #1011) |
+| [#1014](https://github.com/TryUniCAD/Kit/pull/1014) | feat(solidworks): read closed capsule sketches and analytic boss solids | fyoz | codex/sw-capsule-read-01a2d14d → codex/sw-capsule-boss-01a2d14d (stack parent #1013) |

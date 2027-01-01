@@ -193,7 +193,6 @@
     797,
     795,
     789,
-    787,
     941,
     958,
     957,
@@ -241,7 +240,8 @@
     1010,
     1011,
     1012,
-    1013
+    1013,
+    1014
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -250,7 +250,7 @@
       "Boundary": "Typed mixed profile of a Kit-generated capsule with verified streams.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -260,7 +260,7 @@
       "Boundary": "One generated capsule solid. No vendor-authored parts or public writing.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
