@@ -400,3 +400,4 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#989](https://github.com/TryUniCAD/Kit/pull/989) | Reproduce measured SOLIDWORKS quick compression on stock zlib | fyoz | codex/sw-quick-deflate-01a2d14d → codex/sw-classic-deflate-01a2d14d (stack parent #988) |
 | [#990](https://github.com/TryUniCAD/Kit/pull/990) | Link and release measured SOLIDWORKS boss depth equations | fyoz | codex/sw-depth-equation-01a2d14d → codex/sw-quick-deflate-01a2d14d (stack parent #989) |
 | [#991](https://github.com/TryUniCAD/Kit/pull/991) | Edit generated SOLIDWORKS distance chamfers through the SDK | fyoz | codex/sw-chamfer-edit-01a2d14d → codex/sw-depth-equation-01a2d14d (stack parent #990) |
+| [#992](https://github.com/TryUniCAD/Kit/pull/992) | Edit generated SOLIDWORKS circle and full ellipse profiles in the SDK | fyoz | codex/sw-conic-edits-01a2d14d → codex/sw-chamfer-edit-01a2d14d (stack parent #991) |

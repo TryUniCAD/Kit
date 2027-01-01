@@ -4290,7 +4290,7 @@
       "headBranch": "codex/research-stack-part-2",
       "headSha": "c176412d94cb748ac7bfad1ab6fc830fb00cfd3e",
       "baseBranch": "codex/research-stack-part-1",
-      "baseSha": "7b9ebfa1d3f4eca48072d20206d7e0e939b2e0b3",
+      "baseSha": "c245fa50d0c20de25fc5acd111280bc46f51a69e",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
@@ -4302,13 +4302,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/766",
       "author": "Stephen316",
       "headBranch": "codex/research-stack-part-1",
-      "headSha": "7b9ebfa1d3f4eca48072d20206d7e0e939b2e0b3",
+      "headSha": "c245fa50d0c20de25fc5acd111280bc46f51a69e",
       "baseBranch": "main",
       "baseSha": "058a15ec8cf807b4b1f05c59644353968f112592",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T12:33:30Z",
+      "updatedAt": "2027-01-01T17:43:23Z",
       "observedAt": "2026-12-30T19:53:09Z"
     },
     {
@@ -6258,7 +6258,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T17:35:24Z"
+      "updatedAt": "2027-01-01T17:38:22Z"
     },
     {
       "number": 983,
@@ -6385,9 +6385,23 @@
       "isDraft": false,
       "observedOn": "2027-01-01",
       "updatedAt": "2027-01-01T17:36:12Z"
+    },
+    {
+      "number": 992,
+      "title": "Edit generated SOLIDWORKS circle and full ellipse profiles in the SDK",
+      "url": "https://github.com/TryUniCAD/Kit/pull/992",
+      "author": "fyoz",
+      "headBranch": "codex/sw-conic-edits-01a2d14d",
+      "headSha": "7d6fd7305bb7aaa7e8e6d7f730a4d6e24ab19116",
+      "baseBranch": "codex/sw-chamfer-edit-01a2d14d",
+      "baseSha": "142557510246e3b2d675ca6ba89544b4b346d54f",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T17:43:00Z"
     }
   ],
-  "ObservedAt": "2027-01-01T17:36:40Z",
+  "ObservedAt": "2027-01-01T17:43:26Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6400,7 +6414,7 @@
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
     971, 972, 974, 975, 976, 980, 981, 982, 983, 984, 985, 986, 987, 988, 989,
-    990, 991
+    990, 991, 992
   ],
   "CurrentMainRevision": "058a15ec8cf807b4b1f05c59644353968f112592",
   "IntegrationBase": "058a15ec8cf807b4b1f05c59644353968f112592",

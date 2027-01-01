@@ -229,7 +229,8 @@
     988,
     989,
     990,
-    991
+    991,
+    992
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -238,7 +239,7 @@
       "Boundary": "Centre and radial dimension mode of a generated circle boss.",
       "Stages": {
         "write": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -248,7 +249,7 @@
       "Boundary": "Centre, radii and orientation of the full ellipse on a generated boss.",
       "Stages": {
         "write": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
