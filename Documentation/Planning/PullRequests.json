@@ -6324,13 +6324,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/986",
       "author": "fyoz",
       "headBranch": "codex/sw-nested-mates-01a2d14d",
-      "headSha": "692777a227cd3c005eb02de851ce3a03dfaf178c",
+      "headSha": "0d7e7520fd8395e7902cdadd890b08da3f19b47f",
       "baseBranch": "main",
       "baseSha": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T19:29:19Z"
+      "updatedAt": "2027-01-01T19:33:48Z"
     },
     {
       "number": 987,
@@ -6512,10 +6512,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T19:28:51Z"
+      "updatedAt": "2027-01-01T19:31:50Z"
+    },
+    {
+      "number": 1000,
+      "title": "Preserve SOLIDWORKS assembly occurrence IDs when display names overlap",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1000",
+      "author": "fyoz",
+      "headBranch": "codex/sw-assembly-occurrence-paths-01a2d14d",
+      "headSha": "e4cd536e1c5834c373ce53e828da369e2779ec0b",
+      "baseBranch": "codex/sw-nested-mates-01a2d14d",
+      "baseSha": "0d7e7520fd8395e7902cdadd890b08da3f19b47f",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T19:36:43Z"
     }
   ],
-  "ObservedAt": "2027-01-01T19:30:26Z",
+  "ObservedAt": "2027-01-01T19:36:52Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6528,7 +6542,7 @@
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
     971, 972, 974, 975, 976, 980, 985, 986, 987, 988, 989, 990, 991, 992, 993,
-    994, 995, 996, 997, 998, 999
+    994, 995, 996, 997, 998, 999, 1000
   ],
   "CurrentMainRevision": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184",
   "IntegrationBase": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184",

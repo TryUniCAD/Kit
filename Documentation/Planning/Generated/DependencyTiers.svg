@@ -123,7 +123,7 @@
 <text x="16" y="1266" fill="#66615b" font-size="10">complete · jdharcourt</text>
 <rect x="672.2" y="1241" width="54.2" height="22" rx="2" fill="#526d50"><title>B10-FirstConversion: Inspect and retry safely.</title></rect>
 <text x="16" y="1288">B08-AssemblyOccurrencePaths · Preserve expanded SOLIDWORKS occurrence and m…</text>
-<text x="16" y="1302" fill="#66615b" font-size="10">active · fyoz</text>
+<text x="16" y="1302" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="672.2" y="1277" width="54.2" height="22" rx="2" fill="#9b773f"><title>B08-AssemblyOccurrencePaths: Preserve exact occurrence IDs along each expanded branch and each mate owner path despite alias collisions. Require strict SDK and JSON evidence, review, CI and a shared candidate.</title></rect>
 <text x="16" y="1324">B08-NestedMateLinks · Map nested assembly mates when components share names</text>
 <text x="16" y="1338" fill="#66615b" font-size="10">checking · fyoz</text>
