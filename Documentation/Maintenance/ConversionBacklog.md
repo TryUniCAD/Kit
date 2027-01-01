@@ -1182,6 +1182,7 @@ The January 1 SDK window builds on [PR #979](https://github.com/TryUniCAD/Kit/pu
 originally at `48aef04cf086f45051594d7092136eb94a90d110` and updated to `b5806aaab225ac8e9b554fc36834462cebb6abf4`.
 The integration now uses [the accepted main revision](https://github.com/TryUniCAD/Kit/commit/058a15ec8cf807b4b1f05c59644353968f112592).
 The [qualified adapter selection](../Gotchas/Conversion/Runtime/QualifiedSdkAdapterSelection.md) also applies to direct writes.
+Head `9e7f10de37b05d49c5d7cc9752e95ee0491c3b2d` failed the [writer audit](../Gotchas/Conversion/Runtime/OrdinaryWriterImports.md) on candidate `a1b20930e345ef9fe91e47e12abd5744e0f8f742`. Its dispatch repair requires fresh acceptance.
 This child covers `write_document` with an existing
 typed measured part or a complete native read, using the same measurement
 and regeneration boundaries. Exit requires paired edit and restore digests,

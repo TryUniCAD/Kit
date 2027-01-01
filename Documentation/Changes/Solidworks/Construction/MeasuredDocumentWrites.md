@@ -62,5 +62,8 @@ and [paired depth cases](../../../../tests/Convert/Solidworks/PlainWriting/ColdS
 use existing measurements. The candidate must demonstrate matching original,
 edited and restored digests on the applicable runtime. Look for
 `document_restored` on both Baseline and HeldOut. A compression refusal
-does not demonstrate restoration. Execution is pending. No new native file,
+does not demonstrate restoration. The initial candidate failed the
+[ordinary writer import audit](../../../Gotchas/Conversion/Runtime/OrdinaryWriterImports.md).
+The repaired dispatch checks source identity before loading the projection
+workflow. Fresh candidate execution is pending. No new native file,
 assembly, drawing or catalogue family is qualified by this API change.
