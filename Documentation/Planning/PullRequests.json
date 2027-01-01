@@ -2976,13 +2976,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/600",
       "author": "Stephen316",
       "headBranch": "t3/research-stack-union",
-      "headSha": "a533bdf7024c3f4ca3f075349e69229af2174568",
+      "headSha": "696815917f058cdbb00fa3ba2a38ff1738921251",
       "baseBranch": "codex/research-stack-part-7",
       "baseSha": "22741381f75bea3220dfa8ee9b9a46e08f8d8d55",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:26:41Z"
+      "updatedAt": "2027-01-01T20:30:52Z"
     },
     {
       "number": 611,
@@ -4178,7 +4178,7 @@
       "headBranch": "codex/owner-evidence-part-3",
       "headSha": "a34efd2f3c3fbe367981bea10e8275112dc6840b",
       "baseBranch": "codex/owner-evidence-part-2",
-      "baseSha": "fd21573400168028190cc3d25701343e589536c8",
+      "baseSha": "2bfbdc384bb1d54f0c378a839e0b1ab08098e0d3",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
@@ -4190,13 +4190,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/774",
       "author": "Stephen316",
       "headBranch": "codex/owner-evidence-part-2",
-      "headSha": "fd21573400168028190cc3d25701343e589536c8",
+      "headSha": "2bfbdc384bb1d54f0c378a839e0b1ab08098e0d3",
       "baseBranch": "codex/owner-evidence-part-1",
-      "baseSha": "84e5833c652f134108a81897b23aa92a3295b799",
+      "baseSha": "49acb88b721cef78f8db16c6843efe6d96cd034a",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:27:33Z"
+      "updatedAt": "2027-01-01T20:30:53Z"
     },
     {
       "number": 773,
@@ -4204,13 +4204,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/773",
       "author": "Stephen316",
       "headBranch": "codex/owner-evidence-part-1",
-      "headSha": "84e5833c652f134108a81897b23aa92a3295b799",
+      "headSha": "49acb88b721cef78f8db16c6843efe6d96cd034a",
       "baseBranch": "t3/research-stack-union",
-      "baseSha": "a533bdf7024c3f4ca3f075349e69229af2174568",
+      "baseSha": "696815917f058cdbb00fa3ba2a38ff1738921251",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:27:24Z"
+      "updatedAt": "2027-01-01T20:30:53Z"
     },
     {
       "number": 772,
@@ -6188,7 +6188,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:26:36Z"
+      "updatedAt": "2027-01-01T20:29:37Z"
     },
     {
       "number": 976,
@@ -6552,7 +6552,7 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:26:37Z"
+      "updatedAt": "2027-01-01T20:29:40Z"
     },
     {
       "number": 1004,
@@ -6560,16 +6560,30 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1004",
       "author": "fyoz",
       "headBranch": "codex/sw-shared-revolve-01a2d14d",
-      "headSha": "5c720956a11ac2448dc95f60c5cfd54bf7bf4c8d",
+      "headSha": "fb4395e3d3ced60a59eec1bba1b27cb7acd019e7",
       "baseBranch": "codex/sw-part-edit-geometry-01a2d14d",
       "baseSha": "6648f1ddfedf77b290bca1b0716d854add0897bb",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:28:01Z"
+      "updatedAt": "2027-01-01T20:31:52Z"
+    },
+    {
+      "number": 1005,
+      "title": "Fix - Reuse scoped Automator evidence",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1005",
+      "author": "Stephen316",
+      "headBranch": "fix/automator-evidence-reuse",
+      "headSha": "5d7ff9cdad70463f503f0bde00d4a63d55f7726a",
+      "baseBranch": "main",
+      "baseSha": "029e55c317f0ccd67fe04fc94d55aed395bfa6cd",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T20:33:35Z"
     }
   ],
-  "ObservedAt": "2027-01-01T20:28:12Z",
+  "ObservedAt": "2027-01-01T20:33:43Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6582,7 +6596,7 @@
     928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942, 944,
     945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967, 971,
     972, 974, 975, 976, 980, 985, 987, 988, 989, 990, 991, 992, 993, 994, 995,
-    996, 997, 998, 999, 1000, 1001, 1002, 1003, 1004
+    996, 997, 998, 999, 1000, 1001, 1002, 1003, 1004, 1005
   ],
   "CurrentMainRevision": "029e55c317f0ccd67fe04fc94d55aed395bfa6cd",
   "IntegrationBase": "029e55c317f0ccd67fe04fc94d55aed395bfa6cd",
