@@ -2,9 +2,9 @@
 
 ## Scope and revision
 
-This matrix records production source at `d8feb8edf3b923258895c010bc3280dd974adf25`, inspected on 2026-12-28.
+This matrix records production source at `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`, inspected on 2026-12-30.
 The [registration check](../../Changes/Commands/Discovery/FormatInventory.md#evidence-and-limits) separately verified the public registry and installed CLI at `21704e4adbf5da29a439df837a9ecaa7e594309f`.
-It consolidates existing contracts rather than introducing another planner or capability API.
+The matrix describes existing contracts.
 The [backlog](../../Maintenance/ConversionBacklog.md) owns implementation tasks and dependencies.
 The [roadmap](../../../Roadmap.md) owns milestone order.
 
@@ -46,11 +46,46 @@ An extension helps select a file format. Use an identifier or alias for a focuse
 The [offline compatibility check](../../Changes/Commands/Discovery/FormatInventory.md) compares these registrations with the public registry and installed CLI.
 The check also guards the directional route matrix below. It cannot qualify a document or vendor version.
 
-## File types, versions and feature boundaries
+## Vendor versions and file types
 
-“Unverified range” means no complete minimum/maximum vendor-version compatibility contract was established by this audit.
-An observed build identifies evidence, not all versions accepted by a parser.
-Unsupported families remain required development work.
+Use the input and output columns independently.
+**Bounded** means that only the linked profile has evidence.
+**Unverified** means the adapter exists but Kit makes no compatibility promise for that application release.
+**Unsupported** means Kit has no production path for that direction.
+The version column fixes the first qualification target for each file type. Check the evidence before using a target.
+
+| Family     | File type                              | Version to qualify                                     | Current input                                                                      | Current output                                                                  |
+| ---------- | -------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| SOLIDWORKS | Part `.SLDPRT`                         | 2026 SP04.1 (`34.4.1.1011`) and SP05.2 (`34.5.2.0604`) | Bounded for exact regenerated parts. Other vendor saves are unverified by release. | Bounded for the measured boss profile with a matching receipt from either build |
+| SOLIDWORKS | Assembly `.SLDASM`                     | 2026 SP04.1 and SP05.2                                 | Unverified by release. Assembly inspection is available.                           | Unsupported                                                                     |
+| Fusion     | Design `.f3d`                          | `2706.1.17`                                            | Bounded for strict reconstruction of the six constructor profiles                  | Bounded for the six measured profiles                                           |
+| FreeCAD    | Document `.FCStd`                      | `1.1.4`                                                | Unverified                                                                         | Unverified. The three rectangle controls required research emission.            |
+| CATIA V5   | Part `.CATPart`, product `.CATProduct` | V5-6 R2023                                             | Unverified                                                                         | Unverified                                                                      |
+| NX         | Part or assembly `.prt`                | NX 2306                                                | Unsupported                                                                        | Unsupported                                                                     |
+| Creo       | Part `.prt`, assembly `.asm`           | Creo Parametric 12                                     | Unsupported                                                                        | Unsupported                                                                     |
+| Rhino      | Model `.3dm`                           | Rhino 8, version 8 files                               | Unsupported                                                                        | Unsupported                                                                     |
+| AutoCAD    | Drawing `.dwg`                         | AutoCAD 2018, DWG `AC1032`                             | Unsupported                                                                        | Unsupported                                                                     |
+| Kit JSON   | Neutral document `.json`               | `CadDocument` schema `1.0` at the pinned revision      | Supported for valid interchange documents                                          | Supported for neutral serialization                                             |
+
+Treat unlisted releases, service packs and intermediate builds as unverified for registered directions.
+Unsupported directions remain unavailable on every version.
+For an unknown source version, record the producer and build before claiming compatibility.
+A successful probe or read cannot supply missing version evidence.
+These limits guide selection. The SDK does not enforce a general vendor-version filter.
+
+The [SOLIDWORKS receipt check](../../../src/convert/adapters/solidworks/Core/Writing/Measured/ReadPartMeas.py) matches the executable digest, product and build.
+These identify the measuring application. They do not identify the author of an arbitrary input.
+The [Fusion report](../../../re/Fusion/LocalOracle/PublicAdapter/NativeAcceptance.json) identifies the application that tested the six outputs.
+The [FreeCAD witness](../../Changes/Freecad/FreeCadInitialOpenWitness.md) records strict refusal and separate research measurements.
+The [document model](../../../src/interchange/document/Models/DocumentModel.py) supplies the JSON schema default. The codec at this revision defines the contract.
+
+For families without a measured release, the selected versions define test inputs for B09 and B12.
+The [CATIA and NX formats](https://help.solidworks.com/2024/English/SolidWorks/Sldworks/c_sw_3d_interconnect.htm), [Creo file types](https://support.ptc.com/help/creo/creo_pma/r12/usascii/fundamentals/fundamentals/About_File_Types.html), [Rhino save options](https://docs.mcneel.com/rhino/8/help/en-us/fileio/rhino_3dm_import_export.htm) and [DWG codes](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/drawing-version-codes-for-autocad.html) identify formats only.
+NX and Creo both use `.prt`. Record the originating application and preserve any Creo save number separately from the product release.
+Other types, including `.SLDDRW`, `.f3z`, `.f2d`, `.CATDrawing`, `.drw` and `.dxf`, have no standalone support here.
+An [embedded drawing](../../Changes/Fusion/FusionDrawingPersistenceModel.md) supplies no standalone DWG evidence.
+
+## File types, versions and feature boundaries
 
 | Family     | Version evidence                                                                          | Read boundary                                                                                                        | Write boundary and remaining gaps                                                                                                                                                                                                                                                                                                                                                                                               |
 | ---------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -58,15 +93,15 @@ Unsupported families remain required development work.
 | Fusion     | Native acceptance recorded on `2706.1.17`; broader version range unverified               | Strict qualified constructor, circular and rectangle graph contracts; partial inspection is a separate reader mode   | Parameter, circle, rectangle, cylinder, cuboid and frustum constructor profiles; exact native-state reconstruction under projection agreement. Arbitrary graphs, ordinary edited saves and general cross-format histories remain unqualified. [Public contract and measurements](../../Changes/Fusion/Adapter/FusionPublicAdapter.md)                                                                                           |
 | FreeCAD    | Scoped witnesses on `1.1.4`; metadata `1.0` is not an audited vendor-version range        | Archive/object graph, implemented sketches, expressions, features and assembly mappings                              | Implemented native emission and retained routes have different contracts. Fresh extrusion attestation remains false in the scoped audited path; strict publication refuses it. Other families require independent qualification. [Adapter](../Adapters/Freecad.md), [initial-open witness](../../Changes/Freecad/FreeCadInitialOpenWitness.md), [attestation limit](../../Changes/Freecad/FreeCadInitialGeometryAttestation.md) |
 | CATIA V5   | V5/`V5_CFV2` container; release/service-pack range unverified                             | Bounded native interpretation and embedded neutral manifest recovery                                                 | Source reconstruction and generated neutral carriers do not establish editable native feature reconstruction. Full geometry/history and measured target acceptance remain open. [Adapter](../Adapters/Catia.md), [metadata](../../../src/convert/adapters/catia/Format.py)                                                                                                                                                      |
-| NX         | Unverified. Intended native file types remain open.                                       | Unsupported: no production adapter at this revision                                                                  | Reader, independent writer and native acceptance required; historical PR #115 is closed without merge                                                                                                                                                                                                                                                                                                                           |
-| Creo       | Unverified. Intended native file types remain open.                                       | Unsupported: no production adapter at this revision                                                                  | Reader, independent writer and native acceptance required; historical PSB PR #117 is closed without merge                                                                                                                                                                                                                                                                                                                       |
-| Rhino      | Unverified. Intended native file types remain open.                                       | Unsupported: no production adapter at this revision                                                                  | Define version/type scope, then implement and qualify reader/writer                                                                                                                                                                                                                                                                                                                                                             |
-| AutoCAD    | Unverified. Intended native file types remain open.                                       | Unsupported as a standalone family; Fusion drawing codecs are separate                                               | Define drawing/version scope and portable semantics, then implement and qualify standalone routes                                                                                                                                                                                                                                                                                                                               |
+| NX         | No qualified release                                                                      | Unsupported                                                                                                          | B09 needs part history and assembly occurrence controls. PR #115 closed without merge.                                                                                                                                                                                                                                                                                                                                          |
+| Creo       | No qualified release                                                                      | Unsupported                                                                                                          | B09 needs feature, relation and component reference controls. Historical PSB PR #117 closed without merge.                                                                                                                                                                                                                                                                                                                      |
+| Rhino      | No qualified release                                                                      | Unsupported                                                                                                          | B09 needs geometry, units, layers, materials and applicable history controls.                                                                                                                                                                                                                                                                                                                                                   |
+| AutoCAD    | No qualified release                                                                      | Unsupported                                                                                                          | B09 needs standalone drawing controls with layouts, blocks, dimensions and references.                                                                                                                                                                                                                                                                                                                                          |
 | Kit JSON   | Current neutral model/codec at the pinned revision; no CAD vendor version applies         | Typed `CadDocument` JSON; developer decode reports are a different envelope                                          | Neutral serialization, not native CAD acceptance. Retained native state remains subject to each destination's admission checks. [JSON contract](../Adapters/Json.md)                                                                                                                                                                                                                                                            |
 
-The [production adapter directory](https://github.com/TryUniCAD/Kit/tree/d8feb8edf3b923258895c010bc3280dd974adf25/src/convert/adapters) establishes the absent families at this revision.
-Intended extensions for those families must be chosen explicitly; none are invented here.
-Version gaps remain B01 follow-up work until compatibility evidence defines the release promise.
+The [production adapter directory](https://github.com/TryUniCAD/Kit/tree/207bb542e8fe79c9f66c5ed56ad8907f68bf7a31/src/convert/adapters) establishes the absent families at this revision.
+For CATIA V5, both document types still need independent release-specific controls for native history and component links.
+For each missing control, retain an independent source and a held-out case before extending a claim.
 
 ## Bounded circular offset reader extension
 
@@ -78,7 +113,9 @@ The returned graph remains read-only; this extension changes the source read bou
 ## Directional route matrix
 
 Rows are sources and columns are destinations.
-The same status applies to each file type listed for a family, subject to the narrower exceptions below.
+Use the [version and file type limits](#vendor-versions-and-file-types) at both endpoints before reading a cell.
+An unsupported input or output rules out the route. An unverified endpoint cannot yield a verified version pair.
+For example, the SOLIDWORKS diagonal permits no assembly output or inferred conversion between service packs.
 
 - **B**: bounded reconstruction documented in the linked contract; not a blanket conversion claim.
 - **S**: supported neutral serialization contract; not vendor acceptance.
@@ -98,6 +135,8 @@ The same status applies to each file type listed for a family, subject to the na
 | Kit JSON             | U          | U      | U       | U        | X   | X    | X     | X       | S        |
 
 SOLIDWORKS **B** covers only the receipt-bound part profile above; `.SLDASM` output remains unsupported.
+The [measured SDK round trip](../../Changes/Solidworks/Construction/MeasuredPartSdk.md) is limited to those exact generated parts.
+The general SOLIDWORKS and Kit JSON routes remain unverified.
 The [measured CLI JSON route](../../Changes/Commands/Parts/SolidworksMeasuredJson.md) is limited to exact, reproducible Kit-generated parts within that profile. Both general JSON directions retain **U** pending independent qualification.
 Fusion **B** covers the public contract's reconstructed graphs, not all `.f3d` documents.
 The [independent circular draft reader](../../Changes/Fusion/Readers/FusionIndependentDraftReader.md)
@@ -116,13 +155,16 @@ B12 owns complete directional acceptance, including feature, version and applica
 The [automation register](../Research/AutomationSteps.md#deterministic-encoder-work) records bounded encoder results and remaining whole-source admission.
 B06/B07 own broader feature histories, assemblies, configurations and drawings.
 B09 owns the missing production families.
-All unassigned release-version gaps remain visible under B01 rather than becoming implied support.
+The [B01 owner](../../Maintenance/ConversionBacklog.md#b01-version-and-file-type-baseline) maintains all 81 decisions.
+The [SDK scopes](../../Planning/SdkScopes.json) track each read, write and ordered pair separately.
+B12 must record the exact source and target versions, file types, controls, held-out results and tested revision for each accepted direction.
+Reversing the direction requires separate evidence.
 
 ## Open work and coordination
 
-On 2026-12-28, [#368](https://github.com/TryUniCAD/Kit/pull/368), [#366](https://github.com/TryUniCAD/Kit/pull/366), [#299](https://github.com/TryUniCAD/Kit/pull/299) and [#335](https://github.com/TryUniCAD/Kit/pull/335) had merged into their respective bases.
+On 2026-12-30, [#368](https://github.com/TryUniCAD/Kit/pull/368), [#366](https://github.com/TryUniCAD/Kit/pull/366), [#299](https://github.com/TryUniCAD/Kit/pull/299) and [#335](https://github.com/TryUniCAD/Kit/pull/335) had merged into their respective bases.
 The [SOLIDWORKS writer work](https://github.com/TryUniCAD/Kit/pull/121) remains separate from the measured Kit JSON route.
-The [Fusion reader stack](../../Maintenance/ConversionBacklog.md#fusion-reader-delivery) remains open. Its tracking, top-face offset, blind-hole and mirror checks do not change the production route matrix.
+The [Fusion reader deliveries](../../Maintenance/ConversionBacklog.md#fusion-reader-delivery) merged through [#515](https://github.com/TryUniCAD/Kit/pull/515). Their tracking, top-face offset, blind-hole and mirror checks cover offline reading only.
 
 Historical [PR #115](https://github.com/TryUniCAD/Kit/pull/115), [PR #116](https://github.com/TryUniCAD/Kit/pull/116) and [PR #117](https://github.com/TryUniCAD/Kit/pull/117) are closed without merge.
 They are not active production adapter deliveries.

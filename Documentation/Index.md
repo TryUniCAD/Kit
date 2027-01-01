@@ -7,7 +7,8 @@ Use the Git commit to identify the exact revision.
 The package version alone does not identify every source change.
 
 Start with [getting started](GettingStarted.md).
-For terminal workflows, use [the command-line interface](Tasks/CommandLine.md).
+To try the CLI, [convert and inspect a sample part](Tasks/FirstConversion.md).
+For other terminal workflows, use [the command-line interface](Tasks/CommandLine.md).
 For deterministic decoding, use [the research CLI](Tasks/ResearchCommandLine.md).
 Read [the standards scope](Standards/Scope.md) for the language and conformance boundary.
 Public sources support this revision's standards mapping.
@@ -19,7 +20,8 @@ Complete ASD-STE100 and ISO/IEC/IEEE 2651x conformance remains unverified.
 | ----------------------------------- | --------------------------------------------------- |
 | Prepare a Python environment        | [Install Kit](Tasks/Install.md)                     |
 | Identify input and output formats   | [Select a reader and writer](Tasks/SelectFormat.md) |
-| Convert a source file               | [Convert a document](Tasks/ConvertDocument.md)      |
+| Convert a sample in the terminal    | [First conversion](Tasks/FirstConversion.md)        |
+| Convert a file with Python          | [Convert a document](Tasks/ConvertDocument.md)      |
 | Evaluate preservation and usability | [Evaluate a result](Tasks/InspectResult.md)         |
 | Inspect a model before writing      | [Read and write a document](Tasks/ReadWrite.md)     |
 | Copy available geometry bytes       | [Extract B-rep payloads](Tasks/ExtractGeometry.md)  |
@@ -88,6 +90,7 @@ Use the result procedure before making a product acceptance claim.
 - [Conversion completion roadmap](../Roadmap.md)
 - [Conversion backlog and PR ownership](Maintenance/ConversionBacklog.md)
 - [Information plan](Maintenance/InformationPlan.md)
+- [Observe first use with a conversion operator or Python integrator](Maintenance/FirstUseEvaluation.md)
 - [Documentation review](Maintenance/Review.md)
 - [Delivery and correction records](Maintenance/Delivery.md)
 - [Documentation feedback](Maintenance/Feedback.md)
