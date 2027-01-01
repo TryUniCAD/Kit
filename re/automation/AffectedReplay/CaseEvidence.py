@@ -57,7 +57,8 @@ def CaseEvidence(run, identity, sample, history, mode):
         raise ValueError('invalid unresolved observation')
     resolved_read=(row['state']=='completed' and len(reports)==len(sources)
         and {report.get('file') for report in reports}==set(sources)
-        and all(report.get('status')=='read' and not report.get('unresolved') for report in reports))
+        and all(report.get('source_sha256')==sources[report['file']] and report.get('status')=='read'
+                and not report.get('unresolved') for report in reports))
     diagnostics=sorted({str(issue.get('reason') or issue.get('diagnostic')) for issue in issues if issue.get('reason') or issue.get('diagnostic')}
                        | {str(report['reason']) for report in reports if report.get('reason')})
     capabilities=sorted({str(issue['missing_capability']) for issue in issues if issue.get('missing_capability')})
