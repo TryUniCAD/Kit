@@ -1,13 +1,11 @@
-from dataclasses import replace as ReplaceValue
 from io import BytesIO
-from pathlib import PureWindowsPath
 
 from convert.adapters.base.ReadOptions import ReadOptions
 from convert.adapters.base.WriteOptions import WriteOptions
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Adapter import ReadNativePart, SldprtAdapter
 from convert.adapters.solidworks.Core.Preparation.PrepareNative import PrepareNative
-from interchange.Core.Common import FreezeMapping
+from convert.Commands.Qualified.PartDesign import PartDesign
 from interchange.document.Models.DocumentModel import CadDocument
 
 
@@ -15,14 +13,7 @@ from interchange.document.Models.DocumentModel import CadDocument
 def RebuildPart(
     Document: CadDocument, Locator: str, Epoch: int, Packing: dict[str, object]
 ) -> CadDocument:
-    InputValue = ReplaceValue(
-        Document,
-        sketches=tuple(
-            ReplaceValue(Profile, attributes=FreezeMapping())
-            for Profile in Document.sketches
-        ),
-        metadata=FreezeMapping({"name": PureWindowsPath(Locator).stem}),
-    )
+    InputValue = PartDesign(Document, Locator)
     Candidate = PrepareNative(
         InputValue,
         BytesIO(),

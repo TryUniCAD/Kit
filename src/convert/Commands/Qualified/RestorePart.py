@@ -15,6 +15,7 @@ from convert.adapters.solidworks.Core.Writing.Measured.ReadMeasInput import (
 )
 from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 from convert.Commands.Qualified.SetPartSizes import SetPartSizes
+from convert.Commands.Qualified.PartBaseline import PartBaseline
 from convert.Commands.Qualified.ProjectPartJson import (
     KPartSizes,
     KPartEpoch,
@@ -49,7 +50,7 @@ def RestorePart(
     Settled = SetPartSizes(Document, Sizes)
     if ToJson(Settled, IndentSize=None) != ToJson(Document, IndentSize=None):
         raise ValueError("Measured part JSON has a stale derived dimension")
-    Baseline = SetPartSizes(Document, CastValue(Mapping[str, float], Recorded))
+    Baseline = PartBaseline(Document, CastValue(Mapping[str, float], Recorded))
     Packing = {
         Option: Values[Option]
         for Option in (KClassicOption, KQuickOption)

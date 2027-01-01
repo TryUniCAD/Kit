@@ -85,6 +85,9 @@ flowchart LR
   B10-GeneratedPartJson --> B08-GeneratedPartSdk
   A12-ClassicDeflate["A12-ClassicDeflate: Reproduce classic level-one compression for generated SOLIDWORKS part interchange"]
   B08-GeneratedPartSdk --> A12-ClassicDeflate
+  B08-DepthEquationEdit["B08-DepthEquationEdit: Switch a measured SOLIDWORKS boss between independent and half-width depth"]
+  B08-GeneratedPartSdk --> B08-DepthEquationEdit
+  A12-QuickDeflate --> B08-DepthEquationEdit
   A12-QuickDeflate["A12-QuickDeflate: Reproduce Windows zlib-ng compression for generated SOLIDWORKS part interchange"]
   A12-ClassicDeflate --> A12-QuickDeflate
   A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
