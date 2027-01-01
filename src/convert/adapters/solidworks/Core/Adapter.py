@@ -118,7 +118,7 @@ from convert.adapters.solidworks.Assembly.Assembly import (
     decode_native_assembly as DecodeNativeAsm,
 )
 from convert.adapters.solidworks.Assembly.PartSelections import (
-    CheckPartLink,
+    PartLinkMut,
     LinkSelections,
     PartSelections,
 )
@@ -1334,7 +1334,7 @@ def AsmDocuments(
         )
         try:
             DocValue = Adapter.read(Resolved, Options)
-            CheckPartLink(DocValue, Representative, Resolved, Digests)
+            PartLinkMut(DocValue, Representative, Resolved, Digests)
         except (OSError, SldprtFormatError, TypeError, ValueError) as ErrorInfo:
             if Settings.strict:
                 raise

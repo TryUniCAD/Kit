@@ -146,9 +146,9 @@ This task does not change the supported format boundary or close B14 release qua
 
 ### B08-AssemblyConfigLinks
 
-Status is active. [Task 365252763](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365252763)
+Status is checking. [Task 365252763](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365252763)
 belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
-`codex/sw-assembly-config-01a2d14d`. Delivery is pending in a separate PR.
+`codex/sw-assembly-config-01a2d14d`. Delivery is [PR #984](https://github.com/TryUniCAD/Kit/pull/984) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365257928)).
 The January 1 window covers selecting each referenced part configuration
 when assembly definitions share a source. It depends on the SDK part
 configuration reader, [#404](https://github.com/TryUniCAD/Kit/pull/404)

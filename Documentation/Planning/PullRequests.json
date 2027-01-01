@@ -6273,9 +6273,23 @@
       "isDraft": false,
       "observedOn": "2027-01-01",
       "updatedAt": "2027-01-01T14:26:14Z"
+    },
+    {
+      "number": 984,
+      "title": "fix(solidworks): resolve assembly parts by referenced configuration",
+      "url": "https://github.com/TryUniCAD/Kit/pull/984",
+      "author": "fyoz",
+      "headBranch": "codex/sw-assembly-config-01a2d14d",
+      "headSha": "a35ca37e4ebd90f0778f4973024c303174928460",
+      "baseBranch": "main",
+      "baseSha": "21dc9c50b83c8713c00c3e1d7131501294839edd",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T14:37:04Z"
     }
   ],
-  "ObservedAt": "2027-01-01T14:36:14Z",
+  "ObservedAt": "2027-01-01T14:37:19Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6287,7 +6301,7 @@
     912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926,
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
-    971, 972, 974, 975, 976, 979, 980, 981, 982, 983
+    971, 972, 974, 975, 976, 979, 980, 981, 982, 983, 984
   ],
   "CurrentMainRevision": "21dc9c50b83c8713c00c3e1d7131501294839edd",
   "IntegrationBase": "21dc9c50b83c8713c00c3e1d7131501294839edd",

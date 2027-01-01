@@ -31,7 +31,7 @@ def PartSelections(
 
 
 # the selected child must describe the requested part and every view must come from the same revision
-def CheckPartLink(
+def PartLinkMut(
     Document: CadDocument,
     Definition: NativeAssemblyDefinition,
     Source: FilePath,
