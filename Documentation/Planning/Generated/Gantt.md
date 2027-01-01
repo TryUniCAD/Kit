@@ -88,6 +88,10 @@ flowchart LR
   B10-GeneratedPartJson["B10-GeneratedPartJson: Convert generated part families through Kit JSON and back"]
   B10-MeasuredPartJson --> B10-GeneratedPartJson
   A12d-SharedPartFeatures --> B10-GeneratedPartJson
+  B08-GeneratedShellSolid["B08-GeneratedShellSolid: Read a generated SOLIDWORKS inward open shell as one solid"]
+  B08-PrismSurface --> B08-GeneratedShellSolid
+  B08-GeneratedPartSdk --> B08-GeneratedShellSolid
+  B08-GeneratedCutSolids --> B08-GeneratedShellSolid
   B08-PrismSurface["B08-PrismSurface: Preserve surface area on generated SOLIDWORKS straight-sided solids"]
   B08-GeneratedCutSolids --> B08-PrismSurface
   A12-QuickDeflate --> B08-PrismSurface
