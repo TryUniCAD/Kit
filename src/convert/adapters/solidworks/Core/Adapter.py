@@ -199,6 +199,15 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
     KCacheStation,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.BossSolid import BossSolid
+from convert.adapters.solidworks.Core.TypedResolved.Capsules.BindCapsule import (
+    BindCapsule,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Capsules.Owners.CapsuleOwner import (
+    CapsuleOwner,
+)
+from convert.adapters.solidworks.Core.TypedResolved.Capsules.ShowCapsule import (
+    ShowCapsule,
+)
 from convert.adapters.solidworks.Core.TypedResolved.OffsetPlanes.ReadOffset import (
     IsOffsetPart,
     ReadOffset,
@@ -432,6 +441,15 @@ def ReadNativePart(
         if ModelValue is None
         else ModelValue
     )
+    Capsule: CapsuleOwner | None = None
+    if len(Model.sketches) == 1 and len(Model.operations) == 1:
+        Curves = tuple(
+            MarkerCurve(Marker)
+            for Marker in Model.sketches[0].markers
+            if Marker.endpoint_indices is not None
+        )
+        if Curves.count("arc") == Curves.count("line") == 2 and len(Curves) == 4:
+            Model, Capsule = BindCapsule(Model, Archive, Settings)
     ConfigValues = Configurations(Model, Settings.configuration)
     UnresolvedTargets: list[Mapping[str, object]] = []
     ParamValues = (*Parameters(Model, UnresolvedTargets), *DensityParams(Model))
@@ -441,7 +459,7 @@ def ReadNativePart(
     SelectValues = Selections(Model)
     TimeValues = Timeline(Model, SelectValues)
     Payloads, PayloadDiags, Derived, NeedsSolid = PartBrepData(
-        Archive, Model, Settings, SketchValues
+        Archive, Model, Settings, SketchValues, HasCapsule=Capsule is not None
     )
     ColdBrep = Derived.ModelValue if Derived is not None else None
     BrepValue, LocalOwner, LocalDiag, ActivePart = SelectPartBrep(
@@ -610,6 +628,7 @@ def ReadNativePart(
         Settings,
         NeedsSolid,
         not Payloads and not PayloadDiags,
+        Capsule,
     )
     DocValue.assert_valid()
     ValidateSource(Label, False)
@@ -625,7 +644,10 @@ def ApplyPartSolid(
     Settings: ReadOptions,
     NeedsSolid: bool,
     NoPayload: bool,
+    Capsule: CapsuleOwner | None,
 ) -> CadDoc:
+    if NoPayload and Capsule is not None:
+        return ShowCapsule(Document, Capsule, Settings)
     if NoPayload and not Settings.extract_raw_brep and IsOffsetPart(Model, Archive):
         return ReadOffset(Document, Model, Archive, Settings)
     Document = ProjectPartDoc(Document, Model, Archive, Payloads, Settings)
@@ -688,6 +710,8 @@ def PartBrepData(
     Model: NativeModel,
     Settings: ReadOptions,
     SketchValues: tuple[SketchData, ...],
+    *,
+    HasCapsule: bool,
 ) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], PrismResult | None, bool]:
     Derived = None
     MayDerive = False
@@ -707,6 +731,7 @@ def PartBrepData(
                 len(Model.operations) == 1
                 and (
                     IsPrincipal(Model, Archive)
+                    or HasCapsule
                     or IsOffsetPart(Model, Archive)
                     or Profile.TypedCurve is not None
                     or any(Outline.kind == "rectangle" for Outline in Profile.profiles)
