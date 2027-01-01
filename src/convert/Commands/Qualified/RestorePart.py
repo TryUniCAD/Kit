@@ -30,10 +30,8 @@ from interchange.document.Behavior.DocumentIo import ToJson
 from interchange.document.Models.DocumentModel import CadDocument
 
 
-# entire projection equality prevents extra state or forged source identity from disappearing into a valid measured shape
-def RestorePart(
-    Document: CadDocument, FinalPath: str, Values: dict[str, object]
-) -> CadDocument:
+# read only inspection and measured publication must agree on which original save and dimensions to regenerate
+def PartOrigin(Document: CadDocument) -> tuple[str, int, Mapping[str, float]]:
     CheckWriteInput(Document, SldprtWriter())
     Locator = Document.metadata.get(KPartLocator)
     Epoch = Document.metadata.get(KPartEpoch)
@@ -47,12 +45,26 @@ def RestorePart(
             "Measured part JSON lacks its original locator, epoch or sizes"
         )
     _ = RequirePartPath(Locator, Epoch)
-    WrittenAt, _ = ReadMeasInput(WriteOptions(values=Values))
+    return Locator, Epoch, CastValue(Mapping[str, float], Recorded)
+
+
+# stale dependent values cannot be discarded while reconstructing the original state from a changed model
+def CheckedSource(Document: CadDocument, Recorded: Mapping[str, float]) -> CadDocument:
     Sizes = ReadPartSizes(Document)
     Settled = SetPartSizes(Document, Sizes)
     if ToJson(Settled, IndentSize=None) != ToJson(Document, IndentSize=None):
         raise ValueError("Measured part JSON has a stale derived dimension")
-    Baseline = PartBaseline(Document, CastValue(Mapping[str, float], Recorded))
+    return PartBaseline(Document, Recorded)
+
+
+# entire projection equality prevents extra state or forged source identity from disappearing into a valid measured shape
+def RestorePart(
+    Document: CadDocument, FinalPath: str, Values: dict[str, object]
+) -> CadDocument:
+    Locator, Epoch, Recorded = PartOrigin(Document)
+    WrittenAt, _ = ReadMeasInput(WriteOptions(values=Values))
+    Baseline = CheckedSource(Document, Recorded)
+    Sizes = ReadPartSizes(Document)
     Packing = {
         Option: Values[Option]
         for Option in (KClassicOption, KQuickOption)
