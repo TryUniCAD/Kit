@@ -1,5 +1,5 @@
 {
-  "ObservedOn": "2026-12-30",
+  "ObservedOn": "2027-01-01",
   "Repository": "TryUniCAD/Kit",
   "Purpose": "Open deliveries and previously open PRs refreshed from GitHub. Historical records retain their observation dates.",
   "PullRequests": [
@@ -42,10 +42,10 @@
       "headBranch": "codex/solidworks-2026-native",
       "headSha": "2a5df64b86454ac01518b71bb97e57ca0205ef96",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-23T17:18:56Z",
       "PreviousObservation": {
         "SourceRevision": "510ac410920f4ec0a9f7fbb2981808a8207a0385",
@@ -114,10 +114,10 @@
       "headBranch": "codex/solidworks-config-direct-owner",
       "headSha": "2512755540a65f835db2f6077892afec9566fb7e",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-29T13:06:54Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/200",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/200"
@@ -130,10 +130,10 @@
       "headBranch": "codex/solidworks-config-sheet-metal",
       "headSha": "dcafdde163986b8a5f85515b82152215c42b5e6b",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-28T22:44:25Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/225",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/225"
@@ -146,10 +146,10 @@
       "headBranch": "codex/solidworks-part-visual-member",
       "headSha": "790ec06486195f8cc7ad8b859c59137661f5ffe9",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-23T11:59:44Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/232",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/232"
@@ -162,10 +162,10 @@
       "headBranch": "codex/solidworks-nested-assembly-delivery",
       "headSha": "3e668e3bab350bfef30fd2fe88a56ee9644d6bba",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-23T12:06:21Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/236",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/236"
@@ -178,10 +178,10 @@
       "headBranch": "codex/solidworks-ellipse-delivery",
       "headSha": "4936ee214004d2d789caf1dce36ac9db3e23bdaf",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-23T12:09:49Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/237",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/237"
@@ -194,10 +194,10 @@
       "headBranch": "codex/solidworks-sweep-main-delivery",
       "headSha": "3c55f9f0b30e67b4645774953c1684c1a198de16",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-28T22:42:02Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/238",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/238"
@@ -210,10 +210,10 @@
       "headBranch": "codex/solidworks-circle-measured-main",
       "headSha": "c0f28702d0ee167fd67fc144bf4e9f8fa42c2210",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-29T16:30:05Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/239",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/239"
@@ -226,10 +226,10 @@
       "headBranch": "codex/solidworks-measured-distance-chamfer",
       "headSha": "559f3b74d68ab988ef0d2cc32fa8e7898d68afd3",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-28T19:45:39Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/240",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/240"
@@ -245,7 +245,7 @@
       "baseSha": "3e668e3bab350bfef30fd2fe88a56ee9644d6bba",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-23T12:48:14Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/242",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/242"
@@ -258,10 +258,10 @@
       "headBranch": "codex/solidworks-measured-linear-pattern",
       "headSha": "4ae882fc962da90e62f6aae29736a4ee5a2aa00e",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-24T00:04:44Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/243",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/243"
@@ -274,10 +274,10 @@
       "headBranch": "codex/solidworks-measured-principal-revolve",
       "headSha": "f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-23T11:59:38Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/244",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/244"
@@ -293,7 +293,7 @@
       "baseSha": "3c55f9f0b30e67b4645774953c1684c1a198de16",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-28T19:54:07Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/245",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/245"
@@ -306,10 +306,10 @@
       "headBranch": "codex/solidworks-measured-fcstd-box",
       "headSha": "12a8734e1df8d885866162fbe7632e214160f1db",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-23T12:06:59Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/246",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/246"
@@ -325,7 +325,7 @@
       "baseSha": "f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-28T22:41:57Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/247",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/247"
@@ -341,7 +341,7 @@
       "baseSha": "f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-28T19:54:18Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/248",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/248"
@@ -357,7 +357,7 @@
       "baseSha": "c0f28702d0ee167fd67fc144bf4e9f8fa42c2210",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-28T19:54:23Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/249",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/249"
@@ -370,10 +370,10 @@
       "headBranch": "codex/solidworks-shell-source-evidence",
       "headSha": "e0f4201c2ffe6e2c6c2c753a18c6e12d31f68f1e",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-27T17:31:31Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/250",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/250"
@@ -389,7 +389,7 @@
       "baseSha": "559f3b74d68ab988ef0d2cc32fa8e7898d68afd3",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-28T19:54:28Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/252",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/252"
@@ -402,10 +402,10 @@
       "headBranch": "codex/solidworks-measured-local-import",
       "headSha": "7506894a501b894ade401f22b63d51695b308ae7",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-23T23:49:58Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/254",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/254"
@@ -421,7 +421,7 @@
       "baseSha": "559f3b74d68ab988ef0d2cc32fa8e7898d68afd3",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-28T19:54:43Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/255",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/255"
@@ -437,7 +437,7 @@
       "baseSha": "c0f28702d0ee167fd67fc144bf4e9f8fa42c2210",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-28T19:54:46Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/256",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/256"
@@ -453,7 +453,7 @@
       "baseSha": "2a0510659fc18386cec6daffd09e288c7034f44c",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-27T17:31:31Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/257",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/257"
@@ -466,10 +466,10 @@
       "headBranch": "codex/solidworks-measured-width-depth",
       "headSha": "b5e1299c767706458e011e0250c677d415e6e2e3",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-23T11:56:55Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/258",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/258"
@@ -485,7 +485,7 @@
       "baseSha": "7506894a501b894ade401f22b63d51695b308ae7",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-23T12:50:23Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/259",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/259"
@@ -517,7 +517,7 @@
       "baseSha": "4a67a9a8d2b6221bfc6c39a013ead2e5c77eabb2",
       "state": "open",
       "isDraft": true,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-11-28T19:54:59Z",
       "IntegrationHistoryEvidence": "re/OfflinePartCorpusReplay/DeliveryHistory.json#/records/261",
       "ConflictHistoryEvidence": "re/MergedDecoderReplay20261204/PlanningConflictHistory.json#/records/261"
@@ -2876,98 +2876,98 @@
       "number": 589,
       "title": "fix(deps): bump astral-sh/setup-uv from 10.4.0 to 10.4.2",
       "url": "https://github.com/TryUniCAD/Kit/pull/589",
-      "author": "dependabot[bot]",
+      "author": "app/dependabot",
       "headBranch": "dependabot/github_actions/astral-sh/setup-uv-10.4.2",
       "headSha": "6c8cb66064ef71bb1234e983127d9338d673bec4",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T20:06:47Z"
     },
     {
       "number": 590,
       "title": "fix(deps): bump github/codeql-action/upload-sarif from faaa5d804fc648d0fdb28822a8e36cf7d0a6132c to ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
       "url": "https://github.com/TryUniCAD/Kit/pull/590",
-      "author": "dependabot[bot]",
+      "author": "app/dependabot",
       "headBranch": "dependabot/github_actions/github/codeql-action/upload-sarif-ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd",
       "headSha": "b4a11a923dbb68450b942702c8d7270cfb20913e",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-30T00:19:51Z"
     },
     {
       "number": 591,
       "title": "fix(deps-dev): bump checkov from 3.4.11 to 3.4.14",
       "url": "https://github.com/TryUniCAD/Kit/pull/591",
-      "author": "dependabot[bot]",
+      "author": "app/dependabot",
       "headBranch": "dependabot/uv/checkov-3.4.14",
       "headSha": "8483bca3e2123de4c8ac23066f9922b850903b71",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-14T08:35:50Z"
     },
     {
       "number": 592,
       "title": "fix(deps-dev): bump cyclonedx-bom from 9.0.0 to 9.0.2",
       "url": "https://github.com/TryUniCAD/Kit/pull/592",
-      "author": "dependabot[bot]",
+      "author": "app/dependabot",
       "headBranch": "dependabot/uv/cyclonedx-bom-9.0.2",
       "headSha": "69c2117f47c79162a41ad85c7ca570c292733329",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-14T08:35:57Z"
     },
     {
       "number": 593,
       "title": "fix(deps-dev): bump black from 26.10.1 to 26.12.0",
       "url": "https://github.com/TryUniCAD/Kit/pull/593",
-      "author": "dependabot[bot]",
+      "author": "app/dependabot",
       "headBranch": "dependabot/uv/black-26.12.0",
       "headSha": "d757c805327e75e46919d9864e9d9f9103d30863",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-14T08:36:01Z"
     },
     {
       "number": 594,
       "title": "fix(deps-dev): bump types-pywin32 from 312.0.0.20261122 to 312.0.0.20261202",
       "url": "https://github.com/TryUniCAD/Kit/pull/594",
-      "author": "dependabot[bot]",
+      "author": "app/dependabot",
       "headBranch": "dependabot/uv/types-pywin32-312.0.0.20261202",
       "headSha": "79b80abfecf0bdb4a8665968c7c079089c03820e",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-14T08:36:06Z"
     },
     {
       "number": 595,
       "title": "fix(deps-dev): bump semgrep from 1.187.0 to 1.188.0",
       "url": "https://github.com/TryUniCAD/Kit/pull/595",
-      "author": "dependabot[bot]",
+      "author": "app/dependabot",
       "headBranch": "dependabot/uv/semgrep-1.188.0",
       "headSha": "5f44af560027c8a755e842182633a9989d804dd7",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-14T08:36:19Z"
     },
     {
@@ -2976,13 +2976,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/600",
       "author": "Stephen316",
       "headBranch": "t3/research-stack-union",
-      "headSha": "a75b7ea1ae85f8a6183de76ef741c27bd13a9be8",
+      "headSha": "0dadeb4b9005624135a58c812156058216cfa10b",
       "baseBranch": "codex/research-stack-part-7",
-      "baseSha": "d7d3f018a16af5984c1e0bce805d55039777555d",
+      "baseSha": "5654fa1ac9d485e9d7c66b3c1e77c9d61b8d1b36",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-30T16:14:40Z"
+      "observedOn": "2027-01-01",
+      "updatedAt": "2026-12-30T22:06:47Z"
     },
     {
       "number": 611,
@@ -3028,7 +3028,7 @@
       "baseSha": "4bef36103ab99eb51152bb0e9b0b76ce1d10a8c0",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:12:21Z"
     },
     {
@@ -3051,13 +3051,15 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/751",
       "author": "Stephen316",
       "headBranch": "codex/sketch-radius-scalars",
-      "headSha": "9e71c5ed3091510cc20e28070130cc6166115f5d",
+      "headSha": "ea7a8acb5598c6560cf24ff6786248b7dccf2129",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
-      "state": "open",
+      "baseSha": "8465dc35b14f776518539458c4622b982f390bde",
+      "state": "merged",
       "isDraft": false,
-      "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-30T17:07:02Z"
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T12:29:59Z",
+      "mergedAt": "2027-01-01T12:29:57Z",
+      "mergeCommit": "bd86070e69b99ba3a96273bfeb33789a68f9f262"
     },
     {
       "number": 752,
@@ -3144,21 +3146,21 @@
       "baseSha": "9116418e7334533f5946b4cf9306bfa4355125ae",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-24T23:26:28Z"
     },
     {
       "number": 758,
       "title": "ci: scope PR CodeQL blocking to changed files for large PRs",
       "url": "https://github.com/TryUniCAD/Kit/pull/758",
-      "author": "usehoplite[bot]",
+      "author": "app/usehoplite",
       "headBranch": "hoplite/codeql-large-pr-workflow-pr-964bebe3",
       "headSha": "479c2ece34aa159556e32ff1deeae95c8df410b3",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-23T16:26:50Z"
     },
     {
@@ -3996,10 +3998,10 @@
       "headBranch": "codex/csharp-codeql-bundle",
       "headSha": "9275b36b95520a0dcafd77f5120a70aad194b44e",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-24T22:00:20Z"
     },
     {
@@ -4013,7 +4015,7 @@
       "baseSha": "defb372479db32dc6fae00e142dbf8ab4221fb6b",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T19:18:25Z"
     },
     {
@@ -4059,7 +4061,7 @@
       "baseSha": "1669ff8c1f3792775b4299c65a6d47816296b641",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-25T19:15:25Z"
     },
     {
@@ -4137,7 +4139,7 @@
       "baseSha": "fe1cb1ba523e7a43b17c98e96d456417a868092b",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-25T13:18:24Z"
     },
     {
@@ -4151,7 +4153,7 @@
       "baseSha": "9116418e7334533f5946b4cf9306bfa4355125ae",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-24T23:12:51Z"
     },
     {
@@ -4165,7 +4167,7 @@
       "baseSha": "a34efd2f3c3fbe367981bea10e8275112dc6840b",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-24T22:47:07Z"
     },
     {
@@ -4179,7 +4181,7 @@
       "baseSha": "c327a5fb77278acce49a65f5333fbcac47254872",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-24T22:39:41Z"
     },
     {
@@ -4193,7 +4195,7 @@
       "baseSha": "8028f9d7cea594186b51481c660149a7cd7c1ec9",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:46:35Z"
     },
     {
@@ -4204,11 +4206,11 @@
       "headBranch": "codex/owner-evidence-part-1",
       "headSha": "8028f9d7cea594186b51481c660149a7cd7c1ec9",
       "baseBranch": "t3/research-stack-union",
-      "baseSha": "a75b7ea1ae85f8a6183de76ef741c27bd13a9be8",
+      "baseSha": "0dadeb4b9005624135a58c812156058216cfa10b",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-28T18:40:26Z"
+      "observedOn": "2027-01-01",
+      "updatedAt": "2026-12-30T22:11:29Z"
     },
     {
       "number": 772,
@@ -4216,13 +4218,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/772",
       "author": "Stephen316",
       "headBranch": "codex/research-stack-part-7",
-      "headSha": "d7d3f018a16af5984c1e0bce805d55039777555d",
+      "headSha": "5654fa1ac9d485e9d7c66b3c1e77c9d61b8d1b36",
       "baseBranch": "codex/research-stack-part-6",
-      "baseSha": "2a6a5723109ef41c12c2f1ba0a1ab3f919ecee95",
+      "baseSha": "b44220c95205fd6315e828eb8823b00f88e8b209",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-28T18:16:00Z"
+      "observedOn": "2027-01-01",
+      "updatedAt": "2026-12-30T22:06:43Z"
     },
     {
       "number": 771,
@@ -4230,13 +4232,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/771",
       "author": "Stephen316",
       "headBranch": "codex/research-stack-part-6",
-      "headSha": "2a6a5723109ef41c12c2f1ba0a1ab3f919ecee95",
+      "headSha": "b44220c95205fd6315e828eb8823b00f88e8b209",
       "baseBranch": "codex/research-stack-part-5",
-      "baseSha": "469c2b9e2e7820c549db8b37c947e865a30f4c9d",
+      "baseSha": "37322180d173bb31c1bdbfd4039cd5a7590352d8",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-28T18:13:07Z"
+      "observedOn": "2027-01-01",
+      "updatedAt": "2026-12-30T21:57:24Z"
     },
     {
       "number": 770,
@@ -4244,13 +4246,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/770",
       "author": "Stephen316",
       "headBranch": "codex/research-stack-part-5",
-      "headSha": "469c2b9e2e7820c549db8b37c947e865a30f4c9d",
+      "headSha": "37322180d173bb31c1bdbfd4039cd5a7590352d8",
       "baseBranch": "codex/research-stack-part-4",
-      "baseSha": "e00e6279308001bccb884338c92a1f256ddb64a9",
+      "baseSha": "9d84432b1dc4ba40cf8028ac83694be703d0904f",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-28T18:13:57Z"
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T12:45:46Z"
     },
     {
       "number": 769,
@@ -4258,13 +4260,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/769",
       "author": "Stephen316",
       "headBranch": "codex/research-stack-part-4",
-      "headSha": "e00e6279308001bccb884338c92a1f256ddb64a9",
+      "headSha": "9d84432b1dc4ba40cf8028ac83694be703d0904f",
       "baseBranch": "codex/research-stack-part-3",
-      "baseSha": "fff4f6fdf09f9a8490d36285b1181fb7c845a532",
+      "baseSha": "5d4c93d0d0ba25c87b72c817689fc859eaf5551f",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-28T18:28:46Z"
+      "observedOn": "2027-01-01",
+      "updatedAt": "2026-12-30T20:52:51Z"
     },
     {
       "number": 768,
@@ -4272,13 +4274,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/768",
       "author": "Stephen316",
       "headBranch": "codex/research-stack-part-3",
-      "headSha": "fff4f6fdf09f9a8490d36285b1181fb7c845a532",
+      "headSha": "5d4c93d0d0ba25c87b72c817689fc859eaf5551f",
       "baseBranch": "codex/research-stack-part-2",
-      "baseSha": "e713309b560c1dc2fe5b79956c636d4c3f80a1c3",
+      "baseSha": "c176412d94cb748ac7bfad1ab6fc830fb00cfd3e",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-28T18:18:28Z"
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T12:15:39Z"
     },
     {
       "number": 767,
@@ -4286,13 +4288,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/767",
       "author": "Stephen316",
       "headBranch": "codex/research-stack-part-2",
-      "headSha": "e713309b560c1dc2fe5b79956c636d4c3f80a1c3",
+      "headSha": "c176412d94cb748ac7bfad1ab6fc830fb00cfd3e",
       "baseBranch": "codex/research-stack-part-1",
-      "baseSha": "61cc8ed35dc28164eed28631b53574872dea4fe2",
+      "baseSha": "7b9ebfa1d3f4eca48072d20206d7e0e939b2e0b3",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-30T16:49:02Z"
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T12:15:37Z"
     },
     {
       "number": 766,
@@ -4300,13 +4302,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/766",
       "author": "Stephen316",
       "headBranch": "codex/research-stack-part-1",
-      "headSha": "61cc8ed35dc28164eed28631b53574872dea4fe2",
+      "headSha": "7b9ebfa1d3f4eca48072d20206d7e0e939b2e0b3",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-30T18:57:59Z",
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T12:33:30Z",
       "observedAt": "2026-12-30T19:53:09Z"
     },
     {
@@ -4329,14 +4331,14 @@
       "number": 939,
       "title": "fix(deps): bump actions/create-github-app-token from 3.4.0 to 3.5.0",
       "url": "https://github.com/TryUniCAD/Kit/pull/939",
-      "author": "dependabot[bot]",
+      "author": "app/dependabot",
       "headBranch": "dependabot/github_actions/actions/create-github-app-token-3.5.0",
       "headSha": "ccbf9711836fd12ca2ae9f579a659aac6e88cb8b",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T08:38:18Z"
     },
     {
@@ -4350,7 +4352,7 @@
       "baseSha": "8eb2f6f570f2d4e1f110e7934f1e53064da46352",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:55:49Z"
     },
     {
@@ -4364,7 +4366,7 @@
       "baseSha": "f2c3b0d9e475708c587bb934beef747de826e1f1",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:49:35Z"
     },
     {
@@ -4378,7 +4380,7 @@
       "baseSha": "ae5ed29155f879b13e09c51026511b118b2feb0c",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:46:30Z"
     },
     {
@@ -4392,7 +4394,7 @@
       "baseSha": "00816b0abd30d019f91e37f4c725477cef30dbdb",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:45:41Z"
     },
     {
@@ -4406,7 +4408,7 @@
       "baseSha": "92123bdbfd2f5744a29090f3e68fe15621d65d4c",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:45:22Z"
     },
     {
@@ -4420,7 +4422,7 @@
       "baseSha": "d4aa68e89b07145b31d9638ffe3936f0033c71a2",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:35:22Z"
     },
     {
@@ -4434,7 +4436,7 @@
       "baseSha": "e4ce17df8e1f69aabb9f5df92f9f9ab701a27adb",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:40:49Z"
     },
     {
@@ -4448,7 +4450,7 @@
       "baseSha": "b24012347a3529a49112407c070a1ec781f03ed1",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:31:40Z"
     },
     {
@@ -4462,7 +4464,7 @@
       "baseSha": "189f07445602311ef02e8bb4670e4f6ffe60c6b9",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:21:56Z"
     },
     {
@@ -4476,7 +4478,7 @@
       "baseSha": "92123bdbfd2f5744a29090f3e68fe15621d65d4c",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T00:02:35Z"
     },
     {
@@ -4490,7 +4492,7 @@
       "baseSha": "62429b9c48fdfe465f2f2fb8f9e0685bfc26a7ef",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:40:37Z"
     },
     {
@@ -4504,7 +4506,7 @@
       "baseSha": "2d8f38c4ef6a4e22edb85ff9acdae31b15b81803",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:19:41Z"
     },
     {
@@ -4518,7 +4520,7 @@
       "baseSha": "52e1a96fa0303839d5091f2e620d918b2c5051a2",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:02:14Z"
     },
     {
@@ -4532,7 +4534,7 @@
       "baseSha": "060f4267881e93eeb00d3b76475b3e3778ffea18",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:55:44Z"
     },
     {
@@ -4546,7 +4548,7 @@
       "baseSha": "2d8f38c4ef6a4e22edb85ff9acdae31b15b81803",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:53:38Z"
     },
     {
@@ -4560,7 +4562,7 @@
       "baseSha": "189f07445602311ef02e8bb4670e4f6ffe60c6b9",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:49:22Z"
     },
     {
@@ -4574,7 +4576,7 @@
       "baseSha": "f220524745e28dd5d416f2d4140b6b70c34d6876",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:48:27Z"
     },
     {
@@ -4588,7 +4590,7 @@
       "baseSha": "f0268a3267649198e7e4d72cdefe373d1692703e",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:32:18Z"
     },
     {
@@ -4602,7 +4604,7 @@
       "baseSha": "d3df041e0ffc261e082d5a3daaa1ace0bc43be4a",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:02:14Z"
     },
     {
@@ -4616,7 +4618,7 @@
       "baseSha": "f5fc12a0b561604aef9056f6319a16c8e4577e80",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:01:45Z"
     },
     {
@@ -4630,7 +4632,7 @@
       "baseSha": "4f84cea94dfda383ac2822c05656e090a0e67770",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T00:02:28Z"
     },
     {
@@ -4644,7 +4646,7 @@
       "baseSha": "b830eafd0f0da17a159be960cf49865938a04ac7",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:33:57Z"
     },
     {
@@ -4658,7 +4660,7 @@
       "baseSha": "14d3d68a98d116119c083a667dc844d2ac8310dd",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:32:44Z"
     },
     {
@@ -4672,7 +4674,7 @@
       "baseSha": "eb30b16a18ee2f4015998c5ffda5cdda92178c28",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:01:11Z"
     },
     {
@@ -4686,7 +4688,7 @@
       "baseSha": "d13ae377de2918adc7338aabfb24d587f7fbec4c",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:25:19Z"
     },
     {
@@ -4700,7 +4702,7 @@
       "baseSha": "975b70400b8e4f1e89933948305bb32cdac925c4",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:25:06Z"
     },
     {
@@ -4714,7 +4716,7 @@
       "baseSha": "3ef80172dd0efc5913025ee4cb7d3cec9aa92c23",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:58:11Z"
     },
     {
@@ -4728,7 +4730,7 @@
       "baseSha": "14d3d68a98d116119c083a667dc844d2ac8310dd",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:57:26Z"
     },
     {
@@ -4742,7 +4744,7 @@
       "baseSha": "74a0559fe8f8aad11126822c93d4fa8f27b0b695",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:19:29Z"
     },
     {
@@ -4756,7 +4758,7 @@
       "baseSha": "777d8b10b823879bee409d79693369d2cd846a26",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:16:21Z"
     },
     {
@@ -4770,7 +4772,7 @@
       "baseSha": "a04fe63442fa23d9b8e208410d603843e103b668",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:15:29Z"
     },
     {
@@ -4784,7 +4786,7 @@
       "baseSha": "975b70400b8e4f1e89933948305bb32cdac925c4",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:15:29Z"
     },
     {
@@ -4798,7 +4800,7 @@
       "baseSha": "74a0559fe8f8aad11126822c93d4fa8f27b0b695",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:29:27Z"
     },
     {
@@ -4812,7 +4814,7 @@
       "baseSha": "777d8b10b823879bee409d79693369d2cd846a26",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:07:24Z"
     },
     {
@@ -4826,7 +4828,7 @@
       "baseSha": "7717353afacccdb1309858a88dbf74be6039a06a",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:30:37Z"
     },
     {
@@ -4840,7 +4842,7 @@
       "baseSha": "777d8b10b823879bee409d79693369d2cd846a26",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:05:05Z"
     },
     {
@@ -4851,10 +4853,10 @@
       "headBranch": "codex/automation-evidence-dashboard",
       "headSha": "d17b91e6c2341f9f336553fec42dd9bb6b4da6d6",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:35:49Z"
     },
     {
@@ -4868,7 +4870,7 @@
       "baseSha": "b5fe06db00423cb4d33ddbc4cc5c73a5dfb0ffe8",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T23:59:35Z"
     },
     {
@@ -4882,7 +4884,7 @@
       "baseSha": "c19fe8c2a0f94087ef9fbbcd368b72da5ca4c376",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:54:58Z"
     },
     {
@@ -4896,7 +4898,7 @@
       "baseSha": "700d4e08e75bfbc3d5adfcbf6a45d5a514eb7f0d",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:53:33Z"
     },
     {
@@ -4910,7 +4912,7 @@
       "baseSha": "281deb8a7d20187726b0f9c730c5fb96a72d5c5f",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:52:47Z"
     },
     {
@@ -4924,7 +4926,7 @@
       "baseSha": "1ed9ba89ca0e4d3121c3cd9236cfd04c46db6916",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:52:04Z"
     },
     {
@@ -4938,7 +4940,7 @@
       "baseSha": "d86287316d87886526375d87e1651201896cea26",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:51:54Z"
     },
     {
@@ -4952,7 +4954,7 @@
       "baseSha": "7524f0b348b4da5f7b2eb076c7a9c344d1474433",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:21:09Z"
     },
     {
@@ -4982,7 +4984,7 @@
       "baseSha": "f351e912130c885b23a4778a2c66abc5ed8dbf75",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:15:48Z"
     },
     {
@@ -4996,7 +4998,7 @@
       "baseSha": "cc8aa52d71f6bdafa3e8450bda0e2c541a9bde9b",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:53:34Z"
     },
     {
@@ -5010,7 +5012,7 @@
       "baseSha": "331c324526e9c176a05febbe0ce71699c3a42bb9",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:12:49Z"
     },
     {
@@ -5024,7 +5026,7 @@
       "baseSha": "6cc01170e2c6103147560030afe578bdaf3df620",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:51:43Z"
     },
     {
@@ -5038,7 +5040,7 @@
       "baseSha": "8e537aec296f2958c6b52021b47d99dafc8d3467",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:51:17Z"
     },
     {
@@ -5052,7 +5054,7 @@
       "baseSha": "8e537aec296f2958c6b52021b47d99dafc8d3467",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:51:28Z"
     },
     {
@@ -5066,7 +5068,7 @@
       "baseSha": "20d13d3d34c0e9ff52e029c698ea8b40f0751d39",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:50:26Z"
     },
     {
@@ -5080,7 +5082,7 @@
       "baseSha": "7f93842bbceb2fd0e18c93b87a0cc5a806f40c02",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:53:00Z"
     },
     {
@@ -5094,7 +5096,7 @@
       "baseSha": "96745f81cd7c19fd12471041e0b786156d6b70df",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T20:59:20Z"
     },
     {
@@ -5108,7 +5110,7 @@
       "baseSha": "8e537aec296f2958c6b52021b47d99dafc8d3467",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:50:39Z"
     },
     {
@@ -5122,7 +5124,7 @@
       "baseSha": "be13f3fe2831e43771590e36ab411cdb8c97fcfd",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:50:42Z"
     },
     {
@@ -5136,7 +5138,7 @@
       "baseSha": "b4595f3067ecd423f1c32d00296ea40132b69fcd",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:49:38Z"
     },
     {
@@ -5150,7 +5152,7 @@
       "baseSha": "d320f3de5c1e4930dc0d5e94e8aa2fa2f8784401",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:43:38Z"
     },
     {
@@ -5164,7 +5166,7 @@
       "baseSha": "d320f3de5c1e4930dc0d5e94e8aa2fa2f8784401",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:43:38Z"
     },
     {
@@ -5178,7 +5180,7 @@
       "baseSha": "2f78139c2f43082ed40733f12cf788380f63d92f",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T20:16:33Z"
     },
     {
@@ -5192,7 +5194,7 @@
       "baseSha": "77227a624ca170f2ce4df3a374ff6c210f31a1b9",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T20:12:38Z"
     },
     {
@@ -5206,7 +5208,7 @@
       "baseSha": "64cb6f927d79ad636a864ae876aa0e6611f1ebc0",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:52:24Z"
     },
     {
@@ -5220,7 +5222,7 @@
       "baseSha": "64cb6f927d79ad636a864ae876aa0e6611f1ebc0",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:53:10Z"
     },
     {
@@ -5234,7 +5236,7 @@
       "baseSha": "d320f3de5c1e4930dc0d5e94e8aa2fa2f8784401",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:23:08Z"
     },
     {
@@ -5248,7 +5250,7 @@
       "baseSha": "41cdc85753ba72c582ffe1b2fb07722df9e4bb99",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T20:08:33Z"
     },
     {
@@ -5262,7 +5264,7 @@
       "baseSha": "d320f3de5c1e4930dc0d5e94e8aa2fa2f8784401",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:23:07Z"
     },
     {
@@ -5276,7 +5278,7 @@
       "baseSha": "6d0fd3902621b858750d6b4e8824669661d221f4",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T19:35:51Z"
     },
     {
@@ -5290,7 +5292,7 @@
       "baseSha": "cc1c42b7e5f8dfdc4c9215cef47a8f19accb8eda",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:32:32Z"
     },
     {
@@ -5304,7 +5306,7 @@
       "baseSha": "3264fa53ed0d13462aa78a1ed587e57c0749ea8a",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T20:10:35Z"
     },
     {
@@ -5318,7 +5320,7 @@
       "baseSha": "72b15bb69bd5dfce3eaa943bf23b934ae1547a11",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T19:28:59Z"
     },
     {
@@ -5332,7 +5334,7 @@
       "baseSha": "d320f3de5c1e4930dc0d5e94e8aa2fa2f8784401",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:43:37Z"
     },
     {
@@ -5346,7 +5348,7 @@
       "baseSha": "d320f3de5c1e4930dc0d5e94e8aa2fa2f8784401",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:23:06Z"
     },
     {
@@ -5360,7 +5362,7 @@
       "baseSha": "d320f3de5c1e4930dc0d5e94e8aa2fa2f8784401",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:32:30Z"
     },
     {
@@ -5497,13 +5499,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/811",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-part-writer",
-      "headSha": "802b12ccb71686b3f21ba52d5d648430908b0b5c",
+      "headSha": "4ed2aaa5ada22dc07be8ffdf12e3cf57d1cec428",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-28T18:09:10Z"
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T12:43:00Z"
     },
     {
       "number": 804,
@@ -5516,7 +5518,7 @@
       "baseSha": "f57bdf613482ed67b3f37870a7043a74ba3d42c2",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:10:19Z"
     },
     {
@@ -5530,7 +5532,7 @@
       "baseSha": "35f6235239b8fca1014395b41af710b87e75075f",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:10:19Z"
     },
     {
@@ -5541,10 +5543,10 @@
       "headBranch": "codex/partial-structure-reader",
       "headSha": "35f6235239b8fca1014395b41af710b87e75075f",
       "baseBranch": "codex/reader-stop-fixes",
-      "baseSha": "94f63e55750d71e487e238e3c9696560620ed1d4",
+      "baseSha": "1baf9012d6a325ea5cba3dbe1acece9cf6224ef7",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T22:00:55Z"
     },
     {
@@ -5558,7 +5560,7 @@
       "baseSha": "e4ce17df8e1f69aabb9f5df92f9f9ab701a27adb",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-27T21:24:47Z"
     },
     {
@@ -5572,7 +5574,7 @@
       "baseSha": "efbe1a8afdb6a9d388f4661913ef1013176bc42e",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T20:50:59Z"
     },
     {
@@ -5581,13 +5583,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/787",
       "author": "Stephen316",
       "headBranch": "codex/reader-stop-fixes",
-      "headSha": "94f63e55750d71e487e238e3c9696560620ed1d4",
-      "baseBranch": "codex/sketch-radius-scalars",
-      "baseSha": "9e71c5ed3091510cc20e28070130cc6166115f5d",
+      "headSha": "1baf9012d6a325ea5cba3dbe1acece9cf6224ef7",
+      "baseBranch": "main",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
-      "updatedAt": "2026-12-27T21:56:38Z"
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T12:50:51Z"
     },
     {
       "number": 940,
@@ -5613,10 +5615,10 @@
       "headBranch": "codex/solidworks-edit-proof-01a2bd93",
       "headSha": "986bc823e655b463aeae48862f806f7ec3b26d2d",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:12:18Z"
     },
     {
@@ -5630,7 +5632,7 @@
       "baseSha": "170e4e85de46aeaf8110538405baa05b743e9b09",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T20:33:03Z"
     },
     {
@@ -5675,10 +5677,10 @@
       "headBranch": "refactor/share-body-face-validation",
       "headSha": "423831b2e911705cee33000a9781329602a1985e",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-29T23:09:47Z"
     },
     {
@@ -5727,7 +5729,7 @@
       "baseSha": "c0f8cb00d997dadf2cd0ae85cb42673a3191c55b",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T19:59:40Z"
     },
     {
@@ -5758,7 +5760,7 @@
       "baseSha": "170e4e85de46aeaf8110538405baa05b743e9b09",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T19:49:37Z"
     },
     {
@@ -5772,7 +5774,7 @@
       "baseSha": "0e2619a3566a34415fcc8c9bfc8499fed3aa558e",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T19:15:18Z"
     },
     {
@@ -5786,7 +5788,7 @@
       "baseSha": "12e4d98f4e2602bc1ac46db90becf88f17b1162e",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T19:07:01Z"
     },
     {
@@ -5800,7 +5802,7 @@
       "baseSha": "257e7b1d188ad31c2f9d75268955257096a4cb85",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T19:06:47Z"
     },
     {
@@ -5814,7 +5816,7 @@
       "baseSha": "9d5e68fd35f44be9601df81074701182c354c845",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:41:09Z"
     },
     {
@@ -5828,7 +5830,7 @@
       "baseSha": "b830eafd0f0da17a159be960cf49865938a04ac7",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T18:19:18Z"
     },
     {
@@ -6008,10 +6010,10 @@
       "headBranch": "codex/verify-stock-packing",
       "headSha": "c8103ccd7409914640982bef07a99a2f2889fe8a",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-30T16:06:39Z"
     },
     {
@@ -6025,7 +6027,7 @@
       "baseSha": "fb457eba80f83326efc180765bf6bb8187d2e4ae",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-29T22:50:23Z"
     },
     {
@@ -6039,7 +6041,7 @@
       "baseSha": "9d5e68fd35f44be9601df81074701182c354c845",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-29T22:27:26Z"
     },
     {
@@ -6050,10 +6052,10 @@
       "headBranch": "t3/bind-inherited-environment",
       "headSha": "017bcf27f52e27ce8d735923790a77427d544ecd",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-29T22:26:47Z"
     },
     {
@@ -6067,7 +6069,7 @@
       "baseSha": "fb457eba80f83326efc180765bf6bb8187d2e4ae",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-29T22:00:08Z"
     },
     {
@@ -6078,10 +6080,10 @@
       "headBranch": "chore/compress-planner-snapshot-main",
       "headSha": "60181c0c629f6b2d729adbee71728043575b46ee",
       "baseBranch": "main",
-      "baseSha": "207bb542e8fe79c9f66c5ed56ad8907f68bf7a31",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T21:11:37Z"
     },
     {
@@ -6095,7 +6097,7 @@
       "baseSha": "10c6b5d3598ede54f3dc986b4099c561a8c1c8bd",
       "state": "open",
       "isDraft": false,
-      "observedOn": "2026-12-30",
+      "observedOn": "2027-01-01",
       "updatedAt": "2026-12-28T21:09:39Z"
     },
     {
@@ -6131,23 +6133,107 @@
       "observedAt": "2026-12-30T20:42:46Z",
       "mergedAt": "2026-12-30T20:29:32Z",
       "mergeCommit": "e862a22a00e3ad46b13ddb8ce0d442c33937195e"
+    },
+    {
+      "number": 971,
+      "title": "feat(research): verify paired cut support and seal separate Windows Fusion evidence",
+      "url": "https://github.com/TryUniCAD/Kit/pull/971",
+      "author": "jdharcourt",
+      "headBranch": "feat/b02-paired-evidence-20261230-7b58bd94",
+      "headSha": "50571c79d5faf28e6f16b3c541a593850afd10cc",
+      "baseBranch": "main",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2026-12-30T20:51:41Z"
+    },
+    {
+      "number": 972,
+      "title": "Feat - Qualify composed designs and replay affected CAD cases",
+      "url": "https://github.com/TryUniCAD/Kit/pull/972",
+      "author": "Stephen316",
+      "headBranch": "codex/kit-selective-qualification",
+      "headSha": "6b53478e841b340b65532c55cb22b48291985c21",
+      "baseBranch": "codex/supervisor-wake-retry",
+      "baseSha": "e4ce17df8e1f69aabb9f5df92f9f9ab701a27adb",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2026-12-30T20:52:13Z"
+    },
+    {
+      "number": 974,
+      "title": "Fix - Report supervisor state and check the full gap cycle",
+      "url": "https://github.com/TryUniCAD/Kit/pull/974",
+      "author": "Stephen316",
+      "headBranch": "codex/report-unattended-cycle",
+      "headSha": "651dfa35eb8cee52459b4598411c02a099cd0f6c",
+      "baseBranch": "codex/supervisor-wake-retry",
+      "baseSha": "e4ce17df8e1f69aabb9f5df92f9f9ab701a27adb",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2026-12-31T01:27:11Z"
+    },
+    {
+      "number": 975,
+      "title": "feat(solidworks): write six more part features from the reader field definitions",
+      "url": "https://github.com/TryUniCAD/Kit/pull/975",
+      "author": "Stephen316",
+      "headBranch": "codex/solidworks-part-writer-2",
+      "headSha": "12e44a756cf8d19bc913e1d5d1ef3b6eca33d4eb",
+      "baseBranch": "codex/solidworks-part-writer",
+      "baseSha": "4ed2aaa5ada22dc07be8ffdf12e3cf57d1cec428",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2026-12-31T00:18:50Z"
+    },
+    {
+      "number": 976,
+      "title": "feat(convert): round trip every generated solidworks part family through kit json",
+      "url": "https://github.com/TryUniCAD/Kit/pull/976",
+      "author": "Stephen316",
+      "headBranch": "codex/prove-parametric-conversion",
+      "headSha": "a681d4a51f74c8e8803c706f35565389f0a25be6",
+      "baseBranch": "codex/solidworks-part-writer-2",
+      "baseSha": "12e44a756cf8d19bc913e1d5d1ef3b6eca33d4eb",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2026-12-31T12:50:01Z"
+    },
+    {
+      "number": 978,
+      "title": "Fix - Deliver offline sketch checks with their required helpers",
+      "url": "https://github.com/TryUniCAD/Kit/pull/978",
+      "author": "Stephen316",
+      "headBranch": "codex/sketch-evidence-766",
+      "headSha": "4a6d9dc5fdaafd29f1abcf6bfc28c1833cba29c4",
+      "baseBranch": "main",
+      "baseSha": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T12:29:35Z"
     }
   ],
-  "ObservedAt": "2026-12-30T19:27:43Z",
+  "ObservedAt": "2027-01-01T12:57:37Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
-    593, 594, 595, 600, 749, 751, 757, 758, 762, 763, 766, 767, 768, 769, 770,
-    771, 772, 773, 774, 775, 776, 778, 779, 785, 787, 789, 795, 797, 802, 804,
-    811, 865, 867, 868, 869, 870, 871, 872, 873, 874, 875, 876, 877, 878, 879,
-    880, 881, 882, 883, 884, 885, 886, 887, 888, 889, 890, 891, 892, 893, 895,
-    896, 897, 898, 899, 900, 901, 902, 903, 904, 905, 906, 907, 908, 909, 910,
-    911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925,
-    926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941,
-    942, 944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966,
-    967
+    593, 594, 595, 600, 749, 757, 758, 762, 763, 766, 767, 768, 769, 770, 771,
+    772, 773, 774, 775, 776, 778, 779, 785, 787, 789, 795, 797, 802, 804, 811,
+    865, 867, 868, 869, 870, 871, 872, 873, 874, 875, 876, 877, 878, 879, 880,
+    881, 882, 883, 884, 885, 886, 887, 888, 889, 890, 891, 892, 893, 895, 896,
+    897, 898, 899, 900, 901, 902, 903, 904, 905, 906, 907, 908, 909, 910, 911,
+    912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926,
+    927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
+    944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
+    971, 972, 974, 975, 976, 978
   ],
-  "CurrentMainRevision": "e862a22a00e3ad46b13ddb8ce0d442c33937195e",
-  "IntegrationBase": "e862a22a00e3ad46b13ddb8ce0d442c33937195e",
-  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/e862a22a00e3ad46b13ddb8ce0d442c33937195e/Documentation/Planning/PullRequests.json"
+  "CurrentMainRevision": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
+  "IntegrationBase": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
+  "PreviousSnapshot": "https://github.com/TryUniCAD/Kit/blob/7ad6fc3c6858351ead4d1def1c9dd6be2e947885/Documentation/Planning/PullRequests.json"
 }

@@ -98,7 +98,6 @@
     595,
     600,
     749,
-    751,
     757,
     758,
     762,
@@ -213,9 +212,41 @@
     966,
     964,
     962,
-    961
+    961,
+    971,
+    972,
+    974,
+    975,
+    976,
+    978
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-MeasuredPartSdk",
+      "Boundary": "Offline SDK transport of measured line-loop parts only. No native or catalogue claim.",
+      "Stages": {
+        "write": {
+          "Status": "unverified"
+        },
+        "native": {
+          "Status": "unverified"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-MeasuredPartSdk",
+      "Boundary": "Offline SDK transport of measured line-loop parts only. No native or catalogue claim.",
+      "Stages": {
+        "write": {
+          "Status": "unverified"
+        },
+        "native": {
+          "Status": "unverified"
+        }
+      }
+    },
     {
       "ScopeId": "fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8",
       "TaskId": "B08-FusionActMirror",

@@ -8,6 +8,9 @@ from convert.adapters.base.ContractTypes import (
 )
 from convert.adapters.base.ReadOptions import ReadOptions
 from convert.adapters.base.WriteOptions import WriteOptions
+from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
+    KPartMeasureOpt,
+)
 from convert.api.ApiContext import KConvertEngine
 from convert.api.ApiValues import BuildWriteVals
 from convert.engine.EngineResult import ConversionResult as ConvertResult
@@ -40,6 +43,15 @@ def ConvertFile(
         validate=True,
         values=BuildWriteVals(WriteValues, AllowCarrier),
     )
+    if KPartMeasureOpt in WriteOpts.values:
+        from convert.api.ConvertMeasured import ConvertMeasured
+        from convert.api.MeasureTarget import MeasureTarget
+
+        Writer = MeasureTarget(TargetData, DestFormat)
+        if Writer is not None:
+            return ConvertMeasured(
+                SourceData, TargetData, SourceFormat, Writer, ReadOpts, WriteOpts
+            )
     return KConvertEngine.convert(
         SourceData,
         TargetData,

@@ -1172,3 +1172,19 @@ At `3b4ffe33e6e7ef702d615deecbc49dfb51eb8fd1`, two [offline runs](../Changes/Fus
 The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=363248333) tracks ten resolved record owners and five historical layouts.
 The strict gate remains unchanged. Native host timeouts prevent new checks of the four edited saves.
 The residual values and general migration rules remain open.
+
+## B08-MeasuredPartSdk
+
+The offline follow-up to [B10-MeasuredPartJson](#b10-measuredpartjson) concerns the public Python `convert` entry point.
+The delivery contact is `fyoz` with OpenAI Codex session `01a2d14d-3b53-71e1-959b-f62637d4a95d` on `codex/sw-interchange-01a2d14d`.
+The base is [7ad6fc3c68](https://github.com/TryUniCAD/Kit/tree/7ad6fc3c6858351ead4d1def1c9dd6be2e947885). The PR is pending.
+The prerequisites are [#940](https://github.com/TryUniCAD/Kit/pull/940), the registered part writer and trusted measurements for each exact output.
+The exit requires archive-free export, reconstruction after source removal, exact measured output and refusal without destination changes through the public SDK.
+The CLI edit evidence in [#941](https://github.com/TryUniCAD/Kit/pull/941) and additional generated families in [#976](https://github.com/TryUniCAD/Kit/pull/976) remain separate.
+
+On 2027-01-01 [project 1](https://github.com/orgs/TryUniCAD/projects/1) returned `INSUFFICIENT_SCOPES` for the project query.
+No remote status, assignee, agent, runner or evidence update succeeded. Live coordination remains blocked pending project access.
+This independent integration uses existing measurements. It reserves no catalogue feature, schedule or native host.
+The [December 28 tracker](https://github.com/TryUniCAD/Kit/blob/a9f7b9fb1968415ed1bb8872f735cc4a94c55079/Progress.json) recorded zero verified SOLIDWORKS scopes out of 585.
+The [January 1 refresh](https://github.com/TryUniCAD/Kit/actions/runs/53107804588) lacked the project credential. Current counts remain unknown.
+Full capture, decode, semantics, writing and native acceptance remain open.
