@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2027-01-01",
-  "MainRevision": "7ad6fc3c6858351ead4d1def1c9dd6be2e947885",
+  "MainRevision": "21dc9c50b83c8713c00c3e1d7131501294839edd",
   "ScopeLinks": [
     {"ScopeId":"sw:family:document:part-document","TaskId":"B08-MeasuredPartSdk","Boundary":"Offline SDK transport of measured line-loop parts only. No native or catalogue claim.","Stages":{"write":{"Status":"unverified"},"native":{"Status":"unverified"}}},
     {"ScopeId":"sw:family:extrude:boss-base-extrude","TaskId":"B08-MeasuredPartSdk","Boundary":"Offline SDK transport of measured line-loop parts only. No native or catalogue claim.","Stages":{"write":{"Status":"unverified"},"native":{"Status":"unverified"}}},
@@ -28,310 +28,28 @@
     {"ScopeId":"sw:family:chamfer:distance-distance-chamfer","TaskId":"PR240","Boundary":"Measured distance-chamfer subset; inspect exact parameter domain","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/240","Revision":""}}},
     {"ScopeId":"sw:family:prismatic:shell","TaskId":"PR255","Boundary":"Saved inward open-shell subset","Stages":{"decode":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/255","Revision":""}}},
     {"ScopeId":"sw:family:pattern:linear-pattern","TaskId":"PR243","Boundary":"Measured local linear pattern subset","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/243","Revision":""}}},
-    {
-      "ScopeId": "sw:family:assembly:subassembly",
-      "TaskId": "PR236",
-      "Boundary": "Receipt-gated nested assembly subset",
-      "Stages": {
-        "write": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/236",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:properties:part-material",
-      "TaskId": "PR260",
-      "Boundary": "Assigned part material read subset",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/260",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:configuration:configuration",
-      "TaskId": "PR200",
-      "Boundary": "Bounded configuration master bridge",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/200",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:configuration:equation",
-      "TaskId": "PR258",
-      "Boundary": "Measured width-to-depth equation only",
-      "Stages": {
-        "write": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/258",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
-      "TaskId": "A11-FusionMeasuredPublication",
-      "Boundary": "Exact offline cuboid publication awaits material-matched native acceptance",
-      "Stages": {
-        "write": {
-          "Status": "blocked",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/406",
-          "Revision": "25bec20ef896111b70ea13861bef469963978cbc"
-        },
-        "native": {
-          "Status": "blocked",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/406#pullrequestreview-6100232596",
-          "Revision": "9d623e913ec3dc2d7d1d2d19cf403836d8b44d8c"
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
-      "TaskId": "PR299",
-      "Boundary": "Saved fixed-corner cuboid subset",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/299",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
-      "TaskId": "PR303",
-      "Boundary": "Saved cuboid writer research; wider qualification remains open",
-      "Stages": {
-        "write": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/303",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.fusion.Parameter",
-      "TaskId": "PR326",
-      "Boundary": "Saved cuboid parameter binding subset",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/326",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.core.Appearance",
-      "TaskId": "PR337",
-      "Boundary": "Distinct Fusion material appearances research",
-      "Stages": {
-        "write": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/337",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
-      "TaskId": "PR339",
-      "Boundary": "Witnessed P03 Fusion Boss replay subset",
-      "Stages": {
-        "native": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/339",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.fusion.RevolveFeature",
-      "TaskId": "PR393",
-      "Boundary": "Unequal two-sided explicit construction-axis capture campaign; strict admission and complete reconstruction remain unresolved",
-      "Stages": {
-        "capture": {
-          "Status": "checking",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/393",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
-      "TaskId": "PR394",
-      "Boundary": "Independent two-sided circular extrusion drafts; 66 drafted strict states remain rejected and complete reconstruction remains open",
-      "Stages": {
-        "capture": {
-          "Status": "checking",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/394",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.fusion.BRepBody",
-      "TaskId": "A11b-GeneratedSnapshot20261126",
-      "Boundary": "One independently generated fixed-corner cuboid snapshot and reciprocal owners only; no complete BRepBody, saved-source writing or native acceptance claim",
-      "Stages": {
-        "write": {
-          "Status": "checking",
-          "Evidence": "Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md",
-          "Revision": "382af3ea57c5fdbe74b8271c9cb6711aa96ec18a"
-        },
-        "native": {
-          "Status": "unverified",
-          "Evidence": "re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.core.Appearance",
-      "TaskId": "A05c-FusionLegacyAppearanceDescriptor20261126",
-      "Boundary": "Untextured GenericSchema legacy definition and instance logical streams only; full schema/package generation, resource and alias semantics, native and held-out acceptance remain open",
-      "Stages": {
-        "decode": {
-          "Status": "checking",
-          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
-          "Revision": "b83d253b1876d027655e79384058ebd5b9a0dda5"
-        },
-        "write": {
-          "Status": "blocked",
-          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
-          "Revision": ""
-        },
-        "native": {
-          "Status": "unverified",
-          "Evidence": "re/Fusion/LegacyBodyAppearance/Task.md",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:extrude:boss-base-extrude",
-      "TaskId": "SwarmSolidworksClosure",
-      "Boundary": "Selected saved-part semantic and generative increments; existing PR ownership and full family qualification remain separate",
-      "Stages": {
-        "semantics": {
-          "Status": "active",
-          "Evidence": "Documentation/Reference/Research/AutomationSteps.md",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
-      "TaskId": "SwarmFusionClosure",
-      "Boundary": "Selected decoded-family reader and source-free writer increments; no blanket extrusion or native qualification claim",
-      "Stages": {
-        "semantics": {
-          "Status": "active",
-          "Evidence": "Documentation/Reference/Research/AutomationSteps.md",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:extrude:boss-base-extrude",
-      "TaskId": "A12-ReverseBlindBoss20261127",
-      "Boundary": "Bounded reversed cold line loop blind boss reader and generative preparation; broader grammar and measured reverse output publication remain unfinished",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
-          "Revision": ""
-        },
-        "write": {
-          "Status": "active",
-          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:extrude:boss-base-extrude",
-      "TaskId": "A12-ColdCliParity20261127",
-      "Boundary": "Exact existing measured cold part SDK/CLI route parity; no new feature family or native acceptance",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
-          "Revision": ""
-        },
-        "write": {
-          "Status": "active",
-          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
-      "TaskId": "A11-GeneratedOffsetSpan20261127",
-      "Boundary": "Only source free XY circular unequal two sided signed offset prototypes; native generated edit and reopen qualification remains unfinished",
-      "Stages": {
-        "write": {
-          "Status": "active",
-          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
-      "TaskId": "A11-CircularStatePromotion20261127",
-      "Boundary": "Only recorded circular typed state preservation and reconstruction candidates; neutral generation remains separate",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
-          "Revision": ""
-        },
-        "write": {
-          "Status": "active",
-          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
-      "TaskId": "A11-DualDraftGeometry20261127",
-      "Boundary": "Only independently drafted circular side analytic geometry and full measured mass proof; this link is not whole extrusion support",
-      "Stages": {
-        "semantics": {
-          "Status": "active",
-          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
-      "TaskId": "A11-DualDraftRead20261127",
-      "Boundary": "Only recorded independent XY circular NewBody two sided drafts with full source gates; inspection only",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
-          "Revision": ""
-        },
-        "semantics": {
-          "Status": "active",
-          "Evidence": "Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127",
-          "Revision": ""
-        }
-      }
-    },
+    {"ScopeId":"sw:family:assembly:subassembly","TaskId":"PR236","Boundary":"Receipt-gated nested assembly subset","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/236","Revision":""}}},
+    {"ScopeId":"sw:family:properties:part-material","TaskId":"PR260","Boundary":"Assigned part material read subset","Stages":{"decode":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/260","Revision":""}}},
+    {"ScopeId":"sw:family:configuration:configuration","TaskId":"PR200","Boundary":"Bounded configuration master bridge","Stages":{"decode":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/200","Revision":""}}},
+    {"ScopeId":"sw:family:configuration:equation","TaskId":"PR258","Boundary":"Measured width-to-depth equation only","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/258","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.fusion.ExtrudeFeature","TaskId":"A11-FusionMeasuredPublication","Boundary":"Exact offline cuboid publication awaits material-matched native acceptance","Stages":{"write":{"Status":"blocked","Evidence":"https://github.com/TryUniCAD/Kit/pull/406","Revision":"25bec20ef896111b70ea13861bef469963978cbc"},"native":{"Status":"blocked","Evidence":"https://github.com/TryUniCAD/Kit/pull/406#pullrequestreview-6100232596","Revision":"9d623e913ec3dc2d7d1d2d19cf403836d8b44d8c"}}},
+    {"ScopeId":"fusion:api:adsk.fusion.ExtrudeFeature","TaskId":"PR299","Boundary":"Saved fixed-corner cuboid subset","Stages":{"decode":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/299","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.fusion.ExtrudeFeature","TaskId":"PR303","Boundary":"Saved cuboid writer research; wider qualification remains open","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/303","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.fusion.Parameter","TaskId":"PR326","Boundary":"Saved cuboid parameter binding subset","Stages":{"decode":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/326","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.core.Appearance","TaskId":"PR337","Boundary":"Distinct Fusion material appearances research","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/337","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.fusion.ExtrudeFeature","TaskId":"PR339","Boundary":"Witnessed P03 Fusion Boss replay subset","Stages":{"native":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/339","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.fusion.RevolveFeature","TaskId":"PR393","Boundary":"Unequal two-sided explicit construction-axis capture campaign; strict admission and complete reconstruction remain unresolved","Stages":{"capture":{"Status":"checking","Evidence":"https://github.com/TryUniCAD/Kit/pull/393","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.fusion.ExtrudeFeature","TaskId":"PR394","Boundary":"Independent two-sided circular extrusion drafts; 66 drafted strict states remain rejected and complete reconstruction remains open","Stages":{"capture":{"Status":"checking","Evidence":"https://github.com/TryUniCAD/Kit/pull/394","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.fusion.BRepBody","TaskId":"A11b-GeneratedSnapshot20261126","Boundary":"One independently generated fixed-corner cuboid snapshot and reciprocal owners only; no complete BRepBody, saved-source writing or native acceptance claim","Stages":{"write":{"Status":"checking","Evidence":"Documentation/Changes/Research/Encoder/SavedState/FusionGeneratedCuboidSnapshot.md","Revision":"382af3ea57c5fdbe74b8271c9cb6711aa96ec18a"},"native":{"Status":"unverified","Evidence":"re/Fusion/GeneratedSnapshot/NativeLifecycleEvidence.json","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.core.Appearance","TaskId":"A05c-FusionLegacyAppearanceDescriptor20261126","Boundary":"Untextured GenericSchema legacy definition and instance logical streams only; full schema/package generation, resource and alias semantics, native and held-out acceptance remain open","Stages":{"decode":{"Status":"checking","Evidence":"re/Fusion/LegacyBodyAppearance/Task.md","Revision":"b83d253b1876d027655e79384058ebd5b9a0dda5"},"write":{"Status":"blocked","Evidence":"re/Fusion/LegacyBodyAppearance/Task.md","Revision":""},"native":{"Status":"unverified","Evidence":"re/Fusion/LegacyBodyAppearance/Task.md","Revision":""}}},
+    {"ScopeId":"sw:family:extrude:boss-base-extrude","TaskId":"SwarmSolidworksClosure","Boundary":"Selected saved-part semantic and generative increments; existing PR ownership and full family qualification remain separate","Stages":{"semantics":{"Status":"active","Evidence":"Documentation/Reference/Research/AutomationSteps.md","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.fusion.ExtrudeFeature","TaskId":"SwarmFusionClosure","Boundary":"Selected decoded-family reader and source-free writer increments; no blanket extrusion or native qualification claim","Stages":{"semantics":{"Status":"active","Evidence":"Documentation/Reference/Research/AutomationSteps.md","Revision":""}}},
+    {"ScopeId":"sw:family:extrude:boss-base-extrude","TaskId":"A12-ReverseBlindBoss20261127","Boundary":"Bounded reversed cold line loop blind boss reader and generative preparation; broader grammar and measured reverse output publication remain unfinished","Stages":{"decode":{"Status":"active","Evidence":"Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127","Revision":""},"write":{"Status":"active","Evidence":"Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127","Revision":""}}},
+    {"ScopeId":"sw:family:extrude:boss-base-extrude","TaskId":"A12-ColdCliParity20261127","Boundary":"Exact existing measured cold part SDK/CLI route parity; no new feature family or native acceptance","Stages":{"decode":{"Status":"active","Evidence":"Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127","Revision":""},"write":{"Status":"active","Evidence":"Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.fusion.ExtrudeFeature","TaskId":"A11-GeneratedOffsetSpan20261127","Boundary":"Only source free XY circular unequal two sided signed offset prototypes; native generated edit and reopen qualification remains unfinished","Stages":{"write":{"Status":"active","Evidence":"Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.fusion.ExtrudeFeature","TaskId":"A11-CircularStatePromotion20261127","Boundary":"Only recorded circular typed state preservation and reconstruction candidates; neutral generation remains separate","Stages":{"decode":{"Status":"active","Evidence":"Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127","Revision":""},"write":{"Status":"active","Evidence":"Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.fusion.ExtrudeFeature","TaskId":"A11-DualDraftGeometry20261127","Boundary":"Only independently drafted circular side analytic geometry and full measured mass proof; this link is not whole extrusion support","Stages":{"semantics":{"Status":"active","Evidence":"Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127","Revision":""}}},
+    {"ScopeId":"fusion:api:adsk.fusion.ExtrudeFeature","TaskId":"A11-DualDraftRead20261127","Boundary":"Only recorded independent XY circular NewBody two sided drafts with full source gates; inspection only","Stages":{"decode":{"Status":"active","Evidence":"Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127","Revision":""},"semantics":{"Status":"active","Evidence":"Documentation/Reference/Research/AutomationSteps.md#a16-decodedreadwrite20261127","Revision":""}}},
     {
       "ScopeId": "fusion:api:adsk.fusion.ExtrudeFeature",
       "TaskId": "A11-DualDraftFrame20261127",
@@ -1155,25 +873,7 @@
   "ExtraTasks": [
     {"Id":"B10-FirstConversion","Name":"CLI conversion","ParentTask":"B10","Area":"CLI","Owner":"jdharcourt","Agent":"T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721","Runner":"OpenAI","Status":"complete","Branch":"feat/b10-b11-user-evaluation-20261230-e64d","Source":"Documentation/Maintenance/ConversionBacklog.md#b10-firstconversion","Dependencies":["B10-CliRecovery","B01-FormatVerification","B11-FirstUseVerification"],"Exit":"Inspect and retry safely.","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/970","TestedRevision":"22627f3a7a05c3a7911d182b8d7128aa2b62a36e","Evidence":"Documentation/Changes/Guides/FirstConversionEvaluation.md#queue-acceptance","AcceptedRevision":"e862a22a00e3ad46b13ddb8ce0d442c33937195e"},
     {"Id":"B11-GuideEvaluation","Name":"Guide review","ParentTask":"B11","Area":"Documentation","Owner":"jdharcourt","Agent":"T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721","Runner":"OpenAI","Status":"complete","Branch":"feat/b10-b11-user-evaluation-20261230-e64d","Source":"Documentation/Maintenance/ConversionBacklog.md#b11-guideevaluation","Dependencies":["B11-FirstUseVerification","B10-CliRecovery"],"Exit":"Check layout, focus and recovery.","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/970","TestedRevision":"54ae7e65b1269dc1733e44e66287baf666a80651","Evidence":"Documentation/Changes/Guides/FirstConversionEvaluation.md#queue-acceptance","AcceptedRevision":"e862a22a00e3ad46b13ddb8ce0d442c33937195e"},
-    {
-      "Id": "B08-MeasuredPartSdk",
-      "Name": "Measured SOLIDWORKS part interchange through the Python SDK",
-      "Status": "blocked",
-      "Owner": "fyoz",
-      "Agent": "Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d",
-      "Runner": "OpenAI",
-      "ParentTask": "B08",
-      "Dependencies": [
-        "B10-MeasuredPartJson"
-      ],
-      "Source": "Documentation/Maintenance/ConversionBacklog.md#b08-measuredpartsdk",
-      "Exit": "Archive-free SDK export, reconstruction after source removal, exact measured output and preserved destinations on refusal",
-      "Area": "SDK",
-      "Branch": "codex/sw-interchange-01a2d14d",
-      "SourceDependencies": "Merged CLI implementation in #940 and exact native measurements",
-      "ExternalResource": "Offline only, no native lease",
-      "Blocker": "GitHub project scope unavailable. No live project update succeeded."
-    },
+    {"Id":"B08-MeasuredPartSdk","Name":"Measured SOLIDWORKS part interchange through the Python SDK","Status":"blocked","Owner":"fyoz","Agent":"Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d","Runner":"OpenAI","ParentTask":"B08","Dependencies":["B10-MeasuredPartJson"],"Source":"Documentation/Maintenance/ConversionBacklog.md#b08-measuredpartsdk","Exit":"Archive-free SDK export, reconstruction after source removal, exact measured output and preserved destinations on refusal","Area":"SDK","Branch":"codex/sw-interchange-01a2d14d","SourceDependencies":"Merged CLI implementation in #940 and exact native measurements","ExternalResource":"Offline only, no native lease","Blocker":"GitHub project scope unavailable. No live project update succeeded.","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/979","OpeningHead":"9c27269a80681ce073097d53b239735b7c865b0b","OpeningBase":"21dc9c50b83c8713c00c3e1d7131501294839edd"},
     {
       "Id": "B10-MeasuredPartJson",
       "Name": "Measured SOLIDWORKS part interchange through Kit JSON",

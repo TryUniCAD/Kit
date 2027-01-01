@@ -11,11 +11,11 @@ def ReadModelFields(Pairs: Iterable[tuple[str, object]]) -> dict[str, object]:
     WireName = Fields.get("$type")
     if isinstance(WireName, str):
         Record = GetRecordType({"$type": WireName})
-        Keys = {
+        ResolvedNames = {
             ResolveField(Record, NameValue)
             for NameValue in Fields
             if NameValue != "$type"
         }
-        if len(Keys) != len(Fields) - 1:
+        if len(ResolvedNames) != len(Fields) - 1:
             raise ValueError("Measured part JSON lost or changed fields during import")
     return Fields

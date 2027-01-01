@@ -1,4 +1,3 @@
-from dataclasses import replace as ReplaceValue
 from hashlib import sha256 as CalcSha
 from io import BytesIO
 from json import loads as LoadJson
@@ -14,7 +13,7 @@ from convert.adapters.solidworks.Core.Preparation.PrepareNative import PrepareNa
 from convert.adapters.solidworks.Core.Writing.Measured.PartMeasureOpt import (
     KPartMeasureOpt,
 )
-from interchange.Features.FeatureExtrude import ExtrudeFeature
+from tests.Convert.Solidworks.PlainWriting.EditSdkDepth import EditSdkDepth
 from tests.Convert.Solidworks.PlainWriting.MakeEditSource import KEditRoot
 
 
@@ -49,50 +48,8 @@ def TestSdkEdit(Profile: str) -> None:
         return
     Digests: list[str] = []
     for NextFile in (Profile + "Edited.json", Initial):
-        Portable = BytesIO()
-        Export = ConvertFile(
-            Payload,
-            Portable,
-            source_format="solidworks.sldprt",
-            destination_format="interchange.json",
-            write_values={KPartMeasureOpt: Envelope},
-        )
-        assert not Export.dropped
-        Model = OpenDocument(Portable.getvalue(), SourceFormat="interchange.json")
-        Desired = OpenDocument(Requests / NextFile)
-        Length = Desired.parameters[0].value
-        (Driver,) = Model.parameters
-        (Feature,) = Model.feature_timeline
-        assert type(Feature.definition) is ExtrudeFeature and Driver.value != Length
-        Edited = ReplaceValue(
-            Model,
-            parameters=(ReplaceValue(Driver, value=Length),),
-            feature_timeline=(
-                ReplaceValue(
-                    Feature, definition=ReplaceValue(Feature.definition, length=Length)
-                ),
-            ),
-        )
+        Payload = EditSdkDepth(Payload, Envelope, NextFile)
         Envelope = LoadJson((KEditRoot / NextFile).read_bytes())
-        Locator = rf"C:\KitEncoderRoundTrip\{Desired.metadata['name']}.SLDPRT"
-        Output = BytesIO()
-        Result = ConvertFile(
-            Edited.to_json().encode("utf-8"),
-            Output,
-            source_format="interchange.json",
-            destination_format="solidworks.sldprt",
-            write_values={KPartMeasureOpt: Envelope, "final_destination": Locator},
-        )
-        assert (
-            Result.application_usable and Result.vendor_loadable and not Result.dropped
-        )
-        Payload = Output.getvalue()
-        Digest = CalcSha(Payload).hexdigest()
-        assert Digest == Envelope["receipt"]["builds"][0]["candidate_sha256"]
-        assert (
-            OpenDocument(Payload, SourceFormat="solidworks.sldprt").parameters[0].value
-            == Length
-        )
-        Digests.append(Digest)
+        Digests.append(CalcSha(Payload).hexdigest())
     assert Digests[0] != Digests[1] == OriginalDigest
     print(Profile, DeflateRuntime, "sdk_restored", *Digests)
