@@ -130,7 +130,7 @@ This task does not change the supported format boundary or close B14 release qua
 ### B08-CapsuleBoss
 
 Status is active. [Task 365633451](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365633451) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-capsule-boss-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#1011](https://github.com/TryUniCAD/Kit/pull/1011) at `8171d33bd53c86af3f4230e17189f61db1f44837`.
+Branch `codex/sw-capsule-boss-01a2d14d`. Delivery PR pending. [Capsule preparation](../Changes/Solidworks/Construction/SharedCapsuleBosses.md#evidence) at `c1fee3d8c4f1476529274a60eab950c6dab86229` retained the six points and D1 in all 32 Windows SDK archives. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1011](https://github.com/TryUniCAD/Kit/pull/1011) at `8171d33bd53c86af3f4230e17189f61db1f44837`.
 Build a closed two-line and two-arc sketch with shared endpoints and a blind depth from neutral design, refuse inconsistent graphs, verify against disclosed evidence and pass shared checks. No generic slot or native acceptance.
 Use only the [disclosed capsule rules](https://github.com/TryUniCAD/Kit/blob/2a5df64b86454ac01518b71bb97e57ca0205ef96/re/solidworks/records/CapsuleExtrusionSynthesis2026.md) and shared writer. No held-out payloads or CAD resource. Existing owner assignments, native lifecycle and production publication remain separate.
 

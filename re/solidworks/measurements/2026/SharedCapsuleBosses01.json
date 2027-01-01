@@ -1,0 +1,3904 @@
+{
+  "designs": {
+    "FarFrontDepth-m": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8126,
+          "sha256": "f0b4743e6c08bae63454498ae146114167b319f43e4454c07ee605622fac7a4e"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9362,
+          "sha256": "dd4818ddc75e71dd7c3732f12fcfd495ad179ace8751118b2d03cdbb17558d21"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            0.0,
+            0.999
+          ],
+          [
+            0.1,
+            0.999
+          ],
+          [
+            0.1,
+            1.001
+          ],
+          [
+            0.0,
+            1.001
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.1,
+            1.0
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.014547210000000001,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "FarFrontDepth-m",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 14,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "f99a984f09736141f5fceb691b51bc6a8bc355fd0457b0175d63bfbfcc0fbbc9",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "2d3806973e3e2533e9f714aa9d6d94f98007f4b2188e25e09cc084ab9fa18cbd",
+          "Contents/Config-0-ModelHeader": "cc5092894a16631cf45acb41e8ffa9dd4d2598d97a54b8556002cb1fe8bbffaa",
+          "Contents/Config-0-ResolvedFeatures": "9864954dbd72bb605b8b9348ac19ee8b3f7457c6d85539d51f43f34155c2311b",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "c33d1eff78df0a929e81261ffab8bef191e958a0f386a3c5156808ff7ed5bcb0",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "147989bd29c608e435416ff12c87e2b796b02eede297a2e162a91f42ec4d3207"
+        },
+        "transform": {
+          "f08": null,
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 0
+        }
+      }
+    },
+    "FarFrontDepth-mm": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8124,
+          "sha256": "1903d8d9e2fac5f3a1741f7591eee111658929001c0f928db9868adb0e917b64"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9363,
+          "sha256": "d1d16967e4816ed8720935982046cba111553eaa9e47d46b50b168039ce7f945"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            0.0,
+            0.999
+          ],
+          [
+            0.1,
+            0.999
+          ],
+          [
+            0.1,
+            1.001
+          ],
+          [
+            0.0,
+            1.001
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.1,
+            1.0
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.014547210000000001,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "FarFrontDepth-mm",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 14,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "b2489df341c2443aec864bbe7349eff826e6bf026b64c98ae33fd28ee88af2fb",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "71526c5b2bbd24d64c6426b6fe9c8b0ae471817347da5bab19176c7464ae43e6",
+          "Contents/Config-0-ModelHeader": "cc5092894a16631cf45acb41e8ffa9dd4d2598d97a54b8556002cb1fe8bbffaa",
+          "Contents/Config-0-ResolvedFeatures": "9864954dbd72bb605b8b9348ac19ee8b3f7457c6d85539d51f43f34155c2311b",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "c33d1eff78df0a929e81261ffab8bef191e958a0f386a3c5156808ff7ed5bcb0",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "2f58eabbedc6f1186754ec062c240529ba4057e40ed80ce42c228ccc9641cbef"
+        },
+        "transform": {
+          "f08": null,
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 0
+        }
+      }
+    },
+    "FarFrontOriginal-m": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8122,
+          "sha256": "ef23521db0573d48dab867f24f18a7a0689019547b2a491882e077e1706fc511"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9362,
+          "sha256": "9065a8d99398beb91a30443212ca04788e53d1d8b26f91b788aa077c2dfd73f1"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            0.0,
+            0.999
+          ],
+          [
+            0.1,
+            0.999
+          ],
+          [
+            0.1,
+            1.001
+          ],
+          [
+            0.0,
+            1.001
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.1,
+            1.0
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.011827,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "FarFrontOriginal-m",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 14,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "e0dee3f4f117bcea16a672c7d5a76b85ee1ad2c8bbdce63d335395dc1079cf46",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "2d3806973e3e2533e9f714aa9d6d94f98007f4b2188e25e09cc084ab9fa18cbd",
+          "Contents/Config-0-ModelHeader": "cc5092894a16631cf45acb41e8ffa9dd4d2598d97a54b8556002cb1fe8bbffaa",
+          "Contents/Config-0-ResolvedFeatures": "abb3d4e9d9b36f86f777c41a4bc15d91617d61fe7b1c456bce3df04be173a772",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "c33d1eff78df0a929e81261ffab8bef191e958a0f386a3c5156808ff7ed5bcb0",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "49f0f7b2d61dbe10a07c0ba4e8509f4ef0d6dbbd56066481fb9b4cdf47eb231b"
+        },
+        "transform": {
+          "f08": null,
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 0
+        }
+      }
+    },
+    "FarFrontOriginal-mm": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8115,
+          "sha256": "6de68da94cce005a3322034029db4f41862bb949b95d7f3d74f043b2d2dae2b4"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9356,
+          "sha256": "d76072879ea53f7114495791a42b3cf82815c008217f82d5f21df1dcb79b5bd5"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            0.0,
+            0.999
+          ],
+          [
+            0.1,
+            0.999
+          ],
+          [
+            0.1,
+            1.001
+          ],
+          [
+            0.0,
+            1.001
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.1,
+            1.0
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.011827,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "FarFrontOriginal-mm",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 14,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "c52983cd1c126270afb1f28a561f1765c565276172501e6b5dde046d5fac34cd",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "71526c5b2bbd24d64c6426b6fe9c8b0ae471817347da5bab19176c7464ae43e6",
+          "Contents/Config-0-ModelHeader": "cc5092894a16631cf45acb41e8ffa9dd4d2598d97a54b8556002cb1fe8bbffaa",
+          "Contents/Config-0-ResolvedFeatures": "abb3d4e9d9b36f86f777c41a4bc15d91617d61fe7b1c456bce3df04be173a772",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "c33d1eff78df0a929e81261ffab8bef191e958a0f386a3c5156808ff7ed5bcb0",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "08fe9096b977ac42406765cf8bc014eff874047cbe3b7ad46123a9a7a6140943"
+        },
+        "transform": {
+          "f08": null,
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 0
+        }
+      }
+    },
+    "FarTopDepth-m": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8235,
+          "sha256": "bfa38e289c775daaf54c9b05a4decb7fb7dc8370070cb5398b9f8f54a9c60bec"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9425,
+          "sha256": "aa571209a991f57a39dd63f95c6cbe38e500ab6b58eb60be7b5d7f60fa40d716"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            0.002802975203456833,
+            0.9834639530009591
+          ],
+          [
+            0.09782045968271309,
+            1.0146356973094557
+          ],
+          [
+            0.09719702479654317,
+            1.016536046999041
+          ],
+          [
+            0.0021795403172868997,
+            0.9853643026905442
+          ],
+          [
+            0.0024912577603718664,
+            0.9844141278457517
+          ],
+          [
+            0.09750874223962813,
+            1.0155858721542483
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.01506057,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "FarTopDepth-m",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 15,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "de1d93975e9cecd8837dde3794d8fca0e537a59a5ec8c09725ac509e931a333e",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "41cffb852ff5ed06c9d3a9a67b4899299d7813c0e7284393ba67380b668ecc8f",
+          "Contents/Config-0-ModelHeader": "096244fa759b48dbbc53f68af42e325438bbfeb00138fcf42aa79122fb857266",
+          "Contents/Config-0-ResolvedFeatures": "ffb4aa3b538c5048c0622fb394863d7a5871efd3a07c649053230dfeb8897a4e",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "2e0a8bd9a7fee6e5f932dbdb2dc98ff9fa17cba234030c1b8cd4d4da03ec9722",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "9b640fbabc37efc275b08745124513204245b4bbc0832e235f19cf35c887d8f6"
+        },
+        "transform": {
+          "f08": {
+            "m0": 1.0,
+            "m1": -0.0,
+            "m2": 0.0,
+            "m3": 0.0,
+            "m4": -0.0,
+            "m5": 1.0,
+            "m6": 0.0,
+            "m7": -1.0,
+            "m8": 0.0
+          },
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 1
+        }
+      }
+    },
+    "FarTopDepth-mm": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8227,
+          "sha256": "b19a0a53815eaed53889b58876491bd9b3c441801c07c89e43b3a6111252ca77"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9421,
+          "sha256": "3768f446ac18362298c7d5029206287eae9bcf5fb54c0d34819e8c25555cff51"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            0.002802975203456833,
+            0.9834639530009591
+          ],
+          [
+            0.09782045968271309,
+            1.0146356973094557
+          ],
+          [
+            0.09719702479654317,
+            1.016536046999041
+          ],
+          [
+            0.0021795403172868997,
+            0.9853643026905442
+          ],
+          [
+            0.0024912577603718664,
+            0.9844141278457517
+          ],
+          [
+            0.09750874223962813,
+            1.0155858721542483
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.01506057,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "FarTopDepth-mm",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 15,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "3665bac39fea38ca4f5ca6fdd495ca1763df9773394cd90a1bd3baf03ade8341",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "3a7a27852d7e1e6db43904fb5464da556cf74c5c38e43d1f3f7b94879319a7d0",
+          "Contents/Config-0-ModelHeader": "096244fa759b48dbbc53f68af42e325438bbfeb00138fcf42aa79122fb857266",
+          "Contents/Config-0-ResolvedFeatures": "ffb4aa3b538c5048c0622fb394863d7a5871efd3a07c649053230dfeb8897a4e",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "2e0a8bd9a7fee6e5f932dbdb2dc98ff9fa17cba234030c1b8cd4d4da03ec9722",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "b6b07b1f38524cca322ece5a7777f4df3c0308a4b302025646984f155f26f89b"
+        },
+        "transform": {
+          "f08": {
+            "m0": 1.0,
+            "m1": -0.0,
+            "m2": 0.0,
+            "m3": 0.0,
+            "m4": -0.0,
+            "m5": 1.0,
+            "m6": 0.0,
+            "m7": -1.0,
+            "m8": 0.0
+          },
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 1
+        }
+      }
+    },
+    "FarTopOriginal-m": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8226,
+          "sha256": "cb2573ee6da291977cfc7880095dd3171146168ae0b2aee4a36d9e9c97986960"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9418,
+          "sha256": "942a1a0b5afbabb55e22d069714d067e5cf6906073655d872a646bfd8c9cd937"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            0.002802975203456833,
+            0.9834639530009591
+          ],
+          [
+            0.09782045968271309,
+            1.0146356973094557
+          ],
+          [
+            0.09719702479654317,
+            1.016536046999041
+          ],
+          [
+            0.0021795403172868997,
+            0.9853643026905442
+          ],
+          [
+            0.0024912577603718664,
+            0.9844141278457517
+          ],
+          [
+            0.09750874223962813,
+            1.0155858721542483
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.017311,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "FarTopOriginal-m",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 15,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "117cf15c7b272944e05d905fdeef304387c8fa1c7866653dda9578a688b70ef3",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "41cffb852ff5ed06c9d3a9a67b4899299d7813c0e7284393ba67380b668ecc8f",
+          "Contents/Config-0-ModelHeader": "096244fa759b48dbbc53f68af42e325438bbfeb00138fcf42aa79122fb857266",
+          "Contents/Config-0-ResolvedFeatures": "bf49ab8d60e4dbf0308aef0863595c7b619f01abfce47c3169e0d563ad30bc1c",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "2e0a8bd9a7fee6e5f932dbdb2dc98ff9fa17cba234030c1b8cd4d4da03ec9722",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "47dfa3ab254103d6efd7cdb7778069437b02813cb08b7d949c738c49cb80c09b"
+        },
+        "transform": {
+          "f08": {
+            "m0": 1.0,
+            "m1": -0.0,
+            "m2": 0.0,
+            "m3": 0.0,
+            "m4": -0.0,
+            "m5": 1.0,
+            "m6": 0.0,
+            "m7": -1.0,
+            "m8": 0.0
+          },
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 1
+        }
+      }
+    },
+    "FarTopOriginal-mm": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8223,
+          "sha256": "4aeaab2f3b2dee2cc483736a118d1ce4b82dae13e2b847b9c93a1d2938de15ae"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9419,
+          "sha256": "2ae5492184ab563902ef80840a870af6c3872e24f5cf6af70bfb4329ae36c29a"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            0.002802975203456833,
+            0.9834639530009591
+          ],
+          [
+            0.09782045968271309,
+            1.0146356973094557
+          ],
+          [
+            0.09719702479654317,
+            1.016536046999041
+          ],
+          [
+            0.0021795403172868997,
+            0.9853643026905442
+          ],
+          [
+            0.0024912577603718664,
+            0.9844141278457517
+          ],
+          [
+            0.09750874223962813,
+            1.0155858721542483
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.017311,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "FarTopOriginal-mm",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 15,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "c8e3ee848298a07e2f555948bc79a45986353b2914dc4dbd0c216f962623b26c",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "3a7a27852d7e1e6db43904fb5464da556cf74c5c38e43d1f3f7b94879319a7d0",
+          "Contents/Config-0-ModelHeader": "096244fa759b48dbbc53f68af42e325438bbfeb00138fcf42aa79122fb857266",
+          "Contents/Config-0-ResolvedFeatures": "bf49ab8d60e4dbf0308aef0863595c7b619f01abfce47c3169e0d563ad30bc1c",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "2e0a8bd9a7fee6e5f932dbdb2dc98ff9fa17cba234030c1b8cd4d4da03ec9722",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "c79ec78d42ac4242cf6e698a7c82944494af78b05eeddbf4d4e83fa16115e2fe"
+        },
+        "transform": {
+          "f08": {
+            "m0": 1.0,
+            "m1": -0.0,
+            "m2": 0.0,
+            "m3": 0.0,
+            "m4": -0.0,
+            "m5": 1.0,
+            "m6": 0.0,
+            "m7": -1.0,
+            "m8": 0.0
+          },
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 1
+        }
+      }
+    },
+    "FrontDepth-m": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8228,
+          "sha256": "41cca12a20f09670ee55bf1fca1c347a3fee1ab365bda35380509fcc261e97f3"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9444,
+          "sha256": "9147543d4a4a80b9b90a21fcd7ae43833dd2190071ec0451f7ba0162d8a7d7ec"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            -0.013196324258089483,
+            -0.0021745177856404194
+          ],
+          [
+            0.008484651077175661,
+            0.004271757845421633
+          ],
+          [
+            0.0055623242580894825,
+            0.01410051778564042
+          ],
+          [
+            -0.01611865107717566,
+            0.007654242154578368
+          ],
+          [
+            -0.014657487667632571,
+            0.0027398621844689744
+          ],
+          [
+            0.007023487667632572,
+            0.009186137815531027
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.014547210000000001,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "FrontDepth-m",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 14,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "faff010ca9820af8cadda5d4d32d6cf8bca6bf79d52bd9041c4115e412ed07fc",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "8c665cda62343836c03bb20533e2f034882df1768ea04bb37d95dc4f0363ecd1",
+          "Contents/Config-0-ModelHeader": "3c2c57b75b90a323cc8c506a457cbf19eea8e62bbade94d38f35f2e8e64f55e7",
+          "Contents/Config-0-ResolvedFeatures": "cd73d41b9ada9cd160d8dce0fcfad150eb8032f87b4a714d1a65ba75bb8055ab",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "b816612d39bd91b720d28aecf12fc57881a548f623ad02fd5272018810257076",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "21ca7d023eec85c92b995adaf0c327100f3f2b3507bffb0b493a8173de84adb5"
+        },
+        "transform": {
+          "f08": null,
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 0
+        }
+      }
+    },
+    "FrontDepth-mm": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8227,
+          "sha256": "b8d0083fd4dc60edab5856ed0d720bc998e0af4415d61462f081bacbaec58a64"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9445,
+          "sha256": "c6b60f6f8d3c972ecde2491857f2e6be070ab5b17389c3a2adcce943d3860576"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            -0.013196324258089483,
+            -0.0021745177856404194
+          ],
+          [
+            0.008484651077175661,
+            0.004271757845421633
+          ],
+          [
+            0.0055623242580894825,
+            0.01410051778564042
+          ],
+          [
+            -0.01611865107717566,
+            0.007654242154578368
+          ],
+          [
+            -0.014657487667632571,
+            0.0027398621844689744
+          ],
+          [
+            0.007023487667632572,
+            0.009186137815531027
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.014547210000000001,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "FrontDepth-mm",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 14,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "c2f5cd07d04fdddc63726dde40a5bcb2a041eaf6b002146ee7d60f46bfefa89a",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "e173fc36b9aab8f8f8fee5677da4d0c823ce6249a3056168ebb0d420c45f87ee",
+          "Contents/Config-0-ModelHeader": "3c2c57b75b90a323cc8c506a457cbf19eea8e62bbade94d38f35f2e8e64f55e7",
+          "Contents/Config-0-ResolvedFeatures": "cd73d41b9ada9cd160d8dce0fcfad150eb8032f87b4a714d1a65ba75bb8055ab",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "b816612d39bd91b720d28aecf12fc57881a548f623ad02fd5272018810257076",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "298ed39af90e50b10ec980636cfdf23351e087bacfbca95a86f59472056b31b5"
+        },
+        "transform": {
+          "f08": null,
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 0
+        }
+      }
+    },
+    "FrontOriginal-m": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8226,
+          "sha256": "2acbfb77bd36b2985d13be002e856ff18024ac7bd82daf8c398d95054df5ae36"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9444,
+          "sha256": "44a858d5df353044daa0d2b3b4792f0ae94f26af57de205f44805b2403698f7c"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            -0.013196324258089483,
+            -0.0021745177856404194
+          ],
+          [
+            0.008484651077175661,
+            0.004271757845421633
+          ],
+          [
+            0.0055623242580894825,
+            0.01410051778564042
+          ],
+          [
+            -0.01611865107717566,
+            0.007654242154578368
+          ],
+          [
+            -0.014657487667632571,
+            0.0027398621844689744
+          ],
+          [
+            0.007023487667632572,
+            0.009186137815531027
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.011827,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "FrontOriginal-m",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 14,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "0effadcd2080bc2b984779e9a39e699ada259fbc35081e3dca295cba7d33d5bd",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "8c665cda62343836c03bb20533e2f034882df1768ea04bb37d95dc4f0363ecd1",
+          "Contents/Config-0-ModelHeader": "3c2c57b75b90a323cc8c506a457cbf19eea8e62bbade94d38f35f2e8e64f55e7",
+          "Contents/Config-0-ResolvedFeatures": "39435c73660cce51c39e5b61a525454bb36a4158e4b4cd45240e08a691d2da8b",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "b816612d39bd91b720d28aecf12fc57881a548f623ad02fd5272018810257076",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "590929daf01a0df468232993609e01d4e00d425e8f057faf4accfd25227e88c7"
+        },
+        "transform": {
+          "f08": null,
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 0
+        }
+      }
+    },
+    "FrontOriginal-mm": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8218,
+          "sha256": "322c4c1656afb0ef8e0f920094bd9287e2edc2c785c6535fce8461f6d6c55df0"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9438,
+          "sha256": "9fe9da4b78cfa06e352996085dd789375d59a9e88b27dfbf3dffcf035eb9c598"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            -0.013196324258089483,
+            -0.0021745177856404194
+          ],
+          [
+            0.008484651077175661,
+            0.004271757845421633
+          ],
+          [
+            0.0055623242580894825,
+            0.01410051778564042
+          ],
+          [
+            -0.01611865107717566,
+            0.007654242154578368
+          ],
+          [
+            -0.014657487667632571,
+            0.0027398621844689744
+          ],
+          [
+            0.007023487667632572,
+            0.009186137815531027
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.011827,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "FrontOriginal-mm",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 14,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "d3536c2bfaf93ccbe5041757245473c5469442dc951914db6d601f80b3748ccc",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "e173fc36b9aab8f8f8fee5677da4d0c823ce6249a3056168ebb0d420c45f87ee",
+          "Contents/Config-0-ModelHeader": "3c2c57b75b90a323cc8c506a457cbf19eea8e62bbade94d38f35f2e8e64f55e7",
+          "Contents/Config-0-ResolvedFeatures": "39435c73660cce51c39e5b61a525454bb36a4158e4b4cd45240e08a691d2da8b",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "b816612d39bd91b720d28aecf12fc57881a548f623ad02fd5272018810257076",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "6a7dce042abadf6b1275e31b72210d6ad142373fad47af0fe589fa27d0c4c89f"
+        },
+        "transform": {
+          "f08": null,
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 0
+        }
+      }
+    },
+    "TopDepth-m": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8266,
+          "sha256": "a5d8c0a82ccf9b07381996026429976b81bd6c406752fb66395721626a336ef5"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9464,
+          "sha256": "42aa618f6da82658585c28eada9bab57f7ce67074d6cf004db97cbddc0beb640"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            -0.010515011905882346,
+            -0.0038866631143014132
+          ],
+          [
+            0.015366990822131287,
+            -0.022247088593769327
+          ],
+          [
+            0.024901011905882346,
+            -0.008807336885698586
+          ],
+          [
+            -0.0009809908221312903,
+            0.009553088593769327
+          ],
+          [
+            -0.005748001364006819,
+            0.0028332127397339563
+          ],
+          [
+            0.020134001364006816,
+            -0.015527212739733957
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.01506057,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "TopDepth-m",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 15,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "831b57c65e93ee400c64a2683e72bd1f29340f8cd32e97e6acfa995d17e52cec",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "e038126e94f66235f58ef4e7ff52e06c05054c495341f5d2508ac1cc9901aaa8",
+          "Contents/Config-0-ModelHeader": "b3302caefb662de1e3248f1f032d0c802a4ea498e0db5a393e00e1a80b7fd9dd",
+          "Contents/Config-0-ResolvedFeatures": "1e3066a2c989e414c8ff94c9618f6321cb74a6d5b644f1a99ade6b844d35f23e",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "d6dd3b2252633102363c553b3cded7f174baf215151774d0f5e9250c453bbb23",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "ca77708af9ff370d9c52857a98a50a4beba617f12838161329eeb8f459567b5b"
+        },
+        "transform": {
+          "f08": {
+            "m0": 1.0,
+            "m1": -0.0,
+            "m2": 0.0,
+            "m3": 0.0,
+            "m4": -0.0,
+            "m5": 1.0,
+            "m6": 0.0,
+            "m7": -1.0,
+            "m8": 0.0
+          },
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 1
+        }
+      }
+    },
+    "TopDepth-mm": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8260,
+          "sha256": "fd10765280797568fd991864f01656a362000cc48801bd72f87d6ca4afffd39b"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9460,
+          "sha256": "16becc4046fd79f403ef56e30756c2d81f85cc1c70e3de5972f46e7735bae9b3"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            -0.010515011905882346,
+            -0.0038866631143014132
+          ],
+          [
+            0.015366990822131287,
+            -0.022247088593769327
+          ],
+          [
+            0.024901011905882346,
+            -0.008807336885698586
+          ],
+          [
+            -0.0009809908221312903,
+            0.009553088593769327
+          ],
+          [
+            -0.005748001364006819,
+            0.0028332127397339563
+          ],
+          [
+            0.020134001364006816,
+            -0.015527212739733957
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.01506057,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "TopDepth-mm",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 15,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "58e9daf12ffc2d645ebd9bb280b0117f9cb540a75b3608425a95c168f178677e",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "45a3c342fc5dacb8d2f803b86fd1ad2400db296c675fd71a901f0102ddade09a",
+          "Contents/Config-0-ModelHeader": "b3302caefb662de1e3248f1f032d0c802a4ea498e0db5a393e00e1a80b7fd9dd",
+          "Contents/Config-0-ResolvedFeatures": "1e3066a2c989e414c8ff94c9618f6321cb74a6d5b644f1a99ade6b844d35f23e",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "d6dd3b2252633102363c553b3cded7f174baf215151774d0f5e9250c453bbb23",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "a32df591360b0d43d8ecc7428d25f36631ea042111912a15ff7fe52186ace4b6"
+        },
+        "transform": {
+          "f08": {
+            "m0": 1.0,
+            "m1": -0.0,
+            "m2": 0.0,
+            "m3": 0.0,
+            "m4": -0.0,
+            "m5": 1.0,
+            "m6": 0.0,
+            "m7": -1.0,
+            "m8": 0.0
+          },
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 1
+        }
+      }
+    },
+    "TopOriginal-m": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8258,
+          "sha256": "b77e0e613f2c5abe3d571457e4edbfba9b0ea76a70121187a7b1fb9b51d5e542"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9457,
+          "sha256": "f9dab13c334527c078261d5047f77294e9e014cfe9cc8b94fd086f3cc80e0ca7"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            -0.010515011905882346,
+            -0.0038866631143014132
+          ],
+          [
+            0.015366990822131287,
+            -0.022247088593769327
+          ],
+          [
+            0.024901011905882346,
+            -0.008807336885698586
+          ],
+          [
+            -0.0009809908221312903,
+            0.009553088593769327
+          ],
+          [
+            -0.005748001364006819,
+            0.0028332127397339563
+          ],
+          [
+            0.020134001364006816,
+            -0.015527212739733957
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.017311,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "TopOriginal-m",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 15,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "d5c8e40ccec672617442dbdb061ff6596e2b3b52ee9c59accc81f1b052d9a806",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "e038126e94f66235f58ef4e7ff52e06c05054c495341f5d2508ac1cc9901aaa8",
+          "Contents/Config-0-ModelHeader": "b3302caefb662de1e3248f1f032d0c802a4ea498e0db5a393e00e1a80b7fd9dd",
+          "Contents/Config-0-ResolvedFeatures": "aa0a836c19f57cec73c58c56cb2847c36116f230012b5a4802a64cec71fa551e",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "d6dd3b2252633102363c553b3cded7f174baf215151774d0f5e9250c453bbb23",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "b9819605af96be40770f45edf2540794a009ca7a44dce8af0b8f13306ab621bf"
+        },
+        "transform": {
+          "f08": {
+            "m0": 1.0,
+            "m1": -0.0,
+            "m2": 0.0,
+            "m3": 0.0,
+            "m4": -0.0,
+            "m5": 1.0,
+            "m6": 0.0,
+            "m7": -1.0,
+            "m8": 0.0
+          },
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 1
+        }
+      }
+    },
+    "TopOriginal-mm": {
+      "encodings": {
+        "solidworks_classic_deflate": {
+          "bytes": 8256,
+          "sha256": "ef6f976c65bb07b0e4c47f669891e4f1266dca2fad94a772f2d5da18579b8f18"
+        },
+        "solidworks_quick_deflate": {
+          "bytes": 9458,
+          "sha256": "171bf1fd79a90bea7cd81aa2b56722addff6ad5631274a696febbe6bec6e31d4"
+        }
+      },
+      "shared": {
+        "adjacency": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "boss_id": 19,
+        "boundary": [
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            3,
+            0,
+            4
+          ]
+        ],
+        "coordinates_m": [
+          [
+            -0.010515011905882346,
+            -0.0038866631143014132
+          ],
+          [
+            0.015366990822131287,
+            -0.022247088593769327
+          ],
+          [
+            0.024901011905882346,
+            -0.008807336885698586
+          ],
+          [
+            -0.0009809908221312903,
+            0.009553088593769327
+          ],
+          [
+            -0.005748001364006819,
+            0.0028332127397339563
+          ],
+          [
+            0.020134001364006816,
+            -0.015527212739733957
+          ]
+        ],
+        "counts": [
+          6,
+          2,
+          2
+        ],
+        "creation": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5
+        ],
+        "depth_m": 0.017311,
+        "depth_residual_m": 0.0,
+        "directions": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "driver_name": "D1",
+        "handles": [
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              0
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              0
+            ]
+          ],
+          [
+            [
+              "sgLineHandle",
+              1
+            ],
+            [
+              "sgArcHandle",
+              1
+            ]
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "label": "TopOriginal-mm",
+        "markers": [
+          1,
+          3,
+          2,
+          4
+        ],
+        "max_coordinate_residual_m": 0.0,
+        "names": [
+          "Origin",
+          "Sketch1",
+          "Boss-Extrude1"
+        ],
+        "next_index": [
+          5,
+          5,
+          7,
+          3,
+          3
+        ],
+        "origin_transform": true,
+        "plane_id": 15,
+        "plane_names": [
+          "Front Plane",
+          "Top Plane",
+          "Right Plane"
+        ],
+        "planes": [
+          14,
+          15,
+          16
+        ],
+        "profile_id": 18,
+        "reversed": false,
+        "roles": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "series": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "shared_parent": true,
+        "source_sha256": "dbcfecf433a9ff80f8134f8ef7cee93e8d394ab130f83ed5165ad3dcd6d93fea",
+        "streams": 10,
+        "streams_sha256": {
+          "Contents/CMgr": "13d6b35b80cffe080a42635eb45b5d0d384fb2582d3ee2abeb0cbd9ed0ab8fda",
+          "Contents/CMgrHdr2": "11cdbd9c5e5faae383718ec2063c9c273de987c71bbcf48cdd63ec1527559794",
+          "Contents/Config-0": "45a3c342fc5dacb8d2f803b86fd1ad2400db296c675fd71a901f0102ddade09a",
+          "Contents/Config-0-ModelHeader": "b3302caefb662de1e3248f1f032d0c802a4ea498e0db5a393e00e1a80b7fd9dd",
+          "Contents/Config-0-ResolvedFeatures": "aa0a836c19f57cec73c58c56cb2847c36116f230012b5a4802a64cec71fa551e",
+          "Contents/Definition": "2381c1a45d1554608019d81fd151ee7ee2fb9d43c1ef6ab2b988892cc5130dfd",
+          "Header2": "d6dd3b2252633102363c553b3cded7f174baf215151774d0f5e9250c453bbb23",
+          "_MO_VERSION_19000/Biography": "7665bb419e28ffeeccb167d92644744cb45b352b44fc575e898a1d1e1d45eb14",
+          "_MO_VERSION_19000/History": "da55db35acebfe4ea8f7f9c8717c3690a32c84528c6b62c2333aa35816c2f453",
+          "swXmlContents/KeyWords": "da43b86264716000cb6a3a4b85b0ede578962b909dec4c5bde1de70bbff46bb2"
+        },
+        "transform": {
+          "f08": {
+            "m0": 1.0,
+            "m1": -0.0,
+            "m2": 0.0,
+            "m3": 0.0,
+            "m4": -0.0,
+            "m5": 1.0,
+            "m6": 0.0,
+            "m7": -1.0,
+            "m8": 0.0
+          },
+          "f58": 0.0,
+          "f60": 0.0,
+          "f68": 0.0,
+          "has_matrix": 1
+        }
+      }
+    }
+  },
+  "edited_depth_factors": {
+    "Front": 1.23,
+    "Top": 0.87
+  },
+  "format": "SOLIDWORKS 19000",
+  "held_out_inputs": 0,
+  "inputs": [
+    {
+      "center_m": [
+        -0.003817,
+        0.005963
+      ],
+      "configuration_name": "authored configuration",
+      "depth_m": 0.011827,
+      "extrusion_name": "Boss-Extrude1",
+      "feature_kind": "blind_extrusion",
+      "name": "CapsuleBossOne",
+      "origin_name": "Origin",
+      "plane_axis": "z",
+      "profile_kind": "capsule",
+      "radius_m": 0.005127,
+      "rotation_angle_rad": 0.289,
+      "sketch_name": "Sketch1",
+      "straight_length_m": 0.022619
+    },
+    {
+      "center_m": [
+        0.007193,
+        -0.006347
+      ],
+      "configuration_name": "authored configuration",
+      "depth_m": 0.017311,
+      "extrusion_name": "Boss-Extrude1",
+      "feature_kind": "blind_extrusion",
+      "name": "CapsuleBossTwo",
+      "origin_name": "Origin",
+      "plane_axis": "y",
+      "profile_kind": "capsule",
+      "radius_m": 0.008239,
+      "rotation_angle_rad": -0.617,
+      "sketch_name": "Sketch1",
+      "straight_length_m": 0.031733
+    },
+    {
+      "center_m": [
+        0.05,
+        1
+      ],
+      "configuration_name": "authored configuration",
+      "depth_m": 0.011827,
+      "extrusion_name": "Boss-Extrude1",
+      "feature_kind": "blind_extrusion",
+      "name": "FarCapsule1",
+      "origin_name": "Origin",
+      "plane_axis": "z",
+      "profile_kind": "capsule",
+      "radius_m": 0.001,
+      "rotation_angle_rad": 0,
+      "sketch_name": "Sketch1",
+      "straight_length_m": 0.1
+    },
+    {
+      "center_m": [
+        0.05,
+        1
+      ],
+      "configuration_name": "authored configuration",
+      "depth_m": 0.017311,
+      "extrusion_name": "Boss-Extrude1",
+      "feature_kind": "blind_extrusion",
+      "name": "FarCapsule2",
+      "origin_name": "Origin",
+      "plane_axis": "y",
+      "profile_kind": "capsule",
+      "radius_m": 0.001,
+      "rotation_angle_rad": 0.317,
+      "sketch_name": "Sketch1",
+      "straight_length_m": 0.1
+    }
+  ],
+  "locator_directory": "C:\\Kit\\Capsules",
+  "native_acceptance": false,
+  "platform": "Windows",
+  "prior_matching_archive_count": 16,
+  "prior_source": "b3ec578f3e73bf513be0c9c9442c6e75b8708163",
+  "publication": false,
+  "python": "3.13.0",
+  "recorded_streams": "SHA-256 of each prepared logical stream, identical on typed archive unpack and across encoders for this label",
+  "source": "c1fee3d8c4f1476529274a60eab950c6dab86229",
+  "stage": "Internal SDK preparation and typed graph readback",
+  "written_at": 1794700000,
+  "zlib": "1.3.1"
+}
