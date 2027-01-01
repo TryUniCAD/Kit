@@ -1,0 +1,120 @@
+import json
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+import subprocess
+import sys
+from zipfile import ZipFile
+
+ROOT=Path(__file__).resolve().parents[4]
+sys.path[:0]=[str(ROOT/'re/automation'),str(ROOT/'src')]
+
+from Ledger import Ledger
+from Records import digest
+
+
+def settle(ledger,job,records,outcome,root,artifacts=None):
+    claim=ledger.claim('fixture:affected')
+    assert claim['job']['id']==job
+    result=dict(receipt=dict(job_id=job),result=dict(outcome=outcome,records=records))
+    if artifacts is not None:
+        result['result']['artifacts']=artifacts
+    target=root/'Result.json'
+    target.write_text(json.dumps(result))
+    ledger.finish(job,claim['lease_token'],outcome,target,'affected replay process fixture',
+                  output_root=root/'work' if artifacts is not None else None)
+    return ledger.status(job)['jobs'][0]
+
+
+def main(root):
+    run=root/'Run'
+    run.mkdir()
+    native=next((ROOT/'re/automation/PairedCaptures/P01').glob('solidworks-*/P01-solidworks-baseline-a.SLDPRT'))
+    data=native.read_bytes()
+    source_pin=sha256(data).hexdigest()
+    buffer=BytesIO()
+    with ZipFile(buffer,'w') as archive:
+        archive.writestr(native.name,data)
+    bundle=buffer.getvalue()
+    samples={}
+    outcomes={}
+    with Ledger(run/'Store',create=True) as ledger:
+        for name,state,category,mode in (
+            ('known','completed','sketch_arc','blind'),
+            ('unsupported','completed',None,'blind'),
+            ('failed','retry',None,'blind'),
+            ('other','completed','other_category','blind'),
+            ('mode','completed','sketch_arc','through_all'),
+        ):
+            case=dict(recipe='P01',parameters={},options=dict(end_condition=mode))
+            identity='solidworks:'+name
+            sample=dict(application='solidworks',feature='fixture:'+name,case=dict(case,id=name))
+            samples[identity]=sample
+            work=root/name/'work'
+            work.mkdir(parents=True)
+            (work/'Bundle.zip').write_bytes(bundle)
+            common=dict(inputs={},tool_version='old-reader',rule_version='fixture@1',max_attempts=1)
+            capture_id='capture:'+name
+            ledger.submit_many([dict(common,id=capture_id,kind='capture.catalogue.solidworks.batch')])
+            archives={native.name:dict(sha256=source_pin,size_bytes=len(data))}
+            records=dict(application='solidworks',bundles={'bundle.0':archives},cases={identity:dict(case=case,native_verified=True)})
+            artifact=dict(path='Bundle.zip',sha256=sha256(bundle).hexdigest(),size_bytes=len(bundle))
+            capture=settle(ledger,capture_id,records,'completed',root/name,{'bundle.0':artifact})
+            decode_id='decode:'+name
+            inputs={'native.accepted':{'dependency':capture_id},'bundle':{'dependency':capture_id,'artifact':'bundle.0'}}
+            ledger.submit_many([dict(common,id=decode_id,kind='catalogue.decode',inputs=inputs,depends_on=[capture_id],options=dict(application='solidworks'))])
+            report=dict(file=native.name,source_sha256=source_pin,status='unresolved' if category else 'unsupported')
+            if category:
+                report.update(format_version='2026',unresolved=[dict(reason='missing_dimension',record_category=category,missing_capability='angle')])
+            decode=settle(ledger,decode_id,dict(samples=[report]) if state=='completed' else {},state,root/name)
+            outcomes[identity]=dict(status='failed' if state=='retry' else 'decode_unresolved',native_verified=True,jobs=[capture,decode])
+    outcomes['solidworks:parked']=dict(status='failed',native_rejection='retained fixture native rejection')
+    samples['solidworks:parked']=dict(application='solidworks',feature='fixture:parked',case={})
+    plan=dict(samples=samples,mode='discovery',inputs_sha256=digest(samples))
+    plan_path=run/'AuthoringPlan.json'
+    plan_path.write_text(json.dumps(plan))
+    (run/'CatalogueResult.json').write_text(json.dumps(dict(plan_sha256=plan['inputs_sha256'],samples=outcomes)))
+    snapshot=root/'Snapshot.json'
+    snapshot.write_text(json.dumps(dict(cohorts=[dict(run=str(run),hashes={'AuthoringPlan.json':sha256(plan_path.read_bytes()).hexdigest()})])))
+    rule=dict(id='angle-rule',applicability=dict(format=['solidworks.sldprt'],version=['2026'],record_category=['sketch_arc'],
+              feature_mode=['end_condition=blind'],diagnostic=['missing_dimension'],missing_capability=['angle']))
+    rules=root/'Rules.json'
+    rules.write_text(json.dumps([rule,rule]))
+    command=[sys.executable,'-B',ROOT/'re/automation/AffectedReplay/SelectCases.py',snapshot,'--rules',rules,'--submit']
+    first=root/'First.json'
+    result=subprocess.run([str(x) for x in [*command,'--output',first]],capture_output=True,text=True,timeout=120)
+    assert result.returncode==3,result.stdout+result.stderr
+    selected=json.loads(first.read_bytes())
+    assert {item['case']['sample'] for item in selected['selection']}=={'solidworks:known','solidworks:unsupported','solidworks:failed'}
+    assert len(selected['index']['parked'])==1
+    assert len(selected['submission']['submitted'])==3 and not selected['submission']['parked']
+    assert all(len(entry['reasons'])==1 for entry in selected['selection'])
+    with Ledger(run/'Store') as ledger:
+        before=ledger.status()['jobs']
+    repeated=root/'Repeated.json'
+    result=subprocess.run([str(x) for x in [*command,'--output',repeated]],capture_output=True,text=True,timeout=120)
+    assert result.returncode==3,result.stdout+result.stderr
+    with Ledger(run/'Store') as ledger:
+        assert ledger.status()['jobs']==before
+        for job in before:
+            if job['id'].startswith('capture:'):
+                assert job['attempts']==1 and job['state']=='completed'
+        assert ledger.status('decode:failed')['jobs'][0]['attempts']==1
+        targeted=next(item['job'] for item in selected['submission']['submitted'] if item['source_decoder']=='decode:known')
+        claim=ledger.claim('fixture:replay')
+        assert claim is not None
+        failed_id=claim['job']['id']
+        result_path=root/'Exhausted.json'
+        result_path.write_text(json.dumps(dict(receipt=dict(job_id=failed_id),result=dict(outcome='retry',records={}))))
+        ledger.finish(failed_id,claim['lease_token'],'retry',result_path,'bounded decoder repair exhausted')
+        ledger.submit_many([dict(id='dependent',kind='catalogue.decode',inputs={},depends_on=[failed_id],tool_version='fixture',rule_version='fixture')])
+        assert ledger.status(failed_id)['jobs'][0]['state']=='failed'
+        independent=ledger.claim('fixture:independent')
+        assert independent is not None and independent['job']['id']!=failed_id
+        assert ledger.status('dependent')['jobs'][0]['state']=='waiting_evidence'
+    print(json.dumps(dict(selected=3,formerly_unsupported_selected=True,failed_without_document_selected=True,
+                         duplicates_suppressed=True,parked_scope_did_not_stop_selection=True,exhausted_scope_did_not_stop_claim=True,native_recaptures=0,timings=selected['timings'])))
+
+
+if __name__=='__main__':
+    main(Path(sys.argv[1]).resolve())

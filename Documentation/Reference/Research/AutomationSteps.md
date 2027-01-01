@@ -2212,3 +2212,28 @@ After integration with main, 19 CLI, assembly, serialization and Fusion cases pa
 The [Windows job](https://github.com/TryUniCAD/Kit/actions/runs/52374639482/job/161999539740) passed `CheckNestedLink` in 217.79 seconds under the unchanged 300-second limit.
 The [merged revision](https://github.com/TryUniCAD/Kit/commit/041b73c9cd25b5c501789b8cff430aeb8cb02e63) verified 61 linked documents and 772 mates. Assembly writing and native conversion acceptance remain open.
 This offline repair reserves no CAD session and adds no assembly semantics. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505484) records completion of this offline check only.
+
+## A03 affected case selection and downstream reuse
+
+Task `A03-AffectedCases` is owned by Stephen316 with T3 Code Codex session
+`e88d2edd-f0fa-4295-965a-e8294647f433`, on `fix/automator-affected-cases-main` directly
+from main. Native project ownership and In Progress are verified at item
+`PVTI_lADOFJcHKs4BtfoKzhXJ-us`. Dependencies are existing A03 accepted receipts,
+retained native captures and semantic comparison workers. PR #1005 remains separate
+and its commits are not inherited. No native resource is reserved.
+Scope is explained unresolved selection including previously unsupported cases,
+duplicate suppression and whole-document downstream reuse with fresh provenance.
+Progressive qualification is explicitly excluded and belongs to another agent.
+Exit requires process verification, uncached parity, invalidation and overhead
+measurements, current-head CI and configured review; native acceptance stays open.
+The [affected selection procedure](../../Changes/Research/Controller/AffectedCaseSelection.md)
+uses the existing ledger and semantic worker. At
+`a7929c609ee96124673932e33623fa03a78dd3fa`, authored process checks selected
+formerly unsupported and failed cases, suppressed duplicates, reused an unchanged
+downstream document, and kept independent work claimable after exhaustion.
+The [measurement summary](../../../re/automation/Acceptance/AffectedReplay/Measurements.json)
+records uncached parity and overhead. Identity checks exceeded the tiny graph
+comparison cost; no campaign speedup or native qualification is claimed.
+Current-head remote CI and configured review remain pending; this child stays
+In Progress. The already diagnosed planning fixture repair is carried separately
+because main does not contain it yet; PR #1005's Automator changes stay separate.

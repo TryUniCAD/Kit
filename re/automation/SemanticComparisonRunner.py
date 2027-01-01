@@ -4,6 +4,9 @@ import json
 import os
 import secrets
 from pathlib import Path
+from time import perf_counter
+
+from AffectedReplay.ComparisonReuse import CheckingIdentity, ReuseReport, LOADED_IDENTITY
 
 from InferenceInputs import checksum
 from InferenceSession import read_session
@@ -81,7 +84,7 @@ def run(session):
         set(options)
         != {"scope", "first_geometry_unit", "second_geometry_unit", "max_candidates"}
         or not isinstance(inputs, dict)
-        or set(inputs) != {"first", "second", "tolerances"}
+        or set(inputs) not in ({"first", "second", "tolerances"}, {"first", "second", "tolerances", "previous.result", "previous.report"})
         or set(job["inputs"]) != set(inputs)
         or type(options["max_candidates"]) is not int
         or not 1 <= options["max_candidates"] <= 100000
@@ -100,14 +103,34 @@ def run(session):
     first = document_input(paths["first"], pins["first"])
     second = document_input(paths["second"], pins["second"])
     tolerances = tolerance_input(paths["tolerances"], pins["tolerances"])
-    report = compare_documents(
-        first,
-        second,
-        tolerances,
-        options["first_geometry_unit"],
-        options["second_geometry_unit"],
-        options["max_candidates"],
-    )
+    started = perf_counter()
+    identity = CheckingIdentity()
+    if identity != LOADED_IDENTITY:
+        raise ValueError("comparison implementation changed after import")
+    contract = {"options": options, "rule_version": job["rule_version"]}
+    checked = perf_counter()
+    report, origin = ReuseReport(session, packet, paths, pins, identity, contract)
+    looked_up = perf_counter()
+    reused = report is not None
+    if report is None:
+        report = compare_documents(
+            first,
+            second,
+            tolerances,
+            options["first_geometry_unit"],
+            options["second_geometry_unit"],
+            options["max_candidates"],
+        )
+    compared = perf_counter()
+    final_identity = CheckingIdentity()
+    finalized = perf_counter()
+    if final_identity != identity:
+        raise ValueError("comparison checking logic changed during execution")
+    report["checking_identity"] = identity
+    report["reuse_contract"] = contract
+    report["reuse"] = {"mode": "reused" if reused else "fresh", "previous_result_sha256": origin,
+                       "identity_seconds": checked - started + finalized - compared, "lookup_seconds": looked_up - checked,
+                       "comparison_seconds": compared - looked_up, "evaluations": 0 if reused else 1}
     report["input_sha256"] = {
         "left": pins["first"],
         "right": pins["second"],
