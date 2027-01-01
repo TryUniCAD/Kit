@@ -82,14 +82,14 @@
 <text x="610" y="1124" fill="#615c54">checking · no date asserted</text>
 <text x="16" y="1158">A08c-NeutralDraft · Inward neutral draft controls</text>
 <text x="610" y="1158" fill="#615c54">checking · no date asserted</text>
-<text x="16" y="1192">B08-MeasuredDocumentWrite · Direct measured SOLIDWORKS document writes through </text>
-<rect x="610.0" y="1180" width="540.0" height="20" rx="2" fill="#82652c"><title>checking: 2027-01-01 to 2027-01-01</title></rect>
-<text x="16" y="1226">B10-FirstConversion · CLI conversion</text>
-<text x="610" y="1226" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="1192">B10-FirstConversion · CLI conversion</text>
+<text x="610" y="1192" fill="#615c54">complete · no date asserted</text>
+<text x="16" y="1226">B08-MeasuredDocumentWrite · Direct measured SOLIDWORKS document writes through </text>
+<rect x="610.0" y="1214" width="540.0" height="20" rx="2" fill="#82652c"><title>checking: 2027-01-01 to 2027-01-01</title></rect>
 <text x="16" y="1260">B11-GuideEvaluation · Guide review</text>
 <text x="610" y="1260" fill="#615c54">complete · no date asserted</text>
 <text x="16" y="1294">B08-MeasuredPartSdk · Measured SOLIDWORKS part interchange through the Python S</text>
-<text x="610" y="1294" fill="#615c54">checking · no date asserted</text>
+<text x="610" y="1294" fill="#615c54">complete · no date asserted</text>
 <text x="16" y="1328">B10-MeasuredPartJson · Measured SOLIDWORKS part interchange through Kit JSON</text>
 <text x="610" y="1328" fill="#615c54">checking · no date asserted</text>
 <text x="16" y="1362">AccountReviewerFailureCategories · Safe review runtime failure categories</text>
