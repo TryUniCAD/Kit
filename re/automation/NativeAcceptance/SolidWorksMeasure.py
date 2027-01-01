@@ -108,7 +108,7 @@ def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edi
             raise NativeDesktopLoadFailure(request, int(errors.value), int(warnings.value))
         raise ValueError(f"SOLIDWORKS could not open the candidate: {errors.value}")
     try:
-        if retain_document and Path(Member(document, "GetPathName")).resolve() != (work / request["source"]).resolve():
+        if (retain_document or request.get("part_evidence")) and Path(Member(document, "GetPathName")).resolve() != (work / request["source"]).resolve():
             raise ValueError("owned batch opened a different document")
         if sharing_violation:
             raise NativeSharingViolation(request["source"], int(errors.value), int(warnings.value))
@@ -141,6 +141,17 @@ def MeasureSource(app, work, request, *, retain_document=False, edit_prefix="edi
                         from EncoderRoundTrip.DesktopAuthorLock import save_desktop_edit
 
                         save_status = save_desktop_edit(document, saved, save_campaign)
+                    elif request.get("part_evidence"):
+                        save_errors = VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
+                        save_warnings = VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
+                        returned = document.Extension.SaveAs(str(saved), 0, 1, export_data, save_errors, save_warnings)
+                        save_status = [bool(returned), int(save_errors.value), int(save_warnings.value)]
+                        WriteJson(work / f"save-{index}.json", {
+                            "nonce": request["nonce"], "parameter": parameter["name"], "saved": saved.name,
+                            "save_status": save_status,
+                        })
+                        if save_status != [True, 0, 0]:
+                            raise ValueError("SOLIDWORKS could not save the edited candidate without warnings")
                     elif not document.Extension.SaveAs(str(saved), 0, 1, export_data, errors, warnings) or errors.value or warnings.value:
                         raise ValueError("SOLIDWORKS could not save the edited candidate without warnings")
                     if sum(path.stat().st_size for path in work.glob(f"{edit_prefix}*.SLDPRT")) > 256 * 1024 * 1024:
@@ -191,10 +202,16 @@ def MainMeasure():
                 raise ValueError("native candidate changed before measurement")
             app = DispatchEx("SldWorks.Application")
             pid = int(Member(app, "GetProcessID"))
-            handle = win32api.OpenProcess(0x100000, False, pid)
             if Member(app, "GetDocumentCount"):
                 app = None
                 raise ValueError("new SOLIDWORKS process unexpectedly contains documents")
+            if request.get("part_evidence"):
+                from WindowsIdentity import PROCESS_QUERY_LIMITED_INFORMATION, SYNCHRONIZE, creation_time
+
+                handle = win32api.OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+                result.update(pid=pid, process_start=creation_time(int(handle)), exit_observed=False)
+            else:
+                handle = win32api.OpenProcess(0x100000, False, pid)
             app.UserControlBackground = True
             app.Visible = False
             result.update(MeasureSource(app, work, request), pid=pid)
@@ -208,13 +225,21 @@ def MainMeasure():
                 if not Member(app, "GetDocumentCount"):
                     Member(app, "ExitApp")
                     del app
-                    if win32event.WaitForSingleObject(handle, 30000) != win32event.WAIT_OBJECT_0:
+                    if handle is None or win32event.WaitForSingleObject(handle, 30000) != win32event.WAIT_OBJECT_0:
                         result.update(status="failed", error="owned SOLIDWORKS process did not exit")
+                    elif request.get("part_evidence"):
+                        result["exit_observed"] = True
                 else:
                     result.update(status="failed", error="SOLIDWORKS retained documents; session left open for recovery")
             if handle is not None:
                 handle.Close()
             pythoncom.CoUninitialize()
+    if request.get("part_evidence") and result["status"] == "measured":
+        try:
+            for edit in result["edits"]:
+                edit["saved_sha256"] = FileHash(work / edit["saved"])
+        except (OSError, ValueError) as error:
+            result.update(status="failed", error=f"saved file unavailable: {error}"[:2048])
     WriteJson(work / "response.json", result)
     return 0 if result["status"] == "measured" else 4
 

@@ -1159,6 +1159,15 @@ Done: the [ellipse boss](../../../re/solidworks/records/EllipseBossWriter2026.md
 Open: the native measurement of 47 generated files. The [batch](../../../re/solidworks/records/PartWriterNativeBatch2026.md) is ready and was not run.
 The live project item is not updated. This record is the only claim.
 
+### A12-PartObservationEvidence
+
+Status is active. [Task 365269990](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365269990) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on OpenAI, branch `codex/sw-retain-measurements-01a2d14d`.
+Delivery PR pending. Work on 2027-01-01 covers the research runner in [PR #976](https://github.com/TryUniCAD/Kit/pull/976) at `a681d4a51f74c8e8803c706f35565389f0a25be6`.
+Bind each request to the exact prepared archive and expected values. Retain the source, request, response and saved edits for diagnosis even if validation fails. Check reopen provenance before reporting a pass.
+Exit requires integration coverage of selection, input drift and session evidence plus candidate CI and review.
+A03 and the P03 control remain required for desktop work. This task reserves no desktop.
+[PR #980](https://github.com/TryUniCAD/Kit/pull/980) records blocked startup separately. No SDK publication, new measurements or family qualification are inferred.
+
 ### Existing A12 evidence
 
 The [caller-supplied rectangular Boss candidate](../../Changes/Research/Writers/SolidWorks/Metadata/SolidWorksPortableBossCandidate.md) accepts a validated neutral document and explicit typed target state for the bounded Front/Right, signed blind-extrusion scope.
