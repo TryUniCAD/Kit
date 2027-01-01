@@ -417,3 +417,4 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#1005](https://github.com/TryUniCAD/Kit/pull/1005) | Fix - Reuse scoped Automator evidence | Stephen316 | fix/automator-evidence-reuse → main |
 | [#1006](https://github.com/TryUniCAD/Kit/pull/1006) | Read generated SOLIDWORKS revolutions on their actual sketch planes | fyoz | codex/sw-revolve-solids-01a2d14d → codex/sw-shared-revolve-01a2d14d (stack parent #1004) |
 | [#1007](https://github.com/TryUniCAD/Kit/pull/1007) | Edit and preview the driving angle of a generated SOLIDWORKS revolution | fyoz | codex/sw-revolve-preview-01a2d14d → codex/sw-revolve-solids-01a2d14d (stack parent #1006) |
+| [#1008](https://github.com/TryUniCAD/Kit/pull/1008) | Feat - Select affected Automator cases and reuse comparisons | Stephen316 | fix/automator-affected-cases-main → main |

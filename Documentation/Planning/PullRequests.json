@@ -6555,6 +6555,20 @@
       "isDraft": false,
       "observedOn": "2027-01-01",
       "updatedAt": "2027-01-01T21:06:47Z"
+    },
+    {
+      "number": 1008,
+      "title": "Feat - Select affected Automator cases and reuse comparisons",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1008",
+      "author": "Stephen316",
+      "headBranch": "fix/automator-affected-cases-main",
+      "headSha": "39e6069d9c328cb826934d5dba73c0ead4624b28",
+      "baseBranch": "main",
+      "baseSha": "999de7ca0c242533e8cc7855a084b9d32b446fd6",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T21:17:04Z"
     }
   ],
   "ObservedAt": "2027-01-01T19:28:38Z",

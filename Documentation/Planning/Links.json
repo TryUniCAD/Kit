@@ -1573,7 +1573,9 @@
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhXJ-us",
       "Scope": "Selection and downstream reuse only; progressive qualification excluded",
       "Exit": "Process-boundary parity, invalidation, selection and deduplication verification with measured overhead; current-head CI and configured review",
-      "ExternalResource": "Offline only; no native resource reserved"
+      "ExternalResource": "Offline only; no native resource reserved",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/1008",
+      "Blocker": "Current-head CI and configured review pending; live project publication and branch sync temporarily blocked by GitHub GraphQL rate limit"
     },
     {
       "Id": "B10-FirstConversion",

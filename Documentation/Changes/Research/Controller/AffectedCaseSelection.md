@@ -81,14 +81,14 @@ Their integration wrappers participate in the existing complete-suite planner an
 They use authored controller evidence and existing retained archive bytes, with no native application execution.
 They do not qualify any new decoding rule or establish native CAD acceptance.
 
-At `a7929c609ee96124673932e33623fa03a78dd3fa`, both process measurements passed on macOS arm64 with Python 3.14.7.
+At `39e6069d9c328cb826934d5dba73c0ead4624b28`, both process measurements passed on macOS arm64 with Python 3.14.7.
 The [measurement summary](../../../../re/automation/Acceptance/AffectedReplay/Measurements.json) retains source hashes, accepted result pins and observed timings.
 
 Selection indexed five eligible cases and selected three: known unresolved, formerly unsupported and failed without a document.
 A retained native rejection parked separately. Known category and mode mismatches excluded two cases.
 The repeated request created no new jobs and left native captures at one attempt.
 An exhausted selected decoder left its dependent waiting while another selected job remained claimable.
-Indexing took 66.833 ms, rule matching took 0.055 ms, and indexing through submission took 127.921 ms.
+Indexing took 76.334 ms, rule matching took 0.060 ms, and indexing through submission took 138.555 ms.
 
 Fresh and reused comparisons produced identical semantic reports after removing execution and reuse metadata.
 Changes to dependency edges, relations and expression dependencies forced fresh evaluation.
@@ -96,9 +96,9 @@ Changed comparison budget and an obsolete checking identity also forced fresh ev
 The downstream CLI rebound an actual decoder artifact dependency, reused unchanged output and suppressed duplicate roster requests.
 A separate invalid roster entry parked without stopping that request.
 
-Fresh graph evaluation took 5.036 ms. Reused lookup took 0.253 ms and skipped one graph evaluation.
-Checking identity cost 40.919 ms fresh and 43.314 ms reused, plus import-time checking and normal orchestration.
-The complete first supervisor request took 3.729 seconds, including startup and its idle interval.
+Fresh graph evaluation took 5.043 ms. Reused lookup took 0.226 ms and skipped one graph evaluation.
+Checking identity cost 41.563 ms fresh and 42.542 ms reused, plus import-time checking and normal orchestration.
+The complete first supervisor request took 3.756 seconds, including startup and its idle interval.
 This tiny fixture demonstrates saved evaluation work, not a net speedup.
 Single-run timings do not establish campaign throughput or native capture savings.
 Remote CI, configured review and merge-queue acceptance remain outstanding.

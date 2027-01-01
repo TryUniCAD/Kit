@@ -2228,7 +2228,7 @@ Exit requires process verification, uncached parity, invalidation and overhead
 measurements, current-head CI and configured review; native acceptance stays open.
 The [affected selection procedure](../../Changes/Research/Controller/AffectedCaseSelection.md)
 uses the existing ledger and semantic worker. At
-`a7929c609ee96124673932e33623fa03a78dd3fa`, authored process checks selected
+`39e6069d9c328cb826934d5dba73c0ead4624b28`, authored process checks selected
 formerly unsupported and failed cases, suppressed duplicates, reused an unchanged
 downstream document, and kept independent work claimable after exhaustion.
 The [measurement summary](../../../re/automation/Acceptance/AffectedReplay/Measurements.json)
@@ -2237,3 +2237,9 @@ comparison cost; no campaign speedup or native qualification is claimed.
 Current-head remote CI and configured review remain pending; this child stays
 In Progress. The already diagnosed planning fixture repair is carried separately
 because main does not contain it yet; PR #1005's Automator changes stay separate.
+
+Delivery is [PR #1008](https://github.com/TryUniCAD/Kit/pull/1008), based on main
+`999de7ca0c242533e8cc7855a084b9d32b446fd6`. The live project publication and new
+branch synchronization failed because GitHub GraphQL rate limiting blocked access.
+The last verified native claim remains In Progress with Stephen316, the recorded
+Codex session and OpenAI. No follow-up remote project update succeeded.
