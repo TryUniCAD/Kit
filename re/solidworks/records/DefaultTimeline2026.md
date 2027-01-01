@@ -59,13 +59,63 @@ span against the file modification time. `Spans.json` holds the full output.
 
 | span kind                    | records                         | rule                                                                                                                                                                                                                             | status        |
 | ---------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| save time                    | every record with bytes, rows 0–17 except 6 and 12 | 8 bytes, FILETIME stored high dword first, then low dword. It is 0.5–34 s before the file modification time on every sampled part.                                                                                               | **partial** |
+| feature time candidate | rows 0–17 except 6 and 12 | Two little-endian unsigned 32-bit words. The archive stores the high word first. The classifier checks the first 60 records at most in each row and length group. | **partial** |
 | reference index              | folders at offset 60–94         | `u16`. It differs between folders of one part and grows with the timeline length (for example 131 at 25 rows, 319 at 28 rows). This fits the archive map-counter rule in `archive/Segmentation.md`. It is bookkeeping, not intent. | **partial**   |
 | small flag span              | 8 bytes in most folders, planes | 2–3 distinct values. Constant within 885 of 887 families.                                                                                                                                                                       | **not found** |
 | plane display extent         | rows 14–16                      | `f64` metres. The pairs are ±0.55 × the driving model size, for example 0.060678 for a 110.32307 mm width and 0.032739 for a 59.5254 mm diameter. That is a display box 10% larger than the model.                               | **partial**   |
 | origin flags                 | row 17, single bytes            | 2–9 distinct values, mostly constant within a family                                                                                                                                                                             | **not found** |
 
 Annotations (row 6) and Equations (row 12) are byte-identical in all 961 parts. Observed in this sample.
+
+### Feature timestamp order
+
+[The inherited feature serializer](../WriterResearch/CmgrOpening.md#inherited-fields-and-first-allocation)
+writes the high word at `0x4bb111a8` and the low word at `0x4bb111b7`.
+Each word uses little-endian byte order. The [Windows FILETIME structure](https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-filetime)
+puts the low word first in memory. The archive uses the same epoch and units.
+[The classifier](DefaultTimeline2026/classify.py) converts the combined 100 ns count to UTC at microsecond precision.
+
+[The P03 Comments trace](../WriterResearch/P03CandidateIntent/P03DefaultCommentsTrace.json)
+places the two words at clear-stream bytes `[177,181)` and `[181,185)`.
+The SDK retains `[30,227)` of `Contents/Config-0-ResolvedFeatures`.
+The corresponding offsets are 147 and 151 in that slice.
+[The physical record](../WriterResearch/ResolvedFolders.md#p03-comments-folder-contrast) starts at byte 6.
+Its offsets differ from the SDK offsets.
+The traced source words 31290486 and 4002673250 give `2026-11-14T20:30:04.861910Z`.
+The embedded modification time is `2026-11-14T20:30:05Z`.
+Reading these bytes as a single little-endian integer exceeds the Python datetime range.
+
+**Partial correlation.** A `save_filetime@` tag requires at least 55 matches among the first 60 available records of the same index and length.
+A match requires `0 <= filesystem mtime - feature time < 300` seconds.
+[The historical spans](DefaultTimeline2026/Spans.json) omit individual times and match counts.
+They cannot establish a 0.5–34 second lag across all 961 parts. The original filesystem times are unavailable here.
+
+**Refuted for the traced layout.** The low-word-first interpretation failed the [discovery replay](DefaultTimeline2026/VerifyTimes.py).
+Run this command from the repository root with the pinned Git objects available.
+
+```sh
+uv run --locked python re/solidworks/records/DefaultTimeline2026/VerifyTimes.py
+```
+
+[The discovery loader](../../automation/SolidworksCensusInputs.py) checks six P01, eight P03 and eleven P04 saves at
+`466dcb172dfa3803463e07ccde963ba01671d200`.
+The replay compares each candidate with the whole-second `modified_utc` in its own `docProps/core.xml`.
+It makes no inference from checkout times.
+Only matching row indexes, names and lengths contribute. The replay excludes 48 P03 row-name mismatches.
+It counts each distinct offset once per matching record, including both offsets in the Notes end tag and the two Origin lengths.
+
+| Interpretation | Fields | Lag in [0, 300) seconds | Datetime overflows |
+| --- | ---: | ---: | ---: |
+| SOLIDWORKS high word first | 377 | 202 | 0 |
+| Windows low word first | 377 | 0 | 308 |
+
+All 18 index, length and offset groups were represented.
+Signed archive lags ranged from −0.781447 to +130.849624 seconds.
+All 25 Comments times were within one second of the embedded clock.
+Negative lags remain outside the classifier window. The replay never substitutes this clock for filesystem time.
+The output digest covers sorted tuples of archive SHA-256, row key, length, offset and both signed lags in microseconds.
+An unrepresentable alternate time contributes JSON `null`.
+These discovery observations leave other owners, held-out records, timestamp generation and native acceptance open.
 
 ## Consequences
 

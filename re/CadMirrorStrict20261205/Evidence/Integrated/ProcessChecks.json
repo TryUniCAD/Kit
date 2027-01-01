@@ -1,0 +1,23 @@
+{
+  "source_revision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+  "working_tree_base_at_execution": "3efc9387c7677455866208f13a5eeb1e1cd59917",
+  "binding": "Production sources were committed after the run with byte-identical tested SDK and CLI source pins; actual committed public replay independently verifies every pin",
+  "sdk_sources_sha256": "1c8df566327c17e1f03ca540a25144aadd87dfa13016adfb888d58f78f2f685a",
+  "command": [
+    "/private/tmp/KitCadCampaign20261204-1144/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/Convert/Integration/Fusion/MirrorStrict",
+    "tests/Convert/Integration/Fusion/Offset",
+    "tests/Convert/Integration/Fusion/HoleStrict",
+    "tests/Convert/Api/HoleIntentTests.py",
+    "tests/Convert/Integration/Fusion/Hole/HoleIntentCliTests.py"
+  ],
+  "exit_code": 0,
+  "passed": 136,
+  "elapsed_seconds": 39.2,
+  "junit_sha256": "baf0b1c3e337e600d5df177cce7795115b7cd555d9426a582a84f354e45d61f8",
+  "native_calls": 0,
+  "model_calls": 0
+}

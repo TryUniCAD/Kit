@@ -1,0 +1,47 @@
+{
+  "source_revision": "b529c74114ac0f753a9d99242b7436c39675e2a1",
+  "accepted_parent": "3c39a33dfc1a266022ee7bda0b08c4790f68f0cf",
+  "base_branch": "feat/fusion-hole-strict-20261205",
+  "mirror_implementation_revision": "05b9a712afbe2b037148be52f8ee3b36f14ea3e8",
+  "composed_sdk_cli_sources": 4988,
+  "composed_source_sha256": "338e15a09aabcb62bbefb6b6b6ca7033aa85f9a4ee236b54a756de9ed3b1ed7d",
+  "mirror_owned_sources_unchanged": 43,
+  "new_inherited_modules": [
+    "src/convert/adapters/Fusion/Native/Holes/Snapshot/ReadCacheGraph.py",
+    "src/convert/adapters/Fusion/Native/Offsets/ReadOffsetClone.py"
+  ],
+  "changed_inherited_modules": [
+    "src/convert/adapters/Fusion/Native/Holes/CheckHoleAux.py",
+    "src/convert/adapters/Fusion/Native/Holes/Snapshot/ReadHoleCache.py",
+    "src/convert/adapters/Fusion/Native/Offsets/CheckOffsetSnap.py"
+  ],
+  "inherited_hole_offset_reviewer_generator_sources_exact_parent": true,
+  "archive_process_cases": 162,
+  "original136_case_proof_retained": "../Integrated/ProcessChecks.json",
+  "replay": "ReplayReport.json",
+  "decoded_data": "MirrorBodyBaseline.DecodedDocument.json.xz",
+  "planning_reconstruction": "PlanningReconstruction.json",
+  "links_bytes": 159850,
+  "delivery_snapshot_records": 183,
+  "metadata": "all parent Root Reviewer Circle rows and scope links retained; only two root-authorized builder supplements moved losslessly into their owning source; pre515records preserved as compressed history",
+  "native_calls": 0,
+  "model_calls": 0,
+  "completed_full_families": 0,
+  "unused_holdouts": 0,
+  "review": "held until root finalPR516 security fix propagation; offline proof does not establish current native review approval",
+  "artifacts": {
+    "ArchiveResults.xml": "4c862925ada80f015af3de02bcd9cb94db6c11a2066dadd9781185c24cd517aa",
+    "Documentation_Planning_Links.json.Before515.json.xz": "07962c40aa1921505f64fb530b49e3dd3602a7d0fd46249f067ff527de965917",
+    "Documentation_Planning_PullRequests.json.Before515.json.xz": "d51cd657531268a5e09be5d1afd8207d64ac9371be48d3591961a930594a8793",
+    "MirrorBodyBaseline.DecodedDocument.json.xz": "73a000dbcff5eaccb609c3142482a2e46310b413a8eb4256c3ee479a14b90c47",
+    "PlanningReconstruction.json": "e9092815b769d557b067f18a37dfec3c7c73005e5adf9ad7b45d9270a3a47e7c",
+    "ProcessChecks.json": "24c52c6e0811ee10078d92ca69ca6a06103930d36648365119610655bd7600e2",
+    "ReplayReport.json": "23dad40c0d00d4d88184117d4d4ab754ac736245b28a692bd3e032fec5b468f8",
+    "SourcePins.json.xz": "7fed3995d7deb713c9699119a60c8ea78ac028a0336d0d604bdd45d6bb5edf81",
+    "VerifyPlanning.py": "071c594011d1e8f233e1e36c775499de297037b06991f5d90e78ac68f8eb19bf",
+    "re_CadCampaign20261205_Register.json.Before515.json.xz": "268676d35b85e01d622fa598c14c0871d54a09cb59c90847c0694d150ef0bf78",
+    "re_CadCaptureDelivery20261204_Register.json.Before515.json.xz": "e9e9d3e414506a88c814fa414e8218b2beee3cce8246b252985beeb9c27cf256",
+    "re_CadHoleStrict20261205_Register.json.Before515.json.xz": "a1c1481ba1e8933a3871bc18b2ef4ac30eb43fd04cbb8ab86cce5ed595407c9f",
+    "re_CadOffsetFaceStrict20261205_Register.json.Before515.json.xz": "69f9c6b449f236d5d2b2b6598e10c0b0c4f36ab2a0bd2077ed441bfa15d17be0"
+  }
+}
