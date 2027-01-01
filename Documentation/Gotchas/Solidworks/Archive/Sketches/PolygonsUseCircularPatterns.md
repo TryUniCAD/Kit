@@ -7,4 +7,4 @@ A sketch polygon has no record of its own. SOLIDWORKS saves it as an `sgCircular
 - Adjacent null handles in the pattern record look the same in the bytes. Only the loader's read order tells them apart, so a completed walk does not prove those field names.
 - Several link fields never changed in the measured saves. Do not infer their meaning from a passing walk.
 
-See the [change record](../../../Changes/Solidworks/Archive/Sketches/SavedSketchPatternRecords.md) for the evidence and limits.
+See the [change record](../../../../Changes/Solidworks/Archive/Sketches/SavedSketchPatternRecords.md) for the evidence and limits.

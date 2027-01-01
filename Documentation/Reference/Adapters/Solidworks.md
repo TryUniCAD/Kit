@@ -483,6 +483,22 @@ Reversed candidates have no new native acceptance evidence while the CAD API is 
 [Reversed reader scope](../../Changes/Solidworks/Inspection/Parts/SolidworksReverseColdBoss.md)
 [Candidate preparation and limits](../../Changes/Solidworks/Construction/SolidworksReverseBossPreparation.md)
 
+The same constructor writes one circle boss on the Front Plane.
+The circle needs a fixed centre and one driving radius or diameter. The boss is forward and blind.
+Use the [circle receipt](../../../re/solidworks/measurements/2026/SdkCircleNative01.json) in the same option. It covers two exact parts.
+Read a generated circle part with `include_brep=False`.
+[Circle writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedCircleWriter.md)
+
+It also writes one free ellipse boss on the Front Plane, forward and blind.
+Use the [ellipse receipt](../../../re/solidworks/measurements/2026/SdkColdEllipseReceipt01.json) in the same option. It covers two exact parts.
+[Ellipse writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedEllipseWriter.md)
+
+It also writes one rectangle boss on the Front Plane with a driving width and height, from the origin.
+Use the [size receipt](../../../re/solidworks/measurements/2026/SdkWidthDepthPreparationNative01.json) in the same option. It covers two exact parts.
+[Sized rectangle scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSizedRectangle.md)
+[What the reader shows for these parts](../../Changes/Solidworks/Inspection/Parts/Curves/SolidworksClosedCurveReadback.md)
+[What each other feature still needs](../Research/SolidworksWriterCoverage.md)
+
 The combined SDK adapter listing describes the reader for shared formats.
 Use `AdapterRegistry.writers()` after discovery for writer metadata.
 Use `kit formats --json` for the exact reader and writer aliases and extensions.

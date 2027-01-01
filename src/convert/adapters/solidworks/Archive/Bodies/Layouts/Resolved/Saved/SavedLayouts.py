@@ -1,131 +1,121 @@
 from types import MappingProxyType
 
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Config.Part.PartLayouts import (
-    KPartLayouts,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Curves.HelixFields import (
+    KHelixFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.ContainerFields import (
-    KContainerFields,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Curves.CurveSchemas import (
+    KCurveSchemas,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.FileRefFields import (
-    KFileRefFields,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Curves.CurveVirtuals import (
+    KCurveVirtuals,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedAnchor import (
-    KSavedAnchor,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Datums.DatumRefFields import (
+    KDatumRefFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.PlaneSourceFields import (
-    KSavedPlaneFields,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Datums.DatumSchemas import (
+    KDatumSchemas,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.PlaneSourceSchemas import (
-    KSavedPlaneSchemas,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Datums.DatumVirtuals import (
+    KDatumVirtuals,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedArcLength import (
-    KSavedArcLength,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.HoleSchemas import (
+    KHoleSchemas,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedAuxFields import (
-    KSavedAuxFields,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.HoleVirtuals import (
+    KHoleVirtuals,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedCurves import (
-    KSavedCurves,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedCurveFields import (
+    KSavedCurveFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedDimFields import (
-    KSavedDimFields,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedDatumFields import (
+    KSavedDatumFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedPatternFields import (
-    KSavedPatternFields,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedExtrudeFields import (
+    KSavedExtrudeFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedPickFields import (
-    KSavedPickFields,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedFaceFields import (
+    KSavedFaceFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedRefFields import (
-    KSavedRefFields,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedHoleFields import (
+    KSavedHoleFields,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SavedSlotFields import (
-    KSavedSlotFields,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SharedLayouts import (
+    KSharedLayouts,
+    KSharedSchemas,
+    KSharedVirtuals,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SketchSchemas import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Shapes.ShapeFields import (
+    KShapeFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Shapes.ShapeSchemas import (
+    KShapeSchemas,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Shapes.ShapeVirtuals import (
+    KShapeVirtuals,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Sketches.SavedShapeFields import (
+    KSavedShapeFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Sketches.SavedSizeFields import (
+    KSavedSizeFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Sketches.SketchSchemas import (
     KSketchSchemas,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SketchVirtuals import (
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Sketches.SketchVirtuals import (
     KSketchVirtuals,
 )
-from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.ThinSchemas import (
-    KThinSchemas,
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidSchemas import (
+    KSolidSchemas,
 )
-from convert.adapters.solidworks.Archive.Bodies.NativeField import NativeField
-
-# saved archives admit the linked records required for their feature graph
-KSavedLayouts = MappingProxyType(
-    {
-        **KSavedAnchor,
-        **KSavedArcLength,
-        **KSavedAuxFields,
-        **KSavedCurves,
-        **KSavedDimFields,
-        **KSavedPatternFields,
-        **KSavedPickFields,
-        **KSavedPlaneFields,
-        **KSavedRefFields,
-        **KSavedSlotFields,
-        **KFileRefFields,
-        "moExtruThin_c": (
-            NativeField("Base", "moExtrusion_c"),
-            NativeField("Node", "f868", "moThinSpec_c"),
-            NativeField(
-                "Array",
-                "f860",
-                "u16",
-                BodyValue=(
-                    NativeField("Scalar", "f00", "u32"),
-                    NativeField("Scalar", "f04", "u32"),
-                    NativeField("Scalar", "f08", "u32"),
-                ),
-                CountValue="n860",
-            ),
-        ),
-        "moPMarkRecord_c": KPartLayouts["moPMarkRecord_c"],
-        "moThinSpec_c": (
-            NativeField("Node", "f08"),
-            NativeField("Node", "f10"),
-            NativeField("Scalar", "f2c", "i32"),
-            NativeField("Scalar", "f30", "f64"),
-            NativeField("Scalar", "f38", "f64"),
-            NativeField("Scalar", "f28", "i32"),
-            NativeField("Scalar", "f40", "i32"),
-            NativeField("Node", "f48"),
-            NativeField("Scalar", "f50", "i32"),
-            NativeField("Scalar", "f54", "i32"),
-        ),
-        "su_CDWordArray": KContainerFields["su_CDWordArray"],
-    }
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.SolidVirtuals import (
+    KSolidVirtuals,
 )
-
-# only schema versions measured on this saved source path are admitted
-KSavedSchemas = MappingProxyType(
-    {
-        **KThinSchemas,
-        **KSketchSchemas,
-        **KSavedPlaneSchemas,
-        "moBBoxCenterData_c": (1,),
-        "moCStringHandle_c": (1,),
-        "moCompFeature_c": (1,),
-        "moCompSketchEntHandle_c": (1,),
-        "moDisplayRadialDim_c": (1,),
-        "moEndFaceSurfIdRep_c": (1,),
-        "moExtObject_c": (1,),
-        "moFR_c": (1,),
-        "moFaceRef_c": (1,),
-        "moFromSktEntSurfIdRep_c": (1,),
-        "moHistoryFeatItemData_c": (1,),
-        "moPerBodyChooserData_c": (1,),
-        "moPointBackedUpData_c": (1,),
-        "moSegmLeftTrimEdgeIdRep_c": (1,),
-        "moSegmRightTrimEdgeIdRep_c": (1,),
-        "moSimpleSurfIdRep_c": (1,),
-        "moSkDimHandleRadial_c": (1,),
-        "moSketchChain_c": (1,),
-        "moSketchExtRef_w": (1,),
-        "moSketchRegion_c": (1,),
-    }
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.BodyCopyFields import (
+    KBodyCopyFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.EdgeIds import (
+    KEdgeIdFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.FaceFields import (
+    KFaceFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.FilletFields import (
+    KFilletFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.PlaneFields import (
+    KPlaneFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.SheetFields import (
+    KSheetFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.SplitFields import (
+    KSplitFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.StartFields import (
+    KStartFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.SurfaceIds import (
+    KSurfaceIdFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.SweepFields import (
+    KSweepFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.ToolFields import (
+    KToolFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Solids.ToolSchemas import (
+    KToolSchemas,
+    KToolVirtuals,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Threads.SavedThreadFields import (
+    KSavedThreadFields,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Threads.ThreadSchemas import (
+    KThreadSchemas,
+)
+from convert.adapters.solidworks.Archive.Bodies.Layouts.Resolved.Saved.Threads.ThreadVirtuals import (
+    KThreadVirtuals,
 )
 
 # cached notes and historical marks retain a distinct saved owner
@@ -133,19 +123,61 @@ KSavedAuxTypes = MappingProxyType(
     {"moFtrFolder_c": (1,), "moNotesAreaFtrFolder_c": (1,), "moPMarkRecord_c": (1,)}
 )
 
-# saved radial displays and history resolve their own inherited slots
+# saved archives admit the linked records required for their feature graph
+KSavedLayouts = MappingProxyType(
+    {
+        **KSharedLayouts,
+        **KSavedFaceFields,
+        **KSavedHoleFields,
+        **KDatumRefFields,
+        **KSavedDatumFields,
+        **KSavedCurveFields,
+        **KHelixFields,
+        **KSavedExtrudeFields,
+        **KShapeFields,
+        **KSavedThreadFields,
+        **KSavedShapeFields,
+        **KSavedSizeFields,
+        **KStartFields,
+        **KToolFields,
+        **KFaceFields,
+        **KBodyCopyFields,
+        **KPlaneFields,
+        **KSheetFields,
+        **KSurfaceIdFields,
+        **KEdgeIdFields,
+        **KFilletFields,
+        **KSplitFields,
+        **KSweepFields,
+    }
+)
+
+# feature classes join the shared schemas only on the saved source path
+KSavedSchemas = MappingProxyType(
+    {
+        **KSharedSchemas,
+        **KHoleSchemas,
+        **KDatumSchemas,
+        **KCurveSchemas,
+        **KSolidSchemas,
+        **KShapeSchemas,
+        **KThreadSchemas,
+        **KSketchSchemas,
+        **KToolSchemas,
+    }
+)
+
+# saved feature dispatch extends the shared slots without changing cold owners
 KSavedVirtuals = MappingProxyType(
     {
+        **KSharedVirtuals,
+        **KHoleVirtuals,
+        **KDatumVirtuals,
+        **KCurveVirtuals,
+        **KSolidVirtuals,
+        **KShapeVirtuals,
+        **KThreadVirtuals,
         **KSketchVirtuals,
-        ("moDisplayRadialDim_c", 2216): 0,
-        ("moDisplayRadialDim_c", 2264): 1,
-        ("moDisplayRadialDim_c", 2680): 1,
-        ("moHistoryFeatItemData_c", 1208): "moNode_c.SerializeLWData",
-        ("moHistoryFeatItemData_c", 1216): None,
-        ("moNotesAreaFtrFolder_c", 1000): "moFeature_c.SerializeXmlData",
-        ("moNotesAreaFtrFolder_c", 1016): True,
-        ("moNotesAreaFtrFolder_c", 1208): "moConcept_c.SerializeLWData",
-        ("moNotesAreaFtrFolder_c", 1216): "moConcept_c.SerializeResolvedData",
-        ("moNotesAreaFtrFolder_c", 2624): True,
+        **KToolVirtuals,
     }
 )

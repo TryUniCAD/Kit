@@ -76,11 +76,15 @@ flowchart LR
   A15 --> A16
   A08c-ScaleBody["A08c-ScaleBody: Uniform origin scale qualification"]
   A08c-NeutralDraft["A08c-NeutralDraft: Inward neutral draft controls"]
+  A12d-SharedPartFeatures["A12d-SharedPartFeatures: Write more measured features from the reader field definitions"]
+  A12c-SharedCircleWriter --> A12d-SharedPartFeatures
+  B08-DrawingInspection["B08-DrawingInspection: Inspect saved SOLIDWORKS drawing sheets and view references"]
+  A12c-SharedCircleWriter["A12c-SharedCircleWriter: Write a circle boss from the reader field definitions"]
+  A12 --> A12c-SharedCircleWriter
   B10-FirstConversion["B10-FirstConversion: CLI conversion"]
   B10-CliRecovery --> B10-FirstConversion
   B01-FormatVerification --> B10-FirstConversion
   B11-FirstUseVerification --> B10-FirstConversion
-  B08-DrawingInspection["B08-DrawingInspection: Inspect saved SOLIDWORKS drawing sheets and view references"]
   B08-NestedMateSources["B08-NestedMateSources: Keep linked SOLIDWORKS assemblies and their nested mates on the same source revision"]
   B08-AssemblyOccurrencePaths --> B08-NestedMateSources
   B08-NestedMateLinks --> B08-NestedMateSources

@@ -7,7 +7,7 @@ from convert.adapters.solidworks.Archive.Construction.Part.PartCandidate import 
 )
 from convert.adapters.solidworks.Core.Preparation.CheckPartOpts import CheckPartOpts
 from convert.adapters.solidworks.Core.Preparation.MakePartRecipe import MakePartRecipe
-from convert.adapters.solidworks.Core.Preparation.PlanPartWrite import PlanPartWrite
+from convert.adapters.solidworks.Core.Preparation.PlanNative import PlanNative
 from convert.adapters.solidworks.Core.Preparation.RunPartPrep import RunPartPrep
 from convert.adapters.solidworks.Core.Preparation.Readback.CheckColdRead import (
     CheckColdRead,
@@ -36,10 +36,13 @@ def PrepareNative(
                 "unnamed native streams require an explicit final destination"
             )
         InputValue = ColdReadInput(DocumentValue, PureWindowsPath(FinalValue).stem)
-    PlanValue = PlanPartWrite(InputValue)
-    RecipeValue = MakePartRecipe(PlanValue, WrittenAt)
+    PlanValue = PlanNative(InputValue)
     Candidate = RunPartPrep(
-        InputValue, TargetValue, PlanValue, RecipeValue, SettingsValue
+        InputValue,
+        TargetValue,
+        PlanValue,
+        MakePartRecipe(PlanValue, WrittenAt),
+        SettingsValue,
     )
     if IsReadback:
         CheckColdRead(DocumentValue, Candidate.BytesValue)

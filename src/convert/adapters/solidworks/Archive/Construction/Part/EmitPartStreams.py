@@ -15,8 +15,8 @@ from convert.adapters.solidworks.Archive.Construction.Metadata.MakeFreshHist imp
 from convert.adapters.solidworks.Archive.Construction.Part.MakePartKeys import (
     MakePartKeys,
 )
-from convert.adapters.solidworks.Archive.Construction.Part.Neutral.BlindPlan import (
-    BlindPlan,
+from convert.adapters.solidworks.Archive.Construction.Part.Neutral.PartPlan import (
+    KPartPlan,
 )
 from convert.adapters.solidworks.Archive.Construction.Part.PartBuildInput import (
     PartBuildInput,
@@ -44,18 +44,23 @@ def EmitPartStreams(
     HeadersValue: tuple[ArchiveNode, ArchiveNode, ArchiveNode],
     DefinitionValue: ModelDefGraph,
     InputValue: PartBuildInput,
-    PlanValue: BlindPlan,
+    PlanValue: KPartPlan,
     SketchDims: tuple[KeywordDim, ...] = (),
 ) -> tuple[dict[str, bytes], ConfigGraph, ResolvedGraph]:
     HeaderValue, TopHeader, ManagerHeader = HeadersValue
     ConfigBytes, ConfigValue = WriteConfigMut(SystemValue.RootValue, 19000, HeaderValue)
+    HasBodyMap = CastValue(int, SystemValue.ManagerValue.FieldsValue["f658"])
     ContextValue = {
         "model_compressed_stream": 1,
         "model_is_part": 1,
-        "cmgr_f658": CastValue(int, SystemValue.ManagerValue.FieldsValue["f658"]),
+        "cmgr_f658": HasBodyMap,
     }
     ResolvedBytes, ResolvedValue = WriteResolMut(
-        FeatureValues, None, 19000, ConfigValue.MapValue, ContextValue
+        FeatureValues,
+        {"n": 0, "fcd8": []} if HasBodyMap else None,
+        19000,
+        ConfigValue.MapValue,
+        ContextValue,
     )
     StreamsValue = {
         "Header2": WriteHeadGraph(TopHeader, 19000),
