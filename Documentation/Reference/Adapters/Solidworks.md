@@ -478,6 +478,7 @@ Use the [ellipse receipt](../../../re/solidworks/measurements/2026/SdkColdEllips
 
 It also writes one rectangle boss on the Front Plane with a driving width and height, from the origin.
 Use the [size receipt](../../../re/solidworks/measurements/2026/SdkWidthDepthPreparationNative01.json) in the same option. It covers two exact parts.
+The [default reader](../../Changes/Solidworks/Inspection/Model/SolidworksGeneratedBlockSolids.md) returns a six-face solid and keeps the depth driver or equation when every decoded stream matches.
 [Sized rectangle scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedSizedRectangle.md)
 
 It also writes two separate rectangle blocks and one through-all circular cut in the first block.
@@ -486,6 +487,7 @@ Use the [cut receipt](../../../re/solidworks/measurements/2026/TwoStockColdNativ
 
 It also writes one rectangle block with a chamfer of one or two distances on one edge.
 Use the [chamfer receipt](../../../re/solidworks/measurements/2026/ChamferDistancePairDisclosedNative01.json) in the same option. It covers two exact parts.
+The [strict block reader](../../Changes/Solidworks/Inspection/Model/SolidworksGeneratedBlockSolids.md) preserves the selected edge and face and derives the seven-face solid.
 [Chamfer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedChamfer.md)
 
 It also writes one round bar: a circle that sweeps along a quarter arc.

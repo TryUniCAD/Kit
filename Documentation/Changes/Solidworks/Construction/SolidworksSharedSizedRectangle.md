@@ -39,4 +39,4 @@ See the [field record](../../../../re/solidworks/records/SizedRectangleWriter202
 ## Limits
 
 - An offline readback is not native acceptance.
-- Read a generated part with `include_brep=False`. See [the gotcha](../../../Gotchas/Solidworks/Archive/GeneratedCirclesNeedDesignOnlyReads.md).
+- The [strict reader](../Inspection/Model/SolidworksGeneratedBlockSolids.md) derives the solid when all generated streams match. Use `include_brep=False` for the design alone. See [the gotcha](../../../Gotchas/Solidworks/Archive/GeneratedCirclesNeedDesignOnlyReads.md).

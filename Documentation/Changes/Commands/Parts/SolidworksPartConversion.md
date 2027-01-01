@@ -48,7 +48,7 @@ Then give the native measurement of the edited result. Kit does not write an edi
 - An offline readback is not native acceptance. Only a retained receipt sets `vendor_loadable` and `application_usable`.
 - The route accepts only parts that Kit can write again exactly. It refuses other SOLIDWORKS files.
 - Byte equality with the measured files needs stock zlib 1.3.1.
-- The [strict reader](../../Solidworks/Inspection/Model/SolidworksGeneratedConicSolids.md) calculates the solid of a matching generated circle or full ellipse boss. The archive-free JSON route uses the editable design.
+- The [strict reader](../../Solidworks/Inspection/Model/SolidworksGeneratedConicSolids.md) calculates the solid of a matching generated circle or full ellipse boss. It also derives [sized and chamfered solids](../../Solidworks/Inspection/Model/SolidworksGeneratedBlockSolids.md). The archive-free JSON route uses the editable design.
 - The reader reports two bodies for a cut part only when the stored body numbers and the sizes prove them. Otherwise it keeps [one fallback body](../../../Gotchas/Conversion/Solidworks/Readers/StoredMergeKeepsTwoBodies.md). It does not read suppression.
 - Only parts with two stocks and one round through cut were checked. Files that SOLIDWORKS saved use another reader route, and that route did not change.
 - No open shell part has a native measurement. Kit rebuilds these parts from JSON offline, but does not publish them.

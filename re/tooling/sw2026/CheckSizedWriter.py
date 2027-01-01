@@ -41,6 +41,12 @@ def generate(document, name):
 def check_model(payload, case):
     name, width, height, depth = case
     model = open_document(payload, source_format=FORMAT, strict=True, include_brep=False)
+    solid = open_document(payload, source_format=FORMAT)
+    demand(model.brep is None and solid.brep is not None and len(solid.brep.faces) == 6
+           and solid.parameters == model.parameters and solid.selections == model.selections
+           and solid.feature_timeline == model.feature_timeline, f"{name}: solid and design differ")
+    rebuilt = PrepareNative(solid, BytesIO(), EPOCH, WriteOptions(values=options(name)))
+    demand(rebuilt.BytesValue == payload, f"{name}: strict readback changed the archive")
     rows = {row.id: row for row in model.parameters}
     first, second, last = model.parameters
     actual = tuple((row.name, row.value.unit, str(row.role)) for row in (first, second, last))
