@@ -129,8 +129,8 @@ This task does not change the supported format boundary or close B14 release qua
 
 ### B08-CapsuleDepth
 
-Status is active. [Task 365667014](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365667014) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-capsule-edits-01a2d14d`. Delivery PR pending. [Capsule depth edits](../Changes/Commands/Parts/SolidworksCapsuleDepth.md#evidence) at `324ac083a066f558ab3b2827245950e53b4542a9` restored all 64 projected designs and 32 original solids on the Windows SDK. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1014](https://github.com/TryUniCAD/Kit/pull/1014) at `9ebee052ce88bf2fb2feef204984085842bd60ec`.
+Status is checking. [Task 365667014](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365667014) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-capsule-edits-01a2d14d`. [PR #1015](https://github.com/TryUniCAD/Kit/pull/1015) opened at `93d1a0866e2b132d0e0e48a47cd75118ae5083b2` ([delivery 365673359](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365673359)). [Capsule depth edits](../Changes/Commands/Parts/SolidworksCapsuleDepth.md#evidence) at `324ac083a066f558ab3b2827245950e53b4542a9` restored all 64 projected designs and 32 original solids on the Windows SDK. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1014](https://github.com/TryUniCAD/Kit/pull/1014) at `9ebee052ce88bf2fb2feef204984085842bd60ec`.
 Change D1 in millimetres, verify the regenerated original and the edited design, preview the analytic solid, restore the original JSON and refuse stale projections. Require shared candidate checks and review. No native writing.
 Use only the [generated capsules](../Changes/Solidworks/Inspection/Parts/Curves/GeneratedCapsuleSolids.md). No exclusive CAD resource requested. Original save semantics, reserved inputs, driving sketch constraints and native qualification remain separate.
 

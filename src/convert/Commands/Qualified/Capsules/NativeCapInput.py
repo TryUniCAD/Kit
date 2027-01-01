@@ -23,7 +23,7 @@ from interchange.geometry.Models.VectorPlane import PlaneVector
 
 # each baseline point is an independent semantic coordinate belonging to the two lines or the two arc centres
 def ReadCapPoint(Value: object) -> tuple[float, float]:
-    if not isinstance(Value, tuple) or len(Value) != 2:
+    if not isinstance(Value, tuple) or len(CastValue(tuple[object, ...], Value)) != 2:
         raise ValueError("Missing original capsule coordinate pair")
     Width, Height = CastValue(tuple[object, object], Value)
     if type(Width) is not float or type(Height) is not float:
@@ -43,11 +43,12 @@ def SourceLength(Native: float, Units: UnitSystem) -> float:
 
 # regeneration recovers the authored metric unit and both tangent intervals without copying any stream data
 def SourceProfile(Profile: Sketch, Values: object, Units: UnitSystem) -> Sketch:
-    if not isinstance(Values, tuple) or len(Values) != 6:
+    if not isinstance(Values, tuple):
         raise ValueError("Missing original capsule points")
-    Points = tuple(
-        ReadCapPoint(Value) for Value in CastValue(tuple[object, ...], Values)
-    )
+    Pairs = CastValue(tuple[object, ...], Values)
+    if len(Pairs) != 6:
+        raise ValueError("Invalid original capsule point count")
+    Points = tuple(ReadCapPoint(Value) for Value in Pairs)
     Radius, Start = ReadCapArcs(Points)
     First, Second, Third, Fourth, LeftCenter, RightCenter = tuple(
         PlaneVector(SourceLength(Along, Units), SourceLength(Across, Units))

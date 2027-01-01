@@ -230,7 +230,6 @@
     998,
     999,
     1002,
-    1003,
     1004,
     1005,
     1006,
@@ -241,26 +240,27 @@
     1011,
     1012,
     1013,
-    1014
+    1014,
+    1015
   ],
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:sketch:closed-contour",
       "TaskId": "B08-CapsuleDepth",
-      "Boundary": "Retain the original mixed profile exactly through a generated depth edit.",
+      "Boundary": "Preserve the mixed profile.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
     {
       "ScopeId": "sw:family:extrude:boss-base-extrude",
       "TaskId": "B08-CapsuleDepth",
-      "Boundary": "One positive depth edit and solid preview for a verified generated capsule.",
+      "Boundary": "Edit D1 and preview a generated capsule.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

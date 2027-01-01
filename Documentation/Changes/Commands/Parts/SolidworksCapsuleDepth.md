@@ -36,7 +36,7 @@ At `324ac083a066f558ab3b2827245950e53b4542a9` the Windows SDK made [64 edits and
 
 Every edited JSON document reopened with the same sketch and the requested depth. All 64 reversals restored the exact starting editable JSON. All 32 full reads also restored the identical boundary model. The two read modes produced byte-identical editable and preview JSON for each archive. The maximum relative differences from the analytically calculated volume and area were below 8.29 × 10⁻¹⁴ and 1.11 × 10⁻¹⁴. The largest centroid component difference was below 9 × 10⁻¹⁶ mm.
 
-The [shared integration cases](../../../../tests/Convert/Solidworks/CapsuleEdits) include inconsistent evidence, altered source geometry, invalid lengths and publication refusal. Candidate execution and review are separate from the SDK observations.
+The [shared integration cases](../../../../tests/Convert/Solidworks/CapsuleEdits) include inconsistent evidence, altered source geometry, invalid lengths and publication refusal. A line and an arc in the same profile require capsule verification even if someone reorders the entities and removes the three capsule metadata keys. Candidate execution and review are separate from the SDK observations.
 
 ## Limits
 

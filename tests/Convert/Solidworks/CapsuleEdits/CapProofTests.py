@@ -53,3 +53,19 @@ def TestCapProof() -> None:
     )
     for Changes in Alterations:
         RefuseCapEdit(ReplaceValue(Edited, metadata={**Edited.metadata, **Changes}))
+
+
+# reordered joins cannot turn a capsule without its source coordinates into an ordinary editable polygon
+def TestCapRoute() -> None:
+    Original = ReadCapEdit("Top", UnitSystem.KMeter, False, False)
+    Edited = EditPartSizes(Original, {Original.parameters[0].id: 20.25})
+    (Profile,) = Edited.sketches
+    Lower, Right, Upper, LeftEnd = Profile.entities
+    Reordered = ReplaceValue(Profile, entities=(Lower, Upper, Right, LeftEnd))
+    Stripped = {
+        KeyName: Value
+        for KeyName, Value in Edited.metadata.items()
+        if KeyName not in (KCapPoints, KCapDepth, KCapUnits)
+    }
+    for Sketch in (Profile, Reordered):
+        RefuseCapEdit(ReplaceValue(Edited, metadata=Stripped, sketches=(Sketch,)))
