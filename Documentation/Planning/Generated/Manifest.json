@@ -1,13 +1,13 @@
 {
-  "MainRevision": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184",
+  "MainRevision": "9bf5c1dbb704f0d1277fe64cf373f8c86999154a",
   "ObservedOn": "2027-01-01",
   "SourceHashes": {
-    "Documentation/Planning/Links.json": "52a09f66d1b7ec1b2052db83906e3a6340a24f84f9dbfd8210e668d4b3a05821",
-    "Documentation/Planning/PullRequests.json": "6091b6d19f609344b02b8dfeedfb261c8b9b4e9589e91338477f9f2c68254055",
-    "Documentation/Planning/SdkScopes.json": "baeb24e36e30fedca32dd59b3bf96bc1610c1c49ee9e9fd7befdc9448975ae7d",
+    "Documentation/Planning/Links.json": "fa85e31b32ae8db2505ecd0a28904b48f9d43d377e83fa42e8a7fb4007640ff8",
+    "Documentation/Planning/PullRequests.json": "ea6be0c8a6938c5445167be3aee2226fa8ed0b90d9f8a334dfda1fb32e45a7f0",
+    "Documentation/Planning/SdkScopes.json": "3881e7e691d50afa7529b4325982e28b8e04fe546457085dd69cf46234bcf555",
     "Documentation/Planning/TaskIdentities.json": "6171959aadd12abdc62c9c7c8099c2de93fc5cc0cb9c8689ebdcab02d9bf31f2",
-    "Documentation/Maintenance/ConversionBacklog.md": "2b0994f5e1f8d6ed2de5993def2d0fdcd22f24e7d98b5be199c66a17e2890f94",
-    "Documentation/Reference/Research/AutomationSteps.md": "cc9f948ca47dd10cdaa2f1f76dbf0b6f597a4a66921b0dc9eb9f1113b3b61f43",
+    "Documentation/Maintenance/ConversionBacklog.md": "d8dec9f180b4d84b9ddc3e5e2b872b3b78245477c87d9f4c3c3380a33d28dacf",
+    "Documentation/Reference/Research/AutomationSteps.md": "6f7c04f4f00d7a387bbbfb66b9767e25fdb79ba1752a9858b1c070e70460a1e5",
     "re/solidworks/PlannerCatalog/Sources/FeaturePlan.json": "4df47bdadbf583e8507d2746b4ffdc9e248d43116b1a74cb9c2fd74aae1448b1",
     "re/Fusion/PlannerCatalog/Data/Catalog.sqlite": "fb7a2ba614bbfecaaae60c9277487faa559ed3ab6cc1d41cd9b8b03689a10718",
     "re/automation/Planning/Board/Board.jsx": "f621e0d9972d3ac35c09aaea97658b3e5d13b96f18d14d356cde3d3c04c47d5e",
@@ -23,7 +23,7 @@
   "ParentTasks": 161,
   "RegisterRows": 90,
   "Scopes": 4580,
-  "OpenPullRequests": 173,
-  "DeliveryRecords": 407,
-  "ProseClaims": 144
+  "OpenPullRequests": 176,
+  "DeliveryRecords": 414,
+  "ProseClaims": 145
 }

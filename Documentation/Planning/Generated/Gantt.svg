@@ -87,9 +87,9 @@
 <text x="16" y="1226">B08-NestedMateSources · Keep linked SOLIDWORKS assemblies and their nested mate</text>
 <rect x="610.0" y="1214" width="540.0" height="20" rx="2" fill="#82652c"><title>checking: 2027-01-01 to 2027-01-01</title></rect>
 <text x="16" y="1260">B08-AssemblyOccurrencePaths · Preserve expanded SOLIDWORKS occurrence and mate </text>
-<rect x="610.0" y="1248" width="540.0" height="20" rx="2" fill="#82652c"><title>checking: 2027-01-01 to 2027-01-01</title></rect>
+<rect x="610.0" y="1248" width="540.0" height="20" rx="2" fill="#777268"><title>complete: 2027-01-01 to 2027-01-01</title></rect>
 <text x="16" y="1294">B08-NestedMateLinks · Map nested assembly mates when components share names</text>
-<rect x="610.0" y="1282" width="540.0" height="20" rx="2" fill="#82652c"><title>checking: 2027-01-01 to 2027-01-01</title></rect>
+<rect x="610.0" y="1282" width="540.0" height="20" rx="2" fill="#777268"><title>complete: 2027-01-01 to 2027-01-01</title></rect>
 <text x="16" y="1328">B08-AssemblyConfigLinks · Resolve assembly part links by referenced configurati</text>
 <rect x="610.0" y="1316" width="540.0" height="20" rx="2" fill="#777268"><title>complete: 2027-01-01 to 2027-01-01</title></rect>
 <text x="16" y="1362">B04-SW2026-SKETCH-ORIGIN · Retain standalone sketch origin dependencies</text>

@@ -153,7 +153,6 @@
     905,
     904,
     903,
-    902,
     901,
     900,
     899,
@@ -206,7 +205,6 @@
     946,
     944,
     942,
-    965,
     963,
     967,
     966,
@@ -220,7 +218,6 @@
     976,
     980,
     985,
-    986,
     987,
     988,
     989,
@@ -234,8 +231,14 @@
     997,
     998,
     999,
-    1000,
-    1001
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -264,7 +267,9 @@
       "Boundary": "Preserve occurrence ID chains in the flattened SDK instance and mate owner records across repeated display labels only.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53199706246",
+          "Revision": "9bf5c1dbb704f0d1277fe64cf373f8c86999154a"
         }
       }
     },
@@ -274,7 +279,9 @@
       "Boundary": "Nested mate source ownership, read only.",
       "Stages": {
         "decode": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53189194286",
+          "Revision": "0af1d79bd79db82faa354ede96c50fd07f7c06c0"
         }
       }
     },
@@ -284,7 +291,9 @@
       "Boundary": "Match existing occurrence identity under a known owner.",
       "Stages": {
         "decode": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53189194286",
+          "Revision": "0af1d79bd79db82faa354ede96c50fd07f7c06c0"
         }
       }
     },
