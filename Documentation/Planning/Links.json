@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2027-01-01",
-  "MainRevision": "029e55c317f0ccd67fe04fc94d55aed395bfa6cd",
+  "MainRevision": "999de7ca0c242533e8cc7855a084b9d32b446fd6",
   "ScopeLinks": [
     {"ScopeId":"sw:family:assembly:component-instance","TaskId":"B08-AssemblyOccurrencePaths","Boundary":"Preserve occurrence ID chains in the flattened SDK instance and mate owner records across repeated display labels only.","Stages":{"semantics":{"Status":"checking"}}},
     {"ScopeId":"sw:family:assembly:subassembly","TaskId":"B08-NestedMateLinks","Boundary":"Nested mate source ownership, read only.","Stages":{"decode":{"Status":"unverified","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53189194286","Revision":"0af1d79bd79db82faa354ede96c50fd07f7c06c0"}}},
