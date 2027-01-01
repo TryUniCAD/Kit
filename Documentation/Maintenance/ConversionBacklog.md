@@ -129,8 +129,8 @@ This task does not change the supported format boundary or close B14 release qua
 
 ### B08-ChamferDistanceEdit
 
-Status is active. [Task 365394000](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365394000) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-chamfer-edit-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#990](https://github.com/TryUniCAD/Kit/pull/990) at `5a58cd0fe3dd18024fe8d0eafc4531be29edbb0e`.
+Status is checking. [Task 365394000](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365394000) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-chamfer-edit-01a2d14d`. [PR #991](https://github.com/TryUniCAD/Kit/pull/991) opened at `301d0e4a0980cda8c671f26983e72d43b5cb3bf8` ([delivery 365402089](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365402089)). [Both chamfer edits](../Changes/Commands/Parts/SolidworksChamferPairs.md#evidence) reproduced their independently generated archives and Kit JSON on Windows at `1ccd85dcf2db3cff79319100bb0e95b966a06a1b`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#990](https://github.com/TryUniCAD/Kit/pull/990) at `5a58cd0fe3dd18024fe8d0eafc4531be29edbb0e`.
 [The two disclosed profiles](../../re/solidworks/records/ChamferWriter2026.md) share their block and edge. The first setback uses a different adjacent face in the second part.
 Restore both disclosed chamfer projections from a change of distance mode and incident face. Require exact native archive hashes, source regeneration, independent geometry and refusal cases in shared integration, CI and review.
 This SDK child uses [#987](https://github.com/TryUniCAD/Kit/pull/987) and [#988](https://github.com/TryUniCAD/Kit/pull/988). The writer on [#975](https://github.com/TryUniCAD/Kit/pull/975), CLI on [#976](https://github.com/TryUniCAD/Kit/pull/976) and the original [#240](https://github.com/TryUniCAD/Kit/pull/240) stay separate.

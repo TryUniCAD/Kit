@@ -6252,13 +6252,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/982",
       "author": "fyoz",
       "headBranch": "codex/sw-document-write-01a2d14d",
-      "headSha": "9e7f10de37b05d49c5d7cc9752e95ee0491c3b2d",
+      "headSha": "00822c29549d6b3e7d49a13fe010abe65639eaba",
       "baseBranch": "main",
       "baseSha": "058a15ec8cf807b4b1f05c59644353968f112592",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T17:11:21Z"
+      "updatedAt": "2027-01-01T17:24:33Z"
     },
     {
       "number": 983,
@@ -6371,9 +6371,23 @@
       "isDraft": false,
       "observedOn": "2027-01-01",
       "updatedAt": "2027-01-01T17:13:53Z"
+    },
+    {
+      "number": 991,
+      "title": "Edit generated SOLIDWORKS distance chamfers through the SDK",
+      "url": "https://github.com/TryUniCAD/Kit/pull/991",
+      "author": "fyoz",
+      "headBranch": "codex/sw-chamfer-edit-01a2d14d",
+      "headSha": "301d0e4a0980cda8c671f26983e72d43b5cb3bf8",
+      "baseBranch": "codex/sw-depth-equation-01a2d14d",
+      "baseSha": "5a58cd0fe3dd18024fe8d0eafc4531be29edbb0e",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T17:29:42Z"
     }
   ],
-  "ObservedAt": "2027-01-01T17:19:15Z",
+  "ObservedAt": "2027-01-01T17:30:00Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6386,7 +6400,7 @@
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
     971, 972, 974, 975, 976, 980, 981, 982, 983, 984, 985, 986, 987, 988, 989,
-    990
+    990, 991
   ],
   "CurrentMainRevision": "058a15ec8cf807b4b1f05c59644353968f112592",
   "IntegrationBase": "058a15ec8cf807b4b1f05c59644353968f112592",

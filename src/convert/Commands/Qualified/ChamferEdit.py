@@ -41,7 +41,7 @@ def ChamferPicks(NativeId: int) -> tuple[str, str]:
 
 # the second driver must belong to the same bevel as the first even when the stock also calls its depth d1
 def CheckBevelIds(Document: CadDocument, Original: set[str]) -> None:
-    Boss, Bevel = Document.feature_timeline
+    StockBoss, Bevel = Document.feature_timeline
     NativeId = ChamferOwner(Document, len(Bevel.parameter_ids))
     First = ParamId(NativeId, "D1")
     Other = ParamId(NativeId, "D3")
@@ -49,20 +49,21 @@ def CheckBevelIds(Document: CadDocument, Original: set[str]) -> None:
         FeatureId(NativeId) != Bevel.id
         or Bevel.parameter_ids not in ((First,), (First, Other))
         or tuple(Driver.id for Driver in Document.parameters)
-        != (*Boss.parameter_ids, *Bevel.parameter_ids)
+        != (*StockBoss.parameter_ids, *Bevel.parameter_ids)
         or any(Driver.provenance is not None for Driver in Document.parameters)
         or Bevel.selection_ids != ChamferPicks(NativeId)
-        or tuple(Pick.id for Pick in Document.selections) != Bevel.selection_ids
+        or tuple(PickValue.id for PickValue in Document.selections)
+        != Bevel.selection_ids
     ):
         raise ValueError(
             "Measured chamfer requires ordered native driver and selection owners"
         )
-    Stock = Boss.parameter_ids[0]
+    Stock = StockBoss.parameter_ids[0]
     Single = ChamferOwner(Document, 1)
-    Pair = ChamferOwner(Document, 2)
+    Paired = ChamferOwner(Document, 2)
     if Original not in (
         {Stock, ParamId(Single, "D1")},
-        {Stock, ParamId(Pair, "D1"), ParamId(Pair, "D3")},
+        {Stock, ParamId(Paired, "D1"), ParamId(Paired, "D3")},
     ):
         raise ValueError("Chamfer dimensions disagree with the original driver owners")
 
@@ -72,12 +73,12 @@ def ChamferEdit(Document: CadDocument) -> ChmfEdgePlan:
     Document.assert_valid()
     Locator = Document.metadata.get(KPartLocator)
     Recorded = Document.metadata.get(KPartSizes)
-    Keys = {"name", KPartLocator, KPartEpoch, KPartSizes}
+    KeySet = {"name", KPartLocator, KPartEpoch, KPartSizes}
     if (
         type(Locator) is not str
         or type(Document.metadata.get(KPartEpoch)) is not int
         or not isinstance(Recorded, Mapping)
-        or set(Document.metadata) not in (Keys, Keys | {KFaceSwap})
+        or set(Document.metadata) not in (KeySet, KeySet | {KFaceSwap})
         or Document.metadata.get(KFaceSwap, True) is not True
         or Document.capabilities != KPartWriteCaps | {Capability.KSelections}
         or len(Document.sketches) != 1
@@ -85,13 +86,13 @@ def ChamferEdit(Document: CadDocument) -> ChmfEdgePlan:
         != {"support_plane_source": KRefSupportSource}
     ):
         raise ValueError("Chamfer edits require a generated edge chamfer projection")
-    Plan = PlanChmfPart(PartDesign(Document, Locator))
+    EdgePlan = PlanChmfPart(PartDesign(Document, Locator))
     _ = ReadPartSizes(Document)
     Sizes = CastValue(Mapping[str, object], Recorded)
-    if Plan.StockValue.NameValue != Document.metadata["name"] or any(
+    if EdgePlan.StockValue.NameValue != Document.metadata["name"] or any(
         type(Value) is not float or not IsFinite(Value) or Value <= 0
         for Value in Sizes.values()
     ):
         raise ValueError("Measured chamfer requires its source name and positive sizes")
     CheckBevelIds(Document, set(Sizes))
-    return Plan.EdgeValue
+    return EdgePlan.EdgeValue

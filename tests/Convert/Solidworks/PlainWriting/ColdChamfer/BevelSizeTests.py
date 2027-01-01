@@ -51,8 +51,8 @@ def TestBevelSizes() -> None:
 # matching the original drivers after two edits must not discard a change to the signed distance face
 def TestBevelFace() -> None:
     Model, Values = MakeBevelCase(KMeasuredChmfs[0])
-    Pair = SetChamferPair(Model, 8.375, True)
-    OtherFace = SetChamferPair(Pair, None, False)
+    Paired = SetChamferPair(Model, 8.375, True)
+    OtherFace = SetChamferPair(Paired, None, False)
     assert OtherFace.parameters == Model.parameters
     assert OtherFace.selections[1].point != Model.selections[1].point
     Stream = BytesIO()

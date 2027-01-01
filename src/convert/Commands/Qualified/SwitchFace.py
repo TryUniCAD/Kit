@@ -13,18 +13,20 @@ from interchange.geometry.Models.VectorSpace import SpaceVector
 
 
 # the signed station on the common edge chooses the correct side of the block on either incident plane
-def FaceCenter(Edge: SpaceVector, Middle: SpaceVector, Axis: int) -> SpaceVector:
+def FaceCenter(
+    EdgeValue: SpaceVector, Middle: SpaceVector, AxisIndex: int
+) -> SpaceVector:
     return SpaceVector(
-        Edge.x if Axis == 0 else Middle.x,
-        Edge.y if Axis == 1 else Middle.y,
-        Edge.z if Axis == 2 else Middle.z,
+        EdgeValue.x if AxisIndex == 0 else Middle.x,
+        EdgeValue.y if AxisIndex == 1 else Middle.y,
+        EdgeValue.z if AxisIndex == 2 else Middle.z,
     )
 
 
 # changing the distance face must keep the original edge and preserve enough information to undo the pick
-def SwitchFace(Document: CadDocument, Plan: ChmfEdgePlan) -> CadDocument:
-    Edge, Face = Document.selections
-    Point = Edge.point
+def SwitchFace(Document: CadDocument, EdgePlan: ChmfEdgePlan) -> CadDocument:
+    EdgeValue, FaceValue = Document.selections
+    Point = EdgeValue.point
     if Point is None:
         raise ValueError("A chamfer requires a selected edge")
     Profile = ReplaceValue(Document.sketches[0], attributes=FreezeMapping())
@@ -35,17 +37,19 @@ def SwitchFace(Document: CadDocument, Plan: ChmfEdgePlan) -> CadDocument:
         (min(YValues) + max(YValues)) / 2,
         float(Document.parameters[0].value.value) / 2,
     )
-    if Face.point != FaceCenter(Point, Middle, Plan.DistanceAxis):
+    if FaceValue.point != FaceCenter(Point, Middle, EdgePlan.DistanceAxis):
         raise ValueError("Changing the chamfer face requires the generated face centre")
     Other = next(
-        Index for Index in range(3) if Index not in (Plan.DistanceAxis, Plan.EdgeAxis)
+        Index
+        for Index in range(3)
+        if Index not in (EdgePlan.DistanceAxis, EdgePlan.EdgeAxis)
     )
-    Updated = ReplaceValue(Face, point=FaceCenter(Point, Middle, Other))
+    Updated = ReplaceValue(FaceValue, point=FaceCenter(Point, Middle, Other))
     Metadata = dict(Document.metadata)
     if KFaceSwap in Metadata:
         del Metadata[KFaceSwap]
     else:
         Metadata[KFaceSwap] = True
     return ReplaceValue(
-        Document, selections=(Edge, Updated), metadata=FreezeMapping(Metadata)
+        Document, selections=(EdgeValue, Updated), metadata=FreezeMapping(Metadata)
     )

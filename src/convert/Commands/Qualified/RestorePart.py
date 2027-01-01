@@ -70,9 +70,9 @@ def RestorePart(
         source=ReplaceValue(Document.source, sha256=Edited.source.sha256),
         metadata={
             **{
-                Key: Value
-                for Key, Value in Document.metadata.items()
-                if Key != KFaceSwap
+                FieldName: Value
+                for FieldName, Value in Document.metadata.items()
+                if FieldName != KFaceSwap
             },
             "name": PureWindowsPath(FinalPath).stem,
             KPartLocator: FinalPath,

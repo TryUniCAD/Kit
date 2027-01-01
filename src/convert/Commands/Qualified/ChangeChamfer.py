@@ -18,7 +18,7 @@ from interchange.Records.RecordParameter import Parameter
 
 # changing the dimension count moves the bevel id so the result body and the complete owner graph must move with it
 def BindChamfer(Document: CadDocument, Second: float | None) -> CadDocument:
-    Boss, Bevel = Document.feature_timeline
+    StockBoss, Bevel = Document.feature_timeline
     Stock, First, *_ = Document.parameters
     NativeId = ChamferOwner(Document, 1 if Second is None else 2)
     Owner = FeatureId(NativeId)
@@ -45,10 +45,10 @@ def BindChamfer(Document: CadDocument, Second: float | None) -> CadDocument:
     return ReplaceValue(
         Document,
         parameters=(Stock, *Drivers),
-        feature_timeline=(Boss, Changed),
+        feature_timeline=(StockBoss, Changed),
         selections=tuple(
-            ReplaceValue(Pick, id=Key)
-            for Pick, Key in zip(Document.selections, Picks, strict=True)
+            ReplaceValue(PickValue, id=FieldName)
+            for PickValue, FieldName in zip(Document.selections, Picks, strict=True)
         ),
         bodies=(ReplaceValue(Document.bodies[0], final_feature_id=Owner),),
     )
@@ -58,10 +58,10 @@ def BindChamfer(Document: CadDocument, Second: float | None) -> CadDocument:
 def ChangeChamfer(
     Document: CadDocument, Second: float | None, SwapFace: bool
 ) -> CadDocument:
-    Plan = ChamferEdit(Document)
+    EdgePlan = ChamferEdit(Document)
     if (len(Document.parameters) == 2) == (Second is None):
         raise ValueError("Chamfer already has the requested number of distances")
-    Source = SwitchFace(Document, Plan) if SwapFace else Document
+    Source = SwitchFace(Document, EdgePlan) if SwapFace else Document
     Edited = BindChamfer(Source, Second)
     _ = ChamferEdit(Edited)
     return Edited
@@ -71,8 +71,10 @@ def ChangeChamfer(
 def ChamferBaseline(
     Document: CadDocument, Recorded: Mapping[str, float]
 ) -> CadDocument:
-    Plan = ChamferEdit(Document)
-    Source = SwitchFace(Document, Plan) if KFaceSwap in Document.metadata else Document
+    EdgePlan = ChamferEdit(Document)
+    Source = (
+        SwitchFace(Document, EdgePlan) if KFaceSwap in Document.metadata else Document
+    )
     Other = ParamId(ChamferOwner(Source, 2), "D3")
-    Base = BindChamfer(Source, Recorded.get(Other))
-    return SetPartSizes(Base, Recorded)
+    Original = BindChamfer(Source, Recorded.get(Other))
+    return SetPartSizes(Original, Recorded)
