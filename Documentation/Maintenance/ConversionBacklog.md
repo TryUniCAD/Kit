@@ -1178,7 +1178,10 @@ The residual values and general migration rules remain open.
 The offline follow-up to [B10-MeasuredPartJson](#b10-measuredpartjson) concerns the public Python `convert` entry point.
 The delivery contact is `fyoz` with OpenAI Codex session `01a2d14d-3b53-71e1-959b-f62637d4a95d` on `codex/sw-interchange-01a2d14d`.
 [PR #979](https://github.com/TryUniCAD/Kit/pull/979) is assigned to `fyoz` and opened at [9c27269a80](https://github.com/TryUniCAD/Kit/commit/9c27269a80681ce073097d53b239735b7c865b0b) against [21dc9c50b8](https://github.com/TryUniCAD/Kit/tree/21dc9c50b83c8713c00c3e1d7131501294839edd).
-[Opening CI](https://github.com/TryUniCAD/Kit/pull/979/checks?sha=9c27269a80681ce073097d53b239735b7c865b0b) identified Python steering violations and an oversized planning input. Candidate acceptance is pending.
+[Opening CI](https://github.com/TryUniCAD/Kit/pull/979/checks?sha=9c27269a80681ce073097d53b239735b7c865b0b) identified Python steering violations and an oversized planning input.
+At [db65e6f5ad](https://github.com/TryUniCAD/Kit/commit/db65e6f5ad0d4d1ae3507f0ad15725cff152da5a), [steering](https://github.com/TryUniCAD/Kit/actions/runs/53143171053/job/164565323078) and [review compatibility](https://github.com/TryUniCAD/Kit/actions/runs/53143171157/job/164565371318) passed.
+The [scoped approval](https://github.com/TryUniCAD/Kit/pull/979#pullrequestreview-6583514880) covers that revision only.
+The [Windows runtime observations](../Gotchas/Conversion/Solidworks/Archive/WindowsPythonCompressor.md) identify compressor variants. Candidate execution and native acceptance remain outstanding.
 The prerequisites are [#940](https://github.com/TryUniCAD/Kit/pull/940), the registered part writer and trusted measurements for each exact output.
 The exit requires archive-free export, reconstruction after source removal, exact measured output and refusal without destination changes through the public SDK.
 The CLI edit evidence in [#941](https://github.com/TryUniCAD/Kit/pull/941) and additional generated families in [#976](https://github.com/TryUniCAD/Kit/pull/976) remain separate.

@@ -12,7 +12,7 @@ The SDK now uses the same export, wire comparison and restoration checks.
 Use a Kit-generated part with one unconstrained Front Plane loop of 3 to 64 lines and one blind boss.
 Obtain a trusted [measurement envelope](SolidworksMeasuredPartPublication.md) for each exact file.
 Authenticate the report separately. The report is unsigned.
-The compression runtime must reproduce the measured bytes.
+The compression runtime must reproduce the measured bytes. [Check the runtime in the selected Python build](../../../Gotchas/Conversion/Solidworks/Archive/WindowsPythonCompressor.md).
 The JSON can disclose the original source path and embedded Windows locator.
 
 ## Rebuild a part
