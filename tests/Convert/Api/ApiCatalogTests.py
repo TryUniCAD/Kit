@@ -77,6 +77,7 @@ def AssertSwModes(Registry: AdapterRegistry) -> None:
             Capability.BODY_STRUCTURE,
             Capability.CONFIGURATIONS,
             Capability.EDITABLE_SKETCHES,
+            Capability.EXPRESSIONS,
             Capability.PARAMETERS,
             Capability.PARAMETRIC_HISTORY,
             Capability.SUPPORT_PLANES,
