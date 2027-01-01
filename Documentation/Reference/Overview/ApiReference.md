@@ -73,6 +73,7 @@ For [generated SOLIDWORKS parts](../../Changes/Commands/Parts/SolidworksGenerate
 Measured part export uses a strict design-only read. To export a typed document, open the part with `include_brep=False`.
 Use `EditPartSizes` from `convert.api.EditPartSizes` to change independent drivers of the portable projection.
 On a measured, anchored Front Plane rectangle, [`SetDepthLink`](../../Changes/Commands/Parts/SolidworksDepthLink.md) from `convert.api.SetDepthLink` links the boss depth to half the width or retains the current depth as an independent size.
+For a generated block with one edge chamfer, [`SetChamferPair`](../../Changes/Commands/Parts/SolidworksChamferPairs.md) from `convert.api.SetChamferPair` adds or removes the second distance. Pass an explicit boolean to retain or switch the first distance face. Read the updated driver IDs from the returned feature before further edits.
 Native output requires exact evidence for the requested result even after a valid edit.
 Set [`solidworks_classic_deflate`](../../Changes/Solidworks/Construction/SolidworksClassicDeflate.md) to `True` alongside the measurement to request classic compression of both outer and nested streams.
 For Windows quick-compressed measurements, use [`solidworks_quick_deflate`](../../Changes/Solidworks/Construction/SolidworksQuickDeflate.md) instead.
