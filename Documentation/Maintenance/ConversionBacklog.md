@@ -162,10 +162,21 @@ Nested assembly switching, mates, writing, broader B07 semantics and native
 acceptance remain separate.
 [Assembly configuration links](../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md)
 
+### B08-NestedMateSources
+
+Status is checking. [Task 365503282](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365503282) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-nested-mate-sources-01a2d14d`. [PR #1001](https://github.com/TryUniCAD/Kit/pull/1001) opened at `d2e1759549033b8127efa88ccad6177922532e1b` ([delivery 365508956](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365508956)). [Nested mate sources](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md#evidence) use linked revisions at `a28b4b8ad826b0c9ad6e462eff53fdad8d58d172`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) at `9a75bfbb398b4c5f584face2602143a03ea66e98`.
+Use the linked child bytes for mate extraction and isolate missing, unreadable or mismatched nested sources on partial SDK reads. Cover linked and deferred modes, JSON, review, CI and a shared candidate.
+Preserve deferred assembly reads. [#236](https://github.com/TryUniCAD/Kit/pull/236), [#242](https://github.com/TryUniCAD/Kit/pull/242), [#261](https://github.com/TryUniCAD/Kit/pull/261) and [#200](https://github.com/TryUniCAD/Kit/pull/200) retain their scopes. No switching, writing or new format inference.
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+
 ### B08-AssemblyOccurrencePaths
 
-Status is checking. [Task 365496770](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365496770) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-assembly-occurrence-paths-01a2d14d`. [PR #1000](https://github.com/TryUniCAD/Kit/pull/1000) opened at `e4cd536e1c5834c373ce53e828da369e2779ec0b` ([delivery 365502133](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365502133)). [Expanded paths](../Changes/Solidworks/Inspection/Assemblies/SolidworksExpandedPaths.md#evidence) use native IDs at `d90faa882df972e92161698aa92dcc152c2ce8fa`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#986](https://github.com/TryUniCAD/Kit/pull/986) at `0d7e7520fd8395e7902cdadd890b08da3f19b47f`.
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/1000#pullrequestreview-6586034612) covered excerpts at `93a0696e43d050fcffe705fe5e4c168db8a16376`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53199706246) passed at `9bf5c1dbb704f0d1277fe64cf373f8c86999154a`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/9bf5c1dbb704f0d1277fe64cf373f8c86999154a) is `9bf5c1dbb704f0d1277fe64cf373f8c86999154a`.
+[Integration reports](../Changes/Solidworks/Inspection/Assemblies/SolidworksExpandedPaths.md#accepted-offline-delivery) record the exact limits. Offline expanded paths only. Both selected Linux cases passed, preserving native instance chains for overlapping labels and names containing separators. No new native session or catalogue qualification.
+
+[Task 365496770](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365496770) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-assembly-occurrence-paths-01a2d14d`. [PR #1000](https://github.com/TryUniCAD/Kit/pull/1000) opened at `e4cd536e1c5834c373ce53e828da369e2779ec0b` ([delivery 365502133](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365502133)). [Expanded paths](../Changes/Solidworks/Inspection/Assemblies/SolidworksExpandedPaths.md#evidence) use native IDs at `d90faa882df972e92161698aa92dcc152c2ce8fa`. Shared candidate results are recorded above. Work on 2027-01-01 builds on [#986](https://github.com/TryUniCAD/Kit/pull/986) at `0d7e7520fd8395e7902cdadd890b08da3f19b47f`.
 Preserve exact occurrence IDs along each expanded branch and each mate owner path despite alias collisions. Require strict SDK and JSON evidence, review, CI and a shared candidate.
 Use generated component paths for display only. Do not change the mate string resolver or the separate work on [#236](https://github.com/TryUniCAD/Kit/pull/236), [#242](https://github.com/TryUniCAD/Kit/pull/242) and [#261](https://github.com/TryUniCAD/Kit/pull/261).
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
