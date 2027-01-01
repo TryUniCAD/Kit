@@ -124,3 +124,30 @@ The [hole history check](../../Gotchas/Research/Readers/Hole/CircularPatternHole
 Every decode still lacks independent inventory and native acceptance.
 The scalar repeat-save automation cannot observe the vendor's final write position or truncation step.
 A separate authorized investigation would need that trace and independent native controls before promoting a rule.
+
+## Check the residual and historical mirror fields
+
+Use the same locked environment and complete Git history as above.
+The [follow-up inventory](../../../re/Fusion/ActMirror/Corpus.json) pins inputs from `207bb542e8fe79c9f66c5ed56ad8907f68bf7a31`.
+The historical comparison also needs the Git objects from `74a0bc353421c25f7a6c539897baadf593a05766`.
+
+Run the replay from the repository root with an unused output path.
+
+```sh
+study=re/Fusion/ActMirror
+out="$(mktemp -d)"
+uv run --locked --python 3.14 python -I -B "$study/Replay.py" \
+  --expect "$study/Evidence/Report.json" --output "$out/Replay"
+```
+
+Check the output report against the [field and storage evidence](../../Changes/Fusion/Records/FusionActMirror.md).
+Expect ten resolved record owners, ten residual boundaries, 26 resave pairs and 19 older layouts.
+The three current controls use the newer registrations.
+The receipt binds the running checkout, inputs, tools and report digest.
+On a mismatch, keep the old evidence and compare a separate run without `--expect`.
+Check the source blobs and class versions before interpreting a different count.
+
+For the strict batch, use the earlier CLI procedure with the follow-up manifest.
+Select paths that contain `/FusionNative/Inputs/` or the word `mirror` anywhere in the path, ignoring case for the latter.
+Keep partial fallback disabled. Expect exit 3 with three strict reads and 24 refusals.
+Keep each decoded document with its receipt. No new native session runs in this procedure.
