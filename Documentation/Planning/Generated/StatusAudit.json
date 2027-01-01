@@ -188,7 +188,6 @@
     868,
     867,
     865,
-    811,
     804,
     802,
     797,
@@ -240,9 +239,30 @@
     1008,
     1009,
     1010,
-    1011
+    1011,
+    1012
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:sketch:closed-contour",
+      "TaskId": "B08-CapsuleBoss",
+      "Boundary": "One mixed capsule boundary with four shared joins.",
+      "Stages": {
+        "write": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-CapsuleBoss",
+      "Boundary": "One positive blind depth on the disclosed capsule subset.",
+      "Stages": {
+        "write": {
+          "Status": "active"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:planes:offset-plane",
       "TaskId": "B08-OffsetPreview",

@@ -49,7 +49,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:three-dimensional-sketch-on-plane | Three dimensional sketch on plane | Unmapped — check current claims |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:sketch-support | Sketch support | Unmapped — check current claims |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:sketch-transform | Sketch transform | Unmapped — check current claims |
-| SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:closed-contour | Closed contour | Unmapped — check current claims |
+| SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:closed-contour | Closed contour | B08-CapsuleBoss |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:open-contour | Open contour | Unmapped — check current claims |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:multiple-contours | Multiple contours | Unmapped — check current claims |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:construction-geometry | Construction geometry | Unmapped — check current claims |
@@ -135,7 +135,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-block-instance | Sketch block instance | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-text | Sketch text | Unmapped — check current claims |
 | SOLIDWORKS | Sketch patterns and blocks / solid | sw:family:sketchpattern:sketch-picture | Sketch picture | Unmapped — check current claims |
-| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | B08-PrismSurface, A12-QuickDeflate, B10-MeasuredPartJson, PR366, PR314, SwarmSolidworksClosure, A12-ReverseBlindBoss20261127, A12-ColdCliParity20261127 |
+| SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:boss-base-extrude | Boss base extrude | B08-CapsuleBoss, B08-PrismSurface, A12-QuickDeflate, B10-MeasuredPartJson, PR366, PR314, SwarmSolidworksClosure, A12-ReverseBlindBoss20261127, A12-ColdCliParity20261127 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:cut-extrude | Cut extrude | B08-PartEditGeometry, B08-GeneratedCutSolids, B08-GeneratedPartSdk, A12d-SharedPartFeatures, CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:thin-extrude | Thin extrude | CadCampaign20261204 |
 | SOLIDWORKS | Extrusion family / alpha | sw:family:extrude:surface-extrude | Surface extrude | Unmapped — check current claims |
