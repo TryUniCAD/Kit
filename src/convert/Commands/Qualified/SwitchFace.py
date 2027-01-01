@@ -1,0 +1,50 @@
+from dataclasses import replace as ReplaceValue
+
+from convert.adapters.solidworks.Archive.Construction.Chamfers.ChmfPlan import (
+    ChmfEdgePlan,
+)
+from convert.adapters.solidworks.Archive.Construction.Part.Neutral.ReadRectSketch import (
+    ReadRectSketch,
+)
+from convert.Commands.Qualified.ChamferEdit import KFaceSwap
+from interchange.Core.Common import FreezeMapping
+from interchange.document.Models.DocumentModel import CadDocument
+from interchange.geometry.Models.VectorSpace import SpaceVector
+
+
+# the signed station on the common edge chooses the correct side of the block on either incident plane
+def FaceCenter(Edge: SpaceVector, Middle: SpaceVector, Axis: int) -> SpaceVector:
+    return SpaceVector(
+        Edge.x if Axis == 0 else Middle.x,
+        Edge.y if Axis == 1 else Middle.y,
+        Edge.z if Axis == 2 else Middle.z,
+    )
+
+
+# changing the distance face must keep the original edge and preserve enough information to undo the pick
+def SwitchFace(Document: CadDocument, Plan: ChmfEdgePlan) -> CadDocument:
+    Edge, Face = Document.selections
+    Point = Edge.point
+    if Point is None:
+        raise ValueError("A chamfer requires a selected edge")
+    Corners = ReadRectSketch(Document.sketches[0], 1.0)
+    XValues, YValues = zip(*Corners, strict=True)
+    Middle = SpaceVector(
+        (min(XValues) + max(XValues)) / 2,
+        (min(YValues) + max(YValues)) / 2,
+        float(Document.parameters[0].value.value) / 2,
+    )
+    if Face.point != FaceCenter(Point, Middle, Plan.DistanceAxis):
+        raise ValueError("Changing the chamfer face requires the generated face centre")
+    Other = next(
+        Index for Index in range(3) if Index not in (Plan.DistanceAxis, Plan.EdgeAxis)
+    )
+    Updated = ReplaceValue(Face, point=FaceCenter(Point, Middle, Other))
+    Metadata = dict(Document.metadata)
+    if KFaceSwap in Metadata:
+        del Metadata[KFaceSwap]
+    else:
+        Metadata[KFaceSwap] = True
+    return ReplaceValue(
+        Document, selections=(Edge, Updated), metadata=FreezeMapping(Metadata)
+    )

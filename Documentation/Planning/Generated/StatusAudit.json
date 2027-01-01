@@ -232,6 +232,16 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:chamfer:distance-distance-chamfer",
+      "TaskId": "B08-ChamferDistanceEdit",
+      "Boundary": "Change setback count and first distance face on generated rectangular stock only.",
+      "Stages": {
+        "write": {
+          "Status": "active"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:configuration:equation",
       "TaskId": "B08-DepthEquationEdit",
       "Boundary": "Link and release half-width depth on measured rectangle projections only.",

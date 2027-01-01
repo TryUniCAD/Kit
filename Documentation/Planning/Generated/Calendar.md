@@ -5,6 +5,7 @@ gantt
   title Explicit engineering windows only
   dateFormat YYYY-MM-DD
   axisFormat %d %b
+  B08-ChamferDistanceEdit :B08-ChamferDistanceEdit, 2027-01-01, 2027-01-01
   B08-DepthEquationEdit :B08-DepthEquationEdit, 2027-01-01, 2027-01-01
   A12-QuickDeflate :A12-QuickDeflate, 2027-01-01, 2027-01-01
   A12-ClassicDeflate :A12-ClassicDeflate, 2027-01-01, 2027-01-01
