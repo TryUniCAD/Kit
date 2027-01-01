@@ -117,6 +117,12 @@ from convert.adapters.solidworks.Assembly.Assembly import (
     decode_mate_list as DecodeMateList,
     decode_native_assembly as DecodeNativeAsm,
 )
+from convert.adapters.solidworks.Assembly.PartSelections import (
+    PartLinkMut,
+    LinkSelections,
+    PartSelections,
+)
+from convert.adapters.solidworks.Assembly.NestedOwners import NarrowOwners, OwnerKey
 from convert.adapters.solidworks.Config.OrdinaryMap import ReadOrdinaryMap
 from convert.adapters.solidworks.Config.RootLayout import KConfigGen
 from convert.adapters.solidworks.Container.Archive import ArchiveError, ContainerMo
@@ -170,6 +176,7 @@ from convert.adapters.solidworks.Core.SketchIdentity import (
     MarkerId as MarkerId,
 )
 from convert.adapters.solidworks.Core.Display import NativeDisplay
+from convert.adapters.solidworks.Core.Properties.DisplayMetadata import DisplayMetadata
 from convert.adapters.solidworks.Core.Properties.WithPartProps import WithPartProps
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.LocalBody.FindLocalOwner import (
     FindLocalOwner,
@@ -552,14 +559,7 @@ def ReadNativePart(
                     if UnresolvedTargets
                     else {}
                 ),
-                **(
-                    {
-                        "source_display_units": Model.linear_display.UnitName,
-                        "source_display_units_stream": KInformationStream,
-                    }
-                    if Model.linear_display is not None
-                    else {}
-                ),
+                **DisplayMetadata(Model.linear_display),
             }
         ),
         units=UnitSystem.MILLIMETER,
@@ -1296,7 +1296,7 @@ def FindAsmSources(Native: NativeAssembly, Index: dict[str, tuple[Path, ...]]) -
     return (dict(DefinitionsByPath), ResolvedPaths, Diagnostics)
 
 
-# this definition exists because focused behavior needs one stable owner
+# a missing part configuration must leave only its own definitions unresolved in a partial read
 def AsmDocuments(
     Adapter: SldprtAdapter,
     Native: NativeAssembly,
@@ -1311,13 +1311,9 @@ def AsmDocuments(
     if not Index:
         return ((), {}, {}, ())
     DefinitionsByPath, ResolvedPaths, Diagnostics = FindAsmSources(Native, Index)
-    Documents: list[ComponentDoc] = []
-    DocIds: dict[int, str] = {}
-
-    # this callback exists because local behavior needs one focused transformation
-    for Resolved, Definitions in sorted(
-        DefinitionsByPath.items(), key=lambda ItemValue: str(ItemValue[0]).casefold()
-    ):
+    Loaded: list[tuple[CadDocument, list[NativeAsmDefinition]]] = []
+    Digests: dict[PathValue, str] = {}
+    for Resolved, Definitions in PartSelections(DefinitionsByPath):
         Representative = Definitions[0]
         Values = dict(Settings.values)
         Values["resolve_components"] = False
@@ -1333,6 +1329,7 @@ def AsmDocuments(
         )
         try:
             DocValue = Adapter.read(Resolved, Options)
+            PartLinkMut(DocValue, Representative, Resolved, Digests)
         except (OSError, SldprtFormatError, TypeError, ValueError) as ErrorInfo:
             if Settings.strict:
                 raise
@@ -1351,11 +1348,9 @@ def AsmDocuments(
                 )
             )
             continue
-        DocId = f"sldasm:document:{DocValue.source.sha256[:20]}"
-        Documents.append(ComponentDoc(DocId, DocValue))
-        for Definition in Definitions:
-            DocIds[Definition.object_id] = DocId
-    return (tuple(Documents), DocIds, ResolvedPaths, tuple(Diagnostics))
+        Loaded.append((DocValue, Definitions))
+    Documents, DocIds = LinkSelections(Loaded)
+    return (Documents, DocIds, ResolvedPaths, tuple(Diagnostics))
 
 
 # this definition exists because component faces share one indexed mesh accumulator
@@ -1671,61 +1666,57 @@ def MateSources(
     return (tuple(Sources), tuple(Diagnostics))
 
 
-# this definition exists because focused behavior needs one stable owner
+# part configurations must match the exact selection used to resolve their linked documents
 def NativeKey(Definition: NativeAssemblyDefinition) -> tuple[str, str, str]:
     return (
         ComponentKey(PureWindowsPath(Definition.source_path).name),
-        Definition.configuration_name.casefold(),
+        (
+            Definition.configuration_name
+            if Definition.document_type == "PART"
+            else Definition.configuration_name.casefold()
+        ),
         Definition.document_type.casefold(),
     )
 
 
-# this definition exists because focused behavior needs one stable owner
+# nested mate sources can share part names even when they describe different components
 def NestedMap(
     RootValue: NativeAssembly, Nested: NativeAssembly, TargetRootId: int
 ) -> dict[int, int]:
-    Result = {Nested.root_definition_id: TargetRootId}
-    Targets: Defaultdict[tuple[str, str, str], list[NativeAsmDefinition]] = Defaultdict(
-        list
-    )
+    Targets: Defaultdict[tuple[str, str, str], set[int]] = Defaultdict(set)
     for Definition in RootValue.definitions:
-        Targets[NativeKey(Definition)].append(Definition)
-    for Definition in Nested.definitions:
-        if Definition.object_id == Nested.root_definition_id:
-            continue
-        Candidates = Targets.get(NativeKey(Definition), [])
-        if len(Candidates) != 1:
-            raise SldprtFormatError(
-                f"nested definition {Definition.name!r} has {len(Candidates)} root mappings"
-            )
-        Result[Definition.object_id] = Candidates[0].object_id
-    return Result
+        Targets[NativeKey(Definition)].add(Definition.object_id)
+    Groups = {Label: frozenset(Values) for Label, Values in Targets.items()}
+    Choices: dict[int, frozenset[int]] = {
+        Entry.object_id: Groups.get(NativeKey(Entry), frozenset[int]())
+        for Entry in Nested.definitions
+    }
+    Choices[Nested.root_definition_id] = frozenset((TargetRootId,))
+    return NarrowOwners(RootValue, Nested, Choices)
 
 
-# this definition exists because focused behavior needs one stable owner
+# an accepted definition still needs exactly one distinct occurrence per nested mate reference
 def NestedItemMap(
     RootValue: NativeAssembly, Nested: NativeAssembly, DefinitionMap: dict[int, int]
 ) -> dict[int, int]:
     Result: dict[int, int] = {}
+    Targets: Defaultdict[tuple[tuple[int, str, int, int], int], list[int]] = (
+        Defaultdict(list)
+    )
+    for Target in RootValue.occurrences:
+        Identity = OwnerKey(Target.owner_definition_id, Target)
+        Targets[Identity, Target.definition_id].append(Target.object_id)
     for ItemValue in Nested.occurrences:
         OwnerId = DefinitionMap[ItemValue.owner_definition_id]
         DefinitionId = DefinitionMap[ItemValue.definition_id]
-        Candidates = tuple(
-            (
-                Target
-                for Target in RootValue.occurrences
-                if Target.owner_definition_id == OwnerId
-                and Target.definition_id == DefinitionId
-                and (Target.name.casefold() == ItemValue.name.casefold())
-                and (Target.reference_number == ItemValue.reference_number)
-                and (Target.feature_id == ItemValue.feature_id)
-            )
-        )
+        Candidates = Targets[OwnerKey(OwnerId, ItemValue), DefinitionId]
         if len(Candidates) != 1:
             raise SldprtFormatError(
                 f"nested occurrence {ItemValue.name}-{ItemValue.reference_number} has {len(Candidates)} root mappings"
             )
-        Result[ItemValue.object_id] = Candidates[0].object_id
+        Result[ItemValue.object_id] = Candidates[0]
+    if len(set(Result.values())) != len(Result):
+        raise SldprtFormatError("different nested occurrences share a root mapping")
     return Result
 
 

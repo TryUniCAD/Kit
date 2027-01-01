@@ -70,6 +70,18 @@ Both [Baseline](https://github.com/TryUniCAD/Kit/actions/runs/53163386635/artifa
 and [HeldOut](https://github.com/TryUniCAD/Kit/actions/runs/53163386635/artifacts/18411114190)
 reported `sdk_restored` with the exact edited and original digests on `1.3.1.zlib-ng`.
 The candidate failed the [format-neutral API requirement](../../../Gotchas/Conversion/Runtime/QualifiedSdkAdapterSelection.md).
-The repaired route needs a fresh candidate.
+That failure required a fresh candidate.
 No new native execution, vendor-authored part, additional feature, assembly or drawing qualification is claimed.
 See [B08-MeasuredPartSdk](../../../Maintenance/ConversionBacklog.md#b08-measuredpartsdk).
+
+## Accepted SDK file conversion
+
+[Scoped review](https://github.com/TryUniCAD/Kit/pull/979#pullrequestreview-6584674753) approved `2f75732dad4c85294ce0c832d3d782c502cede64`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53167758396) passed on `058a15ec8cf807b4b1f05c59644353968f112592`. The squash merge on main at [`058a15ec8cf807b4b1f05c59644353968f112592`](https://github.com/TryUniCAD/Kit/commit/058a15ec8cf807b4b1f05c59644353968f112592) has the same tree.
+Six Windows SDK cases passed. The two edit cases reported `sdk_restored` on 1.3.1.zlib-ng. Each digest agreed with the independent measurement.
+
+| Windows report | Edited SHA-256 | Reconstructed SHA-256 |
+| --- | --- | --- |
+| [Baseline](https://github.com/TryUniCAD/Kit/actions/runs/53167758396/artifacts/18412887721) | `38fe98ae5975626a6362f1a1ae72a030a7d78a18c4fdc36db64dd35938232f33` | `32df941b3ded7b94cbd6ee4f2935331c5147569387b5b3870b9d8ac289b08999` |
+| [HeldOut](https://github.com/TryUniCAD/Kit/actions/runs/53167758396/artifacts/18413117061) | `d670154e2eca290eba02440d24b28ac1ca11f0ef390aa01c7668909fba930bfd` | `0a58250e2c1aaaf717b5a6414656f622a9abba3d54ee9ca44b9120a7b04884d9` |
+
+The [API structure check](https://github.com/TryUniCAD/Kit/actions/runs/53167758396/artifacts/18412599968) and all six Linux SDK cases passed. On that host both depth profiles reported `sdk_source_refused`. They demonstrate safe refusal only. No additional native or feature qualification follows from this offline result.
