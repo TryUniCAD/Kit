@@ -21,7 +21,7 @@ def CheckPlanBudget(TmpPath: Path, CaseName: str) -> None:
     Baseline = RunPlanContext(TmpPath, Request, EnvState)
     Initial = JsonTools.loads(Baseline)
     assert len(Baseline.encode()) <= 900000
-    VerifyPlanInput(Initial, CaseName)
+    VerifyPlanInput(Initial, CaseName, TmpPath, BeforeSha, EnvState)
     if CaseName == "oversize":
         return
     assert Initial["input_complete"] is True
