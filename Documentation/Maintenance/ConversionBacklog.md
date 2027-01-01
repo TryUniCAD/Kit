@@ -147,7 +147,7 @@ This task does not change the supported format boundary or close B14 release qua
 ### B08-DrawingInspection
 
 Status is active. [Task 365514432](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365514432) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-drawing-inspection-01a2d14d`. Delivery PR pending. Work on 2027-01-01 starts from [main at a0d498d74144](https://github.com/TryUniCAD/Kit/commit/a0d498d74144f7be0dcb7dd6a00b7312aeedd184).
+Branch `codex/sw-drawing-inspection-01a2d14d`. Delivery PR pending. [Saved drawing inspection](../Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md#evidence) produced 12 inventories, 14 sheets and 21 saved model links at `896ba5fcb20861ef730ff071fe21376c81c2fc49`. Shared candidate execution is pending. Work on 2027-01-01 starts from [main at a0d498d74144](https://github.com/TryUniCAD/Kit/commit/a0d498d74144f7be0dcb7dd6a00b7312aeedd184).
 Inspect positive drawing identity, sheet dimensions, scale and saved view references for the multi-sheet and multi-view controls. Require malformed input refusals, shared candidate execution, CI and review. No conversion or native acceptance.
 Use the [historical controls](https://github.com/TryUniCAD/Kit/tree/354e443f662586f8104da3589f4f95f2d28275e7/re/solidworks/examples/Drawings) from closed [#108](https://github.com/TryUniCAD/Kit/pull/108). Keep [#121](https://github.com/TryUniCAD/Kit/pull/121) independent. No conversion, layout synthesis or new binary inference.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.

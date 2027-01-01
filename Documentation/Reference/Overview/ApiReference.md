@@ -31,6 +31,12 @@ Use explicit format identifiers for streams without a usable filename.
 Match text or binary stream behavior to the selected adapter.
 The [type contract](../../../src/convert/adapters/base/ContractTypes.py) defines the accepted interfaces.
 
+## Inspect saved SOLIDWORKS drawing sheets
+
+Pass immutable drawing bytes to `convert.adapters.solidworks.SheetInventory.InspectSheets.InspectSheets`.
+The [drawing inventory](../../Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md) returns the source digest, current sheet, named sheets, paper sizes, sheet scales and model references for the documented 2026 profile.
+Treat each indexed path as untrusted text. The reader opens no linked models. Drawing conversion remains unavailable.
+
 ## Conversion options
 
 | Keyword                | Default | Meaning                                           |

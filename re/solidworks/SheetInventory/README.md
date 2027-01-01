@@ -1,0 +1,16 @@
+# Saved drawing inventory controls
+
+[Origins.json](Origins.json) binds the source paths and blobs at 354e443f662586f8104da3589f4f95f2d28275e7 to the original archive digests, the four observed stream digests and their reduced control digests. [WindowsInventory.json](WindowsInventory.json) records an offline export from the original documents with the public inspection entry point. The output JSON used UTF-8, two-space indentation, field order from the frozen records and no trailing newline. The runtime was Windows Python 3.13.0.
+
+The [automation corpus reader](../../automation/Corpus.py) supplied the revision tree and size, prefix and SHA-256 checked blobs through `read_tree`, `open_blob_batch` and `read_pinned_blob`. The [document pipeline](../../automation/SolidworksReader.py) accepts part and assembly assets only. It has no drawing authoring, semantic inference, portable document or acceptance route. This inventory uses already documented fields. No inference or conversion receipt is claimed.
+
+## Reduced controls
+
+The original files contain local profile paths. They remain outside this change. Each file in [Controls](Controls) is a small, deliberately incomplete research archive for the metadata inspection path only. Never open these derivatives in a CAD application or use them as writer material.
+
+- Retain the native history stream and the definition prefix through the first runtime class descriptor plus the final ten trailer bytes. Omit all other definition content.
+- Keep the sheet and view keywords. Within sheets, keep only the paper size, scale numerator and denominator, and views. Clear document attributes.
+- Keep the six sheet and view properties and their dictionary entries. Replace model directories in the view index with `C:\Models` and retain the saved file names.
+- Serialize the selected XML with `EncodeNativeXml` and place the four streams in a version 4 research container. The saved names, scales, model links and paper measures remain observable. Five orientation and view-scale cases share one reduced payload. These inputs establish no orientation or view-scale coverage.
+
+[Inspection contract](../../../Documentation/Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md)

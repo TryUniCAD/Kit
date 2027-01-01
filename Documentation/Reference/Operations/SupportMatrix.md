@@ -82,7 +82,8 @@ The [document model](../../../src/interchange/document/Models/DocumentModel.py) 
 For families without a measured release, the selected versions define test inputs for B09 and B12.
 The [CATIA and NX formats](https://help.solidworks.com/2024/English/SolidWorks/Sldworks/c_sw_3d_interconnect.htm), [Creo file types](https://support.ptc.com/help/creo/creo_pma/r12/usascii/fundamentals/fundamentals/About_File_Types.html), [Rhino save options](https://docs.mcneel.com/rhino/8/help/en-us/fileio/rhino_3dm_import_export.htm) and [DWG codes](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/drawing-version-codes-for-autocad.html) identify formats only.
 NX and Creo both use `.prt`. Record the originating application and preserve any Creo save number separately from the product release.
-Other types, including `.SLDDRW`, `.f3z`, `.f2d`, `.CATDrawing`, `.drw` and `.dxf`, have no standalone support here.
+Standalone conversion remains unavailable for `.SLDDRW`, `.f3z`, `.f2d`, `.CATDrawing`, `.drw` and `.dxf`.
+The separate [SOLIDWORKS drawing inventory](../../Changes/Solidworks/Inspection/Drawings/SolidworksSheetInventory.md) inspects saved sheet and view metadata in a bounded 2026 profile.
 An [embedded drawing](../../Changes/Fusion/FusionDrawingPersistenceModel.md) supplies no standalone DWG evidence.
 
 ## File types, versions and feature boundaries
