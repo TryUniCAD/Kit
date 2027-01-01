@@ -54,13 +54,12 @@ def RequireDisplay(
         not in (
             RuntimeClass("moMateDistanceDim_c", 1),
             RuntimeClass("moExtrusion_c", 1),
+            RuntimeClass("moRevolution_c", 1),
             RuntimeClass("moICE_c", 1),
         )
         or FieldInt(OwnerValue.FieldsValue, "f2b0") != 19000
     ):
-        raise ValueError(
-            "display reuse requires a verified current mate distance or ordinary extrusion owner"
-        )
+        raise ValueError("display reuse requires a verified current dimension owner")
     Dimension = ArchiveNode.RequireNode(HandleValue.FieldsValue.get("ff0"))
     IsAngular = Dimension.ClassValue == RuntimeClass("AngleDim_c", 1)
     if Dimension.ClassValue not in (
@@ -79,7 +78,10 @@ def RequireDisplay(
         type(CastValue(object, TextKind)) is not int
         or TextKind != ExpectedKind
         or IsAngular
-        and OwnerValue.ClassValue != RuntimeClass("moExtrusion_c", 1)
+        and OwnerValue.ClassValue
+        not in (RuntimeClass("moExtrusion_c", 1), RuntimeClass("moRevolution_c", 1))
+        or not IsAngular
+        and OwnerValue.ClassValue == RuntimeClass("moRevolution_c", 1)
     ):
         raise ValueError(
             "display text kind disagrees with its verified native factory and dimension owner"
