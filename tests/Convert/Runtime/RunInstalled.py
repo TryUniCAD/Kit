@@ -4,7 +4,9 @@ from subprocess import run as RunProcess
 
 
 # the installed launcher must not inherit editable checkout paths from the suite
-def RunInstalled(WorkPath: FilePath, Program: FilePath, *Arguments: str) -> str:
+def RunInstalled(
+    WorkPath: FilePath, Program: FilePath, *Arguments: str, Refused: bool = False
+) -> str:
     Settings = {
         EnvName: Value
         for EnvName, Value in ProcessEnv.items()
@@ -18,6 +20,10 @@ def RunInstalled(WorkPath: FilePath, Program: FilePath, *Arguments: str) -> str:
         text=True,
         timeout=90,
     )
+    if Refused:
+        assert Result.returncode == 1, Result.stdout + Result.stderr
+        assert Result.stdout == ""
+        return Result.stderr
     assert Result.returncode == 0, Result.stdout + Result.stderr
     assert Result.stderr == ""
     return Result.stdout
