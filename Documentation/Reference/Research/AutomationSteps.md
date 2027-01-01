@@ -1161,8 +1161,8 @@ The live project item is not updated. This record is the only claim.
 
 ### A12-PartObservationEvidence
 
-Status is active. [Task 365269990](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365269990) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on OpenAI, branch `codex/sw-retain-measurements-01a2d14d`.
-Delivery PR pending. Work on 2027-01-01 covers the research runner in [PR #976](https://github.com/TryUniCAD/Kit/pull/976) at `a681d4a51f74c8e8803c706f35565389f0a25be6`.
+Status is checking. [Task 365269990](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365269990) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on OpenAI, branch `codex/sw-retain-measurements-01a2d14d`.
+[PR #985](https://github.com/TryUniCAD/Kit/pull/985) opened at `c3bf2c2fe916d870ea4b5fc09740cc878e99961e` ([delivery 365274489](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365274489)). Work on 2027-01-01 covers the research runner in [PR #976](https://github.com/TryUniCAD/Kit/pull/976) at `a681d4a51f74c8e8803c706f35565389f0a25be6`.
 Bind each request to the exact prepared archive and expected values. Retain the source, request, response and saved edits for diagnosis even if validation fails. Check reopen provenance before reporting a pass.
 Exit requires integration coverage of selection, input drift and session evidence plus candidate CI and review.
 A03 and the P03 control remain required for desktop work. This task reserves no desktop.
