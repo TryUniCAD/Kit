@@ -1,12 +1,14 @@
 from convert.Geometry.Extrude.Polygon.PolygonExtrude import BuildPrism
 from convert.adapters.solidworks.Core.Native import NativeModel
-from interchange.brep.Topology.BrepModel import BrepModel
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.PrismResult import (
+    PrismResult,
+)
 from interchange.geometry.Models.GeometryCurves import LineGeometry
 from interchange.geometry.Models.VectorPlane import PlaneVector
 
 
 # the cold part can derive its solid from the qualified native loop datum and depth
-def ColdPrism(ModelValue: NativeModel, BodyId: str) -> BrepModel | None:
+def ColdPrism(ModelValue: NativeModel, BodyId: str) -> PrismResult | None:
     if len(ModelValue.sketches) != 1 or len(ModelValue.operations) != 1:
         return None
     (SketchValue,) = ModelValue.sketches
@@ -33,7 +35,7 @@ def ColdPrism(ModelValue: NativeModel, BodyId: str) -> BrepModel | None:
         for Segment in Segments
     )
     try:
-        Model, _, _, _ = BuildPrism(
+        Result = BuildPrism(
             BodyId,
             FrameValue,
             Profile,
@@ -42,4 +44,4 @@ def ColdPrism(ModelValue: NativeModel, BodyId: str) -> BrepModel | None:
         )
     except (ValueError, OverflowError):
         return None
-    return Model
+    return PrismResult(*Result)

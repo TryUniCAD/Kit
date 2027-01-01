@@ -190,6 +190,10 @@ from convert.adapters.solidworks.Core.AxisHeader.HeaderAxisSources import (
     BindAxisSources,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdPrism import ColdPrism
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.PrismResult import (
+    AddPrismArea,
+    PrismResult,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle import (
     ColdRectangle,
     KCacheStation,
@@ -432,9 +436,10 @@ def ReadNativePart(
     )
     SelectValues = Selections(Model)
     TimeValues = Timeline(Model, SelectValues)
-    Payloads, PayloadDiags, ColdBrep, NeedsSolid = PartBrepData(
+    Payloads, PayloadDiags, Derived, NeedsSolid = PartBrepData(
         Archive, Model, Settings, SketchValues
     )
+    ColdBrep = Derived.ModelValue if Derived is not None else None
     BrepValue, LocalOwner, LocalDiag, ActivePart = SelectPartBrep(
         Archive,
         Model,
@@ -481,6 +486,8 @@ def ReadNativePart(
     Summary, Measures = ActivePartMass(
         MassBody, PartTopology(MassBody, KPartBodyId, Fallback), KPartBodyId
     )
+    if Derived is not None and BrepValue is Derived.ModelValue and ActivePart is None:
+        Summary = AddPrismArea(Derived, Summary)
     Bodies = (
         BodyValue(
             id=KPartBodyId,
@@ -650,20 +657,20 @@ def PartBrepData(
     Model: NativeModel,
     Settings: ReadOptions,
     SketchValues: tuple[SketchData, ...],
-) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], BrepModel | None, bool]:
-    ColdBrep = None
+) -> tuple[tuple[BrepPayload, ...], tuple[DiagValue, ...], PrismResult | None, bool]:
+    Derived = None
     MayDerive = False
     if (
         Settings.include_brep
         and not Settings.extract_raw_brep
         and not any(KCacheStation.fullmatch(Record.name) for Record in Archive.records)
     ):
-        ColdBrep = ColdPrism(Model, KPartBodyId)
-        if ColdBrep is None:
-            ColdBrep = ColdRectangle(Archive, Model, SketchValues, KPartBodyId)
-        if ColdBrep is None and Model.StockBodies is not None:
+        Derived = ColdPrism(Model, KPartBodyId)
+        if Derived is None:
+            Derived = ColdRectangle(Archive, Model, SketchValues, KPartBodyId)
+        if Derived is None and Model.StockBodies is not None:
             MayDerive = len(Model.sketches) == 3 and len(Model.operations) == 3
-        if ColdBrep is None and len(Model.sketches) == 1:
+        if Derived is None and len(Model.sketches) == 1:
             (Profile,) = Model.sketches
             MayDerive = (
                 len(Model.operations) == 1
@@ -679,7 +686,7 @@ def PartBrepData(
                 )
             )
     Payloads, Diagnostics = BrepPayloads(
-        Archive, Settings, AllowAbsent=ColdBrep is not None or MayDerive
+        Archive, Settings, AllowAbsent=Derived is not None or MayDerive
     )
     if (
         Settings.include_brep
@@ -699,7 +706,7 @@ def PartBrepData(
         return (), Diagnostics, None, not Diagnostics
     if Payloads or Diagnostics:
         return Payloads, Diagnostics, None, False
-    return Payloads, Diagnostics, ColdBrep, MayDerive
+    return Payloads, Diagnostics, Derived, MayDerive
 
 
 # planes and sketches must bind to the same native parameter identities

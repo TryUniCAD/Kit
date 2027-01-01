@@ -3,10 +3,12 @@ from re import IGNORECASE as IgnoreCase, compile as CompileRegex
 from convert.Geometry.Extrude.Polygon.PolygonExtrude import BuildPrism
 from convert.adapters.solidworks.Container.Container import SldprtArchive
 from convert.adapters.solidworks.Core.Native import NativeModel
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.PrismResult import (
+    PrismResult,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.RectPrismLoop import (
     RectPrismLoop,
 )
-from interchange.brep.Topology.BrepModel import BrepModel
 from interchange.geometry.Models.Sketch import Sketch
 from interchange.geometry.Models.Transform import Transform
 from interchange.geometry.Models.VectorSpace import SpaceVector
@@ -23,7 +25,7 @@ def ColdRectangle(
     Model: NativeModel,
     Sketches: tuple[Sketch, ...],
     BodyId: str,
-) -> BrepModel | None:
+) -> PrismResult | None:
     if (
         len(Model.sketches) != 1
         or len(Model.operations) != 1
@@ -59,7 +61,7 @@ def ColdRectangle(
     )
     Lower, Upper = (-DepthValue, 0.0) if Operation.direction_code else (0.0, DepthValue)
     try:
-        Result, _, _, _ = BuildPrism(BodyId, FrameValue, Lines, Lower, Upper)
+        Result = BuildPrism(BodyId, FrameValue, Lines, Lower, Upper)
     except (ValueError, OverflowError):
         return None
-    return Result
+    return PrismResult(*Result)
