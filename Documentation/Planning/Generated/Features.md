@@ -180,7 +180,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Fillet family / alpha | sw:family:fillet:setback-corner | Setback corner | Unmapped — check current claims |
 | SOLIDWORKS | Fillet family / alpha | sw:family:fillet:filletxpert | FilletXpert | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:angle-distance-chamfer | Angle distance chamfer | A08c-FinishExtentOwnership |
-| SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:distance-distance-chamfer | Distance distance chamfer | B08-ChamferDistanceEdit, B08-GeneratedPartSdk, A12d-SharedPartFeatures, PR240 |
+| SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:distance-distance-chamfer | Distance distance chamfer | B08-GeneratedBlockSolids, B08-ChamferDistanceEdit, B08-GeneratedPartSdk, A12d-SharedPartFeatures, PR240 |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:vertex-chamfer | Vertex chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:offset-face-chamfer | Offset face chamfer | Unmapped — check current claims |
 | SOLIDWORKS | Chamfer family / solid | sw:family:chamfer:face-face-chamfer | Face face chamfer | Unmapped — check current claims |
@@ -413,7 +413,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:design-table | Design table | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:configuration-table | Configuration table | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:global-variable | Global variable | Unmapped — check current claims |
-| SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:equation | Equation | B08-DepthEquationEdit, B08-GeneratedPartSdk, PR258 |
+| SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:equation | Equation | B08-GeneratedBlockSolids, B08-DepthEquationEdit, B08-GeneratedPartSdk, PR258 |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:dimension-link | Dimension link | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:configuration-specific-parameter | Configuration specific parameter | Unmapped — check current claims |
 | SOLIDWORKS | Configurations and equations / foundation | sw:family:configuration:configuration-specific-suppression | Configuration specific suppression | Unmapped — check current claims |

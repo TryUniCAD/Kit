@@ -6406,16 +6406,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/993",
       "author": "fyoz",
       "headBranch": "codex/sw-conic-solids-01a2d14d",
-      "headSha": "f6faf1d98efa3178911cf8dd542d41d1466eb384",
+      "headSha": "f4f66be9c21bcf79d29ba8b736d18340c592f52f",
       "baseBranch": "codex/sw-conic-edits-01a2d14d",
       "baseSha": "c9f30b714835dace4cd4034d27c750c08c04f284",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T18:05:10Z"
+      "updatedAt": "2027-01-01T18:11:01Z"
     }
   ],
-  "ObservedAt": "2027-01-01T18:05:24Z",
+  "ObservedAt": "2027-01-01T18:12:48Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,

@@ -234,6 +234,26 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:configuration:equation",
+      "TaskId": "B08-GeneratedBlockSolids",
+      "Boundary": "Strict solid projection after complete stream comparison of generated sized blocks.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:chamfer:distance-distance-chamfer",
+      "TaskId": "B08-GeneratedBlockSolids",
+      "Boundary": "Strict solid projection after complete stream comparison of generated distance chamfers.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:sketchconics:circle",
       "TaskId": "B08-GeneratedConicSolids",
       "Boundary": "Strict solid projection after complete stream comparison of a generated circle blind boss.",
