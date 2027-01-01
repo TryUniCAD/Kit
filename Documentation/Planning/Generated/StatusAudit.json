@@ -240,7 +240,8 @@
     1009,
     1010,
     1011,
-    1012
+    1012,
+    1013
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -249,7 +250,7 @@
       "Boundary": "One mixed capsule boundary with four shared joins.",
       "Stages": {
         "write": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -259,7 +260,7 @@
       "Boundary": "One positive blind depth on the disclosed capsule subset.",
       "Stages": {
         "write": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

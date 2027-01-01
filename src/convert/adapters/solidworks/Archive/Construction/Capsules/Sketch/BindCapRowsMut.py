@@ -7,12 +7,11 @@ from convert.adapters.solidworks.Archive.Construction.Capsules.Sketch.CapsuleGra
 
 # each array advances its own creation counter while both segment kinds advance the common permanence and geometry stamps
 def BindCapRowsMut(Graph: CapsuleGraph) -> None:
-    Fields = Graph.SketchValue.FieldsValue
     Points = Graph.PointValues
     Lines = Graph.LineValues
     ArcsValue = Graph.ArcValues
     NextMarker = len(Lines) + len(ArcsValue) + 1
-    Fields.update(
+    Graph.SketchValue.FieldsValue.update(
         points=tuple({"kind": 0, "point": Point.FieldsValue} for Point in Points),
         lines=tuple({"flags": 0, "line": Entry.FieldsValue} for Entry in Lines),
         arcs=tuple({"flags": 0, "arc": Entry.FieldsValue} for Entry in ArcsValue),
@@ -22,5 +21,5 @@ def BindCapRowsMut(Graph: CapsuleGraph) -> None:
         f130=NextMarker,
         f56c=NextMarker,
     )
-    Creation = CastValue(dict[str, int], Fields["f140"])
+    Creation = CastValue(dict[str, int], Graph.SketchValue.FieldsValue["f140"])
     Creation.update(f08=len(Points) + 1, f0c=len(Lines) + 1, f10=len(ArcsValue) + 1)

@@ -13,11 +13,11 @@ Use metres or millimetres. Place one sketch on the Front or Top Plane with a clo
 3. The second line returns from the third join to the fourth.
 4. The last arc closes the fourth join onto the first.
 
-Supply both arc centres, equal radii and increasing half-turn angular intervals. The single driving length D1 must agree with the forward blind extrusion. See the [neutral construction](../../../../tests/Convert/Solidworks/CapsuleWriting/MakeCapsuleDoc.py) for both support frames.
+Supply both arc centres, equal radii and increasing half-turn angular intervals. Either interval can shift by a full turn without changing its direction. The single driving length D1 must agree with the forward blind extrusion. See the [neutral construction](../../../../tests/Convert/Solidworks/CapsuleWriting/MakeCapsuleDoc.py) for both support frames.
 
 [Projection](../../../../src/convert/adapters/solidworks/Archive/Construction/Capsules/Neutral/ProjectCapsule.py) rejects inconsistent edges, dimensions, references, units and feature state. The [join checks](../../../../src/convert/adapters/solidworks/Archive/Construction/Capsules/Neutral/CheckCapsule.py) include the precision of the source coordinates when comparing directions and distances. They reject shapes whose smallest dimension cannot retain about half the floating point precision. No model coordinates are snapped or fitted.
 
-The [sketch](../../../../src/convert/adapters/solidworks/Archive/Construction/Capsules/Sketch/MakeCapsule.py) uses six points. Each of the four joins owns one line handle and one arc handle. Each arc references its own centre. The [point indices](../../../Gotchas/Conversion/Solidworks/Readers/CapsulePointIndices.md) differ from creation order. The part constructor verifies the actual endpoint identities before building the boss. The ordinary polygon writer and public measurement gate retain their existing restrictions.
+The [sketch](../../../../src/convert/adapters/solidworks/Archive/Construction/Capsules/Sketch/MakeCapsule.py) uses six points. Each of the four joins owns one line handle and one arc handle. Each arc references its own centre. The [point indices](../../../Gotchas/Conversion/Solidworks/Readers/Sketch/CapsulePointIndices.md) differ from creation order. The part constructor verifies the actual endpoint identities before building the boss. The ordinary polygon writer and public measurement gate retain their existing restrictions.
 
 ## Evidence
 

@@ -4,8 +4,10 @@ from math import (
     hypot as Magnitude,
     isfinite as IsFinite,
     pi as HalfTurn,
+    remainder as Remainder,
     sin as SineValue,
     sqrt as SquareRoot,
+    tau as FullTurn,
     ulp as UnitStep,
 )
 
@@ -61,7 +63,7 @@ def CheckCapsule(
     DeltaX, DeltaY, Length, Rounding = CheckCapSides(Points, Radius, Tolerance)
     RightAngle = ReadStyleNum(Right.start_angle, "right capsule start")
     LeftAngle = ReadStyleNum(LeftArc.start_angle, "left capsule start")
-    if abs(LeftAngle - RightAngle - HalfTurn) > Tolerance:
+    if abs(Remainder(LeftAngle - RightAngle - HalfTurn, FullTurn)) > Tolerance:
         raise ValueError("capsule arc starts must be half a turn apart")
     for Curve, Center, Begin, Final, Angle, Sense in (
         (Right, RightCenter, Second, Third, RightAngle, 1.0),

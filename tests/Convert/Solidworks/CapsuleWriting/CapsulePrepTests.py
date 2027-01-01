@@ -1,5 +1,6 @@
 from dataclasses import replace as Replace
 from io import BytesIO
+from math import tau as FullTurn
 
 from pytest import mark as MarkTests
 
@@ -13,6 +14,7 @@ from convert.adapters.solidworks.Core.Preparation.Capsules.PrepareCapsule import
 )
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumUnits import UnitSystem
+from interchange.geometry.Models.GeometryCurves import ArcGeometry
 from interchange.geometry.Models.VectorPlane import PlaneVector
 from tests.Convert.Solidworks.CapsuleWriting.MakeCapsuleDoc import (
     CapsuleEdges,
@@ -67,4 +69,28 @@ def TestFarJoins(Angle: float) -> None:
     Profile = Replace(Source.sketches[0], entities=Edges)
     Document = Replace(Source, sketches=(Profile,))
     _, Archive = PrepareProfile(Document, False)
+    VerifyCapsule(Archive, Document, KCapsuleInputs["Front"][-1])
+
+
+# translating either positive sweep by a whole turn must preserve the identical native boundary
+@MarkTests.parametrize(("Index", "Shift"), ((1, FullTurn), (3, -FullTurn)))
+def TestArcTurn(Index: int, Shift: float) -> None:
+    Source = MakeCapsuleDoc("Front")
+    Edges = CapsuleEdges(PlaneVector(0.0, 0.0), 0.005, 0.03, 0.0)
+    Profile = Replace(Source.sketches[0], entities=Edges)
+    Baseline = Replace(Source, sketches=(Profile,))
+    Curve = Edges[Index].geometry
+    assert isinstance(Curve, ArcGeometry)
+    Moved = Replace(
+        Curve,
+        start_angle=Curve.start_angle + Shift,
+        end_angle=Curve.end_angle + Shift,
+    )
+    Changed = list(Edges)
+    Changed[Index] = Replace(Edges[Index], geometry=Moved)
+    NewProfile = Replace(Profile, entities=tuple(Changed))
+    Document = Replace(Source, sketches=(NewProfile,))
+    Original, _ = PrepareProfile(Baseline, False)
+    Prepared, Archive = PrepareProfile(Document, False)
+    assert Original == Prepared
     VerifyCapsule(Archive, Document, KCapsuleInputs["Front"][-1])
