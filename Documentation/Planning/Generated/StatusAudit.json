@@ -244,6 +244,16 @@
   "ExplicitActiveScopeLinks": [
     {
       "ScopeId": "sw:family:planes:offset-plane",
+      "TaskId": "B08-OffsetSolids",
+      "Boundary": "Strict generated offset plane and circular solid only. Vendor saves and native qualification remain separate.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:planes:offset-plane",
       "TaskId": "B08-SharedOffset",
       "Boundary": "Generated principal offsets carrying one radius-driven boss only. Excludes the original-reader campaign and qualification.",
       "Stages": {

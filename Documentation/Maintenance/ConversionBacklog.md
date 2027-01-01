@@ -127,6 +127,13 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-OffsetSolids
+
+Status is active. [Task 365594948](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365594948) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-offset-solids-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#1009](https://github.com/TryUniCAD/Kit/pull/1009) at `1b57df01c1fcf242bee1a1de848423af829e5e86`.
+Open generated offset parts in strict SDK geometry and design modes. Recover the signed support, driver and profile, prove every stream and verify cylinder volume, area and centroid. Require refusals on changed data, shared candidate execution and review.
+Use the disclosed designs from [#121](https://github.com/TryUniCAD/Kit/pull/121) at `2a5df64b86454ac01518b71bb97e57ca0205ef96`. No exclusive CAD resource requested. Original-save semantics, the two reserved requests and native qualification stay outside this scope.
+
 ### B08-SharedOffset
 
 Status is checking. [Task 365576092](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365576092) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
