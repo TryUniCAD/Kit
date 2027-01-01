@@ -5,6 +5,7 @@ from convert.adapters.solidworks.Archive.Construction.Metadata.Properties.Proper
 )
 from convert.adapters.solidworks.Core.ParseDisplay import KInformationTag
 from convert.adapters.solidworks.Core.Properties.ReadPropId import ReadPropId
+from convert.adapters.solidworks.Core.Properties.ReadPropNames import ReadPropNames
 from convert.adapters.solidworks.Core.Properties.ReadPropVariant import ReadPropVariant
 
 # the two layout indexes and four sheet selectors independently corroborate the keyword records
@@ -19,8 +20,29 @@ KSheetKeys = frozenset(
     )
 )
 
-# a case variant cannot claim a second value for a selected sheet property
-KFoldedKeys = frozenset(KeyName.casefold() for KeyName in KSheetKeys)
+# the three sheet selectors may share their identifier with a parenthesized dictionary label
+KSheetAliases = {
+    KeyName: f"{KeyName}({KeyName.removeprefix('SW-')})"
+    for KeyName in ("SW-Current Sheet", "SW-Total Sheets", "SW-Sheet Name")
+}
+
+# neither a case variant nor a dictionary alias can claim a second value for a selected property
+KFoldedKeys = frozenset(
+    KeyName.casefold() for KeyName in (*KSheetKeys, *KSheetAliases.values())
+)
+
+
+# the short name is mandatory and any longer selector label must have the same identifier
+def CheckSheetKey(Label: str, PropId: int, Index: dict[str, int]) -> None:
+    if Index.get(Label) != PropId:
+        raise ValueError("drawing property has no matching dictionary identity")
+    Alias = KSheetAliases.get(Label)
+    for NameValue, Ident in Index.items():
+        if Ident == PropId and NameValue not in (Label, Alias):
+            raise ValueError("drawing property has an unexpected dictionary alias")
+        if Alias is not None and NameValue.casefold() == Alias.casefold():
+            if NameValue != Alias or Ident != PropId:
+                raise ValueError("drawing sheet selector alias is inconsistent")
 
 
 # only the property with the matching dictionary identity owns a saved layout value
@@ -36,10 +58,7 @@ def ReadSheetProps(RootValue: Element) -> dict[str, str]:
         raise ValueError("unexpected drawing information section")
     Result: dict[str, str] = {}
     Owners: set[int] = set()
-    Dictionary = tuple(
-        (Record.get("name", ""), ReadPropId(Record.get("pid")))
-        for Record in Section.findall("propertyNameDictionaryElement")
-    )
+    Dictionary = ReadPropNames(Section)
     for Entry in Section.findall("property"):
         PropId = ReadPropId(Entry.get("pid"))
         if PropId in Owners:
@@ -50,12 +69,8 @@ def ReadSheetProps(RootValue: Element) -> dict[str, str]:
             if Label.casefold() in KFoldedKeys:
                 raise ValueError("ambiguous drawing property name")
             continue
-        Index = [
-            (NameValue, Ident)
-            for NameValue, Ident in Dictionary
-            if Ident == PropId or NameValue.casefold() == Label.casefold()
-        ]
-        if Label in Result or Index != [(Label, PropId)] or len(Entry) != 1:
+        CheckSheetKey(Label, PropId, Dictionary)
+        if Label in Result or len(Entry) != 1:
             raise ValueError("ambiguous drawing property")
         if (Entry.text or "").strip() or (Entry[0].tail or "").strip():
             raise ValueError("inconsistent drawing property")
