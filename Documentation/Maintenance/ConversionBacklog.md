@@ -130,7 +130,7 @@ This task does not change the supported format boundary or close B14 release qua
 ### B08-RevolveSolids
 
 Status is active. [Task 365546332](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365546332) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-revolve-solids-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `fb4395e3d3ced60a59eec1bba1b27cb7acd019e7`.
+Branch `codex/sw-revolve-solids-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#1004](https://github.com/TryUniCAD/Kit/pull/1004) at `fb4395e3d3ced60a59eec1bba1b27cb7acd019e7`. Integrated its explicit endpoint correction at `dee86089e1a5e3fcc39f7acd42825253126018a4`.
 Read the two generated one-sided revolutions from each compression mode, recover the driving angle and selected axis, construct analytic solids only after complete stream regeneration, and reject inconsistent inputs in shared CI. No saved-document or publication claim.
 Reuse the exposed field knowledge and measurements from [#244](https://github.com/TryUniCAD/Kit/pull/244) at `f7e5cf5984ea518df7e50d0af8a24d3e721d9bb0`. Do not open the 60 reserved saves. No CAD host reserved. Leave publication, the independent original-reader campaign and [#247](https://github.com/TryUniCAD/Kit/pull/247) and [#248](https://github.com/TryUniCAD/Kit/pull/248) separate.
 

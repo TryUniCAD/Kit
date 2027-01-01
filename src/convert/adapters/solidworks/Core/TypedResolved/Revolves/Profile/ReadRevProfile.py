@@ -50,12 +50,14 @@ def ReadRevProfile(
     Corners = tuple(
         ReadLinePoint(Value, Index) for Index, Value in enumerate(Points[:4])
     )
+    Rules = ReadRevDims(SketchValue, LinkValue)
+    Targets = tuple(Rule.LineValue for Rule in Rules)
     Edges = tuple(
-        ReadLineSegment(Value, Index) for Index, Value in enumerate(Lines[:4])
+        ReadLineSegment(Value, Index, References=Targets.count(Index))
+        for Index, Value in enumerate(Lines[:4])
     )
     Order = LineOrder(Corners, Edges)
-    Rules = ReadRevDims(SketchValue, LinkValue)
-    if tuple(Rule.LineValue for Rule in Rules) != Order:
+    if Targets != Order:
         raise ValueError("revolution relations must follow the actual contour")
     LoopValue = LineLoop(Corners, Edges, Order, NativeNodeSpan(LinkValue, SketchValue))
     return RevolveProfile(LoopValue, AxisLine, AxisPoints, Rules)
