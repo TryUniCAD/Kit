@@ -19,6 +19,9 @@ def CheckWriteInput(
     from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import (
         IsColdRead,
     )
+    from convert.adapters.solidworks.Core.Preparation.Revolve.Readback.IsRevRead import (
+        IsRevRead,
+    )
     from convert.adapters.solidworks.Core.Writing.SldprtWriter import SldprtWriter
 
     CheckCustody(DocumentData, AdapterData)
@@ -28,5 +31,7 @@ def CheckWriteInput(
     CheckEquations(DocumentData)
     CheckSupports(DocumentData)
     CheckSourceText(DocumentData)
-    if type(AdapterData) is not SldprtWriter or not IsColdRead(DocumentData):
+    if type(AdapterData) is not SldprtWriter or not (
+        IsColdRead(DocumentData) or IsRevRead(DocumentData)
+    ):
         CheckHistory(DocumentData)
