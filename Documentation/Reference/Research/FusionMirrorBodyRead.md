@@ -37,3 +37,7 @@ The [source-bound replay](../../../re/CadMirrorStrict20261205/Evidence/Report.js
 Those controls were exposed during research and do not establish unused same-family qualification.
 Internal compute-control constraints are not a complete enum mapping.
 Complete Mirror API coverage, native output acceptance, and editable conversion remain unfinished.
+
+The [historical field comparison](../../Changes/Fusion/Records/FusionActMirror.md#mirror-schemas) checks five earlier layouts against independent records.
+The older and current occurrence path layouts can reproduce identical bytes.
+Keep the exact schema gate until migration and semantic qualification have independent evidence.

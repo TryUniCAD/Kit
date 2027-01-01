@@ -43,11 +43,23 @@ def BuildParser(VersionText: str | None = None) -> ArgumentParser:
         help="Print machine-readable JSON",
     )
     Convert = Commands.add_parser(
-        "convert", help="Convert an input file to an output format", allow_abbrev=False
+        "convert",
+        help="Convert an input file to an output format",
+        description=(
+            "Write a model to an unused destination. "
+            "Run kit formats to find readers and writers."
+        ),
+        allow_abbrev=False,
     )
     AddConvertMut(Convert)
     Decode = Commands.add_parser(
-        "decode", help="Inspect decoded data for development", allow_abbrev=False
+        "decode",
+        help="Inspect decoded data for development",
+        description=(
+            "Inspect a file. To save a Kit JSON model for conversion, "
+            "use kit convert SOURCE MODEL.json."
+        ),
+        allow_abbrev=False,
     )
     _ = Decode.add_argument("Source", type=FilePath, metavar="SOURCE")
     AddDecodeMut(Decode)
