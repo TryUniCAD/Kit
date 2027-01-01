@@ -132,6 +132,7 @@ from convert.adapters.solidworks.Container.Format import (
     DISPLAY_LISTS_STREAM as DisplayListsStream,
     FORMAT_ID_BY_SUFFIX as FormatIdBySuffix,
     INFO as InfoValue,
+    KGhostPartition,
     KLocalBodyStream,
     KEYWORDS_STREAM as KeywordsStream,
     KIT_DOCUMENT_STREAM as KitDocStream,
@@ -194,6 +195,9 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
     KCacheStation,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.BossSolid import BossSolid
+from convert.adapters.solidworks.Core.TypedResolved.Geometry.SweepSolid import (
+    HasSweepStamp,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Curves.ArcSketch import ArcSketch
 from convert.adapters.solidworks.Core.TypedResolved.Curves.CurveSketch import (
     CurveSketch,
@@ -675,6 +679,22 @@ def PartBrepData(
     Payloads, Diagnostics = BrepPayloads(
         Archive, Settings, AllowAbsent=ColdBrep is not None or MayDerive
     )
+    if (
+        Settings.include_brep
+        and not Settings.extract_raw_brep
+        and Model.active_configuration_id == 0
+        and len(Model.sketches) == 2
+        and any(
+            Feature.Sweep is not None and Feature.Sweep.MakesFirstBody
+            for Feature in Model.features
+        )
+        and all(
+            Payload.source_stream in (ResolvedFeaturesStream, KGhostPartition)
+            for Payload in Payloads
+        )
+        and HasSweepStamp(Archive)
+    ):
+        return (), Diagnostics, None, not Diagnostics
     if Payloads or Diagnostics:
         return Payloads, Diagnostics, None, False
     return Payloads, Diagnostics, ColdBrep, MayDerive
