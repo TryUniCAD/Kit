@@ -2239,7 +2239,9 @@ In Progress. The already diagnosed planning fixture repair is carried separately
 because main does not contain it yet; PR #1005's Automator changes stay separate.
 
 Delivery is [PR #1008](https://github.com/TryUniCAD/Kit/pull/1008), based on main
-`999de7ca0c242533e8cc7855a084b9d32b446fd6`. The live project publication and new
-branch synchronization failed because GitHub GraphQL rate limiting blocked access.
-The last verified native claim remains In Progress with Stephen316, the recorded
-Codex session and OpenAI. No follow-up remote project update succeeded.
+`999de7ca0c242533e8cc7855a084b9d32b446fd6`. Live project publication and branch synchronization recovered after the GraphQL rate limit reset.
+Native In Progress, Stephen316, the recorded Codex session and OpenAI were read back.
+At `063f53142d`, the resolved-history regression passed through the real ledger and selection CLI.
+Newest sample state suppresses older unresolved history and retains resolved receipt provenance.
+Main advanced to `9bf5c1dbb7`; history integration awaits explicit approval under repository Git instructions.
+Current-head CI and reassessment remain pending. The PR itself has no merge authorization.
