@@ -3,6 +3,7 @@ from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 import subprocess
+from shutil import copytree
 import sys
 from zipfile import ZipFile
 
@@ -81,6 +82,7 @@ def main(root):
     rules=root/'Rules.json'
     rules.write_text(json.dumps([rule,rule]))
     command=[sys.executable,'-B',ROOT/'re/automation/AffectedReplay/SelectCases.py',snapshot,'--rules',rules,'--submit']
+    copytree(run,root/'LatestSeed')
     first=root/'First.json'
     result=subprocess.run([str(x) for x in [*command,'--output',first]],capture_output=True,text=True,timeout=120)
     assert result.returncode==3,result.stdout+result.stderr
@@ -112,8 +114,25 @@ def main(root):
         independent=ledger.claim('fixture:independent')
         assert independent is not None and independent['job']['id']!=failed_id
         assert ledger.status('dependent')['jobs'][0]['state']=='waiting_evidence'
+    newer=root/'Newer'
+    copytree(root/'LatestSeed',newer)
+    with Ledger(newer/'Store') as ledger:
+        spec=json.loads(ledger.db.execute("SELECT definition FROM jobs WHERE id='decode:unsupported'").fetchone()[0])
+        spec['id']='resolved:unsupported'
+        ledger.submit_many([spec])
+        latest=settle(ledger,'resolved:unsupported',dict(samples=[dict(file=native.name,source_sha256=source_pin,status='read')]),'completed',root/'unsupported')
+    latest_result=dict(plan_sha256=plan['inputs_sha256'],samples={'solidworks:unsupported':dict(status='read',jobs=[outcomes['solidworks:unsupported']['jobs'][0],latest])})
+    (newer/'CatalogueResult.json').write_text(json.dumps(latest_result))
+    manifest=json.loads(snapshot.read_bytes())
+    manifest['cohorts'].append(dict(run=str(newer),hashes={'AuthoringPlan.json':sha256(plan_path.read_bytes()).hexdigest()}))
+    snapshot.write_text(json.dumps(manifest))
+    process=subprocess.run([str(x) for x in [*command,'--output',root/'Resolved.json']],capture_output=True,text=True,timeout=120)
+    assert process.returncode==3,process.stdout+process.stderr
+    resolved=json.loads((root/'Resolved.json').read_bytes())
+    assert 'solidworks:unsupported' not in {entry['case']['sample'] for entry in resolved['selection']}
+    assert len(resolved['index']['resolved'])==1
     print(json.dumps(dict(selected=3,formerly_unsupported_selected=True,failed_without_document_selected=True,
-                         duplicates_suppressed=True,parked_scope_did_not_stop_selection=True,exhausted_scope_did_not_stop_claim=True,native_recaptures=0,timings=selected['timings'])))
+                         resolved_history_suppressed=True,duplicates_suppressed=True,parked_scope_did_not_stop_selection=True,exhausted_scope_did_not_stop_claim=True,native_recaptures=0,timings=selected['timings'])))
 
 
 if __name__=='__main__':

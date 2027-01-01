@@ -112,3 +112,10 @@ The semantic comparison observation does not replace independent source inventor
 The PR also carries the previously diagnosed planning-budget fixture repair because main does not contain it yet.
 Both synthetic sides retain complete compact JSON and unchanged source/context limits.
 Oversized-input rejection remains enabled. No reviewer budget or coverage policy changes.
+
+## Resolved history repair
+
+The newest occurrence of each campaign sample now owns its selection state.
+A completed resolved case is retained in `index.resolved` with its accepted decoder provenance.
+Older unresolved copies cannot re-enter selection. Rejected or invalid latest evidence parks its scope instead of reviving stale history.
+The selection process fixture now appends a genuine completed read in a newer cohort and checks suppression of older unsupported history.
