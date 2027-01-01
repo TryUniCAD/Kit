@@ -8,7 +8,7 @@ Named reference matches require a unique identical coordinate triple in
 the counted array. Equal coordinates alone do not prove a constraint.
 
 Two fresh readers compare pinned spatial records with paired document spans.
-The [layout caveat](../../../../../Gotchas/Research/Offline/SpatialPointHandles.md)
+The [layout caveat](../../../../../Gotchas/Research/Offline/Readback/SpatialPointHandles.md)
 explains why endpoint handles cannot identify these points.
 Unsupported variants stay unqualified. The original model and unresolved
 findings are unchanged. This research projection cannot authorize conversion.

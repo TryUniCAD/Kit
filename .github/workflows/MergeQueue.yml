@@ -405,19 +405,32 @@ jobs:
     steps:
       - *AuditSource
       - name: Checkout repository
+        id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        timeout-minutes: 8
-        env:
+        timeout-minutes: 4
+        continue-on-error: true
+        env: &ShardCheckoutEnv
           GIT_HTTP_LOW_SPEED_LIMIT: "1"
           GIT_HTTP_LOW_SPEED_TIME: "120"
-        with:
+        with: &ShardCheckoutInputs
           persist-credentials: false
           fetch-depth: 0
           ref: ${{ env.AuditSha }}
 
+      - name: Retry the full shard checkout
+        id: retry
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 4
+        env: *ShardCheckoutEnv
+        with: *ShardCheckoutInputs
+
       - name: Verify the full shard checkout
+        env:
+          CheckoutSucceeded: ${{ steps.checkout.outcome == 'success' || steps.retry.outcome == 'success' }}
         run: |
           set -euo pipefail
+          test "$CheckoutSucceeded" = true
           test "$(git rev-parse HEAD)" = "$AuditSha"
           test "$(git rev-parse --is-shallow-repository)" = false
           test "$(git config --default full --get remote.origin.partialclonefilter)" = full
@@ -603,6 +616,8 @@ jobs:
             fi
             case "$Pattern" in
               '^tests/Policy/Shards/PlatformPlanTests\.py::') AuditSuite=tests/Policy/Shards/PlatformPlanTests.py ;;
+              '^tests/Research/Controller/ControllerContentionTests\.py::') AuditSuite=tests/Research/Controller/ControllerContentionTests.py ;;
+              '^tests/Research/Supervisor/SupervisorLeaseWatchTests\.py::') AuditSuite=tests/Research/Supervisor/SupervisorLeaseWatchTests.py ;;
               '^tests/Research/Inference/Authoring/Recipes/') AuditSuite=tests/Research/Inference/Authoring/Recipes ;;
               '^tests/Research/Inference/BuilderDevelopment/') AuditSuite=tests/Research/Inference/BuilderDevelopment ;;
               '^tests/Convert/Solidworks/PlainWriting/Cold') AuditSuite=tests/Convert/Solidworks/PlainWriting/ColdCliTests.py ;;

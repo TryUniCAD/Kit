@@ -27,7 +27,7 @@ from ReaderEvidence import reader_evidence
 from Records import canonical, digest, label
 from NativeLayoutInference import KIND as LAYOUT_KIND, evaluate as evaluate_layout
 from InferenceSession import read_session
-from InferenceGroup import run_rescans
+from InferenceGroup import await_rescan_peers, run_rescans
 from Sessions import write_private
 
 FIELD_KIND = "inference.fields"
@@ -130,6 +130,7 @@ def scan_archive(scope, assessment, content, source_format):
         sys.path.insert(0, source)
     from convert import open_document
 
+    await_rescan_peers()
     started = monotonic_ns()
     document = open_document(
         content,

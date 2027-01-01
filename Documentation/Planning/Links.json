@@ -1,186 +1,42 @@
 {
   "SchemaVersion": 1,
-  "ObservedOn": "2026-12-28",
-  "MainRevision": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
+  "ObservedOn": "2027-01-01",
+  "MainRevision": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184",
   "ScopeLinks": [
-    {
-      "ScopeId": "sw:family:document:part-document",
-      "TaskId": "B10-MeasuredPartJson",
-      "Boundary": "Offline CLI transport of already measured standalone line-loop controls only. No feature or native claim.",
-      "Stages": {
-        "write": {
-          "Status": "unverified",
-          "Evidence": "Documentation/Maintenance/ConversionBacklog.md#b10-measuredpartjson",
-          "Revision": ""
-        },
-        "native": {
-          "Status": "unverified",
-          "Evidence": "",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:extrude:boss-base-extrude",
-      "TaskId": "B10-MeasuredPartJson",
-      "Boundary": "Offline CLI transport of already measured standalone line-loop controls only. No feature or native claim.",
-      "Stages": {
-        "write": {
-          "Status": "unverified",
-          "Evidence": "Documentation/Maintenance/ConversionBacklog.md#b10-measuredpartjson",
-          "Revision": ""
-        },
-        "native": {
-          "Status": "unverified",
-          "Evidence": "",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:sketchconics:circle",
-      "TaskId": "PR373",
-      "Boundary": "Circle and relation field candidates; no full circle-family acceptance",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/373",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:sketchdimensions:linear-dimension",
-      "TaskId": "PR380",
-      "Boundary": "Bounded sketch dimension record bindings",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/380",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:sketchdimensions:driving-dimension",
-      "TaskId": "PR369",
-      "Boundary": "Dimension field search; hypothesis evidence remains incomplete",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/369",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:extrude:boss-base-extrude",
-      "TaskId": "PR366",
-      "Boundary": "Offline blind-boss milestone preparation; native acceptance remains separate",
-      "Stages": {
-        "write": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/366",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:extrude:boss-base-extrude",
-      "TaskId": "PR314",
-      "Boundary": "Ordered constrained P03 Boss intent; broader source families remain open",
-      "Stages": {
-        "semantics": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/314",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:revolve:boss-base-revolve",
-      "TaskId": "PR244",
-      "Boundary": "Measured principal revolution subset",
-      "Stages": {
-        "write": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/244",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:revolve:thin-revolve",
-      "TaskId": "PR247",
-      "Boundary": "Six measured thin-revolution cases",
-      "Stages": {
-        "write": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/247",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:sweep:boss-base-sweep",
-      "TaskId": "PR238",
-      "Boundary": "Measured Standard sweep subset",
-      "Stages": {
-        "write": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/238",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:sweep:boss-base-sweep",
-      "TaskId": "PR245",
-      "Boundary": "Measured native-saved sweep history subset",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/245",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:chamfer:distance-distance-chamfer",
-      "TaskId": "PR240",
-      "Boundary": "Measured distance-chamfer subset; inspect exact parameter domain",
-      "Stages": {
-        "write": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/240",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:prismatic:shell",
-      "TaskId": "PR255",
-      "Boundary": "Saved inward open-shell subset",
-      "Stages": {
-        "decode": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/255",
-          "Revision": ""
-        }
-      }
-    },
-    {
-      "ScopeId": "sw:family:pattern:linear-pattern",
-      "TaskId": "PR243",
-      "Boundary": "Measured local linear pattern subset",
-      "Stages": {
-        "write": {
-          "Status": "active",
-          "Evidence": "https://github.com/TryUniCAD/Kit/pull/243",
-          "Revision": ""
-        }
-      }
-    },
+    {"ScopeId":"sw:family:assembly:subassembly","TaskId":"B08-NestedMateLinks","Boundary":"Nested mate source ownership, read only.","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"sw:family:assembly:component-instance","TaskId":"B08-NestedMateLinks","Boundary":"Match existing occurrence identity under a known owner.","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"sw:family:assembly:referenced-configuration","TaskId":"B08-AssemblyConfigLinks","Boundary":"Referenced part links in assembly inspection only.","Stages":{"semantics":{"Status":"unverified","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53184935905","Revision":"a0d498d74144f7be0dcb7dd6a00b7312aeedd184"}}},
+    {"ScopeId":"sw:family:assembly:component-instance","TaskId":"B08-AssemblyConfigLinks","Boundary":"Per-configuration component document ownership.","Stages":{"semantics":{"Status":"unverified","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53184935905","Revision":"a0d498d74144f7be0dcb7dd6a00b7312aeedd184"}}},
+    {"ScopeId":"sw:family:document:origin-and-primary-planes","TaskId":"B04-SW2026-SKETCH-ORIGIN","Boundary":"Standalone rectangle timeline only.","Stages":{"semantics":{"Status":"unverified","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53181190650","Revision":"a9d3e87b6c504fb1cee9b1967d1f78c5fef14843"}}},
+    {"ScopeId":"sw:family:sketch:sketch-support","TaskId":"B04-SW2026-SKETCH-ORIGIN","Boundary":"Standalone rectangle timeline only.","Stages":{"semantics":{"Status":"unverified","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53181190650","Revision":"a9d3e87b6c504fb1cee9b1967d1f78c5fef14843"}}},
+    {"ScopeId":"sw:family:document:document-units","TaskId":"B04-SW2026-SOURCE-DISPLAY","Boundary":"Typed part display preferences only. No native writing.","Stages":{"decode":{"Status":"unverified","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53177863663","Revision":"10c704f22cd769cdf5bc894b8c015c2c61d0ef27"}}},
+    {"ScopeId":"sw:family:document:part-document","TaskId":"B08-MeasuredDocumentWrite","Boundary":"Direct SDK writes for measured line loops only.","Stages":{"write":{"Status":"unverified","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53175037779","Revision":"e237ad73f452c20a951e46400826ba796c4fb4e2"}}},
+    {"ScopeId":"sw:family:extrude:boss-base-extrude","TaskId":"B08-MeasuredDocumentWrite","Boundary":"Direct SDK writes for measured line loops only.","Stages":{"write":{"Status":"unverified","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53175037779","Revision":"e237ad73f452c20a951e46400826ba796c4fb4e2"}}},
+    {"ScopeId":"sw:family:document:part-document","TaskId":"B08-MeasuredPartSdk","Boundary":"Offline SDK transport of measured line-loop parts only. No native or catalogue claim.","Stages":{"write":{"Status":"unverified","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53167758396","Revision":"058a15ec8cf807b4b1f05c59644353968f112592"},"native":{"Status":"unverified"}}},
+    {"ScopeId":"sw:family:extrude:boss-base-extrude","TaskId":"B08-MeasuredPartSdk","Boundary":"Offline SDK transport of measured line-loop parts only. No native or catalogue claim.","Stages":{"write":{"Status":"unverified","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53167758396","Revision":"058a15ec8cf807b4b1f05c59644353968f112592"},"native":{"Status":"unverified"}}},
+    {"ScopeId":"fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:7B6C3C2D-4096-4E6D-B225-699E8C2D9355","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:7A6A3D31-BE74-4E19-9115-20642944C2E4","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:D4CBC599-0FFB-4D32-BF14-A7F0AFA25013","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:4C835764-5BAB-4421-B5D2-06015BEF6EB2","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:D572415C-6C2C-460B-8C84-265C52D89EDF","TaskId":"B08-FusionActMirror","Stages":{"decode":{"Status":"checking"}}},
+    {"ScopeId":"fusion:native:D956D02C-2806-4E57-8B2E-EFA323A5C2B8","TaskId":"B08-FusionActExtent","Boundary":"Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.","Stages":{"decode":{"Status":"checking","Evidence":"re/Fusion/ActExtent/Evidence/Verification.json","Revision":"49eba9f13ae63234da9f811e6c272968afd9e4fa"}}},
+    {"ScopeId":"fusion:native:ABC8C0E3-50FB-4E8C-AFF3-116759A36073","TaskId":"B08-FusionActExtent","Boundary":"Offline ACT extent comparison only. Tail ownership and allowed values remain unresolved.","Stages":{"decode":{"Status":"checking","Evidence":"re/Fusion/ActExtent/Evidence/Verification.json","Revision":"49eba9f13ae63234da9f811e6c272968afd9e4fa"}}},
+    {"ScopeId":"sw:family:document:part-document","TaskId":"B10-MeasuredPartJson","Boundary":"Offline CLI transport of already measured standalone line-loop controls only. No feature or native claim.","Stages":{"write":{"Status":"unverified","Evidence":"Documentation/Maintenance/ConversionBacklog.md#b10-measuredpartjson","Revision":""},"native":{"Status":"unverified","Evidence":"","Revision":""}}},
+    {"ScopeId":"sw:family:extrude:boss-base-extrude","TaskId":"B10-MeasuredPartJson","Boundary":"Offline CLI transport of already measured standalone line-loop controls only. No feature or native claim.","Stages":{"write":{"Status":"unverified","Evidence":"Documentation/Maintenance/ConversionBacklog.md#b10-measuredpartjson","Revision":""},"native":{"Status":"unverified","Evidence":"","Revision":""}}},
+    {"ScopeId":"sw:family:sketchconics:circle","TaskId":"PR373","Boundary":"Circle and relation field candidates; no full circle-family acceptance","Stages":{"decode":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/373","Revision":""}}},
+    {"ScopeId":"sw:family:sketchdimensions:linear-dimension","TaskId":"PR380","Boundary":"Bounded sketch dimension record bindings","Stages":{"decode":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/380","Revision":""}}},
+    {"ScopeId":"sw:family:sketchdimensions:driving-dimension","TaskId":"PR369","Boundary":"Dimension field search; hypothesis evidence remains incomplete","Stages":{"decode":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/369","Revision":""}}},
+    {"ScopeId":"sw:family:extrude:boss-base-extrude","TaskId":"PR366","Boundary":"Offline blind-boss milestone preparation; native acceptance remains separate","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/366","Revision":""}}},
+    {"ScopeId":"sw:family:extrude:boss-base-extrude","TaskId":"PR314","Boundary":"Ordered constrained P03 Boss intent; broader source families remain open","Stages":{"semantics":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/314","Revision":""}}},
+    {"ScopeId":"sw:family:revolve:boss-base-revolve","TaskId":"PR244","Boundary":"Measured principal revolution subset","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/244","Revision":""}}},
+    {"ScopeId":"sw:family:revolve:thin-revolve","TaskId":"PR247","Boundary":"Six measured thin-revolution cases","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/247","Revision":""}}},
+    {"ScopeId":"sw:family:sweep:boss-base-sweep","TaskId":"PR238","Boundary":"Measured Standard sweep subset","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/238","Revision":""}}},
+    {"ScopeId":"sw:family:sweep:boss-base-sweep","TaskId":"PR245","Boundary":"Measured native-saved sweep history subset","Stages":{"decode":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/245","Revision":""}}},
+    {"ScopeId":"sw:family:chamfer:distance-distance-chamfer","TaskId":"PR240","Boundary":"Measured distance-chamfer subset; inspect exact parameter domain","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/240","Revision":""}}},
+    {"ScopeId":"sw:family:prismatic:shell","TaskId":"PR255","Boundary":"Saved inward open-shell subset","Stages":{"decode":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/255","Revision":""}}},
+    {"ScopeId":"sw:family:pattern:linear-pattern","TaskId":"PR243","Boundary":"Measured local linear pattern subset","Stages":{"write":{"Status":"active","Evidence":"https://github.com/TryUniCAD/Kit/pull/243","Revision":""}}},
     {
       "ScopeId": "sw:family:assembly:subassembly",
       "TaskId": "PR236",
@@ -1079,6 +935,231 @@
       "Stages": {}
     },
     {
+      "ScopeId": "fusion:api:adsk.fusion.ChamferFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MoveFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.RectangularPatternFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.ScaleFeature",
+      "TaskId": "CadCampaignCompletion20261205",
+      "Stages": {
+        "decode": {
+          "Status": "active",
+          "Revision": "65a1c9957e8dc08d4d2d088a6c5691dfcbd782ed",
+          "Evidence": "re/CadCampaign20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.CircularPatternFeature",
+      "TaskId": "CadCircularPatternStrict20261205",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.OffsetFacesFeature",
+      "TaskId": "CadOffsetFaceStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadOffsetFaceStrict20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.HoleFeature",
+      "TaskId": "CadHoleStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
+        },
+        "semantics": {
+          "Status": "checking",
+          "Revision": "fe4d23de4f0cb3fe10cedc063159ca0cc4df5910",
+          "Evidence": "re/CadHoleStrict20261205/Register.json"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "A08c-CutEmptyProps",
+      "Boundary": "Empty owners on typed P04 cuts",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "B04-SW2026-SKETCH-PROPS",
+      "Boundary": "Explicit null cut list owner in version 19000 empty sketch property managers",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketchconics:circle",
+      "TaskId": "A08c-CircleDiameterPrecision",
+      "Boundary": "Standalone saved diameter and circular profile",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "https://github.com/TryUniCAD/Kit/pull/617",
+          "Revision": "6e6de85af6f0dac842b4b5fcda8f15d63df6dd0e"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:prismatic:shell",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned thickness",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:chamfer:angle-distance-chamfer",
+      "TaskId": "A08c-FinishExtentOwnership",
+      "Boundary": "Feature-owned distance and angle",
+      "Stages": {}
+    },
+    {
+      "ScopeId": "sw:family:document:document-properties",
+      "TaskId": "B04-SW2026-PARTPROPS-EMPTY",
+      "Boundary": "Complete empty advanced property owners only; full family and native acceptance remain open",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Evidence": "re/solidworks/PropertyResearch/EmptyManagerAdmission.md",
+          "Revision": ""
+        },
+        "native": {
+          "Status": "unverified",
+          "Evidence": "",
+          "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "fusion:api:adsk.fusion.MirrorFeature",
+      "TaskId": "CadMirrorStrict20261205",
+      "Stages": {
+        "decode": {
+          "Status": "checking",
+          "Revision": "f0dae433ab73932e81b40a4797a5b671d5aa0d83",
+          "Evidence": "re/CadMirrorStrict20261205/Register.json"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:bodytransform:move-bodies",
       "TaskId": "A08c-MoveBodyDecode",
       "Boundary": "Existing owned scalar framing and saved metric precision recover only the exact coordinate; other native records and product acceptance remain unresolved",
@@ -1191,8 +1272,22 @@
       }
     }
   ],
-  "Schedules": [],
+  "Schedules": [
+    {"TaskId":"B08-NestedMateLinks","Start":"2027-01-01","Finish":"2027-01-01","Basis":"Requested interchange work, one day estimated for nested mate reference resolution and SDK integration cases."},
+    {"TaskId":"B08-AssemblyConfigLinks","Start":"2027-01-01","Finish":"2027-01-01","Basis":"One engineering day for component resolution and SDK coverage. Queue evidence separate."},
+    {"TaskId":"B04-SW2026-SKETCH-ORIGIN","Start":"2027-01-01","Finish":"2027-01-01","Basis":"One engineering day for the standalone timeline and control coverage. Queue evidence separate."},
+    {"TaskId":"B04-SW2026-SOURCE-DISPLAY","Start":"2027-01-01","Finish":"2027-01-01","Basis":"One engineering day for the bounded source read and control coverage. Queue evidence separate."},
+    {"TaskId":"B08-MeasuredDocumentWrite","Start":"2027-01-01","Finish":"2027-01-01","Basis":"One engineering day for the typed SDK write and control coverage. Queue evidence separate."}
+  ],
   "ExtraTasks": [
+    {"Id":"B08-MeasuredPartSdk","Name":"Measured SOLIDWORKS part interchange through the Python SDK","Status":"complete","Owner":"fyoz","Agent":"Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d","Runner":"OpenAI","ParentTask":"B08","Dependencies":["B10-MeasuredPartJson"],"Source":"Documentation/Maintenance/ConversionBacklog.md#b08-measuredpartsdk","Exit":"Archive-free SDK export, reconstruction after source removal, exact measured output and preserved destinations on refusal","Area":"SDK","Branch":"codex/sw-interchange-01a2d14d","SourceDependencies":"Merged CLI implementation in #940 and exact native measurements","ExternalResource":"Offline only, no native lease","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/979","OpeningHead":"9c27269a80681ce073097d53b239735b7c865b0b","OpeningBase":"21dc9c50b83c8713c00c3e1d7131501294839edd","ProjectItem":365210660,"DeliveryItem":365210857,"ReviewedHead":"2f75732dad4c85294ce0c832d3d782c502cede64","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53167758396","TestedRevision":"058a15ec8cf807b4b1f05c59644353968f112592","AcceptedRevision":"058a15ec8cf807b4b1f05c59644353968f112592"},
+    {"Id":"B10-FirstConversion","Name":"CLI conversion","ParentTask":"B10","Area":"CLI","Owner":"jdharcourt","Agent":"T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721","Runner":"OpenAI","Status":"complete","Branch":"feat/b10-b11-user-evaluation-20261230-e64d","Source":"Documentation/Maintenance/ConversionBacklog.md#b10-firstconversion","Dependencies":["B10-CliRecovery","B01-FormatVerification","B11-FirstUseVerification"],"Exit":"Inspect and retry safely.","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/970","TestedRevision":"22627f3a7a05c3a7911d182b8d7128aa2b62a36e","Evidence":"Documentation/Changes/Guides/FirstConversionEvaluation.md#queue-acceptance","AcceptedRevision":"e862a22a00e3ad46b13ddb8ce0d442c33937195e"},
+    {"Id":"B08-NestedMateLinks","Name":"Map nested assembly mates when components share names","Status":"checking","Owner":"fyoz","Agent":"Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d","Runner":"OpenAI","ParentTask":"B08","Dependencies":[],"Source":"Documentation/Maintenance/ConversionBacklog.md#b08-nestedmatelinks","Exit":"Strict and diagnostic SDK reads, JSON reconstruction, integration, CI and review evidence.","Area":"SOLIDWORKS","Branch":"codex/sw-nested-mates-01a2d14d","ProjectItem":365278993,"SourceDependencies":"Merged #404, SDK assembly ComponentTree and native occurrence map at 21dc9c50b83c8713c00c3e1d7131501294839edd","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/986"},
+    {"Id":"B08-AssemblyConfigLinks","Name":"Resolve assembly part links by referenced configuration","Status":"complete","Owner":"fyoz","Agent":"Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d","Runner":"OpenAI","ParentTask":"B08","Dependencies":[],"Source":"Documentation/Maintenance/ConversionBacklog.md#b08-assemblyconfiglinks","Exit":"Configuration-specific linked part reads, missing selection handling, JSON replay, CI, review and candidate evidence.","Area":"SOLIDWORKS","Branch":"codex/sw-assembly-config-01a2d14d","ProjectItem":365252763,"SourceDependencies":"Merged #404 and #943, SDK component references and selected part configuration read at 21dc9c50b83c8713c00c3e1d7131501294839edd","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/984","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53184935905","TestedRevision":"a0d498d74144f7be0dcb7dd6a00b7312aeedd184","AcceptedRevision":"a0d498d74144f7be0dcb7dd6a00b7312aeedd184","ReviewedHead":"00aca1178bfd4958afaccbf7b70f61da63590447"},
+    {"Id":"B04-SW2026-SKETCH-ORIGIN","Name":"Retain standalone sketch origin dependencies","Status":"complete","Owner":"fyoz","Agent":"Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d","Runner":"OpenAI","ParentTask":"B04","Dependencies":[],"Source":"Documentation/Maintenance/ConversionBacklog.md#b04-sw2026-sketch-origin","Exit":"Six P01 inputs, neutral JSON round trips, refusal comparisons, review, CI and candidate evidence.","Area":"SOLIDWORKS","Branch":"codex/sw-sketch-origin-01a2d14d","ProjectItem":365240807,"SourceDependencies":"Resolved Origin and standalone roster at 21dc9c50b83c8713c00c3e1d7131501294839edd","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/983","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53181190650","TestedRevision":"a9d3e87b6c504fb1cee9b1967d1f78c5fef14843","AcceptedRevision":"a9d3e87b6c504fb1cee9b1967d1f78c5fef14843","ReviewedHead":"db9c41d621e6fabb7cb79e0e378d6bf824d2ac46"},
+    {"Id":"B04-SW2026-SOURCE-DISPLAY","Name":"Source linear display precision and unit system for native parts","Status":"complete","Owner":"fyoz","Agent":"Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d","Runner":"OpenAI","ParentTask":"B04","Dependencies":[],"Source":"Documentation/Maintenance/ConversionBacklog.md#b04-sw2026-source-display","Exit":"SDK reads and neutral JSON preserve typed precision and confirmed systems. Source digests, malformed controls, review and CI required.","Area":"SOLIDWORKS","Branch":"codex/sw-display-units-01a2d14d","ProjectItem":365224652,"SourceDependencies":"ParseDisplay and paired native sources at 21dc9c50b83c8713c00c3e1d7131501294839edd","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/981","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53177863663","TestedRevision":"10c704f22cd769cdf5bc894b8c015c2c61d0ef27","AcceptedRevision":"10c704f22cd769cdf5bc894b8c015c2c61d0ef27","ReviewedHead":"fb658118a086ab555c4038ea94e75940175ce8c6"},
+    {"Id":"B08-MeasuredDocumentWrite","Name":"Direct measured SOLIDWORKS document writes through the SDK","Status":"complete","Owner":"fyoz","Agent":"Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d","Runner":"OpenAI","ParentTask":"B08","Dependencies":["B08-MeasuredPartSdk"],"Source":"Documentation/Maintenance/ConversionBacklog.md#b08-measureddocumentwrite","Exit":"Public measured document export and exact restoration, edit digests, refusals, candidate verification and review.","Area":"SDK","Branch":"codex/sw-document-write-01a2d14d","ProjectItem":365233860,"SourceDependencies":"SDK file conversion #979 merged as 058a15ec8cf807b4b1f05c59644353968f112592 and existing native measurements.","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/982","Evidence":"https://github.com/TryUniCAD/Kit/actions/runs/53175037779","TestedRevision":"e237ad73f452c20a951e46400826ba796c4fb4e2","AcceptedRevision":"e237ad73f452c20a951e46400826ba796c4fb4e2","ReviewedHead":"0c8920213e4d6c11b366ca48c5170636bd7cbd4d"},
+    {"Id":"B11-GuideEvaluation","Name":"Guide review","ParentTask":"B11","Area":"Documentation","Owner":"jdharcourt","Agent":"T3 Code Codex /root 01a2c846-a268-7322-92e4-ee1e4de41721","Runner":"OpenAI","Status":"complete","Branch":"feat/b10-b11-user-evaluation-20261230-e64d","Source":"Documentation/Maintenance/ConversionBacklog.md#b11-guideevaluation","Dependencies":["B11-FirstUseVerification","B10-CliRecovery"],"Exit":"Check layout, focus and recovery.","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/970","TestedRevision":"54ae7e65b1269dc1733e44e66287baf666a80651","Evidence":"Documentation/Changes/Guides/FirstConversionEvaluation.md#queue-acceptance","AcceptedRevision":"e862a22a00e3ad46b13ddb8ce0d442c33937195e"},
     {
       "Id": "B10-MeasuredPartJson",
       "Name": "Measured SOLIDWORKS part interchange through Kit JSON",
@@ -1213,8 +1308,9 @@
       "RemainingParentRequirements": "Verify source and edit round trips on the Windows roster. Catalogue and vendor qualification remain open.",
       "OpeningBase": "34b14ab2740bfb1e35557bac8d3d11f367a30e43",
       "ExternalResource": "Offline only, no native lease",
-      "Blocker": "Missing project permission blocks live ownership verification, status, assignments and delivery synchronization. No project update succeeded.",
-      "SourceDependencies": "B10 CLI, existing measured cold part writer, qualified controls and exact receipts"
+      "SourceDependencies": "B10 CLI, existing measured cold part writer, qualified controls and exact receipts",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV8ZVw",
+      "MergeRevision": "d8feb8edf3b923258895c010bc3280dd974adf25"
     },
     {
       "Id": "AccountReviewerFailureCategories",
@@ -2861,7 +2957,7 @@
       "Source": "re/CadCampaign20261204/Task.json",
       "Branch": "feat/cad-capture-controller-20261204",
       "Exit": "Select non-overlapping qualified feature boundary, record independent discovery and holdout cases, fully decode and verify every selected case with native controls, then publish decoded data with current-head approved PR",
-      "Blocker": "16 bounded reader changes; 268 original SOLIDWORKS archives with measured intent/body evidence; 2 strict Fusion baselines and 16 strict refusals; partial-only Hole intent in3 files; live OffsetPlane intent in3 originals; 0 complete feature families. PR476 semantic and PR477 capture open; current-head CI and configured reviews pending. All native authorization withdrawn; other-batch mutex last observed21:42:49UTC. Full domains, heldouts, writers and native output acceptance remain open.",
+      "Blocker": "Complete feature domains, unused holdouts, ACT tail meanings, writers and native output acceptance remain open",
       "ExternalResource": "No native experiments authorized. Root withdrew all native dispatch; another batch held the shared oracle mutex at21:42:49UTC. Native history is retained; no additional native experiment is implied by these PRs.",
       "CompletedFeatures": 0,
       "NewRules": 0,
@@ -3033,11 +3129,11 @@
       "Branch": "t3/readme-progress-banner",
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhP2ZVE",
       "Exit": "Project backed cyan progress images and concise accurate README with valid guide links; refresh independently of README commits; process checks and current revision review",
-      "Blocker": "Initial review dispatch returned HTTP 422 while Actions was disabled; current-head review and PROGRESS_PROJECT_TOKEN configuration remain unverified; initial live images published and hash verified",
+      "Blocker": "The scheduled refresh on 2026-12-28 failed without PROGRESS_PROJECT_TOKEN. See run 52294051773.",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/611",
       "SupersededPR": "https://github.com/TryUniCAD/Kit/pull/607",
       "Evidence": "Documentation/Changes/Planning/ReadmeLiveProgress.md",
-      "Details": "PR #607 classification repair requires explicit feature progress; six generator and publisher process scenarios passed locally. Current-head CI and review, the project credential, and a live refresh remain outstanding."
+      "Details": "PR #611 merged at 252021fb29b19f36dd1c1ba315269c9d6677cae3. ReadmeProgressRefresh tracks the manual export separately."
     },
     {
       "Id": "PolicySentryStdlibBackport",
@@ -3111,37 +3207,946 @@
       "Blocker": "Replay passed on e36bf4b8. CheckOutcomes saw seven starts instead of six. Its repair needs review, CI and queue acceptance. GitHub denied assignment and project access.",
       "Verification": "19 process and planning checks passed at 7dc70e67e49ef11a2af222b4d4397afc9362d9c8. Three hosted review jobs overlapped at c987608ce0323c24e62552434e93b109dfd39fe1 with capacity ten. See Source for run links."
     },
-    {"Id": "A08b-DisjointValidation", "Name": "Frozen exposure gate for independent registered decoder validation", "Status": "checking", "Owner": "Codex isolated validation worker", "Agent": "T3 Code Codex disjoint validation child", "Runner": "OpenAI", "Parent": "A08", "Dependencies": ["A08"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/sw-disjoint-validation", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/650", "Exit": "Revision-bound gate verification, two disjoint native cases per qualified rule, current-head CI and actual configured approval", "Blocker": "Depends on PR643 registry and pinned controller evidence. All 12 retained rule cohorts are exposed and require new disjoint native cases; native capture remains under its existing owner. Queue and production qualification remain open.", "Evidence": "re/automation/Acceptance/IndependentRules/RetainedEvidence.json", "VerificationRevision": "0c82684583ad94d314fac02e926a44120f4116fa"},
-    {"Id": "A08-NativePendingContention", "Name": "Retain pending native work during sqlite contention", "Status": "checking", "Owner": "Stephen316", "Agent": "Codex /root/fix_sqlite_lock", "Runner": "OpenAI", "Area": "Infrastructure", "Dependencies": [], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/supervisor-native-pending-lock", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/507", "Exit": "Original exit and evidence remain in Details", "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"},
-    {"Id": "PR472ConflictRepair", "Name": "Integrate selected extrusion dimension with current main", "Status": "active", "Owner": "jdharcourt", "Agent": "T3 Code Codex /root fix/pr472-merge-conflicts-20261205", "Runner": "OpenAI", "Area": "SOLIDWORKS", "Dependencies": ["A04"], "Source": "Documentation/Changes/Solidworks/Inspection/Model/SolidworksPrimaryExtrusionDimension.md", "Branch": "codex/native-depth-mismatch", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/472", "Exit": "Original exit and evidence remain in Details", "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"},
-    {"Id": "A10-CatalogueGapReplay", "Name": "Group SOLIDWORKS reader gaps for Codex and offline replay", "Status": "active", "Owner": "Codex", "Agent": "Codex", "Runner": "Local Codex", "Parent": "A10", "Dependencies": ["A10", "A08-FinalProgrammeCandidate"], "Source": "Documentation/Reference/Research/AutomationSteps.md#a10-cataloguegapreplay", "Branch": "feat/solidworks-codex-gap-replay", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/522", "Exit": "Original exit and evidence remain in Details", "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"},
-    {"Id": "A04-MidplaneTermination", "Name": "Preserve midplane reader intent", "Status": "checking", "Owner": "Codex", "Area": "SOLIDWORKS", "Dependencies": ["A04"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Exit": "Original exit and evidence remain in Details", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/469", "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"},
-    {"Id": "A08-ProgrammeRecoveryComposition", "Name": "Integrate checkpoint-safe programme recovery", "Status": "active", "Owner": "Stephen316", "Agent": "Codex failure-cache integration worker", "Runner": "OpenAI", "Parent": "A08", "Dependencies": ["A03"], "Source": "Documentation/Changes/Research/Supervisor/Catalogue/Recovery/CatalogueProgrammeRecoveryComposition.md", "Branch": "codex/programme-cache-delivery", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/493", "Exit": "Original exit and evidence remain in Details", "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"},
-    {"Id": "A08-FinalProgrammeCandidate", "Name": "Compose final explicitly rooted programme runtime", "Status": "active", "Owner": "Stephen316", "Agent": "Codex /root/resume_cache", "Runner": "OpenAI", "Parent": "A08", "Dependencies": ["A03", "A08-ProgrammeRecoveryComposition"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/programme-final-runtime", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/496", "Exit": "Original exit and evidence remain in Details", "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"},
-    {"Id": "A08-CATALOGUE-FAILURE-CACHE", "Name": "Cache unresolved catalogue stages and batch sealed decode replay", "Status": "active", "Owner": "Stephen316", "Agent": "Codex failure-cache agent", "Runner": "OpenAI", "Parent": "A08", "Dependencies": ["A03"], "Source": "Documentation/Changes/Research/Supervisor/Catalogue/Recovery/CatalogueFailureCache.md", "Branch": "codex/batched-failure-recovery", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/482", "Exit": "Original exit and evidence remain in Details", "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"},
-    {"Id": "A08-DecoderRootCauses", "Name": "Repair fabricated chamfer termination metadata", "Status": "active", "Owner": "Stephen316", "Agent": "Codex /root/resume_cache", "Runner": "OpenAI", "Parent": "A08", "Dependencies": ["A08-FinalProgrammeCandidate"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/catalogue-decoder-root-causes", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/497", "Exit": "Original exit and evidence remain in Details", "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"},
-    {"Id": "A08-SimpleHoleDecoder", "Name": "Investigate preserved simple-hole decoder findings", "Status": "active", "Owner": "Stephen316", "Agent": "Codex /root/resume_cache", "Runner": "OpenAI", "Parent": "A08", "Dependencies": ["A08-DecoderRootCauses"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/simple-hole-decoder", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/505", "Exit": "Original exit and evidence remain in Details", "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"},
-    {"Id": "A08c-MoveBodyDecode", "Name": "Recover exact rounded metric move coordinate binding", "Status": "checking", "Owner": "Stephen316", "Agent": "Codex /root/fix_sqlite_lock", "Runner": "OpenAI", "Area": "SOLIDWORKS", "Dependencies": [], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/catalogue-move-metric-delivery", "DeliveryPR": "", "Exit": "Original exit and evidence remain in Details", "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"},
-    {"Id": "A08-RemainingResearch", "Name": "Consolidate remaining SOLIDWORKS research deliveries", "Status": "checking", "Owner": "Stephen316", "Agent": "Codex /root", "Runner": "OpenAI", "Area": "Research integration", "Dependencies": ["A08"], "Source": "Documentation/Changes/Research/Integration/RemainingResearchUnion.md", "Branch": "codex/remaining-research-consolidation", "Exit": "Verified source inclusion and supersession; combined CI and review remain required", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/536"},
-    {"Id": "A08-CapturePriority", "Name": "Keep native evidence capture ahead of AI repairs", "Status": "checking", "Owner": "Codex /root", "Agent": "T3 Code Codex /root, codex/solidworks-capture-priority", "Source": "Documentation/Changes/Research/Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md", "Branch": "codex/solidworks-capture-priority", "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPoWt8", "Exit": "Public process overlap, resume and cumulative budget evidence; current-head CI and configured review; honest native controller deployment evidence", "Dependencies": ["A08-RemainingResearch"], "Parent": "A08", "Area": "SOLIDWORKS", "Runner": "OpenAI", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/538", "Evidence": "re/automation/Acceptance/CapturePriority/Evidence.json", "Blocker": "GitHub Actions disabled; current-head CI and configured approval unavailable; native decoder metadata refusals remain unchanged"},
-    {"Id": "A08-ReaderRecovery", "Name": "Recover bounded native reports and route reader tooling failures", "Status": "checking", "Owner": "Codex /root", "Agent": "T3 Code Codex /root", "Runner": "OpenAI", "Area": "SOLIDWORKS", "Source": "Documentation/Changes/Research/Readers/Catalogue/NativeReportRecovery.md", "Branch": "codex/solidworks-reader-recovery", "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPrW9s", "Dependencies": ["A08-CapturePriority"], "Parent": "A08", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/539", "Exit": "Process guard and automatic repair verification plus retained capture replay and current head CI and review", "Blocker": "All 27 qualification cases native verified and 27 reader requests clean; 100 total model calls charged with needs_evidence responses; semantic gaps remain and no extra calls authorized", "Evidence": "re/automation/Acceptance/ReaderReportRecovery/Evidence.json"},
-    {"Id": "A08-SharedRepairWait", "Name": "Wait for shared repair state instead of failing independent capture", "Status": "checking", "Owner": "Codex /root", "Agent": "T3 Code Codex /root", "Runner": "OpenAI", "Area": "SOLIDWORKS", "Source": "Documentation/Changes/Research/Supervisor/Catalogue/Scheduling/SharedRepairLockWaiting.md", "Branch": "codex/shared-repair-wait", "Dependencies": ["A08-ReaderRecovery"], "Parent": "A08", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/540", "Exit": "Real lock process release and pause evidence plus current head CI and review", "Blocker": "Configured reviewer and remote CI unavailable; no additional AI call allowance", "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPsQSw"},
-    {"Id": "A08-ResearchInvestigator", "Name": "Persistent typed tool research investigator", "Status": "checking", "Owner": "Codex implementation child; verified publishing account Stephen316", "Agent": "T3 Code Codex delegated implementation session", "Runner": "OpenAI", "Dependencies": ["A08-SharedRepairWait"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/research-investigator", "Exit": "Revision bound process checks and actual model tool execution with preserved cumulative ledger; current head CI and configured approval", "Blocker": "Eleven process scenarios passed including both parent P2 fixes and checked controller upgrade; three real native cases authenticated and four hypotheses refuted on holdout; final runtime recorded separately; loader adapter configured approval CI external code owner gate and native assignee approval remain blocked", "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPtEu4", "Evidence": "re/automation/Acceptance/ResearchInvestigator/Evidence.json", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/541", "VerificationRevision": "0ffd110474376e42d4a9e91bf1407cc170ca510f"},
-    {"Id": "A08-LocalLoaderEvidence", "Name": "Local authenticated loader capability", "Status": "checking", "Owner": "Codex local loader implementation child", "Agent": "Codex", "Runner": "OpenAI", "Area": "Infrastructure", "Dependencies": [], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/loader-serializer-consolidated", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/608", "Exit": "Real pinned loader queries and retained private snapshot/project; source-bound process evidence; independent P1/P2 check and normal scoped PR", "Blocker": "Configured approval, CI, project synchronization and queue acceptance remain unavailable or pending; PR541 typed host integration remains separate"},
-    {"Id": "A08-InvestigatorLoader", "Name": "Authenticated investigator loader query integration", "Status": "checking", "Owner": "Codex /root", "Agent": "T3 Code Codex /root", "Runner": "OpenAI", "Area": "Infrastructure", "Dependencies": ["A08-ResearchInvestigator", "A08-LocalLoaderEvidence"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/investigator-loader-integration", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/543", "Exit": "Revision-bound host and CLI process evidence, independently authenticated real loader query and actual model-selected tool; current-head CI and configured approval", "Blocker": "29process scenarios and actual model-selected current34 loader query verified; current-head configured approval CI external code-owner gate and queue acceptance missing; field tracing and CAD acceptance unfinished", "VerificationRevision": "be866f686803eb19511ae4da044e1b4df9c49570", "Evidence": "re/automation/Acceptance/InvestigatorLoader/Evidence.json"},
-    {"Id": "A08-RetainedOwnerOperator", "Name": "Read only retained investigator owner evidence", "Status": "checking", "Owner": "Codex implementation agent", "Area": "Infrastructure", "Dependencies": ["A08-InvestigatorLoader"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/investigator-operator-boundary", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/545", "Exit": "Authenticated process evidence and unchanged original attempt plus current head CI and configured approval", "Blocker": "Original static budget exhausted at24; historical receipts quarantined; native semantics and remote gates unqualified", "VerificationRevision": "648dbafbdc21530bbdeb482b102b501935c87ac3", "Evidence": "re/automation/Investigator/RetainedAcceptance.json"},
-    {"Id": "A08-InvestigatorLifecycle", "Name": "Durable investigator progress and checked objective admission", "Status": "checking", "Owner": "Codex implementation child", "Agent": "Codex", "Runner": "Local Codex", "Area": "Infrastructure", "Parent": "A08", "Dependencies": ["A08-RetainedOwnerOperator"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/investigator-lifecycle-context", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/548", "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPxK2I", "Exit": "Real CLI migration and history privacy plus checkout and charge preservation evidence; current head CI and actual configured approval", "Blocker": "Three registered process tests and completeness passed; existing POSIX transport case skipped on Windows; configured actual approval and overall CI pending or unavailable; separate external review trial expired; no campaign admission or live calls", "VerificationRevision": "9f45286046edaf41cac342b905f046ee28a5d56f", "Evidence": "re/automation/Investigator/LifecycleAcceptance.json"},
-    {"Id": "A08-OwnedAttachRecovery", "Name": "Owned attachment recovery", "Status": "checking", "Owner": "Codex implementation worker", "Parent": "A08", "Dependencies": ["A08"], "Source": "Documentation/Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md", "Branch": "codex/catalogue-owned-attach-recovery", "Exit": "Process recovery, refusal, CI and review", "Blocker": "Operator holds native canaries", "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhRUfEc", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/596", "Details": "Documentation/Changes/Research/Capture/CaptureRecoveryClaimHistory.md"},
-    {"Id": "A08-StartupRetryProfile", "Name": "Startup retry policy and profile", "Status": "checking", "Owner": "Stephen316", "Dependencies": ["A08"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/solidworks-startup-bundle", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/598", "ReplacementPR": "https://github.com/TryUniCAD/Kit/pull/603", "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhRW-qc", "Exit": "Process evidence, review and scheduled native acceptance", "Blocker": "Configured approval, dedicated account and drained migration", "Details": "Documentation/Changes/Research/Capture/CaptureRecoveryClaimHistory.md"},
-    {"Id": "A08c-OwnerTrace", "Name": "Bounded local serializer owner tracing", "Status": "checking", "Owner": "Codex serializer owner-chain implementation session", "Agent": "Codex", "Runner": "OpenAI", "Area": "Research", "Dependencies": [], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/loader-serializer-consolidated", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/608", "Exit": "Source-bound real process refusals and actual current-target field evidence with an exact unresolved owner edge", "Blocker": "Native project synchronization and formal remote review or Actions unavailable under supplied operator constraints; runtime and retained-control qualification remain parent work"},
-    {"Id": "A08c-CircleDriving", "Name": "Exact fractional circle authoring", "Status": "checking", "Owner": "circle repair implementation agent", "Parent": "A08", "Dependencies": ["A08"], "Source": "Documentation/Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md", "Branch": "fix/recipe-circle-driving-20261210", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/565", "Exit": "Local process and installed compiler verification, current-head configured review and fresh native replay of the exact fractional circle cases", "Blocker": "Native replay awaits the exclusive oracle; configured approval remains unavailable"},
-    {"Id": "B13-SW-COMBINED-PIN-20261210", "Name": "Combined shutdown and circle capture deployment", "Status": "checking", "Owner": "Stephen316", "Agent": "combined-pin implementation sub-agent t3-7f7e7acb-9e8c61e5d0b8b0a4", "Runner": "OpenAI", "Parent": "B13", "Dependencies": ["A03", "A08"], "Source": "Documentation/Changes/Research/Workers/SolidWorks/Operations/CombinedCapturePin.md", "Branch": "codex/combined-shutdown-circle-20261210", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/566", "Exit": "Local Windows regression gate, immutable combined pin, supported successor replacement, clean first native settlement, strict circle measurement and sealed receipt", "Blocker": "Native replay waits for Run04 to release the serialized oracle; remote CI and configured approval remain separate readiness requirements"},
-    {"Id": "CaptureQueue20261209", "Name": "Sustain SOLIDWORKS capture with owned shutdown recovery", "Status": "checking", "Owner": "Stephen316", "Agent": "Codex gpt-6.1-sol implementation session t3-46546191-37f9bfb3594b7bdc", "Runner": "OpenAI", "Parent": "B13", "Dependencies": ["A03", "A08"], "Source": "Documentation/Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md", "Branch": "fix/solidworks-routine-shutdown", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/564", "Exit": "Windows process regression and relevant local integrations pass; a new pinned checkout exits its idle native owner normally, completes its first capture, and maintains a verified successor queue under the no-progress rule", "VerificationRevision": "9c6c94170f85c32bc5d7bcc4adb4733dac39a6a3", "Verification": "67 distinct selected local cases have passing results after setup correction; native idle shutdown exited normally without forced cleanup; first capture and decoder completed; 256 cases prepared through supported catalogue tooling", "Blocker": "Current-head configured approval unavailable while GitHub Actions is disabled; remote CI is excluded from the operator-authorized local deployment gate; broader CAD and unsupported-family acceptance remain separate", "ForgeObservation": "Documentation/Planning/CaptureQueueObservation.json"},
-    {"Id": "B13-SW-GUARD-RESTORE-20261210", "Name": "Restore combined capture guard around live Run07", "Status": "checking", "Owner": "Stephen316", "Agent": "guard restore implementation sub-agent", "Runner": "OpenAI", "Area": "SOLIDWORKS", "Dependencies": ["B13"], "Source": "Documentation/Changes/Research/Workers/SolidWorks/Operations/CaptureGuardRestoration.md", "Branch": "codex/guard-restore-20261210", "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhQIbaQ", "ExternalResource": "Existing Run07 licensed serialized native owner", "Verification": "Guard 17948 adopted launcher 24960; reader-conflict smokes passed; Run08 queued; D:/KitRuns/RepairResults/GuardRestore-sol.json", "Exit": "Fresh identity-bound live Run07 adoption, advancing status after reader contention, and sealed Run08 registered next; remote delivery checks and configured approval remain separate", "Blocker": "GitHub rejected the documented authorized-comment review dispatch with HTTP 422 because Actions is disabled for this repository; current-head CI and configured approval unavailable. Broader B13 pilot, Run08 completion and future refill execution remain open", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/567"},
-    {"Id": "A08c-SketchIdentityCorrelation", "Name": "Offline sketch correlation", "Status": "active", "Owner": "Stephen316", "Agent": "Codex research", "Runner": "T3 Code", "Area": "SOLIDWORKS", "Dependencies": ["A08c-SketchIdentityInventory"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/550", "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence", "Exit": "Source-bound diagnostic and review", "Blocker": "Owner scope not found"},
-    {"Id": "A08c-NativeSketchOwnerScope", "Name": "Direct native sketch owner-feature metadata", "Status": "checking", "Owner": "Stephen316", "Agent": "Codex implementation worker", "Runner": "T3 Code local implementation; parent owns native dispatch", "Area": "SOLIDWORKS", "Dependencies": ["A08c-SketchCreationOrder"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/native-sketch-owner-scope", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/551", "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence", "Exit": "Exact interop compile, shared process coverage, source pins and requested configured review; native qualification remains parent-owned", "Blocker": "Hosted CI and actual configured approval unavailable; parent native admission and project synchronization pending"},
-    {"Id": "A08c-SketchCreationOrder", "Name": "Independent sketch creation-order authoring controls", "Status": "active", "Owner": "Stephen316", "Agent": "Codex implementation worker", "Runner": "T3 Code local implementation; parent owns native dispatch", "Area": "SOLIDWORKS", "Dependencies": ["A08c-SketchIdentityInventory"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/sketch-creation-order-controls", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/549", "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence", "Exit": "Separate registered recipe with source pins compile and shared process evidence plus configured approval; native identity qualification remains separate", "Blocker": "Parent independent source admission and native dispatch pending; project synchronization remains parent owned"},
-    {"Id": "A08c-SketchIdentityInventory", "Name": "Retained discovery native sketch identity inventory", "Status": "active", "Owner": "Stephen316", "Agent": "Codex implementation worker", "Runner": "T3 Code local implementation; parent owns native dispatch", "Area": "SOLIDWORKS", "Dependencies": ["A08"], "Source": "Documentation/Reference/Research/AutomationSteps.md", "Branch": "codex/sketch-identity-executable", "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/547", "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence", "Exit": "Source-pinned executable registration, compile/process checks and configured approval; archive identity bijection and native qualification remain separate", "Blocker": "Parent source admission and native qualification pending; remote native project synchronization remains parent-owned"}
+    {
+      "Id": "CadCampaignCompletion20261205",
+      "Name": "CAD decoding",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Source": "re/CadCampaign20261205/Register.json",
+      "Dependencies": [
+        "CadCampaign20261204"
+      ],
+      "Scope": "Same 35 claims",
+      "Exit": "Each selected scope has complete source grammar and feature/parameter/constraint/reference/body meanings, deterministic independent replays, counterexample refusals, unused holdout qualification and all applicable CAD success criteria; no partial output or inferred broader acceptance",
+      "Area": "Research",
+      "Details": "re/CadCampaign20261205/Register.json#LinksDetails/Pr515Merge",
+      "Branch": "feat/cad-scope-completion-20261205",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/508"
+    },
+    {
+      "Id": "CadCampaignCaptureDelivery",
+      "Name": "Capture",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root session 99a4b6cf-ab9e-4ddf-9089-786469f1ea0c gpt-6.1-sol high",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/CadCaptureDelivery20261204/Register.json",
+      "Dependencies": [
+        "CadCampaign20261204"
+      ],
+      "Scope": "Capture controller source",
+      "Exit": "All gates in Source",
+      "Evidence": "re/CadCampaign20261205/PlanningBudget/Pr477Merged.json",
+      "Details": "re/CadCaptureDelivery20261204/Register.json#LinksDetails/Pr515Merge",
+      "AcceptedRevision": "20a80e2c12b89320e4f0bf8a8a8f6bf4d4924805"
+    },
+    {
+      "Id": "CadCircularPatternStrict20261205",
+      "Name": "Fusion circular pattern",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "Codex /root/mirror_strict",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/CadCircularPatternStrict20261205/Register.json",
+      "Dependencies": [
+        "CadCampaignCompletion20261205"
+      ],
+      "Exit": "Checked source/SDK/CLI; qualification remains open",
+      "Details": "re/CadCircularPatternStrict20261205/Register.json#LinksDetails"
+    },
+    {
+      "Id": "CadOffsetFaceStrict20261205",
+      "Name": "Fusion top-face offset",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadOffsetFaceStrict20261205/Register.json",
+      "Dependencies": [
+        "CadCampaignCompletion20261205"
+      ],
+      "Exit": "checked strict projection of the bounded positive top-face offset profile; independent native unused holdout qualification remains pending",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Branch": "feat/fusion-offset-face-strict-20261205",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
+    },
+    {
+      "Id": "CadHoleStrict20261205",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadHoleStrict20261205/Register.json",
+      "Dependencies": [
+        "CadCampaignCompletion20261205",
+        "CadOffsetFaceStrict20261205"
+      ],
+      "Name": "Fusion blind hole",
+      "Exit": "Complete checked strict simple blind flat hole projection; source-bound SDK/CLI and contradiction evidence; unused same-family holdouts before qualification",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Scope": "See source",
+      "Runner": "OpenAI",
+      "Branch": "feat/fusion-offset-face-strict-20261205",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/510"
+    },
+    {
+      "Id": "ReadmeProgressRefresh",
+      "Name": "Report measured reader progress and reconcile recent project deliveries",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root 01a2be53-a5c2-7890-bf44-53c5973c621b gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Area": "Project",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Planning/ReadmeCorpusEvidence.md",
+      "Branch": "fix/readme-progress-20261228-ee8f304",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV8WeI",
+      "SourceDependencies": "Pinned corpus, discovery controls, recorded native checks, project access and the classifier in #611. No native resource.",
+      "Exit": "Compare reader outcomes on identical inputs, separate recorded writer checks from feature completion and reconcile project deliveries.",
+      "Evidence": "https://github.com/TryUniCAD/Kit/tree/a9f7b9fb1968415ed1bb8872f735cc4a94c55079",
+      "Verification": "576a15f4730c3205636dbb505d6d1747455a7f17 replayed 778 files and 18 separate controls. All four public files matched the 2026-12-28 20:44 UTC export. The scheduled job still needs its own credential.",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/960",
+      "AcceptedRevision": "6368fb8249b00bf30d5e8324dbed0e0de24b6351",
+      "OpeningHead": "06c95140ea178be8abaa1c171a46ff3554458673",
+      "OpeningBase": "ee8f304e29e6ce2247515595f522b4470f054c26"
+    },
+    {
+      "Id": "B11-FirstUseVerification",
+      "Name": "Verify first use of the installed Kit package",
+      "ParentTask": "B11",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Runner": "OpenAI",
+      "Agent": "T3 Code Codex mcp:launch:1ddfb731f2ae46910f9258eab89c926ea592adf17fca0e38ef78a407bf1623ea",
+      "Area": "Project",
+      "Branch": "feat/b11-installed-first-use-20261228-68d13714",
+      "Source": "Documentation/Maintenance/ConversionBacklog.md#b11-firstuseverification",
+      "Dependencies": [],
+      "SourceDependencies": "Merged #377 and current public SDK and CLI",
+      "Exit": "Installed public import, console command and Kit JSON readback outside the checkout with revision evidence",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/951",
+      "OpeningHead": "2b9b026d9b46656a8a868102941f3a82f9afcc54",
+      "OpeningBase": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+      "TestedRevision": "decbc6dba18dc9d3f49cd198a6e7e84ec8026795",
+      "Evidence": "Documentation/Changes/Guides/InstalledFirstUse.md#verification",
+      "CiEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52620757968/job/162834417237",
+      "ReviewedRevision": "decbc6dba18dc9d3f49cd198a6e7e84ec8026795",
+      "ReviewEvidence": "https://github.com/TryUniCAD/Kit/pull/951#pullrequestreview-6551892959",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV80gI",
+      "SetupEvidence": "Documentation/Changes/Ci/Dependencies/PinnedNltkArchive.md#verification",
+      "CheckoutEvidence": "Documentation/Changes/Ci/Testing/ShardCheckoutRetry.md#verification",
+      "CleanupEvidence": "Documentation/Changes/Research/Advice/AdvicePollCleanup.md#verification",
+      "RemainingParentRequirements": "Representative-user, narrow-view and accessibility evaluation remain open.",
+      "DeliveryAssignee": "jdharcourt",
+      "IntegrationBase": "6368fb8249b00bf30d5e8324dbed0e0de24b6351",
+      "MergeAgent": "T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47",
+      "AcceptedRevision": "94d88da8335b1183b82334c01ce1ef45e070ba42",
+      "QueueEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52622042615/job/162850304856"
+    },
+    {
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/626",
+      "Id": "A08c-CutEmptyProps",
+      "Name": "Check empty property owners on centered cuts",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex cut properties",
+      "Runner": "Local Codex",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "B04-SW2026-SKETCH-PROPS"
+      ],
+      "Source": "Documentation/Maintenance/ConversionBacklog.md",
+      "Branch": "codex/cut-equation-empty-props",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSDs-o",
+      "Exit": "Prove P04 empty owners and refuse malformed streams",
+      "Blocker": "Requires PR #619 and review",
+      "Evidence": "Documentation/Changes/Solidworks/Inspection/Properties/SolidworksCutEquationOwners.md"
+    },
+    {
+      "Id": "B04-SW2026-SKETCH-PROPS",
+      "Name": "Qualify absent cut list property ownership",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex empty sketch properties",
+      "Runner": "Local Codex",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "B04"
+      ],
+      "Source": "Documentation/Maintenance/ConversionBacklog.md",
+      "Branch": "codex/solidworks-empty-sketch-properties",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSCobs",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/619",
+      "Exit": "Strict reader admits the measured empty manager and refuses altered owners",
+      "Blocker": "Depends on PR #612 and passing current head checks and review",
+      "Evidence": "re/solidworks/PropertyResearch/SketchOnlyPropertyOwners.md"
+    },
+    {
+      "Id": "A08c-CircleDiameterPrecision",
+      "Name": "Restore standalone circle diameter precision",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex",
+      "Runner": "Local Codex",
+      "Parent": "A08",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Research/Readers/SolidWorks/Sketch/CircleDiameterPrecision.md",
+      "Branch": "codex/circle-diameter-native-scale",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/617",
+      "Exit": "Independent retained geometry comparison and refusal regression",
+      "Blocker": "Current revision CI and configured review pending"
+    },
+    {
+      "Id": "DecoderOptimisations",
+      "Name": "Offline decoding optimisations and shared Fusion indexes",
+      "Status": "complete",
+      "Owner": "Stephen316",
+      "Agent": "T3 Code Codex /root gpt-6.1-sol medium",
+      "Runner": "OpenAI",
+      "Area": "SDK",
+      "Dependencies": [],
+      "Source": "Documentation/Changes/Research/Readers/Decoding/DecodingOptimisations.md",
+      "Branch": "codex/decoding-optimisations",
+      "OriginalDeliveryPR": "https://github.com/TryUniCAD/Kit/pull/537",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/612",
+      "ReplacementCandidatePR": "https://github.com/TryUniCAD/Kit/pull/612",
+      "Exit": "Process CLI and public SDK equality evidence on the upstream port plus current-head CI and configured review; native acceptance remains unclaimed",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV84PU",
+      "IntegrationBase": "94d88da8335b1183b82334c01ce1ef45e070ba42",
+      "MergeAgent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e",
+      "Evidence": "Documentation/Reference/Research/AutomationSteps.md#decoderoptimisations-bounded-upstream-port",
+      "ReviewedRevision": "c7b460520d71902959faee15557788ec5b6db850",
+      "ReviewEvidence": "https://github.com/TryUniCAD/Kit/pull/612#pullrequestreview-6552484526",
+      "AcceptedRevision": "ef7614c84c901d04f6be8d4314deadd217ae04fc",
+      "QueueEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52631331369/job/162878702213",
+      "Verification": "58 distinct process and SDK checks on 72b1ec4. Only the offline task is complete."
+    },
+    {
+      "Id": "B04-SW2026-PARTPROPS-EMPTY",
+      "Name": "Qualify empty advanced part property owners",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "T3 Code Codex sol 6.1 high; t3-1d7b05f1-7c295b3116ee4458",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "B04"
+      ],
+      "Source": "Documentation/Maintenance/ConversionBacklog.md",
+      "Branch": "codex/solidworks-empty-property-owner",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhMcU2Q",
+      "ExternalResource": "No native host owned; retained offline captures only",
+      "Exit": "All eight sealed controls preserve independent native matches and unrelated source semantics; required CI and configured review",
+      "Evidence": "re/solidworks/PropertyResearch/EmptyManagerReplay.json",
+      "Verification": "65 affected public cases pass; 23 isolated archives resolve the guard and preserve 649 native matches; two of eight reserved cases have qualified captures",
+      "OriginalDeliveryPR": "https://github.com/TryUniCAD/Kit/pull/560",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/612",
+      "ReplacementCandidatePR": "https://github.com/TryUniCAD/Kit/pull/612",
+      "ImplementationRevision": "a1ae7d408802ad489126581c37453209d33cdebe",
+      "Blocker": "Six reserved controls still lack independently qualified captures.",
+      "DeliveryRevision": "ef7614c84c901d04f6be8d4314deadd217ae04fc"
+    },
+    {
+      "Id": "A08c-FinishExtentOwnership",
+      "Name": "Decode owned SOLIDWORKS finish dimensions",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Branch": "codex/solidworks-end-condition-ownership",
+      "Dependencies": [
+        "A08"
+      ],
+      "Source": "Documentation/Changes/Research/Readers/SolidWorks/Finishes/FinishDimensionOwnership.md",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhSDqwI",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/627",
+      "Exit": "Readback and refusal controls, CI and configured approval"
+    },
+    {
+      "Id": "B10-CliRecovery",
+      "Name": "Recover from blocked CLI conversion destinations",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "Codex T3 mcp:launch:29f20c7284a30a2f77fa04ce6259dd4c0199a89fcbd105094357bcf065aa6398",
+      "Runner": "OpenAI",
+      "ParentTask": "B10",
+      "Dependencies": [],
+      "Source": "Documentation/Maintenance/ConversionBacklog.md#b10-clirecovery",
+      "Exit": "Preserve error contracts and file bytes on refusal, then retry successfully through a public CLI route. Require current CI and configured approval.",
+      "Area": "CLI",
+      "Branch": "fix/b10-cli-destination-recovery-20261228-1928",
+      "ExternalResource": "Offline only",
+      "SourceDependencies": "Existing CLI, writer discovery and compatibility suite",
+      "ProjectItem": "https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360419176",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/950",
+      "OpeningHead": "3a50ccfb5628e9ad790aec9d9cacf42c2cb8ab05",
+      "TestedRevision": "b782a2108e59c9dbe40ca0f223e85eeccbb38e39",
+      "Evidence": "Documentation/Changes/Commands/Publication/ConversionDestinationRecovery.md#verification",
+      "OpeningBase": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+      "PreviousAgent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "ReviewedRevision": "b782a2108e59c9dbe40ca0f223e85eeccbb38e39",
+      "Review": "https://github.com/TryUniCAD/Kit/pull/950#pullrequestreview-6552787488",
+      "CiEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52634882173/job/162882106926",
+      "AcceptedRevision": "20099b7e385d24e0b98c42842a4283357ba4634e",
+      "QueueEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52636056948/job/162895697944",
+      "IntegrationBase": "ef7614c84c901d04f6be8d4314deadd217ae04fc"
+    },
+    {
+      "Id": "B01-FormatVerification",
+      "Name": "Check installed format reports against public discovery and the support matrix",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex mcp:launch:524f92c391bbb5572ce935c5c7d9bfc2700e2202ff71d90def6c46e702c1792a",
+      "Runner": "OpenAI",
+      "ParentTask": "B01",
+      "Dependencies": [],
+      "Source": "Documentation/Maintenance/ConversionBacklog.md#b01-formatverification",
+      "Area": "SDK",
+      "Branch": "feat/b01-adapter-report-20261228-74314c",
+      "Exit": "Installed reports agree with registry identifiers, aliases, extensions and directions. Preserve all nine families and route limits.",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/949",
+      "OpeningHead": "21704e4adbf5da29a439df837a9ecaa7e594309f",
+      "OpeningBase": "7034e58a5500b78d31d88c7cb1ba30f018397d9e",
+      "ProjectItem": "https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360419811",
+      "TestedRevision": "7adb97603f8996bfc1e531382c6c4559bf119a97",
+      "Evidence": "Documentation/Changes/Commands/Discovery/FormatInventory.md#evidence-and-limits",
+      "SourceDependencies": "Merged #375 support matrix, public registry and merged #376 format reports",
+      "ExternalResource": "Offline only, no native lease",
+      "RemainingParentRequirements": "B01 defines version limits in Documentation/Reference/Operations/SupportMatrix.md#vendor-versions-and-file-types. B12 acceptance remains open.",
+      "ReviewedRevision": "7adb97603f8996bfc1e531382c6c4559bf119a97",
+      "ReviewEvidence": "https://github.com/TryUniCAD/Kit/pull/949#pullrequestreview-6553118180",
+      "CiEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52639960140/job/162899049500",
+      "AcceptedRevision": "15119cb50c03ad31915fe803594a045e0974f023",
+      "QueueEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52641031980/job/162913065796"
+    },
+    {"Id":"B08-FusionActMirror","DeliveryPR":"https://github.com/TryUniCAD/Kit/pull/969","Name":"Fusion ACT storage and historical mirror fields","Status":"checking","Owner":"jdharcourt","Agent":"T3 Code Codex /root 01a2c845-cc3e-7601-86b9-65044380265f","Runner":"OpenAI","Area":"Research","Source":"re/Fusion/ActMirror/Register.json","Dependencies":["B08","B08-FusionActExtent","CadMirrorStrict20261205"],"Branch":"feat/b08-fusion-mirror-20261230-207bb5","Evidence":"re/Fusion/ActMirror/Evidence/Report.json","TestedRevision":"3b4ffe33e6e7ef702d615deecbc49dfb51eb8fd1","Exit":"Verify ACT boundaries, record owners and five older layouts offline."},
+    {
+      "Id": "B08-FusionActExtent",
+      "Name": "Fusion ACT typed and retained byte extents",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex mcp:launch:f0aeeebc6abd31204bc41786d6042d75a5a08b967d292a5d758f57bd8f4e767e",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Source": "re/Fusion/ActExtent/Register.json",
+      "Dependencies": [
+        "B08",
+        "CadCampaignCompletion20261205"
+      ],
+      "Branch": "feat/b08-fusion-act-extent-20261228-f0aeee",
+      "Scope": "Measure ACT record and bulk boundaries on additional recorded native edits and disconfirming controls. Check ownership separately. Preserve refusals.",
+      "Exit": "Reproducible, source-pinned offline comparison with exact typed and residual byte accounting, competing predictions, counterexamples and process refusals.",
+      "Details": "re/Fusion/ActExtent/Register.json",
+      "Evidence": "re/Fusion/ActExtent/Evidence/Verification.json",
+      "Verification": "Bounded offline ACT comparison at 49eba9f13ae63234da9f811e6c272968afd9e4fa. Strict reader limits remain.",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/956",
+      "AcceptedRevision": "49eba9f13ae63234da9f811e6c272968afd9e4fa",
+      "DeliveryRevision": "b146317d21ebbd10c0bca80cf0bc54dc9198f9b3",
+      "QueueEvidence": "https://github.com/TryUniCAD/Kit/actions/runs/52647067010/job/162935629560"
+    },
+    {
+      "Id": "CadMirrorStrict20261205",
+      "Name": "Fusion body mirror",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Area": "Research",
+      "Source": "re/CadMirrorStrict20261205/Register.json",
+      "Dependencies": [
+        "CadHoleStrict20261205"
+      ],
+      "Exit": "Root integrates central bindings; public SDK and CLI preserve checked bounded source semantics and body geometry; deterministic framed contradictions refuse; qualify unused independent same-family native controls before any semantic qualification claim",
+      "Agent": "T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47",
+      "Runner": "OpenAI",
+      "Branch": "feat/fusion-mirror-strict-20261205",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/515",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhOsqdw",
+      "IntegrationBase": "b146317d21ebbd10c0bca80cf0bc54dc9198f9b3",
+      "MergeAgent": "T3 Code Codex /root 01a2be48-86b4-7882-b3d5-9b00c2c3ce47"
+    },
+    {
+      "Id": "A02d-PairedCutAdmission",
+      "Name": "Sealed P04 cut readback",
+      "Status": "checking",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Parent": "B02",
+      "Dependencies": [],
+      "SourceDependencies": "Pinned P04 archives and original operator records",
+      "Branch": "feat/paired-evidence-admission-20261228-d8feb8",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/943",
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a02d-pairedcutadmission",
+      "Exit": "Check all eleven cuts against both archives, reject substitutions and keep zero qualified pairs.",
+      "Blocker": "Positive replay requires the original sealed receipt, plan and measurements.",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV84B0"
+    },
+    {
+      "Id": "A14b-PinnedAssemblyReplay",
+      "Name": "Keep pinned assembly replay within the Windows process limit",
+      "Status": "complete",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root 01a2bdc9-7829-7ff2-82bb-496b76b4475d gpt-6.3-astra high",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Parent": "A14b",
+      "Dependencies": [],
+      "SourceDependencies": "Pinned assembly corpus and the installed CLI compatibility suite",
+      "Branch": "feat/paired-evidence-admission-20261228-d8feb8",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/943",
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a14b-pinnedassemblyreplay",
+      "Exit": "Reproduce neutral bytes and receipt evidence, then pass the unchanged 300-second nested assembly check on the Windows merge candidate.",
+      "AcceptedRevision": "041b73c9cd25b5c501789b8cff430aeb8cb02e63",
+      "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/52374639482/job/161999539740",
+      "Verification": "CheckNestedLink passed in 217.79 seconds under the unchanged 300-second Windows limit. Offline replay only.",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhV84Iw"
+    },
+    {
+      "Id": "A08b-DisjointValidation",
+      "Name": "Frozen exposure gate for independent registered decoder validation",
+      "Status": "checking",
+      "Owner": "Codex isolated validation worker",
+      "Agent": "T3 Code Codex disjoint validation child",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": [
+        "A08"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/sw-disjoint-validation",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/650",
+      "Exit": "Revision-bound gate verification, two disjoint native cases per qualified rule, current-head CI and actual configured approval",
+      "Blocker": "Depends on PR643 registry and pinned controller evidence. All 12 retained rule cohorts are exposed and require new disjoint native cases; native capture remains under its existing owner. Queue and production qualification remain open.",
+      "Evidence": "re/automation/Acceptance/IndependentRules/RetainedEvidence.json",
+      "VerificationRevision": "0c82684583ad94d314fac02e926a44120f4116fa"
+    },
+    {
+      "Id": "A08-NativePendingContention",
+      "Name": "Retain pending native work during sqlite contention",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root/fix_sqlite_lock",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/supervisor-native-pending-lock",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/507",
+      "Exit": "Original exit and evidence remain in Details",
+      "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"
+    },
+    {
+      "Id": "PR472ConflictRepair",
+      "Name": "Integrate selected extrusion dimension with current main",
+      "Status": "active",
+      "Owner": "jdharcourt",
+      "Agent": "T3 Code Codex /root fix/pr472-merge-conflicts-20261205",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A04"
+      ],
+      "Source": "Documentation/Changes/Solidworks/Inspection/Model/SolidworksPrimaryExtrusionDimension.md",
+      "Branch": "codex/native-depth-mismatch",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/472",
+      "Exit": "Original exit and evidence remain in Details",
+      "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"
+    },
+    {
+      "Id": "A10-CatalogueGapReplay",
+      "Name": "Group SOLIDWORKS reader gaps for Codex and offline replay",
+      "Status": "active",
+      "Owner": "Codex",
+      "Agent": "Codex",
+      "Runner": "Local Codex",
+      "Parent": "A10",
+      "Dependencies": [
+        "A10",
+        "A08-FinalProgrammeCandidate"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md#a10-cataloguegapreplay",
+      "Branch": "feat/solidworks-codex-gap-replay",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/522",
+      "Exit": "Original exit and evidence remain in Details",
+      "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"
+    },
+    {
+      "Id": "A04-MidplaneTermination",
+      "Name": "Preserve midplane reader intent",
+      "Status": "checking",
+      "Owner": "Codex",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A04"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Exit": "Original exit and evidence remain in Details",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/469",
+      "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"
+    },
+    {
+      "Id": "A08-ProgrammeRecoveryComposition",
+      "Name": "Integrate checkpoint-safe programme recovery",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex failure-cache integration worker",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": [
+        "A03"
+      ],
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/Recovery/CatalogueProgrammeRecoveryComposition.md",
+      "Branch": "codex/programme-cache-delivery",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/493",
+      "Exit": "Original exit and evidence remain in Details",
+      "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"
+    },
+    {
+      "Id": "A08-FinalProgrammeCandidate",
+      "Name": "Compose final explicitly rooted programme runtime",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root/resume_cache",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": [
+        "A03",
+        "A08-ProgrammeRecoveryComposition"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/programme-final-runtime",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/496",
+      "Exit": "Original exit and evidence remain in Details",
+      "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"
+    },
+    {
+      "Id": "A08-CATALOGUE-FAILURE-CACHE",
+      "Name": "Cache unresolved catalogue stages and batch sealed decode replay",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex failure-cache agent",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": [
+        "A03"
+      ],
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/Recovery/CatalogueFailureCache.md",
+      "Branch": "codex/batched-failure-recovery",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/482",
+      "Exit": "Original exit and evidence remain in Details",
+      "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"
+    },
+    {
+      "Id": "A08-DecoderRootCauses",
+      "Name": "Repair fabricated chamfer termination metadata",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root/resume_cache",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": [
+        "A08-FinalProgrammeCandidate"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/catalogue-decoder-root-causes",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/497",
+      "Exit": "Original exit and evidence remain in Details",
+      "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"
+    },
+    {
+      "Id": "A08-SimpleHoleDecoder",
+      "Name": "Investigate preserved simple-hole decoder findings",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root/resume_cache",
+      "Runner": "OpenAI",
+      "Parent": "A08",
+      "Dependencies": [
+        "A08-DecoderRootCauses"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/simple-hole-decoder",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/505",
+      "Exit": "Original exit and evidence remain in Details",
+      "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"
+    },
+    {
+      "Id": "A08c-MoveBodyDecode",
+      "Name": "Recover exact rounded metric move coordinate binding",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root/fix_sqlite_lock",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/catalogue-move-metric-delivery",
+      "DeliveryPR": "",
+      "Exit": "Original exit and evidence remain in Details",
+      "Details": "re/automation/Acceptance/RemainingResearch/SourceUnion.md"
+    },
+    {
+      "Id": "A08-RemainingResearch",
+      "Name": "Consolidate remaining SOLIDWORKS research deliveries",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex /root",
+      "Runner": "OpenAI",
+      "Area": "Research integration",
+      "Dependencies": [
+        "A08"
+      ],
+      "Source": "Documentation/Changes/Research/Integration/RemainingResearchUnion.md",
+      "Branch": "codex/remaining-research-consolidation",
+      "Exit": "Verified source inclusion and supersession; combined CI and review remain required",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/536"
+    },
+    {
+      "Id": "A08-CapturePriority",
+      "Name": "Keep native evidence capture ahead of AI repairs",
+      "Status": "checking",
+      "Owner": "Codex /root",
+      "Agent": "T3 Code Codex /root, codex/solidworks-capture-priority",
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/Scheduling/CapturePriorityScheduling.md",
+      "Branch": "codex/solidworks-capture-priority",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPoWt8",
+      "Exit": "Public process overlap, resume and cumulative budget evidence; current-head CI and configured review; honest native controller deployment evidence",
+      "Dependencies": [
+        "A08-RemainingResearch"
+      ],
+      "Parent": "A08",
+      "Area": "SOLIDWORKS",
+      "Runner": "OpenAI",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/538",
+      "Evidence": "re/automation/Acceptance/CapturePriority/Evidence.json",
+      "Blocker": "GitHub Actions disabled; current-head CI and configured approval unavailable; native decoder metadata refusals remain unchanged"
+    },
+    {
+      "Id": "A08-ReaderRecovery",
+      "Name": "Recover bounded native reports and route reader tooling failures",
+      "Status": "checking",
+      "Owner": "Codex /root",
+      "Agent": "T3 Code Codex /root",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Source": "Documentation/Changes/Research/Readers/Catalogue/NativeReportRecovery.md",
+      "Branch": "codex/solidworks-reader-recovery",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPrW9s",
+      "Dependencies": [
+        "A08-CapturePriority"
+      ],
+      "Parent": "A08",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/539",
+      "Exit": "Process guard and automatic repair verification plus retained capture replay and current head CI and review",
+      "Blocker": "All 27 qualification cases native verified and 27 reader requests clean; 100 total model calls charged with needs_evidence responses; semantic gaps remain and no extra calls authorized",
+      "Evidence": "re/automation/Acceptance/ReaderReportRecovery/Evidence.json"
+    },
+    {
+      "Id": "A08-SharedRepairWait",
+      "Name": "Wait for shared repair state instead of failing independent capture",
+      "Status": "checking",
+      "Owner": "Codex /root",
+      "Agent": "T3 Code Codex /root",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Source": "Documentation/Changes/Research/Supervisor/Catalogue/Scheduling/SharedRepairLockWaiting.md",
+      "Branch": "codex/shared-repair-wait",
+      "Dependencies": [
+        "A08-ReaderRecovery"
+      ],
+      "Parent": "A08",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/540",
+      "Exit": "Real lock process release and pause evidence plus current head CI and review",
+      "Blocker": "Configured reviewer and remote CI unavailable; no additional AI call allowance",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPsQSw"
+    },
+    {
+      "Id": "A08-ResearchInvestigator",
+      "Name": "Persistent typed tool research investigator",
+      "Status": "checking",
+      "Owner": "Codex implementation child; verified publishing account Stephen316",
+      "Agent": "T3 Code Codex delegated implementation session",
+      "Runner": "OpenAI",
+      "Dependencies": [
+        "A08-SharedRepairWait"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/research-investigator",
+      "Exit": "Revision bound process checks and actual model tool execution with preserved cumulative ledger; current head CI and configured approval",
+      "Blocker": "Eleven process scenarios passed including both parent P2 fixes and checked controller upgrade; three real native cases authenticated and four hypotheses refuted on holdout; final runtime recorded separately; loader adapter configured approval CI external code owner gate and native assignee approval remain blocked",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPtEu4",
+      "Evidence": "re/automation/Acceptance/ResearchInvestigator/Evidence.json",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/541",
+      "VerificationRevision": "0ffd110474376e42d4a9e91bf1407cc170ca510f"
+    },
+    {
+      "Id": "A08-LocalLoaderEvidence",
+      "Name": "Local authenticated loader capability",
+      "Status": "checking",
+      "Owner": "Codex local loader implementation child",
+      "Agent": "Codex",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/loader-serializer-consolidated",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/608",
+      "Exit": "Real pinned loader queries and retained private snapshot/project; source-bound process evidence; independent P1/P2 check and normal scoped PR",
+      "Blocker": "Configured approval, CI, project synchronization and queue acceptance remain unavailable or pending; PR541 typed host integration remains separate"
+    },
+    {
+      "Id": "A08-InvestigatorLoader",
+      "Name": "Authenticated investigator loader query integration",
+      "Status": "checking",
+      "Owner": "Codex /root",
+      "Agent": "T3 Code Codex /root",
+      "Runner": "OpenAI",
+      "Area": "Infrastructure",
+      "Dependencies": [
+        "A08-ResearchInvestigator",
+        "A08-LocalLoaderEvidence"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/investigator-loader-integration",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/543",
+      "Exit": "Revision-bound host and CLI process evidence, independently authenticated real loader query and actual model-selected tool; current-head CI and configured approval",
+      "Blocker": "29process scenarios and actual model-selected current34 loader query verified; current-head configured approval CI external code-owner gate and queue acceptance missing; field tracing and CAD acceptance unfinished",
+      "VerificationRevision": "be866f686803eb19511ae4da044e1b4df9c49570",
+      "Evidence": "re/automation/Acceptance/InvestigatorLoader/Evidence.json"
+    },
+    {
+      "Id": "A08-RetainedOwnerOperator",
+      "Name": "Read only retained investigator owner evidence",
+      "Status": "checking",
+      "Owner": "Codex implementation agent",
+      "Area": "Infrastructure",
+      "Dependencies": [
+        "A08-InvestigatorLoader"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/investigator-operator-boundary",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/545",
+      "Exit": "Authenticated process evidence and unchanged original attempt plus current head CI and configured approval",
+      "Blocker": "Original static budget exhausted at24; historical receipts quarantined; native semantics and remote gates unqualified",
+      "VerificationRevision": "648dbafbdc21530bbdeb482b102b501935c87ac3",
+      "Evidence": "re/automation/Investigator/RetainedAcceptance.json"
+    },
+    {
+      "Id": "A08-InvestigatorLifecycle",
+      "Name": "Durable investigator progress and checked objective admission",
+      "Status": "checking",
+      "Owner": "Codex implementation child",
+      "Agent": "Codex",
+      "Runner": "Local Codex",
+      "Area": "Infrastructure",
+      "Parent": "A08",
+      "Dependencies": [
+        "A08-RetainedOwnerOperator"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/investigator-lifecycle-context",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/548",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhPxK2I",
+      "Exit": "Real CLI migration and history privacy plus checkout and charge preservation evidence; current head CI and actual configured approval",
+      "Blocker": "Three registered process tests and completeness passed; existing POSIX transport case skipped on Windows; configured actual approval and overall CI pending or unavailable; separate external review trial expired; no campaign admission or live calls",
+      "VerificationRevision": "9f45286046edaf41cac342b905f046ee28a5d56f",
+      "Evidence": "re/automation/Investigator/LifecycleAcceptance.json"
+    },
+    {
+      "Id": "A08-OwnedAttachRecovery",
+      "Name": "Owned attachment recovery",
+      "Status": "checking",
+      "Owner": "Codex implementation worker",
+      "Parent": "A08",
+      "Dependencies": [
+        "A08"
+      ],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Attachment/OwnedAttachmentRecovery.md",
+      "Branch": "codex/catalogue-owned-attach-recovery",
+      "Exit": "Process recovery, refusal, CI and review",
+      "Blocker": "Operator holds native canaries",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhRUfEc",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/596",
+      "Details": "Documentation/Changes/Research/Capture/CaptureRecoveryClaimHistory.md"
+    },
+    {
+      "Id": "A08-StartupRetryProfile",
+      "Name": "Startup retry policy and profile",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Dependencies": [
+        "A08"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/solidworks-startup-bundle",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/598",
+      "ReplacementPR": "https://github.com/TryUniCAD/Kit/pull/603",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhRW-qc",
+      "Exit": "Process evidence, review and scheduled native acceptance",
+      "Blocker": "Configured approval, dedicated account and drained migration",
+      "Details": "Documentation/Changes/Research/Capture/CaptureRecoveryClaimHistory.md"
+    },
+    {
+      "Id": "A08c-OwnerTrace",
+      "Name": "Bounded local serializer owner tracing",
+      "Status": "checking",
+      "Owner": "Codex serializer owner-chain implementation session",
+      "Agent": "Codex",
+      "Runner": "OpenAI",
+      "Area": "Research",
+      "Dependencies": [],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/loader-serializer-consolidated",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/608",
+      "Exit": "Source-bound real process refusals and actual current-target field evidence with an exact unresolved owner edge",
+      "Blocker": "Native project synchronization and formal remote review or Actions unavailable under supplied operator constraints; runtime and retained-control qualification remain parent work"
+    },
+    {
+      "Id": "A08c-CircleDriving",
+      "Name": "Exact fractional circle authoring",
+      "Status": "checking",
+      "Owner": "circle repair implementation agent",
+      "Parent": "A08",
+      "Dependencies": [
+        "A08"
+      ],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Authoring/RecipeCircleDriving.md",
+      "Branch": "fix/recipe-circle-driving-20261210",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/565",
+      "Exit": "Local process and installed compiler verification, current-head configured review and fresh native replay of the exact fractional circle cases",
+      "Blocker": "Native replay awaits the exclusive oracle; configured approval remains unavailable"
+    },
+    {
+      "Id": "B13-SW-COMBINED-PIN-20261210",
+      "Name": "Combined shutdown and circle capture deployment",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "combined-pin implementation sub-agent t3-7f7e7acb-9e8c61e5d0b8b0a4",
+      "Runner": "OpenAI",
+      "Parent": "B13",
+      "Dependencies": [
+        "A03",
+        "A08"
+      ],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Operations/CombinedCapturePin.md",
+      "Branch": "codex/combined-shutdown-circle-20261210",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/566",
+      "Exit": "Local Windows regression gate, immutable combined pin, supported successor replacement, clean first native settlement, strict circle measurement and sealed receipt",
+      "Blocker": "Native replay waits for Run04 to release the serialized oracle; remote CI and configured approval remain separate readiness requirements"
+    },
+    {
+      "Id": "CaptureQueue20261209",
+      "Name": "Sustain SOLIDWORKS capture with owned shutdown recovery",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex gpt-6.1-sol implementation session t3-46546191-37f9bfb3594b7bdc",
+      "Runner": "OpenAI",
+      "Parent": "B13",
+      "Dependencies": [
+        "A03",
+        "A08"
+      ],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Operations/RoutineShutdownRecovery.md",
+      "Branch": "fix/solidworks-routine-shutdown",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/564",
+      "Exit": "Windows process regression and relevant local integrations pass; a new pinned checkout exits its idle native owner normally, completes its first capture, and maintains a verified successor queue under the no-progress rule",
+      "VerificationRevision": "9c6c94170f85c32bc5d7bcc4adb4733dac39a6a3",
+      "Verification": "67 distinct selected local cases have passing results after setup correction; native idle shutdown exited normally without forced cleanup; first capture and decoder completed; 256 cases prepared through supported catalogue tooling",
+      "Blocker": "Current-head configured approval unavailable while GitHub Actions is disabled; remote CI is excluded from the operator-authorized local deployment gate; broader CAD and unsupported-family acceptance remain separate",
+      "ForgeObservation": "Documentation/Planning/CaptureQueueObservation.json"
+    },
+    {
+      "Id": "B13-SW-GUARD-RESTORE-20261210",
+      "Name": "Restore combined capture guard around live Run07",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "guard restore implementation sub-agent",
+      "Runner": "OpenAI",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "B13"
+      ],
+      "Source": "Documentation/Changes/Research/Workers/SolidWorks/Operations/CaptureGuardRestoration.md",
+      "Branch": "codex/guard-restore-20261210",
+      "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhQIbaQ",
+      "ExternalResource": "Existing Run07 licensed serialized native owner",
+      "Verification": "Guard 17948 adopted launcher 24960; reader-conflict smokes passed; Run08 queued; D:/KitRuns/RepairResults/GuardRestore-sol.json",
+      "Exit": "Fresh identity-bound live Run07 adoption, advancing status after reader contention, and sealed Run08 registered next; remote delivery checks and configured approval remain separate",
+      "Blocker": "GitHub rejected the documented authorized-comment review dispatch with HTTP 422 because Actions is disabled for this repository; current-head CI and configured approval unavailable. Broader B13 pilot, Run08 completion and future refill execution remain open",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/567"
+    },
+    {
+      "Id": "A08c-SketchIdentityCorrelation",
+      "Name": "Offline sketch correlation",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex research",
+      "Runner": "T3 Code",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A08c-SketchIdentityInventory"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/550",
+      "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence",
+      "Exit": "Source-bound diagnostic and review",
+      "Blocker": "Owner scope not found"
+    },
+    {
+      "Id": "A08c-NativeSketchOwnerScope",
+      "Name": "Direct native sketch owner-feature metadata",
+      "Status": "checking",
+      "Owner": "Stephen316",
+      "Agent": "Codex implementation worker",
+      "Runner": "T3 Code local implementation; parent owns native dispatch",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A08c-SketchCreationOrder"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/native-sketch-owner-scope",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/551",
+      "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence",
+      "Exit": "Exact interop compile, shared process coverage, source pins and requested configured review; native qualification remains parent-owned",
+      "Blocker": "Hosted CI and actual configured approval unavailable; parent native admission and project synchronization pending"
+    },
+    {
+      "Id": "A08c-SketchCreationOrder",
+      "Name": "Independent sketch creation-order authoring controls",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex implementation worker",
+      "Runner": "T3 Code local implementation; parent owns native dispatch",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A08c-SketchIdentityInventory"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/sketch-creation-order-controls",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/549",
+      "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence",
+      "Exit": "Separate registered recipe with source pins compile and shared process evidence plus configured approval; native identity qualification remains separate",
+      "Blocker": "Parent independent source admission and native dispatch pending; project synchronization remains parent owned"
+    },
+    {
+      "Id": "A08c-SketchIdentityInventory",
+      "Name": "Retained discovery native sketch identity inventory",
+      "Status": "active",
+      "Owner": "Stephen316",
+      "Agent": "Codex implementation worker",
+      "Runner": "T3 Code local implementation; parent owns native dispatch",
+      "Area": "SOLIDWORKS",
+      "Dependencies": [
+        "A08"
+      ],
+      "Source": "Documentation/Reference/Research/AutomationSteps.md",
+      "Branch": "codex/sketch-identity-executable",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/547",
+      "Details": "Replacement delivery: https://github.com/TryUniCAD/Kit/pull/599; original PR retained for evidence",
+      "Exit": "Source-pinned executable registration, compile/process checks and configured approval; archive identity bijection and native qualification remain separate",
+      "Blocker": "Parent source admission and native qualification pending; remote native project synchronization remains parent-owned"
+    }
   ],
   "Dependencies": {
     "B01": [],
