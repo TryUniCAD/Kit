@@ -2,10 +2,12 @@ import json as JsonTools
 from pathlib import Path
 
 
-# fixture variations isolate coverage input conditions from reconstruction setup
+# bounded fixture exits keep both revisions reviewable as the live task descriptions grow
 def AlterLinksMut(TempPath: Path, CaseName: str) -> None:
     LinkPath = TempPath / "Documentation/Planning/Links.json"
     LinkData = JsonTools.loads(LinkPath.read_text())
+    for Task in LinkData["ExtraTasks"]:
+        Task["Exit"] = "Verify " + Task["Id"]
     if CaseName != "baseline":
         TaskRow = LinkData["ExtraTasks"][0]
         TaskRow["Blocker"] = (
