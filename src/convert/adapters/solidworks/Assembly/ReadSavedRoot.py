@@ -9,7 +9,7 @@ from convert.adapters.solidworks.Container.Container import (
 def ReadSavedRoot(
     Archive: SldprtArchive, Requested: str | None, IncludeTess: bool
 ) -> NativeAsm:
-    Native = DecodeNativeAsm(Archive, IncludeTessellation=IncludeTess)
+    Native = DecodeNativeAsm(Archive, include_tessellation=IncludeTess)
     if not Requested:
         return Native
     (RootValue,) = (

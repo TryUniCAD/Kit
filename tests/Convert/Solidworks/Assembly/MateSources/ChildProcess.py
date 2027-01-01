@@ -1,8 +1,9 @@
 from json import dumps as DumpRecord
 from pathlib import Path as FilePath
-from sys import addaudithook as AddAuditHook, argv as ArgValues
+from sys import addaudithook as AddAuditHook
 
 from convert import open_document as OpenDocument
+from tests.Convert.Solidworks.Assembly.NestedInputs import KFolder, KPinList
 
 
 # an isolated hook observes only the resolved sibling file during the public parent read
@@ -45,4 +46,4 @@ def MeasureOpens(Source: FilePath, Target: FilePath) -> None:
 
 
 if __name__ == "__main__":
-    MeasureOpens(FilePath(ArgValues[1]), FilePath(ArgValues[2]).resolve())
+    MeasureOpens(KFolder / KPinList[0][0], (KFolder / KPinList[1][0]).resolve())

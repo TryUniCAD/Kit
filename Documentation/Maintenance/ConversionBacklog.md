@@ -164,8 +164,8 @@ acceptance remain separate.
 
 ### B08-NestedMateSources
 
-Status is active. [Task 365503282](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365503282) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-nested-mate-sources-01a2d14d`. Delivery PR pending. [Nested mate sources](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md#evidence) use linked revisions at `a28b4b8ad826b0c9ad6e462eff53fdad8d58d172`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) at `9a75bfbb398b4c5f584face2602143a03ea66e98`.
+Status is checking. [Task 365503282](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365503282) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-nested-mate-sources-01a2d14d`. [PR #1001](https://github.com/TryUniCAD/Kit/pull/1001) opened at `d2e1759549033b8127efa88ccad6177922532e1b` ([delivery 365508956](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365508956)). [Nested mate sources](../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md#evidence) use linked revisions at `a28b4b8ad826b0c9ad6e462eff53fdad8d58d172`. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) at `9a75bfbb398b4c5f584face2602143a03ea66e98`.
 Use the linked child bytes for mate extraction and isolate missing, unreadable or mismatched nested sources on partial SDK reads. Cover linked and deferred modes, JSON, review, CI and a shared candidate.
 Preserve deferred assembly reads. [#236](https://github.com/TryUniCAD/Kit/pull/236), [#242](https://github.com/TryUniCAD/Kit/pull/242), [#261](https://github.com/TryUniCAD/Kit/pull/261) and [#200](https://github.com/TryUniCAD/Kit/pull/200) retain their scopes. No switching, writing or new format inference.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.

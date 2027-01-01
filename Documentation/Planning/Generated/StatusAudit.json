@@ -234,7 +234,8 @@
     997,
     998,
     999,
-    1000
+    1000,
+    1001
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -243,7 +244,7 @@
       "Boundary": "Bind nested mate source bytes to the linked child revision and report failed sibling imports.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -253,7 +254,7 @@
       "Boundary": "Isolate nested mate source failures without changing the #236 assembly writer or selecting alternate roots.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

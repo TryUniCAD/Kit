@@ -6526,10 +6526,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T19:39:55Z"
+      "updatedAt": "2027-01-01T19:42:46Z"
+    },
+    {
+      "number": 1001,
+      "title": "Bind SOLIDWORKS nested mates to the linked assembly revision and isolate failed sources",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1001",
+      "author": "fyoz",
+      "headBranch": "codex/sw-nested-mate-sources-01a2d14d",
+      "headSha": "d2e1759549033b8127efa88ccad6177922532e1b",
+      "baseBranch": "codex/sw-assembly-occurrence-paths-01a2d14d",
+      "baseSha": "9a75bfbb398b4c5f584face2602143a03ea66e98",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T19:44:50Z"
     }
   ],
-  "ObservedAt": "2027-01-01T19:40:04Z",
+  "ObservedAt": "2027-01-01T19:44:57Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6542,7 +6556,7 @@
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
     971, 972, 974, 975, 976, 980, 985, 986, 987, 988, 989, 990, 991, 992, 993,
-    994, 995, 996, 997, 998, 999, 1000
+    994, 995, 996, 997, 998, 999, 1000, 1001
   ],
   "CurrentMainRevision": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184",
   "IntegrationBase": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184",
