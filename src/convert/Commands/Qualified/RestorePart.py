@@ -32,7 +32,7 @@ def MatchEditSizes(
     if Wanted == Actual:
         return Document
     if Wanted.keys() != Actual.keys() or any(
-        Wanted[Key] * 0.001 != Actual[Key] * 0.001 for Key in Wanted
+        Wanted[DriverId] * 0.001 != Actual[DriverId] * 0.001 for DriverId in Wanted
     ):
         raise ValueError("Measured part JSON changed a driving dimension")
     Canonical = SetPartSizes(Document, Actual)

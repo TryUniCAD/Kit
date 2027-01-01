@@ -219,7 +219,6 @@
     975,
     976,
     980,
-    984,
     985,
     986,
     987,
@@ -231,7 +230,10 @@
     993,
     994,
     995,
-    996
+    996,
+    997,
+    998,
+    999
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -319,12 +321,34 @@
       }
     },
     {
+      "ScopeId": "sw:family:assembly:subassembly",
+      "TaskId": "B08-NestedMateLinks",
+      "Boundary": "Nested mate source ownership, read only.",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:component-instance",
+      "TaskId": "B08-NestedMateLinks",
+      "Boundary": "Match existing occurrence identity under a known owner.",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:assembly:referenced-configuration",
       "TaskId": "B08-AssemblyConfigLinks",
       "Boundary": "Referenced part links in assembly inspection only.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53184935905",
+          "Revision": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184"
         }
       }
     },
@@ -334,7 +358,9 @@
       "Boundary": "Per-configuration component document ownership.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53184935905",
+          "Revision": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184"
         }
       }
     },
