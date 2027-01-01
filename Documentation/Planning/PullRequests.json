@@ -6482,10 +6482,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T19:17:12Z"
+      "updatedAt": "2027-01-01T19:20:00Z"
+    },
+    {
+      "number": 999,
+      "title": "Preview rebuilt SOLIDWORKS solids from editable Kit part dimensions",
+      "url": "https://github.com/TryUniCAD/Kit/pull/999",
+      "author": "fyoz",
+      "headBranch": "codex/sw-part-edit-geometry-01a2d14d",
+      "headSha": "cf9821aee65eb567b1ec5133921549d4406c475a",
+      "baseBranch": "codex/sw-shell-solid-01a2d14d",
+      "baseSha": "3b775e2336a3a42465dc6ed4d82700fdd3436b22",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T19:25:12Z"
     }
   ],
-  "ObservedAt": "2027-01-01T19:17:48Z",
+  "ObservedAt": "2027-01-01T19:25:19Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6498,7 +6512,7 @@
     927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942,
     944, 945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 965, 966, 967,
     971, 972, 974, 975, 976, 980, 984, 985, 986, 987, 988, 989, 990, 991, 992,
-    993, 994, 995, 996, 997, 998
+    993, 994, 995, 996, 997, 998, 999
   ],
   "CurrentMainRevision": "a9d3e87b6c504fb1cee9b1967d1f78c5fef14843",
   "IntegrationBase": "a9d3e87b6c504fb1cee9b1967d1f78c5fef14843",

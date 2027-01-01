@@ -233,7 +233,8 @@
     995,
     996,
     997,
-    998
+    998,
+    999
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -242,7 +243,7 @@
       "Boundary": "Inspect rebuilt part document geometry after driver edits only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -252,7 +253,7 @@
       "Boundary": "Inspect rebuilt shell geometry after driver edits only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -262,7 +263,7 @@
       "Boundary": "Inspect rebuilt circular profile sweep geometry after driver edits only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -272,7 +273,7 @@
       "Boundary": "Inspect rebuilt two-distance chamfer geometry after driver edits only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -282,7 +283,7 @@
       "Boundary": "Inspect rebuilt cut extrude geometry after driver edits only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -292,7 +293,7 @@
       "Boundary": "Inspect rebuilt ellipse geometry after driver edits only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -302,7 +303,7 @@
       "Boundary": "Inspect rebuilt circle geometry after driver edits only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -312,7 +313,7 @@
       "Boundary": "Inspect rebuilt equation geometry after driver edits only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
