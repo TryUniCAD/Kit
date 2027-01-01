@@ -114,3 +114,8 @@ acceptance. Full candidate acceptance runs through the existing queue/audit work
 Initial ownership, native In Progress and project write access were verified. The
 latest project progress readback returned `graphql_rate_limit`; synchronization
 readback remains blocked. No remote Done transition is claimed.
+
+Delivery: [PR #1005](https://github.com/TryUniCAD/Kit/pull/1005), opening code head
+`0445983f6a6b8ddefdbe07147bc8aa94987a8890`. Static checks and source-bound
+benchmarks are recorded above; process CI, configured review and native project
+readback remain pending. No merge is authorized.

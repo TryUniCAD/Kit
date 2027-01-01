@@ -2217,3 +2217,7 @@ describes scoped fingerprints, exact retained capture reuse, recorded failure-cl
 selection and independent catalogue progress. Exit requires revision-bound process
 coverage, current-head CI and configured review. Native conversion acceptance,
 merge-queue acceptance and broader A03/A08 obligations remain separate.
+
+Delivery: [PR #1005](https://github.com/TryUniCAD/Kit/pull/1005), code head
+`0445983f6a6b8ddefdbe07147bc8aa94987a8890`. Current-head CI, configured review
+and the rate-limited project readback remain outstanding.

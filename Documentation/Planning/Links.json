@@ -1573,7 +1573,10 @@
       "ProjectItem": "PVTI_lADOFJcHKs4BtfoKzhXJW6o",
       "Exit": "Revision bound process verification and measured limitations with current head CI and configured review; no native or merge acceptance claimed",
       "ExternalResource": "Offline only; no native resource reserved",
-      "Blocker": "Latest live project progress readback is GraphQL rate limited; initial ownership and In Progress were verified; CI and configured review remain pending"
+      "Blocker": "Latest live project progress readback is GraphQL rate limited; initial ownership and In Progress were verified; CI and configured review remain pending",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/1005",
+      "OpeningHead": "0445983f6a6b8ddefdbe07147bc8aa94987a8890",
+      "Evidence": "re/automation/Acceptance/SelectiveReplay/Measurements.json"
     },
     {
       "Id": "B10-FirstConversion",
