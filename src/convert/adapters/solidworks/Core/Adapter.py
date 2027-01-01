@@ -199,6 +199,10 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ColdRectangle impor
     KCacheStation,
 )
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.BossSolid import BossSolid
+from convert.adapters.solidworks.Core.TypedResolved.Revolves.ReadPrincipal import (
+    IsPrincipal,
+    ReadPrincipal,
+)
 from convert.adapters.solidworks.Core.TypedResolved.Geometry.SweepSolid import (
     HasSweepStamp,
 )
@@ -595,7 +599,14 @@ def ReadNativePart(
         units=UnitSystem.MILLIMETER,
     )
     DocValue = ProjectPartDoc(DocValue, Model, Archive, Payloads, Settings)
-    if NeedsSolid:
+    if (
+        not Settings.extract_raw_brep
+        and not Payloads
+        and not PayloadDiags
+        and IsPrincipal(Model, Archive)
+    ):
+        DocValue = ReadPrincipal(DocValue, Archive, Settings)
+    elif NeedsSolid:
         DocValue = BossSolid(DocValue, Archive, Settings.strict)
     DocValue.assert_valid()
     ValidateSource(Label, False)
@@ -672,7 +683,8 @@ def PartBrepData(
             MayDerive = (
                 len(Model.operations) == 1
                 and (
-                    Profile.TypedCurve is not None
+                    Model.operations[0].kind == "revolve_join"
+                    or Profile.TypedCurve is not None
                     or any(Outline.kind == "rectangle" for Outline in Profile.profiles)
                 )
             ) or (
