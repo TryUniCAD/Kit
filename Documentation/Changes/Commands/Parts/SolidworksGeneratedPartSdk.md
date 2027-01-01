@@ -54,6 +54,8 @@ The example requires the measured near sweep as input and the measured wide swee
 
 ## Evidence and limits
 
+The [measured through-all cut](../../../Gotchas/Conversion/Solidworks/MeasuredThroughCutJson.md) retains its explicit end condition without a numeric length. Both JSON guards receive the proof only for the current export of that projection. This does not qualify generic depthless writes.
+
 The [earlier conversion record](../../../../re/solidworks/records/PartConversion2026.md) reports measurements for 11 of 28 generated examples across seven additional families using stock zlib. Shells have no qualified result. [Different compressor output](../../../Gotchas/Solidworks/Archive/FileHashDependsOnCompressor.md) requires its own measurement. The SDK cannot make arbitrary vendor files, assemblies or drawings writable.
 
 [SDK integration cases](../../../../tests/Convert/Solidworks/PartConversion/GeneratedSdkTests.py) invoke the [offline driver](../../../../re/tooling/sw2026/CheckPartSdk.py) through the shared suite. They require both public routes to agree, check each pending digest against the request inventory, exercise 61 individual changes and compare a two-driver edit with the wide sweep. For unmeasured examples only the research process constructs an internal comparison model after testing public refusal. The public SDK has no fallback. The generated examples and earlier receipts do not provide new SDK acceptance. Candidate execution and independent native validation remain outstanding.
