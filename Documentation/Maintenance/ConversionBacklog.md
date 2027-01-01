@@ -325,7 +325,10 @@ No feature-semantic, writer or native conversion acceptance milestone is complet
 
 ### B08-AssemblyConfigLinks
 
-Status is checking. [Task 365252763](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365252763)
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/984#pullrequestreview-6585447241) covered excerpts at `00aca1178bfd4958afaccbf7b70f61da63590447`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53184935905) passed at `a0d498d74144f7be0dcb7dd6a00b7312aeedd184`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/a0d498d74144f7be0dcb7dd6a00b7312aeedd184) is `a0d498d74144f7be0dcb7dd6a00b7312aeedd184`.
+[Integration reports](../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md#accepted-offline-delivery) record the exact limits. Offline assembly configuration selection only. All five selected Linux cases passed, including repeated paths, embedded views and isolated missing configurations. No new native session or catalogue qualification.
+
+[Task 365252763](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365252763)
 belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
 `codex/sw-assembly-config-01a2d14d`. Delivery is [PR #984](https://github.com/TryUniCAD/Kit/pull/984) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365257928)).
 The January 1 window covers selecting each referenced part configuration
@@ -337,6 +340,14 @@ review, CI and merge-group evidence. No native session is reserved.
 Nested assembly switching, mates, writing, broader B07 semantics and native
 acceptance remain separate.
 [Assembly configuration links](../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md)
+
+### B08-NestedMateLinks
+
+Status is checking. [Task 365278993](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365278993) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on OpenAI, branch `codex/sw-nested-mates-01a2d14d`.
+[PR #986](https://github.com/TryUniCAD/Kit/pull/986) opened at `c8fd52c1c07770e72ae86dea438d338f229604cb` ([delivery 365283417](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365283417)). Work on 2027-01-01 depends on [#404](https://github.com/TryUniCAD/Kit/pull/404) and the existing SDK assembly reader at `21dc9c50b83c8713c00c3e1d7131501294839edd`.
+Resolve duplicate [nested mate definition keys](../Changes/Solidworks/Inspection/Assemblies/NestedMateOwners.md) only with unambiguous owner and occurrence evidence. Preserve errors and partial diagnostics for unresolved components. The integrated reader keeps part configuration names exact, including when part loading is deferred. A child-only case change must fail strict reading and omit unresolved mates in a partial read.
+Exit requires strict and partial SDK reads, JSON reconstruction, review, CI and candidate evidence.
+No native session is reserved. The writers in [#236](https://github.com/TryUniCAD/Kit/pull/236) and [#242](https://github.com/TryUniCAD/Kit/pull/242) and rotated mate decoding in [#261](https://github.com/TryUniCAD/Kit/pull/261) remain independent. This revision integrates the part configuration selection from [#984](https://github.com/TryUniCAD/Kit/pull/984). Native acceptance stays open.
 
 ### B08-SW-ASSEMBLY-TESSELLATION
 

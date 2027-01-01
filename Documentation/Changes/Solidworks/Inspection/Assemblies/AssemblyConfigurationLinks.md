@@ -38,8 +38,16 @@ They exercise the [measured single-configuration part](../../../../../re/solidwo
 repeated selections, byte-identical copies, missing selections in both orders
 and JSON reconstruction after removing the inputs. A second selectable
 configuration uses an embedded Kit document. The repacked controls are
-reader inputs only. Candidate execution is pending.
+reader inputs only. See the accepted delivery below.
 
 This change does not establish a native part with two independently
 measured configurations, configuration-specific changes in body geometry,
 occurrence overrides, nested assembly switching, mates or assembly writing.
+
+## Accepted offline delivery
+
+[Scoped approval](https://github.com/TryUniCAD/Kit/pull/984#pullrequestreview-6585447241) covered excerpts at `00aca1178bfd4958afaccbf7b70f61da63590447`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53184935905) passed at `a0d498d74144f7be0dcb7dd6a00b7312aeedd184`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/a0d498d74144f7be0dcb7dd6a00b7312aeedd184) is `a0d498d74144f7be0dcb7dd6a00b7312aeedd184`.
+
+Offline assembly configuration selection only. All five selected Linux cases passed, including repeated paths, embedded views and isolated missing configurations. No new native session or catalogue qualification.
+
+Linux call records for this scope (5 passed) · [TestReport-12](https://github.com/TryUniCAD/Kit/actions/runs/53184935905/artifacts/18419337720) · [TestReport-14](https://github.com/TryUniCAD/Kit/actions/runs/53184935905/artifacts/18420750266) · [TestReport-17](https://github.com/TryUniCAD/Kit/actions/runs/53184935905/artifacts/18419803700) · [TestReport-44](https://github.com/TryUniCAD/Kit/actions/runs/53184935905/artifacts/18420405271) · [TestReport-45](https://github.com/TryUniCAD/Kit/actions/runs/53184935905/artifacts/18419477428)
