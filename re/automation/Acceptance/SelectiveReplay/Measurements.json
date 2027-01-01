@@ -1,0 +1,258 @@
+{
+  "base_revision": "0af1d79bd79db82faa354ede96c50fd07f7c06c0",
+  "candidate": "working tree source hashes below",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "before": {
+    "mode": "before",
+    "sdk": "/private/tmp/KitAutomatorBaseline",
+    "fingerprint": {
+      "solidworks": {
+        "files": 5019,
+        "seconds": [
+          0.16867325000202982,
+          0.14211695799895097,
+          0.1410160419982276,
+          0.14307299999927636,
+          0.13991687499947147
+        ],
+        "median_seconds": 0.14211695799895097
+      },
+      "fusion": {
+        "files": 5019,
+        "seconds": [
+          0.14655541699903551,
+          0.1454954170039855,
+          0.14732716599974083,
+          0.1440861250011949,
+          0.14227620900055626
+        ],
+        "median_seconds": 0.1454954170039855
+      }
+    },
+    "samples": [
+      {
+        "application": "solidworks",
+        "source": "re/automation/PairedCaptures/P01/solidworks-75b9308cf13e/P01-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "75b9308cf13e4656b5a1c60b9dc9b1598f022fd67419bd57f8ffadca7feb0db9",
+        "runs": [
+          {
+            "decode_seconds": 1.8697188750011264,
+            "comparison_seconds": 0.001178832993900869,
+            "neutral_sha256": "e9e4605d9bfd17a9afb50e1e69bd00a50a28902b6f47efcb61a0d1c1152f8ba5",
+            "counts": {
+              "records": 136,
+              "fields": 1300,
+              "unresolved": 52
+            }
+          },
+          {
+            "decode_seconds": 0.03658545800135471,
+            "comparison_seconds": 0.0011920000033569522,
+            "neutral_sha256": "e9e4605d9bfd17a9afb50e1e69bd00a50a28902b6f47efcb61a0d1c1152f8ba5",
+            "counts": {
+              "records": 136,
+              "fields": 1300,
+              "unresolved": 52
+            }
+          },
+          {
+            "decode_seconds": 0.037256167001032736,
+            "comparison_seconds": 0.0011740410045604222,
+            "neutral_sha256": "e9e4605d9bfd17a9afb50e1e69bd00a50a28902b6f47efcb61a0d1c1152f8ba5",
+            "counts": {
+              "records": 136,
+              "fields": 1300,
+              "unresolved": 52
+            }
+          }
+        ]
+      },
+      {
+        "application": "fusion",
+        "source": "re/automation/PairedCaptures/P01/fusion-5dc3245eb59c/P01-fusion-baseline-a.f3d",
+        "source_sha256": "d7e35faf7437729ce8e9ca47e135a9b9c80a3e3061c26702f8b8b82dd034eb39",
+        "runs": [
+          {
+            "decode_seconds": 0.0056610419997014105,
+            "comparison_seconds": 0.0005226670036790892,
+            "neutral_sha256": "afa6a6c13aeabf68cd4c18ff10f5864bc137e8ced1d669883cb79249087a1f9f",
+            "counts": {
+              "records": 68,
+              "fields": 450,
+              "unresolved": 4
+            }
+          },
+          {
+            "decode_seconds": 0.004863040994678158,
+            "comparison_seconds": 0.0004784170014318079,
+            "neutral_sha256": "afa6a6c13aeabf68cd4c18ff10f5864bc137e8ced1d669883cb79249087a1f9f",
+            "counts": {
+              "records": 68,
+              "fields": 450,
+              "unresolved": 4
+            }
+          },
+          {
+            "decode_seconds": 0.004753875000460539,
+            "comparison_seconds": 0.0004809579986613244,
+            "neutral_sha256": "afa6a6c13aeabf68cd4c18ff10f5864bc137e8ced1d669883cb79249087a1f9f",
+            "counts": {
+              "records": 68,
+              "fields": 450,
+              "unresolved": 4
+            }
+          }
+        ]
+      }
+    ],
+    "limits": [
+      "local retained source benchmark only",
+      "no native application execution",
+      "first read includes imports and later reads use the same process"
+    ]
+  },
+  "after": {
+    "mode": "after",
+    "sdk": "/Users/stephenh/.t3/profiles/custom/worktrees/UniCAD/fix-automator-selective-4daa6c7e7d4958e2",
+    "fingerprint": {
+      "solidworks": {
+        "files": 1473,
+        "seconds": [
+          1.459918499997002,
+          0.1829139170004055,
+          0.20448279199626995,
+          0.1833151250029914,
+          0.18041112500213785
+        ],
+        "median_seconds": 0.1833151250029914
+      },
+      "fusion": {
+        "files": 3759,
+        "seconds": [
+          2.233546292001847,
+          0.3489203329954762,
+          0.3406198750017211,
+          0.34312287499778904,
+          0.4225769999975455
+        ],
+        "median_seconds": 0.3489203329954762
+      }
+    },
+    "samples": [
+      {
+        "application": "solidworks",
+        "source": "re/automation/PairedCaptures/P01/solidworks-75b9308cf13e/P01-solidworks-baseline-a.SLDPRT",
+        "source_sha256": "75b9308cf13e4656b5a1c60b9dc9b1598f022fd67419bd57f8ffadca7feb0db9",
+        "runs": [
+          {
+            "decode_seconds": 0.7120579590045963,
+            "comparison_seconds": 0.001456291000067722,
+            "neutral_sha256": "e9e4605d9bfd17a9afb50e1e69bd00a50a28902b6f47efcb61a0d1c1152f8ba5",
+            "counts": {
+              "records": 136,
+              "fields": 1300,
+              "unresolved": 52
+            }
+          },
+          {
+            "decode_seconds": 0.03846695800166344,
+            "comparison_seconds": 0.0011852089955937117,
+            "neutral_sha256": "e9e4605d9bfd17a9afb50e1e69bd00a50a28902b6f47efcb61a0d1c1152f8ba5",
+            "counts": {
+              "records": 136,
+              "fields": 1300,
+              "unresolved": 52
+            }
+          },
+          {
+            "decode_seconds": 0.03953633300261572,
+            "comparison_seconds": 0.0013947080005891621,
+            "neutral_sha256": "e9e4605d9bfd17a9afb50e1e69bd00a50a28902b6f47efcb61a0d1c1152f8ba5",
+            "counts": {
+              "records": 136,
+              "fields": 1300,
+              "unresolved": 52
+            }
+          }
+        ]
+      },
+      {
+        "application": "fusion",
+        "source": "re/automation/PairedCaptures/P01/fusion-5dc3245eb59c/P01-fusion-baseline-a.f3d",
+        "source_sha256": "d7e35faf7437729ce8e9ca47e135a9b9c80a3e3061c26702f8b8b82dd034eb39",
+        "runs": [
+          {
+            "decode_seconds": 0.5214295410041814,
+            "comparison_seconds": 0.000584916997468099,
+            "neutral_sha256": "afa6a6c13aeabf68cd4c18ff10f5864bc137e8ced1d669883cb79249087a1f9f",
+            "counts": {
+              "records": 68,
+              "fields": 450,
+              "unresolved": 4
+            }
+          },
+          {
+            "decode_seconds": 0.00479391599947121,
+            "comparison_seconds": 0.00047520899533992633,
+            "neutral_sha256": "afa6a6c13aeabf68cd4c18ff10f5864bc137e8ced1d669883cb79249087a1f9f",
+            "counts": {
+              "records": 68,
+              "fields": 450,
+              "unresolved": 4
+            }
+          },
+          {
+            "decode_seconds": 0.004603708002832718,
+            "comparison_seconds": 0.0004569999946397729,
+            "neutral_sha256": "afa6a6c13aeabf68cd4c18ff10f5864bc137e8ced1d669883cb79249087a1f9f",
+            "counts": {
+              "records": 68,
+              "fields": 450,
+              "unresolved": 4
+            }
+          }
+        ]
+      }
+    ],
+    "limits": [
+      "local retained source benchmark only",
+      "no native application execution",
+      "first read includes imports and later reads use the same process"
+    ]
+  },
+  "source_sha256": {
+    "re/automation/Acceptance/SelectiveReplay/Profile.py": "16ae407ad27f8272a413927d3db97ee33343a80de3d3b023b97ee277a4335286",
+    "re/automation/Acceptance/SelectiveReplay/VerifyReplay.py": "e81520285b5fff1c08259aeb4c880c14fdb00d398b6306ad61eb43f057773c3a",
+    "re/automation/Acceptance/SelectiveReplay/VerifyScopes.py": "36922e40abcd7ded5cd269262a390c7cca58719f82c267a4a854c7919a0274cb",
+    "re/automation/FusionReader.py": "01efe87b04e9c5606ec8a9e99e5de65cfbef9cdb791e88a0b380303cfa494e78",
+    "re/automation/InferenceGrid/Authoring/DecodeCapture.py": "2e39a2b370cf700d04137d7aab57e664abc87f765f7eee8d95b79714b6417f58",
+    "re/automation/InferenceGrid/Authoring/ReadCaptured.py": "8dfd5d13fbf29bdd8123667a969677bf7d1377aa33c8621a6d27c327936c81e8",
+    "re/automation/InferenceGrid/Authoring/ReplayIdentity.py": "d1b1a91f09ec1b71f3af0c861853bdbb19a1bdd7e2a42717bc5948b3543bae2b",
+    "re/automation/InferenceGrid/Authoring/ReplayRetained.py": "eb883b156e0c59e089b9da67dd5630da13e9357877814e59a16dbdbf4fd2b1ef",
+    "re/automation/InferenceGrid/Authoring/SelectRetained.py": "39e4afb24041aca6369ffd8f4dfb1e17ef92141c767b5f24b14e14035584e427",
+    "re/automation/InferenceGrid/CatalogueBatch.py": "1f811dadaec9a5de5298e6bafb497f19b9092ed43499e63c5ba0734609496c2c",
+    "re/automation/InferenceGrid/CatalogueRunPlan.py": "80ac6543c0eee50b522eed17ac96dc547c030dda7c9148a674ac331d2ad936d6",
+    "re/automation/InferenceGrid/ScopeDependencies.py": "782c4ac499cc6c6749a189f93898f2b772e655090db152d2a0b4048d7c262ac7",
+    "re/automation/InferenceGrid/ScopeOrder.py": "6b29a66f458b4af086f627dbab8bbcf5a7ef90c1c93521cfd77608fd7309fb1c",
+    "re/automation/InferenceRunner.py": "21b284375486d95636b41f04a5a88d76cc3859eae9c50a45afa2c311a04fc568",
+    "re/automation/NativeAcceptance/ReaderBatch.py": "93800d618e464017b6cfd46472ac2194718a416484b3333ecd2a81bf0003a2cc",
+    "re/automation/ReaderSources.py": "ea631dda386681bc8165d41a3f6053fb397e0376ea8658eed899ad61ee40d51d",
+    "re/automation/SolidworksReader.py": "055c6076d2142e93784188ac692a394f18389e95adabb90a9c3161cb2982e8fa",
+    "src/convert/adapters/Fusion/Adapter.py": "81aa2e97a70049f437bb4593468a64849c651e29d61cd5a6539f0bc36836f1fe",
+    "src/convert/adapters/freecad/Package/PackageExports.py": "536b7099da1977bd12813f4c6a02506c21d0624113e3bb21877e1f4817c8721f",
+    "src/convert/adapters/freecad/Package/ReaderExports.py": "e538999d054f6dcd48a4dfe837550b85e4ef0b2bb93a0c0a86115c13d1129693",
+    "src/convert/adapters/freecad/__init__.py": "90431a4ea8893c7cc65025bda3d2ccbe0360ac4b604fea021f91b11a884957ab",
+    "tests/Research/Inference/Replay/RetainedReplayTests.py": "7883a4247f48341210df9896ff41f408f06b9011ef77e4305d529bd09917c61d",
+    "tests/Research/Inference/Replay/ScopedProgressTests.py": "5e406eafa60e381a83b70d5294cd2aab36f278f08a60414d21d187a03a665d78",
+    "tests/Research/Inference/Scope/CatalogueGroupingTests.py": "b5d44990ec2c1bf5f01c3081282a2cc61e89d04da1385cf4c90d85bf686cf855",
+    "tests/Research/Inference/Scope/CatalogueResumeTests.py": "995bd8b8a520510ad663848312e2f305a726003a0bcf77eb6303f02b3e78407a"
+  },
+  "native_capture": "not run",
+  "integration_verification": "pending remote CI",
+  "static_verification": {
+    "black": "passed",
+    "steering": "8 files passed",
+    "mypy": "8 files passed",
+    "pyright": "0 errors; three existing unrecognized configuration setting notices"
+  }
+}

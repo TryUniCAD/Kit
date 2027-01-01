@@ -260,20 +260,30 @@ def FinishCatalogue(
 # per scope submission receipts remain inspectable even before the batch finishes
 def SubmitCatalogue(Directory, Plan, Store, Revision):
     Submissions, Results = {}, {}
-    Dependencies = []
-    Blocked = None
+    Previous = []
+    LegacyBlocked = None
+    Graph = Plan.get("scope_dependencies")
     for Index, Scope in enumerate(Plan["scope_order"], 1):
         Identity = Plan["scopes"][Scope]
         try:
-            if Blocked is not None:
-                raise ValueError(f"preceding scope could not be submitted: {Blocked}")
+            if Graph is None:
+                if LegacyBlocked is not None:
+                    raise ValueError(f"preceding scope could not be submitted: {LegacyBlocked}")
+                Dependencies = Previous
+            else:
+                Parents = Graph[Scope]
+                Missing = [Parent for Parent in Parents if Parent not in Submissions]
+                if Missing:
+                    raise ValueError(f"required scopes could not be submitted: {Missing}")
+                Dependencies = sorted({Job["id"] for Parent in Parents for Job in Submissions[Parent]["jobs"]})
             Receipt = FeatureRecipes[Identity].Submit(Store, Revision, Dependencies=Dependencies)
             if Receipt["scope"] != Scope:
                 raise ValueError("submitted scope differs from the selected recipe")
             Submissions[Scope] = Receipt
-            Dependencies = [Job["id"] for Job in Receipt["jobs"]]
+            Previous = [Job["id"] for Job in Receipt["jobs"]]
         except ScopeErrors as Error:
-            Blocked = Scope
+            if Graph is None:
+                LegacyBlocked = Scope
             Results[Scope] = {
                 "status": "failed",
                 "stage": "submission",

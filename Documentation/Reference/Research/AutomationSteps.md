@@ -2205,3 +2205,15 @@ After integration with main, 19 CLI, assembly, serialization and Fusion cases pa
 The [Windows job](https://github.com/TryUniCAD/Kit/actions/runs/52374639482/job/161999539740) passed `CheckNestedLink` in 217.79 seconds under the unchanged 300-second limit.
 The [merged revision](https://github.com/TryUniCAD/Kit/commit/041b73c9cd25b5c501789b8cff430aeb8cb02e63) verified 61 linked documents and 772 mates. Assembly writing and native conversion acceptance remain open.
 This offline repair reserves no CAD session and adds no assembly semantics. The [project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=360505484) records completion of this offline check only.
+
+## A03 selective retained replay
+
+Task `A03-SelectiveReplay`, owned by Stephen316 with T3 Code Codex session
+`e88d2edd-f0fa-4295-965a-e8294647f433`, is active on
+`fix/automator-evidence-reuse`. Dependencies are A03 ledger, A08 capture receipts
+and deterministic SDK verification. No native resource is reserved.
+The [bounded delivery](../../Changes/Research/Controller/SelectiveRetainedReplay.md)
+describes scoped fingerprints, exact retained capture reuse, recorded failure-cluster
+selection and independent catalogue progress. Exit requires revision-bound process
+coverage, current-head CI and configured review. Native conversion acceptance,
+merge-queue acceptance and broader A03/A08 obligations remain separate.

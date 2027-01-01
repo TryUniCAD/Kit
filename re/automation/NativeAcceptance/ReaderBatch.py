@@ -3,6 +3,7 @@ import hashlib
 import json
 
 from Corpus import git, read_tree
+from ReaderSources import reader_sources
 from NativeAcceptance.VerifyBatch import VerifyBatch
 from NativeAcceptance.Records import FileHash, ReadBytes, ReadJson
 
@@ -25,10 +26,16 @@ def VerifyReader(root, application, output, *, directories=None):
         directories = [output / entry["directory"] for entry in summary["assets"] if entry["outcome"] == "decoded"]
     samples = []
     trees = {}
+    scoped_digest = None
     for directory in directories:
         receipt = ReadJson(directory / "receipt.json")
         source = receipt["source"]
-        if receipt["sdk_sources_sha256"] != sdk_digest:
+        expected = sdk_digest
+        if "ReaderSources.py" in receipt["tool_sources"]:
+            if scoped_digest is None:
+                scoped_digest = hashlib.sha256(json.dumps(reader_sources(root, application), sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+            expected = scoped_digest
+        if receipt["sdk_sources_sha256"] != expected:
             raise ValueError("SDK sources changed after reader artifact publication")
         if hashlib.sha256(ReadBytes(directory / "document.json", 64 * 1024 * 1024)).hexdigest() != receipt["neutral_sha256"]:
             raise ValueError("decoded output differs from its reader receipt")

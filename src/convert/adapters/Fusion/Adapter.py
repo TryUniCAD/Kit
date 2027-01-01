@@ -2,12 +2,12 @@ from convert.adapters.base.AdapterInfo import AdapterInfo
 from convert.adapters.base.ContractTypes import KSourceType
 from convert.adapters.base.ProbeResult import ProbeResult
 from convert.adapters.base.ReadOptions import ReadOptions
+from convert.Formats.Fusion.DocumentRead import ReadFusionDoc
 from convert.adapters.Fusion.AdapterInfo import KReaderInfo
 from convert.adapters.Fusion.Bridge.ReadStrict import ReadStrict
 from convert.adapters.Fusion.ArchiveProbe import ProbeFusion
 from convert.adapters.Fusion.ReaderOptions import GetFusionOpts
 from convert.adapters.Fusion.StreamRead import ReadSourceMut
-from convert.Formats.Fusion.DocumentRead import ReadFusionDoc
 from interchange.document.Models.DocumentFilter import FilterDocument
 from interchange.document.Models.DocumentModel import CadDocument
 
