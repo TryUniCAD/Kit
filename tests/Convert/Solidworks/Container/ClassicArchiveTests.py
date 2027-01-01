@@ -32,7 +32,7 @@ def TestPartPacking() -> None:
 
 
 # a token can land exactly at the last full lookahead before a dictionary slide in either stream layer
-def TestQuickPacking() -> None:
+def TestQuickPack() -> None:
     Sequence = b"x" * 257 + b"a" * 70000
     Geometry = b"PS\x00\x00" + Sequence[4:]
     Streams = {

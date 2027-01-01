@@ -138,7 +138,7 @@
 <text x="16" y="1374" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="1076.7" y="1349" width="38.7" height="22" rx="2" fill="#9b773f"><title>A12-ClassicDeflate: Exact classic archives and nested partitions through SDK export and restore with integration, CI and review evidence.</title></rect>
 <text x="16" y="1396">A12-QuickDeflate · Reproduce Windows zlib-ng compression for generated SOLI…</text>
-<text x="16" y="1410" fill="#66615b" font-size="10">active · fyoz</text>
+<text x="16" y="1410" fill="#66615b" font-size="10">checking · fyoz</text>
 <rect x="1123.3" y="1385" width="38.7" height="22" rx="2" fill="#9b773f"><title>A12-QuickDeflate: Match measured Skew, Step and both depth-edit pairs with explicit quick compression, preserve host defaults and receipt refusals. Verify in the shared candidate with CI and review.</title></rect>
 <text x="16" y="1432">A12d-SharedPartFeatures · Write more measured features from the reader fiel…</text>
 <text x="16" y="1446" fill="#66615b" font-size="10">checking · Stephen316</text>

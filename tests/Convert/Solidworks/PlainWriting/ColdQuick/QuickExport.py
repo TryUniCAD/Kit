@@ -10,6 +10,18 @@ from tests.Convert.Commands.CliProcess import CliProcess
 from tests.Convert.Solidworks.PlainWriting.MakeEditSource import KEditRoot
 
 
+# each cli invocation must receive its own complete evidence envelope including the compressor switch
+def QuickCli(
+    Source: FilePath, Target: FilePath, Envelope: dict[str, object]
+) -> FilePath:
+    Receipt = Source.with_suffix(".json")
+    _ = Receipt.write_text(DumpJson(Envelope), encoding="utf-8")
+    Options = ("--native-measurement", str(Receipt), "--json")
+    Outcome = CliProcess(Source.parent, "convert", str(Source), str(Target), *Options)
+    assert Outcome.returncode == 0, Outcome.stdout + Outcome.stderr
+    return Receipt
+
+
 # an export must match the independent source digest before its archive can be removed
 def QuickExport(TmpPath: FilePath, Profile: str) -> FilePath:
     Initial = Profile + "Reconstruction.json"
@@ -29,11 +41,7 @@ def QuickExport(TmpPath: FilePath, Profile: str) -> FilePath:
     Source = TmpPath / "Input.SLDPRT"
     _ = Source.write_bytes(Payload)
     Target = TmpPath / "Editable.json"
-    Receipt = TmpPath / "Measurement.json"
-    _ = Receipt.write_text(DumpJson({**Original, **Packing}), encoding="utf-8")
-    Options = ("--native-measurement", str(Receipt), "--json")
-    Outcome = CliProcess(TmpPath, "convert", str(Source), str(Target), *Options)
-    assert Outcome.returncode == 0, Outcome.stdout + Outcome.stderr
+    _ = QuickCli(Source, Target, {**Original, **Packing})
     Source.unlink()
     Model = OpenDocument(Target)
     assert Model.source.sha256 == Digest

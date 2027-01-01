@@ -227,7 +227,8 @@
     985,
     986,
     987,
-    988
+    988,
+    989
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -236,7 +237,7 @@
       "Boundary": "Explicit quick compression of measured polygons. No new native evidence.",
       "Stages": {
         "write": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -246,7 +247,7 @@
       "Boundary": "Explicit quick compression of measured polygons. No new native evidence.",
       "Stages": {
         "write": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

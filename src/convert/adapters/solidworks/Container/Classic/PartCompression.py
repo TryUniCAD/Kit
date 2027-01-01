@@ -7,7 +7,7 @@ KClassicMode = ContextVar[bool]("solidworks_classic_deflate", default=False)
 # the caller must explicitly request reproducible compression without changing ordinary host output
 KClassicOption = "solidworks_classic_deflate"
 
-# the quick option reproduces the separate Windows compression family without selecting it from a receipt
+# the quick option reproduces the separate windows compression family without selecting it from a receipt
 KQuickOption = "solidworks_quick_deflate"
 
 # a nested sweep partition must use the same quick encoder as its enclosing archive
