@@ -1,5 +1,5 @@
 from convert.adapters.solidworks.Core.Preparation.Readback.IsColdRead import IsColdRead
-from convert.Commands.Qualified.Offsets.OffsetInput import KOffReversed, OffReversed
+from convert.Commands.Qualified.Offsets.OffsetInput import KOffReversed, IsOffReverse
 from convert.Commands.Qualified.Offsets.OffProjection import OffProjection
 from convert.Commands.Qualified.Offsets.OriginalOff import OriginalOff
 from convert.Commands.Qualified.Offsets.SetOffSizes import SetOffSizes
@@ -21,7 +21,7 @@ def CheckOffEdit(Document: CadDocument) -> CadDocument:
         Expected = OriginalOff(Baseline, Locator, Epoch)
         if ToJson(Baseline, IndentSize=None) != ToJson(Expected, IndentSize=None):
             raise ValueError("Invalid original offset projection")
-        Current = SetOffSizes(Expected, ReadPartSizes(Editable), OffReversed(Editable))
+        Current = SetOffSizes(Expected, ReadPartSizes(Editable), IsOffReverse(Editable))
         if ToJson(Current, IndentSize=None) != ToJson(Editable, IndentSize=None):
             raise ValueError("Invalid offset edit projection")
         return Current

@@ -239,7 +239,8 @@
     1007,
     1008,
     1009,
-    1010
+    1010,
+    1011
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -248,7 +249,7 @@
       "Boundary": "Offline dimension, side and preview operations for generated offset profiles only.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

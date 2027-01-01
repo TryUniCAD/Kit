@@ -419,3 +419,4 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#1008](https://github.com/TryUniCAD/Kit/pull/1008) | Feat - Select affected Automator cases and reuse comparisons | Stephen316 | fix/automator-affected-cases-main → main |
 | [#1009](https://github.com/TryUniCAD/Kit/pull/1009) | Build offset planes and circular bosses on the shared SOLIDWORKS layout path | fyoz | codex/sw-shared-offset-01a2d14d → codex/sw-revolve-preview-01a2d14d (stack parent #1007) |
 | [#1010](https://github.com/TryUniCAD/Kit/pull/1010) | Recover signed SOLIDWORKS offset planes and translated circular solids | fyoz | codex/sw-offset-solids-01a2d14d → codex/sw-shared-offset-01a2d14d (stack parent #1009) |
+| [#1011](https://github.com/TryUniCAD/Kit/pull/1011) | feat(solidworks): edit offset planes and preview translated bosses | fyoz | codex/sw-offset-preview-01a2d14d → codex/sw-offset-solids-01a2d14d (stack parent #1010) |

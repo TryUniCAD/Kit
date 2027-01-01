@@ -129,8 +129,8 @@ This task does not change the supported format boundary or close B14 release qua
 
 ### B08-OffsetPreview
 
-Status is active. [Task 365607668](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365607668) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-offset-preview-01a2d14d`. Delivery PR pending. [Offset edits](../Changes/Commands/Parts/SolidworksOffsetEdits.md#evidence) at `993d3b03a7973555aef5d553f10056741f40400e` restored the original JSON for 36 edited solids on the Windows SDK. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1010](https://github.com/TryUniCAD/Kit/pull/1010) at `ad2fa41ec41c4b3b389f3f7941600e967c386395`.
+Status is checking. [Task 365607668](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365607668) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-offset-preview-01a2d14d`. [PR #1011](https://github.com/TryUniCAD/Kit/pull/1011) opened at `a17bf246fdf4c3241bb3521db470fa69982092a6` ([delivery 365621217](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365621217)). [Offset edits](../Changes/Commands/Parts/SolidworksOffsetEdits.md#evidence) at `993d3b03a7973555aef5d553f10056741f40400e` restored the original JSON for 36 edited solids on the Windows SDK. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1010](https://github.com/TryUniCAD/Kit/pull/1010) at `ad2fa41ec41c4b3b389f3f7941600e967c386395`.
 Change the plane distance, circle radius, extrusion depth or side, verify the baseline and preview a fresh solid. Require reversible design edits, stale input refusals, shared integration cases, candidate execution and review. No native writing.
 Use the generated candidates from [#1009](https://github.com/TryUniCAD/Kit/pull/1009). No exclusive CAD resource requested. Original-save semantics, reserved requests and native qualification remain separate.
 

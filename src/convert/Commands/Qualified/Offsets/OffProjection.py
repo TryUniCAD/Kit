@@ -17,7 +17,7 @@ from convert.adapters.solidworks.Core.TypedResolved.Geometry.ProveBoss import (
 from convert.Commands.Qualified.Offsets.OffsetInput import (
     KOffReversed,
     KOffsetMetres,
-    OffReversed,
+    IsOffReverse,
     SetOffUnits,
 )
 from convert.Commands.Qualified.ProjectPartJson import PartProjection
@@ -49,7 +49,7 @@ def OffProjection(Document: CadDocument) -> CadDocument:
             {
                 **Editable.metadata,
                 KOffsetMetres: (Travel, Height),
-                KOffReversed: OffReversed(Plain),
+                KOffReversed: IsOffReverse(Plain),
             }
         ),
     )

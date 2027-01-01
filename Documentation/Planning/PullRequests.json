@@ -5499,13 +5499,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/811",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-part-writer",
-      "headSha": "30da8f2450685fcbb4edd21eb80023d9401c13ba",
+      "headSha": "b4f04aea5ef78701b8fa27476a51355550a7de22",
       "baseBranch": "main",
       "baseSha": "34ee9fc80b237a0bf35d7e9902976deee84c1e30",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T21:32:16Z"
+      "updatedAt": "2027-01-01T21:56:47Z"
     },
     {
       "number": 804,
@@ -6182,13 +6182,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/975",
       "author": "Stephen316",
       "headBranch": "codex/solidworks-part-writer-2",
-      "headSha": "087de51524b63aa0be5692da0770b8207cb10e77",
+      "headSha": "7f88f38fc335907408214a8086b28e0abe51d720",
       "baseBranch": "codex/sized-ellipse-writer",
-      "baseSha": "6aaf5dad06e90d5f0991b27f15091dd5d8e14ec2",
+      "baseSha": "140163460daf1f6410b92f37680d8821c0355534",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T21:34:48Z"
+      "updatedAt": "2027-01-01T22:02:56Z"
     },
     {
       "number": 976,
@@ -6196,13 +6196,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/976",
       "author": "Stephen316",
       "headBranch": "codex/prove-parametric-conversion",
-      "headSha": "58625453b20675373fb2152bc8d1c84f1b53def4",
+      "headSha": "4daec126f2075a298984303d91825d5f6d028b67",
       "baseBranch": "codex/solidworks-part-writer-2",
-      "baseSha": "087de51524b63aa0be5692da0770b8207cb10e77",
+      "baseSha": "7f88f38fc335907408214a8086b28e0abe51d720",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T21:34:26Z"
+      "updatedAt": "2027-01-01T22:06:27Z"
     },
     {
       "number": 979,
@@ -6296,7 +6296,7 @@
       "headBranch": "codex/sw-retain-measurements-01a2d14d",
       "headSha": "cf50ff911de1e140078a5c2343c36ccbba536b2f",
       "baseBranch": "codex/prove-parametric-conversion",
-      "baseSha": "58625453b20675373fb2152bc8d1c84f1b53def4",
+      "baseSha": "4daec126f2075a298984303d91825d5f6d028b67",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
@@ -6532,13 +6532,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1002",
       "author": "fyoz",
       "headBranch": "codex/sw-drawing-inspection-01a2d14d",
-      "headSha": "2e1a526e4f67d046f66cf6190074d12210817a0c",
+      "headSha": "058ca250154878e48d43952174e8a5855c3ee371",
       "baseBranch": "main",
       "baseSha": "34ee9fc80b237a0bf35d7e9902976deee84c1e30",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T20:10:16Z"
+      "updatedAt": "2027-01-01T22:01:56Z"
     },
     {
       "number": 1003,
@@ -6546,13 +6546,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1003",
       "author": "Stephen316",
       "headBranch": "codex/sized-ellipse-writer",
-      "headSha": "6aaf5dad06e90d5f0991b27f15091dd5d8e14ec2",
+      "headSha": "140163460daf1f6410b92f37680d8821c0355534",
       "baseBranch": "codex/solidworks-part-writer",
-      "baseSha": "30da8f2450685fcbb4edd21eb80023d9401c13ba",
+      "baseSha": "b4f04aea5ef78701b8fa27476a51355550a7de22",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T21:33:04Z"
+      "updatedAt": "2027-01-01T22:00:27Z"
     },
     {
       "number": 1004,
@@ -6616,13 +6616,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1008",
       "author": "Stephen316",
       "headBranch": "fix/automator-affected-cases-main",
-      "headSha": "d8cfa0da7491ee2ad9181c250045fdc989a8d5cc",
+      "headSha": "60a1f91d5f53733d2d4332a3387ccc1b68fe3e27",
       "baseBranch": "main",
       "baseSha": "34ee9fc80b237a0bf35d7e9902976deee84c1e30",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T21:49:57Z"
+      "updatedAt": "2027-01-01T21:57:20Z"
     },
     {
       "number": 1009,
@@ -6650,10 +6650,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T21:50:00Z"
+      "updatedAt": "2027-01-01T21:53:26Z"
+    },
+    {
+      "number": 1011,
+      "title": "feat(solidworks): edit offset planes and preview translated bosses",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1011",
+      "author": "fyoz",
+      "headBranch": "codex/sw-offset-preview-01a2d14d",
+      "headSha": "a17bf246fdf4c3241bb3521db470fa69982092a6",
+      "baseBranch": "codex/sw-offset-solids-01a2d14d",
+      "baseSha": "ad2fa41ec41c4b3b389f3f7941600e967c386395",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T22:08:26Z"
     }
   ],
-  "ObservedAt": "2027-01-01T21:51:53Z",
+  "ObservedAt": "2027-01-01T22:08:37Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6666,7 +6680,7 @@
     928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942, 944,
     945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972,
     974, 975, 976, 980, 985, 987, 988, 989, 990, 991, 992, 993, 994, 995, 996,
-    997, 998, 999, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010
+    997, 998, 999, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011
   ],
   "CurrentMainRevision": "34ee9fc80b237a0bf35d7e9902976deee84c1e30",
   "IntegrationBase": "34ee9fc80b237a0bf35d7e9902976deee84c1e30",

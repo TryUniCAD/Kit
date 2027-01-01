@@ -33,7 +33,7 @@ def OffDesign(Document: CadDocument) -> CadDocument:
 
 
 # plane reversal changes the sign of the feature definition while leaving the driver magnitude positive
-def OffReversed(Document: CadDocument) -> bool:
+def IsOffReverse(Document: CadDocument) -> bool:
     Plane = Document.feature_timeline[0].definition
     if type(Plane) is not RefPlaneFeature:
         raise ValueError("Missing offset plane definition")
@@ -52,7 +52,7 @@ def SetOffUnits(
         raise ValueError("Offset dimensions require a plane and an extrusion")
     Travel = ReplaceValue(Driver.value, value=Distance, unit=Units)
     Signed = ReplaceValue(
-        Travel, value=-Distance if OffReversed(Document) else Distance
+        Travel, value=-Distance if IsOffReverse(Document) else Distance
     )
     Height = ReplaceValue(Length.value, value=Depth, unit=Units)
     return ReplaceValue(

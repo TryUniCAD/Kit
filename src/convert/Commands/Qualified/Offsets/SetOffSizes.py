@@ -25,6 +25,24 @@ from interchange.geometry.Models.Transform import Transform
 from interchange.geometry.Models.VectorSpace import SpaceVector
 
 
+# changing only the side keeps every driver while a length edit must name at least one independent parameter
+def OffLengths(
+    Current: dict[str, float], Changes: Mapping[str, float], Reverse: bool | None
+) -> dict[str, float]:
+    if not isinstance(CastValue(object, Changes), Mapping):
+        raise TypeError("Offset sizes require a mapping of parameter IDs")
+    Updates = dict(Changes)
+    if (not Updates and Reverse is None) or not Updates.keys() <= Current.keys():
+        raise ValueError("Select independent SOLIDWORKS offset parameter IDs")
+    Wanted = Current.copy()
+    for KeyId, Value in Updates.items():
+        Length = ReadStyleNum(Value, "Offset part length")
+        if Length <= 0:
+            raise ValueError("Offset driving values must be finite and positive")
+        Wanted[KeyId] = Length
+    return Wanted
+
+
 # the plane side belongs to the translated support while all three driving lengths must remain positive
 def SetOffSizes(
     Document: CadDocument,
@@ -33,8 +51,6 @@ def SetOffSizes(
 ) -> CadDocument:
     if Reverse is not None and type(CastValue(object, Reverse)) is not bool:
         raise TypeError("Offset plane reversal must be boolean")
-    if not isinstance(CastValue(object, Changes), Mapping):
-        raise TypeError("Offset sizes require a mapping of parameter IDs")
     Locator = Document.metadata.get(KPartLocator)
     if type(Locator) is not str:
         raise ValueError("Missing original offset part destination")
@@ -53,15 +69,7 @@ def SetOffSizes(
             "Offset edits require the principal support and millimetre drivers"
         )
     Current = ReadPartSizes(Document)
-    Updates = dict(Changes)
-    if (not Updates and Reverse is None) or not Updates.keys() <= Current.keys():
-        raise ValueError("Select independent SOLIDWORKS offset parameter IDs")
-    Wanted = Current.copy()
-    for KeyId, Value in Updates.items():
-        Length = ReadStyleNum(Value, "Offset part length")
-        if Length <= 0:
-            raise ValueError("Offset driving values must be finite and positive")
-        Wanted[KeyId] = Length
+    Wanted = OffLengths(Current, Changes, Reverse)
     Before = {Driver.id: Driver for Driver in Document.parameters}
     After = {Driver.id: SizeParameter(Driver, Wanted) for Driver in Document.parameters}
     Distance = Wanted[Datum.parameter_ids[0]]
