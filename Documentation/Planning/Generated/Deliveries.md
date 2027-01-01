@@ -421,3 +421,4 @@ Observed 2027-01-01; contacts are PR authors, not inferred owners. Refresh live 
 | [#1009](https://github.com/TryUniCAD/Kit/pull/1009) | Build offset planes and circular bosses on the shared SOLIDWORKS layout path | fyoz | codex/sw-shared-offset-01a2d14d → codex/sw-revolve-preview-01a2d14d (stack parent #1007) |
 | [#1010](https://github.com/TryUniCAD/Kit/pull/1010) | Recover signed SOLIDWORKS offset planes and translated circular solids | fyoz | codex/sw-offset-solids-01a2d14d → codex/sw-shared-offset-01a2d14d (stack parent #1009) |
 | [#1011](https://github.com/TryUniCAD/Kit/pull/1011) | feat(solidworks): edit offset planes and preview translated bosses | fyoz | codex/sw-offset-preview-01a2d14d → codex/sw-offset-solids-01a2d14d (stack parent #1010) |
+| [#1012](https://github.com/TryUniCAD/Kit/pull/1012) | fix(planning): keep growing interchange records within review limits | fyoz | codex/sw-planning-inputs-01a2d14d → main |

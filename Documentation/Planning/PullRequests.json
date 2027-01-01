@@ -6680,10 +6680,24 @@
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T22:11:34Z"
+      "updatedAt": "2027-01-01T22:14:18Z"
+    },
+    {
+      "number": 1012,
+      "title": "fix(planning): keep growing interchange records within review limits",
+      "url": "https://github.com/TryUniCAD/Kit/pull/1012",
+      "author": "fyoz",
+      "headBranch": "codex/sw-planning-inputs-01a2d14d",
+      "headSha": "68b6ae9082d7ae0e52dbec0a6a9b139a45935e2d",
+      "baseBranch": "main",
+      "baseSha": "34ee9fc80b237a0bf35d7e9902976deee84c1e30",
+      "state": "open",
+      "isDraft": false,
+      "observedOn": "2027-01-01",
+      "updatedAt": "2027-01-01T22:17:34Z"
     }
   ],
-  "ObservedAt": "2027-01-01T22:12:27Z",
+  "ObservedAt": "2027-01-01T22:17:44Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,
@@ -6696,7 +6710,8 @@
     928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 941, 942, 944,
     945, 946, 948, 952, 954, 957, 958, 961, 962, 963, 964, 966, 967, 971, 972,
     974, 975, 976, 980, 985, 987, 988, 989, 990, 991, 992, 993, 994, 995, 996,
-    997, 998, 999, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011
+    997, 998, 999, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011,
+    1012
   ],
   "CurrentMainRevision": "34ee9fc80b237a0bf35d7e9902976deee84c1e30",
   "IntegrationBase": "34ee9fc80b237a0bf35d7e9902976deee84c1e30",
