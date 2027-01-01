@@ -36,7 +36,8 @@ def ReadConversion(
             Payload if Payload is not None else Source,
             SourceFormat=Reader.info.FormatId,
             Configuration=Configuration,
-            IncludeBrep=IncludeBrep and not (
+            IncludeBrep=IncludeBrep
+            and not (
                 HasReceipt
                 and type(CastValue(object, Reader)) is SldprtAdapter
                 and type(Writer) is JsonAdapter
