@@ -144,6 +144,21 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-AssemblyConfigLinks
+
+Status is checking. [Task 365252763](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365252763)
+belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
+`codex/sw-assembly-config-01a2d14d`. Delivery is [PR #984](https://github.com/TryUniCAD/Kit/pull/984) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365257928)).
+The January 1 window covers selecting each referenced part configuration
+when assembly definitions share a source. It depends on the SDK part
+configuration reader, [#404](https://github.com/TryUniCAD/Kit/pull/404)
+and [#943](https://github.com/TryUniCAD/Kit/pull/943). Exit requires SDK
+reads, selection failures isolated by configuration, neutral JSON replay,
+review, CI and merge-group evidence. No native session is reserved.
+Nested assembly switching, mates, writing, broader B07 semantics and native
+acceptance remain separate.
+[Assembly configuration links](../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md)
+
 ### B08-SW-ASSEMBLY-TESSELLATION
 
 The reader verification swarm owns the SOLIDWORKS assembly inspection repair
@@ -392,7 +407,10 @@ units, output preference writing and document units family remain separate.
 
 ### B04-SW2026-SKETCH-ORIGIN
 
-Status is checking. [Task 365240807](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365240807)
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/983#pullrequestreview-6585305124) covered excerpts at `db9c41d621e6fabb7cb79e0e378d6bf824d2ac46`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53181190650) passed at `a9d3e87b6c504fb1cee9b1967d1f78c5fef14843`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/a9d3e87b6c504fb1cee9b1967d1f78c5fef14843) is `a9d3e87b6c504fb1cee9b1967d1f78c5fef14843`.
+[Integration reports](../Changes/Solidworks/Inspection/Model/SolidworksStandaloneOriginHistory.md#accepted-offline-delivery) record the exact limits. Offline rectangle origin history only. All 26 selected Linux cases passed, covering six existing P01 captures and conflicting history references in both geometry modes. No fresh native acceptance or feature qualification.
+
+[Task 365240807](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365240807)
 belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
 `codex/sw-sketch-origin-01a2d14d`. Delivery is [PR #983](https://github.com/TryUniCAD/Kit/pull/983) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365244155)).
 The January 1 SDK window builds on [PR #764](https://github.com/TryUniCAD/Kit/pull/764)

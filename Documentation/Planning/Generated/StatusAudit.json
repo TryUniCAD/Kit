@@ -219,7 +219,6 @@
     975,
     976,
     980,
-    983,
     984,
     985,
     986,
@@ -230,16 +229,40 @@
     991,
     992,
     993,
-    994
+    994,
+    995,
+    996
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:assembly:referenced-configuration",
+      "TaskId": "B08-AssemblyConfigLinks",
+      "Boundary": "Referenced part links in assembly inspection only.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:component-instance",
+      "TaskId": "B08-AssemblyConfigLinks",
+      "Boundary": "Per-configuration component document ownership.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:origin-and-primary-planes",
       "TaskId": "B04-SW2026-SKETCH-ORIGIN",
       "Boundary": "Standalone rectangle timeline only.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53181190650",
+          "Revision": "a9d3e87b6c504fb1cee9b1967d1f78c5fef14843"
         }
       }
     },
@@ -249,7 +272,9 @@
       "Boundary": "Standalone rectangle timeline only.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53181190650",
+          "Revision": "a9d3e87b6c504fb1cee9b1967d1f78c5fef14843"
         }
       }
     },

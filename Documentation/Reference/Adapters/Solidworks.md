@@ -282,6 +282,11 @@ including zero. The optional `source_display_unit_system` records a confirmed
 See [source display preferences](../../Changes/Solidworks/Inspection/Properties/SolidworksSourceDisplayPreferences.md)
 for the independent source checks and omissions.
 
+For assembly inspection, follow each part definition's `document_id` into
+`assembly.documents`. A source file may supply several [configuration
+views](../../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md).
+Check `source_resolved` and diagnostics before using a partial result.
+
 For the proved terminal rectangular boss profile, the neutral extrusion uses
 `Create` when the saved feature produces the first body. Kit retains the stored
 operation code in the native feature attributes.
