@@ -8,3 +8,4 @@ class SavedView:
     ModelPath: str
     Description: str
     IndexedPath: str
+    ConfigId: int

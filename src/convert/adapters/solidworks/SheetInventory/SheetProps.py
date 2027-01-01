@@ -19,6 +19,9 @@ KSheetKeys = frozenset(
     )
 )
 
+# a case variant cannot claim a second value for a selected sheet property
+KFoldedKeys = frozenset(KeyName.casefold() for KeyName in KSheetKeys)
+
 
 # only the property with the matching dictionary identity owns a saved layout value
 def ReadSheetProps(RootValue: Element) -> dict[str, str]:
@@ -33,6 +36,10 @@ def ReadSheetProps(RootValue: Element) -> dict[str, str]:
         raise ValueError("unexpected drawing information section")
     Result: dict[str, str] = {}
     Owners: set[int] = set()
+    Dictionary = tuple(
+        (Record.get("name", ""), ReadPropId(Record.get("pid")))
+        for Record in Section.findall("propertyNameDictionaryElement")
+    )
     for Entry in Section.findall("property"):
         PropId = ReadPropId(Entry.get("pid"))
         if PropId in Owners:
@@ -40,19 +47,17 @@ def ReadSheetProps(RootValue: Element) -> dict[str, str]:
         Owners.add(PropId)
         Label = Entry.get("name", "")
         if Label not in KSheetKeys:
+            if Label.casefold() in KFoldedKeys:
+                raise ValueError("ambiguous drawing property name")
             continue
         Index = [
-            Record
-            for Record in Section.findall("propertyNameDictionaryElement")
-            if Record.get("name") == Label
+            (NameValue, Ident)
+            for NameValue, Ident in Dictionary
+            if Ident == PropId or NameValue.casefold() == Label.casefold()
         ]
-        if Label in Result or len(Index) != 1 or len(Entry) != 1:
+        if Label in Result or Index != [(Label, PropId)] or len(Entry) != 1:
             raise ValueError("ambiguous drawing property")
-        if (
-            Index[0].get("pid") != Entry.get("pid")
-            or (Entry.text or "").strip()
-            or (Entry[0].tail or "").strip()
-        ):
+        if (Entry.text or "").strip() or (Entry[0].tail or "").strip():
             raise ValueError("inconsistent drawing property")
         Result[Label] = ReadPropVariant(Entry[0], "lpstr")
     if Result.keys() != KSheetKeys:

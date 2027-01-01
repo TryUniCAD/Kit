@@ -16,7 +16,10 @@ def ReadSheetList(Keywords: Element, Props: dict[str, str]) -> tuple[SavedSheet,
     CheckSheetNames(Props, set(Papers))
     References = ReadViewIndex(Props["SW-Config-Model-View-Sheet-List"])
     Records: list[SavedSheet] = []
-    for Entry in Keywords.findall("Sheet"):
+    Entries = Keywords.findall("Sheet")
+    if len(Entries) != len(Keywords.findall(".//Sheet")):
+        raise ValueError("drawing contains a nested sheet")
+    for Entry in Entries:
         KindName = Entry.get("Type")
         if KindName == "Sheet Format" and Entry.find("View") is None:
             continue

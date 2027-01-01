@@ -38,3 +38,27 @@ def TestSheetOwner(Contrast: str) -> None:
     Changed = BuildSldprt(Streams, Template=Payload)
     with ExpectError(ValueError):
         _ = InspectSheets(Changed)
+
+
+# a wrapped record must not disappear behind complete direct indexes that still agree on the original sheet
+@TestMark.parametrize("Hidden", ("sheet", "sheet view", "document view"))
+def TestWrappedRows(Hidden: str) -> None:
+    Payload = ReadDrawing("orient-front")
+    Streams = SldprtArchive.from_bytes(Payload).streams
+    RootValue = ParseXml(Streams[KeywordsStream])
+    (Sheet,) = RootValue.findall("Sheet[@Type='Sheet']")
+    (ModelView,) = Sheet.findall("View")
+    Parent = Sheet if Hidden == "sheet view" else RootValue
+    Wrapper = Parent.makeelement("Group", {})
+    if Hidden == "sheet":
+        Extra = DeepCopy(Sheet)
+        (Child,) = Extra.findall("View")
+        Extra.remove(Child)
+        Wrapper.append(Extra)
+    else:
+        Wrapper.append(DeepCopy(ModelView))
+    Parent.append(Wrapper)
+    Streams[KeywordsStream] = EncodeNativeXml(RootValue)
+    Changed = BuildSldprt(Streams, Template=Payload)
+    with ExpectError(ValueError):
+        _ = InspectSheets(Changed)

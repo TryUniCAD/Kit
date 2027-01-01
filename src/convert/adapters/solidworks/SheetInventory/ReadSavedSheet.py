@@ -1,7 +1,7 @@
 from xml.etree.ElementTree import Element
 
 from convert.adapters.solidworks.Core.Properties.ReadPropId import ReadPropId
-from convert.adapters.solidworks.SheetInventory.PaperRows import ReadPositive
+from convert.adapters.solidworks.SheetInventory.PaperRows import KPaperRow, ReadPositive
 from convert.adapters.solidworks.SheetInventory.SavedSheet import SavedSheet
 from convert.adapters.solidworks.SheetInventory.SheetView import ReadSheetView
 
@@ -9,8 +9,8 @@ from convert.adapters.solidworks.SheetInventory.SheetView import ReadSheetView
 # the paper row and the keyword scale must identify the same sheet without fallback defaults
 def ReadSavedSheet(
     Entry: Element,
-    Papers: dict[str, tuple[float, float, float, float]],
-    References: dict[tuple[str, str], tuple[str, str]],
+    Papers: dict[str, KPaperRow],
+    References: dict[tuple[str, str], tuple[str, int, str]],
 ) -> SavedSheet:
     SheetName = Entry.get("Name", "")
     SheetId = ReadPropId(Entry.get("id"))
@@ -32,4 +32,7 @@ def ReadSavedSheet(
     Views = tuple(
         ReadSheetView(Child, SheetName, References) for Child in Entry.findall("View")
     )
-    return SavedSheet(SheetId, SheetName, PaperCode, *Paper, Views)
+    Width, Height, ScaleTop, ScaleBase = map(float, Paper)
+    return SavedSheet(
+        SheetId, SheetName, PaperCode, Width, Height, ScaleTop, ScaleBase, Views
+    )

@@ -30,6 +30,7 @@ def TestModelViews(CaseName: str, ModelPath: str, ViewOrder: tuple[int, ...]) ->
     assert (Sheet.WidthMetres, Sheet.HeightMetres) == (0.2794, 0.2159)
     assert Sheet.ScaleNumerator == (1.0 if CaseName == "angled" else 2.0)
     assert Sheet.ScaleDenominator == 1.0
+    assert all(Entry.ConfigId == 0 for Entry in Sheet.Views)
     assert tuple(
         (Entry.NameValue, Entry.ModelPath, Entry.Description) for Entry in Sheet.Views
     ) == tuple((f"Drawing View{Index}", ModelPath, "Default") for Index in ViewOrder)
@@ -53,4 +54,5 @@ def TestSheetOwners(CaseName: str) -> None:
         assert ModelView.NameValue == ViewName
         assert ModelView.ModelPath == "poly5a.sldprt"
         assert ModelView.Description == "Default"
+        assert ModelView.ConfigId == 0
         assert ModelView.IndexedPath == r"C:\Models\poly5a.SLDPRT"
