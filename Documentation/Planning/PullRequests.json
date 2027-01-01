@@ -6520,16 +6520,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/1000",
       "author": "fyoz",
       "headBranch": "codex/sw-assembly-occurrence-paths-01a2d14d",
-      "headSha": "e4cd536e1c5834c373ce53e828da369e2779ec0b",
+      "headSha": "9a75bfbb398b4c5f584face2602143a03ea66e98",
       "baseBranch": "codex/sw-nested-mates-01a2d14d",
       "baseSha": "0d7e7520fd8395e7902cdadd890b08da3f19b47f",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T19:36:43Z"
+      "updatedAt": "2027-01-01T19:39:55Z"
     }
   ],
-  "ObservedAt": "2027-01-01T19:36:52Z",
+  "ObservedAt": "2027-01-01T19:40:04Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,

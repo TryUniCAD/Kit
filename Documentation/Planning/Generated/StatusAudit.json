@@ -238,6 +238,26 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:assemblyrefs:external-reference",
+      "TaskId": "B08-NestedMateSources",
+      "Boundary": "Bind nested mate source bytes to the linked child revision and report failed sibling imports.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:subassembly",
+      "TaskId": "B08-NestedMateSources",
+      "Boundary": "Isolate nested mate source failures without changing the #236 assembly writer or selecting alternate roots.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:assembly:component-instance",
       "TaskId": "B08-AssemblyOccurrencePaths",
       "Boundary": "Preserve occurrence ID chains in the flattened SDK instance and mate owner records across repeated display labels only.",

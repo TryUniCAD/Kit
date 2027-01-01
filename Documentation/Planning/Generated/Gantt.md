@@ -89,6 +89,9 @@ flowchart LR
   B10-CliRecovery --> B10-FirstConversion
   B01-FormatVerification --> B10-FirstConversion
   B11-FirstUseVerification --> B10-FirstConversion
+  B08-NestedMateSources["B08-NestedMateSources: Keep linked SOLIDWORKS assemblies and their nested mates on the same source revision"]
+  B08-AssemblyOccurrencePaths --> B08-NestedMateSources
+  B08-NestedMateLinks --> B08-NestedMateSources
   B08-AssemblyOccurrencePaths["B08-AssemblyOccurrencePaths: Preserve expanded SOLIDWORKS occurrence and mate owner paths by native ID"]
   B08-NestedMateLinks --> B08-AssemblyOccurrencePaths
   B08-NestedMateLinks["B08-NestedMateLinks: Map nested assembly mates when components share names"]
