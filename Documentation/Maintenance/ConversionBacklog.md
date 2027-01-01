@@ -375,17 +375,35 @@ Session window selection and public presentation transfer have separate exits.
 
 ### B04-SW2026-SOURCE-DISPLAY
 
-Status is checking. [Task 365224652](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365224652)
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/981#pullrequestreview-6585150966) covered excerpts at `fb658118a086ab555c4038ea94e75940175ce8c6`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53177863663) passed at `10c704f22cd769cdf5bc894b8c015c2c61d0ef27`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/10c704f22cd769cdf5bc894b8c015c2c61d0ef27) is `10c704f22cd769cdf5bc894b8c015c2c61d0ef27`.
+[Integration reports](../Changes/Solidworks/Inspection/Properties/SolidworksSourceDisplayPreferences.md#accepted-offline-delivery) record the exact limits. Offline display preferences only. All 53 selected Linux cases passed, covering display units and precision, circle reads, process conversion and refusal of conflicting precision. No new native or feature qualification.
+
+[Task 365224652](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365224652)
 belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
 `codex/sw-display-units-01a2d14d`. Delivery is [PR #981](https://github.com/TryUniCAD/Kit/pull/981) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365231206)).
 The January 1 window covers source decimal precision and confirmed MMGS and IPS
 system metadata on native part reads. It uses the existing display reader and
 [paired evidence](../../re/solidworks/WriterResearch/ContentManager.md).
-Exit requires revision-bound public SDK reads, JSON round trips, independent
+Exit required revision-bound public SDK reads, JSON round trips, independent
 reopen codes and malformed property cases through the queue, plus review and CI.
 No native session is reserved. The configuration table reader, PR #121 custom
 units, output preference writing and document units family remain separate.
 [Source display preferences](../Changes/Solidworks/Inspection/Properties/SolidworksSourceDisplayPreferences.md)
+
+### B04-SW2026-SKETCH-ORIGIN
+
+Status is checking. [Task 365240807](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365240807)
+belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
+`codex/sw-sketch-origin-01a2d14d`. Delivery is [PR #983](https://github.com/TryUniCAD/Kit/pull/983) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365244155)).
+The January 1 SDK window builds on [PR #764](https://github.com/TryUniCAD/Kit/pull/764)
+and the [resolved Origin](../../re/solidworks/WriterResearch/ResolvedOrigin.md).
+Preserve the system datum and the authored sketch's Origin reference as
+separate timeline dependencies in qualified standalone rectangle histories.
+Exit requires revision-bound reads of six P01 saves in both geometry modes,
+JSON replay, contradictory inputs, review, CI and merge-group acceptance.
+The profile state remains unclassified. No geometry, writer, feature-family
+or native resource claim.
+[Standalone rectangle history](../Changes/Solidworks/Inspection/Model/SolidworksStandaloneOriginHistory.md)
 
 ### B04-SW2026-CONFIG-UNITS
 

@@ -8,7 +8,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:assembly-document | Assembly document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | B04-SW2026-SOURCE-DISPLAY |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:origin-and-primary-planes | Origin and primary planes | Unmapped — check current claims |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:origin-and-primary-planes | Origin and primary planes | B04-SW2026-SKETCH-ORIGIN |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-tolerances | Document tolerances | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:persistent-identity | Persistent identity | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-properties | Document properties | A08c-CutEmptyProps, B04-SW2026-SKETCH-PROPS, B04-SW2026-PARTPROPS-EMPTY |
@@ -47,7 +47,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:planar-sketch | Planar sketch | Unmapped — check current claims |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:three-dimensional-sketch | Three dimensional sketch | Unmapped — check current claims |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:three-dimensional-sketch-on-plane | Three dimensional sketch on plane | Unmapped — check current claims |
-| SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:sketch-support | Sketch support | Unmapped — check current claims |
+| SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:sketch-support | Sketch support | B04-SW2026-SKETCH-ORIGIN |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:sketch-transform | Sketch transform | Unmapped — check current claims |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:closed-contour | Closed contour | Unmapped — check current claims |
 | SOLIDWORKS | Sketch ownership and support / alpha | sw:family:sketch:open-contour | Open contour | Unmapped — check current claims |

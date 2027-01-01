@@ -219,7 +219,6 @@
     975,
     976,
     980,
-    981,
     983,
     984,
     985,
@@ -229,16 +228,40 @@
     989,
     990,
     991,
-    992
+    992,
+    993,
+    994
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:document:origin-and-primary-planes",
+      "TaskId": "B04-SW2026-SKETCH-ORIGIN",
+      "Boundary": "Standalone rectangle timeline only.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:sketch:sketch-support",
+      "TaskId": "B04-SW2026-SKETCH-ORIGIN",
+      "Boundary": "Standalone rectangle timeline only.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:document-units",
       "TaskId": "B04-SW2026-SOURCE-DISPLAY",
       "Boundary": "Typed part display preferences only. No native writing.",
       "Stages": {
         "decode": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53177863663",
+          "Revision": "10c704f22cd769cdf5bc894b8c015c2c61d0ef27"
         }
       }
     },

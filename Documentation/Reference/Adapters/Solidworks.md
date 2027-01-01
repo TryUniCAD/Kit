@@ -299,6 +299,11 @@ The SDK also records the saved unsigned Origin profile state and its stream
 span in source provenance.
 [Origin profile state provenance](../../Changes/Solidworks/Inspection/Parts/SolidworksOriginProfileState.md)
 
+For a standalone rectangle with a verified origin coincidence, the sketch
+step lists both its own support and the system Origin. The Origin retains
+its own Front Plane dependency even for a sketch on Right Plane.
+[Standalone rectangle history](../../Changes/Solidworks/Inspection/Model/SolidworksStandaloneOriginHistory.md)
+
 For the measured saved concentric blind Boss profile, the full and design-only
 readers keep both closed circle loops and link each driving radius to its saved
 arc. The sketch loops preserve contour order. Selected region and terminal
