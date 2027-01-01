@@ -1,3 +1,4 @@
+from dataclasses import replace as Replace
 from io import BytesIO
 
 from pytest import mark as MarkTests
@@ -12,7 +13,9 @@ from convert.adapters.solidworks.Core.Preparation.Capsules.PrepareCapsule import
 )
 from interchange.document.Models.DocumentModel import CadDocument
 from interchange.Enums.EnumUnits import UnitSystem
+from interchange.geometry.Models.VectorPlane import PlaneVector
 from tests.Convert.Solidworks.CapsuleWriting.MakeCapsuleDoc import (
+    CapsuleEdges,
     KCapsuleInputs,
     MakeCapsuleDoc,
 )
@@ -54,3 +57,14 @@ def TestCapsuleBoss(Support: str, Factor: float, UnitsValue: UnitSystem) -> None
         assert Classic != Quick
         assert Archive.streams == Alternate.streams
         VerifyCapsule(Archive, Document, Depth)
+
+
+# native coordinates must preserve small joins after the sketch moves far from the origin
+@MarkTests.parametrize("Angle", (0.0, 0.317))
+def TestFarJoins(Angle: float) -> None:
+    Source = MakeCapsuleDoc("Front")
+    Edges = CapsuleEdges(PlaneVector(0.05, 1.0), 0.001, 0.1, Angle)
+    Profile = Replace(Source.sketches[0], entities=Edges)
+    Document = Replace(Source, sketches=(Profile,))
+    _, Archive = PrepareProfile(Document, False)
+    VerifyCapsule(Archive, Document, KCapsuleInputs["Front"][-1])

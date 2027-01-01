@@ -5,6 +5,7 @@ from math import (
     isfinite as IsFinite,
     pi as HalfTurn,
     sin as SineValue,
+    sqrt as SquareRoot,
     ulp as UnitStep,
 )
 
@@ -12,6 +13,30 @@ from convert.adapters.solidworks.Archive.Construction.Styles.ReadStyleNum import
     ReadStyleNum,
 )
 from interchange.geometry.Models.GeometryCurves import ArcGeometry
+
+
+# a translated profile loses coordinate precision before subtracting its centres and endpoints
+def CheckCapSides(
+    Points: tuple[tuple[float, float], ...],
+    Radius: float,
+    Tolerance: float,
+) -> tuple[float, float, float, float]:
+    First, Second, Third, Fourth, LeftCenter, RightCenter = Points
+    DeltaX = RightCenter[0] - LeftCenter[0]
+    DeltaY = RightCenter[1] - LeftCenter[1]
+    Length = Magnitude(DeltaX, DeltaY)
+    Rounding = 4 * max(UnitStep(Value) for Point in Points for Value in Point)
+    if not IsFinite(Length) or Rounding > min(Length, Radius) * SquareRoot(
+        UnitStep(1.0)
+    ):
+        raise ValueError("capsule dimensions must remain representable in metres")
+    for Origin, Target in ((First, Second), (Fourth, Third)):
+        Vector = (Target[0] - Origin[0], Target[1] - Origin[1])
+        if Distance(Vector, (DeltaX, DeltaY)) > Length * Tolerance + Rounding:
+            raise ValueError(
+                "capsule lines must follow the opposite sides of the centre segment"
+            )
+    return DeltaX, DeltaY, Length, Rounding
 
 
 # a closed ring alone does not establish that the lines join equal positive semicircles tangentially
@@ -32,18 +57,8 @@ def CheckCapsule(
             "capsule requires six distinct points and equal positive arc radii"
         )
     Radius *= ScaleValue
-    DeltaX = RightCenter[0] - LeftCenter[0]
-    DeltaY = RightCenter[1] - LeftCenter[1]
-    Length = Magnitude(DeltaX, DeltaY)
-    if not IsFinite(Length) or Length <= 0 or Radius <= 0:
-        raise ValueError("capsule dimensions must remain representable in metres")
     Tolerance = 8 * UnitStep(HalfTurn)
-    for Origin, Target in ((First, Second), (Fourth, Third)):
-        Vector = (Target[0] - Origin[0], Target[1] - Origin[1])
-        if Distance(Vector, (DeltaX, DeltaY)) > Length * Tolerance:
-            raise ValueError(
-                "capsule lines must follow the opposite sides of the centre segment"
-            )
+    DeltaX, DeltaY, Length, Rounding = CheckCapSides(Points, Radius, Tolerance)
     RightAngle = ReadStyleNum(Right.start_angle, "right capsule start")
     LeftAngle = ReadStyleNum(LeftArc.start_angle, "left capsule start")
     if abs(LeftAngle - RightAngle - HalfTurn) > Tolerance:
@@ -53,10 +68,11 @@ def CheckCapsule(
         (LeftArc, LeftCenter, Fourth, First, LeftAngle, -1.0),
     ):
         Finish = ReadStyleNum(Curve.end_angle, "capsule end angle")
-        Radial = (Sense * DeltaY / Length, -Sense * DeltaX / Length)
+        Radial = (Cosine(Angle), SineValue(Angle))
+        ExpectedAxis = (-Sense * Radial[1] * Length, Sense * Radial[0] * Length)
         if (
             abs(Finish - Angle - HalfTurn) > Tolerance
-            or Distance((Cosine(Angle), SineValue(Angle)), Radial) > Tolerance
+            or Distance((DeltaX, DeltaY), ExpectedAxis) > Length * Tolerance + Rounding
         ):
             raise ValueError(
                 "capsule arcs must be positive semicircles tangent to both lines"
@@ -64,5 +80,5 @@ def CheckCapsule(
         for Point, Factor in ((Begin, Radius), (Final, -Radius)):
             Vector = (Point[0] - Center[0], Point[1] - Center[1])
             Expected = (Radial[0] * Factor, Radial[1] * Factor)
-            if Distance(Vector, Expected) > Radius * Tolerance:
+            if Distance(Vector, Expected) > Radius * Tolerance + Rounding:
                 raise ValueError("capsule arcs must share the exact line endpoints")
