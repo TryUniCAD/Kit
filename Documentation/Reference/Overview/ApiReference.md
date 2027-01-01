@@ -50,6 +50,10 @@ Reader strictness and writer usability policy are independent.
 The public API translates `allow_carrier` into writer values.
 `WriteOptions` does not have an `allow_carrier` constructor field.
 
+For [measured SOLIDWORKS part interchange](../../Changes/Solidworks/Construction/MeasuredPartSdk.md), pass the exact envelope in `write_values["solidworks_native_measurement"]`.
+The SDK uses strict reads for this route. Specify `destination_format` for streams.
+The export result contains the portable model. The return result contains the regenerated native readback.
+
 For SOLIDWORKS assemblies, `include_tessellation=False` omits meshes and their
 definition links from the returned assembly and its linked documents.
 Component source resolution and its diagnostics remain available.

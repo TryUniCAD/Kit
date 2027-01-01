@@ -42,6 +42,7 @@ Registration, same-format reconstruction and retained native bytes do not establ
 See [format selection](Documentation/Tasks/SelectFormat.md) and the [Fusion public contract](Documentation/Changes/Fusion/Adapter/FusionPublicAdapter.md).
 The [measured SOLIDWORKS part requirements](Documentation/Changes/Solidworks/Construction/SolidworksMeasuredPartPublication.md) define the writer's supported geometry and measurement gate.
 [Measured Kit JSON interchange](Documentation/Changes/Commands/Parts/SolidworksMeasuredJson.md) uses that gate for eligible Kit-generated sources and native destinations. Broader vendor-authored part and assembly interchange remains open.
+The [Python SDK route](Documentation/Changes/Solidworks/Construction/MeasuredPartSdk.md) uses the same exact measurements for the existing part profile.
 
 [PR #397](https://github.com/TryUniCAD/Kit/pull/397) adds bounded reversed cold-part reading and generative candidate preparation.
 Reversed native publication still requires independent application measurements.
