@@ -98,7 +98,6 @@
     595,
     600,
     749,
-    751,
     757,
     758,
     762,
@@ -213,7 +212,23 @@
     966,
     964,
     962,
-    961
+    961,
+    971,
+    972,
+    974,
+    975,
+    976,
+    980,
+    981,
+    982,
+    983,
+    984,
+    985,
+    986,
+    987,
+    988,
+    989,
+    990
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -225,6 +240,56 @@
           "Status": "checking",
           "Evidence": "re/solidworks/records/CircleBossWriter2026.md",
           "Revision": ""
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-MeasuredDocumentWrite",
+      "Boundary": "Direct SDK writes for measured line loops only.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-MeasuredDocumentWrite",
+      "Boundary": "Direct SDK writes for measured line loops only.",
+      "Stages": {
+        "write": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:document:part-document",
+      "TaskId": "B08-MeasuredPartSdk",
+      "Boundary": "Offline SDK transport of measured line-loop parts only. No native or catalogue claim.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53167758396",
+          "Revision": "058a15ec8cf807b4b1f05c59644353968f112592"
+        },
+        "native": {
+          "Status": "unverified"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:extrude:boss-base-extrude",
+      "TaskId": "B08-MeasuredPartSdk",
+      "Boundary": "Offline SDK transport of measured line-loop parts only. No native or catalogue claim.",
+      "Stages": {
+        "write": {
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53167758396",
+          "Revision": "058a15ec8cf807b4b1f05c59644353968f112592"
+        },
+        "native": {
+          "Status": "unverified"
         }
       }
     },

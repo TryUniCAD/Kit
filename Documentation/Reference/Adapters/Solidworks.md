@@ -454,6 +454,10 @@ The return command rebuilds the baseline, verifies its complete projection and r
 the exact destination receipt. Only the paired D1 and boss length may change.
 The generic SDK JSON writer continues to reject native-only feature definitions.
 
+For [measured Python interchange](../../Changes/Solidworks/Construction/MeasuredPartSdk.md), supply the envelope in `write_values["solidworks_native_measurement"]` to `convert()`.
+Use the source measurement for JSON export and the destination measurement for native output.
+For a binary part stream, supply the measured output path in `write_values["final_destination"]`.
+
 The same constructor can prepare a reversed blind-boss candidate from
 `ExtrudeFeature.reversed=True`. The strict reader reconstructs its signed
 interval `[-depth, 0]` while retaining positive driving depth.
