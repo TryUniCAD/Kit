@@ -373,6 +373,20 @@ orthographic refusals, and current revision review and queue evidence.
 Session window selection and public presentation transfer have separate exits.
 [Change entry](../Changes/Solidworks/Inspection/Presentation/SolidworksSavedPartView.md)
 
+### B04-SW2026-SOURCE-DISPLAY
+
+Status is checking. [Task 365224652](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365224652)
+belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
+`codex/sw-display-units-01a2d14d`. Delivery is [PR #981](https://github.com/TryUniCAD/Kit/pull/981) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365231206)).
+The January 1 window covers source decimal precision and confirmed MMGS and IPS
+system metadata on native part reads. It uses the existing display reader and
+[paired evidence](../../re/solidworks/WriterResearch/ContentManager.md).
+Exit requires revision-bound public SDK reads, JSON round trips, independent
+reopen codes and malformed property cases through the queue, plus review and CI.
+No native session is reserved. The configuration table reader, PR #121 custom
+units, output preference writing and document units family remain separate.
+[Source display preferences](../Changes/Solidworks/Inspection/Properties/SolidworksSourceDisplayPreferences.md)
+
 ### B04-SW2026-CONFIG-UNITS
 
 The PR #121 takeover team owns this unit-table reader on
@@ -1175,14 +1189,17 @@ The residual values and general migration rules remain open.
 
 ## B08-MeasuredDocumentWrite
 
-Status is checking. [Task 365233860](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365233860)
+Status is complete for this bounded offline task. [Scoped approval](https://github.com/TryUniCAD/Kit/pull/982#pullrequestreview-6585013009) covered excerpts at `0c8920213e4d6c11b366ca48c5170636bd7cbd4d`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53175037779) passed at `e237ad73f452c20a951e46400826ba796c4fb4e2`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/e237ad73f452c20a951e46400826ba796c4fb4e2) is `e237ad73f452c20a951e46400826ba796c4fb4e2`.
+[Integration reports](../Changes/Solidworks/Construction/MeasuredDocumentWrites.md#accepted-offline-delivery) record the exact limits. Offline typed document writing only. All 12 Windows SDK cases passed. Baseline and HeldOut document_restored and sdk_restored matched the edited and original digests. All 11 selected Linux cases passed, including both writer isolation checks. Linux refused the edit sources on its compressor. No new SOLIDWORKS session or family qualification.
+
+[Task 365233860](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365233860)
 belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
 `codex/sw-document-write-01a2d14d`. Delivery is [PR #982](https://github.com/TryUniCAD/Kit/pull/982) ([project item](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365238725)).
 The January 1 SDK window builds on [PR #979](https://github.com/TryUniCAD/Kit/pull/979)
 originally at `48aef04cf086f45051594d7092136eb94a90d110` and updated to `b5806aaab225ac8e9b554fc36834462cebb6abf4`.
 The integration now uses [the accepted main revision](https://github.com/TryUniCAD/Kit/commit/058a15ec8cf807b4b1f05c59644353968f112592).
 The [qualified adapter selection](../Gotchas/Conversion/Runtime/QualifiedSdkAdapterSelection.md) also applies to direct writes.
-Head `9e7f10de37b05d49c5d7cc9752e95ee0491c3b2d` failed the [writer audit](../Gotchas/Conversion/Runtime/OrdinaryWriterImports.md) on candidate `a1b20930e345ef9fe91e47e12abd5744e0f8f742`. Its dispatch repair requires fresh acceptance.
+Head `9e7f10de37b05d49c5d7cc9752e95ee0491c3b2d` failed the [writer audit](../Gotchas/Conversion/Runtime/OrdinaryWriterImports.md) on candidate `a1b20930e345ef9fe91e47e12abd5744e0f8f742`. The first repair required fresh acceptance.
 The [next candidate](https://github.com/TryUniCAD/Kit/actions/runs/53173311755/job/164660691365) at `6a51ef81d72119a136e066021bdad2c9b26690e2` passed both ordinary paths at head `00822c29549d6b3e7d49a13fe010abe65639eaba`. Native readback still opened the selector. The new revision loads the complete route at SDK initialization.
 This child covers `write_document` with an existing
 typed measured part or a complete native read, using the same measurement

@@ -7,7 +7,7 @@ Inventory declarations are research obligations, not qualified support. No autom
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:part-document | Part document | B08-MeasuredDocumentWrite, B08-MeasuredPartSdk, B10-MeasuredPartJson, OfflinePartCorpusReplay, Replay20261204, A08-Retry |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:assembly-document | Assembly document | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:drawing-document | Drawing document | Unmapped — check current claims |
-| SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | Unmapped — check current claims |
+| SOLIDWORKS | Document foundations / foundation | sw:family:document:document-units | Document units | B04-SW2026-SOURCE-DISPLAY |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:origin-and-primary-planes | Origin and primary planes | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:document-tolerances | Document tolerances | Unmapped — check current claims |
 | SOLIDWORKS | Document foundations / foundation | sw:family:document:persistent-identity | Persistent identity | Unmapped — check current claims |

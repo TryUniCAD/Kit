@@ -220,7 +220,6 @@
     976,
     980,
     981,
-    982,
     983,
     984,
     985,
@@ -228,16 +227,30 @@
     987,
     988,
     989,
-    990
+    990,
+    991,
+    992
   ],
   "ExplicitActiveScopeLinks": [
+    {
+      "ScopeId": "sw:family:document:document-units",
+      "TaskId": "B04-SW2026-SOURCE-DISPLAY",
+      "Boundary": "Typed part display preferences only. No native writing.",
+      "Stages": {
+        "decode": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:document:part-document",
       "TaskId": "B08-MeasuredDocumentWrite",
       "Boundary": "Direct SDK writes for measured line loops only.",
       "Stages": {
         "write": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53175037779",
+          "Revision": "e237ad73f452c20a951e46400826ba796c4fb4e2"
         }
       }
     },
@@ -247,7 +260,9 @@
       "Boundary": "Direct SDK writes for measured line loops only.",
       "Stages": {
         "write": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53175037779",
+          "Revision": "e237ad73f452c20a951e46400826ba796c4fb4e2"
         }
       }
     },

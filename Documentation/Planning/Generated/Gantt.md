@@ -89,6 +89,7 @@ flowchart LR
   B10-CliRecovery --> B10-FirstConversion
   B01-FormatVerification --> B10-FirstConversion
   B11-FirstUseVerification --> B10-FirstConversion
+  B04-SW2026-SOURCE-DISPLAY["B04-SW2026-SOURCE-DISPLAY: Source linear display precision and unit system for native parts"]
   B08-MeasuredDocumentWrite["B08-MeasuredDocumentWrite: Direct measured SOLIDWORKS document writes through the SDK"]
   B08-MeasuredPartSdk --> B08-MeasuredDocumentWrite
   B11-GuideEvaluation["B11-GuideEvaluation: Guide review"]

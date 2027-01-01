@@ -66,5 +66,20 @@ does not demonstrate restoration. The initial candidate failed the
 [ordinary writer import audit](../../../Gotchas/Conversion/Runtime/OrdinaryWriterImports.md).
 The second candidate passed ordinary writes but failed native readback
 isolation. The SDK now loads target selection and projection with the
-write API. Fresh candidate execution is pending. No new native file,
+write API. The rerun is recorded below. No new native file,
 assembly, drawing or catalogue family is qualified by this API change.
+
+## Accepted offline delivery
+
+[Scoped approval](https://github.com/TryUniCAD/Kit/pull/982#pullrequestreview-6585013009) covered excerpts at `0c8920213e4d6c11b366ca48c5170636bd7cbd4d`. [Queue acceptance](https://github.com/TryUniCAD/Kit/actions/runs/53175037779) passed at `e237ad73f452c20a951e46400826ba796c4fb4e2`. The accepted [main revision](https://github.com/TryUniCAD/Kit/commit/e237ad73f452c20a951e46400826ba796c4fb4e2) is `e237ad73f452c20a951e46400826ba796c4fb4e2`.
+
+Offline typed document writing only. All 12 Windows SDK cases passed. Baseline and HeldOut document_restored and sdk_restored matched the edited and original digests. All 11 selected Linux cases passed, including both writer isolation checks. Linux refused the edit sources on its compressor. No new SOLIDWORKS session or family qualification.
+
+Linux call records for this scope (11 passed) · [TestReport-2](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18416441242) · [TestReport-12](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18416330685) · [TestReport-25](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18416515950) · [TestReport-27](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18414649175) · [TestReport-29](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18415986933) · [TestReport-30](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18415831704) · [TestReport-34](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18415267945) · [TestReport-39](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18415981942) · [TestReport-43](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18416165924) · [TestReport-44](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18415089154) · [TestReport-46](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18415623079)
+
+| Windows report | Route | Edited SHA-256 | Reconstructed SHA-256 |
+| --- | --- | --- | --- |
+| [Baseline](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18416775168) | sdk | `38fe98ae5975626a6362f1a1ae72a030a7d78a18c4fdc36db64dd35938232f33` | `32df941b3ded7b94cbd6ee4f2935331c5147569387b5b3870b9d8ac289b08999` |
+| [Baseline](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18415028300) | document | `38fe98ae5975626a6362f1a1ae72a030a7d78a18c4fdc36db64dd35938232f33` | `32df941b3ded7b94cbd6ee4f2935331c5147569387b5b3870b9d8ac289b08999` |
+| [HeldOut](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18415619823) | sdk | `d670154e2eca290eba02440d24b28ac1ca11f0ef390aa01c7668909fba930bfd` | `0a58250e2c1aaaf717b5a6414656f622a9abba3d54ee9ca44b9120a7b04884d9` |
+| [HeldOut](https://github.com/TryUniCAD/Kit/actions/runs/53175037779/artifacts/18415768990) | document | `d670154e2eca290eba02440d24b28ac1ca11f0ef390aa01c7668909fba930bfd` | `0a58250e2c1aaaf717b5a6414656f622a9abba3d54ee9ca44b9120a7b04884d9` |
