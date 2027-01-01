@@ -85,6 +85,9 @@ flowchart LR
   B10-GeneratedPartJson --> B08-GeneratedPartSdk
   A12-ClassicDeflate["A12-ClassicDeflate: Reproduce classic level-one compression for generated SOLIDWORKS part interchange"]
   B08-GeneratedPartSdk --> A12-ClassicDeflate
+  B08-ConicProfileEdit["B08-ConicProfileEdit: Edit the circle or full ellipse of a generated SOLIDWORKS boss in the SDK"]
+  B08-GeneratedPartSdk --> B08-ConicProfileEdit
+  B08-ChamferDistanceEdit --> B08-ConicProfileEdit
   B08-ChamferDistanceEdit["B08-ChamferDistanceEdit: Change the number and orientation of distance chamfer drivers in the SDK"]
   B08-GeneratedPartSdk --> B08-ChamferDistanceEdit
   B08-DepthEquationEdit --> B08-ChamferDistanceEdit

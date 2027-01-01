@@ -3,6 +3,8 @@ from collections.abc import Mapping
 from convert.Commands.Qualified.ChamferEdit import KFaceSwap
 from convert.Commands.Qualified.ChangeChamfer import ChamferBaseline
 from convert.Commands.Qualified.ChangeDepth import ChangeDepth
+from convert.Commands.Qualified.Conics.ProfileBaseline import ProfileBaseline
+from convert.Commands.Qualified.Conics.ReadProfile import KOriginalProfile
 from convert.Commands.Qualified.ReadPartSizes import ReadPartSizes
 from convert.Commands.Qualified.SetPartSizes import SetPartSizes
 from interchange.document.Models.DocumentModel import CadDocument
@@ -13,6 +15,8 @@ from interchange.Features.FeatureKinds import ChamferFeature
 def PartBaseline(Document: CadDocument, Recorded: Mapping[str, float]) -> CadDocument:
     Current = set(ReadPartSizes(Document))
     Original = set(Recorded)
+    if KOriginalProfile in Document.metadata:
+        return ProfileBaseline(Document, Recorded)
     if KFaceSwap in Document.metadata or (
         Current != Original
         and len(Document.feature_timeline) == 2

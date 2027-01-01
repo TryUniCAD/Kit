@@ -6252,13 +6252,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/982",
       "author": "fyoz",
       "headBranch": "codex/sw-document-write-01a2d14d",
-      "headSha": "00822c29549d6b3e7d49a13fe010abe65639eaba",
+      "headSha": "0c8920213e4d6c11b366ca48c5170636bd7cbd4d",
       "baseBranch": "main",
       "baseSha": "058a15ec8cf807b4b1f05c59644353968f112592",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T17:24:33Z"
+      "updatedAt": "2027-01-01T17:35:24Z"
     },
     {
       "number": 983,
@@ -6378,16 +6378,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/991",
       "author": "fyoz",
       "headBranch": "codex/sw-chamfer-edit-01a2d14d",
-      "headSha": "301d0e4a0980cda8c671f26983e72d43b5cb3bf8",
+      "headSha": "142557510246e3b2d675ca6ba89544b4b346d54f",
       "baseBranch": "codex/sw-depth-equation-01a2d14d",
       "baseSha": "5a58cd0fe3dd18024fe8d0eafc4531be29edbb0e",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T17:29:42Z"
+      "updatedAt": "2027-01-01T17:36:12Z"
     }
   ],
-  "ObservedAt": "2027-01-01T17:30:00Z",
+  "ObservedAt": "2027-01-01T17:36:40Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,

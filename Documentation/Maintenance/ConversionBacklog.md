@@ -127,6 +127,14 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-ConicProfileEdit
+
+Status is active. [Task 365407796](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365407796) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-conic-edits-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#991](https://github.com/TryUniCAD/Kit/pull/991) at `142557510246e3b2d675ca6ba89544b4b346d54f`.
+Change the centre and driving convention of a circle or the centre, radii and orientation of a full ellipse. Reproduce the four existing measured archives and verify source integrity, independent geometry and refusal through shared integration, CI and review.
+This SDK child uses [#987](https://github.com/TryUniCAD/Kit/pull/987) and [#988](https://github.com/TryUniCAD/Kit/pull/988). The [circle](../../re/solidworks/records/CircleBossWriter2026.md) and [ellipse](../../re/solidworks/records/EllipseBossWriter2026.md) constructors in #811 and #975 and the CLI on #976 remain separate.
+Existing measured Front Plane profiles only. No native session reserved. B-rep work and new catalogue qualification stay open.
+
 ### B08-ChamferDistanceEdit
 
 Status is checking. [Task 365394000](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365394000) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
