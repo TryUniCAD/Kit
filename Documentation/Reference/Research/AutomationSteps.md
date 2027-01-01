@@ -2243,5 +2243,5 @@ Delivery is [PR #1008](https://github.com/TryUniCAD/Kit/pull/1008), based on mai
 Native In Progress, Stephen316, the recorded Codex session and OpenAI were read back.
 At `063f53142d`, the resolved-history regression passed through the real ledger and selection CLI.
 Newest sample state suppresses older unresolved history and retains resolved receipt provenance.
-Main advanced to `9bf5c1dbb7`; history integration awaits explicit approval under repository Git instructions.
+The user approved merging main `9bf5c1dbb7` into this working branch; planning conflicts were resolved from both source inputs and regenerated.
 Current-head CI and reassessment remain pending. The PR itself has no merge authorization.
