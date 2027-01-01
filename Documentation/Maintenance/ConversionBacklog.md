@@ -130,7 +130,7 @@ This task does not change the supported format boundary or close B14 release qua
 ### B08-GeneratedShellSolid
 
 Status is active. [Task 365475496](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365475496) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-shell-solid-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#997](https://github.com/TryUniCAD/Kit/pull/997) at `55c12beb9ecae80ccc8a88c30551894eea53cb5b`.
+Branch `codex/sw-shell-solid-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#997](https://github.com/TryUniCAD/Kit/pull/997) at `1f522880d25e725482a2b423b0ae08b759a4c5fe`.
 Compare every generated stream. Keep the two driving dimensions, selected end cap and final body identity. Derive and check the eleven faces, area, volume and centroid. Require JSON replay, archive and measurement refusals, review, CI and merge group execution.
 Reuse the single opening rim from [#262](https://github.com/TryUniCAD/Kit/pull/262) with the shared constructor from [#975](https://github.com/TryUniCAD/Kit/pull/975). Keep the original cancelled delivery, source controls, separate [#252](https://github.com/TryUniCAD/Kit/pull/252) writer, [#255](https://github.com/TryUniCAD/Kit/pull/255) saved reader and [#257](https://github.com/TryUniCAD/Kit/pull/257) rollback independent.
 No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
