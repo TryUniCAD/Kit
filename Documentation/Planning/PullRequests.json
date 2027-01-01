@@ -6324,13 +6324,13 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/986",
       "author": "fyoz",
       "headBranch": "codex/sw-nested-mates-01a2d14d",
-      "headSha": "b64f46396e252d60e81455089038983c941ee46f",
+      "headSha": "692777a227cd3c005eb02de851ce3a03dfaf178c",
       "baseBranch": "main",
       "baseSha": "a0d498d74144f7be0dcb7dd6a00b7312aeedd184",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T15:17:51Z"
+      "updatedAt": "2027-01-01T19:29:19Z"
     },
     {
       "number": 987,
@@ -6506,16 +6506,16 @@
       "url": "https://github.com/TryUniCAD/Kit/pull/999",
       "author": "fyoz",
       "headBranch": "codex/sw-part-edit-geometry-01a2d14d",
-      "headSha": "cf9821aee65eb567b1ec5133921549d4406c475a",
+      "headSha": "6648f1ddfedf77b290bca1b0716d854add0897bb",
       "baseBranch": "codex/sw-shell-solid-01a2d14d",
       "baseSha": "3b775e2336a3a42465dc6ed4d82700fdd3436b22",
       "state": "open",
       "isDraft": false,
       "observedOn": "2027-01-01",
-      "updatedAt": "2027-01-01T19:28:11Z"
+      "updatedAt": "2027-01-01T19:28:51Z"
     }
   ],
-  "ObservedAt": "2027-01-01T19:28:38Z",
+  "ObservedAt": "2027-01-01T19:30:26Z",
   "CurrentOpenNumbers": [
     121, 200, 225, 232, 236, 237, 238, 239, 240, 242, 243, 244, 245, 246, 247,
     248, 249, 250, 252, 254, 255, 256, 257, 258, 259, 261, 589, 590, 591, 592,

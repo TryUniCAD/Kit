@@ -237,6 +237,16 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:assembly:component-instance",
+      "TaskId": "B08-AssemblyOccurrencePaths",
+      "Boundary": "Preserve occurrence ID chains in the flattened SDK instance and mate owner records across repeated display labels only.",
+      "Stages": {
+        "semantics": {
+          "Status": "active"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:assembly:subassembly",
       "TaskId": "B08-NestedMateLinks",
       "Boundary": "Nested mate source ownership, read only.",

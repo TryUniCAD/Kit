@@ -162,6 +162,14 @@ Nested assembly switching, mates, writing, broader B07 semantics and native
 acceptance remain separate.
 [Assembly configuration links](../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md)
 
+### B08-AssemblyOccurrencePaths
+
+Status is active. [Task 365496770](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365496770) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
+Branch `codex/sw-assembly-occurrence-paths-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#986](https://github.com/TryUniCAD/Kit/pull/986) at `0d7e7520fd8395e7902cdadd890b08da3f19b47f`.
+Preserve exact occurrence IDs along each expanded branch and each mate owner path despite alias collisions. Require strict SDK and JSON evidence, review, CI and a shared candidate.
+Use generated component paths for display only. Do not change the mate string resolver or the separate work on [#236](https://github.com/TryUniCAD/Kit/pull/236), [#242](https://github.com/TryUniCAD/Kit/pull/242) and [#261](https://github.com/TryUniCAD/Kit/pull/261).
+No native session reserved. Prior native measurements apply only to their exact outputs. No change to ownership or qualification of catalogue families.
+
 ### B08-NestedMateLinks
 
 Status is checking. [Task 365278993](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365278993) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on OpenAI, branch `codex/sw-nested-mates-01a2d14d`.
