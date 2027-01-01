@@ -165,7 +165,7 @@ acceptance remain separate.
 ### B08-PlanningInputs
 
 Status is active. [Task 365623636](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365623636) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d, OpenAI.
-Branch `codex/sw-planning-inputs-01a2d14d`. Delivery PR pending. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) and [#1001](https://github.com/TryUniCAD/Kit/pull/1001).
+Branch `codex/sw-planning-inputs-01a2d14d`. Delivery PR pending. [Planning input evidence](../Changes/Planning/InterchangePlanningInputs.md#evidence) at `73b069d58828a4712283dacd2a089ac62748e7e2` retained 130 tasks, 124 links and all 5,463 board items. Shared candidate execution is pending. Work on 2027-01-01 builds on [#1000](https://github.com/TryUniCAD/Kit/pull/1000) and [#1001](https://github.com/TryUniCAD/Kit/pull/1001).
 Split the ordered planning records into tracked inputs. Retain every task, link, schedule, status and evidence field, validate the combined graph, protect schedule exports and pass the existing reconstruction and queue checks.
 Keep the [combined review limits](../Gotchas/Ci/Testing/PlanningReviewCombinedInputs.md) for all subsequent SOLIDWORKS work. No CAD resource requested or catalogue status changed.
 
