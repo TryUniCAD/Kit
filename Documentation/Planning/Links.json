@@ -1,15 +1,37 @@
 {
   "SchemaVersion": 1,
   "ObservedOn": "2027-01-01",
-  "MainRevision": "9bf5c1dbb704f0d1277fe64cf373f8c86999154a",
+  "MainRevision": "34ee9fc80b237a0bf35d7e9902976deee84c1e30",
   "ScopeLinks": [
+    {
+      "ScopeId": "sw:family:assemblyrefs:external-reference",
+      "TaskId": "B08-NestedMateSources",
+      "Boundary": "Bind nested mate source bytes to the linked child revision and report failed sibling imports.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:subassembly",
+      "TaskId": "B08-NestedMateSources",
+      "Boundary": "Isolate nested mate source failures without changing the #236 assembly writer or selecting alternate roots.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
     {
       "ScopeId": "sw:family:assembly:component-instance",
       "TaskId": "B08-AssemblyOccurrencePaths",
       "Boundary": "Preserve occurrence ID chains in the flattened SDK instance and mate owner records across repeated display labels only.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53199706246",
+          "Revision": "9bf5c1dbb704f0d1277fe64cf373f8c86999154a"
         }
       }
     },
@@ -1541,6 +1563,12 @@
   ],
   "Schedules": [
     {
+      "TaskId": "B08-NestedMateSources",
+      "Start": "2027-01-01",
+      "Finish": "2027-01-01",
+      "Basis": "Requested interchange, one day to preserve nested source revisions and isolate assembly import failures."
+    },
+    {
       "TaskId": "B08-AssemblyOccurrencePaths",
       "Start": "2027-01-01",
       "Finish": "2027-01-01",
@@ -1620,9 +1648,27 @@
       "AcceptedRevision": "e862a22a00e3ad46b13ddb8ce0d442c33937195e"
     },
     {
+      "Id": "B08-NestedMateSources",
+      "Name": "Keep linked SOLIDWORKS assemblies and their nested mates on the same source revision",
+      "Status": "checking",
+      "Owner": "fyoz",
+      "Agent": "Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d",
+      "Runner": "OpenAI",
+      "ParentTask": "B08",
+      "Dependencies": ["B08-AssemblyOccurrencePaths", "B08-NestedMateLinks"],
+      "Source": "Documentation/Maintenance/ConversionBacklog.md#b08-nestedmatesources",
+      "Exit": "Use the linked child bytes for mate extraction and isolate missing, unreadable or mismatched nested sources on partial SDK reads. Cover linked and deferred modes, JSON, review, CI and a shared candidate.",
+      "Area": "SOLIDWORKS",
+      "Branch": "codex/sw-nested-mate-sources-01a2d14d",
+      "ProjectItem": 365503282,
+      "SourceDependencies": "#1000 9a75bfbb398b4c5f584face2602143a03ea66e98 contains #986 and #984. Preserve the active root and source identity, without introducing configuration switching or any assembly writing. Keep #236, #242 and #261 separate.",
+      "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/1001",
+      "Evidence": "Documentation/Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md#evidence"
+    },
+    {
       "Id": "B08-AssemblyOccurrencePaths",
       "Name": "Preserve expanded SOLIDWORKS occurrence and mate owner paths by native ID",
-      "Status": "checking",
+      "Status": "complete",
       "Owner": "fyoz",
       "Agent": "Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d",
       "Runner": "OpenAI",
@@ -1635,7 +1681,10 @@
       "ProjectItem": 365496770,
       "SourceDependencies": "#986 0d7e7520fd8395e7902cdadd890b08da3f19b47f includes #984 and #404. Read the ordered native occurrence tree without reparsing its display labels. No changes to the separate #236, #242 or #261 deliveries.",
       "DeliveryPR": "https://github.com/TryUniCAD/Kit/pull/1000",
-      "Evidence": "Documentation/Changes/Solidworks/Inspection/Assemblies/SolidworksExpandedPaths.md#evidence"
+      "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53199706246",
+      "TestedRevision": "9bf5c1dbb704f0d1277fe64cf373f8c86999154a",
+      "AcceptedRevision": "9bf5c1dbb704f0d1277fe64cf373f8c86999154a",
+      "ReviewedHead": "93a0696e43d050fcffe705fe5e4c168db8a16376"
     },
     {
       "Id": "B08-NestedMateLinks",

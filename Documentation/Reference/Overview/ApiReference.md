@@ -69,6 +69,11 @@ Use the [expanded instance paths](../../Changes/Solidworks/Inspection/Assemblies
 in `flattened_occurrences` and `flattened_mate_occurrences` to distinguish
 placements when component names overlap numbered display labels.
 
+The [nested mate reader](../../Changes/Solidworks/Inspection/Assemblies/NestedMateSources.md)
+uses the linked assembly revision. An explicit configuration must match the
+saved root. On partial reads, inspect `sldasm.nested_mates_missing` and
+`sldasm.nested_mates_unmapped` before using the parent mate list.
+
 ## Options by operation
 
 | Operation            | Accepted keyword options                                                                  |

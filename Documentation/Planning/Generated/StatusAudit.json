@@ -231,7 +231,6 @@
     997,
     998,
     999,
-    1000,
     1001,
     1002,
     1003,
@@ -243,12 +242,34 @@
   ],
   "ExplicitActiveScopeLinks": [
     {
+      "ScopeId": "sw:family:assemblyrefs:external-reference",
+      "TaskId": "B08-NestedMateSources",
+      "Boundary": "Bind nested mate source bytes to the linked child revision and report failed sibling imports.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
+      "ScopeId": "sw:family:assembly:subassembly",
+      "TaskId": "B08-NestedMateSources",
+      "Boundary": "Isolate nested mate source failures without changing the #236 assembly writer or selecting alternate roots.",
+      "Stages": {
+        "semantics": {
+          "Status": "checking"
+        }
+      }
+    },
+    {
       "ScopeId": "sw:family:assembly:component-instance",
       "TaskId": "B08-AssemblyOccurrencePaths",
       "Boundary": "Preserve occurrence ID chains in the flattened SDK instance and mate owner records across repeated display labels only.",
       "Stages": {
         "semantics": {
-          "Status": "checking"
+          "Status": "unverified",
+          "Evidence": "https://github.com/TryUniCAD/Kit/actions/runs/53199706246",
+          "Revision": "9bf5c1dbb704f0d1277fe64cf373f8c86999154a"
         }
       }
     },

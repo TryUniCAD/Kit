@@ -2259,3 +2259,6 @@ At `3c0e91bdc3`, six partial-applicability process controls passed using multi-a
 Unknown diagnostics survive mixed observations and unlabeled unresolved entries; omitted native options remain unknown despite recorded recipe and campaign mode.
 Known diagnostic and option mismatches remain excluded. Selection explanations identify the missing requested option.
 Repeated requests preserve controller jobs and native capture attempts. Five contradictory-read and six unreadable-cohort controls also remained green.
+Main advanced again to `34ee9fc80b` and conflicted in planning inputs and generated views.
+The existing branch-integration approval was used to retain main's scope changes and this task's claim, then regenerate the combined views.
+The prior CI aggregate failure reported an unavailable verified merge revision during this conflict; no CI gate was relaxed.
