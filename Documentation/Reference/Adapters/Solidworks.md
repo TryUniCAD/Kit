@@ -275,6 +275,11 @@ The reader combines available feature, geometry, and assembly information.
 Source metadata and diagnostics qualify the decoded result.
 The cached body geometry and feature history provide different evidence.
 
+For assembly inspection, follow each part definition's `document_id` into
+`assembly.documents`. A source file may supply several [configuration
+views](../../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md).
+Check `source_resolved` and diagnostics before using a partial result.
+
 For the proved terminal rectangular boss profile, the neutral extrusion uses
 `Create` when the saved feature produces the first body. Kit retains the stored
 operation code in the native feature attributes.

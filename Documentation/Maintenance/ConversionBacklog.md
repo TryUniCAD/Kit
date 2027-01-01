@@ -144,6 +144,21 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-AssemblyConfigLinks
+
+Status is active. [Task 365252763](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365252763)
+belongs to `fyoz` with OpenAI Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on
+`codex/sw-assembly-config-01a2d14d`. Delivery is pending in a separate PR.
+The January 1 window covers selecting each referenced part configuration
+when assembly definitions share a source. It depends on the SDK part
+configuration reader, [#404](https://github.com/TryUniCAD/Kit/pull/404)
+and [#943](https://github.com/TryUniCAD/Kit/pull/943). Exit requires SDK
+reads, selection failures isolated by configuration, neutral JSON replay,
+review, CI and merge-group evidence. No native session is reserved.
+Nested assembly switching, mates, writing, broader B07 semantics and native
+acceptance remain separate.
+[Assembly configuration links](../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md)
+
 ### B08-SW-ASSEMBLY-TESSELLATION
 
 The reader verification swarm owns the SOLIDWORKS assembly inspection repair
