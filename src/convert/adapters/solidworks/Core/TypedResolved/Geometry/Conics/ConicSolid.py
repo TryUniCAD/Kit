@@ -57,7 +57,7 @@ def CircleBody(
 
 # only a proven analytic profile can supply the solid and physical measures of its owning extrusion
 def BuildConic(Design: CadDocument) -> tuple[BrepModel, TopologyCounts, SpaceVector]:
-    (Body,) = Design.bodies
+    (BodyValue,) = Design.bodies
     (Profile,) = Design.sketches
     (Curve,) = Profile.entities
     (Feature,) = Design.feature_timeline
@@ -69,10 +69,10 @@ def BuildConic(Design: CadDocument) -> tuple[BrepModel, TopologyCounts, SpaceVec
     if type(Geometry) is CircleGeometry:
         Lower, Upper = (-Depth, 0.0) if Definition.reversed else (0.0, Depth)
         return CircleBody(
-            Body.id, Design.support_planes[0].transform, Geometry, Lower, Upper
+            BodyValue.id, Design.support_planes[0].transform, Geometry, Lower, Upper
         )
     if type(Geometry) is EllipseGeometry and not Definition.reversed:
-        Model = BuildEllipShell(Geometry, Depth, Body.id)
+        Model = BuildEllipShell(Geometry, Depth, BodyValue.id)
         Centre = SpaceVector(Geometry.center.x, Geometry.center.y, Depth / 2)
         return Model, EllipMeasures(Geometry, Depth, Model), Centre
     raise ValueError("Unsupported generated conic profile")
@@ -83,9 +83,9 @@ def ConicSolid(
     Document: CadDocument, Archive: SldprtArchive, Strict: bool
 ) -> CadDocument:
     try:
-        (Body,) = Document.bodies
+        (BodyValue,) = Document.bodies
         Model, Summary, Centre = BuildConic(ProveConic(Document, Archive))
-        if Model.validate(frozenset((Body.id,))):
+        if Model.validate(frozenset((BodyValue.id,))):
             raise ValueError("Invalid generated conic body")
     except (IndexError, KeyError, ArithmeticError, TypeError, ValueError) as ErrorInfo:
         if Strict:
@@ -95,9 +95,9 @@ def ConicSolid(
         return Document
     Attributes = FreezeMapping(
         {
-            **Body.attributes,
+            **BodyValue.attributes,
             "solidworks.body_centroid_mm": (Centre.x, Centre.y, Centre.z),
         }
     )
-    Bound = ReplaceValue(Body, topology=Summary, attributes=Attributes)
+    Bound = ReplaceValue(BodyValue, topology=Summary, attributes=Attributes)
     return ReplaceValue(Document, bodies=(Bound,), brep=Model)

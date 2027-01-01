@@ -220,7 +220,6 @@
     976,
     980,
     981,
-    982,
     983,
     984,
     985,
@@ -230,7 +229,8 @@
     989,
     990,
     991,
-    992
+    992,
+    993
   ],
   "ExplicitActiveScopeLinks": [
     {
@@ -239,7 +239,7 @@
       "Boundary": "Strict solid projection after complete stream comparison of a generated circle blind boss.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },
@@ -249,7 +249,7 @@
       "Boundary": "Strict solid projection after complete stream comparison of a generated ellipse blind boss.",
       "Stages": {
         "semantics": {
-          "Status": "active"
+          "Status": "checking"
         }
       }
     },

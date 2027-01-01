@@ -85,9 +85,9 @@ def TestEllipSolid(Index: int) -> None:
     assert len(Model.pcurves) == len(Model.coedges) == 6
     assert all(Usage.pcurve_id for Usage in Model.coedges)
     assert sum(isinstance(Value, NurbsSurface) for Value in Model.surfaces) == 1
-    Rims = tuple(Curve for Curve in Model.curves if isinstance(Curve, NurbsCurve))
-    assert len(Rims) == 2
-    for Curve in Rims:
+    RimCurves = tuple(Curve for Curve in Model.curves if isinstance(Curve, NurbsCurve))
+    assert len(RimCurves) == 2
+    for Curve in RimCurves:
         assert Curve.degree == 2 and len(Curve.control_points) == 9
         assert Curve.weights[1::2] == Approx((0.5**0.5,) * 4)
         Start = Curve.control_points[0]
