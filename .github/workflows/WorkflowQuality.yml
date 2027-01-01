@@ -94,6 +94,7 @@ jobs:
           sparse-checkout: |
             src
             Cli
+            Documentation/Reference/Operations
             .github/scripts
             tools
             tests
@@ -125,7 +126,7 @@ jobs:
         if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
         run: uv sync --frozen --no-default-groups --extra dev --group codec-promotion --python 3.14
 
-      - name: Exercise serialization and conversion refusal contracts
+      - name: Exercise format discovery, serialization and conversion refusal contracts
         id: tests
         if: steps.phase.outputs.phase == 'legacy' || steps.phase.outputs.phase == 'pull_request'
         run: |
@@ -136,6 +137,8 @@ jobs:
             --report-log="${RUNNER_TEMP}/ConversionContracts/Report.jsonl" \
             tests/Interchange/Document/DocumentTests.py \
             tests/Interchange/Compatibility/PythonCompatibilityTests.py \
+            tests/Convert/Commands/Discovery/FormatInventoryTests.py \
+            tests/Convert/Commands/Discovery/SupportMatrixTests.py \
             tests/Convert/Api/Fusion/SourceAttributes/SourceAttrTests.py \
             tests/Convert/Api/Fusion/SourceAttributes/SourceWireTests.py \
             tests/Convert/Integration/Fusion/RimFillet/Public/RimReadTests.py \
@@ -167,6 +170,7 @@ jobs:
             Cli
             tools
             .github/scripts
+            modules/PolicySentry
       - *ReadPhase
 
       - name: Set up uv
@@ -198,6 +202,7 @@ jobs:
             src
             Cli
             .github/scripts
+            modules/PolicySentry
       - *ReadPhase
 
       - name: Set up uv
@@ -721,6 +726,7 @@ jobs:
             src
             Cli
             .github
+            modules/PolicySentry
 
       - *ReadPhase
 

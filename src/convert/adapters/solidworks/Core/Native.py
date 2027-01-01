@@ -41,7 +41,7 @@ from convert.adapters.solidworks.Core.Dimensions.TailLength import TailLength
 from convert.adapters.solidworks.Core.Dimensions.PatternPairs import PatternPairs
 from convert.adapters.solidworks.Core.Dimensions.ReadPairLength import ReadPairLength
 from convert.adapters.solidworks.Core.Dimensions.ReadSketchLen import ReadSketchLen
-from convert.adapters.solidworks.Core.Dimensions.FaceRim import BindRim
+from convert.adapters.solidworks.Core.Dimensions.FaceRim import BindRim, IsFaceRim
 from convert.adapters.solidworks.Core.NativeScalar import NativeScalar as NativeScalar
 from convert.adapters.solidworks.Core.NativeDimension import (
     NativeDimension as NativeDimension,
@@ -65,7 +65,10 @@ from convert.adapters.solidworks.Core.Dimensions.CircleDriver import (
     CircleDriver,
     CircleTable,
 )
-from convert.adapters.solidworks.Core.OriginPoints import KOriginHandle, OriginPoints
+from convert.adapters.solidworks.Core.OriginPoints import (
+    KOriginHandle,
+    OriginPoints,
+)
 from convert.adapters.solidworks.Core.PolylineTable import IsPolyline
 from convert.adapters.solidworks.Core.Dimensions.InlineAxis import InlineAxis
 from convert.adapters.solidworks.Core.AxisSketchId import AxisSketchId
@@ -80,10 +83,6 @@ from convert.adapters.solidworks.Core.Inch.PairedInchDiameter import PairedInchD
 from convert.adapters.solidworks.Core.Dimensions.RoundedDiameter import RoundedDiameter
 from convert.adapters.solidworks.Core.Dimensions.Rounded.RoundedAngle import (
     RoundedAngle,
-)
-from convert.adapters.solidworks.Core.Dimensions.Rounded.RoundedCell import (
-    CellValues,
-    RoundedCell,
 )
 from convert.adapters.solidworks.Core.Dimensions.Rounded.RoundedSketch import (
     RoundedSketch,
@@ -387,8 +386,8 @@ def ApplySketchMut(StateData: DecodeState, Feature: NativeFeature) -> None:
         StateData.UnframedPlaneIds,
         BadRefs=BadRefs,
     )
-    if DatumSupport is not None:
-        Support, SupportSource, UnframedSupport = DatumSupport, KRefSupportSource, None
+    if DatumSupport is not None and DatumSupport != Support:
+        Support, SupportSource = DatumSupport, KUnresolvedSupportSource
     StateData.LatestSketch = DecodeSketch(
         StateData.Resolved,
         Feature,
@@ -1595,6 +1594,38 @@ def BindFaceDims(
     )
 
 
+# rim diameters need ownership evidence before generic scalar binding
+def BindMeasures(
+    Feature: XmlFeature,
+    Record: NativeName | None,
+    Resolved: bytes,
+    EndsValue: Mapping[int, int],
+    Owned: tuple[NativeScalar, ...],
+    NamedScalars: Mapping[str, tuple[NativeScalar, ...]],
+    Display: LinearDisplay | None,
+) -> tuple[NativeDimension, ...]:
+    Measures = tuple(Semantic(Feature.kind, tuple(Feature.dimensions)))
+    RimMarkers = (
+        ParseMarkers(Resolved, Record.offset, EndsValue[Record.offset])
+        if Feature.kind == "Sketch"
+        and Record
+        and Display
+        and Display.UnitName == "mm"
+        and any(Measure.kind == "diameter" for Measure in Measures)
+        else ()
+    )
+    FaceRim = bool(RimMarkers) and IsFaceRim(RimMarkers, RimMarkers[-1])
+    BoundMeasures: list[NativeDimension] = []
+    for ItemValue in Measures:
+        if FaceRim and ItemValue.kind == "diameter":
+            BoundMeasures.append(ItemValue)
+        else:
+            BoundMeasures.append(
+                BindDimension(ItemValue, Owned, Display, NamedScalars, Feature.kind)
+            )
+    return tuple(BoundMeasures)
+
+
 # native feature construction owns scalar binding and stream span recovery
 def BuildNativeList(
     XmlFeatures: list[XmlFeature],
@@ -1643,17 +1674,8 @@ def BuildNativeList(
             NameValue = f"{Feature.kind or Feature.xml_tag} {Feature.object_id}"
         Owned = ScalarOwner.get(Feature.object_id, ())
         NamedScalars = InchByOwner.get(Feature.object_id, {})
-        Cells = (
-            CellValues(Resolved, Record.offset, EndsValue[Record.offset])
-            if Record is not None
-            else ()
-        )
-        Dimensions = tuple(
-            (
-                RoundedCell(Bound, Cells, Display) or Bound
-                for ItemValue in Semantic(Feature.kind, tuple(Feature.dimensions))
-                for Bound in (BindDimension(ItemValue, Owned, Display, NamedScalars),)
-            )
+        Dimensions = BindMeasures(
+            Feature, Record, Resolved, EndsValue, Owned, NamedScalars, Display
         )
         Dimensions = BindSketchDims(
             Feature,
@@ -2001,7 +2023,9 @@ def RebindDimsMut(
         Rebound = tuple(
             (
                 (
-                    BindDimension(Dimension, ChildScalars, Display, NamedScalars)
+                    BindDimension(
+                        Dimension, ChildScalars, Display, NamedScalars, Feature.kind
+                    )
                     if Dimension.native_offset is None
                     else Dimension
                 )
@@ -2639,6 +2663,7 @@ def BindDimension(
     Scalars: tuple[NativeScalar, ...],
     Display: LinearDisplay | None = None,
     NamedScalars: Mapping[str, tuple[NativeScalar, ...]] | None = None,
+    FeatureKind: str = "",
 ) -> NativeDimension:
     if (
         Display is not None
@@ -2650,11 +2675,11 @@ def BindDimension(
             NamedScalars if NamedScalars is not None else IndexInch(Scalars),
             Display.Decimals,
         )
-    Rounded = (
-        RoundedDiameter(Dimension, Scalars, Display)
-        or RoundedSketch(Dimension, Scalars, Display)
-        or RoundedAngle(Dimension, Scalars)
-    )
+    Rounded = RoundedDiameter(Dimension, Scalars, Display)
+    if Rounded is None and not (FeatureKind == "Sketch" and Dimension.kind == "length"):
+        Rounded = RoundedSketch(Dimension, Scalars, Display)
+    if Rounded is None and FeatureKind != "CirPattern":
+        Rounded = RoundedAngle(Dimension, Scalars)
     if Rounded is not None:
         return Rounded
     Value = Dimension.value_mm
@@ -3446,6 +3471,25 @@ def ComponentPlane(DataValue: bytes, Start: int, EndValue: int) -> list[int]:
     return list(dict.fromkeys(Sources))
 
 
+# only points referenced by a saved rectangle edge are its construction aliases
+def CornerAliases(
+    Markers: Sequence[NativeMarker], Profiles: Sequence[NativeProfile]
+) -> list[tuple[NativeMarker, bool]]:
+    Edges = {
+        Offset
+        for Profile in Profiles
+        if Profile.kind == "rectangle" and Profile.HeaderOffset is not None
+        for Offset in Profile.marker_offsets
+    }
+    Corners = {
+        Handle
+        for Marker in Markers
+        if Marker.offset in Edges
+        for Handle in Marker.endpoint_indices or ()
+    }
+    return [(Marker, Index in Corners) for Index, Marker in enumerate(Markers)]
+
+
 # this definition exists because focused behavior needs one stable owner
 def DecodeSketch(
     DataValue: bytes,
@@ -3467,7 +3511,7 @@ def DecodeSketch(
     ProfileValues, ProfileMarkers, Dimensions = DecodeProfiles(
         Markers, Feature.dimensions
     )
-    if not ProfileValues:
+    if not ProfileValues and not (Markers and IsFaceRim(tuple(Markers), Markers[-1])):
         Diameter = CountedArc(
             DataValue, Start, EndValue, Markers, Dimensions, OwnedScalars, Units
         )
@@ -3525,6 +3569,11 @@ def DecodeSketch(
                 ),
                 construction=Marker.construction
                 or (
+                    Marker.semantic == "point"
+                    and Marker.offset not in ProfileMarkers
+                    and CornerAlias
+                )
+                or (
                     Marker.semantic != "native"
                     and len(Marker.data) > 37
                     and bool(Marker.data[37] & 8)
@@ -3553,7 +3602,7 @@ def DecodeSketch(
                     Proxies.get(Marker.offset) if Marker.offset not in Owners else None
                 ),
             )
-            for Marker in Markers
+            for Marker, CornerAlias in CornerAliases(Markers, ProfileValues)
         )
     )
     Circles = CircleTable(DataValue, NormalizedMarkers, Start)
@@ -4154,7 +4203,8 @@ def AppendRectsMut(
             (Rectangle[2], Rectangle[3]),
         }
         if any(
-            Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
+            (not SpanValue or Marker.offset in SpanValue)
+            and Marker.data[86:102] == b"\xfe\xff\xff\xff" * 4
             and Marker.endpoint_indices is not None
             and all(
                 0 <= Point < len(Markers) and Markers[Point].coordinates_mm in Corners
@@ -5755,7 +5805,7 @@ def ProxyFrame(
     Resolved: bytes, Marker: NativeMarker
 ) -> tuple[int, bool, int, int, str, str] | None:
     MarkerData = Marker.data
-    Label = MarkerData.find(bytes.fromhex("fffeff"), 37)
+    Label = MarkerData.find(SerializedStringMarker, 37)
     if Label not in (212, 236, 244) or MarkerData[Label - 10 : Label] != bytes(10):
         return None
     ClassTags: tuple[int, int, int, int] = Struct.unpack_from("<4H", MarkerData, 35)

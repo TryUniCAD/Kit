@@ -46,7 +46,13 @@ def without_token(record):
     return {key: value for key, value in record.items() if key != "lease_token"}
 
 
+class StaleReply:
+    def __init__(self, reason):
+        self.reason = reason
+
+
 class A03Adapter:
+    IndependentLeaseVersion = 1
     OutputArtifactsVersion = 1
     GroupClaimsVersion = 1
     RecoveryFenceVersion = 1
@@ -62,13 +68,16 @@ class A03Adapter:
         self.claim_helper = None
         self.last_claim_refusal = None
 
-    def Invoke(self, *items, stale=False):
+    def Invoke(self, *items, stale=False, timeout=CONTROLLER_TIMEOUT):
         ownership = ["--owner", self.owner] if self.owner is not None else []
-        result = subprocess.run(self.command + ownership + [str(item) for item in items], capture_output=True, text=True, encoding="utf-8", timeout=CONTROLLER_TIMEOUT, check=False)
+        result = subprocess.run(self.command + ownership + [str(item) for item in items], capture_output=True, text=True, encoding="utf-8", timeout=timeout, check=False)
+        if result.stderr:
+            sys.stderr.write(result.stderr)
+            sys.stderr.flush()
         if result.returncode == 5:
             raise StaleOwner("a03 rejected the replaced supervisor owner")
         if stale and result.returncode == 3:
-            return None
+            return StaleReply(result.stderr.strip()[-512:])
         if items[0] == "finish" and result.returncode == 4:
             raise InvalidOutput(result.stderr.strip()[-2048:])
         if result.returncode != 0:
@@ -157,8 +166,8 @@ class A03Adapter:
             registry.unlink(missing_ok=True)
         return [without_token(item) for item in read_group(path)] if response["count"] else None
 
-    def RenewGroup(self, path):
-        response = self.Invoke("heartbeat-group", "--lease", path)
+    def RenewGroup(self, path, *, timeout=CONTROLLER_TIMEOUT):
+        response = self.Invoke("heartbeat-group", "--lease", path, timeout=timeout)
         members = response.get("members")
         if not isinstance(members, list) or not 1 <= len(members) <= 20 or any(not isinstance(item, dict) or type(item.get("stale")) is not bool for item in members) or type(response.get("stale")) is not bool or response["stale"] != any(item["stale"] for item in members):
             raise ValueError("a03 returned an invalid group renewal response")
@@ -171,15 +180,15 @@ class A03Adapter:
             raise ValueError("a03 returned an invalid group finish response")
         return response
 
-    def RenewLease(self, path):
-        response = self.Invoke("heartbeat", "--lease", path, stale=True)
-        return {"stale": True} if response is None else {"stale": False, "lease_until": response["lease_until"], "deadline": response["deadline"]}
+    def RenewLease(self, path, *, timeout=CONTROLLER_TIMEOUT):
+        response = self.Invoke("heartbeat", "--lease", path, stale=True, timeout=timeout)
+        return {"stale": True, "controller_refusal": response.reason} if isinstance(response, StaleReply) else {"stale": False, "lease_until": response["lease_until"], "deadline": response["deadline"]}
 
     def FinishJob(self, path, outcome, result, reason):
         payload = read_record(result)
         declared = payload.get("result")
         output_args = ["--output-root", Path(result).parent / "work"] if isinstance(declared, dict) and "artifacts" in declared else []
-        return {"stale": self.Invoke("finish", "--lease", path, "--result", result, "--outcome", outcome, "--reason", reason, *output_args, stale=True) is None}
+        return {"stale": isinstance(self.Invoke("finish", "--lease", path, "--result", result, "--outcome", outcome, "--reason", reason, *output_args, stale=True), StaleReply)}
 
     def FetchInput(self, sha256, destination):
         if self.local_staging and self.owner is not None:

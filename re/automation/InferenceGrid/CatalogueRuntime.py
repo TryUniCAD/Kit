@@ -16,6 +16,7 @@ from Pilot.PilotFiles import WriteRecord
 from Records import bounded, digest, read_record
 from Sessions import write_private
 from Supervisor import bound_memory_reserve, lock
+from Planning.Status.Observe import observe_project
 
 
 # only one catalogue process may dispatch or update the same run
@@ -98,10 +99,14 @@ def PauseCatalogue(Directory, SourceRoot, Format):
 
         ReadAuthorRun(Directory, SourceRoot, Format)
         write_private(Directory / "CataloguePause.json", {"paused": True})
+        with observe_project(Directory, SourceRoot):
+            pass
         return {"status": "pausing", "directory": str(Directory)}
     _, Run = ReadRun(Directory, SourceRoot, Format)
     if Run["stage"] is not None:
         write_private(Directory / "CataloguePause.json", {"paused": True})
+        with observe_project(Directory, SourceRoot):
+            pass
     return {
         "status": "pausing" if Run["stage"] is not None else "no_workers",
         "directory": str(Directory),

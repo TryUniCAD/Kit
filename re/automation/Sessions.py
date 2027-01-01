@@ -6,10 +6,12 @@ import shutil
 import signal
 import sys
 import time
+from contextlib import nullcontext
 from pathlib import Path
 
 from CaptureTools.Catalogue.SolidWorks.SolidRecovery import ORACLE_BUSY, ORACLE_BUSY_REASON, RPC_LOST, SHUTDOWN_TIMEOUT
 from LogCapture import LogCapture
+from LeaseGuard import LeaseGuard
 from LinuxOomProof import verified_oom
 from OutputManifest import InvalidOutput
 from Processes import KILL_SIGNAL, finish_process, process_start, signal_group, start_process, stderr_tail
@@ -51,6 +53,8 @@ class Session:
         self.pid = None
         self.started = time.time()
         self.deadline = claim["deadline"]
+        self.lease_until = claim.get("lease_until")
+        self.lease_guard = None
         self.stop_at = self.deadline - min(supervisor.grace + 2, self.spec["timeout_seconds"] / 2)
         self.renew_every = self.spec["lease_seconds"] / 3
         self.next_renew = self.started + self.renew_every
@@ -126,7 +130,11 @@ class Session:
                 raise OSError("invalid or stale lease response before runner release")
             if any(not isinstance(item, dict) or type(item.get("stale")) is not bool or item["stale"] or any(type(item.get(key)) not in (int, float) or not math.isfinite(item[key]) or item[key] <= now for key in ("deadline", "lease_until")) for item in members) or now >= self.stop_at:
                 raise OSError("lease or execution deadline expired before runner release")
+            self.lease_until = min(item["lease_until"] for item in members)
             self.next_renew = now + self.renew_every
+            if getattr(self.supervisor.adapter, "IndependentLeaseVersion", None) == 1:
+                self.lease_guard = LeaseGuard(self)
+                self.lease_guard.start()
             if release is not None:
                 if os.write(release, b"x") != 1:
                     raise OSError("runner launch gate did not receive its release byte")
@@ -134,6 +142,8 @@ class Session:
                 self.process.resume()
         except BaseException:
             try:
+                if self.lease_guard is not None:
+                    self.lease_guard.cancel()
                 if release is not None:
                     os.close(release)
                     release = None
@@ -153,11 +163,12 @@ class Session:
                     capture.close_writer()
 
     def begin_stop(self, reason, now):
-        if self.stop_reason is not None:
-            return
-        self.stop_reason = reason
-        signal_group(self.pid, signal.SIGTERM)
-        self.kill_at = now + max(0.1, min(self.supervisor.grace, self.deadline - now - 1))
+        with self.lease_guard.lock if self.lease_guard is not None else nullcontext():
+            if self.stop_reason is not None:
+                return
+            self.kill_at = now + max(0.1, min(self.supervisor.grace, self.deadline - now - 1))
+            self.stop_reason = reason
+            signal_group(self.pid, signal.SIGTERM)
 
     def tend(self, now, paused):
         for capture in self.logs.values():
@@ -165,7 +176,7 @@ class Session:
         memory = self.supervisor.budget.groups.get(self.pid)
         if memory is not None:
             self.memory_peak = max(self.memory_peak, memory)
-        finished = finish_process(self.process)
+        finished = self.lease_guard.reap() if self.lease_guard is not None else finish_process(self.process)
         if finished is not None:
             return self.complete(finished)
         if self.stop_reason is not None:
@@ -190,6 +201,10 @@ class Session:
         return None
 
     def renew(self, now):
+        if self.lease_guard is not None:
+            return
+        renewal_started = time.time()
+        renewal_clock = time.monotonic()
         try:
             if hasattr(self, "members"):
                 lease = self.supervisor.adapter.RenewGroup(self.claim_path)
@@ -203,7 +218,18 @@ class Session:
             self.next_renew = now + min(1, self.renew_every)
         else:
             if lease["stale"]:
+                if not hasattr(self, "members"):
+                    self.supervisor.report("lease_renewal_refused", self, {
+                        "renew_started_at": renewal_started,
+                        "renew_finished_at": time.time(),
+                        "renew_seconds": time.monotonic() - renewal_clock,
+                        "previous_lease_until": self.lease_until,
+                        "execution_deadline": self.deadline,
+                        "controller_refusal": lease.get("controller_refusal"),
+                    })
                 self.begin_stop("stale_lease", now)
+            elif "lease_until" in lease:
+                self.lease_until = lease["lease_until"]
             self.next_renew = now + self.renew_every
 
     def exit_receipt(self, exit_info):

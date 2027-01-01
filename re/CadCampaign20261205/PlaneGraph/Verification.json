@@ -1,0 +1,353 @@
+[
+  {
+    "graph_model_sha256": "75cc0ab4110afeffd919528721b5b51f0052135ddddb723399212e9e4de554c0",
+    "graph_nodes": 340,
+    "graph_repeat_equal": true,
+    "name": "PlaneFirst",
+    "owner": {
+      "ACT_segment_id": 1,
+      "act_identifier": "0_300",
+      "body_chain": {
+        "actual_body_handle": 0,
+        "anchor_id": 306,
+        "body_uuid_sha256": "357a5b105f5511b4817b692ec4abeb45fb033863586a7bb7aa8606a3437c11ce",
+        "collection_id": 7,
+        "component_id": 3,
+        "fragment_id": 26,
+        "history": {
+          "body_record": 1,
+          "body_slot": 1,
+          "current_state": 6,
+          "kind": "JournalModel"
+        },
+        "history_part_sha256": "c33de05c4cf6797bfcdb4d3ee1f90ce1aa727a0d0e9b18cb63c9528a865f8aaf",
+        "serializer_id": 8
+      },
+      "feature_qualified": false,
+      "final_record_class": "RevGUIDACTDataMany",
+      "final_record_id": 8,
+      "record_owner_closed": true,
+      "retained_tail_bytes": 2,
+      "retained_tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "revision_role_value_hashes": {
+        "Appearance": "088ea2303ed7182415d21666e981f07024daca05f5dd08562d50c7c1a18dbfa5",
+        "Geometry": "2ae201cc966eeff95d0a3a04bcf4759d7bda8dffa546c7245175e11956d29bdf",
+        "PhysicalMaterial": "c45df4caab136e6069a5c8ae1769d3eb56d22927c19b6b905925c71cd1e892fe",
+        "Properties": "3ad2ad5b403a480b58b8c392c39b2f3f3384e6fdd35ba4a00ef96074847b2c45"
+      },
+      "table_entry_count": 3,
+      "table_id": 0,
+      "tail_semantic_owner_proven": false,
+      "target_class": "Body",
+      "target_object_id": 300,
+      "target_segment_id": 0
+    },
+    "owner_contradiction_refusals": [
+      {
+        "case": "foreign_revision_key",
+        "reason": "ACT table and revision record key disagree",
+        "refused": true
+      },
+      {
+        "case": "foreign_target_key",
+        "reason": "ACT target does not reciprocate actual identity",
+        "refused": true
+      },
+      {
+        "case": "foreign_body_uuid",
+        "reason": "body persistent identity/anchor differs",
+        "refused": true
+      }
+    ],
+    "owner_repeat_equal": true,
+    "segments": [
+      {
+        "bulk_bytes": 31809,
+        "bulk_identical": true,
+        "bulk_sha256": "b6c72f4294a8796609f3c6d05e1fef8e71154dec84d3195b78ce5cd6903fa378",
+        "bulk_slack_bytes": 0,
+        "bulk_slack_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "FusionDesignSegmentType",
+        "metadata_bytes": 23042,
+        "metadata_identical": true,
+        "metadata_sha256": "42b54fe24755bc1619a2bae05c42c294548554690a1bf4cc4efc451330b2c846",
+        "opaque_groups": 0,
+        "records": 329,
+        "redecoded_model_equal": true,
+        "segment_id": 0,
+        "typed_groups": 827
+      },
+      {
+        "bulk_bytes": 2892,
+        "bulk_identical": true,
+        "bulk_sha256": "80a9ef48c925a38e169284e3c2668285ca6b69d47d9492c1afc70c39ca233d08",
+        "bulk_slack_bytes": 2,
+        "bulk_slack_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "kind": "FusionACTSegmentType",
+        "metadata_bytes": 1801,
+        "metadata_identical": true,
+        "metadata_sha256": "d496442c2ff1c6a0fb9f36113f2bc2947d8acf2af177586f7d9ffef6cdc0cff1",
+        "opaque_groups": 0,
+        "records": 9,
+        "redecoded_model_equal": true,
+        "segment_id": 1,
+        "typed_groups": 23
+      },
+      {
+        "bulk_bytes": 5592,
+        "bulk_identical": true,
+        "bulk_sha256": "b31fb2b4140375385e4c2cc3bb80d671552ca03290e9d594a6aacbcc48286342",
+        "bulk_slack_bytes": 0,
+        "bulk_slack_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "FusionBrowserSegmentType",
+        "metadata_bytes": 5716,
+        "metadata_identical": true,
+        "metadata_sha256": "521256b8c18bc9246a6fe0b36ec8501160488e76b675d497a8aaeb381bc5b282",
+        "opaque_groups": 0,
+        "records": 35,
+        "redecoded_model_equal": true,
+        "segment_id": 2,
+        "typed_groups": 111
+      }
+    ],
+    "source_bytes": 45032,
+    "source_sha256": "0933e4de12d010d80b359fc6b78a9528be24abdac3098ee95fa4562e7b197b72",
+    "state_roundtrip_equal": true,
+    "state_sha256": "408ba23d360d0a80e888ff40eae33c853a20c5b03a4d0c3f50fb2bfdff313a43",
+    "whole_document_model_equal_on_repeat": true
+  },
+  {
+    "graph_model_sha256": "b261b8a814cfc90f04514155402ce2f6dcf1edf3689cb116285f04e9bf788ad9",
+    "graph_nodes": 340,
+    "graph_repeat_equal": true,
+    "name": "PlaneSecond",
+    "owner": {
+      "ACT_segment_id": 1,
+      "act_identifier": "0_300",
+      "body_chain": {
+        "actual_body_handle": 0,
+        "anchor_id": 306,
+        "body_uuid_sha256": "357a5b105f5511b4817b692ec4abeb45fb033863586a7bb7aa8606a3437c11ce",
+        "collection_id": 7,
+        "component_id": 3,
+        "fragment_id": 26,
+        "history": {
+          "body_record": 1,
+          "body_slot": 1,
+          "current_state": 6,
+          "kind": "JournalModel"
+        },
+        "history_part_sha256": "bdfbcff503d40b6eb080c3cffe37ea124a10cd5d7aa17943f0c086f19d4116aa",
+        "serializer_id": 8
+      },
+      "feature_qualified": false,
+      "final_record_class": "RevGUIDACTDataMany",
+      "final_record_id": 8,
+      "record_owner_closed": true,
+      "retained_tail_bytes": 2,
+      "retained_tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "revision_role_value_hashes": {
+        "Appearance": "088ea2303ed7182415d21666e981f07024daca05f5dd08562d50c7c1a18dbfa5",
+        "Geometry": "2ae201cc966eeff95d0a3a04bcf4759d7bda8dffa546c7245175e11956d29bdf",
+        "PhysicalMaterial": "c45df4caab136e6069a5c8ae1769d3eb56d22927c19b6b905925c71cd1e892fe",
+        "Properties": "3ad2ad5b403a480b58b8c392c39b2f3f3384e6fdd35ba4a00ef96074847b2c45"
+      },
+      "table_entry_count": 3,
+      "table_id": 0,
+      "tail_semantic_owner_proven": false,
+      "target_class": "Body",
+      "target_object_id": 300,
+      "target_segment_id": 0
+    },
+    "owner_contradiction_refusals": [
+      {
+        "case": "foreign_revision_key",
+        "reason": "ACT table and revision record key disagree",
+        "refused": true
+      },
+      {
+        "case": "foreign_target_key",
+        "reason": "ACT target does not reciprocate actual identity",
+        "refused": true
+      },
+      {
+        "case": "foreign_body_uuid",
+        "reason": "body persistent identity/anchor differs",
+        "refused": true
+      }
+    ],
+    "owner_repeat_equal": true,
+    "segments": [
+      {
+        "bulk_bytes": 31809,
+        "bulk_identical": true,
+        "bulk_sha256": "50188e06ac26c7b4cb27e3333ca13809c3d60f573316177d3d8d021728178637",
+        "bulk_slack_bytes": 0,
+        "bulk_slack_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "FusionDesignSegmentType",
+        "metadata_bytes": 23042,
+        "metadata_identical": true,
+        "metadata_sha256": "42b54fe24755bc1619a2bae05c42c294548554690a1bf4cc4efc451330b2c846",
+        "opaque_groups": 0,
+        "records": 329,
+        "redecoded_model_equal": true,
+        "segment_id": 0,
+        "typed_groups": 827
+      },
+      {
+        "bulk_bytes": 2892,
+        "bulk_identical": true,
+        "bulk_sha256": "80a9ef48c925a38e169284e3c2668285ca6b69d47d9492c1afc70c39ca233d08",
+        "bulk_slack_bytes": 2,
+        "bulk_slack_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "kind": "FusionACTSegmentType",
+        "metadata_bytes": 1801,
+        "metadata_identical": true,
+        "metadata_sha256": "d496442c2ff1c6a0fb9f36113f2bc2947d8acf2af177586f7d9ffef6cdc0cff1",
+        "opaque_groups": 0,
+        "records": 9,
+        "redecoded_model_equal": true,
+        "segment_id": 1,
+        "typed_groups": 23
+      },
+      {
+        "bulk_bytes": 5592,
+        "bulk_identical": true,
+        "bulk_sha256": "b31fb2b4140375385e4c2cc3bb80d671552ca03290e9d594a6aacbcc48286342",
+        "bulk_slack_bytes": 0,
+        "bulk_slack_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "FusionBrowserSegmentType",
+        "metadata_bytes": 5716,
+        "metadata_identical": true,
+        "metadata_sha256": "521256b8c18bc9246a6fe0b36ec8501160488e76b675d497a8aaeb381bc5b282",
+        "opaque_groups": 0,
+        "records": 35,
+        "redecoded_model_equal": true,
+        "segment_id": 2,
+        "typed_groups": 111
+      }
+    ],
+    "source_bytes": 44925,
+    "source_sha256": "73112eb2fd4b93571e49f8516a7d84cabf4dde502b11f9656922994dff184873",
+    "state_roundtrip_equal": true,
+    "state_sha256": "7fd34a051f72cac2ac0e01e12c223a5b7eb05fd5986114befcfbb3eeddc420be",
+    "whole_document_model_equal_on_repeat": true
+  },
+  {
+    "graph_model_sha256": "6996839ad9f63cb3741b3825908eb5a77d30cf3ab8776905470c12348922cf28",
+    "graph_nodes": 340,
+    "graph_repeat_equal": true,
+    "name": "PlaneReopened",
+    "owner": {
+      "ACT_segment_id": 1,
+      "act_identifier": "0_300",
+      "body_chain": {
+        "actual_body_handle": 0,
+        "anchor_id": 306,
+        "body_uuid_sha256": "357a5b105f5511b4817b692ec4abeb45fb033863586a7bb7aa8606a3437c11ce",
+        "collection_id": 7,
+        "component_id": 3,
+        "fragment_id": 26,
+        "history": {
+          "body_record": 1,
+          "body_slot": 1,
+          "current_state": 6,
+          "kind": "JournalModel"
+        },
+        "history_part_sha256": "712211b4bf1d704f49021a32fb366c32bd55626aeb1bd0d7abd976078b28b900",
+        "serializer_id": 8
+      },
+      "feature_qualified": false,
+      "final_record_class": "RevGUIDACTDataMany",
+      "final_record_id": 8,
+      "record_owner_closed": true,
+      "retained_tail_bytes": 2,
+      "retained_tail_sha256": "047ccb73bd5552a12c254b4c31a5f50e1333745b87560a9db9d3dab473a5d2e3",
+      "revision_role_value_hashes": {
+        "Appearance": "088ea2303ed7182415d21666e981f07024daca05f5dd08562d50c7c1a18dbfa5",
+        "Geometry": "2ae201cc966eeff95d0a3a04bcf4759d7bda8dffa546c7245175e11956d29bdf",
+        "PhysicalMaterial": "c45df4caab136e6069a5c8ae1769d3eb56d22927c19b6b905925c71cd1e892fe",
+        "Properties": "3ad2ad5b403a480b58b8c392c39b2f3f3384e6fdd35ba4a00ef96074847b2c45"
+      },
+      "table_entry_count": 3,
+      "table_id": 0,
+      "tail_semantic_owner_proven": false,
+      "target_class": "Body",
+      "target_object_id": 300,
+      "target_segment_id": 0
+    },
+    "owner_contradiction_refusals": [
+      {
+        "case": "foreign_revision_key",
+        "reason": "ACT table and revision record key disagree",
+        "refused": true
+      },
+      {
+        "case": "foreign_target_key",
+        "reason": "ACT target does not reciprocate actual identity",
+        "refused": true
+      },
+      {
+        "case": "foreign_body_uuid",
+        "reason": "body persistent identity/anchor differs",
+        "refused": true
+      }
+    ],
+    "owner_repeat_equal": true,
+    "segments": [
+      {
+        "bulk_bytes": 31809,
+        "bulk_identical": true,
+        "bulk_sha256": "89fc4b9ce47989b1ae62c4d524c851ddfb78fae71ecf52d49e4e196627a7df39",
+        "bulk_slack_bytes": 0,
+        "bulk_slack_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "FusionDesignSegmentType",
+        "metadata_bytes": 23042,
+        "metadata_identical": true,
+        "metadata_sha256": "bab0c926a6912e7ab895ed17bf5227045ab61f05c71167463d07f58f5fd95438",
+        "opaque_groups": 0,
+        "records": 329,
+        "redecoded_model_equal": true,
+        "segment_id": 0,
+        "typed_groups": 827
+      },
+      {
+        "bulk_bytes": 2892,
+        "bulk_identical": true,
+        "bulk_sha256": "08d37a16bb193bc79854fc5947f69fdb413afcb3d7ae0fa314dd653fee11e6bc",
+        "bulk_slack_bytes": 2,
+        "bulk_slack_sha256": "047ccb73bd5552a12c254b4c31a5f50e1333745b87560a9db9d3dab473a5d2e3",
+        "kind": "FusionACTSegmentType",
+        "metadata_bytes": 1801,
+        "metadata_identical": true,
+        "metadata_sha256": "b9f110ff2dbeb35bbf120ddc324ad54840a41f7fbe6f376c55b5c60988523b6a",
+        "opaque_groups": 0,
+        "records": 9,
+        "redecoded_model_equal": true,
+        "segment_id": 1,
+        "typed_groups": 23
+      },
+      {
+        "bulk_bytes": 5592,
+        "bulk_identical": true,
+        "bulk_sha256": "ddb80b482782f38ba1f026bd0bdb3de45c336106c158ec3bfe98c5bac3a36e50",
+        "bulk_slack_bytes": 0,
+        "bulk_slack_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "FusionBrowserSegmentType",
+        "metadata_bytes": 5716,
+        "metadata_identical": true,
+        "metadata_sha256": "f238fa1231be17257ad55fe8f099afae16713e6715959a3f2c6bdf38fccc76be",
+        "opaque_groups": 0,
+        "records": 35,
+        "redecoded_model_equal": true,
+        "segment_id": 2,
+        "typed_groups": 111
+      }
+    ],
+    "source_bytes": 45146,
+    "source_sha256": "e199835505e2c41273f430698bc1c7075d84178885833a381708698bf79f4e45",
+    "state_roundtrip_equal": true,
+    "state_sha256": "d21669e815984fa4b40f02aac6329ef6e758b9425aa689a91b2f9dc06e3c4503",
+    "whole_document_model_equal_on_repeat": true
+  }
+]
