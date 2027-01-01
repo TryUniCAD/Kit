@@ -144,6 +144,14 @@ This task does not change the supported format boundary or close B14 release qua
 
 ## Important gap boundaries
 
+### B08-NestedMateLinks
+
+Status is active. [Task 365278993](https://github.com/orgs/TryUniCAD/projects/1?pane=issue&itemId=365278993) belongs to fyoz, Codex 01a2d14d-3b53-71e1-959b-f62637d4a95d on OpenAI, branch `codex/sw-nested-mates-01a2d14d`.
+Delivery PR pending. Work on 2027-01-01 depends on [#404](https://github.com/TryUniCAD/Kit/pull/404) and the existing SDK assembly reader at `21dc9c50b83c8713c00c3e1d7131501294839edd`.
+Resolve duplicate [nested mate definition keys](../Changes/Solidworks/Inspection/Assemblies/NestedMateOwners.md) only with unambiguous owner and occurrence evidence. Preserve errors and partial diagnostics for unresolved components.
+Exit requires strict and partial SDK reads, JSON reconstruction, review, CI and candidate evidence.
+No native session is reserved. The writers in [#236](https://github.com/TryUniCAD/Kit/pull/236) and [#242](https://github.com/TryUniCAD/Kit/pull/242), rotated mate decoding in [#261](https://github.com/TryUniCAD/Kit/pull/261) and part configuration selection in [#984](https://github.com/TryUniCAD/Kit/pull/984) remain independent. Native acceptance stays open.
+
 ### B08-SW-ASSEMBLY-TESSELLATION
 
 The reader verification swarm owns the SOLIDWORKS assembly inspection repair

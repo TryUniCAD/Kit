@@ -117,6 +117,7 @@ from convert.adapters.solidworks.Assembly.Assembly import (
     decode_mate_list as DecodeMateList,
     decode_native_assembly as DecodeNativeAsm,
 )
+from convert.adapters.solidworks.Assembly.NestedOwners import NarrowOwners, OwnerKey
 from convert.adapters.solidworks.Config.OrdinaryMap import ReadOrdinaryMap
 from convert.adapters.solidworks.Config.RootLayout import KConfigGen
 from convert.adapters.solidworks.Container.Archive import ArchiveError, ContainerMo
@@ -1680,52 +1681,44 @@ def NativeKey(Definition: NativeAssemblyDefinition) -> tuple[str, str, str]:
     )
 
 
-# this definition exists because focused behavior needs one stable owner
+# nested mate sources can share part names even when they describe different components
 def NestedMap(
     RootValue: NativeAssembly, Nested: NativeAssembly, TargetRootId: int
 ) -> dict[int, int]:
-    Result = {Nested.root_definition_id: TargetRootId}
-    Targets: Defaultdict[tuple[str, str, str], list[NativeAsmDefinition]] = Defaultdict(
-        list
-    )
+    Targets: Defaultdict[tuple[str, str, str], set[int]] = Defaultdict(set)
     for Definition in RootValue.definitions:
-        Targets[NativeKey(Definition)].append(Definition)
-    for Definition in Nested.definitions:
-        if Definition.object_id == Nested.root_definition_id:
-            continue
-        Candidates = Targets.get(NativeKey(Definition), [])
-        if len(Candidates) != 1:
-            raise SldprtFormatError(
-                f"nested definition {Definition.name!r} has {len(Candidates)} root mappings"
-            )
-        Result[Definition.object_id] = Candidates[0].object_id
-    return Result
+        Targets[NativeKey(Definition)].add(Definition.object_id)
+    Groups = {Label: frozenset(Values) for Label, Values in Targets.items()}
+    Choices: dict[int, frozenset[int]] = {
+        Entry.object_id: Groups.get(NativeKey(Entry), frozenset[int]())
+        for Entry in Nested.definitions
+    }
+    Choices[Nested.root_definition_id] = frozenset((TargetRootId,))
+    return NarrowOwners(RootValue, Nested, Choices)
 
 
-# this definition exists because focused behavior needs one stable owner
+# an accepted definition still needs exactly one distinct occurrence per nested mate reference
 def NestedItemMap(
     RootValue: NativeAssembly, Nested: NativeAssembly, DefinitionMap: dict[int, int]
 ) -> dict[int, int]:
     Result: dict[int, int] = {}
+    Targets: Defaultdict[tuple[tuple[int, str, int, int], int], list[int]] = (
+        Defaultdict(list)
+    )
+    for Target in RootValue.occurrences:
+        Identity = OwnerKey(Target.owner_definition_id, Target)
+        Targets[Identity, Target.definition_id].append(Target.object_id)
     for ItemValue in Nested.occurrences:
         OwnerId = DefinitionMap[ItemValue.owner_definition_id]
         DefinitionId = DefinitionMap[ItemValue.definition_id]
-        Candidates = tuple(
-            (
-                Target
-                for Target in RootValue.occurrences
-                if Target.owner_definition_id == OwnerId
-                and Target.definition_id == DefinitionId
-                and (Target.name.casefold() == ItemValue.name.casefold())
-                and (Target.reference_number == ItemValue.reference_number)
-                and (Target.feature_id == ItemValue.feature_id)
-            )
-        )
+        Candidates = Targets[OwnerKey(OwnerId, ItemValue), DefinitionId]
         if len(Candidates) != 1:
             raise SldprtFormatError(
                 f"nested occurrence {ItemValue.name}-{ItemValue.reference_number} has {len(Candidates)} root mappings"
             )
-        Result[ItemValue.object_id] = Candidates[0].object_id
+        Result[ItemValue.object_id] = Candidates[0]
+    if len(set(Result.values())) != len(Result):
+        raise SldprtFormatError("different nested occurrences share a root mapping")
     return Result
 
 
