@@ -2245,3 +2245,8 @@ At `063f53142d`, the resolved-history regression passed through the real ledger 
 Newest sample state suppresses older unresolved history and retains resolved receipt provenance.
 The user approved merging main `9bf5c1dbb7` into this working branch; planning conflicts were resolved from both source inputs and regenerated.
 Current-head CI and reassessment remain pending. The PR itself has no merge authorization.
+At `be929222d2`, six unreadable-newer-cohort process controls passed through the selection CLI and real ledger.
+Validated plans reserve their entire sample scope before loading results.
+Unknown plan rosters park older history conservatively; newer independent selections remain runnable.
+Missing/corrupt plans and results, hash mismatch and result-plan mismatch cannot revive stale cases.
+The existing resolved-history, duplicate, exhaustion and zero-recapture assertions also passed.
