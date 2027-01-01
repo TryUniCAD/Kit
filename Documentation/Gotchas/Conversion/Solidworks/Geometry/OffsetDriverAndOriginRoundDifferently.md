@@ -1,0 +1,5 @@
+# Offset driver and plane origin can round differently
+
+Converting metres to millimetres by multiplication and by division can produce adjacent floating-point values. On the [Front input](../../../../../re/solidworks/v2026/corpus/planes/GeneratedOffset01/Front.json), the plane row projected 0.01379 m as 13.790000000000001 mm. The dimension projected that same word as 13.79 mm. A direct equality check would reject the consistent design.
+
+After verifying the native metre field and inverse transform, [derive the signed origin](../../../../../src/convert/adapters/solidworks/Core/TypedResolved/OffsetPlanes/Projection/BindOffSupport.py) and the displayed D1 by dividing the same stored magnitude by 0.001. Keep its exact metre value for regeneration. Require [full stream equality](../../../../../src/convert/adapters/solidworks/Core/TypedResolved/OffsetPlanes/ProveOffset.py) before accepting the projection. The [SDK results](../../../../../re/solidworks/measurements/2026/GeneratedOffsetSolids01.json) include both sides of each plane.
