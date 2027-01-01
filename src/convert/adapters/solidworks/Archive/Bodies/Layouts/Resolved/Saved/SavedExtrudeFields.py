@@ -12,21 +12,27 @@ KSavedExtrudeFields = MappingProxyType(
         "moICE_c": (NativeField("Base", "moExtrusion_c"),),
         "moPlaneRef_w": (
             *KAnchorContext,
-            NativeField("Node", "f58", "moCompRefPlane_c"),
+            NativeField("Node", "f58"),
             NativeField(
                 "Branch",
                 "",
                 BodyValue=(
                     NativeField(
-                        "Fail", "end plane reference without a component plane"
+                        "Fail", "plane reference without a component plane or face"
                     ),
                 ),
                 ModeValue="Expression",
                 ExpressionValue=(
                     "compare",
-                    ("NotEq",),
+                    ("NotIn",),
                     ("class_of", ("lookup", ("scope",), ("literal", "f58"))),
-                    ("literal", "moCompRefPlane_c"),
+                    (
+                        "sequence",
+                        (
+                            ("literal", "moCompRefPlane_c"),
+                            ("literal", "moCompFace_c"),
+                        ),
+                    ),
                 ),
             ),
             *KRefWrapperTailFields,

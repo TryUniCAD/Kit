@@ -1112,6 +1112,13 @@ T3 Code Codex `/root` integrates accepted reader PR #396 at main `674af69c779e92
 
 ## A12 SOLIDWORKS writer research
 
+Codex owns `A12-StockPacking` on `codex/verify-stock-packing` for a separate PR.
+The exit requires one synthetic six-role packet to pass independent reconstruction
+and stock accounting for the same attempt. It depends on the private portable
+packer, stock accounting checker and owner dispatch revision `e69ab5ad7d`.
+The [synthetic process check](../../Changes/Research/Writers/StockPacking.md)
+matched six charges. No native host is reserved. A12 remains blocked.
+
 ### A12b: vendor-authored blind boss admission
 
 The Codex SOLIDWORKS encoder worker owns this active task on `codex/solidworks-vendor-boss-admission`.
@@ -1136,6 +1143,16 @@ The [native P03 SOLIDWORKS witness](https://github.com/TryUniCAD/Kit/pull/338) a
 Related deliveries preserve narrower boundaries. The [absolute depth units fix](https://github.com/TryUniCAD/Kit/pull/306) applies millimetre edits to already qualified authored requests. The [document plane visibility research](https://github.com/TryUniCAD/Kit/pull/308), [exact depth intent](https://github.com/TryUniCAD/Kit/pull/309) and [native plane witness](https://github.com/TryUniCAD/Kit/pull/310) remain separate. The plane witness measured the generated pair and On-state edit/save/reopen on the exact build in seven normal lifetimes, in 87.994 seconds. PR #310 has passing current-head CI and configured review on `95e76f0a4b`. Held-out plane coverage, visibility overrides, complete vendor-source state, public admission and merge-queue acceptance stay open. The [native exact-depth witness](https://github.com/TryUniCAD/Kit/pull/311) preserved the original D1 bits through an unchanged save and reopen in a nine-lifetime qualified batch. The [exact SI sketch intent research](https://github.com/TryUniCAD/Kit/pull/312) replays exact coordinates from prepared JSON. It still needs independent held-out and native acceptance. The [Fusion source-free cuboid candidate research](https://github.com/TryUniCAD/Kit/pull/307) remains a separate A11 delivery. Its bounded held-out candidate completed four guarded native stages. The [saved snapshot ownership fix](https://github.com/TryUniCAD/Kit/pull/313) refuses nine corruptions and preserves the existing constructor route. Two saved zero-address contrasts each passed seven native stages. Independently generated snapshots, complete vendor-source state and native qualification of that writer remain open. The [native exact-coordinate witness](https://github.com/TryUniCAD/Kit/pull/315) measures the generated SI sketch. The [combined authored intent research](https://github.com/TryUniCAD/Kit/pull/316) composes exact SI geometry and depth, Top annotation, construction planes and the supported Default configuration. Full vendor-source state and licensed combined acceptance remain separate. The [document precision research](https://github.com/TryUniCAD/Kit/pull/317) generates two and four decimal places across 16 MMGS rows with exact offline geometry preservation. Native acceptance of the new precision, other formatting and density or analysis defaults remain open.
 
 Recent independent writer evidence remains separately owned. The [Fusion snapshot generator](https://github.com/TryUniCAD/Kit/pull/318) generates snapshot geometry and ownership links from a fixed-cuboid request. Full saved-source writing remains open. The [combined SOLIDWORKS native witness](https://github.com/TryUniCAD/Kit/pull/319) records twelve healthy lifetimes across geometry and supported presentation. The [document precision native witness](https://github.com/TryUniCAD/Kit/pull/320) records four fresh controlled lifetimes. The [resaved renderer diagnostic](https://github.com/TryUniCAD/Kit/pull/321) identifies the appearance-allocator disagreement and preserves the strict reader refusals. The [generated appearance witness](https://github.com/TryUniCAD/Kit/pull/323) binds two appearance scalars through fresh Definition generation and independent readback. The [empty cut-list property owner](https://github.com/TryUniCAD/Kit/pull/324) binds a Boolean intent to a fresh typed property substream, with exact standalone comparisons. The [Fusion saved parameter handoff](https://github.com/TryUniCAD/Kit/pull/326) retains named bindings and expressions from both observed allocation families through source-free generation. The [Fusion saved camera roles](https://github.com/TryUniCAD/Kit/pull/327) records exact source-free named camera generation and retained limits. Native application verification remains open. The [P03 keyword-order fix](https://github.com/TryUniCAD/Kit/pull/330) corrects the strict design projection while retaining the other 31 members. The [Fusion empty configuration envelope](https://github.com/TryUniCAD/Kit/pull/331) preserves both empty member orders and explicit absence. The [SOLIDWORKS empty-owner composition](https://github.com/TryUniCAD/Kit/pull/332) combines the typed empty property and appearance scopes in one generated part. Whole-source, native appearance and public conversion qualification remain open.
+
+### A12c-SharedCircleWriter
+
+Stephen316 owns this task on `codex/solidworks-part-writer`, targeting `main` through [PR #811](https://github.com/TryUniCAD/Kit/pull/811).
+Scope: one Front-plane circle boss that uses the reader field definitions, and the [writer coverage table](SolidworksWriterCoverage.md).
+Dependencies: the live reader, the constructors of [PR #239](https://github.com/TryUniCAD/Kit/pull/239) and the measured part writer contract.
+No native resource is claimed. All checks are offline.
+Exit: two measured parts are reproduced exactly, a new size reads back with every parameter, and unsupported input is refused.
+Open: native measurement of the new size, reserved tests, other planes and directions, and writing a part again after a read.
+The [request file](../../../re/solidworks/measurements/2026/PartWriterRequests.json) lists the measurements.
 
 ### Existing A12 evidence
 

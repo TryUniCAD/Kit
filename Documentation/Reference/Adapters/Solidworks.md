@@ -275,6 +275,18 @@ The reader combines available feature, geometry, and assembly information.
 Source metadata and diagnostics qualify the decoded result.
 The cached body geometry and feature history provide different evidence.
 
+For native parts, inspect `metadata["source_display_units"]` when available.
+The optional `source_display_decimal_places` records primary decimal precision,
+including zero. The optional `source_display_unit_system` records a confirmed
+`MMGS` or `IPS` setting. Lengths in the neutral model remain in millimetres.
+See [source display preferences](../../Changes/Solidworks/Inspection/Properties/SolidworksSourceDisplayPreferences.md)
+for the independent source checks and omissions.
+
+For assembly inspection, follow each part definition's `document_id` into
+`assembly.documents`. A source file may supply several [configuration
+views](../../Changes/Solidworks/Inspection/Assemblies/AssemblyConfigurationLinks.md).
+Check `source_resolved` and diagnostics before using a partial result.
+
 For the proved terminal rectangular boss profile, the neutral extrusion uses
 `Create` when the saved feature produces the first body. Kit retains the stored
 operation code in the native feature attributes.
@@ -291,6 +303,11 @@ principal datum dependency independently of the authored sketch support.
 The SDK also records the saved unsigned Origin profile state and its stream
 span in source provenance.
 [Origin profile state provenance](../../Changes/Solidworks/Inspection/Parts/SolidworksOriginProfileState.md)
+
+For a standalone rectangle with a verified origin coincidence, the sketch
+step lists both its own support and the system Origin. The Origin retains
+its own Front Plane dependency even for a sketch on Right Plane.
+[Standalone rectangle history](../../Changes/Solidworks/Inspection/Model/SolidworksStandaloneOriginHistory.md)
 
 For the measured saved concentric blind Boss profile, the full and design-only
 readers keep both closed circle loops and link each driving radius to its saved
@@ -454,6 +471,10 @@ The return command rebuilds the baseline, verifies its complete projection and r
 the exact destination receipt. Only the paired D1 and boss length may change.
 The generic SDK JSON writer continues to reject native-only feature definitions.
 
+For [measured Python interchange](../../Changes/Solidworks/Construction/MeasuredPartSdk.md), supply the envelope in `write_values["solidworks_native_measurement"]` to `convert()`.
+Use the source measurement for JSON export and the destination measurement for native output.
+For a binary part stream, supply the measured output path in `write_values["final_destination"]`.
+
 The same constructor can prepare a reversed blind-boss candidate from
 `ExtrudeFeature.reversed=True`. The strict reader reconstructs its signed
 interval `[-depth, 0]` while retaining positive driving depth.
@@ -461,6 +482,13 @@ Public output still requires exact native measurement for those candidate bytes.
 Reversed candidates have no new native acceptance evidence while the CAD API is unavailable.
 [Reversed reader scope](../../Changes/Solidworks/Inspection/Parts/SolidworksReverseColdBoss.md)
 [Candidate preparation and limits](../../Changes/Solidworks/Construction/SolidworksReverseBossPreparation.md)
+
+The same constructor writes one circle boss on the Front Plane.
+The circle needs a fixed centre and one driving radius or diameter. The boss is forward and blind.
+Use the [circle receipt](../../../re/solidworks/measurements/2026/SdkCircleNative01.json) in the same option. It covers two exact parts.
+Read a generated circle part with `include_brep=False`.
+[Circle writer scope and limits](../../Changes/Solidworks/Construction/SolidworksSharedCircleWriter.md)
+[What each other feature still needs](../Research/SolidworksWriterCoverage.md)
 
 The combined SDK adapter listing describes the reader for shared formats.
 Use `AdapterRegistry.writers()` after discovery for writer metadata.
