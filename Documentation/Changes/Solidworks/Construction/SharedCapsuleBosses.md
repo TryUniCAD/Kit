@@ -29,4 +29,4 @@ The [historical construction rules](https://github.com/TryUniCAD/Kit/blob/2a5df6
 
 ## Limits
 
-This is internal preparation. It supplies no general slot tool, arbitrary mixed contour support, driving radius or straight length, geometric constraint preservation, solid recovery, public export or native qualification. SOLIDWORKS open, edit, rebuild, save and fresh reopen between controls are outstanding. No reserved payload was used. Rank 14 remains incomplete.
+The [strict reader](../Inspection/Parts/Curves/GeneratedCapsuleSolids.md) now recovers this subset as an ordered sketch and solid. Preparation is internal. It supplies no general slot tool, arbitrary mixed contour support, driving radius or straight length, geometric constraint preservation, public export or native qualification. SOLIDWORKS open, edit, rebuild, save and fresh reopen between controls are outstanding. No reserved payload was used. Rank 14 remains incomplete.

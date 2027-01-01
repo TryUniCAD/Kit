@@ -1,0 +1,1621 @@
+{
+  "comparison": "Same archive hashes as the internal preparation. Strict SDK byte reads for design and path reads for full geometry. Independent area, volume, centroid and bounds from authored radii, straight lengths, centres, depths, rotations and support normals. Error columns use the input values without fitting.",
+  "held_out_inputs": 0,
+  "inputs": "SharedCapsuleBosses01.json",
+  "maxima": {
+    "area_relative_error": 1.19090384728417e-14,
+    "bounds_max_error_mm": 1.1368683772161603e-13,
+    "centroid_max_error_mm": 8.881784197001252e-16,
+    "depth_error_mm": 0.0,
+    "volume_relative_error": 8.294001597400751e-14
+  },
+  "native_acceptance": false,
+  "platform": "Windows",
+  "prepared_at": "c1fee3d8c4f1476529274a60eab950c6dab86229",
+  "publication": false,
+  "python": "3.13.0",
+  "records": [
+    {
+      "archive_sha256": "2acbfb77bd36b2985d13be002e856ff18024ac7bd82daf8c398d95054df5ae36",
+      "area_mm2": 1545.0545871992495,
+      "area_relative_error": 1.4716222800606463e-16,
+      "bounds_max_error_mm": 4.440892098500626e-16,
+      "bounds_mm": [
+        [
+          -19.784487667632572,
+          -2.3871378155310254,
+          0.0
+        ],
+        [
+          12.150487667632571,
+          14.313137815531025,
+          11.827
+        ]
+      ],
+      "centroid_max_error_mm": 4.440892098500626e-16,
+      "centroid_mm": [
+        -3.8169999999999997,
+        5.963,
+        5.9135
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.011827,
+      "depth_mm": 11.827,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "432b4aec9c7fba847daa47b63233244ea118efd2d57670bb3caef470ef069289",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FrontOriginal-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "1a4426fd301c013cdc73e76328db9a7451e53956b8a348abb2d2be505d5bc0da",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 3719.7752414064785,
+      "volume_relative_error": 1.2225129782694082e-16
+    },
+    {
+      "archive_sha256": "44a858d5df353044daa0d2b3b4792f0ae94f26af57de205f44805b2403698f7c",
+      "area_mm2": 1545.0545871992495,
+      "area_relative_error": 1.4716222800606463e-16,
+      "bounds_max_error_mm": 4.440892098500626e-16,
+      "bounds_mm": [
+        [
+          -19.784487667632572,
+          -2.3871378155310254,
+          0.0
+        ],
+        [
+          12.150487667632571,
+          14.313137815531025,
+          11.827
+        ]
+      ],
+      "centroid_max_error_mm": 4.440892098500626e-16,
+      "centroid_mm": [
+        -3.8169999999999997,
+        5.963,
+        5.9135
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.011827,
+      "depth_mm": 11.827,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "432b4aec9c7fba847daa47b63233244ea118efd2d57670bb3caef470ef069289",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FrontOriginal-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "1a4426fd301c013cdc73e76328db9a7451e53956b8a348abb2d2be505d5bc0da",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 3719.7752414064785,
+      "volume_relative_error": 1.2225129782694082e-16
+    },
+    {
+      "archive_sha256": "322c4c1656afb0ef8e0f920094bd9287e2edc2c785c6535fce8461f6d6c55df0",
+      "area_mm2": 1545.0545871992495,
+      "area_relative_error": 1.4716222800606463e-16,
+      "bounds_max_error_mm": 4.440892098500626e-16,
+      "bounds_mm": [
+        [
+          -19.784487667632572,
+          -2.3871378155310254,
+          0.0
+        ],
+        [
+          12.150487667632571,
+          14.313137815531025,
+          11.827
+        ]
+      ],
+      "centroid_max_error_mm": 4.440892098500626e-16,
+      "centroid_mm": [
+        -3.8169999999999997,
+        5.963,
+        5.9135
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.011827,
+      "depth_mm": 11.827,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "432b4aec9c7fba847daa47b63233244ea118efd2d57670bb3caef470ef069289",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FrontOriginal-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "1a4426fd301c013cdc73e76328db9a7451e53956b8a348abb2d2be505d5bc0da",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 3719.7752414064785,
+      "volume_relative_error": 1.2225129782694082e-16
+    },
+    {
+      "archive_sha256": "9fe9da4b78cfa06e352996085dd789375d59a9e88b27dfbf3dffcf035eb9c598",
+      "area_mm2": 1545.0545871992495,
+      "area_relative_error": 1.4716222800606463e-16,
+      "bounds_max_error_mm": 4.440892098500626e-16,
+      "bounds_mm": [
+        [
+          -19.784487667632572,
+          -2.3871378155310254,
+          0.0
+        ],
+        [
+          12.150487667632571,
+          14.313137815531025,
+          11.827
+        ]
+      ],
+      "centroid_max_error_mm": 4.440892098500626e-16,
+      "centroid_mm": [
+        -3.8169999999999997,
+        5.963,
+        5.9135
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.011827,
+      "depth_mm": 11.827,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "432b4aec9c7fba847daa47b63233244ea118efd2d57670bb3caef470ef069289",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FrontOriginal-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "1a4426fd301c013cdc73e76328db9a7451e53956b8a348abb2d2be505d5bc0da",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 3719.7752414064785,
+      "volume_relative_error": 1.2225129782694082e-16
+    },
+    {
+      "archive_sha256": "41cca12a20f09670ee55bf1fca1c347a3fee1ab365bda35380509fcc261e97f3",
+      "area_mm2": 1755.7399958065287,
+      "area_relative_error": 1.29503044862166e-16,
+      "bounds_max_error_mm": 4.440892098500626e-16,
+      "bounds_mm": [
+        [
+          -19.784487667632572,
+          -2.3871378155310254,
+          0.0
+        ],
+        [
+          12.150487667632571,
+          14.313137815531025,
+          14.547210000000002
+        ]
+      ],
+      "centroid_max_error_mm": 4.440892098500626e-16,
+      "centroid_mm": [
+        -3.8169999999999997,
+        5.963,
+        7.273605000000001
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.014547210000000001,
+      "depth_mm": 14.547210000000002,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "2044d984da10c843dcedfe597cfa19beb1aca381bf35ebb619d9f202520c499d",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FrontDepth-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "23a7a071fd120c73847406f05a5ddbe14eea15655c24190c42d1ab52411aeda4",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 4575.323546929969,
+      "volume_relative_error": 1.9878259809258667e-16
+    },
+    {
+      "archive_sha256": "9147543d4a4a80b9b90a21fcd7ae43833dd2190071ec0451f7ba0162d8a7d7ec",
+      "area_mm2": 1755.7399958065287,
+      "area_relative_error": 1.29503044862166e-16,
+      "bounds_max_error_mm": 4.440892098500626e-16,
+      "bounds_mm": [
+        [
+          -19.784487667632572,
+          -2.3871378155310254,
+          0.0
+        ],
+        [
+          12.150487667632571,
+          14.313137815531025,
+          14.547210000000002
+        ]
+      ],
+      "centroid_max_error_mm": 4.440892098500626e-16,
+      "centroid_mm": [
+        -3.8169999999999997,
+        5.963,
+        7.273605000000001
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.014547210000000001,
+      "depth_mm": 14.547210000000002,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "2044d984da10c843dcedfe597cfa19beb1aca381bf35ebb619d9f202520c499d",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FrontDepth-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "23a7a071fd120c73847406f05a5ddbe14eea15655c24190c42d1ab52411aeda4",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 4575.323546929969,
+      "volume_relative_error": 1.9878259809258667e-16
+    },
+    {
+      "archive_sha256": "b8d0083fd4dc60edab5856ed0d720bc998e0af4415d61462f081bacbaec58a64",
+      "area_mm2": 1755.7399958065287,
+      "area_relative_error": 1.29503044862166e-16,
+      "bounds_max_error_mm": 4.440892098500626e-16,
+      "bounds_mm": [
+        [
+          -19.784487667632572,
+          -2.3871378155310254,
+          0.0
+        ],
+        [
+          12.150487667632571,
+          14.313137815531025,
+          14.547210000000002
+        ]
+      ],
+      "centroid_max_error_mm": 4.440892098500626e-16,
+      "centroid_mm": [
+        -3.8169999999999997,
+        5.963,
+        7.273605000000001
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.014547210000000001,
+      "depth_mm": 14.547210000000002,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "2044d984da10c843dcedfe597cfa19beb1aca381bf35ebb619d9f202520c499d",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FrontDepth-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "23a7a071fd120c73847406f05a5ddbe14eea15655c24190c42d1ab52411aeda4",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 4575.323546929969,
+      "volume_relative_error": 1.9878259809258667e-16
+    },
+    {
+      "archive_sha256": "c6b60f6f8d3c972ecde2491857f2e6be070ab5b17389c3a2adcce943d3860576",
+      "area_mm2": 1755.7399958065287,
+      "area_relative_error": 1.29503044862166e-16,
+      "bounds_max_error_mm": 4.440892098500626e-16,
+      "bounds_mm": [
+        [
+          -19.784487667632572,
+          -2.3871378155310254,
+          0.0
+        ],
+        [
+          12.150487667632571,
+          14.313137815531025,
+          14.547210000000002
+        ]
+      ],
+      "centroid_max_error_mm": 4.440892098500626e-16,
+      "centroid_mm": [
+        -3.8169999999999997,
+        5.963,
+        7.273605000000001
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.014547210000000001,
+      "depth_mm": 14.547210000000002,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "2044d984da10c843dcedfe597cfa19beb1aca381bf35ebb619d9f202520c499d",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FrontDepth-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "23a7a071fd120c73847406f05a5ddbe14eea15655c24190c42d1ab52411aeda4",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 4575.323546929969,
+      "volume_relative_error": 1.9878259809258667e-16
+    },
+    {
+      "archive_sha256": "b77e0e613f2c5abe3d571457e4edbfba9b0ea76a70121187a7b1fb9b51d5e542",
+      "area_mm2": 3467.1037077065344,
+      "area_relative_error": 1.3116058509460522e-16,
+      "bounds_max_error_mm": 3.552713678800501e-15,
+      "bounds_mm": [
+        [
+          -13.987001364006819,
+          0.0,
+          -11.072212739733956
+        ],
+        [
+          28.373001364006818,
+          17.311,
+          23.76621273973396
+        ]
+      ],
+      "centroid_max_error_mm": 8.881784197001252e-16,
+      "centroid_mm": [
+        7.193,
+        8.6555,
+        6.3469999999999995
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.017311,
+      "depth_mm": 17.311,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "dcdfe3e0d5a5d0cbd6559813b715590f6c8240002e8ea16d1242c42c96dcc0e3",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "TopOriginal-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "084e2c8a1bd36e266dbef6a9ad752908eb8501505c25b770aec26c23bfc220c5",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 12743.513510638551,
+      "volume_relative_error": 2.8547690588271856e-16
+    },
+    {
+      "archive_sha256": "f9dab13c334527c078261d5047f77294e9e014cfe9cc8b94fd086f3cc80e0ca7",
+      "area_mm2": 3467.1037077065344,
+      "area_relative_error": 1.3116058509460522e-16,
+      "bounds_max_error_mm": 3.552713678800501e-15,
+      "bounds_mm": [
+        [
+          -13.987001364006819,
+          0.0,
+          -11.072212739733956
+        ],
+        [
+          28.373001364006818,
+          17.311,
+          23.76621273973396
+        ]
+      ],
+      "centroid_max_error_mm": 8.881784197001252e-16,
+      "centroid_mm": [
+        7.193,
+        8.6555,
+        6.3469999999999995
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.017311,
+      "depth_mm": 17.311,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "dcdfe3e0d5a5d0cbd6559813b715590f6c8240002e8ea16d1242c42c96dcc0e3",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "TopOriginal-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "084e2c8a1bd36e266dbef6a9ad752908eb8501505c25b770aec26c23bfc220c5",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 12743.513510638551,
+      "volume_relative_error": 2.8547690588271856e-16
+    },
+    {
+      "archive_sha256": "ef6f976c65bb07b0e4c47f669891e4f1266dca2fad94a772f2d5da18579b8f18",
+      "area_mm2": 3467.1037077065344,
+      "area_relative_error": 1.3116058509460522e-16,
+      "bounds_max_error_mm": 3.552713678800501e-15,
+      "bounds_mm": [
+        [
+          -13.987001364006819,
+          0.0,
+          -11.072212739733956
+        ],
+        [
+          28.373001364006818,
+          17.311,
+          23.76621273973396
+        ]
+      ],
+      "centroid_max_error_mm": 8.881784197001252e-16,
+      "centroid_mm": [
+        7.193,
+        8.6555,
+        6.3469999999999995
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.017311,
+      "depth_mm": 17.311,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "dcdfe3e0d5a5d0cbd6559813b715590f6c8240002e8ea16d1242c42c96dcc0e3",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "TopOriginal-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "084e2c8a1bd36e266dbef6a9ad752908eb8501505c25b770aec26c23bfc220c5",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 12743.513510638551,
+      "volume_relative_error": 2.8547690588271856e-16
+    },
+    {
+      "archive_sha256": "171bf1fd79a90bea7cd81aa2b56722addff6ad5631274a696febbe6bec6e31d4",
+      "area_mm2": 3467.1037077065344,
+      "area_relative_error": 1.3116058509460522e-16,
+      "bounds_max_error_mm": 3.552713678800501e-15,
+      "bounds_mm": [
+        [
+          -13.987001364006819,
+          0.0,
+          -11.072212739733956
+        ],
+        [
+          28.373001364006818,
+          17.311,
+          23.76621273973396
+        ]
+      ],
+      "centroid_max_error_mm": 8.881784197001252e-16,
+      "centroid_mm": [
+        7.193,
+        8.6555,
+        6.3469999999999995
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.017311,
+      "depth_mm": 17.311,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "dcdfe3e0d5a5d0cbd6559813b715590f6c8240002e8ea16d1242c42c96dcc0e3",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "TopOriginal-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "084e2c8a1bd36e266dbef6a9ad752908eb8501505c25b770aec26c23bfc220c5",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 12743.513510638551,
+      "volume_relative_error": 2.8547690588271856e-16
+    },
+    {
+      "archive_sha256": "a5d8c0a82ccf9b07381996026429976b81bd6c406752fb66395721626a336ef5",
+      "area_mm2": 3207.7795390179554,
+      "area_relative_error": 1.41763904082287e-16,
+      "bounds_max_error_mm": 3.552713678800501e-15,
+      "bounds_mm": [
+        [
+          -13.987001364006819,
+          0.0,
+          -11.072212739733956
+        ],
+        [
+          28.373001364006818,
+          15.06057,
+          23.76621273973396
+        ]
+      ],
+      "centroid_max_error_mm": 8.881784197001252e-16,
+      "centroid_mm": [
+        7.193,
+        7.530285,
+        6.3469999999999995
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.01506057,
+      "depth_mm": 15.06057,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "67f10c728ca8d7a3bb74396f2b336ecb1c205b851c1646b683ccab818f1604db",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "TopDepth-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "da223e232ce1981da6e69f40d947da427ffe41e1185f7ed4b8d982a46aa4fda0",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 11086.856754255541,
+      "volume_relative_error": 3.281343745778374e-16
+    },
+    {
+      "archive_sha256": "42aa618f6da82658585c28eada9bab57f7ce67074d6cf004db97cbddc0beb640",
+      "area_mm2": 3207.7795390179554,
+      "area_relative_error": 1.41763904082287e-16,
+      "bounds_max_error_mm": 3.552713678800501e-15,
+      "bounds_mm": [
+        [
+          -13.987001364006819,
+          0.0,
+          -11.072212739733956
+        ],
+        [
+          28.373001364006818,
+          15.06057,
+          23.76621273973396
+        ]
+      ],
+      "centroid_max_error_mm": 8.881784197001252e-16,
+      "centroid_mm": [
+        7.193,
+        7.530285,
+        6.3469999999999995
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.01506057,
+      "depth_mm": 15.06057,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "67f10c728ca8d7a3bb74396f2b336ecb1c205b851c1646b683ccab818f1604db",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "TopDepth-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "da223e232ce1981da6e69f40d947da427ffe41e1185f7ed4b8d982a46aa4fda0",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 11086.856754255541,
+      "volume_relative_error": 3.281343745778374e-16
+    },
+    {
+      "archive_sha256": "fd10765280797568fd991864f01656a362000cc48801bd72f87d6ca4afffd39b",
+      "area_mm2": 3207.7795390179554,
+      "area_relative_error": 1.41763904082287e-16,
+      "bounds_max_error_mm": 3.552713678800501e-15,
+      "bounds_mm": [
+        [
+          -13.987001364006819,
+          0.0,
+          -11.072212739733956
+        ],
+        [
+          28.373001364006818,
+          15.06057,
+          23.76621273973396
+        ]
+      ],
+      "centroid_max_error_mm": 8.881784197001252e-16,
+      "centroid_mm": [
+        7.193,
+        7.530285,
+        6.3469999999999995
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.01506057,
+      "depth_mm": 15.06057,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "67f10c728ca8d7a3bb74396f2b336ecb1c205b851c1646b683ccab818f1604db",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "TopDepth-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "da223e232ce1981da6e69f40d947da427ffe41e1185f7ed4b8d982a46aa4fda0",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 11086.856754255541,
+      "volume_relative_error": 3.281343745778374e-16
+    },
+    {
+      "archive_sha256": "16becc4046fd79f403ef56e30756c2d81f85cc1c70e3de5972f46e7735bae9b3",
+      "area_mm2": 3207.7795390179554,
+      "area_relative_error": 1.41763904082287e-16,
+      "bounds_max_error_mm": 3.552713678800501e-15,
+      "bounds_mm": [
+        [
+          -13.987001364006819,
+          0.0,
+          -11.072212739733956
+        ],
+        [
+          28.373001364006818,
+          15.06057,
+          23.76621273973396
+        ]
+      ],
+      "centroid_max_error_mm": 8.881784197001252e-16,
+      "centroid_mm": [
+        7.193,
+        7.530285,
+        6.3469999999999995
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.01506057,
+      "depth_mm": 15.06057,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "67f10c728ca8d7a3bb74396f2b336ecb1c205b851c1646b683ccab818f1604db",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "TopDepth-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "da223e232ce1981da6e69f40d947da427ffe41e1185f7ed4b8d982a46aa4fda0",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 11086.856754255541,
+      "volume_relative_error": 3.281343745778374e-16
+    },
+    {
+      "archive_sha256": "ef23521db0573d48dab867f24f18a7a0689019547b2a491882e077e1706fc511",
+      "area_mm2": 2845.994417935193,
+      "area_relative_error": 1.5978504666793743e-16,
+      "bounds_max_error_mm": 8.881784197001252e-16,
+      "bounds_mm": [
+        [
+          -1.0000000000000009,
+          999.0,
+          0.0
+        ],
+        [
+          101.0,
+          1001.0,
+          11.827
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        1000.0,
+        5.9135
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.011827,
+      "depth_mm": 11.827,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "d92723fbf1f649d0d60a5dc8319f720c43c2a062319a2db2b3e411511ceeb038",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarFrontOriginal-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "6cbde309522e45519449b8af6ea3db9f66cb86ef243e5980365ea1173afda4b6",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 2402.5556163140086,
+      "volume_relative_error": 9.463825682090476e-16
+    },
+    {
+      "archive_sha256": "9065a8d99398beb91a30443212ca04788e53d1d8b26f91b788aa077c2dfd73f1",
+      "area_mm2": 2845.994417935193,
+      "area_relative_error": 1.5978504666793743e-16,
+      "bounds_max_error_mm": 8.881784197001252e-16,
+      "bounds_mm": [
+        [
+          -1.0000000000000009,
+          999.0,
+          0.0
+        ],
+        [
+          101.0,
+          1001.0,
+          11.827
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        1000.0,
+        5.9135
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.011827,
+      "depth_mm": 11.827,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "d92723fbf1f649d0d60a5dc8319f720c43c2a062319a2db2b3e411511ceeb038",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarFrontOriginal-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "6cbde309522e45519449b8af6ea3db9f66cb86ef243e5980365ea1173afda4b6",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 2402.5556163140086,
+      "volume_relative_error": 9.463825682090476e-16
+    },
+    {
+      "archive_sha256": "6de68da94cce005a3322034029db4f41862bb949b95d7f3d74f043b2d2dae2b4",
+      "area_mm2": 2845.994417935193,
+      "area_relative_error": 1.5978504666793743e-16,
+      "bounds_max_error_mm": 8.881784197001252e-16,
+      "bounds_mm": [
+        [
+          -1.0000000000000009,
+          999.0,
+          0.0
+        ],
+        [
+          101.0,
+          1001.0,
+          11.827
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        1000.0,
+        5.9135
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.011827,
+      "depth_mm": 11.827,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "d92723fbf1f649d0d60a5dc8319f720c43c2a062319a2db2b3e411511ceeb038",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarFrontOriginal-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "6cbde309522e45519449b8af6ea3db9f66cb86ef243e5980365ea1173afda4b6",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 2402.5556163140086,
+      "volume_relative_error": 9.463825682090476e-16
+    },
+    {
+      "archive_sha256": "d76072879ea53f7114495791a42b3cf82815c008217f82d5f21df1dcb79b5bd5",
+      "area_mm2": 2845.994417935193,
+      "area_relative_error": 1.5978504666793743e-16,
+      "bounds_max_error_mm": 8.881784197001252e-16,
+      "bounds_mm": [
+        [
+          -1.0000000000000009,
+          999.0,
+          0.0
+        ],
+        [
+          101.0,
+          1001.0,
+          11.827
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        1000.0,
+        5.9135
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.011827,
+      "depth_mm": 11.827,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "d92723fbf1f649d0d60a5dc8319f720c43c2a062319a2db2b3e411511ceeb038",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarFrontOriginal-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "6cbde309522e45519449b8af6ea3db9f66cb86ef243e5980365ea1173afda4b6",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 2402.5556163140086,
+      "volume_relative_error": 9.463825682090476e-16
+    },
+    {
+      "archive_sha256": "f0b4743e6c08bae63454498ae146114167b319f43e4454c07ee605622fac7a4e",
+      "area_mm2": 3407.128001439636,
+      "area_relative_error": 0.0,
+      "bounds_max_error_mm": 8.881784197001252e-16,
+      "bounds_mm": [
+        [
+          -1.0000000000000009,
+          999.0,
+          0.0
+        ],
+        [
+          101.0,
+          1001.0,
+          14.547210000000002
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        1000.0,
+        7.273605000000001
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.014547210000000001,
+      "depth_mm": 14.547210000000002,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "f6f2dd729bc24a3d52736005ae5b720370d90b5113fb290dbae98744747ba9c9",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarFrontDepth-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "b015340d5dc3b97cfc5db70a6a4709d2a3c7b5dbb36a462e9d29fe369a910310",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 2955.143408066231,
+      "volume_relative_error": 1.0771834109696476e-15
+    },
+    {
+      "archive_sha256": "dd4818ddc75e71dd7c3732f12fcfd495ad179ace8751118b2d03cdbb17558d21",
+      "area_mm2": 3407.128001439636,
+      "area_relative_error": 0.0,
+      "bounds_max_error_mm": 8.881784197001252e-16,
+      "bounds_mm": [
+        [
+          -1.0000000000000009,
+          999.0,
+          0.0
+        ],
+        [
+          101.0,
+          1001.0,
+          14.547210000000002
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        1000.0,
+        7.273605000000001
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.014547210000000001,
+      "depth_mm": 14.547210000000002,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "f6f2dd729bc24a3d52736005ae5b720370d90b5113fb290dbae98744747ba9c9",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarFrontDepth-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "b015340d5dc3b97cfc5db70a6a4709d2a3c7b5dbb36a462e9d29fe369a910310",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 2955.143408066231,
+      "volume_relative_error": 1.0771834109696476e-15
+    },
+    {
+      "archive_sha256": "1903d8d9e2fac5f3a1741f7591eee111658929001c0f928db9868adb0e917b64",
+      "area_mm2": 3407.128001439636,
+      "area_relative_error": 0.0,
+      "bounds_max_error_mm": 8.881784197001252e-16,
+      "bounds_mm": [
+        [
+          -1.0000000000000009,
+          999.0,
+          0.0
+        ],
+        [
+          101.0,
+          1001.0,
+          14.547210000000002
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        1000.0,
+        7.273605000000001
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.014547210000000001,
+      "depth_mm": 14.547210000000002,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "f6f2dd729bc24a3d52736005ae5b720370d90b5113fb290dbae98744747ba9c9",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarFrontDepth-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "b015340d5dc3b97cfc5db70a6a4709d2a3c7b5dbb36a462e9d29fe369a910310",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 2955.143408066231,
+      "volume_relative_error": 1.0771834109696476e-15
+    },
+    {
+      "archive_sha256": "d1d16967e4816ed8720935982046cba111553eaa9e47d46b50b168039ce7f945",
+      "area_mm2": 3407.128001439636,
+      "area_relative_error": 0.0,
+      "bounds_max_error_mm": 8.881784197001252e-16,
+      "bounds_mm": [
+        [
+          -1.0000000000000009,
+          999.0,
+          0.0
+        ],
+        [
+          101.0,
+          1001.0,
+          14.547210000000002
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        1000.0,
+        7.273605000000001
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.014547210000000001,
+      "depth_mm": 14.547210000000002,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "f6f2dd729bc24a3d52736005ae5b720370d90b5113fb290dbae98744747ba9c9",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarFrontDepth-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "b015340d5dc3b97cfc5db70a6a4709d2a3c7b5dbb36a462e9d29fe369a910310",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 2955.143408066231,
+      "volume_relative_error": 1.0771834109696476e-15
+    },
+    {
+      "archive_sha256": "cb2573ee6da291977cfc7880095dd3171146168ae0b2aee4a36d9e9c97986960",
+      "area_mm2": 3977.2514061598085,
+      "area_relative_error": 1.0747686434185276e-14,
+      "bounds_max_error_mm": 1.1368683772161603e-13,
+      "bounds_mm": [
+        [
+          1.491257760371785,
+          0.0,
+          -1016.5858721542485
+        ],
+        [
+          98.50874223962822,
+          17.311,
+          -983.4141278457515
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        8.6555,
+        -1000.0
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.017311,
+      "depth_mm": 17.311,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "f943b0cf83321a92a544aa502433b67ce93426225d66a997efa6f09515982123",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarTopOriginal-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "8826776ebadbdc6906651e8b253f86294b15766148b5c10158c6fd4b2cf826a2",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 3516.584110426584,
+      "volume_relative_error": 8.28909654269261e-14
+    },
+    {
+      "archive_sha256": "942a1a0b5afbabb55e22d069714d067e5cf6906073655d872a646bfd8c9cd937",
+      "area_mm2": 3977.2514061598085,
+      "area_relative_error": 1.0747686434185276e-14,
+      "bounds_max_error_mm": 1.1368683772161603e-13,
+      "bounds_mm": [
+        [
+          1.491257760371785,
+          0.0,
+          -1016.5858721542485
+        ],
+        [
+          98.50874223962822,
+          17.311,
+          -983.4141278457515
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        8.6555,
+        -1000.0
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.017311,
+      "depth_mm": 17.311,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "f943b0cf83321a92a544aa502433b67ce93426225d66a997efa6f09515982123",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarTopOriginal-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "8826776ebadbdc6906651e8b253f86294b15766148b5c10158c6fd4b2cf826a2",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 3516.584110426584,
+      "volume_relative_error": 8.28909654269261e-14
+    },
+    {
+      "archive_sha256": "4aeaab2f3b2dee2cc483736a118d1ce4b82dae13e2b847b9c93a1d2938de15ae",
+      "area_mm2": 3977.2514061598085,
+      "area_relative_error": 1.0747686434185276e-14,
+      "bounds_max_error_mm": 1.1368683772161603e-13,
+      "bounds_mm": [
+        [
+          1.491257760371785,
+          0.0,
+          -1016.5858721542485
+        ],
+        [
+          98.50874223962822,
+          17.311,
+          -983.4141278457515
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        8.6555,
+        -1000.0
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.017311,
+      "depth_mm": 17.311,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "f943b0cf83321a92a544aa502433b67ce93426225d66a997efa6f09515982123",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarTopOriginal-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "8826776ebadbdc6906651e8b253f86294b15766148b5c10158c6fd4b2cf826a2",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 3516.584110426584,
+      "volume_relative_error": 8.28909654269261e-14
+    },
+    {
+      "archive_sha256": "2ae5492184ab563902ef80840a870af6c3872e24f5cf6af70bfb4329ae36c29a",
+      "area_mm2": 3977.2514061598085,
+      "area_relative_error": 1.0747686434185276e-14,
+      "bounds_max_error_mm": 1.1368683772161603e-13,
+      "bounds_mm": [
+        [
+          1.491257760371785,
+          0.0,
+          -1016.5858721542485
+        ],
+        [
+          98.50874223962822,
+          17.311,
+          -983.4141278457515
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        8.6555,
+        -1000.0
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.017311,
+      "depth_mm": 17.311,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "f943b0cf83321a92a544aa502433b67ce93426225d66a997efa6f09515982123",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarTopOriginal-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "8826776ebadbdc6906651e8b253f86294b15766148b5c10158c6fd4b2cf826a2",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 3516.584110426584,
+      "volume_relative_error": 8.28909654269261e-14
+    },
+    {
+      "archive_sha256": "bfa38e289c775daaf54c9b05a4decb7fb7dc8370070cb5398b9f8f54a9c60bec",
+      "area_mm2": 3513.0255374489716,
+      "area_relative_error": 1.19090384728417e-14,
+      "bounds_max_error_mm": 1.1368683772161603e-13,
+      "bounds_mm": [
+        [
+          1.491257760371785,
+          0.0,
+          -1016.5858721542485
+        ],
+        [
+          98.50874223962822,
+          15.06057,
+          -983.4141278457515
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        7.530285,
+        -1000.0
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.01506057,
+      "depth_mm": 15.06057,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "c92a4004602f97180b3758182c04099eafda65c42c82974b18b9c79ce949a6f4",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarTopDepth-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "edb18d86746fb4ca5e3341da32f45f2ca5404aadc3e72593fdbd10d20fe1c46b",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 3059.4281760711283,
+      "volume_relative_error": 8.294001597400751e-14
+    },
+    {
+      "archive_sha256": "aa571209a991f57a39dd63f95c6cbe38e500ab6b58eb60be7b5d7f60fa40d716",
+      "area_mm2": 3513.0255374489716,
+      "area_relative_error": 1.19090384728417e-14,
+      "bounds_max_error_mm": 1.1368683772161603e-13,
+      "bounds_mm": [
+        [
+          1.491257760371785,
+          0.0,
+          -1016.5858721542485
+        ],
+        [
+          98.50874223962822,
+          15.06057,
+          -983.4141278457515
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        7.530285,
+        -1000.0
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.01506057,
+      "depth_mm": 15.06057,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "c92a4004602f97180b3758182c04099eafda65c42c82974b18b9c79ce949a6f4",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarTopDepth-m",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "edb18d86746fb4ca5e3341da32f45f2ca5404aadc3e72593fdbd10d20fe1c46b",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 3059.4281760711283,
+      "volume_relative_error": 8.294001597400751e-14
+    },
+    {
+      "archive_sha256": "b19a0a53815eaed53889b58876491bd9b3c441801c07c89e43b3a6111252ca77",
+      "area_mm2": 3513.0255374489716,
+      "area_relative_error": 1.19090384728417e-14,
+      "bounds_max_error_mm": 1.1368683772161603e-13,
+      "bounds_mm": [
+        [
+          1.491257760371785,
+          0.0,
+          -1016.5858721542485
+        ],
+        [
+          98.50874223962822,
+          15.06057,
+          -983.4141278457515
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        7.530285,
+        -1000.0
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.01506057,
+      "depth_mm": 15.06057,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "c92a4004602f97180b3758182c04099eafda65c42c82974b18b9c79ce949a6f4",
+      "encoder": "solidworks_classic_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarTopDepth-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "edb18d86746fb4ca5e3341da32f45f2ca5404aadc3e72593fdbd10d20fe1c46b",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 3059.4281760711283,
+      "volume_relative_error": 8.294001597400751e-14
+    },
+    {
+      "archive_sha256": "3768f446ac18362298c7d5029206287eae9bcf5fb54c0d34819e8c25555cff51",
+      "area_mm2": 3513.0255374489716,
+      "area_relative_error": 1.19090384728417e-14,
+      "bounds_max_error_mm": 1.1368683772161603e-13,
+      "bounds_mm": [
+        [
+          1.491257760371785,
+          0.0,
+          -1016.5858721542485
+        ],
+        [
+          98.50874223962822,
+          15.06057,
+          -983.4141278457515
+        ]
+      ],
+      "centroid_max_error_mm": 0.0,
+      "centroid_mm": [
+        50.0,
+        7.530285,
+        -1000.0
+      ],
+      "closed": true,
+      "closed_shell": true,
+      "cylinders": 2,
+      "depth_error_mm": 0.0,
+      "depth_m": 0.01506057,
+      "depth_mm": 15.06057,
+      "design_only": true,
+      "detached_json_equal": true,
+      "diagnostics": [
+        "sldprt.native_record_unresolved"
+      ],
+      "edges": 12,
+      "editable_json_equal": true,
+      "editable_sha256": "c92a4004602f97180b3758182c04099eafda65c42c82974b18b9c79ce949a6f4",
+      "encoder": "solidworks_quick_deflate",
+      "faces": 6,
+      "full_json_equal": true,
+      "label": "FarTopDepth-mm",
+      "planes": 4,
+      "shared_intent": true,
+      "solid_sha256": "edb18d86746fb4ca5e3341da32f45f2ca5404aadc3e72593fdbd10d20fe1c46b",
+      "streams": 10,
+      "valid": true,
+      "vertices": 8,
+      "volume_mm3": 3059.4281760711283,
+      "volume_relative_error": 8.294001597400751e-14
+    }
+  ],
+  "source": "2b6d14c7b8f509e2a4112332b1d8f62bdf431970",
+  "zlib": "1.3.1"
+}

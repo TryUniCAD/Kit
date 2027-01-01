@@ -69,6 +69,8 @@ Shared options retain the defaults in the conversion table.
 Its mapping keyword is `values`, not `write_values`.
 `convert` always constructs writer options with validation enabled.
 
+For [generated capsule bosses](../../Changes/Solidworks/Inspection/Parts/Curves/GeneratedCapsuleSolids.md), `open_document` returns the ordered closed sketch, forward depth in millimetres and six-face solid. Set `include_brep=False` to omit the solid. Both read modes verify every logical stream. Arbitrary mixed profiles and public capsule writing remain outside this path.
+
 For [generated offset-plane bosses](../../Changes/Solidworks/Inspection/Parts/Curves/PrincipalOffsetSolids.md), use `open_document` to read the signed datum and its positive D1 distance, radius and extrusion depth. The default read derives the translated cylinder. Use `include_brep=False` for the same verified history without body geometry.
 
 On these offset parts, [edit the three lengths](../../Changes/Commands/Parts/SolidworksOffsetEdits.md) in millimetres with `EditPartSizes`. Use `SetOffsetSide` from `convert.api.SetOffsetSide` to choose which side of the principal plane carries the boss. Both return editable JSON models. Use `PreviewPart` for the resulting solid. These operations do not write a part file.
