@@ -47,9 +47,9 @@ Lengths are in millimetres. The first file is for Python 3.13.0 with zlib 1.3.1.
 
 The first three parts equal the [generation record](../measurements/2026/GeneratedOpenShellArchives01.json) of PR #252, byte for byte.
 That record is offline. It is not a native result.
-The strict reader returned the same block, depth, wall and removed face for every part.
+The strict reader returned the same block, depth, wall and removed face for every part. The [full geometry readback](../../../Documentation/Changes/Solidworks/Inspection/Model/SolidworksGeneratedShellSolid.md) also retains the eleven faces through typed JSON.
 
 ## Limits
 
 - The inward direction follows the constructor of PR #252. A native volume must confirm it.
-- The solid after the shell is not calculated here.
+- The eleven faces and their measures come from the offline design. Vendor agreement remains unverified.

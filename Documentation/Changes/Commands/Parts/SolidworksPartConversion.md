@@ -52,6 +52,6 @@ Then give the native measurement of the edited result. Kit does not write an edi
 - A complete [quarter-arc sweep](../../Solidworks/Inspection/Model/SolidworksGeneratedSweepSolid.md) requires matching nested compression in both support streams. The reader derives the solid and its mass from the section, path and density.
 - The reader reports two bodies for a cut part only when the stored body numbers and the sizes prove them. Otherwise it keeps [one fallback body](../../../Gotchas/Conversion/Solidworks/Readers/StoredMergeKeepsTwoBodies.md). It does not read suppression.
 - Only parts with two stocks and one round through cut were checked. Files that SOLIDWORKS saved use another reader route, and that route did not change.
-- No open shell part has a native measurement. Kit rebuilds these parts from JSON offline, but does not publish them.
+- The [strict reader](../../Solidworks/Inspection/Model/SolidworksGeneratedShellSolid.md) can derive the eleven faces of an exact generated open shell. No open shell part has a native measurement. Kit rebuilds these parts from JSON offline, but does not publish them.
 
 See the [conversion record](../../../../re/solidworks/records/PartConversion2026.md).

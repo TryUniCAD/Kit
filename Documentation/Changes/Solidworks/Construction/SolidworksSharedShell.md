@@ -39,5 +39,4 @@ See the [field record](../../../../re/solidworks/records/OpenShellWriter2026.md)
 ## Limits
 
 - An offline readback is not native acceptance.
-- A shell part cannot be written again after a read.
-- Read a generated part with `include_brep=False`.
+- The [strict reader](../Inspection/Model/SolidworksGeneratedShellSolid.md) derives the solid for an exact match. Use `include_brep=False` for the design alone. Regeneration after a read is limited to internal preparation until a matching native measurement exists.

@@ -1,0 +1,1357 @@
+{
+  "schema": "kit.sw2026.offline-solid-readback.v1",
+  "sdk": "e025d1f24a0607a3ed0b8f3ba11f39d7ed27744b",
+  "preparation": "d4559065caba662ad41649429f85d03906f213bd",
+  "requests": "re/solidworks/measurements/2026/PartWriterRequests.json",
+  "requests_sha256": "a4b60b45fd16a4cee0a907b16a5e5f264d0c34f5755ff7d8b9ba4f3b8bf36eca",
+  "native_run": false,
+  "public_write": false,
+  "python": "3.13.0",
+  "host": "Windows 11",
+  "cases": [
+    {
+      "case": "circle-gamma-classic",
+      "family": "circle",
+      "compressor": "1.3.1",
+      "bytes": 8426,
+      "original_sha256": "9ca2395fa5f6007a5631ebffa0b929a8db5c8b27e388321e55924452fbdb1e72",
+      "json_sha256": "f95f20fc10ff528b70937283240261ee88a21eee6aa43ce165415ea363f040ec",
+      "typed_sha256": "9ca2395fa5f6007a5631ebffa0b929a8db5c8b27e388321e55924452fbdb1e72",
+      "planned_volume_mm3": 1019.8485472504656,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:20",
+          "volume_mm3": 1019.8485472504656,
+          "area_mm2": 606.4844617755095,
+          "centroid_mm": [
+            -31.4,
+            12.65,
+            3.175
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "circle-reversed-delta-classic",
+      "family": "circle",
+      "compressor": "1.3.1",
+      "bytes": 8430,
+      "original_sha256": "ffaf381c8caf496616c3e27d2f0cce357c6409249697784aace717ca891b1d2e",
+      "json_sha256": "23d1864f3aa5c5ba4cef75ec6cc950abd381dfc92e123b9e6fd17dbf7607506e",
+      "typed_sha256": "ffaf381c8caf496616c3e27d2f0cce357c6409249697784aace717ca891b1d2e",
+      "planned_volume_mm3": 2578.456672646679,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:20",
+          "volume_mm3": 2578.45667264668,
+          "area_mm2": 1076.1682714504518,
+          "centroid_mm": [
+            18.35,
+            -10.85,
+            9.4
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "circle-reversed-epsilon-classic",
+      "family": "circle",
+      "compressor": "1.3.1",
+      "bytes": 8463,
+      "original_sha256": "1cb64520af890faab0b855c471b5f84bf1f8e55c1531853389421e3e401ce775",
+      "json_sha256": "1b6adc04dc5becae34483b9e4b68a4517b79632472db3fb75c4f7f3e2b1897c1",
+      "typed_sha256": "1cb64520af890faab0b855c471b5f84bf1f8e55c1531853389421e3e401ce775",
+      "planned_volume_mm3": 6048.344973138443,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:20",
+          "volume_mm3": 6048.344973138443,
+          "area_mm2": 3299.928923330719,
+          "centroid_mm": [
+            -2.9,
+            -2.225,
+            13.75
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "ellipse-translated-classic",
+      "family": "ellipse",
+      "compressor": "1.3.1",
+      "bytes": 8115,
+      "original_sha256": "06506e1545ea9d6c25ef3d7343dd4f93bcf82aa3ecfc59d7ca934194c3918acd",
+      "json_sha256": "d12c00cce596b26095630a5613ed5812112ebe94e4bdb166ccfebc689dffb7ef",
+      "typed_sha256": "06506e1545ea9d6c25ef3d7343dd4f93bcf82aa3ecfc59d7ca934194c3918acd",
+      "planned_volume_mm3": 56548.66776461627,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:19",
+          "volume_mm3": 56548.66776461627,
+          "area_mm2": 10855.346192721929,
+          "centroid_mm": [
+            70.0,
+            70.0,
+            7.5
+          ],
+          "faces": 3,
+          "edges": 3,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "sized-equation-gamma-classic",
+      "family": "sized",
+      "compressor": "1.3.1",
+      "bytes": 9151,
+      "original_sha256": "ba84d3d220f62728bb80b8adef2bfa55a87ed6a30b1fea5a327384864064a21d",
+      "json_sha256": "6511898f597c9dfc5815feed6fdb8095066fc0f71c7b5a819c3cd072dc733244",
+      "typed_sha256": "ba84d3d220f62728bb80b8adef2bfa55a87ed6a30b1fea5a327384864064a21d",
+      "planned_volume_mm3": 32869.01953125,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:21",
+          "volume_mm3": 32869.01953125,
+          "area_mm2": 6521.21875,
+          "centroid_mm": [
+            26.375,
+            11.8125,
+            13.1875
+          ],
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8
+        }
+      ]
+    },
+    {
+      "case": "sized-depth-delta-classic",
+      "family": "sized",
+      "compressor": "1.3.1",
+      "bytes": 8737,
+      "original_sha256": "89d360346c8046264a2925eaa636ca6e83c3ca8e5ea365a6b132628e6028292e",
+      "json_sha256": "61467a342a8b41655843d24b83c86ef2a98978f2835d2dd4890b5b2faf6e24be",
+      "typed_sha256": "89d360346c8046264a2925eaa636ca6e83c3ca8e5ea365a6b132628e6028292e",
+      "planned_volume_mm3": 10680.52734375,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:21",
+          "volume_mm3": 10680.52734375,
+          "area_mm2": 3611.59375,
+          "centroid_mm": [
+            14.1875,
+            20.625,
+            4.5625
+          ],
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8
+        }
+      ]
+    },
+    {
+      "case": "through-hole-gamma-classic",
+      "family": "through-cut",
+      "compressor": "1.3.1",
+      "bytes": 8637,
+      "original_sha256": "47d8fdf11ac7fd85a6982acd6a92cf80d151c7b0dcbc449fd1b7da732761de15",
+      "json_sha256": "47cae256b23ef173689fcb75238ae16d8ac8f4741c18118287afc69074c7c48b",
+      "typed_sha256": "47d8fdf11ac7fd85a6982acd6a92cf80d151c7b0dcbc449fd1b7da732761de15",
+      "planned_volume_mm3": 10456.38568490995,
+      "bodies": [
+        {
+          "id": "sldprt:body:101",
+          "name": "Through hole",
+          "feature": "sldprt:feature:25",
+          "volume_mm3": 5487.870059909952,
+          "area_mm2": 2194.2538574262044,
+          "centroid_mm": [
+            5.255499456926236,
+            -8.271997827704945,
+            6.8125
+          ],
+          "faces": 7,
+          "edges": 14,
+          "vertices": 10
+        },
+        {
+          "id": "sldprt:body:102",
+          "name": "Loose block",
+          "feature": "sldprt:feature:22",
+          "volume_mm3": 4968.515625,
+          "area_mm2": 1921.4375,
+          "centroid_mm": [
+            15.9375,
+            13.625,
+            13.25
+          ],
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8
+        }
+      ]
+    },
+    {
+      "case": "through-notch-delta-classic",
+      "family": "through-cut",
+      "compressor": "1.3.1",
+      "bytes": 8632,
+      "original_sha256": "7e1b733cd2279cca8a98273c272ea44ee5665b11c94f42369ebef1fe0616ab99",
+      "json_sha256": "3993e69aa89c63f3b1f5841af63380e2fff1c8c68bf1cdefa95e6f52235eb56d",
+      "typed_sha256": "7e1b733cd2279cca8a98273c272ea44ee5665b11c94f42369ebef1fe0616ab99",
+      "planned_volume_mm3": 11163.45041885454,
+      "bodies": [
+        {
+          "id": "sldprt:body:101",
+          "name": "Through notch",
+          "feature": "sldprt:feature:25",
+          "volume_mm3": 5811.637918854541,
+          "area_mm2": 2588.9768172356294,
+          "centroid_mm": [
+            22.662859438511916,
+            14.631603692193414,
+            3.375
+          ],
+          "faces": 8,
+          "edges": 18,
+          "vertices": 12
+        },
+        {
+          "id": "sldprt:body:102",
+          "name": "Loose block",
+          "feature": "sldprt:feature:22",
+          "volume_mm3": 5351.8125,
+          "area_mm2": 1937.0,
+          "centroid_mm": [
+            9.125,
+            -17.25,
+            -16.25
+          ],
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8
+        }
+      ]
+    },
+    {
+      "case": "chamfer-equal-gamma-classic",
+      "family": "chamfer",
+      "compressor": "1.3.1",
+      "bytes": 8943,
+      "original_sha256": "8a636c358477030691723823d4df1e5e52dde8421a480da97986529ed31be91e",
+      "json_sha256": "f4a10ecaa4fea2180e58b9f720a6a99628a5d2e17a23c95c788f253d0d2492cf",
+      "typed_sha256": "8a636c358477030691723823d4df1e5e52dde8421a480da97986529ed31be91e",
+      "planned_volume_mm3": 23382.4130859375,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:26",
+          "volume_mm3": 23382.4130859375,
+          "area_mm2": 5127.373792463264,
+          "centroid_mm": [
+            7.713283468006114,
+            12.663982310548157,
+            15.5625
+          ],
+          "faces": 7,
+          "edges": 15,
+          "vertices": 10
+        }
+      ]
+    },
+    {
+      "case": "chamfer-two-delta-classic",
+      "family": "chamfer",
+      "compressor": "1.3.1",
+      "bytes": 9113,
+      "original_sha256": "674f5190d2b8e3c866c710a68ff7094ad2c7fafee20a67544e4e2c65162c58cd",
+      "json_sha256": "9a504ed6f1b0981dfa3d97ea5a9f6e5457b5f6aeb7cf669887a8426048700540",
+      "typed_sha256": "674f5190d2b8e3c866c710a68ff7094ad2c7fafee20a67544e4e2c65162c58cd",
+      "planned_volume_mm3": 13614.64453125,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:27",
+          "volume_mm3": 13614.64453125,
+          "area_mm2": 3841.181789796662,
+          "centroid_mm": [
+            25.75,
+            -5.14586383601757,
+            6.060029282576867
+          ],
+          "faces": 7,
+          "edges": 15,
+          "vertices": 10
+        }
+      ]
+    },
+    {
+      "case": "sweep-gamma-classic",
+      "family": "sweep",
+      "compressor": "1.3.1",
+      "bytes": 10511,
+      "original_sha256": "d9690884ee745cf3cef1345870e36d97429f3ac2ba636115f64d2f57a8609c2a",
+      "json_sha256": "933a888ca0ce392284edda4aa73234f91ea91f690de08fa807e643d3c8faaa5e",
+      "typed_sha256": "d9690884ee745cf3cef1345870e36d97429f3ac2ba636115f64d2f57a8609c2a",
+      "planned_volume_mm3": 2630.3139566377736,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:28",
+          "volume_mm3": 2630.3139566377736,
+          "area_mm2": 1720.2291162338163,
+          "centroid_mm": [
+            33.69161337264897,
+            19.183386627351027,
+            0.0
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "sweep-delta-classic",
+      "family": "sweep",
+      "compressor": "1.3.1",
+      "bytes": 10490,
+      "original_sha256": "cc315762e6dac30a527dd01e49f7f6b233a470f24c3f6f5fe5f54cf2c8eb28ab",
+      "json_sha256": "6de442c74671a8186f1f0fc4f2f32396d38f7ead8537a2b3ddb310a5ec10863a",
+      "typed_sha256": "cc315762e6dac30a527dd01e49f7f6b233a470f24c3f6f5fe5f54cf2c8eb28ab",
+      "planned_volume_mm3": 12297.95116832145,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:28",
+          "volume_mm3": 12297.95116832145,
+          "area_mm2": 3319.1089036316625,
+          "centroid_mm": [
+            21.680184335163094,
+            11.819815664836906,
+            0.0
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "line-boss-forward-classic",
+      "family": "line-boss",
+      "compressor": "1.3.1",
+      "bytes": 8133,
+      "original_sha256": "64681c0990f65daf7b828a529e8f5faf1c13731be6bc5fbd20e2e606fb021b10",
+      "json_sha256": "785a180c420d87d45066ccbd8f8024a20eb62572c060bc33d1afd3eba4124062",
+      "typed_sha256": "64681c0990f65daf7b828a529e8f5faf1c13731be6bc5fbd20e2e606fb021b10",
+      "planned_volume_mm3": 2476.21875,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:19",
+          "volume_mm3": 2476.21875,
+          "area_mm2": 1277.190548392503,
+          "centroid_mm": [
+            2.875,
+            5.25,
+            3.8125
+          ],
+          "faces": 5,
+          "edges": 9,
+          "vertices": 6
+        }
+      ]
+    },
+    {
+      "case": "line-boss-reversed-classic",
+      "family": "line-boss",
+      "compressor": "1.3.1",
+      "bytes": 8109,
+      "original_sha256": "1dfc4ba8ee778fa931000f226065c55adf564dfd0eeeed005ab77eea44eb45b6",
+      "json_sha256": "ad3c3de18428d4e03aee7fe9e319f482e4d516504467138affb6639e8bb7ec80",
+      "typed_sha256": "1dfc4ba8ee778fa931000f226065c55adf564dfd0eeeed005ab77eea44eb45b6",
+      "planned_volume_mm3": 2476.21875,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:19",
+          "volume_mm3": 2476.21875,
+          "area_mm2": 1277.190548392503,
+          "centroid_mm": [
+            2.875,
+            5.25,
+            -3.8125
+          ],
+          "faces": 5,
+          "edges": 9,
+          "vertices": 6
+        }
+      ]
+    },
+    {
+      "case": "shell-calibration-classic",
+      "family": "shell",
+      "compressor": "1.3.1",
+      "bytes": 8885,
+      "original_sha256": "84cc9032447eefd717f9fb4bc3a6c62ecf941af80aa45da861ca7bd1d456f4a1",
+      "json_sha256": "1d471482c91d38a77565b0c17a1c7c433ef76ab9176caa2881c9ef9ba3f8c1e2",
+      "typed_sha256": "84cc9032447eefd717f9fb4bc3a6c62ecf941af80aa45da861ca7bd1d456f4a1",
+      "planned_volume_mm3": 18559.408000000003,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:26",
+          "volume_mm3": 18559.408,
+          "area_mm2": 13783.119999999999,
+          "centroid_mm": [
+            0.0,
+            0.0,
+            10.810327743212499
+          ],
+          "faces": 11,
+          "edges": 24,
+          "vertices": 16
+        }
+      ]
+    },
+    {
+      "case": "shell-translated-classic",
+      "family": "shell",
+      "compressor": "1.3.1",
+      "bytes": 8919,
+      "original_sha256": "bf778bbd668b5600172f37e3a6c8b842ef4ffdeed72cb61e60b9a691e0b94e84",
+      "json_sha256": "0d1d8fca172098f902795b0b29b75991cf16826c1d41231858233d7f93729101",
+      "typed_sha256": "bf778bbd668b5600172f37e3a6c8b842ef4ffdeed72cb61e60b9a691e0b94e84",
+      "planned_volume_mm3": 34018.75349999999,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:26",
+          "volume_mm3": 34018.75350000001,
+          "area_mm2": 17224.58,
+          "centroid_mm": [
+            8.5,
+            -12.25,
+            14.901582931676206
+          ],
+          "faces": 11,
+          "edges": 24,
+          "vertices": 16
+        }
+      ]
+    },
+    {
+      "case": "shell-distinct-classic",
+      "family": "shell",
+      "compressor": "1.3.1",
+      "bytes": 8914,
+      "original_sha256": "df63c4c39f73d50b48cf17fb68361581823195a74b3909e4190c79636c4b1fec",
+      "json_sha256": "773ee8c9864ca37d305b9079e62d95504abf44e8447efa0b5df4e483ff8e34f4",
+      "typed_sha256": "df63c4c39f73d50b48cf17fb68361581823195a74b3909e4190c79636c4b1fec",
+      "planned_volume_mm3": 14392.1484375,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:26",
+          "volume_mm3": 14392.1484375,
+          "area_mm2": 15775.375,
+          "centroid_mm": [
+            -3.0000000000000036,
+            7.5,
+            7.852969046436452
+          ],
+          "faces": 11,
+          "edges": 24,
+          "vertices": 16
+        }
+      ]
+    },
+    {
+      "case": "shell-gamma-classic",
+      "family": "shell",
+      "compressor": "1.3.1",
+      "bytes": 8920,
+      "original_sha256": "abf9a382f4ea4558d3be9421cac8b02aa737bfe0450318fd384be432082b3690",
+      "json_sha256": "bc8c6732011183c3f0b76f6836b77aa86e9cac656db14b21bce2a924367764a5",
+      "typed_sha256": "abf9a382f4ea4558d3be9421cac8b02aa737bfe0450318fd384be432082b3690",
+      "planned_volume_mm3": 4674.701171875,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:26",
+          "volume_mm3": 4674.701171875001,
+          "area_mm2": 9040.359375000002,
+          "centroid_mm": [
+            46.00000000000001,
+            -2.5625,
+            2.6151478521354345
+          ],
+          "faces": 11,
+          "edges": 24,
+          "vertices": 16
+        }
+      ]
+    },
+    {
+      "case": "shell-delta-classic",
+      "family": "shell",
+      "compressor": "1.3.1",
+      "bytes": 8916,
+      "original_sha256": "3c80e60c247e51fb571b2f1db8d0ecfb5ab2368521ec47f9b31b2abcf8ddd2f7",
+      "json_sha256": "cba95dcdb1a02e31e2a2586f1839c22fa90342baf605e9d1ac61f5fd193e658b",
+      "typed_sha256": "3c80e60c247e51fb571b2f1db8d0ecfb5ab2368521ec47f9b31b2abcf8ddd2f7",
+      "planned_volume_mm3": 28701.65625,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:26",
+          "volume_mm3": 28701.656250000004,
+          "area_mm2": 8439.875,
+          "centroid_mm": [
+            -30.75,
+            18.375,
+            31.85368086336481
+          ],
+          "faces": 11,
+          "edges": 24,
+          "vertices": 16
+        }
+      ]
+    },
+    {
+      "case": "circle-gamma-quick",
+      "family": "circle",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 9703,
+      "original_sha256": "d28f1ebbc88ba539d77055d875bf8ed2a83b3b6bd8055f30d44fad0738bbdbee",
+      "json_sha256": "502351c75227891b08b9f170e84612fdd23bbdb21a35a4cefcbbccb10fb68219",
+      "typed_sha256": "d28f1ebbc88ba539d77055d875bf8ed2a83b3b6bd8055f30d44fad0738bbdbee",
+      "planned_volume_mm3": 1019.8485472504656,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:20",
+          "volume_mm3": 1019.8485472504656,
+          "area_mm2": 606.4844617755095,
+          "centroid_mm": [
+            -31.4,
+            12.65,
+            3.175
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "circle-alpha-zlib-ng-quick",
+      "family": "circle",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 9691,
+      "original_sha256": "3546fcd4f58f123d03d713f62a2c01ee538de5f77b8c0e810888d694b3154b12",
+      "json_sha256": "7f86fca39616ed89956a1c8966d7b5a556357d6554dc10d51a2480fc2dad3168",
+      "typed_sha256": "3546fcd4f58f123d03d713f62a2c01ee538de5f77b8c0e810888d694b3154b12",
+      "planned_volume_mm3": 2983.467410517895,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:20",
+          "volume_mm3": 2983.467410517895,
+          "area_mm2": 1162.200786269008,
+          "centroid_mm": [
+            -4.275,
+            6.825,
+            6.2375
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "circle-beta-zlib-ng-quick",
+      "family": "circle",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 9691,
+      "original_sha256": "1d23bd9094dafcbbb053671bdccd3843a7002a1dcc120095e52ea0a99af80c3f",
+      "json_sha256": "97e553aabca46a82908a47670c7345fa025b2f95dd61fed81f74837aee0be995",
+      "typed_sha256": "1d23bd9094dafcbbb053671bdccd3843a7002a1dcc120095e52ea0a99af80c3f",
+      "planned_volume_mm3": 7373.688714995752,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:20",
+          "volume_mm3": 7373.688714995751,
+          "area_mm2": 2112.5168560166526,
+          "centroid_mm": [
+            7.125,
+            -5.675,
+            8.9125
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "circle-reversed-delta-quick",
+      "family": "circle",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 9723,
+      "original_sha256": "309860251fa0471c145f2da81abc2911fba8f42904a8095087675b72a25ad6ad",
+      "json_sha256": "7112f834ab93e914b215198ecc1c3c5009ce5a4cdbefff1fde871c8d4f4d9da0",
+      "typed_sha256": "309860251fa0471c145f2da81abc2911fba8f42904a8095087675b72a25ad6ad",
+      "planned_volume_mm3": 2578.456672646679,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:20",
+          "volume_mm3": 2578.45667264668,
+          "area_mm2": 1076.1682714504518,
+          "centroid_mm": [
+            18.35,
+            -10.85,
+            9.4
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "circle-reversed-epsilon-quick",
+      "family": "circle",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 9763,
+      "original_sha256": "c153680c997b6739fc67d1a1fe22a988f040d871ed57f72d64b51688b0ccae41",
+      "json_sha256": "10f1b04c147cfe52436843625a68ec82364080905c7f76bb44bba4b7b555a2c3",
+      "typed_sha256": "c153680c997b6739fc67d1a1fe22a988f040d871ed57f72d64b51688b0ccae41",
+      "planned_volume_mm3": 6048.344973138443,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:20",
+          "volume_mm3": 6048.344973138443,
+          "area_mm2": 3299.928923330719,
+          "centroid_mm": [
+            -2.9,
+            -2.225,
+            13.75
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "ellipse-translated-quick",
+      "family": "ellipse",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 9346,
+      "original_sha256": "dc28344491b0ae18e5d6f1e2299f026dc6ca21515c62a26f704fdc85d8e3da04",
+      "json_sha256": "4d6a776d2ca026306f8fd5da1182245f26ab05b4398884997f86f93accd9455e",
+      "typed_sha256": "dc28344491b0ae18e5d6f1e2299f026dc6ca21515c62a26f704fdc85d8e3da04",
+      "planned_volume_mm3": 56548.66776461627,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:19",
+          "volume_mm3": 56548.66776461627,
+          "area_mm2": 10855.346192721929,
+          "centroid_mm": [
+            70.0,
+            70.0,
+            7.5
+          ],
+          "faces": 3,
+          "edges": 3,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "ellipse-front-a-zlib-ng-quick",
+      "family": "ellipse",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 9342,
+      "original_sha256": "932cc9f9ee75d7494225cdafe97d3d1f6baf3da39f272d45018686c035cd1d01",
+      "json_sha256": "1e955c92978c638475f362bbfb1199c5c410de6ee709a5bb95c4e27095344815",
+      "typed_sha256": "932cc9f9ee75d7494225cdafe97d3d1f6baf3da39f272d45018686c035cd1d01",
+      "planned_volume_mm3": 7822.105513202218,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:19",
+          "volume_mm3": 7822.105513202218,
+          "area_mm2": 2493.090227023822,
+          "centroid_mm": [
+            18.25,
+            -6.375,
+            6.5625
+          ],
+          "faces": 3,
+          "edges": 3,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "ellipse-front-b-zlib-ng-quick",
+      "family": "ellipse",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 9341,
+      "original_sha256": "c81aed6cb54d344c6832e16e5e42935688b67f59aae2b2d060d4d27db4330de5",
+      "json_sha256": "5e37c6f54728b8ce851d47b497894cd83080cabf21368e48cf776e00a11b5988",
+      "typed_sha256": "c81aed6cb54d344c6832e16e5e42935688b67f59aae2b2d060d4d27db4330de5",
+      "planned_volume_mm3": 13470.621609202,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:19",
+          "volume_mm3": 13470.621609202,
+          "area_mm2": 3231.495501453874,
+          "centroid_mm": [
+            -12.375,
+            9.125,
+            10.8125
+          ],
+          "faces": 3,
+          "edges": 3,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "sized-equation-gamma-quick",
+      "family": "sized",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 10597,
+      "original_sha256": "783b51fcfcd4567726f25305dc76b702c7fdd6ed10bd2edc8a0c40ec99cdd65e",
+      "json_sha256": "d46cc8a85f1ecdc60978c3bf51263f2039961ed63d8b72d71e8efca6c5384938",
+      "typed_sha256": "783b51fcfcd4567726f25305dc76b702c7fdd6ed10bd2edc8a0c40ec99cdd65e",
+      "planned_volume_mm3": 32869.01953125,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:21",
+          "volume_mm3": 32869.01953125,
+          "area_mm2": 6521.21875,
+          "centroid_mm": [
+            26.375,
+            11.8125,
+            13.1875
+          ],
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8
+        }
+      ]
+    },
+    {
+      "case": "sized-depth-delta-quick",
+      "family": "sized",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 10145,
+      "original_sha256": "b15c1c345047591bf7935e91c0bb71ab97dcc308fe481026ff92aeb00efc72a6",
+      "json_sha256": "7b9c4b1ddefce3c7d7170d4a82359d28fa890845f2840e0ef7fb236b220c8ed4",
+      "typed_sha256": "b15c1c345047591bf7935e91c0bb71ab97dcc308fe481026ff92aeb00efc72a6",
+      "planned_volume_mm3": 10680.52734375,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:21",
+          "volume_mm3": 10680.52734375,
+          "area_mm2": 3611.59375,
+          "centroid_mm": [
+            14.1875,
+            20.625,
+            4.5625
+          ],
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8
+        }
+      ]
+    },
+    {
+      "case": "sized-equation-zlib-ng-quick",
+      "family": "sized",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 10597,
+      "original_sha256": "af4429a24283c2df315fe34c6bc525c0cc87871bcdee5f4f108a597e9b577429",
+      "json_sha256": "c8d3d53f45951fc199036a7a34e06ec26d5cb9e1c5b094ae75dae17b625c7ee1",
+      "typed_sha256": "af4429a24283c2df315fe34c6bc525c0cc87871bcdee5f4f108a597e9b577429",
+      "planned_volume_mm3": 13298.5263671875,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:21",
+          "volume_mm3": 13298.5263671875,
+          "area_mm2": 3570.15625,
+          "centroid_mm": [
+            19.562499999999996,
+            8.687499999999998,
+            9.781249999999998
+          ],
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8
+        }
+      ]
+    },
+    {
+      "case": "sized-depth-zlib-ng-quick",
+      "family": "sized",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 10132,
+      "original_sha256": "aa76b29c7b797db5f6133d14cc2d5f0eea74f49d24844d101c4d250d529e8b4f",
+      "json_sha256": "c656f4c02f3c754d15ffd0878fc61e54e3e5f29dd5de20f3dbe0083628d9d597",
+      "typed_sha256": "aa76b29c7b797db5f6133d14cc2d5f0eea74f49d24844d101c4d250d529e8b4f",
+      "planned_volume_mm3": 13298.5263671875,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:21",
+          "volume_mm3": 13298.5263671875,
+          "area_mm2": 3570.15625,
+          "centroid_mm": [
+            19.562499999999996,
+            8.687499999999998,
+            9.781249999999998
+          ],
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8
+        }
+      ]
+    },
+    {
+      "case": "through-hole-gamma-quick",
+      "family": "through-cut",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 9952,
+      "original_sha256": "65278cae2226ffe64e4169f67df8f41a4e1b625007f68c7ae188557bdc8f8cfc",
+      "json_sha256": "b0d2539b2b06136eef03a2a83792467d909dca33e78d05040260a4c280c45111",
+      "typed_sha256": "65278cae2226ffe64e4169f67df8f41a4e1b625007f68c7ae188557bdc8f8cfc",
+      "planned_volume_mm3": 10456.38568490995,
+      "bodies": [
+        {
+          "id": "sldprt:body:101",
+          "name": "Through hole",
+          "feature": "sldprt:feature:25",
+          "volume_mm3": 5487.870059909952,
+          "area_mm2": 2194.2538574262044,
+          "centroid_mm": [
+            5.255499456926236,
+            -8.271997827704945,
+            6.8125
+          ],
+          "faces": 7,
+          "edges": 14,
+          "vertices": 10
+        },
+        {
+          "id": "sldprt:body:102",
+          "name": "Loose block",
+          "feature": "sldprt:feature:22",
+          "volume_mm3": 4968.515625,
+          "area_mm2": 1921.4375,
+          "centroid_mm": [
+            15.9375,
+            13.625,
+            13.25
+          ],
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8
+        }
+      ]
+    },
+    {
+      "case": "through-notch-delta-quick",
+      "family": "through-cut",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 9951,
+      "original_sha256": "68224c435bda42ae268a019dcf70a336491b8328ca7c31f0f0683a7b24a2c294",
+      "json_sha256": "bdb3d161d8bfc2278ef489f6ebe4f37c9a358366ec18268e6863a8c011af9fec",
+      "typed_sha256": "68224c435bda42ae268a019dcf70a336491b8328ca7c31f0f0683a7b24a2c294",
+      "planned_volume_mm3": 11163.45041885454,
+      "bodies": [
+        {
+          "id": "sldprt:body:101",
+          "name": "Through notch",
+          "feature": "sldprt:feature:25",
+          "volume_mm3": 5811.637918854541,
+          "area_mm2": 2588.9768172356294,
+          "centroid_mm": [
+            22.662859438511916,
+            14.631603692193414,
+            3.375
+          ],
+          "faces": 8,
+          "edges": 18,
+          "vertices": 12
+        },
+        {
+          "id": "sldprt:body:102",
+          "name": "Loose block",
+          "feature": "sldprt:feature:22",
+          "volume_mm3": 5351.8125,
+          "area_mm2": 1937.0,
+          "centroid_mm": [
+            9.125,
+            -17.25,
+            -16.25
+          ],
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8
+        }
+      ]
+    },
+    {
+      "case": "through-cut-zlib-ng-quick",
+      "family": "through-cut",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 9851,
+      "original_sha256": "0766e3357259a0fcc9371088c4d59434b0ad19645cfac5b8ebc6fcf2b4a1ffa0",
+      "json_sha256": "8868431965c7859739a1a1828a0cbad3286e40cd7534b89271d1c6fb4836f152",
+      "typed_sha256": "0766e3357259a0fcc9371088c4d59434b0ad19645cfac5b8ebc6fcf2b4a1ffa0",
+      "planned_volume_mm3": 2376.3060357342374,
+      "bodies": [
+        {
+          "id": "sldprt:body:101",
+          "name": "ThroughFeature",
+          "feature": "sldprt:feature:25",
+          "volume_mm3": 1256.3060357342372,
+          "area_mm2": 868.1693915921742,
+          "centroid_mm": [
+            21.0,
+            -8.886027482188886,
+            6.0
+          ],
+          "faces": 8,
+          "edges": 18,
+          "vertices": 12
+        },
+        {
+          "id": "sldprt:body:102",
+          "name": "MovingStock",
+          "feature": "sldprt:feature:22",
+          "volume_mm3": 1120.0,
+          "area_mm2": 664.0,
+          "centroid_mm": [
+            5.0,
+            8.0,
+            9.0
+          ],
+          "faces": 6,
+          "edges": 12,
+          "vertices": 8
+        }
+      ]
+    },
+    {
+      "case": "chamfer-equal-gamma-quick",
+      "family": "chamfer",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 10378,
+      "original_sha256": "aebf9cbf78339a31f985519394b78859e116bf549da70c2a4d4f6c8843dc5b8c",
+      "json_sha256": "b9d28c2986beb18c1359267c5f7a91b95de7ea55eecf7b327a3e7c182d49a746",
+      "typed_sha256": "aebf9cbf78339a31f985519394b78859e116bf549da70c2a4d4f6c8843dc5b8c",
+      "planned_volume_mm3": 23382.4130859375,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:26",
+          "volume_mm3": 23382.4130859375,
+          "area_mm2": 5127.373792463264,
+          "centroid_mm": [
+            7.713283468006114,
+            12.663982310548157,
+            15.5625
+          ],
+          "faces": 7,
+          "edges": 15,
+          "vertices": 10
+        }
+      ]
+    },
+    {
+      "case": "chamfer-two-delta-quick",
+      "family": "chamfer",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 10626,
+      "original_sha256": "fc14760505b2101d44e956c333894590494a823e696485e105e83c9643604cdc",
+      "json_sha256": "64c2230ab65b66671ef07e928e16c86366d237e70227adf571f4a5cdde25b3f8",
+      "typed_sha256": "fc14760505b2101d44e956c333894590494a823e696485e105e83c9643604cdc",
+      "planned_volume_mm3": 13614.64453125,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:27",
+          "volume_mm3": 13614.64453125,
+          "area_mm2": 3841.181789796662,
+          "centroid_mm": [
+            25.75,
+            -5.14586383601757,
+            6.060029282576867
+          ],
+          "faces": 7,
+          "edges": 15,
+          "vertices": 10
+        }
+      ]
+    },
+    {
+      "case": "chamfer-equal-zlib-ng-quick",
+      "family": "chamfer",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 10438,
+      "original_sha256": "46fa242ca56d530894a04b0e374fd88182f4514c3393e6f6110a5b1a6d8b3a5d",
+      "json_sha256": "58fff58faf8526c5487cf65db280d2c13515832ced71eea5a22b89954d60b3b1",
+      "typed_sha256": "46fa242ca56d530894a04b0e374fd88182f4514c3393e6f6110a5b1a6d8b3a5d",
+      "planned_volume_mm3": 55443.603515625,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:26",
+          "volume_mm3": 55443.603515625,
+          "area_mm2": 10013.564833435667,
+          "centroid_mm": [
+            11.125425038639875,
+            -8.209891808346214,
+            9.375
+          ],
+          "faces": 7,
+          "edges": 15,
+          "vertices": 10
+        }
+      ]
+    },
+    {
+      "case": "chamfer-two-zlib-ng-quick",
+      "family": "chamfer",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 10683,
+      "original_sha256": "cc21d09d6debe4e1e30b5f3ca438c71bd4ba40eabbb76fc79e0f2728d03b6056",
+      "json_sha256": "2449702e8bdb98db96f05c13bf91570b767f22f7180862af77ea213e654ff437",
+      "typed_sha256": "cc21d09d6debe4e1e30b5f3ca438c71bd4ba40eabbb76fc79e0f2728d03b6056",
+      "planned_volume_mm3": 55283.642578125,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:27",
+          "volume_mm3": 55283.642578125,
+          "area_mm2": 9983.306694781071,
+          "centroid_mm": [
+            11.043444938169543,
+            -8.271261754676036,
+            9.375
+          ],
+          "faces": 7,
+          "edges": 15,
+          "vertices": 10
+        }
+      ]
+    },
+    {
+      "case": "sweep-gamma-quick",
+      "family": "sweep",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 12074,
+      "original_sha256": "c59b7588044d6a9e8d00ab16b18dcab288afd23d877be7233c9d44569310d769",
+      "json_sha256": "7071b7c799282d508818511cbd07254bfc966c48ff14042ec3f92229727194b9",
+      "typed_sha256": "c59b7588044d6a9e8d00ab16b18dcab288afd23d877be7233c9d44569310d769",
+      "planned_volume_mm3": 2630.3139566377736,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:28",
+          "volume_mm3": 2630.3139566377736,
+          "area_mm2": 1720.2291162338163,
+          "centroid_mm": [
+            33.69161337264897,
+            19.183386627351027,
+            0.0
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "sweep-delta-quick",
+      "family": "sweep",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 12051,
+      "original_sha256": "ba0594cccb63482cb027019c51004700cfc9b18cad5979c0b0a615383e0dd14c",
+      "json_sha256": "d47c9672aef76520713c862ed58a1cbf8ae904b70aff510df4af32369716dae9",
+      "typed_sha256": "ba0594cccb63482cb027019c51004700cfc9b18cad5979c0b0a615383e0dd14c",
+      "planned_volume_mm3": 12297.95116832145,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:28",
+          "volume_mm3": 12297.95116832145,
+          "area_mm2": 3319.1089036316625,
+          "centroid_mm": [
+            21.680184335163094,
+            11.819815664836906,
+            0.0
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "sweep-near-zlib-ng-quick",
+      "family": "sweep",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 12075,
+      "original_sha256": "f59e0931e0619aa53b7c92162e9954e3f76c8ca05516f035d3fee6112963fb97",
+      "json_sha256": "bb199ede1c5f0e0b5ac3c34f9ebb19267defe6af1a2432b0b3233d95e22b08a0",
+      "typed_sha256": "f59e0931e0619aa53b7c92162e9954e3f76c8ca05516f035d3fee6112963fb97",
+      "planned_volume_mm3": 2644.6339776031996,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:28",
+          "volume_mm3": 2644.6339776032005,
+          "area_mm2": 1341.3978398737734,
+          "centroid_mm": [
+            18.376426172304434,
+            10.326573827695565,
+            0.0
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "sweep-wide-zlib-ng-quick",
+      "family": "sweep",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 12071,
+      "original_sha256": "e4f9a235005a050b499e542adf25a47b4c04e302f58976efcfd0f7b245d20699",
+      "json_sha256": "901826ec2c4a3f24ec90bd3d9c5999b9d805a4068acc7e44dbdac02ae42cba68",
+      "typed_sha256": "e4f9a235005a050b499e542adf25a47b4c04e302f58976efcfd0f7b245d20699",
+      "planned_volume_mm3": 6651.455678562485,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:28",
+          "volume_mm3": 6651.455678562485,
+          "area_mm2": 2533.606328064666,
+          "centroid_mm": [
+            26.416272093383355,
+            14.880727906616642,
+            0.0
+          ],
+          "faces": 3,
+          "edges": 2,
+          "vertices": 2
+        }
+      ]
+    },
+    {
+      "case": "shell-calibration-quick",
+      "family": "shell",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 10268,
+      "original_sha256": "11aafacd40c5976868fd7d6dbdf15250123f601a11dc62da9f03651ea056738c",
+      "json_sha256": "13628cdc7899746bc120bbad43058ff1409951dcf430031f1876b1b3484c78c0",
+      "typed_sha256": "11aafacd40c5976868fd7d6dbdf15250123f601a11dc62da9f03651ea056738c",
+      "planned_volume_mm3": 18559.408000000003,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:26",
+          "volume_mm3": 18559.408,
+          "area_mm2": 13783.119999999999,
+          "centroid_mm": [
+            0.0,
+            0.0,
+            10.810327743212499
+          ],
+          "faces": 11,
+          "edges": 24,
+          "vertices": 16
+        }
+      ]
+    },
+    {
+      "case": "shell-translated-quick",
+      "family": "shell",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 10297,
+      "original_sha256": "71784b89d7e3cc19eb5435a78b7a4255debd9b0949129c73f5fa043e111c15f1",
+      "json_sha256": "23a6e24d6acb0296da689b5c8a98b09dbe43e6b5c472acef162b0511edf07ad2",
+      "typed_sha256": "71784b89d7e3cc19eb5435a78b7a4255debd9b0949129c73f5fa043e111c15f1",
+      "planned_volume_mm3": 34018.75349999999,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:26",
+          "volume_mm3": 34018.75350000001,
+          "area_mm2": 17224.58,
+          "centroid_mm": [
+            8.5,
+            -12.25,
+            14.901582931676206
+          ],
+          "faces": 11,
+          "edges": 24,
+          "vertices": 16
+        }
+      ]
+    },
+    {
+      "case": "shell-distinct-quick",
+      "family": "shell",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 10286,
+      "original_sha256": "8afd3a21da6b6656357bb091d7dd15bdfb308aa56f1f44bb8da43c3739333883",
+      "json_sha256": "941603096f0e44c482840df10359c69bc6d65a7372c634dea5ecd98b3e6bc1dd",
+      "typed_sha256": "8afd3a21da6b6656357bb091d7dd15bdfb308aa56f1f44bb8da43c3739333883",
+      "planned_volume_mm3": 14392.1484375,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:26",
+          "volume_mm3": 14392.1484375,
+          "area_mm2": 15775.375,
+          "centroid_mm": [
+            -3.0000000000000036,
+            7.5,
+            7.852969046436452
+          ],
+          "faces": 11,
+          "edges": 24,
+          "vertices": 16
+        }
+      ]
+    },
+    {
+      "case": "shell-gamma-quick",
+      "family": "shell",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 10326,
+      "original_sha256": "81212493848a44b02a7d6110b7ec3bed365819069dba1890d354b9bd65058bbf",
+      "json_sha256": "79e5b8e36f1d9332f7657ca28061a92961482f5b66c7af366509128b6327687b",
+      "typed_sha256": "81212493848a44b02a7d6110b7ec3bed365819069dba1890d354b9bd65058bbf",
+      "planned_volume_mm3": 4674.701171875,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:26",
+          "volume_mm3": 4674.701171875001,
+          "area_mm2": 9040.359375000002,
+          "centroid_mm": [
+            46.00000000000001,
+            -2.5625,
+            2.6151478521354345
+          ],
+          "faces": 11,
+          "edges": 24,
+          "vertices": 16
+        }
+      ]
+    },
+    {
+      "case": "shell-delta-quick",
+      "family": "shell",
+      "compressor": "1.3.1.zlib-ng",
+      "bytes": 10316,
+      "original_sha256": "090abfa553709ff47c16ee05340cc1527dea73b0e53ef405369b31d7e456b2d5",
+      "json_sha256": "d1ee22ac293dee49da4a5a46c78a166ee4e9eba0ba27309b9e404a7c709a1593",
+      "typed_sha256": "090abfa553709ff47c16ee05340cc1527dea73b0e53ef405369b31d7e456b2d5",
+      "planned_volume_mm3": 28701.65625,
+      "bodies": [
+        {
+          "id": "sldprt:body:1",
+          "name": "Body 1",
+          "feature": "sldprt:feature:26",
+          "volume_mm3": 28701.656250000004,
+          "area_mm2": 8439.875,
+          "centroid_mm": [
+            -30.75,
+            18.375,
+            31.85368086336481
+          ],
+          "faces": 11,
+          "edges": 24,
+          "vertices": 16
+        }
+      ]
+    }
+  ]
+}
