@@ -83,9 +83,59 @@ def CompareCase(record, slot, case, directory, *, provenance=False):
     return dict(source=case["source"], case=CaseToken(case["case"]), files=results)
 
 
+# commit the first exposure before reading a case, including on repeat projections
+def ClaimProjection(store, baseline, worker, tokens, owner):
+    marker = "@projection/" + owner
+    db = store.db
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        state = store.Refusal(baseline, marker)
+        prior = [db.execute("SELECT owner FROM exposure WHERE worker=? AND token=?", (worker, token)).fetchone()
+                 for token in tokens]
+        fresh = state is None and not any(prior)
+        replay = state == "complete" and all(row == (owner,) for row in prior)
+        if not (fresh or replay):
+            db.executemany("INSERT OR IGNORE INTO exposure VALUES (?, ?, ?)",
+                           [(worker, token, owner) for token in tokens])
+            db.execute("COMMIT")
+            return None
+        if fresh:
+            db.execute("INSERT INTO refused VALUES (?, ?, 'pending')", (baseline, marker))
+            db.executemany("INSERT INTO exposure VALUES (?, ?, ?)", [(worker, token, owner) for token in tokens])
+        else:
+            db.execute("UPDATE refused SET reason='pending' WHERE baseline=? AND slot=?", (baseline, marker))
+        db.execute("COMMIT")
+        return marker
+    except BaseException:
+        db.execute("ROLLBACK")
+        raise
+
+
+# keep the write transaction short while sealing only successfully compared evidence
+def CompleteProjections(store, record, baseline, owners, markers, qualified):
+    db = store.db
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        CheckTraining(db, record)
+        for slot in qualified:
+            Require(store.Refusal(baseline, slot) is None, "validation slot was refused during comparison")
+        for worker, tokens, owner in owners:
+            store.CheckOwner(worker, tokens, owner)
+        for marker in markers:
+            changed = db.execute("UPDATE refused SET reason='complete' WHERE baseline=? AND slot=? AND reason='pending'",
+                                 (baseline, marker)).rowcount
+            Require(changed == 1, "projection claim changed")
+        db.execute("COMMIT")
+    except BaseException:
+        db.execute("ROLLBACK")
+        raise
+
+
 # consumed validation evidence cannot become unseen again after failure or refitting
 def VerifyRules(store, baseline, snapshot, workspace):
     record = store.Frozen(baseline)
+    Require(not any(slot.startswith("@projection/") for slot in record["registry"]["rules"]),
+            "reserved projection slot")
     CheckTraining(store.db, record)
     settings = CheckFrozen(record)
     readers = {str(Path(Load(Path(record["supervisor"]).parent / spec["config"])["reader"]).resolve())
@@ -100,7 +150,7 @@ def VerifyRules(store, baseline, snapshot, workspace):
                   baseline=baseline, snapshot=str(snapshot.resolve(strict=True)),
                   snapshot_sha256=sha256(raw).hexdigest(), source_pins=source_pins,
                   qualified={}, held={}, native_acceptance="not_established")
-    cache, owners = {}, []
+    cache, owners, markers = {}, [], []
     for slot, item in record["registry"]["rules"].items():
         worker = item["worker"]
         reason = record["held"].get(worker) or store.Refusal(baseline, slot)
@@ -114,10 +164,12 @@ def VerifyRules(store, baseline, snapshot, workspace):
                 continue
             owner = digest(dict(baseline=baseline, slot=slot, source=list(SourceKey(row))))
             initial = [*sorted(ControlTokens(row[2]["case"])), "source:" + digest(list(SourceKey(row)))]
-            if store.Reserve(worker, initial, owner):
+            marker = ClaimProjection(store, baseline, worker, initial, owner)
+            if marker is None:
                 overlaps += 1
                 continue
             try:
+                owners.append((worker, initial, owner))
                 key = tuple(SourceKey(row))
                 if key not in cache:
                     cache[key] = CaseEvidence(row, provenance=True)
@@ -129,6 +181,7 @@ def VerifyRules(store, baseline, snapshot, workspace):
                 with TemporaryDirectory(dir=workspace) as directory:
                     proof = CompareCase(record, slot, case, Path(directory), provenance=True)
                 checked.append(proof)
+                markers.append(marker)
             except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
                 failures.append(dict(source=list(SourceKey(row)), reason=str(error)))
                 store.Refuse(baseline, slot, "native comparison failed: " + str(error))
@@ -140,11 +193,9 @@ def VerifyRules(store, baseline, snapshot, workspace):
         else:
             report["qualified"][slot] = dict(item, evidence=checked)
     CheckFrozen(record)
-    for worker, tokens, owner in owners:
-        store.CheckOwner(worker, tokens, owner)
     Require(ReadBytes(snapshot) == raw, "validation snapshot changed")
     _, _, final_pins = Candidates(json.loads(raw), None)
     Require(source_pins == final_pins, "validation results changed")
-    CheckTraining(store.db, record)
+    CompleteProjections(store, record, baseline, owners, markers, report["qualified"])
     report["status"] = "held" if report["held"] else "qualified"
     return report

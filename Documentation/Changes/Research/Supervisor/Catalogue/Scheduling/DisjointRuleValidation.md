@@ -39,6 +39,12 @@ Use the [training inventory procedure](Validation/FrozenTrainingInventory.md) be
 refill or verification after recovery. Keep the full database across
 freezes. Added training evidence requires a new baseline.
 
+## Resume after interruption
+
+Keep [projection markers](Validation/InterruptedRuleProjections.md) with the store.
+An unfinished or unmarked comparison cannot count on retry. Supply fresh
+cases and keep all existing reservations.
+
 ## Qualification boundary
 
 The gate tracks normalized cases, controller sources, native checkpoints,
